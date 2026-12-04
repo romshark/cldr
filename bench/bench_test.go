@@ -1,0 +1,185 @@
+package bench_test
+
+import (
+	"strconv"
+	"strings"
+	"testing"
+
+	"github.com/go-playground/locales"
+	"github.com/go-playground/locales/ar"
+	"github.com/go-playground/locales/en"
+	"github.com/go-playground/locales/fr"
+	"github.com/go-playground/locales/pl"
+	"github.com/go-playground/locales/ru"
+	xplural "golang.org/x/text/feature/plural"
+	"golang.org/x/text/language"
+
+	"github.com/romshark/cldr/internal/test"
+	"github.com/romshark/cldr/locale"
+	"github.com/romshark/cldr/plural"
+)
+
+// Compare the libraries with:
+//
+//	go test -run=^$ -bench=. -benchmem -count=10 > bench.txt
+//	benchstat -col /lib bench.txt
+//
+// Compare one case with:
+//
+//	go test -run=^$ -bench=Parse/tag=zh-Hant-TW -benchmem -count=10 > bench.txt
+//	benchstat -col /lib bench.txt
+
+// tags are common inputs of [locale.Parse].
+var tags = [...]string{
+	"en",
+	"en-US",
+	"pt-BR",
+	"es-419",
+	"zh-Hant-TW",
+	// Lowercase, as some HTTP clients send them.
+	"en-us",
+	// Underscores, as in POSIX locales.
+	"en_US",
+}
+
+// headers are common inputs of [locale.ParseAcceptLanguage].
+var headers = [...]string{
+	"en",
+	"en-US,en;q=0.9",
+	"de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7,fr;q=0.6",
+}
+
+// numbers are integers with locales, from English with two cardinal categories
+// to Arabic with six.
+var numbers = [...]struct {
+	locale     string
+	n          uint64
+	translator locales.Translator
+}{
+	{"en", 1, en.New()},
+	{"fr", 0, fr.New()},
+	{"ru", 22, ru.New()},
+	{"pl", 25, pl.New()},
+	{"ar", 11, ar.New()},
+}
+
+// TestParse ensures that [locale.Parse] and [language.Parse] return the same tags.
+func TestParse(t *testing.T) {
+	for _, s := range tags {
+		x, err := language.Parse(s)
+		test.RequireNoErr(t, err, "%q", s)
+		l, err := locale.Parse(s)
+		test.RequireNoErr(t, err, "%q", s)
+		test.RequireEqual(t, x.String(), l.String(), "%q", s)
+	}
+}
+
+// TestParseAcceptLanguage ensures that [locale.ParseAcceptLanguage]
+// and [language.ParseAcceptLanguage] return the same tags.
+func TestParseAcceptLanguage(t *testing.T) {
+	for _, header := range headers {
+		x, _, err := language.ParseAcceptLanguage(header)
+		test.RequireNoErr(t, err, "%q", header)
+		l := locale.ParseAcceptLanguage(header)
+		test.RequireEqual(t, join(x), join(l), "%q", header)
+	}
+}
+
+// TestCardinal ensures that [plural.LocaleFuncs], [xplural.Rules.MatchPlural]
+// and [locales.Translator.CardinalPluralRule] select the same categories.
+func TestCardinal(t *testing.T) {
+	forms := [...]string{
+		xplural.Other: plural.Other,
+		xplural.Zero:  plural.Zero,
+		xplural.One:   plural.One,
+		xplural.Two:   plural.Two,
+		xplural.Few:   plural.Few,
+		xplural.Many:  plural.Many,
+	}
+	for _, c := range numbers {
+		cardinal, _ := plural.LocaleFuncs(locale.MustParse(c.locale))
+		expect := cardinal(plural.Operands{I: c.n})
+		tag := language.MustParse(c.locale)
+		form := xplural.Cardinal.MatchPlural(tag, int(c.n), 0, 0, 0, 0)
+		test.RequireEqual(t, expect, forms[form], "%s %d", c.locale, c.n)
+		rule := c.translator.CardinalPluralRule(float64(c.n), 0)
+		test.RequireEqual(t,
+			expect,
+			strings.ToLower(rule.String()),
+			"%s %d", c.locale, c.n)
+	}
+}
+
+// join returns tags joined by " ".
+func join[T interface{ String() string }](tags []T) string {
+	s := make([]string, len(tags))
+	for i, t := range tags {
+		s[i] = t.String()
+	}
+	return strings.Join(s, " ")
+}
+
+// BenchmarkParse compares [locale.Parse] with [language.Parse].
+func BenchmarkParse(b *testing.B) {
+	for _, s := range tags {
+		b.Run("tag="+s, func(b *testing.B) {
+			b.Run("lib=x-text", func(b *testing.B) {
+				for b.Loop() {
+					_, _ = language.Parse(s)
+				}
+			})
+			b.Run("lib=cldr", func(b *testing.B) {
+				for b.Loop() {
+					_, _ = locale.Parse(s)
+				}
+			})
+		})
+	}
+}
+
+// BenchmarkParseAcceptLanguage compares [locale.ParseAcceptLanguage]
+// with [language.ParseAcceptLanguage].
+func BenchmarkParseAcceptLanguage(b *testing.B) {
+	for _, header := range headers {
+		entries := strings.Count(header, ",") + 1
+		b.Run("entries="+strconv.Itoa(entries), func(b *testing.B) {
+			b.Run("lib=x-text", func(b *testing.B) {
+				for b.Loop() {
+					_, _, _ = language.ParseAcceptLanguage(header)
+				}
+			})
+			b.Run("lib=cldr", func(b *testing.B) {
+				for b.Loop() {
+					_ = locale.ParseAcceptLanguage(header)
+				}
+			})
+		})
+	}
+}
+
+// BenchmarkCardinal compares the cardinal functions of [plural.LocaleFuncs]
+// with [xplural.Rules.MatchPlural] and [locales.Translator.CardinalPluralRule].
+func BenchmarkCardinal(b *testing.B) {
+	for _, c := range numbers {
+		name := "locale=" + c.locale + "/n=" + strconv.FormatUint(c.n, 10)
+		b.Run(name, func(b *testing.B) {
+			b.Run("lib=x-text", func(b *testing.B) {
+				tag := language.MustParse(c.locale)
+				for b.Loop() {
+					_ = xplural.Cardinal.MatchPlural(tag, int(c.n), 0, 0, 0, 0)
+				}
+			})
+			b.Run("lib=go-playground", func(b *testing.B) {
+				for b.Loop() {
+					_ = c.translator.CardinalPluralRule(float64(c.n), 0)
+				}
+			})
+			b.Run("lib=cldr", func(b *testing.B) {
+				cardinal, _ := plural.LocaleFuncs(locale.MustParse(c.locale))
+				for b.Loop() {
+					_ = cardinal(plural.Operands{I: c.n})
+				}
+			})
+		})
+	}
+}
