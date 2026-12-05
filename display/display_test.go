@@ -1,0 +1,157 @@
+package display
+
+import (
+	"bufio"
+	"os"
+	"strings"
+	"testing"
+
+	"github.com/romshark/cldr/internal/test"
+	"github.com/romshark/cldr/locale"
+)
+
+// TestNames ensures that each locale that ICU has names tags as ICU does
+// in testdata/names.txt.
+func TestNames(t *testing.T) {
+	file, err := os.Open("testdata/names.txt")
+	test.RequireNoErr(t, err)
+	defer func() { _ = file.Close() }()
+	count := 0
+	s := bufio.NewScanner(file)
+	s.Buffer(nil, 1<<20)
+	for s.Scan() {
+		line := s.Text()
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		// The locale, then pairs of a tag and its name.
+		fields := strings.Split(line, "\t")
+		if len(fields)%2 != 1 {
+			t.Fatalf("line %q", line)
+		}
+		n := In(locale.MustParse(fields[0]))
+		for i := 1; i < len(fields); i += 2 {
+			test.RequireEqual(t,
+				fields[i+1],
+				n.Name(locale.MustParse(fields[i])),
+				"%s in %s", fields[i], fields[0])
+			count++
+		}
+	}
+	test.RequireNoErr(t, s.Err())
+	if count < 10000 {
+		t.Fatalf("only %d names", count)
+	}
+}
+
+// TestName ensures that [Namer.Name] prefers names such as Swiss High German
+// for de-CH, and joins the names of subtags with the patterns of the locale.
+func TestName(t *testing.T) {
+	f := func(t *testing.T, in, tag, expect string) {
+		t.Helper()
+		actual := In(locale.MustParse(in)).Name(locale.MustParse(tag))
+		test.RequireEqual(t, expect, actual, "%s in %s", tag, in)
+	}
+
+	f(t, "en", "de", "German")
+	f(t, "en", "de-CH", "Swiss High German")
+	f(t, "en", "de-AT-1996", "Austrian German (German orthography of 1996)")
+	f(t, "en", "fr-BE", "French (Belgium)")
+	f(t, "en", "sr-Latn-RS", "Serbian (Latin, Serbia)")
+	f(t, "en", "ca-ES-valencia", "Catalan (Spain, Valencian)")
+	// ICU4C writes Chinese (Traditional, Taiwan) and German (Latin, Switzerland).
+	f(t, "en", "zh-Hant-TW", "Traditional Chinese (Taiwan)")
+	f(t, "en", "de-Latn-CH", "Swiss High German (Latin)")
+	// ICU looks up two variants as one, writing Slovenian (BISKE_ROZAJ).
+	f(t, "en", "sl-rozaj-biske", "Slovenian (San Giorgio/Bila dialect, Resian)")
+	// Parentheses in names become brackets, fullwidth with fullwidth patterns.
+	f(t, "en", "en-MM", "English (Myanmar [Burma])")
+	f(t, "zh", "en-MM", "英语（缅甸）")
+	f(t, "zh", "en-CC", "英语（科科斯［基林］群岛）")
+	// Locales have patterns and separators of their own.
+	f(t, "ar", "sr-Latn-RS", "الصربية (اللاتينية، صربيا)")
+	f(t, "dz", "dz-BT", "རྫོང་ཁ། (འབྲུག།)")
+	// The root locale has no names, and parents fill in missing ones.
+	f(t, "und", "en", "")
+	f(t, "en-AU", "de", "German")
+	f(t, "en-IN", "en-US", "American English")
+	// The parent of pa-Arab is und, so it lacks the name of de that pa has.
+	f(t, "pa-Arab", "pa", "پنجابی")
+	f(t, "pa-Arab", "de", "")
+	// ICU names und root.
+	f(t, "en", "und", "Unknown language")
+	f(t, "en", "und-Latn", "Unknown language (Latin)")
+	// Unknown subtags have no names.
+	f(t, "en", "xyz", "")
+	f(t, "en", "de-XY", "")
+	f(t, "en", "de-Qaaa", "")
+	f(t, "en", "de-1234x", "")
+	// Extensions and private use subtags are ignored.
+	f(t, "en", "de-u-co-phonebk", "German")
+	f(t, "en", "de-CH-x-foo", "Swiss High German")
+}
+
+// TestIn ensures that [In] finds the names of the locale of a tag or its nearest
+// parent, and that the zero [Namer] is that of the root locale.
+func TestIn(t *testing.T) {
+	de := locale.MustParse("de")
+	test.RequireEqual(t, "Deutsch", In(locale.MustParse("de")).Name(de))
+	test.RequireEqual(t, "Deutsch", In(locale.MustParse("de-DE")).Name(de))
+	test.RequireEqual(t, "Deutsch", In(locale.MustParse("de-XY-u-co-phonebk")).Name(de))
+	test.RequireEqual(t, "German", In(locale.MustParse("en-US")).Name(de))
+	test.RequireEqual(t, "German", In(locale.MustParse("en-150")).Name(de))
+	test.RequireEqual(t, In(locale.Root), Namer{})
+	test.RequireEqual(t, "", Namer{}.Name(de))
+	test.RequireEqual(t, In(locale.Root), In(locale.MustParse("xyz")))
+}
+
+// TestSelf ensures that [Self] names locales in their own languages.
+func TestSelf(t *testing.T) {
+	for tag, expect := range map[string]string{
+		"de":      "Deutsch",
+		"de-CH":   "Schweizer Hochdeutsch",
+		"en-GB":   "British English",
+		"fr-CA":   "français canadien",
+		"ja":      "日本語",
+		"zh-Hant": "繁體中文",
+		"sr-Latn": "srpski (latinica)",
+		"pa-Arab": "پنجابی (عربی)",
+		"und":     "",
+		"xyz":     "",
+	} {
+		test.RequireEqual(t, expect, Self(locale.MustParse(tag)), tag)
+	}
+}
+
+// TestAllocs ensures that [In] and [Namer.Name] allocate only the names
+// they compose.
+func TestAllocs(t *testing.T) {
+	en := locale.MustParse("en")
+	for tag, allocs := range map[string]float64{
+		"de":         0,
+		"de-CH":      0,
+		"zh-Hant-TW": 1,
+		"fr-BE":      1,
+		"xyz":        0,
+	} {
+		tag := locale.MustParse(tag)
+		test.RequireEqual(t,
+			allocs,
+			testing.AllocsPerRun(100, func() { _ = In(en).Name(tag) }),
+			"%s", tag)
+	}
+}
+
+// BenchmarkName measures [Namer.Name] for de, de-CH, which has a name of its own,
+// and fr-BE, whose name it composes.
+func BenchmarkName(b *testing.B) {
+	en := In(locale.MustParse("en"))
+	for _, s := range [...]string{"de", "de-CH", "fr-BE"} {
+		tag := locale.MustParse(s)
+		b.Run("tag="+s, func(b *testing.B) {
+			for b.Loop() {
+				_ = en.Name(tag)
+			}
+		})
+	}
+}

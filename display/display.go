@@ -1,0 +1,176 @@
+package display
+
+import (
+	"slices"
+	"unicode/utf8"
+
+	"github.com/romshark/cldr/locale"
+)
+
+//go:generate go run ../internal/cmd/gendisplay
+
+// Namer names locales in the language of the locale that [In] selects.
+// The zero Namer is that of [locale.Root], which names nothing.
+type Namer struct{ l uint16 }
+
+// localeData is a locale in the tables of display_gen.go. It holds only the names
+// that differ from its parent's, n of them from index first of [keys] and [ends],
+// sorted by key. An empty name hides the parent's.
+type localeData struct {
+	first   uint32
+	n       uint16
+	names   uint32 // Offset in [names], to which [ends] are relative.
+	parent  uint16 // Index in [locales]. The root locale is at 0.
+	pattern uint8  // Index in [patterns].
+}
+
+// pattern is a locale pattern, such as {0} ({1}), and a separator, such as {0}, {1},
+// without their placeholders. The language name comes first in both.
+type pattern struct {
+	open, close, separator string
+	fullwidth              bool // Whether the parentheses are fullwidth, as in zh.
+}
+
+// In returns the Namer of the locale that tag identifies.
+func In(tag locale.Tag) Namer { return Namer{lookup(tag)} }
+
+// Self returns the name of the locale that tag identifies in its own language,
+// as a language picker lists it:
+//
+//	display.Self(locale.MustParse("de"))    // Deutsch
+//	display.Self(locale.MustParse("de-CH")) // Schweizer Hochdeutsch
+func Self(tag locale.Tag) string { return In(tag).Name(tag) }
+
+// Name returns the name of the locale that tag identifies:
+//
+//	en := display.In(locale.MustParse("en"))
+//	en.Name(locale.MustParse("fr-BE"))      // French (Belgium)
+//	en.Name(locale.MustParse("de-CH"))      // Swiss High German
+//	en.Name(locale.MustParse("zh-Hant-TW")) // Traditional Chinese (Taiwan)
+//
+// Browsers write Chinese (Traditional, Taiwan) for zh-Hant-TW, because ICU4C
+// ignores names such as Traditional Chinese if a tag has both a script and a region.
+//
+// Name returns "" if a subtag has no name. It ignores extensions and private use
+// subtags, such as -u-co-phonebk.
+func (n Namer) Name(tag locale.Tag) string {
+	lang, script, region := tag.Language(), tag.Script(), tag.Region()
+	// The longest match, in the order of ICU4J. ICU4C misses lang-script and
+	// lang-region in tags with both, as it doesn't clear a buffer between lookups.
+	name := ""
+	if script != "" && region != "" {
+		if name = n.name(lang + "-" + script + "-" + region); name != "" {
+			script, region = "", ""
+		}
+	}
+	if name == "" && script != "" {
+		if name = n.name(lang + "-" + script); name != "" {
+			script = ""
+		}
+	}
+	if name == "" && region != "" {
+		if name = n.name(lang + "-" + region); name != "" {
+			region = ""
+		}
+	}
+	if name == "" {
+		if name = n.name(lang); name == "" {
+			return ""
+		}
+	}
+	variants := tag.Variants()
+	if script == "" && region == "" && len(variants) == 0 {
+		return name
+	}
+	p := &patterns[locales[n.l].pattern]
+	var buf [128]byte
+	b := append(append(buf[:0], name...), p.open...)
+	start, ok := len(b), true
+	if script != "" {
+		b, ok = n.appendName(b, start, p, script)
+	}
+	if ok && region != "" {
+		b, ok = n.appendName(b, start, p, region)
+	}
+	for i := 0; ok && i < len(variants); i++ {
+		b, ok = n.appendName(b, start, p, variants[i])
+	}
+	if !ok {
+		return ""
+	}
+	return string(append(b, p.close...))
+}
+
+// appendName appends the name of code to b, preceded by the separator of p
+// unless it is the first after start, and reports whether n has one.
+// As in ICU, parentheses like those of p become brackets,
+// as in English (Myanmar [Burma]).
+func (n Namer) appendName(b []byte, start int, p *pattern, code string) ([]byte, bool) {
+	s := n.name(code)
+	if s == "" {
+		return b, false
+	}
+	if len(b) > start {
+		b = append(b, p.separator...)
+	}
+	for _, r := range s {
+		switch {
+		case r == '(' && !p.fullwidth:
+			r = '['
+		case r == ')' && !p.fullwidth:
+			r = ']'
+		case r == '（' && p.fullwidth:
+			r = '［'
+		case r == '）' && p.fullwidth:
+			r = '］'
+		}
+		b = utf8.AppendRune(b, r)
+	}
+	return b, true
+}
+
+// name returns the name of code from the locale of n or its nearest parent
+// that has one, or "" if none.
+func (n Namer) name(code string) string {
+	key, ok := codes[code]
+	if !ok {
+		return ""
+	}
+	for i := n.l; ; {
+		l := &locales[i]
+		if j, ok := slices.BinarySearch(keys[l.first:l.first+uint32(l.n)], key); ok {
+			j += int(l.first)
+			start := uint32(0)
+			if j > int(l.first) {
+				start = uint32(ends[j-1])
+			}
+			return names[l.names+start : l.names+uint32(ends[j])]
+		}
+		if i == 0 {
+			return ""
+		}
+		i = l.parent
+	}
+}
+
+// lookup returns the index in [locales] of the locale of tag
+// or its nearest parent with names.
+func lookup(tag locale.Tag) uint16 {
+	for {
+		// The key stays on the stack unless it outgrows buf,
+		// and a map index with string(key) doesn't allocate.
+		var buf [64]byte
+		key, _ := tag.AppendText(buf[:0])
+		// The extensions and private use subtags start with a subtag of one character.
+		for i := 0; i+2 < len(key); i++ {
+			if key[i] == '-' && key[i+2] == '-' {
+				key = key[:i]
+				break
+			}
+		}
+		if i, ok := localesByID[string(key)]; ok {
+			return i
+		}
+		tag = tag.Parent()
+	}
+}

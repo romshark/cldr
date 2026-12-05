@@ -1,0 +1,36 @@
+package display_test
+
+import (
+	"fmt"
+
+	"github.com/romshark/cldr/display"
+	"github.com/romshark/cldr/locale"
+)
+
+func ExampleNamer_Name() {
+	en := display.In(locale.MustParse("en"))
+	de := display.In(locale.MustParse("de"))
+	for _, tag := range []string{"de", "de-CH", "fr-BE", "pt-BR", "en-MM", "xyz"} {
+		l := locale.MustParse(tag)
+		fmt.Printf("%s %q %q\n", tag, en.Name(l), de.Name(l))
+	}
+	// Output:
+	// de "German" "Deutsch"
+	// de-CH "Swiss High German" "Schweizer Hochdeutsch"
+	// fr-BE "French (Belgium)" "Französisch (Belgien)"
+	// pt-BR "Brazilian Portuguese" "Portugiesisch (Brasilien)"
+	// en-MM "English (Myanmar [Burma])" "Englisch (Myanmar)"
+	// xyz "" ""
+}
+
+func ExampleSelf() {
+	for _, tag := range []string{"de", "fr-CA", "ja", "ru", "sr-Latn"} {
+		fmt.Println(tag, display.Self(locale.MustParse(tag)))
+	}
+	// Output:
+	// de Deutsch
+	// fr-CA français canadien
+	// ja 日本語
+	// ru русский
+	// sr-Latn srpski (latinica)
+}

@@ -19,11 +19,13 @@ import (
 	xcurrency "golang.org/x/text/currency"
 	xplural "golang.org/x/text/feature/plural"
 	"golang.org/x/text/language"
+	xdisplay "golang.org/x/text/language/display"
 	"golang.org/x/text/message"
 	xnumber "golang.org/x/text/number"
 
 	"github.com/romshark/cldr/currency"
 	"github.com/romshark/cldr/datetime"
+	"github.com/romshark/cldr/display"
 	"github.com/romshark/cldr/internal/test"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
@@ -123,6 +125,14 @@ var formats = [...]struct {
 	{"time=short", datetime.Time, datetime.Short, locales.Translator.FmtTimeShort, false},
 }
 
+// names are tags that x/text and cldr name alike in English. x/text names sr-Latn
+// Serbo-Croatian, the name of sh, and writes English (Myanmar (Burma)) for en-MM.
+var names = [...]string{"de", "de-CH", "fr-BE"}
+
+// selfNames are tags that x/text and cldr name alike in themselves. x/text names
+// only the language, such as français for fr-BE.
+var selfNames = [...]string{"de", "de-CH"}
+
 // instant is the time that the date and time tests and benchmarks write.
 var instant = time.Date(2026, time.December, 5, 15, 4, 5, 0, time.UTC)
 
@@ -216,6 +226,25 @@ func TestDate(t *testing.T) {
 			s := f.format(locale.MustParse(c.locale), f.length).Format(instant)
 			test.RequireEqual(t, expect, s, "%s %s", c.locale, f.name)
 		}
+	}
+}
+
+// TestName ensures that [display.Namer.Name] and [display.Self] name tags
+// as [xdisplay.Tags] and [xdisplay.Self] do.
+func TestName(t *testing.T) {
+	en := display.In(locale.MustParse("en"))
+	xen := xdisplay.Tags(language.English)
+	for _, s := range names {
+		test.RequireEqual(t,
+			xen.Name(language.MustParse(s)),
+			en.Name(locale.MustParse(s)),
+			s)
+	}
+	for _, s := range selfNames {
+		test.RequireEqual(t,
+			xdisplay.Self.Name(language.MustParse(s)),
+			display.Self(locale.MustParse(s)),
+			s)
 	}
 }
 
@@ -366,5 +395,45 @@ func BenchmarkDate(b *testing.B) {
 				})
 			})
 		}
+	}
+}
+
+// BenchmarkName compares [display.Namer.Name] with [xdisplay.Tags].
+func BenchmarkName(b *testing.B) {
+	for _, s := range names {
+		b.Run("tag="+s, func(b *testing.B) {
+			b.Run("lib=x-text", func(b *testing.B) {
+				n, tag := xdisplay.Tags(language.English), language.MustParse(s)
+				for b.Loop() {
+					sink = n.Name(tag)
+				}
+			})
+			b.Run("lib=cldr", func(b *testing.B) {
+				n, tag := display.In(locale.MustParse("en")), locale.MustParse(s)
+				for b.Loop() {
+					sink = n.Name(tag)
+				}
+			})
+		})
+	}
+}
+
+// BenchmarkSelf compares [display.Self] with [xdisplay.Self].
+func BenchmarkSelf(b *testing.B) {
+	for _, s := range selfNames {
+		b.Run("tag="+s, func(b *testing.B) {
+			b.Run("lib=x-text", func(b *testing.B) {
+				tag := language.MustParse(s)
+				for b.Loop() {
+					sink = xdisplay.Self.Name(tag)
+				}
+			})
+			b.Run("lib=cldr", func(b *testing.B) {
+				tag := locale.MustParse(s)
+				for b.Loop() {
+					sink = display.Self(tag)
+				}
+			})
+		})
 	}
 }
