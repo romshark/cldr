@@ -1,0 +1,365 @@
+package number
+
+import (
+	"math"
+	"strconv"
+	"strings"
+	"testing"
+	"unsafe"
+
+	"github.com/romshark/cldr/internal/test"
+	"github.com/romshark/cldr/locale"
+	"github.com/romshark/cldr/plural"
+)
+
+// TestDecimal ensures that [Decimal] formats numbers as ICU does,
+// with the symbols, digits and grouping of the locale.
+func TestDecimal(t *testing.T) {
+	f := func(t *testing.T, tag string, x float64, expect string) {
+		t.Helper()
+		s, _ := Decimal(locale.MustParse(tag)).FormatFloat(x)
+		test.RequireEqual(t, expect, s, "%s %v", tag, x)
+	}
+
+	f(t, "en", 1234567.891, "1,234,567.891")
+	f(t, "en", -1234.5678, "-1,234.568")
+	f(t, "en", 0.0005, "0")
+	f(t, "en", 0.0015, "0.002")
+	f(t, "en", math.Copysign(0, -1), "-0")
+	f(t, "en", math.NaN(), "NaN")
+	f(t, "en", math.Inf(1), "∞")
+	f(t, "en", math.Inf(-1), "-∞")
+	f(t, "en", 1e21, "1,000,000,000,000,000,000,000")
+	f(t, "de", 1234567.891, "1.234.567,891")
+	f(t, "de-CH", 1234567.891, "1'234'567.891")
+	f(t, "fr", 1234567.891, "1\u202f234\u202f567,891")
+	// At least two digits before a separator.
+	f(t, "es", 1234, "1234")
+	f(t, "es", 12345, "12.345")
+	// es-MX inherits from es-419, which has other separators.
+	f(t, "es-MX", 1234, "1,234")
+	f(t, "en-IN", 1234567.891, "12,34,567.891")
+	f(t, "tok", 1234567, "1\u00a023\u00a045\u00a067")
+	f(t, "ar", 1234567.891, "1,234,567.891")
+	f(t, "ar", -1, "\u200e-1")
+	f(t, "ar-EG", 1234567.891, "١٬٢٣٤٬٥٦٧٫٨٩١")
+	f(t, "ar-EG", -1, "\u061c-١")
+	f(t, "ar-EG", math.NaN(), "ليس\u00a0رقمًا")
+	f(t, "fa", 1234567.891, "۱٬۲۳۴٬۵۶۷٫۸۹۱")
+	f(t, "fa", -1, "\u200e\u2212۱")
+	f(t, "bn", 1234567.891, "১২,৩৪,৫৬৭.৮৯১")
+	f(t, "und", 1234.5, "1,234.5")
+	f(t, "de-CH-u-co-phonebk", 1234.5, "1'234.5")
+	// Decimal ignores the keyword nu. ICU writes ١٬٢٣٤.
+	f(t, "en-u-nu-arab", 1234, "1,234")
+}
+
+// TestPercent ensures that [Percent] formats numbers multiplied by 100 as ICU does.
+func TestPercent(t *testing.T) {
+	f := func(t *testing.T, tag string, x float64, expect string) {
+		t.Helper()
+		s, _ := Percent(locale.MustParse(tag)).FormatFloat(x)
+		test.RequireEqual(t, expect, s, "%s %v", tag, x)
+	}
+
+	f(t, "en", 0.256, "26%")
+	f(t, "en", -0.5, "-50%")
+	f(t, "en", 0, "0%")
+	f(t, "en", math.Inf(1), "∞%")
+	f(t, "fr", 0.25, "25\u00a0%")
+	f(t, "tr", 0.25, "%25")
+	f(t, "tr", -0.25, "-%25")
+	f(t, "eu", 0.25, "%\u00a025")
+	// A pattern with a negative subpattern.
+	f(t, "blo", -0.25, "%\u00a0-25")
+	f(t, "ar-EG", 0.25, "٢٥٪\u061c")
+	f(t, "en-IN", 12345.67, "12,34,567%")
+}
+
+// TestWithFractionDigits ensures that [Format.WithFractionDigits] sets the fraction
+// digits, to which numbers round half to even.
+func TestWithFractionDigits(t *testing.T) {
+	f := func(t *testing.T, minDigits, maxDigits int, x float64, expect string) {
+		t.Helper()
+		format := Decimal(locale.MustParse("en")).WithFractionDigits(minDigits, maxDigits)
+		s, _ := format.FormatFloat(x)
+		test.RequireEqual(t, expect, s, "%d %d %v", minDigits, maxDigits, x)
+	}
+
+	f(t, 0, 0, 0.5, "0")
+	f(t, 0, 0, 1.5, "2")
+	f(t, 0, 0, 2.5, "2")
+	f(t, 0, 0, -2.5, "-2")
+	f(t, 2, 2, 1.005, "1.00")
+	f(t, 2, 2, 1.015, "1.02")
+	f(t, 2, 2, 1.5, "1.50")
+	f(t, 2, 2, 9.999, "10.00")
+	f(t, 1, 3, 1, "1.0")
+	f(t, 0, 18, 0.1, "0.1")
+	f(t, 0, 18, 1.5e-18, "0.000000000000000002")
+	// Out of range.
+	f(t, -1, 30, 1e-19, "0")
+	f(t, 5, 2, 1.5, "1.50000")
+}
+
+// TestFormatInt ensures that [Format.FormatInt] and [Format.FormatUint]
+// format integers of any size.
+func TestFormatInt(t *testing.T) {
+	en := Decimal(locale.MustParse("en"))
+	test.RequireEqual(t, "-9,223,372,036,854,775,808", str(en.FormatInt(math.MinInt64)))
+	test.RequireEqual(t, "18,446,744,073,709,551,615", str(en.FormatUint(math.MaxUint64)))
+	test.RequireEqual(t, "0", str(en.FormatUint(0)))
+	test.RequireEqual(t, "5.00", str(en.WithFractionDigits(2, 2).FormatInt(5)))
+	test.RequireEqual(t, "-1,200%", str(Percent(locale.MustParse("en")).FormatInt(-12)))
+}
+
+// str returns s.
+func str(s string, _ plural.Operands) string { return s }
+
+// TestFormat ensures that the Format methods return the string and the operands
+// of the Append methods.
+func TestFormat(t *testing.T) {
+	f := Decimal(locale.MustParse("ar-EG")).WithFractionDigits(1, 2)
+	b, o := f.AppendFloat(nil, -1234.567)
+	s, so := f.FormatFloat(-1234.567)
+	test.RequireEqual(t, string(b), s)
+	test.RequireEqual(t, o, so)
+	b, o = f.AppendInt(nil, -1234)
+	s, so = f.FormatInt(-1234)
+	test.RequireEqual(t, string(b), s)
+	test.RequireEqual(t, o, so)
+	b, o = f.AppendUint(nil, 1234)
+	s, so = f.FormatUint(1234)
+	test.RequireEqual(t, string(b), s)
+	test.RequireEqual(t, o, so)
+}
+
+// TestAppend ensures that [Format.Append] and [Format.Format] write values
+// of every [Value] type with their operands.
+func TestAppend(t *testing.T) {
+	type celsius float64
+	type count uint8
+	en := Decimal(locale.MustParse("en"))
+	requireValue(t, en, -1234, "-1,234")
+	requireValue(t, en, int8(math.MinInt8), "-128")
+	requireValue(t, en, int16(math.MinInt16), "-32,768")
+	requireValue(t, en, int32(math.MinInt32), "-2,147,483,648")
+	requireValue(t, en, int64(math.MaxInt32), "2,147,483,647")
+	requireValue(t, en, uint(1234), "1,234")
+	requireValue(t, en, uint8(math.MaxUint8), "255")
+	requireValue(t, en, uint16(math.MaxUint16), "65,535")
+	requireValue(t, en, uint32(math.MaxUint32), "4,294,967,295")
+	requireValue(t, en, uint64(math.MaxUint32), "4,294,967,295")
+	requireValue(t, en, uintptr(1234), "1,234")
+	requireValue(t, en, -1234.5678, "-1,234.568")
+	requireValue(t, en, celsius(-1.5), "-1.5")
+	requireValue(t, en, count(7), "7")
+	en = en.WithFractionDigits(0, 18)
+	requireValue(t, en, float32(0.1), "0.1")
+	requireValue(t, en, float32(1.1), "1.1")
+	requireValue(t, en, float32(-1234.5678), "-1,234.5677")
+	requireValue(t, en, float32(1<<24+1), "16,777,216")
+	requireValue(t, en, float32(1.5e-10), "0.00000000015")
+	requireValue(t, en, float32(1e-45), "0")
+	requireValue(t, en, 0.1, "0.1")
+}
+
+// requireValue requires that f.Append and f.Format write x as expect,
+// with its operands.
+func requireValue[T Value](t *testing.T, f Format, x T, expect string) {
+	t.Helper()
+	b, o := f.Append(nil, x)
+	test.RequireEqual(t, expect, string(b), "%T %v", x, x)
+	s, so := f.Format(x)
+	test.RequireEqual(t, expect, s, "%T %v", x, x)
+	test.RequireEqual(t, o, so, "%T %v", x, x)
+	operands, err := plural.ParseOperands(strings.ReplaceAll(expect, ",", ""))
+	test.RequireNoErr(t, err)
+	test.RequireEqual(t, operands, o, "%T %v", x, x)
+}
+
+// TestZero ensures that the zero [Format] is the decimal format of [locale.Root].
+func TestZero(t *testing.T) {
+	root := Decimal(locale.Root)
+	test.RequireEqual(t,
+		str(root.FormatFloat(-1234.5)),
+		str(Format{}.FormatFloat(-1234.5)))
+	test.RequireEqual(t,
+		str(root.FormatFloat(math.NaN())),
+		str(Format{}.FormatFloat(math.NaN())))
+	test.RequireEqual(t, str(root.FormatInt(-1234)), str(Format{}.FormatInt(-1234)))
+	test.RequireEqual(t, str(root.FormatUint(1234)), str(Format{}.FormatUint(1234)))
+	test.RequireEqual(t, "1.50", str(Format{}.WithFractionDigits(2, 2).FormatFloat(1.5)))
+}
+
+// TestOperands ensures that the Append methods of [Format] return the operands
+// of the number as written.
+func TestOperands(t *testing.T) {
+	f := func(t *testing.T, format Format, x float64, expect plural.Operands) {
+		t.Helper()
+		_, o := format.AppendFloat(nil, x)
+		test.RequireEqual(t, expect, o, "%v", x)
+	}
+
+	en := Decimal(locale.MustParse("en"))
+	f(t, en, 1, plural.Operands{I: 1})
+	f(t, en, -1.5, plural.Operands{I: 1, V: 1, F: 5, T: 5})
+	f(t, en, 1.23456, plural.Operands{I: 1, V: 3, F: 235, T: 235})
+	f(t, en, 0.9999, plural.Operands{I: 1})
+	f(t, en.WithFractionDigits(2, 2), 1.5, plural.Operands{I: 1, V: 2, F: 50, T: 5})
+	f(t, Percent(locale.MustParse("en")), 0.256, plural.Operands{I: 26})
+	f(t, en, math.NaN(), plural.Operands{})
+	f(t, en, math.Inf(-1), plural.Operands{})
+	// An integer of more than 18 digits keeps its last 18 digits plus 10¹⁸.
+	f(t, en, 1e21, plural.Operands{I: 1e18})
+	_, o := en.AppendUint(nil, math.MaxUint64)
+	test.RequireEqual(t, plural.Operands{I: 1e18 + 446744073709551615}, o)
+	_, o = en.AppendInt(nil, -1234)
+	test.RequireEqual(t, plural.Operands{I: 1234}, o)
+
+	// 1 with a fraction digit is other in English.
+	cardinal, _ := plural.LocaleFuncs(locale.MustParse("en"))
+	_, o = en.AppendInt(nil, 1)
+	test.RequireEqual(t, plural.One, cardinal(o))
+	_, o = en.WithFractionDigits(1, 1).AppendInt(nil, 1)
+	test.RequireEqual(t, plural.Other, cardinal(o))
+}
+
+// TestAllocs ensures that [Decimal], [Percent] and the Append methods of [Format]
+// don't allocate if dst has room.
+func TestAllocs(t *testing.T) {
+	tag := locale.MustParse("ar-EG")
+	var buf [64]byte
+	allocs := testing.AllocsPerRun(100, func() {
+		f := Decimal(tag)
+		_, _ = f.AppendFloat(buf[:0], -1234567.891)
+		_, _ = f.AppendInt(buf[:0], math.MinInt64)
+		_, _ = f.AppendUint(buf[:0], math.MaxUint64)
+		_, _ = Percent(tag).AppendFloat(buf[:0], 0.25)
+		_, _ = f.Append(buf[:0], float32(-1234.5))
+		_, _ = f.Append(buf[:0], int8(-128))
+	})
+	test.RequireEqual(t, 0.0, allocs)
+	// The string allocates.
+	var s string
+	allocs = testing.AllocsPerRun(100, func() { s, _ = Decimal(tag).FormatFloat(1234.5) })
+	test.RequireEqual(t, 1.0, allocs)
+	test.RequireEqual(t, "١٬٢٣٤٫٥", s)
+	allocs = testing.AllocsPerRun(100, func() { s, _ = Decimal(tag).Format(1234) })
+	test.RequireEqual(t, 1.0, allocs)
+	test.RequireEqual(t, "١٬٢٣٤", s)
+}
+
+// FuzzAppendFloat ensures that [Format.AppendFloat] returns the operands
+// of the number it writes, which parses as x if no fraction digits round away.
+func FuzzAppendFloat(f *testing.F) {
+	for _, x := range [...]float64{0, 1, -1.5, 1234567.891, 1e21, 5e-324, 0.0005} {
+		f.Add(x, 0, 3)
+	}
+	f.Fuzz(func(t *testing.T, x float64, minDigits, maxDigits int) {
+		format := Format{}.WithFractionDigits(minDigits, maxDigits)
+		b, o := format.AppendFloat(nil, x)
+		requireFloat(t, format, x, b, o)
+	})
+}
+
+// FuzzAppendFloat32 is [FuzzAppendFloat] for a float32 in [Format.Append].
+func FuzzAppendFloat32(f *testing.F) {
+	for _, x := range [...]float32{0, 0.1, -1.5, 1234.5677, 1 << 24, 1e38, 1e-45} {
+		f.Add(x, 0, 3)
+	}
+	f.Fuzz(func(t *testing.T, x float32, minDigits, maxDigits int) {
+		format := Format{}.WithFractionDigits(minDigits, maxDigits)
+		b, o := format.Append(nil, x)
+		requireFloat(t, format, x, b, o)
+	})
+}
+
+// requireFloat requires that b, x in format f, parses as x if no fraction digits
+// round away, and that o are its operands.
+func requireFloat[T float32 | float64](
+	t *testing.T, f Format, x T, b []byte, o plural.Operands,
+) {
+	t.Helper()
+	x64, bitSize := float64(x), 8*int(unsafe.Sizeof(x))
+	if math.IsNaN(x64) || math.IsInf(x64, 0) {
+		test.RequireEqual(t, plural.Operands{}, o)
+		return
+	}
+	s := strings.ReplaceAll(string(b), ",", "")
+	if o.I < pow18 {
+		expect, err := plural.ParseOperands(s)
+		test.RequireNoErr(t, err, "%v: %s", x, b)
+		test.RequireEqual(t, expect, o, "%v: %s", x, b)
+	}
+	shortest := strconv.FormatFloat(x64, 'f', -1, bitSize)
+	if _, frac, _ := strings.Cut(shortest, "."); len(frac) <= int(f.maxFrac) {
+		y, err := strconv.ParseFloat(s, bitSize)
+		test.RequireNoErr(t, err, "%v: %s", x, b)
+		test.RequireEqual(t, x64, y, "%s", b)
+	}
+}
+
+// BenchmarkAppendFloat measures [Format.AppendFloat].
+func BenchmarkAppendFloat(b *testing.B) {
+	for _, c := range [...]struct {
+		name, tag string
+		x         float64
+	}{
+		{"en", "en", 1234567.891},
+		{"ar-EG", "ar-EG", 1234567.891},
+		// 1/3 has more fraction digits than [decimal.setFloat] reads without strconv.
+		{"en-third", "en", 1.0 / 3},
+	} {
+		b.Run(c.name, func(b *testing.B) {
+			f := Decimal(locale.MustParse(c.tag))
+			var buf [64]byte
+			for b.Loop() {
+				_, _ = f.AppendFloat(buf[:0], c.x)
+			}
+		})
+	}
+}
+
+// BenchmarkAppend measures [Format.Append] for each kind of [Value].
+func BenchmarkAppend(b *testing.B) {
+	f := Decimal(locale.MustParse("en"))
+	var buf [64]byte
+	b.Run("float64", func(b *testing.B) {
+		for b.Loop() {
+			_, _ = f.Append(buf[:0], 1234567.891)
+		}
+	})
+	b.Run("float32", func(b *testing.B) {
+		for b.Loop() {
+			_, _ = f.Append(buf[:0], float32(1234.567))
+		}
+	})
+	b.Run("int", func(b *testing.B) {
+		for b.Loop() {
+			_, _ = f.Append(buf[:0], 1234567)
+		}
+	})
+	b.Run("uint8", func(b *testing.B) {
+		for b.Loop() {
+			_, _ = f.Append(buf[:0], uint8(123))
+		}
+	})
+}
+
+// BenchmarkAppendInt measures [Format.AppendInt].
+func BenchmarkAppendInt(b *testing.B) {
+	f := Decimal(locale.MustParse("en"))
+	var buf [64]byte
+	for b.Loop() {
+		_, _ = f.AppendInt(buf[:0], 1234567)
+	}
+}
+
+// BenchmarkDecimal measures [Decimal] for a locale that inherits its formats.
+func BenchmarkDecimal(b *testing.B) {
+	tag := locale.MustParse("en-US")
+	for b.Loop() {
+		_ = Decimal(tag)
+	}
+}

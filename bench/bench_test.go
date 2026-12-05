@@ -7,15 +7,20 @@ import (
 
 	"github.com/go-playground/locales"
 	"github.com/go-playground/locales/ar"
+	"github.com/go-playground/locales/de"
 	"github.com/go-playground/locales/en"
+	"github.com/go-playground/locales/en_IN"
 	"github.com/go-playground/locales/fr"
 	"github.com/go-playground/locales/pl"
 	"github.com/go-playground/locales/ru"
 	xplural "golang.org/x/text/feature/plural"
 	"golang.org/x/text/language"
+	"golang.org/x/text/message"
+	xnumber "golang.org/x/text/number"
 
 	"github.com/romshark/cldr/internal/test"
 	"github.com/romshark/cldr/locale"
+	"github.com/romshark/cldr/number"
 	"github.com/romshark/cldr/plural"
 )
 
@@ -63,6 +68,23 @@ var numbers = [...]struct {
 	{"ar", 11, ar.New()},
 }
 
+// decimals are locales whose decimal formats all three libraries agree on.
+var decimals = [...]struct {
+	locale     string
+	translator locales.Translator
+}{
+	{"en", en.New()},
+	{"de", de.New()},
+	{"en-IN", en_IN.New()},
+}
+
+// sink keeps the compiler from dropping the strings that [BenchmarkDecimal] formats.
+var sink string
+
+// amount is the number that [TestDecimal] and [BenchmarkDecimal] format
+// with 2 fraction digits.
+const amount = 1234567.891
+
 // TestParse ensures that [locale.Parse] and [language.Parse] return the same tags.
 func TestParse(t *testing.T) {
 	for _, s := range tags {
@@ -107,6 +129,19 @@ func TestCardinal(t *testing.T) {
 			expect,
 			strings.ToLower(rule.String()),
 			"%s %d", c.locale, c.n)
+	}
+}
+
+// TestDecimal ensures that [number.Format.FormatFloat], [locales.Translator.FmtNumber]
+// and [message.Printer.Sprint] of [xnumber.Decimal] write the same number.
+func TestDecimal(t *testing.T) {
+	for _, c := range decimals {
+		expect := c.translator.FmtNumber(amount, 2)
+		p := message.NewPrinter(language.MustParse(c.locale))
+		test.RequireEqual(t, expect, p.Sprint(xnumber.Decimal(amount, xnumber.Scale(2))))
+		f := number.Decimal(locale.MustParse(c.locale)).WithFractionDigits(2, 2)
+		s, _ := f.FormatFloat(amount)
+		test.RequireEqual(t, expect, s, c.locale)
 	}
 }
 
@@ -178,6 +213,32 @@ func BenchmarkCardinal(b *testing.B) {
 				cardinal, _ := plural.LocaleFuncs(locale.MustParse(c.locale))
 				for b.Loop() {
 					_ = cardinal(plural.Operands{I: c.n})
+				}
+			})
+		})
+	}
+}
+
+// BenchmarkDecimal compares [number.Format.FormatFloat]
+// with [locales.Translator.FmtNumber] and [message.Printer.Sprint] of [xnumber.Decimal].
+func BenchmarkDecimal(b *testing.B) {
+	for _, c := range decimals {
+		b.Run("locale="+c.locale, func(b *testing.B) {
+			b.Run("lib=x-text", func(b *testing.B) {
+				p := message.NewPrinter(language.MustParse(c.locale))
+				for b.Loop() {
+					sink = p.Sprint(xnumber.Decimal(amount, xnumber.Scale(2)))
+				}
+			})
+			b.Run("lib=go-playground", func(b *testing.B) {
+				for b.Loop() {
+					sink = c.translator.FmtNumber(amount, 2)
+				}
+			})
+			b.Run("lib=cldr", func(b *testing.B) {
+				f := number.Decimal(locale.MustParse(c.locale)).WithFractionDigits(2, 2)
+				for b.Loop() {
+					sink, _ = f.FormatFloat(amount)
 				}
 			})
 		})

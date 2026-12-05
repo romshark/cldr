@@ -13,6 +13,7 @@ This Go module provides locale data generated from the
 | Package | Provides |
 |:-|:-|
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales) and [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags), and [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers. |
+| [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal and percent [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
 | [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules): the plural categories of a locale and the category of a number. |
 
 The module has no dependencies.
@@ -46,11 +47,22 @@ fmt.Println(ordinal(plural.Operands{I: 2}))  // two
 
 o, _ := plural.ParseOperands("1.0")
 fmt.Println(cardinal(o)) // other
+
+s, _ := number.Decimal(locale.MustParse("de")).Format(1234567.891)
+fmt.Println(s) // 1.234.567,891
+
+s, _ = number.Percent(locale.MustParse("tr")).Format(0.25)
+fmt.Println(s) // %25
+
+// The operands of the number as written select its plural category.
+s, o = number.Decimal(locale.MustParse("en")).WithFractionDigits(1, 1).Format(1)
+fmt.Println(s, cardinal(o)) // 1.0 other
 ```
 
 ## Updating CLDR
 
 The generators under [internal/cmd](internal/cmd) embed the CLDR data
 they generate code from. See
-[genlocale](internal/cmd/genlocale/doc.go) for updating the data of locale identifiers and
-[genplural](internal/cmd/genplural/doc.go) for updating the plural rules.
+[genlocale](internal/cmd/genlocale/doc.go) for updating the data of locale identifiers,
+[genplural](internal/cmd/genplural/doc.go) for the plural rules and
+[gennumber](internal/cmd/gennumber/doc.go) for the number formats.
