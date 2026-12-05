@@ -3,23 +3,27 @@ package number
 import (
 	"math"
 	"strconv"
+	"strings"
+	"unicode"
 	"unicode/utf8"
 	"unsafe"
 
+	"github.com/romshark/cldr/currency"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/plural"
 )
 
 //go:generate go run ../internal/cmd/gennumber
 
-// Format formats numbers in the decimal or percent format of a locale.
+// Format formats numbers in the decimal, percent or currency format of a locale.
 // The zero value is the decimal format of [locale.Root].
 type Format struct {
 	f                *format
 	minFrac, maxFrac uint8
+	symbol           string // The currency symbol, which stands for ¤.
 }
 
-// format is a decimal or percent format of a locale, compiled from its pattern
+// format is a decimal, percent or currency format of a locale, compiled from its pattern
 // with the symbols and digits of the locale. [formatsByID] maps the locales of CLDR,
 // and common tags such as en-US, to the indexes of their formats in [formats].
 type format struct {
@@ -28,6 +32,7 @@ type format struct {
 	decimal, group       string // The separators.
 	nan, infinity        string
 	zero                 rune  // The digit 0, which the digits 1 to 9 follow.
+	currency             bool  // Whether the affixes hold ¤ for the currency symbol.
 	minInt               uint8 // The least number of integer digits.
 	minFrac, maxFrac     uint8 // The least and most fraction digits.
 	primary, secondary   uint8 // The sizes of the last group and the others, or 0.
@@ -35,8 +40,15 @@ type format struct {
 	scale                uint8 // The power of 10 that multiplies numbers, 2 for percent.
 }
 
-// formatIDs are the indexes of the decimal and percent formats of a locale in [formats].
-type formatIDs struct{ decimal, percent uint16 }
+// formatIDs are the indexes of the formats of a locale in [formats],
+// and of the formats of the currencies with their own in [currencyFormats].
+type formatIDs struct{ decimal, percent, currency, currencies uint16 }
+
+// currencyFormat is the index of the format of the currency with the code.
+type currencyFormat struct {
+	code   string
+	format uint16
+}
 
 // root is the format of the zero [Format].
 var root = Decimal(locale.Root)
@@ -52,7 +64,28 @@ func Decimal(tag locale.Tag) Format { return newFormat(&formats[lookup(tag).deci
 //	s, _ := number.Percent(locale.MustParse("tr")).Format(0.25) // %25
 func Percent(tag locale.Tag) Format { return newFormat(&formats[lookup(tag).percent]) }
 
-func newFormat(f *format) Format { return Format{f, f.minFrac, f.maxFrac} }
+// Currency returns the currency format of the locale that tag identifies
+// for amounts of c, with the symbol and the fraction digits of c:
+//
+//	de := locale.MustParse("de")
+//	s, _ := number.Currency(de, currency.EUR).Format(1234.5) // 1.234,50 €
+func Currency(tag locale.Tag, c currency.Code) Format {
+	ids := lookup(tag)
+	i, code := ids.currency, c.String()
+	for _, f := range currencyFormats[ids.currencies] {
+		if f.code == code {
+			i = f.format
+			break
+		}
+	}
+	d := uint8(c.Digits())
+	f := Format{f: &formats[i], minFrac: d, maxFrac: d}
+	return f.WithSymbol(c.Symbol(tag))
+}
+
+func newFormat(f *format) Format {
+	return Format{f: f, minFrac: f.minFrac, maxFrac: f.maxFrac}
+}
 
 // lookup returns the formats of tag, or of its nearest parent in [formatsByID].
 func lookup(tag locale.Tag) formatIDs {
@@ -93,6 +126,24 @@ func (f Format) WithFractionDigits(minDigits, maxDigits int) Format {
 	return f
 }
 
+// WithSymbol returns f with another currency symbol,
+// such as the narrow symbol or the code:
+//
+//	en := locale.MustParse("en")
+//	f := number.Currency(en, currency.CAD)
+//	f.Format(5)                                          // CA$5.00
+//	f.WithSymbol(currency.CAD.NarrowSymbol(en)).Format(5) // $5.00
+//	f.WithSymbol(currency.CAD.String()).Format(5)         // CAD 5.00
+//
+// A no-break space separates the symbol from a digit as [currency spacing] requires.
+// Decimal and percent formats ignore the symbol.
+//
+// [currency spacing]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Currencies
+func (f Format) WithSymbol(symbol string) Format {
+	f.symbol = symbol
+	return f
+}
+
 // Value is a constraint that permits any integer or floating-point type.
 type Value interface {
 	~int | ~int8 | ~int16 | ~int32 | ~int64 |
@@ -130,9 +181,9 @@ func (f Format) appendFloat(
 	neg := math.Signbit(x)
 	switch {
 	case math.IsNaN(x):
-		return f.f.appendSymbol(dst, false, f.f.nan), plural.Operands{}
+		return f.appendSymbol(dst, false, f.f.nan), plural.Operands{}
 	case math.IsInf(x, 0):
-		return f.f.appendSymbol(dst, neg, f.f.infinity), plural.Operands{}
+		return f.appendSymbol(dst, neg, f.f.infinity), plural.Operands{}
 	}
 	var d decimal
 	d.setFloat(math.Abs(x), bitSize)
@@ -197,11 +248,48 @@ func (f Format) FormatUint(x uint64) (string, plural.Operands) {
 }
 
 // appendSymbol appends the symbol of NaN or infinity with the affixes of f.
-func (f *format) appendSymbol(dst []byte, neg bool, symbol string) []byte {
+func (f Format) appendSymbol(dst []byte, neg bool, symbol string) []byte {
+	prefix, suffix := f.f.posPrefix, f.f.posSuffix
 	if neg {
-		return append(append(append(dst, f.negPrefix...), symbol...), f.negSuffix...)
+		prefix, suffix = f.f.negPrefix, f.f.negSuffix
 	}
-	return append(append(append(dst, f.posPrefix...), symbol...), f.posSuffix...)
+	dst = f.appendAffix(dst, prefix, false, false)
+	dst = append(dst, symbol...)
+	return f.appendAffix(dst, suffix, false, false)
+}
+
+// currencySpace separates a currency symbol from a digit, as [Format.WithSymbol] tells.
+const currencySpace = "\u00a0"
+
+// spaced reports whether currencySpace separates the currency symbol s
+// from a digit before it, or after it if digitAfter.
+func spaced(s string, digitAfter bool) bool {
+	r, _ := utf8.DecodeRuneInString(s)
+	if digitAfter {
+		r, _ = utf8.DecodeLastRuneInString(s)
+	}
+	return s != "" && !unicode.In(r, unicode.S, unicode.Z)
+}
+
+// appendAffix appends the prefix, if isPrefix, or suffix a with the currency symbol
+// of f for ¤. digit tells whether a digit is next to a.
+func (f Format) appendAffix(dst []byte, a string, isPrefix, digit bool) []byte {
+	if !f.f.currency {
+		return append(dst, a...)
+	}
+	before, after, ok := strings.Cut(a, "¤")
+	if !ok {
+		return append(dst, a...)
+	}
+	dst = append(dst, before...)
+	if digit && !isPrefix && before == "" && spaced(f.symbol, false) {
+		dst = append(dst, currencySpace...)
+	}
+	dst = append(dst, f.symbol...)
+	if digit && isPrefix && after == "" && spaced(f.symbol, true) {
+		dst = append(dst, currencySpace...)
+	}
+	return append(dst, after...)
 }
 
 // pow18 is 10¹⁸. The operand I of an integer of more than 18 digits is its last
@@ -220,16 +308,16 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 		d.point += int(ff.scale)
 	}
 	d.round(int(f.maxFrac))
+	intDigits := max(d.point, 0)
+	width := max(intDigits, int(ff.minInt))
+	prefix, suffix := ff.posPrefix, ff.posSuffix
 	if neg {
-		dst = append(dst, ff.negPrefix...)
-	} else {
-		dst = append(dst, ff.posPrefix...)
+		prefix, suffix = ff.negPrefix, ff.negSuffix
 	}
+	dst = f.appendAffix(dst, prefix, true, width > 0)
 
 	var o plural.Operands
 	ascii := ff.zero == '0'
-	intDigits := max(d.point, 0)
-	width := max(intDigits, int(ff.minInt))
 	// next counts down the digits before the next separator, if any.
 	next := -1
 	primary, secondary := int(ff.primary), int(ff.secondary)
@@ -264,7 +352,8 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 	}
 
 	frac := max(d.n-d.point, 0)
-	if v := max(frac, int(f.minFrac)); v > 0 {
+	v := max(frac, int(f.minFrac))
+	if v > 0 {
 		dst = append(dst, ff.decimal...)
 		for j := range v {
 			c := byte('0')
@@ -284,12 +373,7 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 		o.V = v
 	}
 
-	if neg {
-		dst = append(dst, ff.negSuffix...)
-	} else {
-		dst = append(dst, ff.posSuffix...)
-	}
-	return dst, o
+	return f.appendAffix(dst, suffix, false, width > 0 || v > 0), o
 }
 
 // decimal is the number 0.d₁d₂…dₙ × 10^point, whose digits d are ASCII

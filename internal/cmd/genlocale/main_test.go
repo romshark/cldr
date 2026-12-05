@@ -11,6 +11,7 @@ import (
 	"testing"
 	"testing/fstest"
 
+	"github.com/romshark/cldr/internal/gen"
 	"github.com/romshark/cldr/internal/test"
 )
 
@@ -128,9 +129,10 @@ func TestBuildErr(t *testing.T) {
 	}
 	f := func(t *testing.T, in input, expect string) {
 		t.Helper()
+		v := validity(t, cmp.Or(in.validity, minimalValidity))
 		d := &data{
 			bcp47:    []ModelBCP47{bcp47(t, cmp.Or(in.bcp47, "{}"))},
-			validity: []ModelValidity{validity(t, cmp.Or(in.validity, minimalValidity))},
+			validity: []gen.ModelValidity{v},
 		}
 		d.aliases.Supplemental.Metadata.Alias = in.aliases
 		d.likely.Supplemental.LikelySubtags = in.likely
@@ -544,31 +546,10 @@ func TestBuildValueAliasesErr(t *testing.T) {
 	}}}}`)
 }
 
-// TestExpandRange ensures that expandRange expands the examples of TR35.
-func TestExpandRange(t *testing.T) {
-	f := func(t *testing.T, r string, expect ...string) {
-		t.Helper()
-		codes, err := expandRange(r)
-		test.RequireNoErr(t, err, "%s", r)
-		test.RequireDeepEqual(t, expect, codes, "%s", r)
-	}
-	f(t, "ab~ad", "ab", "ac", "ad")
-	f(t, "ab~d", "ab", "ac", "ad")
-	f(t, "ab~cd", "ab", "ac", "ad", "bb", "bc", "bd", "cb", "cc", "cd")
-	f(t, "aaa~c", "aaa", "aab", "aac")
-	f(t, "Qaaa~f", "Qaaa", "Qaab", "Qaac", "Qaad", "Qaae", "Qaaf")
-	f(t, "en", "en")
-
-	for _, r := range []string{"ab~", "a~bc", "~a", "ad~b"} {
-		_, err := expandRange(r)
-		test.RequireErr(t, err, "%q", r)
-	}
-}
-
 // validity returns the file of the folder validity that the XML s holds.
-func validity(t *testing.T, s string) ModelValidity {
+func validity(t *testing.T, s string) gen.ModelValidity {
 	t.Helper()
-	var file ModelValidity
+	var file gen.ModelValidity
 	test.RequireNoErr(t, xml.Unmarshal([]byte(s), &file))
 	return file
 }
@@ -584,7 +565,7 @@ const minimalValidity = `<supplementalData><idValidity>
 
 // TestBuildValidity ensures that buildValidity expands and sorts the codes by status.
 func TestBuildValidity(t *testing.T) {
-	v, err := buildValidity([]ModelValidity{validity(t, `<supplementalData>
+	v, err := buildValidity([]gen.ModelValidity{validity(t, `<supplementalData>
 	<version number="$Revision$"/>
 	<idValidity>
 		<id type='language' idStatus='regular'>		<!-- 4 items -->
@@ -613,7 +594,7 @@ func TestBuildValidity(t *testing.T) {
 		otherSubdivisions:   []string{"cz110", "cz111"},
 	}, v)
 
-	_, err = buildValidity([]ModelValidity{validity(t, minimalValidity)})
+	_, err = buildValidity([]gen.ModelValidity{validity(t, minimalValidity)})
 	test.RequireNoErr(t, err)
 }
 
@@ -621,7 +602,7 @@ func TestBuildValidity(t *testing.T) {
 func TestBuildValidityErr(t *testing.T) {
 	f := func(t *testing.T, extra string) {
 		t.Helper()
-		files := []ModelValidity{
+		files := []gen.ModelValidity{
 			validity(t, minimalValidity),
 			validity(t, "<supplementalData><idValidity>"+extra+
 				"</idValidity></supplementalData>"),
@@ -640,9 +621,10 @@ func TestBuildValidityErr(t *testing.T) {
 	f(t, `<id type='language' idStatus='deprecated'>en</id>`)
 
 	// A type without codes.
-	_, err := buildValidity([]ModelValidity{validity(t, `<supplementalData><idValidity>
+	v := validity(t, `<supplementalData><idValidity>
 	<id type='language' idStatus='regular'>en</id>
-</idValidity></supplementalData>`)})
+</idValidity></supplementalData>`)
+	_, err := buildValidity([]gen.ModelValidity{v})
 	test.RequireErr(t, err)
 }
 

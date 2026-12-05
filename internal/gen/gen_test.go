@@ -26,6 +26,47 @@ func TestReadJSON(t *testing.T) {
 	test.RequireErrContains(t, err, "bad.json: ")
 }
 
+// TestReadXML ensures that ReadXML decodes a file and names it in errors.
+func TestReadXML(t *testing.T) {
+	fsys := fstest.MapFS{
+		"ok.xml": {Data: []byte(`<supplementalData><idValidity>
+			<id type='currency' idStatus='regular'>EUR USD</id>
+		</idValidity></supplementalData>`)},
+		"bad.xml": {Data: []byte("<a>")},
+	}
+	v, err := ReadXML[ModelValidity](fsys, "ok.xml")
+	test.RequireNoErr(t, err)
+	test.RequireDeepEqual(t,
+		ModelValidity{IDs: []ModelID{{"currency", "regular", "EUR USD"}}},
+		v)
+
+	_, err = ReadXML[ModelValidity](fsys, "missing.xml")
+	test.RequireErrIs(t, fs.ErrNotExist, err)
+	_, err = ReadXML[ModelValidity](fsys, "bad.xml")
+	test.RequireErrContains(t, err, "bad.xml: ")
+}
+
+// TestExpandRange ensures that ExpandRange expands the examples of TR35.
+func TestExpandRange(t *testing.T) {
+	f := func(t *testing.T, r string, expect ...string) {
+		t.Helper()
+		codes, err := ExpandRange(r)
+		test.RequireNoErr(t, err, "%s", r)
+		test.RequireDeepEqual(t, expect, codes, "%s", r)
+	}
+	f(t, "ab~ad", "ab", "ac", "ad")
+	f(t, "ab~d", "ab", "ac", "ad")
+	f(t, "ab~cd", "ab", "ac", "ad", "bb", "bc", "bd", "cb", "cc", "cd")
+	f(t, "aaa~c", "aaa", "aab", "aac")
+	f(t, "Qaaa~f", "Qaaa", "Qaab", "Qaac", "Qaad", "Qaae", "Qaaf")
+	f(t, "en", "en")
+
+	for _, r := range []string{"ab~", "a~bc", "~a", "ad~b"} {
+		_, err := ExpandRange(r)
+		test.RequireErr(t, err, "%q", r)
+	}
+}
+
 // TestWriteSource ensures that WriteSource writes the formatted source.
 func TestWriteSource(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "x.go")

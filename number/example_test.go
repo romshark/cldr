@@ -3,6 +3,7 @@ package number_test
 import (
 	"fmt"
 
+	"github.com/romshark/cldr/currency"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
 	"github.com/romshark/cldr/plural"
@@ -35,6 +36,28 @@ func ExamplePercent() {
 	// en 26% -1,234,567%
 	// tr %26 -%1.234.567
 	// en-IN 26% -12,34,567%
+}
+
+func ExampleCurrency() {
+	for _, c := range []struct {
+		tag  string
+		code currency.Code
+	}{
+		{"en", currency.USD},
+		{"de", currency.EUR},
+		{"de-CH", currency.CHF},
+		{"ja", currency.JPY},
+		{"en-IN", currency.INR},
+	} {
+		s, _ := number.Currency(locale.MustParse(c.tag), c.code).Format(-1234567.891)
+		fmt.Printf("%s %q\n", c.tag, s)
+	}
+	// Output:
+	// en "-$1,234,567.89"
+	// de "-1.234.567,89\u00a0€"
+	// de-CH "CHF-1'234'567.89"
+	// ja "-￥1,234,568"
+	// en-IN "-₹12,34,567.89"
 }
 
 func ExampleFormat_WithFractionDigits() {
@@ -74,4 +97,21 @@ func ExampleFormat_Append() {
 	// Output:
 	// 1: one
 	// 1.5: other
+}
+
+func ExampleFormat_WithSymbol() {
+	en := locale.MustParse("en")
+	f := number.Currency(en, currency.CAD)
+	for _, symbol := range []string{
+		currency.CAD.Symbol(en),
+		currency.CAD.NarrowSymbol(en),
+		currency.CAD.String(),
+	} {
+		s, _ := f.WithSymbol(symbol).Format(5)
+		fmt.Printf("%q\n", s)
+	}
+	// Output:
+	// "CA$5.00"
+	// "$5.00"
+	// "CAD\u00a05.00"
 }

@@ -1,0 +1,261 @@
+package main
+
+import (
+	"bytes"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"testing/fstest"
+
+	"github.com/romshark/cldr/internal/gen"
+	"github.com/romshark/cldr/internal/test"
+)
+
+// TestGenerate ensures that currency_gen.go is up to date.
+func TestGenerate(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "currency_gen.go")
+	test.RequireNoErr(t, generate(path, "currency", cldrFS))
+
+	actual, err := os.ReadFile(path)
+	test.RequireNoErr(t, err)
+	expect, err := os.ReadFile("../../../currency/currency_gen.go")
+	test.RequireNoErr(t, err)
+	if !bytes.Equal(expect, actual) {
+		t.Fatal("currency/currency_gen.go is outdated, run go generate ./currency")
+	}
+}
+
+// TestGenerateErrData ensures that [generate] fails on a missing or malformed file.
+func TestGenerateErrData(t *testing.T) {
+	f := func(t *testing.T, fsys fstest.MapFS, expect string) {
+		t.Helper()
+		err := generate(filepath.Join(t.TempDir(), "currency_gen.go"), "currency", fsys)
+		test.RequireErrContains(t, err, expect)
+	}
+	file := func(s string) *fstest.MapFile { return &fstest.MapFile{Data: []byte(s)} }
+	validity := file(`<supplementalData><idValidity>
+		<id type="currency" idStatus="unknown">XXX</id>
+	</idValidity></supplementalData>`)
+
+	f(t, fstest.MapFS{}, "open currency.xml")
+	f(t, fstest.MapFS{"currency.xml": file("<")}, "currency.xml: XML syntax error")
+	f(t, fstest.MapFS{"currency.xml": validity}, "open currencyData.json")
+	f(t, fstest.MapFS{"currency.xml": validity, "currencyData.json": file("{")},
+		"currencyData.json: unexpected end")
+	f(t, fstest.MapFS{"currency.xml": validity, "currencyData.json": file("{}")},
+		"open currencies.json")
+	f(t, fstest.MapFS{
+		"currency.xml": validity, "currencyData.json": file("{}"),
+		"currencies.json": file("{"),
+	}, "currencies.json: unexpected end")
+	f(t, fstest.MapFS{
+		"currency.xml": validity, "currencyData.json": file("{}"),
+		"currencies.json": file("{}"),
+	}, "no default fractions")
+}
+
+// TestWrite ensures that [write] declares the codes in use and writes the tables
+// of codes, digits and symbols.
+func TestWrite(t *testing.T) {
+	validity := gen.ModelValidity{IDs: []gen.ModelID{
+		{Type: "currency", IDStatus: "regular", Codes: "EUR JPY"},
+		{Type: "currency", IDStatus: "deprecated", Codes: "DEM"},
+		{Type: "currency", IDStatus: "unknown", Codes: "XXX"},
+	}}
+	var data ModelCurrencyData
+	data.Supplemental.Version.CLDRVersion = "49"
+	data.Supplemental.CurrencyData.Fractions = map[string]ModelFraction{
+		"DEFAULT": {"2", "0"}, "JPY": {"0", "0"},
+	}
+	currencies := ModelCurrencies{
+		Names: map[string]string{
+			"EUR": "Euro", "JPY": "Japanese Yen", "XXX": "Unknown Currency",
+		},
+		Symbols: map[string]map[string]ModelSymbols{
+			"und": {"EUR": {Symbol: new("€")}},
+			"en":  {},
+			// The parent of en-AU is en-001.
+			"en-001": {"JPY": {Symbol: new("JP¥")}},
+			"en-AU":  {"JPY": {Symbol: new("AU¥")}},
+			"ja":     {"JPY": {Symbol: new("¥"), Narrow: new("¥")}},
+		},
+	}
+	var b bytes.Buffer
+	test.RequireNoErr(t, write(&b, "currency", &validity, &data, &currencies))
+	out := b.String()
+	for _, s := range [...]string{
+		"// CLDR Version: 49\n",
+		"EUR = Code{2} // Euro\n",
+		"JPY = Code{3} // Japanese Yen\n",
+		"XXX = Code{0} // Unknown Currency\n",
+		`const codes = "XXXDEMEURJPY"`,
+		`const digits = "2220"`,
+		"var rootSymbols = [len(codes) / 3]string{\n2: \"€\",\n}",
+		"var rootNarrowSymbols = [len(codes) / 3]string{\n}",
+		"var symbols = [...]symbol{\n{3, \"JP¥\"},\n{3, \"AU¥\"},\n{3, \"¥\"},\n}",
+		"var narrowSymbols = [...]symbol{\n{3, \"¥\"},\n}",
+		`var locales = [...]localeSymbols{
+{0, 1, 0, 0, root}, // en-001
+{1, 2, 0, 0, 0}, // en-AU
+{2, 3, 0, 1, root}, // ja
+}`,
+		`var localesByID = map[string]uint16{
+"en": root,
+"en-001": 0,
+"en-AU": 1,
+"en-US": root,
+"ja": 2,
+"ja-JP": 2,
+"und": root,
+}`,
+	} {
+		test.RequireTrue(t, strings.Contains(out, s), "%q", s)
+	}
+	test.RequireFalse(t, strings.Contains(out, "DEM ="))
+}
+
+// TestWriteErr ensures that [write] fails on invalid codes, digits or symbols.
+func TestWriteErr(t *testing.T) {
+	f := func(t *testing.T, codes string, fractions map[string]ModelFraction,
+		symbols map[string]map[string]ModelSymbols, expect string,
+	) {
+		t.Helper()
+		validity := gen.ModelValidity{IDs: []gen.ModelID{
+			{Type: "currency", IDStatus: "regular", Codes: codes},
+		}}
+		var data ModelCurrencyData
+		data.Supplemental.CurrencyData.Fractions = fractions
+		currencies := ModelCurrencies{Symbols: symbols}
+		err := write(new(bytes.Buffer), "currency", &validity, &data, &currencies)
+		test.RequireErrContains(t, err, expect)
+	}
+	fractions := map[string]ModelFraction{"DEFAULT": {"2", "0"}}
+
+	f(t, "EUR", fractions, nil, "no currency code XXX")
+	f(t, "XXX", nil, nil, "no default fractions")
+	f(t, "XXX", fractions, nil, "no symbols of the root locale und")
+}
+
+// TestBuildCodes ensures that [buildCodes] expands the ranges of the currency
+// codes of every status and returns them sorted, after XXX.
+func TestBuildCodes(t *testing.T) {
+	actual, err := buildCodes(&gen.ModelValidity{IDs: []gen.ModelID{
+		{Type: "region", IDStatus: "regular", Codes: "US"},
+		{Type: "currency", IDStatus: "regular", Codes: "\n\t\tUSD EUR\n\t"},
+		{Type: "currency", IDStatus: "deprecated", Codes: "ARL~M"},
+		{Type: "currency", IDStatus: "unknown", Codes: "XXX"},
+	}})
+	test.RequireNoErr(t, err)
+	test.RequireDeepEqual(t, []code{
+		{code: "XXX", inUse: true},
+		{code: "ARL"},
+		{code: "ARM"},
+		{code: "EUR", inUse: true},
+		{code: "USD", inUse: true},
+	}, actual)
+}
+
+// TestBuildCodesErr ensures that [buildCodes] fails on invalid or duplicate codes,
+// and without XXX.
+func TestBuildCodesErr(t *testing.T) {
+	f := func(t *testing.T, codes, expect string) {
+		t.Helper()
+		_, err := buildCodes(&gen.ModelValidity{IDs: []gen.ModelID{
+			{Type: "currency", IDStatus: "regular", Codes: codes},
+		}})
+		test.RequireErrContains(t, err, expect, "%q", codes)
+	}
+
+	f(t, "XXX US", `invalid currency code "US"`)
+	f(t, "XXX USDX", `invalid currency code "USDX"`)
+	f(t, "XXX usd", `invalid currency code "usd"`)
+	f(t, "XXX U1D", `invalid currency code "U1D"`)
+	f(t, "XXX ARL~", `string range "ARL~"`)
+	f(t, "XXX USD EUR USD", `duplicate currency code "USD"`)
+	f(t, "USD", "no currency code XXX")
+}
+
+// TestSetDigits ensures that [setDigits] sets the digits of each code,
+// those of the entry DEFAULT if the code has none.
+func TestSetDigits(t *testing.T) {
+	codes := []code{{code: "XXX"}, {code: "JPY"}, {code: "USD"}}
+	test.RequireNoErr(t, setDigits(codes, map[string]ModelFraction{
+		"DEFAULT": {"2", "0"}, "JPY": {"0", "0"}, "XXX": {"9", "0"},
+	}))
+	test.RequireDeepEqual(t, []code{
+		{code: "XXX", digits: 9}, {code: "JPY"}, {code: "USD", digits: 2},
+	}, codes)
+}
+
+// TestSetDigitsErr ensures that [setDigits] fails without the entry DEFAULT,
+// on unknown codes, rounding increments and invalid digits.
+func TestSetDigitsErr(t *testing.T) {
+	f := func(t *testing.T, fractions map[string]ModelFraction, expect string) {
+		t.Helper()
+		err := setDigits([]code{{code: "XXX"}, {code: "JPY"}}, fractions)
+		test.RequireErrContains(t, err, expect)
+	}
+	def := ModelFraction{"2", "0"}
+
+	f(t, map[string]ModelFraction{"JPY": {"0", "0"}}, "no default fractions")
+	f(t, map[string]ModelFraction{"DEFAULT": def, "USD": def},
+		`fractions of unknown currency "USD"`)
+	f(t, map[string]ModelFraction{"DEFAULT": def, "JPY": {"0", "5"}},
+		`unsupported: rounding increment "5" of JPY`)
+	for _, digits := range [...]string{"", "x", "-1", "10"} {
+		f(t, map[string]ModelFraction{"DEFAULT": def, "JPY": {digits, "0"}},
+			`invalid digits "`+digits+`" of JPY`)
+	}
+}
+
+var codes = []code{{code: "XXX"}, {code: "EUR"}, {code: "USD"}}
+
+// TestBuildSymbols ensures that [buildSymbols] returns the symbols that each locale has,
+// differing from those it inherits through its parent locale, by tag.
+func TestBuildSymbols(t *testing.T) {
+	actual, err := buildSymbols(codes, map[string]map[string]ModelSymbols{
+		"und":    {"EUR": {Symbol: new("€"), Narrow: new("€")}},
+		"en":     {"USD": {Symbol: new("$"), Narrow: new("$")}},
+		"en-001": {"USD": {Symbol: new("US$")}},
+		// The parent of en-IN is en-001, so en-IN lists the $ it has from en.
+		"en-IN": {"EUR": {Symbol: new("EUR")}},
+		"de":    {},
+		// iw is he.
+		"iw": {"USD": {Symbol: new("$")}},
+	})
+	test.RequireNoErr(t, err)
+	test.RequireDeepEqual(t, map[string]localeSymbols{
+		"und":    {symbols: []symbol{{1, "€"}}, narrow: []symbol{{1, "€"}}},
+		"de":     {},
+		"en":     {symbols: []symbol{{2, "$"}}, narrow: []symbol{{2, "$"}}},
+		"en-001": {symbols: []symbol{{2, "US$"}}},
+		"en-IN":  {symbols: []symbol{{1, "EUR"}, {2, "$"}}},
+		"he":     {symbols: []symbol{{2, "$"}}},
+	}, actual)
+}
+
+// TestBuildSymbolsErr ensures that [buildSymbols] fails on the symbols of
+// an unknown code or locale, and on a locale without the narrow symbol of its parent.
+func TestBuildSymbolsErr(t *testing.T) {
+	f := func(t *testing.T, symbols map[string]map[string]ModelSymbols, expect string) {
+		t.Helper()
+		_, err := buildSymbols(codes, symbols)
+		test.RequireErrContains(t, err, expect)
+	}
+	und := map[string]ModelSymbols{}
+
+	f(t, map[string]map[string]ModelSymbols{"en": und},
+		"no symbols of the root locale und")
+	f(t, map[string]map[string]ModelSymbols{"und": und, "en": {"ABC": {}}},
+		`en: symbols of unknown currency "ABC"`)
+	// A language subtag has at least 2 letters.
+	f(t, map[string]map[string]ModelSymbols{"und": und, "e": und}, `"e"`)
+	f(t, map[string]map[string]ModelSymbols{"und": und, "he": und, "iw": und},
+		`locales "he" and "iw" have the same tag`)
+	f(t, map[string]map[string]ModelSymbols{
+		"und":    und,
+		"en":     {"USD": {Narrow: new("$")}},
+		"en-001": {"USD": {Narrow: new("")}},
+	}, "en-001: no narrow symbol of USD, which en has")
+}

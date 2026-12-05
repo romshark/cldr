@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"embed"
 	"errors"
 	"flag"
@@ -49,6 +50,20 @@ type ModelNumbers struct {
 	Symbols               ModelSymbols `json:"symbols"`
 	DecimalFormat         string       `json:"decimalFormat"`
 	PercentFormat         string       `json:"percentFormat"`
+	CurrencyFormat        string       `json:"currencyFormat"`
+	// CurrencySpacing is nil if it is that of the root locale.
+	CurrencySpacing *ModelCurrencySpacing `json:"currencySpacing"`
+	// Currencies holds the pattern or separators of the currencies that have
+	// their own, such as EUR in en-150, by code.
+	Currencies map[string]ModelCurrencyFormat `json:"currencies"`
+}
+
+// ModelCurrencyFormat holds the pattern and separators of a currency,
+// each empty if those of the locale.
+type ModelCurrencyFormat struct {
+	Pattern string `json:"pattern"`
+	Decimal string `json:"decimal"`
+	Group   string `json:"group"`
 }
 
 type ModelSymbols struct {
@@ -58,7 +73,30 @@ type ModelSymbols struct {
 	MinusSign   string `json:"minusSign"`
 	Infinity    string `json:"infinity"`
 	NaN         string `json:"nan"`
+	// CurrencyDecimal and CurrencyGroup are empty if they are Decimal and Group.
+	CurrencyDecimal string `json:"currencyDecimal"`
+	CurrencyGroup   string `json:"currencyGroup"`
 }
+
+// ModelCurrencySpacing holds the spacing of a currency symbol before
+// and after the number.
+type ModelCurrencySpacing struct {
+	BeforeCurrency ModelSpacing `json:"beforeCurrency"`
+	AfterCurrency  ModelSpacing `json:"afterCurrency"`
+}
+
+// ModelSpacing holds a rule of [currency spacing].
+//
+// [currency spacing]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Currencies
+type ModelSpacing struct {
+	CurrencyMatch    string `json:"currencyMatch"`
+	SurroundingMatch string `json:"surroundingMatch"`
+	InsertBetween    string `json:"insertBetween"`
+}
+
+// spacing is the only currency spacing that package number supports,
+// that of the root locale.
+var spacing = ModelSpacing{"[[:^S:]&[:^Z:]]", "[:digit:]", "\u00a0"}
 
 func main() {
 	fOut := flag.String("out", "number_gen.go", "Output Go file path")
@@ -95,6 +133,7 @@ type format struct {
 	decimal, group       string
 	nan, infinity        string
 	zero                 rune
+	currency             bool // Whether the affixes hold ¤ for the currency symbol.
 	minInt               int
 	minFrac, maxFrac     int
 	primary, secondary   int
@@ -102,15 +141,27 @@ type format struct {
 	scale                int
 }
 
-// formatIDs are the indexes of the decimal and the percent format of a locale.
-type formatIDs struct{ decimal, percent int }
+// formatIDs are the indexes of the decimal, percent and currency format of a locale,
+// and of its currencyFormats.
+type formatIDs struct{ decimal, percent, currency, currencies int }
+
+// currencyFormat is the index of the format of the currency with the code.
+type currencyFormat struct {
+	code   string
+	format int
+}
 
 func write(
 	b *bytes.Buffer, pkgName string,
 	systems *ModelNumberingSystems, numbers map[string]ModelNumbers,
 ) error {
-	if _, ok := numbers["und"]; !ok {
+	und, ok := numbers["und"]
+	if !ok {
 		return errors.New("no numbers of the root locale und")
+	}
+	if s := und.CurrencySpacing; s == nil || s.BeforeCurrency != spacing ||
+		s.AfterCurrency != spacing {
+		return errors.New("unsupported currencySpacing of und")
 	}
 	// formats lists the formats of the locales without duplicates.
 	var formats []format
@@ -124,20 +175,46 @@ func write(
 		}
 		return i
 	}
-	ids := make(map[string]formatIDs, len(numbers))
+	// tags maps the tags of the locales to their keys in numbers.
+	tags := make(map[string]string, len(numbers))
 	for _, k := range slices.Sorted(maps.Keys(numbers)) {
 		tag, err := locale.Parse(k)
 		if err != nil {
 			return err
 		}
-		if _, ok := ids[tag.String()]; ok {
+		if _, ok := tags[tag.String()]; ok {
 			return fmt.Errorf("locales %q and %q have the same tag", tag, k)
 		}
-		decimal, percent, err := formatsOf(numbers[k], systems)
+		if k != "und" && numbers[k].CurrencySpacing != nil {
+			return fmt.Errorf("%s: currencySpacing differs from und", k)
+		}
+		tags[tag.String()] = k
+	}
+	// currencyFormats lists the lists of currency formats of the locales,
+	// without duplicates.
+	currencyFormats := [][]currencyFormat{nil}
+	ids := make(map[string]formatIDs, len(numbers))
+	for _, t := range slices.Sorted(maps.Keys(tags)) {
+		k := tags[t]
+		decimal, percent, currency, err := formatsOf(numbers[k], systems)
 		if err != nil {
 			return fmt.Errorf("%s: %w", k, err)
 		}
-		ids[tag.String()] = formatIDs{id(decimal), id(percent)}
+		cf, err := currencyFormatsOf(k, numbers, tags, systems, id)
+		if err != nil {
+			return fmt.Errorf("%s: %w", k, err)
+		}
+		cf = slices.DeleteFunc(cf, func(c currencyFormat) bool {
+			return c.format == id(currency)
+		})
+		i := slices.IndexFunc(currencyFormats, func(f []currencyFormat) bool {
+			return slices.Equal(f, cf)
+		})
+		if i < 0 {
+			i = len(currencyFormats)
+			currencyFormats = append(currencyFormats, cf)
+		}
+		ids[t] = formatIDs{id(decimal), id(percent), id(currency), i}
 	}
 	// Package number looks up a tag and then its parents. The tags with the likely
 	// region of a locale, such as en-US for en, are common but aren't in the data:
@@ -166,6 +243,9 @@ func write(
 			f.posPrefix, f.posSuffix, f.negPrefix, f.negSuffix)
 		writef("decimal: %q, group: %q, nan: %q, infinity: %q, zero: %+q,\n",
 			f.decimal, f.group, f.nan, f.infinity, f.zero)
+		if f.currency {
+			writef("currency: true,\n")
+		}
 		writef("minInt: %d, minFrac: %d, maxFrac: %d,\n", f.minInt, f.minFrac, f.maxFrac)
 		writef("primary: %d, secondary: %d, minGrouping: %d, scale: %d,\n",
 			f.primary, f.secondary, f.minGrouping, f.scale)
@@ -173,9 +253,21 @@ func write(
 	}
 	writef("}\n\n")
 
+	writef("var currencyFormats = [...][]currencyFormat{\n")
+	for _, list := range currencyFormats {
+		writef("{")
+		for _, c := range list {
+			writef("{%q, %d},", c.code, c.format)
+		}
+		writef("},\n")
+	}
+	writef("}\n\n")
+
 	writef("var formatsByID = map[string]formatIDs{\n")
 	for _, k := range slices.Sorted(maps.Keys(ids)) {
-		writef("%q: {%d, %d},\n", k, ids[k].decimal, ids[k].percent)
+		i := ids[k]
+		writef("%q: {%d, %d, %d, %d},\n",
+			k, i.decimal, i.percent, i.currency, i.currencies)
 	}
 	writef("}\n")
 	return nil
@@ -207,36 +299,86 @@ func inherited(tag locale.Tag, ids map[string]formatIDs) formatIDs {
 	}
 }
 
-// formatsOf returns the decimal and percent formats of n.
+// formatsOf returns the decimal, percent and currency formats of n.
 func formatsOf(
 	n ModelNumbers, systems *ModelNumberingSystems,
-) (decimal, percent format, err error) {
+) (decimal, percent, currency format, err error) {
+	s := n.Symbols
+	decimal, err = formatOf(n, systems, "decimal", n.DecimalFormat, s.Decimal, s.Group)
+	if err != nil {
+		return format{}, format{}, format{}, err
+	}
+	percent, err = formatOf(n, systems, "percent", n.PercentFormat, s.Decimal, s.Group)
+	if err != nil {
+		return format{}, format{}, format{}, err
+	}
+	currency, err = formatOf(n, systems, "currency", n.CurrencyFormat,
+		cmp.Or(s.CurrencyDecimal, s.Decimal), cmp.Or(s.CurrencyGroup, s.Group))
+	if err != nil {
+		return format{}, format{}, format{}, err
+	}
+	return decimal, percent, currency, nil
+}
+
+// formatOf returns the format of n with the pattern of the kind name,
+// such as decimal, and the separators decimal and group.
+func formatOf(
+	n ModelNumbers, systems *ModelNumberingSystems, name, pattern, decimal, group string,
+) (format, error) {
 	zero, err := zeroDigit(n.NumberingSystem, systems)
 	if err != nil {
-		return format{}, format{}, err
+		return format{}, err
 	}
 	minGrouping, err := strconv.Atoi(n.MinimumGroupingDigits)
 	if err != nil || minGrouping < 1 {
-		return format{}, format{}, fmt.Errorf(
+		return format{}, fmt.Errorf(
 			"invalid minimumGroupingDigits %q", n.MinimumGroupingDigits)
 	}
-	s := n.Symbols
-	for _, f := range [...]*format{&decimal, &percent} {
-		*f = format{
-			decimal: s.Decimal, group: s.Group,
-			nan: s.NaN, infinity: s.Infinity,
-			zero: zero, minGrouping: minGrouping,
+	f := format{
+		decimal: decimal, group: group, nan: n.Symbols.NaN, infinity: n.Symbols.Infinity,
+		zero: zero, currency: name == "currency", minGrouping: minGrouping,
+	}
+	if err := compile(&f, pattern, n.Symbols); err != nil {
+		return format{}, fmt.Errorf("%s format %q: %w", name, pattern, err)
+	}
+	return f, nil
+}
+
+// currencyFormatsOf returns the formats of the currencies that have their own
+// in the locale k, sorted by code, with the indexes that id returns.
+// As in ICU, a currency takes its pattern and separators from the locale that
+// sets them, k or a parent, and those that locale doesn't set from its currency format.
+// The other symbols come from k.
+func currencyFormatsOf(
+	k string, numbers map[string]ModelNumbers, tags map[string]string,
+	systems *ModelNumberingSystems, id func(format) int,
+) ([]currencyFormat, error) {
+	var formats []currencyFormat
+	for _, code := range slices.Sorted(maps.Keys(numbers[k].Currencies)) {
+		// own is the locale that sets the format of the currency.
+		own := k
+		for own != "und" {
+			p := locale.MustParse(own).Parent()
+			for tags[p.String()] == "" {
+				p = p.Parent()
+			}
+			parent := tags[p.String()]
+			if numbers[parent].Currencies[code] != numbers[own].Currencies[code] {
+				break
+			}
+			own = parent
 		}
+		n, c := numbers[own], numbers[own].Currencies[code]
+		f, err := formatOf(numbers[k], systems, "currency",
+			cmp.Or(c.Pattern, n.CurrencyFormat),
+			cmp.Or(c.Decimal, n.Symbols.CurrencyDecimal, n.Symbols.Decimal),
+			cmp.Or(c.Group, n.Symbols.CurrencyGroup, n.Symbols.Group))
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", code, err)
+		}
+		formats = append(formats, currencyFormat{code, id(f)})
 	}
-	if err := compile(&decimal, n.DecimalFormat, s); err != nil {
-		return format{}, format{},
-			fmt.Errorf("decimal format %q: %w", n.DecimalFormat, err)
-	}
-	if err := compile(&percent, n.PercentFormat, s); err != nil {
-		return format{}, format{},
-			fmt.Errorf("percent format %q: %w", n.PercentFormat, err)
-	}
-	return decimal, percent, nil
+	return formats, nil
 }
 
 // zeroDigit returns the digit zero of the numbering system name,
@@ -267,8 +409,9 @@ var (
 )
 
 // compile sets the affixes, digits, grouping and scale of f by the [number pattern],
-// with the symbols s in the affixes. It supports no significant digits, exponents,
-// rounding increments or padding.
+// with the symbols s in the affixes. If f is a currency format, each subpattern
+// must have one currency sign, which stays. compile supports no significant
+// digits, exponents, rounding increments or padding.
 //
 // [number pattern]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Format_Patterns
 func compile(f *format, pattern string, s ModelSymbols) error {
@@ -277,11 +420,15 @@ func compile(f *format, pattern string, s ModelSymbols) error {
 	if err != nil {
 		return err
 	}
-	if f.posPrefix, err = affix(prefix, s, &f.scale); err != nil {
+	var signs int
+	if f.posPrefix, err = affix(prefix, s, &f.scale, f.currency, &signs); err != nil {
 		return err
 	}
-	if f.posSuffix, err = affix(suffix, s, &f.scale); err != nil {
+	if f.posSuffix, err = affix(suffix, s, &f.scale, f.currency, &signs); err != nil {
 		return err
+	}
+	if f.currency && signs != 1 {
+		return fmt.Errorf("%w: %d currency signs", errPattern, signs)
 	}
 	if hasNegative {
 		// The negative subpattern sets only the affixes.
@@ -289,12 +436,15 @@ func compile(f *format, pattern string, s ModelSymbols) error {
 		if err != nil {
 			return err
 		}
-		var scale int
-		if f.negPrefix, err = affix(prefix, s, &scale); err != nil {
+		var scale, signs int
+		if f.negPrefix, err = affix(prefix, s, &scale, f.currency, &signs); err != nil {
 			return err
 		}
-		if f.negSuffix, err = affix(suffix, s, &scale); err != nil {
+		if f.negSuffix, err = affix(suffix, s, &scale, f.currency, &signs); err != nil {
 			return err
+		}
+		if f.currency && signs != 1 {
+			return fmt.Errorf("%w: %d currency signs", errPattern, signs)
 		}
 	} else {
 		f.negPrefix = s.MinusSign + f.posPrefix
@@ -366,8 +516,11 @@ func split(p string) (prefix, number, suffix string, err error) {
 }
 
 // affix returns the affix a with its special characters replaced by the symbols s,
-// and its quotes removed. A percent sign sets scale to 2.
-func affix(a string, s ModelSymbols, scale *int) (string, error) {
+// and its quotes removed. A percent sign sets scale to 2. A currency sign stays
+// if currency, and adds 1 to signs.
+func affix(
+	a string, s ModelSymbols, scale *int, currency bool, signs *int,
+) (string, error) {
 	var b strings.Builder
 	quoted := false
 	for i := 0; i < len(a); {
@@ -380,6 +533,8 @@ func affix(a string, s ModelSymbols, scale *int) (string, error) {
 			i++
 		case r == '\'':
 			quoted = !quoted
+		case quoted && r == '¤' && currency:
+			return "", fmt.Errorf("%w: quoted currency sign", errPattern)
 		case quoted:
 			b.WriteRune(r)
 		case r == '%':
@@ -387,6 +542,9 @@ func affix(a string, s ModelSymbols, scale *int) (string, error) {
 			*scale = 2
 		case r == '-':
 			b.WriteString(s.MinusSign)
+		case r == '¤' && currency:
+			b.WriteRune(r)
+			*signs++
 		case r == '+', r == '‰', r == '¤':
 			return "", fmt.Errorf("%w: %q", errUnsupported, r)
 		default:

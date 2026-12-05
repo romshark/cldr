@@ -12,8 +12,9 @@ This Go module provides locale data generated from the
 
 | Package | Provides |
 |:-|:-|
+| [currency](https://pkg.go.dev/github.com/romshark/cldr/currency) | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency codes, with their fraction digits and their symbols in locales. |
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales) and [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags), and [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers. |
-| [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal and percent [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
+| [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, percent and currency [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
 | [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules): the plural categories of a locale and the category of a number. |
 
 The module has no dependencies.
@@ -54,6 +55,9 @@ fmt.Println(s) // 1.234.567,891
 s, _ = number.Percent(locale.MustParse("tr")).Format(0.25)
 fmt.Println(s) // %25
 
+s, _ = number.Currency(locale.MustParse("de"), currency.EUR).Format(1234.5)
+fmt.Println(s) // 1.234,50 €
+
 // The operands of the number as written select its plural category.
 s, o = number.Decimal(locale.MustParse("en")).WithFractionDigits(1, 1).Format(1)
 fmt.Println(s, cardinal(o)) // 1.0 other
@@ -74,8 +78,11 @@ on an Apple M4 Pro with Go 1.27.4:
 | Parse `en-US` | 151 ns, 3 allocs | | 54 ns, 0 allocs |
 | Parse an Accept-Language header of 5 languages | 984 ns, 23 allocs | | 280 ns, 1 alloc |
 | Cardinal plural category of 11 in Arabic | 9.2 ns, 0 allocs | 3.1 ns, 0 allocs | 1.8 ns, 0 allocs |
-| Format 1234567.891 in German with 2 fraction digits | 269 ns, 12 allocs | 44 ns, 2 allocs | 50 ns, 1 alloc |
+| Format 1234567.891 in German with 2 fraction digits | 260 ns, 12 allocs | 42 ns, 2 allocs | 46 ns, 1 alloc |
+| Format 1234567.891 euros in German | 412 ns, 13 allocs | 44 ns, 2 allocs | 53 ns, 1 alloc |
 
+`number.Currency` takes another 34 ns to look up the format and symbol.
+x/text writes € 1.234.567,89 instead of 1.234.567,89 €.
 See [bench](bench/bench_test.go) for the benchmarks.
 
 ## Updating CLDR
@@ -83,5 +90,6 @@ See [bench](bench/bench_test.go) for the benchmarks.
 The generators under [internal/cmd](internal/cmd) embed the CLDR data
 they generate code from. See
 [genlocale](internal/cmd/genlocale/doc.go) for updating the data of locale identifiers,
-[genplural](internal/cmd/genplural/doc.go) for the plural rules and
-[gennumber](internal/cmd/gennumber/doc.go) for the number formats.
+[genplural](internal/cmd/genplural/doc.go) for the plural rules,
+[gennumber](internal/cmd/gennumber/doc.go) for the number formats and
+[gencurrency](internal/cmd/gencurrency/doc.go) for the currencies.

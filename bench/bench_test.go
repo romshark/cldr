@@ -7,17 +7,20 @@ import (
 
 	"github.com/go-playground/locales"
 	"github.com/go-playground/locales/ar"
+	gpcurrency "github.com/go-playground/locales/currency"
 	"github.com/go-playground/locales/de"
 	"github.com/go-playground/locales/en"
 	"github.com/go-playground/locales/en_IN"
 	"github.com/go-playground/locales/fr"
 	"github.com/go-playground/locales/pl"
 	"github.com/go-playground/locales/ru"
+	xcurrency "golang.org/x/text/currency"
 	xplural "golang.org/x/text/feature/plural"
 	"golang.org/x/text/language"
 	"golang.org/x/text/message"
 	xnumber "golang.org/x/text/number"
 
+	"github.com/romshark/cldr/currency"
 	"github.com/romshark/cldr/internal/test"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
@@ -78,10 +81,22 @@ var decimals = [...]struct {
 	{"en-IN", en_IN.New()},
 }
 
-// sink keeps the compiler from dropping the strings that [BenchmarkDecimal] formats.
+// currencies are currencies with locales that go-playground and cldr format alike.
+// x/text puts the symbol first in every locale, as in € 1.234.567,89.
+var currencies = [...]struct {
+	locale     string
+	code       string
+	translator locales.Translator
+	gp         gpcurrency.Type
+}{
+	{"en", "USD", en.New(), gpcurrency.USD},
+	{"de", "EUR", de.New(), gpcurrency.EUR},
+}
+
+// sink keeps the compiler from dropping the strings that the benchmarks format.
 var sink string
 
-// amount is the number that [TestDecimal] and [BenchmarkDecimal] format
+// amount is the number that the formatting tests and benchmarks write
 // with 2 fraction digits.
 const amount = 1234567.891
 
@@ -140,6 +155,17 @@ func TestDecimal(t *testing.T) {
 		p := message.NewPrinter(language.MustParse(c.locale))
 		test.RequireEqual(t, expect, p.Sprint(xnumber.Decimal(amount, xnumber.Scale(2))))
 		f := number.Decimal(locale.MustParse(c.locale)).WithFractionDigits(2, 2)
+		s, _ := f.FormatFloat(amount)
+		test.RequireEqual(t, expect, s, c.locale)
+	}
+}
+
+// TestCurrency ensures that [number.Currency] and [locales.Translator.FmtCurrency]
+// write the same amount.
+func TestCurrency(t *testing.T) {
+	for _, c := range currencies {
+		expect := c.translator.FmtCurrency(amount, 2, c.gp)
+		f := number.Currency(locale.MustParse(c.locale), currency.MustParse(c.code))
 		s, _ := f.FormatFloat(amount)
 		test.RequireEqual(t, expect, s, c.locale)
 	}
@@ -239,6 +265,33 @@ func BenchmarkDecimal(b *testing.B) {
 				f := number.Decimal(locale.MustParse(c.locale)).WithFractionDigits(2, 2)
 				for b.Loop() {
 					sink, _ = f.FormatFloat(amount)
+				}
+			})
+		})
+	}
+}
+
+// BenchmarkCurrency compares [number.Currency] with [locales.Translator.FmtCurrency]
+// and [message.Printer.Sprint] of [xcurrency.Symbol].
+func BenchmarkCurrency(b *testing.B) {
+	for _, c := range currencies {
+		b.Run("locale="+c.locale, func(b *testing.B) {
+			b.Run("lib=x-text", func(b *testing.B) {
+				p := message.NewPrinter(language.MustParse(c.locale))
+				unit := xcurrency.MustParseISO(c.code)
+				for b.Loop() {
+					sink = p.Sprint(xcurrency.Symbol(unit.Amount(amount)))
+				}
+			})
+			b.Run("lib=go-playground", func(b *testing.B) {
+				for b.Loop() {
+					sink = c.translator.FmtCurrency(amount, 2, c.gp)
+				}
+			})
+			b.Run("lib=cldr", func(b *testing.B) {
+				tag, code := locale.MustParse(c.locale), currency.MustParse(c.code)
+				for b.Loop() {
+					sink, _ = number.Currency(tag, code).FormatFloat(amount)
 				}
 			})
 		})

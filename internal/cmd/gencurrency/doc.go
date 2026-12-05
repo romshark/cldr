@@ -1,0 +1,87 @@
+// Gencurrency generates the currency codes, fraction digits and symbols
+// of package currency from the data of CLDR.
+//
+// Package currency runs it with go generate:
+//
+//	go generate ./currency
+//
+// Gencurrency writes currency_gen.go in the current directory.
+// The flags -out and -pkgname set another file and package name.
+//
+// # Input
+//
+// Gencurrency embeds these files:
+//
+//   - currency.xml, from common/validity of [CLDR], lists the currency codes
+//     with their status, such as deprecated, as [string ranges].
+//     cldr-json lacks it.
+//   - currencyData.json, from cldr-core/supplemental of [cldr-json],
+//     holds the fraction digits of the currencies. Gencurrency ignores
+//     those for cash, which package currency doesn't support.
+//   - currencies.json holds the English names of the currencies and,
+//     for each locale, the symbols and narrow symbols that differ from those
+//     of its parent by truncation, such as en for en-IN. An empty narrow
+//     symbol means none. It is extracted from the folder cldr-numbers-full/main
+//     of cldr-json, where each locale has all of its symbols, inherited or not.
+//
+// # Output
+//
+// currency_gen.go holds:
+//
+//   - a variable for each currency in use, such as USD, and XXX.
+//   - codes, the codes of every status, XXX first, and digits,
+//     their fraction digits.
+//   - rootSymbols and rootNarrowSymbols, the symbols of the root locale by code.
+//   - symbols and narrowSymbols, the symbols of the other locales that differ
+//     from those they inherit through [Tag.Parent], such as en-001 for en-IN.
+//   - locales, which holds the range of each locale in symbols and
+//     narrowSymbols, and the index of its nearest parent there.
+//   - localesByID, which maps the tags of the locales, in the canonical form
+//     of package locale, to their indexes in locales. So that common tags take
+//     one lookup, it also maps the likely region of each locale without one,
+//     such as en-US for en.
+//
+// Gencurrency fails on invalid or inconsistent data, on rounding increments,
+// which package currency doesn't support, and on a locale without the narrow
+// symbol of its parent, which package currency can't express.
+//
+// # Tests
+//
+// TestGenerate fails if currency_gen.go is outdated.
+//
+// # Updating CLDR
+//
+// Replace currencyData.json with that of a newer release of cldr-json,
+// indented with 4 spaces so that its diff shows only the changes:
+//
+//	jq --indent 4 . currencyData.json
+//
+// Extract currencies.json from the folder cldr-numbers-full of the same release:
+//
+//	cd cldr-numbers-full/main
+//	jq -n --indent 4 '[inputs.main | to_entries[]] | from_entries
+//	  | map_values(.numbers.currencies) as $all
+//	  | def symbols($l): $all[$l] | with_entries(.key as $c | .value
+//	      |= {symbol: (.symbol // $c), narrow: (.["symbol-alt-narrow"] // "")});
+//	    def parent: (if test("-") then sub("-[^-]*$"; "") else "und" end)
+//	      | if $all[.] then . else parent end;
+//	  {
+//	    names: ($all.en | map_values(.displayName)),
+//	    symbols: ($all | keys | map(. as $l | symbols($l) as $s
+//	      | (if $l == "und" then {} else symbols($l | parent) end) as $p
+//	      | {key: $l, value: ([$s, $p] | add | keys | map(. as $c
+//	        | {key: $c, value: ($s[$c] // {symbol: $c, narrow: ""} | with_entries(
+//	          select(.value != ($p[$c] // {symbol: $c, narrow: ""})[.key])))})
+//	        | from_entries | with_entries(select(.value != {})))})
+//	      | from_entries)
+//	  }' */currencies.json > currencies.json
+//
+// Replace currency.xml with that of the same release of CLDR.
+// Then run go generate ./currency, update the CLDR version in currency/doc.go,
+// and update gennumber to the same release.
+//
+// [CLDR]: https://github.com/unicode-org/cldr
+// [cldr-json]: https://github.com/unicode-org/cldr-json
+// [string ranges]: https://www.unicode.org/reports/tr35/#String_Range
+// [Tag.Parent]: https://pkg.go.dev/github.com/romshark/cldr/locale#Tag.Parent
+package main

@@ -1,0 +1,172 @@
+package currency
+
+import (
+	"errors"
+	"fmt"
+
+	"github.com/romshark/cldr/locale"
+)
+
+//go:generate go run ../internal/cmd/gencurrency
+
+// Code is an [ISO 4217] currency code, such as USD.
+// The zero value is XXX, which stands for no currency.
+//
+// [ISO 4217]: https://www.iso.org/iso-4217-currency-codes.html
+type Code struct {
+	// The code is codes[3*index : 3*index+3].
+	index uint16
+}
+
+// symbol is the symbol of the currency at index code.
+type symbol struct {
+	code   uint16
+	symbol string
+}
+
+// localeSymbols holds the symbols of a locale in [symbols][start:end],
+// its narrow symbols in [narrowSymbols][narrowStart:narrowEnd],
+// and the index in [locales] of its nearest parent with symbols, or [root].
+type localeSymbols struct{ start, end, narrowStart, narrowEnd, parent uint16 }
+
+// root stands for the root locale in [locales] and [localesByID].
+// [rootSymbols] and [rootNarrowSymbols] hold its symbols by code.
+const root = 1<<16 - 1
+
+var (
+	errSyntax  = errors.New("invalid syntax")
+	errUnknown = errors.New("unknown code")
+)
+
+// Parse returns the code of s, such as USD or usd. It accepts the codes
+// that CLDR knows, including those of currencies no longer in use, such as DEM.
+func Parse(s string) (Code, error) {
+	if len(s) != 3 {
+		return Code{}, fmt.Errorf("currency: parsing %q: %w", s, errSyntax)
+	}
+	var k [3]byte
+	for i := range k {
+		c := s[i]
+		if 'a' <= c && c <= 'z' {
+			c -= 'a' - 'A'
+		}
+		if c < 'A' || c > 'Z' {
+			return Code{}, fmt.Errorf("currency: parsing %q: %w", s, errSyntax)
+		}
+		k[i] = c
+	}
+	// XXX comes first, and the other codes in order.
+	if string(k[:]) == codes[:3] {
+		return Code{}, nil
+	}
+	lo, hi := 1, len(codes)/3
+	for lo < hi {
+		m := int(uint(lo+hi) >> 1)
+		switch c := codes[3*m : 3*m+3]; {
+		case c < string(k[:]):
+			lo = m + 1
+		case c > string(k[:]):
+			hi = m
+		default:
+			return Code{uint16(m)}, nil
+		}
+	}
+	return Code{}, fmt.Errorf("currency: parsing %q: %w", s, errUnknown)
+}
+
+// MustParse is like [Parse] but panics if s isn't a code.
+func MustParse(s string) Code {
+	c, err := Parse(s)
+	if err != nil {
+		panic(err)
+	}
+	return c
+}
+
+// String returns c, such as USD.
+func (c Code) String() string { return codes[3*c.index : 3*c.index+3] }
+
+// AppendText appends [Code.String] to b. It implements [encoding.TextAppender]
+// and never fails.
+func (c Code) AppendText(b []byte) ([]byte, error) {
+	return append(b, c.String()...), nil
+}
+
+// Digits returns the number of fraction digits of c,
+// such as 2 for USD and 0 for JPY.
+func (c Code) Digits() int { return int(digits[c.index] - '0') }
+
+// Symbol returns the symbol of c in the locale of tag, or the code if it has none:
+//
+//	currency.USD.Symbol(locale.MustParse("en"))    // $
+//	currency.USD.Symbol(locale.MustParse("en-CA")) // US$
+//	currency.CHF.Symbol(locale.MustParse("en"))    // CHF
+func (c Code) Symbol(tag locale.Tag) string {
+	if s, ok := c.find(tag, false); ok {
+		return s
+	}
+	return c.String()
+}
+
+// NarrowSymbol returns the narrow, possibly ambiguous symbol of c in the locale
+// of tag, or [Code.Symbol] if it has none:
+//
+//	currency.CAD.NarrowSymbol(locale.MustParse("en")) // $
+//	currency.CHF.NarrowSymbol(locale.MustParse("en")) // Fr.
+func (c Code) NarrowSymbol(tag locale.Tag) string {
+	if s, ok := c.find(tag, true); ok {
+		return s
+	}
+	return c.Symbol(tag)
+}
+
+// find returns the symbol or narrow symbol of c in the locale of tag
+// or its nearest parent with one, and reports whether one has it.
+func (c Code) find(tag locale.Tag, narrow bool) (string, bool) {
+	for i := lookup(tag); i != root; i = locales[i].parent {
+		l := &locales[i]
+		list := symbols[l.start:l.end]
+		if narrow {
+			list = narrowSymbols[l.narrowStart:l.narrowEnd]
+		}
+		lo, hi := 0, len(list)
+		for lo < hi {
+			m := int(uint(lo+hi) >> 1)
+			if list[m].code < c.index {
+				lo = m + 1
+			} else {
+				hi = m
+			}
+		}
+		if lo < len(list) && list[lo].code == c.index {
+			return list[lo].symbol, true
+		}
+	}
+	s := rootSymbols[c.index]
+	if narrow {
+		s = rootNarrowSymbols[c.index]
+	}
+	return s, s != ""
+}
+
+// lookup returns the index in [locales] of the locale of tag
+// or its nearest parent with symbols, or [root].
+func lookup(tag locale.Tag) uint16 {
+	for {
+		// The key stays on the stack unless it outgrows buf,
+		// and a map index with string(key) doesn't allocate.
+		var buf [64]byte
+		key, _ := tag.AppendText(buf[:0])
+		// The extensions and private use subtags start with a subtag of one character.
+		for i := 0; i+2 < len(key); i++ {
+			if key[i] == '-' && key[i+2] == '-' {
+				key = key[:i]
+				break
+			}
+		}
+		if i, ok := localesByID[string(key)]; ok {
+			return i
+		}
+		tag = tag.Parent()
+	}
+}

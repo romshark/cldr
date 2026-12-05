@@ -5,7 +5,6 @@ import (
 	"cmp"
 	"embed"
 	"encoding/json"
-	"encoding/xml"
 	"errors"
 	"flag"
 	"fmt"
@@ -113,20 +112,6 @@ type ModelValue struct {
 	Preferred string `json:"_preferred"`
 }
 
-// ModelValidity holds a file of the folder common/validity of CLDR.
-type ModelValidity struct {
-	IDs []ModelID `xml:"idValidity>id"`
-}
-
-// ModelID holds the codes of a type, such as language, with an idStatus,
-// such as regular. Its codes are string ranges separated by white space,
-// such as aaa~c, which stands for aaa, aab and aac.
-type ModelID struct {
-	Type     string `xml:"type,attr"`
-	IDStatus string `xml:"idStatus,attr"`
-	Codes    string `xml:",chardata"`
-}
-
 func main() {
 	fOut := flag.String("out", "locale_gen.go", "Output Go file path")
 	fPkgName := flag.String("pkgname", "locale", "Output Go package name")
@@ -161,7 +146,7 @@ type data struct {
 	matching    ModelLanguageMatching
 	containment ModelTerritoryContainment
 	bcp47       []ModelBCP47
-	validity    []ModelValidity
+	validity    []gen.ModelValidity
 }
 
 // read returns the files of CLDR in fsys.
@@ -227,17 +212,14 @@ func readBCP47(fsys fs.FS) ([]ModelBCP47, error) {
 
 // readValidity returns the files of the folder validity in fsys,
 // in the order of their names.
-func readValidity(fsys fs.FS) ([]ModelValidity, error) {
+func readValidity(fsys fs.FS) ([]gen.ModelValidity, error) {
 	// The pattern is well-formed, so Glob doesn't fail.
 	names, _ := fs.Glob(fsys, "validity/*.xml")
-	files := make([]ModelValidity, len(names))
+	files := make([]gen.ModelValidity, len(names))
 	for i, name := range names {
-		data, err := fs.ReadFile(fsys, name)
-		if err != nil {
+		var err error
+		if files[i], err = gen.ReadXML[gen.ModelValidity](fsys, name); err != nil {
 			return nil, err
-		}
-		if err := xml.Unmarshal(data, &files[i]); err != nil {
-			return nil, fmt.Errorf("%s: %w", name, err)
 		}
 	}
 	return files, nil
@@ -893,7 +875,7 @@ var statuses = []string{
 // language, script, region, variant and subdivision, on a status that TR35
 // doesn't define, on an ill-formed code, on a code with two statuses
 // and on a type without codes.
-func buildValidity(files []ModelValidity) (*validCodes, error) {
+func buildValidity(files []gen.ModelValidity) (*validCodes, error) {
 	v := new(validCodes)
 	types := map[string]struct {
 		wellFormed func(string) bool
@@ -934,7 +916,7 @@ func buildValidity(files []ModelValidity) (*validCodes, error) {
 				}
 			}
 			for r := range strings.FieldsSeq(id.Codes) {
-				expanded, err := expandRange(r)
+				expanded, err := gen.ExpandRange(r)
 				if err != nil {
 					return nil, fmt.Errorf("%s codes: %w", id.Type, err)
 				}
@@ -964,39 +946,6 @@ func buildValidity(files []ModelValidity) (*validCodes, error) {
 		slices.Sort(codes)
 	}
 	return v, nil
-}
-
-// expandRange returns the codes of r, a code or a string range of TR35 with
-// the separator "~". The range X~Y is valid if X has at least as many characters
-// as Y, and Y has some. If the suffix S of X has as many characters as Y,
-// the range holds the codes with the prefix of X before S, followed by
-// each character from the first of S to the first of Y, followed by each
-// from the second of S to the second of Y, and so on: ab~d stands for ab, ac and ad,
-// and ab~cd for ab, ac, ad, bb, bc, bd, cb, cc and cd.
-// The codes of the validity data are ASCII, so expandRange counts bytes.
-func expandRange(r string) ([]string, error) {
-	x, y, ok := strings.Cut(r, "~")
-	if !ok {
-		return []string{r}, nil
-	}
-	if len(y) == 0 || len(x) < len(y) {
-		return nil, fmt.Errorf("string range %q", r)
-	}
-	prefix, s := x[:len(x)-len(y)], x[len(x)-len(y):]
-	codes := []string{prefix}
-	for i := range len(y) {
-		if s[i] > y[i] {
-			return nil, fmt.Errorf("string range %q", r)
-		}
-		next := make([]string, 0, len(codes)*int(y[i]-s[i]+1))
-		for _, c := range codes {
-			for b := int(s[i]); b <= int(y[i]); b++ {
-				next = append(next, c+string(rune(b)))
-			}
-		}
-		codes = next
-	}
-	return codes, nil
 }
 
 // keyValues holds the values of a key of the u or t extension.

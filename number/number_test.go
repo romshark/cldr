@@ -7,6 +7,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/romshark/cldr/currency"
 	"github.com/romshark/cldr/internal/test"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/plural"
@@ -50,6 +51,7 @@ func TestDecimal(t *testing.T) {
 	f(t, "bn", 1234567.891, "১২,৩৪,৫৬৭.৮৯১")
 	f(t, "und", 1234.5, "1,234.5")
 	f(t, "de-CH-u-co-phonebk", 1234.5, "1'234.5")
+	f(t, "de-CH-1901", 1234.5, "1'234.5")
 	// Decimal ignores the keyword nu. ICU writes ١٬٢٣٤.
 	f(t, "en-u-nu-arab", 1234, "1,234")
 }
@@ -74,6 +76,120 @@ func TestPercent(t *testing.T) {
 	f(t, "blo", -0.25, "%\u00a0-25")
 	f(t, "ar-EG", 0.25, "٢٥٪\u061c")
 	f(t, "en-IN", 12345.67, "12,34,567%")
+}
+
+// TestCurrency ensures that [Currency] formats amounts as ICU does, with the
+// currency format, the symbol and the fraction digits of the currency,
+// and that [Format.WithSymbol] sets other symbols.
+func TestCurrency(t *testing.T) {
+	f := func(t *testing.T, tag, code string, x float64, symbol, narrow, iso string) {
+		t.Helper()
+		l, c := locale.MustParse(tag), currency.MustParse(code)
+		cf := Currency(l, c)
+		test.RequireEqual(t, symbol, str(cf.Format(x)), "%s %s %v", tag, code, x)
+		test.RequireEqual(t,
+			narrow,
+			str(cf.WithSymbol(c.NarrowSymbol(l)).Format(x)),
+			"%s %s %v", tag, code, x)
+		test.RequireEqual(t,
+			iso,
+			str(cf.WithSymbol(code).Format(x)),
+			"%s %s %v", tag, code, x)
+	}
+
+	f(t, "en", "USD", 1234.5, "$1,234.50", "$1,234.50", "USD\u00a01,234.50")
+	f(t, "en", "USD", -1234567.891,
+		"-$1,234,567.89", "-$1,234,567.89", "-USD\u00a01,234,567.89")
+	// No space separates a symbol from NaN or infinity.
+	f(t, "en", "USD", math.NaN(), "$NaN", "$NaN", "USDNaN")
+	f(t, "en", "USD", math.Inf(-1), "-$∞", "-$∞", "-USD∞")
+	f(t, "en", "CAD", 2.5, "CA$2.50", "$2.50", "CAD\u00a02.50")
+	// The fraction digits are those of the currency.
+	f(t, "en", "BHD", 0.005, "BHD\u00a00.005", "BHD\u00a00.005", "BHD\u00a00.005")
+	f(t, "ja", "JPY", 1234.5, "￥1,234", "￥1,234", "JPY\u00a01,234")
+	f(t, "ja", "JPY", -1234567.891, "-￥1,234,568", "-￥1,234,568", "-JPY\u00a01,234,568")
+	f(t, "de", "EUR", 1234.5, "1.234,50\u00a0€", "1.234,50\u00a0€", "1.234,50\u00a0EUR")
+	f(t, "de", "EUR", math.NaN(), "NaN\u00a0€", "NaN\u00a0€", "NaN\u00a0EUR")
+	// de-AT and fr-CH have their own currency separators.
+	f(t, "de-AT", "EUR", 1234.5,
+		"€\u00a01.234,50", "€\u00a01.234,50", "EUR\u00a01.234,50")
+	f(t, "fr-CH", "CHF", 1234.5,
+		"1'234.50\u00a0CHF", "1'234.50\u00a0fr.", "1'234.50\u00a0CHF")
+	// No space separates a symbol from the minus sign that follows it.
+	f(t, "de-CH", "CHF", -1234567.891,
+		"CHF-1'234'567.89", "Fr.-1'234'567.89", "CHF-1'234'567.89")
+	f(t, "de-CH", "CHF", math.Inf(-1), "CHF-∞", "Fr.-∞", "CHF-∞")
+	f(t, "nl", "EUR", -1234567.891,
+		"€\u00a0-1.234.567,89", "€\u00a0-1.234.567,89", "EUR\u00a0-1.234.567,89")
+	f(t, "sw", "USD", math.NaN(), "US$\u00a0NaN", "$\u00a0NaN", "USD\u00a0NaN")
+	// en-BE inherits the format of EUR, with its separators, from en-150.
+	f(t, "en-BE", "EUR", -1234567.891,
+		"-€1,234,567.89", "-€1,234,567.89", "-EUR\u00a01,234,567.89")
+	// pt-PT sets the separators of PTE, and needs 2 digits for grouping.
+	f(t, "pt-PT", "PTE", 1234.5,
+		"1234$50\u00a0\u200b", "1234$50\u00a0\u200b", "1234$50\u00a0PTE")
+	f(t, "pt-PT", "PTE", -1234567.891,
+		"-1,234,567$89\u00a0\u200b",
+		"-1,234,567$89\u00a0\u200b",
+		"-1,234,567$89\u00a0PTE")
+	f(t, "en-IN", "INR", -1234567.891,
+		"-₹12,34,567.89", "-₹12,34,567.89", "-INR\u00a012,34,567.89")
+	f(t, "ar-EG", "EGP", 2.5,
+		"\u200f٢٫٥٠\u00a0ج.م.\u200f", "\u200f٢٫٥٠\u00a0E£", "\u200f٢٫٥٠\u00a0EGP")
+	f(t, "ar-EG", "EGP", -1234567.891,
+		"\u061c-\u200f١٬٢٣٤٬٥٦٧٫٨٩\u00a0ج.م.\u200f",
+		"\u061c-\u200f١٬٢٣٤٬٥٦٧٫٨٩\u00a0E£",
+		"\u061c-\u200f١٬٢٣٤٬٥٦٧٫٨٩\u00a0EGP")
+	f(t, "he", "ILS", -1234567.891,
+		"\u200f\u200e-1,234,567.89\u00a0\u200f₪",
+		"\u200f\u200e-1,234,567.89\u00a0\u200f₪",
+		"\u200f\u200e-1,234,567.89\u00a0\u200fILS")
+}
+
+// TestWithSymbol ensures that a no-break space separates the symbol
+// of [Format.WithSymbol] from a digit next to it, unless the character
+// of the symbol next to the digit is a symbol or a separator.
+func TestWithSymbol(t *testing.T) {
+	prefix := newFormat(&format{
+		posPrefix: "¤", negPrefix: "-¤", decimal: ".", nan: "NaN", zero: '0',
+		currency: true, minInt: 1,
+	})
+	suffix := newFormat(&format{
+		posSuffix: "¤", negPrefix: "-", negSuffix: "¤",
+		decimal: ".", nan: "NaN", zero: '0', currency: true, minInt: 1,
+	})
+	// fraction has no integer digits next to the prefix.
+	fraction := newFormat(&format{
+		posPrefix: "¤", negPrefix: "-¤", decimal: ".", zero: '0',
+		currency: true, minFrac: 2, maxFrac: 2,
+	})
+	f := func(t *testing.T, f Format, symbol string, x float64, expect string) {
+		t.Helper()
+		test.RequireEqual(t,
+			expect,
+			str(f.WithSymbol(symbol).Format(x)),
+			"%q %v", symbol, x)
+	}
+
+	f(t, prefix, "CAD", 5, "CAD\u00a05")
+	f(t, prefix, "CAD", -5, "-CAD\u00a05")
+	f(t, prefix, "$US", 5, "$US\u00a05")
+	f(t, prefix, "US$", 5, "US$5")
+	f(t, prefix, "X\u00a0", 5, "X\u00a05")
+	f(t, prefix, "", 5, "5")
+	f(t, prefix, "CAD", math.NaN(), "CADNaN")
+	f(t, suffix, "CAD", 5, "5\u00a0CAD")
+	f(t, suffix, "CAD", -5, "-5\u00a0CAD")
+	f(t, suffix, "US$", 5, "5\u00a0US$")
+	f(t, suffix, "$US", 5, "5$US")
+	f(t, suffix, "CAD", math.NaN(), "NaNCAD")
+	f(t, fraction, "CAD", 0.5, "CAD.50")
+	f(t, fraction, "CAD", 1, "CAD\u00a01.00")
+	// Decimal and percent formats have no currency symbol.
+	en := locale.MustParse("en")
+	f(t, Decimal(en), "CAD", 5, "5")
+	f(t, Percent(en), "CAD", 0.05, "5%")
+	f(t, Format{}, "CAD", 5, "5")
 }
 
 // TestWithFractionDigits ensures that [Format.WithFractionDigits] sets the fraction
@@ -225,8 +341,8 @@ func TestOperands(t *testing.T) {
 	test.RequireEqual(t, plural.Other, cardinal(o))
 }
 
-// TestAllocs ensures that [Decimal], [Percent] and the Append methods of [Format]
-// don't allocate if dst has room.
+// TestAllocs ensures that [Decimal], [Percent], [Currency] and the Append methods
+// of [Format] don't allocate if dst has room.
 func TestAllocs(t *testing.T) {
 	tag := locale.MustParse("ar-EG")
 	var buf [64]byte
@@ -236,6 +352,7 @@ func TestAllocs(t *testing.T) {
 		_, _ = f.AppendInt(buf[:0], math.MinInt64)
 		_, _ = f.AppendUint(buf[:0], math.MaxUint64)
 		_, _ = Percent(tag).AppendFloat(buf[:0], 0.25)
+		_, _ = Currency(tag, currency.EGP).AppendFloat(buf[:0], -1234.5)
 		_, _ = f.Append(buf[:0], float32(-1234.5))
 		_, _ = f.Append(buf[:0], int8(-128))
 	})
@@ -364,6 +481,19 @@ func BenchmarkDecimal(b *testing.B) {
 		b.Run(s, func(b *testing.B) {
 			for b.Loop() {
 				_ = Decimal(tag)
+			}
+		})
+	}
+}
+
+// BenchmarkCurrency measures [Currency] for a common tag, and for one
+// that finds its formats and the symbol through its parents.
+func BenchmarkCurrency(b *testing.B) {
+	for _, s := range [...]string{"de-DE", "de-CH-1901"} {
+		tag := locale.MustParse(s)
+		b.Run(s, func(b *testing.B) {
+			for b.Loop() {
+				_ = Currency(tag, currency.EUR)
 			}
 		})
 	}

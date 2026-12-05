@@ -14,26 +14,37 @@
 // The file numberingSystems.json, from the folder cldr-core/supplemental
 // of [cldr-json], holds the digits of the numbering systems.
 // The file numbers.json holds the data of each locale in its default numbering
-// system: the symbols, the minimum grouping digits and the patterns of the standard
-// decimal and percent formats. It is extracted from the folder
-// cldr-numbers-full/main of cldr-json, where each locale has all of its data,
-// inherited or not. Gennumber embeds both files.
+// system: the symbols, the minimum grouping digits, the patterns of the standard
+// decimal, percent and currency formats, and the pattern and separators
+// of the currencies that have their own, such as EUR in en-150.
+// It holds the currency spacing of the root locale, and of the locales whose
+// spacing differs. It is extracted from the folder cldr-numbers-full/main
+// of cldr-json, where each locale has all of its data, inherited or not.
+// Gennumber embeds both files.
 //
 // # Output
 //
 // Gennumber compiles each pattern with the symbols of its locale into a format,
 // which number_gen.go lists once however many locales share it.
-// It registers each locale under its tag in the canonical form of package locale,
-// with the indexes of its decimal and percent formats. Package number finds
+// Currency formats keep the currency sign ¤, which package number replaces.
+// Gennumber registers each locale under its tag in the canonical form of package
+// locale, with the indexes of its decimal, percent and currency formats and
+// of the formats of the currencies that have their own. Package number finds
 // the formats of other tags through their parent locales. So that common tags
 // take one lookup, gennumber also registers each locale without a region
 // with its likely region, such as en-US for en, and the formats it inherits.
 //
+// As in ICU, a currency takes its pattern and separators from the locale that
+// sets them, and those that locale doesn't set from its currency format:
+// EUR in en-BE has the separators of en-150, not those of en-BE.
+//
 // Gennumber fails if the data has no root locale, if two locales have the
 // same tag, if the digits of a numbering system aren't 10 consecutive code points,
-// or if a pattern uses what package number doesn't support:
+// or if the data uses what package number doesn't support:
 // significant digits, exponents, rounding increments, padding,
-// and the symbols plus, per mille and currency.
+// the symbols plus and per mille, currency signs outside currency formats,
+// currency formats without one currency sign in each subpattern,
+// and currency spacing other than the default of the root locale.
 //
 // # Tests
 //
@@ -49,15 +60,26 @@
 //
 // Extract numbers.json from the folder cldr-numbers-full of the same release:
 //
-//	jq -n --indent 4 '[inputs.main | to_entries[] | .value.numbers as $n
-//	  | $n.defaultNumberingSystem as $ns | {key, value: {
+//	cd cldr-numbers-full/main
+//	jq -n --indent 4 'reduce inputs.main as $m ({}; . * $m) | map_values(.numbers as $n
+//	  | $n.defaultNumberingSystem as $ns | {
 //	    numberingSystem: $ns,
 //	    minimumGroupingDigits: $n.minimumGroupingDigits,
 //	    symbols: ($n["symbols-numberSystem-" + $ns]
-//	      | {decimal, group, percentSign, minusSign, infinity, nan}),
+//	      | {decimal, group, percentSign, minusSign, infinity, nan,
+//	        currencyDecimal, currencyGroup}
+//	      | del(..|nulls)),
 //	    decimalFormat: $n["decimalFormats-numberSystem-" + $ns].standard,
-//	    percentFormat: $n["percentFormats-numberSystem-" + $ns].standard
-//	  }}] | from_entries' cldr-numbers-full/main/*/numbers.json > numbers.json
+//	    percentFormat: $n["percentFormats-numberSystem-" + $ns].standard,
+//	    currencyFormat: $n["currencyFormats-numberSystem-" + $ns].standard,
+//	    currencySpacing: $n["currencyFormats-numberSystem-" + $ns].currencySpacing,
+//	    currencies: ($n.currencies
+//	      | map_values({pattern, decimal, group} | del(..|nulls))
+//	      | with_entries(select(.value != {})))
+//	  } | del(select(.currencies == {}).currencies))
+//	  | .und.currencySpacing as $s
+//	  | map_values(select(.currencySpacing == $s) |= del(.currencySpacing))
+//	  | .und.currencySpacing = $s' */numbers.json */currencies.json > numbers.json
 //
 // Then run go generate ./number. Update the CLDR version in README.md and number/doc.go.
 //

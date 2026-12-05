@@ -36,7 +36,7 @@ var symbols = ModelSymbols{
 func TestCompile(t *testing.T) {
 	f := func(t *testing.T, pattern string, expect format) {
 		t.Helper()
-		var actual format
+		actual := format{currency: expect.currency}
 		test.RequireNoErr(t, compile(&actual, pattern, symbols), "%q", pattern)
 		test.RequireEqual(t, expect, actual, "%q", pattern)
 	}
@@ -60,6 +60,15 @@ func TestCompile(t *testing.T) {
 	})
 	f(t, "''0'%'", format{
 		posPrefix: "'", posSuffix: "%", negPrefix: "\u2212'", negSuffix: "%", minInt: 1,
+	})
+	// A currency format keeps its currency signs.
+	f(t, "¤#,##0.00", format{
+		posPrefix: "¤", negPrefix: "\u2212¤", currency: true,
+		minInt: 1, minFrac: 2, maxFrac: 2, primary: 3, secondary: 3,
+	})
+	f(t, "#,##0.00 ¤;(#,##0.00 ¤)", format{
+		posSuffix: " ¤", negPrefix: "(", negSuffix: " ¤)", currency: true,
+		minInt: 1, minFrac: 2, maxFrac: 2, primary: 3, secondary: 3,
 	})
 }
 
@@ -94,6 +103,19 @@ func TestCompileErr(t *testing.T) {
 	f(t, "0;0+", `unsupported pattern character: '+'`)
 	f(t, "+0;0", `unsupported pattern character: '+'`)
 	f(t, "0+;0", `unsupported pattern character: '+'`)
+
+	// Each subpattern of a currency format has one currency sign.
+	for pattern, expect := range map[string]string{
+		"0":      "0 currency signs",
+		"¤0¤":    "2 currency signs",
+		"¤0;0":   "0 currency signs",
+		"¤0;¤¤0": "2 currency signs",
+		"'¤'0":   "quoted currency sign",
+	} {
+		actual := format{currency: true}
+		err := compile(&actual, pattern, symbols)
+		test.RequireErrContains(t, err, expect, "%q", pattern)
+	}
 }
 
 // TestZeroDigit ensures that [zeroDigit] returns the zero of a numbering system
@@ -132,21 +154,34 @@ var latn = func() *ModelNumberingSystems {
 func numbers(pattern string) ModelNumbers {
 	return ModelNumbers{
 		NumberingSystem: "latn", MinimumGroupingDigits: "1", Symbols: symbols,
-		DecimalFormat: pattern, PercentFormat: "#,##0%",
+		DecimalFormat: pattern, PercentFormat: "#,##0%", CurrencyFormat: "#,##0.00 ¤",
 	}
+}
+
+// root returns the data of the root locale und with the decimal format pattern.
+func root(pattern string) ModelNumbers {
+	n := numbers(pattern)
+	n.CurrencySpacing = &ModelCurrencySpacing{spacing, spacing}
+	return n
 }
 
 // TestWrite ensures that [write] registers every locale, and each locale without
 // a region with its likely region and the formats it inherits,
-// and lists each format once.
+// and lists each format and each list of currency formats once.
 func TestWrite(t *testing.T) {
+	eur := map[string]ModelCurrencyFormat{"EUR": {Pattern: "¤ #,##0.00"}}
+	en, enUS := numbers("#,##0.###"), numbers("0.###")
+	en.Currencies, enUS.Currencies = eur, eur
+	// The format of USD is the currency format of es.
+	es := numbers("0.###")
+	es.Currencies = map[string]ModelCurrencyFormat{"USD": {Decimal: symbols.Decimal}}
 	var b bytes.Buffer
 	test.RequireNoErr(t, write(&b, "number", latn, map[string]ModelNumbers{
-		"und":     numbers("#,##0.###"),
-		"en":      numbers("#,##0.###"),
-		"en-US":   numbers("0.###"),
+		"und":     root("#,##0.###"),
+		"en":      en,
+		"en-US":   enUS,
 		"de-CH":   numbers("0.###"),
-		"es":      numbers("0.###"),
+		"es":      es,
 		"sr-Latn": numbers("0.###"),
 	}))
 	out := b.String()
@@ -167,8 +202,60 @@ func TestWrite(t *testing.T) {
 	test.RequireEqual(t, ids("sr-Latn"), ids("sr-Latn-RS"))
 	// The root locale has no likely region.
 	test.RequireEqual(t, "", ids("und-US"))
-	// The decimal formats #,##0.### and 0.### and the percent format.
-	test.RequireEqual(t, 3, strings.Count(out, "posPrefix:"))
+	// The decimal formats #,##0.### and 0.###, the percent format,
+	// the currency format and that of EUR.
+	test.RequireEqual(t, 5, strings.Count(out, "posPrefix:"))
+	// en and en-US share the list with EUR at index 1. es has none.
+	test.RequireEqual(t, 1, strings.Count(out, `{"EUR", `))
+	test.RequireFalse(t, strings.Contains(out, `"USD"`))
+	test.RequireTrue(t, strings.HasSuffix(ids("en"), " 1},"), ids("en"))
+	test.RequireTrue(t, strings.HasSuffix(ids("en-US"), " 1},"), ids("en-US"))
+	test.RequireTrue(t, strings.HasSuffix(ids("es"), " 0},"), ids("es"))
+}
+
+// TestCurrencyFormatsOf ensures that, as in ICU, a currency takes its pattern
+// and separators from the locale that sets them, and its other symbols from the locale.
+func TestCurrencyFormatsOf(t *testing.T) {
+	en150 := numbers("#,##0.###")
+	en150.Symbols.CurrencyDecimal = "·"
+	en150.Currencies = map[string]ModelCurrencyFormat{"EUR": {Pattern: "¤#,##0.00"}}
+	// en-BE inherits EUR from en-150, and en-DE sets its own decimal separator.
+	enBE := en150
+	enBE.Symbols = ModelSymbols{
+		Decimal: "d", Group: "g", MinusSign: "-", Infinity: "∞", NaN: "NaN",
+	}
+	enDE := enBE
+	enDE.Currencies = map[string]ModelCurrencyFormat{
+		"EUR": {Pattern: "¤#,##0.00", Decimal: ":"},
+	}
+	data := map[string]ModelNumbers{
+		"und": root("#,##0.###"), "en": numbers("#,##0.###"),
+		"en-150": en150, "en-BE": enBE, "en-DE": enDE,
+	}
+	tags := map[string]string{}
+	for k := range data {
+		tags[k] = k
+	}
+	var formats []format
+	id := func(f format) int {
+		formats = append(formats, f)
+		return len(formats) - 1
+	}
+	f := func(t *testing.T, k, decimal, group string) {
+		t.Helper()
+		actual, err := currencyFormatsOf(k, data, tags, latn, id)
+		test.RequireNoErr(t, err)
+		test.RequireEqual(t, 1, len(actual), k)
+		test.RequireEqual(t, "EUR", actual[0].code, k)
+		test.RequireEqual(t, format{
+			posPrefix: "¤", negPrefix: "-¤", decimal: decimal, group: group,
+			nan: "NaN", infinity: "∞", zero: '0', currency: true,
+			minInt: 1, minFrac: 2, maxFrac: 2, primary: 3, secondary: 3, minGrouping: 1,
+		}, formats[actual[0].format], k)
+	}
+
+	f(t, "en-BE", "·", ".")
+	f(t, "en-DE", ":", "g")
 }
 
 // TestWriteErr ensures that [write] fails on incomplete or invalid data.
@@ -179,15 +266,29 @@ func TestWriteErr(t *testing.T) {
 		test.RequireErrContains(t, err, expect)
 	}
 
-	und := numbers("#,##0.###")
-	f(t, map[string]ModelNumbers{"en": und}, "no numbers of the root locale und")
+	und, en := root("#,##0.###"), numbers("#,##0.###")
+	f(t, map[string]ModelNumbers{"en": en}, "no numbers of the root locale und")
 	// A language subtag has at least 2 letters.
-	f(t, map[string]ModelNumbers{"und": und, "e": und}, `"e"`)
+	f(t, map[string]ModelNumbers{"und": und, "e": en}, `"e"`)
 	// iw parses as he.
-	f(t, map[string]ModelNumbers{"und": und, "he": und, "iw": und},
+	f(t, map[string]ModelNumbers{"und": und, "he": en, "iw": en},
 		`locales "he" and "iw" have the same tag`)
 
 	bad := und
+	bad.CurrencySpacing = nil
+	f(t, map[string]ModelNumbers{"und": bad}, "unsupported currencySpacing of und")
+	bad.CurrencySpacing = &ModelCurrencySpacing{spacing, ModelSpacing{}}
+	f(t, map[string]ModelNumbers{"und": bad}, "unsupported currencySpacing of und")
+	f(t, map[string]ModelNumbers{"und": und, "en": und},
+		"en: currencySpacing differs from und")
+	bad = und
+	bad.CurrencyFormat = "0"
+	f(t, map[string]ModelNumbers{"und": bad}, `und: currency format "0"`)
+	bad = en
+	bad.Currencies = map[string]ModelCurrencyFormat{"EUR": {Pattern: "0"}}
+	f(t, map[string]ModelNumbers{"und": und, "en": bad}, `en: EUR: currency format "0"`)
+
+	bad = und
 	bad.NumberingSystem = "arab"
 	f(t, map[string]ModelNumbers{"und": bad}, `und: no numeric numbering system "arab"`)
 	for _, s := range [...]string{"", "0", "x"} {

@@ -1,8 +1,9 @@
-// Package number formats numbers in the decimal and percent [number formats]
-// of locales, with their symbols, digits and grouping:
+// Package number formats numbers in the decimal, percent and currency
+// [number formats] of locales, with their symbols, digits and grouping:
 //
-//	de := number.Decimal(locale.MustParse("de"))
-//	s, _ := de.Format(1234567.891) // 1.234.567,891
+//	de := locale.MustParse("de")
+//	s, _ := number.Decimal(de).Format(1234567.891)          // 1.234.567,891
+//	s, _ = number.Currency(de, currency.EUR).Format(1234.5) // 1.234,50 €
 //
 // Formats use the default numbering system of a locale, such as Arabic-Indic
 // digits in ar-EG, and ignore the keyword nu of a tag.
