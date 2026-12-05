@@ -274,9 +274,14 @@ func spaced(s string, digitAfter bool) bool {
 // appendAffix appends the prefix, if isPrefix, or suffix a with the currency symbol
 // of f for ¤. digit tells whether a digit is next to a.
 func (f Format) appendAffix(dst []byte, a string, isPrefix, digit bool) []byte {
-	if !f.f.currency {
+	if !f.f.currency || a == "" {
 		return append(dst, a...)
 	}
+	return f.appendCurrencyAffix(dst, a, isPrefix, digit)
+}
+
+// appendCurrencyAffix is [Format.appendAffix] for a currency format.
+func (f Format) appendCurrencyAffix(dst []byte, a string, isPrefix, digit bool) []byte {
 	before, after, ok := strings.Cut(a, "¤")
 	if !ok {
 		return append(dst, a...)
@@ -290,6 +295,15 @@ func (f Format) appendAffix(dst []byte, a string, isPrefix, digit bool) []byte {
 		dst = append(dst, currencySpace...)
 	}
 	return append(dst, after...)
+}
+
+// appendString is append(dst, s...), faster if s has one byte,
+// as most separators do.
+func appendString(dst []byte, s string) []byte {
+	if len(s) == 1 {
+		return append(dst, s[0])
+	}
+	return append(dst, s...)
 }
 
 // pow18 is 10¹⁸. The operand I of an integer of more than 18 digits is its last
@@ -340,7 +354,7 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 			o.I = o.I*10 + uint64(c-'0')
 		}
 		if next--; next == 0 && i < width-1 {
-			dst = append(dst, ff.group...)
+			dst = appendString(dst, ff.group)
 			// The last group has the primary size.
 			if next = secondary; width-1-i == primary {
 				next = primary
@@ -354,7 +368,7 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 	frac := max(d.n-d.point, 0)
 	v := max(frac, int(f.minFrac))
 	if v > 0 {
-		dst = append(dst, ff.decimal...)
+		dst = appendString(dst, ff.decimal)
 		for j := range v {
 			c := byte('0')
 			if k := d.point + j; k >= 0 && k < d.n {

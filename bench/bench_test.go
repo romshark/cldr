@@ -290,8 +290,9 @@ func BenchmarkCurrency(b *testing.B) {
 			})
 			b.Run("lib=cldr", func(b *testing.B) {
 				tag, code := locale.MustParse(c.locale), currency.MustParse(c.code)
+				f := number.Currency(tag, code)
 				for b.Loop() {
-					sink, _ = number.Currency(tag, code).FormatFloat(amount)
+					sink, _ = f.FormatFloat(amount)
 				}
 			})
 		})
