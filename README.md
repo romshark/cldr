@@ -59,6 +59,25 @@ s, o = number.Decimal(locale.MustParse("en")).WithFractionDigits(1, 1).Format(1)
 fmt.Println(s, cardinal(o)) // 1.0 other
 ```
 
+## Performance
+
+cldr aims for high performance and zero allocations. Convenient functions have
+non-allocating counterparts, such as `locale.ParseTag` for `locale.Parse`
+and `number.Format.Append` for `number.Format.Format`.
+
+Compared with [x/text](https://pkg.go.dev/golang.org/x/text)
+and [go-playground/locales](https://github.com/go-playground/locales)
+on an Apple M4 Pro with Go 1.27.4:
+
+| Operation | x/text | go-playground | cldr |
+|:-|-:|-:|-:|
+| Parse `en-US` | 151 ns, 3 allocs | | 54 ns, 0 allocs |
+| Parse an Accept-Language header of 5 languages | 984 ns, 23 allocs | | 280 ns, 1 alloc |
+| Cardinal plural category of 11 in Arabic | 9.2 ns, 0 allocs | 3.1 ns, 0 allocs | 1.8 ns, 0 allocs |
+| Format 1234567.891 in German with 2 fraction digits | 269 ns, 12 allocs | 44 ns, 2 allocs | 50 ns, 1 alloc |
+
+See [bench](bench/bench_test.go) for the benchmarks.
+
 ## Updating CLDR
 
 The generators under [internal/cmd](internal/cmd) embed the CLDR data
