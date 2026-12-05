@@ -41,6 +41,7 @@ type localeData struct {
 	eras               uint16 // BC and AD.
 	monthNumerals      uint16 // Roman numerals for numeric months, as in haw.
 	zone               uint16 // Index in [zones].
+	utc                uint16 // The long and short UTC names, each empty if none.
 	zero               rune   // The digit 0 of the locale, followed by 1 to 9 in Unicode.
 }
 
@@ -260,8 +261,18 @@ func (f Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 	case 's':
 		v.clock()
 		return l.appendInt(dst, v.second, n)
-	case 'z': // The localized GMT format in place of the zone name, long for zzzz.
-		_, offset := v.t.Zone()
+	case 'z':
+		// The abbreviation also matches Etc/UTC and a Local zone of UTC.
+		zone, offset := v.t.Zone()
+		if zone == "UTC" && offset == 0 && l.utc != 0 {
+			i := l.utc
+			if n < 4 {
+				i++
+			}
+			if s := name(i); s != "" {
+				return append(dst, s...)
+			}
+		}
 		return l.appendGMT(dst, offset, n < 4)
 	}
 	return dst

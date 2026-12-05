@@ -13,7 +13,7 @@ This Go module provides locale data generated from the
 | Package | Provides |
 |:-|:-|
 | [currency](https://pkg.go.dev/github.com/romshark/cldr/currency) | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency codes, with their fraction digits and their symbols in locales. |
-| [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, with time zones as offsets from GMT. |
+| [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, with UTC by name and other time zones as offsets from GMT. |
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales) and [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags), and [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers. |
 | [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, percent and currency [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
 | [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules): the plural categories of a locale and the category of a number. |
@@ -87,13 +87,13 @@ on an Apple M4 Pro with Go 1.27.4:
 | Format 1234567.891 in German with 2 fraction digits | 260 ns, 12 allocs | 42 ns, 2 allocs | 46 ns, 1 alloc |
 | Format 1234567.891 euros in German | 412 ns, 13 allocs | 44 ns, 2 allocs | 53 ns, 1 alloc |
 | Format a date in the full date format of German | | 36 ns, 1 alloc | 39 ns, 1 alloc |
-| Format a time in the full time format of German | | 39 ns, 1 alloc | 41 ns, 1 alloc |
+| Format a time in the full time format of German | | 37 ns, 1 alloc | 31 ns, 1 alloc |
 
 `number.Currency` takes another 34 ns to look up the format and symbol.
 x/text writes € 1.234.567,89 instead of 1.234.567,89 €.
 `datetime.Date` and `datetime.Time` take another 12 ns to look up the format.
-go-playground writes the abbreviation of the time zone, as in 15:04:05 UTC,
-where cldr writes 15:04:05 GMT+00:00.
+In UTC, go-playground writes 15:04:05 UTC in every locale,
+where cldr writes 15:04:05 Koordinierte Weltzeit in German.
 See [bench](bench/bench_test.go) for the benchmarks.
 
 ## Updating CLDR

@@ -114,7 +114,7 @@ var formats = [...]struct {
 	length datetime.Length
 	gp     func(locales.Translator, time.Time) string
 	// zone reports whether the format writes the zone, which go-playground writes
-	// as an abbreviation, such as UTC, where cldr writes GMT+00:00.
+	// as Go's abbreviation, such as UTC, in every locale.
 	zone bool
 }{
 	{"date=full", datetime.Date, datetime.Full, locales.Translator.FmtDateFull, false},

@@ -6,10 +6,12 @@
 
 import dates from "../../internal/cmd/gendatetime/dates.json" with {type: "json"};
 
-// Offsets with and without minutes, at hours before and after noon.
+// Offsets with and without minutes, at hours before and after noon, and UTC,
+// which formats write by name.
 const times = [
 	["2026-12-05T15:04:05-03:30", "-03:30"],
 	["2027-01-04T09:08:07+01:00", "+01:00"],
+	["2026-12-05T15:04:05Z", "UTC"],
 ];
 const lengths = ["full", "long", "medium", "short"];
 

@@ -9,9 +9,11 @@
 // such as Arabic-Indic digits in ar-EG. They ignore the keywords ca, hc and nu
 // of a tag, and the calendars that some regions prefer, such as Buddhist in Thailand.
 //
-// The full and long time formats write the zone as its offset from GMT,
-// such as GMT-08:00, as CLDR does for zones without a name.
-// Zone names, such as Pacific Standard Time, would take megabytes.
+// The full and long time formats write UTC by name, such as Coordinated Universal
+// Time in English, if the zone abbreviation of a time is UTC, as with [time.Time.UTC].
+// They write other zones as offsets from GMT, such as GMT-08:00, as CLDR does
+// for zones without a name. Zone names, such as Pacific Standard Time,
+// would take megabytes.
 //
 // Based on [CLDR 49].
 //

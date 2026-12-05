@@ -49,7 +49,11 @@
                 "sat": "шэмбэт"
             }
         },
-        "gmtFormat": "ГГС {0}"
+        "gmtFormat": "ГГС {0}",
+        "utc": [
+            "Дунэепсэу сыхьат зэтегъэуцуагъ",
+            "ДСЗ"
+        ]
     },
     "af-NA": {
         "dayPeriods": {
@@ -109,7 +113,11 @@
             "full": "EEEE dd MMMM y",
             "long": "dd MMMM y",
             "medium": "dd MMM y"
-        }
+        },
+        "utc": [
+            "Gekoördineerde universele tyd",
+            "UTC"
+        ]
     },
     "agq": {
         "months": {
@@ -217,7 +225,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Amansan Kɔdinatɛde Berɛ",
+            "UTC"
+        ]
     },
     "am": {
         "months": {
@@ -278,7 +290,11 @@
             "short": "h:mm a"
         },
         "hourFormat": "+HHmm;-HHmm",
-        "gmtFormat": "ጂ ኤም ቲ{0}"
+        "gmtFormat": "ጂ ኤም ቲ{0}",
+        "utc": [
+            "የተቀነባበረ ሁለገብ ሰዓት",
+            "UTC"
+        ]
     },
     "ar-AE": {},
     "ar-BH": {
@@ -534,7 +550,11 @@
             "medium": "h:mm:ss a",
             "short": "h:mm a"
         },
-        "gmtFormat": "غرينتش{0}"
+        "gmtFormat": "غرينتش{0}",
+        "utc": [
+            "التوقيت العالمي المنسق",
+            "التوقيت العالمي"
+        ]
     },
     "as": {
         "digits": "০১২৩৪৫৬৭৮৯",
@@ -592,7 +612,11 @@
             "long": "a h.mm.ss z",
             "medium": "a h.mm.ss",
             "short": "a h.mm"
-        }
+        },
+        "utc": [
+            "সমন্বিত সাৰ্বজনীন সময়",
+            "UTC"
+        ]
     },
     "asa": {
         "months": {
@@ -690,7 +714,11 @@
             "long": "d MMMM 'de' y",
             "medium": "d MMM y",
             "short": "d/M/yy"
-        }
+        },
+        "utc": [
+            "Hora coordinada universal",
+            "UTC"
+        ]
     },
     "az-Cyrl": {
         "months": {
@@ -736,7 +764,11 @@
         },
         "dateFormats": {
             "full": "d MMMM y, EEEE"
-        }
+        },
+        "utc": [
+            "",
+            "UTC"
+        ]
     },
     "az-Latn": {},
     "az": {
@@ -786,7 +818,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "dd.MM.yy"
-        }
+        },
+        "utc": [
+            "Koordinasiya edilmiş ümumdünya vaxtı",
+            "UTC"
+        ]
     },
     "ba": {
         "months": {
@@ -835,7 +871,11 @@
             "long": "d MMMM, y 'й'.",
             "medium": "d MMM, y 'й'.",
             "short": "dd.MM.y"
-        }
+        },
+        "utc": [
+            "Координацияланған универсаль ваҡыт",
+            "UTC"
+        ]
     },
     "bal-Latn": {
         "months": {
@@ -883,7 +923,11 @@
             "long": "hh:mm:ss a zzz",
             "medium": "hh:mm:ss a",
             "short": "hh:mm a"
-        }
+        },
+        "utc": [
+            "Hamdárén Jaháni wahd",
+            "UTC"
+        ]
     },
     "bas": {
         "months": {
@@ -985,7 +1029,11 @@
         },
         "timeFormats": {
             "full": "HH:mm:ss, zzzz"
-        }
+        },
+        "utc": [
+            "Універсальны каардынаваны час",
+            "UTC"
+        ]
     },
     "bem": {
         "months": {
@@ -1131,7 +1179,11 @@
             "medium": "H:mm:ss",
             "short": "H:mm"
         },
-        "gmtFormat": "Гринуич{0}"
+        "gmtFormat": "Гринуич{0}",
+        "utc": [
+            "Координирано универсално време",
+            "UTC"
+        ]
     },
     "bgc": {
         "digits": "०१२३४५६७८९",
@@ -1185,7 +1237,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "कॉर्डिनेटेड यूनिवर्सल टाइम",
+            "यूटीसी"
+        ]
     },
     "bho": {
         "digits": "०१२३४५६७८९",
@@ -1239,7 +1295,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "समन्वित वैश्विक समय",
+            "यूटीसी"
+        ]
     },
     "blo": {
         "months": {
@@ -1289,7 +1349,11 @@
             "medium": "MMM d/y",
             "short": "M/d/y"
         },
-        "gmtFormat": "{0} Gk"
+        "gmtFormat": "{0} Gk",
+        "utc": [
+            "Ɖulinya aŋunii kaakɔŋkɔŋɔ̀",
+            "ƉAK"
+        ]
     },
     "bm": {
         "months": {
@@ -1410,7 +1474,11 @@
             "medium": "h:mm:ss a",
             "short": "h:mm a"
         },
-        "gmtFormat": "GMT {0}"
+        "gmtFormat": "GMT {0}",
+        "utc": [
+            "স্থানাংকিত আন্তর্জাতিক সময়",
+            "ইউটিসি"
+        ]
     },
     "bo-IN": {
         "dayPeriods": {
@@ -1520,7 +1588,11 @@
             "medium": "d MMM y",
             "short": "dd/MM/y"
         },
-        "gmtFormat": "UTC{0}"
+        "gmtFormat": "UTC{0}",
+        "utc": [
+            "amzer hollvedel kenurzhiet",
+            "UTC"
+        ]
     },
     "brx": {
         "months": {
@@ -1580,7 +1652,11 @@
             "medium": "a h:mm:ss",
             "short": "a नि h:mm"
         },
-        "gmtFormat": "जि.एम.ति {0}"
+        "gmtFormat": "जि.एम.ति {0}",
+        "utc": [
+            "गोरोबहोनाय मुलुगनां सम",
+            "इउ टि सि"
+        ]
     },
     "bs-Cyrl": {
         "months": {
@@ -1617,7 +1693,11 @@
             "short": "d.M.yy."
         },
         "hourFormat": "+HH:mm;-HH:mm",
-        "gmtFormat": "GMT{0}"
+        "gmtFormat": "GMT{0}",
+        "utc": [
+            "Координисано универзално вријеме",
+            "UTC"
+        ]
     },
     "bs-Latn": {},
     "bs": {
@@ -1669,7 +1749,11 @@
             "short": "d. M. y."
         },
         "hourFormat": "+HH:mm; -HH:mm",
-        "gmtFormat": "GMT {0}"
+        "gmtFormat": "GMT {0}",
+        "utc": [
+            "Koordinirano svjetsko vrijeme",
+            "UTC"
+        ]
     },
     "bua": {
         "months": {
@@ -1771,7 +1855,11 @@
             "long": "H:mm:ss z",
             "medium": "H:mm:ss",
             "short": "H:mm"
-        }
+        },
+        "utc": [
+            "Temps universal coordinat",
+            "UTC"
+        ]
     },
     "ccp-IN": {},
     "ccp": {
@@ -1833,7 +1921,11 @@
             "medium": "h:mm:ss a",
             "short": "h:mm a"
         },
-        "gmtFormat": "GMT {0}"
+        "gmtFormat": "GMT {0}",
+        "utc": [
+            "𑄘𑄇𑄴𑄘𑄨𑄠 𑄛𑄨𑄖𑄴𑄗𑄨𑄟𑄨𑄢𑄴 𑄃𑄧𑄇𑄴𑄖𑄧",
+            "UTC"
+        ]
     },
     "ce": {
         "months": {
@@ -1936,7 +2028,11 @@
             "medium": "h:mm:ss a",
             "short": "h:mm a"
         },
-        "gmtFormat": "GMT {0}"
+        "gmtFormat": "GMT {0}",
+        "utc": [
+            "Coordinated Universal Time",
+            "UTC"
+        ]
     },
     "cgg": {
         "months": {
@@ -2044,7 +2140,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "ᎢᎩᏠᏱ ᏂᎦᏓ ᎠᏟᎢᎵᏒ",
+            "UTC"
+        ]
     },
     "ckb-IR": {
         "timeFormats": {
@@ -2169,7 +2269,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "ⲡⲥⲏⲟⲩ ⲛ̀ⲕⲁⲑⲟⲗⲓⲕⲟⲛ",
+            "UTC"
+        ]
     },
     "cs": {
         "months": {
@@ -2211,7 +2315,11 @@
             "medium": "H:mm:ss",
             "short": "H:mm"
         },
-        "hourFormat": "+H:mm;-H:mm"
+        "hourFormat": "+H:mm;-H:mm",
+        "utc": [
+            "koordinovaný světový čas",
+            "UTC"
+        ]
     },
     "csw": {
         "months": {
@@ -2317,7 +2425,11 @@
         "timeFormats": {
             "full": "HH:mm:ss (zzzz)",
             "long": "HH:mm:ss (z)"
-        }
+        },
+        "utc": [
+            "Пӗтӗм тӗнчери килӗштернӗ вӑхӑт",
+            "UTC"
+        ]
     },
     "cy": {
         "months": {
@@ -2366,7 +2478,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "Amser Cyffredniol Cydlynol",
+            "UTC"
+        ]
     },
     "da-GL": {},
     "da": {
@@ -2423,7 +2539,11 @@
             "medium": "HH.mm.ss",
             "short": "HH.mm"
         },
-        "hourFormat": "+HH.mm;-HH.mm"
+        "hourFormat": "+HH.mm;-HH.mm",
+        "utc": [
+            "Koordineret universaltid",
+            "UTC"
+        ]
     },
     "dav": {
         "months": {
@@ -2525,7 +2645,11 @@
             "long": "d. MMMM y",
             "medium": "dd.MM.y",
             "short": "dd.MM.yy"
-        }
+        },
+        "utc": [
+            "Koordinierte Weltzeit",
+            "UTC"
+        ]
     },
     "dje": {
         "months": {
@@ -2633,7 +2757,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "तालमेली आलमी समां",
+            "-"
+        ]
     },
     "dsb": {
         "months": {
@@ -2674,7 +2802,11 @@
             "long": "H:mm:ss z",
             "medium": "H:mm:ss",
             "short": "H:mm"
-        }
+        },
+        "utc": [
+            "koordiněrowany swětowy cas",
+            "UTC"
+        ]
     },
     "dua": {
         "months": {
@@ -2949,7 +3081,11 @@
             "medium": "a 'ga' h:mm:ss",
             "short": "a 'ga' h:mm"
         },
-        "gmtFormat": "{0} GMT"
+        "gmtFormat": "{0} GMT",
+        "utc": [
+            "Xexeme gaƒoƒoɖoanyi me",
+            "UTC"
+        ]
     },
     "el-CY": {},
     "el-polyton": {
@@ -3021,7 +3157,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Συντονισμένη Παγκόσμια Ώρα",
+            "UTC"
+        ]
     },
     "en-001": {
         "months": {
@@ -5135,7 +5275,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Coordinated Universal Time",
+            "UTC"
+        ]
     },
     "eo": {
         "months": {
@@ -5184,7 +5328,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y"
         },
-        "gmtFormat": "UTC{0}"
+        "gmtFormat": "UTC{0}",
+        "utc": [
+            "universala tempo kunordigita",
+            "UTC"
+        ]
     },
     "es-419": {
         "months": {
@@ -5201,7 +5349,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-AR": {
         "months": {
@@ -5214,7 +5366,11 @@
             "long": "HH:mm:ss z",
             "medium": "HH:mm:ss",
             "short": "HH:mm"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-BO": {
         "months": {
@@ -5234,7 +5390,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-BR": {
         "months": {
@@ -5247,7 +5407,11 @@
             "long": "HH:mm:ss z",
             "medium": "HH:mm:ss",
             "short": "HH:mm"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-BZ": {
         "months": {
@@ -5260,7 +5424,11 @@
             "long": "HH:mm:ss z",
             "medium": "HH:mm:ss",
             "short": "HH:mm"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-CL": {
         "months": {},
@@ -5273,7 +5441,11 @@
             "long": "HH:mm:ss z",
             "medium": "HH:mm:ss",
             "short": "HH:mm"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-CO": {
         "months": {},
@@ -5290,7 +5462,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-CR": {
         "months": {
@@ -5307,7 +5483,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-CU": {
         "months": {
@@ -5324,7 +5504,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-DO": {
         "months": {
@@ -5341,7 +5525,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-EA": {},
     "es-EC": {
@@ -5359,7 +5547,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-GQ": {},
     "es-GT": {
@@ -5377,7 +5569,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-HN": {
         "months": {
@@ -5398,7 +5594,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-IC": {},
     "es-MX": {
@@ -5419,7 +5619,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-NI": {
         "months": {
@@ -5436,7 +5640,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-PA": {
         "months": {},
@@ -5453,7 +5661,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-PE": {
         "months": {
@@ -5487,7 +5699,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-PH": {
         "dayPeriods": {
@@ -5516,7 +5732,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-PY": {
         "months": {
@@ -5540,7 +5760,11 @@
             "long": "HH:mm:ss z",
             "medium": "HH:mm:ss",
             "short": "HH:mm"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-SV": {
         "months": {
@@ -5557,7 +5781,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-US": {
         "months": {
@@ -5577,7 +5805,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-UY": {
         "months": {
@@ -5604,7 +5836,11 @@
             "long": "HH:mm:ss z",
             "medium": "HH:mm:ss",
             "short": "HH:mm"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es-VE": {
         "months": {
@@ -5632,7 +5868,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "es": {
         "months": {
@@ -5687,7 +5927,11 @@
             "long": "H:mm:ss z",
             "medium": "H:mm:ss",
             "short": "H:mm"
-        }
+        },
+        "utc": [
+            "tiempo universal coordinado",
+            "UTC"
+        ]
     },
     "et": {
         "months": {
@@ -5738,7 +5982,11 @@
             "short": "dd.MM.yy"
         },
         "hourFormat": "+HH:mm;−HH:mm",
-        "gmtFormat": "GMT {0}"
+        "gmtFormat": "GMT {0}",
+        "utc": [
+            "Koordineeritud maailmaaeg",
+            "UTC"
+        ]
     },
     "eu": {
         "months": {
@@ -5792,7 +6040,11 @@
             "full": "HH:mm:ss (zzzz)",
             "long": "HH:mm:ss (z)"
         },
-        "hourFormat": "+HH:mm;–HH:mm"
+        "hourFormat": "+HH:mm;–HH:mm",
+        "utc": [
+            "ordu unibertsal koordinatua",
+            "UTC"
+        ]
     },
     "ewo": {
         "months": {
@@ -5931,7 +6183,11 @@
             "short": "H:mm"
         },
         "hourFormat": "‎+HH:mm;‎−HH:mm",
-        "gmtFormat": "{0} گرینویچ"
+        "gmtFormat": "{0} گرینویچ",
+        "utc": [
+            "زمان هماهنگ جهانی",
+            "UTC"
+        ]
     },
     "ff-Adlm-BF": {},
     "ff-Adlm-CM": {},
@@ -6048,7 +6304,11 @@
             "medium": "d MMM⹁ y",
             "short": "d-M-y"
         },
-        "gmtFormat": "𞤑𞤖𞤘{0}"
+        "gmtFormat": "𞤑𞤖𞤘{0}",
+        "utc": [
+            "𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤭𞤤𞥆𞤢𞤲𞤳𞤮𞥅𞤪𞤫 𞤊𞤮𞤲𞤣𞤢𞥄𞤲𞤣𞤫",
+            "𞤑𞤖𞤊"
+        ]
     },
     "ff-Latn-BF": {},
     "ff-Latn-CM": {},
@@ -6207,7 +6467,11 @@
             "short": "H.mm"
         },
         "hourFormat": "+H.mm;-H.mm",
-        "gmtFormat": "UTC{0}"
+        "gmtFormat": "UTC{0}",
+        "utc": [
+            "UTC-yleisaika",
+            "UTC"
+        ]
     },
     "fil": {
         "months": {
@@ -6266,7 +6530,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Coordinated Universal Time",
+            "UTC"
+        ]
     },
     "fo-DK": {},
     "fo": {
@@ -6302,7 +6570,11 @@
             "long": "d. MMMM y",
             "medium": "dd.MM.y",
             "short": "dd.MM.yy"
-        }
+        },
+        "utc": [
+            "Samskipað heimstíð",
+            "UTC"
+        ]
     },
     "fr-BE": {
         "dateFormats": {
@@ -6330,7 +6602,11 @@
             "long": "HH 'h' mm 'min' ss 's' z",
             "medium": "HH 'h' mm 'min' ss 's'",
             "short": "HH 'h' mm"
-        }
+        },
+        "utc": [
+            "temps universel coordonné",
+            "UTC"
+        ]
     },
     "fr-CD": {},
     "fr-CF": {},
@@ -6514,7 +6790,11 @@
             "short": "dd/MM/y"
         },
         "hourFormat": "+HH:mm;−HH:mm",
-        "gmtFormat": "UTC{0}"
+        "gmtFormat": "UTC{0}",
+        "utc": [
+            "temps universel coordonné",
+            "TU"
+        ]
     },
     "fur": {
         "months": {
@@ -6598,7 +6878,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "dd-MM-yy"
-        }
+        },
+        "utc": [
+            "Koördinearre Wrâldtiid",
+            "UTC"
+        ]
     },
     "ga-GB": {},
     "ga": {
@@ -6649,7 +6933,11 @@
             "medium": "d MMM y",
             "short": "d/M/yy"
         },
-        "gmtFormat": "MAG{0}"
+        "gmtFormat": "MAG{0}",
+        "utc": [
+            "Am Uilíoch Lárnach",
+            "AUL"
+        ]
     },
     "gaa": {
         "months": {
@@ -6702,7 +6990,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Be Ni Maji Ni Yɔɔ Jeŋ Fɛɛ Kɛtsuɔ Nii",
+            "UTC"
+        ]
     },
     "gd": {
         "months": {
@@ -6751,7 +7043,11 @@
             "long": "d'mh' MMMM y",
             "medium": "d'mh' MMM y",
             "short": "dd/MM/y"
-        }
+        },
+        "utc": [
+            "Àm Uile-choitcheann Co-òrdanaichte",
+            "UTC"
+        ]
     },
     "gl": {
         "months": {
@@ -6800,7 +7096,11 @@
             "long": "d 'de' MMMM 'de' y",
             "medium": "d 'de' MMM 'de' y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "hora universal coordinada",
+            "UTC"
+        ]
     },
     "gsw-FR": {},
     "gsw-LI": {},
@@ -6896,7 +7196,11 @@
             "long": "hh:mm:ss a z",
             "medium": "hh:mm:ss a",
             "short": "hh:mm a"
-        }
+        },
+        "utc": [
+            "સંકલિત યુનિવર્સલ સમય",
+            "UTC"
+        ]
     },
     "guz": {
         "months": {
@@ -7050,7 +7354,11 @@
             "long": "d MMMM, y",
             "medium": "d MMM, y",
             "short": "d/M/yy"
-        }
+        },
+        "utc": [
+            "Hadewa Lokaci na Duniya",
+            "UTC"
+        ]
     },
     "haw": {
         "months": {
@@ -7169,7 +7477,11 @@
             "short": "H:mm"
         },
         "hourFormat": "‎+HH:mm;-HH:mm‎",
-        "gmtFormat": "GMT{0}‎"
+        "gmtFormat": "GMT{0}‎",
+        "utc": [
+            "זמן אוניברסלי מתואם",
+            "UTC"
+        ]
     },
     "hi-Latn": {
         "months": {
@@ -7227,7 +7539,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Coordinated Universal Time",
+            "UTC"
+        ]
     },
     "hi": {
         "months": {
@@ -7288,7 +7604,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "समन्वित वैश्विक समय",
+            "UTC"
+        ]
     },
     "hr-BA": {
         "dateFormats": {
@@ -7346,7 +7666,11 @@
         "timeFormats": {
             "full": "HH:mm:ss (zzzz)"
         },
-        "hourFormat": "+HH:mm; -HH:mm"
+        "hourFormat": "+HH:mm; -HH:mm",
+        "utc": [
+            "koordinirano svjetsko vrijeme",
+            "UTC"
+        ]
     },
     "hsb": {
         "months": {
@@ -7387,7 +7711,11 @@
             "long": "H:mm:ss z",
             "medium": "H:mm:ss",
             "short": "H:mm 'hodź'."
-        }
+        },
+        "utc": [
+            "koordinowany swětowy čas",
+            "UTC"
+        ]
     },
     "hu": {
         "months": {
@@ -7442,7 +7770,11 @@
             "long": "H:mm:ss z",
             "medium": "H:mm:ss",
             "short": "H:mm"
-        }
+        },
+        "utc": [
+            "koordinált világidő",
+            "UTC"
+        ]
     },
     "hy": {
         "months": {
@@ -7491,7 +7823,11 @@
             "long": "y թ. MMMM d",
             "medium": "y թ. MMM d",
             "short": "dd.MM.yy"
-        }
+        },
+        "utc": [
+            "Համաշխարհային կոորդինացված ժամանակ",
+            "UTC"
+        ]
     },
     "ia": {
         "months": {
@@ -7540,7 +7876,11 @@
             "long": "d 'de' MMMM y",
             "medium": "d MMM y",
             "short": "dd-MM-y"
-        }
+        },
+        "utc": [
+            "Universal Tempore Coordinate",
+            "UTC"
+        ]
     },
     "id": {
         "months": {
@@ -7596,7 +7936,11 @@
             "medium": "HH.mm.ss",
             "short": "HH.mm"
         },
-        "hourFormat": "+HH.mm;-HH.mm"
+        "hourFormat": "+HH.mm;-HH.mm",
+        "utc": [
+            "Waktu Universal Terkoordinasi",
+            "UTC"
+        ]
     },
     "ie": {
         "months": {
@@ -7695,7 +8039,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "d/M/yy"
-        }
+        },
+        "utc": [
+            "Nhazi Oge Ụwa Niile",
+            "UTC"
+        ]
     },
     "ii": {
         "months": {
@@ -7788,7 +8136,11 @@
             "long": "d. MMMM y",
             "medium": "d. MMM y",
             "short": "d.M.y"
-        }
+        },
+        "utc": [
+            "Samræmdur alþjóðlegur tími",
+            "UTC"
+        ]
     },
     "it-CH": {
         "dateFormats": {
@@ -7845,7 +8197,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "Tempo coordinato universale",
+            "UTC"
+        ]
     },
     "ja": {
         "days": {
@@ -7870,7 +8226,11 @@
             "long": "H:mm:ss z",
             "medium": "H:mm:ss",
             "short": "H:mm"
-        }
+        },
+        "utc": [
+            "協定世界時",
+            "UTC"
+        ]
     },
     "jgo": {
         "months": {
@@ -8014,7 +8374,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "dd-MM-y"
-        }
+        },
+        "utc": [
+            "Wektu Universal Kakoordhinasi",
+            "UTC"
+        ]
     },
     "ka": {
         "months": {
@@ -8063,7 +8427,11 @@
             "long": "d MMMM, y",
             "medium": "d MMM. y",
             "short": "dd.MM.yy"
-        }
+        },
+        "utc": [
+            "მსოფლიო კოორდინირებული დრო",
+            "UTC"
+        ]
     },
     "kab": {
         "months": {
@@ -8216,7 +8584,11 @@
                 "sat": "щэбэт"
             }
         },
-        "gmtFormat": "ГКС {0}"
+        "gmtFormat": "ГКС {0}",
+        "utc": [
+            "Дунейпсэ сыхьат зэтегъэува",
+            "ДСЗ"
+        ]
     },
     "kde": {
         "months": {
@@ -8314,7 +8686,11 @@
             "long": "d 'di' MMMM 'di' y",
             "medium": "d MMM y",
             "short": "dd/MM/y"
-        }
+        },
+        "utc": [
+            "Ora Universal Kordenadu",
+            "UTC"
+        ]
     },
     "kek": {
         "months": {
@@ -8363,7 +8739,11 @@
             "long": "d, MMMM, y",
             "medium": "d, MMM, y",
             "short": "d/M/yy"
-        }
+        },
+        "utc": [
+            "Xhoonal li Komonil Ruchichʼochʼ",
+            "UTC"
+        ]
     },
     "kgp": {
         "months": {
@@ -8412,7 +8792,11 @@
             "long": "d 'ne' MMMM, y",
             "medium": "d 'ne' MMM, y",
             "short": "dd/MM/y"
-        }
+        },
+        "utc": [
+            "Ga-kar Óra Vẽnh-krén-ja",
+            "UTC"
+        ]
     },
     "khq": {
         "months": {
@@ -8510,7 +8894,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "dd/MM/y"
-        }
+        },
+        "utc": [
+            "Mũbango wa Ithaa rĩa Thĩ",
+            "MIT"
+        ]
     },
     "kk-Arab": {
         "months": {
@@ -8559,7 +8947,11 @@
             "long": "y، d-MMMM",
             "medium": "y، d-MMM",
             "short": "dd-MM-y"
-        }
+        },
+        "utc": [
+            "دۇنيەجۇزىلىك ۇيلەستىرىلگەن ۋاقىت",
+            "دۇنيەجۇزىلىك ۋاقىت"
+        ]
     },
     "kk-Cyrl": {},
     "kk-KZ": {},
@@ -8610,7 +9002,11 @@
             "long": "y 'ж'. d MMMM",
             "medium": "y 'ж'. dd MMM",
             "short": "dd.MM.yy"
-        }
+        },
+        "utc": [
+            "Дүниежүзілік үйлестірілген уақыт",
+            "UTC"
+        ]
     },
     "kkj": {
         "months": {
@@ -8815,7 +9211,11 @@
             "medium": "h:mm:ss a",
             "short": "h:mm a"
         },
-        "gmtFormat": "ម៉ោង​សកល {0}"
+        "gmtFormat": "ម៉ោង​សកល {0}",
+        "utc": [
+            "ម៉ោងសកលដែលមានការសម្រួល",
+            "UTC"
+        ]
     },
     "kn": {
         "months": {
@@ -8874,7 +9274,11 @@
             "long": "hh:mm:ss a z",
             "medium": "hh:mm:ss a",
             "short": "hh:mm a"
-        }
+        },
+        "utc": [
+            "ಸಂಘಟಿತ ಸಾರ್ವತ್ರಿಕ ಸಮಯ",
+            "UTC"
+        ]
     },
     "ko-CN": {
         "timeFormats": {
@@ -8928,7 +9332,11 @@
             "long": "a h시 m분 s초 z",
             "medium": "a h:mm:ss",
             "short": "a h:mm"
-        }
+        },
+        "utc": [
+            "협정 세계시",
+            "UTC"
+        ]
     },
     "kok-Deva": {},
     "kok-Latn": {
@@ -8983,7 +9391,11 @@
             "long": "a h:mm:ss z",
             "medium": "a h:mm:ss",
             "short": "a h:mm"
-        }
+        },
+        "utc": [
+            "Vixvacho Somonvoyit Vell",
+            "UTC"
+        ]
     },
     "kok": {
         "months": {
@@ -9042,7 +9454,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "समन्वित वैश्विक वेळ",
+            "यूटीसी"
+        ]
     },
     "ks-Arab": {},
     "ks-Deva": {
@@ -9100,7 +9516,11 @@
             "medium": "a h:mm:ss",
             "short": "a h:mm"
         },
-        "gmtFormat": "जी एम टी {0}"
+        "gmtFormat": "जी एम टी {0}",
+        "utc": [
+            "कोऑर्डनैटिड यूनवर्सल वख",
+            "यू टी सी"
+        ]
     },
     "ks": {
         "digits": "۰۱۲۳۴۵۶۷۸۹",
@@ -9160,7 +9580,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "کوآرڈنیٹڈ یونیورسل وَکھ",
+            "-"
+        ]
     },
     "ksb": {
         "months": {
@@ -9360,7 +9784,11 @@
             "long": "d'ê' MMMM'a' y'an'",
             "medium": "d MMM, y",
             "short": "dd.MM.y"
-        }
+        },
+        "utc": [
+            "Saeta Gerdûnî ya Hevdemî",
+            "SGH"
+        ]
     },
     "kw": {
         "months": {
@@ -9450,7 +9878,11 @@
         "dayPeriods": {
             "am": "ए एम",
             "pm": "पी एम"
-        }
+        },
+        "utc": [
+            "",
+            "UTC"
+        ]
     },
     "kxv-Latn": {},
     "kxv-Orya": {
@@ -9498,7 +9930,11 @@
         "dayPeriods": {
             "am": "ଏ ଏମ",
             "pm": "ପି ଏମ"
-        }
+        },
+        "utc": [
+            "ସମାନି ଜାଗା ପ୍ରୁତି ବେଲା",
+            "UTC"
+        ]
     },
     "kxv-Telu": {
         "months": {
@@ -9545,7 +9981,11 @@
         "dayPeriods": {
             "am": "ఎ ఎమ్",
             "pm": "పి ఎమ్"
-        }
+        },
+        "utc": [
+            "సమన్వయ సార్వజనీన సమయం",
+            "UTC"
+        ]
     },
     "kxv": {
         "months": {
@@ -9604,7 +10044,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "smani jaga pruti belā",
+            "UTC"
+        ]
     },
     "ky": {
         "months": {
@@ -9653,7 +10097,11 @@
             "long": "y-'ж'., d-MMMM",
             "medium": "y-'ж'., d-MMM",
             "short": "dd.MM.yy"
-        }
+        },
+        "utc": [
+            "Бирдиктүү дүйнөлүк убакыт",
+            "UTC"
+        ]
     },
     "lag": {
         "months": {
@@ -9850,7 +10298,11 @@
             "medium": "d MMM 'do' y",
             "short": "dd/MM/yy"
         },
-        "hourFormat": "+HH:mm;−HH:mm"
+        "hourFormat": "+HH:mm;−HH:mm",
+        "utc": [
+            "tempo universale coordinou",
+            "UTC"
+        ]
     },
     "lkt": {
         "months": {
@@ -9958,7 +10410,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "dd.MM.yy"
-        }
+        },
+        "utc": [
+            "Tëmp coordiné universal",
+            "UTC"
+        ]
     },
     "lmo": {
         "months": {
@@ -10001,7 +10457,11 @@
                 "fri": "venerdì",
                 "sat": "sabet"
             }
-        }
+        },
+        "utc": [
+            "Temp Universàl Coordinàa",
+            "UTC"
+        ]
     },
     "ln-AO": {},
     "ln-CF": {},
@@ -10108,7 +10568,11 @@
             "long": "H ໂມງ m ນາທີ ss ວິນາທີ z",
             "medium": "H:mm:ss",
             "short": "H:mm"
-        }
+        },
+        "utc": [
+            "ເວລາສາກົນເຊີງພິກັດ",
+            "UTC"
+        ]
     },
     "lrc-IQ": {
         "dayPeriods": {
@@ -10188,7 +10652,11 @@
             "long": "y 'm'. MMMM d 'd'.",
             "medium": "y-MM-dd"
         },
-        "hourFormat": "+HH:mm;−HH:mm"
+        "hourFormat": "+HH:mm;−HH:mm",
+        "utc": [
+            "pasaulio suderintasis laikas",
+            "UTC"
+        ]
     },
     "lu": {
         "months": {
@@ -10384,7 +10852,11 @@
             "long": "y. 'gada' d. MMMM",
             "medium": "y. 'gada' d. MMM",
             "short": "dd.MM.yy"
-        }
+        },
+        "utc": [
+            "Universālais koordinētais laiks",
+            "UTC"
+        ]
     },
     "mai": {
         "months": {
@@ -10444,7 +10916,11 @@
             "medium": "h:mm:ss a",
             "short": "h:mm a"
         },
-        "gmtFormat": "जीएमटी{0}"
+        "gmtFormat": "जीएमटी{0}",
+        "utc": [
+            "कोर्डिनेटेड यूनिवर्सल टाइम",
+            "यूटीसी"
+        ]
     },
     "mas-TZ": {},
     "mas": {
@@ -10793,7 +11269,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Wā Aonui Kōtuitui",
+            "UTC"
+        ]
     },
     "mk": {
         "months": {
@@ -10842,7 +11322,11 @@
             "long": "d MMMM y 'г'.",
             "medium": "d MMM y 'г'.",
             "short": "d.M.y 'г'."
-        }
+        },
+        "utc": [
+            "Координирано универзално време",
+            "UTC"
+        ]
     },
     "ml": {
         "months": {
@@ -10898,7 +11382,11 @@
             "long": "z h:mm:ss a",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "കോർഡിനേറ്റഡ് യൂണിവേഴ്‌സൽ സമയം",
+            "യു.ടി.സി."
+        ]
     },
     "mn": {
         "months": {
@@ -10951,7 +11439,11 @@
         "timeFormats": {
             "full": "HH:mm:ss (zzzz)",
             "long": "HH:mm:ss (z)"
-        }
+        },
+        "utc": [
+            "Олон улсын зохицуулалттай цаг",
+            "UTC"
+        ]
     },
     "mni-Beng": {},
     "mni": {
@@ -11013,7 +11505,11 @@
             "medium": "h:mm:ss a",
             "short": "h:mm a"
         },
-        "gmtFormat": "জি এম টি {0}"
+        "gmtFormat": "জি এম টি {0}",
+        "utc": [
+            "কোওর্দিনেটেদ য়ুনিভর্সেল টাইম",
+            "UTC"
+        ]
     },
     "mr": {
         "digits": "०१२३४५६७८९",
@@ -11074,7 +11570,11 @@
             "medium": "h:mm:ss a",
             "short": "h:mm a"
         },
-        "gmtFormat": "[GMT]{0}"
+        "gmtFormat": "[GMT]{0}",
+        "utc": [
+            "समन्वित वैश्विक वेळ",
+            "UTC"
+        ]
     },
     "ms-BN": {
         "dateFormats": {
@@ -11152,7 +11652,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Waktu Universal Selaras",
+            "UTC"
+        ]
     },
     "mt": {
         "months": {
@@ -11304,7 +11808,11 @@
             "long": "z HH:mm:ss",
             "medium": "H:mm:ss",
             "short": "H:mm"
-        }
+        },
+        "utc": [
+            "ညှိထားသည့် ကမ္ဘာ့ စံတော်ချိန်",
+            "UTC"
+        ]
     },
     "mzn": {
         "digits": "۰۱۲۳۴۵۶۷۸۹",
@@ -11446,7 +11954,11 @@
             "long": "d. MMMM y",
             "medium": "d. MMM y",
             "short": "dd.MM.y"
-        }
+        },
+        "utc": [
+            "koordinert universaltid",
+            "UTC"
+        ]
     },
     "nd": {
         "months": {
@@ -11600,7 +12112,11 @@
         },
         "dateFormats": {
             "short": "yy/M/d"
-        }
+        },
+        "utc": [
+            "समन्वित विश्व समय",
+            "यूटीसी"
+        ]
     },
     "nl-AW": {},
     "nl-BE": {
@@ -11659,7 +12175,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "dd-MM-y"
-        }
+        },
+        "utc": [
+            "gecoördineerde wereldtijd",
+            "UTC"
+        ]
     },
     "nmg": {
         "months": {
@@ -11757,7 +12277,11 @@
             "long": "d. MMMM y",
             "medium": "d. MMM y",
             "short": "dd.MM.y"
-        }
+        },
+        "utc": [
+            "koordinert universaltid",
+            "UTC"
+        ]
     },
     "nnh": {
         "months": {
@@ -11855,7 +12379,11 @@
             "long": "d. MMMM y",
             "medium": "d. MMM y",
             "short": "dd.MM.y"
-        }
+        },
+        "utc": [
+            "koordinert universaltid",
+            "UTC"
+        ]
     },
     "nqo": {
         "digits": "߀߁߂߃߄߅߆߇߈߉",
@@ -11900,7 +12428,11 @@
                 "sat": "ߞߍ߲ߘߍߟߏ߲"
             }
         },
-        "gmtFormat": "ߜ߭ߕߖ{0}"
+        "gmtFormat": "ߜ߭ߕߖ{0}",
+        "utc": [
+            "ߖߊ߯ߓߊ߫ ߕߎߡߘߊ߫ ߘߏ߲߬ߖߟߎ߬ߡߊ߬ߣߍ߲",
+            "UTC"
+        ]
     },
     "nso": {
         "months": {
@@ -11943,7 +12475,11 @@
                 "fri": "Labohlano",
                 "sat": "Mokibelo"
             }
-        }
+        },
+        "utc": [
+            "Nako ya Legohle yeo e Rulagantšwego",
+            "UTC"
+        ]
     },
     "nus": {
         "months": {
@@ -12163,7 +12699,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Sa’aatii Idil-Addunyaa Qindaa’e",
+            "UTC"
+        ]
     },
     "or": {
         "months": {
@@ -12222,7 +12762,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "ସମନ୍ୱିତ ସାର୍ବଜନୀନ ସମୟ",
+            "UTC"
+        ]
     },
     "os-RU": {},
     "os": {
@@ -12320,7 +12864,11 @@
         "dateFormats": {
             "full": "EEEE, dd MMMM y",
             "short": "dd/MM/y"
-        }
+        },
+        "utc": [
+            "",
+            "UTC"
+        ]
     },
     "pa-Guru": {},
     "pa": {
@@ -12380,7 +12928,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "ਕੋਔਰਡੀਨੇਟੇਡ ਵਿਆਪਕ ਵੇਲਾ",
+            "UTC"
+        ]
     },
     "pcm": {
         "months": {
@@ -12432,7 +12984,11 @@
         },
         "timeFormats": {
             "long": "H:mm:ss z"
-        }
+        },
+        "utc": [
+            "Arénjmẹnt ọf Di Hól Wọld Taim",
+            "UTC"
+        ]
     },
     "pl": {
         "months": {
@@ -12481,7 +13037,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "d.MM.y"
-        }
+        },
+        "utc": [
+            "uniwersalny czas koordynowany",
+            "UTC"
+        ]
     },
     "pms": {
         "months": {
@@ -12524,7 +13084,11 @@
                 "fri": "vënner",
                 "sat": "saba"
             }
-        }
+        },
+        "utc": [
+            "Temp Universal Coordinà",
+            "UTC"
+        ]
     },
     "prg": {
         "months": {
@@ -12635,49 +13199,77 @@
             "long": "H:mm:ss (z)",
             "medium": "H:mm:ss",
             "short": "H:mm"
-        }
+        },
+        "utc": [
+            "همغږى نړیوال وخت",
+            "UTC"
+        ]
     },
     "pt-AO": {
         "months": {},
         "dateFormats": {
             "medium": "dd/MM/y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "Hora Coordenada Universal",
+            "UTC"
+        ]
     },
     "pt-CH": {
         "months": {},
         "dateFormats": {
             "medium": "dd/MM/y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "Hora Coordenada Universal",
+            "UTC"
+        ]
     },
     "pt-CV": {
         "months": {},
         "dateFormats": {
             "medium": "dd/MM/y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "Hora Coordenada Universal",
+            "UTC"
+        ]
     },
     "pt-GQ": {
         "months": {},
         "dateFormats": {
             "medium": "dd/MM/y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "Hora Coordenada Universal",
+            "UTC"
+        ]
     },
     "pt-GW": {
         "months": {},
         "dateFormats": {
             "medium": "dd/MM/y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "Hora Coordenada Universal",
+            "UTC"
+        ]
     },
     "pt-LU": {
         "months": {},
         "dateFormats": {
             "medium": "dd/MM/y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "Hora Coordenada Universal",
+            "UTC"
+        ]
     },
     "pt-MO": {
         "months": {},
@@ -12694,35 +13286,55 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Hora Coordenada Universal",
+            "UTC"
+        ]
     },
     "pt-MZ": {
         "months": {},
         "dateFormats": {
             "medium": "dd/MM/y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "Hora Coordenada Universal",
+            "UTC"
+        ]
     },
     "pt-PT": {
         "months": {},
         "dateFormats": {
             "medium": "dd/MM/y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "Hora Coordenada Universal",
+            "UTC"
+        ]
     },
     "pt-ST": {
         "months": {},
         "dateFormats": {
             "medium": "dd/MM/y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "Hora Coordenada Universal",
+            "UTC"
+        ]
     },
     "pt-TL": {
         "months": {},
         "dateFormats": {
             "medium": "dd/MM/y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "Hora Coordenada Universal",
+            "UTC"
+        ]
     },
     "pt": {
         "months": {
@@ -12772,7 +13384,11 @@
             "medium": "d 'de' MMM 'de' y",
             "short": "dd/MM/y"
         },
-        "gmtFormat": "{0} GMT"
+        "gmtFormat": "{0} GMT",
+        "utc": [
+            "Horário Universal Coordenado",
+            "UTC"
+        ]
     },
     "qu-BO": {},
     "qu-EC": {},
@@ -12833,7 +13449,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Tiqsimuyuntin Tupachisqa Hora",
+            "UTC"
+        ]
     },
     "quc": {
         "months": {
@@ -12879,7 +13499,11 @@
         },
         "dateFormats": {
             "short": "d/M/yy"
-        }
+        },
+        "utc": [
+            "tiempo universal coordinado",
+            "UTC"
+        ]
     },
     "raj": {
         "digits": "०१२३४५६७८९",
@@ -12933,7 +13557,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Coordinated Universal Time",
+            "UTC"
+        ]
     },
     "rm": {
         "months": {
@@ -12968,7 +13596,11 @@
             "long": "d MMMM y",
             "medium": "dd-MM-y",
             "short": "dd-MM-yy"
-        }
+        },
+        "utc": [
+            "temp universal coordinà",
+            "UTC"
+        ]
     },
     "rn": {
         "months": {
@@ -13067,7 +13699,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "dd.MM.y"
-        }
+        },
+        "utc": [
+            "Timpul universal coordonat",
+            "UTC"
+        ]
     },
     "rof": {
         "months": {
@@ -13167,7 +13803,11 @@
             "long": "d MMMM y 'г'.",
             "medium": "d MMM y 'г'.",
             "short": "dd.MM.y"
-        }
+        },
+        "utc": [
+            "Всемирное координированное время",
+            "UTC"
+        ]
     },
     "rw": {
         "months": {
@@ -13210,7 +13850,11 @@
                 "fri": "Kuwa gatanu",
                 "sat": "Kuwa gatandatu"
             }
-        }
+        },
+        "utc": [
+            "Coordinated Universal Time",
+            "UTC"
+        ]
     },
     "rwk": {
         "months": {
@@ -13320,7 +13964,11 @@
             "medium": "h:mm:ss a",
             "short": "h:mm a"
         },
-        "gmtFormat": "जी.एम.टी. {0}"
+        "gmtFormat": "जी.एम.टी. {0}",
+        "utc": [
+            "समन्वितः वैश्विक समय:",
+            "यूटीसी"
+        ]
     },
     "sah": {
         "months": {
@@ -13480,7 +14128,11 @@
             "medium": "h:mm:ss a",
             "short": "h:mm a"
         },
-        "gmtFormat": "ᱡᱤᱮᱢᱴᱤ{0}"
+        "gmtFormat": "ᱡᱤᱮᱢᱴᱤ{0}",
+        "utc": [
+            "ᱠᱚᱨᱰᱤᱱᱮᱴᱮᱰ ᱭᱩᱱᱤᱣᱟᱨᱥᱟᱞ ᱚᱠᱛᱚ",
+            "UTC"
+        ]
     },
     "sbp": {
         "months": {
@@ -13578,7 +14230,11 @@
             "long": "d 'de' MMMM 'de' 'su' y",
             "medium": "d 'de' MMM y",
             "short": "dd/MM/y"
-        }
+        },
+        "utc": [
+            "Tempus coordinadu universale",
+            "TCU"
+        ]
     },
     "scn": {
         "months": {
@@ -13627,7 +14283,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "d/M/yy"
-        }
+        },
+        "utc": [
+            "Ura Curdinata Univirsali",
+            "UTC"
+        ]
     },
     "sd-Arab": {},
     "sd-Deva": {
@@ -13682,7 +14342,11 @@
             "medium": "MMM d, y",
             "short": "M/d/yy"
         },
-        "gmtFormat": "जीएमटी{0}"
+        "gmtFormat": "जीएमटी{0}",
+        "utc": [
+            "गदि॒यल आलमी वक्तु",
+            "UTC"
+        ]
     },
     "sd": {
         "digits": "٠١٢٣٤٥٦٧٨٩",
@@ -13739,7 +14403,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "گڏيل دنياوي وقت",
+            "م ع و"
+        ]
     },
     "se-FI": {
         "months": {
@@ -13762,7 +14430,11 @@
             "short": "dd.MM.y"
         },
         "hourFormat": "+HH:mm;-HH:mm",
-        "gmtFormat": "{0} GMT"
+        "gmtFormat": "{0} GMT",
+        "utc": [
+            "koordinerejuvvon oktasaš áigi",
+            "UTC"
+        ]
     },
     "se-SE": {},
     "se": {
@@ -14095,7 +14767,11 @@
         },
         "dateFormats": {
             "full": "y MMMM d - EEEE"
-        }
+        },
+        "utc": [
+            "ၶၢဝ်းယၢမ်းလုမ်ႈၾႃႉ",
+            "UTC"
+        ]
     },
     "si": {
         "months": {
@@ -14140,7 +14816,11 @@
             }
         },
         "hourFormat": "+HH.mm;-HH.mm",
-        "gmtFormat": "ග්‍රිමවේ{0}"
+        "gmtFormat": "ග්‍රිමවේ{0}",
+        "utc": [
+            "සමකක්ෂ සාර්ව වේලාව",
+            "සවිවේ"
+        ]
     },
     "sk": {
         "months": {
@@ -14181,7 +14861,11 @@
             "long": "H:mm:ss z",
             "medium": "H:mm:ss",
             "short": "H:mm"
-        }
+        },
+        "utc": [
+            "koordinovaný svetový čas",
+            "UTC"
+        ]
     },
     "sl": {
         "months": {
@@ -14232,7 +14916,11 @@
             "short": "d. M. y"
         },
         "hourFormat": "+HH.mm;-HH.mm",
-        "gmtFormat": "GMT {0}"
+        "gmtFormat": "GMT {0}",
+        "utc": [
+            "univerzalni koordinirani čas",
+            "UTC"
+        ]
     },
     "smn": {
         "months": {
@@ -14399,7 +15087,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Waqtiga Isku-xiran ee Caalamka",
+            "Waqtiga UTC"
+        ]
     },
     "sq-MK": {
         "timeFormats": {
@@ -14474,7 +15166,11 @@
             "long": "h:mm:ss a, z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "Ora universale e koordinuar",
+            "UTC"
+        ]
     },
     "sr-Cyrl-BA": {
         "days": {
@@ -14483,7 +15179,11 @@
                 "mon": "понедјељак",
                 "wed": "сриједа"
             }
-        }
+        },
+        "utc": [
+            "Координисано универзално вријеме",
+            "UTC"
+        ]
     },
     "sr-Cyrl-ME": {
         "days": {
@@ -14502,7 +15202,11 @@
                 "mon": "ponedjeljak",
                 "wed": "srijeda"
             }
-        }
+        },
+        "utc": [
+            "Koordinisano univerzalno vrijeme",
+            "UTC"
+        ]
     },
     "sr-Latn-ME": {
         "days": {
@@ -14540,7 +15244,11 @@
                 "fri": "petak",
                 "sat": "subota"
             }
-        }
+        },
+        "utc": [
+            "Koordinisano univerzalno vreme",
+            "UTC"
+        ]
     },
     "sr": {
         "months": {
@@ -14575,7 +15283,11 @@
             "long": "d. MMMM y.",
             "medium": "d. M. y.",
             "short": "d. M. y."
-        }
+        },
+        "utc": [
+            "Координисано универзално време",
+            "UTC"
+        ]
     },
     "st-LS": {
         "dayPeriods": {
@@ -14630,7 +15342,11 @@
                 "fri": "Labohlano",
                 "sat": "Moqebelo"
             }
-        }
+        },
+        "utc": [
+            "Coordinated Universal Time",
+            "UTC"
+        ]
     },
     "su-Latn": {},
     "su": {
@@ -14686,7 +15402,11 @@
             "long": "H.mm.ss z",
             "medium": "H.mm.ss",
             "short": "H.mm"
-        }
+        },
+        "utc": [
+            "Waktu Universal Terkoordinasi",
+            "UTC"
+        ]
     },
     "suz-Sunu": {
         "months": {
@@ -14729,7 +15449,11 @@
                 "fri": "𑯊𑯃𑯐𑯙𑯖𑯍𑯖̍𑯠𑯁𑯃",
                 "sat": "𑯄𑯂𑯐𑯙𑯖𑯍𑯖̍𑯠𑯁𑯃"
             }
-        }
+        },
+        "utc": [
+            "Coordinated Universal Time",
+            "UTC"
+        ]
     },
     "sv-AX": {
         "months": {},
@@ -14796,10 +15520,19 @@
             "long": "d MMMM y",
             "medium": "d MMM y"
         },
-        "hourFormat": "+HH:mm;−HH:mm"
+        "hourFormat": "+HH:mm;−HH:mm",
+        "utc": [
+            "koordinerad universell tid",
+            "UTC"
+        ]
     },
     "sw-CD": {},
-    "sw-KE": {},
+    "sw-KE": {
+        "utc": [
+            "Saa ya Dunia",
+            "UTC"
+        ]
+    },
     "sw-UG": {},
     "sw": {
         "months": {
@@ -14849,7 +15582,11 @@
             "medium": "d MMM y",
             "short": "dd/MM/y"
         },
-        "gmtFormat": "GMT {0}"
+        "gmtFormat": "GMT {0}",
+        "utc": [
+            "Mfumo wa kuratibu saa ulimwenguni",
+            "UTC"
+        ]
     },
     "syr-SY": {},
     "syr": {
@@ -14909,7 +15646,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "ܥܕܢܐ ܬܒܠܝܬܐ ܡܛܘܟܣܬܐ",
+            "UTC"
+        ]
     },
     "szl": {
         "months": {
@@ -15021,7 +15762,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "ஒருங்கிணைந்த சர்வதேச நேரம்",
+            "UTC"
+        ]
     },
     "te": {
         "months": {
@@ -15080,7 +15825,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "సమన్వయ సార్వజనీన సమయం",
+            "UTC"
+        ]
     },
     "teo-KE": {},
     "teo": {
@@ -15179,7 +15928,11 @@
             "long": "dd MMMM y",
             "medium": "dd MMM y",
             "short": "dd/MM/yy"
-        }
+        },
+        "utc": [
+            "Вақти ҷаҳонии ҳамоҳангсозӣ",
+            "UTC"
+        ]
     },
     "th": {
         "months": {
@@ -15237,7 +15990,11 @@
             "full": "H นาฬิกา mm นาที ss วินาที zzzz",
             "long": "H นาฬิกา mm นาที ss วินาที z",
             "short": "HH:mm น."
-        }
+        },
+        "utc": [
+            "เวลาสากลเชิงพิกัด",
+            "UTC"
+        ]
     },
     "ti-ER": {},
     "ti": {
@@ -15297,7 +16054,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "ዝተሳነየ ኣድማሳዊ ግዜ",
+            "UTC"
+        ]
     },
     "tk": {
         "months": {
@@ -15346,7 +16107,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "dd.MM.y"
-        }
+        },
+        "utc": [
+            "Utgaşdyrylýan ähliumumy wagt",
+            "UTC"
+        ]
     },
     "tn-BW": {},
     "tn": {
@@ -15390,7 +16155,11 @@
                 "fri": "Labotlhano",
                 "sat": "Matlhatso"
             }
-        }
+        },
+        "utc": [
+            "Selekanyetsa Nakotsatsi sa Lefatshe Lotlhe",
+            "UTC"
+        ]
     },
     "to": {
         "months": {
@@ -15449,7 +16218,11 @@
             "long": "h:mm:ss a z",
             "medium": "h:mm:ss a",
             "short": "h:mm a"
-        }
+        },
+        "utc": [
+            "taimi fakaemāmani",
+            "TFM"
+        ]
     },
     "tok": {
         "months": {
@@ -15552,7 +16325,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "d.MM.y"
-        }
+        },
+        "utc": [
+            "Eş Güdümlü Evrensel Zaman",
+            "UTC"
+        ]
     },
     "tt": {
         "months": {
@@ -15607,7 +16384,11 @@
             "long": "H:mm:ss z",
             "medium": "H:mm:ss",
             "short": "H:mm"
-        }
+        },
+        "utc": [
+            "Бөтендөнья килештерелгән вакыты",
+            "UTC"
+        ]
     },
     "twq": {
         "months": {
@@ -15704,7 +16485,11 @@
             "full": "y'ч' MMMM d, EEEE",
             "long": "y'ч' MMMM d",
             "medium": "y'ч' MMM d"
-        }
+        },
+        "utc": [
+            "Бүгү-делегейниң дугурушкан үези",
+            "UTC"
+        ]
     },
     "tzm": {
         "months": {
@@ -15850,7 +16635,11 @@
             "long": "d MMMM y 'р'.",
             "medium": "d MMM y 'р'.",
             "short": "dd.MM.yy"
-        }
+        },
+        "utc": [
+            "за всесвітнім координованим часом",
+            "UTC"
+        ]
     },
     "und": {
         "digits": "0123456789",
@@ -15908,7 +16697,11 @@
             "short": "HH:mm"
         },
         "hourFormat": "+HH:mm;-HH:mm",
-        "gmtFormat": "GMT{0}"
+        "gmtFormat": "GMT{0}",
+        "utc": [
+            "",
+            "UTC"
+        ]
     },
     "ur-IN": {
         "digits": "۰۱۲۳۴۵۶۷۸۹",
@@ -15972,7 +16765,11 @@
             "medium": "h:mm:ss a",
             "short": "h:mm a"
         },
-        "gmtFormat": "GMT {0}"
+        "gmtFormat": "GMT {0}",
+        "utc": [
+            "کوآرڈینیٹڈ یونیورسل ٹائم",
+            "UTC"
+        ]
     },
     "uz-Arab": {
         "digits": "۰۱۲۳۴۵۶۷۸۹",
@@ -16026,7 +16823,11 @@
         "timeFormats": {
             "full": "HH:mm:ss zzzz",
             "long": "HH:mm:ss z"
-        }
+        },
+        "utc": [
+            "",
+            "UTC"
+        ]
     },
     "uz-Cyrl": {
         "months": {
@@ -16078,7 +16879,11 @@
         "timeFormats": {
             "full": "HH:mm:ss (zzzz)",
             "long": "HH:mm:ss (z)"
-        }
+        },
+        "utc": [
+            "",
+            "UTC"
+        ]
     },
     "uz-Latn": {},
     "uz": {
@@ -16132,7 +16937,11 @@
         "timeFormats": {
             "full": "H:mm:ss (zzzz)",
             "long": "H:mm:ss (z)"
-        }
+        },
+        "utc": [
+            "Koordinatali universal vaqt",
+            "UTC"
+        ]
     },
     "vai-Latn": {
         "months": {
@@ -16291,7 +17100,11 @@
             "medium": "d MMM y",
             "short": "dd/MM/yy"
         },
-        "gmtFormat": "UTC{0}"
+        "gmtFormat": "UTC{0}",
+        "utc": [
+            "Ora universale coordenada",
+            "UTC"
+        ]
     },
     "vi": {
         "months": {
@@ -16340,7 +17153,11 @@
             "long": "d MMMM, y",
             "medium": "d MMM, y",
             "short": "d/M/yy"
-        }
+        },
+        "utc": [
+            "Giờ Phối hợp Quốc tế",
+            "UTC"
+        ]
     },
     "vmw": {
         "months": {
@@ -16530,7 +17347,11 @@
             "long": "d MMMM, y",
             "medium": "d MMM, y",
             "short": "dd-MM-y"
-        }
+        },
+        "utc": [
+            "CUT (waxtu iniwelsel yuñ boole)",
+            "UTC"
+        ]
     },
     "xh": {
         "months": {
@@ -16579,7 +17400,11 @@
             "long": "MMMM d, y",
             "medium": "MMM d, y",
             "short": "M/d/yy"
-        }
+        },
+        "utc": [
+            "Coordinated Universal Time",
+            "UTC"
+        ]
     },
     "xnr": {
         "months": {
@@ -16639,7 +17464,11 @@
             "medium": "h:mm:ss a",
             "short": "h:mm a"
         },
-        "gmtFormat": "ग्री॰ मै॰ टै॰{0}"
+        "gmtFormat": "ग्री॰ मै॰ टै॰{0}",
+        "utc": [
+            "समन्वित दुनिया दा टैम",
+            "UTC"
+        ]
     },
     "xog": {
         "months": {
@@ -16815,7 +17644,11 @@
                 "fri": "Ɔjɔ́ Ɛtì",
                 "sat": "Ɔjɔ́ Àbámɛ́ta"
             }
-        }
+        },
+        "utc": [
+            "Àpapɔ̀ Àkókò Àgbáyé",
+            "UTC"
+        ]
     },
     "yo": {
         "months": {
@@ -16856,7 +17689,11 @@
             "medium": "H:m:s",
             "short": "H:m"
         },
-        "gmtFormat": "WAT{0}"
+        "gmtFormat": "WAT{0}",
+        "utc": [
+            "Àpapọ̀ Àkókò Àgbáyé",
+            "UTC"
+        ]
     },
     "yrl-CO": {
         "dayPeriods": {
@@ -16929,7 +17766,11 @@
             "long": "d MMMM y",
             "medium": "d MMM y",
             "short": "dd/MM/y"
-        }
+        },
+        "utc": [
+            "Hurariyu Mũdi turususawa Kurdenadu",
+            "UTC"
+        ]
     },
     "yue-Hans": {
         "timeFormats": {
@@ -16937,7 +17778,11 @@
             "long": "HH:mm:ss [z]",
             "medium": "HH:mm:ss",
             "short": "HH:mm"
-        }
+        },
+        "utc": [
+            "协调世界时间",
+            "UTC"
+        ]
     },
     "yue-Hant-CN": {
         "timeFormats": {
@@ -16976,7 +17821,11 @@
             "long": "ah:mm:ss [z]",
             "medium": "ah:mm:ss",
             "short": "ah:mm"
-        }
+        },
+        "utc": [
+            "協調世界時間",
+            "UTC"
+        ]
     },
     "za": {
         "months": {
@@ -17183,7 +18032,11 @@
             "long": "Bh:mm:ss [z]",
             "medium": "Bh:mm:ss",
             "short": "Bh:mm"
-        }
+        },
+        "utc": [
+            "世界標準時間",
+            "UTC"
+        ]
     },
     "zh": {
         "days": {
@@ -17206,7 +18059,11 @@
         "timeFormats": {
             "full": "zzzz HH:mm:ss",
             "long": "z HH:mm:ss"
-        }
+        },
+        "utc": [
+            "协调世界时",
+            "UTC"
+        ]
     },
     "zu": {
         "months": {
@@ -17254,6 +18111,10 @@
             "full": "EEEE, MMMM d, y",
             "long": "MMMM d, y",
             "medium": "MMM d, y"
-        }
+        },
+        "utc": [
+            "isikhathi somhlaba esididiyelwe",
+            "UTC"
+        ]
     }
 }

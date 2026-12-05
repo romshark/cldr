@@ -38,3 +38,18 @@ func ExampleTime() {
 	// fr "15:04:05 UTC−08:00" "15:04"
 	// zh-Hant "下午3:04:05 [GMT-08:00]" "下午3:04"
 }
+
+func ExampleTime_utc() {
+	t := time.Date(2026, time.December, 5, 15, 4, 5, 0, time.FixedZone("", -8*3600)).UTC()
+	for _, tag := range []string{"en", "de", "fr", "ja"} {
+		l := locale.MustParse(tag)
+		fmt.Printf("%s %q %q\n", tag,
+			datetime.Time(l, datetime.Full).Format(t),
+			datetime.Time(l, datetime.Long).Format(t))
+	}
+	// Output:
+	// en "11:04:05\u202fPM Coordinated Universal Time" "11:04:05\u202fPM UTC"
+	// de "23:04:05 Koordinierte Weltzeit" "23:04:05 UTC"
+	// fr "23:04:05 temps universel coordonné" "23:04:05 TU"
+	// ja "23時04分05秒 協定世界時" "23:04:05 UTC"
+}

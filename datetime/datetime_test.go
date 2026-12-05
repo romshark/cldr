@@ -15,6 +15,13 @@ import (
 // lengthNames name the lengths in test messages.
 var lengthNames = [...]string{"full", "long", "medium", "short"}
 
+// deviations replace the names in testdata/formats.txt that ICU writes differently
+// from CLDR, by locale.
+var deviations = map[string][2]string{
+	// ICU 79 writes the Latin name of UTC.
+	"sr-Cyrl-ME": {"Koordinisano univerzalno vreme", "Координисано универзално време"},
+}
+
 // TestFormats ensures that the formats of each locale that ICU has write times
 // as ICU does in testdata/formats.txt.
 func TestFormats(t *testing.T) {
@@ -32,6 +39,9 @@ func TestFormats(t *testing.T) {
 		fields := strings.Split(line, "\t")
 		if len(fields) != 10 {
 			t.Fatalf("line %q", line)
+		}
+		if d, ok := deviations[fields[1]]; ok {
+			fields = strings.Split(strings.ReplaceAll(line, d[0], d[1]), "\t")
 		}
 		tm, err := time.Parse(time.RFC3339, fields[0])
 		test.RequireNoErr(t, err, "%s", line)
@@ -170,6 +180,18 @@ func TestTime(t *testing.T) {
 	f(t, "he", Full, at(15, 4, -3*3600), "15:04:05 GMT-03:00\u200e\u200e")
 	f(t, "he", Long, at(15, 4, -3*3600), "15:04:05 GMT-3\u200e")
 	f(t, "he", Long, at(15, 4, -3*3600-30*60), "15:04:05 GMT-3:30\u200e\u200e")
+	// Of the zones with offset 0, only UTC has names. The parent of az-Cyrl is und,
+	// so it lacks the long name of az.
+	utc := time.Date(2026, time.December, 5, 15, 4, 5, 0, time.UTC)
+	f(t, "en", Full, utc, "3:04:05 PM Coordinated Universal Time")
+	f(t, "en", Long, utc, "3:04:05 PM UTC")
+	f(t, "fr", Long, utc, "15:04:05 TU")
+	f(t, "de", Full, at(15, 4, 3600).UTC(), "14:04:05 Koordinierte Weltzeit")
+	f(t, "de", Full, utc.In(time.FixedZone("UTC", 0)), "15:04:05 Koordinierte Weltzeit")
+	f(t, "de", Full, utc.In(time.FixedZone("GMT", 0)), "15:04:05 GMT+00:00")
+	f(t, "az-Cyrl", Full, utc, "15:04:05 GMT+00:00")
+	f(t, "az-Cyrl", Long, utc, "15:04:05 UTC")
+	f(t, "sr-Cyrl-ME", Full, utc, "15:04:05 Координисано универзално време")
 	// Times are written in their location.
 	f(t, "de", Medium, at(15, 4, 3600).UTC(), "14:04:05")
 }
@@ -243,6 +265,7 @@ func TestAllocs(t *testing.T) {
 	allocs := testing.AllocsPerRun(100, func() {
 		_ = Date(tag, Full).Append(buf[:0], tm)
 		_ = Time(tag, Full).Append(buf[:0], tm)
+		_ = Time(tag, Full).Append(buf[:0], tm.UTC())
 	})
 	test.RequireEqual(t, 0.0, allocs)
 	// Only the string allocates.

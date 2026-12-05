@@ -1286,3 +1286,644 @@
 2027-01-04T09:08:07+01:00	zh-Hant-MO	2027年1月4日星期一	2027年1月4日	2027年1月4日	4/1/2027	上午9:08:07 [GMT+01:00]	上午9:08:07 [GMT+1]	上午9:08:07	上午9:08
 2027-01-04T09:08:07+01:00	zh-Hant-MY	2027年1月4日 星期一	2027年1月4日	2027年1月4日	2027/1/4	GMT+01:00 上午9:08:07	GMT+1 上午9:08:07	上午9:08:07	上午9:08
 2027-01-04T09:08:07+01:00	zu	UMsombuluko, Januwari 4, 2027	Januwari 4, 2027	Jan 4, 2027	2027-01-04	09:08:07 GMT+01:00	09:08:07 GMT+1	09:08:07	09:08
+2026-12-05T15:04:05Z	af	Saterdag 05 Desember 2026	05 Desember 2026	05 Des. 2026	2026-12-05	15:04:05 Gekoördineerde universele tyd	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	af-NA	Saterdag 05 Desember 2026	05 Desember 2026	05 Des. 2026	2026-12-05	3:04:05 nm. Gekoördineerde universele tyd	3:04:05 nm. UTC	3:04:05 nm.	3:04 nm.
+2026-12-05T15:04:05Z	agq	tsuʔndzɨkɔʔɔ 5 ndzɔ̀ŋèfwòo 2026	5 ndzɔ̀ŋèfwòo 2026	5 fwo, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ak	Mem, 5, Ɔpɛnimma, 2026	5, Ɔpɛnimma, 2026	5, Ɔpɛnimma, 2026	5/12/26	3:04:05 ANW Amansan Kɔdinatɛde Berɛ	3:04:05 ANW UTC	3:04:05 ANW	3:04 ANW
+2026-12-05T15:04:05Z	am	ቅዳሜ 5 ዲሴምበር 2026	5 ዲሴምበር 2026	5 ዲሴም 2026	05/12/2026	3:04:05 ከሰዓት የተቀነባበረ ሁለገብ ሰዓት	3:04:05 ከሰዓት UTC	3:04:05 ከሰዓት	3:04 ከሰዓት
+2026-12-05T15:04:05Z	ar	السبت، 5 ديسمبر 2026	5 ديسمبر 2026	05‏/12‏/2026	5‏/12‏/2026	3:04:05 م التوقيت العالمي المنسق	3:04:05 م التوقيت العالمي	3:04:05 م	3:04 م
+2026-12-05T15:04:05Z	ar-AE	السبت، 5 ديسمبر 2026	5 ديسمبر 2026	05‏/12‏/2026	5‏/12‏/2026	3:04:05 م التوقيت العالمي المنسق	3:04:05 م التوقيت العالمي	3:04:05 م	3:04 م
+2026-12-05T15:04:05Z	ar-BH	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-DJ	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-DZ	السبت، 5 ديسمبر 2026	5 ديسمبر 2026	05‏/12‏/2026	5‏/12‏/2026	3:04:05 م التوقيت العالمي المنسق	3:04:05 م التوقيت العالمي	3:04:05 م	3:04 م
+2026-12-05T15:04:05Z	ar-EG	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-EH	السبت، 5 ديسمبر 2026	5 ديسمبر 2026	05‏/12‏/2026	5‏/12‏/2026	3:04:05 م التوقيت العالمي المنسق	3:04:05 م التوقيت العالمي	3:04:05 م	3:04 م
+2026-12-05T15:04:05Z	ar-ER	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-IL	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	١٥:٠٤:٠٥ التوقيت العالمي المنسق	١٥:٠٤:٠٥ التوقيت العالمي	١٥:٠٤:٠٥	١٥:٠٤
+2026-12-05T15:04:05Z	ar-IQ	السبت، ٥ كانون الأول ٢٠٢٦	٥ كانون الأول ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-JO	السبت، ٥ كانون الأول ٢٠٢٦	٥ كانون الأول ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-KM	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	١٥:٠٤:٠٥ التوقيت العالمي المنسق	١٥:٠٤:٠٥ التوقيت العالمي	١٥:٠٤:٠٥	١٥:٠٤
+2026-12-05T15:04:05Z	ar-KW	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-LB	السبت، ٥ كانون الأول ٢٠٢٦	٥ كانون الأول ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-LY	السبت، 5 ديسمبر 2026	5 ديسمبر 2026	05‏/12‏/2026	5‏/12‏/2026	3:04:05 م التوقيت العالمي المنسق	3:04:05 م التوقيت العالمي	3:04:05 م	3:04 م
+2026-12-05T15:04:05Z	ar-MA	السبت، 5 دجنبر 2026	5 دجنبر 2026	05‏/12‏/2026	5‏/12‏/2026	15:04:05 التوقيت العالمي المنسق	15:04:05 التوقيت العالمي	15:04:05	15:04
+2026-12-05T15:04:05Z	ar-MR	السبت، ٥ دجمبر ٢٠٢٦	٥ دجمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-OM	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-PS	السبت، ٥ كانون الأول ٢٠٢٦	٥ كانون الأول ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-QA	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-SA	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-SD	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-SO	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-SS	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-SY	السبت، ٥ كانون الأول ٢٠٢٦	٥ كانون الأول ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-TD	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	ar-TN	السبت، 5 ديسمبر 2026	5 ديسمبر 2026	05‏/12‏/2026	5‏/12‏/2026	3:04:05 م التوقيت العالمي المنسق	3:04:05 م التوقيت العالمي	3:04:05 م	3:04 م
+2026-12-05T15:04:05Z	ar-YE	السبت، ٥ ديسمبر ٢٠٢٦	٥ ديسمبر ٢٠٢٦	٠٥‏/١٢‏/٢٠٢٦	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م التوقيت العالمي المنسق	٣:٠٤:٠٥ م التوقيت العالمي	٣:٠٤:٠٥ م	٣:٠٤ م
+2026-12-05T15:04:05Z	as	২০২৬ ডিচেম্বৰ ৫, শনিবাৰ	৫ ডিচেম্বৰ, ২০২৬	২০২৬ ডিচে ৫	৫-১২-২০২৬	অপৰাহ্ন ৩.০৪.০৫ সমন্বিত সাৰ্বজনীন সময়	অপৰাহ্ন ৩.০৪.০৫ UTC	অপৰাহ্ন ৩.০৪.০৫	অপৰাহ্ন ৩.০৪
+2026-12-05T15:04:05Z	asa	Jumamosi, 5 Desemba 2026	5 Desemba 2026	5 Dec 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ast	sábadu, 5 d’avientu de 2026	5 d’avientu de 2026	5 avi 2026	5/12/26	15:04:05 Hora coordinada universal	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	az	Şənbə, 5 dekabr 2026	5 dekabr 2026	5 dek 2026	05.12.26	15:04:05 Koordinasiya edilmiş ümumdünya vaxtı	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	az-Cyrl	5 декабр 2026, шәнбә	5 декабр 2026	5 дек 2026	05.12.26	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	az-Latn	Şənbə, 5 dekabr 2026	5 dekabr 2026	5 dek 2026	05.12.26	15:04:05 Koordinasiya edilmiş ümumdünya vaxtı	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ba	шәмбе, 5 декабрь 2026 й.	5 декабрь, 2026 й.	5 дек., 2026 й.	05.12.2026	15:04:05 Координацияланған универсаль ваҡыт	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	bas	ŋgwà jôn 5 Lìbuy li ńyèe 2026	5 Lìbuy li ńyèe 2026	5 liɓ, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	be	субота, 5 снежня 2026 г.	5 снежня 2026 г.	5 сне 2026 г.	5.12.26	15:04:05, Універсальны каардынаваны час	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	bem	Pachibelushi, 5 Disemba 2026	5 Disemba 2026	5 Dis 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	bez	pa shahulembela, 5 pa mwedzi gwa kumi na mbili 2026	5 pa mwedzi gwa kumi na mbili 2026	5 Kmb 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	bg	събота, 5 декември 2026 г.	5 декември 2026 г.	5.12.2026 г.	5.12.26 г.	15:04:05 ч. Координирано универсално време	15:04:05 ч. UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	bgc	२०२६ दिसंबर ५, शनिवार	२०२६ दिसंबर ५	२०२६ दिसंबर ५	२०२६-१२-०५	३:०४:०५ PM कॉर्डिनेटेड यूनिवर्सल टाइम	३:०४:०५ PM यूटीसी	३:०४:०५ PM	३:०४ PM
+2026-12-05T15:04:05Z	bho	२०२६ दिसंबर ५, सनीचर	२०२६ दिसंबर ५	२०२६ दिसंबर ५	२०२६-१२-०५	३:०४:०५ PM समन्वित वैश्विक समय	३:०४:०५ PM यूटीसी	३:०४:०५ PM	३:०४ PM
+2026-12-05T15:04:05Z	blo	asiibi, anɔɔbʊnka kaŋɔrɔ 5/2026	anɔɔbʊnka kaŋɔrɔ 5/2026	bʊn 5/2026	12/5/2026	15:04:05 Ɖulinya aŋunii kaakɔŋkɔŋɔ̀	15:04:05 ƉAK	15:04:05	15:04
+2026-12-05T15:04:05Z	bm	sibiri 5 desanburu 2026	5 desanburu 2026	5 des, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	bn	শনিবার, ৫ ডিসেম্বর, ২০২৬	৫ ডিসেম্বর, ২০২৬	৫ ডিসে, ২০২৬	৫/১২/২৬	৩:০৪:০৫ PM স্থানাংকিত আন্তর্জাতিক সময়	৩:০৪:০৫ PM ইউটিসি	৩:০৪:০৫ PM	৩:০৪ PM
+2026-12-05T15:04:05Z	bn-IN	শনিবার, 5 ডিসেম্বর, 2026	5 ডিসেম্বর, 2026	5 ডিসেঃ, 2026	5/12/26	3:04:05 PM স্থানাংকিত আন্তর্জাতিক সময়	3:04:05 PM ইউটিসি	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	bo	2026 ཟླ་བ་བཅུ་གཉིས་པའི་ཚེས་5, གཟའ་སྤེན་པ་	སྤྱི་ལོ་2026 ཟླ་བ་བཅུ་གཉིས་པའི་ཚེས་5	2026 ལོའི་ཟླ་༡༢ཚེས་5	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	bo-IN	2026 ཟླ་བ་བཅུ་གཉིས་པའི་ཚེས་5, གཟའ་སྤེན་པ་	སྤྱི་ལོ་2026 ཟླ་བ་བཅུ་གཉིས་པའི་ཚེས་5	2026 ལོའི་ཟླ་༡༢ཚེས་5	2026-12-05	3:04:05 ཕྱི་དྲོ་ GMT+00:00	3:04:05 ཕྱི་དྲོ་ UTC	3:04:05 ཕྱི་དྲོ་	3:04 ཕྱི་དྲོ་
+2026-12-05T15:04:05Z	br	Sadorn 5 Kerzu 2026	5 Kerzu 2026	5 Kzu. 2026	05/12/2026	15:04:05 amzer hollvedel kenurzhiet	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	brx	5 डिसेम्बर 2026, सनिबार	5 डिसेम्बर, 2026	5 डिसे, 2026	05-12-2026	बेलासे 3:04:05 गोरोबहोनाय मुलुगनां सम	बेलासे 3:04:05 इउ टि सि	बेलासे 3:04:05	बेलासे नि 3:04
+2026-12-05T15:04:05Z	bs	subota, 5. decembar 2026.	5. decembar 2026.	5. dec 2026.	5. 12. 2026.	15:04:05 Koordinirano svjetsko vrijeme	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	bs-Cyrl	субота, 05. децембар 2026.	05. децембар 2026.	05.12.2026.	5.12.26.	15:04:05 Координисано универзално вријеме	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	bs-Latn	subota, 5. decembar 2026.	5. decembar 2026.	5. dec 2026.	5. 12. 2026.	15:04:05 Koordinirano svjetsko vrijeme	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	bua	2026 арбан хоёрдугаар һара 5, бимба	2026 арбан хоёрдугаар һара 5	2026 арбан хоёрдугаар һара 5	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ca	dissabte, 5 de desembre del 2026	5 de desembre del 2026	5 de des. 2026	5/12/26	15:04:05 (Temps universal coordinat)	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ca-AD	dissabte, 5 de desembre del 2026	5 de desembre del 2026	5 de des. 2026	5/12/26	15:04:05 (Temps universal coordinat)	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ca-FR	dissabte, 5 de desembre del 2026	5 de desembre del 2026	5 de des. 2026	5/12/26	15:04:05 (Temps universal coordinat)	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ca-IT	dissabte, 5 de desembre del 2026	5 de desembre del 2026	5 de des. 2026	5/12/26	15:04:05 (Temps universal coordinat)	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ccp	𑄥𑄧𑄚𑄨𑄝𑄢𑄴, 𑄻 𑄓𑄨𑄥𑄬𑄟𑄴𑄝𑄧𑄢𑄴, 𑄸𑄶𑄸𑄼	𑄻 𑄓𑄨𑄥𑄬𑄟𑄴𑄝𑄧𑄢𑄴, 𑄸𑄶𑄸𑄼	𑄻 𑄓𑄨𑄥𑄬𑄟𑄴𑄝𑄢𑄴, 𑄸𑄶𑄸𑄼	𑄻/𑄷𑄸/𑄸𑄼	𑄹:𑄶𑄺:𑄶𑄻 PM 𑄘𑄇𑄴𑄘𑄨𑄠 𑄛𑄨𑄖𑄴𑄗𑄨𑄟𑄨𑄢𑄴 𑄃𑄧𑄇𑄴𑄖𑄧	𑄹:𑄶𑄺:𑄶𑄻 PM UTC	𑄹:𑄶𑄺:𑄶𑄻 PM	𑄹:𑄶𑄺 PM
+2026-12-05T15:04:05Z	ccp-IN	𑄥𑄧𑄚𑄨𑄝𑄢𑄴, 𑄻 𑄓𑄨𑄥𑄬𑄟𑄴𑄝𑄧𑄢𑄴, 𑄸𑄶𑄸𑄼	𑄻 𑄓𑄨𑄥𑄬𑄟𑄴𑄝𑄧𑄢𑄴, 𑄸𑄶𑄸𑄼	𑄻 𑄓𑄨𑄥𑄬𑄟𑄴𑄝𑄢𑄴, 𑄸𑄶𑄸𑄼	𑄻/𑄷𑄸/𑄸𑄼	𑄹:𑄶𑄺:𑄶𑄻 PM 𑄘𑄇𑄴𑄘𑄨𑄠 𑄛𑄨𑄖𑄴𑄗𑄨𑄟𑄨𑄢𑄴 𑄃𑄧𑄇𑄴𑄖𑄧	𑄹:𑄶𑄺:𑄶𑄻 PM UTC	𑄹:𑄶𑄺:𑄶𑄻 PM	𑄹:𑄶𑄺 PM
+2026-12-05T15:04:05Z	ce	2026 декабрь 5, шуот	2026 декабрь 5	2026 дек 5	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ceb	Sabado, Disyembre 5, 2026	Disyembre 5, 2026	Dis 5, 2026	12/5/26	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	cgg	Orwamukaaga, 5 Okwaikumi na ibiri 2026	5 Okwaikumi na ibiri 2026	5 KNB 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	chr	ᎤᎾᏙᏓᏈᏕᎾ, ᎥᏍᎩᏱ 5, 2026	ᎥᏍᎩᏱ 5, 2026	ᎥᏍ 5, 2026	12/5/26	3:04:05 ᏒᎯᏱᎢ ᎢᎩᏠᏱ ᏂᎦᏓ ᎠᏟᎢᎵᏒ	3:04:05 ᏒᎯᏱᎢ UTC	3:04:05 ᏒᎯᏱᎢ	3:04 ᏒᎯᏱᎢ
+2026-12-05T15:04:05Z	ckb	٢٠٢٦ کانونی یەکەم ٥, شەممە	٥ی کانونی یەکەمی ٢٠٢٦	٢٠٢٦ کانونی یەکەم ٥	٢٠٢٦-١٢-٠٥	٣:٠٤:٠٥ د.ن گرینیچ +٠٠:٠٠	٣:٠٤:٠٥ د.ن UTC	٣:٠٤:٠٥ د.ن	٣:٠٤ د.ن
+2026-12-05T15:04:05Z	ckb-IR	٢٠٢٦ کانونی یەکەم ٥, شەممە	٥ی کانونی یەکەمی ٢٠٢٦	٢٠٢٦ کانونی یەکەم ٥	٢٠٢٦-١٢-٠٥	١٥:٠٤:٠٥ گرینیچ +٠٠:٠٠	١٥:٠٤:٠٥ UTC	١٥:٠٤:٠٥	١٥:٠٤
+2026-12-05T15:04:05Z	cs	sobota 5. prosince 2026	5. prosince 2026	5. 12. 2026	05.12.26	15:04:05, koordinovaný světový čas	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	csw	2026 ᒪᑯᓭᑮᓭᑳᐏᐲᓯᒼ 5, ᒫᑎᓇᐍᑮᓯᑳᐤ	2026 ᒪᑯᓭᑮᓭᑳᐏᐲᓯᒼ 5	2026 ᒪᑯᓭᑮᓭᑳᐏᐲᓯᒼ 5	2026-12-05	3:04:05 ᐲᒼ GMT+00:00	3:04:05 ᐲᒼ UTC	3:04:05 ᐲᒼ	3:04 ᐲᒼ
+2026-12-05T15:04:05Z	cv	2026, раштав, 5, шӑмат кун	2026, раштав, 5	2026, раш., 5	2026.12.05	15:04:05 (Пӗтӗм тӗнчери килӗштернӗ вӑхӑт)	15:04:05 (UTC)	15:04:05	15:04
+2026-12-05T15:04:05Z	cy	Dydd Sadwrn, 5 Rhagfyr 2026	5 Rhagfyr 2026	5 Rhag 2026	05/12/26	15:04:05 Amser Cyffredniol Cydlynol	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	da	lørdag den 5. december 2026	5. december 2026	5. dec. 2026	05.12.2026	15.04.05 Koordineret universaltid	15.04.05 UTC	15.04.05	15.04
+2026-12-05T15:04:05Z	da-GL	lørdag den 5. december 2026	5. december 2026	5. dec. 2026	05.12.2026	15.04.05 Koordineret universaltid	15.04.05 UTC	15.04.05	15.04
+2026-12-05T15:04:05Z	dav	Kifula nguwo, 5 Mori ghwa ikumi na iwi 2026	5 Mori ghwa ikumi na iwi 2026	5 Iwi 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	de	Samstag, 5. Dezember 2026	5. Dezember 2026	05.12.2026	05.12.26	15:04:05 Koordinierte Weltzeit	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	de-AT	Samstag, 5. Dezember 2026	5. Dezember 2026	05.12.2026	05.12.26	15:04:05 Koordinierte Weltzeit	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	de-BE	Samstag, 5. Dezember 2026	5. Dezember 2026	05.12.2026	05.12.26	15:04:05 Koordinierte Weltzeit	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	de-CH	Samstag, 5. Dezember 2026	5. Dezember 2026	05.12.2026	05.12.26	15:04:05 Koordinierte Weltzeit	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	de-IT	Samstag, 5. Dezember 2026	5. Dezember 2026	05.12.2026	05.12.26	15:04:05 Koordinierte Weltzeit	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	de-LI	Samstag, 5. Dezember 2026	5. Dezember 2026	05.12.2026	05.12.26	15:04:05 Koordinierte Weltzeit	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	de-LU	Samstag, 5. Dezember 2026	5. Dezember 2026	05.12.2026	05.12.26	15:04:05 Koordinierte Weltzeit	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	dje	Asibti 5 Deesanbur 2026	5 Deesanbur 2026	5 Dee, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	doi	शनिबार, 5, दिसंबर 2026	5, दिसंबर 2026	5, दिस. 2026	5/12/26	3:04:05 स’ञ तालमेली आलमी समां	3:04:05 स’ञ -	3:04:05 स’ञ	3:04 स’ञ
+2026-12-05T15:04:05Z	dsb	sobota, 5. decembra 2026	5. decembra 2026	5.12.2026	5.12.26	15:04:05 koordiněrowany swětowy cas	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	dua	esaɓasú 5 eláŋgɛ́ 2026	5 eláŋgɛ́ 2026	5 elá 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	dyo	Sibiti 5 Disambar 2026	5 Disambar 2026	5 De 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	dz	གཟའ་ཉི་མ་, སྤྱི་ལོ་༢༠༢༦ ཟླ་བཅུ་གཉིས་པ་ ཚེས་༠༥	སྤྱི་ལོ་༢༠༢༦ ཟླ་བཅུ་གཉིས་པ་ ཚེས་ ༠༥	སྤྱི་ལོ་༢༠༢༦ ཟླ་12 ཚེས་༠༥	༢༠༢༦-༡༢-༠༥	ཆུ་ཚོད་ ༣ སྐར་མ་ ༠༤:༠༥ ཕྱི་ཆ་ ཇི་ཨེམ་ཏི་+༠༠:༠༠	ཆུ་ཚོད་ ༣ སྐར་མ་ ༠༤:༠༥ ཕྱི་ཆ་ UTC	ཆུ་ཚོད་༣:༠༤:༠༥ ཕྱི་ཆ་	ཆུ་ཚོད་ ༣ སྐར་མ་ ༠༤ ཕྱི་ཆ་
+2026-12-05T15:04:05Z	ebu	NJumamothii, 5 Mweri wa ikũmi na Kaĩrĩ 2026	5 Mweri wa ikũmi na Kaĩrĩ 2026	5 Igi 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ee	memleɖa, dzome 5 lia 2026	dzome 5 lia 2026	dzm 5 lia, 2026	12/5/26	ɣetrɔ ga 3:04:05 Xexeme gaƒoƒoɖoanyi me	ɣetrɔ ga 3:04:05 UTC	ɣetrɔ ga 3:04:05	ɣetrɔ ga 3:04
+2026-12-05T15:04:05Z	ee-TG	memleɖa, dzome 5 lia 2026	dzome 5 lia 2026	dzm 5 lia, 2026	12/5/26	15:04:05 Xexeme gaƒoƒoɖoanyi me	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	el	Σάββατο 5 Δεκεμβρίου 2026	5 Δεκεμβρίου 2026	5 Δεκ 2026	5/12/26	3:04:05 μ.μ. Συντονισμένη Παγκόσμια Ώρα	3:04:05 μ.μ. UTC	3:04:05 μ.μ.	3:04 μ.μ.
+2026-12-05T15:04:05Z	el-CY	Σάββατο 5 Δεκεμβρίου 2026	5 Δεκεμβρίου 2026	5 Δεκ 2026	5/12/26	3:04:05 μ.μ. Συντονισμένη Παγκόσμια Ώρα	3:04:05 μ.μ. UTC	3:04:05 μ.μ.	3:04 μ.μ.
+2026-12-05T15:04:05Z	en	Saturday, December 5, 2026	December 5, 2026	Dec 5, 2026	12/5/26	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	en-001	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-150	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-AE	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	en-AG	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-AI	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-AS	Saturday, December 5, 2026	December 5, 2026	Dec 5, 2026	12/5/26	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	en-AT	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-AU	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	5/12/26	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-BB	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-BE	Saturday, 5 December 2026	5 December 2026	05 Dec 2026	05/12/26	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-BI	Saturday, December 5, 2026	December 5, 2026	Dec 5, 2026	12/5/26	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-BM	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-BS	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-BW	Saturday, 05 December 2026	05 December 2026	05 Dec 2026	05/12/26	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-BZ	Saturday, 05 December 2026	05 December 2026	05-Dec-2026	05/12/26	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-CA	Saturday, December 5, 2026	December 5, 2026	Dec 5, 2026	2026-12-05	3:04:05 p.m. Coordinated Universal Time	3:04:05 p.m. UTC	3:04:05 p.m.	3:04 p.m.
+2026-12-05T15:04:05Z	en-CC	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-CH	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05.12.2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-CK	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-CM	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-CX	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-CY	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-CZ	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-DE	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-DG	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-DK	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15.04.05 Coordinated Universal Time	15.04.05 UTC	15.04.05	15.04
+2026-12-05T15:04:05Z	en-DM	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-EE	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-ER	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-ES	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-FI	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15.04.05 Coordinated Universal Time	15.04.05 UTC	15.04.05	15.04
+2026-12-05T15:04:05Z	en-FJ	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-FK	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-FM	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-FR	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-GB	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-GD	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-GE	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-GG	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-GH	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-GI	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-GM	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-GS	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-GU	Saturday, December 5, 2026	December 5, 2026	Dec 5, 2026	12/5/26	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	en-GY	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-HK	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	5/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-HU	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-ID	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15.04.05 Coordinated Universal Time	15.04.05 UTC	15.04.05	15.04
+2026-12-05T15:04:05Z	en-IE	Saturday 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-IL	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-IM	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-IN	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/26	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	en-IO	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-IT	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-JE	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-JM	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-JP	Saturday, December 5, 2026	December 5, 2026	Dec 5, 2026	2026/12/05	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-KE	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-KI	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-KN	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-KY	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-LC	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-LR	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-LS	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-LT	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-LV	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-MG	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-MH	Saturday, December 5, 2026	December 5, 2026	Dec 5, 2026	12/5/26	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	en-MO	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-MP	Saturday, December 5, 2026	December 5, 2026	Dec 5, 2026	12/5/26	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	en-MS	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-MT	Saturday, 5 December 2026	05 December 2026	05 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-MU	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-MV	Saturday 5 December 2026	5 December 2026	05-12-2026	5-12-26	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-MW	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-MY	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-NA	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-NF	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-NG	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-NL	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-NO	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-NR	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-NU	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-NZ	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-PG	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-PH	Saturday, December 5, 2026	December 5, 2026	Dec 5, 2026	12/5/26	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	en-PK	Saturday, 5 December 2026	5 December 2026	05-Dec-2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-PL	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-PN	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-PR	Saturday, December 5, 2026	December 5, 2026	Dec 5, 2026	12/5/26	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	en-PT	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-PW	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-RO	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-RW	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-SB	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-SC	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-SD	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-SE	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	2026-12-05	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-SG	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	5/12/26	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-SH	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-SI	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-SK	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-SL	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-SS	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-SX	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-SZ	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-TC	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-TK	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-TO	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-TT	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-TV	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-TZ	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-UA	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-UG	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-UM	Saturday, December 5, 2026	December 5, 2026	Dec 5, 2026	12/5/26	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	en-VC	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-VG	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-VI	Saturday, December 5, 2026	December 5, 2026	Dec 5, 2026	12/5/26	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	en-VU	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-WS	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	3:04:05 pm Coordinated Universal Time	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	en-ZA	Saturday, 05 December 2026	05 December 2026	05 Dec 2026	2026/12/05	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-ZM	Saturday, 5 December 2026	5 December 2026	5 Dec 2026	05/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	en-ZW	Saturday, 05 December 2026	05 December 2026	05 Dec,2026	5/12/2026	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	eo	sabato, la 5-a de Decembro 2026	5 Decembro 2026	5 Dec 2026	2026-12-05	15:04:05 universala tempo kunordigita	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	es	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	15:04:05 (tiempo universal coordinado)	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	es-419	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	3:04:05 p.m. hora universal coordinada	3:04:05 p.m. UTC	3:04:05 p.m.	3:04 p.m.
+2026-12-05T15:04:05Z	es-AR	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	15:04:05 hora universal coordinada	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	es-BO	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic de 2026	5/12/26	3:04:05 p. m. hora universal coordinada	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	es-BR	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	15:04:05 hora universal coordinada	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	es-BZ	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	15:04:05 hora universal coordinada	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	es-CL	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	05-12-2026	05-12-26	15:04:05 hora universal coordinada	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	es-CO	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5/12/2026	5/12/26	3:04:05 p. m. hora universal coordinada	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	es-CR	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	3:04:05 p. m. hora universal coordinada	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	es-CU	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	3:04:05 p.m. hora universal coordinada	3:04:05 p.m. UTC	3:04:05 p.m.	3:04 p.m.
+2026-12-05T15:04:05Z	es-DO	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	3:04:05 p. m. hora universal coordinada	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	es-EA	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	15:04:05 (tiempo universal coordinado)	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	es-EC	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	3:04:05 p. m. hora universal coordinada	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	es-GQ	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	15:04:05 (tiempo universal coordinado)	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	es-GT	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5/12/2026	5/12/26	3:04:05 p. m. hora universal coordinada	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	es-HN	sábado 05 de diciembre de 2026	05 de diciembre de 2026	5 dic 2026	5/12/26	3:04:05 p. m. hora universal coordinada	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	es-IC	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	15:04:05 (tiempo universal coordinado)	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	es-MX	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	05/12/26	3:04:05 p.m. hora universal coordinada	3:04:05 p.m. UTC	3:04:05 p.m.	3:04 p.m.
+2026-12-05T15:04:05Z	es-NI	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	3:04:05 p. m. hora universal coordinada	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	es-PA	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	12/05/2026	12/05/26	3:04:05 p. m. hora universal coordinada	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	es-PE	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic. 2026	5/12/26	3:04:05 p. m. hora universal coordinada	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	es-PH	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	3:04:05 p. m. tiempo universal coordinado	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	es-PR	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	12/05/2026	12/05/26	3:04:05 p. m. hora universal coordinada	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	es-PY	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic. 2026	5/12/26	15:04:05 hora universal coordinada	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	es-SV	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/26	3:04:05 p. m. hora universal coordinada	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	es-US	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic 2026	5/12/2026	3:04:05 p.m. hora universal coordinada	3:04:05 p.m. UTC	3:04:05 p.m.	3:04 p.m.
+2026-12-05T15:04:05Z	es-UY	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic. 2026	5/12/26	15:04:05 hora universal coordinada	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	es-VE	sábado, 5 de diciembre de 2026	5 de diciembre de 2026	5 dic. 2026	5/12/26	3:04:05 p. m. hora universal coordinada	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	et	laupäev, 5. detsember 2026	5. detsember 2026	5. dets 2026	05.12.26	15:04:05 Koordineeritud maailmaaeg	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	eu	2026(e)ko abenduaren 5(a), larunbata	2026(e)ko abenduaren 5(a)	2026(e)ko abe. 5(a)	26/12/5	15:04:05 (ordu unibertsal koordinatua)	15:04:05 (UTC)	15:04:05	15:04
+2026-12-05T15:04:05Z	ewo	séradé 5 ngɔn awóm ai bɛ̌ 2026	5 ngɔn awóm ai bɛ̌ 2026	5 ngab 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	fa	شنبه ۵ دسامبر ۲۰۲۶	۵ دسامبر ۲۰۲۶	۵ دسامبر ۲۰۲۶	۲۰۲۶/۱۲/۵	۱۵:۰۴:۰۵ (زمان هماهنگ جهانی)	۱۵:۰۴:۰۵ (UTC)	۱۵:۰۴:۰۵	۱۵:۰۴
+2026-12-05T15:04:05Z	fa-AF	شنبه ۵ دسمبر ۲۰۲۶	۵ دسمبر ۲۰۲۶	۵ دسم ۲۰۲۶	۲۰۲۶/۱۲/۵	۱۵:۰۴:۰۵ (زمان هماهنگ جهانی)	۱۵:۰۴:۰۵ (UTC)	۱۵:۰۴:۰۵	۱۵:۰۴
+2026-12-05T15:04:05Z	ff	hoore-biir 5 bowte 2026	5 bowte 2026	5 bow, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ff-Adlm	𞤖𞤮𞤪𞤦𞤭𞤪𞥆𞤫 𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕-𞥑𞥒-𞥒𞥐𞥒𞥖	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤭𞤤𞥆𞤢𞤲𞤳𞤮𞥅𞤪𞤫 𞤊𞤮𞤲𞤣𞤢𞥄𞤲𞤣𞤫	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤊	𞥑𞥕:𞥐𞥔:𞥐𞥕	𞥑𞥕:𞥐𞥔
+2026-12-05T15:04:05Z	ff-Adlm-BF	𞤖𞤮𞤪𞤦𞤭𞤪𞥆𞤫 𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕-𞥑𞥒-𞥒𞥐𞥒𞥖	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤭𞤤𞥆𞤢𞤲𞤳𞤮𞥅𞤪𞤫 𞤊𞤮𞤲𞤣𞤢𞥄𞤲𞤣𞤫	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤊	𞥑𞥕:𞥐𞥔:𞥐𞥕	𞥑𞥕:𞥐𞥔
+2026-12-05T15:04:05Z	ff-Adlm-CM	𞤖𞤮𞤪𞤦𞤭𞤪𞥆𞤫 𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕-𞥑𞥒-𞥒𞥐𞥒𞥖	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤭𞤤𞥆𞤢𞤲𞤳𞤮𞥅𞤪𞤫 𞤊𞤮𞤲𞤣𞤢𞥄𞤲𞤣𞤫	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤊	𞥑𞥕:𞥐𞥔:𞥐𞥕	𞥑𞥕:𞥐𞥔
+2026-12-05T15:04:05Z	ff-Adlm-GH	𞤖𞤮𞤪𞤦𞤭𞤪𞥆𞤫 𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕-𞥑𞥒-𞥒𞥐𞥒𞥖	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤭𞤤𞥆𞤢𞤲𞤳𞤮𞥅𞤪𞤫 𞤊𞤮𞤲𞤣𞤢𞥄𞤲𞤣𞤫	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎 𞤑𞤖𞤊	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎	𞥓:𞥐𞥔 𞤇𞤎
+2026-12-05T15:04:05Z	ff-Adlm-GM	𞤖𞤮𞤪𞤦𞤭𞤪𞥆𞤫 𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕-𞥑𞥒-𞥒𞥐𞥒𞥖	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤭𞤤𞥆𞤢𞤲𞤳𞤮𞥅𞤪𞤫 𞤊𞤮𞤲𞤣𞤢𞥄𞤲𞤣𞤫	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎 𞤑𞤖𞤊	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎	𞥓:𞥐𞥔 𞤇𞤎
+2026-12-05T15:04:05Z	ff-Adlm-GW	𞤖𞤮𞤪𞤦𞤭𞤪𞥆𞤫 𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕-𞥑𞥒-𞥒𞥐𞥒𞥖	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤭𞤤𞥆𞤢𞤲𞤳𞤮𞥅𞤪𞤫 𞤊𞤮𞤲𞤣𞤢𞥄𞤲𞤣𞤫	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤊	𞥑𞥕:𞥐𞥔:𞥐𞥕	𞥑𞥕:𞥐𞥔
+2026-12-05T15:04:05Z	ff-Adlm-LR	𞤖𞤮𞤪𞤦𞤭𞤪𞥆𞤫 𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕-𞥑𞥒-𞥒𞥐𞥒𞥖	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤭𞤤𞥆𞤢𞤲𞤳𞤮𞥅𞤪𞤫 𞤊𞤮𞤲𞤣𞤢𞥄𞤲𞤣𞤫	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎 𞤑𞤖𞤊	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎	𞥓:𞥐𞥔 𞤇𞤎
+2026-12-05T15:04:05Z	ff-Adlm-MR	𞤖𞤮𞤪𞤦𞤭𞤪𞥆𞤫 𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕-𞥑𞥒-𞥒𞥐𞥒𞥖	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤭𞤤𞥆𞤢𞤲𞤳𞤮𞥅𞤪𞤫 𞤊𞤮𞤲𞤣𞤢𞥄𞤲𞤣𞤫	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎 𞤑𞤖𞤊	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎	𞥓:𞥐𞥔 𞤇𞤎
+2026-12-05T15:04:05Z	ff-Adlm-NE	𞤖𞤮𞤪𞤦𞤭𞤪𞥆𞤫 𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕-𞥑𞥒-𞥒𞥐𞥒𞥖	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤭𞤤𞥆𞤢𞤲𞤳𞤮𞥅𞤪𞤫 𞤊𞤮𞤲𞤣𞤢𞥄𞤲𞤣𞤫	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤊	𞥑𞥕:𞥐𞥔:𞥐𞥕	𞥑𞥕:𞥐𞥔
+2026-12-05T15:04:05Z	ff-Adlm-NG	𞤖𞤮𞤪𞤦𞤭𞤪𞥆𞤫 𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕-𞥑𞥒-𞥒𞥐𞥒𞥖	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤭𞤤𞥆𞤢𞤲𞤳𞤮𞥅𞤪𞤫 𞤊𞤮𞤲𞤣𞤢𞥄𞤲𞤣𞤫	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤊	𞥑𞥕:𞥐𞥔:𞥐𞥕	𞥑𞥕:𞥐𞥔
+2026-12-05T15:04:05Z	ff-Adlm-SL	𞤖𞤮𞤪𞤦𞤭𞤪𞥆𞤫 𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕-𞥑𞥒-𞥒𞥐𞥒𞥖	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤭𞤤𞥆𞤢𞤲𞤳𞤮𞥅𞤪𞤫 𞤊𞤮𞤲𞤣𞤢𞥄𞤲𞤣𞤫	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎 𞤑𞤖𞤊	𞥓:𞥐𞥔:𞥐𞥕 𞤇𞤎	𞥓:𞥐𞥔 𞤇𞤎
+2026-12-05T15:04:05Z	ff-Adlm-SN	𞤖𞤮𞤪𞤦𞤭𞤪𞥆𞤫 𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕 𞤄𞤮𞤱𞤼𞤮⹁ 𞥒𞥐𞥒𞥖	𞥕-𞥑𞥒-𞥒𞥐𞥒𞥖	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤭𞤤𞥆𞤢𞤲𞤳𞤮𞥅𞤪𞤫 𞤊𞤮𞤲𞤣𞤢𞥄𞤲𞤣𞤫	𞥑𞥕:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤊	𞥑𞥕:𞥐𞥔:𞥐𞥕	𞥑𞥕:𞥐𞥔
+2026-12-05T15:04:05Z	ff-Latn	hoore-biir 5 bowte 2026	5 bowte 2026	5 bow, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ff-Latn-BF	hoore-biir 5 bowte 2026	5 bowte 2026	5 bow, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ff-Latn-CM	hoore-biir 5 bowte 2026	5 bowte 2026	5 bow, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ff-Latn-GH	hoore-biir 5 bowte 2026	5 bowte 2026	5 bow, 2026	5/12/2026	3:04:05 kikiiɗe GMT+00:00	3:04:05 kikiiɗe UTC	3:04:05 kikiiɗe	3:04 kikiiɗe
+2026-12-05T15:04:05Z	ff-Latn-GM	hoore-biir 5 bowte 2026	5 bowte 2026	5 bow, 2026	5/12/2026	3:04:05 kikiiɗe GMT+00:00	3:04:05 kikiiɗe UTC	3:04:05 kikiiɗe	3:04 kikiiɗe
+2026-12-05T15:04:05Z	ff-Latn-GN	hoore-biir 5 bowte 2026	5 bowte 2026	5 bow, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ff-Latn-GW	hoore-biir 5 bowte 2026	5 bowte 2026	5 bow, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ff-Latn-LR	hoore-biir 5 bowte 2026	5 bowte 2026	5 bow, 2026	5/12/2026	3:04:05 kikiiɗe GMT+00:00	3:04:05 kikiiɗe UTC	3:04:05 kikiiɗe	3:04 kikiiɗe
+2026-12-05T15:04:05Z	ff-Latn-MR	hoore-biir 5 bowte 2026	5 bowte 2026	5 bow, 2026	5/12/2026	3:04:05 kikiiɗe GMT+00:00	3:04:05 kikiiɗe UTC	3:04:05 kikiiɗe	3:04 kikiiɗe
+2026-12-05T15:04:05Z	ff-Latn-NE	hoore-biir 5 bowte 2026	5 bowte 2026	5 bow, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ff-Latn-NG	hoore-biir 5 bowte 2026	5 bowte 2026	5 bow, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ff-Latn-SL	hoore-biir 5 bowte 2026	5 bowte 2026	5 bow, 2026	5/12/2026	3:04:05 kikiiɗe GMT+00:00	3:04:05 kikiiɗe UTC	3:04:05 kikiiɗe	3:04 kikiiɗe
+2026-12-05T15:04:05Z	fi	lauantai 5. joulukuuta 2026	5. joulukuuta 2026	5.12.2026	5.12.2026	15.04.05 UTC-yleisaika	15.04.05 UTC	15.04.05	15.04
+2026-12-05T15:04:05Z	fil	Sabado, Disyembre 5, 2026	Disyembre 5, 2026	Dis 5, 2026	12/5/26	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	fo	leygardagur, 5. desember 2026	5. desember 2026	05.12.2026	05.12.26	15:04:05 Samskipað heimstíð	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	fo-DK	leygardagur, 5. desember 2026	5. desember 2026	05.12.2026	05.12.26	15:04:05 Samskipað heimstíð	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	fr	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-BE	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	5/12/26	15 h 04 min 05 s temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-BF	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-BI	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-BJ	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-BL	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-CA	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	2026-12-05	15 h 04 min 05 s temps universel coordonné	15 h 04 min 05 s UTC	15 h 04 min 05 s	15 h 04
+2026-12-05T15:04:05Z	fr-CD	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-CF	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-CG	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-CH	samedi, 5 décembre 2026	5 décembre 2026	5 déc. 2026	05.12.26	15.04:05 h temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-CI	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-CM	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-DJ	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	3:04:05 PM temps universel coordonné	3:04:05 PM TU	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	fr-DZ	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	3:04:05 PM temps universel coordonné	3:04:05 PM TU	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	fr-GA	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-GF	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-GN	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-GP	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-GQ	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-HT	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-KM	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-LU	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-MA	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-MC	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-MF	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-MG	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-ML	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-MQ	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-MR	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	3:04:05 PM temps universel coordonné	3:04:05 PM TU	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	fr-MU	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-NC	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-NE	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-PF	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-PM	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-RE	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-RW	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-SC	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-SN	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-SY	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	3:04:05 PM temps universel coordonné	3:04:05 PM TU	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	fr-TD	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	3:04:05 PM temps universel coordonné	3:04:05 PM TU	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	fr-TG	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-TN	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	3:04:05 PM temps universel coordonné	3:04:05 PM TU	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	fr-VU	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	3:04:05 PM temps universel coordonné	3:04:05 PM TU	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	fr-WF	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fr-YT	samedi 5 décembre 2026	5 décembre 2026	5 déc. 2026	05/12/2026	15:04:05 temps universel coordonné	15:04:05 TU	15:04:05	15:04
+2026-12-05T15:04:05Z	fur	sabide 5 di Dicembar dal 2026	5 di Dicembar dal 2026	05/12/2026	05/12/26	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	fy	sneon 5 Desimber 2026	5 Desimber 2026	5 Des 2026	05-12-26	15:04:05 Koördinearre Wrâldtiid	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ga	Dé Sathairn 5 Nollaig 2026	5 Nollaig 2026	5 Noll 2026	5/12/26	15:04:05 Am Uilíoch Lárnach	15:04:05 AUL	15:04:05	15:04
+2026-12-05T15:04:05Z	ga-GB	Dé Sathairn 5 Nollaig 2026	5 Nollaig 2026	5 Noll 2026	5/12/26	15:04:05 Am Uilíoch Lárnach	15:04:05 AUL	15:04:05	15:04
+2026-12-05T15:04:05Z	gaa	2026 Afuabe 5, Hɔɔ	2026 Afuabe 5	2026 Afuabe 5	2026-12-05	3:04:05 PM Be Ni Maji Ni Yɔɔ Jeŋ Fɛɛ Kɛtsuɔ Nii	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	gd	DiSathairne, 5mh dhen Dùbhlachd 2026	5mh dhen Dùbhlachd 2026	5mh Dùbh 2026	05/12/2026	15:04:05 Àm Uile-choitcheann Co-òrdanaichte	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	gl	sábado, 5 de decembro de 2026	5 de decembro de 2026	5 de dec. de 2026	05/12/26	15:04:05 hora universal coordinada	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	gsw	Samschtig, 5. Dezämber 2026	5. Dezämber 2026	05.12.2026	05.12.26	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	gsw-FR	Samschtig, 5. Dezämber 2026	5. Dezämber 2026	05.12.2026	05.12.26	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	gsw-LI	Samschtig, 5. Dezämber 2026	5. Dezämber 2026	05.12.2026	05.12.26	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	gu	શનિવાર, 5 ડિસેમ્બર, 2026	5 ડિસેમ્બર, 2026	5 ડિસે, 2026	5/12/26	03:04:05 PM સંકલિત યુનિવર્સલ સમય	03:04:05 PM UTC	03:04:05 PM	03:04 PM
+2026-12-05T15:04:05Z	guz	Esabato, 5 Disemba 2026	5 Disemba 2026	5 Dis 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	gv	2026 Mee ny Nollick 5, Jesarn	2026 Mee ny Nollick 5	2026 M-Nollick 5	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ha	Asabar 5 Disamba, 2026	5 Disamba, 2026	5 Dis, 2026	5/12/26	15:04:05 Hadewa Lokaci na Duniya	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ha-GH	Asabar 5 Disamba, 2026	5 Disamba, 2026	5 Dis, 2026	5/12/26	3:04:05 YM Hadewa Lokaci na Duniya	3:04:05 YM UTC	3:04:05 YM	3:04 YM
+2026-12-05T15:04:05Z	ha-NE	Asabar 5 Disamba, 2026	5 Disamba, 2026	5 Dis, 2026	5/12/26	15:04:05 Hadewa Lokaci na Duniya	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	haw	Poʻaono, 5 Kekemapa 2026	5 Kekemapa 2026	5 Kek. 2026	5/xii/26	3:04:05 PM GMT+00:00	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	he	יום שבת, 5 בדצמבר 2026	5 בדצמבר 2026	5 בדצמ׳ 2026	5.12.2026	15:04:05 זמן אוניברסלי מתואם	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	hi	शनिवार, 5 दिसंबर 2026	5 दिसंबर 2026	5 दिस॰ 2026	5/12/26	3:04:05 pm समन्वित वैश्विक समय	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	hi-Latn	Shaniwaar, 5 December 2026	5 December, 2026	05 Dec, 2026	05/12/2026	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	hr	subota, 5. prosinca 2026.	5. prosinca 2026.	5. pro 2026.	05. 12. 2026.	15:04:05 (koordinirano svjetsko vrijeme)	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	hr-BA	subota, 5. prosinca 2026.	5. prosinca 2026.	5. pro 2026.	5. 12. 26.	15:04:05 (koordinirano svjetsko vrijeme)	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	hsb	sobota, 5. decembra 2026	5. decembra 2026	5.12.2026	5.12.26	15:04:05 koordinowany swětowy čas	15:04:05 UTC	15:04:05	15:04 hodź.
+2026-12-05T15:04:05Z	hu	2026. december 5., szombat	2026. december 5.	2026. dec. 5.	2026. 12. 05.	15:04:05 koordinált világidő	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	hy	2026 թ. դեկտեմբերի 5, շաբաթ	2026 թ. դեկտեմբերի 5	2026 թ. դեկ 5	05.12.26	15:04:05 Համաշխարհային կոորդինացված ժամանակ	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ia	sabbato le 5 de decembre 2026	5 de decembre 2026	5 dec 2026	05-12-2026	15:04:05 Universal Tempore Coordinate	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	id	Sabtu, 05 Desember 2026	5 Desember 2026	5 Des 2026	5/12/26	15.04.05 Waktu Universal Terkoordinasi	15.04.05 UTC	15.04.05	15.04
+2026-12-05T15:04:05Z	ie	saturdí 5 decembre 2026	5 decembre 2026	5 dec. 2026	5.12.26	15:04:05 TMG+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ig	Satọdee, 5 Disemba 2026	5 Disemba 2026	5 Dis 2026	5/12/26	15:04:05 Nhazi Oge Ụwa Niile	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ii	2026 ꊰꑋꆪ 5, ꆏꊂꃘ	2026 ꊰꑋꆪ 5	2026 ꊰꑋꆪ 5	2026-12-05	15:04:05 ꋧꃅꎕꏦꄮꈉ+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	is	laugardagur, 5. desember 2026	5. desember 2026	5. des. 2026	5.12.2026	15:04:05 Samræmdur alþjóðlegur tími	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	it	sabato 5 dicembre 2026	5 dicembre 2026	5 dic 2026	05/12/26	15:04:05 Tempo coordinato universale	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	it-CH	sabato, 5 dicembre 2026	5 dicembre 2026	5 dic 2026	05.12.26	15:04:05 Tempo coordinato universale	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	it-SM	sabato 5 dicembre 2026	5 dicembre 2026	5 dic 2026	05/12/26	15:04:05 Tempo coordinato universale	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	it-VA	sabato 5 dicembre 2026	5 dicembre 2026	5 dic 2026	05/12/26	15:04:05 Tempo coordinato universale	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ja	2026年12月5日土曜日	2026年12月5日	2026/12/05	2026/12/05	15時04分05秒 協定世界時	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	jgo	Sásidɛ, 2026 Pɛsaŋ Ntsɔ̌ppá 05	2026 Pɛsaŋ Ntsɔ̌ppá 5	2026 Pɛsaŋ Ntsɔ̌ppá 5	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	jmc	Jumamosi, 5 Desemba 2026	5 Desemba 2026	5 Des 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	jv	Sabtu, 5 Desember 2026	5 Desember 2026	5 Des 2026	05-12-2026	15:04:05 Wektu Universal Kakoordhinasi	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ka	შაბათი, 05 დეკემბერი, 2026	5 დეკემბერი, 2026	5 დეკ. 2026	05.12.26	15:04:05 მსოფლიო კოორდინირებული დრო	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	kab	Sed 5 Duǧembeṛ 2026	5 Duǧembeṛ 2026	5 Duǧ, 2026	5/12/2026	3:04:05 n tmeddit GMT+00:00	3:04:05 n tmeddit UTC	3:04:05 n tmeddit	3:04 n tmeddit
+2026-12-05T15:04:05Z	kam	Wa thanthatũ, 5 Mwai wa ĩkumi na ilĩ 2026	5 Mwai wa ĩkumi na ilĩ 2026	5 Ĩkl 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	kde	Liduva litandi, 5 Mwedi wa Nnyano na Nnyano na M 2026	5 Mwedi wa Nnyano na Nnyano na M 2026	5 Des 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	kea	sábadu, 5 di Dizenbru di 2026	5 di Dizenbru di 2026	5 Diz 2026	05/12/2026	15:04:05 Ora Universal Kordenadu	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	kgp	savnu, 5 ne 12-Kysã, 2026	5 ne 12-Kysã, 2026	5 ne 12Ky., 2026	05/12/2026	15:04:05 Ga-kar Óra Vẽnh-krén-ja	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	khq	Assabdu 5 Deesanbur 2026	5 Deesanbur 2026	5 Dee, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ki	Njuuma, 5 Gatumu 2026	5 Gatumu 2026	5 GAT 2026	05/12/2026	15:04:05 Mũbango wa Ithaa rĩa Thĩ	15:04:05 MIT	15:04:05	15:04
+2026-12-05T15:04:05Z	kk	2026 ж. 5 желтоқсан, сенбі	2026 ж. 5 желтоқсан	2026 ж. 05 жел.	05.12.26	15:04:05 Дүниежүзілік үйлестірілген уақыт	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	kk-Arab	2026، 5-جەلتوقسان، سەنبى	2026، 5-جەلتوقسان	2026، 5-جەلتوقسان	05-12-2026	15:04:05 دۇنيەجۇزىلىك ۇيلەستىرىلگەن ۋاقىت	15:04:05 دۇنيەجۇزىلىك ۋاقىت	15:04:05	15:04
+2026-12-05T15:04:05Z	kk-Cyrl	2026 ж. 5 желтоқсан, сенбі	2026 ж. 5 желтоқсан	2026 ж. 05 жел.	05.12.26	15:04:05 Дүниежүзілік үйлестірілген уақыт	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	kk-KZ	2026 ж. 5 желтоқсан, сенбі	2026 ж. 5 желтоқсан	2026 ж. 05 жел.	05.12.26	15:04:05 Дүниежүзілік үйлестірілген уақыт	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	kkj	mɔnɔ sɔndi 05 ɓulɓusɛ 2026	5 ɓulɓusɛ 2026	5 ɓulɓusɛ 2026	05/12 2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	kl	2026 decembarip 5, arfininngorneq	2026 decembarip 5	2026 dec 5	2026-12-05	15.04.05 GMT+00:00	15.04.05 UTC	15.04.05	15.04
+2026-12-05T15:04:05Z	kln	Kolo, 5 Kipsuunde nebo aeng’ 2026	5 Kipsuunde nebo aeng’ 2026	5 Kpa 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	km	សៅរ៍ 5 ធ្នូ 2026	5 ធ្នូ 2026	5 ធ្នូ 2026	5/12/26	3:04:05 PM ម៉ោងសកលដែលមានការសម្រួល	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	kn	ಶನಿವಾರ, ಡಿಸೆಂಬರ್ 5, 2026	ಡಿಸೆಂಬರ್ 5, 2026	ಡಿಸೆಂ 5, 2026	5/12/26	03:04:05 PM ಸಂಘಟಿತ ಸಾರ್ವತ್ರಿಕ ಸಮಯ	03:04:05 PM UTC	03:04:05 PM	03:04 PM
+2026-12-05T15:04:05Z	ko	2026년 12월 5일 토요일	2026년 12월 5일	2026. 12. 5.	26. 12. 5.	오후 3시 4분 5초 협정 세계시	오후 3시 4분 5초 UTC	오후 3:04:05	오후 3:04
+2026-12-05T15:04:05Z	ko-CN	2026년 12월 5일 토요일	2026년 12월 5일	2026. 12. 5.	26. 12. 5.	협정 세계시 15:04:05	UTC 15:04:05	15:04:05	15:04
+2026-12-05T15:04:05Z	ko-KP	2026년 12월 5일 토요일	2026년 12월 5일	2026. 12. 5.	26. 12. 5.	오후 3시 4분 5초 협정 세계시	오후 3시 4분 5초 UTC	오후 3:04:05	오후 3:04
+2026-12-05T15:04:05Z	kok	शेनवार 5 डिसेंबर 2026	5 डिसेंबर 2026	5-डिसें-2026	5-12-26	3:04:05 PM समन्वित वैश्विक वेळ	3:04:05 PM यूटीसी	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	kok-Deva	शेनवार 5 डिसेंबर 2026	5 डिसेंबर 2026	5-डिसें-2026	5-12-26	3:04:05 PM समन्वित वैश्विक वेळ	3:04:05 PM यूटीसी	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	kok-Latn	Sonvar, 5 Dezembr, 2026	5 Dezembr, 2026	5 Dez, 2026	5-12-26	PM 3:04:05 Vixvacho Somonvoyit Vell	PM 3:04:05 UTC	PM 3:04:05	PM 3:04
+2026-12-05T15:04:05Z	ks	بٹوار, دسمبر ۵, ۲۰۲۶	دسمبر ۵, ۲۰۲۶	دسمبر ۵, ۲۰۲۶	۱۲/۵/۲۶	۳:۰۴:۰۵ PM کوآرڈنیٹڈ یونیورسل وَکھ	۳:۰۴:۰۵ PM -	۳:۰۴:۰۵ PM	۳:۰۴ PM
+2026-12-05T15:04:05Z	ks-Arab	بٹوار, دسمبر ۵, ۲۰۲۶	دسمبر ۵, ۲۰۲۶	دسمبر ۵, ۲۰۲۶	۱۲/۵/۲۶	۳:۰۴:۰۵ PM کوآرڈنیٹڈ یونیورسل وَکھ	۳:۰۴:۰۵ PM -	۳:۰۴:۰۵ PM	۳:۰۴ PM
+2026-12-05T15:04:05Z	ks-Deva	बटवार, 5 दसमबर 2026	5 दसमबर 2026	5 दसमबर 2026	5/12/26	PM 3:04:05 कोऑर्डनैटिड यूनवर्सल वख	PM 3:04:05 यू टी सी	PM 3:04:05	PM 3:04
+2026-12-05T15:04:05Z	ksb	Jumaamosi, 5 Desemba 2026	5 Desemba 2026	5 Des 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ksf	samdí 5 ŋwíí akǝ ntɛk di bɛ́ɛ 2026	5 ŋwíí akǝ ntɛk di bɛ́ɛ 2026	5 ŋ12 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ksh	Samsdaach, dä 5. Dezämber 2026	5. Dezämber 2026	5. Dez. 2026	5. 12. 2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ku	şemî, 5ê berfanbara 2026an	5ê berfanbara 2026an	5 brf, 2026	05.12.2026	15:04:05 Saeta Gerdûnî ya Hevdemî	15:04:05 SGH	15:04:05	15:04
+2026-12-05T15:04:05Z	ku-Latn	şemî, 5ê berfanbara 2026an	5ê berfanbara 2026an	5 brf, 2026	05.12.2026	15:04:05 Saeta Gerdûnî ya Hevdemî	15:04:05 SGH	15:04:05	15:04
+2026-12-05T15:04:05Z	ku-Latn-IQ	şemî, 5ê berfanbara 2026an	5ê berfanbara 2026an	5 brf, 2026	05.12.2026	15:04:05 Saeta Gerdûnî ya Hevdemî	15:04:05 SGH	15:04:05	15:04
+2026-12-05T15:04:05Z	ku-Latn-SY	şemî, 5ê berfanbara 2026an	5ê berfanbara 2026an	5 brf, 2026	05.12.2026	15:04:05 Saeta Gerdûnî ya Hevdemî	15:04:05 SGH	15:04:05	15:04
+2026-12-05T15:04:05Z	ku-TR	şemî, 5ê berfanbara 2026an	5ê berfanbara 2026an	5 brf, 2026	05.12.2026	15:04:05 Saeta Gerdûnî ya Hevdemî	15:04:05 SGH	15:04:05	15:04
+2026-12-05T15:04:05Z	kw	2026 mis Kevardhu 5, dy Sadorn	2026 mis Kevardhu 5	2026 Kev 5	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	kxv	sani vara, 5 pande lenju 2026	5 pande lenju 2026	5 pande 2026	5/12/26	3:04:05 pm smani jaga pruti belā	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	kxv-Deva	सान्नि वारा, 5 पान्डे लेञ्जु 2026	5 पान्डे लेञ्जु 2026	5 पान्डे 2026	5/12/26	3:04:05 पी एम GMT+00:00	3:04:05 पी एम UTC	3:04:05 पी एम	3:04 पी एम
+2026-12-05T15:04:05Z	kxv-Latn	sani vara, 5 pande lenju 2026	5 pande lenju 2026	5 pande 2026	5/12/26	3:04:05 pm smani jaga pruti belā	3:04:05 pm UTC	3:04:05 pm	3:04 pm
+2026-12-05T15:04:05Z	kxv-Orya	ସାନି ୱାରା, 5 ପାଣ୍ଡେ ଲେଞ୍ଜୁ 2026	5 ପାଣ୍ଡେ ଲେଞ୍ଜୁ 2026	5 ପାଣ୍ଡେ 2026	5/12/26	3:04:05 ପି ଏମ ସମାନି ଜାଗା ପ୍ରୁତି ବେଲା	3:04:05 ପି ଏମ UTC	3:04:05 ପି ଏମ	3:04 ପି ଏମ
+2026-12-05T15:04:05Z	kxv-Telu	సానివరా, 5 పుసు 2026	5 పుసు 2026	5 పుసు 2026	5/12/26	3:04:05 పి ఎమ్ సమన్వయ సార్వజనీన సమయం	3:04:05 పి ఎమ్ UTC	3:04:05 పి ఎమ్	3:04 పి ఎమ్
+2026-12-05T15:04:05Z	ky	2026-ж., 5-декабрь, ишемби	2026-ж., 5-декабрь	2026-ж., 5-дек.	05.12.26	15:04:05 Бирдиктүү дүйнөлүк убакыт	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	lag	Jumamóosi, 5 Kʉsasatʉ 2026	5 Kʉsasatʉ 2026	5 Sasatʉ 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	lb	Samschdeg, 5. Dezember 2026	5. Dezember 2026	5. Dez. 2026	05.12.26	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	lg	Lwamukaaga, 5 Desemba 2026	5 Desemba 2026	5 Des 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	lij	sabbo 5 de dexembre do 2026	5 de dexembre do 2026	5 de dex. do 2026	05/12/26	15:04:05 tempo universale coordinou	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	lkt	Owáŋgyužažapi, Tȟahékapšuŋ Wí 5, 2026	Tȟahékapšuŋ Wí 5, 2026	Tȟahékapšuŋ Wí 5, 2026	12/5/26	3:04:05 PM GMT+00:00	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	lmo	2026 dicember 5, sabet	2026 dicember 5	2026 dicember 5	2026-12-05	15:04:05 Temp Universàl Coordinàa	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ln	mpɔ́sɔ 5 sánzá ya zómi na míbalé 2026	5 sánzá ya zómi na míbalé 2026	5 dsb 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ln-AO	mpɔ́sɔ 5 sánzá ya zómi na míbalé 2026	5 sánzá ya zómi na míbalé 2026	5 dsb 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ln-CF	mpɔ́sɔ 5 sánzá ya zómi na míbalé 2026	5 sánzá ya zómi na míbalé 2026	5 dsb 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ln-CG	mpɔ́sɔ 5 sánzá ya zómi na míbalé 2026	5 sánzá ya zómi na míbalé 2026	5 dsb 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	lo	ວັນເສົາ, 5 ທັນວາ 2026	5 ທັນວາ 2026	5 ທ.ວ. 2026	5/12/2026	15 ໂມງ 4 ນາທີ 05 ວິນາທີ ເວລາສາກົນເຊີງພິກັດ	15 ໂມງ 4 ນາທີ 05 ວິນາທີ UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	lrc	۲۰۲۶ دئسامر ۵, Sat	۲۰۲۶ دئسامر ۵	۲۰۲۶ دئسامر ۵	۲۰۲۶-۱۲-۰۵	۱۵:۰۴:۰۵ GMT+۰۰:۰۰	۱۵:۰۴:۰۵ UTC	۱۵:۰۴:۰۵	۱۵:۰۴
+2026-12-05T15:04:05Z	lrc-IQ	۲۰۲۶ دئسامر ۵, Sat	۲۰۲۶ دئسامر ۵	۲۰۲۶ دئسامر ۵	۲۰۲۶-۱۲-۰۵	۳:۰۴:۰۵ PM GMT+۰۰:۰۰	۳:۰۴:۰۵ PM UTC	۳:۰۴:۰۵ PM	۳:۰۴ PM
+2026-12-05T15:04:05Z	lt	2026 m. gruodžio 5 d., šeštadienis	2026 m. gruodžio 5 d.	2026-12-05	2026-12-05	15:04:05 pasaulio suderintasis laikas	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	lu	Lubingu 5 Ciswà 2026	5 Ciswà 2026	5 Cis 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	luo	Ngeso, 5 Dwe mar Apar gi ariyo 2026	5 Dwe mar Apar gi ariyo 2026	5 DAG 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	luy	Jumamosi, 5 Desemba 2026	5 Desemba 2026	5 Des 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	lv	sestdiena, 2026. gada 5. decembris	2026. gada 5. decembris	2026. gada 5. dec.	05.12.26	15:04:05 Universālais koordinētais laiks	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	mai	शनि दिन, 5 दिसंबर 2026	5 दिसंबर 2026	5 दिस॰ 2026	5/12/26	3:04:05 सांझ कोर्डिनेटेड यूनिवर्सल टाइम	3:04:05 सांझ यूटीसी	3:04:05 सांझ	3:04 सांझ
+2026-12-05T15:04:05Z	mas	Jumamósi, 5 Ntʉ́ŋʉ́s 2026	5 Ntʉ́ŋʉ́s 2026	5 Ntʉ́ 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	mas-TZ	Jumamósi, 5 Ntʉ́ŋʉ́s 2026	5 Ntʉ́ŋʉ́s 2026	5 Ntʉ́ 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	mer	Jumamosi, 5 Dicemba 2026	5 Dicemba 2026	5 DEC 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	mfe	samdi 5 desam 2026	5 desam 2026	5 des, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	mg	Asabotsy 5 Desambra 2026	5 Desambra 2026	2026 Des 5	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	mgh	Jumamosi, 5 Mweri wo kumi na yel’li 2026	5 Mweri wo kumi na yel’li 2026	5 Yel 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	mgo	Aneg 7, 2026 iməg krizmed 05	2026 iməg krizmed 5	2026 iməg krizmed 5	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	mi	Rāhoroi, 5 Tīhema 2026	5 Tīhema 2026	5 Tīh 2026	05-12-2026	3:04:05 PM Wā Aonui Kōtuitui	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	mk	сабота, 5 декември 2026 г.	5 декември 2026 г.	5 дек. 2026 г.	5.12.2026 г.	15:04:05 Координирано универзално време	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ml	2026 ഡിസംബർ 5, ശനിയാഴ്‌ച	2026 ഡിസംബർ 5	2026 ഡിസം 5	5/12/26	കോർഡിനേറ്റഡ് യൂണിവേഴ്‌സൽ സമയം 3:04:05 PM	യു.ടി.സി. 3:04:05 PM	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	mn	2026 оны арван хоёрдугаар сарын 5, бямба гараг	2026 оны арван хоёрдугаар сарын 5	2026 оны 12-р сарын 5	2026.12.05	15:04:05 (Олон улсын зохицуулалттай цаг)	15:04:05 (UTC)	15:04:05	15:04
+2026-12-05T15:04:05Z	mni	ডিসেম্বর ৫, ২০২৬, থাংজ	ডিসেম্বর ৫, ২০২৬	ডিসেম্বর ৫, ২০২৬	৫/১২/২৬	৩:০৪:০৫ PM কোওর্দিনেটেদ য়ুনিভর্সেল টাইম	৩:০৪:০৫ PM UTC	৩:০৪:০৫ PM	৩:০৪ PM
+2026-12-05T15:04:05Z	mni-Beng	ডিসেম্বর ৫, ২০২৬, থাংজ	ডিসেম্বর ৫, ২০২৬	ডিসেম্বর ৫, ২০২৬	৫/১২/২৬	৩:০৪:০৫ PM কোওর্দিনেটেদ য়ুনিভর্সেল টাইম	৩:০৪:০৫ PM UTC	৩:০৪:০৫ PM	৩:০৪ PM
+2026-12-05T15:04:05Z	mr	शनिवार, ५ डिसेंबर, २०२६	५ डिसेंबर, २०२६	५ डिसें, २०२६	५/१२/२६	३:०४:०५ PM समन्वित वैश्विक वेळ	३:०४:०५ PM UTC	३:०४:०५ PM	३:०४ PM
+2026-12-05T15:04:05Z	ms	Sabtu, 5 Disember 2026	5 Disember 2026	5 Dis 2026	5/12/26	3:04:05 PTG Waktu Universal Selaras	3:04:05 PTG UTC	3:04:05 PTG	3:04 PTG
+2026-12-05T15:04:05Z	ms-BN	05 Disember 2026	5 Disember 2026	5 Dis 2026	5/12/26	3:04:05 PTG Waktu Universal Selaras	3:04:05 PTG UTC	3:04:05 PTG	3:04 PTG
+2026-12-05T15:04:05Z	ms-ID	Sabtu, 05 Disember 2026	5 Disember 2026	5 Dis 2026	05/12/26	15.04.05 Waktu Universal Selaras	15.04.05 UTC	15.04.05	15.04
+2026-12-05T15:04:05Z	ms-SG	Sabtu, 5 Disember 2026	5 Disember 2026	5 Dis 2026	5/12/26	3:04:05 PTG Waktu Universal Selaras	3:04:05 PTG UTC	3:04:05 PTG	3:04 PTG
+2026-12-05T15:04:05Z	mt	Is-Sibt, 5 ta’ Diċembru 2026	5 ta’ Diċembru 2026	05 Diċ 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	mua	Comzyeɓsuu 5 Fĩi Yuru 2026	5 Fĩi Yuru 2026	5 FYU 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	my	၂၀၂၆ ဒီဇင်ဘာ ၅၊ စနေ	၂၀၂၆ ဒီဇင်ဘာ ၅	၂၀၂၆ ဒီ ၅	၅/၁၂/၂၆	ညှိထားသည့် ကမ္ဘာ့ စံတော်ချိန် ၁၅:၀၄:၀၅	UTC ၁၅:၀၄:၀၅	၁၅:၀၄:၀၅	၁၅:၀၄
+2026-12-05T15:04:05Z	mzn	۲۰۲۶ دسامبر ۵, Sat	۲۰۲۶ دسامبر ۵	۲۰۲۶ دسامبر ۵	۲۰۲۶-۱۲-۰۵	۱۵:۰۴:۰۵ GMT+۰۰:۰۰	۱۵:۰۴:۰۵ UTC	۱۵:۰۴:۰۵	۱۵:۰۴
+2026-12-05T15:04:05Z	naq	Satertaxtsees, 5 Hôasoreǁkhâb 2026	5 Hôasoreǁkhâb 2026	5 Dec 2026	05/12/2026	3:04:05 ǃuias GMT+00:00	3:04:05 ǃuias UTC	3:04:05 ǃuias	3:04 ǃuias
+2026-12-05T15:04:05Z	nb	lørdag 5. desember 2026	5. desember 2026	5. des. 2026	05.12.2026	15:04:05 koordinert universaltid	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nd	Mgqibelo, 5 Mpalakazi 2026	5 Mpalakazi 2026	5 Mpal 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nds	2026 Dezember 5, Sünnavend	2026 Dezember 5	2026 Dezember 5	2026-12-05	15:04:05 UTC+00.00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nds-NL	2026 Dezember 5, Sünnavend	2026 Dezember 5	2026 Dezember 5	2026-12-05	15:04:05 UTC+00.00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ne	२०२६ डिसेम्बर ५, शनिबार	२०२६ डिसेम्बर ५	२०२६ डिसेम्बर ५	२६/१२/५	१५:०४:०५ समन्वित विश्व समय	१५:०४:०५ यूटीसी	१५:०४:०५	१५:०४
+2026-12-05T15:04:05Z	ne-IN	२०२६ डिसेम्बर ५, शनिबार	२०२६ डिसेम्बर ५	२०२६ डिसेम्बर ५	२६/१२/५	३:०४:०५ अपराह्न समन्वित विश्व समय	३:०४:०५ अपराह्न यूटीसी	३:०४:०५ अपराह्न	३:०४ अपराह्न
+2026-12-05T15:04:05Z	nl	zaterdag 5 december 2026	5 december 2026	5 dec 2026	05-12-2026	15:04:05 gecoördineerde wereldtijd	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nl-AW	zaterdag 5 december 2026	5 december 2026	5 dec 2026	05-12-2026	15:04:05 gecoördineerde wereldtijd	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nl-BE	zaterdag 5 december 2026	5 december 2026	5 dec 2026	5/12/2026	15:04:05 gecoördineerde wereldtijd	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nl-BQ	zaterdag 5 december 2026	5 december 2026	5 dec 2026	05-12-2026	15:04:05 gecoördineerde wereldtijd	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nl-CW	zaterdag 5 december 2026	5 december 2026	5 dec 2026	05-12-2026	15:04:05 gecoördineerde wereldtijd	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nl-SR	zaterdag 5 december 2026	5 december 2026	5 dec 2026	05-12-2026	15:04:05 gecoördineerde wereldtijd	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nl-SX	zaterdag 5 december 2026	5 december 2026	5 dec 2026	05-12-2026	15:04:05 gecoördineerde wereldtijd	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nmg	sásadi 5 krísimin 2026	5 krísimin 2026	5 kris 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nn	laurdag 5. desember 2026	5. desember 2026	5. des. 2026	05.12.2026	15:04:05 koordinert universaltid	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nnh	màga lyɛ̌ʼ , lyɛ̌ʼ 5 na saŋ lùm, 2026	lyɛ̌ʼ 5 na saŋ lùm, 2026	5 saŋ lùm, 2026	05/12/26	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	no	lørdag 5. desember 2026	5. desember 2026	5. des. 2026	05.12.2026	15:04:05 koordinert universaltid	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nqo	߂߀߂߆ ߞߏߟߌ߲ߞߏߟߌ߲ ߅, ߞߍ߲ߘߍߟߏ߲	߂߀߂߆ ߞߏߟߌ߲ߞߏߟߌ߲ ߅	߂߀߂߆ ߞߏߟ ߅	߂߀߂߆-߁߂-߀߅	߁߅:߀߄:߀߅ ߖߊ߯ߓߊ߫ ߕߎߡߘߊ߫ ߘߏ߲߬ߖߟߎ߬ߡߊ߬ߣߍ߲	߁߅:߀߄:߀߅ UTC	߁߅:߀߄:߀߅	߁߅:߀߄
+2026-12-05T15:04:05Z	nso	2026 Disemere 5, Mokibelo	2026 Disemere 5	2026 Dis 5	2026-12-05	15:04:05 Nako ya Legohle yeo e Rulagantšwego	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	nus	Bäkɛl lätni 5 Tio̱p in di̱i̱t 2026	5 Tio̱p in di̱i̱t 2026	5 Tid 2026	5/12/2026	GMT+00:00 3:04:05 TŊ	UTC 3:04:05 TŊ	3:04:05 TŊ	3:04 TŊ
+2026-12-05T15:04:05Z	nyn	Orwamukaaga, 5 Okwaikumi na ibiri 2026	5 Okwaikumi na ibiri 2026	5 KNB 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	oc	2026 de decembre 5, dissabte	2026 de decembre 5	2026 de decembre 5	2026-12-05	15:04:05 UTC+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	oc-ES	2026 de decembre 5, dissabte	2026 de decembre 5	2026 de decembre 5	2026-12-05	15:04:05 UTC+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	om	Sanbata, Mudde 5, 2026	Mudde 5, 2026	Mud 5, 2026	12/5/26	3:04:05 WB Sa’aatii Idil-Addunyaa Qindaa’e	3:04:05 WB UTC	3:04:05 WB	3:04 WB
+2026-12-05T15:04:05Z	om-KE	Sanbata, Mudde 5, 2026	Mudde 5, 2026	Mud 5, 2026	12/5/26	15:04:05 Sa’aatii Idil-Addunyaa Qindaa’e	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	or	ଶନିବାର, ଡିସେମ୍ବର 5, 2026	ଡିସେମ୍ବର 5, 2026	ଡିସେମ୍ବର 5, 2026	12/5/26	3:04:05 PM ସମନ୍ୱିତ ସାର୍ବଜନୀନ ସମୟ	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	os	сабат, 5 декабры, 2026 аз	5 декабры, 2026 аз	05 дек. 2026 аз	05.12.26	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	os-RU	сабат, 5 декабры, 2026 аз	5 декабры, 2026 аз	05 дек. 2026 аз	05.12.26	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	pa	ਸ਼ਨੀਵਾਰ, 5 ਦਸੰਬਰ 2026	5 ਦਸੰਬਰ 2026	5 ਦਸੰ 2026	5/12/26	3:04:05 PM ਕੋਔਰਡੀਨੇਟੇਡ ਵਿਆਪਕ ਵੇਲਾ	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	pa-Arab	ہفتہ, ۰۵ دسمبر ۲۰۲۶	۵ دسمبر ۲۰۲۶	۵ دسمبر ۲۰۲۶	۰۵/۱۲/۲۰۲۶	۳:۰۴:۰۵ PM GMT+۰۰:۰۰	۳:۰۴:۰۵ PM UTC	۳:۰۴:۰۵ PM	۳:۰۴ PM
+2026-12-05T15:04:05Z	pa-Guru	ਸ਼ਨੀਵਾਰ, 5 ਦਸੰਬਰ 2026	5 ਦਸੰਬਰ 2026	5 ਦਸੰ 2026	5/12/26	3:04:05 PM ਕੋਔਰਡੀਨੇਟੇਡ ਵਿਆਪਕ ਵੇਲਾ	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	pcm	Sátọdè, 5 Disẹ́mba 2026	5 Disẹ́mba 2026	5 Dis 2026	05/12/2026	15:04:05 Arénjmẹnt ọf Di Hól Wọld Taim	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	pl	sobota, 5 grudnia 2026	5 grudnia 2026	5 gru 2026	5.12.2026	15:04:05 uniwersalny czas koordynowany	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	pms	2026 dzèmber 5, saba	2026 dzèmber 5	2026 dzèmber 5	2026-12-05	15:04:05 Temp Universal Coordinà	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	prg	2026 sallaws 5, sabattika	2026 sallaws 5	2026 sallaws 5	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ps	اونۍ ۵, دسمبر, ۲۰۲۶	۵ دسمبر ۲۰۲۶	۵ دسمبر ۲۰۲۶	۲۰۲۶/۱۲/۵	۱۵:۰۴:۰۵ (همغږى نړیوال وخت)	۱۵:۰۴:۰۵ (UTC)	۱۵:۰۴:۰۵	۱۵:۰۴
+2026-12-05T15:04:05Z	ps-PK	اونۍ ۵, دسمبر, ۲۰۲۶	۵ دسمبر ۲۰۲۶	۵ دسمبر ۲۰۲۶	۲۰۲۶/۱۲/۵	۳:۰۴:۰۵ غ.و. همغږى نړیوال وخت	۳:۰۴:۰۵ غ.و. UTC	۳:۰۴:۰۵ غ.و.	۳:۰۴ غ.و.
+2026-12-05T15:04:05Z	pt	sábado, 5 de dezembro de 2026	5 de dezembro de 2026	5 de dez. de 2026	05/12/2026	15:04:05 Horário Universal Coordenado	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	pt-AO	sábado, 5 de dezembro de 2026	5 de dezembro de 2026	05/12/2026	05/12/26	15:04:05 Hora Coordenada Universal	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	pt-CH	sábado, 5 de dezembro de 2026	5 de dezembro de 2026	05/12/2026	05/12/26	15:04:05 Hora Coordenada Universal	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	pt-CV	sábado, 5 de dezembro de 2026	5 de dezembro de 2026	05/12/2026	05/12/26	15:04:05 Hora Coordenada Universal	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	pt-GQ	sábado, 5 de dezembro de 2026	5 de dezembro de 2026	05/12/2026	05/12/26	15:04:05 Hora Coordenada Universal	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	pt-GW	sábado, 5 de dezembro de 2026	5 de dezembro de 2026	05/12/2026	05/12/26	15:04:05 Hora Coordenada Universal	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	pt-LU	sábado, 5 de dezembro de 2026	5 de dezembro de 2026	05/12/2026	05/12/26	15:04:05 Hora Coordenada Universal	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	pt-MO	sábado, 5 de dezembro de 2026	5 de dezembro de 2026	05/12/2026	05/12/26	3:04:05 p.m. Hora Coordenada Universal	3:04:05 p.m. UTC	3:04:05 p.m.	3:04 p.m.
+2026-12-05T15:04:05Z	pt-MZ	sábado, 5 de dezembro de 2026	5 de dezembro de 2026	05/12/2026	05/12/26	15:04:05 Hora Coordenada Universal	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	pt-PT	sábado, 5 de dezembro de 2026	5 de dezembro de 2026	05/12/2026	05/12/26	15:04:05 Hora Coordenada Universal	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	pt-ST	sábado, 5 de dezembro de 2026	5 de dezembro de 2026	05/12/2026	05/12/26	15:04:05 Hora Coordenada Universal	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	pt-TL	sábado, 5 de dezembro de 2026	5 de dezembro de 2026	05/12/2026	05/12/26	15:04:05 Hora Coordenada Universal	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	qu	Sábado, 5 Diciembre, 2026	5 Diciembre 2026	5 Dic 2026	5/12/26	3:04:05 p.m. Tiqsimuyuntin Tupachisqa Hora	3:04:05 p.m. UTC	3:04:05 p.m.	3:04 p.m.
+2026-12-05T15:04:05Z	qu-BO	Sábado, 5 Diciembre, 2026	5 Diciembre 2026	5 Dic 2026	5/12/26	3:04:05 p.m. Tiqsimuyuntin Tupachisqa Hora	3:04:05 p.m. UTC	3:04:05 p.m.	3:04 p.m.
+2026-12-05T15:04:05Z	qu-EC	Sábado, 5 Diciembre, 2026	5 Diciembre 2026	5 Dic 2026	5/12/26	3:04:05 p.m. Tiqsimuyuntin Tupachisqa Hora	3:04:05 p.m. UTC	3:04:05 p.m.	3:04 p.m.
+2026-12-05T15:04:05Z	raj	२०२६ दिसंबर ५, शनिवार	२०२६ दिसंबर ५	२०२६ दिसंबर ५	२०२६-१२-०५	३:०४:०५ PM Coordinated Universal Time	३:०४:०५ PM UTC	३:०४:०५ PM	३:०४ PM
+2026-12-05T15:04:05Z	rm	sonda, ils 5 da december 2026	5 da december 2026	05-12-2026	05-12-26	15:04:05 temp universal coordinà	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	rn	Ku wa gatandatu 5 Kigarama 2026	5 Kigarama 2026	5 Uku. 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ro	sâmbătă, 5 decembrie 2026	5 decembrie 2026	5 dec. 2026	05.12.2026	15:04:05 Timpul universal coordonat	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ro-MD	sâmbătă, 5 decembrie 2026	5 decembrie 2026	5 dec. 2026	05.12.2026	15:04:05 Timpul universal coordonat	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	rof	Ijumamosi, 5 Mweri wa ikumi na mbili 2026	5 Mweri wa ikumi na mbili 2026	5 M12 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ru	суббота, 5 декабря 2026 г.	5 декабря 2026 г.	5 дек. 2026 г.	05.12.2026	15:04:05 Всемирное координированное время	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ru-BY	суббота, 5 декабря 2026 г.	5 декабря 2026 г.	5 дек. 2026 г.	05.12.2026	15:04:05 Всемирное координированное время	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ru-KG	суббота, 5 декабря 2026 г.	5 декабря 2026 г.	5 дек. 2026 г.	05.12.2026	15:04:05 Всемирное координированное время	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ru-KZ	суббота, 5 декабря 2026 г.	5 декабря 2026 г.	5 дек. 2026 г.	05.12.2026	15:04:05 Всемирное координированное время	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ru-MD	суббота, 5 декабря 2026 г.	5 декабря 2026 г.	5 дек. 2026 г.	05.12.2026	15:04:05 Всемирное координированное время	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ru-UA	суббота, 5 декабря 2026 г.	5 декабря 2026 г.	5 дек. 2026 г.	05.12.2026	15:04:05 Всемирное координированное время	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	rw	2026 Ukuboza 5, Kuwa gatandatu	2026 Ukuboza 5	2026 Uku. 5	2026-12-05	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	rwk	Jumamosi, 5 Desemba 2026	5 Desemba 2026	5 Des 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sa	शनिवासरः, ५ दिसंबरमासः २०२६	५ दिसंबरमासः २०२६	५ दिसंबर: २०२६	५/१२/२६	३:०४:०५ PM समन्वितः वैश्विक समय:	३:०४:०५ PM यूटीसी	३:०४:०५ PM	३:०४ PM
+2026-12-05T15:04:05Z	sah	2026 сыл ахсынньы 5 күнэ, субуота	2026, ахсынньы 5	2026, Ахс 5	26/12/5	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	saq	Mderot ee kwe, 5 Lapa le tomon waare 2026	5 Lapa le tomon waare 2026	5 Tow 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sat	ᱧᱩᱦᱩᱢ, ᱕ ᱫᱤᱥᱟᱢᱵᱟᱨ ᱒᱐᱒᱖	᱕ ᱫᱤᱥᱟᱢᱵᱟᱨ ᱒᱐᱒᱖	᱕ ᱫᱤᱥ ᱒᱐᱒᱖	᱕/᱑᱒/᱒᱖	᱓:᱐᱔:᱐᱕ PM ᱠᱚᱨᱰᱤᱱᱮᱴᱮᱰ ᱭᱩᱱᱤᱣᱟᱨᱥᱟᱞ ᱚᱠᱛᱚ	᱓:᱐᱔:᱐᱕ PM UTC	᱓:᱐᱔:᱐᱕ PM	᱓:᱐᱔ PM
+2026-12-05T15:04:05Z	sat-Olck	ᱧᱩᱦᱩᱢ, ᱕ ᱫᱤᱥᱟᱢᱵᱟᱨ ᱒᱐᱒᱖	᱕ ᱫᱤᱥᱟᱢᱵᱟᱨ ᱒᱐᱒᱖	᱕ ᱫᱤᱥ ᱒᱐᱒᱖	᱕/᱑᱒/᱒᱖	᱓:᱐᱔:᱐᱕ PM ᱠᱚᱨᱰᱤᱱᱮᱴᱮᱰ ᱭᱩᱱᱤᱣᱟᱨᱥᱟᱞ ᱚᱠᱛᱚ	᱓:᱐᱔:᱐᱕ PM UTC	᱓:᱐᱔:᱐᱕ PM	᱓:᱐᱔ PM
+2026-12-05T15:04:05Z	sbp	Jumamosi, 5 Muhaano 2026	5 Muhaano 2026	5 Muh 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sc	sàbadu 5 de nadale de su 2026	5 de nadale de su 2026	5 de nad 2026	05/12/2026	15:04:05 Tempus coordinadu universale	15:04:05 TCU	15:04:05	15:04
+2026-12-05T15:04:05Z	scn	sàbbatu 5 dicèmmiru 2026	5 dicèmmiru 2026	5 dic 2026	5/12/26	15:04:05 Ura Curdinata Univirsali	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sd	ڇنڇر, ڊسمبر ٥, ٢٠٢٦	٢٠٢٦ ڊسمبر ٥	٢٠٢٦ ڊسمبر ٥	٢٠٢٦-١٢-٠٥	٣:٠٤:٠٥ شام گڏيل دنياوي وقت	٣:٠٤:٠٥ شام م ع و	٣:٠٤:٠٥ شام	٣:٠٤ شام
+2026-12-05T15:04:05Z	sd-Arab	ڇنڇر, ڊسمبر ٥, ٢٠٢٦	٢٠٢٦ ڊسمبر ٥	٢٠٢٦ ڊسمبر ٥	٢٠٢٦-١٢-٠٥	٣:٠٤:٠٥ شام گڏيل دنياوي وقت	٣:٠٤:٠٥ شام م ع و	٣:٠٤:٠٥ شام	٣:٠٤ شام
+2026-12-05T15:04:05Z	sd-Deva	छंछर, डिसंबर 5, 2026	डिसंबर 5, 2026	डिसं 5, 2026	12/5/26	3:04:05 PM गदि॒यल आलमी वक्तु	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	se	2026 juovlamánnu 5, lávvardat	2026 juovlamánnu 5	2026 juov 5	2026-12-05	15:04:05 UTC+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	se-FI	lávvordat 5 juovlamánnu 2026	5 juovlamánnu 2026	5 juov 2026	05.12.2026	15:04:05 koordinerejuvvon oktasaš áigi	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	se-SE	2026 juovlamánnu 5, lávvardat	2026 juovlamánnu 5	2026 juov 5	2026-12-05	15:04:05 UTC+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	seh	Sabudu, 5 de Decembro de 2026	5 de Decembro de 2026	5 de Dec de 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ses	Asibti 5 Deesanbur 2026	5 Deesanbur 2026	5 Dee, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sg	Lâyenga 5 Kakauka 2026	5 Kakauka 2026	5 Kak, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	shi	ⴰⵙⵉⴹⵢⴰⵙ 5 ⴷⵓⵊⴰⵏⴱⵉⵔ 2026	5 ⴷⵓⵊⴰⵏⴱⵉⵔ 2026	5 ⴷⵓⵊ, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	shi-Latn	asiḍyas 5 dujanbir 2026	5 dujanbir 2026	5 duj, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	shi-Tfng	ⴰⵙⵉⴹⵢⴰⵙ 5 ⴷⵓⵊⴰⵏⴱⵉⵔ 2026	5 ⴷⵓⵊⴰⵏⴱⵉⵔ 2026	5 ⴷⵓⵊ, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	shn	2026 တီႇသႅမ်ႇပႃႇ 5 - ဝၼ်းသဝ်	2026 တီႇသႅမ်ႇပႃႇ 5	2026 တီႇ 5	2026-12-05	15:04:05 ၶၢဝ်းယၢမ်းလုမ်ႈၾႃႉ	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	shn-TH	2026 တီႇသႅမ်ႇပႃႇ 5 - ဝၼ်းသဝ်	2026 တီႇသႅမ်ႇပႃႇ 5	2026 တီႇ 5	2026-12-05	15:04:05 ၶၢဝ်းယၢမ်းလုမ်ႈၾႃႉ	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	si	2026 උඳුවප් 5, සෙනසුරාදා	2026 උඳුවප් 5	2026 උඳුවප් 5	2026-12-05	15:04:05 සමකක්ෂ සාර්ව වේලාව	15:04:05 සවිවේ	15:04:05	15:04
+2026-12-05T15:04:05Z	sk	sobota 5. decembra 2026	5. decembra 2026	5. 12. 2026	5. 12. 2026	15:04:05 koordinovaný svetový čas	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sl	sobota, 5. december 2026	5. december 2026	5. dec. 2026	5. 12. 2026	15:04:05 univerzalni koordinirani čas	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	smn	lávurdâh, juovlâmáánu 5. 2026	juovlâmáánu 5. 2026	juovlâ 5. 2026	5.12.2026	15.04.05 GMT+00:00	15.04.05 UTC	15.04.05	15.04
+2026-12-05T15:04:05Z	sn	2026 Zvita 5, Mugovera	2026 Zvita 5	2026 Zvi 5	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	so	Sabti, Diseembar 5, 2026	Diseembar 5, 2026	05-Dis-2026	05/12/26	3:04:05 GD Waqtiga Isku-xiran ee Caalamka	3:04:05 GD Waqtiga UTC	3:04:05 GD	3:04 GD
+2026-12-05T15:04:05Z	so-DJ	Sabti, Diseembar 5, 2026	Diseembar 5, 2026	05-Dis-2026	05/12/26	3:04:05 GD Waqtiga Isku-xiran ee Caalamka	3:04:05 GD Waqtiga UTC	3:04:05 GD	3:04 GD
+2026-12-05T15:04:05Z	so-ET	Sabti, Diseembar 5, 2026	Diseembar 5, 2026	05-Dis-2026	05/12/26	3:04:05 GD Waqtiga Isku-xiran ee Caalamka	3:04:05 GD Waqtiga UTC	3:04:05 GD	3:04 GD
+2026-12-05T15:04:05Z	so-KE	Sabti, Diseembar 5, 2026	Diseembar 5, 2026	05-Dis-2026	05/12/26	15:04:05 Waqtiga Isku-xiran ee Caalamka	15:04:05 Waqtiga UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sq	e shtunë, 5 dhjetor 2026	5 dhjetor 2026	5 dhj 2026	5.12.26	3:04:05 m.d., Ora universale e koordinuar	3:04:05 m.d., UTC	3:04:05 m.d.	3:04 m.d.
+2026-12-05T15:04:05Z	sq-MK	e shtunë, 5 dhjetor 2026	5 dhjetor 2026	5 dhj 2026	5.12.26	15:04:05 Ora universale e koordinuar	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sq-XK	e shtunë, 5 dhjetor 2026	5 dhjetor 2026	5 dhj 2026	5.12.26	15:04:05 Ora universale e koordinuar	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sr	субота, 5. децембар 2026.	5. децембар 2026.	5. 12. 2026.	5. 12. 2026.	15:04:05 Координисано универзално време	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sr-Cyrl	субота, 5. децембар 2026.	5. децембар 2026.	5. 12. 2026.	5. 12. 2026.	15:04:05 Координисано универзално време	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sr-Cyrl-BA	субота, 5. децембар 2026.	5. децембар 2026.	5. 12. 2026.	5. 12. 2026.	15:04:05 Координисано универзално вријеме	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sr-Cyrl-ME	субота, 5. децембар 2026.	5. децембар 2026.	5. 12. 2026.	5. 12. 2026.	15:04:05 Koordinisano univerzalno vreme	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sr-Cyrl-XK	субота, 5. децембар 2026.	5. децембар 2026.	5. 12. 2026.	5. 12. 2026.	15:04:05 Координисано универзално време	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sr-Latn	subota, 5. decembar 2026.	5. decembar 2026.	5. 12. 2026.	5. 12. 2026.	15:04:05 Koordinisano univerzalno vreme	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sr-Latn-BA	subota, 5. decembar 2026.	5. decembar 2026.	5. 12. 2026.	5. 12. 2026.	15:04:05 Koordinisano univerzalno vrijeme	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sr-Latn-ME	subota, 5. decembar 2026.	5. decembar 2026.	5. 12. 2026.	5. 12. 2026.	15:04:05 Koordinisano univerzalno vreme	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sr-Latn-XK	subota, 5. decembar 2026.	5. decembar 2026.	5. 12. 2026.	5. 12. 2026.	15:04:05 Koordinisano univerzalno vreme	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	st	2026 Tshitwe 5, Moqebelo	2026 Tshitwe 5	2026 Tsh 5	2026-12-05	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	st-LS	2026 Tshitwe 5, Moqebelo	2026 Tshitwe 5	2026 Tsh 5	2026-12-05	3:04:05 PM Coordinated Universal Time	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	su	Saptu, 5 Désémber 2026	5 Désémber 2026	5 Dés 2026	5/12/26	15.04.05 Waktu Universal Terkoordinasi	15.04.05 UTC	15.04.05	15.04
+2026-12-05T15:04:05Z	su-Latn	Saptu, 5 Désémber 2026	5 Désémber 2026	5 Dés 2026	5/12/26	15.04.05 Waktu Universal Terkoordinasi	15.04.05 UTC	15.04.05	15.04
+2026-12-05T15:04:05Z	sv	lördag 5 december 2026	5 december 2026	5 dec. 2026	2026-12-05	15:04:05 koordinerad universell tid	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sv-AX	lördag 5 december 2026	5 december 2026	5.12.2026	5.12.2026	15:04:05 koordinerad universell tid	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sv-FI	lördag 5 december 2026	5 december 2026	5 dec. 2026	5.12.2026	15.04.05 koordinerad universell tid	15.04.05 UTC	15.04.05	15.04
+2026-12-05T15:04:05Z	sw	Jumamosi, 5 Desemba 2026	5 Desemba 2026	5 Des 2026	05/12/2026	15:04:05 Mfumo wa kuratibu saa ulimwenguni	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sw-CD	Jumamosi, 5 Desemba 2026	5 Desemba 2026	5 Des 2026	05/12/2026	15:04:05 Mfumo wa kuratibu saa ulimwenguni	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sw-KE	Jumamosi, 5 Desemba 2026	5 Desemba 2026	5 Des 2026	05/12/2026	15:04:05 Saa ya Dunia	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	sw-UG	Jumamosi, 5 Desemba 2026	5 Desemba 2026	5 Des 2026	05/12/2026	15:04:05 Mfumo wa kuratibu saa ulimwenguni	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	syr	ܫܒܬܐ، 5 ܒܟܢܘܢ ܩܕܡܝܐ 2026	5 ܒܟܢܘܢ ܩܕܡܝܐ 2026	5 ܒܟܢܘܢ ܐ 2026	5-12-2026	3:04:05 ܏ܒܛ‌ ܥܕܢܐ ܬܒܠܝܬܐ ܡܛܘܟܣܬܐ	3:04:05 ܏ܒܛ‌ UTC	3:04:05 ܏ܒܛ‌	3:04 ܏ܒܛ‌
+2026-12-05T15:04:05Z	syr-SY	ܫܒܬܐ، 5 ܒܟܢܘܢ ܩܕܡܝܐ 2026	5 ܒܟܢܘܢ ܩܕܡܝܐ 2026	5 ܒܟܢܘܢ ܐ 2026	5-12-2026	3:04:05 ܏ܒܛ‌ ܥܕܢܐ ܬܒܠܝܬܐ ܡܛܘܟܣܬܐ	3:04:05 ܏ܒܛ‌ UTC	3:04:05 ܏ܒܛ‌	3:04 ܏ܒܛ‌
+2026-12-05T15:04:05Z	szl	2026 grudnia 5, sobota	2026 grudnia 5	2026 grudnia 5	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ta	சனி, 5 டிசம்பர், 2026	5 டிசம்பர், 2026	5 டிச., 2026	5/12/26	3:04:05 PM ஒருங்கிணைந்த சர்வதேச நேரம்	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	ta-LK	சனி, 5 டிசம்பர், 2026	5 டிசம்பர், 2026	5 டிச., 2026	5/12/26	15:04:05 ஒருங்கிணைந்த சர்வதேச நேரம்	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ta-MY	சனி, 5 டிசம்பர், 2026	5 டிசம்பர், 2026	5 டிச., 2026	5/12/26	3:04:05 PM ஒருங்கிணைந்த சர்வதேச நேரம்	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	ta-SG	சனி, 5 டிசம்பர், 2026	5 டிசம்பர், 2026	5 டிச., 2026	5/12/26	3:04:05 PM ஒருங்கிணைந்த சர்வதேச நேரம்	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	te	5, డిసెంబర్ 2026, శనివారం	5 డిసెంబర్, 2026	5 డిసెం, 2026	5/12/26	3:04:05 PM సమన్వయ సార్వజనీన సమయం	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	teo	Nakasabiti, 5 Opoo 2026	5 Opoo 2026	5 Poo 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	teo-KE	Nakasabiti, 5 Opoo 2026	5 Opoo 2026	5 Poo 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	tg	Шанбе, 05 Декабр 2026	05 Декабр 2026	05 Дек 2026	05/12/26	15:04:05 Вақти ҷаҳонии ҳамоҳангсозӣ	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	th	วันเสาร์ที่ 5 ธันวาคม ค.ศ. 2026	5 ธันวาคม ค.ศ. 2026	5 ธ.ค. 2026	5/12/26	15 นาฬิกา 04 นาที 05 วินาที เวลาสากลเชิงพิกัด	15 นาฬิกา 04 นาที 05 วินาที UTC	15:04:05	15:04 น.
+2026-12-05T15:04:05Z	ti	ቀዳም፣ 5 ታሕሳስ 2026	ታሕሳስ 5, 2026	ታሕ 5, 2026	12/5/26	3:04:05 ድ.ቀ. ዝተሳነየ ኣድማሳዊ ግዜ	3:04:05 ድ.ቀ. UTC	3:04:05 ድ.ቀ.	3:04 ድ.ቀ.
+2026-12-05T15:04:05Z	ti-ER	ቀዳም፣ 5 ታሕሳስ 2026	ታሕሳስ 5, 2026	ታሕ 5, 2026	12/5/26	3:04:05 ድ.ቀ. ዝተሳነየ ኣድማሳዊ ግዜ	3:04:05 ድ.ቀ. UTC	3:04:05 ድ.ቀ.	3:04 ድ.ቀ.
+2026-12-05T15:04:05Z	tk	5 dekabr 2026, şenbe	5 dekabr 2026	5 dek 2026	05.12.2026	15:04:05 Utgaşdyrylýan ähliumumy wagt	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	tn	2026 Sedimonthole 5, Matlhatso	2026 Sedimonthole 5	2026 Sed 5	2026-12-05	15:04:05 Selekanyetsa Nakotsatsi sa Lefatshe Lotlhe	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	tn-BW	2026 Sedimonthole 5, Matlhatso	2026 Sedimonthole 5	2026 Sed 5	2026-12-05	15:04:05 Selekanyetsa Nakotsatsi sa Lefatshe Lotlhe	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	to	Tokonaki 5 Tīsema 2026	5 Tīsema 2026	5 Tīs 2026	5/12/26	3:04:05 EA taimi fakaemāmani	3:04:05 EA TFM	3:04:05 EA	3:04 EA
+2026-12-05T15:04:05Z	tok	sike #2026 la tenpo mun #12 la suno #5	tenpo sike #2026 la tenpo tenpo mun #12 la tenpo suno #5	sike #2026 la tenpo mun #12 la suno #5	2026-12-05	tenpo GMT+00:00 la 15:04:05	UTC la 15:04:05	15:04:05	15:04
+2026-12-05T15:04:05Z	tr	5 Aralık 2026 Cumartesi	5 Aralık 2026	5 Ara 2026	5.12.2026	15:04:05 Eş Güdümlü Evrensel Zaman	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	tr-CY	5 Aralık 2026 Cumartesi	5 Aralık 2026	5 Ara 2026	5.12.2026	3:04:05 ÖS Eş Güdümlü Evrensel Zaman	3:04:05 ÖS UTC	3:04:05 ÖS	3:04 ÖS
+2026-12-05T15:04:05Z	tt	5 декабрь, 2026 ел, шимбә	5 декабрь, 2026 ел	5 дек., 2026 ел	05.12.2026	15:04:05 Бөтендөнья килештерелгән вакыты	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	twq	Asibti 5 Deesanbur 2026	5 Deesanbur 2026	5 Dee 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	tyv	2026ч Декабрь 5, Суббота	2026ч Декабрь 5	2026ч Дек. 5	2026-12-05	15:04:05 Бүгү-делегейниң дугурушкан үези	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	tzm	Asiḍyas, 5 Dujanbir 2026	5 Dujanbir 2026	5 Duj 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ug	2026 5-دېكابىر، شەنبە	5-دېكابىر، 2026	5-دېكابىر، 2026	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	uk	субота, 5 грудня 2026 р.	5 грудня 2026 р.	5 груд. 2026 р.	05.12.26	15:04:05 за всесвітнім координованим часом	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	ur	ہفتہ، 5 دسمبر، 2026	5 دسمبر، 2026	5 دسمبر، 2026	5/12/26	3:04:05 PM کوآرڈینیٹڈ یونیورسل ٹائم	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	ur-IN	ہفتہ، ۵ دسمبر، ۲۰۲۶	۵ دسمبر، ۲۰۲۶	۵ دسمبر، ۲۰۲۶	۵/۱۲/۲۶	۳:۰۴:۰۵ PM کوآرڈینیٹڈ یونیورسل ٹائم	۳:۰۴:۰۵ PM UTC	۳:۰۴:۰۵ PM	۳:۰۴ PM
+2026-12-05T15:04:05Z	uz	shanba, 5-dekabr, 2026	5-dekabr, 2026	5-dek, 2026	05/12/26	15:04:05 (Koordinatali universal vaqt)	15:04:05 (UTC)	15:04:05	15:04
+2026-12-05T15:04:05Z	uz-Arab	۲۰۲۶ دسمبر ۵, شنبه	۲۰۲۶ دسمبر ۵	۲۰۲۶ دسم ۵	۲۰۲۶-۱۲-۰۵	۱۵:۰۴:۰۵ GMT+۰۰:۰۰	۱۵:۰۴:۰۵ UTC	۱۵:۰۴:۰۵	۱۵:۰۴
+2026-12-05T15:04:05Z	uz-Cyrl	шанба, 05 декабр, 2026	5 декабр, 2026	5 дек, 2026	05/12/26	15:04:05 (GMT+00:00)	15:04:05 (UTC)	15:04:05	15:04
+2026-12-05T15:04:05Z	uz-Latn	shanba, 5-dekabr, 2026	5-dekabr, 2026	5-dek, 2026	05/12/26	15:04:05 (Koordinatali universal vaqt)	15:04:05 (UTC)	15:04:05	15:04
+2026-12-05T15:04:05Z	vai	ꔻꔬꔳ, 5 ꖨꖕ ꕪꕴ ꗏꖺꕮꕊ 2026	5 ꖨꖕ ꕪꕴ ꗏꖺꕮꕊ 2026	5 ꖨꖕꗏ 2026	05/12/2026	3:04:05 PM GMT+00:00	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	vai-Latn	siɓiti, 5 M12 2026	5 M12 2026	5 M12 2026	05/12/2026	3:04:05 PM GMT+00:00	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	vai-Vaii	ꔻꔬꔳ, 5 ꖨꖕ ꕪꕴ ꗏꖺꕮꕊ 2026	5 ꖨꖕ ꕪꕴ ꗏꖺꕮꕊ 2026	5 ꖨꖕꗏ 2026	05/12/2026	3:04:05 PM GMT+00:00	3:04:05 PM UTC	3:04:05 PM	3:04 PM
+2026-12-05T15:04:05Z	vec	sabo 5 dezenbre 2026	5 dezenbre 2026	5 dez 2026	05/12/26	15:04:05 Ora universale coordenada	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	vi	Thứ Bảy, 5 tháng 12, 2026	5 tháng 12, 2026	5 thg 12, 2026	5/12/26	15:04:05 Giờ Phối hợp Quốc tế	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	vmw	2026 dezembru 5, esaabadu	2026 dezembru 5	2026 dezembru 5	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	vun	Jumamosi, 5 Desemba 2026	5 Desemba 2026	5 Des 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	wae	Samštag, 5. Chrištmánet 2026	5. Chrištmánet 2026	5. Chr 2026	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	wo	Aseer, 5 Des, 2026	5 Desàmbar, 2026	5 Des, 2026	05-12-2026	15:04:05 CUT (waxtu iniwelsel yuñ boole)	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	xh	Mgqibelo, Disemba 5, 2026	Disemba 5, 2026	Dis 5, 2026	12/5/26	15:04:05 Coordinated Universal Time	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	xnr	शनिच्चरवार, 5 दिसंबर 2026	5 दिसंबर 2026	5 दिस॰ 2026	5/12/26	3:04:05 दपेहरा/संजा समन्वित दुनिया दा टैम	3:04:05 दपेहरा/संजा UTC	3:04:05 दपेहरा/संजा	3:04 दपेहरा/संजा
+2026-12-05T15:04:05Z	xog	Olomukaaga, 5 Desemba 2026	5 Desemba 2026	5 Des 2026	05/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	yav	séselé 5 pilɔndɔ́ 2026	5 pilɔndɔ́ 2026	5 o.12 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	yi	שבת, 5טן דעצעמבער 2026	5טן דעצעמבער 2026	5טן דעצעמבער 2026	05/12/26	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	yo	Ọjọ́ Àbámẹ́ta, 5 Oṣù Ọ̀pẹ̀ 2026	5 Oṣù Ọ̀pẹ̀ 2026	5 12 2026	5/12/2026	15:04:05 Àpapọ̀ Àkókò Àgbáyé	15:04:05 UTC	15:4:5	15:4
+2026-12-05T15:04:05Z	yo-BJ	Ɔjɔ́ Àbámɛ́ta, 5 Oshù Ɔ̀pɛ̀ 2026	5 Oshù Ɔ̀pɛ̀ 2026	5 12 2026	5/12/2026	15:04:05 Àpapɔ̀ Àkókò Àgbáyé	15:04:05 UTC	15:4:5	15:4
+2026-12-05T15:04:05Z	yrl	saurú, 5 yepé-mukũi 2026	5 yepé-mukũi 2026	5 ym 2026	05/12/2026	15:04:05 Hurariyu Mũdi turususawa Kurdenadu	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	yrl-CO	saurú, 5 yepé-mukũi 2026	5 yepé-mukũi 2026	5 ym 2026	05/12/2026	3:04:05 p. m. Hurariyu Mũdi turususawa Kurdenadu	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	yrl-VE	saurú, 5 yepé-mukũi 2026	5 yepé-mukũi 2026	5 ym 2026	05/12/2026	3:04:05 p. m. Hurariyu Mũdi turususawa Kurdenadu	3:04:05 p. m. UTC	3:04:05 p. m.	3:04 p. m.
+2026-12-05T15:04:05Z	yue	2026年12月5日 星期六	2026年12月5日	2026年12月5日	2026/12/5	下晝3:04:05 [協調世界時間]	下晝3:04:05 [UTC]	下晝3:04:05	下晝3:04
+2026-12-05T15:04:05Z	yue-Hans	2026年12月5日 星期六	2026年12月5日	2026年12月5日	2026/12/5	15:04:05 [协调世界时间]	15:04:05 [UTC]	15:04:05	15:04
+2026-12-05T15:04:05Z	yue-Hant	2026年12月5日 星期六	2026年12月5日	2026年12月5日	2026/12/5	下晝3:04:05 [協調世界時間]	下晝3:04:05 [UTC]	下晝3:04:05	下晝3:04
+2026-12-05T15:04:05Z	yue-Hant-CN	2026年12月5日 星期六	2026年12月5日	2026年12月5日	2026/12/5	15:04:05 [協調世界時間]	15:04:05 [UTC]	15:04:05	15:04
+2026-12-05T15:04:05Z	yue-Hant-MO	2026年12月5日 星期六	2026年12月5日	2026年12月5日	2026/12/5	下晝3:04:05 [協調世界時間]	下晝3:04:05 [UTC]	下晝3:04:05	下晝3:04
+2026-12-05T15:04:05Z	za	2026 ndwencibngeih 5, singhgizroek	2026 ndwencibngeih 5	2026 ndwencibngeih 5	2026-12-05	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	zgh	ⴰⵙⵉⴹⵢⴰⵙ 5 ⴷⵓⵊⴰⵏⴱⵉⵔ 2026	5 ⴷⵓⵊⴰⵏⴱⵉⵔ 2026	5 ⴷⵓⵊ, 2026	5/12/2026	15:04:05 GMT+00:00	15:04:05 UTC	15:04:05	15:04
+2026-12-05T15:04:05Z	zh	2026年12月5日星期六	2026年12月5日	2026年12月5日	2026/12/5	协调世界时 15:04:05	UTC 15:04:05	15:04:05	15:04
+2026-12-05T15:04:05Z	zh-Hans	2026年12月5日星期六	2026年12月5日	2026年12月5日	2026/12/5	协调世界时 15:04:05	UTC 15:04:05	15:04:05	15:04
+2026-12-05T15:04:05Z	zh-Hans-HK	2026年12月5日星期六	2026年12月5日	2026年12月5日	5/12/26	协调世界时 下午3:04:05	UTC 下午3:04:05	下午3:04:05	下午3:04
+2026-12-05T15:04:05Z	zh-Hans-MO	2026年12月5日星期六	2026年12月5日	2026年12月5日	5/12/26	协调世界时 下午3:04:05	UTC 下午3:04:05	下午3:04:05	下午3:04
+2026-12-05T15:04:05Z	zh-Hans-MY	2026年12月5日星期六	2026年12月5日	2026年12月5日	2026/12/5	协调世界时 下午3:04:05	UTC 下午3:04:05	下午3:04:05	下午3:04
+2026-12-05T15:04:05Z	zh-Hans-SG	2026年12月5日星期六	2026年12月5日	2026年12月5日	05/12/26	协调世界时 下午3:04:05	UTC 下午3:04:05	下午3:04:05	下午3:04
+2026-12-05T15:04:05Z	zh-Hant	2026年12月5日 星期六	2026年12月5日	2026年12月5日	2026/12/5	下午3:04:05 [世界標準時間]	下午3:04:05 [UTC]	下午3:04:05	下午3:04
+2026-12-05T15:04:05Z	zh-Hant-HK	2026年12月5日星期六	2026年12月5日	2026年12月5日	5/12/2026	下午3:04:05 [世界標準時間]	下午3:04:05 [UTC]	下午3:04:05	下午3:04
+2026-12-05T15:04:05Z	zh-Hant-MO	2026年12月5日星期六	2026年12月5日	2026年12月5日	5/12/2026	下午3:04:05 [世界標準時間]	下午3:04:05 [UTC]	下午3:04:05	下午3:04
+2026-12-05T15:04:05Z	zh-Hant-MY	2026年12月5日 星期六	2026年12月5日	2026年12月5日	2026/12/5	世界標準時間 下午3:04:05	UTC 下午3:04:05	下午3:04:05	下午3:04
+2026-12-05T15:04:05Z	zu	UMgqibelo, Disemba 5, 2026	Disemba 5, 2026	Dis 5, 2026	2026-12-05	15:04:05 isikhathi somhlaba esididiyelwe	15:04:05 UTC	15:04:05	15:04

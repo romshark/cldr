@@ -15,10 +15,11 @@
 //   - dayPeriods.json, from cldr-core/supplemental of [cldr-json], holds the rules
 //     of the flexible day periods, such as "in the morning".
 //   - dates.json holds, for each locale, the Gregorian date and time formats
-//     with the names they use, the default digits, and the hourFormat and gmtFormat
-//     of the localized GMT format. A locale holds only what differs from its parent
-//     by truncation, such as de for de-CH. It is extracted from cldr-json,
-//     whose locales hold all of their data, inherited or not.
+//     with the names they use, the default digits, the hourFormat and gmtFormat
+//     of the localized GMT format, and the long and short UTC names.
+//     A locale holds only what differs from its parent by truncation, such as de
+//     for de-CH. It is extracted from cldr-json, whose locales hold all of their
+//     data, inherited or not.
 //
 // # Output
 //
@@ -55,8 +56,9 @@
 // cldr-dates-full and cldr-numbers-full:
 //
 //	jq -n --indent 4 --slurpfile ns cldr-core/supplemental/numberingSystems.json '
-//	  reduce (inputs.main | map_values(del(.dates.timeZoneNames.zone,
-//	    .dates.timeZoneNames.metazone))) as $m ({}; . * $m)
+//	  reduce (inputs.main | map_values(if .dates.timeZoneNames then
+//	    .dates.timeZoneNames |= {hourFormat, gmtFormat, utc: .zone.Etc.UTC}
+//	    else . end)) as $m ({}; . * $m)
 //	  | map_values(.dates.calendars.gregorian as $g
 //	    | ([$g.dateFormats, $g.timeFormats | .full, .long, .medium, .short
 //	      | ._value? // . | gsub("\u0027[^\u0027]*\u0027"; "")] | join(" ")) as $p
@@ -77,7 +79,8 @@
 //	      dateFormats: $g.dateFormats | {full, long, medium, short},
 //	      timeFormats: $g.timeFormats | {full, long, medium, short},
 //	      hourFormat: .dates.timeZoneNames.hourFormat,
-//	      gmtFormat: .dates.timeZoneNames.gmtFormat
+//	      gmtFormat: .dates.timeZoneNames.gmtFormat,
+//	      utc: .dates.timeZoneNames.utc | [.long.standard // "", .short.standard // ""]
 //	    } | del(..|nulls) | del(..|select(. == {})))
 //	  | . as $all
 //	  | def parent: (if test("-") then sub("-[^-]*$"; "") else "und" end)

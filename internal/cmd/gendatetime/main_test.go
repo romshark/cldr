@@ -73,6 +73,7 @@ func root() ModelDates {
 		TimeFormats: formats("h:mm:ss a zzzz", "h:mm:ss a z", "h:mm:ss a", "h:mm a"),
 		HourFormat:  "+HH:mm;-HH:mm",
 		GMTFormat:   "GMT{0}",
+		UTC:         []string{"Coordinated Universal Time", "UTC"},
 	}
 }
 
@@ -109,7 +110,7 @@ func TestWrite(t *testing.T) {
 			Months:      ModelNames{Abbreviated: map[string]string{"9": "Sept"}},
 		},
 		"de-CH":   {GMTFormat: "GMT {0}"},
-		"sr-Latn": {},
+		"sr-Latn": {UTC: []string{"", "UTC"}},
 	}))
 	out := b.String()
 	// id returns the index of the locale of tag, or "" if out lacks tag.
@@ -125,23 +126,28 @@ func TestWrite(t *testing.T) {
 	}
 	test.RequireEqual(t, id("und"), id("en"))
 	test.RequireEqual(t, id("en"), id("en-US"))
-	test.RequireEqual(t, id("und"), id("sr-Latn-RS"))
+	test.RequireEqual(t, id("sr-Latn"), id("sr-Latn-RS"))
 	test.RequireFalse(t, id("en") == id("en-GB"))
 	test.RequireFalse(t, id("en") == id("de-CH"))
 	// The root locale has no likely region.
 	test.RequireEqual(t, "", id("und-US"))
-	// The locales of und, en-GB and de-CH.
-	test.RequireEqual(t, 3, strings.Count(out, "date: [4]uint16"))
+	// The locales of und, en-GB, de-CH and sr-Latn.
+	test.RequireEqual(t, 4, strings.Count(out, "date: [4]uint16"))
 	// The patterns of und and the medium date format of en-GB.
 	patterns := out[strings.Index(out, "var patterns"):strings.Index(out, "var zones")]
 	test.RequireEqual(t, 9, strings.Count(patterns, ",\n"))
 	test.RequireEqual(t, 2, strings.Count(out, "prefix: \"GMT"))
-	// After the empty name 0, the names of und, then the abbreviated months of en-GB.
+	// After the empty name 0, the names of und, then the abbreviated months of en-GB
+	// and the UTC names of sr-Latn.
 	for _, s := range [...]string{
 		"\"JanFebMarAprMayJunJulAugSepOctNovDec\" + // 13\n",
 		"\"AMPM\" + // 32\n",
-		"\"JanFebMarAprMayJunJulAugSeptOctNovDec\" // 34\n",
+		"\"Coordinated Universal TimeUTC\" + // 34\n",
+		"\"JanFebMarAprMayJunJulAugSeptOctNovDec\" + // 36\n",
+		"\"UTC\" // 48\n",
 		"var nameOffsets = [...]uint32{\n0, 0,\n7,",
+		"utc: 34, ",
+		"utc: 48, ",
 	} {
 		test.RequireTrue(t, strings.Contains(out, s), "%q", s)
 	}
@@ -193,6 +199,10 @@ func TestWriteErr(t *testing.T) {
 		"und: unsupported: numeric months in two numbering systems")
 
 	bad = root()
+	bad.UTC = []string{"UTC"}
+	f(t, map[string]ModelDates{"und": bad}, `und: UTC names ["UTC"] aren't a pair`)
+
+	bad = root()
 	bad.GMTFormat = "GMT"
 	f(t, map[string]ModelDates{"und": bad}, `und: invalid gmtFormat "GMT"`)
 	bad = root()
@@ -209,7 +219,7 @@ func TestResolve(t *testing.T) {
 		"en":  {Months: ModelNames{Wide: map[string]string{"1": "Jan."}}},
 		// en-Latn-GB inherits from en, as en-Latn isn't there.
 		"en-Latn-GB": {HourFormat: "+HH.mm;-HH.mm"},
-		"de":         {Digits: "٠١٢٣٤٥٦٧٨٩"},
+		"de":         {Digits: "٠١٢٣٤٥٦٧٨٩", UTC: []string{"", "UTC"}},
 	})
 	test.RequireNoErr(t, err)
 	gb := resolved["en-Latn-GB"]
@@ -221,6 +231,9 @@ func TestResolve(t *testing.T) {
 	test.RequireEqual(t, und.Digits, gb.Digits)
 	test.RequireEqual(t, "٠١٢٣٤٥٦٧٨٩", resolved["de"].Digits)
 	test.RequireEqual(t, und.TimeFormats["short"], resolved["de"].TimeFormats["short"])
+	// UTC names are inherited as a pair, so de has no long name.
+	test.RequireDeepEqual(t, und.UTC, gb.UTC)
+	test.RequireDeepEqual(t, []string{"", "UTC"}, resolved["de"].UTC)
 	// The root locale keeps its own maps.
 	test.RequireEqual(t, "January", resolved["und"].Months.Wide["1"])
 }
@@ -265,7 +278,7 @@ func TestListOf(t *testing.T) {
 	for f, expect := range map[field]string{
 		{'G', 1}: "eras", {'G', 3}: "eras",
 		{'y', 1}: "", {'y', 2}: "", {'d', 2}: "", {'h', 1}: "", {'H', 2}: "",
-		{'m', 1}: "", {'s', 2}: "", {'z', 1}: "", {'z', 4}: "",
+		{'m', 1}: "", {'s', 2}: "", {'z', 1}: "utc", {'z', 4}: "utc",
 		{'M', 1}: "", {'M', 2}: "", {'M', 3}: "monthsAbbr", {'M', 4}: "months",
 		{'E', 1}: "weekdaysAbbr", {'E', 3}: "weekdaysAbbr", {'E', 4}: "weekdays",
 		{'c', 4}: "weekdaysStandAlone",

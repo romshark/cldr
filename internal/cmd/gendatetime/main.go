@@ -51,7 +51,8 @@ type ModelDayPeriodRule struct {
 // ModelDates holds the data of a locale that differs from its parent by truncation,
 // such as de for de-CH. That of the root locale und is complete.
 type ModelDates struct {
-	// Digits are the digits of the default numbering system, such as ٠١٢٣٤٥٦٧٨٩.
+	// Digits are the digits of the default numbering system,
+	// such as ٠١٢٣٤٥٦٧٨٩ (Arabic-Indic digits).
 	Digits         string     `json:"digits"`
 	Months         ModelNames `json:"months"`
 	Days           ModelNames `json:"days"`
@@ -64,6 +65,10 @@ type ModelDates struct {
 	TimeFormats map[string]ModelPattern `json:"timeFormats"`
 	HourFormat  string                  `json:"hourFormat"`
 	GMTFormat   string                  `json:"gmtFormat"`
+	// UTC holds the long and short UTC names, each empty if none.
+	// They are inherited as a pair, so that az-Cyrl can lack the long name of az,
+	// its parent by truncation. Its parent in CLDR is und.
+	UTC []string `json:"utc"`
 }
 
 // ModelNames holds the abbreviated and wide names of the months, under 1 to 12,
@@ -130,6 +135,7 @@ type localeData struct {
 	eras               int
 	monthNumerals      int
 	zone               int
+	utc                int
 	zero               rune
 }
 
@@ -312,6 +318,7 @@ func write(
 			{"flexibleDayPeriods", l.flexibleDayPeriods},
 			{"eras", l.eras},
 			{"monthNumerals", l.monthNumerals},
+			{"utc", l.utc},
 		} {
 			if f.index != 0 {
 				writef("%s: %d, ", f.name, f.index)
@@ -380,6 +387,9 @@ func (d *ModelDates) inherit(p ModelDates) {
 	inherit(&d.TimeFormats, p.TimeFormats)
 	d.HourFormat = cmp.Or(d.HourFormat, p.HourFormat)
 	d.GMTFormat = cmp.Or(d.GMTFormat, p.GMTFormat)
+	if d.UTC == nil {
+		d.UTC = p.UTC
+	}
 }
 
 func (n *ModelNames) inherit(p ModelNames) {
@@ -519,6 +529,13 @@ func build(
 		}
 		*list.index = t.names.add(names)
 	}
+	if d.UTC != nil && len(d.UTC) != 2 {
+		return localeData{}, fmt.Errorf("UTC names %q aren't a pair", d.UTC)
+	}
+	// Without names, package datetime writes the offset from GMT.
+	if used["utc"] && strings.Join(d.UTC, "") != "" {
+		l.utc = t.names.add(d.UTC)
+	}
 	if used["flexibleDayPeriods"] {
 		names, err := flexibleDayPeriods(k, d.DayPeriods, ruleSets)
 		if err != nil {
@@ -651,7 +668,7 @@ func listOf(f field) (string, error) {
 		}
 	case 'z':
 		if f.count <= 4 {
-			return "", nil
+			return "utc", nil
 		}
 	}
 	return "", unsupported
