@@ -156,7 +156,9 @@ func TestWrite(t *testing.T) {
 		s, _, _ = strings.Cut(s, "\n")
 		return strings.TrimSpace(s)
 	}
-	for _, s := range [...]string{"und", "en", "en-US", "de-CH", "es", "es-ES", "sr-Latn-RS"} {
+	for _, s := range [...]string{
+		"und", "en", "en-US", "de-CH", "es", "es-ES", "sr-Latn-RS",
+	} {
 		test.RequireTrue(t, ids(s) != "", s)
 	}
 	// en-US keeps its own formats.
