@@ -136,28 +136,35 @@ func numbers(pattern string) ModelNumbers {
 	}
 }
 
-// TestWrite ensures that [write] registers the root locale and the locales
-// whose formats differ from those they inherit, and lists each format once.
+// TestWrite ensures that [write] registers every locale, and each locale without
+// a region with its likely region and the formats it inherits,
+// and lists each format once.
 func TestWrite(t *testing.T) {
 	var b bytes.Buffer
 	test.RequireNoErr(t, write(&b, "number", latn, map[string]ModelNumbers{
-		"und":   numbers("#,##0.###"),
-		"en":    numbers("#,##0.###"),
-		"en-US": numbers("0.###"),
-		// de-CH inherits from und, since the data lacks de.
-		"de-CH": numbers("0.###"),
-		"es":    numbers("#,##0.###"),
-		"es-MX": numbers("#,##0.###"),
-		// es-419 inherits from es, and es-MX from es-419.
-		"es-419": numbers("0.###"),
+		"und":     numbers("#,##0.###"),
+		"en":      numbers("#,##0.###"),
+		"en-US":   numbers("0.###"),
+		"de-CH":   numbers("0.###"),
+		"es":      numbers("0.###"),
+		"sr-Latn": numbers("0.###"),
 	}))
 	out := b.String()
-	for _, s := range [...]string{"und", "en-US", "de-CH", "es-419", "es-MX"} {
-		test.RequireTrue(t, strings.Contains(out, `"`+s+`":`), s)
+	// ids returns the indexes of the formats of tag, or "" if out lacks tag.
+	ids := func(tag string) string {
+		_, s, _ := strings.Cut(out, `"`+tag+`":`)
+		s, _, _ = strings.Cut(s, "\n")
+		return strings.TrimSpace(s)
 	}
-	for _, s := range [...]string{"en", "es"} {
-		test.RequireFalse(t, strings.Contains(out, `"`+s+`":`), s)
+	for _, s := range [...]string{"und", "en", "en-US", "de-CH", "es", "es-ES", "sr-Latn-RS"} {
+		test.RequireTrue(t, ids(s) != "", s)
 	}
+	// en-US keeps its own formats.
+	test.RequireFalse(t, ids("en") == ids("en-US"))
+	test.RequireEqual(t, ids("es"), ids("es-ES"))
+	test.RequireEqual(t, ids("sr-Latn"), ids("sr-Latn-RS"))
+	// The root locale has no likely region.
+	test.RequireEqual(t, "", ids("und-US"))
 	// The decimal formats #,##0.### and 0.### and the percent format.
 	test.RequireEqual(t, 3, strings.Count(out, "posPrefix:"))
 }

@@ -356,10 +356,15 @@ func BenchmarkAppendInt(b *testing.B) {
 	}
 }
 
-// BenchmarkDecimal measures [Decimal] for a locale that inherits its formats.
+// BenchmarkDecimal measures [Decimal] for a common tag,
+// and for one that finds its formats through its parent.
 func BenchmarkDecimal(b *testing.B) {
-	tag := locale.MustParse("en-US")
-	for b.Loop() {
-		_ = Decimal(tag)
+	for _, s := range [...]string{"en-US", "zh-TW"} {
+		tag := locale.MustParse(s)
+		b.Run(s, func(b *testing.B) {
+			for b.Loop() {
+				_ = Decimal(tag)
+			}
+		})
 	}
 }

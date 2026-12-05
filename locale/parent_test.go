@@ -56,8 +56,10 @@ func TestParent(t *testing.T) {
 	test.RequireEqual(t, Root, Root.Parent())
 }
 
-// TestParentLocales ensures that the parent locales are canonical and lead to Root.
+// TestParentLocales ensures that the parent locales are canonical, lead to Root,
+// and pack into distinct keys of parents.
 func TestParentLocales(t *testing.T) {
+	test.RequireEqual(t, len(parentLocales), len(parents))
 	for id, parent := range parentLocales {
 		for _, tag := range [...]Tag{{id: id}, {id: parent}} {
 			test.RequireEqual(t, tag, MustParse(tag.String()), "%s", tag)

@@ -25,8 +25,9 @@
 // which number_gen.go lists once however many locales share it.
 // It registers each locale under its tag in the canonical form of package locale,
 // with the indexes of its decimal and percent formats. Package number finds
-// the formats of a locale through its parent locales, so gennumber registers
-// only und and the locales whose formats differ from those they inherit.
+// the formats of other tags through their parent locales. So that common tags
+// take one lookup, gennumber also registers each locale without a region
+// with its likely region, such as en-US for en, and the formats it inherits.
 //
 // Gennumber fails if the data has no root locale, if two locales have the
 // same tag, if the digits of a numbering system aren't 10 consecutive code points,

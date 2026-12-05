@@ -20,8 +20,8 @@ type Format struct {
 }
 
 // format is a decimal or percent format of a locale, compiled from its pattern
-// with the symbols and digits of the locale. [formatsByID] maps the locales
-// with formats of their own to the indexes of their formats in [formats].
+// with the symbols and digits of the locale. [formatsByID] maps the locales of CLDR,
+// and common tags such as en-US, to the indexes of their formats in [formats].
 type format struct {
 	posPrefix, posSuffix string // The affixes of positive numbers and 0.
 	negPrefix, negSuffix string // The affixes of negative numbers, with the minus sign.
@@ -54,7 +54,7 @@ func Percent(tag locale.Tag) Format { return newFormat(&formats[lookup(tag).perc
 
 func newFormat(f *format) Format { return Format{f, f.minFrac, f.maxFrac} }
 
-// lookup returns the formats of tag, or of its nearest parent with formats of its own.
+// lookup returns the formats of tag, or of its nearest parent in [formatsByID].
 func lookup(tag locale.Tag) formatIDs {
 	for {
 		// The key stays on the stack unless it outgrows buf,

@@ -139,18 +139,18 @@ func write(
 		}
 		ids[tag.String()] = formatIDs{id(decimal), id(percent)}
 	}
-	// A locale whose formats equal those it would inherit isn't registered,
-	// so package number finds them through its parents.
-	registered := make(map[string]formatIDs)
-	tags := slices.Collect(maps.Keys(ids))
-	slices.SortFunc(tags, func(a, b string) int {
-		return depth(locale.MustParse(a)) - depth(locale.MustParse(b))
-	})
-	for _, k := range tags {
-		if k == "und" || inherited(locale.MustParse(k), registered) != ids[k] {
-			registered[k] = ids[k]
+	// Package number looks up a tag and then its parents. The tags with the likely
+	// region of a locale, such as en-US for en, are common but aren't in the data:
+	// registering them with the formats they inherit saves the lookups of their parents.
+	likely := make(map[string]formatIDs)
+	for k := range ids {
+		if tag, ok := likelyRegion(locale.MustParse(k)); ok {
+			if _, ok := ids[tag.String()]; !ok {
+				likely[tag.String()] = inherited(tag, ids)
+			}
 		}
 	}
+	maps.Copy(ids, likely)
 
 	writef := func(format string, args ...any) { fmt.Fprintf(b, format, args...) }
 
@@ -174,28 +174,34 @@ func write(
 	writef("}\n\n")
 
 	writef("var formatsByID = map[string]formatIDs{\n")
-	for _, k := range slices.Sorted(maps.Keys(registered)) {
-		writef("%q: {%d, %d},\n", k, registered[k].decimal, registered[k].percent)
+	for _, k := range slices.Sorted(maps.Keys(ids)) {
+		writef("%q: {%d, %d},\n", k, ids[k].decimal, ids[k].percent)
 	}
 	writef("}\n")
 	return nil
 }
 
-// depth returns the number of parents of tag before the root locale.
-func depth(tag locale.Tag) int {
-	n := 0
-	for ; tag != locale.Root; tag = tag.Parent() {
-		n++
+// likelyRegion returns tag with the region that [locale.Tag.Maximize] adds,
+// such as en-US for en and zh-Hant-TW for zh-Hant. It reports false for the root
+// locale, a tag with subtags other than a language and a script, or without a likely region.
+func likelyRegion(tag locale.Tag) (locale.Tag, bool) {
+	base := tag.Language()
+	if s := tag.Script(); s != "" {
+		base += "-" + s
 	}
-	return n
+	r := tag.Maximize().Region()
+	if tag == locale.Root || r == "" || locale.MustParse(base) != tag {
+		return locale.Tag{}, false
+	}
+	return locale.MustParse(base + "-" + r), true
 }
 
-// inherited returns the formats of the nearest parent of tag in registered.
-func inherited(tag locale.Tag, registered map[string]formatIDs) formatIDs {
+// inherited returns the formats of the nearest parent of tag in ids.
+func inherited(tag locale.Tag, ids map[string]formatIDs) formatIDs {
 	for {
 		tag = tag.Parent()
-		if ids, ok := registered[tag.String()]; ok {
-			return ids
+		if f, ok := ids[tag.String()]; ok {
+			return f
 		}
 	}
 }
