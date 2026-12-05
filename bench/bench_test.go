@@ -4,6 +4,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/go-playground/locales"
 	"github.com/go-playground/locales/ar"
@@ -12,6 +13,7 @@ import (
 	"github.com/go-playground/locales/en"
 	"github.com/go-playground/locales/en_IN"
 	"github.com/go-playground/locales/fr"
+	"github.com/go-playground/locales/ja"
 	"github.com/go-playground/locales/pl"
 	"github.com/go-playground/locales/ru"
 	xcurrency "golang.org/x/text/currency"
@@ -21,6 +23,7 @@ import (
 	xnumber "golang.org/x/text/number"
 
 	"github.com/romshark/cldr/currency"
+	"github.com/romshark/cldr/datetime"
 	"github.com/romshark/cldr/internal/test"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
@@ -92,6 +95,36 @@ var currencies = [...]struct {
 	{"en", "USD", en.New(), gpcurrency.USD},
 	{"de", "EUR", de.New(), gpcurrency.EUR},
 }
+
+// dates are locales whose date and time formats go-playground and cldr agree on,
+// except for zones. In English, go-playground writes pm. x/text has no date formats.
+var dates = [...]struct {
+	locale     string
+	translator locales.Translator
+}{
+	{"de", de.New()},
+	{"ja", ja.New()},
+}
+
+// formats are the date and time formats that the tests and benchmarks write,
+// with their methods in [locales.Translator].
+var formats = [...]struct {
+	name   string
+	format func(locale.Tag, datetime.Length) datetime.Format
+	length datetime.Length
+	gp     func(locales.Translator, time.Time) string
+	// zone reports whether the format writes the zone, which go-playground writes
+	// as an abbreviation, such as UTC, where cldr writes GMT+00:00.
+	zone bool
+}{
+	{"date=full", datetime.Date, datetime.Full, locales.Translator.FmtDateFull, false},
+	{"date=short", datetime.Date, datetime.Short, locales.Translator.FmtDateShort, false},
+	{"time=full", datetime.Time, datetime.Full, locales.Translator.FmtTimeFull, true},
+	{"time=short", datetime.Time, datetime.Short, locales.Translator.FmtTimeShort, false},
+}
+
+// instant is the time that the date and time tests and benchmarks write.
+var instant = time.Date(2026, time.December, 5, 15, 4, 5, 0, time.UTC)
 
 // sink keeps the compiler from dropping the strings that the benchmarks format.
 var sink string
@@ -168,6 +201,21 @@ func TestCurrency(t *testing.T) {
 		f := number.Currency(locale.MustParse(c.locale), currency.MustParse(c.code))
 		s, _ := f.FormatFloat(amount)
 		test.RequireEqual(t, expect, s, c.locale)
+	}
+}
+
+// TestDate ensures that [datetime.Format.Format] writes the same dates and times
+// as [locales.Translator.FmtDateFull] and its siblings.
+func TestDate(t *testing.T) {
+	for _, c := range dates {
+		for _, f := range formats {
+			if f.zone {
+				continue
+			}
+			expect := f.gp(c.translator, instant)
+			s := f.format(locale.MustParse(c.locale), f.length).Format(instant)
+			test.RequireEqual(t, expect, s, "%s %s", c.locale, f.name)
+		}
 	}
 }
 
@@ -296,5 +344,27 @@ func BenchmarkCurrency(b *testing.B) {
 				}
 			})
 		})
+	}
+}
+
+// BenchmarkDate compares [datetime.Format.Format] with
+// [locales.Translator.FmtDateFull] and its siblings.
+func BenchmarkDate(b *testing.B) {
+	for _, c := range dates {
+		for _, f := range formats {
+			b.Run("locale="+c.locale+"/"+f.name, func(b *testing.B) {
+				b.Run("lib=go-playground", func(b *testing.B) {
+					for b.Loop() {
+						sink = f.gp(c.translator, instant)
+					}
+				})
+				b.Run("lib=cldr", func(b *testing.B) {
+					d := f.format(locale.MustParse(c.locale), f.length)
+					for b.Loop() {
+						sink = d.Format(instant)
+					}
+				})
+			})
+		}
 	}
 }

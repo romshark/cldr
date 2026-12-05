@@ -1,0 +1,335 @@
+package datetime
+
+import (
+	"time"
+	"unicode/utf8"
+
+	"github.com/romshark/cldr/locale"
+)
+
+//go:generate go run ../internal/cmd/gendatetime
+
+// Length selects one of the four date or time formats of a locale.
+type Length uint8
+
+// The lengths, with the English formats as examples.
+const (
+	Full   Length = iota // Saturday, December 5, 2026 and 3:04:05 PM GMT-08:00
+	Long                 // December 5, 2026 and 3:04:05 PM GMT-8
+	Medium               // Dec 5, 2026 and 3:04:05 PM
+	Short                // 12/5/26 and 3:04 PM
+)
+
+// Format is a date or time format of a locale.
+// The zero value is the full date format of [locale.Root].
+type Format struct {
+	pattern string
+	l       *localeData
+}
+
+// localeData is a locale in the tables of datetime_gen.go.
+// A list of names is the index of its first name in [nameOffsets],
+// or 0 if no pattern of the locale uses it.
+type localeData struct {
+	date, time         [4]uint16 // Indexes in [patterns] by [Length].
+	months, monthsAbbr uint16
+	weekdays           uint16 // From Sunday, as [time.Weekday] counts.
+	weekdaysAbbr       uint16
+	weekdaysStandAlone uint16 // For cccc.
+	dayPeriods         uint16 // AM and PM.
+	flexibleDayPeriods uint16 // One for each hour, such as "in the morning".
+	eras               uint16 // BC and AD.
+	monthNumerals      uint16 // Roman numerals for numeric months, as in haw.
+	zone               uint16 // Index in [zones].
+	zero               rune   // The digit 0 of the locale, followed by 1 to 9 in Unicode.
+}
+
+// zone is a [localized GMT format], such as GMT+01:00, split around the offset.
+//
+// [localized GMT format]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology
+type zone struct {
+	prefix, suffix string
+	pos, neg       offsetFormat
+}
+
+// offsetFormat is the text around the hours and minutes of an offset,
+// such as + and : in +HH:mm.
+type offsetFormat struct{ prefix, sep, suffix string }
+
+// root is the format of the zero [Format].
+var root = Date(locale.Root, Full)
+
+// Date returns the date format of the locale that tag identifies:
+//
+//	t := time.Date(2026, time.December, 5, 0, 0, 0, 0, time.UTC)
+//	de := locale.MustParse("de")
+//	datetime.Date(de, datetime.Full).Format(t)  // Samstag, 5. Dezember 2026
+//	datetime.Date(de, datetime.Short).Format(t) // 05.12.26
+func Date(tag locale.Tag, length Length) Format {
+	l := &locales[lookup(tag)]
+	return Format{patterns[l.date[length]], l}
+}
+
+// Time returns the time format of the locale that tag identifies:
+//
+//	t := time.Date(2026, time.December, 5, 15, 4, 5, 0, time.FixedZone("", -8*3600))
+//	en := locale.MustParse("en")
+//	datetime.Time(en, datetime.Full).Format(t)  // 3:04:05 PM GMT-08:00
+//	datetime.Time(en, datetime.Short).Format(t) // 3:04 PM
+func Time(tag locale.Tag, length Length) Format {
+	l := &locales[lookup(tag)]
+	return Format{patterns[l.time[length]], l}
+}
+
+// lookup returns the index of tag in [locales], or of its nearest parent.
+func lookup(tag locale.Tag) uint16 {
+	for {
+		// The key stays on the stack unless it outgrows buf,
+		// and a map index with string(key) doesn't allocate.
+		var buf [64]byte
+		key, _ := tag.AppendText(buf[:0])
+		// The extensions and private use subtags start with a subtag of one character.
+		for i := 0; i+2 < len(key); i++ {
+			if key[i] == '-' && key[i+2] == '-' {
+				key = key[:i]
+				break
+			}
+		}
+		if i, ok := localesByID[string(key)]; ok {
+			return i
+		}
+		tag = tag.Parent()
+	}
+}
+
+// Format returns t in format f.
+func (f Format) Format(t time.Time) string {
+	var buf [128]byte
+	return string(f.Append(buf[:0], t))
+}
+
+// Append is like [Format.Format], but appends to dst and returns the extended buffer.
+func (f Format) Append(dst []byte, t time.Time) []byte {
+	if f.l == nil {
+		f = root
+	}
+	v := values{t: t}
+	p := f.pattern
+	for i := 0; i < len(p); {
+		switch c := p[i]; {
+		case isLetter(c):
+			j := i + 1
+			for j < len(p) && p[j] == c {
+				j++
+			}
+			dst = f.appendField(dst, &v, c, j-i)
+			i = j
+		case c == '\'':
+			// Two quotes stand for one, in quoted text too.
+			if i+1 < len(p) && p[i+1] == '\'' {
+				dst = append(dst, '\'')
+				i += 2
+				break
+			}
+			for i++; i < len(p); {
+				j := i
+				for j < len(p) && p[j] != '\'' {
+					j++
+				}
+				dst = append(dst, p[i:j]...)
+				i = j + 1
+				if i < len(p) && p[i] == '\'' {
+					dst = append(dst, '\'')
+					i++
+					continue
+				}
+				break
+			}
+		default:
+			j := i + 1
+			for j < len(p) && p[j] != '\'' && !isLetter(p[j]) {
+				j++
+			}
+			// Most literals are one byte, such as a colon, and a byte appends faster.
+			if j == i+1 {
+				dst = append(dst, c)
+			} else {
+				dst = append(dst, p[i:j]...)
+			}
+			i = j
+		}
+	}
+	return dst
+}
+
+// isLetter reports whether c is an ASCII letter. Setting bit 0x20 lowercases one.
+func isLetter(c byte) bool { return 'a' <= c|0x20 && c|0x20 <= 'z' }
+
+// values computes the date and clock of a time once, and only if the pattern needs them.
+type values struct {
+	t                    time.Time
+	year, day            int
+	month                time.Month
+	hour, minute, second int
+	hasDate, hasClock    bool
+}
+
+func (v *values) date() {
+	if !v.hasDate {
+		v.year, v.month, v.day = v.t.Date()
+		v.hasDate = true
+	}
+}
+
+func (v *values) clock() {
+	if !v.hasClock {
+		v.hour, v.minute, v.second = v.t.Clock()
+		v.hasClock = true
+	}
+}
+
+// appendField appends the field of the letter c repeated n times, such as MMMM.
+// gendatetime rejects patterns with other fields, and ensures that locales
+// have the names their patterns use.
+func (f Format) appendField(dst []byte, v *values, c byte, n int) []byte {
+	l := f.l
+	switch c {
+	case 'G':
+		v.date()
+		era := l.eras + 1
+		if v.year <= 0 {
+			era--
+		}
+		return append(dst, name(era)...)
+	case 'y':
+		v.date()
+		y := v.year
+		if y <= 0 { // Year 0 is 1 BC.
+			y = 1 - y
+		}
+		if n == 2 {
+			y %= 100
+		}
+		return l.appendInt(dst, y, n)
+	case 'M':
+		v.date()
+		m := uint16(v.month) - 1
+		switch {
+		case n == 3:
+			return append(dst, name(l.monthsAbbr+m)...)
+		case n == 4:
+			return append(dst, name(l.months+m)...)
+		case l.monthNumerals != 0:
+			return append(dst, name(l.monthNumerals+m)...)
+		}
+		return l.appendInt(dst, int(m)+1, n)
+	case 'd':
+		v.date()
+		return l.appendInt(dst, v.day, n)
+	case 'E':
+		w := uint16(v.t.Weekday())
+		if n == 4 {
+			return append(dst, name(l.weekdays+w)...)
+		}
+		return append(dst, name(l.weekdaysAbbr+w)...)
+	case 'c':
+		return append(dst, name(l.weekdaysStandAlone+uint16(v.t.Weekday()))...)
+	case 'a':
+		v.clock()
+		p := l.dayPeriods
+		if v.hour >= 12 {
+			p++
+		}
+		return append(dst, name(p)...)
+	case 'B':
+		v.clock()
+		return append(dst, name(l.flexibleDayPeriods+uint16(v.hour))...)
+	case 'h':
+		v.clock()
+		h := v.hour % 12
+		if h == 0 {
+			h = 12
+		}
+		return l.appendInt(dst, h, n)
+	case 'H':
+		v.clock()
+		return l.appendInt(dst, v.hour, n)
+	case 'm':
+		v.clock()
+		return l.appendInt(dst, v.minute, n)
+	case 's':
+		v.clock()
+		return l.appendInt(dst, v.second, n)
+	case 'z': // The localized GMT format in place of the zone name, long for zzzz.
+		_, offset := v.t.Zone()
+		return l.appendGMT(dst, offset, n < 4)
+	}
+	return dst
+}
+
+// name returns name i of [names].
+func name(i uint16) string { return names[nameOffsets[i]:nameOffsets[i+1]] }
+
+// appendInt appends n ≥ 0 in the digits of l, padded with zeros to width.
+func (l *localeData) appendInt(dst []byte, n, width int) []byte {
+	// Shortcuts for the common cases of 1, 2 and 4 ASCII digits.
+	if l.zero == '0' {
+		switch {
+		case n < 10 && width < 2:
+			return append(dst, byte('0'+n))
+		case n < 100 && width <= 2:
+			return append(dst, byte('0'+n/10), byte('0'+n%10))
+		case 1000 <= n && n < 10000 && width <= 4:
+			return append(dst, byte('0'+n/1000), byte('0'+n/100%10),
+				byte('0'+n/10%10), byte('0'+n%10))
+		}
+	}
+	// An int has at most 19 digits.
+	var buf [19]byte
+	i := len(buf)
+	for n > 0 || width > 0 || i == len(buf) {
+		i--
+		buf[i] = byte('0' + n%10)
+		n /= 10
+		width--
+	}
+	if l.zero == '0' {
+		return append(dst, buf[i:]...)
+	}
+	for _, c := range buf[i:] {
+		dst = utf8.AppendRune(dst, l.zero+rune(c-'0'))
+	}
+	return dst
+}
+
+// appendGMT appends the short or long localized GMT format of an offset
+// in seconds east of GMT, such as GMT-8 or GMT-08:00. As in ICU, the short format
+// of whole hours omits the suffix of the offset, such as U+200E in he.
+func (l *localeData) appendGMT(dst []byte, offset int, short bool) []byte {
+	z := &zones[l.zone]
+	o := &z.pos
+	if offset < 0 {
+		o = &z.neg
+		offset = -offset
+	}
+	h, m, s := offset/3600, offset/60%60, offset%60
+	dst = append(dst, z.prefix...)
+	dst = append(dst, o.prefix...)
+	if short && m == 0 && s == 0 {
+		dst = l.appendInt(dst, h, 1)
+		return append(dst, z.suffix...)
+	}
+	width := 2
+	if short {
+		width = 1
+	}
+	dst = l.appendInt(dst, h, width)
+	dst = append(dst, o.sep...)
+	dst = l.appendInt(dst, m, 2)
+	if s != 0 {
+		dst = append(dst, o.sep...)
+		dst = l.appendInt(dst, s, 2)
+	}
+	dst = append(dst, o.suffix...)
+	return append(dst, z.suffix...)
+}
