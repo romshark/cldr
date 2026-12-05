@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io/fs"
 	"maps"
+	"math/bits"
 	"slices"
 	"strings"
 
@@ -79,6 +80,13 @@ type pattern struct {
 	fullwidth              bool
 }
 
+// An entry of package display holds the offset of a name in names
+// and its length, in these numbers of bits.
+const (
+	entryOffsetBits = 22
+	entryLengthBits = 32 - entryOffsetBits
+)
+
 // localeNames holds the names of a locale that differ from those it inherits,
 // sorted by code. An empty name hides the one it would inherit.
 type localeNames struct {
@@ -115,38 +123,95 @@ func write(b *bytes.Buffer, pkgName string, data *ModelNames) error {
 	writef("// CLDR Version: %s\n\n", data.Version.CLDRVersion)
 	writef("package %s\n\n", pkgName)
 
-	// Each line holds the names of a locale.
+	// Many locales share names, such as those of countries, so each name
+	// is in names once. Each line holds the names that first appear in a locale.
+	offsets := make(map[string]int)
+	size := 0
 	writef("const names = \"\" +\n")
 	for i, l := range locales {
-		writef("%q", strings.Join(l.names, ""))
+		var added strings.Builder
+		for _, s := range l.names {
+			if _, ok := offsets[s]; !ok && s != "" {
+				offsets[s] = size + added.Len()
+				added.WriteString(s)
+			}
+		}
+		size += added.Len()
+		writef("%q", added.String())
 		if i < len(locales)-1 {
 			writef(" +")
 		}
 		writef(" // %s\n", l.tag)
 	}
 	writef("\n")
+	if size > 1<<entryOffsetBits {
+		return errors.New("names too long for the offsets of entries")
+	}
 
-	writef("var keys = [...]uint16{\n")
+	writef("var entries = [...]uint32{\n")
 	for _, l := range locales {
-		for _, c := range l.codes {
-			writef("%d,", index[c])
+		for _, s := range l.names {
+			if len(s) >= 1<<entryLengthBits {
+				return fmt.Errorf("%s: name %q too long", l.tag, s)
+			}
+			writef("%d,", offsets[s]<<entryLengthBits|len(s))
 		}
-		if len(l.codes) > 0 {
+		if len(l.names) > 0 {
 			writef("\n")
 		}
 	}
 	writef("}\n\n")
 
-	writef("var ends = [...]uint16{\n")
+	// A locale with many names marks its codes in a bitmap, with the number
+	// of codes before each word, instead of listing them.
+	words := (len(codes) + 63) / 64
+	dense := func(l *localeNames) bool { return 2*len(l.codes) > words*(8+2) }
+
+	writef("var keys = [...]uint16{\n")
 	for _, l := range locales {
-		end := 0
-		for _, s := range l.names {
-			if end += len(s); end >= 1<<16 {
-				return fmt.Errorf("%s: names too long for uint16", l.tag)
-			}
-			writef("%d,", end)
+		if len(l.codes) == 0 || dense(&l) {
+			continue
 		}
-		if len(l.names) > 0 {
+		for _, c := range l.codes {
+			writef("%d,", index[c])
+		}
+		writef("\n")
+	}
+	writef("}\n\n")
+
+	var bitmaps []uint64
+	var ranks []int
+	for _, l := range locales {
+		if !dense(&l) {
+			continue
+		}
+		bitmap := make([]uint64, words)
+		for _, c := range l.codes {
+			bitmap[index[c]/64] |= 1 << (index[c] % 64)
+		}
+		rank := 0
+		for _, w := range bitmap {
+			ranks = append(ranks, rank)
+			rank += bits.OnesCount64(w)
+		}
+		bitmaps = append(bitmaps, bitmap...)
+	}
+	writef("var bitmaps = [...]uint64{\n")
+	for i, w := range bitmaps {
+		if w == 0 {
+			writef("0,")
+		} else {
+			writef("%#x,", w)
+		}
+		if (i+1)%words == 0 {
+			writef("\n")
+		}
+	}
+	writef("}\n\n")
+	writef("var ranks = [...]uint16{\n")
+	for i, r := range ranks {
+		writef("%d,", r)
+		if (i+1)%words == 0 {
 			writef("\n")
 		}
 	}
@@ -163,14 +228,17 @@ func write(b *bytes.Buffer, pkgName string, data *ModelNames) error {
 	writef("}\n\n")
 
 	writef("var locales = [...]localeData{\n")
-	first, offset := 0, 0
+	first, key, word := 0, 0, 0
 	for _, l := range locales {
-		writef("{first: %d, n: %d, names: %d, parent: %d, pattern: %d}, // %s\n",
-			first, len(l.codes), offset, l.parent, l.pattern, l.tag)
-		first += len(l.codes)
-		for _, s := range l.names {
-			offset += len(s)
+		if dense(&l) {
+			writef("{first: %d, keys: %d, dense: true, ", first, word)
+			word += words
+		} else {
+			writef("{first: %d, keys: %d, n: %d, ", first, key, len(l.codes))
+			key += len(l.codes)
 		}
+		writef("parent: %d, pattern: %d}, // %s\n", l.parent, l.pattern, l.tag)
+		first += len(l.codes)
 	}
 	writef("}\n\n")
 

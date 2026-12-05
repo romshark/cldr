@@ -206,12 +206,8 @@ func TestValidateReplacements(t *testing.T) {
 	// doesn't list. The code of Inner Mongolia is cnnm.
 	broken := map[string]bool{"cn15": true, "cz611": true}
 	for _, r := range aliasRules {
-		regions := r.regions
-		if regions == nil {
-			regions = []string{r.to.region}
-		}
-		for _, region := range regions {
-			to := r.to
+		for region := range strings.SplitSeq(r.to.region(), " ") {
+			to := r.to.id()
 			to.region = region
 			test.RequireTrue(t, validateID(to).IsZero(), "%+v", to)
 		}

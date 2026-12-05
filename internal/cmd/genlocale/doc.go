@@ -35,7 +35,8 @@
 //     identifiers, such as i-klingon, to their replacements.
 //     Package locale replaces only a whole tag.
 //   - aliasRules holds the other language aliases, and the script,
-//     territory and variant aliases, as rules in the order of Annex C.
+//     territory and variant aliases, as rules in the order of Annex C,
+//     with their subtags in aliasSubtags.
 //     Like Annex C, genlocale discards aliases of ill-formed subtags, such as AAA.
 //   - uValueAliases and tValueAliases map the aliases and deprecated values
 //     of the keys of the u and t extensions to the canonical values, such as
@@ -55,18 +56,22 @@
 //     rg accepts the regular and unknown ones, and sd all but the unknown ones.
 //   - keys maps each key of the u and t extensions to its value type,
 //     such as incremental for ca, and its type names: values, such as buddhist,
-//     and indirect type names, which stand for sets of values, such as REORDER_CODE.
+//     in keyValueNames and keyValueEnds, and indirect type names, which stand
+//     for sets of values, such as REORDER_CODE.
 //
-// The table of [Tag.Parent]:
+// The tables of [Tag.Parent]:
 //
-//   - parentLocales maps locales to their parents, such as en-IN to en-001.
-//     Genlocale ignores the parents of components, such as collations.
+//   - parents maps locales, packed into integers, to their parents in parentIDs,
+//     such as en-IN to en-001. Genlocale fails on a locale that doesn't pack,
+//     and ignores the parents of components, such as collations.
 //
 // The tables of [Tag.Maximize], which canonicalization and [Tag.Parent] also use:
 //
-//   - likelyLanguages holds the likely subtags of languages, and likelySubtags
-//     the others, as sorted records of fixed width. Genlocale drops those
-//     of deprecated languages, such as iw, which Parse replaces.
+//   - likelyLanguages holds the likely subtags of languages, with the languages
+//     packed into integers, and the scripts and regions in likelyScripts and
+//     likelyRegions. likelySubtags holds the others, as sorted records
+//     of fixed width. Genlocale drops those of deprecated languages, such as iw,
+//     which Parse replaces.
 //
 // And the tables of [Matcher]:
 //

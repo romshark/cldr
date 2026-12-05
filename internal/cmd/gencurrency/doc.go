@@ -31,9 +31,11 @@
 //   - a variable for each currency in use, such as USD, and XXX.
 //   - codes, the codes of every status, XXX first, and digits,
 //     their fraction digits.
+//   - symbolNames, the text of the symbols, each once.
 //   - rootSymbols and rootNarrowSymbols, the symbols of the root locale by code.
 //   - symbols and narrowSymbols, the symbols of the other locales that differ
 //     from those they inherit through [Tag.Parent], such as en-001 for en-IN.
+//     A symbol is the offset and length of its text in symbolNames.
 //   - locales, which holds the range of each locale in symbols and
 //     narrowSymbols, and the index of its nearest parent there.
 //   - localesByID, which maps the tags of the locales, in the canonical form

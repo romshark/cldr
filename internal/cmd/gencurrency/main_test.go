@@ -91,10 +91,15 @@ func TestWrite(t *testing.T) {
 		"XXX = Code{0} // Unknown Currency\n",
 		`const codes = "XXXDEMEURJPY"`,
 		`const digits = "2220"`,
-		"var rootSymbols = [len(codes) / 3]string{\n2: \"€\",\n}",
-		"var rootNarrowSymbols = [len(codes) / 3]string{\n}",
-		"var symbols = [...]symbol{\n{3, \"JP¥\"},\n{3, \"AU¥\"},\n{3, \"¥\"},\n}",
-		"var narrowSymbols = [...]symbol{\n{3, \"¥\"},\n}",
+		// Offsets in symbolNames and lengths. ¥ is inside JP¥.
+		`const symbolNames = "€JP¥AU¥"`,
+		"var rootSymbols = [len(codes) / 3]symbolText{\n2: {0, 3}, // \"€\"\n}",
+		"var rootNarrowSymbols = [len(codes) / 3]symbolText{\n}",
+		"var symbols = [...]symbol{\n" +
+			"{3, symbolText{3, 4}}, // \"JP¥\"\n" +
+			"{3, symbolText{7, 4}}, // \"AU¥\"\n" +
+			"{3, symbolText{5, 2}}, // \"¥\"\n}",
+		"var narrowSymbols = [...]symbol{\n{3, symbolText{5, 2}}, // \"¥\"\n}",
 		`var locales = [...]localeSymbols{
 {0, 1, 0, 0, root}, // en-001
 {1, 2, 0, 0, 0}, // en-AU

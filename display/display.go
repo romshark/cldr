@@ -1,6 +1,7 @@
 package display
 
 import (
+	"math/bits"
 	"slices"
 	"unicode/utf8"
 
@@ -14,15 +15,25 @@ import (
 type Namer struct{ l uint16 }
 
 // localeData is a locale in the tables of display_gen.go. It holds only the names
-// that differ from its parent's, n of them from index first of [keys] and [ends],
-// sorted by key. An empty name hides the parent's.
+// that differ from its parent's, from index first of [entries], sorted by key.
+// An empty name hides the parent's.
+//
+// A locale lists the keys of its names in [keys], n of them from index keys.
+// A dense locale, which has many names, marks them instead in a bitmap
+// of [bitmaps] from index keys, with the number of names before each word
+// at the same index of [ranks].
 type localeData struct {
 	first   uint32
+	keys    uint32
 	n       uint16
-	names   uint32 // Offset in [names], to which [ends] are relative.
 	parent  uint16 // Index in [locales]. The root locale is at 0.
 	pattern uint8  // Index in [patterns].
+	dense   bool
 }
+
+// An entry holds the offset of a name in [names] and its length,
+// as offset<<entryLengthBits | length.
+const entryLengthBits = 10
 
 // pattern is a locale pattern, such as {0} ({1}), and a separator, such as {0}, {1},
 // without their placeholders. The language name comes first in both.
@@ -138,19 +149,28 @@ func (n Namer) name(code string) string {
 	}
 	for i := n.l; ; {
 		l := &locales[i]
-		if j, ok := slices.BinarySearch(keys[l.first:l.first+uint32(l.n)], key); ok {
-			j += int(l.first)
-			start := uint32(0)
-			if j > int(l.first) {
-				start = uint32(ends[j-1])
-			}
-			return names[l.names+start : l.names+uint32(ends[j])]
+		if j, ok := l.find(key); ok {
+			e := entries[l.first+j]
+			offset := e >> entryLengthBits
+			return names[offset : offset+e&(1<<entryLengthBits-1)]
 		}
 		if i == 0 {
 			return ""
 		}
 		i = l.parent
 	}
+}
+
+// find returns the index of the name of key among those of l,
+// and reports whether l has one.
+func (l *localeData) find(key uint16) (uint32, bool) {
+	if !l.dense {
+		j, ok := slices.BinarySearch(keys[l.keys:l.keys+uint32(l.n)], key)
+		return uint32(j), ok
+	}
+	w := l.keys + uint32(key/64)
+	word, bit := bitmaps[w], uint64(1)<<(key%64)
+	return uint32(ranks[w]) + uint32(bits.OnesCount64(word&(bit-1))), word&bit != 0
 }
 
 // lookup returns the index in [locales] of the locale of tag

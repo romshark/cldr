@@ -278,8 +278,17 @@ func (f Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 	return dst
 }
 
-// name returns name i of [names].
-func name(i uint16) string { return names[nameOffsets[i]:nameOffsets[i+1]] }
+// name returns name i of [names]. [nameOffsets] holds the low 16 bits
+// of the offsets, which reach 1<<16 at [nameWrap].
+func name(i uint16) string {
+	start := int(nameOffsets[i])
+	if i >= nameWrap {
+		start += 1 << 16
+	}
+	// A name is shorter than 1<<16 bytes, so its length is the difference
+	// of the low 16 bits, wrapped.
+	return names[start : start+int(nameOffsets[i+1]-nameOffsets[i])]
+}
 
 // appendInt appends n ≥ 0 in the digits of l, padded with zeros to width.
 func (l *localeData) appendInt(dst []byte, n, width int) []byte {

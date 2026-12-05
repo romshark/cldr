@@ -1,6 +1,7 @@
 package locale
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/romshark/cldr/internal/test"
@@ -56,11 +57,40 @@ func TestParent(t *testing.T) {
 	test.RequireEqual(t, Root, Root.Parent())
 }
 
+// unpackID returns the languageID that packID packs into k.
+func unpackID(k uint64) languageID {
+	unpack := func(shift, n int, letter byte) string {
+		var b []byte
+		for i := range n {
+			if c := byte(k >> (shift + 5*(n-1-i)) & 31); c != 0 {
+				b = append(b, letter-1+c)
+			}
+		}
+		return string(b)
+	}
+	id := languageID{
+		language: unpack(35, 3, 'a'),
+		script:   unpack(15, 4, 'a'),
+		region:   unpack(0, 3, 'A'),
+	}
+	if id.script != "" {
+		id.script = strings.ToUpper(id.script[:1]) + id.script[1:]
+	}
+	if len(id.region) == 3 {
+		// The last 5 bits of the digits 0 to 9 are 16 to 25.
+		id.region = unpack(0, 3, '0'-15)
+	}
+	return id
+}
+
 // TestParentLocales ensures that the parent locales are canonical, lead to Root,
-// and pack into distinct keys of parents.
+// and that the keys of parents unpack into locales of which they are the parents.
 func TestParentLocales(t *testing.T) {
-	test.RequireEqual(t, len(parentLocales), len(parents))
-	for id, parent := range parentLocales {
+	for k, p := range parents {
+		id, parent := unpackID(k), parentIDs[p]
+		pk, ok := packID(id)
+		test.RequireTrue(t, ok && pk == k, "%#x: %s", k, Tag{id: id})
+		test.RequireEqual(t, Tag{id: parent}, Tag{id: id}.Parent())
 		for _, tag := range [...]Tag{{id: id}, {id: parent}} {
 			test.RequireEqual(t, tag, MustParse(tag.String()), "%s", tag)
 		}

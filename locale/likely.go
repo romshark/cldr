@@ -100,22 +100,14 @@ func minimize(id languageID) (languageID, bool) {
 
 // likely looks up id, which has no variants, in the tables of likely subtags.
 func likely(id languageID) (languageID, bool) {
-	width := likelyLanguages.keyWidth
+	width := likelySubtags.keyWidth - 4 - 3 // The script and region take 4 and 3 bytes.
 	if len(id.language) > width {
 		return languageID{}, false
 	}
-	var buf [32]byte
 	if id.language != "" && id.script == "" && id.region == "" {
-		r, ok := likelyLanguages.find(appendPadded(buf[:0], id.language, width))
-		if !ok {
-			return languageID{}, false
-		}
-		return languageID{
-			language: id.language,
-			script:   r[:4],
-			region:   strings.TrimRight(r[4:], " "),
-		}, true
+		return likelyOfLanguage(id.language)
 	}
+	var buf [32]byte
 	key := appendPadded(buf[:0], id.language, width)
 	key = appendPadded(key, id.script, 4)
 	key = appendPadded(key, id.region, 3)
@@ -127,6 +119,38 @@ func likely(id languageID) (languageID, bool) {
 		language: strings.TrimRight(r[:width], " "),
 		script:   r[width : width+4],
 		region:   strings.TrimRight(r[width+4:], " "),
+	}, true
+}
+
+// likelyLanguage holds the likely script and region of a language, such as Latn
+// and US for en. The language is packed by [packSlots], and subtags is
+// script<<8 | region, indexes of the 4-byte scripts of [likelyScripts]
+// and the 3-byte regions of [likelyRegions].
+type likelyLanguage struct{ language, subtags uint16 }
+
+// likelyOfLanguage looks up language in [likelyLanguages].
+func likelyOfLanguage(language string) (languageID, bool) {
+	if len(language) > 3 {
+		return languageID{}, false
+	}
+	k := uint16(packSlots(0, language, 3))
+	lo, hi := 0, len(likelyLanguages)
+	for lo < hi {
+		m := int(uint(lo+hi) >> 1)
+		if likelyLanguages[m].language < k {
+			lo = m + 1
+		} else {
+			hi = m
+		}
+	}
+	if lo == len(likelyLanguages) || likelyLanguages[lo].language != k {
+		return languageID{}, false
+	}
+	s, r := int(likelyLanguages[lo].subtags>>8), int(likelyLanguages[lo].subtags&0xff)
+	return languageID{
+		language: language,
+		script:   likelyScripts[4*s : 4*s+4],
+		region:   strings.TrimRight(likelyRegions[3*r:3*r+3], " "),
 	}, true
 }
 

@@ -582,6 +582,9 @@ func buildParentLocales(
 		if !ok || id.size() == 0 {
 			return nil, fmt.Errorf("parent locale of %q", k)
 		}
+		if _, ok := packID(id); !ok {
+			return nil, fmt.Errorf("parent locale of %s, which doesn't pack", id)
+		}
 		if _, ok := parents[id.String()]; ok {
 			return nil, fmt.Errorf("two parent locales of %s", id)
 		}
@@ -607,6 +610,29 @@ func buildParentLocales(
 		return strings.Compare(a.locale.String(), b.locale.String())
 	})
 	return locales, nil
+}
+
+// packID returns the subtags of id as package locale packs them,
+// and reports whether they pack: in 5 bits per character, if id has no variants
+// and a language of at most 3 letters.
+func packID(id languageID) (uint64, bool) {
+	if len(id.language) > 3 || len(id.variants) > 0 {
+		return 0, false
+	}
+	k := packSlots(0, id.language, 3)
+	k = packSlots(k, id.script, 4)
+	return packSlots(k, id.region, 3), true
+}
+
+// packSlots appends s to k in n slots of 5 bits, as package locale does.
+func packSlots(k uint64, s string, n int) uint64 {
+	for i := range n {
+		k <<= 5
+		if i < len(s) {
+			k |= uint64(s[i] & 31)
+		}
+	}
+	return k
 }
 
 // parentOf returns the parent of id, which isn't the root locale, as Tag.Parent does.
@@ -1069,16 +1095,41 @@ func write(b *bytes.Buffer, pkgName string, t *tables) {
 			"// identifiers, in lowercase, to their replacements.",
 		t.legacyAliases)
 
-	writef("\n// aliasRules holds the alias rules in the order of Annex C of TR35.\n")
-	writef("var aliasRules = []aliasRule{\n")
-	for _, r := range t.rules {
-		writef("{from: %s, to: %s", r.from.literal(), r.to.literal())
-		if r.regions != nil {
-			writef(", regions: %#v", r.regions)
+	// The rules hold their subtags as substrings of one string,
+	// as string headers would take most of their size.
+	var aliasSubtags strings.Builder
+	ref := func(s string) string {
+		if s == "" {
+			return "0"
 		}
-		writef("},\n")
+		i := strings.Index(aliasSubtags.String(), s)
+		if i < 0 {
+			i = aliasSubtags.Len()
+			aliasSubtags.WriteString(s)
+		}
+		if i >= 1<<24 || len(s) >= 1<<8 {
+			panic("alias subtags too long")
+		}
+		return fmt.Sprintf("%#x", i<<8|len(s))
 	}
-	writef("}\n")
+	refs := func(id languageID) string {
+		return fmt.Sprintf("subtags{%s, %s, %s, %s}", ref(id.language), ref(id.script),
+			ref(id.region), ref(strings.Join(id.variants, "-")))
+	}
+	var rules strings.Builder
+	for _, r := range t.rules {
+		// The region of a territory alias with more than one holds them all.
+		to := r.to
+		if r.regions != nil {
+			to.region = strings.Join(r.regions, " ")
+		}
+		fmt.Fprintf(&rules, "{%s, %s}, // %s: %s\n", refs(r.from), refs(to), r.from,
+			strings.ReplaceAll(to.String(), " ", ", "))
+	}
+	writef("\n// aliasSubtags holds the subtags of aliasRules.\n")
+	writef("const aliasSubtags = %q\n", aliasSubtags.String())
+	writef("\n// aliasRules holds the alias rules in the order of Annex C of TR35.\n")
+	writef("var aliasRules = [...]aliasRule{\n%s}\n", rules.String())
 
 	writeMap("uValueAliases",
 		"// uValueAliases maps a key of the u extension and an alias\n"+
@@ -1149,40 +1200,93 @@ func write(b *bytes.Buffer, pkgName string, t *tables) {
 		"// keyCodes holds the keys of the u and t extensions, such as ca.",
 		slices.Sorted(maps.Keys(t.keys)), 0)
 
-	writef("\n// keys maps each key of the u and t extensions to its values.\n")
-	writef("var keys = map[string]keyValues{\n")
+	// The values of the keys are substrings of one string,
+	// as string headers would take most of their size.
+	var names strings.Builder
+	var ends []int
+	var fields strings.Builder
 	for _, key := range slices.Sorted(maps.Keys(t.keys)) {
 		k := t.keys[key]
-		writef("%q: {valueType: %s", key, valueTypes[k.valueType])
+		fmt.Fprintf(&fields, "%q: {valueType: %s", key, valueTypes[k.valueType])
 		if len(k.indirect) > 0 {
-			names := make([]string, len(k.indirect))
+			types := make([]string, len(k.indirect))
 			for i, n := range k.indirect {
-				names[i] = indirectTypes[n]
+				types[i] = indirectTypes[n]
 			}
-			writef(", indirect: %s", strings.Join(names, " | "))
+			fmt.Fprintf(&fields, ", indirect: %s", strings.Join(types, " | "))
 		}
 		if len(k.values) > 0 {
-			writef(", values: []string{")
-			line := 80
+			fmt.Fprintf(&fields, ", first: %d, n: %d", len(ends), len(k.values))
 			for _, v := range k.values {
-				if line += len(v) + 4; line > 72 {
-					writef("\n")
-					line = len(v) + 4
-				}
-				writef("%q, ", v)
+				names.WriteString(v)
+				ends = append(ends, names.Len())
 			}
-			writef("\n}")
 		}
-		writef("},\n")
+		fields.WriteString("},\n")
+	}
+	if names.Len() >= 1<<16 || len(ends) >= 1<<16 {
+		panic("too many values of keys")
+	}
+	writef("\n// keyValueNames holds the literal type names of keys, by key.\n")
+	writef("const keyValueNames = \"\"")
+	line := 80
+	for i, end := range ends {
+		start := 0
+		if i > 0 {
+			start = ends[i-1]
+		}
+		// Each name takes its quotes and " + ".
+		v := names.String()[start:end]
+		if line += len(v) + 5; line > 80 {
+			writef(" +\n")
+			line = len(v) + 5
+		} else {
+			writef(" + ")
+		}
+		writef("%q", v)
+	}
+	writef("\n\n// keyValueEnds holds the offset in keyValueNames " +
+		"where each name ends.\n")
+	writef("var keyValueEnds = [...]uint16{")
+	for i, end := range ends {
+		if i%16 == 0 {
+			writef("\n")
+		}
+		writef("%d,", end)
+	}
+	writef("\n}\n")
+	writef("\n// keys maps each key of the u and t extensions to its values.\n")
+	writef("var keys = map[string]keyValues{\n%s}\n", fields.String())
+
+	// Few locales are parents, so parents maps to their indexes in parentIDs.
+	var ids []languageID
+	index := make(map[string]int)
+	for _, p := range t.parentLocales {
+		if _, ok := index[p.parent.String()]; !ok {
+			index[p.parent.String()] = -1
+			ids = append(ids, p.parent)
+		}
+	}
+	slices.SortFunc(ids, func(a, b languageID) int {
+		return cmp.Or(cmp.Compare(a.size(), b.size()),
+			strings.Compare(a.String(), b.String()))
+	})
+	if len(ids) > 1<<8 {
+		panic("too many parent locales")
+	}
+	writef("\n// parentIDs holds the parent locales of parents. The root locale is {}.\n")
+	writef("var parentIDs = [...]languageID{\n")
+	for i, id := range ids {
+		index[id.String()] = i
+		writef("%s, // %s\n", strings.TrimPrefix(id.literal(), "languageID"), id)
 	}
 	writef("}\n")
-
-	writef("\n// parentLocales maps locales to their parents, " +
-		"such as en-IN to en-001.\n// The root locale is {}.\n")
-	writef("var parentLocales = map[languageID]languageID{\n")
+	writef("\n// parents maps the locales with a parent, packed by packID, " +
+		"to the index of their parent\n// in parentIDs, such as en-IN to en-001.\n")
+	writef("var parents = map[uint64]uint8{\n")
 	for _, p := range t.parentLocales {
-		writef("%s: %s,\n", strings.TrimPrefix(p.locale.literal(), "languageID"),
-			strings.TrimPrefix(p.parent.literal(), "languageID"))
+		k, _ := packID(p.locale)
+		writef("%#x: %d, // %s: %s\n", k, index[p.parent.String()], p.locale, p.parent)
 	}
 	writef("}\n")
 

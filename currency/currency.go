@@ -20,8 +20,18 @@ type Code struct {
 
 // symbol is the symbol of the currency at index code.
 type symbol struct {
-	code   uint16
-	symbol string
+	code uint16
+	text symbolText
+}
+
+// symbolText is the symbol symbolNames[offset : offset+length].
+type symbolText struct {
+	offset uint16
+	length uint8
+}
+
+func (t symbolText) String() string {
+	return symbolNames[t.offset : int(t.offset)+int(t.length)]
 }
 
 // localeSymbols holds the symbols of a locale in [symbols][start:end],
@@ -139,14 +149,14 @@ func (c Code) find(tag locale.Tag, narrow bool) (string, bool) {
 			}
 		}
 		if lo < len(list) && list[lo].code == c.index {
-			return list[lo].symbol, true
+			return list[lo].text.String(), true
 		}
 	}
-	s := rootSymbols[c.index]
+	t := rootSymbols[c.index]
 	if narrow {
-		s = rootNarrowSymbols[c.index]
+		t = rootNarrowSymbols[c.index]
 	}
-	return s, s != ""
+	return t.String(), t.length != 0
 }
 
 // lookup returns the index in [locales] of the locale of tag

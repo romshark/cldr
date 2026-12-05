@@ -325,9 +325,34 @@ type keyValues struct {
 	valueType valueType
 	// indirect holds the indirect type names of the key.
 	indirect indirectTypes
-	// values holds the literal type names of the key, sorted, such as buddhist.
+	// The literal type names of the key, sorted, such as buddhist, are the names
+	// of [keyValueNames] that end at keyValueEnds[first:first+n].
 	// A literal type name with more than one subtag joins them by "-".
-	values []string
+	first, n uint16
+}
+
+// value returns the literal type name i of k.
+func (k keyValues) value(i int) string {
+	j, start := int(k.first)+i, uint16(0)
+	if j > 0 {
+		start = keyValueEnds[j-1]
+	}
+	return keyValueNames[start:keyValueEnds[j]]
+}
+
+// find returns the index of v in the literal type names of k,
+// and reports whether k has it.
+func (k keyValues) find(v string) (int, bool) {
+	lo, hi := 0, int(k.n)
+	for lo < hi {
+		m := int(uint(lo+hi) >> 1)
+		if k.value(m) < v {
+			lo = m + 1
+		} else {
+			hi = m
+		}
+	}
+	return lo, lo < int(k.n) && k.value(lo) == v
 }
 
 // valid reports whether value, with its subtags joined by "-",
@@ -372,7 +397,7 @@ func (k keyValues) valid(value string) bool {
 // has reports whether v is a literal type name of k
 // or a value that an indirect type name of k stands for.
 func (k keyValues) has(v string) bool {
-	if _, ok := slices.BinarySearch(k.values, v); ok {
+	if _, ok := k.find(v); ok {
 		return true
 	}
 	return k.indirect&codepoints != 0 && isCodePoint(v) ||

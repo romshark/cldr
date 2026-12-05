@@ -409,15 +409,16 @@ func TestPairBit(t *testing.T) {
 	}
 }
 
+// id returns the languageID of s, with the regions of s joined by spaces.
+func (s *subtags) id() languageID {
+	return languageID{s.language(), s.script(), s.region(), s.variants()}
+}
+
 // TestAliasRules ensures that the replacements are canonical and the rules ordered.
 func TestAliasRules(t *testing.T) {
 	for _, r := range aliasRules {
-		regions := r.regions
-		if regions == nil {
-			regions = []string{r.to.region}
-		}
-		for _, region := range regions {
-			to := r.to
+		for region := range strings.SplitSeq(r.to.region(), " ") {
+			to := r.to.id()
 			to.region = region
 			canonical := to
 			canonicalizeID(&canonical)
@@ -428,8 +429,8 @@ func TestAliasRules(t *testing.T) {
 	// and then those with subtags in earlier fields. Genlocale tests
 	// the examples of its section Preprocessing.
 	position := func(from languageID) int {
-		return slices.IndexFunc(aliasRules,
-			func(r aliasRule) bool { return r.from == from })
+		return slices.IndexFunc(aliasRules[:],
+			func(r aliasRule) bool { return r.from.id() == from })
 	}
 	test.RequireTrue(t,
 		position(languageID{variants: "hepburn-heploc"}) <

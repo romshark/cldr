@@ -127,14 +127,17 @@ func TestLikelyConformance(t *testing.T) {
 // TestLikelyTables ensures that the tables of likely subtags are sorted
 // and hold canonical language identifiers with a script and a region.
 func TestLikelyTables(t *testing.T) {
-	for _, l := range [...]table{likelyLanguages, likelySubtags} {
-		test.RequireEqual(t, 0, len(l.records)%l.width)
-		prev := ""
-		for i := 0; i < len(l.records); i += l.width {
-			key := l.records[i : i+l.keyWidth]
-			test.RequireTrue(t, prev < key, "%q after %q", key, prev)
-			prev = key
-		}
+	l := likelySubtags
+	test.RequireEqual(t, 0, len(l.records)%l.width)
+	prev := ""
+	for i := 0; i < len(l.records); i += l.width {
+		key := l.records[i : i+l.keyWidth]
+		test.RequireTrue(t, prev < key, "%q after %q", key, prev)
+		prev = key
+	}
+	for i := 1; i < len(likelyLanguages); i++ {
+		test.RequireTrue(t, likelyLanguages[i-1].language < likelyLanguages[i].language,
+			"%d", i)
 	}
 	// check checks that id is canonical and has a script and a region.
 	// A few lack a language, such as und-Cpmn-CY (undeciphered Cypro-Minoan in Cyprus).
@@ -146,9 +149,17 @@ func TestLikelyTables(t *testing.T) {
 		test.RequireNoErr(t, err, "%s", tag)
 		test.RequireEqual(t, tag, again)
 	}
-	w := likelyLanguages.keyWidth
-	for i := 0; i < len(likelyLanguages.records); i += likelyLanguages.width {
-		language := strings.TrimRight(likelyLanguages.records[i:i+w], " ")
+	w := likelySubtags.keyWidth - 4 - 3
+	for _, l := range likelyLanguages {
+		// Unpack the 3 slots of 5 bits that packSlots fills.
+		var b []byte
+		for shift := 10; shift >= 0; shift -= 5 {
+			if c := byte(l.language >> shift & 31); c != 0 {
+				b = append(b, 'a'-1+c)
+			}
+		}
+		language := string(b)
+		test.RequireEqual(t, uint64(l.language), packSlots(0, language, 3))
 		id, ok := likely(languageID{language: language})
 		test.RequireTrue(t, ok, "%s", language)
 		test.RequireEqual(t, language, id.language)

@@ -145,7 +145,8 @@ func TestWrite(t *testing.T) {
 		"\"Coordinated Universal TimeUTC\" + // 34\n",
 		"\"JanFebMarAprMayJunJulAugSeptOctNovDec\" + // 36\n",
 		"\"UTC\" // 48\n",
-		"var nameOffsets = [...]uint32{\n0, 0,\n7,",
+		"var nameOffsets = [...]uint16{\n0, 0,\n7,",
+		"const nameWrap = ",
 		"utc: 34, ",
 		"utc: 48, ",
 	} {

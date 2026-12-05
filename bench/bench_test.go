@@ -1,6 +1,9 @@
 package bench_test
 
 import (
+	"os"
+	"os/exec"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"testing"
@@ -23,6 +26,7 @@ import (
 	"golang.org/x/text/message"
 	xnumber "golang.org/x/text/number"
 
+	"github.com/romshark/cldr/bench/size"
 	"github.com/romshark/cldr/currency"
 	"github.com/romshark/cldr/datetime"
 	"github.com/romshark/cldr/display"
@@ -436,4 +440,69 @@ func BenchmarkSelf(b *testing.B) {
 			})
 		})
 	}
+}
+
+// sizeTasks are the folders of package size, with the libraries that have
+// a program there and the input that binarySize passes after each locale, if any.
+// go-playground can't name or match locales, and x/text has no date formats.
+var sizeTasks = [...]struct {
+	name  string
+	libs  []string
+	input string
+}{
+	{"numbers", []string{"x-text", "go-playground", "cldr"}, "1234567.891"},
+	{"dates", []string{"go-playground", "cldr"}, "2026-12-05T15:04:05Z"},
+	{"names", []string{"x-text", "cldr"}, "fr-BE"},
+	// The programs of match take the locale as the header.
+	{"match", []string{"x-text", "cldr"}, ""},
+}
+
+// BenchmarkBinarySize compares the sizes of the programs of package size,
+// which do the same with each library that can in 20 common locales.
+// The sizes don't depend on b.N.
+func BenchmarkBinarySize(b *testing.B) {
+	for _, task := range sizeTasks {
+		b.Run("task="+task.name, func(b *testing.B) {
+			for _, lib := range task.libs {
+				b.Run("lib="+lib, func(b *testing.B) {
+					b.ReportMetric(0, "ns/op")
+					n := binarySize(b, task.name+"/"+lib, task.input)
+					b.ReportMetric(float64(n), "B")
+				})
+			}
+		})
+	}
+}
+
+// binarySizes holds the sizes that binarySize measured, since -count runs
+// the benchmarks again and the programs wouldn't change.
+var binarySizes = map[string]int64{}
+
+// binarySize builds the program size/prog, checks that it supports [size.Locales]
+// and only those, with input after the locale unless it's "", and returns
+// its size in bytes.
+func binarySize(b *testing.B, prog, input string) int64 {
+	if n, ok := binarySizes[prog]; ok {
+		return n
+	}
+	path := filepath.Join(b.TempDir(), "prog")
+	out, err := exec.Command("go", "build", "-o", path, "./size/"+prog).CombinedOutput()
+	test.RequireNoErr(b, err, "%s", out)
+	run := func(l string) ([]byte, error) {
+		args := []string{l}
+		if input != "" {
+			args = append(args, input)
+		}
+		return exec.Command(path, args...).CombinedOutput()
+	}
+	for _, l := range size.Locales {
+		out, err := run(l)
+		test.RequireNoErr(b, err, "%s %s: %s", prog, l, out)
+	}
+	_, err = run("sv")
+	test.RequireErr(b, err, "%s sv", prog)
+	info, err := os.Stat(path)
+	test.RequireNoErr(b, err)
+	binarySizes[prog] = info.Size()
+	return info.Size()
 }

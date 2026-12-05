@@ -21,13 +21,18 @@
 //
 // display_gen.go holds:
 //
-//   - names, the names of each locale that differ from those it inherits through
-//     [Tag.Parent], such as en-001 for en-IN, with empty names for those it lacks.
-//   - keys and ends, the index in codes of each name and its end in names,
-//     relative to the first name of its locale.
+//   - names, the names of the locales, each once, though locales share many,
+//     such as those of countries.
+//   - entries, the offset in names and the length of each name of each locale
+//     that differs from those it inherits through [Tag.Parent], such as en-001
+//     for en-IN, with empty names for those it lacks.
+//   - keys, the index in codes of each name of a locale with few names.
+//   - bitmaps and ranks, which mark the codes of the names of each locale
+//     with many names, and count the codes before each word of the bitmap.
+//     A bitmap is smaller than keys for those locales, and faster to search.
 //   - patterns, the locale patterns and separators.
-//   - locales, the range of each locale in names, keys and ends, and the indexes
-//     of its parent and pattern.
+//   - locales, the range of each locale in entries and keys or bitmaps,
+//     and the indexes of its parent and pattern.
 //   - codes, which maps the canonical codes of languages, such as de-CH, scripts,
 //     regions and variants to their indexes. It lacks codes that package locale
 //     replaces, such as sh with sr-Latn.

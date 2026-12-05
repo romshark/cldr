@@ -28,7 +28,7 @@ func (t Tag) Parent() Tag {
 func (id languageID) parent() languageID {
 	if k, ok := packID(id); ok {
 		if p, ok := parents[k]; ok {
-			return p
+			return parentIDs[p]
 		}
 	}
 	switch {
@@ -48,21 +48,9 @@ func (id languageID) parent() languageID {
 	return id
 }
 
-// parents is parentLocales by the keys of packID, which hash faster
-// than the four strings of a languageID. TestParentLocales checks
-// that every key of parentLocales packs, and into a key of its own.
-var parents = func() map[uint64]languageID {
-	m := make(map[uint64]languageID, len(parentLocales))
-	for id, p := range parentLocales {
-		if k, ok := packID(id); ok {
-			m[k] = p
-		}
-	}
-	return m
-}()
-
 // packID returns the subtags of id in 5 bits per character, if it has no variants
-// and a language of at most 3 letters, as do the keys of parentLocales.
+// and a language of at most 3 letters, as do the keys of [parents], which hash
+// faster than the four strings of a languageID.
 func packID(id languageID) (uint64, bool) {
 	if len(id.language) > 3 || id.variants != "" {
 		return 0, false

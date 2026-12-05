@@ -7,13 +7,22 @@ import (
 
 // aliasRule is an alias rule of Annex C of TR35:
 // it replaces the subtags of from in a language identifier with those of to.
-type aliasRule struct {
-	from, to languageID
-	// regions holds the replacement regions of a territory alias that has more than one,
-	// in the order of the alias data, such as RU, AM and AZ for SU.
-	// to.region is the first of them.
-	regions []string
+type aliasRule struct{ from, to subtags }
+
+// subtags holds the language, script, region and variants of a languageID,
+// each as offset<<8 | length in [aliasSubtags]. The region of a territory alias
+// with more than one replacement holds them all, separated by spaces,
+// in the order of the alias data, such as RU AM AZ for SU.
+type subtags [4]uint32
+
+func (s *subtags) field(i int) string {
+	return aliasSubtags[s[i]>>8 : s[i]>>8+s[i]&0xff]
 }
+
+func (s *subtags) language() string { return s.field(0) }
+func (s *subtags) script() string   { return s.field(1) }
+func (s *subtags) region() string   { return s.field(2) }
+func (s *subtags) variants() string { return s.field(3) }
 
 // ruleIndex holds the positions in aliasRules of the rules whose first
 // nonempty field, in the order language, script, region and variants,
@@ -26,16 +35,17 @@ var rulesBySubtag = indexRules()
 
 func indexRules() ruleIndex {
 	var x ruleIndex
-	for i, r := range aliasRules {
+	for i := range aliasRules {
+		from := &aliasRules[i].from
 		switch {
-		case r.from.language != "":
-			x.language.add(r.from.language, i)
-		case r.from.script != "":
-			x.script.add(r.from.script, i)
-		case r.from.region != "":
-			x.region.add(r.from.region, i)
+		case from.language() != "":
+			x.language.add(from.language(), i)
+		case from.script() != "":
+			x.script.add(from.script(), i)
+		case from.region() != "":
+			x.region.add(from.region(), i)
 		default:
-			v, _, _ := strings.Cut(r.from.variants, "-")
+			v, _, _ := strings.Cut(from.variants(), "-")
 			x.variant.add(v, i)
 		}
 	}
@@ -126,10 +136,15 @@ func firstRule(id *languageID) *aliasRule {
 
 // matches reports whether each field of id includes the subtags of that field of r.from.
 func (r *aliasRule) matches(id *languageID) bool {
-	return (r.from.language == "" || r.from.language == id.language) &&
-		(r.from.script == "" || r.from.script == id.script) &&
-		(r.from.region == "" || r.from.region == id.region) &&
-		hasVariants(id.variants, r.from.variants)
+	from := &r.from
+	// Variants first: most rules of a language have some, such as zh-guoyu,
+	// and most identifiers have none.
+	if from[3] != 0 && (id.variants == "" || !hasVariants(id.variants, from.variants())) {
+		return false
+	}
+	return (from[0] == 0 || from.language() == id.language) &&
+		(from[1] == 0 || from.script() == id.script) &&
+		(from[2] == 0 || from.region() == id.region)
 }
 
 // hasVariants reports whether the variants in set include each of those in subset.
@@ -158,26 +173,25 @@ func hasVariant(variants, v string) bool {
 
 // apply returns id with the subtags of r.from replaced by those of r.to.
 // A field that r.from lacks gets the subtags of r.to only if it is empty in id.
+// r must match id, so id has the subtags of each field of r.from.
 func (r *aliasRule) apply(id languageID) languageID {
-	id.language = replace(id.language, r.from.language, r.to.language)
-	id.script = replace(id.script, r.from.script, r.to.script)
-	region := r.to.region
-	if r.regions != nil {
-		region = likelyRegion(id, r.regions)
+	from, to := &r.from, &r.to
+	if from[0] != 0 || id.language == "" {
+		id.language = to.language()
 	}
-	id.region = replace(id.region, r.from.region, region)
-	id.variants = replaceVariants(id.variants, r.from.variants, r.to.variants)
+	if from[1] != 0 || id.script == "" {
+		id.script = to.script()
+	}
+	if from[2] != 0 || id.region == "" {
+		id.region = to.region()
+		if len(id.region) > 3 { // More than one, as a region has 2 letters or 3 digits.
+			id.region = likelyRegion(id, id.region)
+		}
+	}
+	if from[3] != 0 || to[3] != 0 {
+		id.variants = replaceVariants(id.variants, from.variants(), to.variants())
+	}
 	return id
-}
-
-// replace returns the subtag of a field that holds at most one, such as the region,
-// after a rule replaces from with to. A rule that matches has from in the field
-// unless from is "".
-func replace(source, from, to string) string {
-	if from != "" || source == "" {
-		return to
-	}
-	return source
 }
 
 // replaceVariants returns the variants of source without those of from,
@@ -208,14 +222,17 @@ func replaceVariants(source, from, to string) string {
 	return strings.Join(variants, "-")
 }
 
-// likelyRegion returns the replacement region of a territory alias with regions
-// according to the territory exception of Annex C of TR35:
+// likelyRegion returns the replacement region of a territory alias with regions,
+// separated by spaces, according to the territory exception of Annex C of TR35:
 // the likely region of the language and script of id if regions holds it,
 // or else the first of regions.
-func likelyRegion(id languageID, regions []string) string {
+func likelyRegion(id languageID, regions string) string {
 	m, _ := maximize(languageID{language: id.language, script: id.script})
-	if slices.Contains(regions, m.region) {
-		return m.region
+	for region := range strings.SplitSeq(regions, " ") {
+		if region == m.region {
+			return region
+		}
 	}
-	return regions[0]
+	first, _, _ := strings.Cut(regions, " ")
+	return first
 }

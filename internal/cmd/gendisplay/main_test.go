@@ -31,7 +31,8 @@ func root() ModelLocale {
 }
 
 // TestWrite ensures that [write] lists the names of each locale by code,
-// registers each locale and its likely region, and lists each pattern once.
+// in bitmaps for dense locales, registers each locale and its likely region,
+// and writes each name and pattern once.
 func TestWrite(t *testing.T) {
 	var b bytes.Buffer
 	test.RequireNoErr(t, write(&b, "display", &ModelNames{
@@ -46,6 +47,17 @@ func TestWrite(t *testing.T) {
 				Territories: map[string]string{"CH": "Switzerland"},
 			},
 			"en-AU": {Territories: map[string]string{"CH": "Swiss"}},
+			"en-NZ": {Territories: map[string]string{"CH": "Swiss"}},
+			// Dense, with more names than a bitmap of the codes takes.
+			"fr": {
+				Languages: map[string]string{
+					"de":    "allemand",
+					"de-CH": "haut allemand suisse",
+					"fr":    "français",
+					"zh":    "chinois",
+				},
+				Territories: map[string]string{"CH": "Suisse", "FR": "France"},
+			},
 			"zh": {
 				Pattern:   ModelPattern{Locale: "{0}（{1}）", Separator: "{0}，{1}"},
 				Languages: map[string]string{"zh": "中文"},
@@ -59,20 +71,34 @@ func TestWrite(t *testing.T) {
 		"\"\" + // und\n",
 		"\"SwitzerlandGermanSwiss High German\" + // en\n",
 		"\"Swiss\" + // en-AU\n",
+		// en-NZ shares the name of en-AU.
+		"\"\" + // en-NZ\n",
+		"\"SuisseFranceallemandhaut allemand suissefrançaischinois\" + // fr\n",
 		"\"中文\" // zh\n",
-		// The codes CH, de, de-CH and zh, by locale.
-		"var keys = [...]uint16{\n0,1,2,\n0,\n3,\n}",
-		"var ends = [...]uint16{\n11,17,34,\n5,\n6,\n}",
+		// Offsets in names shifted by 10 bits, plus lengths.
+		"var entries = [...]uint32{\n" +
+			"11,11270,17425,\n" +
+			"34821,\n" +
+			"34821,\n" +
+			"39942,46086,52232,60436,80905,90119,\n" +
+			"97286,\n}",
+		// The codes CH, FR, de, de-CH, fr and zh, by locale.
+		"var keys = [...]uint16{\n0,2,3,\n0,\n0,\n5,\n}",
+		"var bitmaps = [...]uint64{\n0x3f,\n}",
+		"var ranks = [...]uint16{\n0,\n}",
 		"{open: \" (\", close: \")\", separator: \", \"},\n",
 		"{open: \"（\", close: \"）\", separator: \"，\", fullwidth: true},\n",
-		"{first: 0, n: 0, names: 0, parent: 0, pattern: 0}, // und\n",
-		"{first: 0, n: 3, names: 0, parent: 0, pattern: 0}, // en\n",
-		"{first: 3, n: 1, names: 34, parent: 1, pattern: 0}, // en-AU\n",
-		"{first: 4, n: 1, names: 39, parent: 0, pattern: 1}, // zh\n",
+		"{first: 0, keys: 0, n: 0, parent: 0, pattern: 0}, // und\n",
+		"{first: 0, keys: 0, n: 3, parent: 0, pattern: 0}, // en\n",
+		"{first: 3, keys: 3, n: 1, parent: 1, pattern: 0}, // en-AU\n",
+		"{first: 4, keys: 4, n: 1, parent: 1, pattern: 0}, // en-NZ\n",
+		"{first: 5, keys: 0, dense: true, parent: 0, pattern: 0}, // fr\n",
+		"{first: 11, keys: 5, n: 1, parent: 0, pattern: 1}, // zh\n",
 		"\"CH\": 0,\n",
-		"\"zh\": 3,\n",
+		"\"zh\": 5,\n",
 		"\"en-US\": 1,\n",
-		"\"zh-CN\": 3,\n",
+		"\"fr-FR\": 4,\n",
+		"\"zh-CN\": 5,\n",
 	} {
 		test.RequireTrue(t, strings.Contains(out, s), "%q", s)
 	}

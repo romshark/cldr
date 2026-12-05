@@ -586,9 +586,9 @@ func (p *parser) value(key string) string {
 		return s
 	}
 	// The value isn't in the input in lowercase, joined by "-".
-	values := keys[key].values
-	if i, ok := slices.BinarySearch(values, string(b)); ok {
-		return values[i]
+	k := keys[key]
+	if i, ok := k.find(string(b)); ok {
+		return k.value(i)
 	}
 	return string(b)
 }

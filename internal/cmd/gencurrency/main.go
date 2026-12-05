@@ -162,17 +162,6 @@ func write(
 	}
 	writef("\"\n\n")
 
-	// The root locale, where most lookups end, has its symbols by code.
-	writeRoot := func(name string, list []symbol) {
-		writef("var %s = [len(codes) / 3]string{\n", name)
-		for _, s := range list {
-			writef("%d: %q,\n", s.code, s.symbol)
-		}
-		writef("}\n\n")
-	}
-	writeRoot("rootSymbols", symbols["und"].symbols)
-	writeRoot("rootNarrowSymbols", symbols["und"].narrow)
-
 	// locales lists the other locales with symbols of their own.
 	var locales []string
 	index := make(map[string]int)
@@ -182,6 +171,37 @@ func write(
 			locales = append(locales, k)
 		}
 	}
+
+	// The symbols are substrings of one string, as string headers would take
+	// most of their size. Each is there once, and so are those inside others.
+	var names strings.Builder
+	text := func(s string) string {
+		i := strings.Index(names.String(), s)
+		if i < 0 {
+			i = names.Len()
+			names.WriteString(s)
+		}
+		if i >= 1<<16 || len(s) >= 1<<8 {
+			panic("symbols too long")
+		}
+		return fmt.Sprintf("{%d, %d}", i, len(s))
+	}
+	var tables strings.Builder
+	writeTable := func(format string, args ...any) {
+		fmt.Fprintf(&tables, format, args...)
+	}
+
+	// The root locale, where most lookups end, has its symbols by code.
+	writeRoot := func(name string, list []symbol) {
+		writeTable("var %s = [len(codes) / 3]symbolText{\n", name)
+		for _, s := range list {
+			writeTable("%d: %s, // %q\n", s.code, text(s.symbol), s.symbol)
+		}
+		writeTable("}\n\n")
+	}
+	writeRoot("rootSymbols", symbols["und"].symbols)
+	writeRoot("rootNarrowSymbols", symbols["und"].narrow)
+
 	// nearest returns the index in locales of tag or its nearest parent there,
 	// or root.
 	nearest := func(tag locale.Tag) string {
@@ -194,16 +214,19 @@ func write(
 	}
 
 	writeSymbols := func(name string, list func(localeSymbols) []symbol) {
-		writef("var %s = [...]symbol{\n", name)
+		writeTable("var %s = [...]symbol{\n", name)
 		for _, k := range locales {
 			for _, s := range list(symbols[k]) {
-				writef("{%d, %q},\n", s.code, s.symbol)
+				writeTable("{%d, symbolText%s}, // %q\n",
+					s.code, text(s.symbol), s.symbol)
 			}
 		}
-		writef("}\n\n")
+		writeTable("}\n\n")
 	}
 	writeSymbols("symbols", func(s localeSymbols) []symbol { return s.symbols })
 	writeSymbols("narrowSymbols", func(s localeSymbols) []symbol { return s.narrow })
+	writef("const symbolNames = %q\n\n", names.String())
+	writef("%s", tables.String())
 
 	writef("var locales = [...]localeSymbols{\n")
 	var n, nn int

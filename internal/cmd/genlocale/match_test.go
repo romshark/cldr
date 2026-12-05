@@ -274,7 +274,7 @@ func TestBuildMatchingPartitions(t *testing.T) {
 }
 
 // TestWriteLikely ensures that writeLikely writes the likely subtags of languages
-// apart from the others, as records of fixed width.
+// apart from the others, which it writes as records of fixed width.
 func TestWriteLikely(t *testing.T) {
 	var b bytes.Buffer
 	writeLikely(&b, []likelySubtags{
@@ -292,10 +292,17 @@ func TestWriteLikely(t *testing.T) {
 		},
 	})
 	expect := `
+// likelyScripts holds the scripts of likelyLanguages.
+const likelyScripts = "Latn"
+
+// likelyRegions holds the regions of likelyLanguages, padded with spaces.
+const likelyRegions = "US "
+
 // likelyLanguages holds the likely subtags of languages, such as en-Latn-US
-// for en, as records padded with spaces.
-var likelyLanguages = table{keyWidth: 2, width: 9, records: "" +
-"enLatnUS "}
+// for en, sorted by language.
+var likelyLanguages = [...]likelyLanguage{
+{0x15c0, 0x0}, // en-Latn-US
+}
 
 // likelySubtags holds the other likely subtags, such as zh-Hant-TW
 // for und-TW, as records of two identifiers padded with spaces.

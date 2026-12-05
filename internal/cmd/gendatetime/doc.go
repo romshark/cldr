@@ -26,6 +26,9 @@
 // datetime_gen.go holds:
 //
 //   - names and nameOffsets, the lists of names, such as months, each list once.
+//     nameOffsets holds the low 16 bits of the offsets, and nameWrap
+//     is the index of the first offset of at least 1<<16. Gendatetime fails
+//     on names of 1<<17 bytes or more.
 //   - patterns and zones, the date and time patterns and localized GMT formats.
 //   - locales, the indexes of the patterns, names and zone of each locale.
 //   - localesByID, which maps the tags of the locales, in the canonical form

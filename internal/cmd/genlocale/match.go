@@ -407,25 +407,74 @@ func writeLikely(b *bytes.Buffer, likely []likelySubtags) {
 	record := func(id languageID) string {
 		return fmt.Sprintf("%-*s%-4s%-3s", width, id.language, id.script, id.region)
 	}
-	var languages, others []string
+	var languages []languageID
+	var others []string
 	for _, l := range likely {
 		if l.from.language != "" && l.from.size() == 1 {
-			// The language starts the record and serves as its key.
-			languages = append(languages, record(l.to))
+			languages = append(languages, l.to)
 		} else {
 			others = append(others, record(l.from)+record(l.to))
 		}
 	}
-	slices.Sort(languages)
+	slices.SortFunc(languages, func(a, b languageID) int {
+		return strings.Compare(a.language, b.language)
+	})
 	slices.Sort(others)
-	writeTable(b, "likelyLanguages",
-		"// likelyLanguages holds the likely subtags of languages, such as en-Latn-US\n"+
-			"// for en, as records padded with spaces.",
-		width, width+7, languages)
+	writeLikelyLanguages(b, languages)
 	writeTable(b, "likelySubtags",
 		"// likelySubtags holds the other likely subtags, such as zh-Hant-TW\n"+
 			"// for und-TW, as records of two identifiers padded with spaces.",
 		width+7, 2*(width+7), others)
+}
+
+// writeLikelyLanguages writes the likely subtags of languages, sorted by language,
+// as likelyLanguage values of package locale.
+func writeLikelyLanguages(b *bytes.Buffer, languages []languageID) {
+	index := func(field func(languageID) string) ([]string, map[string]int) {
+		var codes []string
+		for _, id := range languages {
+			codes = append(codes, field(id))
+		}
+		slices.Sort(codes)
+		codes = slices.Compact(codes)
+		if len(codes) > 1<<8 {
+			panic("too many likely scripts or regions")
+		}
+		indexes := make(map[string]int, len(codes))
+		for i, c := range codes {
+			indexes[c] = i
+		}
+		return codes, indexes
+	}
+	scripts, scriptIndexes := index(func(id languageID) string { return id.script })
+	regions, regionIndexes := index(func(id languageID) string { return id.region })
+	padded := make([]string, len(regions))
+	for i, r := range regions {
+		padded[i] = fmt.Sprintf("%-3s", r)
+	}
+	fmt.Fprintf(b, "\n// likelyScripts holds the scripts of likelyLanguages.\n")
+	fmt.Fprintf(b, "const likelyScripts = %q\n", strings.Join(scripts, ""))
+	fmt.Fprintf(b, "\n// likelyRegions holds the regions of likelyLanguages, "+
+		"padded with spaces.\n")
+	fmt.Fprintf(b, "const likelyRegions = %q\n", strings.Join(padded, ""))
+	fmt.Fprintf(b, "\n// likelyLanguages holds the likely subtags of languages, "+
+		"such as en-Latn-US\n// for en, sorted by language.\n")
+	fmt.Fprintf(b, "var likelyLanguages = [...]likelyLanguage{\n")
+	for _, id := range languages {
+		fmt.Fprintf(b, "{%#x, %#x}, // %s\n", packLanguage(id.language),
+			scriptIndexes[id.script]<<8|regionIndexes[id.region], id)
+	}
+	fmt.Fprintf(b, "}\n")
+}
+
+// packLanguage returns language, of 2 or 3 lowercase letters, in 3 slots
+// of 5 bits, as package locale packs it.
+func packLanguage(language string) int {
+	if n := len(language); n < 2 || n > 3 || strings.ToLower(language) != language ||
+		!isAlpha(language) {
+		panic(fmt.Sprintf("likely language %q not of 2 or 3 letters", language))
+	}
+	return int(packSlots(0, language, 3))
 }
 
 // writeTable writes sorted records as a table.

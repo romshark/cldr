@@ -267,16 +267,28 @@ func write(
 	}
 	writef("\n")
 
-	writef("var nameOffsets = [...]uint32{\n0, 0,\n")
-	offset := 0
+	// The offsets only grow, so they keep their low 16 bits,
+	// and nameWrap is the index of the first at least 1<<16.
+	wrap, index, offset := 0, 2, 0
+	writef("var nameOffsets = [...]uint16{\n0, 0,\n")
 	for _, list := range t.names.lists {
 		for _, s := range list {
-			offset += len(s)
-			writef("%d,", offset)
+			if offset += len(s); offset >= 1<<17 {
+				return errors.New("names too long for nameOffsets")
+			}
+			if offset >= 1<<16 && wrap == 0 {
+				wrap = index
+			}
+			writef("%d,", offset&(1<<16-1))
+			index++
 		}
 		writef("\n")
 	}
 	writef("}\n\n")
+	if wrap == 0 {
+		wrap = index
+	}
+	writef("const nameWrap = %d\n\n", wrap)
 
 	writef("var patterns = [...]string{\n")
 	for _, p := range t.patterns.items {

@@ -163,38 +163,41 @@ func write(
 
 	writef("package %s\n\n", pkgName)
 
-	writef("var rulesByID = make(map[string]localeRules, %d)\n", len(locales))
-
 	// Locales share the functions of equal rule sets.
-	funcNames := map[ruleSet]string{}
+	funcIndexes := map[ruleSet]int{}
 	var funcRuleSets []ruleSet
-	funcName := func(s ruleSet) string {
-		name, ok := funcNames[s]
+	funcIndex := func(s ruleSet) int {
+		i, ok := funcIndexes[s]
 		if !ok {
-			name = "select" + strconv.Itoa(len(funcRuleSets))
-			funcNames[s] = name
+			i = len(funcRuleSets)
+			funcIndexes[s] = i
 			funcRuleSets = append(funcRuleSets, s)
 		}
-		return name
+		return i
 	}
 
-	writef("func init() {\n")
-	writef("register := func(s string, cardinal, ordinal Categories,\n")
-	writef("cardinalFunc, ordinalFunc func(Operands) string) {\n")
-	writef("rulesByID[s] = ")
-	writef("localeRules{cardinal, ordinal, cardinalFunc, ordinalFunc}\n")
-	writef("}\n")
+	// A table, unlike a call for each locale, takes little code.
+	writef("var ruleEntries = [...]ruleEntry{\n")
 	for _, k := range locales {
 		cardinal := cardinalRules[k].ruleSet()
 		ordinal := ordinalRules[k].ruleSet()
-		writef("register(%q,\n%s,\n%s,\n%s, %s)\n", k,
+		writef("{%q,\n%s,\n%s,\n%d, %d},\n", k,
 			categoriesLiteral(cardinal), categoriesLiteral(ordinal),
-			funcName(cardinal), funcName(ordinal))
+			funcIndex(cardinal), funcIndex(ordinal))
+	}
+	writef("}\n\n")
+	if len(funcRuleSets) > 1<<8 {
+		return errors.New("too many rule sets")
+	}
+
+	writef("var selects = [...]func(Operands) string{\n")
+	for i := range funcRuleSets {
+		writef("select%d,\n", i)
 	}
 	writef("}\n")
 
-	for _, s := range funcRuleSets {
-		if err := writeFunc(writef, funcNames[s], s); err != nil {
+	for i, s := range funcRuleSets {
+		if err := writeFunc(writef, "select"+strconv.Itoa(i), s); err != nil {
 			return err
 		}
 	}

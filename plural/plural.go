@@ -25,12 +25,30 @@ type Categories struct{ Zero, One, Two, Few, Many, Other bool }
 
 // localeRules holds the cardinal and ordinal plural rules of a locale:
 // the categories they use and the functions that select one.
-// rulesByID maps the canonical tag of each locale with rules,
-// such as pt-PT, to its rules.
 type localeRules struct {
 	cardinal, ordinal         Categories
 	cardinalFunc, ordinalFunc func(Operands) string
 }
+
+// ruleEntry holds the rules of the locale with the canonical tag id
+// in [ruleEntries], with the indexes of their functions in [selects].
+type ruleEntry struct {
+	id                        string
+	cardinal, ordinal         Categories
+	cardinalFunc, ordinalFunc uint8
+}
+
+// rulesByID maps the canonical tag of each locale with rules,
+// such as pt-PT, to its rules.
+var rulesByID = func() map[string]localeRules {
+	m := make(map[string]localeRules, len(ruleEntries))
+	for _, e := range ruleEntries {
+		m[e.id] = localeRules{
+			e.cardinal, e.ordinal, selects[e.cardinalFunc], selects[e.ordinalFunc],
+		}
+	}
+	return m
+}()
 
 // LocaleCategories returns the categories of the cardinal and ordinal rules
 // of the locale that tag identifies.

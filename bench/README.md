@@ -1,0 +1,62 @@
+# Benchmarks
+
+These benchmarks compare cldr with [x/text](https://pkg.go.dev/golang.org/x/text)
+and [go-playground/locales](https://github.com/go-playground/locales) where they
+do the same, on an Apple M4 Pro with Go 1.27.4. An empty cell means the library
+can't do it. See [bench_test.go](bench_test.go) for how to run them.
+
+| Operation | x/text | go-playground | cldr |
+|:-|-:|-:|-:|
+| Parse `en` | 126 ns, 3 allocs | | 52 ns, 0 allocs |
+| Parse `en-US` | 160 ns, 3 allocs | | 54 ns, 0 allocs |
+| Parse `pt-BR` | 155 ns, 3 allocs | | 55 ns, 0 allocs |
+| Parse `es-419` | 198 ns, 5 allocs | | 66 ns, 0 allocs |
+| Parse `zh-Hant-TW` | 183 ns, 3 allocs | | 108 ns, 0 allocs |
+| Parse `en-us` | 161 ns, 3 allocs | | 66 ns, 0 allocs |
+| Parse `en_US` | 157 ns, 3 allocs | | 54 ns, 0 allocs |
+| Parse an Accept-Language header of 1 language | 162 ns, 6 allocs | | 65 ns, 1 alloc |
+| Parse an Accept-Language header of 2 languages | 373 ns, 10 allocs | | 129 ns, 1 alloc |
+| Parse an Accept-Language header of 5 languages | 987 ns, 23 allocs | | 280 ns, 1 alloc |
+| Cardinal plural category of 1 in English | 4.2 ns, 0 allocs | 1.7 ns, 0 allocs | 1.8 ns, 0 allocs |
+| Cardinal plural category of 0 in French | 3.5 ns, 0 allocs | 1.7 ns, 0 allocs | 1.7 ns, 0 allocs |
+| Cardinal plural category of 22 in Russian | 7.0 ns, 0 allocs | 1.8 ns, 0 allocs | 1.8 ns, 0 allocs |
+| Cardinal plural category of 25 in Polish | 9.2 ns, 0 allocs | 1.8 ns, 0 allocs | 1.7 ns, 0 allocs |
+| Cardinal plural category of 11 in Arabic | 8.9 ns, 0 allocs | 3.0 ns, 0 allocs | 1.8 ns, 0 allocs |
+| Format 1234567.891 in English with 2 fraction digits | 261 ns, 12 allocs | 42 ns, 2 allocs | 45 ns, 1 alloc |
+| Format 1234567.891 in German with 2 fraction digits | 259 ns, 12 allocs | 42 ns, 2 allocs | 45 ns, 1 alloc |
+| Format 1234567.891 in Indian English with 2 fraction digits | 264 ns, 12 allocs | 45 ns, 2 allocs | 45 ns, 1 alloc |
+| Format 1234567.891 US dollars in English | 412 ns, 13 allocs | 44 ns, 2 allocs | 56 ns, 1 alloc |
+| Format 1234567.891 euros in German | 416 ns, 13 allocs | 45 ns, 2 allocs | 52 ns, 1 alloc |
+| Format a date in the full date format of German | | 36 ns, 1 alloc | 39 ns, 1 alloc |
+| Format a date in the short date format of German | | 46 ns, 2 allocs | 26 ns, 1 alloc |
+| Format a time in the full time format of German | | 44 ns, 1 alloc | 34 ns, 1 alloc |
+| Format a time in the short time format of German | | 26 ns, 1 alloc | 20 ns, 1 alloc |
+| Format a date in the full date format of Japanese | | 37 ns, 1 alloc | 41 ns, 1 alloc |
+| Format a date in the short date format of Japanese | | 39 ns, 1 alloc | 28 ns, 1 alloc |
+| Format a time in the full time format of Japanese | | 37 ns, 1 alloc | 38 ns, 1 alloc |
+| Format a time in the short time format of Japanese | | 24 ns, 1 alloc | 19 ns, 1 alloc |
+| Name `de` in English | 49 ns, 0 allocs | | 9.7 ns, 0 allocs |
+| Name `de-CH` in English | 46 ns, 0 allocs | | 20 ns, 0 allocs |
+| Name `fr-BE` in English | 155 ns, 3 allocs | | 56 ns, 1 alloc |
+| Name `de` in itself | 62 ns, 0 allocs | | 24 ns, 0 allocs |
+| Name `de-CH` in itself | 112 ns, 0 allocs | | 41 ns, 0 allocs |
+
+x/text puts the currency symbol first in every locale, as in € 1.234.567,89.
+In UTC, go-playground writes 15:04:05 UTC in every locale, where cldr writes
+15:04:05 Koordinierte Weltzeit in German.
+
+## Binary size
+
+Each program of [size](size) does one task in 20 common locales with each library
+that can:
+
+| Program | x/text | go-playground | cldr |
+|:-|-:|-:|-:|
+| Format numbers, percentages and euros, and select plural categories | 3.07 MB | 2.97 MB | 3.00 MB |
+| Format dates and times in their 4 lengths | | 3.15 MB | 2.97 MB |
+| Name locales | 5.10 MB | | 5.50 MB |
+| Match Accept-Language headers | 2.77 MB | | 2.80 MB |
+
+Go's runtime and fmt take about 2.4 MB of each. go-playground links only the 20
+locales, which need a package each. x/text has 261 locales from CLDR 32,
+and cldr 657 from CLDR 49.

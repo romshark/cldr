@@ -249,10 +249,10 @@ func TestWriteAlias(t *testing.T) {
 	var b bytes.Buffer
 	test.RequireNoErr(t, write(&b, "plural", &cardinals, &ordinals))
 	for _, s := range []string{"ro", "sr"} {
-		test.RequireTrue(t, strings.Contains(b.String(), `register("`+s+`",`), s)
+		test.RequireTrue(t, strings.Contains(b.String(), `{"`+s+`",`), s)
 	}
 	for _, s := range []string{"mo", "sh", "sr-Latn"} {
-		test.RequireFalse(t, strings.Contains(b.String(), `register("`+s+`",`), s)
+		test.RequireFalse(t, strings.Contains(b.String(), `{"`+s+`",`), s)
 	}
 }
 

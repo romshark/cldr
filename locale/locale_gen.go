@@ -35,821 +35,824 @@ var legacyAliases = map[string]string{
 	"zh-yue":      "yue",
 }
 
+// aliasSubtags holds the subtags of aliasRules.
+const aliasSubtags = "sgnBRbzsCOcsnDEgsgDKdslESsspFRfslGBbfiGRgssIEisgITiseJPjslMXmfsNIncsNLdseNOnsiPTpsrSEswlUSaseZAsfsaasaahossyartlojbanjbocelgaulishxtghyarevmdahywnobokmalnbnynorsknnzhguoyuhakkaxianghsnhepburn-heplocalalc97aamaarabkadpdzafragpapfaisamiajpapcajtaebajujrbakaalbsqalsamharbargarmasdsnzasmauektzavaaveaymayrayxnunazeazjbambmbaqeubaznvobccbalbclbikbelbenbgmbcgbhbhobhkfblbicbirbihbisbjddrlbjqbzcbkbebkblgibabodbosbrebtbbulmybxkluybxrbuacatccqrkiceschachechichucuchvcvcjrmomckacmrcldsyrclscmkxchcmncnrMEcorkwcoscoypijcququhcrecwdcymczedafdnjdandapnjzdeksqmdeudgodoidhdmwrdikdindiqzzaditdifdivdvdjldzedklaqddrhdrrkzkdrwAFduduthdujdwunldwldbtdzoekketellelpamqemkmanengepoeoeskesteuseweeefaofofasfijfjfinfrefryfyfucfffulgavdevgazgbcwnygbogrbgeogergfxvajggngvrggoesgggrgtugioaouglagdgleglggliglvgnogongomkokgregrngtinycguggujguvduzgyagbahaththauhbsLatnhdnhaiheahmnhebherhzhimsrxhinhmohrrjalhrvhunhyeibiopaiboidoiiiikeiuikuileieillilmilwgalinaipkislitaiwiziezajarjgkjavjvjegoybjiyijpnjwkalkankaskatkaukrkazkdvkgctdfkgdncqkghkmlkgmplukhkkhmkikkinkirkykmrknckngkojkwvkomkvkonkorkppjkmkpvkrmbmfktrdtpkuakurkvsgdjkwqyamkxetvdkxlkrukzhkzjkztlakksplaolatlavlbkbncenlliiraqlimltllolmmrmxltzlubluglvsmacmahmaomarmegcirmgxjbkmhrchmmkdmlgmtmntwnnromofxntmolmonmrdmgpmrimsamstmrymuprajmwdmwjmyamydaogmytnadxnynaunavnbfnrunblnbxgllncpkdzndendonepnlnazdnlrnrknnonnsnbrnnxnomcbrnoodtdnpinteekontsnxubppnyaociojgojioriormoryounpanpatkxrpcrperpesplipltpmchuwpmkcrrpmuphrpnblahpolporptppabfypprlcqprpprspryprtpuspuzpubquequzrmremxrmyrohronrumrussagsansapaqtscahlesccscrsgliskshlmrhsinskkslksloslvsmdkmbsmesmosnasndsomsotspaspyklnsqisrcsrdsrpsswsulsumulwsunswaswcCDswesvswhszdumitahtytamtattttdutggbjptgktglfilthctpothwthxtibtidtierastirtkktwmtlwweotmktdgtmptyjtnekaktnftontpwtpntsftajtsottqtmhtukturtwiuigdelwrouokemaurduzbuznvenvievolwelwgwwgbwitnolwiwnwowlnwolxbacaxxhoacnxkhwawxpekpexrqxsjsujxslxsszkoybdyddyenynqyidyiyyrmlrrymtyolenmyoryoszomyuuyugzaizapzhazhozirscvzkbkjhzsmzulzybQaaiZinh004008AL010AQ012DZ016AS020AD024AO028AG031AZ032AR036AUAT044BS048BH050BD051AM052BB056BE060BM062034 143064BT068BO070BA072BW074BV076084BZ086IO090SB092VG096BN100BG104MM108BI112BY116KH120CM124CA132CV136KY140CF144LK148TD152CL156CN158TW162CX166CC170172RU AM AZ BY GE KG KZ MD TJ TM UA UZ174KM175YT178CG180184CK188CR191HR192CU196CY200CZ SK204BJ208212DM214DO218EC222SV226GQ230ET231232ER233EE234FO238FK239GS242FJ246FI248AX249250254GF258PF260TF262DJ266GA268270GM275PS276278280288GH292GI296KI300304GL308GDGP316GU320GT324GN328GY332HT334HM336VA340HN344HK348HU352IS356IN360ID364IR368IQ372376IL380384CI388JM392398JO404KE408KP410KR414KW417418LA422LB426LS428LVLR434LY438LI440LT442LU446MO450MG454MW458MY462MV466ML470MT474MQ478MR480MU484MC496MN498499500MS504MA508MZ512OM516NA520NR524NP528530CW SX BQ531532533AW534535536SA IQ540NC548VU554NZ558562NE566NG570NU574NF578580MP581UM582FM MH MP PW583584586PK591PA598PG600PY604PEPH612PN616PL624GW626TL630PR634QA638RE642RO643646RW652BL654SH659KN660AI662LC663MF666PM670VC674SM678ST686SN688RS690SC694SL702SG703704VN705SI706SO710716ZW720YE724728SS729SD732EH736740SR744SJ748SZ752756CHSY764TH768TG772TK776TO780TT784AE788TN792TR795796TC798TV800UG804807MK810RU AM AZ BY EE GE KZ KG LV LT MD TJ TM UA UZ818EG826830JE GG831832833IM834TZ840850VI854BFUY860862VE876WF882WS886887890RS ME SI HR MK BA891894ZM958AA959QM960QN962QP963QQ964QR965QS966QT967EU968QV969QW970QX971QY972QZ973XA974XB975XC976XD977XE978XF979XG980XH981XI982XJ983XKXL985XM986XN987XO988XP989XQ990XR991XS992XT993XU994XVXW996XX997XY998XZ999ZZANBUCSCTDDDYFQAQ TFFXHVJTMINHNQNTPCPUPZQURHSUUKVDWKYDYUZRaalandarevelapolytoni"
+
 // aliasRules holds the alias rules in the order of Annex C of TR35.
-var aliasRules = []aliasRule{
-	{from: languageID{language: "sgn", region: "BR"}, to: languageID{language: "bzs"}},
-	{from: languageID{language: "sgn", region: "CO"}, to: languageID{language: "csn"}},
-	{from: languageID{language: "sgn", region: "DE"}, to: languageID{language: "gsg"}},
-	{from: languageID{language: "sgn", region: "DK"}, to: languageID{language: "dsl"}},
-	{from: languageID{language: "sgn", region: "ES"}, to: languageID{language: "ssp"}},
-	{from: languageID{language: "sgn", region: "FR"}, to: languageID{language: "fsl"}},
-	{from: languageID{language: "sgn", region: "GB"}, to: languageID{language: "bfi"}},
-	{from: languageID{language: "sgn", region: "GR"}, to: languageID{language: "gss"}},
-	{from: languageID{language: "sgn", region: "IE"}, to: languageID{language: "isg"}},
-	{from: languageID{language: "sgn", region: "IT"}, to: languageID{language: "ise"}},
-	{from: languageID{language: "sgn", region: "JP"}, to: languageID{language: "jsl"}},
-	{from: languageID{language: "sgn", region: "MX"}, to: languageID{language: "mfs"}},
-	{from: languageID{language: "sgn", region: "NI"}, to: languageID{language: "ncs"}},
-	{from: languageID{language: "sgn", region: "NL"}, to: languageID{language: "dse"}},
-	{from: languageID{language: "sgn", region: "NO"}, to: languageID{language: "nsi"}},
-	{from: languageID{language: "sgn", region: "PT"}, to: languageID{language: "psr"}},
-	{from: languageID{language: "sgn", region: "SE"}, to: languageID{language: "swl"}},
-	{from: languageID{language: "sgn", region: "US"}, to: languageID{language: "ase"}},
-	{from: languageID{language: "sgn", region: "ZA"}, to: languageID{language: "sfs"}},
-	{from: languageID{language: "aa", variants: "saaho"}, to: languageID{language: "ssy"}},
-	{from: languageID{language: "art", variants: "lojban"}, to: languageID{language: "jbo"}},
-	{from: languageID{language: "cel", variants: "gaulish"}, to: languageID{language: "xtg"}},
-	{from: languageID{language: "hy", variants: "arevmda"}, to: languageID{language: "hyw"}},
-	{from: languageID{language: "no", variants: "bokmal"}, to: languageID{language: "nb"}},
-	{from: languageID{language: "no", variants: "nynorsk"}, to: languageID{language: "nn"}},
-	{from: languageID{language: "zh", variants: "guoyu"}, to: languageID{language: "zh"}},
-	{from: languageID{language: "zh", variants: "hakka"}, to: languageID{language: "hak"}},
-	{from: languageID{language: "zh", variants: "xiang"}, to: languageID{language: "hsn"}},
-	{from: languageID{variants: "hepburn-heploc"}, to: languageID{variants: "alalc97"}},
-	{from: languageID{language: "aam"}, to: languageID{language: "aas"}},
-	{from: languageID{language: "aar"}, to: languageID{language: "aa"}},
-	{from: languageID{language: "abk"}, to: languageID{language: "ab"}},
-	{from: languageID{language: "adp"}, to: languageID{language: "dz"}},
-	{from: languageID{language: "afr"}, to: languageID{language: "af"}},
-	{from: languageID{language: "agp"}, to: languageID{language: "apf"}},
-	{from: languageID{language: "ais"}, to: languageID{language: "ami"}},
-	{from: languageID{language: "ajp"}, to: languageID{language: "apc"}},
-	{from: languageID{language: "ajt"}, to: languageID{language: "aeb"}},
-	{from: languageID{language: "aju"}, to: languageID{language: "jrb"}},
-	{from: languageID{language: "aka"}, to: languageID{language: "ak"}},
-	{from: languageID{language: "alb"}, to: languageID{language: "sq"}},
-	{from: languageID{language: "als"}, to: languageID{language: "sq"}},
-	{from: languageID{language: "amh"}, to: languageID{language: "am"}},
-	{from: languageID{language: "ara"}, to: languageID{language: "ar"}},
-	{from: languageID{language: "arb"}, to: languageID{language: "ar"}},
-	{from: languageID{language: "arg"}, to: languageID{language: "an"}},
-	{from: languageID{language: "arm"}, to: languageID{language: "hy"}},
-	{from: languageID{language: "asd"}, to: languageID{language: "snz"}},
-	{from: languageID{language: "asm"}, to: languageID{language: "as"}},
-	{from: languageID{language: "aue"}, to: languageID{language: "ktz"}},
-	{from: languageID{language: "ava"}, to: languageID{language: "av"}},
-	{from: languageID{language: "ave"}, to: languageID{language: "ae"}},
-	{from: languageID{language: "aym"}, to: languageID{language: "ay"}},
-	{from: languageID{language: "ayr"}, to: languageID{language: "ay"}},
-	{from: languageID{language: "ayx"}, to: languageID{language: "nun"}},
-	{from: languageID{language: "aze"}, to: languageID{language: "az"}},
-	{from: languageID{language: "azj"}, to: languageID{language: "az"}},
-	{from: languageID{language: "bak"}, to: languageID{language: "ba"}},
-	{from: languageID{language: "bam"}, to: languageID{language: "bm"}},
-	{from: languageID{language: "baq"}, to: languageID{language: "eu"}},
-	{from: languageID{language: "baz"}, to: languageID{language: "nvo"}},
-	{from: languageID{language: "bcc"}, to: languageID{language: "bal"}},
-	{from: languageID{language: "bcl"}, to: languageID{language: "bik"}},
-	{from: languageID{language: "bel"}, to: languageID{language: "be"}},
-	{from: languageID{language: "ben"}, to: languageID{language: "bn"}},
-	{from: languageID{language: "bgm"}, to: languageID{language: "bcg"}},
-	{from: languageID{language: "bh"}, to: languageID{language: "bho"}},
-	{from: languageID{language: "bhk"}, to: languageID{language: "fbl"}},
-	{from: languageID{language: "bic"}, to: languageID{language: "bir"}},
-	{from: languageID{language: "bih"}, to: languageID{language: "bho"}},
-	{from: languageID{language: "bis"}, to: languageID{language: "bi"}},
-	{from: languageID{language: "bjd"}, to: languageID{language: "drl"}},
-	{from: languageID{language: "bjq"}, to: languageID{language: "bzc"}},
-	{from: languageID{language: "bkb"}, to: languageID{language: "ebk"}},
-	{from: languageID{language: "blg"}, to: languageID{language: "iba"}},
-	{from: languageID{language: "bod"}, to: languageID{language: "bo"}},
-	{from: languageID{language: "bos"}, to: languageID{language: "bs"}},
-	{from: languageID{language: "bre"}, to: languageID{language: "br"}},
-	{from: languageID{language: "btb"}, to: languageID{language: "beb"}},
-	{from: languageID{language: "bul"}, to: languageID{language: "bg"}},
-	{from: languageID{language: "bur"}, to: languageID{language: "my"}},
-	{from: languageID{language: "bxk"}, to: languageID{language: "luy"}},
-	{from: languageID{language: "bxr"}, to: languageID{language: "bua"}},
-	{from: languageID{language: "cat"}, to: languageID{language: "ca"}},
-	{from: languageID{language: "ccq"}, to: languageID{language: "rki"}},
-	{from: languageID{language: "ces"}, to: languageID{language: "cs"}},
-	{from: languageID{language: "cha"}, to: languageID{language: "ch"}},
-	{from: languageID{language: "che"}, to: languageID{language: "ce"}},
-	{from: languageID{language: "chi"}, to: languageID{language: "zh"}},
-	{from: languageID{language: "chu"}, to: languageID{language: "cu"}},
-	{from: languageID{language: "chv"}, to: languageID{language: "cv"}},
-	{from: languageID{language: "cjr"}, to: languageID{language: "mom"}},
-	{from: languageID{language: "cka"}, to: languageID{language: "cmr"}},
-	{from: languageID{language: "cld"}, to: languageID{language: "syr"}},
-	{from: languageID{language: "cls"}, to: languageID{language: "sa"}},
-	{from: languageID{language: "cmk"}, to: languageID{language: "xch"}},
-	{from: languageID{language: "cmn"}, to: languageID{language: "zh"}},
-	{from: languageID{language: "cnr"}, to: languageID{language: "sr", region: "ME"}},
-	{from: languageID{language: "cor"}, to: languageID{language: "kw"}},
-	{from: languageID{language: "cos"}, to: languageID{language: "co"}},
-	{from: languageID{language: "coy"}, to: languageID{language: "pij"}},
-	{from: languageID{language: "cqu"}, to: languageID{language: "quh"}},
-	{from: languageID{language: "cre"}, to: languageID{language: "cr"}},
-	{from: languageID{language: "cwd"}, to: languageID{language: "cr"}},
-	{from: languageID{language: "cym"}, to: languageID{language: "cy"}},
-	{from: languageID{language: "cze"}, to: languageID{language: "cs"}},
-	{from: languageID{language: "daf"}, to: languageID{language: "dnj"}},
-	{from: languageID{language: "dan"}, to: languageID{language: "da"}},
-	{from: languageID{language: "dap"}, to: languageID{language: "njz"}},
-	{from: languageID{language: "dek"}, to: languageID{language: "sqm"}},
-	{from: languageID{language: "deu"}, to: languageID{language: "de"}},
-	{from: languageID{language: "dgo"}, to: languageID{language: "doi"}},
-	{from: languageID{language: "dhd"}, to: languageID{language: "mwr"}},
-	{from: languageID{language: "dik"}, to: languageID{language: "din"}},
-	{from: languageID{language: "diq"}, to: languageID{language: "zza"}},
-	{from: languageID{language: "dit"}, to: languageID{language: "dif"}},
-	{from: languageID{language: "div"}, to: languageID{language: "dv"}},
-	{from: languageID{language: "djl"}, to: languageID{language: "dze"}},
-	{from: languageID{language: "dkl"}, to: languageID{language: "aqd"}},
-	{from: languageID{language: "drh"}, to: languageID{language: "mn"}},
-	{from: languageID{language: "drr"}, to: languageID{language: "kzk"}},
-	{from: languageID{language: "drw"}, to: languageID{language: "fa", region: "AF"}},
-	{from: languageID{language: "dud"}, to: languageID{language: "uth"}},
-	{from: languageID{language: "duj"}, to: languageID{language: "dwu"}},
-	{from: languageID{language: "dut"}, to: languageID{language: "nl"}},
-	{from: languageID{language: "dwl"}, to: languageID{language: "dbt"}},
-	{from: languageID{language: "dzo"}, to: languageID{language: "dz"}},
-	{from: languageID{language: "ekk"}, to: languageID{language: "et"}},
-	{from: languageID{language: "ell"}, to: languageID{language: "el"}},
-	{from: languageID{language: "elp"}, to: languageID{language: "amq"}},
-	{from: languageID{language: "emk"}, to: languageID{language: "man"}},
-	{from: languageID{language: "eng"}, to: languageID{language: "en"}},
-	{from: languageID{language: "epo"}, to: languageID{language: "eo"}},
-	{from: languageID{language: "esk"}, to: languageID{language: "ik"}},
-	{from: languageID{language: "est"}, to: languageID{language: "et"}},
-	{from: languageID{language: "eus"}, to: languageID{language: "eu"}},
-	{from: languageID{language: "ewe"}, to: languageID{language: "ee"}},
-	{from: languageID{language: "fao"}, to: languageID{language: "fo"}},
-	{from: languageID{language: "fas"}, to: languageID{language: "fa"}},
-	{from: languageID{language: "fij"}, to: languageID{language: "fj"}},
-	{from: languageID{language: "fin"}, to: languageID{language: "fi"}},
-	{from: languageID{language: "fra"}, to: languageID{language: "fr"}},
-	{from: languageID{language: "fre"}, to: languageID{language: "fr"}},
-	{from: languageID{language: "fry"}, to: languageID{language: "fy"}},
-	{from: languageID{language: "fuc"}, to: languageID{language: "ff"}},
-	{from: languageID{language: "ful"}, to: languageID{language: "ff"}},
-	{from: languageID{language: "gav"}, to: languageID{language: "dev"}},
-	{from: languageID{language: "gaz"}, to: languageID{language: "om"}},
-	{from: languageID{language: "gbc"}, to: languageID{language: "wny"}},
-	{from: languageID{language: "gbo"}, to: languageID{language: "grb"}},
-	{from: languageID{language: "geo"}, to: languageID{language: "ka"}},
-	{from: languageID{language: "ger"}, to: languageID{language: "de"}},
-	{from: languageID{language: "gfx"}, to: languageID{language: "vaj"}},
-	{from: languageID{language: "ggn"}, to: languageID{language: "gvr"}},
-	{from: languageID{language: "ggo"}, to: languageID{language: "esg"}},
-	{from: languageID{language: "ggr"}, to: languageID{language: "gtu"}},
-	{from: languageID{language: "gio"}, to: languageID{language: "aou"}},
-	{from: languageID{language: "gla"}, to: languageID{language: "gd"}},
-	{from: languageID{language: "gle"}, to: languageID{language: "ga"}},
-	{from: languageID{language: "glg"}, to: languageID{language: "gl"}},
-	{from: languageID{language: "gli"}, to: languageID{language: "kzk"}},
-	{from: languageID{language: "glv"}, to: languageID{language: "gv"}},
-	{from: languageID{language: "gno"}, to: languageID{language: "gon"}},
-	{from: languageID{language: "gom"}, to: languageID{language: "kok"}},
-	{from: languageID{language: "gre"}, to: languageID{language: "el"}},
-	{from: languageID{language: "grn"}, to: languageID{language: "gn"}},
-	{from: languageID{language: "gti"}, to: languageID{language: "nyc"}},
-	{from: languageID{language: "gug"}, to: languageID{language: "gn"}},
-	{from: languageID{language: "guj"}, to: languageID{language: "gu"}},
-	{from: languageID{language: "guv"}, to: languageID{language: "duz"}},
-	{from: languageID{language: "gya"}, to: languageID{language: "gba"}},
-	{from: languageID{language: "hat"}, to: languageID{language: "ht"}},
-	{from: languageID{language: "hau"}, to: languageID{language: "ha"}},
-	{from: languageID{language: "hbs"}, to: languageID{language: "sr", script: "Latn"}},
-	{from: languageID{language: "hdn"}, to: languageID{language: "hai"}},
-	{from: languageID{language: "hea"}, to: languageID{language: "hmn"}},
-	{from: languageID{language: "heb"}, to: languageID{language: "he"}},
-	{from: languageID{language: "her"}, to: languageID{language: "hz"}},
-	{from: languageID{language: "him"}, to: languageID{language: "srx"}},
-	{from: languageID{language: "hin"}, to: languageID{language: "hi"}},
-	{from: languageID{language: "hmo"}, to: languageID{language: "ho"}},
-	{from: languageID{language: "hrr"}, to: languageID{language: "jal"}},
-	{from: languageID{language: "hrv"}, to: languageID{language: "hr"}},
-	{from: languageID{language: "hun"}, to: languageID{language: "hu"}},
-	{from: languageID{language: "hye"}, to: languageID{language: "hy"}},
-	{from: languageID{language: "ibi"}, to: languageID{language: "opa"}},
-	{from: languageID{language: "ibo"}, to: languageID{language: "ig"}},
-	{from: languageID{language: "ice"}, to: languageID{language: "is"}},
-	{from: languageID{language: "ido"}, to: languageID{language: "io"}},
-	{from: languageID{language: "iii"}, to: languageID{language: "ii"}},
-	{from: languageID{language: "ike"}, to: languageID{language: "iu"}},
-	{from: languageID{language: "iku"}, to: languageID{language: "iu"}},
-	{from: languageID{language: "ile"}, to: languageID{language: "ie"}},
-	{from: languageID{language: "ill"}, to: languageID{language: "ilm"}},
-	{from: languageID{language: "ilw"}, to: languageID{language: "gal"}},
-	{from: languageID{language: "in"}, to: languageID{language: "id"}},
-	{from: languageID{language: "ina"}, to: languageID{language: "ia"}},
-	{from: languageID{language: "ind"}, to: languageID{language: "id"}},
-	{from: languageID{language: "ipk"}, to: languageID{language: "ik"}},
-	{from: languageID{language: "isl"}, to: languageID{language: "is"}},
-	{from: languageID{language: "ita"}, to: languageID{language: "it"}},
-	{from: languageID{language: "iw"}, to: languageID{language: "he"}},
-	{from: languageID{language: "izi"}, to: languageID{language: "eza"}},
-	{from: languageID{language: "jar"}, to: languageID{language: "jgk"}},
-	{from: languageID{language: "jav"}, to: languageID{language: "jv"}},
-	{from: languageID{language: "jeg"}, to: languageID{language: "oyb"}},
-	{from: languageID{language: "ji"}, to: languageID{language: "yi"}},
-	{from: languageID{language: "jpn"}, to: languageID{language: "ja"}},
-	{from: languageID{language: "jw"}, to: languageID{language: "jv"}},
-	{from: languageID{language: "kal"}, to: languageID{language: "kl"}},
-	{from: languageID{language: "kan"}, to: languageID{language: "kn"}},
-	{from: languageID{language: "kas"}, to: languageID{language: "ks"}},
-	{from: languageID{language: "kat"}, to: languageID{language: "ka"}},
-	{from: languageID{language: "kau"}, to: languageID{language: "kr"}},
-	{from: languageID{language: "kaz"}, to: languageID{language: "kk"}},
-	{from: languageID{language: "kdv"}, to: languageID{language: "zkd"}},
-	{from: languageID{language: "kgc"}, to: languageID{language: "tdf"}},
-	{from: languageID{language: "kgd"}, to: languageID{language: "ncq"}},
-	{from: languageID{language: "kgh"}, to: languageID{language: "kml"}},
-	{from: languageID{language: "kgm"}, to: languageID{language: "plu"}},
-	{from: languageID{language: "khk"}, to: languageID{language: "mn"}},
-	{from: languageID{language: "khm"}, to: languageID{language: "km"}},
-	{from: languageID{language: "kik"}, to: languageID{language: "ki"}},
-	{from: languageID{language: "kin"}, to: languageID{language: "rw"}},
-	{from: languageID{language: "kir"}, to: languageID{language: "ky"}},
-	{from: languageID{language: "kmr"}, to: languageID{language: "ku"}},
-	{from: languageID{language: "knc"}, to: languageID{language: "kr"}},
-	{from: languageID{language: "kng"}, to: languageID{language: "kg"}},
-	{from: languageID{language: "koj"}, to: languageID{language: "kwv"}},
-	{from: languageID{language: "kom"}, to: languageID{language: "kv"}},
-	{from: languageID{language: "kon"}, to: languageID{language: "kg"}},
-	{from: languageID{language: "kor"}, to: languageID{language: "ko"}},
-	{from: languageID{language: "kpp"}, to: languageID{language: "jkm"}},
-	{from: languageID{language: "kpv"}, to: languageID{language: "kv"}},
-	{from: languageID{language: "krm"}, to: languageID{language: "bmf"}},
-	{from: languageID{language: "ktr"}, to: languageID{language: "dtp"}},
-	{from: languageID{language: "kua"}, to: languageID{language: "kj"}},
-	{from: languageID{language: "kur"}, to: languageID{language: "ku"}},
-	{from: languageID{language: "kvs"}, to: languageID{language: "gdj"}},
-	{from: languageID{language: "kwq"}, to: languageID{language: "yam"}},
-	{from: languageID{language: "kxe"}, to: languageID{language: "tvd"}},
-	{from: languageID{language: "kxl"}, to: languageID{language: "kru"}},
-	{from: languageID{language: "kzh"}, to: languageID{language: "dgl"}},
-	{from: languageID{language: "kzj"}, to: languageID{language: "dtp"}},
-	{from: languageID{language: "kzt"}, to: languageID{language: "dtp"}},
-	{from: languageID{language: "lak"}, to: languageID{language: "ksp"}},
-	{from: languageID{language: "lao"}, to: languageID{language: "lo"}},
-	{from: languageID{language: "lat"}, to: languageID{language: "la"}},
-	{from: languageID{language: "lav"}, to: languageID{language: "lv"}},
-	{from: languageID{language: "lbk"}, to: languageID{language: "bnc"}},
-	{from: languageID{language: "leg"}, to: languageID{language: "enl"}},
-	{from: languageID{language: "lii"}, to: languageID{language: "raq"}},
-	{from: languageID{language: "lim"}, to: languageID{language: "li"}},
-	{from: languageID{language: "lin"}, to: languageID{language: "ln"}},
-	{from: languageID{language: "lit"}, to: languageID{language: "lt"}},
-	{from: languageID{language: "llo"}, to: languageID{language: "ngt"}},
-	{from: languageID{language: "lmm"}, to: languageID{language: "rmx"}},
-	{from: languageID{language: "ltz"}, to: languageID{language: "lb"}},
-	{from: languageID{language: "lub"}, to: languageID{language: "lu"}},
-	{from: languageID{language: "lug"}, to: languageID{language: "lg"}},
-	{from: languageID{language: "lvs"}, to: languageID{language: "lv"}},
-	{from: languageID{language: "mac"}, to: languageID{language: "mk"}},
-	{from: languageID{language: "mah"}, to: languageID{language: "mh"}},
-	{from: languageID{language: "mal"}, to: languageID{language: "ml"}},
-	{from: languageID{language: "mao"}, to: languageID{language: "mi"}},
-	{from: languageID{language: "mar"}, to: languageID{language: "mr"}},
-	{from: languageID{language: "may"}, to: languageID{language: "ms"}},
-	{from: languageID{language: "meg"}, to: languageID{language: "cir"}},
-	{from: languageID{language: "mgx"}, to: languageID{language: "jbk"}},
-	{from: languageID{language: "mhr"}, to: languageID{language: "chm"}},
-	{from: languageID{language: "mkd"}, to: languageID{language: "mk"}},
-	{from: languageID{language: "mlg"}, to: languageID{language: "mg"}},
-	{from: languageID{language: "mlt"}, to: languageID{language: "mt"}},
-	{from: languageID{language: "mnt"}, to: languageID{language: "wnn"}},
-	{from: languageID{language: "mo"}, to: languageID{language: "ro"}},
-	{from: languageID{language: "mof"}, to: languageID{language: "xnt"}},
-	{from: languageID{language: "mol"}, to: languageID{language: "ro"}},
-	{from: languageID{language: "mon"}, to: languageID{language: "mn"}},
-	{from: languageID{language: "mrd"}, to: languageID{language: "mgp"}},
-	{from: languageID{language: "mri"}, to: languageID{language: "mi"}},
-	{from: languageID{language: "msa"}, to: languageID{language: "ms"}},
-	{from: languageID{language: "mst"}, to: languageID{language: "mry"}},
-	{from: languageID{language: "mup"}, to: languageID{language: "raj"}},
-	{from: languageID{language: "mwd"}, to: languageID{language: "dmw"}},
-	{from: languageID{language: "mwj"}, to: languageID{language: "vaj"}},
-	{from: languageID{language: "mya"}, to: languageID{language: "my"}},
-	{from: languageID{language: "myd"}, to: languageID{language: "aog"}},
-	{from: languageID{language: "myt"}, to: languageID{language: "mry"}},
-	{from: languageID{language: "nad"}, to: languageID{language: "xny"}},
-	{from: languageID{language: "nau"}, to: languageID{language: "na"}},
-	{from: languageID{language: "nav"}, to: languageID{language: "nv"}},
-	{from: languageID{language: "nbf"}, to: languageID{language: "nru"}},
-	{from: languageID{language: "nbl"}, to: languageID{language: "nr"}},
-	{from: languageID{language: "nbx"}, to: languageID{language: "gll"}},
-	{from: languageID{language: "ncp"}, to: languageID{language: "kdz"}},
-	{from: languageID{language: "nde"}, to: languageID{language: "nd"}},
-	{from: languageID{language: "ndo"}, to: languageID{language: "ng"}},
-	{from: languageID{language: "nep"}, to: languageID{language: "ne"}},
-	{from: languageID{language: "nld"}, to: languageID{language: "nl"}},
-	{from: languageID{language: "nln"}, to: languageID{language: "azd"}},
-	{from: languageID{language: "nlr"}, to: languageID{language: "nrk"}},
-	{from: languageID{language: "nno"}, to: languageID{language: "nn"}},
-	{from: languageID{language: "nns"}, to: languageID{language: "nbr"}},
-	{from: languageID{language: "nnx"}, to: languageID{language: "ngv"}},
-	{from: languageID{language: "nob"}, to: languageID{language: "nb"}},
-	{from: languageID{language: "nom"}, to: languageID{language: "cbr"}},
-	{from: languageID{language: "noo"}, to: languageID{language: "dtd"}},
-	{from: languageID{language: "nor"}, to: languageID{language: "no"}},
-	{from: languageID{language: "npi"}, to: languageID{language: "ne"}},
-	{from: languageID{language: "nte"}, to: languageID{language: "eko"}},
-	{from: languageID{language: "nts"}, to: languageID{language: "pij"}},
-	{from: languageID{language: "nxu"}, to: languageID{language: "bpp"}},
-	{from: languageID{language: "nya"}, to: languageID{language: "ny"}},
-	{from: languageID{language: "oci"}, to: languageID{language: "oc"}},
-	{from: languageID{language: "ojg"}, to: languageID{language: "oj"}},
-	{from: languageID{language: "oji"}, to: languageID{language: "oj"}},
-	{from: languageID{language: "ori"}, to: languageID{language: "or"}},
-	{from: languageID{language: "orm"}, to: languageID{language: "om"}},
-	{from: languageID{language: "ory"}, to: languageID{language: "or"}},
-	{from: languageID{language: "oss"}, to: languageID{language: "os"}},
-	{from: languageID{language: "oun"}, to: languageID{language: "vaj"}},
-	{from: languageID{language: "pan"}, to: languageID{language: "pa"}},
-	{from: languageID{language: "pat"}, to: languageID{language: "kxr"}},
-	{from: languageID{language: "pbu"}, to: languageID{language: "ps"}},
-	{from: languageID{language: "pcr"}, to: languageID{language: "adx"}},
-	{from: languageID{language: "per"}, to: languageID{language: "fa"}},
-	{from: languageID{language: "pes"}, to: languageID{language: "fa"}},
-	{from: languageID{language: "pli"}, to: languageID{language: "pi"}},
-	{from: languageID{language: "plt"}, to: languageID{language: "mg"}},
-	{from: languageID{language: "pmc"}, to: languageID{language: "huw"}},
-	{from: languageID{language: "pmk"}, to: languageID{language: "crr"}},
-	{from: languageID{language: "pmu"}, to: languageID{language: "phr"}},
-	{from: languageID{language: "pnb"}, to: languageID{language: "lah"}},
-	{from: languageID{language: "pol"}, to: languageID{language: "pl"}},
-	{from: languageID{language: "por"}, to: languageID{language: "pt"}},
-	{from: languageID{language: "ppa"}, to: languageID{language: "bfy"}},
-	{from: languageID{language: "ppr"}, to: languageID{language: "lcq"}},
-	{from: languageID{language: "prp"}, to: languageID{language: "gu"}},
-	{from: languageID{language: "prs"}, to: languageID{language: "fa", region: "AF"}},
-	{from: languageID{language: "pry"}, to: languageID{language: "prt"}},
-	{from: languageID{language: "pus"}, to: languageID{language: "ps"}},
-	{from: languageID{language: "puz"}, to: languageID{language: "pub"}},
-	{from: languageID{language: "que"}, to: languageID{language: "qu"}},
-	{from: languageID{language: "quz"}, to: languageID{language: "qu"}},
-	{from: languageID{language: "rmr"}, to: languageID{language: "emx"}},
-	{from: languageID{language: "rmy"}, to: languageID{language: "rom"}},
-	{from: languageID{language: "roh"}, to: languageID{language: "rm"}},
-	{from: languageID{language: "ron"}, to: languageID{language: "ro"}},
-	{from: languageID{language: "rum"}, to: languageID{language: "ro"}},
-	{from: languageID{language: "run"}, to: languageID{language: "rn"}},
-	{from: languageID{language: "rus"}, to: languageID{language: "ru"}},
-	{from: languageID{language: "sag"}, to: languageID{language: "sg"}},
-	{from: languageID{language: "san"}, to: languageID{language: "sa"}},
-	{from: languageID{language: "sap"}, to: languageID{language: "aqt"}},
-	{from: languageID{language: "sca"}, to: languageID{language: "hle"}},
-	{from: languageID{language: "scc"}, to: languageID{language: "sr"}},
-	{from: languageID{language: "scr"}, to: languageID{language: "hr"}},
-	{from: languageID{language: "sgl"}, to: languageID{language: "isk"}},
-	{from: languageID{language: "sh"}, to: languageID{language: "sr", script: "Latn"}},
-	{from: languageID{language: "shl"}, to: languageID{language: "mrh"}},
-	{from: languageID{language: "sin"}, to: languageID{language: "si"}},
-	{from: languageID{language: "skk"}, to: languageID{language: "oyb"}},
-	{from: languageID{language: "slk"}, to: languageID{language: "sk"}},
-	{from: languageID{language: "slo"}, to: languageID{language: "sk"}},
-	{from: languageID{language: "slv"}, to: languageID{language: "sl"}},
-	{from: languageID{language: "smd"}, to: languageID{language: "kmb"}},
-	{from: languageID{language: "sme"}, to: languageID{language: "se"}},
-	{from: languageID{language: "smo"}, to: languageID{language: "sm"}},
-	{from: languageID{language: "sna"}, to: languageID{language: "sn"}},
-	{from: languageID{language: "snb"}, to: languageID{language: "iba"}},
-	{from: languageID{language: "snd"}, to: languageID{language: "sd"}},
-	{from: languageID{language: "som"}, to: languageID{language: "so"}},
-	{from: languageID{language: "sot"}, to: languageID{language: "st"}},
-	{from: languageID{language: "spa"}, to: languageID{language: "es"}},
-	{from: languageID{language: "spy"}, to: languageID{language: "kln"}},
-	{from: languageID{language: "sqi"}, to: languageID{language: "sq"}},
-	{from: languageID{language: "src"}, to: languageID{language: "sc"}},
-	{from: languageID{language: "srd"}, to: languageID{language: "sc"}},
-	{from: languageID{language: "srp"}, to: languageID{language: "sr"}},
-	{from: languageID{language: "ssw"}, to: languageID{language: "ss"}},
-	{from: languageID{language: "sul"}, to: languageID{language: "sgd"}},
-	{from: languageID{language: "sum"}, to: languageID{language: "ulw"}},
-	{from: languageID{language: "sun"}, to: languageID{language: "su"}},
-	{from: languageID{language: "swa"}, to: languageID{language: "sw"}},
-	{from: languageID{language: "swc"}, to: languageID{language: "sw", region: "CD"}},
-	{from: languageID{language: "swe"}, to: languageID{language: "sv"}},
-	{from: languageID{language: "swh"}, to: languageID{language: "sw"}},
-	{from: languageID{language: "szd"}, to: languageID{language: "umi"}},
-	{from: languageID{language: "tah"}, to: languageID{language: "ty"}},
-	{from: languageID{language: "tam"}, to: languageID{language: "ta"}},
-	{from: languageID{language: "tat"}, to: languageID{language: "tt"}},
-	{from: languageID{language: "tdu"}, to: languageID{language: "dtp"}},
-	{from: languageID{language: "tel"}, to: languageID{language: "te"}},
-	{from: languageID{language: "tgg"}, to: languageID{language: "bjp"}},
-	{from: languageID{language: "tgk"}, to: languageID{language: "tg"}},
-	{from: languageID{language: "tgl"}, to: languageID{language: "fil"}},
-	{from: languageID{language: "tha"}, to: languageID{language: "th"}},
-	{from: languageID{language: "thc"}, to: languageID{language: "tpo"}},
-	{from: languageID{language: "thw"}, to: languageID{language: "ola"}},
-	{from: languageID{language: "thx"}, to: languageID{language: "oyb"}},
-	{from: languageID{language: "tib"}, to: languageID{language: "bo"}},
-	{from: languageID{language: "tid"}, to: languageID{language: "itd"}},
-	{from: languageID{language: "tie"}, to: languageID{language: "ras"}},
-	{from: languageID{language: "tir"}, to: languageID{language: "ti"}},
-	{from: languageID{language: "tkk"}, to: languageID{language: "twm"}},
-	{from: languageID{language: "tl"}, to: languageID{language: "fil"}},
-	{from: languageID{language: "tlw"}, to: languageID{language: "weo"}},
-	{from: languageID{language: "tmk"}, to: languageID{language: "tdg"}},
-	{from: languageID{language: "tmp"}, to: languageID{language: "tyj"}},
-	{from: languageID{language: "tne"}, to: languageID{language: "kak"}},
-	{from: languageID{language: "tnf"}, to: languageID{language: "fa", region: "AF"}},
-	{from: languageID{language: "ton"}, to: languageID{language: "to"}},
-	{from: languageID{language: "tpw"}, to: languageID{language: "tpn"}},
-	{from: languageID{language: "tsf"}, to: languageID{language: "taj"}},
-	{from: languageID{language: "tsn"}, to: languageID{language: "tn"}},
-	{from: languageID{language: "tso"}, to: languageID{language: "ts"}},
-	{from: languageID{language: "ttq"}, to: languageID{language: "tmh"}},
-	{from: languageID{language: "tuk"}, to: languageID{language: "tk"}},
-	{from: languageID{language: "tur"}, to: languageID{language: "tr"}},
-	{from: languageID{language: "tw"}, to: languageID{language: "ak"}},
-	{from: languageID{language: "twi"}, to: languageID{language: "ak"}},
-	{from: languageID{language: "uig"}, to: languageID{language: "ug"}},
-	{from: languageID{language: "ukr"}, to: languageID{language: "uk"}},
-	{from: languageID{language: "umu"}, to: languageID{language: "del"}},
-	{from: languageID{language: "unp"}, to: languageID{language: "wro"}},
-	{from: languageID{language: "uok"}, to: languageID{language: "ema"}},
-	{from: languageID{language: "urd"}, to: languageID{language: "ur"}},
-	{from: languageID{language: "uzb"}, to: languageID{language: "uz"}},
-	{from: languageID{language: "uzn"}, to: languageID{language: "uz"}},
-	{from: languageID{language: "ven"}, to: languageID{language: "ve"}},
-	{from: languageID{language: "vie"}, to: languageID{language: "vi"}},
-	{from: languageID{language: "vol"}, to: languageID{language: "vo"}},
-	{from: languageID{language: "wel"}, to: languageID{language: "cy"}},
-	{from: languageID{language: "wgw"}, to: languageID{language: "wgb"}},
-	{from: languageID{language: "wit"}, to: languageID{language: "nol"}},
-	{from: languageID{language: "wiw"}, to: languageID{language: "nwo"}},
-	{from: languageID{language: "wln"}, to: languageID{language: "wa"}},
-	{from: languageID{language: "wol"}, to: languageID{language: "wo"}},
-	{from: languageID{language: "xba"}, to: languageID{language: "cax"}},
-	{from: languageID{language: "xho"}, to: languageID{language: "xh"}},
-	{from: languageID{language: "xia"}, to: languageID{language: "acn"}},
-	{from: languageID{language: "xkh"}, to: languageID{language: "waw"}},
-	{from: languageID{language: "xpe"}, to: languageID{language: "kpe"}},
-	{from: languageID{language: "xrq"}, to: languageID{language: "dmw"}},
-	{from: languageID{language: "xsj"}, to: languageID{language: "suj"}},
-	{from: languageID{language: "xsl"}, to: languageID{language: "den"}},
-	{from: languageID{language: "xss"}, to: languageID{language: "zko"}},
-	{from: languageID{language: "ybd"}, to: languageID{language: "rki"}},
-	{from: languageID{language: "ydd"}, to: languageID{language: "yi"}},
-	{from: languageID{language: "yen"}, to: languageID{language: "ynq"}},
-	{from: languageID{language: "yid"}, to: languageID{language: "yi"}},
-	{from: languageID{language: "yiy"}, to: languageID{language: "yrm"}},
-	{from: languageID{language: "yma"}, to: languageID{language: "lrr"}},
-	{from: languageID{language: "ymt"}, to: languageID{language: "mtm"}},
-	{from: languageID{language: "yol"}, to: languageID{language: "enm"}},
-	{from: languageID{language: "yor"}, to: languageID{language: "yo"}},
-	{from: languageID{language: "yos"}, to: languageID{language: "zom"}},
-	{from: languageID{language: "yuu"}, to: languageID{language: "yug"}},
-	{from: languageID{language: "zai"}, to: languageID{language: "zap"}},
-	{from: languageID{language: "zha"}, to: languageID{language: "za"}},
-	{from: languageID{language: "zho"}, to: languageID{language: "zh"}},
-	{from: languageID{language: "zir"}, to: languageID{language: "scv"}},
-	{from: languageID{language: "zkb"}, to: languageID{language: "kjh"}},
-	{from: languageID{language: "zsm"}, to: languageID{language: "ms"}},
-	{from: languageID{language: "zul"}, to: languageID{language: "zu"}},
-	{from: languageID{language: "zyb"}, to: languageID{language: "za"}},
-	{from: languageID{script: "Qaai"}, to: languageID{script: "Zinh"}},
-	{from: languageID{region: "004"}, to: languageID{region: "AF"}},
-	{from: languageID{region: "008"}, to: languageID{region: "AL"}},
-	{from: languageID{region: "010"}, to: languageID{region: "AQ"}},
-	{from: languageID{region: "012"}, to: languageID{region: "DZ"}},
-	{from: languageID{region: "016"}, to: languageID{region: "AS"}},
-	{from: languageID{region: "020"}, to: languageID{region: "AD"}},
-	{from: languageID{region: "024"}, to: languageID{region: "AO"}},
-	{from: languageID{region: "028"}, to: languageID{region: "AG"}},
-	{from: languageID{region: "031"}, to: languageID{region: "AZ"}},
-	{from: languageID{region: "032"}, to: languageID{region: "AR"}},
-	{from: languageID{region: "036"}, to: languageID{region: "AU"}},
-	{from: languageID{region: "040"}, to: languageID{region: "AT"}},
-	{from: languageID{region: "044"}, to: languageID{region: "BS"}},
-	{from: languageID{region: "048"}, to: languageID{region: "BH"}},
-	{from: languageID{region: "050"}, to: languageID{region: "BD"}},
-	{from: languageID{region: "051"}, to: languageID{region: "AM"}},
-	{from: languageID{region: "052"}, to: languageID{region: "BB"}},
-	{from: languageID{region: "056"}, to: languageID{region: "BE"}},
-	{from: languageID{region: "060"}, to: languageID{region: "BM"}},
-	{from: languageID{region: "062"}, to: languageID{region: "034"}, regions: []string{"034", "143"}},
-	{from: languageID{region: "064"}, to: languageID{region: "BT"}},
-	{from: languageID{region: "068"}, to: languageID{region: "BO"}},
-	{from: languageID{region: "070"}, to: languageID{region: "BA"}},
-	{from: languageID{region: "072"}, to: languageID{region: "BW"}},
-	{from: languageID{region: "074"}, to: languageID{region: "BV"}},
-	{from: languageID{region: "076"}, to: languageID{region: "BR"}},
-	{from: languageID{region: "084"}, to: languageID{region: "BZ"}},
-	{from: languageID{region: "086"}, to: languageID{region: "IO"}},
-	{from: languageID{region: "090"}, to: languageID{region: "SB"}},
-	{from: languageID{region: "092"}, to: languageID{region: "VG"}},
-	{from: languageID{region: "096"}, to: languageID{region: "BN"}},
-	{from: languageID{region: "100"}, to: languageID{region: "BG"}},
-	{from: languageID{region: "104"}, to: languageID{region: "MM"}},
-	{from: languageID{region: "108"}, to: languageID{region: "BI"}},
-	{from: languageID{region: "112"}, to: languageID{region: "BY"}},
-	{from: languageID{region: "116"}, to: languageID{region: "KH"}},
-	{from: languageID{region: "120"}, to: languageID{region: "CM"}},
-	{from: languageID{region: "124"}, to: languageID{region: "CA"}},
-	{from: languageID{region: "132"}, to: languageID{region: "CV"}},
-	{from: languageID{region: "136"}, to: languageID{region: "KY"}},
-	{from: languageID{region: "140"}, to: languageID{region: "CF"}},
-	{from: languageID{region: "144"}, to: languageID{region: "LK"}},
-	{from: languageID{region: "148"}, to: languageID{region: "TD"}},
-	{from: languageID{region: "152"}, to: languageID{region: "CL"}},
-	{from: languageID{region: "156"}, to: languageID{region: "CN"}},
-	{from: languageID{region: "158"}, to: languageID{region: "TW"}},
-	{from: languageID{region: "162"}, to: languageID{region: "CX"}},
-	{from: languageID{region: "166"}, to: languageID{region: "CC"}},
-	{from: languageID{region: "170"}, to: languageID{region: "CO"}},
-	{from: languageID{region: "172"}, to: languageID{region: "RU"}, regions: []string{"RU", "AM", "AZ", "BY", "GE", "KG", "KZ", "MD", "TJ", "TM", "UA", "UZ"}},
-	{from: languageID{region: "174"}, to: languageID{region: "KM"}},
-	{from: languageID{region: "175"}, to: languageID{region: "YT"}},
-	{from: languageID{region: "178"}, to: languageID{region: "CG"}},
-	{from: languageID{region: "180"}, to: languageID{region: "CD"}},
-	{from: languageID{region: "184"}, to: languageID{region: "CK"}},
-	{from: languageID{region: "188"}, to: languageID{region: "CR"}},
-	{from: languageID{region: "191"}, to: languageID{region: "HR"}},
-	{from: languageID{region: "192"}, to: languageID{region: "CU"}},
-	{from: languageID{region: "196"}, to: languageID{region: "CY"}},
-	{from: languageID{region: "200"}, to: languageID{region: "CZ"}, regions: []string{"CZ", "SK"}},
-	{from: languageID{region: "203"}, to: languageID{region: "CZ"}},
-	{from: languageID{region: "204"}, to: languageID{region: "BJ"}},
-	{from: languageID{region: "208"}, to: languageID{region: "DK"}},
-	{from: languageID{region: "212"}, to: languageID{region: "DM"}},
-	{from: languageID{region: "214"}, to: languageID{region: "DO"}},
-	{from: languageID{region: "218"}, to: languageID{region: "EC"}},
-	{from: languageID{region: "222"}, to: languageID{region: "SV"}},
-	{from: languageID{region: "226"}, to: languageID{region: "GQ"}},
-	{from: languageID{region: "230"}, to: languageID{region: "ET"}},
-	{from: languageID{region: "231"}, to: languageID{region: "ET"}},
-	{from: languageID{region: "232"}, to: languageID{region: "ER"}},
-	{from: languageID{region: "233"}, to: languageID{region: "EE"}},
-	{from: languageID{region: "234"}, to: languageID{region: "FO"}},
-	{from: languageID{region: "238"}, to: languageID{region: "FK"}},
-	{from: languageID{region: "239"}, to: languageID{region: "GS"}},
-	{from: languageID{region: "242"}, to: languageID{region: "FJ"}},
-	{from: languageID{region: "246"}, to: languageID{region: "FI"}},
-	{from: languageID{region: "248"}, to: languageID{region: "AX"}},
-	{from: languageID{region: "249"}, to: languageID{region: "FR"}},
-	{from: languageID{region: "250"}, to: languageID{region: "FR"}},
-	{from: languageID{region: "254"}, to: languageID{region: "GF"}},
-	{from: languageID{region: "258"}, to: languageID{region: "PF"}},
-	{from: languageID{region: "260"}, to: languageID{region: "TF"}},
-	{from: languageID{region: "262"}, to: languageID{region: "DJ"}},
-	{from: languageID{region: "266"}, to: languageID{region: "GA"}},
-	{from: languageID{region: "268"}, to: languageID{region: "GE"}},
-	{from: languageID{region: "270"}, to: languageID{region: "GM"}},
-	{from: languageID{region: "275"}, to: languageID{region: "PS"}},
-	{from: languageID{region: "276"}, to: languageID{region: "DE"}},
-	{from: languageID{region: "278"}, to: languageID{region: "DE"}},
-	{from: languageID{region: "280"}, to: languageID{region: "DE"}},
-	{from: languageID{region: "288"}, to: languageID{region: "GH"}},
-	{from: languageID{region: "292"}, to: languageID{region: "GI"}},
-	{from: languageID{region: "296"}, to: languageID{region: "KI"}},
-	{from: languageID{region: "300"}, to: languageID{region: "GR"}},
-	{from: languageID{region: "304"}, to: languageID{region: "GL"}},
-	{from: languageID{region: "308"}, to: languageID{region: "GD"}},
-	{from: languageID{region: "312"}, to: languageID{region: "GP"}},
-	{from: languageID{region: "316"}, to: languageID{region: "GU"}},
-	{from: languageID{region: "320"}, to: languageID{region: "GT"}},
-	{from: languageID{region: "324"}, to: languageID{region: "GN"}},
-	{from: languageID{region: "328"}, to: languageID{region: "GY"}},
-	{from: languageID{region: "332"}, to: languageID{region: "HT"}},
-	{from: languageID{region: "334"}, to: languageID{region: "HM"}},
-	{from: languageID{region: "336"}, to: languageID{region: "VA"}},
-	{from: languageID{region: "340"}, to: languageID{region: "HN"}},
-	{from: languageID{region: "344"}, to: languageID{region: "HK"}},
-	{from: languageID{region: "348"}, to: languageID{region: "HU"}},
-	{from: languageID{region: "352"}, to: languageID{region: "IS"}},
-	{from: languageID{region: "356"}, to: languageID{region: "IN"}},
-	{from: languageID{region: "360"}, to: languageID{region: "ID"}},
-	{from: languageID{region: "364"}, to: languageID{region: "IR"}},
-	{from: languageID{region: "368"}, to: languageID{region: "IQ"}},
-	{from: languageID{region: "372"}, to: languageID{region: "IE"}},
-	{from: languageID{region: "376"}, to: languageID{region: "IL"}},
-	{from: languageID{region: "380"}, to: languageID{region: "IT"}},
-	{from: languageID{region: "384"}, to: languageID{region: "CI"}},
-	{from: languageID{region: "388"}, to: languageID{region: "JM"}},
-	{from: languageID{region: "392"}, to: languageID{region: "JP"}},
-	{from: languageID{region: "398"}, to: languageID{region: "KZ"}},
-	{from: languageID{region: "400"}, to: languageID{region: "JO"}},
-	{from: languageID{region: "404"}, to: languageID{region: "KE"}},
-	{from: languageID{region: "408"}, to: languageID{region: "KP"}},
-	{from: languageID{region: "410"}, to: languageID{region: "KR"}},
-	{from: languageID{region: "414"}, to: languageID{region: "KW"}},
-	{from: languageID{region: "417"}, to: languageID{region: "KG"}},
-	{from: languageID{region: "418"}, to: languageID{region: "LA"}},
-	{from: languageID{region: "422"}, to: languageID{region: "LB"}},
-	{from: languageID{region: "426"}, to: languageID{region: "LS"}},
-	{from: languageID{region: "428"}, to: languageID{region: "LV"}},
-	{from: languageID{region: "430"}, to: languageID{region: "LR"}},
-	{from: languageID{region: "434"}, to: languageID{region: "LY"}},
-	{from: languageID{region: "438"}, to: languageID{region: "LI"}},
-	{from: languageID{region: "440"}, to: languageID{region: "LT"}},
-	{from: languageID{region: "442"}, to: languageID{region: "LU"}},
-	{from: languageID{region: "446"}, to: languageID{region: "MO"}},
-	{from: languageID{region: "450"}, to: languageID{region: "MG"}},
-	{from: languageID{region: "454"}, to: languageID{region: "MW"}},
-	{from: languageID{region: "458"}, to: languageID{region: "MY"}},
-	{from: languageID{region: "462"}, to: languageID{region: "MV"}},
-	{from: languageID{region: "466"}, to: languageID{region: "ML"}},
-	{from: languageID{region: "470"}, to: languageID{region: "MT"}},
-	{from: languageID{region: "474"}, to: languageID{region: "MQ"}},
-	{from: languageID{region: "478"}, to: languageID{region: "MR"}},
-	{from: languageID{region: "480"}, to: languageID{region: "MU"}},
-	{from: languageID{region: "484"}, to: languageID{region: "MX"}},
-	{from: languageID{region: "492"}, to: languageID{region: "MC"}},
-	{from: languageID{region: "496"}, to: languageID{region: "MN"}},
-	{from: languageID{region: "498"}, to: languageID{region: "MD"}},
-	{from: languageID{region: "499"}, to: languageID{region: "ME"}},
-	{from: languageID{region: "500"}, to: languageID{region: "MS"}},
-	{from: languageID{region: "504"}, to: languageID{region: "MA"}},
-	{from: languageID{region: "508"}, to: languageID{region: "MZ"}},
-	{from: languageID{region: "512"}, to: languageID{region: "OM"}},
-	{from: languageID{region: "516"}, to: languageID{region: "NA"}},
-	{from: languageID{region: "520"}, to: languageID{region: "NR"}},
-	{from: languageID{region: "524"}, to: languageID{region: "NP"}},
-	{from: languageID{region: "528"}, to: languageID{region: "NL"}},
-	{from: languageID{region: "530"}, to: languageID{region: "CW"}, regions: []string{"CW", "SX", "BQ"}},
-	{from: languageID{region: "531"}, to: languageID{region: "CW"}},
-	{from: languageID{region: "532"}, to: languageID{region: "CW"}, regions: []string{"CW", "SX", "BQ"}},
-	{from: languageID{region: "533"}, to: languageID{region: "AW"}},
-	{from: languageID{region: "534"}, to: languageID{region: "SX"}},
-	{from: languageID{region: "535"}, to: languageID{region: "BQ"}},
-	{from: languageID{region: "536"}, to: languageID{region: "SA"}, regions: []string{"SA", "IQ"}},
-	{from: languageID{region: "540"}, to: languageID{region: "NC"}},
-	{from: languageID{region: "548"}, to: languageID{region: "VU"}},
-	{from: languageID{region: "554"}, to: languageID{region: "NZ"}},
-	{from: languageID{region: "558"}, to: languageID{region: "NI"}},
-	{from: languageID{region: "562"}, to: languageID{region: "NE"}},
-	{from: languageID{region: "566"}, to: languageID{region: "NG"}},
-	{from: languageID{region: "570"}, to: languageID{region: "NU"}},
-	{from: languageID{region: "574"}, to: languageID{region: "NF"}},
-	{from: languageID{region: "578"}, to: languageID{region: "NO"}},
-	{from: languageID{region: "580"}, to: languageID{region: "MP"}},
-	{from: languageID{region: "581"}, to: languageID{region: "UM"}},
-	{from: languageID{region: "582"}, to: languageID{region: "FM"}, regions: []string{"FM", "MH", "MP", "PW"}},
-	{from: languageID{region: "583"}, to: languageID{region: "FM"}},
-	{from: languageID{region: "584"}, to: languageID{region: "MH"}},
-	{from: languageID{region: "585"}, to: languageID{region: "PW"}},
-	{from: languageID{region: "586"}, to: languageID{region: "PK"}},
-	{from: languageID{region: "591"}, to: languageID{region: "PA"}},
-	{from: languageID{region: "598"}, to: languageID{region: "PG"}},
-	{from: languageID{region: "600"}, to: languageID{region: "PY"}},
-	{from: languageID{region: "604"}, to: languageID{region: "PE"}},
-	{from: languageID{region: "608"}, to: languageID{region: "PH"}},
-	{from: languageID{region: "612"}, to: languageID{region: "PN"}},
-	{from: languageID{region: "616"}, to: languageID{region: "PL"}},
-	{from: languageID{region: "620"}, to: languageID{region: "PT"}},
-	{from: languageID{region: "624"}, to: languageID{region: "GW"}},
-	{from: languageID{region: "626"}, to: languageID{region: "TL"}},
-	{from: languageID{region: "630"}, to: languageID{region: "PR"}},
-	{from: languageID{region: "634"}, to: languageID{region: "QA"}},
-	{from: languageID{region: "638"}, to: languageID{region: "RE"}},
-	{from: languageID{region: "642"}, to: languageID{region: "RO"}},
-	{from: languageID{region: "643"}, to: languageID{region: "RU"}},
-	{from: languageID{region: "646"}, to: languageID{region: "RW"}},
-	{from: languageID{region: "652"}, to: languageID{region: "BL"}},
-	{from: languageID{region: "654"}, to: languageID{region: "SH"}},
-	{from: languageID{region: "659"}, to: languageID{region: "KN"}},
-	{from: languageID{region: "660"}, to: languageID{region: "AI"}},
-	{from: languageID{region: "662"}, to: languageID{region: "LC"}},
-	{from: languageID{region: "663"}, to: languageID{region: "MF"}},
-	{from: languageID{region: "666"}, to: languageID{region: "PM"}},
-	{from: languageID{region: "670"}, to: languageID{region: "VC"}},
-	{from: languageID{region: "674"}, to: languageID{region: "SM"}},
-	{from: languageID{region: "678"}, to: languageID{region: "ST"}},
-	{from: languageID{region: "682"}, to: languageID{region: "SA"}},
-	{from: languageID{region: "686"}, to: languageID{region: "SN"}},
-	{from: languageID{region: "688"}, to: languageID{region: "RS"}},
-	{from: languageID{region: "690"}, to: languageID{region: "SC"}},
-	{from: languageID{region: "694"}, to: languageID{region: "SL"}},
-	{from: languageID{region: "702"}, to: languageID{region: "SG"}},
-	{from: languageID{region: "703"}, to: languageID{region: "SK"}},
-	{from: languageID{region: "704"}, to: languageID{region: "VN"}},
-	{from: languageID{region: "705"}, to: languageID{region: "SI"}},
-	{from: languageID{region: "706"}, to: languageID{region: "SO"}},
-	{from: languageID{region: "710"}, to: languageID{region: "ZA"}},
-	{from: languageID{region: "716"}, to: languageID{region: "ZW"}},
-	{from: languageID{region: "720"}, to: languageID{region: "YE"}},
-	{from: languageID{region: "724"}, to: languageID{region: "ES"}},
-	{from: languageID{region: "728"}, to: languageID{region: "SS"}},
-	{from: languageID{region: "729"}, to: languageID{region: "SD"}},
-	{from: languageID{region: "732"}, to: languageID{region: "EH"}},
-	{from: languageID{region: "736"}, to: languageID{region: "SD"}},
-	{from: languageID{region: "740"}, to: languageID{region: "SR"}},
-	{from: languageID{region: "744"}, to: languageID{region: "SJ"}},
-	{from: languageID{region: "748"}, to: languageID{region: "SZ"}},
-	{from: languageID{region: "752"}, to: languageID{region: "SE"}},
-	{from: languageID{region: "756"}, to: languageID{region: "CH"}},
-	{from: languageID{region: "760"}, to: languageID{region: "SY"}},
-	{from: languageID{region: "762"}, to: languageID{region: "TJ"}},
-	{from: languageID{region: "764"}, to: languageID{region: "TH"}},
-	{from: languageID{region: "768"}, to: languageID{region: "TG"}},
-	{from: languageID{region: "772"}, to: languageID{region: "TK"}},
-	{from: languageID{region: "776"}, to: languageID{region: "TO"}},
-	{from: languageID{region: "780"}, to: languageID{region: "TT"}},
-	{from: languageID{region: "784"}, to: languageID{region: "AE"}},
-	{from: languageID{region: "788"}, to: languageID{region: "TN"}},
-	{from: languageID{region: "792"}, to: languageID{region: "TR"}},
-	{from: languageID{region: "795"}, to: languageID{region: "TM"}},
-	{from: languageID{region: "796"}, to: languageID{region: "TC"}},
-	{from: languageID{region: "798"}, to: languageID{region: "TV"}},
-	{from: languageID{region: "800"}, to: languageID{region: "UG"}},
-	{from: languageID{region: "804"}, to: languageID{region: "UA"}},
-	{from: languageID{region: "807"}, to: languageID{region: "MK"}},
-	{from: languageID{region: "810"}, to: languageID{region: "RU"}, regions: []string{"RU", "AM", "AZ", "BY", "EE", "GE", "KZ", "KG", "LV", "LT", "MD", "TJ", "TM", "UA", "UZ"}},
-	{from: languageID{region: "818"}, to: languageID{region: "EG"}},
-	{from: languageID{region: "826"}, to: languageID{region: "GB"}},
-	{from: languageID{region: "830"}, to: languageID{region: "JE"}, regions: []string{"JE", "GG"}},
-	{from: languageID{region: "831"}, to: languageID{region: "GG"}},
-	{from: languageID{region: "832"}, to: languageID{region: "JE"}},
-	{from: languageID{region: "833"}, to: languageID{region: "IM"}},
-	{from: languageID{region: "834"}, to: languageID{region: "TZ"}},
-	{from: languageID{region: "840"}, to: languageID{region: "US"}},
-	{from: languageID{region: "850"}, to: languageID{region: "VI"}},
-	{from: languageID{region: "854"}, to: languageID{region: "BF"}},
-	{from: languageID{region: "858"}, to: languageID{region: "UY"}},
-	{from: languageID{region: "860"}, to: languageID{region: "UZ"}},
-	{from: languageID{region: "862"}, to: languageID{region: "VE"}},
-	{from: languageID{region: "876"}, to: languageID{region: "WF"}},
-	{from: languageID{region: "882"}, to: languageID{region: "WS"}},
-	{from: languageID{region: "886"}, to: languageID{region: "YE"}},
-	{from: languageID{region: "887"}, to: languageID{region: "YE"}},
-	{from: languageID{region: "890"}, to: languageID{region: "RS"}, regions: []string{"RS", "ME", "SI", "HR", "MK", "BA"}},
-	{from: languageID{region: "891"}, to: languageID{region: "RS"}, regions: []string{"RS", "ME"}},
-	{from: languageID{region: "894"}, to: languageID{region: "ZM"}},
-	{from: languageID{region: "958"}, to: languageID{region: "AA"}},
-	{from: languageID{region: "959"}, to: languageID{region: "QM"}},
-	{from: languageID{region: "960"}, to: languageID{region: "QN"}},
-	{from: languageID{region: "962"}, to: languageID{region: "QP"}},
-	{from: languageID{region: "963"}, to: languageID{region: "QQ"}},
-	{from: languageID{region: "964"}, to: languageID{region: "QR"}},
-	{from: languageID{region: "965"}, to: languageID{region: "QS"}},
-	{from: languageID{region: "966"}, to: languageID{region: "QT"}},
-	{from: languageID{region: "967"}, to: languageID{region: "EU"}},
-	{from: languageID{region: "968"}, to: languageID{region: "QV"}},
-	{from: languageID{region: "969"}, to: languageID{region: "QW"}},
-	{from: languageID{region: "970"}, to: languageID{region: "QX"}},
-	{from: languageID{region: "971"}, to: languageID{region: "QY"}},
-	{from: languageID{region: "972"}, to: languageID{region: "QZ"}},
-	{from: languageID{region: "973"}, to: languageID{region: "XA"}},
-	{from: languageID{region: "974"}, to: languageID{region: "XB"}},
-	{from: languageID{region: "975"}, to: languageID{region: "XC"}},
-	{from: languageID{region: "976"}, to: languageID{region: "XD"}},
-	{from: languageID{region: "977"}, to: languageID{region: "XE"}},
-	{from: languageID{region: "978"}, to: languageID{region: "XF"}},
-	{from: languageID{region: "979"}, to: languageID{region: "XG"}},
-	{from: languageID{region: "980"}, to: languageID{region: "XH"}},
-	{from: languageID{region: "981"}, to: languageID{region: "XI"}},
-	{from: languageID{region: "982"}, to: languageID{region: "XJ"}},
-	{from: languageID{region: "983"}, to: languageID{region: "XK"}},
-	{from: languageID{region: "984"}, to: languageID{region: "XL"}},
-	{from: languageID{region: "985"}, to: languageID{region: "XM"}},
-	{from: languageID{region: "986"}, to: languageID{region: "XN"}},
-	{from: languageID{region: "987"}, to: languageID{region: "XO"}},
-	{from: languageID{region: "988"}, to: languageID{region: "XP"}},
-	{from: languageID{region: "989"}, to: languageID{region: "XQ"}},
-	{from: languageID{region: "990"}, to: languageID{region: "XR"}},
-	{from: languageID{region: "991"}, to: languageID{region: "XS"}},
-	{from: languageID{region: "992"}, to: languageID{region: "XT"}},
-	{from: languageID{region: "993"}, to: languageID{region: "XU"}},
-	{from: languageID{region: "994"}, to: languageID{region: "XV"}},
-	{from: languageID{region: "995"}, to: languageID{region: "XW"}},
-	{from: languageID{region: "996"}, to: languageID{region: "XX"}},
-	{from: languageID{region: "997"}, to: languageID{region: "XY"}},
-	{from: languageID{region: "998"}, to: languageID{region: "XZ"}},
-	{from: languageID{region: "999"}, to: languageID{region: "ZZ"}},
-	{from: languageID{region: "AN"}, to: languageID{region: "CW"}, regions: []string{"CW", "SX", "BQ"}},
-	{from: languageID{region: "BU"}, to: languageID{region: "MM"}},
-	{from: languageID{region: "CS"}, to: languageID{region: "RS"}, regions: []string{"RS", "ME"}},
-	{from: languageID{region: "CT"}, to: languageID{region: "KI"}},
-	{from: languageID{region: "DD"}, to: languageID{region: "DE"}},
-	{from: languageID{region: "DY"}, to: languageID{region: "BJ"}},
-	{from: languageID{region: "FQ"}, to: languageID{region: "AQ"}, regions: []string{"AQ", "TF"}},
-	{from: languageID{region: "FX"}, to: languageID{region: "FR"}},
-	{from: languageID{region: "HV"}, to: languageID{region: "BF"}},
-	{from: languageID{region: "JT"}, to: languageID{region: "UM"}},
-	{from: languageID{region: "MI"}, to: languageID{region: "UM"}},
-	{from: languageID{region: "NH"}, to: languageID{region: "VU"}},
-	{from: languageID{region: "NQ"}, to: languageID{region: "AQ"}},
-	{from: languageID{region: "NT"}, to: languageID{region: "SA"}, regions: []string{"SA", "IQ"}},
-	{from: languageID{region: "PC"}, to: languageID{region: "FM"}, regions: []string{"FM", "MH", "MP", "PW"}},
-	{from: languageID{region: "PU"}, to: languageID{region: "UM"}},
-	{from: languageID{region: "PZ"}, to: languageID{region: "PA"}},
-	{from: languageID{region: "QU"}, to: languageID{region: "EU"}},
-	{from: languageID{region: "RH"}, to: languageID{region: "ZW"}},
-	{from: languageID{region: "SU"}, to: languageID{region: "RU"}, regions: []string{"RU", "AM", "AZ", "BY", "EE", "GE", "KZ", "KG", "LV", "LT", "MD", "TJ", "TM", "UA", "UZ"}},
-	{from: languageID{region: "TP"}, to: languageID{region: "TL"}},
-	{from: languageID{region: "UK"}, to: languageID{region: "GB"}},
-	{from: languageID{region: "VD"}, to: languageID{region: "VN"}},
-	{from: languageID{region: "WK"}, to: languageID{region: "UM"}},
-	{from: languageID{region: "YD"}, to: languageID{region: "YE"}},
-	{from: languageID{region: "YU"}, to: languageID{region: "RS"}, regions: []string{"RS", "ME"}},
-	{from: languageID{region: "ZR"}, to: languageID{region: "CD"}},
-	{from: languageID{variants: "aaland"}, to: languageID{region: "AX"}},
-	{from: languageID{variants: "arevela"}, to: languageID{}},
-	{from: languageID{variants: "arevmda"}, to: languageID{}},
-	{from: languageID{variants: "bokmal"}, to: languageID{}},
-	{from: languageID{variants: "hakka"}, to: languageID{}},
-	{from: languageID{variants: "heploc"}, to: languageID{variants: "alalc97"}},
-	{from: languageID{variants: "lojban"}, to: languageID{}},
-	{from: languageID{variants: "nynorsk"}, to: languageID{}},
-	{from: languageID{variants: "polytoni"}, to: languageID{variants: "polyton"}},
-	{from: languageID{variants: "saaho"}, to: languageID{}},
-	{from: languageID{variants: "xiang"}, to: languageID{}},
+var aliasRules = [...]aliasRule{
+	{subtags{0x3, 0, 0x302, 0}, subtags{0x503, 0, 0, 0}},        // sgn-BR: bzs
+	{subtags{0x3, 0, 0x802, 0}, subtags{0xa03, 0, 0, 0}},        // sgn-CO: csn
+	{subtags{0x3, 0, 0xd02, 0}, subtags{0xf03, 0, 0, 0}},        // sgn-DE: gsg
+	{subtags{0x3, 0, 0x1202, 0}, subtags{0x1403, 0, 0, 0}},      // sgn-DK: dsl
+	{subtags{0x3, 0, 0x1702, 0}, subtags{0x1903, 0, 0, 0}},      // sgn-ES: ssp
+	{subtags{0x3, 0, 0x1c02, 0}, subtags{0x1e03, 0, 0, 0}},      // sgn-FR: fsl
+	{subtags{0x3, 0, 0x2102, 0}, subtags{0x2303, 0, 0, 0}},      // sgn-GB: bfi
+	{subtags{0x3, 0, 0x2602, 0}, subtags{0x2803, 0, 0, 0}},      // sgn-GR: gss
+	{subtags{0x3, 0, 0x2b02, 0}, subtags{0x2d03, 0, 0, 0}},      // sgn-IE: isg
+	{subtags{0x3, 0, 0x3002, 0}, subtags{0x3203, 0, 0, 0}},      // sgn-IT: ise
+	{subtags{0x3, 0, 0x3502, 0}, subtags{0x3703, 0, 0, 0}},      // sgn-JP: jsl
+	{subtags{0x3, 0, 0x3a02, 0}, subtags{0x3c03, 0, 0, 0}},      // sgn-MX: mfs
+	{subtags{0x3, 0, 0x3f02, 0}, subtags{0x4103, 0, 0, 0}},      // sgn-NI: ncs
+	{subtags{0x3, 0, 0x4402, 0}, subtags{0x4603, 0, 0, 0}},      // sgn-NL: dse
+	{subtags{0x3, 0, 0x4902, 0}, subtags{0x4b03, 0, 0, 0}},      // sgn-NO: nsi
+	{subtags{0x3, 0, 0x4e02, 0}, subtags{0x5003, 0, 0, 0}},      // sgn-PT: psr
+	{subtags{0x3, 0, 0x5302, 0}, subtags{0x5503, 0, 0, 0}},      // sgn-SE: swl
+	{subtags{0x3, 0, 0x5802, 0}, subtags{0x5a03, 0, 0, 0}},      // sgn-US: ase
+	{subtags{0x3, 0, 0x5d02, 0}, subtags{0x5f03, 0, 0, 0}},      // sgn-ZA: sfs
+	{subtags{0x6202, 0, 0, 0x6405}, subtags{0x6903, 0, 0, 0}},   // aa-saaho: ssy
+	{subtags{0x6c03, 0, 0, 0x6f06}, subtags{0x7503, 0, 0, 0}},   // art-lojban: jbo
+	{subtags{0x7803, 0, 0, 0x7b07}, subtags{0x8203, 0, 0, 0}},   // cel-gaulish: xtg
+	{subtags{0x8502, 0, 0, 0x8707}, subtags{0x8e03, 0, 0, 0}},   // hy-arevmda: hyw
+	{subtags{0x9102, 0, 0, 0x9306}, subtags{0x9902, 0, 0, 0}},   // no-bokmal: nb
+	{subtags{0x9102, 0, 0, 0x9b07}, subtags{0xa202, 0, 0, 0}},   // no-nynorsk: nn
+	{subtags{0xa402, 0, 0, 0xa605}, subtags{0xa402, 0, 0, 0}},   // zh-guoyu: zh
+	{subtags{0xa402, 0, 0, 0xab05}, subtags{0xab03, 0, 0, 0}},   // zh-hakka: hak
+	{subtags{0xa402, 0, 0, 0xb005}, subtags{0xb503, 0, 0, 0}},   // zh-xiang: hsn
+	{subtags{0, 0, 0, 0xb80e}, subtags{0, 0, 0, 0xc607}},        // und-hepburn-heploc: und-alalc97
+	{subtags{0xcd03, 0, 0, 0}, subtags{0x6203, 0, 0, 0}},        // aam: aas
+	{subtags{0xd003, 0, 0, 0}, subtags{0x6202, 0, 0, 0}},        // aar: aa
+	{subtags{0xd303, 0, 0, 0}, subtags{0xd302, 0, 0, 0}},        // abk: ab
+	{subtags{0xd603, 0, 0, 0}, subtags{0xd902, 0, 0, 0}},        // adp: dz
+	{subtags{0xdb03, 0, 0, 0}, subtags{0xdb02, 0, 0, 0}},        // afr: af
+	{subtags{0xde03, 0, 0, 0}, subtags{0xe103, 0, 0, 0}},        // agp: apf
+	{subtags{0xe403, 0, 0, 0}, subtags{0xe703, 0, 0, 0}},        // ais: ami
+	{subtags{0xea03, 0, 0, 0}, subtags{0xed03, 0, 0, 0}},        // ajp: apc
+	{subtags{0xf003, 0, 0, 0}, subtags{0xf303, 0, 0, 0}},        // ajt: aeb
+	{subtags{0xf603, 0, 0, 0}, subtags{0xf903, 0, 0, 0}},        // aju: jrb
+	{subtags{0xfc03, 0, 0, 0}, subtags{0xac02, 0, 0, 0}},        // aka: ak
+	{subtags{0xff03, 0, 0, 0}, subtags{0x10202, 0, 0, 0}},       // alb: sq
+	{subtags{0x10403, 0, 0, 0}, subtags{0x10202, 0, 0, 0}},      // als: sq
+	{subtags{0x10703, 0, 0, 0}, subtags{0xce02, 0, 0, 0}},       // amh: am
+	{subtags{0xd103, 0, 0, 0}, subtags{0x6c02, 0, 0, 0}},        // ara: ar
+	{subtags{0x10a03, 0, 0, 0}, subtags{0x6c02, 0, 0, 0}},       // arb: ar
+	{subtags{0x10d03, 0, 0, 0}, subtags{0x7302, 0, 0, 0}},       // arg: an
+	{subtags{0x11003, 0, 0, 0}, subtags{0x8502, 0, 0, 0}},       // arm: hy
+	{subtags{0x11303, 0, 0, 0}, subtags{0x11603, 0, 0, 0}},      // asd: snz
+	{subtags{0x11903, 0, 0, 0}, subtags{0x5a02, 0, 0, 0}},       // asm: as
+	{subtags{0x11c03, 0, 0, 0}, subtags{0x11f03, 0, 0, 0}},      // aue: ktz
+	{subtags{0x12203, 0, 0, 0}, subtags{0x12202, 0, 0, 0}},      // ava: av
+	{subtags{0x12503, 0, 0, 0}, subtags{0xf302, 0, 0, 0}},       // ave: ae
+	{subtags{0x12803, 0, 0, 0}, subtags{0x12802, 0, 0, 0}},      // aym: ay
+	{subtags{0x12b03, 0, 0, 0}, subtags{0x12802, 0, 0, 0}},      // ayr: ay
+	{subtags{0x12e03, 0, 0, 0}, subtags{0x13103, 0, 0, 0}},      // ayx: nun
+	{subtags{0x13403, 0, 0, 0}, subtags{0x13402, 0, 0, 0}},      // aze: az
+	{subtags{0x13703, 0, 0, 0}, subtags{0x13402, 0, 0, 0}},      // azj: az
+	{subtags{0xfb03, 0, 0, 0}, subtags{0x7202, 0, 0, 0}},        // bak: ba
+	{subtags{0x13a03, 0, 0, 0}, subtags{0x13d02, 0, 0, 0}},      // bam: bm
+	{subtags{0x13f03, 0, 0, 0}, subtags{0x14202, 0, 0, 0}},      // baq: eu
+	{subtags{0x14403, 0, 0, 0}, subtags{0x14703, 0, 0, 0}},      // baz: nvo
+	{subtags{0x14a03, 0, 0, 0}, subtags{0x14d03, 0, 0, 0}},      // bcc: bal
+	{subtags{0x15003, 0, 0, 0}, subtags{0x15303, 0, 0, 0}},      // bcl: bik
+	{subtags{0x15603, 0, 0, 0}, subtags{0x15602, 0, 0, 0}},      // bel: be
+	{subtags{0x15903, 0, 0, 0}, subtags{0x9a02, 0, 0, 0}},       // ben: bn
+	{subtags{0x15c03, 0, 0, 0}, subtags{0x15f03, 0, 0, 0}},      // bgm: bcg
+	{subtags{0x16202, 0, 0, 0}, subtags{0x16403, 0, 0, 0}},      // bh: bho
+	{subtags{0x16703, 0, 0, 0}, subtags{0x16a03, 0, 0, 0}},      // bhk: fbl
+	{subtags{0x16d03, 0, 0, 0}, subtags{0x17003, 0, 0, 0}},      // bic: bir
+	{subtags{0x17303, 0, 0, 0}, subtags{0x16403, 0, 0, 0}},      // bih: bho
+	{subtags{0x17603, 0, 0, 0}, subtags{0x15302, 0, 0, 0}},      // bis: bi
+	{subtags{0x17903, 0, 0, 0}, subtags{0x17c03, 0, 0, 0}},      // bjd: drl
+	{subtags{0x17f03, 0, 0, 0}, subtags{0x18203, 0, 0, 0}},      // bjq: bzc
+	{subtags{0x18503, 0, 0, 0}, subtags{0x18803, 0, 0, 0}},      // bkb: ebk
+	{subtags{0x18b03, 0, 0, 0}, subtags{0x18e03, 0, 0, 0}},      // blg: iba
+	{subtags{0x19103, 0, 0, 0}, subtags{0x7602, 0, 0, 0}},       // bod: bo
+	{subtags{0x19403, 0, 0, 0}, subtags{0x10102, 0, 0, 0}},      // bos: bs
+	{subtags{0x19703, 0, 0, 0}, subtags{0x19702, 0, 0, 0}},      // bre: br
+	{subtags{0x19a03, 0, 0, 0}, subtags{0x18703, 0, 0, 0}},      // btb: beb
+	{subtags{0x19d03, 0, 0, 0}, subtags{0x15c02, 0, 0, 0}},      // bul: bg
+	{subtags{0xbb03, 0, 0, 0}, subtags{0x1a002, 0, 0, 0}},       // bur: my
+	{subtags{0x1a203, 0, 0, 0}, subtags{0x1a503, 0, 0, 0}},      // bxk: luy
+	{subtags{0x1a803, 0, 0, 0}, subtags{0x1ab03, 0, 0, 0}},      // bxr: bua
+	{subtags{0x1ae03, 0, 0, 0}, subtags{0xc502, 0, 0, 0}},       // cat: ca
+	{subtags{0x1b103, 0, 0, 0}, subtags{0x1b403, 0, 0, 0}},      // ccq: rki
+	{subtags{0x1b703, 0, 0, 0}, subtags{0xa02, 0, 0, 0}},        // ces: cs
+	{subtags{0x1ba03, 0, 0, 0}, subtags{0x1ba02, 0, 0, 0}},      // cha: ch
+	{subtags{0x1bd03, 0, 0, 0}, subtags{0x7802, 0, 0, 0}},       // che: ce
+	{subtags{0x1c003, 0, 0, 0}, subtags{0xa402, 0, 0, 0}},       // chi: zh
+	{subtags{0x1c303, 0, 0, 0}, subtags{0x1c602, 0, 0, 0}},      // chu: cu
+	{subtags{0x1c803, 0, 0, 0}, subtags{0x1cb02, 0, 0, 0}},      // chv: cv
+	{subtags{0x1cd03, 0, 0, 0}, subtags{0x1d003, 0, 0, 0}},      // cjr: mom
+	{subtags{0x1d303, 0, 0, 0}, subtags{0x1d603, 0, 0, 0}},      // cka: cmr
+	{subtags{0x1d903, 0, 0, 0}, subtags{0x1dc03, 0, 0, 0}},      // cld: syr
+	{subtags{0x1df03, 0, 0, 0}, subtags{0x6102, 0, 0, 0}},       // cls: sa
+	{subtags{0x1e203, 0, 0, 0}, subtags{0x1e503, 0, 0, 0}},      // cmk: xch
+	{subtags{0x1e803, 0, 0, 0}, subtags{0xa402, 0, 0, 0}},       // cmn: zh
+	{subtags{0x1eb03, 0, 0, 0}, subtags{0x5102, 0, 0x1ee02, 0}}, // cnr: sr-ME
+	{subtags{0x1f003, 0, 0, 0}, subtags{0x1f302, 0, 0, 0}},      // cor: kw
+	{subtags{0x1f503, 0, 0, 0}, subtags{0x1f002, 0, 0, 0}},      // cos: co
+	{subtags{0x1f803, 0, 0, 0}, subtags{0x1fb03, 0, 0, 0}},      // coy: pij
+	{subtags{0x1fe03, 0, 0, 0}, subtags{0x20103, 0, 0, 0}},      // cqu: quh
+	{subtags{0x20403, 0, 0, 0}, subtags{0x20402, 0, 0, 0}},      // cre: cr
+	{subtags{0x20703, 0, 0, 0}, subtags{0x20402, 0, 0, 0}},      // cwd: cr
+	{subtags{0x20a03, 0, 0, 0}, subtags{0x20a02, 0, 0, 0}},      // cym: cy
+	{subtags{0x20d03, 0, 0, 0}, subtags{0xa02, 0, 0, 0}},        // cze: cs
+	{subtags{0x21003, 0, 0, 0}, subtags{0x21303, 0, 0, 0}},      // daf: dnj
+	{subtags{0x21603, 0, 0, 0}, subtags{0x8c02, 0, 0, 0}},       // dan: da
+	{subtags{0x21903, 0, 0, 0}, subtags{0x21c03, 0, 0, 0}},      // dap: njz
+	{subtags{0x21f03, 0, 0, 0}, subtags{0x22203, 0, 0, 0}},      // dek: sqm
+	{subtags{0x22503, 0, 0, 0}, subtags{0x21f02, 0, 0, 0}},      // deu: de
+	{subtags{0x22803, 0, 0, 0}, subtags{0x22b03, 0, 0, 0}},      // dgo: doi
+	{subtags{0x22e03, 0, 0, 0}, subtags{0x23103, 0, 0, 0}},      // dhd: mwr
+	{subtags{0x23403, 0, 0, 0}, subtags{0x23703, 0, 0, 0}},      // dik: din
+	{subtags{0x23a03, 0, 0, 0}, subtags{0x23d03, 0, 0, 0}},      // diq: zza
+	{subtags{0x24003, 0, 0, 0}, subtags{0x24303, 0, 0, 0}},      // dit: dif
+	{subtags{0x24603, 0, 0, 0}, subtags{0x24902, 0, 0, 0}},      // div: dv
+	{subtags{0x24b03, 0, 0, 0}, subtags{0x24e03, 0, 0, 0}},      // djl: dze
+	{subtags{0x25103, 0, 0, 0}, subtags{0x25403, 0, 0, 0}},      // dkl: aqd
+	{subtags{0x25703, 0, 0, 0}, subtags{0x1e902, 0, 0, 0}},      // drh: mn
+	{subtags{0x25a03, 0, 0, 0}, subtags{0x25d03, 0, 0, 0}},      // drr: kzk
+	{subtags{0x26003, 0, 0, 0}, subtags{0xe302, 0, 0x26302, 0}}, // drw: fa-AF
+	{subtags{0x26503, 0, 0, 0}, subtags{0x26803, 0, 0, 0}},      // dud: uth
+	{subtags{0x26b03, 0, 0, 0}, subtags{0x26e03, 0, 0, 0}},      // duj: dwu
+	{subtags{0x26703, 0, 0, 0}, subtags{0x27102, 0, 0, 0}},      // dut: nl
+	{subtags{0x27303, 0, 0, 0}, subtags{0x27603, 0, 0, 0}},      // dwl: dbt
+	{subtags{0x27903, 0, 0, 0}, subtags{0xd902, 0, 0, 0}},       // dzo: dz
+	{subtags{0x27c03, 0, 0, 0}, subtags{0x27f02, 0, 0, 0}},      // ekk: et
+	{subtags{0x28103, 0, 0, 0}, subtags{0x7902, 0, 0, 0}},       // ell: el
+	{subtags{0x28403, 0, 0, 0}, subtags{0x28703, 0, 0, 0}},      // elp: amq
+	{subtags{0x28a03, 0, 0, 0}, subtags{0x28d03, 0, 0, 0}},      // emk: man
+	{subtags{0x29003, 0, 0, 0}, subtags{0x15a02, 0, 0, 0}},      // eng: en
+	{subtags{0x29303, 0, 0, 0}, subtags{0x29602, 0, 0, 0}},      // epo: eo
+	{subtags{0x29803, 0, 0, 0}, subtags{0x15402, 0, 0, 0}},      // esk: ik
+	{subtags{0x29b03, 0, 0, 0}, subtags{0x27f02, 0, 0, 0}},      // est: et
+	{subtags{0x29e03, 0, 0, 0}, subtags{0x14202, 0, 0, 0}},      // eus: eu
+	{subtags{0x2a103, 0, 0, 0}, subtags{0x2a402, 0, 0, 0}},      // ewe: ee
+	{subtags{0x2a603, 0, 0, 0}, subtags{0x2a902, 0, 0, 0}},      // fao: fo
+	{subtags{0x2ab03, 0, 0, 0}, subtags{0xe302, 0, 0, 0}},       // fas: fa
+	{subtags{0x2ae03, 0, 0, 0}, subtags{0x2b102, 0, 0, 0}},      // fij: fj
+	{subtags{0x2b303, 0, 0, 0}, subtags{0x2402, 0, 0, 0}},       // fin: fi
+	{subtags{0xdc03, 0, 0, 0}, subtags{0xdc02, 0, 0, 0}},        // fra: fr
+	{subtags{0x2b603, 0, 0, 0}, subtags{0xdc02, 0, 0, 0}},       // fre: fr
+	{subtags{0x2b903, 0, 0, 0}, subtags{0x2bc02, 0, 0, 0}},      // fry: fy
+	{subtags{0x2be03, 0, 0, 0}, subtags{0x2c102, 0, 0, 0}},      // fuc: ff
+	{subtags{0x2c303, 0, 0, 0}, subtags{0x2c102, 0, 0, 0}},      // ful: ff
+	{subtags{0x2c603, 0, 0, 0}, subtags{0x2c903, 0, 0, 0}},      // gav: dev
+	{subtags{0x2cc03, 0, 0, 0}, subtags{0x1d102, 0, 0, 0}},      // gaz: om
+	{subtags{0x2cf03, 0, 0, 0}, subtags{0x2d203, 0, 0, 0}},      // gbc: wny
+	{subtags{0x2d503, 0, 0, 0}, subtags{0x2d803, 0, 0, 0}},      // gbo: grb
+	{subtags{0x2db03, 0, 0, 0}, subtags{0xae02, 0, 0, 0}},       // geo: ka
+	{subtags{0x2de03, 0, 0, 0}, subtags{0x21f02, 0, 0, 0}},      // ger: de
+	{subtags{0x2e103, 0, 0, 0}, subtags{0x2e403, 0, 0, 0}},      // gfx: vaj
+	{subtags{0x2e703, 0, 0, 0}, subtags{0x2ea03, 0, 0, 0}},      // ggn: gvr
+	{subtags{0x2ed03, 0, 0, 0}, subtags{0x2f003, 0, 0, 0}},      // ggo: esg
+	{subtags{0x2f303, 0, 0, 0}, subtags{0x2f603, 0, 0, 0}},      // ggr: gtu
+	{subtags{0x2f903, 0, 0, 0}, subtags{0x2fc03, 0, 0, 0}},      // gio: aou
+	{subtags{0x2ff03, 0, 0, 0}, subtags{0x30202, 0, 0, 0}},      // gla: gd
+	{subtags{0x30403, 0, 0, 0}, subtags{0x7b02, 0, 0, 0}},       // gle: ga
+	{subtags{0x30703, 0, 0, 0}, subtags{0x2ff02, 0, 0, 0}},      // glg: gl
+	{subtags{0x30a03, 0, 0, 0}, subtags{0x25d03, 0, 0, 0}},      // gli: kzk
+	{subtags{0x30d03, 0, 0, 0}, subtags{0x2ea02, 0, 0, 0}},      // glv: gv
+	{subtags{0x31003, 0, 0, 0}, subtags{0x31303, 0, 0, 0}},      // gno: gon
+	{subtags{0x31603, 0, 0, 0}, subtags{0x31903, 0, 0, 0}},      // gom: kok
+	{subtags{0x31c03, 0, 0, 0}, subtags{0x7902, 0, 0, 0}},       // gre: el
+	{subtags{0x31f03, 0, 0, 0}, subtags{0x102, 0, 0, 0}},        // grn: gn
+	{subtags{0x32203, 0, 0, 0}, subtags{0x32503, 0, 0, 0}},      // gti: nyc
+	{subtags{0x32803, 0, 0, 0}, subtags{0x102, 0, 0, 0}},        // gug: gn
+	{subtags{0x32b03, 0, 0, 0}, subtags{0xa602, 0, 0, 0}},       // guj: gu
+	{subtags{0x32e03, 0, 0, 0}, subtags{0x33103, 0, 0, 0}},      // guv: duz
+	{subtags{0x33403, 0, 0, 0}, subtags{0x33703, 0, 0, 0}},      // gya: gba
+	{subtags{0x33a03, 0, 0, 0}, subtags{0x33d02, 0, 0, 0}},      // hat: ht
+	{subtags{0x33f03, 0, 0, 0}, subtags{0xab02, 0, 0, 0}},       // hau: ha
+	{subtags{0x34203, 0, 0, 0}, subtags{0x5102, 0x34504, 0, 0}}, // hbs: sr-Latn
+	{subtags{0x34903, 0, 0, 0}, subtags{0x34c03, 0, 0, 0}},      // hdn: hai
+	{subtags{0x34f03, 0, 0, 0}, subtags{0x35203, 0, 0, 0}},      // hea: hmn
+	{subtags{0x35503, 0, 0, 0}, subtags{0xb802, 0, 0, 0}},       // heb: he
+	{subtags{0x35803, 0, 0, 0}, subtags{0x35b02, 0, 0, 0}},      // her: hz
+	{subtags{0x35d03, 0, 0, 0}, subtags{0x36003, 0, 0, 0}},      // him: srx
+	{subtags{0x36303, 0, 0, 0}, subtags{0x1c102, 0, 0, 0}},      // hin: hi
+	{subtags{0x36603, 0, 0, 0}, subtags{0x6702, 0, 0, 0}},       // hmo: ho
+	{subtags{0x36903, 0, 0, 0}, subtags{0x36c03, 0, 0, 0}},      // hrr: jal
+	{subtags{0x36f03, 0, 0, 0}, subtags{0x36902, 0, 0, 0}},      // hrv: hr
+	{subtags{0x37203, 0, 0, 0}, subtags{0x1c402, 0, 0, 0}},      // hun: hu
+	{subtags{0x37503, 0, 0, 0}, subtags{0x8502, 0, 0, 0}},       // hye: hy
+	{subtags{0x37803, 0, 0, 0}, subtags{0x37b03, 0, 0, 0}},      // ibi: opa
+	{subtags{0x37e03, 0, 0, 0}, subtags{0x30c02, 0, 0, 0}},      // ibo: ig
+	{subtags{0x1b603, 0, 0, 0}, subtags{0x2d02, 0, 0, 0}},       // ice: is
+	{subtags{0x38103, 0, 0, 0}, subtags{0x2fa02, 0, 0, 0}},      // ido: io
+	{subtags{0x38403, 0, 0, 0}, subtags{0x38402, 0, 0, 0}},      // iii: ii
+	{subtags{0x38703, 0, 0, 0}, subtags{0x38a02, 0, 0, 0}},      // ike: iu
+	{subtags{0x38c03, 0, 0, 0}, subtags{0x38a02, 0, 0, 0}},      // iku: iu
+	{subtags{0x38f03, 0, 0, 0}, subtags{0x39202, 0, 0, 0}},      // ile: ie
+	{subtags{0x39403, 0, 0, 0}, subtags{0x39703, 0, 0, 0}},      // ill: ilm
+	{subtags{0x39a03, 0, 0, 0}, subtags{0x39d03, 0, 0, 0}},      // ilw: gal
+	{subtags{0x23802, 0, 0, 0}, subtags{0x22d02, 0, 0, 0}},      // in: id
+	{subtags{0x3a003, 0, 0, 0}, subtags{0xb102, 0, 0, 0}},       // ina: ia
+	{subtags{0x23803, 0, 0, 0}, subtags{0x22d02, 0, 0, 0}},      // ind: id
+	{subtags{0x3a303, 0, 0, 0}, subtags{0x15402, 0, 0, 0}},      // ipk: ik
+	{subtags{0x3a603, 0, 0, 0}, subtags{0x2d02, 0, 0, 0}},       // isl: is
+	{subtags{0x3a903, 0, 0, 0}, subtags{0x24102, 0, 0, 0}},      // ita: it
+	{subtags{0x3ac02, 0, 0, 0}, subtags{0xb802, 0, 0, 0}},       // iw: he
+	{subtags{0x3ae03, 0, 0, 0}, subtags{0x3b103, 0, 0, 0}},      // izi: eza
+	{subtags{0x3b403, 0, 0, 0}, subtags{0x3b703, 0, 0, 0}},      // jar: jgk
+	{subtags{0x3ba03, 0, 0, 0}, subtags{0x3bd02, 0, 0, 0}},      // jav: jv
+	{subtags{0x3bf03, 0, 0, 0}, subtags{0x3c203, 0, 0, 0}},      // jeg: oyb
+	{subtags{0x3c502, 0, 0, 0}, subtags{0x3c702, 0, 0, 0}},      // ji: yi
+	{subtags{0x3c903, 0, 0, 0}, subtags{0x36c02, 0, 0, 0}},      // jpn: ja
+	{subtags{0x3cc02, 0, 0, 0}, subtags{0x3bd02, 0, 0, 0}},      // jw: jv
+	{subtags{0x3ce03, 0, 0, 0}, subtags{0x1a402, 0, 0, 0}},      // kal: kl
+	{subtags{0x3d103, 0, 0, 0}, subtags{0xa102, 0, 0, 0}},       // kan: kn
+	{subtags{0x3d403, 0, 0, 0}, subtags{0x22102, 0, 0, 0}},      // kas: ks
+	{subtags{0x3d703, 0, 0, 0}, subtags{0xae02, 0, 0, 0}},       // kat: ka
+	{subtags{0x3da03, 0, 0, 0}, subtags{0x3dd02, 0, 0, 0}},      // kau: kr
+	{subtags{0x3df03, 0, 0, 0}, subtags{0xad02, 0, 0, 0}},       // kaz: kk
+	{subtags{0x3e203, 0, 0, 0}, subtags{0x25e03, 0, 0, 0}},      // kdv: zkd
+	{subtags{0x3e503, 0, 0, 0}, subtags{0x3e803, 0, 0, 0}},      // kgc: tdf
+	{subtags{0x3eb03, 0, 0, 0}, subtags{0x3ee03, 0, 0, 0}},      // kgd: ncq
+	{subtags{0x3f103, 0, 0, 0}, subtags{0x3f403, 0, 0, 0}},      // kgh: kml
+	{subtags{0x3f703, 0, 0, 0}, subtags{0x3fa03, 0, 0, 0}},      // kgm: plu
+	{subtags{0x3fd03, 0, 0, 0}, subtags{0x1e902, 0, 0, 0}},      // khk: mn
+	{subtags{0x40003, 0, 0, 0}, subtags{0x9502, 0, 0, 0}},       // khm: km
+	{subtags{0x40303, 0, 0, 0}, subtags{0x1b502, 0, 0, 0}},      // kik: ki
+	{subtags{0x40603, 0, 0, 0}, subtags{0x26102, 0, 0, 0}},      // kin: rw
+	{subtags{0x40903, 0, 0, 0}, subtags{0x40c02, 0, 0, 0}},      // kir: ky
+	{subtags{0x40e03, 0, 0, 0}, subtags{0x38d02, 0, 0, 0}},      // kmr: ku
+	{subtags{0x41103, 0, 0, 0}, subtags{0x3dd02, 0, 0, 0}},      // knc: kr
+	{subtags{0x41403, 0, 0, 0}, subtags{0x31b02, 0, 0, 0}},      // kng: kg
+	{subtags{0x41703, 0, 0, 0}, subtags{0x41a03, 0, 0, 0}},      // koj: kwv
+	{subtags{0x41d03, 0, 0, 0}, subtags{0x42002, 0, 0, 0}},      // kom: kv
+	{subtags{0x42203, 0, 0, 0}, subtags{0x31b02, 0, 0, 0}},      // kon: kg
+	{subtags{0x42503, 0, 0, 0}, subtags{0x31902, 0, 0, 0}},      // kor: ko
+	{subtags{0x42803, 0, 0, 0}, subtags{0x42b03, 0, 0, 0}},      // kpp: jkm
+	{subtags{0x42e03, 0, 0, 0}, subtags{0x42002, 0, 0, 0}},      // kpv: kv
+	{subtags{0x43103, 0, 0, 0}, subtags{0x43403, 0, 0, 0}},      // krm: bmf
+	{subtags{0x43703, 0, 0, 0}, subtags{0x43a03, 0, 0, 0}},      // ktr: dtp
+	{subtags{0x43d03, 0, 0, 0}, subtags{0x3b902, 0, 0, 0}},      // kua: kj
+	{subtags{0x44003, 0, 0, 0}, subtags{0x38d02, 0, 0, 0}},      // kur: ku
+	{subtags{0x44303, 0, 0, 0}, subtags{0x44603, 0, 0, 0}},      // kvs: gdj
+	{subtags{0x44903, 0, 0, 0}, subtags{0x44c03, 0, 0, 0}},      // kwq: yam
+	{subtags{0x44f03, 0, 0, 0}, subtags{0x45203, 0, 0, 0}},      // kxe: tvd
+	{subtags{0x45503, 0, 0, 0}, subtags{0x45803, 0, 0, 0}},      // kxl: kru
+	{subtags{0x45b03, 0, 0, 0}, subtags{0x30303, 0, 0, 0}},      // kzh: dgl
+	{subtags{0x45e03, 0, 0, 0}, subtags{0x43a03, 0, 0, 0}},      // kzj: dtp
+	{subtags{0x46103, 0, 0, 0}, subtags{0x43a03, 0, 0, 0}},      // kzt: dtp
+	{subtags{0x46403, 0, 0, 0}, subtags{0x46703, 0, 0, 0}},      // lak: ksp
+	{subtags{0x46a03, 0, 0, 0}, subtags{0x6f02, 0, 0, 0}},       // lao: lo
+	{subtags{0x46d03, 0, 0, 0}, subtags{0xc702, 0, 0, 0}},       // lat: la
+	{subtags{0x47003, 0, 0, 0}, subtags{0x30e02, 0, 0, 0}},      // lav: lv
+	{subtags{0x47303, 0, 0, 0}, subtags{0x47603, 0, 0, 0}},      // lbk: bnc
+	{subtags{0x30503, 0, 0, 0}, subtags{0x47903, 0, 0, 0}},      // leg: enl
+	{subtags{0x47c03, 0, 0, 0}, subtags{0x47f03, 0, 0, 0}},      // lii: raq
+	{subtags{0x48203, 0, 0, 0}, subtags{0x7e02, 0, 0, 0}},       // lim: li
+	{subtags{0x39f03, 0, 0, 0}, subtags{0x9802, 0, 0, 0}},       // lin: ln
+	{subtags{0x3a803, 0, 0, 0}, subtags{0x48502, 0, 0, 0}},      // lit: lt
+	{subtags{0x48703, 0, 0, 0}, subtags{0x32103, 0, 0, 0}},      // llo: ngt
+	{subtags{0x48a03, 0, 0, 0}, subtags{0x48d03, 0, 0, 0}},      // lmm: rmx
+	{subtags{0x49003, 0, 0, 0}, subtags{0x10002, 0, 0, 0}},      // ltz: lb
+	{subtags{0x49303, 0, 0, 0}, subtags{0x1a502, 0, 0, 0}},      // lub: lu
+	{subtags{0x49603, 0, 0, 0}, subtags{0x7a02, 0, 0, 0}},       // lug: lg
+	{subtags{0x49903, 0, 0, 0}, subtags{0x30e02, 0, 0, 0}},      // lvs: lv
+	{subtags{0x49c03, 0, 0, 0}, subtags{0x1e302, 0, 0, 0}},      // mac: mk
+	{subtags{0x49f03, 0, 0, 0}, subtags{0x10802, 0, 0, 0}},      // mah: mh
+	{subtags{0x9603, 0, 0, 0}, subtags{0x3f502, 0, 0, 0}},       // mal: ml
+	{subtags{0x4a203, 0, 0, 0}, subtags{0xe802, 0, 0, 0}},       // mao: mi
+	{subtags{0x4a503, 0, 0, 0}, subtags{0x1d702, 0, 0, 0}},      // mar: mr
+	{subtags{0x12a03, 0, 0, 0}, subtags{0x35f02, 0, 0, 0}},      // may: ms
+	{subtags{0x4a803, 0, 0, 0}, subtags{0x4ab03, 0, 0, 0}},      // meg: cir
+	{subtags{0x4ae03, 0, 0, 0}, subtags{0x4b103, 0, 0, 0}},      // mgx: jbk
+	{subtags{0x4b403, 0, 0, 0}, subtags{0x4b703, 0, 0, 0}},      // mhr: chm
+	{subtags{0x4ba03, 0, 0, 0}, subtags{0x1e302, 0, 0, 0}},      // mkd: mk
+	{subtags{0x4bd03, 0, 0, 0}, subtags{0x4ae02, 0, 0, 0}},      // mlg: mg
+	{subtags{0x48403, 0, 0, 0}, subtags{0x4c002, 0, 0, 0}},      // mlt: mt
+	{subtags{0x4c203, 0, 0, 0}, subtags{0x4c503, 0, 0, 0}},      // mnt: wnn
+	{subtags{0x1d002, 0, 0, 0}, subtags{0x4c802, 0, 0, 0}},      // mo: ro
+	{subtags{0x4ca03, 0, 0, 0}, subtags{0x4cd03, 0, 0, 0}},      // mof: xnt
+	{subtags{0x4d003, 0, 0, 0}, subtags{0x4c802, 0, 0, 0}},      // mol: ro
+	{subtags{0x4d303, 0, 0, 0}, subtags{0x1e902, 0, 0, 0}},      // mon: mn
+	{subtags{0x4d603, 0, 0, 0}, subtags{0x4d903, 0, 0, 0}},      // mrd: mgp
+	{subtags{0x4dc03, 0, 0, 0}, subtags{0xe802, 0, 0, 0}},       // mri: mi
+	{subtags{0x4df03, 0, 0, 0}, subtags{0x35f02, 0, 0, 0}},      // msa: ms
+	{subtags{0x4e203, 0, 0, 0}, subtags{0x4e503, 0, 0, 0}},      // mst: mry
+	{subtags{0x4e803, 0, 0, 0}, subtags{0x4eb03, 0, 0, 0}},      // mup: raj
+	{subtags{0x4ee03, 0, 0, 0}, subtags{0x23003, 0, 0, 0}},      // mwd: dmw
+	{subtags{0x4f103, 0, 0, 0}, subtags{0x2e403, 0, 0, 0}},      // mwj: vaj
+	{subtags{0x4f403, 0, 0, 0}, subtags{0x1a002, 0, 0, 0}},      // mya: my
+	{subtags{0x4f703, 0, 0, 0}, subtags{0x4fa03, 0, 0, 0}},      // myd: aog
+	{subtags{0x4fd03, 0, 0, 0}, subtags{0x4e503, 0, 0, 0}},      // myt: mry
+	{subtags{0x50003, 0, 0, 0}, subtags{0x50303, 0, 0, 0}},      // nad: xny
+	{subtags{0x50603, 0, 0, 0}, subtags{0x13302, 0, 0, 0}},      // nau: na
+	{subtags{0x50903, 0, 0, 0}, subtags{0x14702, 0, 0, 0}},      // nav: nv
+	{subtags{0x50c03, 0, 0, 0}, subtags{0x50f03, 0, 0, 0}},      // nbf: nru
+	{subtags{0x51203, 0, 0, 0}, subtags{0x1ec02, 0, 0, 0}},      // nbl: nr
+	{subtags{0x51503, 0, 0, 0}, subtags{0x51803, 0, 0, 0}},      // nbx: gll
+	{subtags{0x51b03, 0, 0, 0}, subtags{0x51e03, 0, 0, 0}},      // ncp: kdz
+	{subtags{0x52103, 0, 0, 0}, subtags{0x21802, 0, 0, 0}},      // nde: nd
+	{subtags{0x52403, 0, 0, 0}, subtags{0xb302, 0, 0, 0}},       // ndo: ng
+	{subtags{0x52703, 0, 0, 0}, subtags{0x28f02, 0, 0, 0}},      // nep: ne
+	{subtags{0x27103, 0, 0, 0}, subtags{0x27102, 0, 0, 0}},      // nld: nl
+	{subtags{0x52a03, 0, 0, 0}, subtags{0x52d03, 0, 0, 0}},      // nln: azd
+	{subtags{0x53003, 0, 0, 0}, subtags{0x53303, 0, 0, 0}},      // nlr: nrk
+	{subtags{0x53603, 0, 0, 0}, subtags{0xa202, 0, 0, 0}},       // nno: nn
+	{subtags{0x53903, 0, 0, 0}, subtags{0x53c03, 0, 0, 0}},      // nns: nbr
+	{subtags{0x53f03, 0, 0, 0}, subtags{0x2e903, 0, 0, 0}},      // nnx: ngv
+	{subtags{0x9103, 0, 0, 0}, subtags{0x9902, 0, 0, 0}},        // nob: nb
+	{subtags{0x54203, 0, 0, 0}, subtags{0x54503, 0, 0, 0}},      // nom: cbr
+	{subtags{0x54803, 0, 0, 0}, subtags{0x54b03, 0, 0, 0}},      // noo: dtd
+	{subtags{0x9d03, 0, 0, 0}, subtags{0x9102, 0, 0, 0}},        // nor: no
+	{subtags{0x54e03, 0, 0, 0}, subtags{0x28f02, 0, 0, 0}},      // npi: ne
+	{subtags{0x55103, 0, 0, 0}, subtags{0x55403, 0, 0, 0}},      // nte: eko
+	{subtags{0x55703, 0, 0, 0}, subtags{0x1fb03, 0, 0, 0}},      // nts: pij
+	{subtags{0x55a03, 0, 0, 0}, subtags{0x55d03, 0, 0, 0}},      // nxu: bpp
+	{subtags{0x56003, 0, 0, 0}, subtags{0x9b02, 0, 0, 0}},       // nya: ny
+	{subtags{0x56303, 0, 0, 0}, subtags{0x7702, 0, 0, 0}},       // oci: oc
+	{subtags{0x56603, 0, 0, 0}, subtags{0x7002, 0, 0, 0}},       // ojg: oj
+	{subtags{0x56903, 0, 0, 0}, subtags{0x7002, 0, 0, 0}},       // oji: oj
+	{subtags{0x56c03, 0, 0, 0}, subtags{0x9e02, 0, 0, 0}},       // ori: or
+	{subtags{0x56f03, 0, 0, 0}, subtags{0x1d102, 0, 0, 0}},      // orm: om
+	{subtags{0x57203, 0, 0, 0}, subtags{0x9e02, 0, 0, 0}},       // ory: or
+	{subtags{0x6803, 0, 0, 0}, subtags{0x6802, 0, 0, 0}},        // oss: os
+	{subtags{0x57503, 0, 0, 0}, subtags{0x2e403, 0, 0, 0}},      // oun: vaj
+	{subtags{0x57803, 0, 0, 0}, subtags{0xe002, 0, 0, 0}},       // pan: pa
+	{subtags{0x57b03, 0, 0, 0}, subtags{0x57e03, 0, 0, 0}},      // pat: kxr
+	{subtags{0xba03, 0, 0, 0}, subtags{0x5002, 0, 0, 0}},        // pbu: ps
+	{subtags{0x58103, 0, 0, 0}, subtags{0x50103, 0, 0, 0}},      // pcr: adx
+	{subtags{0x58403, 0, 0, 0}, subtags{0xe302, 0, 0, 0}},       // per: fa
+	{subtags{0x58703, 0, 0, 0}, subtags{0xe302, 0, 0, 0}},       // pes: fa
+	{subtags{0x58a03, 0, 0, 0}, subtags{0x1fb02, 0, 0, 0}},      // pli: pi
+	{subtags{0x58d03, 0, 0, 0}, subtags{0x4ae02, 0, 0, 0}},      // plt: mg
+	{subtags{0x59003, 0, 0, 0}, subtags{0x59303, 0, 0, 0}},      // pmc: huw
+	{subtags{0x59603, 0, 0, 0}, subtags{0x59903, 0, 0, 0}},      // pmk: crr
+	{subtags{0x59c03, 0, 0, 0}, subtags{0x59f03, 0, 0, 0}},      // pmu: phr
+	{subtags{0x5a203, 0, 0, 0}, subtags{0x5a503, 0, 0, 0}},      // pnb: lah
+	{subtags{0x5a803, 0, 0, 0}, subtags{0xc202, 0, 0, 0}},       // pol: pl
+	{subtags{0x5ab03, 0, 0, 0}, subtags{0x5ae02, 0, 0, 0}},      // por: pt
+	{subtags{0x5b003, 0, 0, 0}, subtags{0x5b303, 0, 0, 0}},      // ppa: bfy
+	{subtags{0x5b603, 0, 0, 0}, subtags{0x5b903, 0, 0, 0}},      // ppr: lcq
+	{subtags{0x5bc03, 0, 0, 0}, subtags{0xa602, 0, 0, 0}},       // prp: gu
+	{subtags{0x5bf03, 0, 0, 0}, subtags{0xe302, 0, 0x26302, 0}}, // prs: fa-AF
+	{subtags{0x5c203, 0, 0, 0}, subtags{0x5c503, 0, 0, 0}},      // pry: prt
+	{subtags{0x5c803, 0, 0, 0}, subtags{0x5002, 0, 0, 0}},       // pus: ps
+	{subtags{0x5cb03, 0, 0, 0}, subtags{0x5ce03, 0, 0, 0}},      // puz: pub
+	{subtags{0x5d103, 0, 0, 0}, subtags{0x1ff02, 0, 0, 0}},      // que: qu
+	{subtags{0x5d403, 0, 0, 0}, subtags{0x1ff02, 0, 0, 0}},      // quz: qu
+	{subtags{0x5d703, 0, 0, 0}, subtags{0x5da03, 0, 0, 0}},      // rmr: emx
+	{subtags{0x5dd03, 0, 0, 0}, subtags{0x4c803, 0, 0, 0}},      // rmy: rom
+	{subtags{0x5e003, 0, 0, 0}, subtags{0x11102, 0, 0, 0}},      // roh: rm
+	{subtags{0x5e303, 0, 0, 0}, subtags{0x4c802, 0, 0, 0}},      // ron: ro
+	{subtags{0x5e603, 0, 0, 0}, subtags{0x4c802, 0, 0, 0}},      // rum: ro
+	{subtags{0x51003, 0, 0, 0}, subtags{0xbd02, 0, 0, 0}},       // run: rn
+	{subtags{0x5e903, 0, 0, 0}, subtags{0x45902, 0, 0, 0}},      // rus: ru
+	{subtags{0x5ec03, 0, 0, 0}, subtags{0x2, 0, 0, 0}},          // sag: sg
+	{subtags{0x5ef03, 0, 0, 0}, subtags{0x6102, 0, 0, 0}},       // san: sa
+	{subtags{0x5f203, 0, 0, 0}, subtags{0x5f503, 0, 0, 0}},      // sap: aqt
+	{subtags{0x5f803, 0, 0, 0}, subtags{0x5fb03, 0, 0, 0}},      // sca: hle
+	{subtags{0x5fe03, 0, 0, 0}, subtags{0x5102, 0, 0, 0}},       // scc: sr
+	{subtags{0x60103, 0, 0, 0}, subtags{0x36902, 0, 0, 0}},      // scr: hr
+	{subtags{0x60403, 0, 0, 0}, subtags{0x60703, 0, 0, 0}},      // sgl: isk
+	{subtags{0x8002, 0, 0, 0}, subtags{0x5102, 0x34504, 0, 0}},  // sh: sr-Latn
+	{subtags{0x60a03, 0, 0, 0}, subtags{0x60d03, 0, 0, 0}},      // shl: mrh
+	{subtags{0x61003, 0, 0, 0}, subtags{0x4c02, 0, 0, 0}},       // sin: si
+	{subtags{0x61303, 0, 0, 0}, subtags{0x3c203, 0, 0, 0}},      // skk: oyb
+	{subtags{0x61603, 0, 0, 0}, subtags{0xa002, 0, 0, 0}},       // slk: sk
+	{subtags{0x61903, 0, 0, 0}, subtags{0xa002, 0, 0, 0}},       // slo: sk
+	{subtags{0x61c03, 0, 0, 0}, subtags{0x1502, 0, 0, 0}},       // slv: sl
+	{subtags{0x61f03, 0, 0, 0}, subtags{0x62203, 0, 0, 0}},      // smd: kmb
+	{subtags{0x62503, 0, 0, 0}, subtags{0x3302, 0, 0, 0}},       // sme: se
+	{subtags{0x62803, 0, 0, 0}, subtags{0x11a02, 0, 0, 0}},      // smo: sm
+	{subtags{0x62b03, 0, 0, 0}, subtags{0xb02, 0, 0, 0}},        // sna: sn
+	{subtags{0x53b03, 0, 0, 0}, subtags{0x18e03, 0, 0, 0}},      // snb: iba
+	{subtags{0x62e03, 0, 0, 0}, subtags{0x11402, 0, 0, 0}},      // snd: sd
+	{subtags{0x63103, 0, 0, 0}, subtags{0x63102, 0, 0, 0}},      // som: so
+	{subtags{0x63403, 0, 0, 0}, subtags{0x29c02, 0, 0, 0}},      // sot: st
+	{subtags{0x63703, 0, 0, 0}, subtags{0x1b802, 0, 0, 0}},      // spa: es
+	{subtags{0x63a03, 0, 0, 0}, subtags{0x63d03, 0, 0, 0}},      // spy: kln
+	{subtags{0x64003, 0, 0, 0}, subtags{0x10202, 0, 0, 0}},      // sqi: sq
+	{subtags{0x64303, 0, 0, 0}, subtags{0x1b902, 0, 0, 0}},      // src: sc
+	{subtags{0x64603, 0, 0, 0}, subtags{0x1b902, 0, 0, 0}},      // srd: sc
+	{subtags{0x64903, 0, 0, 0}, subtags{0x5102, 0, 0, 0}},       // srp: sr
+	{subtags{0x64c03, 0, 0, 0}, subtags{0x1902, 0, 0, 0}},       // ssw: ss
+	{subtags{0x64f03, 0, 0, 0}, subtags{0x44503, 0, 0, 0}},      // sul: sgd
+	{subtags{0x65203, 0, 0, 0}, subtags{0x65503, 0, 0, 0}},      // sum: ulw
+	{subtags{0x65803, 0, 0, 0}, subtags{0x64f02, 0, 0, 0}},      // sun: su
+	{subtags{0x65b03, 0, 0, 0}, subtags{0x5502, 0, 0, 0}},       // swa: sw
+	{subtags{0x65e03, 0, 0, 0}, subtags{0x5502, 0, 0x66102, 0}}, // swc: sw-CD
+	{subtags{0x66303, 0, 0, 0}, subtags{0x66602, 0, 0, 0}},      // swe: sv
+	{subtags{0x66803, 0, 0, 0}, subtags{0x5502, 0, 0, 0}},       // swh: sw
+	{subtags{0x66b03, 0, 0, 0}, subtags{0x66e03, 0, 0, 0}},      // szd: umi
+	{subtags{0x67103, 0, 0, 0}, subtags{0x67402, 0, 0, 0}},      // tah: ty
+	{subtags{0x67603, 0, 0, 0}, subtags{0xf202, 0, 0, 0}},       // tam: ta
+	{subtags{0x67903, 0, 0, 0}, subtags{0x67c02, 0, 0, 0}},      // tat: tt
+	{subtags{0x67e03, 0, 0, 0}, subtags{0x43a03, 0, 0, 0}},      // tdu: dtp
+	{subtags{0x28003, 0, 0, 0}, subtags{0x28002, 0, 0, 0}},      // tel: te
+	{subtags{0x68103, 0, 0, 0}, subtags{0x68403, 0, 0, 0}},      // tgg: bjp
+	{subtags{0x68703, 0, 0, 0}, subtags{0x8302, 0, 0, 0}},       // tgk: tg
+	{subtags{0x68a03, 0, 0, 0}, subtags{0x68d03, 0, 0, 0}},      // tgl: fil
+	{subtags{0x33e03, 0, 0, 0}, subtags{0x26902, 0, 0, 0}},      // tha: th
+	{subtags{0x69003, 0, 0, 0}, subtags{0x69303, 0, 0, 0}},      // thc: tpo
+	{subtags{0x69603, 0, 0, 0}, subtags{0x46c03, 0, 0, 0}},      // thw: ola
+	{subtags{0x69903, 0, 0, 0}, subtags{0x3c203, 0, 0, 0}},      // thx: oyb
+	{subtags{0x69c03, 0, 0, 0}, subtags{0x7602, 0, 0, 0}},       // tib: bo
+	{subtags{0x69f03, 0, 0, 0}, subtags{0x24103, 0, 0, 0}},      // tid: itd
+	{subtags{0x6a203, 0, 0, 0}, subtags{0x6a503, 0, 0, 0}},      // tie: ras
+	{subtags{0x6a803, 0, 0, 0}, subtags{0x32302, 0, 0, 0}},      // tir: ti
+	{subtags{0x6ab03, 0, 0, 0}, subtags{0x6ae03, 0, 0, 0}},      // tkk: twm
+	{subtags{0x6e02, 0, 0, 0}, subtags{0x68d03, 0, 0, 0}},       // tl: fil
+	{subtags{0x6b103, 0, 0, 0}, subtags{0x6b403, 0, 0, 0}},      // tlw: weo
+	{subtags{0x6b703, 0, 0, 0}, subtags{0x6ba03, 0, 0, 0}},      // tmk: tdg
+	{subtags{0x6bd03, 0, 0, 0}, subtags{0x6c003, 0, 0, 0}},      // tmp: tyj
+	{subtags{0x6c303, 0, 0, 0}, subtags{0x6c603, 0, 0, 0}},      // tne: kak
+	{subtags{0x6c903, 0, 0, 0}, subtags{0xe302, 0, 0x26302, 0}}, // tnf: fa-AF
+	{subtags{0x6cc03, 0, 0, 0}, subtags{0x6cc02, 0, 0, 0}},      // ton: to
+	{subtags{0x6cf03, 0, 0, 0}, subtags{0x6d203, 0, 0, 0}},      // tpw: tpn
+	{subtags{0x6d503, 0, 0, 0}, subtags{0x6d803, 0, 0, 0}},      // tsf: taj
+	{subtags{0x55803, 0, 0, 0}, subtags{0x34702, 0, 0, 0}},      // tsn: tn
+	{subtags{0x6db03, 0, 0, 0}, subtags{0x55802, 0, 0, 0}},      // tso: ts
+	{subtags{0x6de03, 0, 0, 0}, subtags{0x6e103, 0, 0, 0}},      // ttq: tmh
+	{subtags{0x6e403, 0, 0, 0}, subtags{0x3d902, 0, 0, 0}},      // tuk: tk
+	{subtags{0x6e703, 0, 0, 0}, subtags{0x43802, 0, 0, 0}},      // tur: tr
+	{subtags{0x4c402, 0, 0, 0}, subtags{0xac02, 0, 0, 0}},       // tw: ak
+	{subtags{0x6ea03, 0, 0, 0}, subtags{0xac02, 0, 0, 0}},       // twi: ak
+	{subtags{0x6ed03, 0, 0, 0}, subtags{0x2f802, 0, 0, 0}},      // uig: ug
+	{subtags{0x3dc03, 0, 0, 0}, subtags{0x3dc02, 0, 0, 0}},      // ukr: uk
+	{subtags{0x65303, 0, 0, 0}, subtags{0x6f003, 0, 0, 0}},      // umu: del
+	{subtags{0x57603, 0, 0, 0}, subtags{0x6f303, 0, 0, 0}},      // unp: wro
+	{subtags{0x6f603, 0, 0, 0}, subtags{0x6f903, 0, 0, 0}},      // uok: ema
+	{subtags{0x6fc03, 0, 0, 0}, subtags{0xbc02, 0, 0, 0}},       // urd: ur
+	{subtags{0x6ff03, 0, 0, 0}, subtags{0x33202, 0, 0, 0}},      // uzb: uz
+	{subtags{0x70203, 0, 0, 0}, subtags{0x33202, 0, 0, 0}},      // uzn: uz
+	{subtags{0x70503, 0, 0, 0}, subtags{0x12602, 0, 0, 0}},      // ven: ve
+	{subtags{0x70803, 0, 0, 0}, subtags{0x70802, 0, 0, 0}},      // vie: vi
+	{subtags{0x70b03, 0, 0, 0}, subtags{0x14802, 0, 0, 0}},      // vol: vo
+	{subtags{0x70e03, 0, 0, 0}, subtags{0x20a02, 0, 0, 0}},      // wel: cy
+	{subtags{0x71103, 0, 0, 0}, subtags{0x71403, 0, 0, 0}},      // wgw: wgb
+	{subtags{0x71703, 0, 0, 0}, subtags{0x71a03, 0, 0, 0}},      // wit: nol
+	{subtags{0x71d03, 0, 0, 0}, subtags{0x72003, 0, 0, 0}},      // wiw: nwo
+	{subtags{0x72303, 0, 0, 0}, subtags{0x65c02, 0, 0, 0}},      // wln: wa
+	{subtags{0x72603, 0, 0, 0}, subtags{0x72102, 0, 0, 0}},      // wol: wo
+	{subtags{0x72903, 0, 0, 0}, subtags{0x72c03, 0, 0, 0}},      // xba: cax
+	{subtags{0x72f03, 0, 0, 0}, subtags{0x36202, 0, 0, 0}},      // xho: xh
+	{subtags{0xb003, 0, 0, 0}, subtags{0x73203, 0, 0, 0}},       // xia: acn
+	{subtags{0x73503, 0, 0, 0}, subtags{0x73803, 0, 0, 0}},      // xkh: waw
+	{subtags{0x73b03, 0, 0, 0}, subtags{0x73e03, 0, 0, 0}},      // xpe: kpe
+	{subtags{0x74103, 0, 0, 0}, subtags{0x23003, 0, 0, 0}},      // xrq: dmw
+	{subtags{0x74403, 0, 0, 0}, subtags{0x74703, 0, 0, 0}},      // xsj: suj
+	{subtags{0x74a03, 0, 0, 0}, subtags{0x52203, 0, 0, 0}},      // xsl: den
+	{subtags{0x74d03, 0, 0, 0}, subtags{0x75003, 0, 0, 0}},      // xss: zko
+	{subtags{0x75303, 0, 0, 0}, subtags{0x1b403, 0, 0, 0}},      // ybd: rki
+	{subtags{0x75603, 0, 0, 0}, subtags{0x3c702, 0, 0, 0}},      // ydd: yi
+	{subtags{0x75903, 0, 0, 0}, subtags{0x75c03, 0, 0, 0}},      // yen: ynq
+	{subtags{0x75f03, 0, 0, 0}, subtags{0x3c702, 0, 0, 0}},      // yid: yi
+	{subtags{0x76203, 0, 0, 0}, subtags{0x76503, 0, 0, 0}},      // yiy: yrm
+	{subtags{0x12903, 0, 0, 0}, subtags{0x76803, 0, 0, 0}},      // yma: lrr
+	{subtags{0x76b03, 0, 0, 0}, subtags{0x4c003, 0, 0, 0}},      // ymt: mtm
+	{subtags{0x76e03, 0, 0, 0}, subtags{0x77103, 0, 0, 0}},      // yol: enm
+	{subtags{0x77403, 0, 0, 0}, subtags{0x57402, 0, 0, 0}},      // yor: yo
+	{subtags{0x77703, 0, 0, 0}, subtags{0x77a03, 0, 0, 0}},      // yos: zom
+	{subtags{0x77d03, 0, 0, 0}, subtags{0x78003, 0, 0, 0}},      // yuu: yug
+	{subtags{0x78303, 0, 0, 0}, subtags{0x78603, 0, 0, 0}},      // zai: zap
+	{subtags{0x78903, 0, 0, 0}, subtags{0xda02, 0, 0, 0}},       // zha: za
+	{subtags{0x78c03, 0, 0, 0}, subtags{0xa402, 0, 0, 0}},       // zho: zh
+	{subtags{0x78f03, 0, 0, 0}, subtags{0x79203, 0, 0, 0}},      // zir: scv
+	{subtags{0x79503, 0, 0, 0}, subtags{0x79803, 0, 0, 0}},      // zkb: kjh
+	{subtags{0x79b03, 0, 0, 0}, subtags{0x35f02, 0, 0, 0}},      // zsm: ms
+	{subtags{0x79e03, 0, 0, 0}, subtags{0x79e02, 0, 0, 0}},      // zul: zu
+	{subtags{0x7a103, 0, 0, 0}, subtags{0xda02, 0, 0, 0}},       // zyb: za
+	{subtags{0, 0x7a404, 0, 0}, subtags{0, 0x7a804, 0, 0}},      // und-Qaai: und-Zinh
+	{subtags{0, 0, 0x7ac03, 0}, subtags{0, 0, 0x26302, 0}},      // und-004: und-AF
+	{subtags{0, 0, 0x7af03, 0}, subtags{0, 0, 0x7b202, 0}},      // und-008: und-AL
+	{subtags{0, 0, 0x7b403, 0}, subtags{0, 0, 0x7b702, 0}},      // und-010: und-AQ
+	{subtags{0, 0, 0x7b903, 0}, subtags{0, 0, 0x7bc02, 0}},      // und-012: und-DZ
+	{subtags{0, 0, 0x7be03, 0}, subtags{0, 0, 0x7c102, 0}},      // und-016: und-AS
+	{subtags{0, 0, 0x7c303, 0}, subtags{0, 0, 0x7c602, 0}},      // und-020: und-AD
+	{subtags{0, 0, 0x7c803, 0}, subtags{0, 0, 0x7cb02, 0}},      // und-024: und-AO
+	{subtags{0, 0, 0x7cd03, 0}, subtags{0, 0, 0x7d002, 0}},      // und-028: und-AG
+	{subtags{0, 0, 0x7d203, 0}, subtags{0, 0, 0x7d502, 0}},      // und-031: und-AZ
+	{subtags{0, 0, 0x7d703, 0}, subtags{0, 0, 0x7da02, 0}},      // und-032: und-AR
+	{subtags{0, 0, 0x7dc03, 0}, subtags{0, 0, 0x7df02, 0}},      // und-036: und-AU
+	{subtags{0, 0, 0x7ad03, 0}, subtags{0, 0, 0x7e102, 0}},      // und-040: und-AT
+	{subtags{0, 0, 0x7e303, 0}, subtags{0, 0, 0x7e602, 0}},      // und-044: und-BS
+	{subtags{0, 0, 0x7e803, 0}, subtags{0, 0, 0x7eb02, 0}},      // und-048: und-BH
+	{subtags{0, 0, 0x7ed03, 0}, subtags{0, 0, 0x7f002, 0}},      // und-050: und-BD
+	{subtags{0, 0, 0x7f203, 0}, subtags{0, 0, 0x7f502, 0}},      // und-051: und-AM
+	{subtags{0, 0, 0x7f703, 0}, subtags{0, 0, 0x7fa02, 0}},      // und-052: und-BB
+	{subtags{0, 0, 0x7fc03, 0}, subtags{0, 0, 0x7ff02, 0}},      // und-056: und-BE
+	{subtags{0, 0, 0x80103, 0}, subtags{0, 0, 0x80402, 0}},      // und-060: und-BM
+	{subtags{0, 0, 0x80603, 0}, subtags{0, 0, 0x80907, 0}},      // und-062: und-034, 143
+	{subtags{0, 0, 0x81003, 0}, subtags{0, 0, 0x81302, 0}},      // und-064: und-BT
+	{subtags{0, 0, 0x81503, 0}, subtags{0, 0, 0x81802, 0}},      // und-068: und-BO
+	{subtags{0, 0, 0x81a03, 0}, subtags{0, 0, 0x81d02, 0}},      // und-070: und-BA
+	{subtags{0, 0, 0x81f03, 0}, subtags{0, 0, 0x82202, 0}},      // und-072: und-BW
+	{subtags{0, 0, 0x82403, 0}, subtags{0, 0, 0x82702, 0}},      // und-074: und-BV
+	{subtags{0, 0, 0x82903, 0}, subtags{0, 0, 0x302, 0}},        // und-076: und-BR
+	{subtags{0, 0, 0x82c03, 0}, subtags{0, 0, 0x82f02, 0}},      // und-084: und-BZ
+	{subtags{0, 0, 0x83103, 0}, subtags{0, 0, 0x83402, 0}},      // und-086: und-IO
+	{subtags{0, 0, 0x83603, 0}, subtags{0, 0, 0x83902, 0}},      // und-090: und-SB
+	{subtags{0, 0, 0x83b03, 0}, subtags{0, 0, 0x83e02, 0}},      // und-092: und-VG
+	{subtags{0, 0, 0x84003, 0}, subtags{0, 0, 0x84302, 0}},      // und-096: und-BN
+	{subtags{0, 0, 0x84503, 0}, subtags{0, 0, 0x84802, 0}},      // und-100: und-BG
+	{subtags{0, 0, 0x84a03, 0}, subtags{0, 0, 0x84d02, 0}},      // und-104: und-MM
+	{subtags{0, 0, 0x84f03, 0}, subtags{0, 0, 0x85202, 0}},      // und-108: und-BI
+	{subtags{0, 0, 0x85403, 0}, subtags{0, 0, 0x85702, 0}},      // und-112: und-BY
+	{subtags{0, 0, 0x85903, 0}, subtags{0, 0, 0x85c02, 0}},      // und-116: und-KH
+	{subtags{0, 0, 0x85e03, 0}, subtags{0, 0, 0x86102, 0}},      // und-120: und-CM
+	{subtags{0, 0, 0x86303, 0}, subtags{0, 0, 0x86602, 0}},      // und-124: und-CA
+	{subtags{0, 0, 0x86803, 0}, subtags{0, 0, 0x86b02, 0}},      // und-132: und-CV
+	{subtags{0, 0, 0x86d03, 0}, subtags{0, 0, 0x87002, 0}},      // und-136: und-KY
+	{subtags{0, 0, 0x87203, 0}, subtags{0, 0, 0x87502, 0}},      // und-140: und-CF
+	{subtags{0, 0, 0x87703, 0}, subtags{0, 0, 0x87a02, 0}},      // und-144: und-LK
+	{subtags{0, 0, 0x87c03, 0}, subtags{0, 0, 0x87f02, 0}},      // und-148: und-TD
+	{subtags{0, 0, 0x88103, 0}, subtags{0, 0, 0x88402, 0}},      // und-152: und-CL
+	{subtags{0, 0, 0x88603, 0}, subtags{0, 0, 0x88902, 0}},      // und-156: und-CN
+	{subtags{0, 0, 0x88b03, 0}, subtags{0, 0, 0x88e02, 0}},      // und-158: und-TW
+	{subtags{0, 0, 0x89003, 0}, subtags{0, 0, 0x89302, 0}},      // und-162: und-CX
+	{subtags{0, 0, 0x89503, 0}, subtags{0, 0, 0x89802, 0}},      // und-166: und-CC
+	{subtags{0, 0, 0x89a03, 0}, subtags{0, 0, 0x802, 0}},        // und-170: und-CO
+	{subtags{0, 0, 0x89d03, 0}, subtags{0, 0, 0x8a023, 0}},      // und-172: und-RU, AM, AZ, BY, GE, KG, KZ, MD, TJ, TM, UA, UZ
+	{subtags{0, 0, 0x8c303, 0}, subtags{0, 0, 0x8c602, 0}},      // und-174: und-KM
+	{subtags{0, 0, 0x8c803, 0}, subtags{0, 0, 0x8cb02, 0}},      // und-175: und-YT
+	{subtags{0, 0, 0x8cd03, 0}, subtags{0, 0, 0x8d002, 0}},      // und-178: und-CG
+	{subtags{0, 0, 0x8d203, 0}, subtags{0, 0, 0x66102, 0}},      // und-180: und-CD
+	{subtags{0, 0, 0x8d503, 0}, subtags{0, 0, 0x8d802, 0}},      // und-184: und-CK
+	{subtags{0, 0, 0x8da03, 0}, subtags{0, 0, 0x8dd02, 0}},      // und-188: und-CR
+	{subtags{0, 0, 0x8df03, 0}, subtags{0, 0, 0x8e202, 0}},      // und-191: und-HR
+	{subtags{0, 0, 0x8e403, 0}, subtags{0, 0, 0x8e702, 0}},      // und-192: und-CU
+	{subtags{0, 0, 0x8e903, 0}, subtags{0, 0, 0x8ec02, 0}},      // und-196: und-CY
+	{subtags{0, 0, 0x8ee03, 0}, subtags{0, 0, 0x8f105, 0}},      // und-200: und-CZ, SK
+	{subtags{0, 0, 0x80803, 0}, subtags{0, 0, 0x8f102, 0}},      // und-203: und-CZ
+	{subtags{0, 0, 0x8f603, 0}, subtags{0, 0, 0x8f902, 0}},      // und-204: und-BJ
+	{subtags{0, 0, 0x8fb03, 0}, subtags{0, 0, 0x1202, 0}},       // und-208: und-DK
+	{subtags{0, 0, 0x8fe03, 0}, subtags{0, 0, 0x90102, 0}},      // und-212: und-DM
+	{subtags{0, 0, 0x90303, 0}, subtags{0, 0, 0x90602, 0}},      // und-214: und-DO
+	{subtags{0, 0, 0x90803, 0}, subtags{0, 0, 0x90b02, 0}},      // und-218: und-EC
+	{subtags{0, 0, 0x90d03, 0}, subtags{0, 0, 0x91002, 0}},      // und-222: und-SV
+	{subtags{0, 0, 0x91203, 0}, subtags{0, 0, 0x91502, 0}},      // und-226: und-GQ
+	{subtags{0, 0, 0x91703, 0}, subtags{0, 0, 0x91a02, 0}},      // und-230: und-ET
+	{subtags{0, 0, 0x91c03, 0}, subtags{0, 0, 0x91a02, 0}},      // und-231: und-ET
+	{subtags{0, 0, 0x91f03, 0}, subtags{0, 0, 0x92202, 0}},      // und-232: und-ER
+	{subtags{0, 0, 0x92403, 0}, subtags{0, 0, 0x92702, 0}},      // und-233: und-EE
+	{subtags{0, 0, 0x92903, 0}, subtags{0, 0, 0x92c02, 0}},      // und-234: und-FO
+	{subtags{0, 0, 0x92e03, 0}, subtags{0, 0, 0x93102, 0}},      // und-238: und-FK
+	{subtags{0, 0, 0x93303, 0}, subtags{0, 0, 0x93602, 0}},      // und-239: und-GS
+	{subtags{0, 0, 0x93803, 0}, subtags{0, 0, 0x93b02, 0}},      // und-242: und-FJ
+	{subtags{0, 0, 0x93d03, 0}, subtags{0, 0, 0x94002, 0}},      // und-246: und-FI
+	{subtags{0, 0, 0x94203, 0}, subtags{0, 0, 0x94502, 0}},      // und-248: und-AX
+	{subtags{0, 0, 0x94703, 0}, subtags{0, 0, 0x1c02, 0}},       // und-249: und-FR
+	{subtags{0, 0, 0x94a03, 0}, subtags{0, 0, 0x1c02, 0}},       // und-250: und-FR
+	{subtags{0, 0, 0x94d03, 0}, subtags{0, 0, 0x95002, 0}},      // und-254: und-GF
+	{subtags{0, 0, 0x95203, 0}, subtags{0, 0, 0x95502, 0}},      // und-258: und-PF
+	{subtags{0, 0, 0x95703, 0}, subtags{0, 0, 0x95a02, 0}},      // und-260: und-TF
+	{subtags{0, 0, 0x95c03, 0}, subtags{0, 0, 0x95f02, 0}},      // und-262: und-DJ
+	{subtags{0, 0, 0x96103, 0}, subtags{0, 0, 0x96402, 0}},      // und-266: und-GA
+	{subtags{0, 0, 0x96603, 0}, subtags{0, 0, 0x8ac02, 0}},      // und-268: und-GE
+	{subtags{0, 0, 0x96903, 0}, subtags{0, 0, 0x96c02, 0}},      // und-270: und-GM
+	{subtags{0, 0, 0x96e03, 0}, subtags{0, 0, 0x97102, 0}},      // und-275: und-PS
+	{subtags{0, 0, 0x97303, 0}, subtags{0, 0, 0xd02, 0}},        // und-276: und-DE
+	{subtags{0, 0, 0x97603, 0}, subtags{0, 0, 0xd02, 0}},        // und-278: und-DE
+	{subtags{0, 0, 0x97903, 0}, subtags{0, 0, 0xd02, 0}},        // und-280: und-DE
+	{subtags{0, 0, 0x97c03, 0}, subtags{0, 0, 0x97f02, 0}},      // und-288: und-GH
+	{subtags{0, 0, 0x98103, 0}, subtags{0, 0, 0x98402, 0}},      // und-292: und-GI
+	{subtags{0, 0, 0x98603, 0}, subtags{0, 0, 0x98902, 0}},      // und-296: und-KI
+	{subtags{0, 0, 0x98b03, 0}, subtags{0, 0, 0x2602, 0}},       // und-300: und-GR
+	{subtags{0, 0, 0x98e03, 0}, subtags{0, 0, 0x99102, 0}},      // und-304: und-GL
+	{subtags{0, 0, 0x99303, 0}, subtags{0, 0, 0x99602, 0}},      // und-308: und-GD
+	{subtags{0, 0, 0x91d03, 0}, subtags{0, 0, 0x99802, 0}},      // und-312: und-GP
+	{subtags{0, 0, 0x99a03, 0}, subtags{0, 0, 0x99d02, 0}},      // und-316: und-GU
+	{subtags{0, 0, 0x99f03, 0}, subtags{0, 0, 0x9a202, 0}},      // und-320: und-GT
+	{subtags{0, 0, 0x9a403, 0}, subtags{0, 0, 0x9a702, 0}},      // und-324: und-GN
+	{subtags{0, 0, 0x9a903, 0}, subtags{0, 0, 0x9ac02, 0}},      // und-328: und-GY
+	{subtags{0, 0, 0x9ae03, 0}, subtags{0, 0, 0x9b102, 0}},      // und-332: und-HT
+	{subtags{0, 0, 0x9b303, 0}, subtags{0, 0, 0x9b602, 0}},      // und-334: und-HM
+	{subtags{0, 0, 0x9b803, 0}, subtags{0, 0, 0x9bb02, 0}},      // und-336: und-VA
+	{subtags{0, 0, 0x9bd03, 0}, subtags{0, 0, 0x9c002, 0}},      // und-340: und-HN
+	{subtags{0, 0, 0x9c203, 0}, subtags{0, 0, 0x9c502, 0}},      // und-344: und-HK
+	{subtags{0, 0, 0x9c703, 0}, subtags{0, 0, 0x9ca02, 0}},      // und-348: und-HU
+	{subtags{0, 0, 0x9cc03, 0}, subtags{0, 0, 0x9cf02, 0}},      // und-352: und-IS
+	{subtags{0, 0, 0x9d103, 0}, subtags{0, 0, 0x9d402, 0}},      // und-356: und-IN
+	{subtags{0, 0, 0x9d603, 0}, subtags{0, 0, 0x9d902, 0}},      // und-360: und-ID
+	{subtags{0, 0, 0x9db03, 0}, subtags{0, 0, 0x9de02, 0}},      // und-364: und-IR
+	{subtags{0, 0, 0x9e003, 0}, subtags{0, 0, 0x9e302, 0}},      // und-368: und-IQ
+	{subtags{0, 0, 0x9e503, 0}, subtags{0, 0, 0x2b02, 0}},       // und-372: und-IE
+	{subtags{0, 0, 0x9e803, 0}, subtags{0, 0, 0x9eb02, 0}},      // und-376: und-IL
+	{subtags{0, 0, 0x9ed03, 0}, subtags{0, 0, 0x3002, 0}},       // und-380: und-IT
+	{subtags{0, 0, 0x9f003, 0}, subtags{0, 0, 0x9f302, 0}},      // und-384: und-CI
+	{subtags{0, 0, 0x9f503, 0}, subtags{0, 0, 0x9f802, 0}},      // und-388: und-JM
+	{subtags{0, 0, 0x9fa03, 0}, subtags{0, 0, 0x3502, 0}},       // und-392: und-JP
+	{subtags{0, 0, 0x9fd03, 0}, subtags{0, 0, 0x8b202, 0}},      // und-398: und-KZ
+	{subtags{0, 0, 0x7ae03, 0}, subtags{0, 0, 0xa0002, 0}},      // und-400: und-JO
+	{subtags{0, 0, 0xa0203, 0}, subtags{0, 0, 0xa0502, 0}},      // und-404: und-KE
+	{subtags{0, 0, 0xa0703, 0}, subtags{0, 0, 0xa0a02, 0}},      // und-408: und-KP
+	{subtags{0, 0, 0xa0c03, 0}, subtags{0, 0, 0xa0f02, 0}},      // und-410: und-KR
+	{subtags{0, 0, 0xa1103, 0}, subtags{0, 0, 0xa1402, 0}},      // und-414: und-KW
+	{subtags{0, 0, 0xa1603, 0}, subtags{0, 0, 0x8af02, 0}},      // und-417: und-KG
+	{subtags{0, 0, 0xa1903, 0}, subtags{0, 0, 0xa1c02, 0}},      // und-418: und-LA
+	{subtags{0, 0, 0xa1e03, 0}, subtags{0, 0, 0xa2102, 0}},      // und-422: und-LB
+	{subtags{0, 0, 0xa2303, 0}, subtags{0, 0, 0xa2602, 0}},      // und-426: und-LS
+	{subtags{0, 0, 0xa2803, 0}, subtags{0, 0, 0xa2b02, 0}},      // und-428: und-LV
+	{subtags{0, 0, 0x80e03, 0}, subtags{0, 0, 0xa2d02, 0}},      // und-430: und-LR
+	{subtags{0, 0, 0xa2f03, 0}, subtags{0, 0, 0xa3202, 0}},      // und-434: und-LY
+	{subtags{0, 0, 0xa3403, 0}, subtags{0, 0, 0xa3702, 0}},      // und-438: und-LI
+	{subtags{0, 0, 0xa3903, 0}, subtags{0, 0, 0xa3c02, 0}},      // und-440: und-LT
+	{subtags{0, 0, 0xa3e03, 0}, subtags{0, 0, 0xa4102, 0}},      // und-442: und-LU
+	{subtags{0, 0, 0xa4303, 0}, subtags{0, 0, 0xa4602, 0}},      // und-446: und-MO
+	{subtags{0, 0, 0xa4803, 0}, subtags{0, 0, 0xa4b02, 0}},      // und-450: und-MG
+	{subtags{0, 0, 0xa4d03, 0}, subtags{0, 0, 0xa5002, 0}},      // und-454: und-MW
+	{subtags{0, 0, 0xa5203, 0}, subtags{0, 0, 0xa5502, 0}},      // und-458: und-MY
+	{subtags{0, 0, 0xa5703, 0}, subtags{0, 0, 0xa5a02, 0}},      // und-462: und-MV
+	{subtags{0, 0, 0xa5c03, 0}, subtags{0, 0, 0xa5f02, 0}},      // und-466: und-ML
+	{subtags{0, 0, 0xa6103, 0}, subtags{0, 0, 0xa6402, 0}},      // und-470: und-MT
+	{subtags{0, 0, 0xa6603, 0}, subtags{0, 0, 0xa6902, 0}},      // und-474: und-MQ
+	{subtags{0, 0, 0xa6b03, 0}, subtags{0, 0, 0xa6e02, 0}},      // und-478: und-MR
+	{subtags{0, 0, 0xa7003, 0}, subtags{0, 0, 0xa7302, 0}},      // und-480: und-MU
+	{subtags{0, 0, 0xa7503, 0}, subtags{0, 0, 0x3a02, 0}},       // und-484: und-MX
+	{subtags{0, 0, 0x94803, 0}, subtags{0, 0, 0xa7802, 0}},      // und-492: und-MC
+	{subtags{0, 0, 0xa7a03, 0}, subtags{0, 0, 0xa7d02, 0}},      // und-496: und-MN
+	{subtags{0, 0, 0xa7f03, 0}, subtags{0, 0, 0x8b502, 0}},      // und-498: und-MD
+	{subtags{0, 0, 0xa8203, 0}, subtags{0, 0, 0x1ee02, 0}},      // und-499: und-ME
+	{subtags{0, 0, 0xa8503, 0}, subtags{0, 0, 0xa8802, 0}},      // und-500: und-MS
+	{subtags{0, 0, 0xa8a03, 0}, subtags{0, 0, 0xa8d02, 0}},      // und-504: und-MA
+	{subtags{0, 0, 0xa8f03, 0}, subtags{0, 0, 0xa9202, 0}},      // und-508: und-MZ
+	{subtags{0, 0, 0xa9403, 0}, subtags{0, 0, 0xa9702, 0}},      // und-512: und-OM
+	{subtags{0, 0, 0xa9903, 0}, subtags{0, 0, 0xa9c02, 0}},      // und-516: und-NA
+	{subtags{0, 0, 0xa9e03, 0}, subtags{0, 0, 0xaa102, 0}},      // und-520: und-NR
+	{subtags{0, 0, 0xaa303, 0}, subtags{0, 0, 0xaa602, 0}},      // und-524: und-NP
+	{subtags{0, 0, 0xaa803, 0}, subtags{0, 0, 0x4402, 0}},       // und-528: und-NL
+	{subtags{0, 0, 0xaab03, 0}, subtags{0, 0, 0xaae08, 0}},      // und-530: und-CW, SX, BQ
+	{subtags{0, 0, 0xab603, 0}, subtags{0, 0, 0xaae02, 0}},      // und-531: und-CW
+	{subtags{0, 0, 0xab903, 0}, subtags{0, 0, 0xaae08, 0}},      // und-532: und-CW, SX, BQ
+	{subtags{0, 0, 0xabc03, 0}, subtags{0, 0, 0xabf02, 0}},      // und-533: und-AW
+	{subtags{0, 0, 0xac103, 0}, subtags{0, 0, 0xab102, 0}},      // und-534: und-SX
+	{subtags{0, 0, 0xac403, 0}, subtags{0, 0, 0xab402, 0}},      // und-535: und-BQ
+	{subtags{0, 0, 0xac703, 0}, subtags{0, 0, 0xaca05, 0}},      // und-536: und-SA, IQ
+	{subtags{0, 0, 0xacf03, 0}, subtags{0, 0, 0xad202, 0}},      // und-540: und-NC
+	{subtags{0, 0, 0xad403, 0}, subtags{0, 0, 0xad702, 0}},      // und-548: und-VU
+	{subtags{0, 0, 0xad903, 0}, subtags{0, 0, 0xadc02, 0}},      // und-554: und-NZ
+	{subtags{0, 0, 0xade03, 0}, subtags{0, 0, 0x3f02, 0}},       // und-558: und-NI
+	{subtags{0, 0, 0xae103, 0}, subtags{0, 0, 0xae402, 0}},      // und-562: und-NE
+	{subtags{0, 0, 0xae603, 0}, subtags{0, 0, 0xae902, 0}},      // und-566: und-NG
+	{subtags{0, 0, 0xaeb03, 0}, subtags{0, 0, 0xaee02, 0}},      // und-570: und-NU
+	{subtags{0, 0, 0xaf003, 0}, subtags{0, 0, 0xaf302, 0}},      // und-574: und-NF
+	{subtags{0, 0, 0xaf503, 0}, subtags{0, 0, 0x4902, 0}},       // und-578: und-NO
+	{subtags{0, 0, 0xaf803, 0}, subtags{0, 0, 0xafb02, 0}},      // und-580: und-MP
+	{subtags{0, 0, 0xafd03, 0}, subtags{0, 0, 0xb0002, 0}},      // und-581: und-UM
+	{subtags{0, 0, 0xb0203, 0}, subtags{0, 0, 0xb050b, 0}},      // und-582: und-FM, MH, MP, PW
+	{subtags{0, 0, 0xb1003, 0}, subtags{0, 0, 0xb0502, 0}},      // und-583: und-FM
+	{subtags{0, 0, 0xb1303, 0}, subtags{0, 0, 0xb0802, 0}},      // und-584: und-MH
+	{subtags{0, 0, 0xadf03, 0}, subtags{0, 0, 0xb0e02, 0}},      // und-585: und-PW
+	{subtags{0, 0, 0xb1603, 0}, subtags{0, 0, 0xb1902, 0}},      // und-586: und-PK
+	{subtags{0, 0, 0xb1b03, 0}, subtags{0, 0, 0xb1e02, 0}},      // und-591: und-PA
+	{subtags{0, 0, 0xb2003, 0}, subtags{0, 0, 0xb2302, 0}},      // und-598: und-PG
+	{subtags{0, 0, 0xb2503, 0}, subtags{0, 0, 0xb2802, 0}},      // und-600: und-PY
+	{subtags{0, 0, 0xb2a03, 0}, subtags{0, 0, 0xb2d02, 0}},      // und-604: und-PE
+	{subtags{0, 0, 0x82b03, 0}, subtags{0, 0, 0xb2f02, 0}},      // und-608: und-PH
+	{subtags{0, 0, 0xb3103, 0}, subtags{0, 0, 0xb3402, 0}},      // und-612: und-PN
+	{subtags{0, 0, 0xb3603, 0}, subtags{0, 0, 0xb3902, 0}},      // und-616: und-PL
+	{subtags{0, 0, 0x80703, 0}, subtags{0, 0, 0x4e02, 0}},       // und-620: und-PT
+	{subtags{0, 0, 0xb3b03, 0}, subtags{0, 0, 0xb3e02, 0}},      // und-624: und-GW
+	{subtags{0, 0, 0xb4003, 0}, subtags{0, 0, 0xb4302, 0}},      // und-626: und-TL
+	{subtags{0, 0, 0xb4503, 0}, subtags{0, 0, 0xb4802, 0}},      // und-630: und-PR
+	{subtags{0, 0, 0xb4a03, 0}, subtags{0, 0, 0xb4d02, 0}},      // und-634: und-QA
+	{subtags{0, 0, 0xb4f03, 0}, subtags{0, 0, 0xb5202, 0}},      // und-638: und-RE
+	{subtags{0, 0, 0xb5403, 0}, subtags{0, 0, 0xb5702, 0}},      // und-642: und-RO
+	{subtags{0, 0, 0xb5903, 0}, subtags{0, 0, 0x8a002, 0}},      // und-643: und-RU
+	{subtags{0, 0, 0xb5c03, 0}, subtags{0, 0, 0xb5f02, 0}},      // und-646: und-RW
+	{subtags{0, 0, 0xb6103, 0}, subtags{0, 0, 0xb6402, 0}},      // und-652: und-BL
+	{subtags{0, 0, 0xb6603, 0}, subtags{0, 0, 0xb6902, 0}},      // und-654: und-SH
+	{subtags{0, 0, 0xb6b03, 0}, subtags{0, 0, 0xb6e02, 0}},      // und-659: und-KN
+	{subtags{0, 0, 0xb7003, 0}, subtags{0, 0, 0xb7302, 0}},      // und-660: und-AI
+	{subtags{0, 0, 0xb7503, 0}, subtags{0, 0, 0xb7802, 0}},      // und-662: und-LC
+	{subtags{0, 0, 0xb7a03, 0}, subtags{0, 0, 0xb7d02, 0}},      // und-663: und-MF
+	{subtags{0, 0, 0xb7f03, 0}, subtags{0, 0, 0xb8202, 0}},      // und-666: und-PM
+	{subtags{0, 0, 0xb8403, 0}, subtags{0, 0, 0xb8702, 0}},      // und-670: und-VC
+	{subtags{0, 0, 0xb8903, 0}, subtags{0, 0, 0xb8c02, 0}},      // und-674: und-SM
+	{subtags{0, 0, 0xb8e03, 0}, subtags{0, 0, 0xb9102, 0}},      // und-678: und-ST
+	{subtags{0, 0, 0x96703, 0}, subtags{0, 0, 0xaca02, 0}},      // und-682: und-SA
+	{subtags{0, 0, 0xb9303, 0}, subtags{0, 0, 0xb9602, 0}},      // und-686: und-SN
+	{subtags{0, 0, 0xb9803, 0}, subtags{0, 0, 0xb9b02, 0}},      // und-688: und-RS
+	{subtags{0, 0, 0xb9d03, 0}, subtags{0, 0, 0xba002, 0}},      // und-690: und-SC
+	{subtags{0, 0, 0xba203, 0}, subtags{0, 0, 0xba502, 0}},      // und-694: und-SL
+	{subtags{0, 0, 0xba703, 0}, subtags{0, 0, 0xbaa02, 0}},      // und-702: und-SG
+	{subtags{0, 0, 0xbac03, 0}, subtags{0, 0, 0x8f402, 0}},      // und-703: und-SK
+	{subtags{0, 0, 0xbaf03, 0}, subtags{0, 0, 0xbb202, 0}},      // und-704: und-VN
+	{subtags{0, 0, 0xbb403, 0}, subtags{0, 0, 0xbb702, 0}},      // und-705: und-SI
+	{subtags{0, 0, 0xbb903, 0}, subtags{0, 0, 0xbbc02, 0}},      // und-706: und-SO
+	{subtags{0, 0, 0xbbe03, 0}, subtags{0, 0, 0x5d02, 0}},       // und-710: und-ZA
+	{subtags{0, 0, 0xbc103, 0}, subtags{0, 0, 0xbc402, 0}},      // und-716: und-ZW
+	{subtags{0, 0, 0xbc603, 0}, subtags{0, 0, 0xbc902, 0}},      // und-720: und-YE
+	{subtags{0, 0, 0xbcb03, 0}, subtags{0, 0, 0x1702, 0}},       // und-724: und-ES
+	{subtags{0, 0, 0xbce03, 0}, subtags{0, 0, 0xbd102, 0}},      // und-728: und-SS
+	{subtags{0, 0, 0xbd303, 0}, subtags{0, 0, 0xbd602, 0}},      // und-729: und-SD
+	{subtags{0, 0, 0xbd803, 0}, subtags{0, 0, 0xbdb02, 0}},      // und-732: und-EH
+	{subtags{0, 0, 0xbdd03, 0}, subtags{0, 0, 0xbd602, 0}},      // und-736: und-SD
+	{subtags{0, 0, 0xbe003, 0}, subtags{0, 0, 0xbe302, 0}},      // und-740: und-SR
+	{subtags{0, 0, 0xbe503, 0}, subtags{0, 0, 0xbe802, 0}},      // und-744: und-SJ
+	{subtags{0, 0, 0xbea03, 0}, subtags{0, 0, 0xbed02, 0}},      // und-748: und-SZ
+	{subtags{0, 0, 0xbef03, 0}, subtags{0, 0, 0x5302, 0}},       // und-752: und-SE
+	{subtags{0, 0, 0xbf203, 0}, subtags{0, 0, 0xbf502, 0}},      // und-756: und-CH
+	{subtags{0, 0, 0x82a03, 0}, subtags{0, 0, 0xbf702, 0}},      // und-760: und-SY
+	{subtags{0, 0, 0x97403, 0}, subtags{0, 0, 0x8b802, 0}},      // und-762: und-TJ
+	{subtags{0, 0, 0xbf903, 0}, subtags{0, 0, 0xbfc02, 0}},      // und-764: und-TH
+	{subtags{0, 0, 0xbfe03, 0}, subtags{0, 0, 0xc0102, 0}},      // und-768: und-TG
+	{subtags{0, 0, 0xc0303, 0}, subtags{0, 0, 0xc0602, 0}},      // und-772: und-TK
+	{subtags{0, 0, 0xc0803, 0}, subtags{0, 0, 0xc0b02, 0}},      // und-776: und-TO
+	{subtags{0, 0, 0xc0d03, 0}, subtags{0, 0, 0xc1002, 0}},      // und-780: und-TT
+	{subtags{0, 0, 0xc1203, 0}, subtags{0, 0, 0xc1502, 0}},      // und-784: und-AE
+	{subtags{0, 0, 0xc1703, 0}, subtags{0, 0, 0xc1a02, 0}},      // und-788: und-TN
+	{subtags{0, 0, 0xc1c03, 0}, subtags{0, 0, 0xc1f02, 0}},      // und-792: und-TR
+	{subtags{0, 0, 0xc2103, 0}, subtags{0, 0, 0x8bb02, 0}},      // und-795: und-TM
+	{subtags{0, 0, 0xc2403, 0}, subtags{0, 0, 0xc2702, 0}},      // und-796: und-TC
+	{subtags{0, 0, 0xc2903, 0}, subtags{0, 0, 0xc2c02, 0}},      // und-798: und-TV
+	{subtags{0, 0, 0xc2e03, 0}, subtags{0, 0, 0xc3102, 0}},      // und-800: und-UG
+	{subtags{0, 0, 0xc3303, 0}, subtags{0, 0, 0x7e002, 0}},      // und-804: und-UA
+	{subtags{0, 0, 0xc3603, 0}, subtags{0, 0, 0xc3902, 0}},      // und-807: und-MK
+	{subtags{0, 0, 0xc3b03, 0}, subtags{0, 0, 0xc3e2c, 0}},      // und-810: und-RU, AM, AZ, BY, EE, GE, KZ, KG, LV, LT, MD, TJ, TM, UA, UZ
+	{subtags{0, 0, 0xc6a03, 0}, subtags{0, 0, 0xc6d02, 0}},      // und-818: und-EG
+	{subtags{0, 0, 0xc6f03, 0}, subtags{0, 0, 0x2102, 0}},       // und-826: und-GB
+	{subtags{0, 0, 0xc7203, 0}, subtags{0, 0, 0xc7505, 0}},      // und-830: und-JE, GG
+	{subtags{0, 0, 0xc7a03, 0}, subtags{0, 0, 0xc7802, 0}},      // und-831: und-GG
+	{subtags{0, 0, 0xc7d03, 0}, subtags{0, 0, 0xc7502, 0}},      // und-832: und-JE
+	{subtags{0, 0, 0xc8003, 0}, subtags{0, 0, 0xc8302, 0}},      // und-833: und-IM
+	{subtags{0, 0, 0xc8503, 0}, subtags{0, 0, 0xc8802, 0}},      // und-834: und-TZ
+	{subtags{0, 0, 0xc8a03, 0}, subtags{0, 0, 0x5802, 0}},       // und-840: und-US
+	{subtags{0, 0, 0xc8d03, 0}, subtags{0, 0, 0xc9002, 0}},      // und-850: und-VI
+	{subtags{0, 0, 0xc9203, 0}, subtags{0, 0, 0xc9502, 0}},      // und-854: und-BF
+	{subtags{0, 0, 0xaf703, 0}, subtags{0, 0, 0xc9702, 0}},      // und-858: und-UY
+	{subtags{0, 0, 0xc9903, 0}, subtags{0, 0, 0x8c102, 0}},      // und-860: und-UZ
+	{subtags{0, 0, 0xc9c03, 0}, subtags{0, 0, 0xc9f02, 0}},      // und-862: und-VE
+	{subtags{0, 0, 0xca103, 0}, subtags{0, 0, 0xca402, 0}},      // und-876: und-WF
+	{subtags{0, 0, 0xca603, 0}, subtags{0, 0, 0xca902, 0}},      // und-882: und-WS
+	{subtags{0, 0, 0xcab03, 0}, subtags{0, 0, 0xbc902, 0}},      // und-886: und-YE
+	{subtags{0, 0, 0xcae03, 0}, subtags{0, 0, 0xbc902, 0}},      // und-887: und-YE
+	{subtags{0, 0, 0xcb103, 0}, subtags{0, 0, 0xcb411, 0}},      // und-890: und-RS, ME, SI, HR, MK, BA
+	{subtags{0, 0, 0xcc503, 0}, subtags{0, 0, 0xcb405, 0}},      // und-891: und-RS, ME
+	{subtags{0, 0, 0xcc803, 0}, subtags{0, 0, 0xccb02, 0}},      // und-894: und-ZM
+	{subtags{0, 0, 0xccd03, 0}, subtags{0, 0, 0xcd002, 0}},      // und-958: und-AA
+	{subtags{0, 0, 0xcd203, 0}, subtags{0, 0, 0xcd502, 0}},      // und-959: und-QM
+	{subtags{0, 0, 0xcd703, 0}, subtags{0, 0, 0xcda02, 0}},      // und-960: und-QN
+	{subtags{0, 0, 0xcdc03, 0}, subtags{0, 0, 0xcdf02, 0}},      // und-962: und-QP
+	{subtags{0, 0, 0xce103, 0}, subtags{0, 0, 0xce402, 0}},      // und-963: und-QQ
+	{subtags{0, 0, 0xce603, 0}, subtags{0, 0, 0xce902, 0}},      // und-964: und-QR
+	{subtags{0, 0, 0xceb03, 0}, subtags{0, 0, 0xcee02, 0}},      // und-965: und-QS
+	{subtags{0, 0, 0xcf003, 0}, subtags{0, 0, 0xcf302, 0}},      // und-966: und-QT
+	{subtags{0, 0, 0xcf503, 0}, subtags{0, 0, 0xcf802, 0}},      // und-967: und-EU
+	{subtags{0, 0, 0xcfa03, 0}, subtags{0, 0, 0xcfd02, 0}},      // und-968: und-QV
+	{subtags{0, 0, 0xcff03, 0}, subtags{0, 0, 0xd0202, 0}},      // und-969: und-QW
+	{subtags{0, 0, 0xd0403, 0}, subtags{0, 0, 0xd0702, 0}},      // und-970: und-QX
+	{subtags{0, 0, 0xd0903, 0}, subtags{0, 0, 0xd0c02, 0}},      // und-971: und-QY
+	{subtags{0, 0, 0xd0e03, 0}, subtags{0, 0, 0xd1102, 0}},      // und-972: und-QZ
+	{subtags{0, 0, 0xd1303, 0}, subtags{0, 0, 0xd1602, 0}},      // und-973: und-XA
+	{subtags{0, 0, 0xd1803, 0}, subtags{0, 0, 0xd1b02, 0}},      // und-974: und-XB
+	{subtags{0, 0, 0xd1d03, 0}, subtags{0, 0, 0xd2002, 0}},      // und-975: und-XC
+	{subtags{0, 0, 0xd2203, 0}, subtags{0, 0, 0xd2502, 0}},      // und-976: und-XD
+	{subtags{0, 0, 0xd2703, 0}, subtags{0, 0, 0xd2a02, 0}},      // und-977: und-XE
+	{subtags{0, 0, 0xd2c03, 0}, subtags{0, 0, 0xd2f02, 0}},      // und-978: und-XF
+	{subtags{0, 0, 0xd3103, 0}, subtags{0, 0, 0xd3402, 0}},      // und-979: und-XG
+	{subtags{0, 0, 0xd3603, 0}, subtags{0, 0, 0xd3902, 0}},      // und-980: und-XH
+	{subtags{0, 0, 0xd3b03, 0}, subtags{0, 0, 0xd3e02, 0}},      // und-981: und-XI
+	{subtags{0, 0, 0xd4003, 0}, subtags{0, 0, 0xd4302, 0}},      // und-982: und-XJ
+	{subtags{0, 0, 0xd4503, 0}, subtags{0, 0, 0xd4802, 0}},      // und-983: und-XK
+	{subtags{0, 0, 0xa8003, 0}, subtags{0, 0, 0xd4a02, 0}},      // und-984: und-XL
+	{subtags{0, 0, 0xd4c03, 0}, subtags{0, 0, 0xd4f02, 0}},      // und-985: und-XM
+	{subtags{0, 0, 0xd5103, 0}, subtags{0, 0, 0xd5402, 0}},      // und-986: und-XN
+	{subtags{0, 0, 0xd5603, 0}, subtags{0, 0, 0xd5902, 0}},      // und-987: und-XO
+	{subtags{0, 0, 0xd5b03, 0}, subtags{0, 0, 0xd5e02, 0}},      // und-988: und-XP
+	{subtags{0, 0, 0xd6003, 0}, subtags{0, 0, 0xd6302, 0}},      // und-989: und-XQ
+	{subtags{0, 0, 0xd6503, 0}, subtags{0, 0, 0xd6802, 0}},      // und-990: und-XR
+	{subtags{0, 0, 0xd6a03, 0}, subtags{0, 0, 0xd6d02, 0}},      // und-991: und-XS
+	{subtags{0, 0, 0xd6f03, 0}, subtags{0, 0, 0xd7202, 0}},      // und-992: und-XT
+	{subtags{0, 0, 0xd7403, 0}, subtags{0, 0, 0xd7702, 0}},      // und-993: und-XU
+	{subtags{0, 0, 0xd7903, 0}, subtags{0, 0, 0xd7c02, 0}},      // und-994: und-XV
+	{subtags{0, 0, 0xa8303, 0}, subtags{0, 0, 0xd7e02, 0}},      // und-995: und-XW
+	{subtags{0, 0, 0xd8003, 0}, subtags{0, 0, 0xd8302, 0}},      // und-996: und-XX
+	{subtags{0, 0, 0xd8503, 0}, subtags{0, 0, 0xd8802, 0}},      // und-997: und-XY
+	{subtags{0, 0, 0xd8a03, 0}, subtags{0, 0, 0xd8d02, 0}},      // und-998: und-XZ
+	{subtags{0, 0, 0xd8f03, 0}, subtags{0, 0, 0xd9202, 0}},      // und-999: und-ZZ
+	{subtags{0, 0, 0xd9402, 0}, subtags{0, 0, 0xaae08, 0}},      // und-AN: und-CW, SX, BQ
+	{subtags{0, 0, 0xd9602, 0}, subtags{0, 0, 0x84d02, 0}},      // und-BU: und-MM
+	{subtags{0, 0, 0xd9802, 0}, subtags{0, 0, 0xcb405, 0}},      // und-CS: und-RS, ME
+	{subtags{0, 0, 0xd9a02, 0}, subtags{0, 0, 0x98902, 0}},      // und-CT: und-KI
+	{subtags{0, 0, 0xd9c02, 0}, subtags{0, 0, 0xd02, 0}},        // und-DD: und-DE
+	{subtags{0, 0, 0xd9e02, 0}, subtags{0, 0, 0x8f902, 0}},      // und-DY: und-BJ
+	{subtags{0, 0, 0xda002, 0}, subtags{0, 0, 0xda205, 0}},      // und-FQ: und-AQ, TF
+	{subtags{0, 0, 0xda702, 0}, subtags{0, 0, 0x1c02, 0}},       // und-FX: und-FR
+	{subtags{0, 0, 0xda902, 0}, subtags{0, 0, 0xc9502, 0}},      // und-HV: und-BF
+	{subtags{0, 0, 0xdab02, 0}, subtags{0, 0, 0xb0002, 0}},      // und-JT: und-UM
+	{subtags{0, 0, 0xdad02, 0}, subtags{0, 0, 0xb0002, 0}},      // und-MI: und-UM
+	{subtags{0, 0, 0xdaf02, 0}, subtags{0, 0, 0xad702, 0}},      // und-NH: und-VU
+	{subtags{0, 0, 0xdb102, 0}, subtags{0, 0, 0x7b702, 0}},      // und-NQ: und-AQ
+	{subtags{0, 0, 0xdb302, 0}, subtags{0, 0, 0xaca05, 0}},      // und-NT: und-SA, IQ
+	{subtags{0, 0, 0xdb502, 0}, subtags{0, 0, 0xb050b, 0}},      // und-PC: und-FM, MH, MP, PW
+	{subtags{0, 0, 0xdb702, 0}, subtags{0, 0, 0xb0002, 0}},      // und-PU: und-UM
+	{subtags{0, 0, 0xdb902, 0}, subtags{0, 0, 0xb1e02, 0}},      // und-PZ: und-PA
+	{subtags{0, 0, 0xdbb02, 0}, subtags{0, 0, 0xcf802, 0}},      // und-QU: und-EU
+	{subtags{0, 0, 0xdbd02, 0}, subtags{0, 0, 0xbc402, 0}},      // und-RH: und-ZW
+	{subtags{0, 0, 0xdbf02, 0}, subtags{0, 0, 0xc3e2c, 0}},      // und-SU: und-RU, AM, AZ, BY, EE, GE, KZ, KG, LV, LT, MD, TJ, TM, UA, UZ
+	{subtags{0, 0, 0xdb402, 0}, subtags{0, 0, 0xb4302, 0}},      // und-TP: und-TL
+	{subtags{0, 0, 0xdc102, 0}, subtags{0, 0, 0x2102, 0}},       // und-UK: und-GB
+	{subtags{0, 0, 0xdc302, 0}, subtags{0, 0, 0xbb202, 0}},      // und-VD: und-VN
+	{subtags{0, 0, 0xdc502, 0}, subtags{0, 0, 0xb0002, 0}},      // und-WK: und-UM
+	{subtags{0, 0, 0xdc702, 0}, subtags{0, 0, 0xbc902, 0}},      // und-YD: und-YE
+	{subtags{0, 0, 0xdc902, 0}, subtags{0, 0, 0xcb405, 0}},      // und-YU: und-RS, ME
+	{subtags{0, 0, 0xdcb02, 0}, subtags{0, 0, 0x66102, 0}},      // und-ZR: und-CD
+	{subtags{0, 0, 0, 0xdcd06}, subtags{0, 0, 0x94502, 0}},      // und-aaland: und-AX
+	{subtags{0, 0, 0, 0xdd307}, subtags{0, 0, 0, 0}},            // und-arevela: und
+	{subtags{0, 0, 0, 0x8707}, subtags{0, 0, 0, 0}},             // und-arevmda: und
+	{subtags{0, 0, 0, 0x9306}, subtags{0, 0, 0, 0}},             // und-bokmal: und
+	{subtags{0, 0, 0, 0xab05}, subtags{0, 0, 0, 0}},             // und-hakka: und
+	{subtags{0, 0, 0, 0xc006}, subtags{0, 0, 0, 0xc607}},        // und-heploc: und-alalc97
+	{subtags{0, 0, 0, 0x6f06}, subtags{0, 0, 0, 0}},             // und-lojban: und
+	{subtags{0, 0, 0, 0x9b07}, subtags{0, 0, 0, 0}},             // und-nynorsk: und
+	{subtags{0, 0, 0, 0xdda08}, subtags{0, 0, 0, 0xdda07}},      // und-polytoni: und-polyton
+	{subtags{0, 0, 0, 0x6405}, subtags{0, 0, 0, 0}},             // und-saaho: und
+	{subtags{0, 0, 0, 0xb005}, subtags{0, 0, 0, 0}},             // und-xiang: und
 }
 
 // uValueAliases maps a key of the u extension and an alias
@@ -1857,1347 +1860,7758 @@ var otherSubdivisions = codeSet{width: 5, codes: "" +
 var keyCodes = codeSet{width: 2, codes: "" +
 	"cacfcocud0dxemfwh0hci0k0kakbkckfkhkkknkrkskvlblwm0msmunurgs0sdsst0tzvavtx0"}
 
+// keyValueNames holds the literal type names of keys, by key.
+const keyValueNames = "" +
+	"buddhist" + "chinese" + "coptic" + "dangi" + "ethioaa" + "ethiopic" +
+	"gregory" + "hebrew" + "indian" + "islamic" + "islamic-civil" +
+	"islamic-rgsa" + "islamic-tbla" + "islamic-umalqura" + "islamicc" + "iso8601" +
+	"japanese" + "persian" + "roc" + "account" + "standard" + "big5han" +
+	"compat" + "dict" + "direct" + "ducet" + "emoji" + "eor" + "gb2312" +
+	"phonebk" + "phonetic" + "pinyin" + "reformed" + "search" + "searchjl" +
+	"standard" + "stroke" + "trad" + "unihan" + "zhuyin" + "adp" + "aed" + "afa" +
+	"afn" + "alk" + "all" + "amd" + "ang" + "aoa" + "aok" + "aon" + "aor" + "ara" +
+	"arl" + "arm" + "arp" + "ars" + "ats" + "aud" + "awg" + "azm" + "azn" + "bad" +
+	"bam" + "ban" + "bbd" + "bdt" + "bec" + "bef" + "bel" + "bgl" + "bgm" + "bgn" +
+	"bgo" + "bhd" + "bif" + "bmd" + "bnd" + "bob" + "bol" + "bop" + "bov" + "brb" +
+	"brc" + "bre" + "brl" + "brn" + "brr" + "brz" + "bsd" + "btn" + "buk" + "bwp" +
+	"byb" + "byn" + "byr" + "bzd" + "cad" + "cdf" + "che" + "chf" + "chw" + "cle" +
+	"clf" + "clp" + "cnh" + "cnx" + "cny" + "cop" + "cou" + "crc" + "csd" + "csk" +
+	"cuc" + "cup" + "cve" + "cyp" + "czk" + "ddm" + "dem" + "djf" + "dkk" + "dop" +
+	"dzd" + "ecs" + "ecv" + "eek" + "egp" + "ern" + "esa" + "esb" + "esp" + "etb" +
+	"eur" + "fim" + "fjd" + "fkp" + "frf" + "gbp" + "gek" + "gel" + "ghc" + "ghs" +
+	"gip" + "gmd" + "gnf" + "gns" + "gqe" + "grd" + "gtq" + "gwe" + "gwp" + "gyd" +
+	"hkd" + "hnl" + "hrd" + "hrk" + "htg" + "huf" + "idr" + "iep" + "ilp" + "ilr" +
+	"ils" + "inr" + "iqd" + "irr" + "isj" + "isk" + "itl" + "jmd" + "jod" + "jpy" +
+	"kes" + "kgs" + "khr" + "kmf" + "kpw" + "krh" + "kro" + "krw" + "kwd" + "kyd" +
+	"kzt" + "lak" + "lbp" + "lkr" + "lrd" + "lsl" + "ltl" + "ltt" + "luc" + "luf" +
+	"lul" + "lvl" + "lvr" + "lyd" + "mad" + "maf" + "mcf" + "mdc" + "mdl" + "mga" +
+	"mgf" + "mkd" + "mkn" + "mlf" + "mmk" + "mnt" + "mop" + "mro" + "mru" + "mtl" +
+	"mtp" + "mur" + "mvp" + "mvr" + "mwk" + "mxn" + "mxp" + "mxv" + "myr" + "mze" +
+	"mzm" + "mzn" + "nad" + "ngn" + "nic" + "nio" + "nlg" + "nok" + "npr" + "nzd" +
+	"omr" + "pab" + "pei" + "pen" + "pes" + "pgk" + "php" + "pkr" + "pln" + "plz" +
+	"pte" + "pyg" + "qar" + "rhd" + "rol" + "ron" + "rsd" + "rub" + "rur" + "rwf" +
+	"sar" + "sbd" + "scr" + "sdd" + "sdg" + "sdp" + "sek" + "sgd" + "shp" + "sit" +
+	"skk" + "sle" + "sll" + "sos" + "srd" + "srg" + "ssp" + "std" + "stn" + "sur" +
+	"svc" + "syp" + "szl" + "thb" + "tjr" + "tjs" + "tmm" + "tmt" + "tnd" + "top" +
+	"tpe" + "trl" + "try" + "ttd" + "twd" + "tzs" + "uah" + "uak" + "ugs" + "ugx" +
+	"usd" + "usn" + "uss" + "uyi" + "uyp" + "uyu" + "uyw" + "uzs" + "veb" + "ved" +
+	"vef" + "ves" + "vnd" + "vnn" + "vuv" + "wst" + "xaf" + "xag" + "xau" + "xba" +
+	"xbb" + "xbc" + "xbd" + "xcd" + "xcg" + "xdr" + "xeu" + "xfo" + "xfu" + "xof" +
+	"xpd" + "xpf" + "xpt" + "xre" + "xsu" + "xts" + "xua" + "xxx" + "ydd" + "yer" +
+	"yud" + "yum" + "yun" + "yur" + "zal" + "zar" + "zmk" + "zmw" + "zrn" + "zrz" +
+	"zwd" + "zwg" + "zwl" + "zwr" + "accents" + "ascii" + "casefold" + "charname" +
+	"digit" + "fcc" + "fcd" + "fwidth" + "hex" + "hwidth" + "lower" + "morse" +
+	"nfc" + "nfd" + "nfkc" + "nfkd" + "npinyin" + "null" + "publish" + "remove" +
+	"title" + "upper" + "zawgyi" + "default" + "emoji" + "text" + "fri" + "mon" +
+	"sat" + "sun" + "thu" + "tue" + "wed" + "hybrid" + "c12" + "c24" + "h11" +
+	"h12" + "h23" + "h24" + "handwrit" + "pinyin" + "und" + "wubi" + "101key" +
+	"102key" + "600dpi" + "768dpi" + "android" + "azerty" + "chromeos" +
+	"colemak" + "dvorak" + "dvorakl" + "dvorakr" + "el220" + "el319" + "extended" +
+	"googlevk" + "isiri" + "legacy" + "lt1205" + "lt1582" + "nutaaq" + "osx" +
+	"patta" + "qwerty" + "qwertz" + "ta99" + "und" + "var" + "viqr" + "windows" +
+	"noignore" + "shifted" + "false" + "true" + "false" + "true" + "false" +
+	"lower" + "upper" + "false" + "true" + "false" + "true" + "false" + "true" +
+	"currency" + "digit" + "punct" + "space" + "symbol" + "identic" + "level1" +
+	"level2" + "level3" + "level4" + "currency" + "punct" + "space" + "symbol" +
+	"loose" + "normal" + "strict" + "breakall" + "keepall" + "normal" + "phrase" +
+	"aethiopi" + "alaloc" + "betamets" + "bgn" + "buckwalt" + "c11" + "css" +
+	"din" + "es3842" + "ewts" + "gost" + "gurage" + "gutgarts" + "iast" +
+	"iesjes" + "iso" + "java" + "lambdin" + "mcst" + "mns" + "percent" + "perl" +
+	"plain" + "prprname" + "satts" + "sera" + "tekieali" + "ungegn" + "unicode" +
+	"xaleget" + "xml" + "xml10" + "metric" + "uksystem" + "ussystem" + "celsius" +
+	"fahrenhe" + "kelvin" + "adlm" + "ahom" + "arab" + "arabext" + "armn" +
+	"armnlow" + "bali" + "beng" + "bhks" + "brah" + "cakm" + "cham" + "cyrl" +
+	"deva" + "diak" + "ethi" + "finance" + "fullwide" + "gara" + "geor" + "gong" +
+	"gonm" + "grek" + "greklow" + "gujr" + "gukh" + "guru" + "hanidays" +
+	"hanidec" + "hans" + "hansfin" + "hant" + "hantfin" + "hebr" + "hmng" +
+	"hmnp" + "java" + "jpan" + "jpanfin" + "jpanyear" + "kali" + "kawi" + "khmr" +
+	"knda" + "krai" + "lana" + "lanatham" + "laoo" + "latn" + "lepc" + "limb" +
+	"mathbold" + "mathdbl" + "mathmono" + "mathsanb" + "mathsans" + "mlym" +
+	"modi" + "mong" + "mroo" + "mtei" + "mymr" + "mymrepka" + "mymrpao" +
+	"mymrshan" + "mymrtlng" + "nagm" + "native" + "newa" + "nkoo" + "olck" +
+	"onao" + "orya" + "osma" + "outlined" + "rohg" + "roman" + "romanlow" +
+	"saur" + "segment" + "shrd" + "sind" + "sinh" + "sora" + "sund" + "sunu" +
+	"takr" + "talu" + "taml" + "tamldec" + "telu" + "thai" + "tibt" + "tirh" +
+	"tnsa" + "tols" + "traditio" + "vaii" + "wara" + "wcho" + "accents" + "ascii" +
+	"hex" + "morse" + "npinyin" + "publish" + "zawgyi" + "none" + "standard" +
+	"und" + "adalv" + "aedxb" + "afkbl" + "aganu" + "aiaxa" + "altia" + "amevn" +
+	"ancur" + "aolad" + "aqams" + "aqcas" + "aqdav" + "aqddu" + "aqmaw" + "aqmcm" +
+	"aqplm" + "aqrot" + "aqsyw" + "aqtrl" + "aqvos" + "arbue" + "arcor" + "arctc" +
+	"arirj" + "arjuj" + "arluq" + "armdz" + "arrgl" + "arsla" + "artuc" + "aruaq" +
+	"arush" + "asppg" + "atvie" + "auadl" + "aubhq" + "aubne" + "audrw" + "aueuc" +
+	"auhba" + "aukns" + "auldc" + "auldh" + "aumel" + "aumqi" + "auper" + "ausyd" +
+	"awaua" + "azbak" + "basjj" + "bbbgi" + "bddac" + "bebru" + "bfoua" + "bgsof" +
+	"bhbah" + "bibjm" + "bjptn" + "bmbda" + "bnbwn" + "bolpb" + "bqkra" + "braux" +
+	"brbel" + "brbvb" + "brcgb" + "brcgr" + "brern" + "brfen" + "brfor" + "brmao" +
+	"brmcz" + "brpvh" + "brrbr" + "brrec" + "brsao" + "brssa" + "brstm" + "bsnas" +
+	"btthi" + "bwgbe" + "bymsq" + "bzbze" + "cacfq" + "caedm" + "caffs" + "cafne" +
+	"caglb" + "cagoo" + "cahal" + "caiql" + "camon" + "camtr" + "canpg" + "capnt" +
+	"careb" + "careg" + "casjf" + "cathu" + "cator" + "cavan" + "cawnp" + "caybx" +
+	"caycb" + "cayda" + "caydq" + "cayek" + "cayev" + "cayxy" + "cayyn" + "cayzf" +
+	"cayzs" + "cccck" + "cdfbm" + "cdfih" + "cfbgf" + "cgbzv" + "chzrh" + "ciabj" +
+	"ckrar" + "clcxq" + "clipc" + "clpuq" + "clscl" + "cmdla" + "cnckg" + "cnhrb" +
+	"cnkhg" + "cnsha" + "cnurc" + "cobog" + "crsjo" + "cst6cdt" + "cuhav" +
+	"cvrai" + "cxxch" + "cyfmg" + "cynic" + "czprg" + "deber" + "debsngn" +
+	"djjib" + "dkcph" + "dmdom" + "dosdq" + "dzalg" + "ecgps" + "ecgye" + "eetll" +
+	"egcai" + "eheai" + "erasm" + "esceu" + "eslpa" + "esmad" + "est5edt" +
+	"etadd" + "fihel" + "fimhq" + "fjsuv" + "fkpsy" + "fmksa" + "fmpni" + "fmtkk" +
+	"fotho" + "frpar" + "galbv" + "gaza" + "gazastrp" + "gblon" + "gdgnd" +
+	"getbs" + "gfcay" + "gggci" + "ghacc" + "gigib" + "gldkshvn" + "glgoh" +
+	"globy" + "glthu" + "gmbjl" + "gmt" + "gncky" + "gpbbr" + "gpmsb" + "gpsbh" +
+	"gqssg" + "grath" + "gsgrv" + "gtgua" + "gugum" + "gwoxb" + "gygeo" +
+	"hebron" + "hkhkg" + "hntgu" + "hrzag" + "htpap" + "hubud" + "iddjj" +
+	"idjkt" + "idmak" + "idpnk" + "iedub" + "imdgs" + "inccu" + "iodga" + "iqbgw" +
+	"irthr" + "isrey" + "itrom" + "jeruslm" + "jesth" + "jmkin" + "joamm" +
+	"jptyo" + "kenbo" + "kgfru" + "khpnh" + "kicxi" + "kipho" + "kitrw" + "kmyva" +
+	"knbas" + "kpfnj" + "krsel" + "kwkwi" + "kygec" + "kzaau" + "kzakx" + "kzala" +
+	"kzguw" + "kzksn" + "kzkzo" + "kzura" + "lavte" + "lbbey" + "lccas" + "livdz" +
+	"lkcmb" + "lrmlw" + "lsmsu" + "ltvno" + "lulux" + "lvrix" + "lytip" + "macas" +
+	"mcmon" + "mdkiv" + "metgd" + "mgtnr" + "mhkwa" + "mhmaj" + "mkskp" + "mlbko" +
+	"mmrgn" + "mncoq" + "mnhvd" + "mnuln" + "momfm" + "mpspn" + "mqfdf" + "mrnkc" +
+	"msmni" + "mst7mdt" + "mtmla" + "muplu" + "mvmle" + "mwblz" + "mxchi" +
+	"mxcjs" + "mxcun" + "mxhmo" + "mxmam" + "mxmex" + "mxmid" + "mxmty" + "mxmzt" +
+	"mxoji" + "mxpvr" + "mxstis" + "mxtij" + "mykch" + "mykul" + "mzmpm" +
+	"nawdh" + "ncnou" + "nenim" + "nfnlk" + "nglos" + "nimga" + "nlams" + "noosl" +
+	"npktm" + "nrinu" + "nuiue" + "nzakl" + "nzcht" + "ommct" + "papty" + "pelim" +
+	"pfgmr" + "pfnhv" + "pfppt" + "pgpom" + "pgraw" + "phmnl" + "pkkhi" + "plwaw" +
+	"pmmqc" + "pnpcn" + "prsju" + "pst8pdt" + "ptfnc" + "ptlis" + "ptpdl" +
+	"pwror" + "pyasu" + "qadoh" + "rereu" + "robuh" + "rsbeg" + "ruasf" + "rubax" +
+	"ruchita" + "rudyr" + "rugdx" + "ruikt" + "rukgd" + "rukhndg" + "rukra" +
+	"rukuf" + "rukvx" + "rumow" + "runoz" + "ruoms" + "ruovb" + "rupkc" + "rurtw" +
+	"rusred" + "rutof" + "ruuly" + "ruunera" + "ruuus" + "ruvog" + "ruvvo" +
+	"ruyek" + "ruyks" + "rwkgl" + "saruh" + "sbhir" + "scmaw" + "sdkrt" + "sesto" +
+	"sgsin" + "shshn" + "silju" + "sjlyr" + "skbts" + "slfna" + "smsai" + "sndkr" +
+	"somgq" + "srpbm" + "ssjub" + "sttms" + "svsal" + "sxphi" + "sydam" + "szqmn" +
+	"tcgdt" + "tdndj" + "tfpfr" + "tglfw" + "thbkk" + "tjdyu" + "tkfko" + "tldil" +
+	"tmasb" + "tntun" + "totbu" + "trist" + "ttpos" + "tvfun" + "twtpe" + "tzdar" +
+	"uaiev" + "uaozh" + "uasip" + "uauzh" + "ugkla" + "umawk" + "umjon" + "ummdy" +
+	"unk" + "usadk" + "usaeg" + "usanc" + "usboi" + "uschi" + "usden" + "usdet" +
+	"ushnl" + "usind" + "usinvev" + "usjnu" + "usknx" + "uslax" + "uslui" +
+	"usmnm" + "usmoc" + "usmtm" + "usnavajo" + "usndcnt" + "usndnsl" + "usnyc" +
+	"usoea" + "usome" + "usphx" + "ussit" + "ustel" + "uswlz" + "uswsq" + "usxul" +
+	"usyak" + "utc" + "utce01" + "utce02" + "utce03" + "utce04" + "utce05" +
+	"utce06" + "utce07" + "utce08" + "utce09" + "utce10" + "utce11" + "utce12" +
+	"utce13" + "utce14" + "utcw01" + "utcw02" + "utcw03" + "utcw04" + "utcw05" +
+	"utcw06" + "utcw07" + "utcw08" + "utcw09" + "utcw10" + "utcw11" + "utcw12" +
+	"uymvd" + "uzskd" + "uztas" + "vavat" + "vcsvd" + "veccs" + "vgtov" + "vistt" +
+	"vnsgn" + "vuvli" + "wfmau" + "wsapw" + "yeade" + "ytmam" + "zajnb" + "zmlun" +
+	"zwhre" + "posix"
+
+// keyValueEnds holds the offset in keyValueNames where each name ends.
+var keyValueEnds = [...]uint16{
+	8, 15, 21, 26, 33, 41, 48, 54, 60, 67, 80, 92, 104, 120, 128, 135,
+	143, 150, 153, 160, 168, 175, 181, 185, 191, 196, 201, 204, 210, 217, 225, 231,
+	239, 245, 253, 261, 267, 271, 277, 283, 286, 289, 292, 295, 298, 301, 304, 307,
+	310, 313, 316, 319, 322, 325, 328, 331, 334, 337, 340, 343, 346, 349, 352, 355,
+	358, 361, 364, 367, 370, 373, 376, 379, 382, 385, 388, 391, 394, 397, 400, 403,
+	406, 409, 412, 415, 418, 421, 424, 427, 430, 433, 436, 439, 442, 445, 448, 451,
+	454, 457, 460, 463, 466, 469, 472, 475, 478, 481, 484, 487, 490, 493, 496, 499,
+	502, 505, 508, 511, 514, 517, 520, 523, 526, 529, 532, 535, 538, 541, 544, 547,
+	550, 553, 556, 559, 562, 565, 568, 571, 574, 577, 580, 583, 586, 589, 592, 595,
+	598, 601, 604, 607, 610, 613, 616, 619, 622, 625, 628, 631, 634, 637, 640, 643,
+	646, 649, 652, 655, 658, 661, 664, 667, 670, 673, 676, 679, 682, 685, 688, 691,
+	694, 697, 700, 703, 706, 709, 712, 715, 718, 721, 724, 727, 730, 733, 736, 739,
+	742, 745, 748, 751, 754, 757, 760, 763, 766, 769, 772, 775, 778, 781, 784, 787,
+	790, 793, 796, 799, 802, 805, 808, 811, 814, 817, 820, 823, 826, 829, 832, 835,
+	838, 841, 844, 847, 850, 853, 856, 859, 862, 865, 868, 871, 874, 877, 880, 883,
+	886, 889, 892, 895, 898, 901, 904, 907, 910, 913, 916, 919, 922, 925, 928, 931,
+	934, 937, 940, 943, 946, 949, 952, 955, 958, 961, 964, 967, 970, 973, 976, 979,
+	982, 985, 988, 991, 994, 997, 1000, 1003, 1006, 1009, 1012, 1015, 1018, 1021, 1024, 1027,
+	1030, 1033, 1036, 1039, 1042, 1045, 1048, 1051, 1054, 1057, 1060, 1063, 1066, 1069, 1072, 1075,
+	1078, 1081, 1084, 1087, 1090, 1093, 1096, 1099, 1102, 1105, 1108, 1111, 1114, 1117, 1120, 1123,
+	1126, 1129, 1132, 1135, 1138, 1141, 1144, 1147, 1150, 1153, 1156, 1159, 1162, 1165, 1168, 1171,
+	1174, 1177, 1180, 1183, 1186, 1189, 1192, 1195, 1198, 1201, 1204, 1211, 1216, 1224, 1232, 1237,
+	1240, 1243, 1249, 1252, 1258, 1263, 1268, 1271, 1274, 1278, 1282, 1289, 1293, 1300, 1306, 1311,
+	1316, 1322, 1329, 1334, 1338, 1341, 1344, 1347, 1350, 1353, 1356, 1359, 1365, 1368, 1371, 1374,
+	1377, 1380, 1383, 1391, 1397, 1400, 1404, 1410, 1416, 1422, 1428, 1435, 1441, 1449, 1456, 1462,
+	1469, 1476, 1481, 1486, 1494, 1502, 1507, 1513, 1519, 1525, 1531, 1534, 1539, 1545, 1551, 1555,
+	1558, 1561, 1565, 1572, 1580, 1587, 1592, 1596, 1601, 1605, 1610, 1615, 1620, 1625, 1629, 1634,
+	1638, 1643, 1647, 1655, 1660, 1665, 1670, 1676, 1683, 1689, 1695, 1701, 1707, 1715, 1720, 1725,
+	1731, 1736, 1742, 1748, 1756, 1763, 1769, 1775, 1783, 1789, 1797, 1800, 1808, 1811, 1814, 1817,
+	1823, 1827, 1831, 1837, 1845, 1849, 1855, 1858, 1862, 1869, 1873, 1876, 1883, 1887, 1892, 1900,
+	1905, 1909, 1917, 1923, 1930, 1937, 1940, 1945, 1951, 1959, 1967, 1974, 1982, 1988, 1992, 1996,
+	2000, 2007, 2011, 2018, 2022, 2026, 2030, 2034, 2038, 2042, 2046, 2050, 2054, 2058, 2065, 2073,
+	2077, 2081, 2085, 2089, 2093, 2100, 2104, 2108, 2112, 2120, 2127, 2131, 2138, 2142, 2149, 2153,
+	2157, 2161, 2165, 2169, 2176, 2184, 2188, 2192, 2196, 2200, 2204, 2208, 2216, 2220, 2224, 2228,
+	2232, 2240, 2247, 2255, 2263, 2271, 2275, 2279, 2283, 2287, 2291, 2295, 2303, 2310, 2318, 2326,
+	2330, 2336, 2340, 2344, 2348, 2352, 2356, 2360, 2368, 2372, 2377, 2385, 2389, 2396, 2400, 2404,
+	2408, 2412, 2416, 2420, 2424, 2428, 2432, 2439, 2443, 2447, 2451, 2455, 2459, 2463, 2471, 2475,
+	2479, 2483, 2490, 2495, 2498, 2503, 2510, 2517, 2523, 2527, 2535, 2538, 2543, 2548, 2553, 2558,
+	2563, 2568, 2573, 2578, 2583, 2588, 2593, 2598, 2603, 2608, 2613, 2618, 2623, 2628, 2633, 2638,
+	2643, 2648, 2653, 2658, 2663, 2668, 2673, 2678, 2683, 2688, 2693, 2698, 2703, 2708, 2713, 2718,
+	2723, 2728, 2733, 2738, 2743, 2748, 2753, 2758, 2763, 2768, 2773, 2778, 2783, 2788, 2793, 2798,
+	2803, 2808, 2813, 2818, 2823, 2828, 2833, 2838, 2843, 2848, 2853, 2858, 2863, 2868, 2873, 2878,
+	2883, 2888, 2893, 2898, 2903, 2908, 2913, 2918, 2923, 2928, 2933, 2938, 2943, 2948, 2953, 2958,
+	2963, 2968, 2973, 2978, 2983, 2988, 2993, 2998, 3003, 3008, 3013, 3018, 3023, 3028, 3033, 3038,
+	3043, 3048, 3053, 3058, 3063, 3068, 3073, 3078, 3083, 3088, 3093, 3098, 3103, 3108, 3113, 3118,
+	3123, 3128, 3133, 3138, 3143, 3148, 3153, 3158, 3163, 3168, 3173, 3178, 3183, 3188, 3193, 3198,
+	3205, 3210, 3215, 3220, 3225, 3230, 3235, 3240, 3247, 3252, 3257, 3262, 3267, 3272, 3277, 3282,
+	3287, 3292, 3297, 3302, 3307, 3312, 3317, 3324, 3329, 3334, 3339, 3344, 3349, 3354, 3359, 3364,
+	3369, 3374, 3379, 3383, 3391, 3396, 3401, 3406, 3411, 3416, 3421, 3426, 3434, 3439, 3444, 3449,
+	3454, 3457, 3462, 3467, 3472, 3477, 3482, 3487, 3492, 3497, 3502, 3507, 3512, 3518, 3523, 3528,
+	3533, 3538, 3543, 3548, 3553, 3558, 3563, 3568, 3573, 3578, 3583, 3588, 3593, 3598, 3603, 3610,
+	3615, 3620, 3625, 3630, 3635, 3640, 3645, 3650, 3655, 3660, 3665, 3670, 3675, 3680, 3685, 3690,
+	3695, 3700, 3705, 3710, 3715, 3720, 3725, 3730, 3735, 3740, 3745, 3750, 3755, 3760, 3765, 3770,
+	3775, 3780, 3785, 3790, 3795, 3800, 3805, 3810, 3815, 3820, 3825, 3830, 3835, 3840, 3845, 3850,
+	3855, 3860, 3865, 3870, 3877, 3882, 3887, 3892, 3897, 3902, 3907, 3912, 3917, 3922, 3927, 3932,
+	3937, 3942, 3947, 3952, 3958, 3963, 3968, 3973, 3978, 3983, 3988, 3993, 3998, 4003, 4008, 4013,
+	4018, 4023, 4028, 4033, 4038, 4043, 4048, 4053, 4058, 4063, 4068, 4073, 4078, 4083, 4088, 4093,
+	4098, 4103, 4108, 4113, 4120, 4125, 4130, 4135, 4140, 4145, 4150, 4155, 4160, 4165, 4170, 4175,
+	4182, 4187, 4192, 4197, 4202, 4209, 4214, 4219, 4224, 4229, 4234, 4239, 4244, 4249, 4254, 4260,
+	4265, 4270, 4277, 4282, 4287, 4292, 4297, 4302, 4307, 4312, 4317, 4322, 4327, 4332, 4337, 4342,
+	4347, 4352, 4357, 4362, 4367, 4372, 4377, 4382, 4387, 4392, 4397, 4402, 4407, 4412, 4417, 4422,
+	4427, 4432, 4437, 4442, 4447, 4452, 4457, 4462, 4467, 4472, 4477, 4482, 4487, 4492, 4497, 4502,
+	4507, 4512, 4517, 4522, 4527, 4532, 4535, 4540, 4545, 4550, 4555, 4560, 4565, 4570, 4575, 4580,
+	4587, 4592, 4597, 4602, 4607, 4612, 4617, 4622, 4630, 4637, 4644, 4649, 4654, 4659, 4664, 4669,
+	4674, 4679, 4684, 4689, 4694, 4697, 4703, 4709, 4715, 4721, 4727, 4733, 4739, 4745, 4751, 4757,
+	4763, 4769, 4775, 4781, 4787, 4793, 4799, 4805, 4811, 4817, 4823, 4829, 4835, 4841, 4847, 4853,
+	4858, 4863, 4868, 4873, 4878, 4883, 4888, 4893, 4898, 4903, 4908, 4913, 4918, 4923, 4928, 4933,
+	4938, 4943,
+}
+
 // keys maps each key of the u and t extensions to its values.
 var keys = map[string]keyValues{
-	"ca": {valueType: valueIncremental, values: []string{
-		"buddhist", "chinese", "coptic", "dangi", "ethioaa", "ethiopic",
-		"gregory", "hebrew", "indian", "islamic", "islamic-civil",
-		"islamic-rgsa", "islamic-tbla", "islamic-umalqura", "islamicc",
-		"iso8601", "japanese", "persian", "roc",
-	}},
-	"cf": {valueType: valueSingle, values: []string{
-		"account", "standard",
-	}},
-	"co": {valueType: valueSingle, values: []string{
-		"big5han", "compat", "dict", "direct", "ducet", "emoji", "eor",
-		"gb2312", "phonebk", "phonetic", "pinyin", "reformed", "search",
-		"searchjl", "standard", "stroke", "trad", "unihan", "zhuyin",
-	}},
-	"cu": {valueType: valueSingle, values: []string{
-		"adp", "aed", "afa", "afn", "alk", "all", "amd", "ang", "aoa", "aok",
-		"aon", "aor", "ara", "arl", "arm", "arp", "ars", "ats", "aud", "awg",
-		"azm", "azn", "bad", "bam", "ban", "bbd", "bdt", "bec", "bef", "bel",
-		"bgl", "bgm", "bgn", "bgo", "bhd", "bif", "bmd", "bnd", "bob", "bol",
-		"bop", "bov", "brb", "brc", "bre", "brl", "brn", "brr", "brz", "bsd",
-		"btn", "buk", "bwp", "byb", "byn", "byr", "bzd", "cad", "cdf", "che",
-		"chf", "chw", "cle", "clf", "clp", "cnh", "cnx", "cny", "cop", "cou",
-		"crc", "csd", "csk", "cuc", "cup", "cve", "cyp", "czk", "ddm", "dem",
-		"djf", "dkk", "dop", "dzd", "ecs", "ecv", "eek", "egp", "ern", "esa",
-		"esb", "esp", "etb", "eur", "fim", "fjd", "fkp", "frf", "gbp", "gek",
-		"gel", "ghc", "ghs", "gip", "gmd", "gnf", "gns", "gqe", "grd", "gtq",
-		"gwe", "gwp", "gyd", "hkd", "hnl", "hrd", "hrk", "htg", "huf", "idr",
-		"iep", "ilp", "ilr", "ils", "inr", "iqd", "irr", "isj", "isk", "itl",
-		"jmd", "jod", "jpy", "kes", "kgs", "khr", "kmf", "kpw", "krh", "kro",
-		"krw", "kwd", "kyd", "kzt", "lak", "lbp", "lkr", "lrd", "lsl", "ltl",
-		"ltt", "luc", "luf", "lul", "lvl", "lvr", "lyd", "mad", "maf", "mcf",
-		"mdc", "mdl", "mga", "mgf", "mkd", "mkn", "mlf", "mmk", "mnt", "mop",
-		"mro", "mru", "mtl", "mtp", "mur", "mvp", "mvr", "mwk", "mxn", "mxp",
-		"mxv", "myr", "mze", "mzm", "mzn", "nad", "ngn", "nic", "nio", "nlg",
-		"nok", "npr", "nzd", "omr", "pab", "pei", "pen", "pes", "pgk", "php",
-		"pkr", "pln", "plz", "pte", "pyg", "qar", "rhd", "rol", "ron", "rsd",
-		"rub", "rur", "rwf", "sar", "sbd", "scr", "sdd", "sdg", "sdp", "sek",
-		"sgd", "shp", "sit", "skk", "sle", "sll", "sos", "srd", "srg", "ssp",
-		"std", "stn", "sur", "svc", "syp", "szl", "thb", "tjr", "tjs", "tmm",
-		"tmt", "tnd", "top", "tpe", "trl", "try", "ttd", "twd", "tzs", "uah",
-		"uak", "ugs", "ugx", "usd", "usn", "uss", "uyi", "uyp", "uyu", "uyw",
-		"uzs", "veb", "ved", "vef", "ves", "vnd", "vnn", "vuv", "wst", "xaf",
-		"xag", "xau", "xba", "xbb", "xbc", "xbd", "xcd", "xcg", "xdr", "xeu",
-		"xfo", "xfu", "xof", "xpd", "xpf", "xpt", "xre", "xsu", "xts", "xua",
-		"xxx", "ydd", "yer", "yud", "yum", "yun", "yur", "zal", "zar", "zmk",
-		"zmw", "zrn", "zrz", "zwd", "zwg", "zwl", "zwr",
-	}},
-	"d0": {valueType: valueSingle, values: []string{
-		"accents", "ascii", "casefold", "charname", "digit", "fcc", "fcd",
-		"fwidth", "hex", "hwidth", "lower", "morse", "nfc", "nfd", "nfkc",
-		"nfkd", "npinyin", "null", "publish", "remove", "title", "upper",
-		"zawgyi",
-	}},
+	"ca": {valueType: valueIncremental, first: 0, n: 19},
+	"cf": {valueType: valueSingle, first: 19, n: 2},
+	"co": {valueType: valueSingle, first: 21, n: 19},
+	"cu": {valueType: valueSingle, first: 40, n: 307},
+	"d0": {valueType: valueSingle, first: 347, n: 23},
 	"dx": {valueType: valueMultiple, indirect: scriptCode},
-	"em": {valueType: valueSingle, values: []string{
-		"default", "emoji", "text",
-	}},
-	"fw": {valueType: valueSingle, values: []string{
-		"fri", "mon", "sat", "sun", "thu", "tue", "wed",
-	}},
-	"h0": {valueType: valueSingle, values: []string{
-		"hybrid",
-	}},
-	"hc": {valueType: valueSingle, values: []string{
-		"c12", "c24", "h11", "h12", "h23", "h24",
-	}},
-	"i0": {valueType: valueSingle, values: []string{
-		"handwrit", "pinyin", "und", "wubi",
-	}},
-	"k0": {valueType: valueSingle, values: []string{
-		"101key", "102key", "600dpi", "768dpi", "android", "azerty",
-		"chromeos", "colemak", "dvorak", "dvorakl", "dvorakr", "el220",
-		"el319", "extended", "googlevk", "isiri", "legacy", "lt1205", "lt1582",
-		"nutaaq", "osx", "patta", "qwerty", "qwertz", "ta99", "und", "var",
-		"viqr", "windows",
-	}},
-	"ka": {valueType: valueSingle, values: []string{
-		"noignore", "shifted",
-	}},
-	"kb": {valueType: valueSingle, values: []string{
-		"false", "true",
-	}},
-	"kc": {valueType: valueSingle, values: []string{
-		"false", "true",
-	}},
-	"kf": {valueType: valueSingle, values: []string{
-		"false", "lower", "upper",
-	}},
-	"kh": {valueType: valueSingle, values: []string{
-		"false", "true",
-	}},
-	"kk": {valueType: valueSingle, values: []string{
-		"false", "true",
-	}},
-	"kn": {valueType: valueSingle, values: []string{
-		"false", "true",
-	}},
-	"kr": {valueType: valueMultiple, indirect: reorderCode, values: []string{
-		"currency", "digit", "punct", "space", "symbol",
-	}},
-	"ks": {valueType: valueSingle, values: []string{
-		"identic", "level1", "level2", "level3", "level4",
-	}},
-	"kv": {valueType: valueSingle, values: []string{
-		"currency", "punct", "space", "symbol",
-	}},
-	"lb": {valueType: valueSingle, values: []string{
-		"loose", "normal", "strict",
-	}},
-	"lw": {valueType: valueSingle, values: []string{
-		"breakall", "keepall", "normal", "phrase",
-	}},
-	"m0": {valueType: valueSingle, values: []string{
-		"aethiopi", "alaloc", "betamets", "bgn", "buckwalt", "c11", "css",
-		"din", "es3842", "ewts", "gost", "gurage", "gutgarts", "iast",
-		"iesjes", "iso", "java", "lambdin", "mcst", "mns", "percent", "perl",
-		"plain", "prprname", "satts", "sera", "tekieali", "ungegn", "unicode",
-		"xaleget", "xml", "xml10",
-	}},
-	"ms": {valueType: valueSingle, values: []string{
-		"metric", "uksystem", "ussystem",
-	}},
-	"mu": {valueType: valueSingle, values: []string{
-		"celsius", "fahrenhe", "kelvin",
-	}},
-	"nu": {valueType: valueSingle, values: []string{
-		"adlm", "ahom", "arab", "arabext", "armn", "armnlow", "bali", "beng",
-		"bhks", "brah", "cakm", "cham", "cyrl", "deva", "diak", "ethi",
-		"finance", "fullwide", "gara", "geor", "gong", "gonm", "grek",
-		"greklow", "gujr", "gukh", "guru", "hanidays", "hanidec", "hans",
-		"hansfin", "hant", "hantfin", "hebr", "hmng", "hmnp", "java", "jpan",
-		"jpanfin", "jpanyear", "kali", "kawi", "khmr", "knda", "krai", "lana",
-		"lanatham", "laoo", "latn", "lepc", "limb", "mathbold", "mathdbl",
-		"mathmono", "mathsanb", "mathsans", "mlym", "modi", "mong", "mroo",
-		"mtei", "mymr", "mymrepka", "mymrpao", "mymrshan", "mymrtlng", "nagm",
-		"native", "newa", "nkoo", "olck", "onao", "orya", "osma", "outlined",
-		"rohg", "roman", "romanlow", "saur", "segment", "shrd", "sind", "sinh",
-		"sora", "sund", "sunu", "takr", "talu", "taml", "tamldec", "telu",
-		"thai", "tibt", "tirh", "tnsa", "tols", "traditio", "vaii", "wara",
-		"wcho",
-	}},
+	"em": {valueType: valueSingle, first: 370, n: 3},
+	"fw": {valueType: valueSingle, first: 373, n: 7},
+	"h0": {valueType: valueSingle, first: 380, n: 1},
+	"hc": {valueType: valueSingle, first: 381, n: 6},
+	"i0": {valueType: valueSingle, first: 387, n: 4},
+	"k0": {valueType: valueSingle, first: 391, n: 29},
+	"ka": {valueType: valueSingle, first: 420, n: 2},
+	"kb": {valueType: valueSingle, first: 422, n: 2},
+	"kc": {valueType: valueSingle, first: 424, n: 2},
+	"kf": {valueType: valueSingle, first: 426, n: 3},
+	"kh": {valueType: valueSingle, first: 429, n: 2},
+	"kk": {valueType: valueSingle, first: 431, n: 2},
+	"kn": {valueType: valueSingle, first: 433, n: 2},
+	"kr": {valueType: valueMultiple, indirect: reorderCode, first: 435, n: 5},
+	"ks": {valueType: valueSingle, first: 440, n: 5},
+	"kv": {valueType: valueSingle, first: 445, n: 4},
+	"lb": {valueType: valueSingle, first: 449, n: 3},
+	"lw": {valueType: valueSingle, first: 452, n: 4},
+	"m0": {valueType: valueSingle, first: 456, n: 32},
+	"ms": {valueType: valueSingle, first: 488, n: 3},
+	"mu": {valueType: valueSingle, first: 491, n: 3},
+	"nu": {valueType: valueSingle, first: 494, n: 100},
 	"rg": {valueType: valueSingle, indirect: rgKeyValue},
-	"s0": {valueType: valueSingle, values: []string{
-		"accents", "ascii", "hex", "morse", "npinyin", "publish", "zawgyi",
-	}},
+	"s0": {valueType: valueSingle, first: 594, n: 7},
 	"sd": {valueType: valueSingle, indirect: subdivisionCode},
-	"ss": {valueType: valueSingle, values: []string{
-		"none", "standard",
-	}},
-	"t0": {valueType: valueSingle, values: []string{
-		"und",
-	}},
-	"tz": {valueType: valueSingle, values: []string{
-		"adalv", "aedxb", "afkbl", "aganu", "aiaxa", "altia", "amevn", "ancur",
-		"aolad", "aqams", "aqcas", "aqdav", "aqddu", "aqmaw", "aqmcm", "aqplm",
-		"aqrot", "aqsyw", "aqtrl", "aqvos", "arbue", "arcor", "arctc", "arirj",
-		"arjuj", "arluq", "armdz", "arrgl", "arsla", "artuc", "aruaq", "arush",
-		"asppg", "atvie", "auadl", "aubhq", "aubne", "audrw", "aueuc", "auhba",
-		"aukns", "auldc", "auldh", "aumel", "aumqi", "auper", "ausyd", "awaua",
-		"azbak", "basjj", "bbbgi", "bddac", "bebru", "bfoua", "bgsof", "bhbah",
-		"bibjm", "bjptn", "bmbda", "bnbwn", "bolpb", "bqkra", "braux", "brbel",
-		"brbvb", "brcgb", "brcgr", "brern", "brfen", "brfor", "brmao", "brmcz",
-		"brpvh", "brrbr", "brrec", "brsao", "brssa", "brstm", "bsnas", "btthi",
-		"bwgbe", "bymsq", "bzbze", "cacfq", "caedm", "caffs", "cafne", "caglb",
-		"cagoo", "cahal", "caiql", "camon", "camtr", "canpg", "capnt", "careb",
-		"careg", "casjf", "cathu", "cator", "cavan", "cawnp", "caybx", "caycb",
-		"cayda", "caydq", "cayek", "cayev", "cayxy", "cayyn", "cayzf", "cayzs",
-		"cccck", "cdfbm", "cdfih", "cfbgf", "cgbzv", "chzrh", "ciabj", "ckrar",
-		"clcxq", "clipc", "clpuq", "clscl", "cmdla", "cnckg", "cnhrb", "cnkhg",
-		"cnsha", "cnurc", "cobog", "crsjo", "cst6cdt", "cuhav", "cvrai",
-		"cxxch", "cyfmg", "cynic", "czprg", "deber", "debsngn", "djjib",
-		"dkcph", "dmdom", "dosdq", "dzalg", "ecgps", "ecgye", "eetll", "egcai",
-		"eheai", "erasm", "esceu", "eslpa", "esmad", "est5edt", "etadd",
-		"fihel", "fimhq", "fjsuv", "fkpsy", "fmksa", "fmpni", "fmtkk", "fotho",
-		"frpar", "galbv", "gaza", "gazastrp", "gblon", "gdgnd", "getbs",
-		"gfcay", "gggci", "ghacc", "gigib", "gldkshvn", "glgoh", "globy",
-		"glthu", "gmbjl", "gmt", "gncky", "gpbbr", "gpmsb", "gpsbh", "gqssg",
-		"grath", "gsgrv", "gtgua", "gugum", "gwoxb", "gygeo", "hebron",
-		"hkhkg", "hntgu", "hrzag", "htpap", "hubud", "iddjj", "idjkt", "idmak",
-		"idpnk", "iedub", "imdgs", "inccu", "iodga", "iqbgw", "irthr", "isrey",
-		"itrom", "jeruslm", "jesth", "jmkin", "joamm", "jptyo", "kenbo",
-		"kgfru", "khpnh", "kicxi", "kipho", "kitrw", "kmyva", "knbas", "kpfnj",
-		"krsel", "kwkwi", "kygec", "kzaau", "kzakx", "kzala", "kzguw", "kzksn",
-		"kzkzo", "kzura", "lavte", "lbbey", "lccas", "livdz", "lkcmb", "lrmlw",
-		"lsmsu", "ltvno", "lulux", "lvrix", "lytip", "macas", "mcmon", "mdkiv",
-		"metgd", "mgtnr", "mhkwa", "mhmaj", "mkskp", "mlbko", "mmrgn", "mncoq",
-		"mnhvd", "mnuln", "momfm", "mpspn", "mqfdf", "mrnkc", "msmni",
-		"mst7mdt", "mtmla", "muplu", "mvmle", "mwblz", "mxchi", "mxcjs",
-		"mxcun", "mxhmo", "mxmam", "mxmex", "mxmid", "mxmty", "mxmzt", "mxoji",
-		"mxpvr", "mxstis", "mxtij", "mykch", "mykul", "mzmpm", "nawdh",
-		"ncnou", "nenim", "nfnlk", "nglos", "nimga", "nlams", "noosl", "npktm",
-		"nrinu", "nuiue", "nzakl", "nzcht", "ommct", "papty", "pelim", "pfgmr",
-		"pfnhv", "pfppt", "pgpom", "pgraw", "phmnl", "pkkhi", "plwaw", "pmmqc",
-		"pnpcn", "prsju", "pst8pdt", "ptfnc", "ptlis", "ptpdl", "pwror",
-		"pyasu", "qadoh", "rereu", "robuh", "rsbeg", "ruasf", "rubax",
-		"ruchita", "rudyr", "rugdx", "ruikt", "rukgd", "rukhndg", "rukra",
-		"rukuf", "rukvx", "rumow", "runoz", "ruoms", "ruovb", "rupkc", "rurtw",
-		"rusred", "rutof", "ruuly", "ruunera", "ruuus", "ruvog", "ruvvo",
-		"ruyek", "ruyks", "rwkgl", "saruh", "sbhir", "scmaw", "sdkrt", "sesto",
-		"sgsin", "shshn", "silju", "sjlyr", "skbts", "slfna", "smsai", "sndkr",
-		"somgq", "srpbm", "ssjub", "sttms", "svsal", "sxphi", "sydam", "szqmn",
-		"tcgdt", "tdndj", "tfpfr", "tglfw", "thbkk", "tjdyu", "tkfko", "tldil",
-		"tmasb", "tntun", "totbu", "trist", "ttpos", "tvfun", "twtpe", "tzdar",
-		"uaiev", "uaozh", "uasip", "uauzh", "ugkla", "umawk", "umjon", "ummdy",
-		"unk", "usadk", "usaeg", "usanc", "usboi", "uschi", "usden", "usdet",
-		"ushnl", "usind", "usinvev", "usjnu", "usknx", "uslax", "uslui",
-		"usmnm", "usmoc", "usmtm", "usnavajo", "usndcnt", "usndnsl", "usnyc",
-		"usoea", "usome", "usphx", "ussit", "ustel", "uswlz", "uswsq", "usxul",
-		"usyak", "utc", "utce01", "utce02", "utce03", "utce04", "utce05",
-		"utce06", "utce07", "utce08", "utce09", "utce10", "utce11", "utce12",
-		"utce13", "utce14", "utcw01", "utcw02", "utcw03", "utcw04", "utcw05",
-		"utcw06", "utcw07", "utcw08", "utcw09", "utcw10", "utcw11", "utcw12",
-		"uymvd", "uzskd", "uztas", "vavat", "vcsvd", "veccs", "vgtov", "vistt",
-		"vnsgn", "vuvli", "wfmau", "wsapw", "yeade", "ytmam", "zajnb", "zmlun",
-		"zwhre",
-	}},
-	"va": {valueType: valueSingle, values: []string{
-		"posix",
-	}},
+	"ss": {valueType: valueSingle, first: 601, n: 2},
+	"t0": {valueType: valueSingle, first: 603, n: 1},
+	"tz": {valueType: valueSingle, first: 604, n: 469},
+	"va": {valueType: valueSingle, first: 1073, n: 1},
 	"vt": {valueType: valueMultiple, indirect: codepoints},
 	"x0": {valueType: valueAny, indirect: privateUse},
 }
 
-// parentLocales maps locales to their parents, such as en-IN to en-001.
-// The root locale is {}.
-var parentLocales = map[languageID]languageID{
-	{language: "az", script: "Arab"}:               {},
-	{language: "az", script: "Cyrl"}:               {},
-	{language: "bal", script: "Latn"}:              {},
-	{language: "blt", script: "Latn"}:              {},
-	{language: "bm", script: "Nkoo"}:               {},
-	{language: "bs", script: "Cyrl"}:               {},
-	{language: "byn", script: "Latn"}:              {},
-	{language: "cu", script: "Glag"}:               {},
-	{language: "dje", script: "Arab"}:              {},
-	{language: "dyo", script: "Arab"}:              {},
-	{language: "en", region: "150"}:                {language: "en", region: "001"},
-	{language: "en", region: "AG"}:                 {language: "en", region: "001"},
-	{language: "en", region: "AI"}:                 {language: "en", region: "001"},
-	{language: "en", region: "AT"}:                 {language: "en", region: "150"},
-	{language: "en", region: "AU"}:                 {language: "en", region: "001"},
-	{language: "en", region: "BB"}:                 {language: "en", region: "001"},
-	{language: "en", region: "BE"}:                 {language: "en", region: "150"},
-	{language: "en", region: "BM"}:                 {language: "en", region: "001"},
-	{language: "en", region: "BS"}:                 {language: "en", region: "001"},
-	{language: "en", region: "BW"}:                 {language: "en", region: "001"},
-	{language: "en", region: "BZ"}:                 {language: "en", region: "001"},
-	{language: "en", region: "CC"}:                 {language: "en", region: "001"},
-	{language: "en", region: "CH"}:                 {language: "en", region: "150"},
-	{language: "en", region: "CK"}:                 {language: "en", region: "001"},
-	{language: "en", region: "CM"}:                 {language: "en", region: "001"},
-	{language: "en", region: "CX"}:                 {language: "en", region: "001"},
-	{language: "en", region: "CY"}:                 {language: "en", region: "001"},
-	{language: "en", region: "CZ"}:                 {language: "en", region: "150"},
-	{language: "en", region: "DE"}:                 {language: "en", region: "150"},
-	{language: "en", region: "DG"}:                 {language: "en", region: "001"},
-	{language: "en", region: "DK"}:                 {language: "en", region: "150"},
-	{language: "en", region: "DM"}:                 {language: "en", region: "001"},
-	{language: "en", script: "Dsrt"}:               {},
-	{language: "en", region: "EE"}:                 {language: "en", region: "150"},
-	{language: "en", region: "ER"}:                 {language: "en", region: "001"},
-	{language: "en", region: "ES"}:                 {language: "en", region: "150"},
-	{language: "en", region: "FI"}:                 {language: "en", region: "150"},
-	{language: "en", region: "FJ"}:                 {language: "en", region: "001"},
-	{language: "en", region: "FK"}:                 {language: "en", region: "001"},
-	{language: "en", region: "FM"}:                 {language: "en", region: "001"},
-	{language: "en", region: "FR"}:                 {language: "en", region: "150"},
-	{language: "en", region: "GB"}:                 {language: "en", region: "001"},
-	{language: "en", region: "GD"}:                 {language: "en", region: "001"},
-	{language: "en", region: "GE"}:                 {language: "en", region: "150"},
-	{language: "en", region: "GG"}:                 {language: "en", region: "001"},
-	{language: "en", region: "GH"}:                 {language: "en", region: "001"},
-	{language: "en", region: "GI"}:                 {language: "en", region: "001"},
-	{language: "en", region: "GM"}:                 {language: "en", region: "001"},
-	{language: "en", region: "GS"}:                 {language: "en", region: "001"},
-	{language: "en", region: "GY"}:                 {language: "en", region: "001"},
-	{language: "en", region: "HK"}:                 {language: "en", region: "001"},
-	{language: "en", region: "HU"}:                 {language: "en", region: "150"},
-	{language: "en", region: "ID"}:                 {language: "en", region: "001"},
-	{language: "en", region: "IE"}:                 {language: "en", region: "001"},
-	{language: "en", region: "IL"}:                 {language: "en", region: "001"},
-	{language: "en", region: "IM"}:                 {language: "en", region: "001"},
-	{language: "en", region: "IN"}:                 {language: "en", region: "001"},
-	{language: "en", region: "IO"}:                 {language: "en", region: "001"},
-	{language: "en", region: "IT"}:                 {language: "en", region: "150"},
-	{language: "en", region: "JE"}:                 {language: "en", region: "001"},
-	{language: "en", region: "JM"}:                 {language: "en", region: "001"},
-	{language: "en", region: "KE"}:                 {language: "en", region: "001"},
-	{language: "en", region: "KI"}:                 {language: "en", region: "001"},
-	{language: "en", region: "KN"}:                 {language: "en", region: "001"},
-	{language: "en", region: "KY"}:                 {language: "en", region: "001"},
-	{language: "en", region: "LC"}:                 {language: "en", region: "001"},
-	{language: "en", region: "LR"}:                 {language: "en", region: "001"},
-	{language: "en", region: "LS"}:                 {language: "en", region: "001"},
-	{language: "en", region: "LT"}:                 {language: "en", region: "150"},
-	{language: "en", region: "LV"}:                 {language: "en", region: "150"},
-	{language: "en", region: "MG"}:                 {language: "en", region: "001"},
-	{language: "en", region: "MO"}:                 {language: "en", region: "001"},
-	{language: "en", region: "MS"}:                 {language: "en", region: "001"},
-	{language: "en", region: "MT"}:                 {language: "en", region: "001"},
-	{language: "en", region: "MU"}:                 {language: "en", region: "001"},
-	{language: "en", region: "MV"}:                 {language: "en", region: "001"},
-	{language: "en", region: "MW"}:                 {language: "en", region: "001"},
-	{language: "en", region: "MY"}:                 {language: "en", region: "001"},
-	{language: "en", region: "NA"}:                 {language: "en", region: "001"},
-	{language: "en", region: "NF"}:                 {language: "en", region: "001"},
-	{language: "en", region: "NG"}:                 {language: "en", region: "001"},
-	{language: "en", region: "NL"}:                 {language: "en", region: "150"},
-	{language: "en", region: "NO"}:                 {language: "en", region: "150"},
-	{language: "en", region: "NR"}:                 {language: "en", region: "001"},
-	{language: "en", region: "NU"}:                 {language: "en", region: "001"},
-	{language: "en", region: "NZ"}:                 {language: "en", region: "001"},
-	{language: "en", region: "PG"}:                 {language: "en", region: "001"},
-	{language: "en", region: "PK"}:                 {language: "en", region: "001"},
-	{language: "en", region: "PL"}:                 {language: "en", region: "150"},
-	{language: "en", region: "PN"}:                 {language: "en", region: "001"},
-	{language: "en", region: "PT"}:                 {language: "en", region: "150"},
-	{language: "en", region: "PW"}:                 {language: "en", region: "001"},
-	{language: "en", region: "RO"}:                 {language: "en", region: "150"},
-	{language: "en", region: "RW"}:                 {language: "en", region: "001"},
-	{language: "en", region: "SB"}:                 {language: "en", region: "001"},
-	{language: "en", region: "SC"}:                 {language: "en", region: "001"},
-	{language: "en", region: "SD"}:                 {language: "en", region: "001"},
-	{language: "en", region: "SE"}:                 {language: "en", region: "150"},
-	{language: "en", region: "SG"}:                 {language: "en", region: "001"},
-	{language: "en", region: "SH"}:                 {language: "en", region: "001"},
-	{language: "en", region: "SI"}:                 {language: "en", region: "150"},
-	{language: "en", region: "SK"}:                 {language: "en", region: "150"},
-	{language: "en", region: "SL"}:                 {language: "en", region: "001"},
-	{language: "en", region: "SS"}:                 {language: "en", region: "001"},
-	{language: "en", region: "SX"}:                 {language: "en", region: "001"},
-	{language: "en", region: "SZ"}:                 {language: "en", region: "001"},
-	{language: "en", script: "Shaw"}:               {},
-	{language: "en", region: "TC"}:                 {language: "en", region: "001"},
-	{language: "en", region: "TK"}:                 {language: "en", region: "001"},
-	{language: "en", region: "TO"}:                 {language: "en", region: "001"},
-	{language: "en", region: "TT"}:                 {language: "en", region: "001"},
-	{language: "en", region: "TV"}:                 {language: "en", region: "001"},
-	{language: "en", region: "TZ"}:                 {language: "en", region: "001"},
-	{language: "en", region: "UA"}:                 {language: "en", region: "150"},
-	{language: "en", region: "UG"}:                 {language: "en", region: "001"},
-	{language: "en", region: "VC"}:                 {language: "en", region: "001"},
-	{language: "en", region: "VG"}:                 {language: "en", region: "001"},
-	{language: "en", region: "VU"}:                 {language: "en", region: "001"},
-	{language: "en", region: "WS"}:                 {language: "en", region: "001"},
-	{language: "en", region: "ZA"}:                 {language: "en", region: "001"},
-	{language: "en", region: "ZM"}:                 {language: "en", region: "001"},
-	{language: "en", region: "ZW"}:                 {language: "en", region: "001"},
-	{language: "es", region: "AR"}:                 {language: "es", region: "419"},
-	{language: "es", region: "BO"}:                 {language: "es", region: "419"},
-	{language: "es", region: "BR"}:                 {language: "es", region: "419"},
-	{language: "es", region: "BZ"}:                 {language: "es", region: "419"},
-	{language: "es", region: "CL"}:                 {language: "es", region: "419"},
-	{language: "es", region: "CO"}:                 {language: "es", region: "419"},
-	{language: "es", region: "CR"}:                 {language: "es", region: "419"},
-	{language: "es", region: "CU"}:                 {language: "es", region: "419"},
-	{language: "es", region: "DO"}:                 {language: "es", region: "419"},
-	{language: "es", region: "EC"}:                 {language: "es", region: "419"},
-	{language: "es", region: "GT"}:                 {language: "es", region: "419"},
-	{language: "es", region: "HN"}:                 {language: "es", region: "419"},
-	{language: "es", region: "JP"}:                 {language: "es", region: "419"},
-	{language: "es", region: "MX"}:                 {language: "es", region: "419"},
-	{language: "es", region: "NI"}:                 {language: "es", region: "419"},
-	{language: "es", region: "PA"}:                 {language: "es", region: "419"},
-	{language: "es", region: "PE"}:                 {language: "es", region: "419"},
-	{language: "es", region: "PR"}:                 {language: "es", region: "419"},
-	{language: "es", region: "PY"}:                 {language: "es", region: "419"},
-	{language: "es", region: "SV"}:                 {language: "es", region: "419"},
-	{language: "es", region: "US"}:                 {language: "es", region: "419"},
-	{language: "es", region: "UY"}:                 {language: "es", region: "419"},
-	{language: "es", region: "VE"}:                 {language: "es", region: "419"},
-	{language: "ff", script: "Adlm"}:               {},
-	{language: "ff", script: "Arab"}:               {},
-	{language: "ha", script: "Arab"}:               {},
-	{language: "hi", script: "Latn"}:               {language: "en", region: "IN"},
-	{language: "iu", script: "Latn"}:               {},
-	{language: "kaa", script: "Latn"}:              {},
-	{language: "kk", script: "Arab"}:               {},
-	{language: "kok", script: "Latn"}:              {},
-	{language: "ks", script: "Deva"}:               {},
-	{language: "ku", script: "Arab"}:               {},
-	{language: "kxv", script: "Deva"}:              {},
-	{language: "kxv", script: "Orya"}:              {},
-	{language: "kxv", script: "Telu"}:              {},
-	{language: "ky", script: "Arab"}:               {},
-	{language: "ky", script: "Latn"}:               {},
-	{language: "ml", script: "Arab"}:               {},
-	{language: "mn", script: "Mong"}:               {},
-	{language: "mni", script: "Mtei"}:              {},
-	{language: "ms", script: "Arab"}:               {},
-	{language: "nb"}:                               {language: "no"},
-	{language: "nn"}:                               {language: "no"},
-	{language: "no", region: "NO"}:                 {language: "no"},
-	{language: "pa", script: "Arab"}:               {},
-	{language: "pt", region: "AO"}:                 {language: "pt", region: "PT"},
-	{language: "pt", region: "CH"}:                 {language: "pt", region: "PT"},
-	{language: "pt", region: "CV"}:                 {language: "pt", region: "PT"},
-	{language: "pt", region: "FR"}:                 {language: "pt", region: "PT"},
-	{language: "pt", region: "GQ"}:                 {language: "pt", region: "PT"},
-	{language: "pt", region: "GW"}:                 {language: "pt", region: "PT"},
-	{language: "pt", region: "LU"}:                 {language: "pt", region: "PT"},
-	{language: "pt", region: "MO"}:                 {language: "pt", region: "PT"},
-	{language: "pt", region: "MZ"}:                 {language: "pt", region: "PT"},
-	{language: "pt", region: "ST"}:                 {language: "pt", region: "PT"},
-	{language: "pt", region: "TL"}:                 {language: "pt", region: "PT"},
-	{language: "sat", script: "Deva"}:              {},
-	{language: "sd", script: "Deva"}:               {},
-	{language: "sd", script: "Khoj"}:               {},
-	{language: "sd", script: "Sind"}:               {},
-	{language: "shi", script: "Latn"}:              {},
-	{language: "so", script: "Arab"}:               {},
-	{language: "sr", script: "Latn"}:               {},
-	{language: "suz", script: "Sunu"}:              {},
-	{language: "sw", script: "Arab"}:               {},
-	{language: "tg", script: "Arab"}:               {},
-	{language: "ug", script: "Cyrl"}:               {},
-	{language: "uz", script: "Arab"}:               {},
-	{language: "uz", script: "Cyrl"}:               {},
-	{language: "vai", script: "Latn"}:              {},
-	{language: "wo", script: "Arab"}:               {},
-	{language: "yo", script: "Arab"}:               {},
-	{language: "yue", script: "Hans"}:              {},
-	{language: "zh", script: "Hant"}:               {},
-	{language: "zh", script: "Hant", region: "MO"}: {language: "zh", script: "Hant", region: "HK"},
+// parentIDs holds the parent locales of parents. The root locale is {}.
+var parentIDs = [...]languageID{
+	{},                                             // und
+	{language: "no"},                               // no
+	{language: "en", region: "001"},                // en-001
+	{language: "en", region: "150"},                // en-150
+	{language: "en", region: "IN"},                 // en-IN
+	{language: "es", region: "419"},                // es-419
+	{language: "pt", region: "PT"},                 // pt-PT
+	{language: "zh", script: "Hant", region: "HK"}, // zh-Hant-HK
 }
 
+// parents maps the locales with a parent, packed by packID, to the index of their parent
+// in parentIDs, such as en-IN to en-001.
+var parents = map[uint64]uint8{
+	0x3a0064110000:  0, // az-Arab: und
+	0x3a00f3260000:  0, // az-Cyrl: und
+	0x416303470000:  0, // bal-Latn: und
+	0x4ca303470000:  0, // blt-Latn: und
+	0x4d0396f78000:  0, // bm-Nkoo: und
+	0x5300f3260000:  0, // bs-Cyrl: und
+	0x597303470000:  0, // byn-Latn: und
+	0x7501d8138000:  0, // cu-Glag: und
+	0x8a2864110000:  0, // dje-Arab: und
+	0x997864110000:  0, // dyo-Arab: und
+	0xae00000046b0:  2, // en-150: en-001
+	0xae00000004e0:  2, // en-AG: en-001
+	0xae0000000520:  2, // en-AI: en-001
+	0xae0000000680:  3, // en-AT: en-150
+	0xae00000006a0:  2, // en-AU: en-001
+	0xae0000000840:  2, // en-BB: en-001
+	0xae00000008a0:  3, // en-BE: en-150
+	0xae00000009a0:  2, // en-BM: en-001
+	0xae0000000a60:  2, // en-BS: en-001
+	0xae0000000ae0:  2, // en-BW: en-001
+	0xae0000000b40:  2, // en-BZ: en-001
+	0xae0000000c60:  2, // en-CC: en-001
+	0xae0000000d00:  3, // en-CH: en-150
+	0xae0000000d60:  2, // en-CK: en-001
+	0xae0000000da0:  2, // en-CM: en-001
+	0xae0000000f00:  2, // en-CX: en-001
+	0xae0000000f20:  2, // en-CY: en-001
+	0xae0000000f40:  3, // en-CZ: en-150
+	0xae00000010a0:  3, // en-DE: en-150
+	0xae00000010e0:  2, // en-DG: en-001
+	0xae0000001160:  3, // en-DK: en-150
+	0xae00000011a0:  2, // en-DM: en-001
+	0xae01272a0000:  0, // en-Dsrt: und
+	0xae00000014a0:  3, // en-EE: en-150
+	0xae0000001640:  2, // en-ER: en-001
+	0xae0000001660:  3, // en-ES: en-150
+	0xae0000001920:  3, // en-FI: en-150
+	0xae0000001940:  2, // en-FJ: en-001
+	0xae0000001960:  2, // en-FK: en-001
+	0xae00000019a0:  2, // en-FM: en-001
+	0xae0000001a40:  3, // en-FR: en-150
+	0xae0000001c40:  2, // en-GB: en-001
+	0xae0000001c80:  2, // en-GD: en-001
+	0xae0000001ca0:  3, // en-GE: en-150
+	0xae0000001ce0:  2, // en-GG: en-001
+	0xae0000001d00:  2, // en-GH: en-001
+	0xae0000001d20:  2, // en-GI: en-001
+	0xae0000001da0:  2, // en-GM: en-001
+	0xae0000001e60:  2, // en-GS: en-001
+	0xae0000001f20:  2, // en-GY: en-001
+	0xae0000002160:  2, // en-HK: en-001
+	0xae00000022a0:  3, // en-HU: en-150
+	0xae0000002480:  2, // en-ID: en-001
+	0xae00000024a0:  2, // en-IE: en-001
+	0xae0000002580:  2, // en-IL: en-001
+	0xae00000025a0:  2, // en-IM: en-001
+	0xae00000025c0:  2, // en-IN: en-001
+	0xae00000025e0:  2, // en-IO: en-001
+	0xae0000002680:  3, // en-IT: en-150
+	0xae00000028a0:  2, // en-JE: en-001
+	0xae00000029a0:  2, // en-JM: en-001
+	0xae0000002ca0:  2, // en-KE: en-001
+	0xae0000002d20:  2, // en-KI: en-001
+	0xae0000002dc0:  2, // en-KN: en-001
+	0xae0000002f20:  2, // en-KY: en-001
+	0xae0000003060:  2, // en-LC: en-001
+	0xae0000003240:  2, // en-LR: en-001
+	0xae0000003260:  2, // en-LS: en-001
+	0xae0000003280:  3, // en-LT: en-150
+	0xae00000032c0:  3, // en-LV: en-150
+	0xae00000034e0:  2, // en-MG: en-001
+	0xae00000035e0:  2, // en-MO: en-001
+	0xae0000003660:  2, // en-MS: en-001
+	0xae0000003680:  2, // en-MT: en-001
+	0xae00000036a0:  2, // en-MU: en-001
+	0xae00000036c0:  2, // en-MV: en-001
+	0xae00000036e0:  2, // en-MW: en-001
+	0xae0000003720:  2, // en-MY: en-001
+	0xae0000003820:  2, // en-NA: en-001
+	0xae00000038c0:  2, // en-NF: en-001
+	0xae00000038e0:  2, // en-NG: en-001
+	0xae0000003980:  3, // en-NL: en-150
+	0xae00000039e0:  3, // en-NO: en-150
+	0xae0000003a40:  2, // en-NR: en-001
+	0xae0000003aa0:  2, // en-NU: en-001
+	0xae0000003b40:  2, // en-NZ: en-001
+	0xae00000040e0:  2, // en-PG: en-001
+	0xae0000004160:  2, // en-PK: en-001
+	0xae0000004180:  3, // en-PL: en-150
+	0xae00000041c0:  2, // en-PN: en-001
+	0xae0000004280:  3, // en-PT: en-150
+	0xae00000042e0:  2, // en-PW: en-001
+	0xae00000049e0:  3, // en-RO: en-150
+	0xae0000004ae0:  2, // en-RW: en-001
+	0xae0000004c40:  2, // en-SB: en-001
+	0xae0000004c60:  2, // en-SC: en-001
+	0xae0000004c80:  2, // en-SD: en-001
+	0xae0000004ca0:  3, // en-SE: en-150
+	0xae0000004ce0:  2, // en-SG: en-001
+	0xae0000004d00:  2, // en-SH: en-001
+	0xae0000004d20:  3, // en-SI: en-150
+	0xae0000004d60:  3, // en-SK: en-150
+	0xae0000004d80:  2, // en-SL: en-001
+	0xae0000004e60:  2, // en-SS: en-001
+	0xae0000004f00:  2, // en-SX: en-001
+	0xae0000004f40:  2, // en-SZ: en-001
+	0xae04d01b8000:  0, // en-Shaw: und
+	0xae0000005060:  2, // en-TC: en-001
+	0xae0000005160:  2, // en-TK: en-001
+	0xae00000051e0:  2, // en-TO: en-001
+	0xae0000005280:  2, // en-TT: en-001
+	0xae00000052c0:  2, // en-TV: en-001
+	0xae0000005340:  2, // en-TZ: en-001
+	0xae0000005420:  3, // en-UA: en-150
+	0xae00000054e0:  2, // en-UG: en-001
+	0xae0000005860:  2, // en-VC: en-001
+	0xae00000058e0:  2, // en-VG: en-001
+	0xae0000005aa0:  2, // en-VU: en-001
+	0xae0000005e60:  2, // en-WS: en-001
+	0xae0000006820:  2, // en-ZA: en-001
+	0xae00000069a0:  2, // en-ZM: en-001
+	0xae0000006ae0:  2, // en-ZW: en-001
+	0xb30000000640:  5, // es-AR: es-419
+	0xb300000009e0:  5, // es-BO: es-419
+	0xb30000000a40:  5, // es-BR: es-419
+	0xb30000000b40:  5, // es-BZ: es-419
+	0xb30000000d80:  5, // es-CL: es-419
+	0xb30000000de0:  5, // es-CO: es-419
+	0xb30000000e40:  5, // es-CR: es-419
+	0xb30000000ea0:  5, // es-CU: es-419
+	0xb300000011e0:  5, // es-DO: es-419
+	0xb30000001460:  5, // es-EC: es-419
+	0xb30000001e80:  5, // es-GT: es-419
+	0xb300000021c0:  5, // es-HN: es-419
+	0xb30000002a00:  5, // es-JP: es-419
+	0xb30000003700:  5, // es-MX: es-419
+	0xb30000003920:  5, // es-NI: es-419
+	0xb30000004020:  5, // es-PA: es-419
+	0xb300000040a0:  5, // es-PE: es-419
+	0xb30000004240:  5, // es-PR: es-419
+	0xb30000004320:  5, // es-PY: es-419
+	0xb30000004ec0:  5, // es-SV: es-419
+	0xb30000005660:  5, // es-US: es-419
+	0xb30000005720:  5, // es-UY: es-419
+	0xb300000058a0:  5, // es-VE: es-419
+	0xc60048c68000:  0, // ff-Adlm: und
+	0xc60064110000:  0, // ff-Arab: und
+	0x1010064110000: 0, // ha-Arab: und
+	0x1090303470000: 4, // hi-Latn: en-IN
+	0x1350303470000: 0, // iu-Latn: und
+	0x1610b03470000: 0, // kaa-Latn: und
+	0x16b0064110000: 0, // kk-Arab: und
+	0x16f5b03470000: 0, // kok-Latn: und
+	0x173010b608000: 0, // ks-Deva: und
+	0x1750064110000: 0, // ku-Arab: und
+	0x178b10b608000: 0, // kxv-Deva: und
+	0x178b3e5908000: 0, // kxv-Orya: und
+	0x178b50aca8000: 0, // kxv-Telu: und
+	0x1790064110000: 0, // ky-Arab: und
+	0x1790303470000: 0, // ky-Latn: und
+	0x1ac0064110000: 0, // ml-Arab: und
+	0x1ae035ee38000: 0, // mn-Mong: und
+	0x1ae4b68548000: 0, // mni-Mtei: und
+	0x1b30064110000: 0, // ms-Arab: und
+	0x1c20000000000: 1, // nb: no
+	0x1ce0000000000: 1, // nn: no
+	0x1cf00000039e0: 1, // no-NO: no
+	0x2010064110000: 0, // pa-Arab: und
+	0x21400000005e0: 6, // pt-AO: pt-PT
+	0x2140000000d00: 6, // pt-CH: pt-PT
+	0x2140000000ec0: 6, // pt-CV: pt-PT
+	0x2140000001a40: 6, // pt-FR: pt-PT
+	0x2140000001e20: 6, // pt-GQ: pt-PT
+	0x2140000001ee0: 6, // pt-GW: pt-PT
+	0x21400000032a0: 6, // pt-LU: pt-PT
+	0x21400000035e0: 6, // pt-MO: pt-PT
+	0x2140000003740: 6, // pt-MZ: pt-PT
+	0x2140000004e80: 6, // pt-ST: pt-PT
+	0x2140000005180: 6, // pt-TL: pt-PT
+	0x261a10b608000: 0, // sat-Deva: und
+	0x264010b608000: 0, // sd-Deva: und
+	0x26402d0f50000: 0, // sd-Khoj: und
+	0x26404d2e20000: 0, // sd-Sind: und
+	0x2684b03470000: 0, // shi-Latn: und
+	0x26f0064110000: 0, // so-Arab: und
+	0x2720303470000: 0, // sr-Latn: und
+	0x275d4eaea8000: 0, // suz-Sunu: und
+	0x2770064110000: 0, // sw-Arab: und
+	0x2870064110000: 0, // tg-Arab: und
+	0x2a700f3260000: 0, // ug-Cyrl: und
+	0x2ba0064110000: 0, // uz-Arab: und
+	0x2ba00f3260000: 0, // uz-Cyrl: und
+	0x2c14b03470000: 0, // vai-Latn: und
+	0x2ef0064110000: 0, // wo-Arab: und
+	0x32f0064110000: 0, // yo-Arab: und
+	0x3352a02e98000: 0, // yue-Hans: und
+	0x3480202ea0000: 0, // zh-Hant: und
+	0x3480202ea35e0: 7, // zh-Hant-MO: zh-Hant-HK
+}
+
+// likelyScripts holds the scripts of likelyLanguages.
+const likelyScripts = "AghbAhomArabArmiArmnAvstBaliBamuBatkBengBopoBrahCakmCansCariChamCherChrsCoptCprtCyrlDevaEgypElymEthiGeorGonmGothGranGrekGujrGuruHangHaniHansHantHebrHluwHmnpItalJavaJpanJurcKaliKanaKharKhmrKitsKndaKoreLanaLaooLatfLatgLatnLepcLinaLinbLisuLyciLydiMandManiMarcMedfMercMlymModiMongMrooMteiMymrNarbNewaNkooOgamOlckOrkhOryaOsgeOugrPaucPhliPhnxPlrdPrtiRjngRohgRunrSamrSarbSaurSealSgnwSidtSinhSogdSoraSoyoSyrcTagbTakrTaleTaluTamlTangTavtTeluTfngThaaThaiTibtTnsaTotoUgarVaiiWchoXpeoXsuxYiii"
+
+// likelyRegions holds the regions of likelyLanguages, padded with spaces.
+const likelyRegions = "001AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CK CL CM CN CO CR CU CV CW CY CZ DE DK DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GF GH GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KR KW KZ LA LB LC LK LR LT LU LV LY MA MD MG MH MK ML MM MN MP MR MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PR PS PT PW PY RE RO RS RU RW SA SB SC SD SE SG SI SK SL SN SO SR SS ST SV SX SY TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UZ VA VC VE VI VN VU WF WS XK YE YT ZA ZM ZW "
+
 // likelyLanguages holds the likely subtags of languages, such as en-Latn-US
-// for en, as records padded with spaces.
-var likelyLanguages = table{keyWidth: 3, width: 10, records: "" +
-	"aa LatnET aaaLatnNG aabLatnNG aacLatnPG aadLatnPG aaeLatnIT aafMlymIN aagLatnPG " +
-	"aahLatnPG aaiLatnPG aakLatnPG aalLatnCM aanLatnBR aaoArabDZ aapLatnBR aaqLatnUS " +
-	"aasLatnTZ aatGrekGR aauLatnPG aawLatnPG aaxLatnID aazLatnID ab CyrlGE abaLatnCI " +
-	"abbLatnCM abcLatnPH abdLatnPH abeLatnCA abfLatnMY abgLatnPG abhArabTJ abiLatnCI " +
-	"abjLatnIN ablRjngID abmLatnNG abnLatnNG aboLatnNG abpLatnPH abqCyrlRU abrLatnGH " +
-	"absLatnID abtLatnPG abuLatnCI abvArabBH abwLatnPG abxLatnPH abyLatnPG abzLatnID " +
-	"acaLatnCO acbLatnNG acdLatnGH aceLatnID acfLatnLC achLatnUG aciLatnIN ackLatnIN " +
-	"aclLatnIN acmArabIQ acnLatnCN acpLatnNG acqArabYE acrLatnGT acsLatnBR actLatnNL " +
-	"acuLatnEC acvLatnUS acwArabSA acxArabOM acyLatnCY aczLatnSD adaLatnGH adbLatnTL " +
-	"addLatnCM adeLatnTG adfArabOM adgLatnAU adhLatnUG adiLatnIN adjLatnCI adlLatnIN " +
-	"adnLatnID adoLatnPG adqLatnGH adrLatnID adtLatnAU aduLatnNG adwLatnBR adxTibtCN " +
-	"adyCyrlRU adzLatnPG ae AvstIR aeaLatnAU aebArabTN aecArabEG aeeArabAF aekLatnNC " +
-	"aelLatnCM aemLatnVN aeqArabPK aerLatnAU aesLatnUS aeuLatnCN aewLatnPG aeyLatnPG " +
-	"aezLatnPG af LatnZA afbArabKW afdLatnPG afeLatnNG afhLatnGH afiLatnPG afkLatnPG " +
-	"afnLatnNG afoLatnNG afpLatnPG afsLatnMX afuLatnGH afzLatnID agaLatnPE agbLatnNG " +
-	"agcLatnNG agdLatnPG ageLatnPG agfLatnID aggLatnPG aghLatnCD agiDevaIN agjEthiET " +
-	"agkLatnPH aglLatnPG agmLatnPG agnLatnPH agoLatnPG agqLatnCM agrLatnPE agsLatnCM " +
-	"agtLatnPH aguLatnGT agvLatnPH agwLatnSB agxCyrlRU agyLatnPH agzLatnPH ahaLatnGH " +
-	"ahbLatnVU ahgEthiET ahhLatnID ahiLatnCI ahkLatnMM ahlLatnTG ahmLatnCI ahnLatnNG " +
-	"ahoAhomIN ahpLatnCI ahrDevaIN ahsLatnNG ahtLatnUS aiaLatnSB aibArabCN aicLatnPG " +
-	"aidLatnAU aieLatnPG aifLatnPG aigLatnAG aiiSyrcIQ aijHebrIL aikLatnNG ailLatnPG " +
-	"aimLatnIN ainKanaJP aioMymrIN aipLatnID aiqArabAF airLatnID aitLatnBR aiwLatnET " +
-	"aixLatnPG aiyLatnCF ajaLatnSS ajgLatnBJ ajiLatnNC ajnLatnAU ajwLatnNG ajzLatnIN " +
-	"ak LatnGH akbLatnID akcLatnID akdLatnNG akeLatnGY akfLatnNG akgLatnID akhLatnPG " +
-	"akiLatnPG akjLatnIN akkXsuxIQ aklLatnPH akmLatnIN akoLatnSR akpLatnGH akqLatnPG " +
-	"akrLatnVU aksLatnTG aktLatnPG akuLatnCM akvCyrlRU akwLatnCG akxLatnIN akyLatnIN " +
-	"akzLatnUS alaLatnNG alcLatnCL aldLatnCI aleLatnUS alfLatnNG alhLatnAU aliLatnPG " +
-	"aljLatnPH alkLaooLA allMlymIN almLatnVU alnLatnXK aloLatnID alpLatnID alqLatnCA " +
-	"alrCyrlRU altCyrlRU aluLatnSB alwEthiET alxLatnPG alyLatnAU alzLatnCD am EthiET " +
-	"amaLatnBR ambLatnNG amcLatnPE ameLatnPE amfLatnET amgLatnAU amiLatnTW amjLatnTD " +
-	"amkLatnID amlLatnBD ammLatnPG amnLatnPG amoLatnNG ampLatnPG amqLatnID amrLatnPE " +
-	"amsJpanJP amtLatnPG amuLatnMX amvLatnID amwSyrcSY amxLatnAU amyLatnAU amzLatnAU " +
-	"an LatnES anaLatnCO anbLatnPE ancLatnNG andLatnID aneLatnNC anfLatnGH angLatnGB " +
-	"anhLatnPG aniCyrlRU anjLatnPG ankLatnNG anlLatnMM anmLatnIN annLatnNG anoLatnCO " +
-	"anpDevaIN anqDevaIN anrDevaIN ansLatnCO antLatnAU anuEthiET anvLatnCM anwLatnNG " +
-	"anxLatnPG anyLatnCI anzLatnPG aoaLatnST aobLatnPG aocLatnVE aodLatnPG aoeLatnPG " +
-	"aofLatnPG aogLatnPG aoiLatnAU aojLatnPG aokLatnNC aolLatnID aomLatnPG aonLatnPG " +
-	"aorLatnVU aosLatnID aotBengBD aoxLatnGY aozLatnID apbLatnSB apcArabSY apdArabSD " +
-	"apeLatnPG apfLatnPH apgLatnID aphDevaNP apiLatnBR apjLatnUS apkLatnUS aplLatnUS " +
-	"apmLatnUS apnLatnBR apoLatnPG appLatnVU apqLatnIN aprLatnPG apsLatnPG aptLatnIN " +
-	"apuLatnBR apvLatnBR apwLatnUS apxLatnID apyLatnBR apzLatnPG aqcCyrlRU aqdLatnML " +
-	"aqgLatnNG aqkLatnNG aqmLatnID aqnLatnPH aqpLatnUS aqrLatnNC aqtLatnPY aqzLatnBR " +
-	"ar ArabEG arcArmiIR ardLatnAU areLatnAU arhLatnCO ariLatnUS arjLatnBR arkLatnBR " +
-	"arlLatnPE arnLatnCL aroLatnBO arpLatnUS arqArabDZ arrLatnBR arsArabSA aruLatnBR " +
-	"arvLatnET arwLatnSR arxLatnBR aryArabMA arzArabEG as BengIN asaLatnTZ asbLatnCA " +
-	"ascLatnID aseSgnwUS asgLatnNG ashLatnPE asiLatnID asjLatnCM askArabAF aslLatnID " +
-	"asnLatnBR asoLatnPG asrDevaIN assLatnCM astLatnES asuLatnBR asvLatnCD asxLatnPG " +
-	"asyLatnID aszLatnID ataLatnPG atbLatnCN atcLatnPE atdLatnPH ateLatnPG atgLatnNG " +
-	"atiLatnCI atjLatnCA atkLatnPH atlLatnPH atmLatnPH atnArabIR atoLatnCM atpLatnPH " +
-	"atqLatnID atrLatnBR atsLatnUS attLatnPH atuLatnSS atvCyrlRU atwLatnUS atxLatnBR " +
-	"atyLatnVU atzLatnPH auaLatnSB aucLatnEC audLatnSB augLatnBJ auhLatnZM auiLatnPG " +
-	"aujArabLY aukLatnPG aulLatnVU aumLatnNG aunLatnPG auoLatnNG aupLatnPG auqLatnID " +
-	"aurLatnPG autLatnPF auuLatnID auwLatnID auyLatnPG auzArabUZ av CyrlRU avbLatnPG " +
-	"avdArabIR aviLatnCI avkLatn001avlArabEG avmLatnAU avnLatnGH avoLatnBR avsLatnPE " +
-	"avtLatnPG avuLatnSS avvLatnBR awaDevaIN awbLatnPG awcLatnNG aweLatnBR awgLatnAU " +
-	"awhLatnID awiLatnPG awkLatnAU awmLatnPG awnEthiET awoLatnNG awrLatnID awsLatnID " +
-	"awtLatnBR awuLatnID awvLatnID awwLatnPG awxLatnPG awyLatnID axbLatnAR axeLatnAU " +
-	"axgLatnBR axkLatnCF axlLatnAU axmArmnAM axxLatnNC ay LatnBO ayaLatnPG aybLatnBJ " +
-	"aycLatnPE aydLatnAU ayeLatnNG aygLatnTG ayhArabYE ayiLatnNG aykLatnNG aylArabLY " +
-	"aynArabYE ayoLatnPY aypArabIQ ayqLatnPG aysLatnPH aytLatnPH ayuLatnNG ayzLatnID " +
-	"az LatnAZ azbArabIR azdLatnMX azgLatnMX azmLatnMX aznLatnMX azoLatnCM aztLatnPH " +
-	"azzLatnMX ba CyrlRU baaLatnSB babLatnGW bacLatnID baeLatnVE bafLatnCM bagLatnCM " +
-	"bahLatnBS bajLatnID balArabPK banLatnID baoLatnCO bapDevaNP barLatnAT basLatnCM " +
-	"bauLatnNG bavLatnCM bawLatnCM baxBamuCM bayLatnID bbaLatnBJ bbbLatnPG bbcLatnID " +
-	"bbdLatnPG bbeLatnCD bbfLatnPG bbgLatnGA bbiLatnCM bbjLatnCM bbkLatnCM bblGeorGE " +
-	"bbmLatnCD bbnLatnPG bboLatnBF bbpLatnCF bbqLatnCM bbrLatnPG bbsLatnNG bbtLatnNG " +
-	"bbuLatnNG bbvLatnPG bbwLatnCM bbxLatnCM bbyLatnCM bcaLatnCN bcbLatnSN bcdLatnID " +
-	"bceLatnCM bcfLatnPG bcgLatnGN bchLatnPG bciLatnCI bcjLatnAU bckLatnAU bcmLatnPG " +
-	"bcnLatnNG bcoLatnPG bcpLatnCD bcqEthiET bcrLatnCA bcsLatnNG bctLatnCD bcuLatnPG " +
-	"bcvLatnNG bcwLatnCM bcyLatnNG bczLatnSN bdaLatnSN bdbLatnID bdcLatnCO bddLatnPG " +
-	"bdeLatnNG bdfLatnPG bdgLatnMY bdhLatnSS bdiLatnSD bdjLatnSS bdkLatnAZ bdlLatnID " +
-	"bdmLatnTD bdnLatnCM bdoLatnTD bdpLatnTZ bdqLatnVN bdrLatnMY bdsLatnTZ bdtLatnCF " +
-	"bduLatnCM bdvOryaIN bdwLatnID bdxLatnID bdyLatnAU bdzArabPK be CyrlBY beaLatnCA " +
-	"bebLatnCM becLatnCM bedLatnID beeDevaIN befLatnPG behLatnBJ beiLatnID bejArabSD " +
-	"bekLatnPG bemLatnZM beoLatnPG bepLatnID beqLatnCG besLatnTD betLatnCI beuLatnID " +
-	"bevLatnCI bewLatnID bexLatnSS beyLatnPG bezLatnTZ bfaLatnSS bfbDevaIN bfcLatnCN " +
-	"bfdLatnCM bfeLatnID bffLatnCF bfgLatnID bfhLatnPG bfjLatnCM bflLatnCF bfmLatnCM " +
-	"bfnLatnTL bfoLatnBF bfpLatnCM bfqTamlIN bfsLatnCN bftArabPK bfuTibtIN bfwOryaIN " +
-	"bfxLatnPH bfyDevaIN bfzDevaIN bg CyrlBG bgaLatnNG bgbLatnID bgcDevaIN bgdDevaIN " +
-	"bgfLatnCM bggLatnIN bgiLatnPH bgjLatnCM bgnArabPK bgoLatnGN bgpArabPK bgqDevaIN " +
-	"bgrLatnIN bgsLatnPH bgtLatnSB bguLatnNG bgvLatnID bgwDevaIN bgxGrekTR bgyLatnID " +
-	"bgzLatnID bhaDevaIN bhbDevaIN bhcLatnID bhdDevaIN bheArabPK bhfLatnPG bhgLatnPG " +
-	"bhhCyrlIL bhiDevaIN bhjDevaNP bhlLatnPG bhmArabOM bhnSyrcGE bhoDevaIN bhpLatnID " +
-	"bhqLatnID bhrLatnMG bhsLatnCM bhtDevaIN bhuDevaIN bhvLatnID bhwLatnID bhyLatnCD " +
-	"bhzLatnID bi LatnVU biaLatnAU bibLatnBF bidLatnTD bieLatnPG bifLatnGW bigLatnPG " +
-	"bikLatnPH bilLatnNG bimLatnGH binLatnNG bioLatnPG bipLatnCD biqLatnPG birLatnPG " +
-	"bitLatnPG biuLatnIN bivLatnGH biwLatnCM bixDevaIN biyDevaIN bizLatnCD bjaLatnCD " +
-	"bjbLatnAU bjcLatnPG bjfSyrcIL bjgLatnGW bjhLatnPG bjiLatnET bjjDevaIN bjkLatnPG " +
-	"bjlLatnPG bjmArabIQ bjnLatnID bjoLatnCF bjpLatnPG bjrLatnPG bjsLatnBB bjtLatnSN " +
-	"bjuLatnCM bjvLatnTD bjwLatnCI bjxLatnPH bjyLatnAU bjzLatnPG bkaLatnNG bkcLatnCM " +
-	"bkdLatnPH bkfLatnCD bkgLatnCF bkhLatnCM bkiLatnVU bkjLatnCF bkkTibtIN bklLatnID " +
-	"bkmLatnCM bknLatnID bkoLatnCM bkpLatnCD bkqLatnBR bkrLatnID bksLatnPH bktLatnCD " +
-	"bkuLatnPH bkvLatnNG bkwLatnCG bkxLatnTL bkyLatnNG bkzLatnID blaLatnCA blbLatnSB " +
-	"blcLatnCA bldLatnID bleLatnGW blfLatnID blhLatnLR bliLatnCD bljLatnID blkMymrMM " +
-	"bllLatnUS blmLatnSS blnLatnPH bloLatnBJ blpLatnSB blqLatnPG blrLatnCN blsLatnID " +
-	"bltTavtVN blvLatnAO blwLatnPH blxLatnPH blyLatnBJ blzLatnID bm LatnML bmaLatnNG " +
-	"bmbLatnCD bmcLatnPG bmdLatnGN bmeLatnCF bmfLatnSL bmgLatnCD bmhLatnPG bmiLatnTD " +
-	"bmjDevaNP bmkLatnPG bmlLatnCD bmmLatnMG bmnLatnPG bmoLatnCM bmpLatnPG bmqLatnML " +
-	"bmrLatnCO bmsLatnNE bmuLatnPG bmvLatnCM bmwLatnCG bmxLatnPG bmzLatnPG bn BengBD " +
-	"bnaLatnID bnbLatnMY bncLatnPH bndLatnID bneLatnID bnfLatnID bngLatnGQ bniLatnCD " +
-	"bnjLatnPH bnkLatnVU bnmLatnGQ bnnLatnTW bnoLatnPH bnpLatnPG bnqLatnID bnrLatnVU " +
-	"bnsDevaIN bnuLatnID bnvLatnID bnwLatnPG bnxLatnCD bnyLatnMY bnzLatnCM bo TibtCN " +
-	"boaLatnPE bobLatnKE boeLatnCM bofLatnBF bohLatnCD boiLatnUS bojLatnPG bokLatnCG " +
-	"bolLatnNG bomLatnNG bonLatnPG booLatnML bopLatnPG boqLatnPG borLatnBR botLatnSS " +
-	"bouLatnTZ bovLatnGH bowLatnPG boxLatnBF boyLatnCF bozLatnML bpaLatnVU bpcLatnCM " +
-	"bpdLatnCF bpeLatnPG bpgLatnID bphCyrlRU bpiLatnPG bpjLatnCD bpkLatnNC bplLatnAU " +
-	"bpmLatnPG bpoLatnID bppLatnID bpqLatnID bprLatnPH bpsLatnPH bptLatnAU bpuLatnPG " +
-	"bpvLatnID bpwLatnPG bpxDevaIN bpyBengIN bpzLatnID bqaLatnBJ bqbLatnID bqcLatnBJ " +
-	"bqdLatnCM bqfLatnGN bqgLatnTG bqiArabIR bqjLatnSN bqkLatnCF bqlLatnPG bqmLatnCM " +
-	"bqoLatnCM bqpLatnNG bqqLatnID bqrLatnID bqsLatnPG bqtLatnCM bquLatnCD bqvLatnNG " +
-	"bqwLatnNG bqxLatnNG bqzLatnCM br LatnFR braDevaIN brbKhmrKH brcLatnGY brdDevaNP " +
-	"brfLatnCD brgLatnBO brhArabPK briLatnCM brjLatnVU brkArabSD brlLatnBW brmLatnCD " +
-	"brnLatnCR broTibtBT brpLatnID brqLatnPG brrLatnSB brsLatnID brtLatnNG bruLatnVN " +
-	"brvLaooLA brwKndaIN brxDevaIN bryLatnPG brzLatnPG bs LatnBA bsaLatnID bsbLatnBN " +
-	"bscLatnSN bseLatnCM bsfLatnNG bshArabAF bsiLatnCM bsjLatnNG bskArabPK bslLatnNG " +
-	"bsmLatnID bsnLatnCO bsoLatnTD bspLatnGN bsqLatnLR bsrLatnNG bssLatnCM bstEthiET " +
-	"bsuLatnID bsvLatnGN bswLatnET bsxLatnNG bsyLatnMY btaLatnNG btcLatnCM btdBatkID " +
-	"bteLatnNG btfLatnTD btgLatnCI bthLatnMY btiLatnID btjLatnID btmBatkID btnLatnPH " +
-	"btoLatnPH btpLatnPG btqLatnMY btrLatnVU btsLatnID bttLatnNG btuLatnNG btvDevaPK " +
-	"btwLatnPH btxLatnID btyLatnID btzLatnID buaCyrlRU bubLatnTD bucLatnYT budLatnTG " +
-	"bueLatnCA bufLatnCD bugLatnID buhLatnCN buiLatnCG bujLatnNG bukLatnPG bumLatnCM " +
-	"bunLatnSL buoLatnPG bupLatnID buqLatnPG busLatnNG butLatnPG buuLatnCD buvLatnPG " +
-	"buwLatnGA buxLatnNG buyLatnSL buzLatnNG bvaLatnTD bvbLatnGQ bvcLatnSB bvdLatnSB " +
-	"bveLatnID bvfLatnTD bvgLatnCM bvhLatnNG bviLatnSS bvjLatnNG bvkLatnID bvmLatnCM " +
-	"bvnLatnPG bvoLatnTD bvqLatnCF bvrLatnAU bvtLatnID bvuLatnID bvvLatnVE bvwLatnNG " +
-	"bvxLatnCG bvyLatnPH bvzLatnID bwaLatnNC bwbLatnFJ bwcLatnZM bwdLatnPG bweMymrMM " +
-	"bwfLatnPG bwgLatnMZ bwhLatnCM bwiLatnVE bwjLatnBF bwkLatnPG bwlLatnCD bwmLatnPG " +
-	"bwoLatnET bwpLatnID bwqLatnBF bwrLatnNG bwsLatnCD bwtLatnCM bwuLatnGH bwwLatnCD " +
-	"bwxLatnCN bwyLatnBF bwzLatnCG bxaLatnSB bxbLatnSS bxcLatnGQ bxfLatnPG bxgLatnCD " +
-	"bxhLatnPG bxiLatnAU bxjLatnAU bxlLatnBF bxmCyrlMN bxnLatnAU bxoLatnNG bxpLatnCM " +
-	"bxqLatnNG bxsLatnCM bxuMongCN bxvLatnTD bxwLatnML bxzLatnPG byaLatnPH bybLatnCM " +
-	"bycLatnNG bydLatnID byeLatnPG byfLatnNG byhDevaNP byiLatnCD byjLatnNG bykLatnCN " +
-	"bylLatnID bymLatnAU bynEthiER bypLatnNG byrLatnPG bysLatnNG byvLatnCM bywDevaNP " +
-	"byxLatnPG byzLatnPG bzaLatnLR bzbLatnID bzcLatnMG bzdLatnCR bzeLatnML bzfLatnPG " +
-	"bzhLatnPG bziThaiTH bzjLatnBZ bzkLatnNI bzlLatnID bzmLatnCD bznLatnID bzoLatnCD " +
-	"bzpLatnID bzqLatnID bzrLatnAU bztLatn001bzuLatnID bzvLatnCM bzwLatnNG bzxLatnML " +
-	"bzyLatnNG bzzLatnNG ca LatnES caaLatnGT cabLatnHN cacLatnGT cadLatnUS caeLatnSN " +
-	"cafLatnCA cagLatnPY cahLatnPE cajLatnBO cakLatnGT calLatnMP camLatnNC canLatnPG " +
-	"caoLatnBO capLatnBO caqLatnIN carLatnVE casLatnBO cavLatnBO cawLatnBO caxLatnBO " +
-	"cayLatnCA cazLatnBO cbbLatnCO cbcLatnCO cbdLatnCO cbgLatnCO cbiLatnEC cbjLatnBJ " +
-	"cbkLatnPH cblLatnMM cbnThaiTH cboLatnNG cbqLatnNG cbrLatnPE cbsLatnPE cbtLatnPE " +
-	"cbuLatnPE cbvLatnCO cbwLatnPH cbyLatnCO cccLatnPE ccdLatnBR cceLatnMZ ccgLatnNG " +
-	"cchLatnNG ccjLatnGW cclLatnTZ ccmLatnMY ccoLatnMX ccpCakmBD ccrLatnSV cdeTeluIN " +
-	"cdfLatnIN cdhDevaIN cdiGujrIN cdjDevaIN cdmDevaNP cdnDevaIN cdoHansCN cdrLatnNG " +
-	"cdzBengIN ce CyrlRU ceaLatnUS cebLatnPH cegLatnPY cekLatnMM cenLatnNG cetLatnNG " +
-	"ceyLatnMM cfaLatnNG cfdLatnNG cfgLatnNG cfmLatnMM cgaLatnPG cgcLatnPH cggLatnUG " +
-	"cgkTibtBT ch LatnGU chbLatnCO chcLatnUS chdLatnMX chfLatnMX chgArabTM chhLatnUS " +
-	"chjLatnMX chkLatnFM chlLatnUS chmCyrlRU chnLatnUS choLatnUS chpLatnCA chqLatnMX " +
-	"chrCherUS chtLatnPE chwLatnMZ chxDevaNP chyLatnUS chzLatnMX ciaLatnID cibLatnBJ " +
-	"cicLatnUS cidLatnUS cieLatnNG cihDevaIN cimLatnIT cinLatnBR cipLatnMX cirLatnNC " +
-	"ciwLatnUS ciyLatnVE cjaArabKH cjeLatnVN cjhLatnUS cjiCyrlRU cjkLatnAO cjmChamVN " +
-	"cjnLatnPG cjoLatnPE cjpLatnCR cjsLatnRU cjvLatnPG cjyHansCN ckbArabIQ cklLatnNG " +
-	"ckmLatnHR cknLatnMM ckoLatnGH ckqLatnTD ckrLatnPG cksLatnNC cktCyrlRU ckuLatnUS " +
-	"ckvLatnTW ckxLatnCM ckyLatnNG ckzLatnGT claLatnNG clcLatnCA cleLatnMX clhArabPK " +
-	"cliLatnGH cljLatnMM clkLatnIN cllLatnGH clmLatnUS cloLatnMX cltLatnMM cluLatnPH " +
-	"clwCyrlRU clyLatnMX cmaLatnVN cmeLatnBF cmgSoyoMN cmiLatnCO cmlLatnID cmmLatnUS " +
-	"cmoLatnVN cmrLatnMM cmsLatnIT cmtLatnZA cnaTibtIN cnbLatnMM cncLatnVN cngLatnCN " +
-	"cnhLatnMM cniLatnPE cnkLatnMM cnlLatnMX cnpHansCN cnqLatnCM cnsLatnID cntLatnMX " +
-	"cnuTfngDZ cnwLatnMM cnxLatnGB co LatnFR coaLatnAU cobLatnMX cocLatnMX codLatnPE " +
-	"coeLatnCO cofLatnEC cogThaiTH cohLatnKE cojLatnMX cokLatnMX colLatnUS comLatnUS " +
-	"cooLatnCA copCoptEG coqLatnUS cotLatnPE couLatnSN cowLatnUS coxLatnPE cozLatnMX " +
-	"cpaLatnMX cpbLatnPE cpcLatnPE cpgGrekGR cpiLatnNR cpnLatnGH cpoLatnBF cpsLatnPH " +
-	"cpuLatnPE cpxHansCN cpyLatnPE cqdLatnCN cr CansCA craLatnET crbLatnVC crcLatnVU " +
-	"crdLatnUS crfLatnCO crgLatnCA crhCyrlUA criLatnST crjCansCA crkCansCA crlCansCA " +
-	"crmCansCA crnLatnMX croLatnUS crqLatnAR crrLatnUS crsLatnSC crtLatnAR crvLatnIN " +
-	"crwLatnVN crxLatnCA cryLatnNG crzLatnUS cs LatnCZ csaLatnMX csbLatnPL cshMymrMM " +
-	"csiLatnUS csjMymrMM cskLatnSN csmLatnUS csoLatnMX cspHansCN cssLatnUS cstLatnUS " +
-	"csvLatnMM cswCansCA csyLatnMM cszLatnUS ctaLatnMX ctcLatnUS ctdPaucMM cteLatnMX " +
-	"ctgBengBD cthLatnMM ctlLatnMX ctmLatnUS ctnDevaNP ctoLatnCO ctpLatnMX ctsLatnPH " +
-	"cttTamlIN ctuLatnMX ctyTamlIN ctzLatnMX cu CyrlRU cuaLatnVN cubLatnCO cucLatnMX " +
-	"cuhLatnKE cuiLatnCO cujLatnPE cukLatnPA culLatnBR cuoLatnVE cupLatnUS cutLatnMX " +
-	"cuuLanaCN cuvLatnCM cuxLatnMX cuyLatnMX cv CyrlRU cvgLatnIN cvnLatnMX cwaLatnTZ " +
-	"cwbLatnMZ cweLatnTZ cwgLatnMY cwtLatnSN cxhLatnNG cy LatnGB cyaLatnMX cybLatnBO " +
-	"cyoLatnPH czhHansCN czkHebrCZ cznLatnMX cztLatnMM da LatnDK daaLatnTD dacLatnPG " +
-	"dadLatnPG daeLatnCM dagLatnGH dahLatnPG daiLatnTD dajLatnSD dakLatnUS dalLatnKE " +
-	"damLatnNG daoLatnMM daqDevaIN darCyrlRU dasLatnCI dauLatnTD davLatnKE dawLatnPH " +
-	"daxLatnAU dazLatnID dbaLatnML dbbLatnNG dbdLatnNG dbeLatnID dbfLatnID dbgLatnML " +
-	"dbiLatnNG dbjLatnMY dblLatnAU dbmLatnNG dbnLatnID dboLatnNG dbpLatnNG dbqLatnCM " +
-	"dbtLatnML dbuLatnML dbvLatnNG dbwLatnML dbyLatnPG dccArabIN dcrLatnVI ddaLatnAU " +
-	"dddLatnSS ddeLatnCG ddgLatnTL ddiLatnPG ddjLatnAU ddnLatnBJ ddoCyrlRU ddrLatnAU " +
-	"ddsLatnML ddwLatnID de LatnDE decLatnSD dedLatnPG deeLatnLR defArabIR degLatnNG " +
-	"dehArabPK deiLatnID delLatnUS demLatnID denLatnCA depLatnUS deqLatnCF derBengIN " +
-	"desLatnBR devLatnPG dezLatnCD dgaLatnGH dgbLatnML dgcLatnPH dgdLatnBF dgeLatnPG " +
-	"dggLatnPG dghLatnNG dgiLatnBF dgkLatnCF dglArabSD dgnLatnAU dgrLatnCA dgsLatnBF " +
-	"dgtLatnAU dgwLatnAU dgxLatnPG dgzLatnPG dhgLatnAU dhiDevaNP dhlLatnAU dhmLatnAO " +
-	"dhnGujrIN dhoGujrIN dhrLatnAU dhsLatnTZ dhuLatnAU dhvLatnNC dhwDevaNP dhxLatnAU " +
-	"diaLatnPG dibLatnSS dicLatnCI didLatnSS difLatnAU digLatnKE dihLatnMX diiLatnCM " +
-	"dijLatnID dilLatnSD dinLatnSS dioLatnNG dipLatnSS dirLatnNG disLatnIN diuLatnNA " +
-	"diwLatnSS dixLatnVU diyLatnID dizLatnCD djaLatnAU djbLatnAU djcLatnTD djdLatnAU " +
-	"djeLatnNE djfLatnAU djiLatnAU djjLatnAU djkLatnSR djmLatnML djnLatnAU djoLatnID " +
-	"djrLatnAU djuLatnPG djwLatnAU dkaTibtBT dkgLatnNG dkkLatnID dkrLatnMY dksLatnSS " +
-	"dkxLatnCM dlgCyrlRU dlmLatnHR dlnLatnIN dmaLatnGA dmbLatnML dmcLatnPG dmdLatnAU " +
-	"dmeLatnCM dmfMedfNG dmgLatnMY dmkArabPK dmlArabPK dmmLatnCM dmoLatnCM dmrLatnID " +
-	"dmsLatnID dmuLatnID dmvLatnMY dmwLatnAU dmxLatnMZ dmyLatnID dnaLatnID dndLatnPG " +
-	"dneLatnTZ dngCyrlKG dniLatnID dnjLatnCI dnkLatnID dnnLatnBF dnoLatnCD dnrLatnPG " +
-	"dntLatnID dnuMymrMM dnvMymrMM dnwLatnID dnyLatnBR doaLatnPG dobLatnPG docLatnCN " +
-	"doeLatnTZ dofLatnPG dohLatnNG doiDevaIN dokLatnID dolLatnPG donLatnPG dooLatnCD " +
-	"dopLatnBJ dorLatnSB dosLatnBF dotLatnNG dovLatnZW dowLatnCM doxEthiET doyLatnGH " +
-	"dppLatnMY drcLatnPT dreTibtNP drgLatnMY driLatnNG drlLatnAU drnLatnID droLatnMY " +
-	"drqDevaNP drsEthiET drtLatnNL druLatnTW dryDevaNP dsbLatnDE dshLatnKE dsiLatnTD " +
-	"dskLatnNG dsnLatnID dsoOryaIN dsqLatnML dtaLatnCN dtbLatnMY dtdLatnCA dthLatnAU " +
-	"dtiLatnML dtkLatnML dtmLatnML dtoLatnML dtpLatnMY dtrLatnMY dtsLatnML dttLatnML " +
-	"dtuLatnML dtyDevaNP duaLatnCM dubGujrIN ducLatnPG dueLatnPH dufLatnNC dugLatnKE " +
-	"duhDevaIN duiLatnPG dukLatnPG dulLatnPH dumLatnNL dunLatnID duoLatnPH dupLatnID " +
-	"duqLatnID durLatnCM dusDevaNP duuLatnCN duvLatnID duwLatnID duxLatnML duyLatnPH " +
-	"duzLatnCM dv ThaaMV dvaLatnPG dwaLatnNG dwkOryaIN dwrLatnET dwsLatn001dwuLatnAU " +
-	"dwwLatnPG dwyLatnAU dwzDevaNP dyaLatnBF dybLatnAU dydLatnAU dygLatnPH dyiLatnCI " +
-	"dymLatnML dynLatnAU dyoLatnSN dyrLatnNG dyuLatnBF dyyLatnAU dz TibtBT dzaLatnNG " +
-	"dzdLatnNG dzeLatnAU dzgLatnTD dzlTibtBT dznLatnCD eaaLatnAU ebcLatnID ebgLatnNG " +
-	"ebkLatnPH eboLatnCG ebrLatnCI ebuLatnKE ecrGrekGR ecyCprtCY ee LatnGH efaLatnNG " +
-	"efeLatnCD efiLatnNG egaLatnCI eglLatnIT egmLatnTZ egoLatnNG egyEgypEG ehuLatnNG " +
-	"eipLatnID eitLatnPG eivLatnPG ejaLatnGW ekaLatnNG ekeLatnNG ekgLatnID ekiLatnNG " +
-	"eklLatnBD ekmLatnCM ekoLatnMZ ekpLatnNG ekrLatnNG ekyKaliMM el GrekGR eleLatnPG " +
-	"elkLatnPG elmLatnNG eloLatnKE eluLatnPG emaLatnNG embLatnID emeLatnGF emgDevaNP " +
-	"emiLatnPG emmLatnMX emnLatnCM empLatnPA emsLatnUS emuDevaIN emwLatnID emxLatnFR " +
-	"emzLatnCM en LatnUS enaLatnPG enbLatnKE encLatnVN endLatnID enfCyrlRU enhCyrlRU " +
-	"enlLatnPY enmLatnGB ennLatnNG enoLatnID enqLatnPG enrLatnID envLatnNG enwLatnNG " +
-	"enxLatnPY eo Latn001eotLatnCI epiLatnNG eraTamlIN ergLatnVU erhLatnNG eriLatnPG " +
-	"erkLatnVU errLatnAU ersLatnCN ertLatnID erwLatnID es LatnES eseLatnBO esgGonmIN " +
-	"eshArabIR esiLatnUS esmLatnCI esqLatnUS essLatnUS esuLatnUS esyLatnPH et LatnEE " +
-	"etbLatnNG etcLatnUS etnLatnVU etoLatnCM etrLatnPG etsLatnNG ettItalIT etuLatnNG " +
-	"etxLatnNG etzLatnID eu LatnES eudLatnMX eveCyrlRU evhLatnNG evnCyrlRU ewoLatnCM " +
-	"extLatnES eyaLatnUS eyoLatnKE ezaLatnNG ezeLatnNG fa ArabIR faaLatnPG fabLatnGQ " +
-	"fadLatnPG fafLatnSB fagLatnPG fahLatnNG faiLatnPG fajLatnPG fakLatnCM falLatnCM " +
-	"famLatnNG fanLatnGQ fapLatnSN farLatnSB fauLatnID faxLatnES fayArabIR fazArabIR " +
-	"fblLatnPH ferLatnSS ff LatnSN ffiLatnPG ffmLatnML fgrLatnTD fi LatnFI fiaArabSD " +
-	"fieLatnNG fifLatnSA filLatnPH fipLatnTZ firLatnNG fitLatnSE fiwLatnPG fj LatnFJ " +
-	"fkkLatnNG fkvLatnNO flaLatnUS flhLatnID fliLatnNG fllLatnCM flnLatnAU flrLatnCD " +
-	"flyLatnZA fmpLatnCM fmuDevaIN fnbLatnVU fngLatnZA fniLatnTD fo LatnFO fodLatnBJ " +
-	"foiLatnPG fomLatnCD fonLatnBJ forLatnPG fosLatnTW fpeLatnGQ fqsLatnPG fr LatnFR " +
-	"frcLatnUS frdLatnID frkLatnDE frmLatnFR froLatnFR frpLatnFR frqLatnPG frrLatnDE " +
-	"frsLatnDE frtLatnVU fubArabCM fudLatnWF fueLatnBJ fufLatnGN fuhLatnNE fuiLatnTD " +
-	"fumLatnNG funLatnBR fuqLatnNE furLatnIT futLatnVU fuuLatnCD fuvLatnNG fuyLatnPG " +
-	"fvrLatnSD fwaLatnNC fweLatnNA fy LatnNL ga LatnIE gaaLatnGH gabLatnTD gacLatnIN " +
-	"gadLatnPH gaeLatnVE gafLatnPG gagLatnMD gahLatnPG gaiLatnPG gajLatnPG gakLatnID " +
-	"galLatnTL gamLatnPG ganHansCN gaoLatnPG gapLatnPG gaqOryaIN garLatnPG gasGujrIN " +
-	"gatLatnPG gauTeluIN gawLatnPG gaxLatnET gayLatnID gbaLatnCF gbbLatnAU gbdLatnAU " +
-	"gbeLatnPG gbfLatnPG gbgLatnCF gbhLatnBJ gbiLatnID gbjOryaIN gbkDevaIN gblGujrIN " +
-	"gbmDevaIN gbnLatnSS gbpLatnCF gbqLatnCF gbrLatnNG gbsLatnBJ gbuLatnAU gbvLatnCF " +
-	"gbwLatnAU gbxLatnBJ gbyLatnNG gbzArabIR gccLatnPG gcdLatnAU gceLatnUS gcfLatnGP " +
-	"gclLatnGD gcnLatnPG gcrLatnGF gctLatnVE gd LatnGB gdbOryaIN gdcLatnAU gddLatnPG " +
-	"gdeLatnNG gdfLatnNG gdgLatnPH gdhLatnAU gdiLatnCF gdjLatnAU gdkLatnTD gdlLatnET " +
-	"gdmLatnTD gdnLatnPG gdoCyrlRU gdqLatnYE gdrLatnPG gdtLatnAU gduLatnNG gdxDevaIN " +
-	"geaLatnNG gebLatnPG gecLatnLR gedLatnNG gefLatnID gegLatnNG gehLatnCA geiLatnID " +
-	"gejLatnTG gekLatnNG gelLatnNG geqLatnCF gesLatnID gevLatnGA gewLatnNG gexLatnSO " +
-	"geyLatnCD gezEthiET gfkLatnPG ggaLatnSB ggbLatnLR ggdLatnAU ggeLatnAU gggArabPK " +
-	"ggkLatnAU gglLatnPG ggtLatnPG gguLatnCI ggwLatnPG ghaArabLY ghcLatnGB gheDevaNP " +
-	"ghkLatnMM ghnLatnSB ghoTfngMA ghrArabPK ghsLatnPG ghtTibtNP giaLatnAU gibLatnNG " +
-	"gicLatnZA gidLatnCM gieLatnCI gigArabPK gihLatnAU gilLatnKI gimLatnPG ginCyrlRU " +
-	"gipLatnPG giqLatnVN girLatnVN gisLatnCM gitLatnCA gixLatnCD giyLatnAU gizLatnCM " +
-	"gjkArabPK gjmLatnAU gjnLatnGH gjrLatnAU gjuArabPK gkaLatnPG gkdLatnPG gkeLatnCM " +
-	"gknLatnNG gkoLatnAU gkpLatnGN gkuLatnZA gl LatnES glbLatnNG glcLatnTD gldCyrlRU " +
-	"glhArabAF gljLatnTD glkArabIR gllLatnAU gloLatnNG glrLatnLR gluLatnTD glwLatnNG " +
-	"gmaLatnAU gmbLatnSB gmdLatnNG gmgLatnPG gmhLatnDE gmlLatfDE gmmLatnCM gmnLatnCM " +
-	"gmrLatnAU gmuLatnPG gmvEthiET gmxLatnTZ gmyLinbGR gmzLatnNG gn LatnPY gnaLatnBF " +
-	"gnbLatnIN gncLatnES gndLatnCM gneLatnNG gngLatnTG gnhLatnNG gniLatnAU gnjLatnCI " +
-	"gnkLatnBW gnlLatnAU gnmLatnPG gnnLatnAU gnqLatnMY gnrLatnAU gntLatnPG gnuLatnPG " +
-	"gnwLatnBO gnzLatnCF goaLatnCI gobLatnCO gocLatnPG godLatnCI goeTibtBT gofEthiET " +
-	"gogLatnTZ gohLatnDE goiLatnPG gojDevaIN gokDevaIN golLatnLR gonDevaIN gooLatnFJ " +
-	"gopLatnID goqLatnID gorLatnID gosLatnNL gotGothUA gouLatnCM govLatnCI gowLatnTZ " +
-	"goxLatnCD goyLatnTD gpaLatnNG gpeLatnGH gpnLatnPG gqaLatnNG gqnLatnBR gqrLatnTD " +
-	"graDevaIN grbLatnLR grcGrekGR grdLatnNG grgLatnPG grhLatnNG griLatnSB grjLatnLR " +
-	"grmLatnMY grqLatnPG grrArabDZ grsLatnID grtBengIN gruEthiET grvLatnLR grwLatnPG " +
-	"grxLatnPG gryLatnLR grzLatnPG gslLatnSN gsnLatnPG gsoLatnCF gspLatnPG gswLatnCH " +
-	"gtaLatnBR gtuLatnAU gu GujrIN guaLatnNG gubLatnBR gucLatnCO gudLatnCI gueLatnAU " +
-	"gufLatnAU guhLatnCO guiLatnBO gukLatnET gulLatnUS gumLatnCO gunLatnPY guoLatnCO " +
-	"gupLatnAU guqLatnPY gurLatnGH gutLatnCR guuLatnVE guwLatnBJ guxLatnBF guzLatnKE " +
-	"gv LatnIM gvaLatnPY gvcLatnBR gveLatnPG gvfLatnPG gvjLatnBR gvlLatnTD gvmLatnNG " +
-	"gvnLatnAU gvoLatnBR gvpLatnBR gvrDevaNP gvsLatnPG gvyLatnAU gwaLatnCI gwbLatnNG " +
-	"gwcArabPK gwdLatnET gweLatnTZ gwfArabPK gwgLatnNG gwiLatnCA gwjLatnBW gwmLatnAU " +
-	"gwnLatnNG gwrLatnUG gwtArabAF gwuLatnAU gwwLatnAU gwxLatnGH gxxLatnCI gybLatnPG " +
-	"gydLatnAU gyeLatnNG gyfLatnAU gygLatnCF gyiLatnCM gylLatnET gymLatnPA gynLatnGY " +
-	"gyoDevaNP gyrLatnBO gyyLatnAU gyzLatnNG gzaLatnSD gziArabIR gznLatnID ha LatnNG " +
-	"haaLatnUS hacArabIR hadLatnID haeLatnET hagLatnGH hahLatnPG haiLatnCA hajLatnIN " +
-	"hakHansCN halLatnVN hamLatnPG hanLatnTZ haoLatnPG hapLatnID haqLatnTZ harEthiET " +
-	"hasLatnCA havLatnCD hawLatnUS haxLatnCA hayLatnTZ hazArabAF hbaLatnCD hbbLatnNG " +
-	"hbnLatnSD hboHebrIL hbuLatnTL hchLatnMX hdyEthiET he HebrIL hedLatnTD hegLatnID " +
-	"hehLatnTZ heiLatnCA hemLatnCD hgmLatnNA hgwLatnPG hhiLatnPG hhrLatnSN hhyLatnPG " +
-	"hi DevaIN hiaLatnNG hibLatnPE hidLatnUS hifDevaFJ higLatnNG hihLatnPG hiiTakrIN " +
-	"hijLatnCM hikLatnID hilLatnPH hioLatnBW hirLatnBR hitXsuxTR hiwLatnVU hixLatnBR " +
-	"hjiLatnID hkaLatnTZ hkeLatnCD hkhArabIN hkkLatnPG hlaLatnPG hlbDevaIN hldLatnVN " +
-	"hltLatnMM hluHluwTR hmaLatnCN hmbLatnML hmdPlrdCN hmfLatnVN hmjBopoCN hmmLatnCN " +
-	"hmnLatnCN hmpLatnCN hmqBopoCN hmrLatnIN hmsLatnCN hmtLatnPG hmuLatnID hmvLatnVN " +
-	"hmwLatnCN hmyLatnCN hmzLatnCN hnaLatnCM hndArabPK hneDevaIN hngLatnAO hnhLatnBW " +
-	"hniLatnCN hnjHmnpUS hnmHansCN hnnLatnPH hnoArabPK hnsLatnSR ho LatnPG hoaLatnSB " +
-	"hobLatnPG hocDevaIN hodLatnNG hoeLatnNG hohArabOM hoiLatnUS hojDevaIN holLatnAO " +
-	"homLatnSS hooLatnCD hopLatnUS horLatnTD hotLatnPG hovLatnID howHaniCN hoyDevaIN " +
-	"hpoMymrMM hr LatnHR hraLatnIN hrcLatnPG hreLatnVN hrkLatnID hrmLatnCN hroLatnVN " +
-	"hrpLatnAU hrtSyrcTR hruLatnIN hrwLatnPG hrxLatnBR hrzArabIR hsbLatnDE hsnHansCN " +
-	"hssArabOM ht LatnHT htiLatnID htoLatnCO htsLatnTZ htuLatnID htxXsuxTR hu LatnHU " +
-	"hubLatnPE hucLatnBW hudLatnID hueLatnMX hufLatnPG hugLatnPE huhLatnCL huiLatnPG " +
-	"hukLatnID hulLatnPG humLatnCD hupLatnUS hurLatnCA husLatnMX hutDevaNP huuLatnPE " +
-	"huvLatnMX huwLatnID huxLatnPE huyHebrIL huzCyrlRU hvcLatnHT hveLatnMX hvkLatnNC " +
-	"hvnLatnID hvvLatnMX hwaLatnCI hwcLatnUS hwoLatnNG hy ArmnAM hyaLatnCM hywArmnAM " +
-	"hz LatnNA ia Latn001iaiLatnNC ianLatnPG iarLatnPG ibaLatnMY ibbLatnNG ibdLatnAU " +
-	"ibeLatnNG ibgLatnPH ibhLatnVN iblLatnPH ibmLatnNG ibnLatnNG ibrLatnNG ibuLatnID " +
-	"ibyLatnNG icaLatnBJ ichLatnNG icrLatnCO id LatnID idaLatnKE idbLatnIN idcLatnNG " +
-	"iddLatnBJ ideLatnNG idiLatnPG idrLatnSS idsLatnNG idtLatnTL iduLatnNG ie LatnEE " +
-	"ifaLatnPH ifbLatnPH ifeLatnTG iffLatnVU ifkLatnPH ifmLatnCG ifuLatnPH ifyLatnPH " +
-	"ig LatnNG igbLatnNG igeLatnNG iggLatnPG iglLatnNG igmLatnPG ignLatnBO igoLatnPG " +
-	"igsLatn001igwLatnNG ihbLatnID ihiLatnNG ihpLatnID ihwLatnAU ii YiiiCN iinLatnAU " +
-	"ijcLatnNG ijeLatnNG ijjLatnBJ ijnLatnNG ijsLatnNG ik LatnUS ikhLatnNG ikiLatnNG " +
-	"ikkLatnNG iklLatnNG ikoLatnNG ikpLatnNG ikrLatnAU iktLatnCA ikvLatnNG ikwLatnNG " +
-	"ikxLatnUG ikzLatnTZ ilaLatnID ilbLatnZM ilgLatnAU iliLatnCN ilkLatnPH ilmLatnMY " +
-	"iloLatnPH ilpLatnPH iluLatnID ilvLatnNG imiLatnPG imlLatnUS imnLatnPG imoLatnPG " +
-	"imrLatnID imsLatnIT imtLatnSS imyLyciTR inbLatnCO ingLatnUS inhCyrlRU injLatnCO " +
-	"innLatnPH inoLatnPG inpLatnPE intMymrMM inzLatnUS io Latn001iorEthiET iouLatnPG " +
-	"iowLatnUS ipiLatnPG ipoLatnPG iquLatnPE iqwLatnNG ireLatnID irhLatnID iriLatnNG " +
-	"irkLatnTZ irnLatnBR iruTamlIN irxLatnID iryLatnPH is LatnIS isaLatnPG iscLatnPE " +
-	"isdLatnPH ishLatnNG isiLatnNG iskArabAF ismLatnID isnLatnTZ isoLatnNG istLatnHR " +
-	"isuLatnCM isvLatn001it LatnIT itbLatnPH itdLatnID iteLatnBO itiLatnPH itkHebrIT " +
-	"itlCyrlRU itmLatnNG itoLatnBO itrLatnPG itsLatnNG ittLatnPH itvLatnPH itwLatnNG " +
-	"itxLatnID ityLatnPH itzLatnGT iu CansCA iumLatnCN ivbLatnPH ivvLatnPH iwkLatnPH " +
-	"iwmLatnPG iwoLatnID iwsLatnPG ixcLatnMX ixlLatnGT iyaLatnNG iyoLatnCM iyxLatnCG " +
-	"izhLatnRU izmLatnNG izrLatnNG izzLatnNG ja JpanJP jaaLatnBR jabLatnNG jacLatnGT " +
-	"jadArabGN jaeLatnPG jafLatnNG jahLatnMY jajLatnSB jakLatnMY jalLatnID jamLatnJM " +
-	"janLatnAU jaoLatnAU jaqLatnID jasLatnNC jatArabAF jauLatnID jaxLatnID jayLatnAU " +
-	"jazLatnNC jbeHebrIL jbiLatnAU jbjLatnID jbkLatnPG jbmLatnNG jbnArabLY jboLatn001" +
-	"jbrLatnID jbtLatnBR jbuLatnCM jbwLatnAU jctCyrlUA jdaTibtIN jdgArabPK jdtCyrlRU " +
-	"jebLatnPE jeeDevaNP jehLatnVN jeiLatnID jekLatnCI jelLatnID jenLatnNG jerLatnNG " +
-	"jetLatnPG jeuLatnTD jgbLatnCD jgeGeorGE jgkLatnNG jgoLatnCM jhiLatnMY jiaLatnCM " +
-	"jibLatnNG jicLatnHN jidLatnNG jieLatnNG jigLatnAU jilLatnPG jimLatnCM jitLatnTZ " +
-	"jiuLatnCN jivLatnEC jiyLatnCN jjeHangKR jjrLatnNG jkaLatnID jkmLatnMM jkoLatnPG " +
-	"jkpMymrMM jkuLatnNG jleLatnSD jmaLatnPG jmbLatnNG jmcLatnTZ jmdLatnID jmiLatnNG " +
-	"jmlDevaNP jmnLatnMM jmrLatnGH jmsLatnNG jmwLatnPG jmxLatnMX jnaTakrIN jndArabPK " +
-	"jngLatnAU jniLatnNG jnjLatnET jnlDevaIN jnsDevaIN jobLatnCD jodLatnCI jogArabPK " +
-	"jorLatnBO jowLatnML jpaHebrPS jprHebrIL jqrLatnPE jraLatnVN jrbHebrIL jrrLatnNG " +
-	"jrtLatnNG jruLatnVE juaLatnBR jubLatnNG jucJurcCN judLatnCI juhLatnNG juiLatnAU " +
-	"jukLatnNG julDevaNP jumLatnSD junOryaIN juoLatnNG jupLatnBR jurLatnBR jutLatnDK " +
-	"juuLatnNG juwLatnNG juyOryaIN jv LatnID jvdLatnID jvnLatnSR jwiLatnGH jyaTibtCN " +
-	"jyeHebrIL jyyLatnTD ka GeorGE kaaCyrlUZ kabLatnDZ kacLatnMM kadLatnNG kagLatnMY " +
-	"kahLatnCF kaiLatnNG kajLatnNG kakLatnPH kamLatnKE kaoLatnML kapCyrlRU kaqLatnPE " +
-	"kavLatnBR kawBaliID kaxLatnID kayLatnBR kbaLatnAU kbbLatnBR kbcLatnBR kbdCyrlRU " +
-	"kbeLatnAU kbgTibtIN kbhLatnCO kbiLatnID kbjLatnCD kbkLatnPG kblLatnTD kbmLatnPG " +
-	"kbnLatnCF kboLatnSS kbpLatnTG kbqLatnPG kbrLatnET kbsLatnGA kbtLatnPG kbuArabPK " +
-	"kbvLatnID kbwLatnPG kbxLatnPG kbyArabNE kbzLatnNG kcaCyrlRU kcbLatnPG kccLatnNG " +
-	"kcdLatnID kceLatnNG kcfLatnNG kcgLatnNG kchLatnNG kciLatnNG kcjLatnGW kckLatnZW " +
-	"kclLatnPG kcmLatnCF kcnLatnUG kcoLatnPG kcpLatnSD kcqLatnNG kcsLatnNG kctLatnPG " +
-	"kcuLatnTZ kcvLatnCD kcwLatnCD kcyArabDZ kczLatnTZ kdaLatnAU kdcLatnTZ kddLatnAU " +
-	"kdeLatnTZ kdfLatnPG kdgLatnCD kdhLatnTG kdiLatnUG kdjLatnUG kdkLatnNC kdlLatnNG " +
-	"kdmLatnNG kdnLatnZW kdpLatnNG kdqBengIN kdrLatnLT kdtThaiTH kdwLatnID kdxLatnNG " +
-	"kdyLatnID kdzLatnCM keaLatnCV kebLatnGA kecLatnSD kedLatnTZ keeLatnUS kefLatnTG " +
-	"kegLatnSD kehLatnPG keiLatnID kekLatnGT kelLatnCD kemLatnTL kenLatnCM keoLatnUG " +
-	"kerLatnTD kesLatnNG ketCyrlRU keuLatnTG kevMlymIN kewLatnPG kexDevaIN keyTeluIN " +
-	"kezLatnNG kfaKndaIN kfbDevaIN kfcTeluIN kfdKndaIN kfeTamlIN kffLatnIN kfgKndaIN " +
-	"kfhMlymIN kfiTamlIN kfkDevaIN kflLatnCM kfmArabIR kfnLatnCM kfoLatnCI kfpDevaIN " +
-	"kfqDevaIN kfrDevaIN kfsDevaIN kfuDevaIN kfvLatnIN kfwLatnIN kfxDevaIN kfyDevaIN " +
-	"kfzLatnBF kg LatnCD kgaLatnCI kgbLatnID kgeLatnID kgfLatnPG kgjDevaNP kgkLatnBR " +
-	"kglLatnAU kgoLatnSD kgpLatnBR kgqLatnID kgrLatnID kgsLatnAU kgtLatnNG kguLatnPG " +
-	"kgvLatnID kgwLatnID kgxLatnID kgyTibtNP khaLatnIN khbTaluCN khcLatnID khdLatnID " +
-	"kheLatnID khfThaiLA khgTibtCN khhLatnID khjLatnNG khlLatnPG khnDevaIN khoBrahIR " +
-	"khpLatnID khqLatnML khrLatnIN khsLatnPG khtMymrIN khuLatnAO khvCyrlRU khwArabPK " +
-	"khxLatnCD khyLatnCD khzLatnPG ki LatnKE kiaLatnTD kibLatnSD kicLatnUS kidLatnCM " +
-	"kieLatnTD kifDevaNP kigLatnID kihLatnPG kiiLatnUS kijLatnPG kilLatnNG kimCyrlRU " +
-	"kioLatnUS kipDevaNP kiqLatnID kisLatnPG kitLatnPG kiuLatnTR kivLatnTZ kiwLatnPG " +
-	"kixLatnIN kiyLatnID kizLatnTZ kj LatnNA kjaLatnID kjbLatnGT kjcLatnID kjdLatnPG " +
-	"kjeLatnID kjgLaooLA kjhCyrlRU kjiLatnSB kjjLatnAZ kjkLatnID kjlDevaNP kjmLatnVN " +
-	"kjnLatnAU kjoDevaIN kjpMymrMM kjqLatnUS kjrLatnID kjsLatnPG kjtThaiTH kjuLatnUS " +
-	"kjxLatnPG kjyLatnPG kjzTibtBT kk CyrlKZ kkaLatnNG kkbLatnID kkcLatnPG kkdLatnNG " +
-	"kkeLatnGN kkfTibtIN kkgLatnPH kkhLanaMM kkiLatnTZ kkjLatnCM kkkLatnSB kklLatnID " +
-	"kkmLatnNG kkoLatnSD kkpLatnAU kkqLatnCD kkrLatnNG kksLatnNG kktDevaNP kkuLatnNG " +
-	"kkvLatnID kkwLatnCG kkxLatnID kkyLatnAU kkzLatnCA kl LatnGL klaLatnUS klbLatnMX " +
-	"klcLatnCM kldLatnAU kleDevaNP klfLatnTD klgLatnPH klhLatnPG kliLatnID kljArabIR " +
-	"klkLatnNG kllLatnPH klmLatnPG klnLatnKE kloLatnNG klpLatnPG klqLatnPG klrDevaNP " +
-	"klsLatnPK kltLatnPG kluLatnLR klvLatnVU klwLatnID klxLatnPG klyLatnID klzLatnID " +
-	"km KhmrKH kmaLatnGH kmbLatnAO kmcLatnCN kmdLatnPH kmeLatnCM kmfLatnPG kmgLatnPG " +
-	"kmhLatnPG kmiLatnNG kmjDevaIN kmkLatnPH kmlLatnPH kmmLatnIN kmnLatnPG kmoLatnPG " +
-	"kmpLatnCM kmqLatnET kmsLatnPG kmtLatnID kmuLatnPG kmvLatnBR kmwLatnCD kmxLatnPG " +
-	"kmyLatnNG kmzArabIR kn KndaIN knaLatnNG knbLatnPH kndLatnID kneLatnPH knfLatnGW " +
-	"kniLatnNG knjLatnGT knkLatnSL knlLatnID knmLatnBR knnDevaIN knoLatnSL knpLatnCM " +
-	"knqLatnMY knrLatnPG knsLatnMY kntLatnBR knuLatnGN knvLatnPG knwLatnNA knxLatnID " +
-	"knyLatnCD knzLatnBF ko KoreKR koaLatnPG kocLatnNG kodLatnID koeLatnSS kofLatnNG " +
-	"kogLatnCO kohLatnCG koiCyrlRU kokDevaIN kolLatnPG kooLatnUG kopLatnPG koqLatnGA " +
-	"kosLatnFM kotLatnCM kouLatnTD kovLatnNG kowLatnNG koyLatnUS kozLatnPG kpaLatnNG " +
-	"kpcLatnCO kpdLatnID kpeLatnLR kpfLatnPG kpgLatnFM kphLatnGH kpiLatnID kpjLatnBR " +
-	"kpkLatnNG kplLatnCD kpmLatnVN kpnLatnBR kpoLatnTG kpqLatnID kprLatnPG kpsLatnID " +
-	"kptCyrlRU kpuLatnID kpwLatnPG kpxLatnPG kpyCyrlRU kpzLatnUG kqaLatnPG kqbLatnPG " +
-	"kqcLatnPG kqdSyrcIQ kqeLatnPH kqfLatnPG kqgLatnBF kqhLatnTZ kqiLatnPG kqjLatnPG " +
-	"kqkLatnBJ kqlLatnPG kqmLatnCI kqnLatnZM kqoLatnLR kqpLatnTD kqqLatnBR kqrLatnMY " +
-	"kqsLatnGN kqtLatnMY kquLatnZA kqvLatnID kqwLatnPG kqxLatnCM kqyEthiET kqzLatnZA " +
-	"kr LatnNG kraDevaNP krbLatnUS krcCyrlRU krdLatnTL kreLatnBR krfLatnVU krhLatnNG " +
-	"kriLatnSL krjLatnPH krkCyrlRU krlLatnRU krnLatnLR kroLatnLR krpLatnNG krrKhmrKH " +
-	"krsLatnSS krtLatnNE kruDevaIN krvKhmrKH krwLatnLR krxLatnSN kryLatnAZ krzLatnID " +
-	"ks ArabIN ksbLatnTZ kscLatnPH ksdLatnPG kseLatnPG ksfLatnCM ksgLatnSB kshLatnDE " +
-	"ksiLatnPG ksjLatnPG kskLatnUS kslLatnPG ksmLatnNG ksnLatnPH ksoLatnNG kspLatnCF " +
-	"ksqLatnNG ksrLatnPG kssLatnLR kstLatnBF ksuMymrIN ksvLatnCD kswMymrMM ksxLatnID " +
-	"kszDevaIN ktaLatnVN ktbEthiET ktcLatnNG ktdLatnAU kteDevaNP ktfLatnCD ktgLatnAU " +
-	"kthLatnTD ktiLatnID ktjLatnCI ktkLatnPG ktlArabIR ktmLatnPG ktnLatnBR ktoLatnPG " +
-	"ktpPlrdCN ktqLatnPH ktsLatnID kttLatnID ktuLatnCD ktvLatnVN ktwLatnUS ktxLatnBR " +
-	"ktyLatnCD ktzLatnNA ku LatnTR kubLatnNG kucLatnID kudLatnPG kueLatnPG kufLaooLA " +
-	"kugLatnNG kuhLatnNG kuiLatnBR kujLatnTZ kukLatnID kulLatnNG kumCyrlRU kunLatnER " +
-	"kuoLatnPG kupLatnPG kuqLatnBR kusLatnGH kutLatnCA kuuLatnUS kuvLatnID kuwLatnCF " +
-	"kuxLatnAU kuyLatnAU kuzLatnCL kv CyrlRU kvaCyrlRU kvbLatnID kvcLatnPG kvdLatnID " +
-	"kveLatnMY kvfLatnTD kvgLatnPG kvhLatnID kviLatnTD kvjLatnCM kvlLatnMM kvmLatnCM " +
-	"kvnLatnCO kvoLatnID kvpLatnID kvqMymrMM kvrLatnID kvtMymrMM kvvLatnID kvwLatnID " +
-	"kvxArabPK kvyKaliMM kvzLatnID kw LatnGB kwaLatnBR kwbLatnNG kwcLatnCG kwdLatnSB " +
-	"kweLatnID kwfLatnSB kwgLatnTD kwhLatnID kwiLatnCO kwjLatnPG kwkLatnCA kwlLatnNG " +
-	"kwmLatnNA kwnLatnNA kwoLatnPG kwpLatnCI kwrLatnID kwsLatnCD kwtLatnID kwuLatnCM " +
-	"kwvLatnTD kwwLatnSR kwxDevaIN kwyLatnAO kwzLatnAO kxaLatnPG kxbLatnCI kxcLatnET " +
-	"kxdLatnBN kxfMymrMM kxiLatnMY kxjLatnTD kxkMymrMM kxmThaiTH kxnLatnMY kxoLatnBR " +
-	"kxpArabPK kxqLatnID kxrLatnPG kxtLatnPG kxvLatnIN kxwLatnPG kxxLatnCG kxyLatnVN " +
-	"kxzLatnPG ky CyrlKG kyaLatnTZ kybLatnPH kycLatnPG kydLatnID kyeLatnGH kyfLatnCI " +
-	"kygLatnPG kyhLatnUS kyiLatnMY kyjLatnPH kykLatnPH kylLatnUS kymLatnCF kynLatnPH " +
-	"kyoLatnID kyqLatnTD kyrLatnBR kysLatnMY kytLatnID kyuKaliMM kyvDevaNP kywDevaIN " +
-	"kyxLatnPG kyyLatnPG kyzLatnBR kzaLatnBF kzbLatnID kzcLatnCI kzdLatnID kzeLatnPG " +
-	"kzfLatnID kziLatnMY kzkLatnSB kzlLatnID kzmLatnID kznLatnMW kzoLatnGA kzpLatnID " +
-	"kzqDevaNP kzrLatnCM kzsLatnMY kzuLatnID kzvLatnID kzwLatnBR kzxLatnID kzyLatnCD " +
-	"kzzLatnID la LatnVA laaLatnPH labLinaGR lacLatnMX ladHebrIL laeDevaIN lagLatnTZ " +
-	"lahArabPK laiLatnMW lajLatnUG lalLatnCD lamLatnZM lanLatnNG lapLatnTD laqLatnVN " +
-	"larLatnGH lasLatnTG lauLatnID lawLatnID laxLatnIN lazLatnPG lb LatnLU lbbLatnPG " +
-	"lbeCyrlRU lbfDevaIN lbiLatnCM lbjTibtIN lblLatnPH lbmDevaIN lbnLatnLA lboLaooLA " +
-	"lbqLatnPG lbrDevaNP lbtLatnVN lbuLatnPG lbvLatnPG lbwLatnID lbxLatnID lbyLatnAU " +
-	"lbzLatnAU lccLatnID lcdLatnID lceLatnID lcfLatnID lchLatnAO lclLatnID lcmLatnPG " +
-	"lcpThaiCN lcqLatnID lcsLatnID ldaLatnCI ldbLatnNG lddLatnNG ldgLatnNG ldhLatnNG " +
-	"ldiLatnCG ldjLatnNG ldkLatnNG ldlLatnNG ldmLatnGN ldnLatn001ldoLatnNG ldpLatnNG " +
-	"ldqLatnNG leaLatnCD lebLatnZM lecLatnBO ledLatnCD leeLatnBF lefLatnGH lehLatnZM " +
-	"leiLatnPG lejLatnCD lekLatnPG lelLatnCD lemLatnCM lenLatnSV leoLatnCM lepLepcIN " +
-	"leqLatnPG lerLatnPG lesLatnCD letLatnPG leuLatnPG levLatnID lewLatnID lexLatnID " +
-	"leyLatnID lezCyrlRU lfaLatnCM lfbLatnCM lfnLatn001lg LatnUG lgaLatnSB lgbLatnSB " +
-	"lggLatnUG lghLatnVN lgiLatnID lgkLatnVU lglLatnSB lgmLatnCD lgnLatnET lgoLatnSS " +
-	"lgqLatnGH lgrLatnSB lgtLatnPG lguLatnSB lgzLatnCD lhaLatnVN lhhLatnID lhiLatnCN " +
-	"lhmDevaNP lhnLatnMY lhsSyrcSY lhtLatnVU lhuLatnCN li LatnNL liaLatnSL libLatnPG " +
-	"licLatnCN lidLatnPG lieLatnCD lifDevaNP ligLatnGH lihLatnPG lijLatnIT likLatnCD " +
-	"lilLatnCA lioLatnID lipLatnGH liqLatnET lirLatnLR lisLisuCN liuLatnSD livLatnLV " +
-	"liwLatnID lixLatnID liyLatnCF lizLatnCD ljaLatnAU ljeLatnID ljiLatnID ljlLatnID " +
-	"ljpLatnID ljwLatnAU ljxLatnAU lkaLatnTL lkbLatnKE lkcLatnVN lkdLatnBR lkeLatnUG " +
-	"lkhTibtBT lkiArabIR lkjLatnMY lklLatnPG lkmLatnAU lknLatnVU lkoLatnKE lkrLatnSS " +
-	"lksLatnKE lktLatnUS lkuLatnAU lkyLatnSS llaLatnNG llbLatnMZ llcLatnGN lldLatnIT " +
-	"lleLatnPG llfLatnPG llgLatnID lliLatnCG lljLatnAU llkLatnMY lllLatnPG llmLatnID " +
-	"llnLatnTD llpLatnVU llqLatnID lluLatnSB llxLatnFJ lmaLatnGN lmbLatnVU lmcLatnAU " +
-	"lmdLatnSD lmeLatnTD lmfLatnID lmgLatnPG lmhDevaNP lmiLatnCD lmjLatnID lmkLatnIN " +
-	"lmlLatnVU lmnTeluIN lmoLatnIT lmpLatnCM lmqLatnID lmrLatnID lmuLatnVU lmvLatnFJ " +
-	"lmwLatnUS lmxLatnCM lmyLatnID ln LatnCD lnaLatnCF lnbLatnNA lndLatnID lngLatnHU " +
-	"lnhLatnMY lniLatnPG lnjLatnAU lnlLatnCF lnmLatnPG lnnLatnVU lnsLatnCM lnuLatnNG " +
-	"lnwLatnAU lnzLatnCD lo LaooLA loaLatnID lobLatnBF locLatnPH loeLatnID logLatnCD " +
-	"lohLatnSS loiLatnCI lojLatnPG lokLatnSL lolLatnCD lomLatnLR lonLatnMW looLatnCD " +
-	"lopLatnNG loqLatnCD lorLatnCI losLatnPG lotLatnSS louLatnUS lowLatnMY loxLatnID " +
-	"loyDevaNP lozLatnZM lpaLatnVU lpeLatnID lpnLatnMM lpoPlrdCN lpxLatnSS lqrLatnSS " +
-	"lraLatnMY lrcArabIR lreLatnCA lrgLatnAU lriLatnKE lrkArabPK lrlArabIR lrmLatnKE " +
-	"lrnLatnID lroLatnSD lrtLatnID lrvLatnVU lrzLatnVU lsaArabIR lsdHebrIL lseLatnCD " +
-	"lsiLatnMM lsmLatnUG lsrLatnPG lssArabPK lt LatnLT ltcHantCN ltgLatnLV lthLatnUG " +
-	"ltiLatnID ltnLatnBR ltoLatnKE ltsLatnKE ltuLatnID lu LatnCD luaLatnCD lucLatnUG " +
-	"ludLatnRU lueLatnZM lufLatnPG luhHansCN luiLatnUS lujLatnCD lukTibtBT lulLatnSS " +
-	"lumLatnAO lunLatnZM luoLatnKE lupLatnGA luqLatnCU lurLatnID lusLatnIN lutLatnUS " +
-	"luuDevaNP luvArabOM luwLatnCM luyLatnKE luzArabIR lv LatnLV lvaLatnTL lviLatnLA " +
-	"lvkLatnSB lvlLatnCD lvuLatnID lwaLatnCD lweLatnID lwgLatnKE lwhLatnVN lwlThaiTH " +
-	"lwmThaiCN lwoLatnSS lwtLatnID lwwLatnVU lxmLatnPG lyaTibtBT lynLatnZM lzhHantCN " +
-	"lzlLatnVU lznLatnMM lzzLatnTR maaLatnMX mabLatnMX madLatnID maeLatnNG mafLatnCM " +
-	"magDevaIN maiDevaIN majLatnMX makLatnID mamLatnGT manLatnGM maqLatnMX masLatnKE " +
-	"matLatnMX mauLatnMX mavLatnBR mawLatnGH maxLatnID mazLatnMX mbaLatnPH mbbLatnPH " +
-	"mbcLatnBR mbdLatnPH mbeLatnUS mbfLatnSG mbhLatnPG mbiLatnPH mbjLatnBR mbkLatnPG " +
-	"mblLatnBR mbmLatnCG mbnLatnCO mboLatnCM mbpLatnCO mbqLatnPG mbrLatnCO mbsLatnPH " +
-	"mbtLatnPH mbuLatnNG mbvLatnGN mbwLatnPG mbxLatnPG mbyArabPK mbzLatnMX mcaLatnPY " +
-	"mcbLatnPE mccLatnPG mcdLatnPE mceLatnMX mcfLatnPE mcgLatnVE mchLatnVE mciLatnPG " +
-	"mcjLatnNG mckLatnAO mclLatnCO mcmLatnMY mcnLatnTD mcoLatnMX mcpLatnCM mcqLatnPG " +
-	"mcrLatnPG mcsLatnCM mctLatnCM mcuLatnCM mcvLatnPG mcwLatnTD mcxLatnCF mcyLatnPG " +
-	"mczLatnPG mdaLatnNG mdbLatnPG mdcLatnPG mddLatnCM mdeArabTD mdfCyrlRU mdgLatnTD " +
-	"mdhLatnPH mdiLatnCD mdjLatnCD mdkLatnCD mdmLatnCD mdnLatnCF mdpLatnCD mdqLatnCD " +
-	"mdrLatnID mdsLatnPG mdtLatnCG mduLatnCG mdvLatnMX mdwLatnCG mdxEthiET mdyEthiET " +
-	"mdzLatnBR meaLatnCM mebLatnPG mecLatnAU medLatnPG meeLatnPG mehLatnMX mejLatnID " +
-	"mekLatnPG melLatnMY memLatnAU menLatnSL meoLatnMY mepLatnAU meqLatnCM merLatnKE " +
-	"mesLatnTD metLatnPG meuLatnPG mevLatnLR mewLatnNG meyArabDZ mezLatnUS mfaArabTH " +
-	"mfbLatnID mfcLatnCD mfdLatnCM mfeLatnMU mffLatnCM mfgLatnGN mfhLatnCM mfiArabCM " +
-	"mfjLatnCM mfkLatnCM mflLatnNG mfmLatnNG mfnLatnNG mfoLatnNG mfpLatnID mfqLatnTG " +
-	"mfrLatnAU mftLatnPG mfuLatnAO mfvLatnSN mfwLatnPG mfxLatnET mfyLatnMX mfzLatnSS " +
-	"mg LatnMG mgaLatgIE mgbLatnTD mgcLatnSS mgdLatnSS mgeLatnTD mgfLatnID mggLatnCM " +
-	"mghLatnMZ mgiLatnNG mgjLatnNG mgkLatnID mglLatnPG mgmLatnTL mgnLatnCF mgoLatnCM " +
-	"mgpDevaNP mgqLatnTZ mgrLatnZM mgsLatnTZ mgtLatnPG mguLatnPG mgvLatnTZ mgwLatnTZ " +
-	"mgyLatnTZ mgzLatnTZ mh LatnMH mhbLatnGA mhcLatnMX mhdLatnTZ mheLatnMY mhfLatnPG " +
-	"mhgLatnAU mhiLatnUG mhjArabAF mhkLatnCM mhlLatnPG mhmLatnMZ mhnLatnIT mhoLatnZM " +
-	"mhpLatnID mhqLatnUS mhsLatnID mhtLatnVE mhuLatnIN mhwLatnBW mhxLatnMM mhyLatnID " +
-	"mhzLatnID mi LatnNZ miaLatnUS mibLatnMX micLatnCA midMandIQ mieLatnMX mifLatnCM " +
-	"migLatnMX mihLatnMX miiLatnMX mijLatnCM mikLatnUS milLatnMX mimLatnMX minLatnID " +
-	"mioLatnMX mipLatnMX miqLatnNI mirLatnMX mitLatnMX miuLatnMX miwLatnPG mixLatnMX " +
-	"miyLatnMX mizLatnMX mjbLatnTL mjcLatnMX mjdLatnUS mjeLatnTD mjgLatnCN mjhLatnTZ " +
-	"mjiLatnCN mjjLatnPG mjkLatnPG mjlDevaIN mjmLatnPG mjnLatnPG mjqMlymIN mjrMlymIN " +
-	"mjsLatnNG mjtDevaIN mjuTeluIN mjvMlymIN mjwLatnIN mjxLatnBD mjyLatnUS mjzDevaNP " +
-	"mk CyrlMK mkaLatnCI mkbDevaIN mkcLatnPG mkeDevaIN mkfLatnNG mkiArabPK mkjLatnFM " +
-	"mkkLatnCM mklLatnBJ mkmThaiTH mknLatnID mkoLatnNG mkpLatnPG mkqLatnUS mkrLatnPG " +
-	"mksLatnMX mktLatnNC mkuLatnGN mkvLatnVU mkwLatnCG mkxLatnPH mkyLatnID mkzLatnTL " +
-	"ml MlymIN mlaLatnVU mlbLatnCM mlcLatnVN mleLatnPG mlfThaiLA mlhLatnPG mliLatnID " +
-	"mljLatnTD mlkLatnKE mllLatnVU mlnLatnSB mloLatnSN mlpLatnPG mlrLatnCM mlsLatnSD " +
-	"mluLatnSB mlvLatnVU mlwLatnCM mlxLatnVU mlzLatnPH mmaLatnNG mmbLatnID mmcLatnMX " +
-	"mmdLatnCN mmeLatnVU mmfLatnNG mmgLatnVU mmhLatnBR mmiLatnPG mmmLatnVU mmnLatnPH " +
-	"mmoLatnPG mmpLatnPG mmqLatnPG mmrLatnCN mmtLatnPG mmuLatnCM mmvLatnBR mmwLatnVU " +
-	"mmxLatnPG mmyLatnTD mmzLatnCD mn CyrlMN mnaLatnPG mnbLatnID mncMongCN mndLatnBR " +
-	"mneLatnTD mnfLatnCM mngLatnVN mnhLatnCD mniBengIN mnjArabAF mnkLatnGM mnlLatnVU " +
-	"mnmLatnPG mnnLatnVN mnpHansCN mnqLatnMY mnrLatnUS mnsCyrlRU mnuLatnID mnvLatnSB " +
-	"mnwMymrMM mnxLatnID mnyLatnMZ mnzLatnID moaLatnCI mocLatnAR modLatnUS moeLatnCA " +
-	"mogLatnID mohLatnCA moiLatnNG mojLatnCG mokLatnID momLatnNI mooLatnVN mopLatnBZ " +
-	"moqLatnID morLatnSD mosLatnBF motLatnCO mouLatnTD movLatnUS mowLatnCG moxLatnPG " +
-	"moyLatnET mozLatnTD mpaLatnTZ mpbLatnAU mpcLatnAU mpdLatnBR mpeLatnET mpgLatnTD " +
-	"mphLatnAU mpiLatnCM mpjLatnAU mpkLatnTD mplLatnPG mpmLatnMX mpnLatnPG mpoLatnPG " +
-	"mppLatnPG mpqLatnBR mprLatnSB mpsLatnPG mptLatnPG mpuLatnBR mpvLatnPG mpwLatnBR " +
-	"mpxLatnPG mpyLatnID mpzThaiTH mqaLatnID mqbLatnCM mqcLatnID mqeLatnPG mqfLatnID " +
-	"mqgLatnID mqhLatnMX mqiLatnID mqjLatnID mqkLatnPH mqlLatnBJ mqmLatnPF mqnLatnID " +
-	"mqoLatnID mqpLatnID mqqLatnMY mqrLatnID mqsLatnID mqtLatnTH mquLatnSS mqvLatnPG " +
-	"mqwLatnPG mqxLatnID mqyLatnID mqzLatnPG mr DevaIN mraThaiTH mrbLatnVU mrcLatnUS " +
-	"mrfLatnID mrgLatnIN mrhLatnIN mrjCyrlRU mrkLatnNC mrlLatnFM mrmLatnVU mrnLatnSB " +
-	"mroMrooBD mrpLatnVU mrqLatnPF mrrDevaIN mrsLatnVU mrtLatnNG mruLatnCM mrvLatnPF " +
-	"mrwLatnPH mrxLatnID mryLatnPH mrzLatnID ms LatnMY msbLatnPH mscLatnGN mseLatnTD " +
-	"msfLatnID msgLatnID mshLatnMG msiLatnMY msjLatnCD mskLatnPH mslLatnID msmLatnPH " +
-	"msnLatnVU msoLatnID mspLatnBR msqLatnNC mssLatnID msuLatnPG msvLatnCM mswLatnGW " +
-	"msxLatnPG msyLatnPG mszLatnPG mt LatnMT mtaLatnPH mtbLatnCI mtcLatnPG mtdLatnID " +
-	"mteLatnSB mtfLatnPG mtgLatnID mthLatnID mtiLatnPG mtjLatnID mtkLatnCM mtlLatnNG " +
-	"mtmCyrlRU mtnLatnNI mtoLatnMX mtpLatnBO mtqLatnVN mtrDevaIN mtsLatnPE mttLatnVU " +
-	"mtuLatnMX mtvLatnPG mtwLatnPH mtxLatnMX mtyLatnPG muaLatnCM mubLatnTD mucLatnCM " +
-	"mudCyrlRU mueLatnEC mugLatnCM muhLatnSS muiLatnID mujLatnTD mukTibtNP mumLatnPG " +
-	"muoLatnCM muqLatnCN murLatnSS musLatnUS mutDevaIN muuLatnKE muvTamlIN muxLatnPG " +
-	"muyLatnCM muzEthiET mvaLatnPG mvbLatnUS mvdLatnID mveArabPK mvfMongCN mvgLatnMX " +
-	"mvhLatnTD mvkLatnPG mvlLatnAU mvnLatnPG mvoLatnSB mvpLatnID mvqLatnPG mvrLatnID " +
-	"mvsLatnID mvtLatnVU mvuLatnTD mvvLatnMY mvwLatnTZ mvxLatnID mvyArabPK mvzEthiET " +
-	"mwaLatnPG mwbLatnPG mwcLatnPG mweLatnTZ mwfLatnAU mwgLatnPG mwhLatnPG mwiLatnVU " +
-	"mwkLatnML mwlLatnPT mwmLatnTD mwnLatnZM mwoLatnVU mwpLatnAU mwqLatnMM mwrDevaIN " +
-	"mwsLatnKE mwtMymrMM mwuLatnSS mwvLatnID mwwHmnpUS mwzLatnCD mxaLatnMX mxbLatnMX " +
-	"mxcLatnZW mxdLatnID mxeLatnVU mxfLatnCM mxgLatnAO mxhLatnCD mxiLatnES mxjLatnIN " +
-	"mxkLatnPG mxlLatnBJ mxmLatnPG mxnLatnID mxoLatnZM mxpLatnMX mxqLatnMX mxrLatnMY " +
-	"mxsLatnMX mxtLatnMX mxuLatnCM mxvLatnMX mxwLatnPG mxxLatnCI mxyLatnMX mxzLatnID " +
-	"my MymrMM mybLatnTD mycLatnCD myeLatnGA myfLatnET mygLatnCM myhLatnUS myjLatnSS " +
-	"mykLatnML mylLatnID mymEthiET myoLatnET mypLatnBR myrLatnPE myuLatnBR myvCyrlRU " +
-	"mywLatnPG myxLatnUG myyLatnCO myzMandIR mzaLatnMX mzbArabDZ mzdLatnCM mzeLatnPG " +
-	"mzhLatnAR mziLatnMX mzjLatnLR mzkLatnNG mzlLatnMX mzmLatnNG mznArabIR mzoLatnBR " +
-	"mzpLatnBO mzqLatnID mzrLatnBR mztLatnMY mzuLatnPG mzvLatnCF mzwLatnGH mzxLatnGY " +
-	"mzzLatnPG na LatnNR naaLatnID nabLatnBR nacLatnPG naeLatnID nafLatnPG nagLatnIN " +
-	"najLatnGN nakLatnPG nalLatnPG namLatnAU nanHansCN naoDevaNP napLatnIT naqLatnNA " +
-	"narLatnNG nasLatnPG natLatnNG nawLatnGH naxLatnPG nayLatnAU nazLatnMX nb LatnNO " +
-	"nbaLatnAO nbbLatnNG nbcLatnIN nbdLatnCD nbeLatnIN nbhLatnNG nbiLatnIN nbjLatnAU " +
-	"nbkLatnPG nbmLatnCF nbnLatnID nboLatnNG nbpLatnNG nbqLatnID nbrLatnNG nbtLatnIN " +
-	"nbuLatnIN nbvLatnCM nbwLatnCD nbyLatnPG ncaLatnPG ncbLatnIN nccLatnPG ncdDevaNP " +
-	"nceLatnPG ncfLatnPG ncgLatnCA nchLatnMX nciLatnMX ncjLatnMX nckLatnAU nclLatnMX " +
-	"ncmLatnPG ncnLatnPG ncoLatnPG ncqLaooLA ncrLatnCM nctLatnIN ncuLatnGH ncxLatnMX " +
-	"nczLatnUS nd LatnZW ndaLatnCG ndbLatnCM ndcLatnMZ nddLatnNG ndfCyrlRU ndgLatnTZ " +
-	"ndhLatnTZ ndiLatnNG ndjLatnTZ ndkLatnCD ndlLatnCD ndmLatnTD ndnLatnCG ndpLatnUG " +
-	"ndqLatnAO ndrLatnNG ndsLatnDE ndtLatnCD nduLatnCM ndvLatnSN ndwLatnCD ndxLatnID " +
-	"ndyLatnCF ndzLatnSS ne DevaNP neaLatnID nebLatnCI necLatnID nedLatnNG neeLatnNC " +
-	"negCyrlRU nehTibtBT neiXsuxTR nejLatnPG nekLatnNC nemLatnNC nenLatnNC neoLatnVN " +
-	"neqLatnMX nerLatnID netLatnPG neuLatn001nevLaooLA newDevaNP nexLatnPG neyLatnCI " +
-	"nezLatnUS nfaLatnID nfdLatnNG nflLatnSB nfrLatnGH nfuLatnCM ng LatnNA ngaLatnCD " +
-	"ngbLatnCD ngcLatnCD ngdLatnCF ngeLatnCM nggLatnCF nghLatnZA ngiLatnNG ngjLatnCM " +
-	"ngkLatnAU nglLatnMZ ngmLatnFM ngnLatnCM ngpLatnTZ ngqLatnTZ ngrLatnSB ngsLatnNG " +
-	"ngtLaooLA nguLatnMX ngvLatnCM ngwLatnNG ngxLatnNG ngyLatnCM ngzLatnCG nhaLatnAU " +
-	"nhbLatnCI nhcLatnMX nhdLatnPY nheLatnMX nhfLatnAU nhgLatnMX nhiLatnMX nhkLatnMX " +
-	"nhmLatnMX nhnLatnMX nhoLatnPG nhpLatnMX nhqLatnMX nhrLatnBW nhtLatnMX nhuLatnCM " +
-	"nhvLatnMX nhwLatnMX nhxLatnMX nhyLatnMX nhzLatnMX niaLatnID nibLatnPG nidLatnAU " +
-	"nieLatnTD nifLatnPG nigLatnAU nihLatnTZ niiLatnPG nijLatnID nikLatnIN nilLatnID " +
-	"nimLatnTZ ninLatnNG nioCyrlRU niqLatnKE nirLatnID nisLatnPG nitTeluIN niuLatnNU " +
-	"nivCyrlRU niwLatnPG nixLatnCD niyLatnCD nizLatnPG njaLatnNG njbLatnIN njdLatnTZ " +
-	"njhLatnIN njiLatnAU njjLatnCM njlLatnSS njmLatnIN njnLatnIN njoLatnIN njrLatnNG " +
-	"njsLatnID njtLatnSR njuLatnAU njxLatnCG njyLatnCM njzLatnIN nkaLatnZM nkbLatnIN " +
-	"nkcLatnCM nkdLatnIN nkeLatnSB nkfLatnIN nkgLatnPG nkhLatnIN nkiLatnIN nkjLatnID " +
-	"nkkLatnVU nkmLatnPG nknLatnAO nkoLatnGH nkqLatnGH nkrLatnFM nksLatnID nktLatnTZ " +
-	"nkuLatnCI nkvLatnMW nkwLatnCD nkxLatnNG nkzLatnNG nl LatnNL nlaLatnCM nlcLatnID " +
-	"nleLatnKE nlgLatnSB nliArabAF nljLatnCD nlkLatnID nllDevaIN nlmArabPK nloLatnCD " +
-	"nlqLatnMM nluLatnGH nlvLatnMX nlwLatnAU nlxDevaIN nlyLatnAU nlzLatnSB nmaLatnIN " +
-	"nmbLatnVU nmcLatnTD nmdLatnGA nmeLatnIN nmfLatnIN nmgLatnCM nmhLatnIN nmiLatnNG " +
-	"nmjLatnCF nmkLatnVU nmlLatnCM nmmDevaNP nmnLatnBW nmoLatnIN nmpLatnAU nmqLatnZW " +
-	"nmrLatnCM nmsLatnVU nmtLatnFM nmuLatnUS nmvLatnAU nmwLatnPG nmxLatnPG nmzLatnTG " +
-	"nn LatnNO nnaLatnAU nnbLatnCD nncLatnTD nndLatnVU nneLatnAO nnfLatnPG nngLatnIN " +
-	"nnhLatnCM nniLatnID nnjLatnET nnkLatnPG nnlLatnIN nnmLatnPG nnnLatnTD nnpWchoIN " +
-	"nnqLatnTZ nnrLatnAU nntLatnUS nnuLatnGH nnvLatnAU nnwLatnBF nnyLatnAU nnzLatnCM " +
-	"no LatnNO noaLatnCO nocLatnPG nodLanaTH noeDevaIN nofLatnPG nogCyrlRU nohLatnPG " +
-	"noiDevaIN nojLatnCO nokLatnUS nolLatnUS nonRunrSE nopLatnPG noqLatnCD nosYiiiCN " +
-	"notLatnPE nouLatnPG novLatn001nowLatnTZ noyLatnTD npbTibtBT npgLatnMM nphLatnIN " +
-	"nplLatnMX npnLatnPG npoLatnIN npsLatnID npuLatnIN npxLatnSB npyLatnID nqgLatnBJ " +
-	"nqkLatnBJ nqlLatnAO nqmLatnID nqnLatnPG nqoNkooGN nqqLatnMM nqtLatnNG nqyLatnMM " +
-	"nr LatnZA nraLatnGA nrbLatnER nreLatnIN nrfLatnJE nrgLatnVU nriLatnIN nrkLatnAU " +
-	"nrlLatnAU nrmLatnMY nrnRunrGB nrpLatnIT nrtLatnUS nruLatnCN nrxLatnAU nrzLatnPG " +
-	"nsaLatnIN nsbLatnZA nscLatnNG nsdYiiiCN nseLatnZM nsfYiiiCN nsgLatnTZ nshLatnCM " +
-	"nskCansCA nsmLatnIN nsnLatnPG nsoLatnZA nsqLatnUS nssLatnPG nstTnsaIN nsuLatnMX " +
-	"nsvYiiiCN nswLatnVU nsxLatnAO nsyLatnID nszLatnUS ntdLatnMY ntgLatnAU ntiLatnBF " +
-	"ntjLatnAU ntkLatnTZ ntmLatnBJ ntoLatnCD ntpLatnMX ntrLatnGH ntuLatnSB ntwLatnUS " +
-	"ntxLatnMM ntyYiiiVN ntzArabIR nuaLatnNC nucLatnBR nudLatnPG nueLatnCF nufLatnCN " +
-	"nugLatnAU nuhLatnNG nuiLatnGQ nujLatnUG nukLatnCA numLatnTO nunLatnMM nuoLatnVN " +
-	"nupLatnNG nuqLatnPG nurLatnPG nusLatnSS nutLatnVN nuuLatnCD nuvLatnBF nuwLatnFM " +
-	"nuxLatnPG nuyLatnAU nuzLatnMX nv LatnUS nvhLatnVU nvmLatnPG nvoLatnCM nwaLatnUS " +
-	"nwbLatnCI nwcNewaNP nweLatnCM nwgLatnAU nwiLatnVU nwmLatnSS nwoLatnAU nwrLatnPG " +
-	"nwwLatnTZ nwxDevaNP nwyLatnUS nxaLatnTL nxdLatnCD nxeLatnID nxgLatnID nxiLatnTZ " +
-	"nxkLatnMM nxlLatnID nxnLatnAU nxoLatnGA nxqLatnCN nxrLatnPG nxxLatnID ny LatnMW " +
-	"nybLatnGH nycLatnCD nydLatnKE nyeLatnAO nyfLatnKE nygLatnCD nyhLatnAU nyiLatnSD " +
-	"nyjLatnCD nykLatnAO nylThaiTH nymLatnTZ nynLatnUG nyoLatnUG nypLatnUG nyqArabIR " +
-	"nyrLatnMW nysLatnAU nytLatnAU nyuLatnMZ nyvLatnAU nywThaiTH nyxLatnAU nyyLatnTZ " +
-	"nzaLatnCM nzbLatnGA nzdLatnCD nziLatnGH nzkLatnCF nzmLatnIN nzrLatnNG nzuLatnCG " +
-	"nzyLatnTD nzzLatnML oaaCyrlRU oacCyrlRU oakBengBD oarSyrcSY oavGeorGE obiLatnUS " +
-	"obkLatnPH oblLatnCM obmPhnxJO oboLatnPH obrMymrMM obtLatnFR obuLatnNG oc LatnFR " +
-	"ocaLatnPE ochSealCN ocoLatnGB ocuLatnMX odaLatnNG odkArabPK odtLatnNL oduLatnNG " +
-	"ofoLatnUS ofsLatnNL ofuLatnNG ogbLatnNG ogcLatnNG oggLatnNG ogoLatnNG oguLatnNG " +
-	"ohtXsuxTR ohuLatnHU oiaLatnID oieLatnSS oinLatnPG oj CansCA ojbLatnCA ojcLatnCA " +
-	"ojsCansCA ojvLatnSB ojwLatnCA okaLatnCA okbLatnNG okcLatnCD okdLatnNG okeLatnNG " +
-	"okgLatnAU okiLatnKE okkLatnPG okmHangKR okoHaniKR okrLatnNG oksLatnNG okuLatnCM " +
-	"okvLatnPG okxLatnNG okzKhmrKH olaDevaNP olbLatnCM oldLatnTZ oleTibtBT olkLatnAU " +
-	"olmLatnNG oloLatnRU olrLatnVU oltLatnLT oluLatnAO om LatnET omaLatnUS ombLatnVU " +
-	"omcLatnPE omgLatnPE omiLatnCD omkCyrlRU omlLatnCD omoLatnPG ompMteiIN omrModiIN " +
-	"omtLatnKE omuLatnPE omwLatnPG omxMymrMM omyArabMY onaLatnAR oneLatnCA ongLatnPG " +
-	"oniLatnID onjLatnPG onkLatnPG onnLatnPG onoLatnCA onpLatnIN onrLatnPG onsLatnPG " +
-	"ontLatnPG onuLatnVU onxLatnID oodLatnUS oonDevaIN oorLatnZA opaLatnNG opkLatnID " +
-	"opmLatnPG opoLatnPG optLatnMX opyLatnBR or OryaIN oraLatnSB orcLatnKE oreLatnPE " +
-	"orgLatnNG ornLatnMY oroLatnPG orrLatnNG orsLatnMY ortTeluIN oruArabPK orvCyrlRU " +
-	"orwLatnBR orxLatnNG orzLatnID os CyrlGE osaOsgeUS oscItalIT osdCyrlRU osiJavaID " +
-	"osoLatnNG ospLatnES ostLatnCM osuLatnPG osxLatnDE otaArabTR otbTibtCN otdLatnID " +
-	"oteLatnMX otiLatnBR otkOrkhMN otlLatnMX otmLatnMX otnLatnMX otqLatnMX otrLatnSD " +
-	"otsLatnMX ottLatnMX otuLatnBR otwLatnCA otxLatnMX otyGranIN otzLatnMX oubLatnLR " +
-	"oueLatnPG ouiOugrCN oumLatnPG ovdLatnSE owiLatnPG owlLatnGB oybLaooLA oydLatnET " +
-	"oymLatnBR oyyLatnPG ozmLatnCM pa GuruIN pabLatnBR pacLatnVN padLatnBR paeLatnCD " +
-	"pafLatnBR pagLatnPH pahLatnBR paiLatnNG pakLatnBR palPhliIR pamLatnPH paoLatnUS " +
-	"papLatnCW paqCyrlTJ parLatnUS pasLatnID pauLatnPW pavLatnBR pawLatnUS paxLatnBR " +
-	"payLatnHN pazLatnBR pbbLatnCO pbcLatnGY pbeLatnMX pbfLatnMX pbgLatnVE pbhLatnVE " +
-	"pbiLatnCM pblLatnNG pbmLatnMX pbnLatnNG pboLatnGW pbpLatnGN pbrLatnTZ pbsLatnMX " +
-	"pbtArabAF pbvLatnIN pbyLatnPG pcaLatnMX pcbKhmrKH pccLatnCN pcdLatnFR pceMymrMM " +
-	"pcfMlymIN pcgMlymIN pchDevaIN pciDevaIN pcjTeluIN pckLatnIN pcmLatnNG pcnLatnNG " +
-	"pcpLatnBO pcwLatnNG pdaLatnPG pdcLatnUS pdnLatnID pdoLatnID pdtLatnCA pduLatnMM " +
-	"peaLatnID pebLatnUS pedLatnPG peeLatnID pefLatnUS pegOryaIN peiLatnMX pejLatnUS " +
-	"pekLatnPG pelLatnID pemLatnCD peoXpeoIR pepLatnPG peqLatnUS pevLatnVE pexLatnPG " +
-	"peyLatnID pezLatnMY pfaLatnFM pfeLatnCM pflLatnDE pgaLatnSS pgdKharPK pggDevaIN " +
-	"pgiLatnPG pgkLatnVU pglOgamIE pgnItalIT pgsLatnNG pguLatnID phdDevaIN phgLatnVN " +
-	"phhLatnVN phkMymrIN phlArabPK phmLatnMZ phnPhnxLB phoLaooLA phrArabPK phtThaiTH " +
-	"phuThaiTH phvArabAF phwDevaNP pi LatnGB piaLatnMX pibLatnPE picLatnGA pidLatnVE " +
-	"pieLatnUS pifLatnFM pigLatnPE pihLatnNF pijLatnCO pilLatnBJ pimLatnUS pinLatnPG " +
-	"pioLatnCO pipLatnNG pirLatnBR pisLatnSB pitLatnAU piuLatnAU pivLatnSB piwLatnTZ " +
-	"pixLatnPG piyLatnNG pizLatnNC pjtLatnAU pkaBrahIN pkbLatnKE pkgLatnPG pkhLatnBD " +
-	"pknLatnAU pkoLatnKE pkpLatnCK pkrMlymIN pkuLatnID pl LatnPL plaLatnPG plbLatnVU " +
-	"plcLatnPH pldLatnGB pleLatnID plgLatnAR plhLatnID plkArabPK pllMymrMM plnLatnCO " +
-	"ploLatnMX plrLatnCI plsLatnMX pluLatnBR plvLatnPH plwLatnPH plzLatnMY pmaLatnVU " +
-	"pmbLatnCD pmdLatnAU pmeLatnNC pmfLatnID pmhBrahIN pmiLatnCN pmjLatnCN pmlLatnTN " +
-	"pmmLatnCM pmnLatnCM pmoLatnID pmqLatnMX pmrLatnPG pmsLatnIT pmtLatnPF pmwLatnUS " +
-	"pmxLatnIN pmyLatnID pmzLatnMX pnaLatnMY pncLatnID pndLatnAO pneLatnMY pngLatnNG " +
-	"pnhLatnCK pniLatnID pnjLatnAU pnkLatnBO pnlLatnBF pnmLatnMY pnnLatnPG pnoLatnPE " +
-	"pnpLatnID pnqLatnBF pnrLatnPG pnsLatnID pntGrekGR pnvLatnAU pnwLatnAU pnxLaooLA " +
-	"pnyLatnCM pnzLatnCF pocLatnGT poeLatnMX pofLatnCD pogLatnBR pohLatnGT poiLatnMX " +
-	"pokLatnBR pomLatnUS ponLatnFM pooLatnUS popLatnNC poqLatnMX posLatnMX potLatnUS " +
-	"povLatnGW powLatnMX poyLatnTZ ppeLatnPG ppiLatnMX ppkLatnID pplLatnSV ppmLatnID " +
-	"ppnLatnPG ppoLatnPG pppLatnCD ppqLatnPG ppsLatnMX pptLatnPG pqaLatnNG pqmLatnCA " +
-	"prcArabAF prdArabIR preLatnST prfLatnPH prgLatnPL prhLatnPH priLatnNC prkLatnMM " +
-	"prmLatnPG proLatnFR prqLatnPE prrLatnBR prtThaiTH pruLatnID prwLatnPG prxArabIN " +
-	"ps ArabAF psaLatnID pseLatnID pshArabAF psiArabAF psmLatnBO psnLatnID psqLatnPG " +
-	"pssLatnPG pstArabPK psuBrahIN pswLatnVU psyLatnUS pt LatnBR ptaLatnPY pthLatnBR " +
-	"ptiLatnAU ptnLatnID ptoLatnBR ptpLatnPG ptrLatnVU pttLatnID ptuLatnID ptvLatnVU " +
-	"ptwLatnCA puaLatnMX pubLatnIN pucLatnID pudLatnID pueLatnAR pufLatnID pugLatnBF " +
-	"puiLatnCO pujLatnID pumDevaNP puoLatnVN pupLatnPG puqLatnBO purLatnBR putLatnID " +
-	"puuLatnGA puwLatnFM puxLatnPG puyLatnUS pwaLatnPG pwbLatnNG pwgLatnPG pwiLatnUS " +
-	"pwmLatnPH pwnLatnTW pwoMymrMM pwrDevaIN pwwThaiTH pxmLatnMX pyeLatnCI pymLatnNG " +
-	"pynLatnBR pyuLatnTW pyxMymrMM pyyLatnMM pzeLatnNG pzhLatnTW pznLatnMM qu LatnPE " +
-	"quaLatnUS qubLatnPE qucLatnGT qudLatnEC qufLatnPE qugLatnEC quiLatnUS qukLatnPE " +
-	"qulLatnBO qumLatnGT qunLatnUS qupLatnPE quqLatnES qurLatnPE qusLatnAR quvLatnGT " +
-	"quwLatnEC quxLatnPE quyLatnPE qvaLatnPE qvcLatnPE qveLatnPE qvhLatnPE qviLatnEC " +
-	"qvjLatnEC qvlLatnPE qvmLatnPE qvnLatnPE qvoLatnPE qvpLatnPE qvsLatnPE qvwLatnPE " +
-	"qvzLatnEC qwaLatnPE qwcLatnPE qwhLatnPE qwmLatnHU qwsLatnPE qwtLatnUS qxaLatnPE " +
-	"qxcLatnPE qxhLatnPE qxlLatnEC qxnLatnPE qxoLatnPE qxpLatnPE qxqArabIR qxrLatnEC " +
-	"qxtLatnPE qxuLatnPE qxwLatnPE qyaLatn001qypLatnUS raaDevaNP rabDevaNP racLatnID " +
-	"radLatnVN rafDevaNP ragLatnKE rahBengIN raiLatnPG rajDevaIN rakLatnPG ramLatnBR " +
-	"ranLatnID raoLatnPG rapLatnCL rarLatnCK ravDevaNP rawLatnMM raxLatnNG rayLatnPF " +
-	"razLatnID rbbMymrMM rbkLatnPH rblLatnPH rbpLatnAU rcfLatnRE rdbArabIR reaLatnPG " +
-	"rebLatnID reeLatnMY regLatnTZ reiOryaIN rejLatnID relLatnKE remLatnPE renLatnVN " +
-	"resLatnNG retLatnID reyLatnBO rgaLatnVU rgnLatnIT rgrLatnPE rgsLatnVN rguLatnID " +
-	"rhgRohgMM rhpLatnPG riaLatnIN rifLatnMA rilLatnMM rimLatnTZ rinLatnNG rirLatnID " +
-	"ritLatnAU riuLatnID rjgLatnID rjiDevaNP rjsDevaNP rkaKhmrKH rkbLatnBR rkhLatnCK " +
-	"rkiMymrMM rkmLatnBF rktBengBD rkwLatnAU rm LatnCH rmaLatnNI rmbLatnAU rmcLatnSK " +
-	"rmdLatnDK rmeLatnGB rmfLatnFI rmgLatnNO rmhLatnID rmiArmnAM rmkLatnPG rmlLatnPL " +
-	"rmmLatnID rmnLatnRS rmoLatnCH rmpLatnPG rmqLatnES rmtArabIR rmuLatnSE rmwLatnGB " +
-	"rmxLatnVN rmzMymrIN rn LatnBI rndLatnCD rngLatnMZ rnlLatnIN rnnLatnID rnrLatnAU " +
-	"rnwLatnTZ ro LatnRO robLatnID rocLatnVN rodLatnNG roeLatnPG rofLatnTZ rogLatnVN " +
-	"rolLatnPH romLatnRO rooLatnPG ropLatnAU rorLatnID rouLatnTD rowLatnID rpnLatnVU " +
-	"rptLatnPG rriLatnSB rrmLatnNZ rroLatnPG rrtLatnAU rsbLatnRS rskCyrlRS rswLatnNG " +
-	"rtcLatnMM rthLatnID rtmLatnFJ rtwDevaIN ru CyrlRU rubLatnUG rucLatnUG rueCyrlUA " +
-	"rufLatnTZ rugLatnSB ruiLatnTZ rukLatnNG ruoLatnHR rupLatnRO ruqLatnGR rutCyrlRU " +
-	"ruuLatnMY ruyLatnNG ruzLatnNG rw LatnRW rwaLatnPG rwkLatnTZ rwlLatnTZ rwmLatnUG " +
-	"rwoLatnPG rwrDevaIN rxdLatnAU rxwLatnAU ryuKanaJP sa DevaIN saaLatnTD sabLatnPA " +
-	"sacLatnUS sadLatnTZ saeLatnBR safLatnGH sahCyrlRU sajLatnID sakLatnGA samSamrPS " +
-	"saoLatnID saqLatnKE sarLatnBO sasLatnID satOlckIN sauLatnID savLatnSN sawLatnID " +
-	"saxLatnVU sayLatnNG sazSaurIN sbaLatnTD sbbLatnSB sbcLatnPG sbdLatnBF sbeLatnPG " +
-	"sbgLatnID sbhLatnPG sbiLatnPG sbjLatnTD sbkLatnTZ sblLatnPH sbmLatnTZ sbnArabPK " +
-	"sboLatnMY sbpLatnTZ sbqLatnPG sbrLatnID sbsLatnNA sbtLatnID sbuTibtIN sbvLatnIT " +
-	"sbwLatnGA sbxLatnID sbyLatnZM sbzLatnCF sc LatnIT scbLatnVN sceLatnCN scfLatnPA " +
-	"scgLatnID schLatnIN sciLatnLK sckDevaIN sclArabPK scnLatnIT scoLatnGB scpDevaNP " +
-	"scsLatnCA sctLaooLA scuTakrIN scvLatnNG scwLatnNG scxGrekIT sd ArabPK sdaLatnID " +
-	"sdbArabIQ sdcLatnIT sdeLatnNG sdfArabIQ sdgArabAF sdhArabIR sdjLatnCG sdkLatnPG " +
-	"sdnLatnIT sdoLatnMY sdqLatnID sdrBengBD sdsArabTN sduLatnID sdxLatnMY se LatnNO " +
-	"seaLatnMY sebLatnCI secLatnCA sedLatnVN seeLatnUS sefLatnCI segLatnTZ sehLatnMZ " +
-	"seiLatnMX sejLatnPG sekLatnCA selCyrlRU senLatnBF seoLatnPG sepLatnBF seqLatnBF " +
-	"serLatnUS sesLatnML setLatnID seuLatnID sevLatnCI sewLatnPG seyLatnEC sezLatnMM " +
-	"sfeLatnPH sfmPlrdCN sfwLatnGH sg LatnCF sgaLatnIE sgbLatnPH sgcLatnKE sgdLatnPH " +
-	"sgeLatnID sghCyrlTJ sgiLatnCM sgjDevaIN sgmLatnKE sgpLatnIN sgrArabIR sgsLatnLT " +
-	"sgtTibtBT sguLatnID sgwEthiET sgyArabAF sgzLatnPG shaLatnNG shbLatnBR shcLatnCD " +
-	"shdArabPK sheLatnET shgLatnBW shhLatnUS shiTfngMA shjLatnSD shkLatnSS shmArabIR " +
-	"shnMymrMM shoLatnNG shpLatnPE shqLatnZM shrLatnCD shsLatnCA shtLatnUS shuArabTD " +
-	"shvArabOM shwLatnSD shyLatnDZ shzLatnML si SinhLK siaCyrlRU sibLatnMY sidLatnET " +
-	"sieLatnZM sifLatnBF sigLatnGH sihLatnNC siiLatnIN sijLatnPG sikLatnBR silLatnGH " +
-	"simLatnPG sipTibtIN siqLatnPG sirLatnNG sisLatnUS siuLatnPG sivLatnPG siwLatnPG " +
-	"sixLatnPG siyArabIR sizArabEG sjaLatnCO sjbLatnID sjcHansCN sjdCyrlRU sjeLatnSE " +
-	"sjgLatnTD sjlLatnIN sjmLatnPH sjpDevaIN sjrLatnPG sjtCyrlRU sjuLatnSE sjwLatnUS " +
-	"sk LatnSK skaLatnUS skbThaiTH skcLatnPG skdLatnUS skeLatnVU skfLatnBR skgLatnMG " +
-	"skhLatnID skiLatnID skjDevaNP skmLatnPG sknLatnPH skoLatnID skpLatnMY skqLatnBF " +
-	"skrArabPK sksLatnPG sktLatnCD skuLatnVU skvLatnID skwLatnGY skxLatnID skyLatnSB " +
-	"skzLatnID sl LatnSI slcLatnCO sldLatnBF sleKndaIN slgLatnID slhLatnUS sliLatnPL " +
-	"sljLatnBR sllLatnPG slmLatnPH slnLatnUS slpLatnID slrLatnCN sluLatnID slwLatnPG " +
-	"slxLatnCD slyLatnID slzLatnID sm LatnWS smaLatnSE smbLatnPG smcLatnPG smfLatnPG " +
-	"smgLatnPG smhYiiiCN smjLatnSE smkLatnPH smlLatnPH smnLatnFI smpSamrIL smqLatnPG " +
-	"smrLatnID smsLatnFI smtLatnIN smuKhmrKH smwLatnID smxLatnCD smyArabIR smzLatnPG " +
-	"sn LatnZW sncLatnPG sneLatnMY snfLatnSN sngLatnCD sniLatnPE snjLatnCF snkLatnML " +
-	"snlLatnPH snmLatnUG snnLatnCO snoLatnUS snpLatnPG snqLatnGA snrLatnPG snsLatnVU " +
-	"snuLatnID snvLatnMY snwLatnGH snxLatnPG snyLatnPG snzLatnPG so LatnSO soaTavtTH " +
-	"sobLatnID socLatnCD sodLatnCD soeLatnCD sogSogdUZ soiDevaNP sokLatnTD solLatnPG " +
-	"sooLatnCD sopLatnCD soqLatnPG sorLatnTD sosLatnBF souThaiTH sovLatnPW sowLatnPG " +
-	"soxLatnCM soyLatnBJ sozLatnTZ spbLatnID spcLatnVE spdLatnPG speLatnPG spgLatnMY " +
-	"spiLatnID spkLatnPG splLatnPG spmLatnPG spnLatnPY spoLatnUS sppLatnML spqLatnPE " +
-	"sprLatnID spsLatnPG sptTibtIN spvOryaIN sq LatnAL sqaLatnNG sqhLatnNG sqmLatnCF " +
-	"sqoArabIR sqqLaooLA sqtArabYE squLatnCA sr CyrlRS sraLatnPG srbSoraIN sreLatnID " +
-	"srfLatnPG srgLatnPH srhArabCN sriLatnCO srkLatnMY srlLatnID srmLatnSR srnLatnSR " +
-	"sroLatnIT srqLatnBO srrLatnSN srsLatnCA srtLatnID sruLatnBR srvLatnPH srwLatnID " +
-	"srxDevaIN sryLatnPG srzArabIR ss LatnZA ssbLatnPH sscLatnTZ ssdLatnPG sseLatnPH " +
-	"ssfLatnTW ssgLatnPG sshArabAE ssjLatnPG sslLatnGH ssmLatnMY ssnLatnKE ssoLatnPG " +
-	"ssqLatnID sssLaooLA sstLatnPG ssuLatnPG ssvLatnVU ssxLatnPG ssyLatnER sszLatnPG " +
-	"st LatnZA staLatnZM stbLatnPH stdLatnIN steLatnID stfLatnPG stgLatnVN sthLatnIE " +
-	"stiLatnVN stjLatnBF stkLatnPG stlLatnNL stmLatnPG stnLatnSB stoLatnCA stpLatnMX " +
-	"stqLatnDE strLatnCA stsArabAF sttLatnVN stuLanaMM stvEthiET stwLatnFM styCyrlRU " +
-	"su LatnID suaLatnPG subLatnCD sucLatnPH sueLatnPG sugLatnPG suiLatnPG sujLatnTZ " +
-	"sukLatnTZ suoLatnPG suqLatnET surLatnNG susLatnGN sutLatnNI suvLatnIN suwLatnTZ " +
-	"suyLatnBR suzDevaNP sv LatnSE svaGeorGE svbLatnPG svcLatnVC sveLatnID svmLatnIT " +
-	"svsLatnSB sw LatnTZ swbArabYT swfLatnCD swgLatnDE swiHaniCN swjLatnGA swkLatnMW " +
-	"swmLatnPG swoLatnBR swpLatnPG swqLatnCM swrLatnID swsLatnID swtLatnID swuLatnID " +
-	"swvDevaIN swwLatnVU swxLatnBR swyLatnTD sxbLatnKE sxeLatnGA sxnLatnID sxrLatnTW " +
-	"sxsLatnNG sxuRunrDE sxwLatnBJ syaLatnID sybLatnPH sycSyrcTR syiLatnGA sykLatnNG " +
-	"sylBengBD symLatnBF synSyrcIR syoLatnKH syrSyrcIQ sysLatnTD sywDevaNP syxLatnGA " +
-	"szaLatnMY szbLatnID szcLatnMY szgLatnCD szlLatnPL sznLatnID szpLatnID szvLatnCM " +
-	"szwLatnID szyLatnTW ta TamlIN taaLatnUS tabCyrlRU tacLatnMX tadLatnID taeLatnBR " +
-	"tafLatnBR tagLatnSD tajDevaNP takLatnNG talLatnNG tanLatnNG taoLatnTW tapLatnCD " +
-	"taqLatnML tarLatnMX tasLatnVN tauLatnUS tavLatnCO tawLatnPG taxLatnTD tayLatnTW " +
-	"tazLatnSD tbaLatnBR tbcLatnPG tbdLatnPG tbeLatnSB tbfLatnPG tbgLatnPG tbhLatnAU " +
-	"tbiLatnSD tbjLatnPG tbkTagbPH tblLatnPH tbmLatnCD tbnLatnCO tboLatnPG tbpLatnID " +
-	"tbsLatnPG tbtLatnCD tbuLatnMX tbvLatnPG tbwLatnPH tbxLatnPG tbyLatnID tbzLatnBJ " +
-	"tcaLatnBR tcbLatnUS tccLatnTZ tcdLatnGH tceLatnCA tcfLatnMX tcgLatnID tchLatnTC " +
-	"tciLatnPG tckLatnGA tcmLatnID tcnDevaNP tcoMymrMM tcpLatnMM tcqLatnID tcsLatnAU " +
-	"tcuLatnMX tcwLatnMX tcxTamlIN tcyKndaIN tczLatnIN tdaTfngNE tdbDevaIN tdcLatnCO " +
-	"tddTaleCN tdeLatnML tdgDevaNP tdhDevaNP tdiLatnID tdjLatnID tdkLatnNG tdlLatnNG " +
-	"tdmLatnGY tdnLatnID tdoLatnNG tdqLatnNG tdrLatnVN tdsLatnID tdtLatnTL tdvLatnNG " +
-	"tdxLatnMG tdyLatnPH te TeluIN teaLatnMY tebLatnEC tecLatnKE tedLatnCI teeLatnMX " +
-	"tefLatnIN tegLatnGA tehLatnAR teiLatnPG tekLatnCD temLatnSL tenLatnCO teoLatnUG " +
-	"tepLatnMX teqLatnSD terLatnBR tesJavaID tetLatnTL teuLatnUG tevLatnID tewLatnUS " +
-	"texLatnSS teyLatnSD tezLatnNE tfiLatnBJ tfnLatnUS tfoLatnID tfrLatnPA tftLatnID " +
-	"tg CyrlTJ tgaLatnKE tgbLatnMY tgcLatnPG tgdLatnNG tgeDevaNP tgfTibtBT tghLatnTT " +
-	"tgiLatnPG tgjLatnIN tgnLatnPH tgoLatnPG tgpLatnVU tgqLatnMY tgsLatnVU tgtLatnPH " +
-	"tguLatnPG tgvLatnBR tgwLatnCI tgxLatnCA tgyLatnSS tgzLatnAU th ThaiTH thdLatnAU " +
-	"theDevaNP thfDevaNP thhLatnMX thiTaleLA thkLatnKE thlDevaNP thmThaiTH thpLatnCA " +
-	"thqDevaNP thrDevaNP thsDevaNP thtLatnCA thuLatnSS thvLatnDZ thyLatnNG thzLatnNE " +
-	"ti EthiET ticLatnSD tifLatnPG tigEthiER tihLatnMY tiiLatnCD tijDevaNP tikLatnCM " +
-	"tilLatnUS timLatnPG tinCyrlRU tioLatnPG tipLatnID tiqLatnBF tisLatnPH titLatnCO " +
-	"tiuLatnPH tivLatnNG tiwLatnAU tixLatnUS tiyLatnPH tjaLatnLR tjgLatnID tjiLatnCN " +
-	"tjjLatnAU tjlMymrMM tjnLatnCI tjoArabDZ tjpLatnAU tjsLatnCN tjuLatnAU tjwLatnAU " +
-	"tk LatnTM tkaLatnBR tkbDevaIN tkdLatnTL tkeLatnMZ tkfLatnBR tkgLatnMG tklLatnTK " +
-	"tkpLatnSB tkqLatnNG tkrLatnAZ tksArabIR tktDevaNP tkuLatnMX tkvLatnPG tkwLatnSB " +
-	"tkxLatnID tkzLatnVN tlaLatnMX tlbLatnID tlcLatnMX tldLatnID tlfLatnPG tlgLatnID " +
-	"tliLatnUS tljLatnUG tlkLatnID tllLatnCD tlmLatnVU tlnLatnID tlpLatnMX tlqLatnMM " +
-	"tlrLatnSB tlsLatnVU tltLatnID tluLatnID tlvLatnID tlxLatnPG tlyLatnAZ tmaLatnTD " +
-	"tmbLatnVU tmcLatnTD tmdLatnPG tmeLatnBR tmfLatnPY tmgLatnID tmhLatnNE tmiLatnVU " +
-	"tmjLatnID tmlLatnID tmmLatnVN tmnLatnID tmoLatnMY tmqLatnPG tmrSyrcIL tmtLatnVU " +
-	"tmuLatnID tmvLatnCD tmwLatnMY tmyLatnPG tmzLatnVE tn LatnZA tnaLatnBO tnbLatnCO " +
-	"tncLatnCO tndLatnCO tngLatnTD tnhLatnPG tniLatnID tnkLatnVU tnlLatnVU tnmLatnID " +
-	"tnnLatnVU tnoLatnBO tnpLatnVU tnqLatnPR tnrLatnSN tnsLatnPG tntLatnID tnvCakmBD " +
-	"tnwLatnID tnxLatnSB tnyLatnTZ to LatnTO tobLatnAR tocLatnMX todLatnGN tofLatnPG " +
-	"togLatnMW tohLatnMZ toiLatnZM tojLatnMX tokLatn001tolLatnUS tomLatnID tooLatnMX " +
-	"topLatnMX toqLatnSS torLatnCD tosLatnMX touLatnVN tovArabIR towLatnUS toxLatnPW " +
-	"toyLatnID tozLatnCM tpaLatnPG tpcLatnMX tpeLatnBD tpfLatnID tpgLatnID tpiLatnPG " +
-	"tpjLatnPY tpkLatnBR tplLatnMX tpmLatnGH tpnLatnBR tppLatnMX tprLatnBR tptLatnMX " +
-	"tpuKhmrKH tpvLatnMP tpxLatnMX tpyLatnBR tpzLatnPG tqbLatnBR tqlLatnVU tqmLatnPG " +
-	"tqnLatnUS tqoLatnPG tqpLatnPG tqtLatnMX tquLatnSB tqwLatnUS tr LatnTR traArabAF " +
-	"trbLatnPG trcLatnMX treLatnID trfLatnTT trgHebrIL trhLatnPG triLatnSR trjLatnTD " +
-	"trlLatnGB trmArabAF trnLatnBO troLatnIN trpLatnIN trqLatnMX trrLatnPE trsLatnMX " +
-	"trtLatnID truLatnTR trvLatnTW trwArabPK trxLatnMY tryLatnIN trzLatnBR ts LatnZA " +
-	"tsaLatnCG tsbLatnET tscLatnMZ tsdGrekGR tsgLatnPH tshLatnCM tsiLatnCA tsjTibtBT " +
-	"tslLatnVN tspLatnBF tsrLatnVU tstLatnML tsuLatnTW tsvLatnGA tswLatnNG tsxLatnPG " +
-	"tszLatnMX tt CyrlRU ttaLatnCA ttbLatnNG ttcLatnGT ttdLatnPG tteLatnPG ttfLatnCM " +
-	"tthLaooLA ttiLatnID ttjLatnUG ttkLatnCO ttlLatnZM ttmLatnCA ttnLatnID ttoLaooLA " +
-	"ttpLatnID ttrLatnNG ttsThaiTH tttLatnAZ ttuLatnPG ttvLatnPG ttwLatnMY ttyLatnID " +
-	"ttzDevaNP tuaLatnPG tubLatnUS tucLatnPG tudLatnBR tueLatnCO tufLatnCO tugLatnTD " +
-	"tuhLatnPG tuiLatnCM tujLatnID tulLatnNG tumLatnMW tunLatnUS tuoLatnBR tuqLatnTD " +
-	"tusLatnCA tuuLatnUS tuvLatnKE tuxLatnBR tuyLatnKE tuzLatnBF tvaLatnSB tvdLatnNG " +
-	"tveLatnID tviLatnNG tvkLatnVU tvlLatnTV tvmLatnID tvnMymrMM tvoLatnID tvsLatnKE " +
-	"tvtLatnIN tvuLatnCM tvwLatnID tvxLatnTW twaLatnUS twbLatnPH twdLatnNL tweLatnID " +
-	"twfLatnUS twgLatnID twhLatnVN twlLatnMZ twmTibtIN twnLatnCM twoLatnBW twpLatnPG " +
-	"twqLatnNE twrLatnMX twtLatnBR twuLatnID twwLatnPG twxLatnMZ twyLatnID txaLatnMY " +
-	"txeLatnID txgTangCN txiLatnBR txjLatnNG txmLatnID txnLatnID txoTotoIN txqLatnID " +
-	"txsLatnID txtLatnID txuLatnBR txxLatnMY txyLatnMG ty LatnPF tyaLatnPG tyeLatnNG " +
-	"tyhLatnVN tyiLatnCG tyjLatnVN tylLatnVN tynLatnID typLatnAU tyrTavtVN tysLatnVN " +
-	"tytLatnVN tyuLatnBW tyvCyrlRU tyxLatnCG tyyLatnNG tyzLatnVN tzhLatnMX tzjLatnGT " +
-	"tzlLatn001tzmLatnMA tznLatnID tzoLatnMX tzxLatnPG uamLatnBR uarLatnPG ubaLatnNG " +
-	"ubiLatnTD ublLatnPH ubrLatnPG ubuLatnPG ubyLatnTR udaLatnNG udeCyrlRU udgMlymIN " +
-	"udiCyrlRU udjLatnID udlLatnCM udmCyrlRU uduLatnSD uesLatnID ufiLatnPG ug ArabCN " +
-	"ugaUgarSY ugbLatnAU ugeLatnSB ughCyrlRU ugoThaiTH uhaLatnNG uhnLatnID uisLatnPG " +
-	"uivLatnCM ujiLatnNG uk CyrlUA ukaLatnID ukgLatnPG ukhLatnCF ukiOryaIN ukkLatnMM " +
-	"ukpLatnNG ukqLatnNG ukuLatnNG ukvLatnSS ukwLatnNG ukyLatnAU ulaLatnNG ulbLatnNG " +
-	"ulcCyrlRU uleLatnAR ulfLatnID uliLatnFM ulkLatnAU ulmLatnID ulnLatnPG uluLatnID " +
-	"ulwLatnNI ulyLatnNG umaLatnUS umbLatnAO umdLatnAU umgLatnAU umiLatnMY ummLatnNG " +
-	"umnLatnMM umoLatnBR umpLatnAU umrLatnAU umsLatnID unaLatnPG uneLatnNG ungLatnAU " +
-	"uniLatnPG unkLatnBR unmLatnUS unnLatnAU unrBengIN unuLatnPG unxBengIN unzLatnID " +
-	"uonLatnTW upiLatnPG upvLatnVU ur ArabPK uraLatnPE urbLatnBR urcLatnAU ureLatnBO " +
-	"urfLatnAU urgLatnPG urhLatnNG uriLatnPG urkThaiTH urmLatnPG urnLatnID uroLatnPG " +
-	"urpLatnBR urrLatnVU urtLatnPG uruLatnBR urvLatnPG urwLatnPG urxLatnPG uryLatnID " +
-	"urzLatnBR usaLatnPG ushArabPK usiLatnBD uskLatnCM uspLatnGT ussLatnNG usuLatnPG " +
-	"utaLatnNG uteLatnUS uthLatnNG utpLatnSB utrLatnNG utuLatnPG uumGrekGE uurLatnVU " +
-	"uveLatnNC uvhLatnPG uvlLatnPG uwaLatnAU uyaLatnNG uz LatnUZ uzsArabAF vaaTamlIN " +
-	"vaeLatnCF vafArabIR vagLatnGH vahDevaIN vaiVaiiLR vajLatnNA valLatnPG vamLatnPG " +
-	"vanLatnPG vaoLatnVU vapLatnIN varLatnMX vasDevaIN vauLatnCD vavDevaIN vayDevaNP " +
-	"vbbLatnID vbkLatnPH ve LatnZA vecLatnIT vemLatnNG veoLatnUS vepLatnRU verLatnNG " +
-	"vgrArabPK vi LatnVN vicLatnSX vidLatnTZ vifLatnCG vigLatnBF vilLatnAR vinLatnTZ " +
-	"vitLatnNG vivLatnPG vjkDevaIN vkaLatnAU vkjLatnTD vkkLatnID vklLatnID vkmLatnBR " +
-	"vknLatnNG vkoLatnID vkpLatnIN vktLatnID vkuLatnAU vkzLatnNG vlpLatnVU vlsLatnBE " +
-	"vmaLatnAU vmbLatnAU vmcLatnMX vmdKndaIN vmeLatnID vmfLatnDE vmgLatnPG vmhArabIR " +
-	"vmiLatnAU vmjLatnMX vmkLatnMZ vmlLatnAU vmmLatnMX vmpLatnMX vmqLatnMX vmrLatnMZ " +
-	"vmsLatnID vmuLatnAU vmvLatnUS vmwLatnMZ vmxLatnMX vmyLatnMX vmzLatnMX vnkLatnSB " +
-	"vnmLatnVU vnpLatnVU vo Latn001vorLatnNG votLatnRU vraLatnVU vroLatnEE vrsLatnSB " +
-	"vrtLatnVU vtoLatnID vumLatnGA vunLatnTZ vutLatnCM vwaLatnCN wa LatnBE waaLatnUS " +
-	"wabLatnPG wacLatnUS wadLatnID waeLatnCH wafLatnBR wagLatnPG wahLatnID waiLatnID " +
-	"wajLatnPG walEthiET wamLatnUS wanLatnCI waoLatnUS wapLatnGY waqLatnAU warLatnPH " +
-	"wasLatnUS watLatnPG wauLatnBR wavLatnNG wawLatnBR waxLatnPG wayLatnSR wazLatnPG " +
-	"wbaLatnVE wbbLatnID wbeLatnID wbfLatnBF wbhLatnTZ wbiLatnTZ wbjLatnTZ wbkArabAF " +
-	"wblLatnPK wbmLatnCN wbpLatnAU wbqTeluIN wbrDevaIN wbtLatnAU wbvLatnAU wbwLatnID " +
-	"wcaLatnBR wciLatnTG wddLatnGA wdgLatnPG wdjLatnAU wdkLatnAU wdtLatnCA wduLatnAU " +
-	"wdyLatnAU wecLatnCI wedLatnPG wegLatnAU wehLatnCM weiLatnPG wemLatnBJ weoLatnID " +
-	"wepLatnDE werLatnPG wesLatnCM wetLatnID weuLatnMM wewLatnID wfgLatnID wgaLatnAU " +
-	"wgbLatnPG wggLatnAU wgiLatnPG wgoLatnID wguLatnAU wgyLatnAU whaLatnID whgLatnPG " +
-	"whkLatnID whuLatnID wibLatnBF wicLatnUS wieLatnAU wifLatnAU wigLatnAU wihLatnAU " +
-	"wiiLatnPG wijLatnAU wikLatnAU wilLatnAU wimLatnAU winLatnUS wirLatnBR wiuLatnPG " +
-	"wivLatnPG wiyLatnUS wjaLatnNG wjiLatnNG wkaLatnTZ wkdLatnID wkrLatnAU wkwLatnAU " +
-	"wkyLatnAU wlaLatnPG wleEthiET wlgLatnAU wlhLatnTL wliLatnID wlkLatnUS wlmLatnGB " +
-	"wloLatnID wlrLatnVU wlsLatnWF wluLatnAU wlvLatnAR wlwLatnID wlxLatnGH wlyDevaNP " +
-	"wmaLatnNG wmbLatnAU wmcLatnPG wmdLatnBR wmeDevaNP wmhLatnTL wmiLatnAU wmmLatnID " +
-	"wmnLatnNC wmoLatnPG wmsLatnID wmtLatnAU wmwLatnMZ wmxLatnPG wnbLatnPG wncLatnPG " +
-	"wndLatnAU wneArabPK wngLatnID wniArabKM wnkLatnID wnmLatnAU wnnLatnAU wnoLatnID " +
-	"wnpLatnPG wnuLatnPG wnwLatnUS wnyLatnAU wo LatnSN woaLatnAU wobLatnCI wocLatnPG " +
-	"wodLatnID woeLatnFM wofLatnGM wogLatnPG woiLatnID wokLatnCM womLatnNG wonLatnCD " +
-	"wooLatnID worLatnID wosLatnPG wowLatnID wpcLatnVE wrbLatnAU wrgLatnAU wrhLatnAU " +
-	"wriLatnAU wrkLatnAU wrlLatnAU wrmLatnAU wroLatnAU wrpLatnID wrrLatnAU wrsLatnPG " +
-	"wruLatnID wrvLatnPG wrwLatnAU wrxLatnID wrzLatnAU wsaLatnID wsgTeluIN wsiLatnVU " +
-	"wskLatnPG wsrLatnPG wssLatnGH wsuLatnBR wsvArabAF wtbLatnTZ wtfLatnPG wthLatnAU " +
-	"wtiLatnET wtkLatnPG wtmDevaIN wtwLatnID wuaLatnAU wubLatnAU wudLatnTG wulLatnID " +
-	"wumLatnGA wunLatnTZ wurLatnAU wutLatnPG wuuHansCN wuvLatnPG wuxLatnAU wuyLatnID " +
-	"wwaLatnBJ wwbLatnAU wwoLatnVU wwrLatnAU wwwLatnCM wxwLatnAU wybLatnAU wyiLatnAU " +
-	"wymLatnPL wynLatnUS wyrLatnBR wyyLatnFJ xaaLatnES xabLatnNG xagAghbAZ xaiLatnBR " +
-	"xajLatnBR xakLatnVE xalCyrlRU xamLatnZA xanEthiET xaoLatnVN xarLatnPG xasCyrlRU " +
-	"xatLatnBR xauLatnID xavLatnBR xawLatnUS xayLatnID xbbLatnAU xbdLatnAU xbeLatnAU " +
-	"xbgLatnAU xbiLatnPG xbjLatnAU xbmLatnFR xbnLatnMY xbpLatnAU xbrLatnID xbwLatnBR " +
-	"xbyLatnAU xchLatnUS xcoChrsUZ xcrCariTR xdaLatnAU xdkLatnAU xdoLatnAO xdqCyrlRU " +
-	"xdyLatnID xedLatnCM xegLatnZA xemLatnID xerLatnBR xesLatnPG xetLatnBR xeuLatnPG " +
-	"xgbLatnCI xgdLatnAU xggLatnAU xgiLatnAU xgmLatnAU xguLatnAU xgwLatnAU xh LatnZA " +
-	"xheArabPK xhmKhmrKH xhvLatnVN xiiLatnZA xinLatnGT xirLatnBR xisOryaIN xiyLatnBR " +
-	"xjbLatnAU xjtLatnAU xkaArabPK xkbLatnBJ xkcArabIR xkdLatnID xkeLatnID xkfTibtBT " +
-	"xkgLatnML xkjArabIR xkkKhmrKH xklLatnID xknLatnID xkpArabIR xkqLatnID xkrLatnBR " +
-	"xksLatnID xktLatnGH xkuLatnCG xkvLatnBW xkwLatnID xkxLatnPG xkyLatnMY xkzLatnBT " +
-	"xlaLatnPG xlcLyciTR xldLydiTR xlyElymIR xmaLatnSO xmbLatnCM xmcLatnMZ xmdLatnCM " +
-	"xmfGeorGE xmgLatnCM xmhLatnAU xmjLatnCM xmmLatnID xmnManiCN xmoLatnBR xmpLatnAU " +
-	"xmqLatnAU xmrMercSD xmtLatnID xmuLatnAU xmvLatnMG xmwLatnMG xmxLatnID xmyLatnAU " +
-	"xmzLatnID xnaNarbSA xnbLatnTW xniLatnAU xnjLatnTZ xnkLatnAU xnmLatnAU xnnLatnPH " +
-	"xnqLatnMZ xnrDevaIN xntLatnUS xnuLatnAU xnyLatnAU xnzLatnEG xocLatnNG xodLatnID " +
-	"xogLatnUG xoiLatnPG xokLatnBR xomLatnSD xonLatnGH xooLatnBR xopLatnPG xorLatnBR " +
-	"xowLatnPG xpaLatnAU xpbLatnAU xpdLatnAU xpfLatnAU xpgGrekTR xphLatnAU xpiOgamGB " +
-	"xpjLatnAU xpkLatnBR xplLatnAU xpmCyrlRU xpnLatnBR xpoLatnMX xpqLatnUS xprPrtiIR " +
-	"xptLatnAU xpvLatnAU xpwLatnAU xpxLatnAU xpzLatnAU xraLatnBR xrbLatnBF xrdLatnAU " +
-	"xreLatnBR xrgLatnAU xriLatnBR xrmCyrlRU xrnCyrlRU xrrLatnIT xrtLatnUS xruLatnAU " +
-	"xrwLatnPG xsaSarbYE xsbLatnPH xsdSidtTR xseLatnID xshLatnNG xsiLatnPG xsmLatnGH " +
-	"xsnLatnNG xspLatnPG xsqLatnMZ xsrDevaNP xsuLatnVE xsyLatnTW xtaLatnMX xtbLatnMX " +
-	"xtcLatnSD xtdLatnMX xteLatnID xthLatnAU xtiLatnMX xtjLatnMX xtlLatnMX xtmLatnMX " +
-	"xtnLatnMX xtpLatnMX xtqBrahIR xtsLatnMX xttLatnMX xtuLatnMX xtvLatnAU xtwLatnBR " +
-	"xtyLatnMX xuaTamlIN xubTamlIN xudLatnAU xujTamlIN xulLatnAU xumLatnIT xunLatnAU " +
-	"xuoLatnTD xupLatnUS xutLatnAU xuuLatnNA xveItalIT xviArabAF xvnLatnES xvoLatnIT " +
-	"xvsLatnIT xwaLatnBR xwcLatnUS xwdLatnAU xweLatnBJ xwjLatnAU xwkLatnAU xwlLatnBJ " +
-	"xwoCyrlRU xwrLatnID xwtLatnAU xwwLatnAU xxbLatnGH xxkLatnID xxmLatnAU xxrLatnBR " +
-	"xxtLatnID xyaLatnAU xybLatnAU xyjLatnAU xykLatnAU xylLatnBR xytLatnAU xyyLatnAU " +
-	"xzhMarcCN xzpLatnMX yaaLatnPE yabLatnBR yacLatnID yadLatnPE yaeLatnVE yafLatnCD " +
-	"yagLatnCL yahLatnTJ yaiCyrlTJ yajLatnCF yakLatnUS yalLatnGN yamLatnCM yanLatnNI " +
-	"yaoLatnMZ yapLatnFM yaqLatnMX yarLatnVE yasLatnCM yatLatnCM yauLatnVE yavLatnCM " +
-	"yawLatnBR yaxLatnAO yayLatnNG yazLatnNG ybaLatnNG ybbLatnCM ybeLatnCN ybhDevaNP " +
-	"ybiDevaNP ybjLatnNG yblLatnNG ybmLatnPG ybnLatnBR yboLatnPG ybxLatnPG ybyLatnPG " +
-	"yclLatnCN ycnLatnCO ycrLatnTW ydaLatnAU ydeLatnPG ydgArabPK ydkLatnPG yeaMlymIN " +
-	"yecLatnDE yeeLatnPG yeiLatnCM yejGrekGR yelLatnCD yerLatnNG yesLatnNG yetLatnID " +
-	"yeuTeluIN yevLatnPG yeyLatnBW ygaLatnAU ygiLatnAU yglLatnPG ygmLatnPG ygpPlrdCN " +
-	"ygrLatnPG yguLatnAU ygwLatnPG yhdHebrIL yi HebrUA yiaLatnAU yigYiiiCN yihHebrDE " +
-	"yiiLatnAU yijLatnAU yilLatnAU yimLatnIN yinMymrMM yirLatnID yisLatnPG yivYiiiCN " +
-	"ykaLatnPH ykgCyrlRU ykhCyrlMN ykiLatnID ykkLatnPG ykmLatnPG ykoLatnCM ykrLatnPG " +
-	"ykyLatnCF ylaLatnPG ylbLatnPG yleLatnPG ylgLatnPG yliLatnID yllLatnPG ylrLatnAU " +
-	"yluLatnPG ylyLatnNC ymbLatnPG ymeLatnPE ymgLatnCD ymkLatnMZ ymlLatnPG ymmLatnSO " +
-	"ymnLatnID ymoLatnPG ympLatnPG ynaPlrdCN ynbLatnPG yndLatnAU yngLatnCD ynkCyrlRU " +
-	"ynlLatnPG ynnLatnUS ynqLatnNG ynsLatnCD ynuLatnCO yo LatnNG yobLatnPG yogLatnPH " +
-	"yoiJpanJP yokLatnUS yomLatnCD yonLatnPG yotLatnNG yoyThaiTH yraLatnPG yrbLatnPG " +
-	"yreLatnCI yrkCyrlRU yrlLatnBR yrmLatnAU yroLatnBR yrsLatnID yrwLatnPG yryLatnAU " +
-	"ysdYiiiCN ysnYiiiCN yspYiiiCN ysrCyrlRU yssLatnPG ysyPlrdCN ytwLatnPG ytyLatnAU " +
-	"yuaLatnMX yubLatnAU yucLatnUS yudHebrIL yueHantHK yufLatnUS yugCyrlRU yuiLatnCO " +
-	"yujLatnPG yukLatnUS yulLatnCF yumLatnUS yunLatnNG yupLatnCO yuqLatnBO yurLatnUS " +
-	"yutLatnPG yuwLatnPG yuxCyrlRU yuzLatnBO yvaLatnID yvtLatnVE ywaLatnPG ywgLatnAU " +
-	"ywnLatnBR ywqPlrdCN ywrLatnAU ywuPlrdCN ywwLatnAU yxaLatnAU yxgLatnAU yxlLatnAU " +
-	"yxmLatnAU yxuLatnAU yxyLatnAU yyrLatnAU yyuLatnPG za LatnCN zaaLatnMX zabLatnMX " +
-	"zacLatnMX zadLatnMX zaeLatnMX zafLatnMX zagLatnSD zahLatnNG zajLatnTZ zakLatnTZ " +
-	"zamLatnMX zaoLatnMX zapLatnMX zaqLatnMX zarLatnMX zasLatnMX zatLatnMX zauTibtIN " +
-	"zavLatnMX zawLatnMX zaxLatnMX zayLatnET zazLatnNG zbaArab001zbcLatnMY zbeLatnMY " +
-	"zbtLatnID zbuLatnNG zbwLatnMY zcaLatnMX zchHaniCN zdjArabKM zeaLatnNL zegLatnPG " +
-	"zehHaniCN zemLatnNG zenTfngMR zgaLatnTZ zgbHaniCN zghTfngMA zgmHaniCN zgnHaniCN " +
-	"zgrLatnPG zh HansCN zhdHaniCN zhiLatnNG zhnLatnCN zhwLatnCM ziaLatnPG zikLatnPG " +
-	"zilLatnGN zimLatnTD zinLatnTZ ziwLatnTZ zizLatnNG zkaLatnID zkdLatnMM zkkLatnUS " +
-	"zknMymrMM zkoCyrlRU zkpLatnBR zktKitsCN zkuLatnAU zkzCyrlRU zlaLatnCD zljHaniCN " +
-	"zlmLatnMY zlnHaniCN zlqHaniCN zluLatnNG zmaLatnAU zmbLatnCD zmcLatnAU zmdLatnAU " +
-	"zmeLatnAU zmfLatnCD zmgLatnAU zmhLatnPG zmiLatnMY zmjLatnAU zmkLatnAU zmlLatnAU " +
-	"zmmLatnAU zmnLatnGA zmoLatnSD zmpLatnCD zmqLatnCD zmrLatnAU zmsLatnCD zmtLatnAU " +
-	"zmuLatnAU zmvLatnAU zmwLatnCD zmxLatnCG zmyLatnAU zmzLatnCD znaLatnTD zneLatnCD " +
-	"zngLatnVN znkLatnAU znsLatnNG zocLatnMX zohLatnMX zomLatnIN zooLatnMX zoqLatnMX " +
-	"zorLatnMX zosLatnMX zpaLatnMX zpbLatnMX zpcLatnMX zpdLatnMX zpeLatnMX zpfLatnMX " +
-	"zpgLatnMX zphLatnMX zpiLatnMX zpjLatnMX zpkLatnMX zplLatnMX zpmLatnMX zpnLatnMX " +
-	"zpoLatnMX zppLatnMX zpqLatnMX zprLatnMX zpsLatnMX zptLatnMX zpuLatnMX zpvLatnMX " +
-	"zpwLatnMX zpxLatnMX zpyLatnMX zpzLatnMX zqeHaniCN zrgOryaIN zrnLatnTD zroLatnEC " +
-	"zrpHebrFR zrsLatnID zsaLatnPG zsrLatnMX zsuLatnPG zteLatnMX ztgLatnMX ztlLatnMX " +
-	"ztmLatnMX ztnLatnMX ztpLatnMX ztqLatnMX ztsLatnMX zttLatnMX ztuLatnMX ztxLatnMX " +
-	"ztyLatnMX zu LatnZA zuhLatnPG zumArabOM zunLatnUS zuyLatnCM zwaEthiET zygHaniCN " +
-	"zyjLatnCN zynHaniCN zypLatnMM zzaLatnTR zzjHaniCN "}
+// for en, sorted by language.
+var likelyLanguages = [...]likelyLanguage{
+	{0x420, 0x3635},  // aa-Latn-ET
+	{0x421, 0x3683},  // aaa-Latn-NG
+	{0x422, 0x3683},  // aab-Latn-NG
+	{0x423, 0x368f},  // aac-Latn-PG
+	{0x424, 0x368f},  // aad-Latn-PG
+	{0x425, 0x3658},  // aae-Latn-IT
+	{0x426, 0x4254},  // aaf-Mlym-IN
+	{0x427, 0x368f},  // aag-Latn-PG
+	{0x428, 0x368f},  // aah-Latn-PG
+	{0x429, 0x368f},  // aai-Latn-PG
+	{0x42b, 0x368f},  // aak-Latn-PG
+	{0x42c, 0x3624},  // aal-Latn-CM
+	{0x42e, 0x3616},  // aan-Latn-BR
+	{0x42f, 0x22f},   // aao-Arab-DZ
+	{0x430, 0x3616},  // aap-Latn-BR
+	{0x431, 0x36bf},  // aaq-Latn-US
+	{0x433, 0x36bc},  // aas-Latn-TZ
+	{0x434, 0x1d46},  // aat-Grek-GR
+	{0x435, 0x368f},  // aau-Latn-PG
+	{0x437, 0x368f},  // aaw-Latn-PG
+	{0x438, 0x3650},  // aax-Latn-ID
+	{0x43a, 0x3650},  // aaz-Latn-ID
+	{0x440, 0x143e},  // ab-Cyrl-GE
+	{0x441, 0x3621},  // aba-Latn-CI
+	{0x442, 0x3624},  // abb-Latn-CM
+	{0x443, 0x3690},  // abc-Latn-PH
+	{0x444, 0x3690},  // abd-Latn-PH
+	{0x445, 0x361c},  // abe-Latn-CA
+	{0x446, 0x367d},  // abf-Latn-MY
+	{0x447, 0x368f},  // abg-Latn-PG
+	{0x448, 0x2b2},   // abh-Arab-TJ
+	{0x449, 0x3621},  // abi-Latn-CI
+	{0x44a, 0x3654},  // abj-Latn-IN
+	{0x44c, 0x5650},  // abl-Rjng-ID
+	{0x44d, 0x3683},  // abm-Latn-NG
+	{0x44e, 0x3683},  // abn-Latn-NG
+	{0x44f, 0x3683},  // abo-Latn-NG
+	{0x450, 0x3690},  // abp-Latn-PH
+	{0x451, 0x149b},  // abq-Cyrl-RU
+	{0x452, 0x3640},  // abr-Latn-GH
+	{0x453, 0x3650},  // abs-Latn-ID
+	{0x454, 0x368f},  // abt-Latn-PG
+	{0x455, 0x3621},  // abu-Latn-CI
+	{0x456, 0x211},   // abv-Arab-BH
+	{0x457, 0x368f},  // abw-Latn-PG
+	{0x458, 0x3690},  // abx-Latn-PH
+	{0x459, 0x368f},  // aby-Latn-PG
+	{0x45a, 0x3650},  // abz-Latn-ID
+	{0x461, 0x3626},  // aca-Latn-CO
+	{0x462, 0x3683},  // acb-Latn-NG
+	{0x464, 0x3640},  // acd-Latn-GH
+	{0x465, 0x3650},  // ace-Latn-ID
+	{0x466, 0x3667},  // acf-Latn-LC
+	{0x468, 0x36be},  // ach-Latn-UG
+	{0x469, 0x3654},  // aci-Latn-IN
+	{0x46b, 0x3654},  // ack-Latn-IN
+	{0x46c, 0x3654},  // acl-Latn-IN
+	{0x46d, 0x255},   // acm-Arab-IQ
+	{0x46e, 0x3625},  // acn-Latn-CN
+	{0x470, 0x3683},  // acp-Latn-NG
+	{0x471, 0x2ca},   // acq-Arab-YE
+	{0x472, 0x3647},  // acr-Latn-GT
+	{0x473, 0x3616},  // acs-Latn-BR
+	{0x474, 0x3685},  // act-Latn-NL
+	{0x475, 0x3630},  // acu-Latn-EC
+	{0x476, 0x36bf},  // acv-Latn-US
+	{0x477, 0x29d},   // acw-Arab-SA
+	{0x478, 0x28b},   // acx-Arab-OM
+	{0x479, 0x362b},  // acy-Latn-CY
+	{0x47a, 0x36a0},  // acz-Latn-SD
+	{0x481, 0x3640},  // ada-Latn-GH
+	{0x482, 0x36b4},  // adb-Latn-TL
+	{0x484, 0x3624},  // add-Latn-CM
+	{0x485, 0x36b0},  // ade-Latn-TG
+	{0x486, 0x28b},   // adf-Arab-OM
+	{0x487, 0x3609},  // adg-Latn-AU
+	{0x488, 0x36be},  // adh-Latn-UG
+	{0x489, 0x3654},  // adi-Latn-IN
+	{0x48a, 0x3621},  // adj-Latn-CI
+	{0x48c, 0x3654},  // adl-Latn-IN
+	{0x48e, 0x3650},  // adn-Latn-ID
+	{0x48f, 0x368f},  // ado-Latn-PG
+	{0x491, 0x3640},  // adq-Latn-GH
+	{0x492, 0x3650},  // adr-Latn-ID
+	{0x494, 0x3609},  // adt-Latn-AU
+	{0x495, 0x3683},  // adu-Latn-NG
+	{0x497, 0x3616},  // adw-Latn-BR
+	{0x498, 0x6f25},  // adx-Tibt-CN
+	{0x499, 0x149b},  // ady-Cyrl-RU
+	{0x49a, 0x368f},  // adz-Latn-PG
+	{0x4a0, 0x556},   // ae-Avst-IR
+	{0x4a1, 0x3609},  // aea-Latn-AU
+	{0x4a2, 0x2b6},   // aeb-Arab-TN
+	{0x4a3, 0x232},   // aec-Arab-EG
+	{0x4a5, 0x202},   // aee-Arab-AF
+	{0x4ab, 0x3680},  // aek-Latn-NC
+	{0x4ac, 0x3624},  // ael-Latn-CM
+	{0x4ad, 0x36c5},  // aem-Latn-VN
+	{0x4b1, 0x291},   // aeq-Arab-PK
+	{0x4b2, 0x3609},  // aer-Latn-AU
+	{0x4b3, 0x36bf},  // aes-Latn-US
+	{0x4b5, 0x3625},  // aeu-Latn-CN
+	{0x4b7, 0x368f},  // aew-Latn-PG
+	{0x4b9, 0x368f},  // aey-Latn-PG
+	{0x4ba, 0x368f},  // aez-Latn-PG
+	{0x4c0, 0x36cc},  // af-Latn-ZA
+	{0x4c2, 0x263},   // afb-Arab-KW
+	{0x4c4, 0x368f},  // afd-Latn-PG
+	{0x4c5, 0x3683},  // afe-Latn-NG
+	{0x4c8, 0x3640},  // afh-Latn-GH
+	{0x4c9, 0x368f},  // afi-Latn-PG
+	{0x4cb, 0x368f},  // afk-Latn-PG
+	{0x4ce, 0x3683},  // afn-Latn-NG
+	{0x4cf, 0x3683},  // afo-Latn-NG
+	{0x4d0, 0x368f},  // afp-Latn-PG
+	{0x4d3, 0x367c},  // afs-Latn-MX
+	{0x4d5, 0x3640},  // afu-Latn-GH
+	{0x4da, 0x3650},  // afz-Latn-ID
+	{0x4e1, 0x368d},  // aga-Latn-PE
+	{0x4e2, 0x3683},  // agb-Latn-NG
+	{0x4e3, 0x3683},  // agc-Latn-NG
+	{0x4e4, 0x368f},  // agd-Latn-PG
+	{0x4e5, 0x368f},  // age-Latn-PG
+	{0x4e6, 0x3650},  // agf-Latn-ID
+	{0x4e7, 0x368f},  // agg-Latn-PG
+	{0x4e8, 0x361d},  // agh-Latn-CD
+	{0x4e9, 0x1554},  // agi-Deva-IN
+	{0x4ea, 0x1835},  // agj-Ethi-ET
+	{0x4eb, 0x3690},  // agk-Latn-PH
+	{0x4ec, 0x368f},  // agl-Latn-PG
+	{0x4ed, 0x368f},  // agm-Latn-PG
+	{0x4ee, 0x3690},  // agn-Latn-PH
+	{0x4ef, 0x368f},  // ago-Latn-PG
+	{0x4f1, 0x3624},  // agq-Latn-CM
+	{0x4f2, 0x368d},  // agr-Latn-PE
+	{0x4f3, 0x3624},  // ags-Latn-CM
+	{0x4f4, 0x3690},  // agt-Latn-PH
+	{0x4f5, 0x3647},  // agu-Latn-GT
+	{0x4f6, 0x3690},  // agv-Latn-PH
+	{0x4f7, 0x369e},  // agw-Latn-SB
+	{0x4f8, 0x149b},  // agx-Cyrl-RU
+	{0x4f9, 0x3690},  // agy-Latn-PH
+	{0x4fa, 0x3690},  // agz-Latn-PH
+	{0x501, 0x3640},  // aha-Latn-GH
+	{0x502, 0x36c6},  // ahb-Latn-VU
+	{0x507, 0x1835},  // ahg-Ethi-ET
+	{0x508, 0x3650},  // ahh-Latn-ID
+	{0x509, 0x3621},  // ahi-Latn-CI
+	{0x50b, 0x3674},  // ahk-Latn-MM
+	{0x50c, 0x36b0},  // ahl-Latn-TG
+	{0x50d, 0x3621},  // ahm-Latn-CI
+	{0x50e, 0x3683},  // ahn-Latn-NG
+	{0x50f, 0x154},   // aho-Ahom-IN
+	{0x510, 0x3621},  // ahp-Latn-CI
+	{0x512, 0x1554},  // ahr-Deva-IN
+	{0x513, 0x3683},  // ahs-Latn-NG
+	{0x514, 0x36bf},  // aht-Latn-US
+	{0x521, 0x369e},  // aia-Latn-SB
+	{0x522, 0x225},   // aib-Arab-CN
+	{0x523, 0x368f},  // aic-Latn-PG
+	{0x524, 0x3609},  // aid-Latn-AU
+	{0x525, 0x368f},  // aie-Latn-PG
+	{0x526, 0x368f},  // aif-Latn-PG
+	{0x527, 0x3603},  // aig-Latn-AG
+	{0x529, 0x6355},  // aii-Syrc-IQ
+	{0x52a, 0x2452},  // aij-Hebr-IL
+	{0x52b, 0x3683},  // aik-Latn-NG
+	{0x52c, 0x368f},  // ail-Latn-PG
+	{0x52d, 0x3654},  // aim-Latn-IN
+	{0x52e, 0x2c5c},  // ain-Kana-JP
+	{0x52f, 0x4754},  // aio-Mymr-IN
+	{0x530, 0x3650},  // aip-Latn-ID
+	{0x531, 0x202},   // aiq-Arab-AF
+	{0x532, 0x3650},  // air-Latn-ID
+	{0x534, 0x3616},  // ait-Latn-BR
+	{0x537, 0x3635},  // aiw-Latn-ET
+	{0x538, 0x368f},  // aix-Latn-PG
+	{0x539, 0x361e},  // aiy-Latn-CF
+	{0x541, 0x36a9},  // aja-Latn-SS
+	{0x547, 0x3613},  // ajg-Latn-BJ
+	{0x549, 0x3680},  // aji-Latn-NC
+	{0x54e, 0x3609},  // ajn-Latn-AU
+	{0x557, 0x3683},  // ajw-Latn-NG
+	{0x55a, 0x3654},  // ajz-Latn-IN
+	{0x560, 0x3640},  // ak-Latn-GH
+	{0x562, 0x3650},  // akb-Latn-ID
+	{0x563, 0x3650},  // akc-Latn-ID
+	{0x564, 0x3683},  // akd-Latn-NG
+	{0x565, 0x364a},  // ake-Latn-GY
+	{0x566, 0x3683},  // akf-Latn-NG
+	{0x567, 0x3650},  // akg-Latn-ID
+	{0x568, 0x368f},  // akh-Latn-PG
+	{0x569, 0x368f},  // aki-Latn-PG
+	{0x56a, 0x3654},  // akj-Latn-IN
+	{0x56b, 0x7655},  // akk-Xsux-IQ
+	{0x56c, 0x3690},  // akl-Latn-PH
+	{0x56d, 0x3654},  // akm-Latn-IN
+	{0x56f, 0x36a8},  // ako-Latn-SR
+	{0x570, 0x3640},  // akp-Latn-GH
+	{0x571, 0x368f},  // akq-Latn-PG
+	{0x572, 0x36c6},  // akr-Latn-VU
+	{0x573, 0x36b0},  // aks-Latn-TG
+	{0x574, 0x368f},  // akt-Latn-PG
+	{0x575, 0x3624},  // aku-Latn-CM
+	{0x576, 0x149b},  // akv-Cyrl-RU
+	{0x577, 0x361f},  // akw-Latn-CG
+	{0x578, 0x3654},  // akx-Latn-IN
+	{0x579, 0x3654},  // aky-Latn-IN
+	{0x57a, 0x36bf},  // akz-Latn-US
+	{0x581, 0x3683},  // ala-Latn-NG
+	{0x583, 0x3623},  // alc-Latn-CL
+	{0x584, 0x3621},  // ald-Latn-CI
+	{0x585, 0x36bf},  // ale-Latn-US
+	{0x586, 0x3683},  // alf-Latn-NG
+	{0x588, 0x3609},  // alh-Latn-AU
+	{0x589, 0x368f},  // ali-Latn-PG
+	{0x58a, 0x3690},  // alj-Latn-PH
+	{0x58b, 0x3365},  // alk-Laoo-LA
+	{0x58c, 0x4254},  // all-Mlym-IN
+	{0x58d, 0x36c6},  // alm-Latn-VU
+	{0x58e, 0x36c9},  // aln-Latn-XK
+	{0x58f, 0x3650},  // alo-Latn-ID
+	{0x590, 0x3650},  // alp-Latn-ID
+	{0x591, 0x361c},  // alq-Latn-CA
+	{0x592, 0x149b},  // alr-Cyrl-RU
+	{0x594, 0x149b},  // alt-Cyrl-RU
+	{0x595, 0x369e},  // alu-Latn-SB
+	{0x597, 0x1835},  // alw-Ethi-ET
+	{0x598, 0x368f},  // alx-Latn-PG
+	{0x599, 0x3609},  // aly-Latn-AU
+	{0x59a, 0x361d},  // alz-Latn-CD
+	{0x5a0, 0x1835},  // am-Ethi-ET
+	{0x5a1, 0x3616},  // ama-Latn-BR
+	{0x5a2, 0x3683},  // amb-Latn-NG
+	{0x5a3, 0x368d},  // amc-Latn-PE
+	{0x5a5, 0x368d},  // ame-Latn-PE
+	{0x5a6, 0x3635},  // amf-Latn-ET
+	{0x5a7, 0x3609},  // amg-Latn-AU
+	{0x5a9, 0x36bb},  // ami-Latn-TW
+	{0x5aa, 0x36af},  // amj-Latn-TD
+	{0x5ab, 0x3650},  // amk-Latn-ID
+	{0x5ac, 0x360d},  // aml-Latn-BD
+	{0x5ad, 0x368f},  // amm-Latn-PG
+	{0x5ae, 0x368f},  // amn-Latn-PG
+	{0x5af, 0x3683},  // amo-Latn-NG
+	{0x5b0, 0x368f},  // amp-Latn-PG
+	{0x5b1, 0x3650},  // amq-Latn-ID
+	{0x5b2, 0x368d},  // amr-Latn-PE
+	{0x5b3, 0x295c},  // ams-Jpan-JP
+	{0x5b4, 0x368f},  // amt-Latn-PG
+	{0x5b5, 0x367c},  // amu-Latn-MX
+	{0x5b6, 0x3650},  // amv-Latn-ID
+	{0x5b7, 0x63ad},  // amw-Syrc-SY
+	{0x5b8, 0x3609},  // amx-Latn-AU
+	{0x5b9, 0x3609},  // amy-Latn-AU
+	{0x5ba, 0x3609},  // amz-Latn-AU
+	{0x5c0, 0x3634},  // an-Latn-ES
+	{0x5c1, 0x3626},  // ana-Latn-CO
+	{0x5c2, 0x368d},  // anb-Latn-PE
+	{0x5c3, 0x3683},  // anc-Latn-NG
+	{0x5c4, 0x3650},  // and-Latn-ID
+	{0x5c5, 0x3680},  // ane-Latn-NC
+	{0x5c6, 0x3640},  // anf-Latn-GH
+	{0x5c7, 0x363c},  // ang-Latn-GB
+	{0x5c8, 0x368f},  // anh-Latn-PG
+	{0x5c9, 0x149b},  // ani-Cyrl-RU
+	{0x5ca, 0x368f},  // anj-Latn-PG
+	{0x5cb, 0x3683},  // ank-Latn-NG
+	{0x5cc, 0x3674},  // anl-Latn-MM
+	{0x5cd, 0x3654},  // anm-Latn-IN
+	{0x5ce, 0x3683},  // ann-Latn-NG
+	{0x5cf, 0x3626},  // ano-Latn-CO
+	{0x5d0, 0x1554},  // anp-Deva-IN
+	{0x5d1, 0x1554},  // anq-Deva-IN
+	{0x5d2, 0x1554},  // anr-Deva-IN
+	{0x5d3, 0x3626},  // ans-Latn-CO
+	{0x5d4, 0x3609},  // ant-Latn-AU
+	{0x5d5, 0x1835},  // anu-Ethi-ET
+	{0x5d6, 0x3624},  // anv-Latn-CM
+	{0x5d7, 0x3683},  // anw-Latn-NG
+	{0x5d8, 0x368f},  // anx-Latn-PG
+	{0x5d9, 0x3621},  // any-Latn-CI
+	{0x5da, 0x368f},  // anz-Latn-PG
+	{0x5e1, 0x36aa},  // aoa-Latn-ST
+	{0x5e2, 0x368f},  // aob-Latn-PG
+	{0x5e3, 0x36c3},  // aoc-Latn-VE
+	{0x5e4, 0x368f},  // aod-Latn-PG
+	{0x5e5, 0x368f},  // aoe-Latn-PG
+	{0x5e6, 0x368f},  // aof-Latn-PG
+	{0x5e7, 0x368f},  // aog-Latn-PG
+	{0x5e9, 0x3609},  // aoi-Latn-AU
+	{0x5ea, 0x368f},  // aoj-Latn-PG
+	{0x5eb, 0x3680},  // aok-Latn-NC
+	{0x5ec, 0x3650},  // aol-Latn-ID
+	{0x5ed, 0x368f},  // aom-Latn-PG
+	{0x5ee, 0x368f},  // aon-Latn-PG
+	{0x5f2, 0x36c6},  // aor-Latn-VU
+	{0x5f3, 0x3650},  // aos-Latn-ID
+	{0x5f4, 0x90d},   // aot-Beng-BD
+	{0x5f8, 0x364a},  // aox-Latn-GY
+	{0x5fa, 0x3650},  // aoz-Latn-ID
+	{0x602, 0x369e},  // apb-Latn-SB
+	{0x603, 0x2ad},   // apc-Arab-SY
+	{0x604, 0x2a0},   // apd-Arab-SD
+	{0x605, 0x368f},  // ape-Latn-PG
+	{0x606, 0x3690},  // apf-Latn-PH
+	{0x607, 0x3650},  // apg-Latn-ID
+	{0x608, 0x1587},  // aph-Deva-NP
+	{0x609, 0x3616},  // api-Latn-BR
+	{0x60a, 0x36bf},  // apj-Latn-US
+	{0x60b, 0x36bf},  // apk-Latn-US
+	{0x60c, 0x36bf},  // apl-Latn-US
+	{0x60d, 0x36bf},  // apm-Latn-US
+	{0x60e, 0x3616},  // apn-Latn-BR
+	{0x60f, 0x368f},  // apo-Latn-PG
+	{0x610, 0x36c6},  // app-Latn-VU
+	{0x611, 0x3654},  // apq-Latn-IN
+	{0x612, 0x368f},  // apr-Latn-PG
+	{0x613, 0x368f},  // aps-Latn-PG
+	{0x614, 0x3654},  // apt-Latn-IN
+	{0x615, 0x3616},  // apu-Latn-BR
+	{0x616, 0x3616},  // apv-Latn-BR
+	{0x617, 0x36bf},  // apw-Latn-US
+	{0x618, 0x3650},  // apx-Latn-ID
+	{0x619, 0x3616},  // apy-Latn-BR
+	{0x61a, 0x368f},  // apz-Latn-PG
+	{0x623, 0x149b},  // aqc-Cyrl-RU
+	{0x624, 0x3673},  // aqd-Latn-ML
+	{0x627, 0x3683},  // aqg-Latn-NG
+	{0x62b, 0x3683},  // aqk-Latn-NG
+	{0x62d, 0x3650},  // aqm-Latn-ID
+	{0x62e, 0x3690},  // aqn-Latn-PH
+	{0x630, 0x36bf},  // aqp-Latn-US
+	{0x632, 0x3680},  // aqr-Latn-NC
+	{0x634, 0x3697},  // aqt-Latn-PY
+	{0x63a, 0x3616},  // aqz-Latn-BR
+	{0x640, 0x232},   // ar-Arab-EG
+	{0x643, 0x356},   // arc-Armi-IR
+	{0x644, 0x3609},  // ard-Latn-AU
+	{0x645, 0x3609},  // are-Latn-AU
+	{0x648, 0x3626},  // arh-Latn-CO
+	{0x649, 0x36bf},  // ari-Latn-US
+	{0x64a, 0x3616},  // arj-Latn-BR
+	{0x64b, 0x3616},  // ark-Latn-BR
+	{0x64c, 0x368d},  // arl-Latn-PE
+	{0x64e, 0x3623},  // arn-Latn-CL
+	{0x64f, 0x3615},  // aro-Latn-BO
+	{0x650, 0x36bf},  // arp-Latn-US
+	{0x651, 0x22f},   // arq-Arab-DZ
+	{0x652, 0x3616},  // arr-Latn-BR
+	{0x653, 0x29d},   // ars-Arab-SA
+	{0x655, 0x3616},  // aru-Latn-BR
+	{0x656, 0x3635},  // arv-Latn-ET
+	{0x657, 0x36a8},  // arw-Latn-SR
+	{0x658, 0x3616},  // arx-Latn-BR
+	{0x659, 0x26e},   // ary-Arab-MA
+	{0x65a, 0x232},   // arz-Arab-EG
+	{0x660, 0x954},   // as-Beng-IN
+	{0x661, 0x36bc},  // asa-Latn-TZ
+	{0x662, 0x361c},  // asb-Latn-CA
+	{0x663, 0x3650},  // asc-Latn-ID
+	{0x665, 0x5dbf},  // ase-Sgnw-US
+	{0x667, 0x3683},  // asg-Latn-NG
+	{0x668, 0x368d},  // ash-Latn-PE
+	{0x669, 0x3650},  // asi-Latn-ID
+	{0x66a, 0x3624},  // asj-Latn-CM
+	{0x66b, 0x202},   // ask-Arab-AF
+	{0x66c, 0x3650},  // asl-Latn-ID
+	{0x66e, 0x3616},  // asn-Latn-BR
+	{0x66f, 0x368f},  // aso-Latn-PG
+	{0x672, 0x1554},  // asr-Deva-IN
+	{0x673, 0x3624},  // ass-Latn-CM
+	{0x674, 0x3634},  // ast-Latn-ES
+	{0x675, 0x3616},  // asu-Latn-BR
+	{0x676, 0x361d},  // asv-Latn-CD
+	{0x678, 0x368f},  // asx-Latn-PG
+	{0x679, 0x3650},  // asy-Latn-ID
+	{0x67a, 0x3650},  // asz-Latn-ID
+	{0x681, 0x368f},  // ata-Latn-PG
+	{0x682, 0x3625},  // atb-Latn-CN
+	{0x683, 0x368d},  // atc-Latn-PE
+	{0x684, 0x3690},  // atd-Latn-PH
+	{0x685, 0x368f},  // ate-Latn-PG
+	{0x687, 0x3683},  // atg-Latn-NG
+	{0x689, 0x3621},  // ati-Latn-CI
+	{0x68a, 0x361c},  // atj-Latn-CA
+	{0x68b, 0x3690},  // atk-Latn-PH
+	{0x68c, 0x3690},  // atl-Latn-PH
+	{0x68d, 0x3690},  // atm-Latn-PH
+	{0x68e, 0x256},   // atn-Arab-IR
+	{0x68f, 0x3624},  // ato-Latn-CM
+	{0x690, 0x3690},  // atp-Latn-PH
+	{0x691, 0x3650},  // atq-Latn-ID
+	{0x692, 0x3616},  // atr-Latn-BR
+	{0x693, 0x36bf},  // ats-Latn-US
+	{0x694, 0x3690},  // att-Latn-PH
+	{0x695, 0x36a9},  // atu-Latn-SS
+	{0x696, 0x149b},  // atv-Cyrl-RU
+	{0x697, 0x36bf},  // atw-Latn-US
+	{0x698, 0x3616},  // atx-Latn-BR
+	{0x699, 0x36c6},  // aty-Latn-VU
+	{0x69a, 0x3690},  // atz-Latn-PH
+	{0x6a1, 0x369e},  // aua-Latn-SB
+	{0x6a3, 0x3630},  // auc-Latn-EC
+	{0x6a4, 0x369e},  // aud-Latn-SB
+	{0x6a7, 0x3613},  // aug-Latn-BJ
+	{0x6a8, 0x36cd},  // auh-Latn-ZM
+	{0x6a9, 0x368f},  // aui-Latn-PG
+	{0x6aa, 0x26d},   // auj-Arab-LY
+	{0x6ab, 0x368f},  // auk-Latn-PG
+	{0x6ac, 0x36c6},  // aul-Latn-VU
+	{0x6ad, 0x3683},  // aum-Latn-NG
+	{0x6ae, 0x368f},  // aun-Latn-PG
+	{0x6af, 0x3683},  // auo-Latn-NG
+	{0x6b0, 0x368f},  // aup-Latn-PG
+	{0x6b1, 0x3650},  // auq-Latn-ID
+	{0x6b2, 0x368f},  // aur-Latn-PG
+	{0x6b4, 0x368e},  // aut-Latn-PF
+	{0x6b5, 0x3650},  // auu-Latn-ID
+	{0x6b7, 0x3650},  // auw-Latn-ID
+	{0x6b9, 0x368f},  // auy-Latn-PG
+	{0x6ba, 0x2c0},   // auz-Arab-UZ
+	{0x6c0, 0x149b},  // av-Cyrl-RU
+	{0x6c2, 0x368f},  // avb-Latn-PG
+	{0x6c4, 0x256},   // avd-Arab-IR
+	{0x6c9, 0x3621},  // avi-Latn-CI
+	{0x6cb, 0x3600},  // avk-Latn-001
+	{0x6cc, 0x232},   // avl-Arab-EG
+	{0x6cd, 0x3609},  // avm-Latn-AU
+	{0x6ce, 0x3640},  // avn-Latn-GH
+	{0x6cf, 0x3616},  // avo-Latn-BR
+	{0x6d3, 0x368d},  // avs-Latn-PE
+	{0x6d4, 0x368f},  // avt-Latn-PG
+	{0x6d5, 0x36a9},  // avu-Latn-SS
+	{0x6d6, 0x3616},  // avv-Latn-BR
+	{0x6e1, 0x1554},  // awa-Deva-IN
+	{0x6e2, 0x368f},  // awb-Latn-PG
+	{0x6e3, 0x3683},  // awc-Latn-NG
+	{0x6e5, 0x3616},  // awe-Latn-BR
+	{0x6e7, 0x3609},  // awg-Latn-AU
+	{0x6e8, 0x3650},  // awh-Latn-ID
+	{0x6e9, 0x368f},  // awi-Latn-PG
+	{0x6eb, 0x3609},  // awk-Latn-AU
+	{0x6ed, 0x368f},  // awm-Latn-PG
+	{0x6ee, 0x1835},  // awn-Ethi-ET
+	{0x6ef, 0x3683},  // awo-Latn-NG
+	{0x6f2, 0x3650},  // awr-Latn-ID
+	{0x6f3, 0x3650},  // aws-Latn-ID
+	{0x6f4, 0x3616},  // awt-Latn-BR
+	{0x6f5, 0x3650},  // awu-Latn-ID
+	{0x6f6, 0x3650},  // awv-Latn-ID
+	{0x6f7, 0x368f},  // aww-Latn-PG
+	{0x6f8, 0x368f},  // awx-Latn-PG
+	{0x6f9, 0x3650},  // awy-Latn-ID
+	{0x702, 0x3607},  // axb-Latn-AR
+	{0x705, 0x3609},  // axe-Latn-AU
+	{0x707, 0x3616},  // axg-Latn-BR
+	{0x70b, 0x361e},  // axk-Latn-CF
+	{0x70c, 0x3609},  // axl-Latn-AU
+	{0x70d, 0x405},   // axm-Armn-AM
+	{0x718, 0x3680},  // axx-Latn-NC
+	{0x720, 0x3615},  // ay-Latn-BO
+	{0x721, 0x368f},  // aya-Latn-PG
+	{0x722, 0x3613},  // ayb-Latn-BJ
+	{0x723, 0x368d},  // ayc-Latn-PE
+	{0x724, 0x3609},  // ayd-Latn-AU
+	{0x725, 0x3683},  // aye-Latn-NG
+	{0x727, 0x36b0},  // ayg-Latn-TG
+	{0x728, 0x2ca},   // ayh-Arab-YE
+	{0x729, 0x3683},  // ayi-Latn-NG
+	{0x72b, 0x3683},  // ayk-Latn-NG
+	{0x72c, 0x26d},   // ayl-Arab-LY
+	{0x72e, 0x2ca},   // ayn-Arab-YE
+	{0x72f, 0x3697},  // ayo-Latn-PY
+	{0x730, 0x255},   // ayp-Arab-IQ
+	{0x731, 0x368f},  // ayq-Latn-PG
+	{0x733, 0x3690},  // ays-Latn-PH
+	{0x734, 0x3690},  // ayt-Latn-PH
+	{0x735, 0x3683},  // ayu-Latn-NG
+	{0x73a, 0x3650},  // ayz-Latn-ID
+	{0x740, 0x360a},  // az-Latn-AZ
+	{0x742, 0x256},   // azb-Arab-IR
+	{0x744, 0x367c},  // azd-Latn-MX
+	{0x747, 0x367c},  // azg-Latn-MX
+	{0x74d, 0x367c},  // azm-Latn-MX
+	{0x74e, 0x367c},  // azn-Latn-MX
+	{0x74f, 0x3624},  // azo-Latn-CM
+	{0x754, 0x3690},  // azt-Latn-PH
+	{0x75a, 0x367c},  // azz-Latn-MX
+	{0x820, 0x149b},  // ba-Cyrl-RU
+	{0x821, 0x369e},  // baa-Latn-SB
+	{0x822, 0x3649},  // bab-Latn-GW
+	{0x823, 0x3650},  // bac-Latn-ID
+	{0x825, 0x36c3},  // bae-Latn-VE
+	{0x826, 0x3624},  // baf-Latn-CM
+	{0x827, 0x3624},  // bag-Latn-CM
+	{0x828, 0x3617},  // bah-Latn-BS
+	{0x82a, 0x3650},  // baj-Latn-ID
+	{0x82c, 0x291},   // bal-Arab-PK
+	{0x82e, 0x3650},  // ban-Latn-ID
+	{0x82f, 0x3626},  // bao-Latn-CO
+	{0x830, 0x1587},  // bap-Deva-NP
+	{0x832, 0x3608},  // bar-Latn-AT
+	{0x833, 0x3624},  // bas-Latn-CM
+	{0x835, 0x3683},  // bau-Latn-NG
+	{0x836, 0x3624},  // bav-Latn-CM
+	{0x837, 0x3624},  // baw-Latn-CM
+	{0x838, 0x724},   // bax-Bamu-CM
+	{0x839, 0x3650},  // bay-Latn-ID
+	{0x841, 0x3613},  // bba-Latn-BJ
+	{0x842, 0x368f},  // bbb-Latn-PG
+	{0x843, 0x3650},  // bbc-Latn-ID
+	{0x844, 0x368f},  // bbd-Latn-PG
+	{0x845, 0x361d},  // bbe-Latn-CD
+	{0x846, 0x368f},  // bbf-Latn-PG
+	{0x847, 0x363b},  // bbg-Latn-GA
+	{0x849, 0x3624},  // bbi-Latn-CM
+	{0x84a, 0x3624},  // bbj-Latn-CM
+	{0x84b, 0x3624},  // bbk-Latn-CM
+	{0x84c, 0x193e},  // bbl-Geor-GE
+	{0x84d, 0x361d},  // bbm-Latn-CD
+	{0x84e, 0x368f},  // bbn-Latn-PG
+	{0x84f, 0x360f},  // bbo-Latn-BF
+	{0x850, 0x361e},  // bbp-Latn-CF
+	{0x851, 0x3624},  // bbq-Latn-CM
+	{0x852, 0x368f},  // bbr-Latn-PG
+	{0x853, 0x3683},  // bbs-Latn-NG
+	{0x854, 0x3683},  // bbt-Latn-NG
+	{0x855, 0x3683},  // bbu-Latn-NG
+	{0x856, 0x368f},  // bbv-Latn-PG
+	{0x857, 0x3624},  // bbw-Latn-CM
+	{0x858, 0x3624},  // bbx-Latn-CM
+	{0x859, 0x3624},  // bby-Latn-CM
+	{0x861, 0x3625},  // bca-Latn-CN
+	{0x862, 0x36a6},  // bcb-Latn-SN
+	{0x864, 0x3650},  // bcd-Latn-ID
+	{0x865, 0x3624},  // bce-Latn-CM
+	{0x866, 0x368f},  // bcf-Latn-PG
+	{0x867, 0x3643},  // bcg-Latn-GN
+	{0x868, 0x368f},  // bch-Latn-PG
+	{0x869, 0x3621},  // bci-Latn-CI
+	{0x86a, 0x3609},  // bcj-Latn-AU
+	{0x86b, 0x3609},  // bck-Latn-AU
+	{0x86d, 0x368f},  // bcm-Latn-PG
+	{0x86e, 0x3683},  // bcn-Latn-NG
+	{0x86f, 0x368f},  // bco-Latn-PG
+	{0x870, 0x361d},  // bcp-Latn-CD
+	{0x871, 0x1835},  // bcq-Ethi-ET
+	{0x872, 0x361c},  // bcr-Latn-CA
+	{0x873, 0x3683},  // bcs-Latn-NG
+	{0x874, 0x361d},  // bct-Latn-CD
+	{0x875, 0x368f},  // bcu-Latn-PG
+	{0x876, 0x3683},  // bcv-Latn-NG
+	{0x877, 0x3624},  // bcw-Latn-CM
+	{0x879, 0x3683},  // bcy-Latn-NG
+	{0x87a, 0x36a6},  // bcz-Latn-SN
+	{0x881, 0x36a6},  // bda-Latn-SN
+	{0x882, 0x3650},  // bdb-Latn-ID
+	{0x883, 0x3626},  // bdc-Latn-CO
+	{0x884, 0x368f},  // bdd-Latn-PG
+	{0x885, 0x3683},  // bde-Latn-NG
+	{0x886, 0x368f},  // bdf-Latn-PG
+	{0x887, 0x367d},  // bdg-Latn-MY
+	{0x888, 0x36a9},  // bdh-Latn-SS
+	{0x889, 0x36a0},  // bdi-Latn-SD
+	{0x88a, 0x36a9},  // bdj-Latn-SS
+	{0x88b, 0x360a},  // bdk-Latn-AZ
+	{0x88c, 0x3650},  // bdl-Latn-ID
+	{0x88d, 0x36af},  // bdm-Latn-TD
+	{0x88e, 0x3624},  // bdn-Latn-CM
+	{0x88f, 0x36af},  // bdo-Latn-TD
+	{0x890, 0x36bc},  // bdp-Latn-TZ
+	{0x891, 0x36c5},  // bdq-Latn-VN
+	{0x892, 0x367d},  // bdr-Latn-MY
+	{0x893, 0x36bc},  // bds-Latn-TZ
+	{0x894, 0x361e},  // bdt-Latn-CF
+	{0x895, 0x3624},  // bdu-Latn-CM
+	{0x896, 0x4e54},  // bdv-Orya-IN
+	{0x897, 0x3650},  // bdw-Latn-ID
+	{0x898, 0x3650},  // bdx-Latn-ID
+	{0x899, 0x3609},  // bdy-Latn-AU
+	{0x89a, 0x291},   // bdz-Arab-PK
+	{0x8a0, 0x141a},  // be-Cyrl-BY
+	{0x8a1, 0x361c},  // bea-Latn-CA
+	{0x8a2, 0x3624},  // beb-Latn-CM
+	{0x8a3, 0x3624},  // bec-Latn-CM
+	{0x8a4, 0x3650},  // bed-Latn-ID
+	{0x8a5, 0x1554},  // bee-Deva-IN
+	{0x8a6, 0x368f},  // bef-Latn-PG
+	{0x8a8, 0x3613},  // beh-Latn-BJ
+	{0x8a9, 0x3650},  // bei-Latn-ID
+	{0x8aa, 0x2a0},   // bej-Arab-SD
+	{0x8ab, 0x368f},  // bek-Latn-PG
+	{0x8ad, 0x36cd},  // bem-Latn-ZM
+	{0x8af, 0x368f},  // beo-Latn-PG
+	{0x8b0, 0x3650},  // bep-Latn-ID
+	{0x8b1, 0x361f},  // beq-Latn-CG
+	{0x8b3, 0x36af},  // bes-Latn-TD
+	{0x8b4, 0x3621},  // bet-Latn-CI
+	{0x8b5, 0x3650},  // beu-Latn-ID
+	{0x8b6, 0x3621},  // bev-Latn-CI
+	{0x8b7, 0x3650},  // bew-Latn-ID
+	{0x8b8, 0x36a9},  // bex-Latn-SS
+	{0x8b9, 0x368f},  // bey-Latn-PG
+	{0x8ba, 0x36bc},  // bez-Latn-TZ
+	{0x8c1, 0x36a9},  // bfa-Latn-SS
+	{0x8c2, 0x1554},  // bfb-Deva-IN
+	{0x8c3, 0x3625},  // bfc-Latn-CN
+	{0x8c4, 0x3624},  // bfd-Latn-CM
+	{0x8c5, 0x3650},  // bfe-Latn-ID
+	{0x8c6, 0x361e},  // bff-Latn-CF
+	{0x8c7, 0x3650},  // bfg-Latn-ID
+	{0x8c8, 0x368f},  // bfh-Latn-PG
+	{0x8ca, 0x3624},  // bfj-Latn-CM
+	{0x8cc, 0x361e},  // bfl-Latn-CF
+	{0x8cd, 0x3624},  // bfm-Latn-CM
+	{0x8ce, 0x36b4},  // bfn-Latn-TL
+	{0x8cf, 0x360f},  // bfo-Latn-BF
+	{0x8d0, 0x3624},  // bfp-Latn-CM
+	{0x8d1, 0x6854},  // bfq-Taml-IN
+	{0x8d3, 0x3625},  // bfs-Latn-CN
+	{0x8d4, 0x291},   // bft-Arab-PK
+	{0x8d5, 0x6f54},  // bfu-Tibt-IN
+	{0x8d7, 0x4e54},  // bfw-Orya-IN
+	{0x8d8, 0x3690},  // bfx-Latn-PH
+	{0x8d9, 0x1554},  // bfy-Deva-IN
+	{0x8da, 0x1554},  // bfz-Deva-IN
+	{0x8e0, 0x1410},  // bg-Cyrl-BG
+	{0x8e1, 0x3683},  // bga-Latn-NG
+	{0x8e2, 0x3650},  // bgb-Latn-ID
+	{0x8e3, 0x1554},  // bgc-Deva-IN
+	{0x8e4, 0x1554},  // bgd-Deva-IN
+	{0x8e6, 0x3624},  // bgf-Latn-CM
+	{0x8e7, 0x3654},  // bgg-Latn-IN
+	{0x8e9, 0x3690},  // bgi-Latn-PH
+	{0x8ea, 0x3624},  // bgj-Latn-CM
+	{0x8ee, 0x291},   // bgn-Arab-PK
+	{0x8ef, 0x3643},  // bgo-Latn-GN
+	{0x8f0, 0x291},   // bgp-Arab-PK
+	{0x8f1, 0x1554},  // bgq-Deva-IN
+	{0x8f2, 0x3654},  // bgr-Latn-IN
+	{0x8f3, 0x3690},  // bgs-Latn-PH
+	{0x8f4, 0x369e},  // bgt-Latn-SB
+	{0x8f5, 0x3683},  // bgu-Latn-NG
+	{0x8f6, 0x3650},  // bgv-Latn-ID
+	{0x8f7, 0x1554},  // bgw-Deva-IN
+	{0x8f8, 0x1db8},  // bgx-Grek-TR
+	{0x8f9, 0x3650},  // bgy-Latn-ID
+	{0x8fa, 0x3650},  // bgz-Latn-ID
+	{0x901, 0x1554},  // bha-Deva-IN
+	{0x902, 0x1554},  // bhb-Deva-IN
+	{0x903, 0x3650},  // bhc-Latn-ID
+	{0x904, 0x1554},  // bhd-Deva-IN
+	{0x905, 0x291},   // bhe-Arab-PK
+	{0x906, 0x368f},  // bhf-Latn-PG
+	{0x907, 0x368f},  // bhg-Latn-PG
+	{0x908, 0x1452},  // bhh-Cyrl-IL
+	{0x909, 0x1554},  // bhi-Deva-IN
+	{0x90a, 0x1587},  // bhj-Deva-NP
+	{0x90c, 0x368f},  // bhl-Latn-PG
+	{0x90d, 0x28b},   // bhm-Arab-OM
+	{0x90e, 0x633e},  // bhn-Syrc-GE
+	{0x90f, 0x1554},  // bho-Deva-IN
+	{0x910, 0x3650},  // bhp-Latn-ID
+	{0x911, 0x3650},  // bhq-Latn-ID
+	{0x912, 0x3670},  // bhr-Latn-MG
+	{0x913, 0x3624},  // bhs-Latn-CM
+	{0x914, 0x1554},  // bht-Deva-IN
+	{0x915, 0x1554},  // bhu-Deva-IN
+	{0x916, 0x3650},  // bhv-Latn-ID
+	{0x917, 0x3650},  // bhw-Latn-ID
+	{0x919, 0x361d},  // bhy-Latn-CD
+	{0x91a, 0x3650},  // bhz-Latn-ID
+	{0x920, 0x36c6},  // bi-Latn-VU
+	{0x921, 0x3609},  // bia-Latn-AU
+	{0x922, 0x360f},  // bib-Latn-BF
+	{0x924, 0x36af},  // bid-Latn-TD
+	{0x925, 0x368f},  // bie-Latn-PG
+	{0x926, 0x3649},  // bif-Latn-GW
+	{0x927, 0x368f},  // big-Latn-PG
+	{0x92b, 0x3690},  // bik-Latn-PH
+	{0x92c, 0x3683},  // bil-Latn-NG
+	{0x92d, 0x3640},  // bim-Latn-GH
+	{0x92e, 0x3683},  // bin-Latn-NG
+	{0x92f, 0x368f},  // bio-Latn-PG
+	{0x930, 0x361d},  // bip-Latn-CD
+	{0x931, 0x368f},  // biq-Latn-PG
+	{0x932, 0x368f},  // bir-Latn-PG
+	{0x934, 0x368f},  // bit-Latn-PG
+	{0x935, 0x3654},  // biu-Latn-IN
+	{0x936, 0x3640},  // biv-Latn-GH
+	{0x937, 0x3624},  // biw-Latn-CM
+	{0x938, 0x1554},  // bix-Deva-IN
+	{0x939, 0x1554},  // biy-Deva-IN
+	{0x93a, 0x361d},  // biz-Latn-CD
+	{0x941, 0x361d},  // bja-Latn-CD
+	{0x942, 0x3609},  // bjb-Latn-AU
+	{0x943, 0x368f},  // bjc-Latn-PG
+	{0x946, 0x6352},  // bjf-Syrc-IL
+	{0x947, 0x3649},  // bjg-Latn-GW
+	{0x948, 0x368f},  // bjh-Latn-PG
+	{0x949, 0x3635},  // bji-Latn-ET
+	{0x94a, 0x1554},  // bjj-Deva-IN
+	{0x94b, 0x368f},  // bjk-Latn-PG
+	{0x94c, 0x368f},  // bjl-Latn-PG
+	{0x94d, 0x255},   // bjm-Arab-IQ
+	{0x94e, 0x3650},  // bjn-Latn-ID
+	{0x94f, 0x361e},  // bjo-Latn-CF
+	{0x950, 0x368f},  // bjp-Latn-PG
+	{0x952, 0x368f},  // bjr-Latn-PG
+	{0x953, 0x360c},  // bjs-Latn-BB
+	{0x954, 0x36a6},  // bjt-Latn-SN
+	{0x955, 0x3624},  // bju-Latn-CM
+	{0x956, 0x36af},  // bjv-Latn-TD
+	{0x957, 0x3621},  // bjw-Latn-CI
+	{0x958, 0x3690},  // bjx-Latn-PH
+	{0x959, 0x3609},  // bjy-Latn-AU
+	{0x95a, 0x368f},  // bjz-Latn-PG
+	{0x961, 0x3683},  // bka-Latn-NG
+	{0x963, 0x3624},  // bkc-Latn-CM
+	{0x964, 0x3690},  // bkd-Latn-PH
+	{0x966, 0x361d},  // bkf-Latn-CD
+	{0x967, 0x361e},  // bkg-Latn-CF
+	{0x968, 0x3624},  // bkh-Latn-CM
+	{0x969, 0x36c6},  // bki-Latn-VU
+	{0x96a, 0x361e},  // bkj-Latn-CF
+	{0x96b, 0x6f54},  // bkk-Tibt-IN
+	{0x96c, 0x3650},  // bkl-Latn-ID
+	{0x96d, 0x3624},  // bkm-Latn-CM
+	{0x96e, 0x3650},  // bkn-Latn-ID
+	{0x96f, 0x3624},  // bko-Latn-CM
+	{0x970, 0x361d},  // bkp-Latn-CD
+	{0x971, 0x3616},  // bkq-Latn-BR
+	{0x972, 0x3650},  // bkr-Latn-ID
+	{0x973, 0x3690},  // bks-Latn-PH
+	{0x974, 0x361d},  // bkt-Latn-CD
+	{0x975, 0x3690},  // bku-Latn-PH
+	{0x976, 0x3683},  // bkv-Latn-NG
+	{0x977, 0x361f},  // bkw-Latn-CG
+	{0x978, 0x36b4},  // bkx-Latn-TL
+	{0x979, 0x3683},  // bky-Latn-NG
+	{0x97a, 0x3650},  // bkz-Latn-ID
+	{0x981, 0x361c},  // bla-Latn-CA
+	{0x982, 0x369e},  // blb-Latn-SB
+	{0x983, 0x361c},  // blc-Latn-CA
+	{0x984, 0x3650},  // bld-Latn-ID
+	{0x985, 0x3649},  // ble-Latn-GW
+	{0x986, 0x3650},  // blf-Latn-ID
+	{0x988, 0x3669},  // blh-Latn-LR
+	{0x989, 0x361d},  // bli-Latn-CD
+	{0x98a, 0x3650},  // blj-Latn-ID
+	{0x98b, 0x4774},  // blk-Mymr-MM
+	{0x98c, 0x36bf},  // bll-Latn-US
+	{0x98d, 0x36a9},  // blm-Latn-SS
+	{0x98e, 0x3690},  // bln-Latn-PH
+	{0x98f, 0x3613},  // blo-Latn-BJ
+	{0x990, 0x369e},  // blp-Latn-SB
+	{0x991, 0x368f},  // blq-Latn-PG
+	{0x992, 0x3625},  // blr-Latn-CN
+	{0x993, 0x3650},  // bls-Latn-ID
+	{0x994, 0x6ac5},  // blt-Tavt-VN
+	{0x996, 0x3606},  // blv-Latn-AO
+	{0x997, 0x3690},  // blw-Latn-PH
+	{0x998, 0x3690},  // blx-Latn-PH
+	{0x999, 0x3613},  // bly-Latn-BJ
+	{0x99a, 0x3650},  // blz-Latn-ID
+	{0x9a0, 0x3673},  // bm-Latn-ML
+	{0x9a1, 0x3683},  // bma-Latn-NG
+	{0x9a2, 0x361d},  // bmb-Latn-CD
+	{0x9a3, 0x368f},  // bmc-Latn-PG
+	{0x9a4, 0x3643},  // bmd-Latn-GN
+	{0x9a5, 0x361e},  // bme-Latn-CF
+	{0x9a6, 0x36a5},  // bmf-Latn-SL
+	{0x9a7, 0x361d},  // bmg-Latn-CD
+	{0x9a8, 0x368f},  // bmh-Latn-PG
+	{0x9a9, 0x36af},  // bmi-Latn-TD
+	{0x9aa, 0x1587},  // bmj-Deva-NP
+	{0x9ab, 0x368f},  // bmk-Latn-PG
+	{0x9ac, 0x361d},  // bml-Latn-CD
+	{0x9ad, 0x3670},  // bmm-Latn-MG
+	{0x9ae, 0x368f},  // bmn-Latn-PG
+	{0x9af, 0x3624},  // bmo-Latn-CM
+	{0x9b0, 0x368f},  // bmp-Latn-PG
+	{0x9b1, 0x3673},  // bmq-Latn-ML
+	{0x9b2, 0x3626},  // bmr-Latn-CO
+	{0x9b3, 0x3681},  // bms-Latn-NE
+	{0x9b5, 0x368f},  // bmu-Latn-PG
+	{0x9b6, 0x3624},  // bmv-Latn-CM
+	{0x9b7, 0x361f},  // bmw-Latn-CG
+	{0x9b8, 0x368f},  // bmx-Latn-PG
+	{0x9ba, 0x368f},  // bmz-Latn-PG
+	{0x9c0, 0x90d},   // bn-Beng-BD
+	{0x9c1, 0x3650},  // bna-Latn-ID
+	{0x9c2, 0x367d},  // bnb-Latn-MY
+	{0x9c3, 0x3690},  // bnc-Latn-PH
+	{0x9c4, 0x3650},  // bnd-Latn-ID
+	{0x9c5, 0x3650},  // bne-Latn-ID
+	{0x9c6, 0x3650},  // bnf-Latn-ID
+	{0x9c7, 0x3645},  // bng-Latn-GQ
+	{0x9c9, 0x361d},  // bni-Latn-CD
+	{0x9ca, 0x3690},  // bnj-Latn-PH
+	{0x9cb, 0x36c6},  // bnk-Latn-VU
+	{0x9cd, 0x3645},  // bnm-Latn-GQ
+	{0x9ce, 0x36bb},  // bnn-Latn-TW
+	{0x9cf, 0x3690},  // bno-Latn-PH
+	{0x9d0, 0x368f},  // bnp-Latn-PG
+	{0x9d1, 0x3650},  // bnq-Latn-ID
+	{0x9d2, 0x36c6},  // bnr-Latn-VU
+	{0x9d3, 0x1554},  // bns-Deva-IN
+	{0x9d5, 0x3650},  // bnu-Latn-ID
+	{0x9d6, 0x3650},  // bnv-Latn-ID
+	{0x9d7, 0x368f},  // bnw-Latn-PG
+	{0x9d8, 0x361d},  // bnx-Latn-CD
+	{0x9d9, 0x367d},  // bny-Latn-MY
+	{0x9da, 0x3624},  // bnz-Latn-CM
+	{0x9e0, 0x6f25},  // bo-Tibt-CN
+	{0x9e1, 0x368d},  // boa-Latn-PE
+	{0x9e2, 0x365d},  // bob-Latn-KE
+	{0x9e5, 0x3624},  // boe-Latn-CM
+	{0x9e6, 0x360f},  // bof-Latn-BF
+	{0x9e8, 0x361d},  // boh-Latn-CD
+	{0x9e9, 0x36bf},  // boi-Latn-US
+	{0x9ea, 0x368f},  // boj-Latn-PG
+	{0x9eb, 0x361f},  // bok-Latn-CG
+	{0x9ec, 0x3683},  // bol-Latn-NG
+	{0x9ed, 0x3683},  // bom-Latn-NG
+	{0x9ee, 0x368f},  // bon-Latn-PG
+	{0x9ef, 0x3673},  // boo-Latn-ML
+	{0x9f0, 0x368f},  // bop-Latn-PG
+	{0x9f1, 0x368f},  // boq-Latn-PG
+	{0x9f2, 0x3616},  // bor-Latn-BR
+	{0x9f4, 0x36a9},  // bot-Latn-SS
+	{0x9f5, 0x36bc},  // bou-Latn-TZ
+	{0x9f6, 0x3640},  // bov-Latn-GH
+	{0x9f7, 0x368f},  // bow-Latn-PG
+	{0x9f8, 0x360f},  // box-Latn-BF
+	{0x9f9, 0x361e},  // boy-Latn-CF
+	{0x9fa, 0x3673},  // boz-Latn-ML
+	{0xa01, 0x36c6},  // bpa-Latn-VU
+	{0xa03, 0x3624},  // bpc-Latn-CM
+	{0xa04, 0x361e},  // bpd-Latn-CF
+	{0xa05, 0x368f},  // bpe-Latn-PG
+	{0xa07, 0x3650},  // bpg-Latn-ID
+	{0xa08, 0x149b},  // bph-Cyrl-RU
+	{0xa09, 0x368f},  // bpi-Latn-PG
+	{0xa0a, 0x361d},  // bpj-Latn-CD
+	{0xa0b, 0x3680},  // bpk-Latn-NC
+	{0xa0c, 0x3609},  // bpl-Latn-AU
+	{0xa0d, 0x368f},  // bpm-Latn-PG
+	{0xa0f, 0x3650},  // bpo-Latn-ID
+	{0xa10, 0x3650},  // bpp-Latn-ID
+	{0xa11, 0x3650},  // bpq-Latn-ID
+	{0xa12, 0x3690},  // bpr-Latn-PH
+	{0xa13, 0x3690},  // bps-Latn-PH
+	{0xa14, 0x3609},  // bpt-Latn-AU
+	{0xa15, 0x368f},  // bpu-Latn-PG
+	{0xa16, 0x3650},  // bpv-Latn-ID
+	{0xa17, 0x368f},  // bpw-Latn-PG
+	{0xa18, 0x1554},  // bpx-Deva-IN
+	{0xa19, 0x954},   // bpy-Beng-IN
+	{0xa1a, 0x3650},  // bpz-Latn-ID
+	{0xa21, 0x3613},  // bqa-Latn-BJ
+	{0xa22, 0x3650},  // bqb-Latn-ID
+	{0xa23, 0x3613},  // bqc-Latn-BJ
+	{0xa24, 0x3624},  // bqd-Latn-CM
+	{0xa26, 0x3643},  // bqf-Latn-GN
+	{0xa27, 0x36b0},  // bqg-Latn-TG
+	{0xa29, 0x256},   // bqi-Arab-IR
+	{0xa2a, 0x36a6},  // bqj-Latn-SN
+	{0xa2b, 0x361e},  // bqk-Latn-CF
+	{0xa2c, 0x368f},  // bql-Latn-PG
+	{0xa2d, 0x3624},  // bqm-Latn-CM
+	{0xa2f, 0x3624},  // bqo-Latn-CM
+	{0xa30, 0x3683},  // bqp-Latn-NG
+	{0xa31, 0x3650},  // bqq-Latn-ID
+	{0xa32, 0x3650},  // bqr-Latn-ID
+	{0xa33, 0x368f},  // bqs-Latn-PG
+	{0xa34, 0x3624},  // bqt-Latn-CM
+	{0xa35, 0x361d},  // bqu-Latn-CD
+	{0xa36, 0x3683},  // bqv-Latn-NG
+	{0xa37, 0x3683},  // bqw-Latn-NG
+	{0xa38, 0x3683},  // bqx-Latn-NG
+	{0xa3a, 0x3624},  // bqz-Latn-CM
+	{0xa40, 0x363a},  // br-Latn-FR
+	{0xa41, 0x1554},  // bra-Deva-IN
+	{0xa42, 0x2e5f},  // brb-Khmr-KH
+	{0xa43, 0x364a},  // brc-Latn-GY
+	{0xa44, 0x1587},  // brd-Deva-NP
+	{0xa46, 0x361d},  // brf-Latn-CD
+	{0xa47, 0x3615},  // brg-Latn-BO
+	{0xa48, 0x291},   // brh-Arab-PK
+	{0xa49, 0x3624},  // bri-Latn-CM
+	{0xa4a, 0x36c6},  // brj-Latn-VU
+	{0xa4b, 0x2a0},   // brk-Arab-SD
+	{0xa4c, 0x3619},  // brl-Latn-BW
+	{0xa4d, 0x361d},  // brm-Latn-CD
+	{0xa4e, 0x3627},  // brn-Latn-CR
+	{0xa4f, 0x6f18},  // bro-Tibt-BT
+	{0xa50, 0x3650},  // brp-Latn-ID
+	{0xa51, 0x368f},  // brq-Latn-PG
+	{0xa52, 0x369e},  // brr-Latn-SB
+	{0xa53, 0x3650},  // brs-Latn-ID
+	{0xa54, 0x3683},  // brt-Latn-NG
+	{0xa55, 0x36c5},  // bru-Latn-VN
+	{0xa56, 0x3365},  // brv-Laoo-LA
+	{0xa57, 0x3054},  // brw-Knda-IN
+	{0xa58, 0x1554},  // brx-Deva-IN
+	{0xa59, 0x368f},  // bry-Latn-PG
+	{0xa5a, 0x368f},  // brz-Latn-PG
+	{0xa60, 0x360b},  // bs-Latn-BA
+	{0xa61, 0x3650},  // bsa-Latn-ID
+	{0xa62, 0x3614},  // bsb-Latn-BN
+	{0xa63, 0x36a6},  // bsc-Latn-SN
+	{0xa65, 0x3624},  // bse-Latn-CM
+	{0xa66, 0x3683},  // bsf-Latn-NG
+	{0xa68, 0x202},   // bsh-Arab-AF
+	{0xa69, 0x3624},  // bsi-Latn-CM
+	{0xa6a, 0x3683},  // bsj-Latn-NG
+	{0xa6b, 0x291},   // bsk-Arab-PK
+	{0xa6c, 0x3683},  // bsl-Latn-NG
+	{0xa6d, 0x3650},  // bsm-Latn-ID
+	{0xa6e, 0x3626},  // bsn-Latn-CO
+	{0xa6f, 0x36af},  // bso-Latn-TD
+	{0xa70, 0x3643},  // bsp-Latn-GN
+	{0xa71, 0x3669},  // bsq-Latn-LR
+	{0xa72, 0x3683},  // bsr-Latn-NG
+	{0xa73, 0x3624},  // bss-Latn-CM
+	{0xa74, 0x1835},  // bst-Ethi-ET
+	{0xa75, 0x3650},  // bsu-Latn-ID
+	{0xa76, 0x3643},  // bsv-Latn-GN
+	{0xa77, 0x3635},  // bsw-Latn-ET
+	{0xa78, 0x3683},  // bsx-Latn-NG
+	{0xa79, 0x367d},  // bsy-Latn-MY
+	{0xa81, 0x3683},  // bta-Latn-NG
+	{0xa83, 0x3624},  // btc-Latn-CM
+	{0xa84, 0x850},   // btd-Batk-ID
+	{0xa85, 0x3683},  // bte-Latn-NG
+	{0xa86, 0x36af},  // btf-Latn-TD
+	{0xa87, 0x3621},  // btg-Latn-CI
+	{0xa88, 0x367d},  // bth-Latn-MY
+	{0xa89, 0x3650},  // bti-Latn-ID
+	{0xa8a, 0x3650},  // btj-Latn-ID
+	{0xa8d, 0x850},   // btm-Batk-ID
+	{0xa8e, 0x3690},  // btn-Latn-PH
+	{0xa8f, 0x3690},  // bto-Latn-PH
+	{0xa90, 0x368f},  // btp-Latn-PG
+	{0xa91, 0x367d},  // btq-Latn-MY
+	{0xa92, 0x36c6},  // btr-Latn-VU
+	{0xa93, 0x3650},  // bts-Latn-ID
+	{0xa94, 0x3683},  // btt-Latn-NG
+	{0xa95, 0x3683},  // btu-Latn-NG
+	{0xa96, 0x1591},  // btv-Deva-PK
+	{0xa97, 0x3690},  // btw-Latn-PH
+	{0xa98, 0x3650},  // btx-Latn-ID
+	{0xa99, 0x3650},  // bty-Latn-ID
+	{0xa9a, 0x3650},  // btz-Latn-ID
+	{0xaa1, 0x149b},  // bua-Cyrl-RU
+	{0xaa2, 0x36af},  // bub-Latn-TD
+	{0xaa3, 0x36cb},  // buc-Latn-YT
+	{0xaa4, 0x36b0},  // bud-Latn-TG
+	{0xaa5, 0x361c},  // bue-Latn-CA
+	{0xaa6, 0x361d},  // buf-Latn-CD
+	{0xaa7, 0x3650},  // bug-Latn-ID
+	{0xaa8, 0x3625},  // buh-Latn-CN
+	{0xaa9, 0x361f},  // bui-Latn-CG
+	{0xaaa, 0x3683},  // buj-Latn-NG
+	{0xaab, 0x368f},  // buk-Latn-PG
+	{0xaad, 0x3624},  // bum-Latn-CM
+	{0xaae, 0x36a5},  // bun-Latn-SL
+	{0xaaf, 0x368f},  // buo-Latn-PG
+	{0xab0, 0x3650},  // bup-Latn-ID
+	{0xab1, 0x368f},  // buq-Latn-PG
+	{0xab3, 0x3683},  // bus-Latn-NG
+	{0xab4, 0x368f},  // but-Latn-PG
+	{0xab5, 0x361d},  // buu-Latn-CD
+	{0xab6, 0x368f},  // buv-Latn-PG
+	{0xab7, 0x363b},  // buw-Latn-GA
+	{0xab8, 0x3683},  // bux-Latn-NG
+	{0xab9, 0x36a5},  // buy-Latn-SL
+	{0xaba, 0x3683},  // buz-Latn-NG
+	{0xac1, 0x36af},  // bva-Latn-TD
+	{0xac2, 0x3645},  // bvb-Latn-GQ
+	{0xac3, 0x369e},  // bvc-Latn-SB
+	{0xac4, 0x369e},  // bvd-Latn-SB
+	{0xac5, 0x3650},  // bve-Latn-ID
+	{0xac6, 0x36af},  // bvf-Latn-TD
+	{0xac7, 0x3624},  // bvg-Latn-CM
+	{0xac8, 0x3683},  // bvh-Latn-NG
+	{0xac9, 0x36a9},  // bvi-Latn-SS
+	{0xaca, 0x3683},  // bvj-Latn-NG
+	{0xacb, 0x3650},  // bvk-Latn-ID
+	{0xacd, 0x3624},  // bvm-Latn-CM
+	{0xace, 0x368f},  // bvn-Latn-PG
+	{0xacf, 0x36af},  // bvo-Latn-TD
+	{0xad1, 0x361e},  // bvq-Latn-CF
+	{0xad2, 0x3609},  // bvr-Latn-AU
+	{0xad4, 0x3650},  // bvt-Latn-ID
+	{0xad5, 0x3650},  // bvu-Latn-ID
+	{0xad6, 0x36c3},  // bvv-Latn-VE
+	{0xad7, 0x3683},  // bvw-Latn-NG
+	{0xad8, 0x361f},  // bvx-Latn-CG
+	{0xad9, 0x3690},  // bvy-Latn-PH
+	{0xada, 0x3650},  // bvz-Latn-ID
+	{0xae1, 0x3680},  // bwa-Latn-NC
+	{0xae2, 0x3637},  // bwb-Latn-FJ
+	{0xae3, 0x36cd},  // bwc-Latn-ZM
+	{0xae4, 0x368f},  // bwd-Latn-PG
+	{0xae5, 0x4774},  // bwe-Mymr-MM
+	{0xae6, 0x368f},  // bwf-Latn-PG
+	{0xae7, 0x367e},  // bwg-Latn-MZ
+	{0xae8, 0x3624},  // bwh-Latn-CM
+	{0xae9, 0x36c3},  // bwi-Latn-VE
+	{0xaea, 0x360f},  // bwj-Latn-BF
+	{0xaeb, 0x368f},  // bwk-Latn-PG
+	{0xaec, 0x361d},  // bwl-Latn-CD
+	{0xaed, 0x368f},  // bwm-Latn-PG
+	{0xaef, 0x3635},  // bwo-Latn-ET
+	{0xaf0, 0x3650},  // bwp-Latn-ID
+	{0xaf1, 0x360f},  // bwq-Latn-BF
+	{0xaf2, 0x3683},  // bwr-Latn-NG
+	{0xaf3, 0x361d},  // bws-Latn-CD
+	{0xaf4, 0x3624},  // bwt-Latn-CM
+	{0xaf5, 0x3640},  // bwu-Latn-GH
+	{0xaf7, 0x361d},  // bww-Latn-CD
+	{0xaf8, 0x3625},  // bwx-Latn-CN
+	{0xaf9, 0x360f},  // bwy-Latn-BF
+	{0xafa, 0x361f},  // bwz-Latn-CG
+	{0xb01, 0x369e},  // bxa-Latn-SB
+	{0xb02, 0x36a9},  // bxb-Latn-SS
+	{0xb03, 0x3645},  // bxc-Latn-GQ
+	{0xb06, 0x368f},  // bxf-Latn-PG
+	{0xb07, 0x361d},  // bxg-Latn-CD
+	{0xb08, 0x368f},  // bxh-Latn-PG
+	{0xb09, 0x3609},  // bxi-Latn-AU
+	{0xb0a, 0x3609},  // bxj-Latn-AU
+	{0xb0c, 0x360f},  // bxl-Latn-BF
+	{0xb0d, 0x1475},  // bxm-Cyrl-MN
+	{0xb0e, 0x3609},  // bxn-Latn-AU
+	{0xb0f, 0x3683},  // bxo-Latn-NG
+	{0xb10, 0x3624},  // bxp-Latn-CM
+	{0xb11, 0x3683},  // bxq-Latn-NG
+	{0xb13, 0x3624},  // bxs-Latn-CM
+	{0xb15, 0x4425},  // bxu-Mong-CN
+	{0xb16, 0x36af},  // bxv-Latn-TD
+	{0xb17, 0x3673},  // bxw-Latn-ML
+	{0xb1a, 0x368f},  // bxz-Latn-PG
+	{0xb21, 0x3690},  // bya-Latn-PH
+	{0xb22, 0x3624},  // byb-Latn-CM
+	{0xb23, 0x3683},  // byc-Latn-NG
+	{0xb24, 0x3650},  // byd-Latn-ID
+	{0xb25, 0x368f},  // bye-Latn-PG
+	{0xb26, 0x3683},  // byf-Latn-NG
+	{0xb28, 0x1587},  // byh-Deva-NP
+	{0xb29, 0x361d},  // byi-Latn-CD
+	{0xb2a, 0x3683},  // byj-Latn-NG
+	{0xb2b, 0x3625},  // byk-Latn-CN
+	{0xb2c, 0x3650},  // byl-Latn-ID
+	{0xb2d, 0x3609},  // bym-Latn-AU
+	{0xb2e, 0x1833},  // byn-Ethi-ER
+	{0xb30, 0x3683},  // byp-Latn-NG
+	{0xb32, 0x368f},  // byr-Latn-PG
+	{0xb33, 0x3683},  // bys-Latn-NG
+	{0xb36, 0x3624},  // byv-Latn-CM
+	{0xb37, 0x1587},  // byw-Deva-NP
+	{0xb38, 0x368f},  // byx-Latn-PG
+	{0xb3a, 0x368f},  // byz-Latn-PG
+	{0xb41, 0x3669},  // bza-Latn-LR
+	{0xb42, 0x3650},  // bzb-Latn-ID
+	{0xb43, 0x3670},  // bzc-Latn-MG
+	{0xb44, 0x3627},  // bzd-Latn-CR
+	{0xb45, 0x3673},  // bze-Latn-ML
+	{0xb46, 0x368f},  // bzf-Latn-PG
+	{0xb48, 0x368f},  // bzh-Latn-PG
+	{0xb49, 0x6eb1},  // bzi-Thai-TH
+	{0xb4a, 0x361b},  // bzj-Latn-BZ
+	{0xb4b, 0x3684},  // bzk-Latn-NI
+	{0xb4c, 0x3650},  // bzl-Latn-ID
+	{0xb4d, 0x361d},  // bzm-Latn-CD
+	{0xb4e, 0x3650},  // bzn-Latn-ID
+	{0xb4f, 0x361d},  // bzo-Latn-CD
+	{0xb50, 0x3650},  // bzp-Latn-ID
+	{0xb51, 0x3650},  // bzq-Latn-ID
+	{0xb52, 0x3609},  // bzr-Latn-AU
+	{0xb54, 0x3600},  // bzt-Latn-001
+	{0xb55, 0x3650},  // bzu-Latn-ID
+	{0xb56, 0x3624},  // bzv-Latn-CM
+	{0xb57, 0x3683},  // bzw-Latn-NG
+	{0xb58, 0x3673},  // bzx-Latn-ML
+	{0xb59, 0x3683},  // bzy-Latn-NG
+	{0xb5a, 0x3683},  // bzz-Latn-NG
+	{0xc20, 0x3634},  // ca-Latn-ES
+	{0xc21, 0x3647},  // caa-Latn-GT
+	{0xc22, 0x364c},  // cab-Latn-HN
+	{0xc23, 0x3647},  // cac-Latn-GT
+	{0xc24, 0x36bf},  // cad-Latn-US
+	{0xc25, 0x36a6},  // cae-Latn-SN
+	{0xc26, 0x361c},  // caf-Latn-CA
+	{0xc27, 0x3697},  // cag-Latn-PY
+	{0xc28, 0x368d},  // cah-Latn-PE
+	{0xc2a, 0x3615},  // caj-Latn-BO
+	{0xc2b, 0x3647},  // cak-Latn-GT
+	{0xc2c, 0x3676},  // cal-Latn-MP
+	{0xc2d, 0x3680},  // cam-Latn-NC
+	{0xc2e, 0x368f},  // can-Latn-PG
+	{0xc2f, 0x3615},  // cao-Latn-BO
+	{0xc30, 0x3615},  // cap-Latn-BO
+	{0xc31, 0x3654},  // caq-Latn-IN
+	{0xc32, 0x36c3},  // car-Latn-VE
+	{0xc33, 0x3615},  // cas-Latn-BO
+	{0xc36, 0x3615},  // cav-Latn-BO
+	{0xc37, 0x3615},  // caw-Latn-BO
+	{0xc38, 0x3615},  // cax-Latn-BO
+	{0xc39, 0x361c},  // cay-Latn-CA
+	{0xc3a, 0x3615},  // caz-Latn-BO
+	{0xc42, 0x3626},  // cbb-Latn-CO
+	{0xc43, 0x3626},  // cbc-Latn-CO
+	{0xc44, 0x3626},  // cbd-Latn-CO
+	{0xc47, 0x3626},  // cbg-Latn-CO
+	{0xc49, 0x3630},  // cbi-Latn-EC
+	{0xc4a, 0x3613},  // cbj-Latn-BJ
+	{0xc4b, 0x3690},  // cbk-Latn-PH
+	{0xc4c, 0x3674},  // cbl-Latn-MM
+	{0xc4e, 0x6eb1},  // cbn-Thai-TH
+	{0xc4f, 0x3683},  // cbo-Latn-NG
+	{0xc51, 0x3683},  // cbq-Latn-NG
+	{0xc52, 0x368d},  // cbr-Latn-PE
+	{0xc53, 0x368d},  // cbs-Latn-PE
+	{0xc54, 0x368d},  // cbt-Latn-PE
+	{0xc55, 0x368d},  // cbu-Latn-PE
+	{0xc56, 0x3626},  // cbv-Latn-CO
+	{0xc57, 0x3690},  // cbw-Latn-PH
+	{0xc59, 0x3626},  // cby-Latn-CO
+	{0xc63, 0x368d},  // ccc-Latn-PE
+	{0xc64, 0x3616},  // ccd-Latn-BR
+	{0xc65, 0x367e},  // cce-Latn-MZ
+	{0xc67, 0x3683},  // ccg-Latn-NG
+	{0xc68, 0x3683},  // cch-Latn-NG
+	{0xc6a, 0x3649},  // ccj-Latn-GW
+	{0xc6c, 0x36bc},  // ccl-Latn-TZ
+	{0xc6d, 0x367d},  // ccm-Latn-MY
+	{0xc6f, 0x367c},  // cco-Latn-MX
+	{0xc70, 0xc0d},   // ccp-Cakm-BD
+	{0xc72, 0x36ab},  // ccr-Latn-SV
+	{0xc85, 0x6b54},  // cde-Telu-IN
+	{0xc86, 0x3654},  // cdf-Latn-IN
+	{0xc88, 0x1554},  // cdh-Deva-IN
+	{0xc89, 0x1e54},  // cdi-Gujr-IN
+	{0xc8a, 0x1554},  // cdj-Deva-IN
+	{0xc8d, 0x1587},  // cdm-Deva-NP
+	{0xc8e, 0x1554},  // cdn-Deva-IN
+	{0xc8f, 0x2225},  // cdo-Hans-CN
+	{0xc92, 0x3683},  // cdr-Latn-NG
+	{0xc9a, 0x954},   // cdz-Beng-IN
+	{0xca0, 0x149b},  // ce-Cyrl-RU
+	{0xca1, 0x36bf},  // cea-Latn-US
+	{0xca2, 0x3690},  // ceb-Latn-PH
+	{0xca7, 0x3697},  // ceg-Latn-PY
+	{0xcab, 0x3674},  // cek-Latn-MM
+	{0xcae, 0x3683},  // cen-Latn-NG
+	{0xcb4, 0x3683},  // cet-Latn-NG
+	{0xcb9, 0x3674},  // cey-Latn-MM
+	{0xcc1, 0x3683},  // cfa-Latn-NG
+	{0xcc4, 0x3683},  // cfd-Latn-NG
+	{0xcc7, 0x3683},  // cfg-Latn-NG
+	{0xccd, 0x3674},  // cfm-Latn-MM
+	{0xce1, 0x368f},  // cga-Latn-PG
+	{0xce3, 0x3690},  // cgc-Latn-PH
+	{0xce7, 0x36be},  // cgg-Latn-UG
+	{0xceb, 0x6f18},  // cgk-Tibt-BT
+	{0xd00, 0x3648},  // ch-Latn-GU
+	{0xd02, 0x3626},  // chb-Latn-CO
+	{0xd03, 0x36bf},  // chc-Latn-US
+	{0xd04, 0x367c},  // chd-Latn-MX
+	{0xd06, 0x367c},  // chf-Latn-MX
+	{0xd07, 0x2b5},   // chg-Arab-TM
+	{0xd08, 0x36bf},  // chh-Latn-US
+	{0xd0a, 0x367c},  // chj-Latn-MX
+	{0xd0b, 0x3638},  // chk-Latn-FM
+	{0xd0c, 0x36bf},  // chl-Latn-US
+	{0xd0d, 0x149b},  // chm-Cyrl-RU
+	{0xd0e, 0x36bf},  // chn-Latn-US
+	{0xd0f, 0x36bf},  // cho-Latn-US
+	{0xd10, 0x361c},  // chp-Latn-CA
+	{0xd11, 0x367c},  // chq-Latn-MX
+	{0xd12, 0x10bf},  // chr-Cher-US
+	{0xd14, 0x368d},  // cht-Latn-PE
+	{0xd17, 0x367e},  // chw-Latn-MZ
+	{0xd18, 0x1587},  // chx-Deva-NP
+	{0xd19, 0x36bf},  // chy-Latn-US
+	{0xd1a, 0x367c},  // chz-Latn-MX
+	{0xd21, 0x3650},  // cia-Latn-ID
+	{0xd22, 0x3613},  // cib-Latn-BJ
+	{0xd23, 0x36bf},  // cic-Latn-US
+	{0xd24, 0x36bf},  // cid-Latn-US
+	{0xd25, 0x3683},  // cie-Latn-NG
+	{0xd28, 0x1554},  // cih-Deva-IN
+	{0xd2d, 0x3658},  // cim-Latn-IT
+	{0xd2e, 0x3616},  // cin-Latn-BR
+	{0xd30, 0x367c},  // cip-Latn-MX
+	{0xd32, 0x3680},  // cir-Latn-NC
+	{0xd37, 0x36bf},  // ciw-Latn-US
+	{0xd39, 0x36c3},  // ciy-Latn-VE
+	{0xd41, 0x25f},   // cja-Arab-KH
+	{0xd45, 0x36c5},  // cje-Latn-VN
+	{0xd48, 0x36bf},  // cjh-Latn-US
+	{0xd49, 0x149b},  // cji-Cyrl-RU
+	{0xd4b, 0x3606},  // cjk-Latn-AO
+	{0xd4d, 0xfc5},   // cjm-Cham-VN
+	{0xd4e, 0x368f},  // cjn-Latn-PG
+	{0xd4f, 0x368d},  // cjo-Latn-PE
+	{0xd50, 0x3627},  // cjp-Latn-CR
+	{0xd53, 0x369b},  // cjs-Latn-RU
+	{0xd56, 0x368f},  // cjv-Latn-PG
+	{0xd59, 0x2225},  // cjy-Hans-CN
+	{0xd62, 0x255},   // ckb-Arab-IQ
+	{0xd6c, 0x3683},  // ckl-Latn-NG
+	{0xd6d, 0x364d},  // ckm-Latn-HR
+	{0xd6e, 0x3674},  // ckn-Latn-MM
+	{0xd6f, 0x3640},  // cko-Latn-GH
+	{0xd71, 0x36af},  // ckq-Latn-TD
+	{0xd72, 0x368f},  // ckr-Latn-PG
+	{0xd73, 0x3680},  // cks-Latn-NC
+	{0xd74, 0x149b},  // ckt-Cyrl-RU
+	{0xd75, 0x36bf},  // cku-Latn-US
+	{0xd76, 0x36bb},  // ckv-Latn-TW
+	{0xd78, 0x3624},  // ckx-Latn-CM
+	{0xd79, 0x3683},  // cky-Latn-NG
+	{0xd7a, 0x3647},  // ckz-Latn-GT
+	{0xd81, 0x3683},  // cla-Latn-NG
+	{0xd83, 0x361c},  // clc-Latn-CA
+	{0xd85, 0x367c},  // cle-Latn-MX
+	{0xd88, 0x291},   // clh-Arab-PK
+	{0xd89, 0x3640},  // cli-Latn-GH
+	{0xd8a, 0x3674},  // clj-Latn-MM
+	{0xd8b, 0x3654},  // clk-Latn-IN
+	{0xd8c, 0x3640},  // cll-Latn-GH
+	{0xd8d, 0x36bf},  // clm-Latn-US
+	{0xd8f, 0x367c},  // clo-Latn-MX
+	{0xd94, 0x3674},  // clt-Latn-MM
+	{0xd95, 0x3690},  // clu-Latn-PH
+	{0xd97, 0x149b},  // clw-Cyrl-RU
+	{0xd99, 0x367c},  // cly-Latn-MX
+	{0xda1, 0x36c5},  // cma-Latn-VN
+	{0xda5, 0x360f},  // cme-Latn-BF
+	{0xda7, 0x6275},  // cmg-Soyo-MN
+	{0xda9, 0x3626},  // cmi-Latn-CO
+	{0xdac, 0x3650},  // cml-Latn-ID
+	{0xdad, 0x36bf},  // cmm-Latn-US
+	{0xdaf, 0x36c5},  // cmo-Latn-VN
+	{0xdb2, 0x3674},  // cmr-Latn-MM
+	{0xdb3, 0x3658},  // cms-Latn-IT
+	{0xdb4, 0x36cc},  // cmt-Latn-ZA
+	{0xdc1, 0x6f54},  // cna-Tibt-IN
+	{0xdc2, 0x3674},  // cnb-Latn-MM
+	{0xdc3, 0x36c5},  // cnc-Latn-VN
+	{0xdc7, 0x3625},  // cng-Latn-CN
+	{0xdc8, 0x3674},  // cnh-Latn-MM
+	{0xdc9, 0x368d},  // cni-Latn-PE
+	{0xdcb, 0x3674},  // cnk-Latn-MM
+	{0xdcc, 0x367c},  // cnl-Latn-MX
+	{0xdd0, 0x2225},  // cnp-Hans-CN
+	{0xdd1, 0x3624},  // cnq-Latn-CM
+	{0xdd3, 0x3650},  // cns-Latn-ID
+	{0xdd4, 0x367c},  // cnt-Latn-MX
+	{0xdd5, 0x6c2f},  // cnu-Tfng-DZ
+	{0xdd7, 0x3674},  // cnw-Latn-MM
+	{0xdd8, 0x363c},  // cnx-Latn-GB
+	{0xde0, 0x363a},  // co-Latn-FR
+	{0xde1, 0x3609},  // coa-Latn-AU
+	{0xde2, 0x367c},  // cob-Latn-MX
+	{0xde3, 0x367c},  // coc-Latn-MX
+	{0xde4, 0x368d},  // cod-Latn-PE
+	{0xde5, 0x3626},  // coe-Latn-CO
+	{0xde6, 0x3630},  // cof-Latn-EC
+	{0xde7, 0x6eb1},  // cog-Thai-TH
+	{0xde8, 0x365d},  // coh-Latn-KE
+	{0xdea, 0x367c},  // coj-Latn-MX
+	{0xdeb, 0x367c},  // cok-Latn-MX
+	{0xdec, 0x36bf},  // col-Latn-US
+	{0xded, 0x36bf},  // com-Latn-US
+	{0xdef, 0x361c},  // coo-Latn-CA
+	{0xdf0, 0x1232},  // cop-Copt-EG
+	{0xdf1, 0x36bf},  // coq-Latn-US
+	{0xdf4, 0x368d},  // cot-Latn-PE
+	{0xdf5, 0x36a6},  // cou-Latn-SN
+	{0xdf7, 0x36bf},  // cow-Latn-US
+	{0xdf8, 0x368d},  // cox-Latn-PE
+	{0xdfa, 0x367c},  // coz-Latn-MX
+	{0xe01, 0x367c},  // cpa-Latn-MX
+	{0xe02, 0x368d},  // cpb-Latn-PE
+	{0xe03, 0x368d},  // cpc-Latn-PE
+	{0xe07, 0x1d46},  // cpg-Grek-GR
+	{0xe09, 0x3688},  // cpi-Latn-NR
+	{0xe0e, 0x3640},  // cpn-Latn-GH
+	{0xe0f, 0x360f},  // cpo-Latn-BF
+	{0xe13, 0x3690},  // cps-Latn-PH
+	{0xe15, 0x368d},  // cpu-Latn-PE
+	{0xe18, 0x2225},  // cpx-Hans-CN
+	{0xe19, 0x368d},  // cpy-Latn-PE
+	{0xe24, 0x3625},  // cqd-Latn-CN
+	{0xe40, 0xd1c},   // cr-Cans-CA
+	{0xe41, 0x3635},  // cra-Latn-ET
+	{0xe42, 0x36c2},  // crb-Latn-VC
+	{0xe43, 0x36c6},  // crc-Latn-VU
+	{0xe44, 0x36bf},  // crd-Latn-US
+	{0xe46, 0x3626},  // crf-Latn-CO
+	{0xe47, 0x361c},  // crg-Latn-CA
+	{0xe48, 0x14bd},  // crh-Cyrl-UA
+	{0xe49, 0x36aa},  // cri-Latn-ST
+	{0xe4a, 0xd1c},   // crj-Cans-CA
+	{0xe4b, 0xd1c},   // crk-Cans-CA
+	{0xe4c, 0xd1c},   // crl-Cans-CA
+	{0xe4d, 0xd1c},   // crm-Cans-CA
+	{0xe4e, 0x367c},  // crn-Latn-MX
+	{0xe4f, 0x36bf},  // cro-Latn-US
+	{0xe51, 0x3607},  // crq-Latn-AR
+	{0xe52, 0x36bf},  // crr-Latn-US
+	{0xe53, 0x369f},  // crs-Latn-SC
+	{0xe54, 0x3607},  // crt-Latn-AR
+	{0xe56, 0x3654},  // crv-Latn-IN
+	{0xe57, 0x36c5},  // crw-Latn-VN
+	{0xe58, 0x361c},  // crx-Latn-CA
+	{0xe59, 0x3683},  // cry-Latn-NG
+	{0xe5a, 0x36bf},  // crz-Latn-US
+	{0xe60, 0x362c},  // cs-Latn-CZ
+	{0xe61, 0x367c},  // csa-Latn-MX
+	{0xe62, 0x3692},  // csb-Latn-PL
+	{0xe68, 0x4774},  // csh-Mymr-MM
+	{0xe69, 0x36bf},  // csi-Latn-US
+	{0xe6a, 0x4774},  // csj-Mymr-MM
+	{0xe6b, 0x36a6},  // csk-Latn-SN
+	{0xe6d, 0x36bf},  // csm-Latn-US
+	{0xe6f, 0x367c},  // cso-Latn-MX
+	{0xe70, 0x2225},  // csp-Hans-CN
+	{0xe73, 0x36bf},  // css-Latn-US
+	{0xe74, 0x36bf},  // cst-Latn-US
+	{0xe76, 0x3674},  // csv-Latn-MM
+	{0xe77, 0xd1c},   // csw-Cans-CA
+	{0xe79, 0x3674},  // csy-Latn-MM
+	{0xe7a, 0x36bf},  // csz-Latn-US
+	{0xe81, 0x367c},  // cta-Latn-MX
+	{0xe83, 0x36bf},  // ctc-Latn-US
+	{0xe84, 0x5174},  // ctd-Pauc-MM
+	{0xe85, 0x367c},  // cte-Latn-MX
+	{0xe87, 0x90d},   // ctg-Beng-BD
+	{0xe88, 0x3674},  // cth-Latn-MM
+	{0xe8c, 0x367c},  // ctl-Latn-MX
+	{0xe8d, 0x36bf},  // ctm-Latn-US
+	{0xe8e, 0x1587},  // ctn-Deva-NP
+	{0xe8f, 0x3626},  // cto-Latn-CO
+	{0xe90, 0x367c},  // ctp-Latn-MX
+	{0xe93, 0x3690},  // cts-Latn-PH
+	{0xe94, 0x6854},  // ctt-Taml-IN
+	{0xe95, 0x367c},  // ctu-Latn-MX
+	{0xe99, 0x6854},  // cty-Taml-IN
+	{0xe9a, 0x367c},  // ctz-Latn-MX
+	{0xea0, 0x149b},  // cu-Cyrl-RU
+	{0xea1, 0x36c5},  // cua-Latn-VN
+	{0xea2, 0x3626},  // cub-Latn-CO
+	{0xea3, 0x367c},  // cuc-Latn-MX
+	{0xea8, 0x365d},  // cuh-Latn-KE
+	{0xea9, 0x3626},  // cui-Latn-CO
+	{0xeaa, 0x368d},  // cuj-Latn-PE
+	{0xeab, 0x368c},  // cuk-Latn-PA
+	{0xeac, 0x3616},  // cul-Latn-BR
+	{0xeaf, 0x36c3},  // cuo-Latn-VE
+	{0xeb0, 0x36bf},  // cup-Latn-US
+	{0xeb4, 0x367c},  // cut-Latn-MX
+	{0xeb5, 0x3225},  // cuu-Lana-CN
+	{0xeb6, 0x3624},  // cuv-Latn-CM
+	{0xeb8, 0x367c},  // cux-Latn-MX
+	{0xeb9, 0x367c},  // cuy-Latn-MX
+	{0xec0, 0x149b},  // cv-Cyrl-RU
+	{0xec7, 0x3654},  // cvg-Latn-IN
+	{0xece, 0x367c},  // cvn-Latn-MX
+	{0xee1, 0x36bc},  // cwa-Latn-TZ
+	{0xee2, 0x367e},  // cwb-Latn-MZ
+	{0xee5, 0x36bc},  // cwe-Latn-TZ
+	{0xee7, 0x367d},  // cwg-Latn-MY
+	{0xef4, 0x36a6},  // cwt-Latn-SN
+	{0xf08, 0x3683},  // cxh-Latn-NG
+	{0xf20, 0x363c},  // cy-Latn-GB
+	{0xf21, 0x367c},  // cya-Latn-MX
+	{0xf22, 0x3615},  // cyb-Latn-BO
+	{0xf2f, 0x3690},  // cyo-Latn-PH
+	{0xf48, 0x2225},  // czh-Hans-CN
+	{0xf4b, 0x242c},  // czk-Hebr-CZ
+	{0xf4e, 0x367c},  // czn-Latn-MX
+	{0xf54, 0x3674},  // czt-Latn-MM
+	{0x1020, 0x362e}, // da-Latn-DK
+	{0x1021, 0x36af}, // daa-Latn-TD
+	{0x1023, 0x368f}, // dac-Latn-PG
+	{0x1024, 0x368f}, // dad-Latn-PG
+	{0x1025, 0x3624}, // dae-Latn-CM
+	{0x1027, 0x3640}, // dag-Latn-GH
+	{0x1028, 0x368f}, // dah-Latn-PG
+	{0x1029, 0x36af}, // dai-Latn-TD
+	{0x102a, 0x36a0}, // daj-Latn-SD
+	{0x102b, 0x36bf}, // dak-Latn-US
+	{0x102c, 0x365d}, // dal-Latn-KE
+	{0x102d, 0x3683}, // dam-Latn-NG
+	{0x102f, 0x3674}, // dao-Latn-MM
+	{0x1031, 0x1554}, // daq-Deva-IN
+	{0x1032, 0x149b}, // dar-Cyrl-RU
+	{0x1033, 0x3621}, // das-Latn-CI
+	{0x1035, 0x36af}, // dau-Latn-TD
+	{0x1036, 0x365d}, // dav-Latn-KE
+	{0x1037, 0x3690}, // daw-Latn-PH
+	{0x1038, 0x3609}, // dax-Latn-AU
+	{0x103a, 0x3650}, // daz-Latn-ID
+	{0x1041, 0x3673}, // dba-Latn-ML
+	{0x1042, 0x3683}, // dbb-Latn-NG
+	{0x1044, 0x3683}, // dbd-Latn-NG
+	{0x1045, 0x3650}, // dbe-Latn-ID
+	{0x1046, 0x3650}, // dbf-Latn-ID
+	{0x1047, 0x3673}, // dbg-Latn-ML
+	{0x1049, 0x3683}, // dbi-Latn-NG
+	{0x104a, 0x367d}, // dbj-Latn-MY
+	{0x104c, 0x3609}, // dbl-Latn-AU
+	{0x104d, 0x3683}, // dbm-Latn-NG
+	{0x104e, 0x3650}, // dbn-Latn-ID
+	{0x104f, 0x3683}, // dbo-Latn-NG
+	{0x1050, 0x3683}, // dbp-Latn-NG
+	{0x1051, 0x3624}, // dbq-Latn-CM
+	{0x1054, 0x3673}, // dbt-Latn-ML
+	{0x1055, 0x3673}, // dbu-Latn-ML
+	{0x1056, 0x3683}, // dbv-Latn-NG
+	{0x1057, 0x3673}, // dbw-Latn-ML
+	{0x1059, 0x368f}, // dby-Latn-PG
+	{0x1063, 0x254},  // dcc-Arab-IN
+	{0x1072, 0x36c4}, // dcr-Latn-VI
+	{0x1081, 0x3609}, // dda-Latn-AU
+	{0x1084, 0x36a9}, // ddd-Latn-SS
+	{0x1085, 0x361f}, // dde-Latn-CG
+	{0x1087, 0x36b4}, // ddg-Latn-TL
+	{0x1089, 0x368f}, // ddi-Latn-PG
+	{0x108a, 0x3609}, // ddj-Latn-AU
+	{0x108e, 0x3613}, // ddn-Latn-BJ
+	{0x108f, 0x149b}, // ddo-Cyrl-RU
+	{0x1092, 0x3609}, // ddr-Latn-AU
+	{0x1093, 0x3673}, // dds-Latn-ML
+	{0x1097, 0x3650}, // ddw-Latn-ID
+	{0x10a0, 0x362d}, // de-Latn-DE
+	{0x10a3, 0x36a0}, // dec-Latn-SD
+	{0x10a4, 0x368f}, // ded-Latn-PG
+	{0x10a5, 0x3669}, // dee-Latn-LR
+	{0x10a6, 0x256},  // def-Arab-IR
+	{0x10a7, 0x3683}, // deg-Latn-NG
+	{0x10a8, 0x291},  // deh-Arab-PK
+	{0x10a9, 0x3650}, // dei-Latn-ID
+	{0x10ac, 0x36bf}, // del-Latn-US
+	{0x10ad, 0x3650}, // dem-Latn-ID
+	{0x10ae, 0x361c}, // den-Latn-CA
+	{0x10b0, 0x36bf}, // dep-Latn-US
+	{0x10b1, 0x361e}, // deq-Latn-CF
+	{0x10b2, 0x954},  // der-Beng-IN
+	{0x10b3, 0x3616}, // des-Latn-BR
+	{0x10b6, 0x368f}, // dev-Latn-PG
+	{0x10ba, 0x361d}, // dez-Latn-CD
+	{0x10e1, 0x3640}, // dga-Latn-GH
+	{0x10e2, 0x3673}, // dgb-Latn-ML
+	{0x10e3, 0x3690}, // dgc-Latn-PH
+	{0x10e4, 0x360f}, // dgd-Latn-BF
+	{0x10e5, 0x368f}, // dge-Latn-PG
+	{0x10e7, 0x368f}, // dgg-Latn-PG
+	{0x10e8, 0x3683}, // dgh-Latn-NG
+	{0x10e9, 0x360f}, // dgi-Latn-BF
+	{0x10eb, 0x361e}, // dgk-Latn-CF
+	{0x10ec, 0x2a0},  // dgl-Arab-SD
+	{0x10ee, 0x3609}, // dgn-Latn-AU
+	{0x10f2, 0x361c}, // dgr-Latn-CA
+	{0x10f3, 0x360f}, // dgs-Latn-BF
+	{0x10f4, 0x3609}, // dgt-Latn-AU
+	{0x10f7, 0x3609}, // dgw-Latn-AU
+	{0x10f8, 0x368f}, // dgx-Latn-PG
+	{0x10fa, 0x368f}, // dgz-Latn-PG
+	{0x1107, 0x3609}, // dhg-Latn-AU
+	{0x1109, 0x1587}, // dhi-Deva-NP
+	{0x110c, 0x3609}, // dhl-Latn-AU
+	{0x110d, 0x3606}, // dhm-Latn-AO
+	{0x110e, 0x1e54}, // dhn-Gujr-IN
+	{0x110f, 0x1e54}, // dho-Gujr-IN
+	{0x1112, 0x3609}, // dhr-Latn-AU
+	{0x1113, 0x36bc}, // dhs-Latn-TZ
+	{0x1115, 0x3609}, // dhu-Latn-AU
+	{0x1116, 0x3680}, // dhv-Latn-NC
+	{0x1117, 0x1587}, // dhw-Deva-NP
+	{0x1118, 0x3609}, // dhx-Latn-AU
+	{0x1121, 0x368f}, // dia-Latn-PG
+	{0x1122, 0x36a9}, // dib-Latn-SS
+	{0x1123, 0x3621}, // dic-Latn-CI
+	{0x1124, 0x36a9}, // did-Latn-SS
+	{0x1126, 0x3609}, // dif-Latn-AU
+	{0x1127, 0x365d}, // dig-Latn-KE
+	{0x1128, 0x367c}, // dih-Latn-MX
+	{0x1129, 0x3624}, // dii-Latn-CM
+	{0x112a, 0x3650}, // dij-Latn-ID
+	{0x112c, 0x36a0}, // dil-Latn-SD
+	{0x112e, 0x36a9}, // din-Latn-SS
+	{0x112f, 0x3683}, // dio-Latn-NG
+	{0x1130, 0x36a9}, // dip-Latn-SS
+	{0x1132, 0x3683}, // dir-Latn-NG
+	{0x1133, 0x3654}, // dis-Latn-IN
+	{0x1135, 0x367f}, // diu-Latn-NA
+	{0x1137, 0x36a9}, // diw-Latn-SS
+	{0x1138, 0x36c6}, // dix-Latn-VU
+	{0x1139, 0x3650}, // diy-Latn-ID
+	{0x113a, 0x361d}, // diz-Latn-CD
+	{0x1141, 0x3609}, // dja-Latn-AU
+	{0x1142, 0x3609}, // djb-Latn-AU
+	{0x1143, 0x36af}, // djc-Latn-TD
+	{0x1144, 0x3609}, // djd-Latn-AU
+	{0x1145, 0x3681}, // dje-Latn-NE
+	{0x1146, 0x3609}, // djf-Latn-AU
+	{0x1149, 0x3609}, // dji-Latn-AU
+	{0x114a, 0x3609}, // djj-Latn-AU
+	{0x114b, 0x36a8}, // djk-Latn-SR
+	{0x114d, 0x3673}, // djm-Latn-ML
+	{0x114e, 0x3609}, // djn-Latn-AU
+	{0x114f, 0x3650}, // djo-Latn-ID
+	{0x1152, 0x3609}, // djr-Latn-AU
+	{0x1155, 0x368f}, // dju-Latn-PG
+	{0x1157, 0x3609}, // djw-Latn-AU
+	{0x1161, 0x6f18}, // dka-Tibt-BT
+	{0x1167, 0x3683}, // dkg-Latn-NG
+	{0x116b, 0x3650}, // dkk-Latn-ID
+	{0x1172, 0x367d}, // dkr-Latn-MY
+	{0x1173, 0x36a9}, // dks-Latn-SS
+	{0x1178, 0x3624}, // dkx-Latn-CM
+	{0x1187, 0x149b}, // dlg-Cyrl-RU
+	{0x118d, 0x364d}, // dlm-Latn-HR
+	{0x118e, 0x3654}, // dln-Latn-IN
+	{0x11a1, 0x363b}, // dma-Latn-GA
+	{0x11a2, 0x3673}, // dmb-Latn-ML
+	{0x11a3, 0x368f}, // dmc-Latn-PG
+	{0x11a4, 0x3609}, // dmd-Latn-AU
+	{0x11a5, 0x3624}, // dme-Latn-CM
+	{0x11a6, 0x4083}, // dmf-Medf-NG
+	{0x11a7, 0x367d}, // dmg-Latn-MY
+	{0x11ab, 0x291},  // dmk-Arab-PK
+	{0x11ac, 0x291},  // dml-Arab-PK
+	{0x11ad, 0x3624}, // dmm-Latn-CM
+	{0x11af, 0x3624}, // dmo-Latn-CM
+	{0x11b2, 0x3650}, // dmr-Latn-ID
+	{0x11b3, 0x3650}, // dms-Latn-ID
+	{0x11b5, 0x3650}, // dmu-Latn-ID
+	{0x11b6, 0x367d}, // dmv-Latn-MY
+	{0x11b7, 0x3609}, // dmw-Latn-AU
+	{0x11b8, 0x367e}, // dmx-Latn-MZ
+	{0x11b9, 0x3650}, // dmy-Latn-ID
+	{0x11c1, 0x3650}, // dna-Latn-ID
+	{0x11c4, 0x368f}, // dnd-Latn-PG
+	{0x11c5, 0x36bc}, // dne-Latn-TZ
+	{0x11c7, 0x145e}, // dng-Cyrl-KG
+	{0x11c9, 0x3650}, // dni-Latn-ID
+	{0x11ca, 0x3621}, // dnj-Latn-CI
+	{0x11cb, 0x3650}, // dnk-Latn-ID
+	{0x11ce, 0x360f}, // dnn-Latn-BF
+	{0x11cf, 0x361d}, // dno-Latn-CD
+	{0x11d2, 0x368f}, // dnr-Latn-PG
+	{0x11d4, 0x3650}, // dnt-Latn-ID
+	{0x11d5, 0x4774}, // dnu-Mymr-MM
+	{0x11d6, 0x4774}, // dnv-Mymr-MM
+	{0x11d7, 0x3650}, // dnw-Latn-ID
+	{0x11d9, 0x3616}, // dny-Latn-BR
+	{0x11e1, 0x368f}, // doa-Latn-PG
+	{0x11e2, 0x368f}, // dob-Latn-PG
+	{0x11e3, 0x3625}, // doc-Latn-CN
+	{0x11e5, 0x36bc}, // doe-Latn-TZ
+	{0x11e6, 0x368f}, // dof-Latn-PG
+	{0x11e8, 0x3683}, // doh-Latn-NG
+	{0x11e9, 0x1554}, // doi-Deva-IN
+	{0x11eb, 0x3650}, // dok-Latn-ID
+	{0x11ec, 0x368f}, // dol-Latn-PG
+	{0x11ee, 0x368f}, // don-Latn-PG
+	{0x11ef, 0x361d}, // doo-Latn-CD
+	{0x11f0, 0x3613}, // dop-Latn-BJ
+	{0x11f2, 0x369e}, // dor-Latn-SB
+	{0x11f3, 0x360f}, // dos-Latn-BF
+	{0x11f4, 0x3683}, // dot-Latn-NG
+	{0x11f6, 0x36ce}, // dov-Latn-ZW
+	{0x11f7, 0x3624}, // dow-Latn-CM
+	{0x11f8, 0x1835}, // dox-Ethi-ET
+	{0x11f9, 0x3640}, // doy-Latn-GH
+	{0x1210, 0x367d}, // dpp-Latn-MY
+	{0x1243, 0x3695}, // drc-Latn-PT
+	{0x1245, 0x6f87}, // dre-Tibt-NP
+	{0x1247, 0x367d}, // drg-Latn-MY
+	{0x1249, 0x3683}, // dri-Latn-NG
+	{0x124c, 0x3609}, // drl-Latn-AU
+	{0x124e, 0x3650}, // drn-Latn-ID
+	{0x124f, 0x367d}, // dro-Latn-MY
+	{0x1251, 0x1587}, // drq-Deva-NP
+	{0x1253, 0x1835}, // drs-Ethi-ET
+	{0x1254, 0x3685}, // drt-Latn-NL
+	{0x1255, 0x36bb}, // dru-Latn-TW
+	{0x1259, 0x1587}, // dry-Deva-NP
+	{0x1262, 0x362d}, // dsb-Latn-DE
+	{0x1268, 0x365d}, // dsh-Latn-KE
+	{0x1269, 0x36af}, // dsi-Latn-TD
+	{0x126b, 0x3683}, // dsk-Latn-NG
+	{0x126e, 0x3650}, // dsn-Latn-ID
+	{0x126f, 0x4e54}, // dso-Orya-IN
+	{0x1271, 0x3673}, // dsq-Latn-ML
+	{0x1281, 0x3625}, // dta-Latn-CN
+	{0x1282, 0x367d}, // dtb-Latn-MY
+	{0x1284, 0x361c}, // dtd-Latn-CA
+	{0x1288, 0x3609}, // dth-Latn-AU
+	{0x1289, 0x3673}, // dti-Latn-ML
+	{0x128b, 0x3673}, // dtk-Latn-ML
+	{0x128d, 0x3673}, // dtm-Latn-ML
+	{0x128f, 0x3673}, // dto-Latn-ML
+	{0x1290, 0x367d}, // dtp-Latn-MY
+	{0x1292, 0x367d}, // dtr-Latn-MY
+	{0x1293, 0x3673}, // dts-Latn-ML
+	{0x1294, 0x3673}, // dtt-Latn-ML
+	{0x1295, 0x3673}, // dtu-Latn-ML
+	{0x1299, 0x1587}, // dty-Deva-NP
+	{0x12a1, 0x3624}, // dua-Latn-CM
+	{0x12a2, 0x1e54}, // dub-Gujr-IN
+	{0x12a3, 0x368f}, // duc-Latn-PG
+	{0x12a5, 0x3690}, // due-Latn-PH
+	{0x12a6, 0x3680}, // duf-Latn-NC
+	{0x12a7, 0x365d}, // dug-Latn-KE
+	{0x12a8, 0x1554}, // duh-Deva-IN
+	{0x12a9, 0x368f}, // dui-Latn-PG
+	{0x12ab, 0x368f}, // duk-Latn-PG
+	{0x12ac, 0x3690}, // dul-Latn-PH
+	{0x12ad, 0x3685}, // dum-Latn-NL
+	{0x12ae, 0x3650}, // dun-Latn-ID
+	{0x12af, 0x3690}, // duo-Latn-PH
+	{0x12b0, 0x3650}, // dup-Latn-ID
+	{0x12b1, 0x3650}, // duq-Latn-ID
+	{0x12b2, 0x3624}, // dur-Latn-CM
+	{0x12b3, 0x1587}, // dus-Deva-NP
+	{0x12b5, 0x3625}, // duu-Latn-CN
+	{0x12b6, 0x3650}, // duv-Latn-ID
+	{0x12b7, 0x3650}, // duw-Latn-ID
+	{0x12b8, 0x3673}, // dux-Latn-ML
+	{0x12b9, 0x3690}, // duy-Latn-PH
+	{0x12ba, 0x3624}, // duz-Latn-CM
+	{0x12c0, 0x6d7a}, // dv-Thaa-MV
+	{0x12c1, 0x368f}, // dva-Latn-PG
+	{0x12e1, 0x3683}, // dwa-Latn-NG
+	{0x12eb, 0x4e54}, // dwk-Orya-IN
+	{0x12f2, 0x3635}, // dwr-Latn-ET
+	{0x12f3, 0x3600}, // dws-Latn-001
+	{0x12f5, 0x3609}, // dwu-Latn-AU
+	{0x12f7, 0x368f}, // dww-Latn-PG
+	{0x12f9, 0x3609}, // dwy-Latn-AU
+	{0x12fa, 0x1587}, // dwz-Deva-NP
+	{0x1321, 0x360f}, // dya-Latn-BF
+	{0x1322, 0x3609}, // dyb-Latn-AU
+	{0x1324, 0x3609}, // dyd-Latn-AU
+	{0x1327, 0x3690}, // dyg-Latn-PH
+	{0x1329, 0x3621}, // dyi-Latn-CI
+	{0x132d, 0x3673}, // dym-Latn-ML
+	{0x132e, 0x3609}, // dyn-Latn-AU
+	{0x132f, 0x36a6}, // dyo-Latn-SN
+	{0x1332, 0x3683}, // dyr-Latn-NG
+	{0x1335, 0x360f}, // dyu-Latn-BF
+	{0x1339, 0x3609}, // dyy-Latn-AU
+	{0x1340, 0x6f18}, // dz-Tibt-BT
+	{0x1341, 0x3683}, // dza-Latn-NG
+	{0x1344, 0x3683}, // dzd-Latn-NG
+	{0x1345, 0x3609}, // dze-Latn-AU
+	{0x1347, 0x36af}, // dzg-Latn-TD
+	{0x134c, 0x6f18}, // dzl-Tibt-BT
+	{0x134e, 0x361d}, // dzn-Latn-CD
+	{0x1421, 0x3609}, // eaa-Latn-AU
+	{0x1443, 0x3650}, // ebc-Latn-ID
+	{0x1447, 0x3683}, // ebg-Latn-NG
+	{0x144b, 0x3690}, // ebk-Latn-PH
+	{0x144f, 0x361f}, // ebo-Latn-CG
+	{0x1452, 0x3621}, // ebr-Latn-CI
+	{0x1455, 0x365d}, // ebu-Latn-KE
+	{0x1472, 0x1d46}, // ecr-Grek-GR
+	{0x1479, 0x132b}, // ecy-Cprt-CY
+	{0x14a0, 0x3640}, // ee-Latn-GH
+	{0x14c1, 0x3683}, // efa-Latn-NG
+	{0x14c5, 0x361d}, // efe-Latn-CD
+	{0x14c9, 0x3683}, // efi-Latn-NG
+	{0x14e1, 0x3621}, // ega-Latn-CI
+	{0x14ec, 0x3658}, // egl-Latn-IT
+	{0x14ed, 0x36bc}, // egm-Latn-TZ
+	{0x14ef, 0x3683}, // ego-Latn-NG
+	{0x14f9, 0x1632}, // egy-Egyp-EG
+	{0x1515, 0x3683}, // ehu-Latn-NG
+	{0x1530, 0x3650}, // eip-Latn-ID
+	{0x1534, 0x368f}, // eit-Latn-PG
+	{0x1536, 0x368f}, // eiv-Latn-PG
+	{0x1541, 0x3649}, // eja-Latn-GW
+	{0x1561, 0x3683}, // eka-Latn-NG
+	{0x1565, 0x3683}, // eke-Latn-NG
+	{0x1567, 0x3650}, // ekg-Latn-ID
+	{0x1569, 0x3683}, // eki-Latn-NG
+	{0x156c, 0x360d}, // ekl-Latn-BD
+	{0x156d, 0x3624}, // ekm-Latn-CM
+	{0x156f, 0x367e}, // eko-Latn-MZ
+	{0x1570, 0x3683}, // ekp-Latn-NG
+	{0x1572, 0x3683}, // ekr-Latn-NG
+	{0x1579, 0x2b74}, // eky-Kali-MM
+	{0x1580, 0x1d46}, // el-Grek-GR
+	{0x1585, 0x368f}, // ele-Latn-PG
+	{0x158b, 0x368f}, // elk-Latn-PG
+	{0x158d, 0x3683}, // elm-Latn-NG
+	{0x158f, 0x365d}, // elo-Latn-KE
+	{0x1595, 0x368f}, // elu-Latn-PG
+	{0x15a1, 0x3683}, // ema-Latn-NG
+	{0x15a2, 0x3650}, // emb-Latn-ID
+	{0x15a5, 0x363f}, // eme-Latn-GF
+	{0x15a7, 0x1587}, // emg-Deva-NP
+	{0x15a9, 0x368f}, // emi-Latn-PG
+	{0x15ad, 0x367c}, // emm-Latn-MX
+	{0x15ae, 0x3624}, // emn-Latn-CM
+	{0x15b0, 0x368c}, // emp-Latn-PA
+	{0x15b3, 0x36bf}, // ems-Latn-US
+	{0x15b5, 0x1554}, // emu-Deva-IN
+	{0x15b7, 0x3650}, // emw-Latn-ID
+	{0x15b8, 0x363a}, // emx-Latn-FR
+	{0x15ba, 0x3624}, // emz-Latn-CM
+	{0x15c0, 0x36bf}, // en-Latn-US
+	{0x15c1, 0x368f}, // ena-Latn-PG
+	{0x15c2, 0x365d}, // enb-Latn-KE
+	{0x15c3, 0x36c5}, // enc-Latn-VN
+	{0x15c4, 0x3650}, // end-Latn-ID
+	{0x15c6, 0x149b}, // enf-Cyrl-RU
+	{0x15c8, 0x149b}, // enh-Cyrl-RU
+	{0x15cc, 0x3697}, // enl-Latn-PY
+	{0x15cd, 0x363c}, // enm-Latn-GB
+	{0x15ce, 0x3683}, // enn-Latn-NG
+	{0x15cf, 0x3650}, // eno-Latn-ID
+	{0x15d1, 0x368f}, // enq-Latn-PG
+	{0x15d2, 0x3650}, // enr-Latn-ID
+	{0x15d6, 0x3683}, // env-Latn-NG
+	{0x15d7, 0x3683}, // enw-Latn-NG
+	{0x15d8, 0x3697}, // enx-Latn-PY
+	{0x15e0, 0x3600}, // eo-Latn-001
+	{0x15f4, 0x3621}, // eot-Latn-CI
+	{0x1609, 0x3683}, // epi-Latn-NG
+	{0x1641, 0x6854}, // era-Taml-IN
+	{0x1647, 0x36c6}, // erg-Latn-VU
+	{0x1648, 0x3683}, // erh-Latn-NG
+	{0x1649, 0x368f}, // eri-Latn-PG
+	{0x164b, 0x36c6}, // erk-Latn-VU
+	{0x1652, 0x3609}, // err-Latn-AU
+	{0x1653, 0x3625}, // ers-Latn-CN
+	{0x1654, 0x3650}, // ert-Latn-ID
+	{0x1657, 0x3650}, // erw-Latn-ID
+	{0x1660, 0x3634}, // es-Latn-ES
+	{0x1665, 0x3615}, // ese-Latn-BO
+	{0x1667, 0x1a54}, // esg-Gonm-IN
+	{0x1668, 0x256},  // esh-Arab-IR
+	{0x1669, 0x36bf}, // esi-Latn-US
+	{0x166d, 0x3621}, // esm-Latn-CI
+	{0x1671, 0x36bf}, // esq-Latn-US
+	{0x1673, 0x36bf}, // ess-Latn-US
+	{0x1675, 0x36bf}, // esu-Latn-US
+	{0x1679, 0x3690}, // esy-Latn-PH
+	{0x1680, 0x3631}, // et-Latn-EE
+	{0x1682, 0x3683}, // etb-Latn-NG
+	{0x1683, 0x36bf}, // etc-Latn-US
+	{0x168e, 0x36c6}, // etn-Latn-VU
+	{0x168f, 0x3624}, // eto-Latn-CM
+	{0x1692, 0x368f}, // etr-Latn-PG
+	{0x1693, 0x3683}, // ets-Latn-NG
+	{0x1694, 0x2758}, // ett-Ital-IT
+	{0x1695, 0x3683}, // etu-Latn-NG
+	{0x1698, 0x3683}, // etx-Latn-NG
+	{0x169a, 0x3650}, // etz-Latn-ID
+	{0x16a0, 0x3634}, // eu-Latn-ES
+	{0x16a4, 0x367c}, // eud-Latn-MX
+	{0x16c5, 0x149b}, // eve-Cyrl-RU
+	{0x16c8, 0x3683}, // evh-Latn-NG
+	{0x16ce, 0x149b}, // evn-Cyrl-RU
+	{0x16ef, 0x3624}, // ewo-Latn-CM
+	{0x1714, 0x3634}, // ext-Latn-ES
+	{0x1721, 0x36bf}, // eya-Latn-US
+	{0x172f, 0x365d}, // eyo-Latn-KE
+	{0x1741, 0x3683}, // eza-Latn-NG
+	{0x1745, 0x3683}, // eze-Latn-NG
+	{0x1820, 0x256},  // fa-Arab-IR
+	{0x1821, 0x368f}, // faa-Latn-PG
+	{0x1822, 0x3645}, // fab-Latn-GQ
+	{0x1824, 0x368f}, // fad-Latn-PG
+	{0x1826, 0x369e}, // faf-Latn-SB
+	{0x1827, 0x368f}, // fag-Latn-PG
+	{0x1828, 0x3683}, // fah-Latn-NG
+	{0x1829, 0x368f}, // fai-Latn-PG
+	{0x182a, 0x368f}, // faj-Latn-PG
+	{0x182b, 0x3624}, // fak-Latn-CM
+	{0x182c, 0x3624}, // fal-Latn-CM
+	{0x182d, 0x3683}, // fam-Latn-NG
+	{0x182e, 0x3645}, // fan-Latn-GQ
+	{0x1830, 0x36a6}, // fap-Latn-SN
+	{0x1832, 0x369e}, // far-Latn-SB
+	{0x1835, 0x3650}, // fau-Latn-ID
+	{0x1838, 0x3634}, // fax-Latn-ES
+	{0x1839, 0x256},  // fay-Arab-IR
+	{0x183a, 0x256},  // faz-Arab-IR
+	{0x184c, 0x3690}, // fbl-Latn-PH
+	{0x18b2, 0x36a9}, // fer-Latn-SS
+	{0x18c0, 0x36a6}, // ff-Latn-SN
+	{0x18c9, 0x368f}, // ffi-Latn-PG
+	{0x18cd, 0x3673}, // ffm-Latn-ML
+	{0x18f2, 0x36af}, // fgr-Latn-TD
+	{0x1920, 0x3636}, // fi-Latn-FI
+	{0x1921, 0x2a0},  // fia-Arab-SD
+	{0x1925, 0x3683}, // fie-Latn-NG
+	{0x1926, 0x369d}, // fif-Latn-SA
+	{0x192c, 0x3690}, // fil-Latn-PH
+	{0x1930, 0x36bc}, // fip-Latn-TZ
+	{0x1932, 0x3683}, // fir-Latn-NG
+	{0x1934, 0x36a1}, // fit-Latn-SE
+	{0x1937, 0x368f}, // fiw-Latn-PG
+	{0x1940, 0x3637}, // fj-Latn-FJ
+	{0x196b, 0x3683}, // fkk-Latn-NG
+	{0x1976, 0x3686}, // fkv-Latn-NO
+	{0x1981, 0x36bf}, // fla-Latn-US
+	{0x1988, 0x3650}, // flh-Latn-ID
+	{0x1989, 0x3683}, // fli-Latn-NG
+	{0x198c, 0x3624}, // fll-Latn-CM
+	{0x198e, 0x3609}, // fln-Latn-AU
+	{0x1992, 0x361d}, // flr-Latn-CD
+	{0x1999, 0x36cc}, // fly-Latn-ZA
+	{0x19b0, 0x3624}, // fmp-Latn-CM
+	{0x19b5, 0x1554}, // fmu-Deva-IN
+	{0x19c2, 0x36c6}, // fnb-Latn-VU
+	{0x19c7, 0x36cc}, // fng-Latn-ZA
+	{0x19c9, 0x36af}, // fni-Latn-TD
+	{0x19e0, 0x3639}, // fo-Latn-FO
+	{0x19e4, 0x3613}, // fod-Latn-BJ
+	{0x19e9, 0x368f}, // foi-Latn-PG
+	{0x19ed, 0x361d}, // fom-Latn-CD
+	{0x19ee, 0x3613}, // fon-Latn-BJ
+	{0x19f2, 0x368f}, // for-Latn-PG
+	{0x19f3, 0x36bb}, // fos-Latn-TW
+	{0x1a05, 0x3645}, // fpe-Latn-GQ
+	{0x1a33, 0x368f}, // fqs-Latn-PG
+	{0x1a40, 0x363a}, // fr-Latn-FR
+	{0x1a43, 0x36bf}, // frc-Latn-US
+	{0x1a44, 0x3650}, // frd-Latn-ID
+	{0x1a4b, 0x362d}, // frk-Latn-DE
+	{0x1a4d, 0x363a}, // frm-Latn-FR
+	{0x1a4f, 0x363a}, // fro-Latn-FR
+	{0x1a50, 0x363a}, // frp-Latn-FR
+	{0x1a51, 0x368f}, // frq-Latn-PG
+	{0x1a52, 0x362d}, // frr-Latn-DE
+	{0x1a53, 0x362d}, // frs-Latn-DE
+	{0x1a54, 0x36c6}, // frt-Latn-VU
+	{0x1aa2, 0x224},  // fub-Arab-CM
+	{0x1aa4, 0x36c7}, // fud-Latn-WF
+	{0x1aa5, 0x3613}, // fue-Latn-BJ
+	{0x1aa6, 0x3643}, // fuf-Latn-GN
+	{0x1aa8, 0x3681}, // fuh-Latn-NE
+	{0x1aa9, 0x36af}, // fui-Latn-TD
+	{0x1aad, 0x3683}, // fum-Latn-NG
+	{0x1aae, 0x3616}, // fun-Latn-BR
+	{0x1ab1, 0x3681}, // fuq-Latn-NE
+	{0x1ab2, 0x3658}, // fur-Latn-IT
+	{0x1ab4, 0x36c6}, // fut-Latn-VU
+	{0x1ab5, 0x361d}, // fuu-Latn-CD
+	{0x1ab6, 0x3683}, // fuv-Latn-NG
+	{0x1ab9, 0x368f}, // fuy-Latn-PG
+	{0x1ad2, 0x36a0}, // fvr-Latn-SD
+	{0x1ae1, 0x3680}, // fwa-Latn-NC
+	{0x1ae5, 0x367f}, // fwe-Latn-NA
+	{0x1b20, 0x3685}, // fy-Latn-NL
+	{0x1c20, 0x3651}, // ga-Latn-IE
+	{0x1c21, 0x3640}, // gaa-Latn-GH
+	{0x1c22, 0x36af}, // gab-Latn-TD
+	{0x1c23, 0x3654}, // gac-Latn-IN
+	{0x1c24, 0x3690}, // gad-Latn-PH
+	{0x1c25, 0x36c3}, // gae-Latn-VE
+	{0x1c26, 0x368f}, // gaf-Latn-PG
+	{0x1c27, 0x366f}, // gag-Latn-MD
+	{0x1c28, 0x368f}, // gah-Latn-PG
+	{0x1c29, 0x368f}, // gai-Latn-PG
+	{0x1c2a, 0x368f}, // gaj-Latn-PG
+	{0x1c2b, 0x3650}, // gak-Latn-ID
+	{0x1c2c, 0x36b4}, // gal-Latn-TL
+	{0x1c2d, 0x368f}, // gam-Latn-PG
+	{0x1c2e, 0x2225}, // gan-Hans-CN
+	{0x1c2f, 0x368f}, // gao-Latn-PG
+	{0x1c30, 0x368f}, // gap-Latn-PG
+	{0x1c31, 0x4e54}, // gaq-Orya-IN
+	{0x1c32, 0x368f}, // gar-Latn-PG
+	{0x1c33, 0x1e54}, // gas-Gujr-IN
+	{0x1c34, 0x368f}, // gat-Latn-PG
+	{0x1c35, 0x6b54}, // gau-Telu-IN
+	{0x1c37, 0x368f}, // gaw-Latn-PG
+	{0x1c38, 0x3635}, // gax-Latn-ET
+	{0x1c39, 0x3650}, // gay-Latn-ID
+	{0x1c41, 0x361e}, // gba-Latn-CF
+	{0x1c42, 0x3609}, // gbb-Latn-AU
+	{0x1c44, 0x3609}, // gbd-Latn-AU
+	{0x1c45, 0x368f}, // gbe-Latn-PG
+	{0x1c46, 0x368f}, // gbf-Latn-PG
+	{0x1c47, 0x361e}, // gbg-Latn-CF
+	{0x1c48, 0x3613}, // gbh-Latn-BJ
+	{0x1c49, 0x3650}, // gbi-Latn-ID
+	{0x1c4a, 0x4e54}, // gbj-Orya-IN
+	{0x1c4b, 0x1554}, // gbk-Deva-IN
+	{0x1c4c, 0x1e54}, // gbl-Gujr-IN
+	{0x1c4d, 0x1554}, // gbm-Deva-IN
+	{0x1c4e, 0x36a9}, // gbn-Latn-SS
+	{0x1c50, 0x361e}, // gbp-Latn-CF
+	{0x1c51, 0x361e}, // gbq-Latn-CF
+	{0x1c52, 0x3683}, // gbr-Latn-NG
+	{0x1c53, 0x3613}, // gbs-Latn-BJ
+	{0x1c55, 0x3609}, // gbu-Latn-AU
+	{0x1c56, 0x361e}, // gbv-Latn-CF
+	{0x1c57, 0x3609}, // gbw-Latn-AU
+	{0x1c58, 0x3613}, // gbx-Latn-BJ
+	{0x1c59, 0x3683}, // gby-Latn-NG
+	{0x1c5a, 0x256},  // gbz-Arab-IR
+	{0x1c63, 0x368f}, // gcc-Latn-PG
+	{0x1c64, 0x3609}, // gcd-Latn-AU
+	{0x1c65, 0x36bf}, // gce-Latn-US
+	{0x1c66, 0x3644}, // gcf-Latn-GP
+	{0x1c6c, 0x363d}, // gcl-Latn-GD
+	{0x1c6e, 0x368f}, // gcn-Latn-PG
+	{0x1c72, 0x363f}, // gcr-Latn-GF
+	{0x1c74, 0x36c3}, // gct-Latn-VE
+	{0x1c80, 0x363c}, // gd-Latn-GB
+	{0x1c82, 0x4e54}, // gdb-Orya-IN
+	{0x1c83, 0x3609}, // gdc-Latn-AU
+	{0x1c84, 0x368f}, // gdd-Latn-PG
+	{0x1c85, 0x3683}, // gde-Latn-NG
+	{0x1c86, 0x3683}, // gdf-Latn-NG
+	{0x1c87, 0x3690}, // gdg-Latn-PH
+	{0x1c88, 0x3609}, // gdh-Latn-AU
+	{0x1c89, 0x361e}, // gdi-Latn-CF
+	{0x1c8a, 0x3609}, // gdj-Latn-AU
+	{0x1c8b, 0x36af}, // gdk-Latn-TD
+	{0x1c8c, 0x3635}, // gdl-Latn-ET
+	{0x1c8d, 0x36af}, // gdm-Latn-TD
+	{0x1c8e, 0x368f}, // gdn-Latn-PG
+	{0x1c8f, 0x149b}, // gdo-Cyrl-RU
+	{0x1c91, 0x36ca}, // gdq-Latn-YE
+	{0x1c92, 0x368f}, // gdr-Latn-PG
+	{0x1c94, 0x3609}, // gdt-Latn-AU
+	{0x1c95, 0x3683}, // gdu-Latn-NG
+	{0x1c98, 0x1554}, // gdx-Deva-IN
+	{0x1ca1, 0x3683}, // gea-Latn-NG
+	{0x1ca2, 0x368f}, // geb-Latn-PG
+	{0x1ca3, 0x3669}, // gec-Latn-LR
+	{0x1ca4, 0x3683}, // ged-Latn-NG
+	{0x1ca6, 0x3650}, // gef-Latn-ID
+	{0x1ca7, 0x3683}, // geg-Latn-NG
+	{0x1ca8, 0x361c}, // geh-Latn-CA
+	{0x1ca9, 0x3650}, // gei-Latn-ID
+	{0x1caa, 0x36b0}, // gej-Latn-TG
+	{0x1cab, 0x3683}, // gek-Latn-NG
+	{0x1cac, 0x3683}, // gel-Latn-NG
+	{0x1cb1, 0x361e}, // geq-Latn-CF
+	{0x1cb3, 0x3650}, // ges-Latn-ID
+	{0x1cb6, 0x363b}, // gev-Latn-GA
+	{0x1cb7, 0x3683}, // gew-Latn-NG
+	{0x1cb8, 0x36a7}, // gex-Latn-SO
+	{0x1cb9, 0x361d}, // gey-Latn-CD
+	{0x1cba, 0x1835}, // gez-Ethi-ET
+	{0x1ccb, 0x368f}, // gfk-Latn-PG
+	{0x1ce1, 0x369e}, // gga-Latn-SB
+	{0x1ce2, 0x3669}, // ggb-Latn-LR
+	{0x1ce4, 0x3609}, // ggd-Latn-AU
+	{0x1ce5, 0x3609}, // gge-Latn-AU
+	{0x1ce7, 0x291},  // ggg-Arab-PK
+	{0x1ceb, 0x3609}, // ggk-Latn-AU
+	{0x1cec, 0x368f}, // ggl-Latn-PG
+	{0x1cf4, 0x368f}, // ggt-Latn-PG
+	{0x1cf5, 0x3621}, // ggu-Latn-CI
+	{0x1cf7, 0x368f}, // ggw-Latn-PG
+	{0x1d01, 0x26d},  // gha-Arab-LY
+	{0x1d03, 0x363c}, // ghc-Latn-GB
+	{0x1d05, 0x1587}, // ghe-Deva-NP
+	{0x1d0b, 0x3674}, // ghk-Latn-MM
+	{0x1d0e, 0x369e}, // ghn-Latn-SB
+	{0x1d0f, 0x6c6e}, // gho-Tfng-MA
+	{0x1d12, 0x291},  // ghr-Arab-PK
+	{0x1d13, 0x368f}, // ghs-Latn-PG
+	{0x1d14, 0x6f87}, // ght-Tibt-NP
+	{0x1d21, 0x3609}, // gia-Latn-AU
+	{0x1d22, 0x3683}, // gib-Latn-NG
+	{0x1d23, 0x36cc}, // gic-Latn-ZA
+	{0x1d24, 0x3624}, // gid-Latn-CM
+	{0x1d25, 0x3621}, // gie-Latn-CI
+	{0x1d27, 0x291},  // gig-Arab-PK
+	{0x1d28, 0x3609}, // gih-Latn-AU
+	{0x1d2c, 0x3660}, // gil-Latn-KI
+	{0x1d2d, 0x368f}, // gim-Latn-PG
+	{0x1d2e, 0x149b}, // gin-Cyrl-RU
+	{0x1d30, 0x368f}, // gip-Latn-PG
+	{0x1d31, 0x36c5}, // giq-Latn-VN
+	{0x1d32, 0x36c5}, // gir-Latn-VN
+	{0x1d33, 0x3624}, // gis-Latn-CM
+	{0x1d34, 0x361c}, // git-Latn-CA
+	{0x1d38, 0x361d}, // gix-Latn-CD
+	{0x1d39, 0x3609}, // giy-Latn-AU
+	{0x1d3a, 0x3624}, // giz-Latn-CM
+	{0x1d4b, 0x291},  // gjk-Arab-PK
+	{0x1d4d, 0x3609}, // gjm-Latn-AU
+	{0x1d4e, 0x3640}, // gjn-Latn-GH
+	{0x1d52, 0x3609}, // gjr-Latn-AU
+	{0x1d55, 0x291},  // gju-Arab-PK
+	{0x1d61, 0x368f}, // gka-Latn-PG
+	{0x1d64, 0x368f}, // gkd-Latn-PG
+	{0x1d65, 0x3624}, // gke-Latn-CM
+	{0x1d6e, 0x3683}, // gkn-Latn-NG
+	{0x1d6f, 0x3609}, // gko-Latn-AU
+	{0x1d70, 0x3643}, // gkp-Latn-GN
+	{0x1d75, 0x36cc}, // gku-Latn-ZA
+	{0x1d80, 0x3634}, // gl-Latn-ES
+	{0x1d82, 0x3683}, // glb-Latn-NG
+	{0x1d83, 0x36af}, // glc-Latn-TD
+	{0x1d84, 0x149b}, // gld-Cyrl-RU
+	{0x1d88, 0x202},  // glh-Arab-AF
+	{0x1d8a, 0x36af}, // glj-Latn-TD
+	{0x1d8b, 0x256},  // glk-Arab-IR
+	{0x1d8c, 0x3609}, // gll-Latn-AU
+	{0x1d8f, 0x3683}, // glo-Latn-NG
+	{0x1d92, 0x3669}, // glr-Latn-LR
+	{0x1d95, 0x36af}, // glu-Latn-TD
+	{0x1d97, 0x3683}, // glw-Latn-NG
+	{0x1da1, 0x3609}, // gma-Latn-AU
+	{0x1da2, 0x369e}, // gmb-Latn-SB
+	{0x1da4, 0x3683}, // gmd-Latn-NG
+	{0x1da7, 0x368f}, // gmg-Latn-PG
+	{0x1da8, 0x362d}, // gmh-Latn-DE
+	{0x1dac, 0x342d}, // gml-Latf-DE
+	{0x1dad, 0x3624}, // gmm-Latn-CM
+	{0x1dae, 0x3624}, // gmn-Latn-CM
+	{0x1db2, 0x3609}, // gmr-Latn-AU
+	{0x1db5, 0x368f}, // gmu-Latn-PG
+	{0x1db6, 0x1835}, // gmv-Ethi-ET
+	{0x1db8, 0x36bc}, // gmx-Latn-TZ
+	{0x1db9, 0x3946}, // gmy-Linb-GR
+	{0x1dba, 0x3683}, // gmz-Latn-NG
+	{0x1dc0, 0x3697}, // gn-Latn-PY
+	{0x1dc1, 0x360f}, // gna-Latn-BF
+	{0x1dc2, 0x3654}, // gnb-Latn-IN
+	{0x1dc3, 0x3634}, // gnc-Latn-ES
+	{0x1dc4, 0x3624}, // gnd-Latn-CM
+	{0x1dc5, 0x3683}, // gne-Latn-NG
+	{0x1dc7, 0x36b0}, // gng-Latn-TG
+	{0x1dc8, 0x3683}, // gnh-Latn-NG
+	{0x1dc9, 0x3609}, // gni-Latn-AU
+	{0x1dca, 0x3621}, // gnj-Latn-CI
+	{0x1dcb, 0x3619}, // gnk-Latn-BW
+	{0x1dcc, 0x3609}, // gnl-Latn-AU
+	{0x1dcd, 0x368f}, // gnm-Latn-PG
+	{0x1dce, 0x3609}, // gnn-Latn-AU
+	{0x1dd1, 0x367d}, // gnq-Latn-MY
+	{0x1dd2, 0x3609}, // gnr-Latn-AU
+	{0x1dd4, 0x368f}, // gnt-Latn-PG
+	{0x1dd5, 0x368f}, // gnu-Latn-PG
+	{0x1dd7, 0x3615}, // gnw-Latn-BO
+	{0x1dda, 0x361e}, // gnz-Latn-CF
+	{0x1de1, 0x3621}, // goa-Latn-CI
+	{0x1de2, 0x3626}, // gob-Latn-CO
+	{0x1de3, 0x368f}, // goc-Latn-PG
+	{0x1de4, 0x3621}, // god-Latn-CI
+	{0x1de5, 0x6f18}, // goe-Tibt-BT
+	{0x1de6, 0x1835}, // gof-Ethi-ET
+	{0x1de7, 0x36bc}, // gog-Latn-TZ
+	{0x1de8, 0x362d}, // goh-Latn-DE
+	{0x1de9, 0x368f}, // goi-Latn-PG
+	{0x1dea, 0x1554}, // goj-Deva-IN
+	{0x1deb, 0x1554}, // gok-Deva-IN
+	{0x1dec, 0x3669}, // gol-Latn-LR
+	{0x1dee, 0x1554}, // gon-Deva-IN
+	{0x1def, 0x3637}, // goo-Latn-FJ
+	{0x1df0, 0x3650}, // gop-Latn-ID
+	{0x1df1, 0x3650}, // goq-Latn-ID
+	{0x1df2, 0x3650}, // gor-Latn-ID
+	{0x1df3, 0x3685}, // gos-Latn-NL
+	{0x1df4, 0x1bbd}, // got-Goth-UA
+	{0x1df5, 0x3624}, // gou-Latn-CM
+	{0x1df6, 0x3621}, // gov-Latn-CI
+	{0x1df7, 0x36bc}, // gow-Latn-TZ
+	{0x1df8, 0x361d}, // gox-Latn-CD
+	{0x1df9, 0x36af}, // goy-Latn-TD
+	{0x1e01, 0x3683}, // gpa-Latn-NG
+	{0x1e05, 0x3640}, // gpe-Latn-GH
+	{0x1e0e, 0x368f}, // gpn-Latn-PG
+	{0x1e21, 0x3683}, // gqa-Latn-NG
+	{0x1e2e, 0x3616}, // gqn-Latn-BR
+	{0x1e32, 0x36af}, // gqr-Latn-TD
+	{0x1e41, 0x1554}, // gra-Deva-IN
+	{0x1e42, 0x3669}, // grb-Latn-LR
+	{0x1e43, 0x1d46}, // grc-Grek-GR
+	{0x1e44, 0x3683}, // grd-Latn-NG
+	{0x1e47, 0x368f}, // grg-Latn-PG
+	{0x1e48, 0x3683}, // grh-Latn-NG
+	{0x1e49, 0x369e}, // gri-Latn-SB
+	{0x1e4a, 0x3669}, // grj-Latn-LR
+	{0x1e4d, 0x367d}, // grm-Latn-MY
+	{0x1e51, 0x368f}, // grq-Latn-PG
+	{0x1e52, 0x22f},  // grr-Arab-DZ
+	{0x1e53, 0x3650}, // grs-Latn-ID
+	{0x1e54, 0x954},  // grt-Beng-IN
+	{0x1e55, 0x1835}, // gru-Ethi-ET
+	{0x1e56, 0x3669}, // grv-Latn-LR
+	{0x1e57, 0x368f}, // grw-Latn-PG
+	{0x1e58, 0x368f}, // grx-Latn-PG
+	{0x1e59, 0x3669}, // gry-Latn-LR
+	{0x1e5a, 0x368f}, // grz-Latn-PG
+	{0x1e6c, 0x36a6}, // gsl-Latn-SN
+	{0x1e6e, 0x368f}, // gsn-Latn-PG
+	{0x1e6f, 0x361e}, // gso-Latn-CF
+	{0x1e70, 0x368f}, // gsp-Latn-PG
+	{0x1e77, 0x3620}, // gsw-Latn-CH
+	{0x1e81, 0x3616}, // gta-Latn-BR
+	{0x1e95, 0x3609}, // gtu-Latn-AU
+	{0x1ea0, 0x1e54}, // gu-Gujr-IN
+	{0x1ea1, 0x3683}, // gua-Latn-NG
+	{0x1ea2, 0x3616}, // gub-Latn-BR
+	{0x1ea3, 0x3626}, // guc-Latn-CO
+	{0x1ea4, 0x3621}, // gud-Latn-CI
+	{0x1ea5, 0x3609}, // gue-Latn-AU
+	{0x1ea6, 0x3609}, // guf-Latn-AU
+	{0x1ea8, 0x3626}, // guh-Latn-CO
+	{0x1ea9, 0x3615}, // gui-Latn-BO
+	{0x1eab, 0x3635}, // guk-Latn-ET
+	{0x1eac, 0x36bf}, // gul-Latn-US
+	{0x1ead, 0x3626}, // gum-Latn-CO
+	{0x1eae, 0x3697}, // gun-Latn-PY
+	{0x1eaf, 0x3626}, // guo-Latn-CO
+	{0x1eb0, 0x3609}, // gup-Latn-AU
+	{0x1eb1, 0x3697}, // guq-Latn-PY
+	{0x1eb2, 0x3640}, // gur-Latn-GH
+	{0x1eb4, 0x3627}, // gut-Latn-CR
+	{0x1eb5, 0x36c3}, // guu-Latn-VE
+	{0x1eb7, 0x3613}, // guw-Latn-BJ
+	{0x1eb8, 0x360f}, // gux-Latn-BF
+	{0x1eba, 0x365d}, // guz-Latn-KE
+	{0x1ec0, 0x3653}, // gv-Latn-IM
+	{0x1ec1, 0x3697}, // gva-Latn-PY
+	{0x1ec3, 0x3616}, // gvc-Latn-BR
+	{0x1ec5, 0x368f}, // gve-Latn-PG
+	{0x1ec6, 0x368f}, // gvf-Latn-PG
+	{0x1eca, 0x3616}, // gvj-Latn-BR
+	{0x1ecc, 0x36af}, // gvl-Latn-TD
+	{0x1ecd, 0x3683}, // gvm-Latn-NG
+	{0x1ece, 0x3609}, // gvn-Latn-AU
+	{0x1ecf, 0x3616}, // gvo-Latn-BR
+	{0x1ed0, 0x3616}, // gvp-Latn-BR
+	{0x1ed2, 0x1587}, // gvr-Deva-NP
+	{0x1ed3, 0x368f}, // gvs-Latn-PG
+	{0x1ed9, 0x3609}, // gvy-Latn-AU
+	{0x1ee1, 0x3621}, // gwa-Latn-CI
+	{0x1ee2, 0x3683}, // gwb-Latn-NG
+	{0x1ee3, 0x291},  // gwc-Arab-PK
+	{0x1ee4, 0x3635}, // gwd-Latn-ET
+	{0x1ee5, 0x36bc}, // gwe-Latn-TZ
+	{0x1ee6, 0x291},  // gwf-Arab-PK
+	{0x1ee7, 0x3683}, // gwg-Latn-NG
+	{0x1ee9, 0x361c}, // gwi-Latn-CA
+	{0x1eea, 0x3619}, // gwj-Latn-BW
+	{0x1eed, 0x3609}, // gwm-Latn-AU
+	{0x1eee, 0x3683}, // gwn-Latn-NG
+	{0x1ef2, 0x36be}, // gwr-Latn-UG
+	{0x1ef4, 0x202},  // gwt-Arab-AF
+	{0x1ef5, 0x3609}, // gwu-Latn-AU
+	{0x1ef7, 0x3609}, // gww-Latn-AU
+	{0x1ef8, 0x3640}, // gwx-Latn-GH
+	{0x1f18, 0x3621}, // gxx-Latn-CI
+	{0x1f22, 0x368f}, // gyb-Latn-PG
+	{0x1f24, 0x3609}, // gyd-Latn-AU
+	{0x1f25, 0x3683}, // gye-Latn-NG
+	{0x1f26, 0x3609}, // gyf-Latn-AU
+	{0x1f27, 0x361e}, // gyg-Latn-CF
+	{0x1f29, 0x3624}, // gyi-Latn-CM
+	{0x1f2c, 0x3635}, // gyl-Latn-ET
+	{0x1f2d, 0x368c}, // gym-Latn-PA
+	{0x1f2e, 0x364a}, // gyn-Latn-GY
+	{0x1f2f, 0x1587}, // gyo-Deva-NP
+	{0x1f32, 0x3615}, // gyr-Latn-BO
+	{0x1f39, 0x3609}, // gyy-Latn-AU
+	{0x1f3a, 0x3683}, // gyz-Latn-NG
+	{0x1f41, 0x36a0}, // gza-Latn-SD
+	{0x1f49, 0x256},  // gzi-Arab-IR
+	{0x1f4e, 0x3650}, // gzn-Latn-ID
+	{0x2020, 0x3683}, // ha-Latn-NG
+	{0x2021, 0x36bf}, // haa-Latn-US
+	{0x2023, 0x256},  // hac-Arab-IR
+	{0x2024, 0x3650}, // had-Latn-ID
+	{0x2025, 0x3635}, // hae-Latn-ET
+	{0x2027, 0x3640}, // hag-Latn-GH
+	{0x2028, 0x368f}, // hah-Latn-PG
+	{0x2029, 0x361c}, // hai-Latn-CA
+	{0x202a, 0x3654}, // haj-Latn-IN
+	{0x202b, 0x2225}, // hak-Hans-CN
+	{0x202c, 0x36c5}, // hal-Latn-VN
+	{0x202d, 0x368f}, // ham-Latn-PG
+	{0x202e, 0x36bc}, // han-Latn-TZ
+	{0x202f, 0x368f}, // hao-Latn-PG
+	{0x2030, 0x3650}, // hap-Latn-ID
+	{0x2031, 0x36bc}, // haq-Latn-TZ
+	{0x2032, 0x1835}, // har-Ethi-ET
+	{0x2033, 0x361c}, // has-Latn-CA
+	{0x2036, 0x361d}, // hav-Latn-CD
+	{0x2037, 0x36bf}, // haw-Latn-US
+	{0x2038, 0x361c}, // hax-Latn-CA
+	{0x2039, 0x36bc}, // hay-Latn-TZ
+	{0x203a, 0x202},  // haz-Arab-AF
+	{0x2041, 0x361d}, // hba-Latn-CD
+	{0x2042, 0x3683}, // hbb-Latn-NG
+	{0x204e, 0x36a0}, // hbn-Latn-SD
+	{0x204f, 0x2452}, // hbo-Hebr-IL
+	{0x2055, 0x36b4}, // hbu-Latn-TL
+	{0x2068, 0x367c}, // hch-Latn-MX
+	{0x2099, 0x1835}, // hdy-Ethi-ET
+	{0x20a0, 0x2452}, // he-Hebr-IL
+	{0x20a4, 0x36af}, // hed-Latn-TD
+	{0x20a7, 0x3650}, // heg-Latn-ID
+	{0x20a8, 0x36bc}, // heh-Latn-TZ
+	{0x20a9, 0x361c}, // hei-Latn-CA
+	{0x20ad, 0x361d}, // hem-Latn-CD
+	{0x20ed, 0x367f}, // hgm-Latn-NA
+	{0x20f7, 0x368f}, // hgw-Latn-PG
+	{0x2109, 0x368f}, // hhi-Latn-PG
+	{0x2112, 0x36a6}, // hhr-Latn-SN
+	{0x2119, 0x368f}, // hhy-Latn-PG
+	{0x2120, 0x1554}, // hi-Deva-IN
+	{0x2121, 0x3683}, // hia-Latn-NG
+	{0x2122, 0x368d}, // hib-Latn-PE
+	{0x2124, 0x36bf}, // hid-Latn-US
+	{0x2126, 0x1537}, // hif-Deva-FJ
+	{0x2127, 0x3683}, // hig-Latn-NG
+	{0x2128, 0x368f}, // hih-Latn-PG
+	{0x2129, 0x6554}, // hii-Takr-IN
+	{0x212a, 0x3624}, // hij-Latn-CM
+	{0x212b, 0x3650}, // hik-Latn-ID
+	{0x212c, 0x3690}, // hil-Latn-PH
+	{0x212f, 0x3619}, // hio-Latn-BW
+	{0x2132, 0x3616}, // hir-Latn-BR
+	{0x2134, 0x76b8}, // hit-Xsux-TR
+	{0x2137, 0x36c6}, // hiw-Latn-VU
+	{0x2138, 0x3616}, // hix-Latn-BR
+	{0x2149, 0x3650}, // hji-Latn-ID
+	{0x2161, 0x36bc}, // hka-Latn-TZ
+	{0x2165, 0x361d}, // hke-Latn-CD
+	{0x2168, 0x254},  // hkh-Arab-IN
+	{0x216b, 0x368f}, // hkk-Latn-PG
+	{0x2181, 0x368f}, // hla-Latn-PG
+	{0x2182, 0x1554}, // hlb-Deva-IN
+	{0x2184, 0x36c5}, // hld-Latn-VN
+	{0x2194, 0x3674}, // hlt-Latn-MM
+	{0x2195, 0x25b8}, // hlu-Hluw-TR
+	{0x21a1, 0x3625}, // hma-Latn-CN
+	{0x21a2, 0x3673}, // hmb-Latn-ML
+	{0x21a4, 0x5425}, // hmd-Plrd-CN
+	{0x21a6, 0x36c5}, // hmf-Latn-VN
+	{0x21aa, 0xa25},  // hmj-Bopo-CN
+	{0x21ad, 0x3625}, // hmm-Latn-CN
+	{0x21ae, 0x3625}, // hmn-Latn-CN
+	{0x21b0, 0x3625}, // hmp-Latn-CN
+	{0x21b1, 0xa25},  // hmq-Bopo-CN
+	{0x21b2, 0x3654}, // hmr-Latn-IN
+	{0x21b3, 0x3625}, // hms-Latn-CN
+	{0x21b4, 0x368f}, // hmt-Latn-PG
+	{0x21b5, 0x3650}, // hmu-Latn-ID
+	{0x21b6, 0x36c5}, // hmv-Latn-VN
+	{0x21b7, 0x3625}, // hmw-Latn-CN
+	{0x21b9, 0x3625}, // hmy-Latn-CN
+	{0x21ba, 0x3625}, // hmz-Latn-CN
+	{0x21c1, 0x3624}, // hna-Latn-CM
+	{0x21c4, 0x291},  // hnd-Arab-PK
+	{0x21c5, 0x1554}, // hne-Deva-IN
+	{0x21c7, 0x3606}, // hng-Latn-AO
+	{0x21c8, 0x3619}, // hnh-Latn-BW
+	{0x21c9, 0x3625}, // hni-Latn-CN
+	{0x21ca, 0x26bf}, // hnj-Hmnp-US
+	{0x21cd, 0x2225}, // hnm-Hans-CN
+	{0x21ce, 0x3690}, // hnn-Latn-PH
+	{0x21cf, 0x291},  // hno-Arab-PK
+	{0x21d3, 0x36a8}, // hns-Latn-SR
+	{0x21e0, 0x368f}, // ho-Latn-PG
+	{0x21e1, 0x369e}, // hoa-Latn-SB
+	{0x21e2, 0x368f}, // hob-Latn-PG
+	{0x21e3, 0x1554}, // hoc-Deva-IN
+	{0x21e4, 0x3683}, // hod-Latn-NG
+	{0x21e5, 0x3683}, // hoe-Latn-NG
+	{0x21e8, 0x28b},  // hoh-Arab-OM
+	{0x21e9, 0x36bf}, // hoi-Latn-US
+	{0x21ea, 0x1554}, // hoj-Deva-IN
+	{0x21ec, 0x3606}, // hol-Latn-AO
+	{0x21ed, 0x36a9}, // hom-Latn-SS
+	{0x21ef, 0x361d}, // hoo-Latn-CD
+	{0x21f0, 0x36bf}, // hop-Latn-US
+	{0x21f2, 0x36af}, // hor-Latn-TD
+	{0x21f4, 0x368f}, // hot-Latn-PG
+	{0x21f6, 0x3650}, // hov-Latn-ID
+	{0x21f7, 0x2125}, // how-Hani-CN
+	{0x21f9, 0x1554}, // hoy-Deva-IN
+	{0x220f, 0x4774}, // hpo-Mymr-MM
+	{0x2240, 0x364d}, // hr-Latn-HR
+	{0x2241, 0x3654}, // hra-Latn-IN
+	{0x2243, 0x368f}, // hrc-Latn-PG
+	{0x2245, 0x36c5}, // hre-Latn-VN
+	{0x224b, 0x3650}, // hrk-Latn-ID
+	{0x224d, 0x3625}, // hrm-Latn-CN
+	{0x224f, 0x36c5}, // hro-Latn-VN
+	{0x2250, 0x3609}, // hrp-Latn-AU
+	{0x2254, 0x63b8}, // hrt-Syrc-TR
+	{0x2255, 0x3654}, // hru-Latn-IN
+	{0x2257, 0x368f}, // hrw-Latn-PG
+	{0x2258, 0x3616}, // hrx-Latn-BR
+	{0x225a, 0x256},  // hrz-Arab-IR
+	{0x2262, 0x362d}, // hsb-Latn-DE
+	{0x226e, 0x2225}, // hsn-Hans-CN
+	{0x2273, 0x28b},  // hss-Arab-OM
+	{0x2280, 0x364e}, // ht-Latn-HT
+	{0x2289, 0x3650}, // hti-Latn-ID
+	{0x228f, 0x3626}, // hto-Latn-CO
+	{0x2293, 0x36bc}, // hts-Latn-TZ
+	{0x2295, 0x3650}, // htu-Latn-ID
+	{0x2298, 0x76b8}, // htx-Xsux-TR
+	{0x22a0, 0x364f}, // hu-Latn-HU
+	{0x22a2, 0x368d}, // hub-Latn-PE
+	{0x22a3, 0x3619}, // huc-Latn-BW
+	{0x22a4, 0x3650}, // hud-Latn-ID
+	{0x22a5, 0x367c}, // hue-Latn-MX
+	{0x22a6, 0x368f}, // huf-Latn-PG
+	{0x22a7, 0x368d}, // hug-Latn-PE
+	{0x22a8, 0x3623}, // huh-Latn-CL
+	{0x22a9, 0x368f}, // hui-Latn-PG
+	{0x22ab, 0x3650}, // huk-Latn-ID
+	{0x22ac, 0x368f}, // hul-Latn-PG
+	{0x22ad, 0x361d}, // hum-Latn-CD
+	{0x22b0, 0x36bf}, // hup-Latn-US
+	{0x22b2, 0x361c}, // hur-Latn-CA
+	{0x22b3, 0x367c}, // hus-Latn-MX
+	{0x22b4, 0x1587}, // hut-Deva-NP
+	{0x22b5, 0x368d}, // huu-Latn-PE
+	{0x22b6, 0x367c}, // huv-Latn-MX
+	{0x22b7, 0x3650}, // huw-Latn-ID
+	{0x22b8, 0x368d}, // hux-Latn-PE
+	{0x22b9, 0x2452}, // huy-Hebr-IL
+	{0x22ba, 0x149b}, // huz-Cyrl-RU
+	{0x22c3, 0x364e}, // hvc-Latn-HT
+	{0x22c5, 0x367c}, // hve-Latn-MX
+	{0x22cb, 0x3680}, // hvk-Latn-NC
+	{0x22ce, 0x3650}, // hvn-Latn-ID
+	{0x22d6, 0x367c}, // hvv-Latn-MX
+	{0x22e1, 0x3621}, // hwa-Latn-CI
+	{0x22e3, 0x36bf}, // hwc-Latn-US
+	{0x22ef, 0x3683}, // hwo-Latn-NG
+	{0x2320, 0x405},  // hy-Armn-AM
+	{0x2321, 0x3624}, // hya-Latn-CM
+	{0x2337, 0x405},  // hyw-Armn-AM
+	{0x2340, 0x367f}, // hz-Latn-NA
+	{0x2420, 0x3600}, // ia-Latn-001
+	{0x2429, 0x3680}, // iai-Latn-NC
+	{0x242e, 0x368f}, // ian-Latn-PG
+	{0x2432, 0x368f}, // iar-Latn-PG
+	{0x2441, 0x367d}, // iba-Latn-MY
+	{0x2442, 0x3683}, // ibb-Latn-NG
+	{0x2444, 0x3609}, // ibd-Latn-AU
+	{0x2445, 0x3683}, // ibe-Latn-NG
+	{0x2447, 0x3690}, // ibg-Latn-PH
+	{0x2448, 0x36c5}, // ibh-Latn-VN
+	{0x244c, 0x3690}, // ibl-Latn-PH
+	{0x244d, 0x3683}, // ibm-Latn-NG
+	{0x244e, 0x3683}, // ibn-Latn-NG
+	{0x2452, 0x3683}, // ibr-Latn-NG
+	{0x2455, 0x3650}, // ibu-Latn-ID
+	{0x2459, 0x3683}, // iby-Latn-NG
+	{0x2461, 0x3613}, // ica-Latn-BJ
+	{0x2468, 0x3683}, // ich-Latn-NG
+	{0x2472, 0x3626}, // icr-Latn-CO
+	{0x2480, 0x3650}, // id-Latn-ID
+	{0x2481, 0x365d}, // ida-Latn-KE
+	{0x2482, 0x3654}, // idb-Latn-IN
+	{0x2483, 0x3683}, // idc-Latn-NG
+	{0x2484, 0x3613}, // idd-Latn-BJ
+	{0x2485, 0x3683}, // ide-Latn-NG
+	{0x2489, 0x368f}, // idi-Latn-PG
+	{0x2492, 0x36a9}, // idr-Latn-SS
+	{0x2493, 0x3683}, // ids-Latn-NG
+	{0x2494, 0x36b4}, // idt-Latn-TL
+	{0x2495, 0x3683}, // idu-Latn-NG
+	{0x24a0, 0x3631}, // ie-Latn-EE
+	{0x24c1, 0x3690}, // ifa-Latn-PH
+	{0x24c2, 0x3690}, // ifb-Latn-PH
+	{0x24c5, 0x36b0}, // ife-Latn-TG
+	{0x24c6, 0x36c6}, // iff-Latn-VU
+	{0x24cb, 0x3690}, // ifk-Latn-PH
+	{0x24cd, 0x361f}, // ifm-Latn-CG
+	{0x24d5, 0x3690}, // ifu-Latn-PH
+	{0x24d9, 0x3690}, // ify-Latn-PH
+	{0x24e0, 0x3683}, // ig-Latn-NG
+	{0x24e2, 0x3683}, // igb-Latn-NG
+	{0x24e5, 0x3683}, // ige-Latn-NG
+	{0x24e7, 0x368f}, // igg-Latn-PG
+	{0x24ec, 0x3683}, // igl-Latn-NG
+	{0x24ed, 0x368f}, // igm-Latn-PG
+	{0x24ee, 0x3615}, // ign-Latn-BO
+	{0x24ef, 0x368f}, // igo-Latn-PG
+	{0x24f3, 0x3600}, // igs-Latn-001
+	{0x24f7, 0x3683}, // igw-Latn-NG
+	{0x2502, 0x3650}, // ihb-Latn-ID
+	{0x2509, 0x3683}, // ihi-Latn-NG
+	{0x2510, 0x3650}, // ihp-Latn-ID
+	{0x2517, 0x3609}, // ihw-Latn-AU
+	{0x2520, 0x7725}, // ii-Yiii-CN
+	{0x252e, 0x3609}, // iin-Latn-AU
+	{0x2543, 0x3683}, // ijc-Latn-NG
+	{0x2545, 0x3683}, // ije-Latn-NG
+	{0x254a, 0x3613}, // ijj-Latn-BJ
+	{0x254e, 0x3683}, // ijn-Latn-NG
+	{0x2553, 0x3683}, // ijs-Latn-NG
+	{0x2560, 0x36bf}, // ik-Latn-US
+	{0x2568, 0x3683}, // ikh-Latn-NG
+	{0x2569, 0x3683}, // iki-Latn-NG
+	{0x256b, 0x3683}, // ikk-Latn-NG
+	{0x256c, 0x3683}, // ikl-Latn-NG
+	{0x256f, 0x3683}, // iko-Latn-NG
+	{0x2570, 0x3683}, // ikp-Latn-NG
+	{0x2572, 0x3609}, // ikr-Latn-AU
+	{0x2574, 0x361c}, // ikt-Latn-CA
+	{0x2576, 0x3683}, // ikv-Latn-NG
+	{0x2577, 0x3683}, // ikw-Latn-NG
+	{0x2578, 0x36be}, // ikx-Latn-UG
+	{0x257a, 0x36bc}, // ikz-Latn-TZ
+	{0x2581, 0x3650}, // ila-Latn-ID
+	{0x2582, 0x36cd}, // ilb-Latn-ZM
+	{0x2587, 0x3609}, // ilg-Latn-AU
+	{0x2589, 0x3625}, // ili-Latn-CN
+	{0x258b, 0x3690}, // ilk-Latn-PH
+	{0x258d, 0x367d}, // ilm-Latn-MY
+	{0x258f, 0x3690}, // ilo-Latn-PH
+	{0x2590, 0x3690}, // ilp-Latn-PH
+	{0x2595, 0x3650}, // ilu-Latn-ID
+	{0x2596, 0x3683}, // ilv-Latn-NG
+	{0x25a9, 0x368f}, // imi-Latn-PG
+	{0x25ac, 0x36bf}, // iml-Latn-US
+	{0x25ae, 0x368f}, // imn-Latn-PG
+	{0x25af, 0x368f}, // imo-Latn-PG
+	{0x25b2, 0x3650}, // imr-Latn-ID
+	{0x25b3, 0x3658}, // ims-Latn-IT
+	{0x25b4, 0x36a9}, // imt-Latn-SS
+	{0x25b9, 0x3bb8}, // imy-Lyci-TR
+	{0x25c2, 0x3626}, // inb-Latn-CO
+	{0x25c7, 0x36bf}, // ing-Latn-US
+	{0x25c8, 0x149b}, // inh-Cyrl-RU
+	{0x25ca, 0x3626}, // inj-Latn-CO
+	{0x25ce, 0x3690}, // inn-Latn-PH
+	{0x25cf, 0x368f}, // ino-Latn-PG
+	{0x25d0, 0x368d}, // inp-Latn-PE
+	{0x25d4, 0x4774}, // int-Mymr-MM
+	{0x25da, 0x36bf}, // inz-Latn-US
+	{0x25e0, 0x3600}, // io-Latn-001
+	{0x25f2, 0x1835}, // ior-Ethi-ET
+	{0x25f5, 0x368f}, // iou-Latn-PG
+	{0x25f7, 0x36bf}, // iow-Latn-US
+	{0x2609, 0x368f}, // ipi-Latn-PG
+	{0x260f, 0x368f}, // ipo-Latn-PG
+	{0x2635, 0x368d}, // iqu-Latn-PE
+	{0x2637, 0x3683}, // iqw-Latn-NG
+	{0x2645, 0x3650}, // ire-Latn-ID
+	{0x2648, 0x3650}, // irh-Latn-ID
+	{0x2649, 0x3683}, // iri-Latn-NG
+	{0x264b, 0x36bc}, // irk-Latn-TZ
+	{0x264e, 0x3616}, // irn-Latn-BR
+	{0x2655, 0x6854}, // iru-Taml-IN
+	{0x2658, 0x3650}, // irx-Latn-ID
+	{0x2659, 0x3690}, // iry-Latn-PH
+	{0x2660, 0x3657}, // is-Latn-IS
+	{0x2661, 0x368f}, // isa-Latn-PG
+	{0x2663, 0x368d}, // isc-Latn-PE
+	{0x2664, 0x3690}, // isd-Latn-PH
+	{0x2668, 0x3683}, // ish-Latn-NG
+	{0x2669, 0x3683}, // isi-Latn-NG
+	{0x266b, 0x202},  // isk-Arab-AF
+	{0x266d, 0x3650}, // ism-Latn-ID
+	{0x266e, 0x36bc}, // isn-Latn-TZ
+	{0x266f, 0x3683}, // iso-Latn-NG
+	{0x2674, 0x364d}, // ist-Latn-HR
+	{0x2675, 0x3624}, // isu-Latn-CM
+	{0x2676, 0x3600}, // isv-Latn-001
+	{0x2680, 0x3658}, // it-Latn-IT
+	{0x2682, 0x3690}, // itb-Latn-PH
+	{0x2684, 0x3650}, // itd-Latn-ID
+	{0x2685, 0x3615}, // ite-Latn-BO
+	{0x2689, 0x3690}, // iti-Latn-PH
+	{0x268b, 0x2458}, // itk-Hebr-IT
+	{0x268c, 0x149b}, // itl-Cyrl-RU
+	{0x268d, 0x3683}, // itm-Latn-NG
+	{0x268f, 0x3615}, // ito-Latn-BO
+	{0x2692, 0x368f}, // itr-Latn-PG
+	{0x2693, 0x3683}, // its-Latn-NG
+	{0x2694, 0x3690}, // itt-Latn-PH
+	{0x2696, 0x3690}, // itv-Latn-PH
+	{0x2697, 0x3683}, // itw-Latn-NG
+	{0x2698, 0x3650}, // itx-Latn-ID
+	{0x2699, 0x3690}, // ity-Latn-PH
+	{0x269a, 0x3647}, // itz-Latn-GT
+	{0x26a0, 0xd1c},  // iu-Cans-CA
+	{0x26ad, 0x3625}, // ium-Latn-CN
+	{0x26c2, 0x3690}, // ivb-Latn-PH
+	{0x26d6, 0x3690}, // ivv-Latn-PH
+	{0x26eb, 0x3690}, // iwk-Latn-PH
+	{0x26ed, 0x368f}, // iwm-Latn-PG
+	{0x26ef, 0x3650}, // iwo-Latn-ID
+	{0x26f3, 0x368f}, // iws-Latn-PG
+	{0x2703, 0x367c}, // ixc-Latn-MX
+	{0x270c, 0x3647}, // ixl-Latn-GT
+	{0x2721, 0x3683}, // iya-Latn-NG
+	{0x272f, 0x3624}, // iyo-Latn-CM
+	{0x2738, 0x361f}, // iyx-Latn-CG
+	{0x2748, 0x369b}, // izh-Latn-RU
+	{0x274d, 0x3683}, // izm-Latn-NG
+	{0x2752, 0x3683}, // izr-Latn-NG
+	{0x275a, 0x3683}, // izz-Latn-NG
+	{0x2820, 0x295c}, // ja-Jpan-JP
+	{0x2821, 0x3616}, // jaa-Latn-BR
+	{0x2822, 0x3683}, // jab-Latn-NG
+	{0x2823, 0x3647}, // jac-Latn-GT
+	{0x2824, 0x243},  // jad-Arab-GN
+	{0x2825, 0x368f}, // jae-Latn-PG
+	{0x2826, 0x3683}, // jaf-Latn-NG
+	{0x2828, 0x367d}, // jah-Latn-MY
+	{0x282a, 0x369e}, // jaj-Latn-SB
+	{0x282b, 0x367d}, // jak-Latn-MY
+	{0x282c, 0x3650}, // jal-Latn-ID
+	{0x282d, 0x365a}, // jam-Latn-JM
+	{0x282e, 0x3609}, // jan-Latn-AU
+	{0x282f, 0x3609}, // jao-Latn-AU
+	{0x2831, 0x3650}, // jaq-Latn-ID
+	{0x2833, 0x3680}, // jas-Latn-NC
+	{0x2834, 0x202},  // jat-Arab-AF
+	{0x2835, 0x3650}, // jau-Latn-ID
+	{0x2838, 0x3650}, // jax-Latn-ID
+	{0x2839, 0x3609}, // jay-Latn-AU
+	{0x283a, 0x3680}, // jaz-Latn-NC
+	{0x2845, 0x2452}, // jbe-Hebr-IL
+	{0x2849, 0x3609}, // jbi-Latn-AU
+	{0x284a, 0x3650}, // jbj-Latn-ID
+	{0x284b, 0x368f}, // jbk-Latn-PG
+	{0x284d, 0x3683}, // jbm-Latn-NG
+	{0x284e, 0x26d},  // jbn-Arab-LY
+	{0x284f, 0x3600}, // jbo-Latn-001
+	{0x2852, 0x3650}, // jbr-Latn-ID
+	{0x2854, 0x3616}, // jbt-Latn-BR
+	{0x2855, 0x3624}, // jbu-Latn-CM
+	{0x2857, 0x3609}, // jbw-Latn-AU
+	{0x2874, 0x14bd}, // jct-Cyrl-UA
+	{0x2881, 0x6f54}, // jda-Tibt-IN
+	{0x2887, 0x291},  // jdg-Arab-PK
+	{0x2894, 0x149b}, // jdt-Cyrl-RU
+	{0x28a2, 0x368d}, // jeb-Latn-PE
+	{0x28a5, 0x1587}, // jee-Deva-NP
+	{0x28a8, 0x36c5}, // jeh-Latn-VN
+	{0x28a9, 0x3650}, // jei-Latn-ID
+	{0x28ab, 0x3621}, // jek-Latn-CI
+	{0x28ac, 0x3650}, // jel-Latn-ID
+	{0x28ae, 0x3683}, // jen-Latn-NG
+	{0x28b2, 0x3683}, // jer-Latn-NG
+	{0x28b4, 0x368f}, // jet-Latn-PG
+	{0x28b5, 0x36af}, // jeu-Latn-TD
+	{0x28e2, 0x361d}, // jgb-Latn-CD
+	{0x28e5, 0x193e}, // jge-Geor-GE
+	{0x28eb, 0x3683}, // jgk-Latn-NG
+	{0x28ef, 0x3624}, // jgo-Latn-CM
+	{0x2909, 0x367d}, // jhi-Latn-MY
+	{0x2921, 0x3624}, // jia-Latn-CM
+	{0x2922, 0x3683}, // jib-Latn-NG
+	{0x2923, 0x364c}, // jic-Latn-HN
+	{0x2924, 0x3683}, // jid-Latn-NG
+	{0x2925, 0x3683}, // jie-Latn-NG
+	{0x2927, 0x3609}, // jig-Latn-AU
+	{0x292c, 0x368f}, // jil-Latn-PG
+	{0x292d, 0x3624}, // jim-Latn-CM
+	{0x2934, 0x36bc}, // jit-Latn-TZ
+	{0x2935, 0x3625}, // jiu-Latn-CN
+	{0x2936, 0x3630}, // jiv-Latn-EC
+	{0x2939, 0x3625}, // jiy-Latn-CN
+	{0x2945, 0x2062}, // jje-Hang-KR
+	{0x2952, 0x3683}, // jjr-Latn-NG
+	{0x2961, 0x3650}, // jka-Latn-ID
+	{0x296d, 0x3674}, // jkm-Latn-MM
+	{0x296f, 0x368f}, // jko-Latn-PG
+	{0x2970, 0x4774}, // jkp-Mymr-MM
+	{0x2975, 0x3683}, // jku-Latn-NG
+	{0x2985, 0x36a0}, // jle-Latn-SD
+	{0x29a1, 0x368f}, // jma-Latn-PG
+	{0x29a2, 0x3683}, // jmb-Latn-NG
+	{0x29a3, 0x36bc}, // jmc-Latn-TZ
+	{0x29a4, 0x3650}, // jmd-Latn-ID
+	{0x29a9, 0x3683}, // jmi-Latn-NG
+	{0x29ac, 0x1587}, // jml-Deva-NP
+	{0x29ae, 0x3674}, // jmn-Latn-MM
+	{0x29b2, 0x3640}, // jmr-Latn-GH
+	{0x29b3, 0x3683}, // jms-Latn-NG
+	{0x29b7, 0x368f}, // jmw-Latn-PG
+	{0x29b8, 0x367c}, // jmx-Latn-MX
+	{0x29c1, 0x6554}, // jna-Takr-IN
+	{0x29c4, 0x291},  // jnd-Arab-PK
+	{0x29c7, 0x3609}, // jng-Latn-AU
+	{0x29c9, 0x3683}, // jni-Latn-NG
+	{0x29ca, 0x3635}, // jnj-Latn-ET
+	{0x29cc, 0x1554}, // jnl-Deva-IN
+	{0x29d3, 0x1554}, // jns-Deva-IN
+	{0x29e2, 0x361d}, // job-Latn-CD
+	{0x29e4, 0x3621}, // jod-Latn-CI
+	{0x29e7, 0x291},  // jog-Arab-PK
+	{0x29f2, 0x3615}, // jor-Latn-BO
+	{0x29f7, 0x3673}, // jow-Latn-ML
+	{0x2a01, 0x2494}, // jpa-Hebr-PS
+	{0x2a12, 0x2452}, // jpr-Hebr-IL
+	{0x2a32, 0x368d}, // jqr-Latn-PE
+	{0x2a41, 0x36c5}, // jra-Latn-VN
+	{0x2a42, 0x2452}, // jrb-Hebr-IL
+	{0x2a52, 0x3683}, // jrr-Latn-NG
+	{0x2a54, 0x3683}, // jrt-Latn-NG
+	{0x2a55, 0x36c3}, // jru-Latn-VE
+	{0x2aa1, 0x3616}, // jua-Latn-BR
+	{0x2aa2, 0x3683}, // jub-Latn-NG
+	{0x2aa3, 0x2a25}, // juc-Jurc-CN
+	{0x2aa4, 0x3621}, // jud-Latn-CI
+	{0x2aa8, 0x3683}, // juh-Latn-NG
+	{0x2aa9, 0x3609}, // jui-Latn-AU
+	{0x2aab, 0x3683}, // juk-Latn-NG
+	{0x2aac, 0x1587}, // jul-Deva-NP
+	{0x2aad, 0x36a0}, // jum-Latn-SD
+	{0x2aae, 0x4e54}, // jun-Orya-IN
+	{0x2aaf, 0x3683}, // juo-Latn-NG
+	{0x2ab0, 0x3616}, // jup-Latn-BR
+	{0x2ab2, 0x3616}, // jur-Latn-BR
+	{0x2ab4, 0x362e}, // jut-Latn-DK
+	{0x2ab5, 0x3683}, // juu-Latn-NG
+	{0x2ab7, 0x3683}, // juw-Latn-NG
+	{0x2ab9, 0x4e54}, // juy-Orya-IN
+	{0x2ac0, 0x3650}, // jv-Latn-ID
+	{0x2ac4, 0x3650}, // jvd-Latn-ID
+	{0x2ace, 0x36a8}, // jvn-Latn-SR
+	{0x2ae9, 0x3640}, // jwi-Latn-GH
+	{0x2b21, 0x6f25}, // jya-Tibt-CN
+	{0x2b25, 0x2452}, // jye-Hebr-IL
+	{0x2b39, 0x36af}, // jyy-Latn-TD
+	{0x2c20, 0x193e}, // ka-Geor-GE
+	{0x2c21, 0x14c0}, // kaa-Cyrl-UZ
+	{0x2c22, 0x362f}, // kab-Latn-DZ
+	{0x2c23, 0x3674}, // kac-Latn-MM
+	{0x2c24, 0x3683}, // kad-Latn-NG
+	{0x2c27, 0x367d}, // kag-Latn-MY
+	{0x2c28, 0x361e}, // kah-Latn-CF
+	{0x2c29, 0x3683}, // kai-Latn-NG
+	{0x2c2a, 0x3683}, // kaj-Latn-NG
+	{0x2c2b, 0x3690}, // kak-Latn-PH
+	{0x2c2d, 0x365d}, // kam-Latn-KE
+	{0x2c2f, 0x3673}, // kao-Latn-ML
+	{0x2c30, 0x149b}, // kap-Cyrl-RU
+	{0x2c31, 0x368d}, // kaq-Latn-PE
+	{0x2c36, 0x3616}, // kav-Latn-BR
+	{0x2c37, 0x650},  // kaw-Bali-ID
+	{0x2c38, 0x3650}, // kax-Latn-ID
+	{0x2c39, 0x3616}, // kay-Latn-BR
+	{0x2c41, 0x3609}, // kba-Latn-AU
+	{0x2c42, 0x3616}, // kbb-Latn-BR
+	{0x2c43, 0x3616}, // kbc-Latn-BR
+	{0x2c44, 0x149b}, // kbd-Cyrl-RU
+	{0x2c45, 0x3609}, // kbe-Latn-AU
+	{0x2c47, 0x6f54}, // kbg-Tibt-IN
+	{0x2c48, 0x3626}, // kbh-Latn-CO
+	{0x2c49, 0x3650}, // kbi-Latn-ID
+	{0x2c4a, 0x361d}, // kbj-Latn-CD
+	{0x2c4b, 0x368f}, // kbk-Latn-PG
+	{0x2c4c, 0x36af}, // kbl-Latn-TD
+	{0x2c4d, 0x368f}, // kbm-Latn-PG
+	{0x2c4e, 0x361e}, // kbn-Latn-CF
+	{0x2c4f, 0x36a9}, // kbo-Latn-SS
+	{0x2c50, 0x36b0}, // kbp-Latn-TG
+	{0x2c51, 0x368f}, // kbq-Latn-PG
+	{0x2c52, 0x3635}, // kbr-Latn-ET
+	{0x2c53, 0x363b}, // kbs-Latn-GA
+	{0x2c54, 0x368f}, // kbt-Latn-PG
+	{0x2c55, 0x291},  // kbu-Arab-PK
+	{0x2c56, 0x3650}, // kbv-Latn-ID
+	{0x2c57, 0x368f}, // kbw-Latn-PG
+	{0x2c58, 0x368f}, // kbx-Latn-PG
+	{0x2c59, 0x281},  // kby-Arab-NE
+	{0x2c5a, 0x3683}, // kbz-Latn-NG
+	{0x2c61, 0x149b}, // kca-Cyrl-RU
+	{0x2c62, 0x368f}, // kcb-Latn-PG
+	{0x2c63, 0x3683}, // kcc-Latn-NG
+	{0x2c64, 0x3650}, // kcd-Latn-ID
+	{0x2c65, 0x3683}, // kce-Latn-NG
+	{0x2c66, 0x3683}, // kcf-Latn-NG
+	{0x2c67, 0x3683}, // kcg-Latn-NG
+	{0x2c68, 0x3683}, // kch-Latn-NG
+	{0x2c69, 0x3683}, // kci-Latn-NG
+	{0x2c6a, 0x3649}, // kcj-Latn-GW
+	{0x2c6b, 0x36ce}, // kck-Latn-ZW
+	{0x2c6c, 0x368f}, // kcl-Latn-PG
+	{0x2c6d, 0x361e}, // kcm-Latn-CF
+	{0x2c6e, 0x36be}, // kcn-Latn-UG
+	{0x2c6f, 0x368f}, // kco-Latn-PG
+	{0x2c70, 0x36a0}, // kcp-Latn-SD
+	{0x2c71, 0x3683}, // kcq-Latn-NG
+	{0x2c73, 0x3683}, // kcs-Latn-NG
+	{0x2c74, 0x368f}, // kct-Latn-PG
+	{0x2c75, 0x36bc}, // kcu-Latn-TZ
+	{0x2c76, 0x361d}, // kcv-Latn-CD
+	{0x2c77, 0x361d}, // kcw-Latn-CD
+	{0x2c79, 0x22f},  // kcy-Arab-DZ
+	{0x2c7a, 0x36bc}, // kcz-Latn-TZ
+	{0x2c81, 0x3609}, // kda-Latn-AU
+	{0x2c83, 0x36bc}, // kdc-Latn-TZ
+	{0x2c84, 0x3609}, // kdd-Latn-AU
+	{0x2c85, 0x36bc}, // kde-Latn-TZ
+	{0x2c86, 0x368f}, // kdf-Latn-PG
+	{0x2c87, 0x361d}, // kdg-Latn-CD
+	{0x2c88, 0x36b0}, // kdh-Latn-TG
+	{0x2c89, 0x36be}, // kdi-Latn-UG
+	{0x2c8a, 0x36be}, // kdj-Latn-UG
+	{0x2c8b, 0x3680}, // kdk-Latn-NC
+	{0x2c8c, 0x3683}, // kdl-Latn-NG
+	{0x2c8d, 0x3683}, // kdm-Latn-NG
+	{0x2c8e, 0x36ce}, // kdn-Latn-ZW
+	{0x2c90, 0x3683}, // kdp-Latn-NG
+	{0x2c91, 0x954},  // kdq-Beng-IN
+	{0x2c92, 0x366a}, // kdr-Latn-LT
+	{0x2c94, 0x6eb1}, // kdt-Thai-TH
+	{0x2c97, 0x3650}, // kdw-Latn-ID
+	{0x2c98, 0x3683}, // kdx-Latn-NG
+	{0x2c99, 0x3650}, // kdy-Latn-ID
+	{0x2c9a, 0x3624}, // kdz-Latn-CM
+	{0x2ca1, 0x3629}, // kea-Latn-CV
+	{0x2ca2, 0x363b}, // keb-Latn-GA
+	{0x2ca3, 0x36a0}, // kec-Latn-SD
+	{0x2ca4, 0x36bc}, // ked-Latn-TZ
+	{0x2ca5, 0x36bf}, // kee-Latn-US
+	{0x2ca6, 0x36b0}, // kef-Latn-TG
+	{0x2ca7, 0x36a0}, // keg-Latn-SD
+	{0x2ca8, 0x368f}, // keh-Latn-PG
+	{0x2ca9, 0x3650}, // kei-Latn-ID
+	{0x2cab, 0x3647}, // kek-Latn-GT
+	{0x2cac, 0x361d}, // kel-Latn-CD
+	{0x2cad, 0x36b4}, // kem-Latn-TL
+	{0x2cae, 0x3624}, // ken-Latn-CM
+	{0x2caf, 0x36be}, // keo-Latn-UG
+	{0x2cb2, 0x36af}, // ker-Latn-TD
+	{0x2cb3, 0x3683}, // kes-Latn-NG
+	{0x2cb4, 0x149b}, // ket-Cyrl-RU
+	{0x2cb5, 0x36b0}, // keu-Latn-TG
+	{0x2cb6, 0x4254}, // kev-Mlym-IN
+	{0x2cb7, 0x368f}, // kew-Latn-PG
+	{0x2cb8, 0x1554}, // kex-Deva-IN
+	{0x2cb9, 0x6b54}, // key-Telu-IN
+	{0x2cba, 0x3683}, // kez-Latn-NG
+	{0x2cc1, 0x3054}, // kfa-Knda-IN
+	{0x2cc2, 0x1554}, // kfb-Deva-IN
+	{0x2cc3, 0x6b54}, // kfc-Telu-IN
+	{0x2cc4, 0x3054}, // kfd-Knda-IN
+	{0x2cc5, 0x6854}, // kfe-Taml-IN
+	{0x2cc6, 0x3654}, // kff-Latn-IN
+	{0x2cc7, 0x3054}, // kfg-Knda-IN
+	{0x2cc8, 0x4254}, // kfh-Mlym-IN
+	{0x2cc9, 0x6854}, // kfi-Taml-IN
+	{0x2ccb, 0x1554}, // kfk-Deva-IN
+	{0x2ccc, 0x3624}, // kfl-Latn-CM
+	{0x2ccd, 0x256},  // kfm-Arab-IR
+	{0x2cce, 0x3624}, // kfn-Latn-CM
+	{0x2ccf, 0x3621}, // kfo-Latn-CI
+	{0x2cd0, 0x1554}, // kfp-Deva-IN
+	{0x2cd1, 0x1554}, // kfq-Deva-IN
+	{0x2cd2, 0x1554}, // kfr-Deva-IN
+	{0x2cd3, 0x1554}, // kfs-Deva-IN
+	{0x2cd5, 0x1554}, // kfu-Deva-IN
+	{0x2cd6, 0x3654}, // kfv-Latn-IN
+	{0x2cd7, 0x3654}, // kfw-Latn-IN
+	{0x2cd8, 0x1554}, // kfx-Deva-IN
+	{0x2cd9, 0x1554}, // kfy-Deva-IN
+	{0x2cda, 0x360f}, // kfz-Latn-BF
+	{0x2ce0, 0x361d}, // kg-Latn-CD
+	{0x2ce1, 0x3621}, // kga-Latn-CI
+	{0x2ce2, 0x3650}, // kgb-Latn-ID
+	{0x2ce5, 0x3650}, // kge-Latn-ID
+	{0x2ce6, 0x368f}, // kgf-Latn-PG
+	{0x2cea, 0x1587}, // kgj-Deva-NP
+	{0x2ceb, 0x3616}, // kgk-Latn-BR
+	{0x2cec, 0x3609}, // kgl-Latn-AU
+	{0x2cef, 0x36a0}, // kgo-Latn-SD
+	{0x2cf0, 0x3616}, // kgp-Latn-BR
+	{0x2cf1, 0x3650}, // kgq-Latn-ID
+	{0x2cf2, 0x3650}, // kgr-Latn-ID
+	{0x2cf3, 0x3609}, // kgs-Latn-AU
+	{0x2cf4, 0x3683}, // kgt-Latn-NG
+	{0x2cf5, 0x368f}, // kgu-Latn-PG
+	{0x2cf6, 0x3650}, // kgv-Latn-ID
+	{0x2cf7, 0x3650}, // kgw-Latn-ID
+	{0x2cf8, 0x3650}, // kgx-Latn-ID
+	{0x2cf9, 0x6f87}, // kgy-Tibt-NP
+	{0x2d01, 0x3654}, // kha-Latn-IN
+	{0x2d02, 0x6725}, // khb-Talu-CN
+	{0x2d03, 0x3650}, // khc-Latn-ID
+	{0x2d04, 0x3650}, // khd-Latn-ID
+	{0x2d05, 0x3650}, // khe-Latn-ID
+	{0x2d06, 0x6e65}, // khf-Thai-LA
+	{0x2d07, 0x6f25}, // khg-Tibt-CN
+	{0x2d08, 0x3650}, // khh-Latn-ID
+	{0x2d0a, 0x3683}, // khj-Latn-NG
+	{0x2d0c, 0x368f}, // khl-Latn-PG
+	{0x2d0e, 0x1554}, // khn-Deva-IN
+	{0x2d0f, 0xb56},  // kho-Brah-IR
+	{0x2d10, 0x3650}, // khp-Latn-ID
+	{0x2d11, 0x3673}, // khq-Latn-ML
+	{0x2d12, 0x3654}, // khr-Latn-IN
+	{0x2d13, 0x368f}, // khs-Latn-PG
+	{0x2d14, 0x4754}, // kht-Mymr-IN
+	{0x2d15, 0x3606}, // khu-Latn-AO
+	{0x2d16, 0x149b}, // khv-Cyrl-RU
+	{0x2d17, 0x291},  // khw-Arab-PK
+	{0x2d18, 0x361d}, // khx-Latn-CD
+	{0x2d19, 0x361d}, // khy-Latn-CD
+	{0x2d1a, 0x368f}, // khz-Latn-PG
+	{0x2d20, 0x365d}, // ki-Latn-KE
+	{0x2d21, 0x36af}, // kia-Latn-TD
+	{0x2d22, 0x36a0}, // kib-Latn-SD
+	{0x2d23, 0x36bf}, // kic-Latn-US
+	{0x2d24, 0x3624}, // kid-Latn-CM
+	{0x2d25, 0x36af}, // kie-Latn-TD
+	{0x2d26, 0x1587}, // kif-Deva-NP
+	{0x2d27, 0x3650}, // kig-Latn-ID
+	{0x2d28, 0x368f}, // kih-Latn-PG
+	{0x2d29, 0x36bf}, // kii-Latn-US
+	{0x2d2a, 0x368f}, // kij-Latn-PG
+	{0x2d2c, 0x3683}, // kil-Latn-NG
+	{0x2d2d, 0x149b}, // kim-Cyrl-RU
+	{0x2d2f, 0x36bf}, // kio-Latn-US
+	{0x2d30, 0x1587}, // kip-Deva-NP
+	{0x2d31, 0x3650}, // kiq-Latn-ID
+	{0x2d33, 0x368f}, // kis-Latn-PG
+	{0x2d34, 0x368f}, // kit-Latn-PG
+	{0x2d35, 0x36b8}, // kiu-Latn-TR
+	{0x2d36, 0x36bc}, // kiv-Latn-TZ
+	{0x2d37, 0x368f}, // kiw-Latn-PG
+	{0x2d38, 0x3654}, // kix-Latn-IN
+	{0x2d39, 0x3650}, // kiy-Latn-ID
+	{0x2d3a, 0x36bc}, // kiz-Latn-TZ
+	{0x2d40, 0x367f}, // kj-Latn-NA
+	{0x2d41, 0x3650}, // kja-Latn-ID
+	{0x2d42, 0x3647}, // kjb-Latn-GT
+	{0x2d43, 0x3650}, // kjc-Latn-ID
+	{0x2d44, 0x368f}, // kjd-Latn-PG
+	{0x2d45, 0x3650}, // kje-Latn-ID
+	{0x2d47, 0x3365}, // kjg-Laoo-LA
+	{0x2d48, 0x149b}, // kjh-Cyrl-RU
+	{0x2d49, 0x369e}, // kji-Latn-SB
+	{0x2d4a, 0x360a}, // kjj-Latn-AZ
+	{0x2d4b, 0x3650}, // kjk-Latn-ID
+	{0x2d4c, 0x1587}, // kjl-Deva-NP
+	{0x2d4d, 0x36c5}, // kjm-Latn-VN
+	{0x2d4e, 0x3609}, // kjn-Latn-AU
+	{0x2d4f, 0x1554}, // kjo-Deva-IN
+	{0x2d50, 0x4774}, // kjp-Mymr-MM
+	{0x2d51, 0x36bf}, // kjq-Latn-US
+	{0x2d52, 0x3650}, // kjr-Latn-ID
+	{0x2d53, 0x368f}, // kjs-Latn-PG
+	{0x2d54, 0x6eb1}, // kjt-Thai-TH
+	{0x2d55, 0x36bf}, // kju-Latn-US
+	{0x2d58, 0x368f}, // kjx-Latn-PG
+	{0x2d59, 0x368f}, // kjy-Latn-PG
+	{0x2d5a, 0x6f18}, // kjz-Tibt-BT
+	{0x2d60, 0x1464}, // kk-Cyrl-KZ
+	{0x2d61, 0x3683}, // kka-Latn-NG
+	{0x2d62, 0x3650}, // kkb-Latn-ID
+	{0x2d63, 0x368f}, // kkc-Latn-PG
+	{0x2d64, 0x3683}, // kkd-Latn-NG
+	{0x2d65, 0x3643}, // kke-Latn-GN
+	{0x2d66, 0x6f54}, // kkf-Tibt-IN
+	{0x2d67, 0x3690}, // kkg-Latn-PH
+	{0x2d68, 0x3274}, // kkh-Lana-MM
+	{0x2d69, 0x36bc}, // kki-Latn-TZ
+	{0x2d6a, 0x3624}, // kkj-Latn-CM
+	{0x2d6b, 0x369e}, // kkk-Latn-SB
+	{0x2d6c, 0x3650}, // kkl-Latn-ID
+	{0x2d6d, 0x3683}, // kkm-Latn-NG
+	{0x2d6f, 0x36a0}, // kko-Latn-SD
+	{0x2d70, 0x3609}, // kkp-Latn-AU
+	{0x2d71, 0x361d}, // kkq-Latn-CD
+	{0x2d72, 0x3683}, // kkr-Latn-NG
+	{0x2d73, 0x3683}, // kks-Latn-NG
+	{0x2d74, 0x1587}, // kkt-Deva-NP
+	{0x2d75, 0x3683}, // kku-Latn-NG
+	{0x2d76, 0x3650}, // kkv-Latn-ID
+	{0x2d77, 0x361f}, // kkw-Latn-CG
+	{0x2d78, 0x3650}, // kkx-Latn-ID
+	{0x2d79, 0x3609}, // kky-Latn-AU
+	{0x2d7a, 0x361c}, // kkz-Latn-CA
+	{0x2d80, 0x3641}, // kl-Latn-GL
+	{0x2d81, 0x36bf}, // kla-Latn-US
+	{0x2d82, 0x367c}, // klb-Latn-MX
+	{0x2d83, 0x3624}, // klc-Latn-CM
+	{0x2d84, 0x3609}, // kld-Latn-AU
+	{0x2d85, 0x1587}, // kle-Deva-NP
+	{0x2d86, 0x36af}, // klf-Latn-TD
+	{0x2d87, 0x3690}, // klg-Latn-PH
+	{0x2d88, 0x368f}, // klh-Latn-PG
+	{0x2d89, 0x3650}, // kli-Latn-ID
+	{0x2d8a, 0x256},  // klj-Arab-IR
+	{0x2d8b, 0x3683}, // klk-Latn-NG
+	{0x2d8c, 0x3690}, // kll-Latn-PH
+	{0x2d8d, 0x368f}, // klm-Latn-PG
+	{0x2d8e, 0x365d}, // kln-Latn-KE
+	{0x2d8f, 0x3683}, // klo-Latn-NG
+	{0x2d90, 0x368f}, // klp-Latn-PG
+	{0x2d91, 0x368f}, // klq-Latn-PG
+	{0x2d92, 0x1587}, // klr-Deva-NP
+	{0x2d93, 0x3691}, // kls-Latn-PK
+	{0x2d94, 0x368f}, // klt-Latn-PG
+	{0x2d95, 0x3669}, // klu-Latn-LR
+	{0x2d96, 0x36c6}, // klv-Latn-VU
+	{0x2d97, 0x3650}, // klw-Latn-ID
+	{0x2d98, 0x368f}, // klx-Latn-PG
+	{0x2d99, 0x3650}, // kly-Latn-ID
+	{0x2d9a, 0x3650}, // klz-Latn-ID
+	{0x2da0, 0x2e5f}, // km-Khmr-KH
+	{0x2da1, 0x3640}, // kma-Latn-GH
+	{0x2da2, 0x3606}, // kmb-Latn-AO
+	{0x2da3, 0x3625}, // kmc-Latn-CN
+	{0x2da4, 0x3690}, // kmd-Latn-PH
+	{0x2da5, 0x3624}, // kme-Latn-CM
+	{0x2da6, 0x368f}, // kmf-Latn-PG
+	{0x2da7, 0x368f}, // kmg-Latn-PG
+	{0x2da8, 0x368f}, // kmh-Latn-PG
+	{0x2da9, 0x3683}, // kmi-Latn-NG
+	{0x2daa, 0x1554}, // kmj-Deva-IN
+	{0x2dab, 0x3690}, // kmk-Latn-PH
+	{0x2dac, 0x3690}, // kml-Latn-PH
+	{0x2dad, 0x3654}, // kmm-Latn-IN
+	{0x2dae, 0x368f}, // kmn-Latn-PG
+	{0x2daf, 0x368f}, // kmo-Latn-PG
+	{0x2db0, 0x3624}, // kmp-Latn-CM
+	{0x2db1, 0x3635}, // kmq-Latn-ET
+	{0x2db3, 0x368f}, // kms-Latn-PG
+	{0x2db4, 0x3650}, // kmt-Latn-ID
+	{0x2db5, 0x368f}, // kmu-Latn-PG
+	{0x2db6, 0x3616}, // kmv-Latn-BR
+	{0x2db7, 0x361d}, // kmw-Latn-CD
+	{0x2db8, 0x368f}, // kmx-Latn-PG
+	{0x2db9, 0x3683}, // kmy-Latn-NG
+	{0x2dba, 0x256},  // kmz-Arab-IR
+	{0x2dc0, 0x3054}, // kn-Knda-IN
+	{0x2dc1, 0x3683}, // kna-Latn-NG
+	{0x2dc2, 0x3690}, // knb-Latn-PH
+	{0x2dc4, 0x3650}, // knd-Latn-ID
+	{0x2dc5, 0x3690}, // kne-Latn-PH
+	{0x2dc6, 0x3649}, // knf-Latn-GW
+	{0x2dc9, 0x3683}, // kni-Latn-NG
+	{0x2dca, 0x3647}, // knj-Latn-GT
+	{0x2dcb, 0x36a5}, // knk-Latn-SL
+	{0x2dcc, 0x3650}, // knl-Latn-ID
+	{0x2dcd, 0x3616}, // knm-Latn-BR
+	{0x2dce, 0x1554}, // knn-Deva-IN
+	{0x2dcf, 0x36a5}, // kno-Latn-SL
+	{0x2dd0, 0x3624}, // knp-Latn-CM
+	{0x2dd1, 0x367d}, // knq-Latn-MY
+	{0x2dd2, 0x368f}, // knr-Latn-PG
+	{0x2dd3, 0x367d}, // kns-Latn-MY
+	{0x2dd4, 0x3616}, // knt-Latn-BR
+	{0x2dd5, 0x3643}, // knu-Latn-GN
+	{0x2dd6, 0x368f}, // knv-Latn-PG
+	{0x2dd7, 0x367f}, // knw-Latn-NA
+	{0x2dd8, 0x3650}, // knx-Latn-ID
+	{0x2dd9, 0x361d}, // kny-Latn-CD
+	{0x2dda, 0x360f}, // knz-Latn-BF
+	{0x2de0, 0x3162}, // ko-Kore-KR
+	{0x2de1, 0x368f}, // koa-Latn-PG
+	{0x2de3, 0x3683}, // koc-Latn-NG
+	{0x2de4, 0x3650}, // kod-Latn-ID
+	{0x2de5, 0x36a9}, // koe-Latn-SS
+	{0x2de6, 0x3683}, // kof-Latn-NG
+	{0x2de7, 0x3626}, // kog-Latn-CO
+	{0x2de8, 0x361f}, // koh-Latn-CG
+	{0x2de9, 0x149b}, // koi-Cyrl-RU
+	{0x2deb, 0x1554}, // kok-Deva-IN
+	{0x2dec, 0x368f}, // kol-Latn-PG
+	{0x2def, 0x36be}, // koo-Latn-UG
+	{0x2df0, 0x368f}, // kop-Latn-PG
+	{0x2df1, 0x363b}, // koq-Latn-GA
+	{0x2df3, 0x3638}, // kos-Latn-FM
+	{0x2df4, 0x3624}, // kot-Latn-CM
+	{0x2df5, 0x36af}, // kou-Latn-TD
+	{0x2df6, 0x3683}, // kov-Latn-NG
+	{0x2df7, 0x3683}, // kow-Latn-NG
+	{0x2df9, 0x36bf}, // koy-Latn-US
+	{0x2dfa, 0x368f}, // koz-Latn-PG
+	{0x2e01, 0x3683}, // kpa-Latn-NG
+	{0x2e03, 0x3626}, // kpc-Latn-CO
+	{0x2e04, 0x3650}, // kpd-Latn-ID
+	{0x2e05, 0x3669}, // kpe-Latn-LR
+	{0x2e06, 0x368f}, // kpf-Latn-PG
+	{0x2e07, 0x3638}, // kpg-Latn-FM
+	{0x2e08, 0x3640}, // kph-Latn-GH
+	{0x2e09, 0x3650}, // kpi-Latn-ID
+	{0x2e0a, 0x3616}, // kpj-Latn-BR
+	{0x2e0b, 0x3683}, // kpk-Latn-NG
+	{0x2e0c, 0x361d}, // kpl-Latn-CD
+	{0x2e0d, 0x36c5}, // kpm-Latn-VN
+	{0x2e0e, 0x3616}, // kpn-Latn-BR
+	{0x2e0f, 0x36b0}, // kpo-Latn-TG
+	{0x2e11, 0x3650}, // kpq-Latn-ID
+	{0x2e12, 0x368f}, // kpr-Latn-PG
+	{0x2e13, 0x3650}, // kps-Latn-ID
+	{0x2e14, 0x149b}, // kpt-Cyrl-RU
+	{0x2e15, 0x3650}, // kpu-Latn-ID
+	{0x2e17, 0x368f}, // kpw-Latn-PG
+	{0x2e18, 0x368f}, // kpx-Latn-PG
+	{0x2e19, 0x149b}, // kpy-Cyrl-RU
+	{0x2e1a, 0x36be}, // kpz-Latn-UG
+	{0x2e21, 0x368f}, // kqa-Latn-PG
+	{0x2e22, 0x368f}, // kqb-Latn-PG
+	{0x2e23, 0x368f}, // kqc-Latn-PG
+	{0x2e24, 0x6355}, // kqd-Syrc-IQ
+	{0x2e25, 0x3690}, // kqe-Latn-PH
+	{0x2e26, 0x368f}, // kqf-Latn-PG
+	{0x2e27, 0x360f}, // kqg-Latn-BF
+	{0x2e28, 0x36bc}, // kqh-Latn-TZ
+	{0x2e29, 0x368f}, // kqi-Latn-PG
+	{0x2e2a, 0x368f}, // kqj-Latn-PG
+	{0x2e2b, 0x3613}, // kqk-Latn-BJ
+	{0x2e2c, 0x368f}, // kql-Latn-PG
+	{0x2e2d, 0x3621}, // kqm-Latn-CI
+	{0x2e2e, 0x36cd}, // kqn-Latn-ZM
+	{0x2e2f, 0x3669}, // kqo-Latn-LR
+	{0x2e30, 0x36af}, // kqp-Latn-TD
+	{0x2e31, 0x3616}, // kqq-Latn-BR
+	{0x2e32, 0x367d}, // kqr-Latn-MY
+	{0x2e33, 0x3643}, // kqs-Latn-GN
+	{0x2e34, 0x367d}, // kqt-Latn-MY
+	{0x2e35, 0x36cc}, // kqu-Latn-ZA
+	{0x2e36, 0x3650}, // kqv-Latn-ID
+	{0x2e37, 0x368f}, // kqw-Latn-PG
+	{0x2e38, 0x3624}, // kqx-Latn-CM
+	{0x2e39, 0x1835}, // kqy-Ethi-ET
+	{0x2e3a, 0x36cc}, // kqz-Latn-ZA
+	{0x2e40, 0x3683}, // kr-Latn-NG
+	{0x2e41, 0x1587}, // kra-Deva-NP
+	{0x2e42, 0x36bf}, // krb-Latn-US
+	{0x2e43, 0x149b}, // krc-Cyrl-RU
+	{0x2e44, 0x36b4}, // krd-Latn-TL
+	{0x2e45, 0x3616}, // kre-Latn-BR
+	{0x2e46, 0x36c6}, // krf-Latn-VU
+	{0x2e48, 0x3683}, // krh-Latn-NG
+	{0x2e49, 0x36a5}, // kri-Latn-SL
+	{0x2e4a, 0x3690}, // krj-Latn-PH
+	{0x2e4b, 0x149b}, // krk-Cyrl-RU
+	{0x2e4c, 0x369b}, // krl-Latn-RU
+	{0x2e4e, 0x3669}, // krn-Latn-LR
+	{0x2e4f, 0x3669}, // kro-Latn-LR
+	{0x2e50, 0x3683}, // krp-Latn-NG
+	{0x2e52, 0x2e5f}, // krr-Khmr-KH
+	{0x2e53, 0x36a9}, // krs-Latn-SS
+	{0x2e54, 0x3681}, // krt-Latn-NE
+	{0x2e55, 0x1554}, // kru-Deva-IN
+	{0x2e56, 0x2e5f}, // krv-Khmr-KH
+	{0x2e57, 0x3669}, // krw-Latn-LR
+	{0x2e58, 0x36a6}, // krx-Latn-SN
+	{0x2e59, 0x360a}, // kry-Latn-AZ
+	{0x2e5a, 0x3650}, // krz-Latn-ID
+	{0x2e60, 0x254},  // ks-Arab-IN
+	{0x2e62, 0x36bc}, // ksb-Latn-TZ
+	{0x2e63, 0x3690}, // ksc-Latn-PH
+	{0x2e64, 0x368f}, // ksd-Latn-PG
+	{0x2e65, 0x368f}, // kse-Latn-PG
+	{0x2e66, 0x3624}, // ksf-Latn-CM
+	{0x2e67, 0x369e}, // ksg-Latn-SB
+	{0x2e68, 0x362d}, // ksh-Latn-DE
+	{0x2e69, 0x368f}, // ksi-Latn-PG
+	{0x2e6a, 0x368f}, // ksj-Latn-PG
+	{0x2e6b, 0x36bf}, // ksk-Latn-US
+	{0x2e6c, 0x368f}, // ksl-Latn-PG
+	{0x2e6d, 0x3683}, // ksm-Latn-NG
+	{0x2e6e, 0x3690}, // ksn-Latn-PH
+	{0x2e6f, 0x3683}, // kso-Latn-NG
+	{0x2e70, 0x361e}, // ksp-Latn-CF
+	{0x2e71, 0x3683}, // ksq-Latn-NG
+	{0x2e72, 0x368f}, // ksr-Latn-PG
+	{0x2e73, 0x3669}, // kss-Latn-LR
+	{0x2e74, 0x360f}, // kst-Latn-BF
+	{0x2e75, 0x4754}, // ksu-Mymr-IN
+	{0x2e76, 0x361d}, // ksv-Latn-CD
+	{0x2e77, 0x4774}, // ksw-Mymr-MM
+	{0x2e78, 0x3650}, // ksx-Latn-ID
+	{0x2e7a, 0x1554}, // ksz-Deva-IN
+	{0x2e81, 0x36c5}, // kta-Latn-VN
+	{0x2e82, 0x1835}, // ktb-Ethi-ET
+	{0x2e83, 0x3683}, // ktc-Latn-NG
+	{0x2e84, 0x3609}, // ktd-Latn-AU
+	{0x2e85, 0x1587}, // kte-Deva-NP
+	{0x2e86, 0x361d}, // ktf-Latn-CD
+	{0x2e87, 0x3609}, // ktg-Latn-AU
+	{0x2e88, 0x36af}, // kth-Latn-TD
+	{0x2e89, 0x3650}, // kti-Latn-ID
+	{0x2e8a, 0x3621}, // ktj-Latn-CI
+	{0x2e8b, 0x368f}, // ktk-Latn-PG
+	{0x2e8c, 0x256},  // ktl-Arab-IR
+	{0x2e8d, 0x368f}, // ktm-Latn-PG
+	{0x2e8e, 0x3616}, // ktn-Latn-BR
+	{0x2e8f, 0x368f}, // kto-Latn-PG
+	{0x2e90, 0x5425}, // ktp-Plrd-CN
+	{0x2e91, 0x3690}, // ktq-Latn-PH
+	{0x2e93, 0x3650}, // kts-Latn-ID
+	{0x2e94, 0x3650}, // ktt-Latn-ID
+	{0x2e95, 0x361d}, // ktu-Latn-CD
+	{0x2e96, 0x36c5}, // ktv-Latn-VN
+	{0x2e97, 0x36bf}, // ktw-Latn-US
+	{0x2e98, 0x3616}, // ktx-Latn-BR
+	{0x2e99, 0x361d}, // kty-Latn-CD
+	{0x2e9a, 0x367f}, // ktz-Latn-NA
+	{0x2ea0, 0x36b8}, // ku-Latn-TR
+	{0x2ea2, 0x3683}, // kub-Latn-NG
+	{0x2ea3, 0x3650}, // kuc-Latn-ID
+	{0x2ea4, 0x368f}, // kud-Latn-PG
+	{0x2ea5, 0x368f}, // kue-Latn-PG
+	{0x2ea6, 0x3365}, // kuf-Laoo-LA
+	{0x2ea7, 0x3683}, // kug-Latn-NG
+	{0x2ea8, 0x3683}, // kuh-Latn-NG
+	{0x2ea9, 0x3616}, // kui-Latn-BR
+	{0x2eaa, 0x36bc}, // kuj-Latn-TZ
+	{0x2eab, 0x3650}, // kuk-Latn-ID
+	{0x2eac, 0x3683}, // kul-Latn-NG
+	{0x2ead, 0x149b}, // kum-Cyrl-RU
+	{0x2eae, 0x3633}, // kun-Latn-ER
+	{0x2eaf, 0x368f}, // kuo-Latn-PG
+	{0x2eb0, 0x368f}, // kup-Latn-PG
+	{0x2eb1, 0x3616}, // kuq-Latn-BR
+	{0x2eb3, 0x3640}, // kus-Latn-GH
+	{0x2eb4, 0x361c}, // kut-Latn-CA
+	{0x2eb5, 0x36bf}, // kuu-Latn-US
+	{0x2eb6, 0x3650}, // kuv-Latn-ID
+	{0x2eb7, 0x361e}, // kuw-Latn-CF
+	{0x2eb8, 0x3609}, // kux-Latn-AU
+	{0x2eb9, 0x3609}, // kuy-Latn-AU
+	{0x2eba, 0x3623}, // kuz-Latn-CL
+	{0x2ec0, 0x149b}, // kv-Cyrl-RU
+	{0x2ec1, 0x149b}, // kva-Cyrl-RU
+	{0x2ec2, 0x3650}, // kvb-Latn-ID
+	{0x2ec3, 0x368f}, // kvc-Latn-PG
+	{0x2ec4, 0x3650}, // kvd-Latn-ID
+	{0x2ec5, 0x367d}, // kve-Latn-MY
+	{0x2ec6, 0x36af}, // kvf-Latn-TD
+	{0x2ec7, 0x368f}, // kvg-Latn-PG
+	{0x2ec8, 0x3650}, // kvh-Latn-ID
+	{0x2ec9, 0x36af}, // kvi-Latn-TD
+	{0x2eca, 0x3624}, // kvj-Latn-CM
+	{0x2ecc, 0x3674}, // kvl-Latn-MM
+	{0x2ecd, 0x3624}, // kvm-Latn-CM
+	{0x2ece, 0x3626}, // kvn-Latn-CO
+	{0x2ecf, 0x3650}, // kvo-Latn-ID
+	{0x2ed0, 0x3650}, // kvp-Latn-ID
+	{0x2ed1, 0x4774}, // kvq-Mymr-MM
+	{0x2ed2, 0x3650}, // kvr-Latn-ID
+	{0x2ed4, 0x4774}, // kvt-Mymr-MM
+	{0x2ed6, 0x3650}, // kvv-Latn-ID
+	{0x2ed7, 0x3650}, // kvw-Latn-ID
+	{0x2ed8, 0x291},  // kvx-Arab-PK
+	{0x2ed9, 0x2b74}, // kvy-Kali-MM
+	{0x2eda, 0x3650}, // kvz-Latn-ID
+	{0x2ee0, 0x363c}, // kw-Latn-GB
+	{0x2ee1, 0x3616}, // kwa-Latn-BR
+	{0x2ee2, 0x3683}, // kwb-Latn-NG
+	{0x2ee3, 0x361f}, // kwc-Latn-CG
+	{0x2ee4, 0x369e}, // kwd-Latn-SB
+	{0x2ee5, 0x3650}, // kwe-Latn-ID
+	{0x2ee6, 0x369e}, // kwf-Latn-SB
+	{0x2ee7, 0x36af}, // kwg-Latn-TD
+	{0x2ee8, 0x3650}, // kwh-Latn-ID
+	{0x2ee9, 0x3626}, // kwi-Latn-CO
+	{0x2eea, 0x368f}, // kwj-Latn-PG
+	{0x2eeb, 0x361c}, // kwk-Latn-CA
+	{0x2eec, 0x3683}, // kwl-Latn-NG
+	{0x2eed, 0x367f}, // kwm-Latn-NA
+	{0x2eee, 0x367f}, // kwn-Latn-NA
+	{0x2eef, 0x368f}, // kwo-Latn-PG
+	{0x2ef0, 0x3621}, // kwp-Latn-CI
+	{0x2ef2, 0x3650}, // kwr-Latn-ID
+	{0x2ef3, 0x361d}, // kws-Latn-CD
+	{0x2ef4, 0x3650}, // kwt-Latn-ID
+	{0x2ef5, 0x3624}, // kwu-Latn-CM
+	{0x2ef6, 0x36af}, // kwv-Latn-TD
+	{0x2ef7, 0x36a8}, // kww-Latn-SR
+	{0x2ef8, 0x1554}, // kwx-Deva-IN
+	{0x2ef9, 0x3606}, // kwy-Latn-AO
+	{0x2efa, 0x3606}, // kwz-Latn-AO
+	{0x2f01, 0x368f}, // kxa-Latn-PG
+	{0x2f02, 0x3621}, // kxb-Latn-CI
+	{0x2f03, 0x3635}, // kxc-Latn-ET
+	{0x2f04, 0x3614}, // kxd-Latn-BN
+	{0x2f06, 0x4774}, // kxf-Mymr-MM
+	{0x2f09, 0x367d}, // kxi-Latn-MY
+	{0x2f0a, 0x36af}, // kxj-Latn-TD
+	{0x2f0b, 0x4774}, // kxk-Mymr-MM
+	{0x2f0d, 0x6eb1}, // kxm-Thai-TH
+	{0x2f0e, 0x367d}, // kxn-Latn-MY
+	{0x2f0f, 0x3616}, // kxo-Latn-BR
+	{0x2f10, 0x291},  // kxp-Arab-PK
+	{0x2f11, 0x3650}, // kxq-Latn-ID
+	{0x2f12, 0x368f}, // kxr-Latn-PG
+	{0x2f14, 0x368f}, // kxt-Latn-PG
+	{0x2f16, 0x3654}, // kxv-Latn-IN
+	{0x2f17, 0x368f}, // kxw-Latn-PG
+	{0x2f18, 0x361f}, // kxx-Latn-CG
+	{0x2f19, 0x36c5}, // kxy-Latn-VN
+	{0x2f1a, 0x368f}, // kxz-Latn-PG
+	{0x2f20, 0x145e}, // ky-Cyrl-KG
+	{0x2f21, 0x36bc}, // kya-Latn-TZ
+	{0x2f22, 0x3690}, // kyb-Latn-PH
+	{0x2f23, 0x368f}, // kyc-Latn-PG
+	{0x2f24, 0x3650}, // kyd-Latn-ID
+	{0x2f25, 0x3640}, // kye-Latn-GH
+	{0x2f26, 0x3621}, // kyf-Latn-CI
+	{0x2f27, 0x368f}, // kyg-Latn-PG
+	{0x2f28, 0x36bf}, // kyh-Latn-US
+	{0x2f29, 0x367d}, // kyi-Latn-MY
+	{0x2f2a, 0x3690}, // kyj-Latn-PH
+	{0x2f2b, 0x3690}, // kyk-Latn-PH
+	{0x2f2c, 0x36bf}, // kyl-Latn-US
+	{0x2f2d, 0x361e}, // kym-Latn-CF
+	{0x2f2e, 0x3690}, // kyn-Latn-PH
+	{0x2f2f, 0x3650}, // kyo-Latn-ID
+	{0x2f31, 0x36af}, // kyq-Latn-TD
+	{0x2f32, 0x3616}, // kyr-Latn-BR
+	{0x2f33, 0x367d}, // kys-Latn-MY
+	{0x2f34, 0x3650}, // kyt-Latn-ID
+	{0x2f35, 0x2b74}, // kyu-Kali-MM
+	{0x2f36, 0x1587}, // kyv-Deva-NP
+	{0x2f37, 0x1554}, // kyw-Deva-IN
+	{0x2f38, 0x368f}, // kyx-Latn-PG
+	{0x2f39, 0x368f}, // kyy-Latn-PG
+	{0x2f3a, 0x3616}, // kyz-Latn-BR
+	{0x2f41, 0x360f}, // kza-Latn-BF
+	{0x2f42, 0x3650}, // kzb-Latn-ID
+	{0x2f43, 0x3621}, // kzc-Latn-CI
+	{0x2f44, 0x3650}, // kzd-Latn-ID
+	{0x2f45, 0x368f}, // kze-Latn-PG
+	{0x2f46, 0x3650}, // kzf-Latn-ID
+	{0x2f49, 0x367d}, // kzi-Latn-MY
+	{0x2f4b, 0x369e}, // kzk-Latn-SB
+	{0x2f4c, 0x3650}, // kzl-Latn-ID
+	{0x2f4d, 0x3650}, // kzm-Latn-ID
+	{0x2f4e, 0x367b}, // kzn-Latn-MW
+	{0x2f4f, 0x363b}, // kzo-Latn-GA
+	{0x2f50, 0x3650}, // kzp-Latn-ID
+	{0x2f51, 0x1587}, // kzq-Deva-NP
+	{0x2f52, 0x3624}, // kzr-Latn-CM
+	{0x2f53, 0x367d}, // kzs-Latn-MY
+	{0x2f55, 0x3650}, // kzu-Latn-ID
+	{0x2f56, 0x3650}, // kzv-Latn-ID
+	{0x2f57, 0x3616}, // kzw-Latn-BR
+	{0x2f58, 0x3650}, // kzx-Latn-ID
+	{0x2f59, 0x361d}, // kzy-Latn-CD
+	{0x2f5a, 0x3650}, // kzz-Latn-ID
+	{0x3020, 0x36c1}, // la-Latn-VA
+	{0x3021, 0x3690}, // laa-Latn-PH
+	{0x3022, 0x3846}, // lab-Lina-GR
+	{0x3023, 0x367c}, // lac-Latn-MX
+	{0x3024, 0x2452}, // lad-Hebr-IL
+	{0x3025, 0x1554}, // lae-Deva-IN
+	{0x3027, 0x36bc}, // lag-Latn-TZ
+	{0x3028, 0x291},  // lah-Arab-PK
+	{0x3029, 0x367b}, // lai-Latn-MW
+	{0x302a, 0x36be}, // laj-Latn-UG
+	{0x302c, 0x361d}, // lal-Latn-CD
+	{0x302d, 0x36cd}, // lam-Latn-ZM
+	{0x302e, 0x3683}, // lan-Latn-NG
+	{0x3030, 0x36af}, // lap-Latn-TD
+	{0x3031, 0x36c5}, // laq-Latn-VN
+	{0x3032, 0x3640}, // lar-Latn-GH
+	{0x3033, 0x36b0}, // las-Latn-TG
+	{0x3035, 0x3650}, // lau-Latn-ID
+	{0x3037, 0x3650}, // law-Latn-ID
+	{0x3038, 0x3654}, // lax-Latn-IN
+	{0x303a, 0x368f}, // laz-Latn-PG
+	{0x3040, 0x366b}, // lb-Latn-LU
+	{0x3042, 0x368f}, // lbb-Latn-PG
+	{0x3045, 0x149b}, // lbe-Cyrl-RU
+	{0x3046, 0x1554}, // lbf-Deva-IN
+	{0x3049, 0x3624}, // lbi-Latn-CM
+	{0x304a, 0x6f54}, // lbj-Tibt-IN
+	{0x304c, 0x3690}, // lbl-Latn-PH
+	{0x304d, 0x1554}, // lbm-Deva-IN
+	{0x304e, 0x3665}, // lbn-Latn-LA
+	{0x304f, 0x3365}, // lbo-Laoo-LA
+	{0x3051, 0x368f}, // lbq-Latn-PG
+	{0x3052, 0x1587}, // lbr-Deva-NP
+	{0x3054, 0x36c5}, // lbt-Latn-VN
+	{0x3055, 0x368f}, // lbu-Latn-PG
+	{0x3056, 0x368f}, // lbv-Latn-PG
+	{0x3057, 0x3650}, // lbw-Latn-ID
+	{0x3058, 0x3650}, // lbx-Latn-ID
+	{0x3059, 0x3609}, // lby-Latn-AU
+	{0x305a, 0x3609}, // lbz-Latn-AU
+	{0x3063, 0x3650}, // lcc-Latn-ID
+	{0x3064, 0x3650}, // lcd-Latn-ID
+	{0x3065, 0x3650}, // lce-Latn-ID
+	{0x3066, 0x3650}, // lcf-Latn-ID
+	{0x3068, 0x3606}, // lch-Latn-AO
+	{0x306c, 0x3650}, // lcl-Latn-ID
+	{0x306d, 0x368f}, // lcm-Latn-PG
+	{0x3070, 0x6e25}, // lcp-Thai-CN
+	{0x3071, 0x3650}, // lcq-Latn-ID
+	{0x3073, 0x3650}, // lcs-Latn-ID
+	{0x3081, 0x3621}, // lda-Latn-CI
+	{0x3082, 0x3683}, // ldb-Latn-NG
+	{0x3084, 0x3683}, // ldd-Latn-NG
+	{0x3087, 0x3683}, // ldg-Latn-NG
+	{0x3088, 0x3683}, // ldh-Latn-NG
+	{0x3089, 0x361f}, // ldi-Latn-CG
+	{0x308a, 0x3683}, // ldj-Latn-NG
+	{0x308b, 0x3683}, // ldk-Latn-NG
+	{0x308c, 0x3683}, // ldl-Latn-NG
+	{0x308d, 0x3643}, // ldm-Latn-GN
+	{0x308e, 0x3600}, // ldn-Latn-001
+	{0x308f, 0x3683}, // ldo-Latn-NG
+	{0x3090, 0x3683}, // ldp-Latn-NG
+	{0x3091, 0x3683}, // ldq-Latn-NG
+	{0x30a1, 0x361d}, // lea-Latn-CD
+	{0x30a2, 0x36cd}, // leb-Latn-ZM
+	{0x30a3, 0x3615}, // lec-Latn-BO
+	{0x30a4, 0x361d}, // led-Latn-CD
+	{0x30a5, 0x360f}, // lee-Latn-BF
+	{0x30a6, 0x3640}, // lef-Latn-GH
+	{0x30a8, 0x36cd}, // leh-Latn-ZM
+	{0x30a9, 0x368f}, // lei-Latn-PG
+	{0x30aa, 0x361d}, // lej-Latn-CD
+	{0x30ab, 0x368f}, // lek-Latn-PG
+	{0x30ac, 0x361d}, // lel-Latn-CD
+	{0x30ad, 0x3624}, // lem-Latn-CM
+	{0x30ae, 0x36ab}, // len-Latn-SV
+	{0x30af, 0x3624}, // leo-Latn-CM
+	{0x30b0, 0x3754}, // lep-Lepc-IN
+	{0x30b1, 0x368f}, // leq-Latn-PG
+	{0x30b2, 0x368f}, // ler-Latn-PG
+	{0x30b3, 0x361d}, // les-Latn-CD
+	{0x30b4, 0x368f}, // let-Latn-PG
+	{0x30b5, 0x368f}, // leu-Latn-PG
+	{0x30b6, 0x3650}, // lev-Latn-ID
+	{0x30b7, 0x3650}, // lew-Latn-ID
+	{0x30b8, 0x3650}, // lex-Latn-ID
+	{0x30b9, 0x3650}, // ley-Latn-ID
+	{0x30ba, 0x149b}, // lez-Cyrl-RU
+	{0x30c1, 0x3624}, // lfa-Latn-CM
+	{0x30c2, 0x3624}, // lfb-Latn-CM
+	{0x30ce, 0x3600}, // lfn-Latn-001
+	{0x30e0, 0x36be}, // lg-Latn-UG
+	{0x30e1, 0x369e}, // lga-Latn-SB
+	{0x30e2, 0x369e}, // lgb-Latn-SB
+	{0x30e7, 0x36be}, // lgg-Latn-UG
+	{0x30e8, 0x36c5}, // lgh-Latn-VN
+	{0x30e9, 0x3650}, // lgi-Latn-ID
+	{0x30eb, 0x36c6}, // lgk-Latn-VU
+	{0x30ec, 0x369e}, // lgl-Latn-SB
+	{0x30ed, 0x361d}, // lgm-Latn-CD
+	{0x30ee, 0x3635}, // lgn-Latn-ET
+	{0x30ef, 0x36a9}, // lgo-Latn-SS
+	{0x30f1, 0x3640}, // lgq-Latn-GH
+	{0x30f2, 0x369e}, // lgr-Latn-SB
+	{0x30f4, 0x368f}, // lgt-Latn-PG
+	{0x30f5, 0x369e}, // lgu-Latn-SB
+	{0x30fa, 0x361d}, // lgz-Latn-CD
+	{0x3101, 0x36c5}, // lha-Latn-VN
+	{0x3108, 0x3650}, // lhh-Latn-ID
+	{0x3109, 0x3625}, // lhi-Latn-CN
+	{0x310d, 0x1587}, // lhm-Deva-NP
+	{0x310e, 0x367d}, // lhn-Latn-MY
+	{0x3113, 0x63ad}, // lhs-Syrc-SY
+	{0x3114, 0x36c6}, // lht-Latn-VU
+	{0x3115, 0x3625}, // lhu-Latn-CN
+	{0x3120, 0x3685}, // li-Latn-NL
+	{0x3121, 0x36a5}, // lia-Latn-SL
+	{0x3122, 0x368f}, // lib-Latn-PG
+	{0x3123, 0x3625}, // lic-Latn-CN
+	{0x3124, 0x368f}, // lid-Latn-PG
+	{0x3125, 0x361d}, // lie-Latn-CD
+	{0x3126, 0x1587}, // lif-Deva-NP
+	{0x3127, 0x3640}, // lig-Latn-GH
+	{0x3128, 0x368f}, // lih-Latn-PG
+	{0x312a, 0x3658}, // lij-Latn-IT
+	{0x312b, 0x361d}, // lik-Latn-CD
+	{0x312c, 0x361c}, // lil-Latn-CA
+	{0x312f, 0x3650}, // lio-Latn-ID
+	{0x3130, 0x3640}, // lip-Latn-GH
+	{0x3131, 0x3635}, // liq-Latn-ET
+	{0x3132, 0x3669}, // lir-Latn-LR
+	{0x3133, 0x3a25}, // lis-Lisu-CN
+	{0x3135, 0x36a0}, // liu-Latn-SD
+	{0x3136, 0x366c}, // liv-Latn-LV
+	{0x3137, 0x3650}, // liw-Latn-ID
+	{0x3138, 0x3650}, // lix-Latn-ID
+	{0x3139, 0x361e}, // liy-Latn-CF
+	{0x313a, 0x361d}, // liz-Latn-CD
+	{0x3141, 0x3609}, // lja-Latn-AU
+	{0x3145, 0x3650}, // lje-Latn-ID
+	{0x3149, 0x3650}, // lji-Latn-ID
+	{0x314c, 0x3650}, // ljl-Latn-ID
+	{0x3150, 0x3650}, // ljp-Latn-ID
+	{0x3157, 0x3609}, // ljw-Latn-AU
+	{0x3158, 0x3609}, // ljx-Latn-AU
+	{0x3161, 0x36b4}, // lka-Latn-TL
+	{0x3162, 0x365d}, // lkb-Latn-KE
+	{0x3163, 0x36c5}, // lkc-Latn-VN
+	{0x3164, 0x3616}, // lkd-Latn-BR
+	{0x3165, 0x36be}, // lke-Latn-UG
+	{0x3168, 0x6f18}, // lkh-Tibt-BT
+	{0x3169, 0x256},  // lki-Arab-IR
+	{0x316a, 0x367d}, // lkj-Latn-MY
+	{0x316c, 0x368f}, // lkl-Latn-PG
+	{0x316d, 0x3609}, // lkm-Latn-AU
+	{0x316e, 0x36c6}, // lkn-Latn-VU
+	{0x316f, 0x365d}, // lko-Latn-KE
+	{0x3172, 0x36a9}, // lkr-Latn-SS
+	{0x3173, 0x365d}, // lks-Latn-KE
+	{0x3174, 0x36bf}, // lkt-Latn-US
+	{0x3175, 0x3609}, // lku-Latn-AU
+	{0x3179, 0x36a9}, // lky-Latn-SS
+	{0x3181, 0x3683}, // lla-Latn-NG
+	{0x3182, 0x367e}, // llb-Latn-MZ
+	{0x3183, 0x3643}, // llc-Latn-GN
+	{0x3184, 0x3658}, // lld-Latn-IT
+	{0x3185, 0x368f}, // lle-Latn-PG
+	{0x3186, 0x368f}, // llf-Latn-PG
+	{0x3187, 0x3650}, // llg-Latn-ID
+	{0x3189, 0x361f}, // lli-Latn-CG
+	{0x318a, 0x3609}, // llj-Latn-AU
+	{0x318b, 0x367d}, // llk-Latn-MY
+	{0x318c, 0x368f}, // lll-Latn-PG
+	{0x318d, 0x3650}, // llm-Latn-ID
+	{0x318e, 0x36af}, // lln-Latn-TD
+	{0x3190, 0x36c6}, // llp-Latn-VU
+	{0x3191, 0x3650}, // llq-Latn-ID
+	{0x3195, 0x369e}, // llu-Latn-SB
+	{0x3198, 0x3637}, // llx-Latn-FJ
+	{0x31a1, 0x3643}, // lma-Latn-GN
+	{0x31a2, 0x36c6}, // lmb-Latn-VU
+	{0x31a3, 0x3609}, // lmc-Latn-AU
+	{0x31a4, 0x36a0}, // lmd-Latn-SD
+	{0x31a5, 0x36af}, // lme-Latn-TD
+	{0x31a6, 0x3650}, // lmf-Latn-ID
+	{0x31a7, 0x368f}, // lmg-Latn-PG
+	{0x31a8, 0x1587}, // lmh-Deva-NP
+	{0x31a9, 0x361d}, // lmi-Latn-CD
+	{0x31aa, 0x3650}, // lmj-Latn-ID
+	{0x31ab, 0x3654}, // lmk-Latn-IN
+	{0x31ac, 0x36c6}, // lml-Latn-VU
+	{0x31ae, 0x6b54}, // lmn-Telu-IN
+	{0x31af, 0x3658}, // lmo-Latn-IT
+	{0x31b0, 0x3624}, // lmp-Latn-CM
+	{0x31b1, 0x3650}, // lmq-Latn-ID
+	{0x31b2, 0x3650}, // lmr-Latn-ID
+	{0x31b5, 0x36c6}, // lmu-Latn-VU
+	{0x31b6, 0x3637}, // lmv-Latn-FJ
+	{0x31b7, 0x36bf}, // lmw-Latn-US
+	{0x31b8, 0x3624}, // lmx-Latn-CM
+	{0x31b9, 0x3650}, // lmy-Latn-ID
+	{0x31c0, 0x361d}, // ln-Latn-CD
+	{0x31c1, 0x361e}, // lna-Latn-CF
+	{0x31c2, 0x367f}, // lnb-Latn-NA
+	{0x31c4, 0x3650}, // lnd-Latn-ID
+	{0x31c7, 0x364f}, // lng-Latn-HU
+	{0x31c8, 0x367d}, // lnh-Latn-MY
+	{0x31c9, 0x368f}, // lni-Latn-PG
+	{0x31ca, 0x3609}, // lnj-Latn-AU
+	{0x31cc, 0x361e}, // lnl-Latn-CF
+	{0x31cd, 0x368f}, // lnm-Latn-PG
+	{0x31ce, 0x36c6}, // lnn-Latn-VU
+	{0x31d3, 0x3624}, // lns-Latn-CM
+	{0x31d5, 0x3683}, // lnu-Latn-NG
+	{0x31d7, 0x3609}, // lnw-Latn-AU
+	{0x31da, 0x361d}, // lnz-Latn-CD
+	{0x31e0, 0x3365}, // lo-Laoo-LA
+	{0x31e1, 0x3650}, // loa-Latn-ID
+	{0x31e2, 0x360f}, // lob-Latn-BF
+	{0x31e3, 0x3690}, // loc-Latn-PH
+	{0x31e5, 0x3650}, // loe-Latn-ID
+	{0x31e7, 0x361d}, // log-Latn-CD
+	{0x31e8, 0x36a9}, // loh-Latn-SS
+	{0x31e9, 0x3621}, // loi-Latn-CI
+	{0x31ea, 0x368f}, // loj-Latn-PG
+	{0x31eb, 0x36a5}, // lok-Latn-SL
+	{0x31ec, 0x361d}, // lol-Latn-CD
+	{0x31ed, 0x3669}, // lom-Latn-LR
+	{0x31ee, 0x367b}, // lon-Latn-MW
+	{0x31ef, 0x361d}, // loo-Latn-CD
+	{0x31f0, 0x3683}, // lop-Latn-NG
+	{0x31f1, 0x361d}, // loq-Latn-CD
+	{0x31f2, 0x3621}, // lor-Latn-CI
+	{0x31f3, 0x368f}, // los-Latn-PG
+	{0x31f4, 0x36a9}, // lot-Latn-SS
+	{0x31f5, 0x36bf}, // lou-Latn-US
+	{0x31f7, 0x367d}, // low-Latn-MY
+	{0x31f8, 0x3650}, // lox-Latn-ID
+	{0x31f9, 0x1587}, // loy-Deva-NP
+	{0x31fa, 0x36cd}, // loz-Latn-ZM
+	{0x3201, 0x36c6}, // lpa-Latn-VU
+	{0x3205, 0x3650}, // lpe-Latn-ID
+	{0x320e, 0x3674}, // lpn-Latn-MM
+	{0x320f, 0x5425}, // lpo-Plrd-CN
+	{0x3218, 0x36a9}, // lpx-Latn-SS
+	{0x3232, 0x36a9}, // lqr-Latn-SS
+	{0x3241, 0x367d}, // lra-Latn-MY
+	{0x3243, 0x256},  // lrc-Arab-IR
+	{0x3245, 0x361c}, // lre-Latn-CA
+	{0x3247, 0x3609}, // lrg-Latn-AU
+	{0x3249, 0x365d}, // lri-Latn-KE
+	{0x324b, 0x291},  // lrk-Arab-PK
+	{0x324c, 0x256},  // lrl-Arab-IR
+	{0x324d, 0x365d}, // lrm-Latn-KE
+	{0x324e, 0x3650}, // lrn-Latn-ID
+	{0x324f, 0x36a0}, // lro-Latn-SD
+	{0x3254, 0x3650}, // lrt-Latn-ID
+	{0x3256, 0x36c6}, // lrv-Latn-VU
+	{0x325a, 0x36c6}, // lrz-Latn-VU
+	{0x3261, 0x256},  // lsa-Arab-IR
+	{0x3264, 0x2452}, // lsd-Hebr-IL
+	{0x3265, 0x361d}, // lse-Latn-CD
+	{0x3269, 0x3674}, // lsi-Latn-MM
+	{0x326d, 0x36be}, // lsm-Latn-UG
+	{0x3272, 0x368f}, // lsr-Latn-PG
+	{0x3273, 0x291},  // lss-Arab-PK
+	{0x3280, 0x366a}, // lt-Latn-LT
+	{0x3283, 0x2325}, // ltc-Hant-CN
+	{0x3287, 0x366c}, // ltg-Latn-LV
+	{0x3288, 0x36be}, // lth-Latn-UG
+	{0x3289, 0x3650}, // lti-Latn-ID
+	{0x328e, 0x3616}, // ltn-Latn-BR
+	{0x328f, 0x365d}, // lto-Latn-KE
+	{0x3293, 0x365d}, // lts-Latn-KE
+	{0x3295, 0x3650}, // ltu-Latn-ID
+	{0x32a0, 0x361d}, // lu-Latn-CD
+	{0x32a1, 0x361d}, // lua-Latn-CD
+	{0x32a3, 0x36be}, // luc-Latn-UG
+	{0x32a4, 0x369b}, // lud-Latn-RU
+	{0x32a5, 0x36cd}, // lue-Latn-ZM
+	{0x32a6, 0x368f}, // luf-Latn-PG
+	{0x32a8, 0x2225}, // luh-Hans-CN
+	{0x32a9, 0x36bf}, // lui-Latn-US
+	{0x32aa, 0x361d}, // luj-Latn-CD
+	{0x32ab, 0x6f18}, // luk-Tibt-BT
+	{0x32ac, 0x36a9}, // lul-Latn-SS
+	{0x32ad, 0x3606}, // lum-Latn-AO
+	{0x32ae, 0x36cd}, // lun-Latn-ZM
+	{0x32af, 0x365d}, // luo-Latn-KE
+	{0x32b0, 0x363b}, // lup-Latn-GA
+	{0x32b1, 0x3628}, // luq-Latn-CU
+	{0x32b2, 0x3650}, // lur-Latn-ID
+	{0x32b3, 0x3654}, // lus-Latn-IN
+	{0x32b4, 0x36bf}, // lut-Latn-US
+	{0x32b5, 0x1587}, // luu-Deva-NP
+	{0x32b6, 0x28b},  // luv-Arab-OM
+	{0x32b7, 0x3624}, // luw-Latn-CM
+	{0x32b9, 0x365d}, // luy-Latn-KE
+	{0x32ba, 0x256},  // luz-Arab-IR
+	{0x32c0, 0x366c}, // lv-Latn-LV
+	{0x32c1, 0x36b4}, // lva-Latn-TL
+	{0x32c9, 0x3665}, // lvi-Latn-LA
+	{0x32cb, 0x369e}, // lvk-Latn-SB
+	{0x32cc, 0x361d}, // lvl-Latn-CD
+	{0x32d5, 0x3650}, // lvu-Latn-ID
+	{0x32e1, 0x361d}, // lwa-Latn-CD
+	{0x32e5, 0x3650}, // lwe-Latn-ID
+	{0x32e7, 0x365d}, // lwg-Latn-KE
+	{0x32e8, 0x36c5}, // lwh-Latn-VN
+	{0x32ec, 0x6eb1}, // lwl-Thai-TH
+	{0x32ed, 0x6e25}, // lwm-Thai-CN
+	{0x32ef, 0x36a9}, // lwo-Latn-SS
+	{0x32f4, 0x3650}, // lwt-Latn-ID
+	{0x32f7, 0x36c6}, // lww-Latn-VU
+	{0x330d, 0x368f}, // lxm-Latn-PG
+	{0x3321, 0x6f18}, // lya-Tibt-BT
+	{0x332e, 0x36cd}, // lyn-Latn-ZM
+	{0x3348, 0x2325}, // lzh-Hant-CN
+	{0x334c, 0x36c6}, // lzl-Latn-VU
+	{0x334e, 0x3674}, // lzn-Latn-MM
+	{0x335a, 0x36b8}, // lzz-Latn-TR
+	{0x3421, 0x367c}, // maa-Latn-MX
+	{0x3422, 0x367c}, // mab-Latn-MX
+	{0x3424, 0x3650}, // mad-Latn-ID
+	{0x3425, 0x3683}, // mae-Latn-NG
+	{0x3426, 0x3624}, // maf-Latn-CM
+	{0x3427, 0x1554}, // mag-Deva-IN
+	{0x3429, 0x1554}, // mai-Deva-IN
+	{0x342a, 0x367c}, // maj-Latn-MX
+	{0x342b, 0x3650}, // mak-Latn-ID
+	{0x342d, 0x3647}, // mam-Latn-GT
+	{0x342e, 0x3642}, // man-Latn-GM
+	{0x3431, 0x367c}, // maq-Latn-MX
+	{0x3433, 0x365d}, // mas-Latn-KE
+	{0x3434, 0x367c}, // mat-Latn-MX
+	{0x3435, 0x367c}, // mau-Latn-MX
+	{0x3436, 0x3616}, // mav-Latn-BR
+	{0x3437, 0x3640}, // maw-Latn-GH
+	{0x3438, 0x3650}, // max-Latn-ID
+	{0x343a, 0x367c}, // maz-Latn-MX
+	{0x3441, 0x3690}, // mba-Latn-PH
+	{0x3442, 0x3690}, // mbb-Latn-PH
+	{0x3443, 0x3616}, // mbc-Latn-BR
+	{0x3444, 0x3690}, // mbd-Latn-PH
+	{0x3445, 0x36bf}, // mbe-Latn-US
+	{0x3446, 0x36a2}, // mbf-Latn-SG
+	{0x3448, 0x368f}, // mbh-Latn-PG
+	{0x3449, 0x3690}, // mbi-Latn-PH
+	{0x344a, 0x3616}, // mbj-Latn-BR
+	{0x344b, 0x368f}, // mbk-Latn-PG
+	{0x344c, 0x3616}, // mbl-Latn-BR
+	{0x344d, 0x361f}, // mbm-Latn-CG
+	{0x344e, 0x3626}, // mbn-Latn-CO
+	{0x344f, 0x3624}, // mbo-Latn-CM
+	{0x3450, 0x3626}, // mbp-Latn-CO
+	{0x3451, 0x368f}, // mbq-Latn-PG
+	{0x3452, 0x3626}, // mbr-Latn-CO
+	{0x3453, 0x3690}, // mbs-Latn-PH
+	{0x3454, 0x3690}, // mbt-Latn-PH
+	{0x3455, 0x3683}, // mbu-Latn-NG
+	{0x3456, 0x3643}, // mbv-Latn-GN
+	{0x3457, 0x368f}, // mbw-Latn-PG
+	{0x3458, 0x368f}, // mbx-Latn-PG
+	{0x3459, 0x291},  // mby-Arab-PK
+	{0x345a, 0x367c}, // mbz-Latn-MX
+	{0x3461, 0x3697}, // mca-Latn-PY
+	{0x3462, 0x368d}, // mcb-Latn-PE
+	{0x3463, 0x368f}, // mcc-Latn-PG
+	{0x3464, 0x368d}, // mcd-Latn-PE
+	{0x3465, 0x367c}, // mce-Latn-MX
+	{0x3466, 0x368d}, // mcf-Latn-PE
+	{0x3467, 0x36c3}, // mcg-Latn-VE
+	{0x3468, 0x36c3}, // mch-Latn-VE
+	{0x3469, 0x368f}, // mci-Latn-PG
+	{0x346a, 0x3683}, // mcj-Latn-NG
+	{0x346b, 0x3606}, // mck-Latn-AO
+	{0x346c, 0x3626}, // mcl-Latn-CO
+	{0x346d, 0x367d}, // mcm-Latn-MY
+	{0x346e, 0x36af}, // mcn-Latn-TD
+	{0x346f, 0x367c}, // mco-Latn-MX
+	{0x3470, 0x3624}, // mcp-Latn-CM
+	{0x3471, 0x368f}, // mcq-Latn-PG
+	{0x3472, 0x368f}, // mcr-Latn-PG
+	{0x3473, 0x3624}, // mcs-Latn-CM
+	{0x3474, 0x3624}, // mct-Latn-CM
+	{0x3475, 0x3624}, // mcu-Latn-CM
+	{0x3476, 0x368f}, // mcv-Latn-PG
+	{0x3477, 0x36af}, // mcw-Latn-TD
+	{0x3478, 0x361e}, // mcx-Latn-CF
+	{0x3479, 0x368f}, // mcy-Latn-PG
+	{0x347a, 0x368f}, // mcz-Latn-PG
+	{0x3481, 0x3683}, // mda-Latn-NG
+	{0x3482, 0x368f}, // mdb-Latn-PG
+	{0x3483, 0x368f}, // mdc-Latn-PG
+	{0x3484, 0x3624}, // mdd-Latn-CM
+	{0x3485, 0x2af},  // mde-Arab-TD
+	{0x3486, 0x149b}, // mdf-Cyrl-RU
+	{0x3487, 0x36af}, // mdg-Latn-TD
+	{0x3488, 0x3690}, // mdh-Latn-PH
+	{0x3489, 0x361d}, // mdi-Latn-CD
+	{0x348a, 0x361d}, // mdj-Latn-CD
+	{0x348b, 0x361d}, // mdk-Latn-CD
+	{0x348d, 0x361d}, // mdm-Latn-CD
+	{0x348e, 0x361e}, // mdn-Latn-CF
+	{0x3490, 0x361d}, // mdp-Latn-CD
+	{0x3491, 0x361d}, // mdq-Latn-CD
+	{0x3492, 0x3650}, // mdr-Latn-ID
+	{0x3493, 0x368f}, // mds-Latn-PG
+	{0x3494, 0x361f}, // mdt-Latn-CG
+	{0x3495, 0x361f}, // mdu-Latn-CG
+	{0x3496, 0x367c}, // mdv-Latn-MX
+	{0x3497, 0x361f}, // mdw-Latn-CG
+	{0x3498, 0x1835}, // mdx-Ethi-ET
+	{0x3499, 0x1835}, // mdy-Ethi-ET
+	{0x349a, 0x3616}, // mdz-Latn-BR
+	{0x34a1, 0x3624}, // mea-Latn-CM
+	{0x34a2, 0x368f}, // meb-Latn-PG
+	{0x34a3, 0x3609}, // mec-Latn-AU
+	{0x34a4, 0x368f}, // med-Latn-PG
+	{0x34a5, 0x368f}, // mee-Latn-PG
+	{0x34a8, 0x367c}, // meh-Latn-MX
+	{0x34aa, 0x3650}, // mej-Latn-ID
+	{0x34ab, 0x368f}, // mek-Latn-PG
+	{0x34ac, 0x367d}, // mel-Latn-MY
+	{0x34ad, 0x3609}, // mem-Latn-AU
+	{0x34ae, 0x36a5}, // men-Latn-SL
+	{0x34af, 0x367d}, // meo-Latn-MY
+	{0x34b0, 0x3609}, // mep-Latn-AU
+	{0x34b1, 0x3624}, // meq-Latn-CM
+	{0x34b2, 0x365d}, // mer-Latn-KE
+	{0x34b3, 0x36af}, // mes-Latn-TD
+	{0x34b4, 0x368f}, // met-Latn-PG
+	{0x34b5, 0x368f}, // meu-Latn-PG
+	{0x34b6, 0x3669}, // mev-Latn-LR
+	{0x34b7, 0x3683}, // mew-Latn-NG
+	{0x34b9, 0x22f},  // mey-Arab-DZ
+	{0x34ba, 0x36bf}, // mez-Latn-US
+	{0x34c1, 0x2b1},  // mfa-Arab-TH
+	{0x34c2, 0x3650}, // mfb-Latn-ID
+	{0x34c3, 0x361d}, // mfc-Latn-CD
+	{0x34c4, 0x3624}, // mfd-Latn-CM
+	{0x34c5, 0x3679}, // mfe-Latn-MU
+	{0x34c6, 0x3624}, // mff-Latn-CM
+	{0x34c7, 0x3643}, // mfg-Latn-GN
+	{0x34c8, 0x3624}, // mfh-Latn-CM
+	{0x34c9, 0x224},  // mfi-Arab-CM
+	{0x34ca, 0x3624}, // mfj-Latn-CM
+	{0x34cb, 0x3624}, // mfk-Latn-CM
+	{0x34cc, 0x3683}, // mfl-Latn-NG
+	{0x34cd, 0x3683}, // mfm-Latn-NG
+	{0x34ce, 0x3683}, // mfn-Latn-NG
+	{0x34cf, 0x3683}, // mfo-Latn-NG
+	{0x34d0, 0x3650}, // mfp-Latn-ID
+	{0x34d1, 0x36b0}, // mfq-Latn-TG
+	{0x34d2, 0x3609}, // mfr-Latn-AU
+	{0x34d4, 0x368f}, // mft-Latn-PG
+	{0x34d5, 0x3606}, // mfu-Latn-AO
+	{0x34d6, 0x36a6}, // mfv-Latn-SN
+	{0x34d7, 0x368f}, // mfw-Latn-PG
+	{0x34d8, 0x3635}, // mfx-Latn-ET
+	{0x34d9, 0x367c}, // mfy-Latn-MX
+	{0x34da, 0x36a9}, // mfz-Latn-SS
+	{0x34e0, 0x3670}, // mg-Latn-MG
+	{0x34e1, 0x3551}, // mga-Latg-IE
+	{0x34e2, 0x36af}, // mgb-Latn-TD
+	{0x34e3, 0x36a9}, // mgc-Latn-SS
+	{0x34e4, 0x36a9}, // mgd-Latn-SS
+	{0x34e5, 0x36af}, // mge-Latn-TD
+	{0x34e6, 0x3650}, // mgf-Latn-ID
+	{0x34e7, 0x3624}, // mgg-Latn-CM
+	{0x34e8, 0x367e}, // mgh-Latn-MZ
+	{0x34e9, 0x3683}, // mgi-Latn-NG
+	{0x34ea, 0x3683}, // mgj-Latn-NG
+	{0x34eb, 0x3650}, // mgk-Latn-ID
+	{0x34ec, 0x368f}, // mgl-Latn-PG
+	{0x34ed, 0x36b4}, // mgm-Latn-TL
+	{0x34ee, 0x361e}, // mgn-Latn-CF
+	{0x34ef, 0x3624}, // mgo-Latn-CM
+	{0x34f0, 0x1587}, // mgp-Deva-NP
+	{0x34f1, 0x36bc}, // mgq-Latn-TZ
+	{0x34f2, 0x36cd}, // mgr-Latn-ZM
+	{0x34f3, 0x36bc}, // mgs-Latn-TZ
+	{0x34f4, 0x368f}, // mgt-Latn-PG
+	{0x34f5, 0x368f}, // mgu-Latn-PG
+	{0x34f6, 0x36bc}, // mgv-Latn-TZ
+	{0x34f7, 0x36bc}, // mgw-Latn-TZ
+	{0x34f9, 0x36bc}, // mgy-Latn-TZ
+	{0x34fa, 0x36bc}, // mgz-Latn-TZ
+	{0x3500, 0x3671}, // mh-Latn-MH
+	{0x3502, 0x363b}, // mhb-Latn-GA
+	{0x3503, 0x367c}, // mhc-Latn-MX
+	{0x3504, 0x36bc}, // mhd-Latn-TZ
+	{0x3505, 0x367d}, // mhe-Latn-MY
+	{0x3506, 0x368f}, // mhf-Latn-PG
+	{0x3507, 0x3609}, // mhg-Latn-AU
+	{0x3509, 0x36be}, // mhi-Latn-UG
+	{0x350a, 0x202},  // mhj-Arab-AF
+	{0x350b, 0x3624}, // mhk-Latn-CM
+	{0x350c, 0x368f}, // mhl-Latn-PG
+	{0x350d, 0x367e}, // mhm-Latn-MZ
+	{0x350e, 0x3658}, // mhn-Latn-IT
+	{0x350f, 0x36cd}, // mho-Latn-ZM
+	{0x3510, 0x3650}, // mhp-Latn-ID
+	{0x3511, 0x36bf}, // mhq-Latn-US
+	{0x3513, 0x3650}, // mhs-Latn-ID
+	{0x3514, 0x36c3}, // mht-Latn-VE
+	{0x3515, 0x3654}, // mhu-Latn-IN
+	{0x3517, 0x3619}, // mhw-Latn-BW
+	{0x3518, 0x3674}, // mhx-Latn-MM
+	{0x3519, 0x3650}, // mhy-Latn-ID
+	{0x351a, 0x3650}, // mhz-Latn-ID
+	{0x3520, 0x368a}, // mi-Latn-NZ
+	{0x3521, 0x36bf}, // mia-Latn-US
+	{0x3522, 0x367c}, // mib-Latn-MX
+	{0x3523, 0x361c}, // mic-Latn-CA
+	{0x3524, 0x3d55}, // mid-Mand-IQ
+	{0x3525, 0x367c}, // mie-Latn-MX
+	{0x3526, 0x3624}, // mif-Latn-CM
+	{0x3527, 0x367c}, // mig-Latn-MX
+	{0x3528, 0x367c}, // mih-Latn-MX
+	{0x3529, 0x367c}, // mii-Latn-MX
+	{0x352a, 0x3624}, // mij-Latn-CM
+	{0x352b, 0x36bf}, // mik-Latn-US
+	{0x352c, 0x367c}, // mil-Latn-MX
+	{0x352d, 0x367c}, // mim-Latn-MX
+	{0x352e, 0x3650}, // min-Latn-ID
+	{0x352f, 0x367c}, // mio-Latn-MX
+	{0x3530, 0x367c}, // mip-Latn-MX
+	{0x3531, 0x3684}, // miq-Latn-NI
+	{0x3532, 0x367c}, // mir-Latn-MX
+	{0x3534, 0x367c}, // mit-Latn-MX
+	{0x3535, 0x367c}, // miu-Latn-MX
+	{0x3537, 0x368f}, // miw-Latn-PG
+	{0x3538, 0x367c}, // mix-Latn-MX
+	{0x3539, 0x367c}, // miy-Latn-MX
+	{0x353a, 0x367c}, // miz-Latn-MX
+	{0x3542, 0x36b4}, // mjb-Latn-TL
+	{0x3543, 0x367c}, // mjc-Latn-MX
+	{0x3544, 0x36bf}, // mjd-Latn-US
+	{0x3545, 0x36af}, // mje-Latn-TD
+	{0x3547, 0x3625}, // mjg-Latn-CN
+	{0x3548, 0x36bc}, // mjh-Latn-TZ
+	{0x3549, 0x3625}, // mji-Latn-CN
+	{0x354a, 0x368f}, // mjj-Latn-PG
+	{0x354b, 0x368f}, // mjk-Latn-PG
+	{0x354c, 0x1554}, // mjl-Deva-IN
+	{0x354d, 0x368f}, // mjm-Latn-PG
+	{0x354e, 0x368f}, // mjn-Latn-PG
+	{0x3551, 0x4254}, // mjq-Mlym-IN
+	{0x3552, 0x4254}, // mjr-Mlym-IN
+	{0x3553, 0x3683}, // mjs-Latn-NG
+	{0x3554, 0x1554}, // mjt-Deva-IN
+	{0x3555, 0x6b54}, // mju-Telu-IN
+	{0x3556, 0x4254}, // mjv-Mlym-IN
+	{0x3557, 0x3654}, // mjw-Latn-IN
+	{0x3558, 0x360d}, // mjx-Latn-BD
+	{0x3559, 0x36bf}, // mjy-Latn-US
+	{0x355a, 0x1587}, // mjz-Deva-NP
+	{0x3560, 0x1472}, // mk-Cyrl-MK
+	{0x3561, 0x3621}, // mka-Latn-CI
+	{0x3562, 0x1554}, // mkb-Deva-IN
+	{0x3563, 0x368f}, // mkc-Latn-PG
+	{0x3565, 0x1554}, // mke-Deva-IN
+	{0x3566, 0x3683}, // mkf-Latn-NG
+	{0x3569, 0x291},  // mki-Arab-PK
+	{0x356a, 0x3638}, // mkj-Latn-FM
+	{0x356b, 0x3624}, // mkk-Latn-CM
+	{0x356c, 0x3613}, // mkl-Latn-BJ
+	{0x356d, 0x6eb1}, // mkm-Thai-TH
+	{0x356e, 0x3650}, // mkn-Latn-ID
+	{0x356f, 0x3683}, // mko-Latn-NG
+	{0x3570, 0x368f}, // mkp-Latn-PG
+	{0x3571, 0x36bf}, // mkq-Latn-US
+	{0x3572, 0x368f}, // mkr-Latn-PG
+	{0x3573, 0x367c}, // mks-Latn-MX
+	{0x3574, 0x3680}, // mkt-Latn-NC
+	{0x3575, 0x3643}, // mku-Latn-GN
+	{0x3576, 0x36c6}, // mkv-Latn-VU
+	{0x3577, 0x361f}, // mkw-Latn-CG
+	{0x3578, 0x3690}, // mkx-Latn-PH
+	{0x3579, 0x3650}, // mky-Latn-ID
+	{0x357a, 0x36b4}, // mkz-Latn-TL
+	{0x3580, 0x4254}, // ml-Mlym-IN
+	{0x3581, 0x36c6}, // mla-Latn-VU
+	{0x3582, 0x3624}, // mlb-Latn-CM
+	{0x3583, 0x36c5}, // mlc-Latn-VN
+	{0x3585, 0x368f}, // mle-Latn-PG
+	{0x3586, 0x6e65}, // mlf-Thai-LA
+	{0x3588, 0x368f}, // mlh-Latn-PG
+	{0x3589, 0x3650}, // mli-Latn-ID
+	{0x358a, 0x36af}, // mlj-Latn-TD
+	{0x358b, 0x365d}, // mlk-Latn-KE
+	{0x358c, 0x36c6}, // mll-Latn-VU
+	{0x358e, 0x369e}, // mln-Latn-SB
+	{0x358f, 0x36a6}, // mlo-Latn-SN
+	{0x3590, 0x368f}, // mlp-Latn-PG
+	{0x3592, 0x3624}, // mlr-Latn-CM
+	{0x3593, 0x36a0}, // mls-Latn-SD
+	{0x3595, 0x369e}, // mlu-Latn-SB
+	{0x3596, 0x36c6}, // mlv-Latn-VU
+	{0x3597, 0x3624}, // mlw-Latn-CM
+	{0x3598, 0x36c6}, // mlx-Latn-VU
+	{0x359a, 0x3690}, // mlz-Latn-PH
+	{0x35a1, 0x3683}, // mma-Latn-NG
+	{0x35a2, 0x3650}, // mmb-Latn-ID
+	{0x35a3, 0x367c}, // mmc-Latn-MX
+	{0x35a4, 0x3625}, // mmd-Latn-CN
+	{0x35a5, 0x36c6}, // mme-Latn-VU
+	{0x35a6, 0x3683}, // mmf-Latn-NG
+	{0x35a7, 0x36c6}, // mmg-Latn-VU
+	{0x35a8, 0x3616}, // mmh-Latn-BR
+	{0x35a9, 0x368f}, // mmi-Latn-PG
+	{0x35ad, 0x36c6}, // mmm-Latn-VU
+	{0x35ae, 0x3690}, // mmn-Latn-PH
+	{0x35af, 0x368f}, // mmo-Latn-PG
+	{0x35b0, 0x368f}, // mmp-Latn-PG
+	{0x35b1, 0x368f}, // mmq-Latn-PG
+	{0x35b2, 0x3625}, // mmr-Latn-CN
+	{0x35b4, 0x368f}, // mmt-Latn-PG
+	{0x35b5, 0x3624}, // mmu-Latn-CM
+	{0x35b6, 0x3616}, // mmv-Latn-BR
+	{0x35b7, 0x36c6}, // mmw-Latn-VU
+	{0x35b8, 0x368f}, // mmx-Latn-PG
+	{0x35b9, 0x36af}, // mmy-Latn-TD
+	{0x35ba, 0x361d}, // mmz-Latn-CD
+	{0x35c0, 0x1475}, // mn-Cyrl-MN
+	{0x35c1, 0x368f}, // mna-Latn-PG
+	{0x35c2, 0x3650}, // mnb-Latn-ID
+	{0x35c3, 0x4425}, // mnc-Mong-CN
+	{0x35c4, 0x3616}, // mnd-Latn-BR
+	{0x35c5, 0x36af}, // mne-Latn-TD
+	{0x35c6, 0x3624}, // mnf-Latn-CM
+	{0x35c7, 0x36c5}, // mng-Latn-VN
+	{0x35c8, 0x361d}, // mnh-Latn-CD
+	{0x35c9, 0x954},  // mni-Beng-IN
+	{0x35ca, 0x202},  // mnj-Arab-AF
+	{0x35cb, 0x3642}, // mnk-Latn-GM
+	{0x35cc, 0x36c6}, // mnl-Latn-VU
+	{0x35cd, 0x368f}, // mnm-Latn-PG
+	{0x35ce, 0x36c5}, // mnn-Latn-VN
+	{0x35d0, 0x2225}, // mnp-Hans-CN
+	{0x35d1, 0x367d}, // mnq-Latn-MY
+	{0x35d2, 0x36bf}, // mnr-Latn-US
+	{0x35d3, 0x149b}, // mns-Cyrl-RU
+	{0x35d5, 0x3650}, // mnu-Latn-ID
+	{0x35d6, 0x369e}, // mnv-Latn-SB
+	{0x35d7, 0x4774}, // mnw-Mymr-MM
+	{0x35d8, 0x3650}, // mnx-Latn-ID
+	{0x35d9, 0x367e}, // mny-Latn-MZ
+	{0x35da, 0x3650}, // mnz-Latn-ID
+	{0x35e1, 0x3621}, // moa-Latn-CI
+	{0x35e3, 0x3607}, // moc-Latn-AR
+	{0x35e4, 0x36bf}, // mod-Latn-US
+	{0x35e5, 0x361c}, // moe-Latn-CA
+	{0x35e7, 0x3650}, // mog-Latn-ID
+	{0x35e8, 0x361c}, // moh-Latn-CA
+	{0x35e9, 0x3683}, // moi-Latn-NG
+	{0x35ea, 0x361f}, // moj-Latn-CG
+	{0x35eb, 0x3650}, // mok-Latn-ID
+	{0x35ed, 0x3684}, // mom-Latn-NI
+	{0x35ef, 0x36c5}, // moo-Latn-VN
+	{0x35f0, 0x361b}, // mop-Latn-BZ
+	{0x35f1, 0x3650}, // moq-Latn-ID
+	{0x35f2, 0x36a0}, // mor-Latn-SD
+	{0x35f3, 0x360f}, // mos-Latn-BF
+	{0x35f4, 0x3626}, // mot-Latn-CO
+	{0x35f5, 0x36af}, // mou-Latn-TD
+	{0x35f6, 0x36bf}, // mov-Latn-US
+	{0x35f7, 0x361f}, // mow-Latn-CG
+	{0x35f8, 0x368f}, // mox-Latn-PG
+	{0x35f9, 0x3635}, // moy-Latn-ET
+	{0x35fa, 0x36af}, // moz-Latn-TD
+	{0x3601, 0x36bc}, // mpa-Latn-TZ
+	{0x3602, 0x3609}, // mpb-Latn-AU
+	{0x3603, 0x3609}, // mpc-Latn-AU
+	{0x3604, 0x3616}, // mpd-Latn-BR
+	{0x3605, 0x3635}, // mpe-Latn-ET
+	{0x3607, 0x36af}, // mpg-Latn-TD
+	{0x3608, 0x3609}, // mph-Latn-AU
+	{0x3609, 0x3624}, // mpi-Latn-CM
+	{0x360a, 0x3609}, // mpj-Latn-AU
+	{0x360b, 0x36af}, // mpk-Latn-TD
+	{0x360c, 0x368f}, // mpl-Latn-PG
+	{0x360d, 0x367c}, // mpm-Latn-MX
+	{0x360e, 0x368f}, // mpn-Latn-PG
+	{0x360f, 0x368f}, // mpo-Latn-PG
+	{0x3610, 0x368f}, // mpp-Latn-PG
+	{0x3611, 0x3616}, // mpq-Latn-BR
+	{0x3612, 0x369e}, // mpr-Latn-SB
+	{0x3613, 0x368f}, // mps-Latn-PG
+	{0x3614, 0x368f}, // mpt-Latn-PG
+	{0x3615, 0x3616}, // mpu-Latn-BR
+	{0x3616, 0x368f}, // mpv-Latn-PG
+	{0x3617, 0x3616}, // mpw-Latn-BR
+	{0x3618, 0x368f}, // mpx-Latn-PG
+	{0x3619, 0x3650}, // mpy-Latn-ID
+	{0x361a, 0x6eb1}, // mpz-Thai-TH
+	{0x3621, 0x3650}, // mqa-Latn-ID
+	{0x3622, 0x3624}, // mqb-Latn-CM
+	{0x3623, 0x3650}, // mqc-Latn-ID
+	{0x3625, 0x368f}, // mqe-Latn-PG
+	{0x3626, 0x3650}, // mqf-Latn-ID
+	{0x3627, 0x3650}, // mqg-Latn-ID
+	{0x3628, 0x367c}, // mqh-Latn-MX
+	{0x3629, 0x3650}, // mqi-Latn-ID
+	{0x362a, 0x3650}, // mqj-Latn-ID
+	{0x362b, 0x3690}, // mqk-Latn-PH
+	{0x362c, 0x3613}, // mql-Latn-BJ
+	{0x362d, 0x368e}, // mqm-Latn-PF
+	{0x362e, 0x3650}, // mqn-Latn-ID
+	{0x362f, 0x3650}, // mqo-Latn-ID
+	{0x3630, 0x3650}, // mqp-Latn-ID
+	{0x3631, 0x367d}, // mqq-Latn-MY
+	{0x3632, 0x3650}, // mqr-Latn-ID
+	{0x3633, 0x3650}, // mqs-Latn-ID
+	{0x3634, 0x36b1}, // mqt-Latn-TH
+	{0x3635, 0x36a9}, // mqu-Latn-SS
+	{0x3636, 0x368f}, // mqv-Latn-PG
+	{0x3637, 0x368f}, // mqw-Latn-PG
+	{0x3638, 0x3650}, // mqx-Latn-ID
+	{0x3639, 0x3650}, // mqy-Latn-ID
+	{0x363a, 0x368f}, // mqz-Latn-PG
+	{0x3640, 0x1554}, // mr-Deva-IN
+	{0x3641, 0x6eb1}, // mra-Thai-TH
+	{0x3642, 0x36c6}, // mrb-Latn-VU
+	{0x3643, 0x36bf}, // mrc-Latn-US
+	{0x3646, 0x3650}, // mrf-Latn-ID
+	{0x3647, 0x3654}, // mrg-Latn-IN
+	{0x3648, 0x3654}, // mrh-Latn-IN
+	{0x364a, 0x149b}, // mrj-Cyrl-RU
+	{0x364b, 0x3680}, // mrk-Latn-NC
+	{0x364c, 0x3638}, // mrl-Latn-FM
+	{0x364d, 0x36c6}, // mrm-Latn-VU
+	{0x364e, 0x369e}, // mrn-Latn-SB
+	{0x364f, 0x450d}, // mro-Mroo-BD
+	{0x3650, 0x36c6}, // mrp-Latn-VU
+	{0x3651, 0x368e}, // mrq-Latn-PF
+	{0x3652, 0x1554}, // mrr-Deva-IN
+	{0x3653, 0x36c6}, // mrs-Latn-VU
+	{0x3654, 0x3683}, // mrt-Latn-NG
+	{0x3655, 0x3624}, // mru-Latn-CM
+	{0x3656, 0x368e}, // mrv-Latn-PF
+	{0x3657, 0x3690}, // mrw-Latn-PH
+	{0x3658, 0x3650}, // mrx-Latn-ID
+	{0x3659, 0x3690}, // mry-Latn-PH
+	{0x365a, 0x3650}, // mrz-Latn-ID
+	{0x3660, 0x367d}, // ms-Latn-MY
+	{0x3662, 0x3690}, // msb-Latn-PH
+	{0x3663, 0x3643}, // msc-Latn-GN
+	{0x3665, 0x36af}, // mse-Latn-TD
+	{0x3666, 0x3650}, // msf-Latn-ID
+	{0x3667, 0x3650}, // msg-Latn-ID
+	{0x3668, 0x3670}, // msh-Latn-MG
+	{0x3669, 0x367d}, // msi-Latn-MY
+	{0x366a, 0x361d}, // msj-Latn-CD
+	{0x366b, 0x3690}, // msk-Latn-PH
+	{0x366c, 0x3650}, // msl-Latn-ID
+	{0x366d, 0x3690}, // msm-Latn-PH
+	{0x366e, 0x36c6}, // msn-Latn-VU
+	{0x366f, 0x3650}, // mso-Latn-ID
+	{0x3670, 0x3616}, // msp-Latn-BR
+	{0x3671, 0x3680}, // msq-Latn-NC
+	{0x3673, 0x3650}, // mss-Latn-ID
+	{0x3675, 0x368f}, // msu-Latn-PG
+	{0x3676, 0x3624}, // msv-Latn-CM
+	{0x3677, 0x3649}, // msw-Latn-GW
+	{0x3678, 0x368f}, // msx-Latn-PG
+	{0x3679, 0x368f}, // msy-Latn-PG
+	{0x367a, 0x368f}, // msz-Latn-PG
+	{0x3680, 0x3678}, // mt-Latn-MT
+	{0x3681, 0x3690}, // mta-Latn-PH
+	{0x3682, 0x3621}, // mtb-Latn-CI
+	{0x3683, 0x368f}, // mtc-Latn-PG
+	{0x3684, 0x3650}, // mtd-Latn-ID
+	{0x3685, 0x369e}, // mte-Latn-SB
+	{0x3686, 0x368f}, // mtf-Latn-PG
+	{0x3687, 0x3650}, // mtg-Latn-ID
+	{0x3688, 0x3650}, // mth-Latn-ID
+	{0x3689, 0x368f}, // mti-Latn-PG
+	{0x368a, 0x3650}, // mtj-Latn-ID
+	{0x368b, 0x3624}, // mtk-Latn-CM
+	{0x368c, 0x3683}, // mtl-Latn-NG
+	{0x368d, 0x149b}, // mtm-Cyrl-RU
+	{0x368e, 0x3684}, // mtn-Latn-NI
+	{0x368f, 0x367c}, // mto-Latn-MX
+	{0x3690, 0x3615}, // mtp-Latn-BO
+	{0x3691, 0x36c5}, // mtq-Latn-VN
+	{0x3692, 0x1554}, // mtr-Deva-IN
+	{0x3693, 0x368d}, // mts-Latn-PE
+	{0x3694, 0x36c6}, // mtt-Latn-VU
+	{0x3695, 0x367c}, // mtu-Latn-MX
+	{0x3696, 0x368f}, // mtv-Latn-PG
+	{0x3697, 0x3690}, // mtw-Latn-PH
+	{0x3698, 0x367c}, // mtx-Latn-MX
+	{0x3699, 0x368f}, // mty-Latn-PG
+	{0x36a1, 0x3624}, // mua-Latn-CM
+	{0x36a2, 0x36af}, // mub-Latn-TD
+	{0x36a3, 0x3624}, // muc-Latn-CM
+	{0x36a4, 0x149b}, // mud-Cyrl-RU
+	{0x36a5, 0x3630}, // mue-Latn-EC
+	{0x36a7, 0x3624}, // mug-Latn-CM
+	{0x36a8, 0x36a9}, // muh-Latn-SS
+	{0x36a9, 0x3650}, // mui-Latn-ID
+	{0x36aa, 0x36af}, // muj-Latn-TD
+	{0x36ab, 0x6f87}, // muk-Tibt-NP
+	{0x36ad, 0x368f}, // mum-Latn-PG
+	{0x36af, 0x3624}, // muo-Latn-CM
+	{0x36b1, 0x3625}, // muq-Latn-CN
+	{0x36b2, 0x36a9}, // mur-Latn-SS
+	{0x36b3, 0x36bf}, // mus-Latn-US
+	{0x36b4, 0x1554}, // mut-Deva-IN
+	{0x36b5, 0x365d}, // muu-Latn-KE
+	{0x36b6, 0x6854}, // muv-Taml-IN
+	{0x36b8, 0x368f}, // mux-Latn-PG
+	{0x36b9, 0x3624}, // muy-Latn-CM
+	{0x36ba, 0x1835}, // muz-Ethi-ET
+	{0x36c1, 0x368f}, // mva-Latn-PG
+	{0x36c2, 0x36bf}, // mvb-Latn-US
+	{0x36c4, 0x3650}, // mvd-Latn-ID
+	{0x36c5, 0x291},  // mve-Arab-PK
+	{0x36c6, 0x4425}, // mvf-Mong-CN
+	{0x36c7, 0x367c}, // mvg-Latn-MX
+	{0x36c8, 0x36af}, // mvh-Latn-TD
+	{0x36cb, 0x368f}, // mvk-Latn-PG
+	{0x36cc, 0x3609}, // mvl-Latn-AU
+	{0x36ce, 0x368f}, // mvn-Latn-PG
+	{0x36cf, 0x369e}, // mvo-Latn-SB
+	{0x36d0, 0x3650}, // mvp-Latn-ID
+	{0x36d1, 0x368f}, // mvq-Latn-PG
+	{0x36d2, 0x3650}, // mvr-Latn-ID
+	{0x36d3, 0x3650}, // mvs-Latn-ID
+	{0x36d4, 0x36c6}, // mvt-Latn-VU
+	{0x36d5, 0x36af}, // mvu-Latn-TD
+	{0x36d6, 0x367d}, // mvv-Latn-MY
+	{0x36d7, 0x36bc}, // mvw-Latn-TZ
+	{0x36d8, 0x3650}, // mvx-Latn-ID
+	{0x36d9, 0x291},  // mvy-Arab-PK
+	{0x36da, 0x1835}, // mvz-Ethi-ET
+	{0x36e1, 0x368f}, // mwa-Latn-PG
+	{0x36e2, 0x368f}, // mwb-Latn-PG
+	{0x36e3, 0x368f}, // mwc-Latn-PG
+	{0x36e5, 0x36bc}, // mwe-Latn-TZ
+	{0x36e6, 0x3609}, // mwf-Latn-AU
+	{0x36e7, 0x368f}, // mwg-Latn-PG
+	{0x36e8, 0x368f}, // mwh-Latn-PG
+	{0x36e9, 0x36c6}, // mwi-Latn-VU
+	{0x36eb, 0x3673}, // mwk-Latn-ML
+	{0x36ec, 0x3695}, // mwl-Latn-PT
+	{0x36ed, 0x36af}, // mwm-Latn-TD
+	{0x36ee, 0x36cd}, // mwn-Latn-ZM
+	{0x36ef, 0x36c6}, // mwo-Latn-VU
+	{0x36f0, 0x3609}, // mwp-Latn-AU
+	{0x36f1, 0x3674}, // mwq-Latn-MM
+	{0x36f2, 0x1554}, // mwr-Deva-IN
+	{0x36f3, 0x365d}, // mws-Latn-KE
+	{0x36f4, 0x4774}, // mwt-Mymr-MM
+	{0x36f5, 0x36a9}, // mwu-Latn-SS
+	{0x36f6, 0x3650}, // mwv-Latn-ID
+	{0x36f7, 0x26bf}, // mww-Hmnp-US
+	{0x36fa, 0x361d}, // mwz-Latn-CD
+	{0x3701, 0x367c}, // mxa-Latn-MX
+	{0x3702, 0x367c}, // mxb-Latn-MX
+	{0x3703, 0x36ce}, // mxc-Latn-ZW
+	{0x3704, 0x3650}, // mxd-Latn-ID
+	{0x3705, 0x36c6}, // mxe-Latn-VU
+	{0x3706, 0x3624}, // mxf-Latn-CM
+	{0x3707, 0x3606}, // mxg-Latn-AO
+	{0x3708, 0x361d}, // mxh-Latn-CD
+	{0x3709, 0x3634}, // mxi-Latn-ES
+	{0x370a, 0x3654}, // mxj-Latn-IN
+	{0x370b, 0x368f}, // mxk-Latn-PG
+	{0x370c, 0x3613}, // mxl-Latn-BJ
+	{0x370d, 0x368f}, // mxm-Latn-PG
+	{0x370e, 0x3650}, // mxn-Latn-ID
+	{0x370f, 0x36cd}, // mxo-Latn-ZM
+	{0x3710, 0x367c}, // mxp-Latn-MX
+	{0x3711, 0x367c}, // mxq-Latn-MX
+	{0x3712, 0x367d}, // mxr-Latn-MY
+	{0x3713, 0x367c}, // mxs-Latn-MX
+	{0x3714, 0x367c}, // mxt-Latn-MX
+	{0x3715, 0x3624}, // mxu-Latn-CM
+	{0x3716, 0x367c}, // mxv-Latn-MX
+	{0x3717, 0x368f}, // mxw-Latn-PG
+	{0x3718, 0x3621}, // mxx-Latn-CI
+	{0x3719, 0x367c}, // mxy-Latn-MX
+	{0x371a, 0x3650}, // mxz-Latn-ID
+	{0x3720, 0x4774}, // my-Mymr-MM
+	{0x3722, 0x36af}, // myb-Latn-TD
+	{0x3723, 0x361d}, // myc-Latn-CD
+	{0x3725, 0x363b}, // mye-Latn-GA
+	{0x3726, 0x3635}, // myf-Latn-ET
+	{0x3727, 0x3624}, // myg-Latn-CM
+	{0x3728, 0x36bf}, // myh-Latn-US
+	{0x372a, 0x36a9}, // myj-Latn-SS
+	{0x372b, 0x3673}, // myk-Latn-ML
+	{0x372c, 0x3650}, // myl-Latn-ID
+	{0x372d, 0x1835}, // mym-Ethi-ET
+	{0x372f, 0x3635}, // myo-Latn-ET
+	{0x3730, 0x3616}, // myp-Latn-BR
+	{0x3732, 0x368d}, // myr-Latn-PE
+	{0x3735, 0x3616}, // myu-Latn-BR
+	{0x3736, 0x149b}, // myv-Cyrl-RU
+	{0x3737, 0x368f}, // myw-Latn-PG
+	{0x3738, 0x36be}, // myx-Latn-UG
+	{0x3739, 0x3626}, // myy-Latn-CO
+	{0x373a, 0x3d56}, // myz-Mand-IR
+	{0x3741, 0x367c}, // mza-Latn-MX
+	{0x3742, 0x22f},  // mzb-Arab-DZ
+	{0x3744, 0x3624}, // mzd-Latn-CM
+	{0x3745, 0x368f}, // mze-Latn-PG
+	{0x3748, 0x3607}, // mzh-Latn-AR
+	{0x3749, 0x367c}, // mzi-Latn-MX
+	{0x374a, 0x3669}, // mzj-Latn-LR
+	{0x374b, 0x3683}, // mzk-Latn-NG
+	{0x374c, 0x367c}, // mzl-Latn-MX
+	{0x374d, 0x3683}, // mzm-Latn-NG
+	{0x374e, 0x256},  // mzn-Arab-IR
+	{0x374f, 0x3616}, // mzo-Latn-BR
+	{0x3750, 0x3615}, // mzp-Latn-BO
+	{0x3751, 0x3650}, // mzq-Latn-ID
+	{0x3752, 0x3616}, // mzr-Latn-BR
+	{0x3754, 0x367d}, // mzt-Latn-MY
+	{0x3755, 0x368f}, // mzu-Latn-PG
+	{0x3756, 0x361e}, // mzv-Latn-CF
+	{0x3757, 0x3640}, // mzw-Latn-GH
+	{0x3758, 0x364a}, // mzx-Latn-GY
+	{0x375a, 0x368f}, // mzz-Latn-PG
+	{0x3820, 0x3688}, // na-Latn-NR
+	{0x3821, 0x3650}, // naa-Latn-ID
+	{0x3822, 0x3616}, // nab-Latn-BR
+	{0x3823, 0x368f}, // nac-Latn-PG
+	{0x3825, 0x3650}, // nae-Latn-ID
+	{0x3826, 0x368f}, // naf-Latn-PG
+	{0x3827, 0x3654}, // nag-Latn-IN
+	{0x382a, 0x3643}, // naj-Latn-GN
+	{0x382b, 0x368f}, // nak-Latn-PG
+	{0x382c, 0x368f}, // nal-Latn-PG
+	{0x382d, 0x3609}, // nam-Latn-AU
+	{0x382e, 0x2225}, // nan-Hans-CN
+	{0x382f, 0x1587}, // nao-Deva-NP
+	{0x3830, 0x3658}, // nap-Latn-IT
+	{0x3831, 0x367f}, // naq-Latn-NA
+	{0x3832, 0x3683}, // nar-Latn-NG
+	{0x3833, 0x368f}, // nas-Latn-PG
+	{0x3834, 0x3683}, // nat-Latn-NG
+	{0x3837, 0x3640}, // naw-Latn-GH
+	{0x3838, 0x368f}, // nax-Latn-PG
+	{0x3839, 0x3609}, // nay-Latn-AU
+	{0x383a, 0x367c}, // naz-Latn-MX
+	{0x3840, 0x3686}, // nb-Latn-NO
+	{0x3841, 0x3606}, // nba-Latn-AO
+	{0x3842, 0x3683}, // nbb-Latn-NG
+	{0x3843, 0x3654}, // nbc-Latn-IN
+	{0x3844, 0x361d}, // nbd-Latn-CD
+	{0x3845, 0x3654}, // nbe-Latn-IN
+	{0x3848, 0x3683}, // nbh-Latn-NG
+	{0x3849, 0x3654}, // nbi-Latn-IN
+	{0x384a, 0x3609}, // nbj-Latn-AU
+	{0x384b, 0x368f}, // nbk-Latn-PG
+	{0x384d, 0x361e}, // nbm-Latn-CF
+	{0x384e, 0x3650}, // nbn-Latn-ID
+	{0x384f, 0x3683}, // nbo-Latn-NG
+	{0x3850, 0x3683}, // nbp-Latn-NG
+	{0x3851, 0x3650}, // nbq-Latn-ID
+	{0x3852, 0x3683}, // nbr-Latn-NG
+	{0x3854, 0x3654}, // nbt-Latn-IN
+	{0x3855, 0x3654}, // nbu-Latn-IN
+	{0x3856, 0x3624}, // nbv-Latn-CM
+	{0x3857, 0x361d}, // nbw-Latn-CD
+	{0x3859, 0x368f}, // nby-Latn-PG
+	{0x3861, 0x368f}, // nca-Latn-PG
+	{0x3862, 0x3654}, // ncb-Latn-IN
+	{0x3863, 0x368f}, // ncc-Latn-PG
+	{0x3864, 0x1587}, // ncd-Deva-NP
+	{0x3865, 0x368f}, // nce-Latn-PG
+	{0x3866, 0x368f}, // ncf-Latn-PG
+	{0x3867, 0x361c}, // ncg-Latn-CA
+	{0x3868, 0x367c}, // nch-Latn-MX
+	{0x3869, 0x367c}, // nci-Latn-MX
+	{0x386a, 0x367c}, // ncj-Latn-MX
+	{0x386b, 0x3609}, // nck-Latn-AU
+	{0x386c, 0x367c}, // ncl-Latn-MX
+	{0x386d, 0x368f}, // ncm-Latn-PG
+	{0x386e, 0x368f}, // ncn-Latn-PG
+	{0x386f, 0x368f}, // nco-Latn-PG
+	{0x3871, 0x3365}, // ncq-Laoo-LA
+	{0x3872, 0x3624}, // ncr-Latn-CM
+	{0x3874, 0x3654}, // nct-Latn-IN
+	{0x3875, 0x3640}, // ncu-Latn-GH
+	{0x3878, 0x367c}, // ncx-Latn-MX
+	{0x387a, 0x36bf}, // ncz-Latn-US
+	{0x3880, 0x36ce}, // nd-Latn-ZW
+	{0x3881, 0x361f}, // nda-Latn-CG
+	{0x3882, 0x3624}, // ndb-Latn-CM
+	{0x3883, 0x367e}, // ndc-Latn-MZ
+	{0x3884, 0x3683}, // ndd-Latn-NG
+	{0x3886, 0x149b}, // ndf-Cyrl-RU
+	{0x3887, 0x36bc}, // ndg-Latn-TZ
+	{0x3888, 0x36bc}, // ndh-Latn-TZ
+	{0x3889, 0x3683}, // ndi-Latn-NG
+	{0x388a, 0x36bc}, // ndj-Latn-TZ
+	{0x388b, 0x361d}, // ndk-Latn-CD
+	{0x388c, 0x361d}, // ndl-Latn-CD
+	{0x388d, 0x36af}, // ndm-Latn-TD
+	{0x388e, 0x361f}, // ndn-Latn-CG
+	{0x3890, 0x36be}, // ndp-Latn-UG
+	{0x3891, 0x3606}, // ndq-Latn-AO
+	{0x3892, 0x3683}, // ndr-Latn-NG
+	{0x3893, 0x362d}, // nds-Latn-DE
+	{0x3894, 0x361d}, // ndt-Latn-CD
+	{0x3895, 0x3624}, // ndu-Latn-CM
+	{0x3896, 0x36a6}, // ndv-Latn-SN
+	{0x3897, 0x361d}, // ndw-Latn-CD
+	{0x3898, 0x3650}, // ndx-Latn-ID
+	{0x3899, 0x361e}, // ndy-Latn-CF
+	{0x389a, 0x36a9}, // ndz-Latn-SS
+	{0x38a0, 0x1587}, // ne-Deva-NP
+	{0x38a1, 0x3650}, // nea-Latn-ID
+	{0x38a2, 0x3621}, // neb-Latn-CI
+	{0x38a3, 0x3650}, // nec-Latn-ID
+	{0x38a4, 0x3683}, // ned-Latn-NG
+	{0x38a5, 0x3680}, // nee-Latn-NC
+	{0x38a7, 0x149b}, // neg-Cyrl-RU
+	{0x38a8, 0x6f18}, // neh-Tibt-BT
+	{0x38a9, 0x76b8}, // nei-Xsux-TR
+	{0x38aa, 0x368f}, // nej-Latn-PG
+	{0x38ab, 0x3680}, // nek-Latn-NC
+	{0x38ad, 0x3680}, // nem-Latn-NC
+	{0x38ae, 0x3680}, // nen-Latn-NC
+	{0x38af, 0x36c5}, // neo-Latn-VN
+	{0x38b1, 0x367c}, // neq-Latn-MX
+	{0x38b2, 0x3650}, // ner-Latn-ID
+	{0x38b4, 0x368f}, // net-Latn-PG
+	{0x38b5, 0x3600}, // neu-Latn-001
+	{0x38b6, 0x3365}, // nev-Laoo-LA
+	{0x38b7, 0x1587}, // new-Deva-NP
+	{0x38b8, 0x368f}, // nex-Latn-PG
+	{0x38b9, 0x3621}, // ney-Latn-CI
+	{0x38ba, 0x36bf}, // nez-Latn-US
+	{0x38c1, 0x3650}, // nfa-Latn-ID
+	{0x38c4, 0x3683}, // nfd-Latn-NG
+	{0x38cc, 0x369e}, // nfl-Latn-SB
+	{0x38d2, 0x3640}, // nfr-Latn-GH
+	{0x38d5, 0x3624}, // nfu-Latn-CM
+	{0x38e0, 0x367f}, // ng-Latn-NA
+	{0x38e1, 0x361d}, // nga-Latn-CD
+	{0x38e2, 0x361d}, // ngb-Latn-CD
+	{0x38e3, 0x361d}, // ngc-Latn-CD
+	{0x38e4, 0x361e}, // ngd-Latn-CF
+	{0x38e5, 0x3624}, // nge-Latn-CM
+	{0x38e7, 0x361e}, // ngg-Latn-CF
+	{0x38e8, 0x36cc}, // ngh-Latn-ZA
+	{0x38e9, 0x3683}, // ngi-Latn-NG
+	{0x38ea, 0x3624}, // ngj-Latn-CM
+	{0x38eb, 0x3609}, // ngk-Latn-AU
+	{0x38ec, 0x367e}, // ngl-Latn-MZ
+	{0x38ed, 0x3638}, // ngm-Latn-FM
+	{0x38ee, 0x3624}, // ngn-Latn-CM
+	{0x38f0, 0x36bc}, // ngp-Latn-TZ
+	{0x38f1, 0x36bc}, // ngq-Latn-TZ
+	{0x38f2, 0x369e}, // ngr-Latn-SB
+	{0x38f3, 0x3683}, // ngs-Latn-NG
+	{0x38f4, 0x3365}, // ngt-Laoo-LA
+	{0x38f5, 0x367c}, // ngu-Latn-MX
+	{0x38f6, 0x3624}, // ngv-Latn-CM
+	{0x38f7, 0x3683}, // ngw-Latn-NG
+	{0x38f8, 0x3683}, // ngx-Latn-NG
+	{0x38f9, 0x3624}, // ngy-Latn-CM
+	{0x38fa, 0x361f}, // ngz-Latn-CG
+	{0x3901, 0x3609}, // nha-Latn-AU
+	{0x3902, 0x3621}, // nhb-Latn-CI
+	{0x3903, 0x367c}, // nhc-Latn-MX
+	{0x3904, 0x3697}, // nhd-Latn-PY
+	{0x3905, 0x367c}, // nhe-Latn-MX
+	{0x3906, 0x3609}, // nhf-Latn-AU
+	{0x3907, 0x367c}, // nhg-Latn-MX
+	{0x3909, 0x367c}, // nhi-Latn-MX
+	{0x390b, 0x367c}, // nhk-Latn-MX
+	{0x390d, 0x367c}, // nhm-Latn-MX
+	{0x390e, 0x367c}, // nhn-Latn-MX
+	{0x390f, 0x368f}, // nho-Latn-PG
+	{0x3910, 0x367c}, // nhp-Latn-MX
+	{0x3911, 0x367c}, // nhq-Latn-MX
+	{0x3912, 0x3619}, // nhr-Latn-BW
+	{0x3914, 0x367c}, // nht-Latn-MX
+	{0x3915, 0x3624}, // nhu-Latn-CM
+	{0x3916, 0x367c}, // nhv-Latn-MX
+	{0x3917, 0x367c}, // nhw-Latn-MX
+	{0x3918, 0x367c}, // nhx-Latn-MX
+	{0x3919, 0x367c}, // nhy-Latn-MX
+	{0x391a, 0x367c}, // nhz-Latn-MX
+	{0x3921, 0x3650}, // nia-Latn-ID
+	{0x3922, 0x368f}, // nib-Latn-PG
+	{0x3924, 0x3609}, // nid-Latn-AU
+	{0x3925, 0x36af}, // nie-Latn-TD
+	{0x3926, 0x368f}, // nif-Latn-PG
+	{0x3927, 0x3609}, // nig-Latn-AU
+	{0x3928, 0x36bc}, // nih-Latn-TZ
+	{0x3929, 0x368f}, // nii-Latn-PG
+	{0x392a, 0x3650}, // nij-Latn-ID
+	{0x392b, 0x3654}, // nik-Latn-IN
+	{0x392c, 0x3650}, // nil-Latn-ID
+	{0x392d, 0x36bc}, // nim-Latn-TZ
+	{0x392e, 0x3683}, // nin-Latn-NG
+	{0x392f, 0x149b}, // nio-Cyrl-RU
+	{0x3931, 0x365d}, // niq-Latn-KE
+	{0x3932, 0x3650}, // nir-Latn-ID
+	{0x3933, 0x368f}, // nis-Latn-PG
+	{0x3934, 0x6b54}, // nit-Telu-IN
+	{0x3935, 0x3689}, // niu-Latn-NU
+	{0x3936, 0x149b}, // niv-Cyrl-RU
+	{0x3937, 0x368f}, // niw-Latn-PG
+	{0x3938, 0x361d}, // nix-Latn-CD
+	{0x3939, 0x361d}, // niy-Latn-CD
+	{0x393a, 0x368f}, // niz-Latn-PG
+	{0x3941, 0x3683}, // nja-Latn-NG
+	{0x3942, 0x3654}, // njb-Latn-IN
+	{0x3944, 0x36bc}, // njd-Latn-TZ
+	{0x3948, 0x3654}, // njh-Latn-IN
+	{0x3949, 0x3609}, // nji-Latn-AU
+	{0x394a, 0x3624}, // njj-Latn-CM
+	{0x394c, 0x36a9}, // njl-Latn-SS
+	{0x394d, 0x3654}, // njm-Latn-IN
+	{0x394e, 0x3654}, // njn-Latn-IN
+	{0x394f, 0x3654}, // njo-Latn-IN
+	{0x3952, 0x3683}, // njr-Latn-NG
+	{0x3953, 0x3650}, // njs-Latn-ID
+	{0x3954, 0x36a8}, // njt-Latn-SR
+	{0x3955, 0x3609}, // nju-Latn-AU
+	{0x3958, 0x361f}, // njx-Latn-CG
+	{0x3959, 0x3624}, // njy-Latn-CM
+	{0x395a, 0x3654}, // njz-Latn-IN
+	{0x3961, 0x36cd}, // nka-Latn-ZM
+	{0x3962, 0x3654}, // nkb-Latn-IN
+	{0x3963, 0x3624}, // nkc-Latn-CM
+	{0x3964, 0x3654}, // nkd-Latn-IN
+	{0x3965, 0x369e}, // nke-Latn-SB
+	{0x3966, 0x3654}, // nkf-Latn-IN
+	{0x3967, 0x368f}, // nkg-Latn-PG
+	{0x3968, 0x3654}, // nkh-Latn-IN
+	{0x3969, 0x3654}, // nki-Latn-IN
+	{0x396a, 0x3650}, // nkj-Latn-ID
+	{0x396b, 0x36c6}, // nkk-Latn-VU
+	{0x396d, 0x368f}, // nkm-Latn-PG
+	{0x396e, 0x3606}, // nkn-Latn-AO
+	{0x396f, 0x3640}, // nko-Latn-GH
+	{0x3971, 0x3640}, // nkq-Latn-GH
+	{0x3972, 0x3638}, // nkr-Latn-FM
+	{0x3973, 0x3650}, // nks-Latn-ID
+	{0x3974, 0x36bc}, // nkt-Latn-TZ
+	{0x3975, 0x3621}, // nku-Latn-CI
+	{0x3976, 0x367b}, // nkv-Latn-MW
+	{0x3977, 0x361d}, // nkw-Latn-CD
+	{0x3978, 0x3683}, // nkx-Latn-NG
+	{0x397a, 0x3683}, // nkz-Latn-NG
+	{0x3980, 0x3685}, // nl-Latn-NL
+	{0x3981, 0x3624}, // nla-Latn-CM
+	{0x3983, 0x3650}, // nlc-Latn-ID
+	{0x3985, 0x365d}, // nle-Latn-KE
+	{0x3987, 0x369e}, // nlg-Latn-SB
+	{0x3989, 0x202},  // nli-Arab-AF
+	{0x398a, 0x361d}, // nlj-Latn-CD
+	{0x398b, 0x3650}, // nlk-Latn-ID
+	{0x398c, 0x1554}, // nll-Deva-IN
+	{0x398d, 0x291},  // nlm-Arab-PK
+	{0x398f, 0x361d}, // nlo-Latn-CD
+	{0x3991, 0x3674}, // nlq-Latn-MM
+	{0x3995, 0x3640}, // nlu-Latn-GH
+	{0x3996, 0x367c}, // nlv-Latn-MX
+	{0x3997, 0x3609}, // nlw-Latn-AU
+	{0x3998, 0x1554}, // nlx-Deva-IN
+	{0x3999, 0x3609}, // nly-Latn-AU
+	{0x399a, 0x369e}, // nlz-Latn-SB
+	{0x39a1, 0x3654}, // nma-Latn-IN
+	{0x39a2, 0x36c6}, // nmb-Latn-VU
+	{0x39a3, 0x36af}, // nmc-Latn-TD
+	{0x39a4, 0x363b}, // nmd-Latn-GA
+	{0x39a5, 0x3654}, // nme-Latn-IN
+	{0x39a6, 0x3654}, // nmf-Latn-IN
+	{0x39a7, 0x3624}, // nmg-Latn-CM
+	{0x39a8, 0x3654}, // nmh-Latn-IN
+	{0x39a9, 0x3683}, // nmi-Latn-NG
+	{0x39aa, 0x361e}, // nmj-Latn-CF
+	{0x39ab, 0x36c6}, // nmk-Latn-VU
+	{0x39ac, 0x3624}, // nml-Latn-CM
+	{0x39ad, 0x1587}, // nmm-Deva-NP
+	{0x39ae, 0x3619}, // nmn-Latn-BW
+	{0x39af, 0x3654}, // nmo-Latn-IN
+	{0x39b0, 0x3609}, // nmp-Latn-AU
+	{0x39b1, 0x36ce}, // nmq-Latn-ZW
+	{0x39b2, 0x3624}, // nmr-Latn-CM
+	{0x39b3, 0x36c6}, // nms-Latn-VU
+	{0x39b4, 0x3638}, // nmt-Latn-FM
+	{0x39b5, 0x36bf}, // nmu-Latn-US
+	{0x39b6, 0x3609}, // nmv-Latn-AU
+	{0x39b7, 0x368f}, // nmw-Latn-PG
+	{0x39b8, 0x368f}, // nmx-Latn-PG
+	{0x39ba, 0x36b0}, // nmz-Latn-TG
+	{0x39c0, 0x3686}, // nn-Latn-NO
+	{0x39c1, 0x3609}, // nna-Latn-AU
+	{0x39c2, 0x361d}, // nnb-Latn-CD
+	{0x39c3, 0x36af}, // nnc-Latn-TD
+	{0x39c4, 0x36c6}, // nnd-Latn-VU
+	{0x39c5, 0x3606}, // nne-Latn-AO
+	{0x39c6, 0x368f}, // nnf-Latn-PG
+	{0x39c7, 0x3654}, // nng-Latn-IN
+	{0x39c8, 0x3624}, // nnh-Latn-CM
+	{0x39c9, 0x3650}, // nni-Latn-ID
+	{0x39ca, 0x3635}, // nnj-Latn-ET
+	{0x39cb, 0x368f}, // nnk-Latn-PG
+	{0x39cc, 0x3654}, // nnl-Latn-IN
+	{0x39cd, 0x368f}, // nnm-Latn-PG
+	{0x39ce, 0x36af}, // nnn-Latn-TD
+	{0x39d0, 0x7454}, // nnp-Wcho-IN
+	{0x39d1, 0x36bc}, // nnq-Latn-TZ
+	{0x39d2, 0x3609}, // nnr-Latn-AU
+	{0x39d4, 0x36bf}, // nnt-Latn-US
+	{0x39d5, 0x3640}, // nnu-Latn-GH
+	{0x39d6, 0x3609}, // nnv-Latn-AU
+	{0x39d7, 0x360f}, // nnw-Latn-BF
+	{0x39d9, 0x3609}, // nny-Latn-AU
+	{0x39da, 0x3624}, // nnz-Latn-CM
+	{0x39e0, 0x3686}, // no-Latn-NO
+	{0x39e1, 0x3626}, // noa-Latn-CO
+	{0x39e3, 0x368f}, // noc-Latn-PG
+	{0x39e4, 0x32b1}, // nod-Lana-TH
+	{0x39e5, 0x1554}, // noe-Deva-IN
+	{0x39e6, 0x368f}, // nof-Latn-PG
+	{0x39e7, 0x149b}, // nog-Cyrl-RU
+	{0x39e8, 0x368f}, // noh-Latn-PG
+	{0x39e9, 0x1554}, // noi-Deva-IN
+	{0x39ea, 0x3626}, // noj-Latn-CO
+	{0x39eb, 0x36bf}, // nok-Latn-US
+	{0x39ec, 0x36bf}, // nol-Latn-US
+	{0x39ee, 0x58a1}, // non-Runr-SE
+	{0x39f0, 0x368f}, // nop-Latn-PG
+	{0x39f1, 0x361d}, // noq-Latn-CD
+	{0x39f3, 0x7725}, // nos-Yiii-CN
+	{0x39f4, 0x368d}, // not-Latn-PE
+	{0x39f5, 0x368f}, // nou-Latn-PG
+	{0x39f6, 0x3600}, // nov-Latn-001
+	{0x39f7, 0x36bc}, // now-Latn-TZ
+	{0x39f9, 0x36af}, // noy-Latn-TD
+	{0x3a02, 0x6f18}, // npb-Tibt-BT
+	{0x3a07, 0x3674}, // npg-Latn-MM
+	{0x3a08, 0x3654}, // nph-Latn-IN
+	{0x3a0c, 0x367c}, // npl-Latn-MX
+	{0x3a0e, 0x368f}, // npn-Latn-PG
+	{0x3a0f, 0x3654}, // npo-Latn-IN
+	{0x3a13, 0x3650}, // nps-Latn-ID
+	{0x3a15, 0x3654}, // npu-Latn-IN
+	{0x3a18, 0x369e}, // npx-Latn-SB
+	{0x3a19, 0x3650}, // npy-Latn-ID
+	{0x3a27, 0x3613}, // nqg-Latn-BJ
+	{0x3a2b, 0x3613}, // nqk-Latn-BJ
+	{0x3a2c, 0x3606}, // nql-Latn-AO
+	{0x3a2d, 0x3650}, // nqm-Latn-ID
+	{0x3a2e, 0x368f}, // nqn-Latn-PG
+	{0x3a2f, 0x4a43}, // nqo-Nkoo-GN
+	{0x3a31, 0x3674}, // nqq-Latn-MM
+	{0x3a34, 0x3683}, // nqt-Latn-NG
+	{0x3a39, 0x3674}, // nqy-Latn-MM
+	{0x3a40, 0x36cc}, // nr-Latn-ZA
+	{0x3a41, 0x363b}, // nra-Latn-GA
+	{0x3a42, 0x3633}, // nrb-Latn-ER
+	{0x3a45, 0x3654}, // nre-Latn-IN
+	{0x3a46, 0x3659}, // nrf-Latn-JE
+	{0x3a47, 0x36c6}, // nrg-Latn-VU
+	{0x3a49, 0x3654}, // nri-Latn-IN
+	{0x3a4b, 0x3609}, // nrk-Latn-AU
+	{0x3a4c, 0x3609}, // nrl-Latn-AU
+	{0x3a4d, 0x367d}, // nrm-Latn-MY
+	{0x3a4e, 0x583c}, // nrn-Runr-GB
+	{0x3a50, 0x3658}, // nrp-Latn-IT
+	{0x3a54, 0x36bf}, // nrt-Latn-US
+	{0x3a55, 0x3625}, // nru-Latn-CN
+	{0x3a58, 0x3609}, // nrx-Latn-AU
+	{0x3a5a, 0x368f}, // nrz-Latn-PG
+	{0x3a61, 0x3654}, // nsa-Latn-IN
+	{0x3a62, 0x36cc}, // nsb-Latn-ZA
+	{0x3a63, 0x3683}, // nsc-Latn-NG
+	{0x3a64, 0x7725}, // nsd-Yiii-CN
+	{0x3a65, 0x36cd}, // nse-Latn-ZM
+	{0x3a66, 0x7725}, // nsf-Yiii-CN
+	{0x3a67, 0x36bc}, // nsg-Latn-TZ
+	{0x3a68, 0x3624}, // nsh-Latn-CM
+	{0x3a6b, 0xd1c},  // nsk-Cans-CA
+	{0x3a6d, 0x3654}, // nsm-Latn-IN
+	{0x3a6e, 0x368f}, // nsn-Latn-PG
+	{0x3a6f, 0x36cc}, // nso-Latn-ZA
+	{0x3a71, 0x36bf}, // nsq-Latn-US
+	{0x3a73, 0x368f}, // nss-Latn-PG
+	{0x3a74, 0x7054}, // nst-Tnsa-IN
+	{0x3a75, 0x367c}, // nsu-Latn-MX
+	{0x3a76, 0x7725}, // nsv-Yiii-CN
+	{0x3a77, 0x36c6}, // nsw-Latn-VU
+	{0x3a78, 0x3606}, // nsx-Latn-AO
+	{0x3a79, 0x3650}, // nsy-Latn-ID
+	{0x3a7a, 0x36bf}, // nsz-Latn-US
+	{0x3a84, 0x367d}, // ntd-Latn-MY
+	{0x3a87, 0x3609}, // ntg-Latn-AU
+	{0x3a89, 0x360f}, // nti-Latn-BF
+	{0x3a8a, 0x3609}, // ntj-Latn-AU
+	{0x3a8b, 0x36bc}, // ntk-Latn-TZ
+	{0x3a8d, 0x3613}, // ntm-Latn-BJ
+	{0x3a8f, 0x361d}, // nto-Latn-CD
+	{0x3a90, 0x367c}, // ntp-Latn-MX
+	{0x3a92, 0x3640}, // ntr-Latn-GH
+	{0x3a95, 0x369e}, // ntu-Latn-SB
+	{0x3a97, 0x36bf}, // ntw-Latn-US
+	{0x3a98, 0x3674}, // ntx-Latn-MM
+	{0x3a99, 0x77c5}, // nty-Yiii-VN
+	{0x3a9a, 0x256},  // ntz-Arab-IR
+	{0x3aa1, 0x3680}, // nua-Latn-NC
+	{0x3aa3, 0x3616}, // nuc-Latn-BR
+	{0x3aa4, 0x368f}, // nud-Latn-PG
+	{0x3aa5, 0x361e}, // nue-Latn-CF
+	{0x3aa6, 0x3625}, // nuf-Latn-CN
+	{0x3aa7, 0x3609}, // nug-Latn-AU
+	{0x3aa8, 0x3683}, // nuh-Latn-NG
+	{0x3aa9, 0x3645}, // nui-Latn-GQ
+	{0x3aaa, 0x36be}, // nuj-Latn-UG
+	{0x3aab, 0x361c}, // nuk-Latn-CA
+	{0x3aad, 0x36b7}, // num-Latn-TO
+	{0x3aae, 0x3674}, // nun-Latn-MM
+	{0x3aaf, 0x36c5}, // nuo-Latn-VN
+	{0x3ab0, 0x3683}, // nup-Latn-NG
+	{0x3ab1, 0x368f}, // nuq-Latn-PG
+	{0x3ab2, 0x368f}, // nur-Latn-PG
+	{0x3ab3, 0x36a9}, // nus-Latn-SS
+	{0x3ab4, 0x36c5}, // nut-Latn-VN
+	{0x3ab5, 0x361d}, // nuu-Latn-CD
+	{0x3ab6, 0x360f}, // nuv-Latn-BF
+	{0x3ab7, 0x3638}, // nuw-Latn-FM
+	{0x3ab8, 0x368f}, // nux-Latn-PG
+	{0x3ab9, 0x3609}, // nuy-Latn-AU
+	{0x3aba, 0x367c}, // nuz-Latn-MX
+	{0x3ac0, 0x36bf}, // nv-Latn-US
+	{0x3ac8, 0x36c6}, // nvh-Latn-VU
+	{0x3acd, 0x368f}, // nvm-Latn-PG
+	{0x3acf, 0x3624}, // nvo-Latn-CM
+	{0x3ae1, 0x36bf}, // nwa-Latn-US
+	{0x3ae2, 0x3621}, // nwb-Latn-CI
+	{0x3ae3, 0x4987}, // nwc-Newa-NP
+	{0x3ae5, 0x3624}, // nwe-Latn-CM
+	{0x3ae7, 0x3609}, // nwg-Latn-AU
+	{0x3ae9, 0x36c6}, // nwi-Latn-VU
+	{0x3aed, 0x36a9}, // nwm-Latn-SS
+	{0x3aef, 0x3609}, // nwo-Latn-AU
+	{0x3af2, 0x368f}, // nwr-Latn-PG
+	{0x3af7, 0x36bc}, // nww-Latn-TZ
+	{0x3af8, 0x1587}, // nwx-Deva-NP
+	{0x3af9, 0x36bf}, // nwy-Latn-US
+	{0x3b01, 0x36b4}, // nxa-Latn-TL
+	{0x3b04, 0x361d}, // nxd-Latn-CD
+	{0x3b05, 0x3650}, // nxe-Latn-ID
+	{0x3b07, 0x3650}, // nxg-Latn-ID
+	{0x3b09, 0x36bc}, // nxi-Latn-TZ
+	{0x3b0b, 0x3674}, // nxk-Latn-MM
+	{0x3b0c, 0x3650}, // nxl-Latn-ID
+	{0x3b0e, 0x3609}, // nxn-Latn-AU
+	{0x3b0f, 0x363b}, // nxo-Latn-GA
+	{0x3b11, 0x3625}, // nxq-Latn-CN
+	{0x3b12, 0x368f}, // nxr-Latn-PG
+	{0x3b18, 0x3650}, // nxx-Latn-ID
+	{0x3b20, 0x367b}, // ny-Latn-MW
+	{0x3b22, 0x3640}, // nyb-Latn-GH
+	{0x3b23, 0x361d}, // nyc-Latn-CD
+	{0x3b24, 0x365d}, // nyd-Latn-KE
+	{0x3b25, 0x3606}, // nye-Latn-AO
+	{0x3b26, 0x365d}, // nyf-Latn-KE
+	{0x3b27, 0x361d}, // nyg-Latn-CD
+	{0x3b28, 0x3609}, // nyh-Latn-AU
+	{0x3b29, 0x36a0}, // nyi-Latn-SD
+	{0x3b2a, 0x361d}, // nyj-Latn-CD
+	{0x3b2b, 0x3606}, // nyk-Latn-AO
+	{0x3b2c, 0x6eb1}, // nyl-Thai-TH
+	{0x3b2d, 0x36bc}, // nym-Latn-TZ
+	{0x3b2e, 0x36be}, // nyn-Latn-UG
+	{0x3b2f, 0x36be}, // nyo-Latn-UG
+	{0x3b30, 0x36be}, // nyp-Latn-UG
+	{0x3b31, 0x256},  // nyq-Arab-IR
+	{0x3b32, 0x367b}, // nyr-Latn-MW
+	{0x3b33, 0x3609}, // nys-Latn-AU
+	{0x3b34, 0x3609}, // nyt-Latn-AU
+	{0x3b35, 0x367e}, // nyu-Latn-MZ
+	{0x3b36, 0x3609}, // nyv-Latn-AU
+	{0x3b37, 0x6eb1}, // nyw-Thai-TH
+	{0x3b38, 0x3609}, // nyx-Latn-AU
+	{0x3b39, 0x36bc}, // nyy-Latn-TZ
+	{0x3b41, 0x3624}, // nza-Latn-CM
+	{0x3b42, 0x363b}, // nzb-Latn-GA
+	{0x3b44, 0x361d}, // nzd-Latn-CD
+	{0x3b49, 0x3640}, // nzi-Latn-GH
+	{0x3b4b, 0x361e}, // nzk-Latn-CF
+	{0x3b4d, 0x3654}, // nzm-Latn-IN
+	{0x3b52, 0x3683}, // nzr-Latn-NG
+	{0x3b55, 0x361f}, // nzu-Latn-CG
+	{0x3b59, 0x36af}, // nzy-Latn-TD
+	{0x3b5a, 0x3673}, // nzz-Latn-ML
+	{0x3c21, 0x149b}, // oaa-Cyrl-RU
+	{0x3c23, 0x149b}, // oac-Cyrl-RU
+	{0x3c2b, 0x90d},  // oak-Beng-BD
+	{0x3c32, 0x63ad}, // oar-Syrc-SY
+	{0x3c36, 0x193e}, // oav-Geor-GE
+	{0x3c49, 0x36bf}, // obi-Latn-US
+	{0x3c4b, 0x3690}, // obk-Latn-PH
+	{0x3c4c, 0x3624}, // obl-Latn-CM
+	{0x3c4d, 0x535b}, // obm-Phnx-JO
+	{0x3c4f, 0x3690}, // obo-Latn-PH
+	{0x3c52, 0x4774}, // obr-Mymr-MM
+	{0x3c54, 0x363a}, // obt-Latn-FR
+	{0x3c55, 0x3683}, // obu-Latn-NG
+	{0x3c60, 0x363a}, // oc-Latn-FR
+	{0x3c61, 0x368d}, // oca-Latn-PE
+	{0x3c68, 0x5c25}, // och-Seal-CN
+	{0x3c6f, 0x363c}, // oco-Latn-GB
+	{0x3c75, 0x367c}, // ocu-Latn-MX
+	{0x3c81, 0x3683}, // oda-Latn-NG
+	{0x3c8b, 0x291},  // odk-Arab-PK
+	{0x3c94, 0x3685}, // odt-Latn-NL
+	{0x3c95, 0x3683}, // odu-Latn-NG
+	{0x3ccf, 0x36bf}, // ofo-Latn-US
+	{0x3cd3, 0x3685}, // ofs-Latn-NL
+	{0x3cd5, 0x3683}, // ofu-Latn-NG
+	{0x3ce2, 0x3683}, // ogb-Latn-NG
+	{0x3ce3, 0x3683}, // ogc-Latn-NG
+	{0x3ce7, 0x3683}, // ogg-Latn-NG
+	{0x3cef, 0x3683}, // ogo-Latn-NG
+	{0x3cf5, 0x3683}, // ogu-Latn-NG
+	{0x3d14, 0x76b8}, // oht-Xsux-TR
+	{0x3d15, 0x364f}, // ohu-Latn-HU
+	{0x3d21, 0x3650}, // oia-Latn-ID
+	{0x3d25, 0x36a9}, // oie-Latn-SS
+	{0x3d2e, 0x368f}, // oin-Latn-PG
+	{0x3d40, 0xd1c},  // oj-Cans-CA
+	{0x3d42, 0x361c}, // ojb-Latn-CA
+	{0x3d43, 0x361c}, // ojc-Latn-CA
+	{0x3d53, 0xd1c},  // ojs-Cans-CA
+	{0x3d56, 0x369e}, // ojv-Latn-SB
+	{0x3d57, 0x361c}, // ojw-Latn-CA
+	{0x3d61, 0x361c}, // oka-Latn-CA
+	{0x3d62, 0x3683}, // okb-Latn-NG
+	{0x3d63, 0x361d}, // okc-Latn-CD
+	{0x3d64, 0x3683}, // okd-Latn-NG
+	{0x3d65, 0x3683}, // oke-Latn-NG
+	{0x3d67, 0x3609}, // okg-Latn-AU
+	{0x3d69, 0x365d}, // oki-Latn-KE
+	{0x3d6b, 0x368f}, // okk-Latn-PG
+	{0x3d6d, 0x2062}, // okm-Hang-KR
+	{0x3d6f, 0x2162}, // oko-Hani-KR
+	{0x3d72, 0x3683}, // okr-Latn-NG
+	{0x3d73, 0x3683}, // oks-Latn-NG
+	{0x3d75, 0x3624}, // oku-Latn-CM
+	{0x3d76, 0x368f}, // okv-Latn-PG
+	{0x3d78, 0x3683}, // okx-Latn-NG
+	{0x3d7a, 0x2e5f}, // okz-Khmr-KH
+	{0x3d81, 0x1587}, // ola-Deva-NP
+	{0x3d82, 0x3624}, // olb-Latn-CM
+	{0x3d84, 0x36bc}, // old-Latn-TZ
+	{0x3d85, 0x6f18}, // ole-Tibt-BT
+	{0x3d8b, 0x3609}, // olk-Latn-AU
+	{0x3d8d, 0x3683}, // olm-Latn-NG
+	{0x3d8f, 0x369b}, // olo-Latn-RU
+	{0x3d92, 0x36c6}, // olr-Latn-VU
+	{0x3d94, 0x366a}, // olt-Latn-LT
+	{0x3d95, 0x3606}, // olu-Latn-AO
+	{0x3da0, 0x3635}, // om-Latn-ET
+	{0x3da1, 0x36bf}, // oma-Latn-US
+	{0x3da2, 0x36c6}, // omb-Latn-VU
+	{0x3da3, 0x368d}, // omc-Latn-PE
+	{0x3da7, 0x368d}, // omg-Latn-PE
+	{0x3da9, 0x361d}, // omi-Latn-CD
+	{0x3dab, 0x149b}, // omk-Cyrl-RU
+	{0x3dac, 0x361d}, // oml-Latn-CD
+	{0x3daf, 0x368f}, // omo-Latn-PG
+	{0x3db0, 0x4654}, // omp-Mtei-IN
+	{0x3db2, 0x4354}, // omr-Modi-IN
+	{0x3db4, 0x365d}, // omt-Latn-KE
+	{0x3db5, 0x368d}, // omu-Latn-PE
+	{0x3db7, 0x368f}, // omw-Latn-PG
+	{0x3db8, 0x4774}, // omx-Mymr-MM
+	{0x3db9, 0x27d},  // omy-Arab-MY
+	{0x3dc1, 0x3607}, // ona-Latn-AR
+	{0x3dc5, 0x361c}, // one-Latn-CA
+	{0x3dc7, 0x368f}, // ong-Latn-PG
+	{0x3dc9, 0x3650}, // oni-Latn-ID
+	{0x3dca, 0x368f}, // onj-Latn-PG
+	{0x3dcb, 0x368f}, // onk-Latn-PG
+	{0x3dce, 0x368f}, // onn-Latn-PG
+	{0x3dcf, 0x361c}, // ono-Latn-CA
+	{0x3dd0, 0x3654}, // onp-Latn-IN
+	{0x3dd2, 0x368f}, // onr-Latn-PG
+	{0x3dd3, 0x368f}, // ons-Latn-PG
+	{0x3dd4, 0x368f}, // ont-Latn-PG
+	{0x3dd5, 0x36c6}, // onu-Latn-VU
+	{0x3dd8, 0x3650}, // onx-Latn-ID
+	{0x3de4, 0x36bf}, // ood-Latn-US
+	{0x3dee, 0x1554}, // oon-Deva-IN
+	{0x3df2, 0x36cc}, // oor-Latn-ZA
+	{0x3e01, 0x3683}, // opa-Latn-NG
+	{0x3e0b, 0x3650}, // opk-Latn-ID
+	{0x3e0d, 0x368f}, // opm-Latn-PG
+	{0x3e0f, 0x368f}, // opo-Latn-PG
+	{0x3e14, 0x367c}, // opt-Latn-MX
+	{0x3e19, 0x3616}, // opy-Latn-BR
+	{0x3e40, 0x4e54}, // or-Orya-IN
+	{0x3e41, 0x369e}, // ora-Latn-SB
+	{0x3e43, 0x365d}, // orc-Latn-KE
+	{0x3e45, 0x368d}, // ore-Latn-PE
+	{0x3e47, 0x3683}, // org-Latn-NG
+	{0x3e4e, 0x367d}, // orn-Latn-MY
+	{0x3e4f, 0x368f}, // oro-Latn-PG
+	{0x3e52, 0x3683}, // orr-Latn-NG
+	{0x3e53, 0x367d}, // ors-Latn-MY
+	{0x3e54, 0x6b54}, // ort-Telu-IN
+	{0x3e55, 0x291},  // oru-Arab-PK
+	{0x3e56, 0x149b}, // orv-Cyrl-RU
+	{0x3e57, 0x3616}, // orw-Latn-BR
+	{0x3e58, 0x3683}, // orx-Latn-NG
+	{0x3e5a, 0x3650}, // orz-Latn-ID
+	{0x3e60, 0x143e}, // os-Cyrl-GE
+	{0x3e61, 0x4fbf}, // osa-Osge-US
+	{0x3e63, 0x2758}, // osc-Ital-IT
+	{0x3e64, 0x149b}, // osd-Cyrl-RU
+	{0x3e69, 0x2850}, // osi-Java-ID
+	{0x3e6f, 0x3683}, // oso-Latn-NG
+	{0x3e70, 0x3634}, // osp-Latn-ES
+	{0x3e74, 0x3624}, // ost-Latn-CM
+	{0x3e75, 0x368f}, // osu-Latn-PG
+	{0x3e78, 0x362d}, // osx-Latn-DE
+	{0x3e81, 0x2b8},  // ota-Arab-TR
+	{0x3e82, 0x6f25}, // otb-Tibt-CN
+	{0x3e84, 0x3650}, // otd-Latn-ID
+	{0x3e85, 0x367c}, // ote-Latn-MX
+	{0x3e89, 0x3616}, // oti-Latn-BR
+	{0x3e8b, 0x4d75}, // otk-Orkh-MN
+	{0x3e8c, 0x367c}, // otl-Latn-MX
+	{0x3e8d, 0x367c}, // otm-Latn-MX
+	{0x3e8e, 0x367c}, // otn-Latn-MX
+	{0x3e91, 0x367c}, // otq-Latn-MX
+	{0x3e92, 0x36a0}, // otr-Latn-SD
+	{0x3e93, 0x367c}, // ots-Latn-MX
+	{0x3e94, 0x367c}, // ott-Latn-MX
+	{0x3e95, 0x3616}, // otu-Latn-BR
+	{0x3e97, 0x361c}, // otw-Latn-CA
+	{0x3e98, 0x367c}, // otx-Latn-MX
+	{0x3e99, 0x1c54}, // oty-Gran-IN
+	{0x3e9a, 0x367c}, // otz-Latn-MX
+	{0x3ea2, 0x3669}, // oub-Latn-LR
+	{0x3ea5, 0x368f}, // oue-Latn-PG
+	{0x3ea9, 0x5025}, // oui-Ougr-CN
+	{0x3ead, 0x368f}, // oum-Latn-PG
+	{0x3ec4, 0x36a1}, // ovd-Latn-SE
+	{0x3ee9, 0x368f}, // owi-Latn-PG
+	{0x3eec, 0x363c}, // owl-Latn-GB
+	{0x3f22, 0x3365}, // oyb-Laoo-LA
+	{0x3f24, 0x3635}, // oyd-Latn-ET
+	{0x3f2d, 0x3616}, // oym-Latn-BR
+	{0x3f39, 0x368f}, // oyy-Latn-PG
+	{0x3f4d, 0x3624}, // ozm-Latn-CM
+	{0x4020, 0x1f54}, // pa-Guru-IN
+	{0x4022, 0x3616}, // pab-Latn-BR
+	{0x4023, 0x36c5}, // pac-Latn-VN
+	{0x4024, 0x3616}, // pad-Latn-BR
+	{0x4025, 0x361d}, // pae-Latn-CD
+	{0x4026, 0x3616}, // paf-Latn-BR
+	{0x4027, 0x3690}, // pag-Latn-PH
+	{0x4028, 0x3616}, // pah-Latn-BR
+	{0x4029, 0x3683}, // pai-Latn-NG
+	{0x402b, 0x3616}, // pak-Latn-BR
+	{0x402c, 0x5256}, // pal-Phli-IR
+	{0x402d, 0x3690}, // pam-Latn-PH
+	{0x402f, 0x36bf}, // pao-Latn-US
+	{0x4030, 0x362a}, // pap-Latn-CW
+	{0x4031, 0x14b2}, // paq-Cyrl-TJ
+	{0x4032, 0x36bf}, // par-Latn-US
+	{0x4033, 0x3650}, // pas-Latn-ID
+	{0x4035, 0x3696}, // pau-Latn-PW
+	{0x4036, 0x3616}, // pav-Latn-BR
+	{0x4037, 0x36bf}, // paw-Latn-US
+	{0x4038, 0x3616}, // pax-Latn-BR
+	{0x4039, 0x364c}, // pay-Latn-HN
+	{0x403a, 0x3616}, // paz-Latn-BR
+	{0x4042, 0x3626}, // pbb-Latn-CO
+	{0x4043, 0x364a}, // pbc-Latn-GY
+	{0x4045, 0x367c}, // pbe-Latn-MX
+	{0x4046, 0x367c}, // pbf-Latn-MX
+	{0x4047, 0x36c3}, // pbg-Latn-VE
+	{0x4048, 0x36c3}, // pbh-Latn-VE
+	{0x4049, 0x3624}, // pbi-Latn-CM
+	{0x404c, 0x3683}, // pbl-Latn-NG
+	{0x404d, 0x367c}, // pbm-Latn-MX
+	{0x404e, 0x3683}, // pbn-Latn-NG
+	{0x404f, 0x3649}, // pbo-Latn-GW
+	{0x4050, 0x3643}, // pbp-Latn-GN
+	{0x4052, 0x36bc}, // pbr-Latn-TZ
+	{0x4053, 0x367c}, // pbs-Latn-MX
+	{0x4054, 0x202},  // pbt-Arab-AF
+	{0x4056, 0x3654}, // pbv-Latn-IN
+	{0x4059, 0x368f}, // pby-Latn-PG
+	{0x4061, 0x367c}, // pca-Latn-MX
+	{0x4062, 0x2e5f}, // pcb-Khmr-KH
+	{0x4063, 0x3625}, // pcc-Latn-CN
+	{0x4064, 0x363a}, // pcd-Latn-FR
+	{0x4065, 0x4774}, // pce-Mymr-MM
+	{0x4066, 0x4254}, // pcf-Mlym-IN
+	{0x4067, 0x4254}, // pcg-Mlym-IN
+	{0x4068, 0x1554}, // pch-Deva-IN
+	{0x4069, 0x1554}, // pci-Deva-IN
+	{0x406a, 0x6b54}, // pcj-Telu-IN
+	{0x406b, 0x3654}, // pck-Latn-IN
+	{0x406d, 0x3683}, // pcm-Latn-NG
+	{0x406e, 0x3683}, // pcn-Latn-NG
+	{0x4070, 0x3615}, // pcp-Latn-BO
+	{0x4077, 0x3683}, // pcw-Latn-NG
+	{0x4081, 0x368f}, // pda-Latn-PG
+	{0x4083, 0x36bf}, // pdc-Latn-US
+	{0x408e, 0x3650}, // pdn-Latn-ID
+	{0x408f, 0x3650}, // pdo-Latn-ID
+	{0x4094, 0x361c}, // pdt-Latn-CA
+	{0x4095, 0x3674}, // pdu-Latn-MM
+	{0x40a1, 0x3650}, // pea-Latn-ID
+	{0x40a2, 0x36bf}, // peb-Latn-US
+	{0x40a4, 0x368f}, // ped-Latn-PG
+	{0x40a5, 0x3650}, // pee-Latn-ID
+	{0x40a6, 0x36bf}, // pef-Latn-US
+	{0x40a7, 0x4e54}, // peg-Orya-IN
+	{0x40a9, 0x367c}, // pei-Latn-MX
+	{0x40aa, 0x36bf}, // pej-Latn-US
+	{0x40ab, 0x368f}, // pek-Latn-PG
+	{0x40ac, 0x3650}, // pel-Latn-ID
+	{0x40ad, 0x361d}, // pem-Latn-CD
+	{0x40af, 0x7556}, // peo-Xpeo-IR
+	{0x40b0, 0x368f}, // pep-Latn-PG
+	{0x40b1, 0x36bf}, // peq-Latn-US
+	{0x40b6, 0x36c3}, // pev-Latn-VE
+	{0x40b8, 0x368f}, // pex-Latn-PG
+	{0x40b9, 0x3650}, // pey-Latn-ID
+	{0x40ba, 0x367d}, // pez-Latn-MY
+	{0x40c1, 0x3638}, // pfa-Latn-FM
+	{0x40c5, 0x3624}, // pfe-Latn-CM
+	{0x40cc, 0x362d}, // pfl-Latn-DE
+	{0x40e1, 0x36a9}, // pga-Latn-SS
+	{0x40e4, 0x2d91}, // pgd-Khar-PK
+	{0x40e7, 0x1554}, // pgg-Deva-IN
+	{0x40e9, 0x368f}, // pgi-Latn-PG
+	{0x40eb, 0x36c6}, // pgk-Latn-VU
+	{0x40ec, 0x4b51}, // pgl-Ogam-IE
+	{0x40ee, 0x2758}, // pgn-Ital-IT
+	{0x40f3, 0x3683}, // pgs-Latn-NG
+	{0x40f5, 0x3650}, // pgu-Latn-ID
+	{0x4104, 0x1554}, // phd-Deva-IN
+	{0x4107, 0x36c5}, // phg-Latn-VN
+	{0x4108, 0x36c5}, // phh-Latn-VN
+	{0x410b, 0x4754}, // phk-Mymr-IN
+	{0x410c, 0x291},  // phl-Arab-PK
+	{0x410d, 0x367e}, // phm-Latn-MZ
+	{0x410e, 0x5366}, // phn-Phnx-LB
+	{0x410f, 0x3365}, // pho-Laoo-LA
+	{0x4112, 0x291},  // phr-Arab-PK
+	{0x4114, 0x6eb1}, // pht-Thai-TH
+	{0x4115, 0x6eb1}, // phu-Thai-TH
+	{0x4116, 0x202},  // phv-Arab-AF
+	{0x4117, 0x1587}, // phw-Deva-NP
+	{0x4120, 0x363c}, // pi-Latn-GB
+	{0x4121, 0x367c}, // pia-Latn-MX
+	{0x4122, 0x368d}, // pib-Latn-PE
+	{0x4123, 0x363b}, // pic-Latn-GA
+	{0x4124, 0x36c3}, // pid-Latn-VE
+	{0x4125, 0x36bf}, // pie-Latn-US
+	{0x4126, 0x3638}, // pif-Latn-FM
+	{0x4127, 0x368d}, // pig-Latn-PE
+	{0x4128, 0x3682}, // pih-Latn-NF
+	{0x412a, 0x3626}, // pij-Latn-CO
+	{0x412c, 0x3613}, // pil-Latn-BJ
+	{0x412d, 0x36bf}, // pim-Latn-US
+	{0x412e, 0x368f}, // pin-Latn-PG
+	{0x412f, 0x3626}, // pio-Latn-CO
+	{0x4130, 0x3683}, // pip-Latn-NG
+	{0x4132, 0x3616}, // pir-Latn-BR
+	{0x4133, 0x369e}, // pis-Latn-SB
+	{0x4134, 0x3609}, // pit-Latn-AU
+	{0x4135, 0x3609}, // piu-Latn-AU
+	{0x4136, 0x369e}, // piv-Latn-SB
+	{0x4137, 0x36bc}, // piw-Latn-TZ
+	{0x4138, 0x368f}, // pix-Latn-PG
+	{0x4139, 0x3683}, // piy-Latn-NG
+	{0x413a, 0x3680}, // piz-Latn-NC
+	{0x4154, 0x3609}, // pjt-Latn-AU
+	{0x4161, 0xb54},  // pka-Brah-IN
+	{0x4162, 0x365d}, // pkb-Latn-KE
+	{0x4167, 0x368f}, // pkg-Latn-PG
+	{0x4168, 0x360d}, // pkh-Latn-BD
+	{0x416e, 0x3609}, // pkn-Latn-AU
+	{0x416f, 0x365d}, // pko-Latn-KE
+	{0x4170, 0x3622}, // pkp-Latn-CK
+	{0x4172, 0x4254}, // pkr-Mlym-IN
+	{0x4175, 0x3650}, // pku-Latn-ID
+	{0x4180, 0x3692}, // pl-Latn-PL
+	{0x4181, 0x368f}, // pla-Latn-PG
+	{0x4182, 0x36c6}, // plb-Latn-VU
+	{0x4183, 0x3690}, // plc-Latn-PH
+	{0x4184, 0x363c}, // pld-Latn-GB
+	{0x4185, 0x3650}, // ple-Latn-ID
+	{0x4187, 0x3607}, // plg-Latn-AR
+	{0x4188, 0x3650}, // plh-Latn-ID
+	{0x418b, 0x291},  // plk-Arab-PK
+	{0x418c, 0x4774}, // pll-Mymr-MM
+	{0x418e, 0x3626}, // pln-Latn-CO
+	{0x418f, 0x367c}, // plo-Latn-MX
+	{0x4192, 0x3621}, // plr-Latn-CI
+	{0x4193, 0x367c}, // pls-Latn-MX
+	{0x4195, 0x3616}, // plu-Latn-BR
+	{0x4196, 0x3690}, // plv-Latn-PH
+	{0x4197, 0x3690}, // plw-Latn-PH
+	{0x419a, 0x367d}, // plz-Latn-MY
+	{0x41a1, 0x36c6}, // pma-Latn-VU
+	{0x41a2, 0x361d}, // pmb-Latn-CD
+	{0x41a4, 0x3609}, // pmd-Latn-AU
+	{0x41a5, 0x3680}, // pme-Latn-NC
+	{0x41a6, 0x3650}, // pmf-Latn-ID
+	{0x41a8, 0xb54},  // pmh-Brah-IN
+	{0x41a9, 0x3625}, // pmi-Latn-CN
+	{0x41aa, 0x3625}, // pmj-Latn-CN
+	{0x41ac, 0x36b6}, // pml-Latn-TN
+	{0x41ad, 0x3624}, // pmm-Latn-CM
+	{0x41ae, 0x3624}, // pmn-Latn-CM
+	{0x41af, 0x3650}, // pmo-Latn-ID
+	{0x41b1, 0x367c}, // pmq-Latn-MX
+	{0x41b2, 0x368f}, // pmr-Latn-PG
+	{0x41b3, 0x3658}, // pms-Latn-IT
+	{0x41b4, 0x368e}, // pmt-Latn-PF
+	{0x41b7, 0x36bf}, // pmw-Latn-US
+	{0x41b8, 0x3654}, // pmx-Latn-IN
+	{0x41b9, 0x3650}, // pmy-Latn-ID
+	{0x41ba, 0x367c}, // pmz-Latn-MX
+	{0x41c1, 0x367d}, // pna-Latn-MY
+	{0x41c3, 0x3650}, // pnc-Latn-ID
+	{0x41c4, 0x3606}, // pnd-Latn-AO
+	{0x41c5, 0x367d}, // pne-Latn-MY
+	{0x41c7, 0x3683}, // png-Latn-NG
+	{0x41c8, 0x3622}, // pnh-Latn-CK
+	{0x41c9, 0x3650}, // pni-Latn-ID
+	{0x41ca, 0x3609}, // pnj-Latn-AU
+	{0x41cb, 0x3615}, // pnk-Latn-BO
+	{0x41cc, 0x360f}, // pnl-Latn-BF
+	{0x41cd, 0x367d}, // pnm-Latn-MY
+	{0x41ce, 0x368f}, // pnn-Latn-PG
+	{0x41cf, 0x368d}, // pno-Latn-PE
+	{0x41d0, 0x3650}, // pnp-Latn-ID
+	{0x41d1, 0x360f}, // pnq-Latn-BF
+	{0x41d2, 0x368f}, // pnr-Latn-PG
+	{0x41d3, 0x3650}, // pns-Latn-ID
+	{0x41d4, 0x1d46}, // pnt-Grek-GR
+	{0x41d6, 0x3609}, // pnv-Latn-AU
+	{0x41d7, 0x3609}, // pnw-Latn-AU
+	{0x41d8, 0x3365}, // pnx-Laoo-LA
+	{0x41d9, 0x3624}, // pny-Latn-CM
+	{0x41da, 0x361e}, // pnz-Latn-CF
+	{0x41e3, 0x3647}, // poc-Latn-GT
+	{0x41e5, 0x367c}, // poe-Latn-MX
+	{0x41e6, 0x361d}, // pof-Latn-CD
+	{0x41e7, 0x3616}, // pog-Latn-BR
+	{0x41e8, 0x3647}, // poh-Latn-GT
+	{0x41e9, 0x367c}, // poi-Latn-MX
+	{0x41eb, 0x3616}, // pok-Latn-BR
+	{0x41ed, 0x36bf}, // pom-Latn-US
+	{0x41ee, 0x3638}, // pon-Latn-FM
+	{0x41ef, 0x36bf}, // poo-Latn-US
+	{0x41f0, 0x3680}, // pop-Latn-NC
+	{0x41f1, 0x367c}, // poq-Latn-MX
+	{0x41f3, 0x367c}, // pos-Latn-MX
+	{0x41f4, 0x36bf}, // pot-Latn-US
+	{0x41f6, 0x3649}, // pov-Latn-GW
+	{0x41f7, 0x367c}, // pow-Latn-MX
+	{0x41f9, 0x36bc}, // poy-Latn-TZ
+	{0x4205, 0x368f}, // ppe-Latn-PG
+	{0x4209, 0x367c}, // ppi-Latn-MX
+	{0x420b, 0x3650}, // ppk-Latn-ID
+	{0x420c, 0x36ab}, // ppl-Latn-SV
+	{0x420d, 0x3650}, // ppm-Latn-ID
+	{0x420e, 0x368f}, // ppn-Latn-PG
+	{0x420f, 0x368f}, // ppo-Latn-PG
+	{0x4210, 0x361d}, // ppp-Latn-CD
+	{0x4211, 0x368f}, // ppq-Latn-PG
+	{0x4213, 0x367c}, // pps-Latn-MX
+	{0x4214, 0x368f}, // ppt-Latn-PG
+	{0x4221, 0x3683}, // pqa-Latn-NG
+	{0x422d, 0x361c}, // pqm-Latn-CA
+	{0x4243, 0x202},  // prc-Arab-AF
+	{0x4244, 0x256},  // prd-Arab-IR
+	{0x4245, 0x36aa}, // pre-Latn-ST
+	{0x4246, 0x3690}, // prf-Latn-PH
+	{0x4247, 0x3692}, // prg-Latn-PL
+	{0x4248, 0x3690}, // prh-Latn-PH
+	{0x4249, 0x3680}, // pri-Latn-NC
+	{0x424b, 0x3674}, // prk-Latn-MM
+	{0x424d, 0x368f}, // prm-Latn-PG
+	{0x424f, 0x363a}, // pro-Latn-FR
+	{0x4251, 0x368d}, // prq-Latn-PE
+	{0x4252, 0x3616}, // prr-Latn-BR
+	{0x4254, 0x6eb1}, // prt-Thai-TH
+	{0x4255, 0x3650}, // pru-Latn-ID
+	{0x4257, 0x368f}, // prw-Latn-PG
+	{0x4258, 0x254},  // prx-Arab-IN
+	{0x4260, 0x202},  // ps-Arab-AF
+	{0x4261, 0x3650}, // psa-Latn-ID
+	{0x4265, 0x3650}, // pse-Latn-ID
+	{0x4268, 0x202},  // psh-Arab-AF
+	{0x4269, 0x202},  // psi-Arab-AF
+	{0x426d, 0x3615}, // psm-Latn-BO
+	{0x426e, 0x3650}, // psn-Latn-ID
+	{0x4271, 0x368f}, // psq-Latn-PG
+	{0x4273, 0x368f}, // pss-Latn-PG
+	{0x4274, 0x291},  // pst-Arab-PK
+	{0x4275, 0xb54},  // psu-Brah-IN
+	{0x4277, 0x36c6}, // psw-Latn-VU
+	{0x4279, 0x36bf}, // psy-Latn-US
+	{0x4280, 0x3616}, // pt-Latn-BR
+	{0x4281, 0x3697}, // pta-Latn-PY
+	{0x4288, 0x3616}, // pth-Latn-BR
+	{0x4289, 0x3609}, // pti-Latn-AU
+	{0x428e, 0x3650}, // ptn-Latn-ID
+	{0x428f, 0x3616}, // pto-Latn-BR
+	{0x4290, 0x368f}, // ptp-Latn-PG
+	{0x4292, 0x36c6}, // ptr-Latn-VU
+	{0x4294, 0x3650}, // ptt-Latn-ID
+	{0x4295, 0x3650}, // ptu-Latn-ID
+	{0x4296, 0x36c6}, // ptv-Latn-VU
+	{0x4297, 0x361c}, // ptw-Latn-CA
+	{0x42a1, 0x367c}, // pua-Latn-MX
+	{0x42a2, 0x3654}, // pub-Latn-IN
+	{0x42a3, 0x3650}, // puc-Latn-ID
+	{0x42a4, 0x3650}, // pud-Latn-ID
+	{0x42a5, 0x3607}, // pue-Latn-AR
+	{0x42a6, 0x3650}, // puf-Latn-ID
+	{0x42a7, 0x360f}, // pug-Latn-BF
+	{0x42a9, 0x3626}, // pui-Latn-CO
+	{0x42aa, 0x3650}, // puj-Latn-ID
+	{0x42ad, 0x1587}, // pum-Deva-NP
+	{0x42af, 0x36c5}, // puo-Latn-VN
+	{0x42b0, 0x368f}, // pup-Latn-PG
+	{0x42b1, 0x3615}, // puq-Latn-BO
+	{0x42b2, 0x3616}, // pur-Latn-BR
+	{0x42b4, 0x3650}, // put-Latn-ID
+	{0x42b5, 0x363b}, // puu-Latn-GA
+	{0x42b7, 0x3638}, // puw-Latn-FM
+	{0x42b8, 0x368f}, // pux-Latn-PG
+	{0x42b9, 0x36bf}, // puy-Latn-US
+	{0x42e1, 0x368f}, // pwa-Latn-PG
+	{0x42e2, 0x3683}, // pwb-Latn-NG
+	{0x42e7, 0x368f}, // pwg-Latn-PG
+	{0x42e9, 0x36bf}, // pwi-Latn-US
+	{0x42ed, 0x3690}, // pwm-Latn-PH
+	{0x42ee, 0x36bb}, // pwn-Latn-TW
+	{0x42ef, 0x4774}, // pwo-Mymr-MM
+	{0x42f2, 0x1554}, // pwr-Deva-IN
+	{0x42f7, 0x6eb1}, // pww-Thai-TH
+	{0x430d, 0x367c}, // pxm-Latn-MX
+	{0x4325, 0x3621}, // pye-Latn-CI
+	{0x432d, 0x3683}, // pym-Latn-NG
+	{0x432e, 0x3616}, // pyn-Latn-BR
+	{0x4335, 0x36bb}, // pyu-Latn-TW
+	{0x4338, 0x4774}, // pyx-Mymr-MM
+	{0x4339, 0x3674}, // pyy-Latn-MM
+	{0x4345, 0x3683}, // pze-Latn-NG
+	{0x4348, 0x36bb}, // pzh-Latn-TW
+	{0x434e, 0x3674}, // pzn-Latn-MM
+	{0x46a0, 0x368d}, // qu-Latn-PE
+	{0x46a1, 0x36bf}, // qua-Latn-US
+	{0x46a2, 0x368d}, // qub-Latn-PE
+	{0x46a3, 0x3647}, // quc-Latn-GT
+	{0x46a4, 0x3630}, // qud-Latn-EC
+	{0x46a6, 0x368d}, // quf-Latn-PE
+	{0x46a7, 0x3630}, // qug-Latn-EC
+	{0x46a9, 0x36bf}, // qui-Latn-US
+	{0x46ab, 0x368d}, // quk-Latn-PE
+	{0x46ac, 0x3615}, // qul-Latn-BO
+	{0x46ad, 0x3647}, // qum-Latn-GT
+	{0x46ae, 0x36bf}, // qun-Latn-US
+	{0x46b0, 0x368d}, // qup-Latn-PE
+	{0x46b1, 0x3634}, // quq-Latn-ES
+	{0x46b2, 0x368d}, // qur-Latn-PE
+	{0x46b3, 0x3607}, // qus-Latn-AR
+	{0x46b6, 0x3647}, // quv-Latn-GT
+	{0x46b7, 0x3630}, // quw-Latn-EC
+	{0x46b8, 0x368d}, // qux-Latn-PE
+	{0x46b9, 0x368d}, // quy-Latn-PE
+	{0x46c1, 0x368d}, // qva-Latn-PE
+	{0x46c3, 0x368d}, // qvc-Latn-PE
+	{0x46c5, 0x368d}, // qve-Latn-PE
+	{0x46c8, 0x368d}, // qvh-Latn-PE
+	{0x46c9, 0x3630}, // qvi-Latn-EC
+	{0x46ca, 0x3630}, // qvj-Latn-EC
+	{0x46cc, 0x368d}, // qvl-Latn-PE
+	{0x46cd, 0x368d}, // qvm-Latn-PE
+	{0x46ce, 0x368d}, // qvn-Latn-PE
+	{0x46cf, 0x368d}, // qvo-Latn-PE
+	{0x46d0, 0x368d}, // qvp-Latn-PE
+	{0x46d3, 0x368d}, // qvs-Latn-PE
+	{0x46d7, 0x368d}, // qvw-Latn-PE
+	{0x46da, 0x3630}, // qvz-Latn-EC
+	{0x46e1, 0x368d}, // qwa-Latn-PE
+	{0x46e3, 0x368d}, // qwc-Latn-PE
+	{0x46e8, 0x368d}, // qwh-Latn-PE
+	{0x46ed, 0x364f}, // qwm-Latn-HU
+	{0x46f3, 0x368d}, // qws-Latn-PE
+	{0x46f4, 0x36bf}, // qwt-Latn-US
+	{0x4701, 0x368d}, // qxa-Latn-PE
+	{0x4703, 0x368d}, // qxc-Latn-PE
+	{0x4708, 0x368d}, // qxh-Latn-PE
+	{0x470c, 0x3630}, // qxl-Latn-EC
+	{0x470e, 0x368d}, // qxn-Latn-PE
+	{0x470f, 0x368d}, // qxo-Latn-PE
+	{0x4710, 0x368d}, // qxp-Latn-PE
+	{0x4711, 0x256},  // qxq-Arab-IR
+	{0x4712, 0x3630}, // qxr-Latn-EC
+	{0x4714, 0x368d}, // qxt-Latn-PE
+	{0x4715, 0x368d}, // qxu-Latn-PE
+	{0x4717, 0x368d}, // qxw-Latn-PE
+	{0x4721, 0x3600}, // qya-Latn-001
+	{0x4730, 0x36bf}, // qyp-Latn-US
+	{0x4821, 0x1587}, // raa-Deva-NP
+	{0x4822, 0x1587}, // rab-Deva-NP
+	{0x4823, 0x3650}, // rac-Latn-ID
+	{0x4824, 0x36c5}, // rad-Latn-VN
+	{0x4826, 0x1587}, // raf-Deva-NP
+	{0x4827, 0x365d}, // rag-Latn-KE
+	{0x4828, 0x954},  // rah-Beng-IN
+	{0x4829, 0x368f}, // rai-Latn-PG
+	{0x482a, 0x1554}, // raj-Deva-IN
+	{0x482b, 0x368f}, // rak-Latn-PG
+	{0x482d, 0x3616}, // ram-Latn-BR
+	{0x482e, 0x3650}, // ran-Latn-ID
+	{0x482f, 0x368f}, // rao-Latn-PG
+	{0x4830, 0x3623}, // rap-Latn-CL
+	{0x4832, 0x3622}, // rar-Latn-CK
+	{0x4836, 0x1587}, // rav-Deva-NP
+	{0x4837, 0x3674}, // raw-Latn-MM
+	{0x4838, 0x3683}, // rax-Latn-NG
+	{0x4839, 0x368e}, // ray-Latn-PF
+	{0x483a, 0x3650}, // raz-Latn-ID
+	{0x4842, 0x4774}, // rbb-Mymr-MM
+	{0x484b, 0x3690}, // rbk-Latn-PH
+	{0x484c, 0x3690}, // rbl-Latn-PH
+	{0x4850, 0x3609}, // rbp-Latn-AU
+	{0x4866, 0x3698}, // rcf-Latn-RE
+	{0x4882, 0x256},  // rdb-Arab-IR
+	{0x48a1, 0x368f}, // rea-Latn-PG
+	{0x48a2, 0x3650}, // reb-Latn-ID
+	{0x48a5, 0x367d}, // ree-Latn-MY
+	{0x48a7, 0x36bc}, // reg-Latn-TZ
+	{0x48a9, 0x4e54}, // rei-Orya-IN
+	{0x48aa, 0x3650}, // rej-Latn-ID
+	{0x48ac, 0x365d}, // rel-Latn-KE
+	{0x48ad, 0x368d}, // rem-Latn-PE
+	{0x48ae, 0x36c5}, // ren-Latn-VN
+	{0x48b3, 0x3683}, // res-Latn-NG
+	{0x48b4, 0x3650}, // ret-Latn-ID
+	{0x48b9, 0x3615}, // rey-Latn-BO
+	{0x48e1, 0x36c6}, // rga-Latn-VU
+	{0x48ee, 0x3658}, // rgn-Latn-IT
+	{0x48f2, 0x368d}, // rgr-Latn-PE
+	{0x48f3, 0x36c5}, // rgs-Latn-VN
+	{0x48f5, 0x3650}, // rgu-Latn-ID
+	{0x4907, 0x5774}, // rhg-Rohg-MM
+	{0x4910, 0x368f}, // rhp-Latn-PG
+	{0x4921, 0x3654}, // ria-Latn-IN
+	{0x4926, 0x366e}, // rif-Latn-MA
+	{0x492c, 0x3674}, // ril-Latn-MM
+	{0x492d, 0x36bc}, // rim-Latn-TZ
+	{0x492e, 0x3683}, // rin-Latn-NG
+	{0x4932, 0x3650}, // rir-Latn-ID
+	{0x4934, 0x3609}, // rit-Latn-AU
+	{0x4935, 0x3650}, // riu-Latn-ID
+	{0x4947, 0x3650}, // rjg-Latn-ID
+	{0x4949, 0x1587}, // rji-Deva-NP
+	{0x4953, 0x1587}, // rjs-Deva-NP
+	{0x4961, 0x2e5f}, // rka-Khmr-KH
+	{0x4962, 0x3616}, // rkb-Latn-BR
+	{0x4968, 0x3622}, // rkh-Latn-CK
+	{0x4969, 0x4774}, // rki-Mymr-MM
+	{0x496d, 0x360f}, // rkm-Latn-BF
+	{0x4974, 0x90d},  // rkt-Beng-BD
+	{0x4977, 0x3609}, // rkw-Latn-AU
+	{0x49a0, 0x3620}, // rm-Latn-CH
+	{0x49a1, 0x3684}, // rma-Latn-NI
+	{0x49a2, 0x3609}, // rmb-Latn-AU
+	{0x49a3, 0x36a4}, // rmc-Latn-SK
+	{0x49a4, 0x362e}, // rmd-Latn-DK
+	{0x49a5, 0x363c}, // rme-Latn-GB
+	{0x49a6, 0x3636}, // rmf-Latn-FI
+	{0x49a7, 0x3686}, // rmg-Latn-NO
+	{0x49a8, 0x3650}, // rmh-Latn-ID
+	{0x49a9, 0x405},  // rmi-Armn-AM
+	{0x49ab, 0x368f}, // rmk-Latn-PG
+	{0x49ac, 0x3692}, // rml-Latn-PL
+	{0x49ad, 0x3650}, // rmm-Latn-ID
+	{0x49ae, 0x369a}, // rmn-Latn-RS
+	{0x49af, 0x3620}, // rmo-Latn-CH
+	{0x49b0, 0x368f}, // rmp-Latn-PG
+	{0x49b1, 0x3634}, // rmq-Latn-ES
+	{0x49b4, 0x256},  // rmt-Arab-IR
+	{0x49b5, 0x36a1}, // rmu-Latn-SE
+	{0x49b7, 0x363c}, // rmw-Latn-GB
+	{0x49b8, 0x36c5}, // rmx-Latn-VN
+	{0x49ba, 0x4754}, // rmz-Mymr-IN
+	{0x49c0, 0x3612}, // rn-Latn-BI
+	{0x49c4, 0x361d}, // rnd-Latn-CD
+	{0x49c7, 0x367e}, // rng-Latn-MZ
+	{0x49cc, 0x3654}, // rnl-Latn-IN
+	{0x49ce, 0x3650}, // rnn-Latn-ID
+	{0x49d2, 0x3609}, // rnr-Latn-AU
+	{0x49d7, 0x36bc}, // rnw-Latn-TZ
+	{0x49e0, 0x3699}, // ro-Latn-RO
+	{0x49e2, 0x3650}, // rob-Latn-ID
+	{0x49e3, 0x36c5}, // roc-Latn-VN
+	{0x49e4, 0x3683}, // rod-Latn-NG
+	{0x49e5, 0x368f}, // roe-Latn-PG
+	{0x49e6, 0x36bc}, // rof-Latn-TZ
+	{0x49e7, 0x36c5}, // rog-Latn-VN
+	{0x49ec, 0x3690}, // rol-Latn-PH
+	{0x49ed, 0x3699}, // rom-Latn-RO
+	{0x49ef, 0x368f}, // roo-Latn-PG
+	{0x49f0, 0x3609}, // rop-Latn-AU
+	{0x49f2, 0x3650}, // ror-Latn-ID
+	{0x49f5, 0x36af}, // rou-Latn-TD
+	{0x49f7, 0x3650}, // row-Latn-ID
+	{0x4a0e, 0x36c6}, // rpn-Latn-VU
+	{0x4a14, 0x368f}, // rpt-Latn-PG
+	{0x4a49, 0x369e}, // rri-Latn-SB
+	{0x4a4d, 0x368a}, // rrm-Latn-NZ
+	{0x4a4f, 0x368f}, // rro-Latn-PG
+	{0x4a54, 0x3609}, // rrt-Latn-AU
+	{0x4a62, 0x369a}, // rsb-Latn-RS
+	{0x4a6b, 0x149a}, // rsk-Cyrl-RS
+	{0x4a77, 0x3683}, // rsw-Latn-NG
+	{0x4a83, 0x3674}, // rtc-Latn-MM
+	{0x4a88, 0x3650}, // rth-Latn-ID
+	{0x4a8d, 0x3637}, // rtm-Latn-FJ
+	{0x4a97, 0x1554}, // rtw-Deva-IN
+	{0x4aa0, 0x149b}, // ru-Cyrl-RU
+	{0x4aa2, 0x36be}, // rub-Latn-UG
+	{0x4aa3, 0x36be}, // ruc-Latn-UG
+	{0x4aa5, 0x14bd}, // rue-Cyrl-UA
+	{0x4aa6, 0x36bc}, // ruf-Latn-TZ
+	{0x4aa7, 0x369e}, // rug-Latn-SB
+	{0x4aa9, 0x36bc}, // rui-Latn-TZ
+	{0x4aab, 0x3683}, // ruk-Latn-NG
+	{0x4aaf, 0x364d}, // ruo-Latn-HR
+	{0x4ab0, 0x3699}, // rup-Latn-RO
+	{0x4ab1, 0x3646}, // ruq-Latn-GR
+	{0x4ab4, 0x149b}, // rut-Cyrl-RU
+	{0x4ab5, 0x367d}, // ruu-Latn-MY
+	{0x4ab9, 0x3683}, // ruy-Latn-NG
+	{0x4aba, 0x3683}, // ruz-Latn-NG
+	{0x4ae0, 0x369c}, // rw-Latn-RW
+	{0x4ae1, 0x368f}, // rwa-Latn-PG
+	{0x4aeb, 0x36bc}, // rwk-Latn-TZ
+	{0x4aec, 0x36bc}, // rwl-Latn-TZ
+	{0x4aed, 0x36be}, // rwm-Latn-UG
+	{0x4aef, 0x368f}, // rwo-Latn-PG
+	{0x4af2, 0x1554}, // rwr-Deva-IN
+	{0x4b04, 0x3609}, // rxd-Latn-AU
+	{0x4b17, 0x3609}, // rxw-Latn-AU
+	{0x4b35, 0x2c5c}, // ryu-Kana-JP
+	{0x4c20, 0x1554}, // sa-Deva-IN
+	{0x4c21, 0x36af}, // saa-Latn-TD
+	{0x4c22, 0x368c}, // sab-Latn-PA
+	{0x4c23, 0x36bf}, // sac-Latn-US
+	{0x4c24, 0x36bc}, // sad-Latn-TZ
+	{0x4c25, 0x3616}, // sae-Latn-BR
+	{0x4c26, 0x3640}, // saf-Latn-GH
+	{0x4c28, 0x149b}, // sah-Cyrl-RU
+	{0x4c2a, 0x3650}, // saj-Latn-ID
+	{0x4c2b, 0x363b}, // sak-Latn-GA
+	{0x4c2d, 0x5994}, // sam-Samr-PS
+	{0x4c2f, 0x3650}, // sao-Latn-ID
+	{0x4c31, 0x365d}, // saq-Latn-KE
+	{0x4c32, 0x3615}, // sar-Latn-BO
+	{0x4c33, 0x3650}, // sas-Latn-ID
+	{0x4c34, 0x4c54}, // sat-Olck-IN
+	{0x4c35, 0x3650}, // sau-Latn-ID
+	{0x4c36, 0x36a6}, // sav-Latn-SN
+	{0x4c37, 0x3650}, // saw-Latn-ID
+	{0x4c38, 0x36c6}, // sax-Latn-VU
+	{0x4c39, 0x3683}, // say-Latn-NG
+	{0x4c3a, 0x5b54}, // saz-Saur-IN
+	{0x4c41, 0x36af}, // sba-Latn-TD
+	{0x4c42, 0x369e}, // sbb-Latn-SB
+	{0x4c43, 0x368f}, // sbc-Latn-PG
+	{0x4c44, 0x360f}, // sbd-Latn-BF
+	{0x4c45, 0x368f}, // sbe-Latn-PG
+	{0x4c47, 0x3650}, // sbg-Latn-ID
+	{0x4c48, 0x368f}, // sbh-Latn-PG
+	{0x4c49, 0x368f}, // sbi-Latn-PG
+	{0x4c4a, 0x36af}, // sbj-Latn-TD
+	{0x4c4b, 0x36bc}, // sbk-Latn-TZ
+	{0x4c4c, 0x3690}, // sbl-Latn-PH
+	{0x4c4d, 0x36bc}, // sbm-Latn-TZ
+	{0x4c4e, 0x291},  // sbn-Arab-PK
+	{0x4c4f, 0x367d}, // sbo-Latn-MY
+	{0x4c50, 0x36bc}, // sbp-Latn-TZ
+	{0x4c51, 0x368f}, // sbq-Latn-PG
+	{0x4c52, 0x3650}, // sbr-Latn-ID
+	{0x4c53, 0x367f}, // sbs-Latn-NA
+	{0x4c54, 0x3650}, // sbt-Latn-ID
+	{0x4c55, 0x6f54}, // sbu-Tibt-IN
+	{0x4c56, 0x3658}, // sbv-Latn-IT
+	{0x4c57, 0x363b}, // sbw-Latn-GA
+	{0x4c58, 0x3650}, // sbx-Latn-ID
+	{0x4c59, 0x36cd}, // sby-Latn-ZM
+	{0x4c5a, 0x361e}, // sbz-Latn-CF
+	{0x4c60, 0x3658}, // sc-Latn-IT
+	{0x4c62, 0x36c5}, // scb-Latn-VN
+	{0x4c65, 0x3625}, // sce-Latn-CN
+	{0x4c66, 0x368c}, // scf-Latn-PA
+	{0x4c67, 0x3650}, // scg-Latn-ID
+	{0x4c68, 0x3654}, // sch-Latn-IN
+	{0x4c69, 0x3668}, // sci-Latn-LK
+	{0x4c6b, 0x1554}, // sck-Deva-IN
+	{0x4c6c, 0x291},  // scl-Arab-PK
+	{0x4c6e, 0x3658}, // scn-Latn-IT
+	{0x4c6f, 0x363c}, // sco-Latn-GB
+	{0x4c70, 0x1587}, // scp-Deva-NP
+	{0x4c73, 0x361c}, // scs-Latn-CA
+	{0x4c74, 0x3365}, // sct-Laoo-LA
+	{0x4c75, 0x6554}, // scu-Takr-IN
+	{0x4c76, 0x3683}, // scv-Latn-NG
+	{0x4c77, 0x3683}, // scw-Latn-NG
+	{0x4c78, 0x1d58}, // scx-Grek-IT
+	{0x4c80, 0x291},  // sd-Arab-PK
+	{0x4c81, 0x3650}, // sda-Latn-ID
+	{0x4c82, 0x255},  // sdb-Arab-IQ
+	{0x4c83, 0x3658}, // sdc-Latn-IT
+	{0x4c85, 0x3683}, // sde-Latn-NG
+	{0x4c86, 0x255},  // sdf-Arab-IQ
+	{0x4c87, 0x202},  // sdg-Arab-AF
+	{0x4c88, 0x256},  // sdh-Arab-IR
+	{0x4c8a, 0x361f}, // sdj-Latn-CG
+	{0x4c8b, 0x368f}, // sdk-Latn-PG
+	{0x4c8e, 0x3658}, // sdn-Latn-IT
+	{0x4c8f, 0x367d}, // sdo-Latn-MY
+	{0x4c91, 0x3650}, // sdq-Latn-ID
+	{0x4c92, 0x90d},  // sdr-Beng-BD
+	{0x4c93, 0x2b6},  // sds-Arab-TN
+	{0x4c95, 0x3650}, // sdu-Latn-ID
+	{0x4c98, 0x367d}, // sdx-Latn-MY
+	{0x4ca0, 0x3686}, // se-Latn-NO
+	{0x4ca1, 0x367d}, // sea-Latn-MY
+	{0x4ca2, 0x3621}, // seb-Latn-CI
+	{0x4ca3, 0x361c}, // sec-Latn-CA
+	{0x4ca4, 0x36c5}, // sed-Latn-VN
+	{0x4ca5, 0x36bf}, // see-Latn-US
+	{0x4ca6, 0x3621}, // sef-Latn-CI
+	{0x4ca7, 0x36bc}, // seg-Latn-TZ
+	{0x4ca8, 0x367e}, // seh-Latn-MZ
+	{0x4ca9, 0x367c}, // sei-Latn-MX
+	{0x4caa, 0x368f}, // sej-Latn-PG
+	{0x4cab, 0x361c}, // sek-Latn-CA
+	{0x4cac, 0x149b}, // sel-Cyrl-RU
+	{0x4cae, 0x360f}, // sen-Latn-BF
+	{0x4caf, 0x368f}, // seo-Latn-PG
+	{0x4cb0, 0x360f}, // sep-Latn-BF
+	{0x4cb1, 0x360f}, // seq-Latn-BF
+	{0x4cb2, 0x36bf}, // ser-Latn-US
+	{0x4cb3, 0x3673}, // ses-Latn-ML
+	{0x4cb4, 0x3650}, // set-Latn-ID
+	{0x4cb5, 0x3650}, // seu-Latn-ID
+	{0x4cb6, 0x3621}, // sev-Latn-CI
+	{0x4cb7, 0x368f}, // sew-Latn-PG
+	{0x4cb9, 0x3630}, // sey-Latn-EC
+	{0x4cba, 0x3674}, // sez-Latn-MM
+	{0x4cc5, 0x3690}, // sfe-Latn-PH
+	{0x4ccd, 0x5425}, // sfm-Plrd-CN
+	{0x4cd7, 0x3640}, // sfw-Latn-GH
+	{0x4ce0, 0x361e}, // sg-Latn-CF
+	{0x4ce1, 0x3651}, // sga-Latn-IE
+	{0x4ce2, 0x3690}, // sgb-Latn-PH
+	{0x4ce3, 0x365d}, // sgc-Latn-KE
+	{0x4ce4, 0x3690}, // sgd-Latn-PH
+	{0x4ce5, 0x3650}, // sge-Latn-ID
+	{0x4ce8, 0x14b2}, // sgh-Cyrl-TJ
+	{0x4ce9, 0x3624}, // sgi-Latn-CM
+	{0x4cea, 0x1554}, // sgj-Deva-IN
+	{0x4ced, 0x365d}, // sgm-Latn-KE
+	{0x4cf0, 0x3654}, // sgp-Latn-IN
+	{0x4cf2, 0x256},  // sgr-Arab-IR
+	{0x4cf3, 0x366a}, // sgs-Latn-LT
+	{0x4cf4, 0x6f18}, // sgt-Tibt-BT
+	{0x4cf5, 0x3650}, // sgu-Latn-ID
+	{0x4cf7, 0x1835}, // sgw-Ethi-ET
+	{0x4cf9, 0x202},  // sgy-Arab-AF
+	{0x4cfa, 0x368f}, // sgz-Latn-PG
+	{0x4d01, 0x3683}, // sha-Latn-NG
+	{0x4d02, 0x3616}, // shb-Latn-BR
+	{0x4d03, 0x361d}, // shc-Latn-CD
+	{0x4d04, 0x291},  // shd-Arab-PK
+	{0x4d05, 0x3635}, // she-Latn-ET
+	{0x4d07, 0x3619}, // shg-Latn-BW
+	{0x4d08, 0x36bf}, // shh-Latn-US
+	{0x4d09, 0x6c6e}, // shi-Tfng-MA
+	{0x4d0a, 0x36a0}, // shj-Latn-SD
+	{0x4d0b, 0x36a9}, // shk-Latn-SS
+	{0x4d0d, 0x256},  // shm-Arab-IR
+	{0x4d0e, 0x4774}, // shn-Mymr-MM
+	{0x4d0f, 0x3683}, // sho-Latn-NG
+	{0x4d10, 0x368d}, // shp-Latn-PE
+	{0x4d11, 0x36cd}, // shq-Latn-ZM
+	{0x4d12, 0x361d}, // shr-Latn-CD
+	{0x4d13, 0x361c}, // shs-Latn-CA
+	{0x4d14, 0x36bf}, // sht-Latn-US
+	{0x4d15, 0x2af},  // shu-Arab-TD
+	{0x4d16, 0x28b},  // shv-Arab-OM
+	{0x4d17, 0x36a0}, // shw-Latn-SD
+	{0x4d19, 0x362f}, // shy-Latn-DZ
+	{0x4d1a, 0x3673}, // shz-Latn-ML
+	{0x4d20, 0x5f68}, // si-Sinh-LK
+	{0x4d21, 0x149b}, // sia-Cyrl-RU
+	{0x4d22, 0x367d}, // sib-Latn-MY
+	{0x4d24, 0x3635}, // sid-Latn-ET
+	{0x4d25, 0x36cd}, // sie-Latn-ZM
+	{0x4d26, 0x360f}, // sif-Latn-BF
+	{0x4d27, 0x3640}, // sig-Latn-GH
+	{0x4d28, 0x3680}, // sih-Latn-NC
+	{0x4d29, 0x3654}, // sii-Latn-IN
+	{0x4d2a, 0x368f}, // sij-Latn-PG
+	{0x4d2b, 0x3616}, // sik-Latn-BR
+	{0x4d2c, 0x3640}, // sil-Latn-GH
+	{0x4d2d, 0x368f}, // sim-Latn-PG
+	{0x4d30, 0x6f54}, // sip-Tibt-IN
+	{0x4d31, 0x368f}, // siq-Latn-PG
+	{0x4d32, 0x3683}, // sir-Latn-NG
+	{0x4d33, 0x36bf}, // sis-Latn-US
+	{0x4d35, 0x368f}, // siu-Latn-PG
+	{0x4d36, 0x368f}, // siv-Latn-PG
+	{0x4d37, 0x368f}, // siw-Latn-PG
+	{0x4d38, 0x368f}, // six-Latn-PG
+	{0x4d39, 0x256},  // siy-Arab-IR
+	{0x4d3a, 0x232},  // siz-Arab-EG
+	{0x4d41, 0x3626}, // sja-Latn-CO
+	{0x4d42, 0x3650}, // sjb-Latn-ID
+	{0x4d43, 0x2225}, // sjc-Hans-CN
+	{0x4d44, 0x149b}, // sjd-Cyrl-RU
+	{0x4d45, 0x36a1}, // sje-Latn-SE
+	{0x4d47, 0x36af}, // sjg-Latn-TD
+	{0x4d4c, 0x3654}, // sjl-Latn-IN
+	{0x4d4d, 0x3690}, // sjm-Latn-PH
+	{0x4d50, 0x1554}, // sjp-Deva-IN
+	{0x4d52, 0x368f}, // sjr-Latn-PG
+	{0x4d54, 0x149b}, // sjt-Cyrl-RU
+	{0x4d55, 0x36a1}, // sju-Latn-SE
+	{0x4d57, 0x36bf}, // sjw-Latn-US
+	{0x4d60, 0x36a4}, // sk-Latn-SK
+	{0x4d61, 0x36bf}, // ska-Latn-US
+	{0x4d62, 0x6eb1}, // skb-Thai-TH
+	{0x4d63, 0x368f}, // skc-Latn-PG
+	{0x4d64, 0x36bf}, // skd-Latn-US
+	{0x4d65, 0x36c6}, // ske-Latn-VU
+	{0x4d66, 0x3616}, // skf-Latn-BR
+	{0x4d67, 0x3670}, // skg-Latn-MG
+	{0x4d68, 0x3650}, // skh-Latn-ID
+	{0x4d69, 0x3650}, // ski-Latn-ID
+	{0x4d6a, 0x1587}, // skj-Deva-NP
+	{0x4d6d, 0x368f}, // skm-Latn-PG
+	{0x4d6e, 0x3690}, // skn-Latn-PH
+	{0x4d6f, 0x3650}, // sko-Latn-ID
+	{0x4d70, 0x367d}, // skp-Latn-MY
+	{0x4d71, 0x360f}, // skq-Latn-BF
+	{0x4d72, 0x291},  // skr-Arab-PK
+	{0x4d73, 0x368f}, // sks-Latn-PG
+	{0x4d74, 0x361d}, // skt-Latn-CD
+	{0x4d75, 0x36c6}, // sku-Latn-VU
+	{0x4d76, 0x3650}, // skv-Latn-ID
+	{0x4d77, 0x364a}, // skw-Latn-GY
+	{0x4d78, 0x3650}, // skx-Latn-ID
+	{0x4d79, 0x369e}, // sky-Latn-SB
+	{0x4d7a, 0x3650}, // skz-Latn-ID
+	{0x4d80, 0x36a3}, // sl-Latn-SI
+	{0x4d83, 0x3626}, // slc-Latn-CO
+	{0x4d84, 0x360f}, // sld-Latn-BF
+	{0x4d85, 0x3054}, // sle-Knda-IN
+	{0x4d87, 0x3650}, // slg-Latn-ID
+	{0x4d88, 0x36bf}, // slh-Latn-US
+	{0x4d89, 0x3692}, // sli-Latn-PL
+	{0x4d8a, 0x3616}, // slj-Latn-BR
+	{0x4d8c, 0x368f}, // sll-Latn-PG
+	{0x4d8d, 0x3690}, // slm-Latn-PH
+	{0x4d8e, 0x36bf}, // sln-Latn-US
+	{0x4d90, 0x3650}, // slp-Latn-ID
+	{0x4d92, 0x3625}, // slr-Latn-CN
+	{0x4d95, 0x3650}, // slu-Latn-ID
+	{0x4d97, 0x368f}, // slw-Latn-PG
+	{0x4d98, 0x361d}, // slx-Latn-CD
+	{0x4d99, 0x3650}, // sly-Latn-ID
+	{0x4d9a, 0x3650}, // slz-Latn-ID
+	{0x4da0, 0x36c8}, // sm-Latn-WS
+	{0x4da1, 0x36a1}, // sma-Latn-SE
+	{0x4da2, 0x368f}, // smb-Latn-PG
+	{0x4da3, 0x368f}, // smc-Latn-PG
+	{0x4da6, 0x368f}, // smf-Latn-PG
+	{0x4da7, 0x368f}, // smg-Latn-PG
+	{0x4da8, 0x7725}, // smh-Yiii-CN
+	{0x4daa, 0x36a1}, // smj-Latn-SE
+	{0x4dab, 0x3690}, // smk-Latn-PH
+	{0x4dac, 0x3690}, // sml-Latn-PH
+	{0x4dae, 0x3636}, // smn-Latn-FI
+	{0x4db0, 0x5952}, // smp-Samr-IL
+	{0x4db1, 0x368f}, // smq-Latn-PG
+	{0x4db2, 0x3650}, // smr-Latn-ID
+	{0x4db3, 0x3636}, // sms-Latn-FI
+	{0x4db4, 0x3654}, // smt-Latn-IN
+	{0x4db5, 0x2e5f}, // smu-Khmr-KH
+	{0x4db7, 0x3650}, // smw-Latn-ID
+	{0x4db8, 0x361d}, // smx-Latn-CD
+	{0x4db9, 0x256},  // smy-Arab-IR
+	{0x4dba, 0x368f}, // smz-Latn-PG
+	{0x4dc0, 0x36ce}, // sn-Latn-ZW
+	{0x4dc3, 0x368f}, // snc-Latn-PG
+	{0x4dc5, 0x367d}, // sne-Latn-MY
+	{0x4dc6, 0x36a6}, // snf-Latn-SN
+	{0x4dc7, 0x361d}, // sng-Latn-CD
+	{0x4dc9, 0x368d}, // sni-Latn-PE
+	{0x4dca, 0x361e}, // snj-Latn-CF
+	{0x4dcb, 0x3673}, // snk-Latn-ML
+	{0x4dcc, 0x3690}, // snl-Latn-PH
+	{0x4dcd, 0x36be}, // snm-Latn-UG
+	{0x4dce, 0x3626}, // snn-Latn-CO
+	{0x4dcf, 0x36bf}, // sno-Latn-US
+	{0x4dd0, 0x368f}, // snp-Latn-PG
+	{0x4dd1, 0x363b}, // snq-Latn-GA
+	{0x4dd2, 0x368f}, // snr-Latn-PG
+	{0x4dd3, 0x36c6}, // sns-Latn-VU
+	{0x4dd5, 0x3650}, // snu-Latn-ID
+	{0x4dd6, 0x367d}, // snv-Latn-MY
+	{0x4dd7, 0x3640}, // snw-Latn-GH
+	{0x4dd8, 0x368f}, // snx-Latn-PG
+	{0x4dd9, 0x368f}, // sny-Latn-PG
+	{0x4dda, 0x368f}, // snz-Latn-PG
+	{0x4de0, 0x36a7}, // so-Latn-SO
+	{0x4de1, 0x6ab1}, // soa-Tavt-TH
+	{0x4de2, 0x3650}, // sob-Latn-ID
+	{0x4de3, 0x361d}, // soc-Latn-CD
+	{0x4de4, 0x361d}, // sod-Latn-CD
+	{0x4de5, 0x361d}, // soe-Latn-CD
+	{0x4de7, 0x60c0}, // sog-Sogd-UZ
+	{0x4de9, 0x1587}, // soi-Deva-NP
+	{0x4deb, 0x36af}, // sok-Latn-TD
+	{0x4dec, 0x368f}, // sol-Latn-PG
+	{0x4def, 0x361d}, // soo-Latn-CD
+	{0x4df0, 0x361d}, // sop-Latn-CD
+	{0x4df1, 0x368f}, // soq-Latn-PG
+	{0x4df2, 0x36af}, // sor-Latn-TD
+	{0x4df3, 0x360f}, // sos-Latn-BF
+	{0x4df5, 0x6eb1}, // sou-Thai-TH
+	{0x4df6, 0x3696}, // sov-Latn-PW
+	{0x4df7, 0x368f}, // sow-Latn-PG
+	{0x4df8, 0x3624}, // sox-Latn-CM
+	{0x4df9, 0x3613}, // soy-Latn-BJ
+	{0x4dfa, 0x36bc}, // soz-Latn-TZ
+	{0x4e02, 0x3650}, // spb-Latn-ID
+	{0x4e03, 0x36c3}, // spc-Latn-VE
+	{0x4e04, 0x368f}, // spd-Latn-PG
+	{0x4e05, 0x368f}, // spe-Latn-PG
+	{0x4e07, 0x367d}, // spg-Latn-MY
+	{0x4e09, 0x3650}, // spi-Latn-ID
+	{0x4e0b, 0x368f}, // spk-Latn-PG
+	{0x4e0c, 0x368f}, // spl-Latn-PG
+	{0x4e0d, 0x368f}, // spm-Latn-PG
+	{0x4e0e, 0x3697}, // spn-Latn-PY
+	{0x4e0f, 0x36bf}, // spo-Latn-US
+	{0x4e10, 0x3673}, // spp-Latn-ML
+	{0x4e11, 0x368d}, // spq-Latn-PE
+	{0x4e12, 0x3650}, // spr-Latn-ID
+	{0x4e13, 0x368f}, // sps-Latn-PG
+	{0x4e14, 0x6f54}, // spt-Tibt-IN
+	{0x4e16, 0x4e54}, // spv-Orya-IN
+	{0x4e20, 0x3604}, // sq-Latn-AL
+	{0x4e21, 0x3683}, // sqa-Latn-NG
+	{0x4e28, 0x3683}, // sqh-Latn-NG
+	{0x4e2d, 0x361e}, // sqm-Latn-CF
+	{0x4e2f, 0x256},  // sqo-Arab-IR
+	{0x4e31, 0x3365}, // sqq-Laoo-LA
+	{0x4e34, 0x2ca},  // sqt-Arab-YE
+	{0x4e35, 0x361c}, // squ-Latn-CA
+	{0x4e40, 0x149a}, // sr-Cyrl-RS
+	{0x4e41, 0x368f}, // sra-Latn-PG
+	{0x4e42, 0x6154}, // srb-Sora-IN
+	{0x4e45, 0x3650}, // sre-Latn-ID
+	{0x4e46, 0x368f}, // srf-Latn-PG
+	{0x4e47, 0x3690}, // srg-Latn-PH
+	{0x4e48, 0x225},  // srh-Arab-CN
+	{0x4e49, 0x3626}, // sri-Latn-CO
+	{0x4e4b, 0x367d}, // srk-Latn-MY
+	{0x4e4c, 0x3650}, // srl-Latn-ID
+	{0x4e4d, 0x36a8}, // srm-Latn-SR
+	{0x4e4e, 0x36a8}, // srn-Latn-SR
+	{0x4e4f, 0x3658}, // sro-Latn-IT
+	{0x4e51, 0x3615}, // srq-Latn-BO
+	{0x4e52, 0x36a6}, // srr-Latn-SN
+	{0x4e53, 0x361c}, // srs-Latn-CA
+	{0x4e54, 0x3650}, // srt-Latn-ID
+	{0x4e55, 0x3616}, // sru-Latn-BR
+	{0x4e56, 0x3690}, // srv-Latn-PH
+	{0x4e57, 0x3650}, // srw-Latn-ID
+	{0x4e58, 0x1554}, // srx-Deva-IN
+	{0x4e59, 0x368f}, // sry-Latn-PG
+	{0x4e5a, 0x256},  // srz-Arab-IR
+	{0x4e60, 0x36cc}, // ss-Latn-ZA
+	{0x4e62, 0x3690}, // ssb-Latn-PH
+	{0x4e63, 0x36bc}, // ssc-Latn-TZ
+	{0x4e64, 0x368f}, // ssd-Latn-PG
+	{0x4e65, 0x3690}, // sse-Latn-PH
+	{0x4e66, 0x36bb}, // ssf-Latn-TW
+	{0x4e67, 0x368f}, // ssg-Latn-PG
+	{0x4e68, 0x201},  // ssh-Arab-AE
+	{0x4e6a, 0x368f}, // ssj-Latn-PG
+	{0x4e6c, 0x3640}, // ssl-Latn-GH
+	{0x4e6d, 0x367d}, // ssm-Latn-MY
+	{0x4e6e, 0x365d}, // ssn-Latn-KE
+	{0x4e6f, 0x368f}, // sso-Latn-PG
+	{0x4e71, 0x3650}, // ssq-Latn-ID
+	{0x4e73, 0x3365}, // sss-Laoo-LA
+	{0x4e74, 0x368f}, // sst-Latn-PG
+	{0x4e75, 0x368f}, // ssu-Latn-PG
+	{0x4e76, 0x36c6}, // ssv-Latn-VU
+	{0x4e78, 0x368f}, // ssx-Latn-PG
+	{0x4e79, 0x3633}, // ssy-Latn-ER
+	{0x4e7a, 0x368f}, // ssz-Latn-PG
+	{0x4e80, 0x36cc}, // st-Latn-ZA
+	{0x4e81, 0x36cd}, // sta-Latn-ZM
+	{0x4e82, 0x3690}, // stb-Latn-PH
+	{0x4e84, 0x3654}, // std-Latn-IN
+	{0x4e85, 0x3650}, // ste-Latn-ID
+	{0x4e86, 0x368f}, // stf-Latn-PG
+	{0x4e87, 0x36c5}, // stg-Latn-VN
+	{0x4e88, 0x3651}, // sth-Latn-IE
+	{0x4e89, 0x36c5}, // sti-Latn-VN
+	{0x4e8a, 0x360f}, // stj-Latn-BF
+	{0x4e8b, 0x368f}, // stk-Latn-PG
+	{0x4e8c, 0x3685}, // stl-Latn-NL
+	{0x4e8d, 0x368f}, // stm-Latn-PG
+	{0x4e8e, 0x369e}, // stn-Latn-SB
+	{0x4e8f, 0x361c}, // sto-Latn-CA
+	{0x4e90, 0x367c}, // stp-Latn-MX
+	{0x4e91, 0x362d}, // stq-Latn-DE
+	{0x4e92, 0x361c}, // str-Latn-CA
+	{0x4e93, 0x202},  // sts-Arab-AF
+	{0x4e94, 0x36c5}, // stt-Latn-VN
+	{0x4e95, 0x3274}, // stu-Lana-MM
+	{0x4e96, 0x1835}, // stv-Ethi-ET
+	{0x4e97, 0x3638}, // stw-Latn-FM
+	{0x4e99, 0x149b}, // sty-Cyrl-RU
+	{0x4ea0, 0x3650}, // su-Latn-ID
+	{0x4ea1, 0x368f}, // sua-Latn-PG
+	{0x4ea2, 0x361d}, // sub-Latn-CD
+	{0x4ea3, 0x3690}, // suc-Latn-PH
+	{0x4ea5, 0x368f}, // sue-Latn-PG
+	{0x4ea7, 0x368f}, // sug-Latn-PG
+	{0x4ea9, 0x368f}, // sui-Latn-PG
+	{0x4eaa, 0x36bc}, // suj-Latn-TZ
+	{0x4eab, 0x36bc}, // suk-Latn-TZ
+	{0x4eaf, 0x368f}, // suo-Latn-PG
+	{0x4eb1, 0x3635}, // suq-Latn-ET
+	{0x4eb2, 0x3683}, // sur-Latn-NG
+	{0x4eb3, 0x3643}, // sus-Latn-GN
+	{0x4eb4, 0x3684}, // sut-Latn-NI
+	{0x4eb6, 0x3654}, // suv-Latn-IN
+	{0x4eb7, 0x36bc}, // suw-Latn-TZ
+	{0x4eb9, 0x3616}, // suy-Latn-BR
+	{0x4eba, 0x1587}, // suz-Deva-NP
+	{0x4ec0, 0x36a1}, // sv-Latn-SE
+	{0x4ec1, 0x193e}, // sva-Geor-GE
+	{0x4ec2, 0x368f}, // svb-Latn-PG
+	{0x4ec3, 0x36c2}, // svc-Latn-VC
+	{0x4ec5, 0x3650}, // sve-Latn-ID
+	{0x4ecd, 0x3658}, // svm-Latn-IT
+	{0x4ed3, 0x369e}, // svs-Latn-SB
+	{0x4ee0, 0x36bc}, // sw-Latn-TZ
+	{0x4ee2, 0x2cb},  // swb-Arab-YT
+	{0x4ee6, 0x361d}, // swf-Latn-CD
+	{0x4ee7, 0x362d}, // swg-Latn-DE
+	{0x4ee9, 0x2125}, // swi-Hani-CN
+	{0x4eea, 0x363b}, // swj-Latn-GA
+	{0x4eeb, 0x367b}, // swk-Latn-MW
+	{0x4eed, 0x368f}, // swm-Latn-PG
+	{0x4eef, 0x3616}, // swo-Latn-BR
+	{0x4ef0, 0x368f}, // swp-Latn-PG
+	{0x4ef1, 0x3624}, // swq-Latn-CM
+	{0x4ef2, 0x3650}, // swr-Latn-ID
+	{0x4ef3, 0x3650}, // sws-Latn-ID
+	{0x4ef4, 0x3650}, // swt-Latn-ID
+	{0x4ef5, 0x3650}, // swu-Latn-ID
+	{0x4ef6, 0x1554}, // swv-Deva-IN
+	{0x4ef7, 0x36c6}, // sww-Latn-VU
+	{0x4ef8, 0x3616}, // swx-Latn-BR
+	{0x4ef9, 0x36af}, // swy-Latn-TD
+	{0x4f02, 0x365d}, // sxb-Latn-KE
+	{0x4f05, 0x363b}, // sxe-Latn-GA
+	{0x4f0e, 0x3650}, // sxn-Latn-ID
+	{0x4f12, 0x36bb}, // sxr-Latn-TW
+	{0x4f13, 0x3683}, // sxs-Latn-NG
+	{0x4f15, 0x582d}, // sxu-Runr-DE
+	{0x4f17, 0x3613}, // sxw-Latn-BJ
+	{0x4f21, 0x3650}, // sya-Latn-ID
+	{0x4f22, 0x3690}, // syb-Latn-PH
+	{0x4f23, 0x63b8}, // syc-Syrc-TR
+	{0x4f29, 0x363b}, // syi-Latn-GA
+	{0x4f2b, 0x3683}, // syk-Latn-NG
+	{0x4f2c, 0x90d},  // syl-Beng-BD
+	{0x4f2d, 0x360f}, // sym-Latn-BF
+	{0x4f2e, 0x6356}, // syn-Syrc-IR
+	{0x4f2f, 0x365f}, // syo-Latn-KH
+	{0x4f32, 0x6355}, // syr-Syrc-IQ
+	{0x4f33, 0x36af}, // sys-Latn-TD
+	{0x4f37, 0x1587}, // syw-Deva-NP
+	{0x4f38, 0x363b}, // syx-Latn-GA
+	{0x4f41, 0x367d}, // sza-Latn-MY
+	{0x4f42, 0x3650}, // szb-Latn-ID
+	{0x4f43, 0x367d}, // szc-Latn-MY
+	{0x4f47, 0x361d}, // szg-Latn-CD
+	{0x4f4c, 0x3692}, // szl-Latn-PL
+	{0x4f4e, 0x3650}, // szn-Latn-ID
+	{0x4f50, 0x3650}, // szp-Latn-ID
+	{0x4f56, 0x3624}, // szv-Latn-CM
+	{0x4f57, 0x3650}, // szw-Latn-ID
+	{0x4f59, 0x36bb}, // szy-Latn-TW
+	{0x5020, 0x6854}, // ta-Taml-IN
+	{0x5021, 0x36bf}, // taa-Latn-US
+	{0x5022, 0x149b}, // tab-Cyrl-RU
+	{0x5023, 0x367c}, // tac-Latn-MX
+	{0x5024, 0x3650}, // tad-Latn-ID
+	{0x5025, 0x3616}, // tae-Latn-BR
+	{0x5026, 0x3616}, // taf-Latn-BR
+	{0x5027, 0x36a0}, // tag-Latn-SD
+	{0x502a, 0x1587}, // taj-Deva-NP
+	{0x502b, 0x3683}, // tak-Latn-NG
+	{0x502c, 0x3683}, // tal-Latn-NG
+	{0x502e, 0x3683}, // tan-Latn-NG
+	{0x502f, 0x36bb}, // tao-Latn-TW
+	{0x5030, 0x361d}, // tap-Latn-CD
+	{0x5031, 0x3673}, // taq-Latn-ML
+	{0x5032, 0x367c}, // tar-Latn-MX
+	{0x5033, 0x36c5}, // tas-Latn-VN
+	{0x5035, 0x36bf}, // tau-Latn-US
+	{0x5036, 0x3626}, // tav-Latn-CO
+	{0x5037, 0x368f}, // taw-Latn-PG
+	{0x5038, 0x36af}, // tax-Latn-TD
+	{0x5039, 0x36bb}, // tay-Latn-TW
+	{0x503a, 0x36a0}, // taz-Latn-SD
+	{0x5041, 0x3616}, // tba-Latn-BR
+	{0x5043, 0x368f}, // tbc-Latn-PG
+	{0x5044, 0x368f}, // tbd-Latn-PG
+	{0x5045, 0x369e}, // tbe-Latn-SB
+	{0x5046, 0x368f}, // tbf-Latn-PG
+	{0x5047, 0x368f}, // tbg-Latn-PG
+	{0x5048, 0x3609}, // tbh-Latn-AU
+	{0x5049, 0x36a0}, // tbi-Latn-SD
+	{0x504a, 0x368f}, // tbj-Latn-PG
+	{0x504b, 0x6490}, // tbk-Tagb-PH
+	{0x504c, 0x3690}, // tbl-Latn-PH
+	{0x504d, 0x361d}, // tbm-Latn-CD
+	{0x504e, 0x3626}, // tbn-Latn-CO
+	{0x504f, 0x368f}, // tbo-Latn-PG
+	{0x5050, 0x3650}, // tbp-Latn-ID
+	{0x5053, 0x368f}, // tbs-Latn-PG
+	{0x5054, 0x361d}, // tbt-Latn-CD
+	{0x5055, 0x367c}, // tbu-Latn-MX
+	{0x5056, 0x368f}, // tbv-Latn-PG
+	{0x5057, 0x3690}, // tbw-Latn-PH
+	{0x5058, 0x368f}, // tbx-Latn-PG
+	{0x5059, 0x3650}, // tby-Latn-ID
+	{0x505a, 0x3613}, // tbz-Latn-BJ
+	{0x5061, 0x3616}, // tca-Latn-BR
+	{0x5062, 0x36bf}, // tcb-Latn-US
+	{0x5063, 0x36bc}, // tcc-Latn-TZ
+	{0x5064, 0x3640}, // tcd-Latn-GH
+	{0x5065, 0x361c}, // tce-Latn-CA
+	{0x5066, 0x367c}, // tcf-Latn-MX
+	{0x5067, 0x3650}, // tcg-Latn-ID
+	{0x5068, 0x36ae}, // tch-Latn-TC
+	{0x5069, 0x368f}, // tci-Latn-PG
+	{0x506b, 0x363b}, // tck-Latn-GA
+	{0x506d, 0x3650}, // tcm-Latn-ID
+	{0x506e, 0x1587}, // tcn-Deva-NP
+	{0x506f, 0x4774}, // tco-Mymr-MM
+	{0x5070, 0x3674}, // tcp-Latn-MM
+	{0x5071, 0x3650}, // tcq-Latn-ID
+	{0x5073, 0x3609}, // tcs-Latn-AU
+	{0x5075, 0x367c}, // tcu-Latn-MX
+	{0x5077, 0x367c}, // tcw-Latn-MX
+	{0x5078, 0x6854}, // tcx-Taml-IN
+	{0x5079, 0x3054}, // tcy-Knda-IN
+	{0x507a, 0x3654}, // tcz-Latn-IN
+	{0x5081, 0x6c81}, // tda-Tfng-NE
+	{0x5082, 0x1554}, // tdb-Deva-IN
+	{0x5083, 0x3626}, // tdc-Latn-CO
+	{0x5084, 0x6625}, // tdd-Tale-CN
+	{0x5085, 0x3673}, // tde-Latn-ML
+	{0x5087, 0x1587}, // tdg-Deva-NP
+	{0x5088, 0x1587}, // tdh-Deva-NP
+	{0x5089, 0x3650}, // tdi-Latn-ID
+	{0x508a, 0x3650}, // tdj-Latn-ID
+	{0x508b, 0x3683}, // tdk-Latn-NG
+	{0x508c, 0x3683}, // tdl-Latn-NG
+	{0x508d, 0x364a}, // tdm-Latn-GY
+	{0x508e, 0x3650}, // tdn-Latn-ID
+	{0x508f, 0x3683}, // tdo-Latn-NG
+	{0x5091, 0x3683}, // tdq-Latn-NG
+	{0x5092, 0x36c5}, // tdr-Latn-VN
+	{0x5093, 0x3650}, // tds-Latn-ID
+	{0x5094, 0x36b4}, // tdt-Latn-TL
+	{0x5096, 0x3683}, // tdv-Latn-NG
+	{0x5098, 0x3670}, // tdx-Latn-MG
+	{0x5099, 0x3690}, // tdy-Latn-PH
+	{0x50a0, 0x6b54}, // te-Telu-IN
+	{0x50a1, 0x367d}, // tea-Latn-MY
+	{0x50a2, 0x3630}, // teb-Latn-EC
+	{0x50a3, 0x365d}, // tec-Latn-KE
+	{0x50a4, 0x3621}, // ted-Latn-CI
+	{0x50a5, 0x367c}, // tee-Latn-MX
+	{0x50a6, 0x3654}, // tef-Latn-IN
+	{0x50a7, 0x363b}, // teg-Latn-GA
+	{0x50a8, 0x3607}, // teh-Latn-AR
+	{0x50a9, 0x368f}, // tei-Latn-PG
+	{0x50ab, 0x361d}, // tek-Latn-CD
+	{0x50ad, 0x36a5}, // tem-Latn-SL
+	{0x50ae, 0x3626}, // ten-Latn-CO
+	{0x50af, 0x36be}, // teo-Latn-UG
+	{0x50b0, 0x367c}, // tep-Latn-MX
+	{0x50b1, 0x36a0}, // teq-Latn-SD
+	{0x50b2, 0x3616}, // ter-Latn-BR
+	{0x50b3, 0x2850}, // tes-Java-ID
+	{0x50b4, 0x36b4}, // tet-Latn-TL
+	{0x50b5, 0x36be}, // teu-Latn-UG
+	{0x50b6, 0x3650}, // tev-Latn-ID
+	{0x50b7, 0x36bf}, // tew-Latn-US
+	{0x50b8, 0x36a9}, // tex-Latn-SS
+	{0x50b9, 0x36a0}, // tey-Latn-SD
+	{0x50ba, 0x3681}, // tez-Latn-NE
+	{0x50c9, 0x3613}, // tfi-Latn-BJ
+	{0x50ce, 0x36bf}, // tfn-Latn-US
+	{0x50cf, 0x3650}, // tfo-Latn-ID
+	{0x50d2, 0x368c}, // tfr-Latn-PA
+	{0x50d4, 0x3650}, // tft-Latn-ID
+	{0x50e0, 0x14b2}, // tg-Cyrl-TJ
+	{0x50e1, 0x365d}, // tga-Latn-KE
+	{0x50e2, 0x367d}, // tgb-Latn-MY
+	{0x50e3, 0x368f}, // tgc-Latn-PG
+	{0x50e4, 0x3683}, // tgd-Latn-NG
+	{0x50e5, 0x1587}, // tge-Deva-NP
+	{0x50e6, 0x6f18}, // tgf-Tibt-BT
+	{0x50e8, 0x36b9}, // tgh-Latn-TT
+	{0x50e9, 0x368f}, // tgi-Latn-PG
+	{0x50ea, 0x3654}, // tgj-Latn-IN
+	{0x50ee, 0x3690}, // tgn-Latn-PH
+	{0x50ef, 0x368f}, // tgo-Latn-PG
+	{0x50f0, 0x36c6}, // tgp-Latn-VU
+	{0x50f1, 0x367d}, // tgq-Latn-MY
+	{0x50f3, 0x36c6}, // tgs-Latn-VU
+	{0x50f4, 0x3690}, // tgt-Latn-PH
+	{0x50f5, 0x368f}, // tgu-Latn-PG
+	{0x50f6, 0x3616}, // tgv-Latn-BR
+	{0x50f7, 0x3621}, // tgw-Latn-CI
+	{0x50f8, 0x361c}, // tgx-Latn-CA
+	{0x50f9, 0x36a9}, // tgy-Latn-SS
+	{0x50fa, 0x3609}, // tgz-Latn-AU
+	{0x5100, 0x6eb1}, // th-Thai-TH
+	{0x5104, 0x3609}, // thd-Latn-AU
+	{0x5105, 0x1587}, // the-Deva-NP
+	{0x5106, 0x1587}, // thf-Deva-NP
+	{0x5108, 0x367c}, // thh-Latn-MX
+	{0x5109, 0x6665}, // thi-Tale-LA
+	{0x510b, 0x365d}, // thk-Latn-KE
+	{0x510c, 0x1587}, // thl-Deva-NP
+	{0x510d, 0x6eb1}, // thm-Thai-TH
+	{0x5110, 0x361c}, // thp-Latn-CA
+	{0x5111, 0x1587}, // thq-Deva-NP
+	{0x5112, 0x1587}, // thr-Deva-NP
+	{0x5113, 0x1587}, // ths-Deva-NP
+	{0x5114, 0x361c}, // tht-Latn-CA
+	{0x5115, 0x36a9}, // thu-Latn-SS
+	{0x5116, 0x362f}, // thv-Latn-DZ
+	{0x5119, 0x3683}, // thy-Latn-NG
+	{0x511a, 0x3681}, // thz-Latn-NE
+	{0x5120, 0x1835}, // ti-Ethi-ET
+	{0x5123, 0x36a0}, // tic-Latn-SD
+	{0x5126, 0x368f}, // tif-Latn-PG
+	{0x5127, 0x1833}, // tig-Ethi-ER
+	{0x5128, 0x367d}, // tih-Latn-MY
+	{0x5129, 0x361d}, // tii-Latn-CD
+	{0x512a, 0x1587}, // tij-Deva-NP
+	{0x512b, 0x3624}, // tik-Latn-CM
+	{0x512c, 0x36bf}, // til-Latn-US
+	{0x512d, 0x368f}, // tim-Latn-PG
+	{0x512e, 0x149b}, // tin-Cyrl-RU
+	{0x512f, 0x368f}, // tio-Latn-PG
+	{0x5130, 0x3650}, // tip-Latn-ID
+	{0x5131, 0x360f}, // tiq-Latn-BF
+	{0x5133, 0x3690}, // tis-Latn-PH
+	{0x5134, 0x3626}, // tit-Latn-CO
+	{0x5135, 0x3690}, // tiu-Latn-PH
+	{0x5136, 0x3683}, // tiv-Latn-NG
+	{0x5137, 0x3609}, // tiw-Latn-AU
+	{0x5138, 0x36bf}, // tix-Latn-US
+	{0x5139, 0x3690}, // tiy-Latn-PH
+	{0x5141, 0x3669}, // tja-Latn-LR
+	{0x5147, 0x3650}, // tjg-Latn-ID
+	{0x5149, 0x3625}, // tji-Latn-CN
+	{0x514a, 0x3609}, // tjj-Latn-AU
+	{0x514c, 0x4774}, // tjl-Mymr-MM
+	{0x514e, 0x3621}, // tjn-Latn-CI
+	{0x514f, 0x22f},  // tjo-Arab-DZ
+	{0x5150, 0x3609}, // tjp-Latn-AU
+	{0x5153, 0x3625}, // tjs-Latn-CN
+	{0x5155, 0x3609}, // tju-Latn-AU
+	{0x5157, 0x3609}, // tjw-Latn-AU
+	{0x5160, 0x36b5}, // tk-Latn-TM
+	{0x5161, 0x3616}, // tka-Latn-BR
+	{0x5162, 0x1554}, // tkb-Deva-IN
+	{0x5164, 0x36b4}, // tkd-Latn-TL
+	{0x5165, 0x367e}, // tke-Latn-MZ
+	{0x5166, 0x3616}, // tkf-Latn-BR
+	{0x5167, 0x3670}, // tkg-Latn-MG
+	{0x516c, 0x36b3}, // tkl-Latn-TK
+	{0x5170, 0x369e}, // tkp-Latn-SB
+	{0x5171, 0x3683}, // tkq-Latn-NG
+	{0x5172, 0x360a}, // tkr-Latn-AZ
+	{0x5173, 0x256},  // tks-Arab-IR
+	{0x5174, 0x1587}, // tkt-Deva-NP
+	{0x5175, 0x367c}, // tku-Latn-MX
+	{0x5176, 0x368f}, // tkv-Latn-PG
+	{0x5177, 0x369e}, // tkw-Latn-SB
+	{0x5178, 0x3650}, // tkx-Latn-ID
+	{0x517a, 0x36c5}, // tkz-Latn-VN
+	{0x5181, 0x367c}, // tla-Latn-MX
+	{0x5182, 0x3650}, // tlb-Latn-ID
+	{0x5183, 0x367c}, // tlc-Latn-MX
+	{0x5184, 0x3650}, // tld-Latn-ID
+	{0x5186, 0x368f}, // tlf-Latn-PG
+	{0x5187, 0x3650}, // tlg-Latn-ID
+	{0x5189, 0x36bf}, // tli-Latn-US
+	{0x518a, 0x36be}, // tlj-Latn-UG
+	{0x518b, 0x3650}, // tlk-Latn-ID
+	{0x518c, 0x361d}, // tll-Latn-CD
+	{0x518d, 0x36c6}, // tlm-Latn-VU
+	{0x518e, 0x3650}, // tln-Latn-ID
+	{0x5190, 0x367c}, // tlp-Latn-MX
+	{0x5191, 0x3674}, // tlq-Latn-MM
+	{0x5192, 0x369e}, // tlr-Latn-SB
+	{0x5193, 0x36c6}, // tls-Latn-VU
+	{0x5194, 0x3650}, // tlt-Latn-ID
+	{0x5195, 0x3650}, // tlu-Latn-ID
+	{0x5196, 0x3650}, // tlv-Latn-ID
+	{0x5198, 0x368f}, // tlx-Latn-PG
+	{0x5199, 0x360a}, // tly-Latn-AZ
+	{0x51a1, 0x36af}, // tma-Latn-TD
+	{0x51a2, 0x36c6}, // tmb-Latn-VU
+	{0x51a3, 0x36af}, // tmc-Latn-TD
+	{0x51a4, 0x368f}, // tmd-Latn-PG
+	{0x51a5, 0x3616}, // tme-Latn-BR
+	{0x51a6, 0x3697}, // tmf-Latn-PY
+	{0x51a7, 0x3650}, // tmg-Latn-ID
+	{0x51a8, 0x3681}, // tmh-Latn-NE
+	{0x51a9, 0x36c6}, // tmi-Latn-VU
+	{0x51aa, 0x3650}, // tmj-Latn-ID
+	{0x51ac, 0x3650}, // tml-Latn-ID
+	{0x51ad, 0x36c5}, // tmm-Latn-VN
+	{0x51ae, 0x3650}, // tmn-Latn-ID
+	{0x51af, 0x367d}, // tmo-Latn-MY
+	{0x51b1, 0x368f}, // tmq-Latn-PG
+	{0x51b2, 0x6352}, // tmr-Syrc-IL
+	{0x51b4, 0x36c6}, // tmt-Latn-VU
+	{0x51b5, 0x3650}, // tmu-Latn-ID
+	{0x51b6, 0x361d}, // tmv-Latn-CD
+	{0x51b7, 0x367d}, // tmw-Latn-MY
+	{0x51b9, 0x368f}, // tmy-Latn-PG
+	{0x51ba, 0x36c3}, // tmz-Latn-VE
+	{0x51c0, 0x36cc}, // tn-Latn-ZA
+	{0x51c1, 0x3615}, // tna-Latn-BO
+	{0x51c2, 0x3626}, // tnb-Latn-CO
+	{0x51c3, 0x3626}, // tnc-Latn-CO
+	{0x51c4, 0x3626}, // tnd-Latn-CO
+	{0x51c7, 0x36af}, // tng-Latn-TD
+	{0x51c8, 0x368f}, // tnh-Latn-PG
+	{0x51c9, 0x3650}, // tni-Latn-ID
+	{0x51cb, 0x36c6}, // tnk-Latn-VU
+	{0x51cc, 0x36c6}, // tnl-Latn-VU
+	{0x51cd, 0x3650}, // tnm-Latn-ID
+	{0x51ce, 0x36c6}, // tnn-Latn-VU
+	{0x51cf, 0x3615}, // tno-Latn-BO
+	{0x51d0, 0x36c6}, // tnp-Latn-VU
+	{0x51d1, 0x3693}, // tnq-Latn-PR
+	{0x51d2, 0x36a6}, // tnr-Latn-SN
+	{0x51d3, 0x368f}, // tns-Latn-PG
+	{0x51d4, 0x3650}, // tnt-Latn-ID
+	{0x51d6, 0xc0d},  // tnv-Cakm-BD
+	{0x51d7, 0x3650}, // tnw-Latn-ID
+	{0x51d8, 0x369e}, // tnx-Latn-SB
+	{0x51d9, 0x36bc}, // tny-Latn-TZ
+	{0x51e0, 0x36b7}, // to-Latn-TO
+	{0x51e2, 0x3607}, // tob-Latn-AR
+	{0x51e3, 0x367c}, // toc-Latn-MX
+	{0x51e4, 0x3643}, // tod-Latn-GN
+	{0x51e6, 0x368f}, // tof-Latn-PG
+	{0x51e7, 0x367b}, // tog-Latn-MW
+	{0x51e8, 0x367e}, // toh-Latn-MZ
+	{0x51e9, 0x36cd}, // toi-Latn-ZM
+	{0x51ea, 0x367c}, // toj-Latn-MX
+	{0x51eb, 0x3600}, // tok-Latn-001
+	{0x51ec, 0x36bf}, // tol-Latn-US
+	{0x51ed, 0x3650}, // tom-Latn-ID
+	{0x51ef, 0x367c}, // too-Latn-MX
+	{0x51f0, 0x367c}, // top-Latn-MX
+	{0x51f1, 0x36a9}, // toq-Latn-SS
+	{0x51f2, 0x361d}, // tor-Latn-CD
+	{0x51f3, 0x367c}, // tos-Latn-MX
+	{0x51f5, 0x36c5}, // tou-Latn-VN
+	{0x51f6, 0x256},  // tov-Arab-IR
+	{0x51f7, 0x36bf}, // tow-Latn-US
+	{0x51f8, 0x3696}, // tox-Latn-PW
+	{0x51f9, 0x3650}, // toy-Latn-ID
+	{0x51fa, 0x3624}, // toz-Latn-CM
+	{0x5201, 0x368f}, // tpa-Latn-PG
+	{0x5203, 0x367c}, // tpc-Latn-MX
+	{0x5205, 0x360d}, // tpe-Latn-BD
+	{0x5206, 0x3650}, // tpf-Latn-ID
+	{0x5207, 0x3650}, // tpg-Latn-ID
+	{0x5209, 0x368f}, // tpi-Latn-PG
+	{0x520a, 0x3697}, // tpj-Latn-PY
+	{0x520b, 0x3616}, // tpk-Latn-BR
+	{0x520c, 0x367c}, // tpl-Latn-MX
+	{0x520d, 0x3640}, // tpm-Latn-GH
+	{0x520e, 0x3616}, // tpn-Latn-BR
+	{0x5210, 0x367c}, // tpp-Latn-MX
+	{0x5212, 0x3616}, // tpr-Latn-BR
+	{0x5214, 0x367c}, // tpt-Latn-MX
+	{0x5215, 0x2e5f}, // tpu-Khmr-KH
+	{0x5216, 0x3676}, // tpv-Latn-MP
+	{0x5218, 0x367c}, // tpx-Latn-MX
+	{0x5219, 0x3616}, // tpy-Latn-BR
+	{0x521a, 0x368f}, // tpz-Latn-PG
+	{0x5222, 0x3616}, // tqb-Latn-BR
+	{0x522c, 0x36c6}, // tql-Latn-VU
+	{0x522d, 0x368f}, // tqm-Latn-PG
+	{0x522e, 0x36bf}, // tqn-Latn-US
+	{0x522f, 0x368f}, // tqo-Latn-PG
+	{0x5230, 0x368f}, // tqp-Latn-PG
+	{0x5234, 0x367c}, // tqt-Latn-MX
+	{0x5235, 0x369e}, // tqu-Latn-SB
+	{0x5237, 0x36bf}, // tqw-Latn-US
+	{0x5240, 0x36b8}, // tr-Latn-TR
+	{0x5241, 0x202},  // tra-Arab-AF
+	{0x5242, 0x368f}, // trb-Latn-PG
+	{0x5243, 0x367c}, // trc-Latn-MX
+	{0x5245, 0x3650}, // tre-Latn-ID
+	{0x5246, 0x36b9}, // trf-Latn-TT
+	{0x5247, 0x2452}, // trg-Hebr-IL
+	{0x5248, 0x368f}, // trh-Latn-PG
+	{0x5249, 0x36a8}, // tri-Latn-SR
+	{0x524a, 0x36af}, // trj-Latn-TD
+	{0x524c, 0x363c}, // trl-Latn-GB
+	{0x524d, 0x202},  // trm-Arab-AF
+	{0x524e, 0x3615}, // trn-Latn-BO
+	{0x524f, 0x3654}, // tro-Latn-IN
+	{0x5250, 0x3654}, // trp-Latn-IN
+	{0x5251, 0x367c}, // trq-Latn-MX
+	{0x5252, 0x368d}, // trr-Latn-PE
+	{0x5253, 0x367c}, // trs-Latn-MX
+	{0x5254, 0x3650}, // trt-Latn-ID
+	{0x5255, 0x36b8}, // tru-Latn-TR
+	{0x5256, 0x36bb}, // trv-Latn-TW
+	{0x5257, 0x291},  // trw-Arab-PK
+	{0x5258, 0x367d}, // trx-Latn-MY
+	{0x5259, 0x3654}, // try-Latn-IN
+	{0x525a, 0x3616}, // trz-Latn-BR
+	{0x5260, 0x36cc}, // ts-Latn-ZA
+	{0x5261, 0x361f}, // tsa-Latn-CG
+	{0x5262, 0x3635}, // tsb-Latn-ET
+	{0x5263, 0x367e}, // tsc-Latn-MZ
+	{0x5264, 0x1d46}, // tsd-Grek-GR
+	{0x5267, 0x3690}, // tsg-Latn-PH
+	{0x5268, 0x3624}, // tsh-Latn-CM
+	{0x5269, 0x361c}, // tsi-Latn-CA
+	{0x526a, 0x6f18}, // tsj-Tibt-BT
+	{0x526c, 0x36c5}, // tsl-Latn-VN
+	{0x5270, 0x360f}, // tsp-Latn-BF
+	{0x5272, 0x36c6}, // tsr-Latn-VU
+	{0x5274, 0x3673}, // tst-Latn-ML
+	{0x5275, 0x36bb}, // tsu-Latn-TW
+	{0x5276, 0x363b}, // tsv-Latn-GA
+	{0x5277, 0x3683}, // tsw-Latn-NG
+	{0x5278, 0x368f}, // tsx-Latn-PG
+	{0x527a, 0x367c}, // tsz-Latn-MX
+	{0x5280, 0x149b}, // tt-Cyrl-RU
+	{0x5281, 0x361c}, // tta-Latn-CA
+	{0x5282, 0x3683}, // ttb-Latn-NG
+	{0x5283, 0x3647}, // ttc-Latn-GT
+	{0x5284, 0x368f}, // ttd-Latn-PG
+	{0x5285, 0x368f}, // tte-Latn-PG
+	{0x5286, 0x3624}, // ttf-Latn-CM
+	{0x5288, 0x3365}, // tth-Laoo-LA
+	{0x5289, 0x3650}, // tti-Latn-ID
+	{0x528a, 0x36be}, // ttj-Latn-UG
+	{0x528b, 0x3626}, // ttk-Latn-CO
+	{0x528c, 0x36cd}, // ttl-Latn-ZM
+	{0x528d, 0x361c}, // ttm-Latn-CA
+	{0x528e, 0x3650}, // ttn-Latn-ID
+	{0x528f, 0x3365}, // tto-Laoo-LA
+	{0x5290, 0x3650}, // ttp-Latn-ID
+	{0x5292, 0x3683}, // ttr-Latn-NG
+	{0x5293, 0x6eb1}, // tts-Thai-TH
+	{0x5294, 0x360a}, // ttt-Latn-AZ
+	{0x5295, 0x368f}, // ttu-Latn-PG
+	{0x5296, 0x368f}, // ttv-Latn-PG
+	{0x5297, 0x367d}, // ttw-Latn-MY
+	{0x5299, 0x3650}, // tty-Latn-ID
+	{0x529a, 0x1587}, // ttz-Deva-NP
+	{0x52a1, 0x368f}, // tua-Latn-PG
+	{0x52a2, 0x36bf}, // tub-Latn-US
+	{0x52a3, 0x368f}, // tuc-Latn-PG
+	{0x52a4, 0x3616}, // tud-Latn-BR
+	{0x52a5, 0x3626}, // tue-Latn-CO
+	{0x52a6, 0x3626}, // tuf-Latn-CO
+	{0x52a7, 0x36af}, // tug-Latn-TD
+	{0x52a8, 0x368f}, // tuh-Latn-PG
+	{0x52a9, 0x3624}, // tui-Latn-CM
+	{0x52aa, 0x3650}, // tuj-Latn-ID
+	{0x52ac, 0x3683}, // tul-Latn-NG
+	{0x52ad, 0x367b}, // tum-Latn-MW
+	{0x52ae, 0x36bf}, // tun-Latn-US
+	{0x52af, 0x3616}, // tuo-Latn-BR
+	{0x52b1, 0x36af}, // tuq-Latn-TD
+	{0x52b3, 0x361c}, // tus-Latn-CA
+	{0x52b5, 0x36bf}, // tuu-Latn-US
+	{0x52b6, 0x365d}, // tuv-Latn-KE
+	{0x52b8, 0x3616}, // tux-Latn-BR
+	{0x52b9, 0x365d}, // tuy-Latn-KE
+	{0x52ba, 0x360f}, // tuz-Latn-BF
+	{0x52c1, 0x369e}, // tva-Latn-SB
+	{0x52c4, 0x3683}, // tvd-Latn-NG
+	{0x52c5, 0x3650}, // tve-Latn-ID
+	{0x52c9, 0x3683}, // tvi-Latn-NG
+	{0x52cb, 0x36c6}, // tvk-Latn-VU
+	{0x52cc, 0x36ba}, // tvl-Latn-TV
+	{0x52cd, 0x3650}, // tvm-Latn-ID
+	{0x52ce, 0x4774}, // tvn-Mymr-MM
+	{0x52cf, 0x3650}, // tvo-Latn-ID
+	{0x52d3, 0x365d}, // tvs-Latn-KE
+	{0x52d4, 0x3654}, // tvt-Latn-IN
+	{0x52d5, 0x3624}, // tvu-Latn-CM
+	{0x52d7, 0x3650}, // tvw-Latn-ID
+	{0x52d8, 0x36bb}, // tvx-Latn-TW
+	{0x52e1, 0x36bf}, // twa-Latn-US
+	{0x52e2, 0x3690}, // twb-Latn-PH
+	{0x52e4, 0x3685}, // twd-Latn-NL
+	{0x52e5, 0x3650}, // twe-Latn-ID
+	{0x52e6, 0x36bf}, // twf-Latn-US
+	{0x52e7, 0x3650}, // twg-Latn-ID
+	{0x52e8, 0x36c5}, // twh-Latn-VN
+	{0x52ec, 0x367e}, // twl-Latn-MZ
+	{0x52ed, 0x6f54}, // twm-Tibt-IN
+	{0x52ee, 0x3624}, // twn-Latn-CM
+	{0x52ef, 0x3619}, // two-Latn-BW
+	{0x52f0, 0x368f}, // twp-Latn-PG
+	{0x52f1, 0x3681}, // twq-Latn-NE
+	{0x52f2, 0x367c}, // twr-Latn-MX
+	{0x52f4, 0x3616}, // twt-Latn-BR
+	{0x52f5, 0x3650}, // twu-Latn-ID
+	{0x52f7, 0x368f}, // tww-Latn-PG
+	{0x52f8, 0x367e}, // twx-Latn-MZ
+	{0x52f9, 0x3650}, // twy-Latn-ID
+	{0x5301, 0x367d}, // txa-Latn-MY
+	{0x5305, 0x3650}, // txe-Latn-ID
+	{0x5307, 0x6925}, // txg-Tang-CN
+	{0x5309, 0x3616}, // txi-Latn-BR
+	{0x530a, 0x3683}, // txj-Latn-NG
+	{0x530d, 0x3650}, // txm-Latn-ID
+	{0x530e, 0x3650}, // txn-Latn-ID
+	{0x530f, 0x7154}, // txo-Toto-IN
+	{0x5311, 0x3650}, // txq-Latn-ID
+	{0x5313, 0x3650}, // txs-Latn-ID
+	{0x5314, 0x3650}, // txt-Latn-ID
+	{0x5315, 0x3616}, // txu-Latn-BR
+	{0x5318, 0x367d}, // txx-Latn-MY
+	{0x5319, 0x3670}, // txy-Latn-MG
+	{0x5320, 0x368e}, // ty-Latn-PF
+	{0x5321, 0x368f}, // tya-Latn-PG
+	{0x5325, 0x3683}, // tye-Latn-NG
+	{0x5328, 0x36c5}, // tyh-Latn-VN
+	{0x5329, 0x361f}, // tyi-Latn-CG
+	{0x532a, 0x36c5}, // tyj-Latn-VN
+	{0x532c, 0x36c5}, // tyl-Latn-VN
+	{0x532e, 0x3650}, // tyn-Latn-ID
+	{0x5330, 0x3609}, // typ-Latn-AU
+	{0x5332, 0x6ac5}, // tyr-Tavt-VN
+	{0x5333, 0x36c5}, // tys-Latn-VN
+	{0x5334, 0x36c5}, // tyt-Latn-VN
+	{0x5335, 0x3619}, // tyu-Latn-BW
+	{0x5336, 0x149b}, // tyv-Cyrl-RU
+	{0x5338, 0x361f}, // tyx-Latn-CG
+	{0x5339, 0x3683}, // tyy-Latn-NG
+	{0x533a, 0x36c5}, // tyz-Latn-VN
+	{0x5348, 0x367c}, // tzh-Latn-MX
+	{0x534a, 0x3647}, // tzj-Latn-GT
+	{0x534c, 0x3600}, // tzl-Latn-001
+	{0x534d, 0x366e}, // tzm-Latn-MA
+	{0x534e, 0x3650}, // tzn-Latn-ID
+	{0x534f, 0x367c}, // tzo-Latn-MX
+	{0x5358, 0x368f}, // tzx-Latn-PG
+	{0x542d, 0x3616}, // uam-Latn-BR
+	{0x5432, 0x368f}, // uar-Latn-PG
+	{0x5441, 0x3683}, // uba-Latn-NG
+	{0x5449, 0x36af}, // ubi-Latn-TD
+	{0x544c, 0x3690}, // ubl-Latn-PH
+	{0x5452, 0x368f}, // ubr-Latn-PG
+	{0x5455, 0x368f}, // ubu-Latn-PG
+	{0x5459, 0x36b8}, // uby-Latn-TR
+	{0x5481, 0x3683}, // uda-Latn-NG
+	{0x5485, 0x149b}, // ude-Cyrl-RU
+	{0x5487, 0x4254}, // udg-Mlym-IN
+	{0x5489, 0x149b}, // udi-Cyrl-RU
+	{0x548a, 0x3650}, // udj-Latn-ID
+	{0x548c, 0x3624}, // udl-Latn-CM
+	{0x548d, 0x149b}, // udm-Cyrl-RU
+	{0x5495, 0x36a0}, // udu-Latn-SD
+	{0x54b3, 0x3650}, // ues-Latn-ID
+	{0x54c9, 0x368f}, // ufi-Latn-PG
+	{0x54e0, 0x225},  // ug-Arab-CN
+	{0x54e1, 0x72ad}, // uga-Ugar-SY
+	{0x54e2, 0x3609}, // ugb-Latn-AU
+	{0x54e5, 0x369e}, // uge-Latn-SB
+	{0x54e8, 0x149b}, // ugh-Cyrl-RU
+	{0x54ef, 0x6eb1}, // ugo-Thai-TH
+	{0x5501, 0x3683}, // uha-Latn-NG
+	{0x550e, 0x3650}, // uhn-Latn-ID
+	{0x5533, 0x368f}, // uis-Latn-PG
+	{0x5536, 0x3624}, // uiv-Latn-CM
+	{0x5549, 0x3683}, // uji-Latn-NG
+	{0x5560, 0x14bd}, // uk-Cyrl-UA
+	{0x5561, 0x3650}, // uka-Latn-ID
+	{0x5567, 0x368f}, // ukg-Latn-PG
+	{0x5568, 0x361e}, // ukh-Latn-CF
+	{0x5569, 0x4e54}, // uki-Orya-IN
+	{0x556b, 0x3674}, // ukk-Latn-MM
+	{0x5570, 0x3683}, // ukp-Latn-NG
+	{0x5571, 0x3683}, // ukq-Latn-NG
+	{0x5575, 0x3683}, // uku-Latn-NG
+	{0x5576, 0x36a9}, // ukv-Latn-SS
+	{0x5577, 0x3683}, // ukw-Latn-NG
+	{0x5579, 0x3609}, // uky-Latn-AU
+	{0x5581, 0x3683}, // ula-Latn-NG
+	{0x5582, 0x3683}, // ulb-Latn-NG
+	{0x5583, 0x149b}, // ulc-Cyrl-RU
+	{0x5585, 0x3607}, // ule-Latn-AR
+	{0x5586, 0x3650}, // ulf-Latn-ID
+	{0x5589, 0x3638}, // uli-Latn-FM
+	{0x558b, 0x3609}, // ulk-Latn-AU
+	{0x558d, 0x3650}, // ulm-Latn-ID
+	{0x558e, 0x368f}, // uln-Latn-PG
+	{0x5595, 0x3650}, // ulu-Latn-ID
+	{0x5597, 0x3684}, // ulw-Latn-NI
+	{0x5599, 0x3683}, // uly-Latn-NG
+	{0x55a1, 0x36bf}, // uma-Latn-US
+	{0x55a2, 0x3606}, // umb-Latn-AO
+	{0x55a4, 0x3609}, // umd-Latn-AU
+	{0x55a7, 0x3609}, // umg-Latn-AU
+	{0x55a9, 0x367d}, // umi-Latn-MY
+	{0x55ad, 0x3683}, // umm-Latn-NG
+	{0x55ae, 0x3674}, // umn-Latn-MM
+	{0x55af, 0x3616}, // umo-Latn-BR
+	{0x55b0, 0x3609}, // ump-Latn-AU
+	{0x55b2, 0x3609}, // umr-Latn-AU
+	{0x55b3, 0x3650}, // ums-Latn-ID
+	{0x55c1, 0x368f}, // una-Latn-PG
+	{0x55c5, 0x3683}, // une-Latn-NG
+	{0x55c7, 0x3609}, // ung-Latn-AU
+	{0x55c9, 0x368f}, // uni-Latn-PG
+	{0x55cb, 0x3616}, // unk-Latn-BR
+	{0x55cd, 0x36bf}, // unm-Latn-US
+	{0x55ce, 0x3609}, // unn-Latn-AU
+	{0x55d2, 0x954},  // unr-Beng-IN
+	{0x55d5, 0x368f}, // unu-Latn-PG
+	{0x55d8, 0x954},  // unx-Beng-IN
+	{0x55da, 0x3650}, // unz-Latn-ID
+	{0x55ee, 0x36bb}, // uon-Latn-TW
+	{0x5609, 0x368f}, // upi-Latn-PG
+	{0x5616, 0x36c6}, // upv-Latn-VU
+	{0x5640, 0x291},  // ur-Arab-PK
+	{0x5641, 0x368d}, // ura-Latn-PE
+	{0x5642, 0x3616}, // urb-Latn-BR
+	{0x5643, 0x3609}, // urc-Latn-AU
+	{0x5645, 0x3615}, // ure-Latn-BO
+	{0x5646, 0x3609}, // urf-Latn-AU
+	{0x5647, 0x368f}, // urg-Latn-PG
+	{0x5648, 0x3683}, // urh-Latn-NG
+	{0x5649, 0x368f}, // uri-Latn-PG
+	{0x564b, 0x6eb1}, // urk-Thai-TH
+	{0x564d, 0x368f}, // urm-Latn-PG
+	{0x564e, 0x3650}, // urn-Latn-ID
+	{0x564f, 0x368f}, // uro-Latn-PG
+	{0x5650, 0x3616}, // urp-Latn-BR
+	{0x5652, 0x36c6}, // urr-Latn-VU
+	{0x5654, 0x368f}, // urt-Latn-PG
+	{0x5655, 0x3616}, // uru-Latn-BR
+	{0x5656, 0x368f}, // urv-Latn-PG
+	{0x5657, 0x368f}, // urw-Latn-PG
+	{0x5658, 0x368f}, // urx-Latn-PG
+	{0x5659, 0x3650}, // ury-Latn-ID
+	{0x565a, 0x3616}, // urz-Latn-BR
+	{0x5661, 0x368f}, // usa-Latn-PG
+	{0x5668, 0x291},  // ush-Arab-PK
+	{0x5669, 0x360d}, // usi-Latn-BD
+	{0x566b, 0x3624}, // usk-Latn-CM
+	{0x5670, 0x3647}, // usp-Latn-GT
+	{0x5673, 0x3683}, // uss-Latn-NG
+	{0x5675, 0x368f}, // usu-Latn-PG
+	{0x5681, 0x3683}, // uta-Latn-NG
+	{0x5685, 0x36bf}, // ute-Latn-US
+	{0x5688, 0x3683}, // uth-Latn-NG
+	{0x5690, 0x369e}, // utp-Latn-SB
+	{0x5692, 0x3683}, // utr-Latn-NG
+	{0x5695, 0x368f}, // utu-Latn-PG
+	{0x56ad, 0x1d3e}, // uum-Grek-GE
+	{0x56b2, 0x36c6}, // uur-Latn-VU
+	{0x56c5, 0x3680}, // uve-Latn-NC
+	{0x56c8, 0x368f}, // uvh-Latn-PG
+	{0x56cc, 0x368f}, // uvl-Latn-PG
+	{0x56e1, 0x3609}, // uwa-Latn-AU
+	{0x5721, 0x3683}, // uya-Latn-NG
+	{0x5740, 0x36c0}, // uz-Latn-UZ
+	{0x5753, 0x202},  // uzs-Arab-AF
+	{0x5821, 0x6854}, // vaa-Taml-IN
+	{0x5825, 0x361e}, // vae-Latn-CF
+	{0x5826, 0x256},  // vaf-Arab-IR
+	{0x5827, 0x3640}, // vag-Latn-GH
+	{0x5828, 0x1554}, // vah-Deva-IN
+	{0x5829, 0x7369}, // vai-Vaii-LR
+	{0x582a, 0x367f}, // vaj-Latn-NA
+	{0x582c, 0x368f}, // val-Latn-PG
+	{0x582d, 0x368f}, // vam-Latn-PG
+	{0x582e, 0x368f}, // van-Latn-PG
+	{0x582f, 0x36c6}, // vao-Latn-VU
+	{0x5830, 0x3654}, // vap-Latn-IN
+	{0x5832, 0x367c}, // var-Latn-MX
+	{0x5833, 0x1554}, // vas-Deva-IN
+	{0x5835, 0x361d}, // vau-Latn-CD
+	{0x5836, 0x1554}, // vav-Deva-IN
+	{0x5839, 0x1587}, // vay-Deva-NP
+	{0x5842, 0x3650}, // vbb-Latn-ID
+	{0x584b, 0x3690}, // vbk-Latn-PH
+	{0x58a0, 0x36cc}, // ve-Latn-ZA
+	{0x58a3, 0x3658}, // vec-Latn-IT
+	{0x58ad, 0x3683}, // vem-Latn-NG
+	{0x58af, 0x36bf}, // veo-Latn-US
+	{0x58b0, 0x369b}, // vep-Latn-RU
+	{0x58b2, 0x3683}, // ver-Latn-NG
+	{0x58f2, 0x291},  // vgr-Arab-PK
+	{0x5920, 0x36c5}, // vi-Latn-VN
+	{0x5923, 0x36ac}, // vic-Latn-SX
+	{0x5924, 0x36bc}, // vid-Latn-TZ
+	{0x5926, 0x361f}, // vif-Latn-CG
+	{0x5927, 0x360f}, // vig-Latn-BF
+	{0x592c, 0x3607}, // vil-Latn-AR
+	{0x592e, 0x36bc}, // vin-Latn-TZ
+	{0x5934, 0x3683}, // vit-Latn-NG
+	{0x5936, 0x368f}, // viv-Latn-PG
+	{0x594b, 0x1554}, // vjk-Deva-IN
+	{0x5961, 0x3609}, // vka-Latn-AU
+	{0x596a, 0x36af}, // vkj-Latn-TD
+	{0x596b, 0x3650}, // vkk-Latn-ID
+	{0x596c, 0x3650}, // vkl-Latn-ID
+	{0x596d, 0x3616}, // vkm-Latn-BR
+	{0x596e, 0x3683}, // vkn-Latn-NG
+	{0x596f, 0x3650}, // vko-Latn-ID
+	{0x5970, 0x3654}, // vkp-Latn-IN
+	{0x5974, 0x3650}, // vkt-Latn-ID
+	{0x5975, 0x3609}, // vku-Latn-AU
+	{0x597a, 0x3683}, // vkz-Latn-NG
+	{0x5990, 0x36c6}, // vlp-Latn-VU
+	{0x5993, 0x360e}, // vls-Latn-BE
+	{0x59a1, 0x3609}, // vma-Latn-AU
+	{0x59a2, 0x3609}, // vmb-Latn-AU
+	{0x59a3, 0x367c}, // vmc-Latn-MX
+	{0x59a4, 0x3054}, // vmd-Knda-IN
+	{0x59a5, 0x3650}, // vme-Latn-ID
+	{0x59a6, 0x362d}, // vmf-Latn-DE
+	{0x59a7, 0x368f}, // vmg-Latn-PG
+	{0x59a8, 0x256},  // vmh-Arab-IR
+	{0x59a9, 0x3609}, // vmi-Latn-AU
+	{0x59aa, 0x367c}, // vmj-Latn-MX
+	{0x59ab, 0x367e}, // vmk-Latn-MZ
+	{0x59ac, 0x3609}, // vml-Latn-AU
+	{0x59ad, 0x367c}, // vmm-Latn-MX
+	{0x59b0, 0x367c}, // vmp-Latn-MX
+	{0x59b1, 0x367c}, // vmq-Latn-MX
+	{0x59b2, 0x367e}, // vmr-Latn-MZ
+	{0x59b3, 0x3650}, // vms-Latn-ID
+	{0x59b5, 0x3609}, // vmu-Latn-AU
+	{0x59b6, 0x36bf}, // vmv-Latn-US
+	{0x59b7, 0x367e}, // vmw-Latn-MZ
+	{0x59b8, 0x367c}, // vmx-Latn-MX
+	{0x59b9, 0x367c}, // vmy-Latn-MX
+	{0x59ba, 0x367c}, // vmz-Latn-MX
+	{0x59cb, 0x369e}, // vnk-Latn-SB
+	{0x59cd, 0x36c6}, // vnm-Latn-VU
+	{0x59d0, 0x36c6}, // vnp-Latn-VU
+	{0x59e0, 0x3600}, // vo-Latn-001
+	{0x59f2, 0x3683}, // vor-Latn-NG
+	{0x59f4, 0x369b}, // vot-Latn-RU
+	{0x5a41, 0x36c6}, // vra-Latn-VU
+	{0x5a4f, 0x3631}, // vro-Latn-EE
+	{0x5a53, 0x369e}, // vrs-Latn-SB
+	{0x5a54, 0x36c6}, // vrt-Latn-VU
+	{0x5a8f, 0x3650}, // vto-Latn-ID
+	{0x5aad, 0x363b}, // vum-Latn-GA
+	{0x5aae, 0x36bc}, // vun-Latn-TZ
+	{0x5ab4, 0x3624}, // vut-Latn-CM
+	{0x5ae1, 0x3625}, // vwa-Latn-CN
+	{0x5c20, 0x360e}, // wa-Latn-BE
+	{0x5c21, 0x36bf}, // waa-Latn-US
+	{0x5c22, 0x368f}, // wab-Latn-PG
+	{0x5c23, 0x36bf}, // wac-Latn-US
+	{0x5c24, 0x3650}, // wad-Latn-ID
+	{0x5c25, 0x3620}, // wae-Latn-CH
+	{0x5c26, 0x3616}, // waf-Latn-BR
+	{0x5c27, 0x368f}, // wag-Latn-PG
+	{0x5c28, 0x3650}, // wah-Latn-ID
+	{0x5c29, 0x3650}, // wai-Latn-ID
+	{0x5c2a, 0x368f}, // waj-Latn-PG
+	{0x5c2c, 0x1835}, // wal-Ethi-ET
+	{0x5c2d, 0x36bf}, // wam-Latn-US
+	{0x5c2e, 0x3621}, // wan-Latn-CI
+	{0x5c2f, 0x36bf}, // wao-Latn-US
+	{0x5c30, 0x364a}, // wap-Latn-GY
+	{0x5c31, 0x3609}, // waq-Latn-AU
+	{0x5c32, 0x3690}, // war-Latn-PH
+	{0x5c33, 0x36bf}, // was-Latn-US
+	{0x5c34, 0x368f}, // wat-Latn-PG
+	{0x5c35, 0x3616}, // wau-Latn-BR
+	{0x5c36, 0x3683}, // wav-Latn-NG
+	{0x5c37, 0x3616}, // waw-Latn-BR
+	{0x5c38, 0x368f}, // wax-Latn-PG
+	{0x5c39, 0x36a8}, // way-Latn-SR
+	{0x5c3a, 0x368f}, // waz-Latn-PG
+	{0x5c41, 0x36c3}, // wba-Latn-VE
+	{0x5c42, 0x3650}, // wbb-Latn-ID
+	{0x5c45, 0x3650}, // wbe-Latn-ID
+	{0x5c46, 0x360f}, // wbf-Latn-BF
+	{0x5c48, 0x36bc}, // wbh-Latn-TZ
+	{0x5c49, 0x36bc}, // wbi-Latn-TZ
+	{0x5c4a, 0x36bc}, // wbj-Latn-TZ
+	{0x5c4b, 0x202},  // wbk-Arab-AF
+	{0x5c4c, 0x3691}, // wbl-Latn-PK
+	{0x5c4d, 0x3625}, // wbm-Latn-CN
+	{0x5c50, 0x3609}, // wbp-Latn-AU
+	{0x5c51, 0x6b54}, // wbq-Telu-IN
+	{0x5c52, 0x1554}, // wbr-Deva-IN
+	{0x5c54, 0x3609}, // wbt-Latn-AU
+	{0x5c56, 0x3609}, // wbv-Latn-AU
+	{0x5c57, 0x3650}, // wbw-Latn-ID
+	{0x5c61, 0x3616}, // wca-Latn-BR
+	{0x5c69, 0x36b0}, // wci-Latn-TG
+	{0x5c84, 0x363b}, // wdd-Latn-GA
+	{0x5c87, 0x368f}, // wdg-Latn-PG
+	{0x5c8a, 0x3609}, // wdj-Latn-AU
+	{0x5c8b, 0x3609}, // wdk-Latn-AU
+	{0x5c94, 0x361c}, // wdt-Latn-CA
+	{0x5c95, 0x3609}, // wdu-Latn-AU
+	{0x5c99, 0x3609}, // wdy-Latn-AU
+	{0x5ca3, 0x3621}, // wec-Latn-CI
+	{0x5ca4, 0x368f}, // wed-Latn-PG
+	{0x5ca7, 0x3609}, // weg-Latn-AU
+	{0x5ca8, 0x3624}, // weh-Latn-CM
+	{0x5ca9, 0x368f}, // wei-Latn-PG
+	{0x5cad, 0x3613}, // wem-Latn-BJ
+	{0x5caf, 0x3650}, // weo-Latn-ID
+	{0x5cb0, 0x362d}, // wep-Latn-DE
+	{0x5cb2, 0x368f}, // wer-Latn-PG
+	{0x5cb3, 0x3624}, // wes-Latn-CM
+	{0x5cb4, 0x3650}, // wet-Latn-ID
+	{0x5cb5, 0x3674}, // weu-Latn-MM
+	{0x5cb7, 0x3650}, // wew-Latn-ID
+	{0x5cc7, 0x3650}, // wfg-Latn-ID
+	{0x5ce1, 0x3609}, // wga-Latn-AU
+	{0x5ce2, 0x368f}, // wgb-Latn-PG
+	{0x5ce7, 0x3609}, // wgg-Latn-AU
+	{0x5ce9, 0x368f}, // wgi-Latn-PG
+	{0x5cef, 0x3650}, // wgo-Latn-ID
+	{0x5cf5, 0x3609}, // wgu-Latn-AU
+	{0x5cf9, 0x3609}, // wgy-Latn-AU
+	{0x5d01, 0x3650}, // wha-Latn-ID
+	{0x5d07, 0x368f}, // whg-Latn-PG
+	{0x5d0b, 0x3650}, // whk-Latn-ID
+	{0x5d15, 0x3650}, // whu-Latn-ID
+	{0x5d22, 0x360f}, // wib-Latn-BF
+	{0x5d23, 0x36bf}, // wic-Latn-US
+	{0x5d25, 0x3609}, // wie-Latn-AU
+	{0x5d26, 0x3609}, // wif-Latn-AU
+	{0x5d27, 0x3609}, // wig-Latn-AU
+	{0x5d28, 0x3609}, // wih-Latn-AU
+	{0x5d29, 0x368f}, // wii-Latn-PG
+	{0x5d2a, 0x3609}, // wij-Latn-AU
+	{0x5d2b, 0x3609}, // wik-Latn-AU
+	{0x5d2c, 0x3609}, // wil-Latn-AU
+	{0x5d2d, 0x3609}, // wim-Latn-AU
+	{0x5d2e, 0x36bf}, // win-Latn-US
+	{0x5d32, 0x3616}, // wir-Latn-BR
+	{0x5d35, 0x368f}, // wiu-Latn-PG
+	{0x5d36, 0x368f}, // wiv-Latn-PG
+	{0x5d39, 0x36bf}, // wiy-Latn-US
+	{0x5d41, 0x3683}, // wja-Latn-NG
+	{0x5d49, 0x3683}, // wji-Latn-NG
+	{0x5d61, 0x36bc}, // wka-Latn-TZ
+	{0x5d64, 0x3650}, // wkd-Latn-ID
+	{0x5d72, 0x3609}, // wkr-Latn-AU
+	{0x5d77, 0x3609}, // wkw-Latn-AU
+	{0x5d79, 0x3609}, // wky-Latn-AU
+	{0x5d81, 0x368f}, // wla-Latn-PG
+	{0x5d85, 0x1835}, // wle-Ethi-ET
+	{0x5d87, 0x3609}, // wlg-Latn-AU
+	{0x5d88, 0x36b4}, // wlh-Latn-TL
+	{0x5d89, 0x3650}, // wli-Latn-ID
+	{0x5d8b, 0x36bf}, // wlk-Latn-US
+	{0x5d8d, 0x363c}, // wlm-Latn-GB
+	{0x5d8f, 0x3650}, // wlo-Latn-ID
+	{0x5d92, 0x36c6}, // wlr-Latn-VU
+	{0x5d93, 0x36c7}, // wls-Latn-WF
+	{0x5d95, 0x3609}, // wlu-Latn-AU
+	{0x5d96, 0x3607}, // wlv-Latn-AR
+	{0x5d97, 0x3650}, // wlw-Latn-ID
+	{0x5d98, 0x3640}, // wlx-Latn-GH
+	{0x5d99, 0x1587}, // wly-Deva-NP
+	{0x5da1, 0x3683}, // wma-Latn-NG
+	{0x5da2, 0x3609}, // wmb-Latn-AU
+	{0x5da3, 0x368f}, // wmc-Latn-PG
+	{0x5da4, 0x3616}, // wmd-Latn-BR
+	{0x5da5, 0x1587}, // wme-Deva-NP
+	{0x5da8, 0x36b4}, // wmh-Latn-TL
+	{0x5da9, 0x3609}, // wmi-Latn-AU
+	{0x5dad, 0x3650}, // wmm-Latn-ID
+	{0x5dae, 0x3680}, // wmn-Latn-NC
+	{0x5daf, 0x368f}, // wmo-Latn-PG
+	{0x5db3, 0x3650}, // wms-Latn-ID
+	{0x5db4, 0x3609}, // wmt-Latn-AU
+	{0x5db7, 0x367e}, // wmw-Latn-MZ
+	{0x5db8, 0x368f}, // wmx-Latn-PG
+	{0x5dc2, 0x368f}, // wnb-Latn-PG
+	{0x5dc3, 0x368f}, // wnc-Latn-PG
+	{0x5dc4, 0x3609}, // wnd-Latn-AU
+	{0x5dc5, 0x291},  // wne-Arab-PK
+	{0x5dc7, 0x3650}, // wng-Latn-ID
+	{0x5dc9, 0x261},  // wni-Arab-KM
+	{0x5dcb, 0x3650}, // wnk-Latn-ID
+	{0x5dcd, 0x3609}, // wnm-Latn-AU
+	{0x5dce, 0x3609}, // wnn-Latn-AU
+	{0x5dcf, 0x3650}, // wno-Latn-ID
+	{0x5dd0, 0x368f}, // wnp-Latn-PG
+	{0x5dd5, 0x368f}, // wnu-Latn-PG
+	{0x5dd7, 0x36bf}, // wnw-Latn-US
+	{0x5dd9, 0x3609}, // wny-Latn-AU
+	{0x5de0, 0x36a6}, // wo-Latn-SN
+	{0x5de1, 0x3609}, // woa-Latn-AU
+	{0x5de2, 0x3621}, // wob-Latn-CI
+	{0x5de3, 0x368f}, // woc-Latn-PG
+	{0x5de4, 0x3650}, // wod-Latn-ID
+	{0x5de5, 0x3638}, // woe-Latn-FM
+	{0x5de6, 0x3642}, // wof-Latn-GM
+	{0x5de7, 0x368f}, // wog-Latn-PG
+	{0x5de9, 0x3650}, // woi-Latn-ID
+	{0x5deb, 0x3624}, // wok-Latn-CM
+	{0x5ded, 0x3683}, // wom-Latn-NG
+	{0x5dee, 0x361d}, // won-Latn-CD
+	{0x5def, 0x3650}, // woo-Latn-ID
+	{0x5df2, 0x3650}, // wor-Latn-ID
+	{0x5df3, 0x368f}, // wos-Latn-PG
+	{0x5df7, 0x3650}, // wow-Latn-ID
+	{0x5e03, 0x36c3}, // wpc-Latn-VE
+	{0x5e42, 0x3609}, // wrb-Latn-AU
+	{0x5e47, 0x3609}, // wrg-Latn-AU
+	{0x5e48, 0x3609}, // wrh-Latn-AU
+	{0x5e49, 0x3609}, // wri-Latn-AU
+	{0x5e4b, 0x3609}, // wrk-Latn-AU
+	{0x5e4c, 0x3609}, // wrl-Latn-AU
+	{0x5e4d, 0x3609}, // wrm-Latn-AU
+	{0x5e4f, 0x3609}, // wro-Latn-AU
+	{0x5e50, 0x3650}, // wrp-Latn-ID
+	{0x5e52, 0x3609}, // wrr-Latn-AU
+	{0x5e53, 0x368f}, // wrs-Latn-PG
+	{0x5e55, 0x3650}, // wru-Latn-ID
+	{0x5e56, 0x368f}, // wrv-Latn-PG
+	{0x5e57, 0x3609}, // wrw-Latn-AU
+	{0x5e58, 0x3650}, // wrx-Latn-ID
+	{0x5e5a, 0x3609}, // wrz-Latn-AU
+	{0x5e61, 0x3650}, // wsa-Latn-ID
+	{0x5e67, 0x6b54}, // wsg-Telu-IN
+	{0x5e69, 0x36c6}, // wsi-Latn-VU
+	{0x5e6b, 0x368f}, // wsk-Latn-PG
+	{0x5e72, 0x368f}, // wsr-Latn-PG
+	{0x5e73, 0x3640}, // wss-Latn-GH
+	{0x5e75, 0x3616}, // wsu-Latn-BR
+	{0x5e76, 0x202},  // wsv-Arab-AF
+	{0x5e82, 0x36bc}, // wtb-Latn-TZ
+	{0x5e86, 0x368f}, // wtf-Latn-PG
+	{0x5e88, 0x3609}, // wth-Latn-AU
+	{0x5e89, 0x3635}, // wti-Latn-ET
+	{0x5e8b, 0x368f}, // wtk-Latn-PG
+	{0x5e8d, 0x1554}, // wtm-Deva-IN
+	{0x5e97, 0x3650}, // wtw-Latn-ID
+	{0x5ea1, 0x3609}, // wua-Latn-AU
+	{0x5ea2, 0x3609}, // wub-Latn-AU
+	{0x5ea4, 0x36b0}, // wud-Latn-TG
+	{0x5eac, 0x3650}, // wul-Latn-ID
+	{0x5ead, 0x363b}, // wum-Latn-GA
+	{0x5eae, 0x36bc}, // wun-Latn-TZ
+	{0x5eb2, 0x3609}, // wur-Latn-AU
+	{0x5eb4, 0x368f}, // wut-Latn-PG
+	{0x5eb5, 0x2225}, // wuu-Hans-CN
+	{0x5eb6, 0x368f}, // wuv-Latn-PG
+	{0x5eb8, 0x3609}, // wux-Latn-AU
+	{0x5eb9, 0x3650}, // wuy-Latn-ID
+	{0x5ee1, 0x3613}, // wwa-Latn-BJ
+	{0x5ee2, 0x3609}, // wwb-Latn-AU
+	{0x5eef, 0x36c6}, // wwo-Latn-VU
+	{0x5ef2, 0x3609}, // wwr-Latn-AU
+	{0x5ef7, 0x3624}, // www-Latn-CM
+	{0x5f17, 0x3609}, // wxw-Latn-AU
+	{0x5f22, 0x3609}, // wyb-Latn-AU
+	{0x5f29, 0x3609}, // wyi-Latn-AU
+	{0x5f2d, 0x3692}, // wym-Latn-PL
+	{0x5f2e, 0x36bf}, // wyn-Latn-US
+	{0x5f32, 0x3616}, // wyr-Latn-BR
+	{0x5f39, 0x3637}, // wyy-Latn-FJ
+	{0x6021, 0x3634}, // xaa-Latn-ES
+	{0x6022, 0x3683}, // xab-Latn-NG
+	{0x6027, 0xa},    // xag-Aghb-AZ
+	{0x6029, 0x3616}, // xai-Latn-BR
+	{0x602a, 0x3616}, // xaj-Latn-BR
+	{0x602b, 0x36c3}, // xak-Latn-VE
+	{0x602c, 0x149b}, // xal-Cyrl-RU
+	{0x602d, 0x36cc}, // xam-Latn-ZA
+	{0x602e, 0x1835}, // xan-Ethi-ET
+	{0x602f, 0x36c5}, // xao-Latn-VN
+	{0x6032, 0x368f}, // xar-Latn-PG
+	{0x6033, 0x149b}, // xas-Cyrl-RU
+	{0x6034, 0x3616}, // xat-Latn-BR
+	{0x6035, 0x3650}, // xau-Latn-ID
+	{0x6036, 0x3616}, // xav-Latn-BR
+	{0x6037, 0x36bf}, // xaw-Latn-US
+	{0x6039, 0x3650}, // xay-Latn-ID
+	{0x6042, 0x3609}, // xbb-Latn-AU
+	{0x6044, 0x3609}, // xbd-Latn-AU
+	{0x6045, 0x3609}, // xbe-Latn-AU
+	{0x6047, 0x3609}, // xbg-Latn-AU
+	{0x6049, 0x368f}, // xbi-Latn-PG
+	{0x604a, 0x3609}, // xbj-Latn-AU
+	{0x604d, 0x363a}, // xbm-Latn-FR
+	{0x604e, 0x367d}, // xbn-Latn-MY
+	{0x6050, 0x3609}, // xbp-Latn-AU
+	{0x6052, 0x3650}, // xbr-Latn-ID
+	{0x6057, 0x3616}, // xbw-Latn-BR
+	{0x6059, 0x3609}, // xby-Latn-AU
+	{0x6068, 0x36bf}, // xch-Latn-US
+	{0x606f, 0x11c0}, // xco-Chrs-UZ
+	{0x6072, 0xeb8},  // xcr-Cari-TR
+	{0x6081, 0x3609}, // xda-Latn-AU
+	{0x608b, 0x3609}, // xdk-Latn-AU
+	{0x608f, 0x3606}, // xdo-Latn-AO
+	{0x6091, 0x149b}, // xdq-Cyrl-RU
+	{0x6099, 0x3650}, // xdy-Latn-ID
+	{0x60a4, 0x3624}, // xed-Latn-CM
+	{0x60a7, 0x36cc}, // xeg-Latn-ZA
+	{0x60ad, 0x3650}, // xem-Latn-ID
+	{0x60b2, 0x3616}, // xer-Latn-BR
+	{0x60b3, 0x368f}, // xes-Latn-PG
+	{0x60b4, 0x3616}, // xet-Latn-BR
+	{0x60b5, 0x368f}, // xeu-Latn-PG
+	{0x60e2, 0x3621}, // xgb-Latn-CI
+	{0x60e4, 0x3609}, // xgd-Latn-AU
+	{0x60e7, 0x3609}, // xgg-Latn-AU
+	{0x60e9, 0x3609}, // xgi-Latn-AU
+	{0x60ed, 0x3609}, // xgm-Latn-AU
+	{0x60f5, 0x3609}, // xgu-Latn-AU
+	{0x60f7, 0x3609}, // xgw-Latn-AU
+	{0x6100, 0x36cc}, // xh-Latn-ZA
+	{0x6105, 0x291},  // xhe-Arab-PK
+	{0x610d, 0x2e5f}, // xhm-Khmr-KH
+	{0x6116, 0x36c5}, // xhv-Latn-VN
+	{0x6129, 0x36cc}, // xii-Latn-ZA
+	{0x612e, 0x3647}, // xin-Latn-GT
+	{0x6132, 0x3616}, // xir-Latn-BR
+	{0x6133, 0x4e54}, // xis-Orya-IN
+	{0x6139, 0x3616}, // xiy-Latn-BR
+	{0x6142, 0x3609}, // xjb-Latn-AU
+	{0x6154, 0x3609}, // xjt-Latn-AU
+	{0x6161, 0x291},  // xka-Arab-PK
+	{0x6162, 0x3613}, // xkb-Latn-BJ
+	{0x6163, 0x256},  // xkc-Arab-IR
+	{0x6164, 0x3650}, // xkd-Latn-ID
+	{0x6165, 0x3650}, // xke-Latn-ID
+	{0x6166, 0x6f18}, // xkf-Tibt-BT
+	{0x6167, 0x3673}, // xkg-Latn-ML
+	{0x616a, 0x256},  // xkj-Arab-IR
+	{0x616b, 0x2e5f}, // xkk-Khmr-KH
+	{0x616c, 0x3650}, // xkl-Latn-ID
+	{0x616e, 0x3650}, // xkn-Latn-ID
+	{0x6170, 0x256},  // xkp-Arab-IR
+	{0x6171, 0x3650}, // xkq-Latn-ID
+	{0x6172, 0x3616}, // xkr-Latn-BR
+	{0x6173, 0x3650}, // xks-Latn-ID
+	{0x6174, 0x3640}, // xkt-Latn-GH
+	{0x6175, 0x361f}, // xku-Latn-CG
+	{0x6176, 0x3619}, // xkv-Latn-BW
+	{0x6177, 0x3650}, // xkw-Latn-ID
+	{0x6178, 0x368f}, // xkx-Latn-PG
+	{0x6179, 0x367d}, // xky-Latn-MY
+	{0x617a, 0x3618}, // xkz-Latn-BT
+	{0x6181, 0x368f}, // xla-Latn-PG
+	{0x6183, 0x3bb8}, // xlc-Lyci-TR
+	{0x6184, 0x3cb8}, // xld-Lydi-TR
+	{0x6199, 0x1756}, // xly-Elym-IR
+	{0x61a1, 0x36a7}, // xma-Latn-SO
+	{0x61a2, 0x3624}, // xmb-Latn-CM
+	{0x61a3, 0x367e}, // xmc-Latn-MZ
+	{0x61a4, 0x3624}, // xmd-Latn-CM
+	{0x61a6, 0x193e}, // xmf-Geor-GE
+	{0x61a7, 0x3624}, // xmg-Latn-CM
+	{0x61a8, 0x3609}, // xmh-Latn-AU
+	{0x61aa, 0x3624}, // xmj-Latn-CM
+	{0x61ad, 0x3650}, // xmm-Latn-ID
+	{0x61ae, 0x3e25}, // xmn-Mani-CN
+	{0x61af, 0x3616}, // xmo-Latn-BR
+	{0x61b0, 0x3609}, // xmp-Latn-AU
+	{0x61b1, 0x3609}, // xmq-Latn-AU
+	{0x61b2, 0x41a0}, // xmr-Merc-SD
+	{0x61b4, 0x3650}, // xmt-Latn-ID
+	{0x61b5, 0x3609}, // xmu-Latn-AU
+	{0x61b6, 0x3670}, // xmv-Latn-MG
+	{0x61b7, 0x3670}, // xmw-Latn-MG
+	{0x61b8, 0x3650}, // xmx-Latn-ID
+	{0x61b9, 0x3609}, // xmy-Latn-AU
+	{0x61ba, 0x3650}, // xmz-Latn-ID
+	{0x61c1, 0x489d}, // xna-Narb-SA
+	{0x61c2, 0x36bb}, // xnb-Latn-TW
+	{0x61c9, 0x3609}, // xni-Latn-AU
+	{0x61ca, 0x36bc}, // xnj-Latn-TZ
+	{0x61cb, 0x3609}, // xnk-Latn-AU
+	{0x61cd, 0x3609}, // xnm-Latn-AU
+	{0x61ce, 0x3690}, // xnn-Latn-PH
+	{0x61d1, 0x367e}, // xnq-Latn-MZ
+	{0x61d2, 0x1554}, // xnr-Deva-IN
+	{0x61d4, 0x36bf}, // xnt-Latn-US
+	{0x61d5, 0x3609}, // xnu-Latn-AU
+	{0x61d9, 0x3609}, // xny-Latn-AU
+	{0x61da, 0x3632}, // xnz-Latn-EG
+	{0x61e3, 0x3683}, // xoc-Latn-NG
+	{0x61e4, 0x3650}, // xod-Latn-ID
+	{0x61e7, 0x36be}, // xog-Latn-UG
+	{0x61e9, 0x368f}, // xoi-Latn-PG
+	{0x61eb, 0x3616}, // xok-Latn-BR
+	{0x61ed, 0x36a0}, // xom-Latn-SD
+	{0x61ee, 0x3640}, // xon-Latn-GH
+	{0x61ef, 0x3616}, // xoo-Latn-BR
+	{0x61f0, 0x368f}, // xop-Latn-PG
+	{0x61f2, 0x3616}, // xor-Latn-BR
+	{0x61f7, 0x368f}, // xow-Latn-PG
+	{0x6201, 0x3609}, // xpa-Latn-AU
+	{0x6202, 0x3609}, // xpb-Latn-AU
+	{0x6204, 0x3609}, // xpd-Latn-AU
+	{0x6206, 0x3609}, // xpf-Latn-AU
+	{0x6207, 0x1db8}, // xpg-Grek-TR
+	{0x6208, 0x3609}, // xph-Latn-AU
+	{0x6209, 0x4b3c}, // xpi-Ogam-GB
+	{0x620a, 0x3609}, // xpj-Latn-AU
+	{0x620b, 0x3616}, // xpk-Latn-BR
+	{0x620c, 0x3609}, // xpl-Latn-AU
+	{0x620d, 0x149b}, // xpm-Cyrl-RU
+	{0x620e, 0x3616}, // xpn-Latn-BR
+	{0x620f, 0x367c}, // xpo-Latn-MX
+	{0x6211, 0x36bf}, // xpq-Latn-US
+	{0x6212, 0x5556}, // xpr-Prti-IR
+	{0x6214, 0x3609}, // xpt-Latn-AU
+	{0x6216, 0x3609}, // xpv-Latn-AU
+	{0x6217, 0x3609}, // xpw-Latn-AU
+	{0x6218, 0x3609}, // xpx-Latn-AU
+	{0x621a, 0x3609}, // xpz-Latn-AU
+	{0x6241, 0x3616}, // xra-Latn-BR
+	{0x6242, 0x360f}, // xrb-Latn-BF
+	{0x6244, 0x3609}, // xrd-Latn-AU
+	{0x6245, 0x3616}, // xre-Latn-BR
+	{0x6247, 0x3609}, // xrg-Latn-AU
+	{0x6249, 0x3616}, // xri-Latn-BR
+	{0x624d, 0x149b}, // xrm-Cyrl-RU
+	{0x624e, 0x149b}, // xrn-Cyrl-RU
+	{0x6252, 0x3658}, // xrr-Latn-IT
+	{0x6254, 0x36bf}, // xrt-Latn-US
+	{0x6255, 0x3609}, // xru-Latn-AU
+	{0x6257, 0x368f}, // xrw-Latn-PG
+	{0x6261, 0x5aca}, // xsa-Sarb-YE
+	{0x6262, 0x3690}, // xsb-Latn-PH
+	{0x6264, 0x5eb8}, // xsd-Sidt-TR
+	{0x6265, 0x3650}, // xse-Latn-ID
+	{0x6268, 0x3683}, // xsh-Latn-NG
+	{0x6269, 0x368f}, // xsi-Latn-PG
+	{0x626d, 0x3640}, // xsm-Latn-GH
+	{0x626e, 0x3683}, // xsn-Latn-NG
+	{0x6270, 0x368f}, // xsp-Latn-PG
+	{0x6271, 0x367e}, // xsq-Latn-MZ
+	{0x6272, 0x1587}, // xsr-Deva-NP
+	{0x6275, 0x36c3}, // xsu-Latn-VE
+	{0x6279, 0x36bb}, // xsy-Latn-TW
+	{0x6281, 0x367c}, // xta-Latn-MX
+	{0x6282, 0x367c}, // xtb-Latn-MX
+	{0x6283, 0x36a0}, // xtc-Latn-SD
+	{0x6284, 0x367c}, // xtd-Latn-MX
+	{0x6285, 0x3650}, // xte-Latn-ID
+	{0x6288, 0x3609}, // xth-Latn-AU
+	{0x6289, 0x367c}, // xti-Latn-MX
+	{0x628a, 0x367c}, // xtj-Latn-MX
+	{0x628c, 0x367c}, // xtl-Latn-MX
+	{0x628d, 0x367c}, // xtm-Latn-MX
+	{0x628e, 0x367c}, // xtn-Latn-MX
+	{0x6290, 0x367c}, // xtp-Latn-MX
+	{0x6291, 0xb56},  // xtq-Brah-IR
+	{0x6293, 0x367c}, // xts-Latn-MX
+	{0x6294, 0x367c}, // xtt-Latn-MX
+	{0x6295, 0x367c}, // xtu-Latn-MX
+	{0x6296, 0x3609}, // xtv-Latn-AU
+	{0x6297, 0x3616}, // xtw-Latn-BR
+	{0x6299, 0x367c}, // xty-Latn-MX
+	{0x62a1, 0x6854}, // xua-Taml-IN
+	{0x62a2, 0x6854}, // xub-Taml-IN
+	{0x62a4, 0x3609}, // xud-Latn-AU
+	{0x62aa, 0x6854}, // xuj-Taml-IN
+	{0x62ac, 0x3609}, // xul-Latn-AU
+	{0x62ad, 0x3658}, // xum-Latn-IT
+	{0x62ae, 0x3609}, // xun-Latn-AU
+	{0x62af, 0x36af}, // xuo-Latn-TD
+	{0x62b0, 0x36bf}, // xup-Latn-US
+	{0x62b4, 0x3609}, // xut-Latn-AU
+	{0x62b5, 0x367f}, // xuu-Latn-NA
+	{0x62c5, 0x2758}, // xve-Ital-IT
+	{0x62c9, 0x202},  // xvi-Arab-AF
+	{0x62ce, 0x3634}, // xvn-Latn-ES
+	{0x62cf, 0x3658}, // xvo-Latn-IT
+	{0x62d3, 0x3658}, // xvs-Latn-IT
+	{0x62e1, 0x3616}, // xwa-Latn-BR
+	{0x62e3, 0x36bf}, // xwc-Latn-US
+	{0x62e4, 0x3609}, // xwd-Latn-AU
+	{0x62e5, 0x3613}, // xwe-Latn-BJ
+	{0x62ea, 0x3609}, // xwj-Latn-AU
+	{0x62eb, 0x3609}, // xwk-Latn-AU
+	{0x62ec, 0x3613}, // xwl-Latn-BJ
+	{0x62ef, 0x149b}, // xwo-Cyrl-RU
+	{0x62f2, 0x3650}, // xwr-Latn-ID
+	{0x62f4, 0x3609}, // xwt-Latn-AU
+	{0x62f7, 0x3609}, // xww-Latn-AU
+	{0x6302, 0x3640}, // xxb-Latn-GH
+	{0x630b, 0x3650}, // xxk-Latn-ID
+	{0x630d, 0x3609}, // xxm-Latn-AU
+	{0x6312, 0x3616}, // xxr-Latn-BR
+	{0x6314, 0x3650}, // xxt-Latn-ID
+	{0x6321, 0x3609}, // xya-Latn-AU
+	{0x6322, 0x3609}, // xyb-Latn-AU
+	{0x632a, 0x3609}, // xyj-Latn-AU
+	{0x632b, 0x3609}, // xyk-Latn-AU
+	{0x632c, 0x3616}, // xyl-Latn-BR
+	{0x6334, 0x3609}, // xyt-Latn-AU
+	{0x6339, 0x3609}, // xyy-Latn-AU
+	{0x6348, 0x3f25}, // xzh-Marc-CN
+	{0x6350, 0x367c}, // xzp-Latn-MX
+	{0x6421, 0x368d}, // yaa-Latn-PE
+	{0x6422, 0x3616}, // yab-Latn-BR
+	{0x6423, 0x3650}, // yac-Latn-ID
+	{0x6424, 0x368d}, // yad-Latn-PE
+	{0x6425, 0x36c3}, // yae-Latn-VE
+	{0x6426, 0x361d}, // yaf-Latn-CD
+	{0x6427, 0x3623}, // yag-Latn-CL
+	{0x6428, 0x36b2}, // yah-Latn-TJ
+	{0x6429, 0x14b2}, // yai-Cyrl-TJ
+	{0x642a, 0x361e}, // yaj-Latn-CF
+	{0x642b, 0x36bf}, // yak-Latn-US
+	{0x642c, 0x3643}, // yal-Latn-GN
+	{0x642d, 0x3624}, // yam-Latn-CM
+	{0x642e, 0x3684}, // yan-Latn-NI
+	{0x642f, 0x367e}, // yao-Latn-MZ
+	{0x6430, 0x3638}, // yap-Latn-FM
+	{0x6431, 0x367c}, // yaq-Latn-MX
+	{0x6432, 0x36c3}, // yar-Latn-VE
+	{0x6433, 0x3624}, // yas-Latn-CM
+	{0x6434, 0x3624}, // yat-Latn-CM
+	{0x6435, 0x36c3}, // yau-Latn-VE
+	{0x6436, 0x3624}, // yav-Latn-CM
+	{0x6437, 0x3616}, // yaw-Latn-BR
+	{0x6438, 0x3606}, // yax-Latn-AO
+	{0x6439, 0x3683}, // yay-Latn-NG
+	{0x643a, 0x3683}, // yaz-Latn-NG
+	{0x6441, 0x3683}, // yba-Latn-NG
+	{0x6442, 0x3624}, // ybb-Latn-CM
+	{0x6445, 0x3625}, // ybe-Latn-CN
+	{0x6448, 0x1587}, // ybh-Deva-NP
+	{0x6449, 0x1587}, // ybi-Deva-NP
+	{0x644a, 0x3683}, // ybj-Latn-NG
+	{0x644c, 0x3683}, // ybl-Latn-NG
+	{0x644d, 0x368f}, // ybm-Latn-PG
+	{0x644e, 0x3616}, // ybn-Latn-BR
+	{0x644f, 0x368f}, // ybo-Latn-PG
+	{0x6458, 0x368f}, // ybx-Latn-PG
+	{0x6459, 0x368f}, // yby-Latn-PG
+	{0x646c, 0x3625}, // ycl-Latn-CN
+	{0x646e, 0x3626}, // ycn-Latn-CO
+	{0x6472, 0x36bb}, // ycr-Latn-TW
+	{0x6481, 0x3609}, // yda-Latn-AU
+	{0x6485, 0x368f}, // yde-Latn-PG
+	{0x6487, 0x291},  // ydg-Arab-PK
+	{0x648b, 0x368f}, // ydk-Latn-PG
+	{0x64a1, 0x4254}, // yea-Mlym-IN
+	{0x64a3, 0x362d}, // yec-Latn-DE
+	{0x64a5, 0x368f}, // yee-Latn-PG
+	{0x64a9, 0x3624}, // yei-Latn-CM
+	{0x64aa, 0x1d46}, // yej-Grek-GR
+	{0x64ac, 0x361d}, // yel-Latn-CD
+	{0x64b2, 0x3683}, // yer-Latn-NG
+	{0x64b3, 0x3683}, // yes-Latn-NG
+	{0x64b4, 0x3650}, // yet-Latn-ID
+	{0x64b5, 0x6b54}, // yeu-Telu-IN
+	{0x64b6, 0x368f}, // yev-Latn-PG
+	{0x64b9, 0x3619}, // yey-Latn-BW
+	{0x64e1, 0x3609}, // yga-Latn-AU
+	{0x64e9, 0x3609}, // ygi-Latn-AU
+	{0x64ec, 0x368f}, // ygl-Latn-PG
+	{0x64ed, 0x368f}, // ygm-Latn-PG
+	{0x64f0, 0x5425}, // ygp-Plrd-CN
+	{0x64f2, 0x368f}, // ygr-Latn-PG
+	{0x64f5, 0x3609}, // ygu-Latn-AU
+	{0x64f7, 0x368f}, // ygw-Latn-PG
+	{0x6504, 0x2452}, // yhd-Hebr-IL
+	{0x6520, 0x24bd}, // yi-Hebr-UA
+	{0x6521, 0x3609}, // yia-Latn-AU
+	{0x6527, 0x7725}, // yig-Yiii-CN
+	{0x6528, 0x242d}, // yih-Hebr-DE
+	{0x6529, 0x3609}, // yii-Latn-AU
+	{0x652a, 0x3609}, // yij-Latn-AU
+	{0x652c, 0x3609}, // yil-Latn-AU
+	{0x652d, 0x3654}, // yim-Latn-IN
+	{0x652e, 0x4774}, // yin-Mymr-MM
+	{0x6532, 0x3650}, // yir-Latn-ID
+	{0x6533, 0x368f}, // yis-Latn-PG
+	{0x6536, 0x7725}, // yiv-Yiii-CN
+	{0x6561, 0x3690}, // yka-Latn-PH
+	{0x6567, 0x149b}, // ykg-Cyrl-RU
+	{0x6568, 0x1475}, // ykh-Cyrl-MN
+	{0x6569, 0x3650}, // yki-Latn-ID
+	{0x656b, 0x368f}, // ykk-Latn-PG
+	{0x656d, 0x368f}, // ykm-Latn-PG
+	{0x656f, 0x3624}, // yko-Latn-CM
+	{0x6572, 0x368f}, // ykr-Latn-PG
+	{0x6579, 0x361e}, // yky-Latn-CF
+	{0x6581, 0x368f}, // yla-Latn-PG
+	{0x6582, 0x368f}, // ylb-Latn-PG
+	{0x6585, 0x368f}, // yle-Latn-PG
+	{0x6587, 0x368f}, // ylg-Latn-PG
+	{0x6589, 0x3650}, // yli-Latn-ID
+	{0x658c, 0x368f}, // yll-Latn-PG
+	{0x6592, 0x3609}, // ylr-Latn-AU
+	{0x6595, 0x368f}, // ylu-Latn-PG
+	{0x6599, 0x3680}, // yly-Latn-NC
+	{0x65a2, 0x368f}, // ymb-Latn-PG
+	{0x65a5, 0x368d}, // yme-Latn-PE
+	{0x65a7, 0x361d}, // ymg-Latn-CD
+	{0x65ab, 0x367e}, // ymk-Latn-MZ
+	{0x65ac, 0x368f}, // yml-Latn-PG
+	{0x65ad, 0x36a7}, // ymm-Latn-SO
+	{0x65ae, 0x3650}, // ymn-Latn-ID
+	{0x65af, 0x368f}, // ymo-Latn-PG
+	{0x65b0, 0x368f}, // ymp-Latn-PG
+	{0x65c1, 0x5425}, // yna-Plrd-CN
+	{0x65c2, 0x368f}, // ynb-Latn-PG
+	{0x65c4, 0x3609}, // ynd-Latn-AU
+	{0x65c7, 0x361d}, // yng-Latn-CD
+	{0x65cb, 0x149b}, // ynk-Cyrl-RU
+	{0x65cc, 0x368f}, // ynl-Latn-PG
+	{0x65ce, 0x36bf}, // ynn-Latn-US
+	{0x65d1, 0x3683}, // ynq-Latn-NG
+	{0x65d3, 0x361d}, // yns-Latn-CD
+	{0x65d5, 0x3626}, // ynu-Latn-CO
+	{0x65e0, 0x3683}, // yo-Latn-NG
+	{0x65e2, 0x368f}, // yob-Latn-PG
+	{0x65e7, 0x3690}, // yog-Latn-PH
+	{0x65e9, 0x295c}, // yoi-Jpan-JP
+	{0x65eb, 0x36bf}, // yok-Latn-US
+	{0x65ed, 0x361d}, // yom-Latn-CD
+	{0x65ee, 0x368f}, // yon-Latn-PG
+	{0x65f4, 0x3683}, // yot-Latn-NG
+	{0x65f9, 0x6eb1}, // yoy-Thai-TH
+	{0x6641, 0x368f}, // yra-Latn-PG
+	{0x6642, 0x368f}, // yrb-Latn-PG
+	{0x6645, 0x3621}, // yre-Latn-CI
+	{0x664b, 0x149b}, // yrk-Cyrl-RU
+	{0x664c, 0x3616}, // yrl-Latn-BR
+	{0x664d, 0x3609}, // yrm-Latn-AU
+	{0x664f, 0x3616}, // yro-Latn-BR
+	{0x6653, 0x3650}, // yrs-Latn-ID
+	{0x6657, 0x368f}, // yrw-Latn-PG
+	{0x6659, 0x3609}, // yry-Latn-AU
+	{0x6664, 0x7725}, // ysd-Yiii-CN
+	{0x666e, 0x7725}, // ysn-Yiii-CN
+	{0x6670, 0x7725}, // ysp-Yiii-CN
+	{0x6672, 0x149b}, // ysr-Cyrl-RU
+	{0x6673, 0x368f}, // yss-Latn-PG
+	{0x6679, 0x5425}, // ysy-Plrd-CN
+	{0x6697, 0x368f}, // ytw-Latn-PG
+	{0x6699, 0x3609}, // yty-Latn-AU
+	{0x66a1, 0x367c}, // yua-Latn-MX
+	{0x66a2, 0x3609}, // yub-Latn-AU
+	{0x66a3, 0x36bf}, // yuc-Latn-US
+	{0x66a4, 0x2452}, // yud-Hebr-IL
+	{0x66a5, 0x234b}, // yue-Hant-HK
+	{0x66a6, 0x36bf}, // yuf-Latn-US
+	{0x66a7, 0x149b}, // yug-Cyrl-RU
+	{0x66a9, 0x3626}, // yui-Latn-CO
+	{0x66aa, 0x368f}, // yuj-Latn-PG
+	{0x66ab, 0x36bf}, // yuk-Latn-US
+	{0x66ac, 0x361e}, // yul-Latn-CF
+	{0x66ad, 0x36bf}, // yum-Latn-US
+	{0x66ae, 0x3683}, // yun-Latn-NG
+	{0x66b0, 0x3626}, // yup-Latn-CO
+	{0x66b1, 0x3615}, // yuq-Latn-BO
+	{0x66b2, 0x36bf}, // yur-Latn-US
+	{0x66b4, 0x368f}, // yut-Latn-PG
+	{0x66b7, 0x368f}, // yuw-Latn-PG
+	{0x66b8, 0x149b}, // yux-Cyrl-RU
+	{0x66ba, 0x3615}, // yuz-Latn-BO
+	{0x66c1, 0x3650}, // yva-Latn-ID
+	{0x66d4, 0x36c3}, // yvt-Latn-VE
+	{0x66e1, 0x368f}, // ywa-Latn-PG
+	{0x66e7, 0x3609}, // ywg-Latn-AU
+	{0x66ee, 0x3616}, // ywn-Latn-BR
+	{0x66f1, 0x5425}, // ywq-Plrd-CN
+	{0x66f2, 0x3609}, // ywr-Latn-AU
+	{0x66f5, 0x5425}, // ywu-Plrd-CN
+	{0x66f7, 0x3609}, // yww-Latn-AU
+	{0x6701, 0x3609}, // yxa-Latn-AU
+	{0x6707, 0x3609}, // yxg-Latn-AU
+	{0x670c, 0x3609}, // yxl-Latn-AU
+	{0x670d, 0x3609}, // yxm-Latn-AU
+	{0x6715, 0x3609}, // yxu-Latn-AU
+	{0x6719, 0x3609}, // yxy-Latn-AU
+	{0x6732, 0x3609}, // yyr-Latn-AU
+	{0x6735, 0x368f}, // yyu-Latn-PG
+	{0x6820, 0x3625}, // za-Latn-CN
+	{0x6821, 0x367c}, // zaa-Latn-MX
+	{0x6822, 0x367c}, // zab-Latn-MX
+	{0x6823, 0x367c}, // zac-Latn-MX
+	{0x6824, 0x367c}, // zad-Latn-MX
+	{0x6825, 0x367c}, // zae-Latn-MX
+	{0x6826, 0x367c}, // zaf-Latn-MX
+	{0x6827, 0x36a0}, // zag-Latn-SD
+	{0x6828, 0x3683}, // zah-Latn-NG
+	{0x682a, 0x36bc}, // zaj-Latn-TZ
+	{0x682b, 0x36bc}, // zak-Latn-TZ
+	{0x682d, 0x367c}, // zam-Latn-MX
+	{0x682f, 0x367c}, // zao-Latn-MX
+	{0x6830, 0x367c}, // zap-Latn-MX
+	{0x6831, 0x367c}, // zaq-Latn-MX
+	{0x6832, 0x367c}, // zar-Latn-MX
+	{0x6833, 0x367c}, // zas-Latn-MX
+	{0x6834, 0x367c}, // zat-Latn-MX
+	{0x6835, 0x6f54}, // zau-Tibt-IN
+	{0x6836, 0x367c}, // zav-Latn-MX
+	{0x6837, 0x367c}, // zaw-Latn-MX
+	{0x6838, 0x367c}, // zax-Latn-MX
+	{0x6839, 0x3635}, // zay-Latn-ET
+	{0x683a, 0x3683}, // zaz-Latn-NG
+	{0x6841, 0x200},  // zba-Arab-001
+	{0x6843, 0x367d}, // zbc-Latn-MY
+	{0x6845, 0x367d}, // zbe-Latn-MY
+	{0x6854, 0x3650}, // zbt-Latn-ID
+	{0x6855, 0x3683}, // zbu-Latn-NG
+	{0x6857, 0x367d}, // zbw-Latn-MY
+	{0x6861, 0x367c}, // zca-Latn-MX
+	{0x6868, 0x2125}, // zch-Hani-CN
+	{0x688a, 0x261},  // zdj-Arab-KM
+	{0x68a1, 0x3685}, // zea-Latn-NL
+	{0x68a7, 0x368f}, // zeg-Latn-PG
+	{0x68a8, 0x2125}, // zeh-Hani-CN
+	{0x68ad, 0x3683}, // zem-Latn-NG
+	{0x68ae, 0x6c77}, // zen-Tfng-MR
+	{0x68e1, 0x36bc}, // zga-Latn-TZ
+	{0x68e2, 0x2125}, // zgb-Hani-CN
+	{0x68e8, 0x6c6e}, // zgh-Tfng-MA
+	{0x68ed, 0x2125}, // zgm-Hani-CN
+	{0x68ee, 0x2125}, // zgn-Hani-CN
+	{0x68f2, 0x368f}, // zgr-Latn-PG
+	{0x6900, 0x2225}, // zh-Hans-CN
+	{0x6904, 0x2125}, // zhd-Hani-CN
+	{0x6909, 0x3683}, // zhi-Latn-NG
+	{0x690e, 0x3625}, // zhn-Latn-CN
+	{0x6917, 0x3624}, // zhw-Latn-CM
+	{0x6921, 0x368f}, // zia-Latn-PG
+	{0x692b, 0x368f}, // zik-Latn-PG
+	{0x692c, 0x3643}, // zil-Latn-GN
+	{0x692d, 0x36af}, // zim-Latn-TD
+	{0x692e, 0x36bc}, // zin-Latn-TZ
+	{0x6937, 0x36bc}, // ziw-Latn-TZ
+	{0x693a, 0x3683}, // ziz-Latn-NG
+	{0x6961, 0x3650}, // zka-Latn-ID
+	{0x6964, 0x3674}, // zkd-Latn-MM
+	{0x696b, 0x36bf}, // zkk-Latn-US
+	{0x696e, 0x4774}, // zkn-Mymr-MM
+	{0x696f, 0x149b}, // zko-Cyrl-RU
+	{0x6970, 0x3616}, // zkp-Latn-BR
+	{0x6974, 0x2f25}, // zkt-Kits-CN
+	{0x6975, 0x3609}, // zku-Latn-AU
+	{0x697a, 0x149b}, // zkz-Cyrl-RU
+	{0x6981, 0x361d}, // zla-Latn-CD
+	{0x698a, 0x2125}, // zlj-Hani-CN
+	{0x698d, 0x367d}, // zlm-Latn-MY
+	{0x698e, 0x2125}, // zln-Hani-CN
+	{0x6991, 0x2125}, // zlq-Hani-CN
+	{0x6995, 0x3683}, // zlu-Latn-NG
+	{0x69a1, 0x3609}, // zma-Latn-AU
+	{0x69a2, 0x361d}, // zmb-Latn-CD
+	{0x69a3, 0x3609}, // zmc-Latn-AU
+	{0x69a4, 0x3609}, // zmd-Latn-AU
+	{0x69a5, 0x3609}, // zme-Latn-AU
+	{0x69a6, 0x361d}, // zmf-Latn-CD
+	{0x69a7, 0x3609}, // zmg-Latn-AU
+	{0x69a8, 0x368f}, // zmh-Latn-PG
+	{0x69a9, 0x367d}, // zmi-Latn-MY
+	{0x69aa, 0x3609}, // zmj-Latn-AU
+	{0x69ab, 0x3609}, // zmk-Latn-AU
+	{0x69ac, 0x3609}, // zml-Latn-AU
+	{0x69ad, 0x3609}, // zmm-Latn-AU
+	{0x69ae, 0x363b}, // zmn-Latn-GA
+	{0x69af, 0x36a0}, // zmo-Latn-SD
+	{0x69b0, 0x361d}, // zmp-Latn-CD
+	{0x69b1, 0x361d}, // zmq-Latn-CD
+	{0x69b2, 0x3609}, // zmr-Latn-AU
+	{0x69b3, 0x361d}, // zms-Latn-CD
+	{0x69b4, 0x3609}, // zmt-Latn-AU
+	{0x69b5, 0x3609}, // zmu-Latn-AU
+	{0x69b6, 0x3609}, // zmv-Latn-AU
+	{0x69b7, 0x361d}, // zmw-Latn-CD
+	{0x69b8, 0x361f}, // zmx-Latn-CG
+	{0x69b9, 0x3609}, // zmy-Latn-AU
+	{0x69ba, 0x361d}, // zmz-Latn-CD
+	{0x69c1, 0x36af}, // zna-Latn-TD
+	{0x69c5, 0x361d}, // zne-Latn-CD
+	{0x69c7, 0x36c5}, // zng-Latn-VN
+	{0x69cb, 0x3609}, // znk-Latn-AU
+	{0x69d3, 0x3683}, // zns-Latn-NG
+	{0x69e3, 0x367c}, // zoc-Latn-MX
+	{0x69e8, 0x367c}, // zoh-Latn-MX
+	{0x69ed, 0x3654}, // zom-Latn-IN
+	{0x69ef, 0x367c}, // zoo-Latn-MX
+	{0x69f1, 0x367c}, // zoq-Latn-MX
+	{0x69f2, 0x367c}, // zor-Latn-MX
+	{0x69f3, 0x367c}, // zos-Latn-MX
+	{0x6a01, 0x367c}, // zpa-Latn-MX
+	{0x6a02, 0x367c}, // zpb-Latn-MX
+	{0x6a03, 0x367c}, // zpc-Latn-MX
+	{0x6a04, 0x367c}, // zpd-Latn-MX
+	{0x6a05, 0x367c}, // zpe-Latn-MX
+	{0x6a06, 0x367c}, // zpf-Latn-MX
+	{0x6a07, 0x367c}, // zpg-Latn-MX
+	{0x6a08, 0x367c}, // zph-Latn-MX
+	{0x6a09, 0x367c}, // zpi-Latn-MX
+	{0x6a0a, 0x367c}, // zpj-Latn-MX
+	{0x6a0b, 0x367c}, // zpk-Latn-MX
+	{0x6a0c, 0x367c}, // zpl-Latn-MX
+	{0x6a0d, 0x367c}, // zpm-Latn-MX
+	{0x6a0e, 0x367c}, // zpn-Latn-MX
+	{0x6a0f, 0x367c}, // zpo-Latn-MX
+	{0x6a10, 0x367c}, // zpp-Latn-MX
+	{0x6a11, 0x367c}, // zpq-Latn-MX
+	{0x6a12, 0x367c}, // zpr-Latn-MX
+	{0x6a13, 0x367c}, // zps-Latn-MX
+	{0x6a14, 0x367c}, // zpt-Latn-MX
+	{0x6a15, 0x367c}, // zpu-Latn-MX
+	{0x6a16, 0x367c}, // zpv-Latn-MX
+	{0x6a17, 0x367c}, // zpw-Latn-MX
+	{0x6a18, 0x367c}, // zpx-Latn-MX
+	{0x6a19, 0x367c}, // zpy-Latn-MX
+	{0x6a1a, 0x367c}, // zpz-Latn-MX
+	{0x6a25, 0x2125}, // zqe-Hani-CN
+	{0x6a47, 0x4e54}, // zrg-Orya-IN
+	{0x6a4e, 0x36af}, // zrn-Latn-TD
+	{0x6a4f, 0x3630}, // zro-Latn-EC
+	{0x6a50, 0x243a}, // zrp-Hebr-FR
+	{0x6a53, 0x3650}, // zrs-Latn-ID
+	{0x6a61, 0x368f}, // zsa-Latn-PG
+	{0x6a72, 0x367c}, // zsr-Latn-MX
+	{0x6a75, 0x368f}, // zsu-Latn-PG
+	{0x6a85, 0x367c}, // zte-Latn-MX
+	{0x6a87, 0x367c}, // ztg-Latn-MX
+	{0x6a8c, 0x367c}, // ztl-Latn-MX
+	{0x6a8d, 0x367c}, // ztm-Latn-MX
+	{0x6a8e, 0x367c}, // ztn-Latn-MX
+	{0x6a90, 0x367c}, // ztp-Latn-MX
+	{0x6a91, 0x367c}, // ztq-Latn-MX
+	{0x6a93, 0x367c}, // zts-Latn-MX
+	{0x6a94, 0x367c}, // ztt-Latn-MX
+	{0x6a95, 0x367c}, // ztu-Latn-MX
+	{0x6a98, 0x367c}, // ztx-Latn-MX
+	{0x6a99, 0x367c}, // zty-Latn-MX
+	{0x6aa0, 0x36cc}, // zu-Latn-ZA
+	{0x6aa8, 0x368f}, // zuh-Latn-PG
+	{0x6aad, 0x28b},  // zum-Arab-OM
+	{0x6aae, 0x36bf}, // zun-Latn-US
+	{0x6ab9, 0x3624}, // zuy-Latn-CM
+	{0x6ae1, 0x1835}, // zwa-Ethi-ET
+	{0x6b27, 0x2125}, // zyg-Hani-CN
+	{0x6b2a, 0x3625}, // zyj-Latn-CN
+	{0x6b2e, 0x2125}, // zyn-Hani-CN
+	{0x6b30, 0x3674}, // zyp-Latn-MM
+	{0x6b41, 0x36b8}, // zza-Latn-TR
+	{0x6b4a, 0x2125}, // zzj-Hani-CN
+}
 
 // likelySubtags holds the other likely subtags, such as zh-Hant-TW
 // for und-TW, as records of two identifiers padded with spaces.

@@ -21,8 +21,9 @@
 //
 // # Output
 //
-// For each locale, plural_gen.go registers the categories of its cardinal
-// and ordinal rules, and the functions that select one of them.
+// For each locale, plural_gen.go lists the categories of its cardinal
+// and ordinal rules, and the indexes in selects of the functions
+// that select one of them.
 // A locale without ordinal rules gets only the category other.
 // Package plural finds the rules of other locales by removing trailing subtags.
 //
