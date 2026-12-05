@@ -448,11 +448,11 @@ func TestDecodeKeys(t *testing.T) {
 		`{"keyword": {"t": {"x0": {"_valueType": "any", "PRIVATE_USE": {}}}}}`)
 	test.RequireDeepEqual(t, []bcp47Key{
 		{
-			singleton: "u", name: "ca", ModelKey: ModelKey{Alias: "calendar"},
+			singleton: "u", name: "ca", Alias: "calendar",
 			types: map[string]ModelValue{"Gregory": {Alias: "gregorian"}},
 		},
 		{
-			singleton: "t", name: "x0", ModelKey: ModelKey{ValueType: "any"},
+			singleton: "t", name: "x0", ValueType: "any",
 			types: map[string]ModelValue{"PRIVATE_USE": {}},
 		},
 	}, keys)

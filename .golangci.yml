@@ -2,7 +2,16 @@ version: "2"
 
 linters:
   enable:
+    - errorlint
+    - gocritic
+    - godot
     - lll
+    - misspell
+    - modernize
+    - perfsprint
+    - unconvert
+    - unparam
+    - usetesting
   settings:
     lll:
       line-length: 90
@@ -14,3 +23,7 @@ linters:
       - linters:
           - lll
         source: '^\s*// (\[[^\]]+\]: )?https?://\S+$'
+
+formatters:
+  enable:
+    - gofumpt

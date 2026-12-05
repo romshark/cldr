@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"maps"
 	"slices"
@@ -252,7 +253,7 @@ func splitRule(s string) []string {
 // but doesn't check regions.
 func checkRule(desired, supported []string, distance int) error {
 	if len(desired) != len(supported) || len(desired) > 3 {
-		return fmt.Errorf("subtags of different or too many fields")
+		return errors.New("subtags of different or too many fields")
 	}
 	if distance < 0 || distance > 100 {
 		return fmt.Errorf("distance %d", distance)
@@ -262,7 +263,7 @@ func checkRule(desired, supported []string, distance int) error {
 		d, s := desired[i], supported[i]
 		switch {
 		case (d == "*") != (s == "*"):
-			return fmt.Errorf("wildcard on one side")
+			return errors.New("wildcard on one side")
 		case wildcard && d != "*":
 			return fmt.Errorf("subtag %q after a wildcard language", d)
 		case !wildcard && d == "*" && len(desired) < 3:

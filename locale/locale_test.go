@@ -428,7 +428,7 @@ func TestAliasRules(t *testing.T) {
 	// and then those with subtags in earlier fields. Genlocale tests
 	// the examples of its section Preprocessing.
 	position := func(from languageID) int {
-		return slices.IndexFunc(aliasRules[:],
+		return slices.IndexFunc(aliasRules,
 			func(r aliasRule) bool { return r.from == from })
 	}
 	test.RequireTrue(t,

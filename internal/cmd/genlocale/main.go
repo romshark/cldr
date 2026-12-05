@@ -465,8 +465,8 @@ func buildRules(data *ModelAliasData) (map[string]string, []rule, error) {
 					return fmt.Errorf("legacy %s %q with ill-formed replacement %q",
 						element, k, replacements[0])
 				}
-				legacy[strings.ToLower(strings.ReplaceAll(k, "_", "-"))] =
-					strings.ReplaceAll(replacements[0], "_", "-")
+				alias := strings.ToLower(strings.ReplaceAll(k, "_", "-"))
+				legacy[alias] = strings.ReplaceAll(replacements[0], "_", "-")
 				continue
 			}
 			if from.size() == 0 {
