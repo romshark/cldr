@@ -79,6 +79,8 @@ type Format struct {
 	// plain, for a skeleton in compact notation, is its format without it, whose
 	// operands select the pattern, as in ICU.
 	plain *number.Format
+	// currency, for a skeleton with a currency by name, replaces the unit.
+	currency *currencyFormat
 }
 
 // text is the offset of a string in [texts], with its length
@@ -234,6 +236,9 @@ func (f Format) WithFractionDigits(minDigits, maxDigits int) Format {
 // Name returns the name of the unit without a number, such as kilometers or km,
 // as in a table heading.
 func (f Format) Name() string {
+	if f.currency != nil {
+		return f.currency.name
+	}
 	name := f.name.String()
 	if f.per == 0 {
 		return name
@@ -348,7 +353,7 @@ func (f Format) append(dst, num []byte, o plural.Operands, special bool) []byte 
 // pattern returns the pattern of the plural category of o, or else that of other.
 // As in ICU, NaN and the infinities, if special, take other.
 func (f Format) pattern(o plural.Operands, special bool) string {
-	if f.patterns[otherField-zeroField] == 0 {
+	if f.currency == nil && f.patterns[otherField-zeroField] == 0 {
 		return "{0}" // No unit.
 	}
 	i := otherField - zeroField
@@ -365,6 +370,9 @@ func (f Format) pattern(o plural.Operands, special bool) string {
 		case plural.Many:
 			i = 4
 		}
+	}
+	if f.currency != nil {
+		return f.currency.patterns[i]
 	}
 	if p := f.patterns[i]; p != 0 {
 		return p.String()

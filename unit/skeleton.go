@@ -3,14 +3,15 @@ package unit
 import (
 	"errors"
 	"fmt"
+	"slices"
+	"sort"
 	"strings"
 
 	"github.com/romshark/cldr/internal/numskel"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
+	"github.com/romshark/cldr/plural"
 )
-
-var errCurrencyNames = errors.New("unsupported: names of currencies")
 
 // Skeleton returns the format of the locale that tag identifies by the
 // [number skeleton] s, as ICU's NumberFormatter formats it. It formats
@@ -22,13 +23,16 @@ var errCurrencyNames = errors.New("unsupported: names of currencies")
 //	s, _ := f.Format(5) // 5 meters
 //	f, _ = unit.Skeleton(en, "unit/kilometer-per-hour compact-short")
 //	s, _ = f.Format(12345) // 12K km/h
+//	f, _ = unit.Skeleton(en, "currency/EUR unit-width-full-name")
+//	s, _ = f.Format(5) // 5.00 euros
 //
 // The units of a skeleton are those that [Parse] accepts. As in ICU, a width
 // other than short and narrow, such as unit-width-iso-code, takes long names,
 // and a type and subtype such as duration-year-person, those of year.
 // In compact notation, the number before compaction selects the plural form
 // of the unit, so 1234 and 1200 days in ru are 1,2 тыс. дня and 1,2 тыс. дней.
-// Skeleton doesn't support currencies with unit-width-full-name.
+// Currencies with unit-width-full-name take the names of their plural forms,
+// or else their codes, as ICU does.
 //
 // [number skeleton]: https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html
 func Skeleton(tag locale.Tag, s string) (Format, error) {
@@ -39,20 +43,25 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 	if !errors.Is(err, number.ErrUnit) {
 		return Format{}, err
 	}
-	// number.Skeleton parsed s.
+	// number.Skeleton parsed s, and its currency, if any.
 	sk, _ := numskel.Parse(s)
-	u, err := skeletonUnit(&sk)
-	if err != nil {
-		return Format{}, fmt.Errorf("unit: skeleton %q: %w", s, err)
+	var f Format
+	if sk.Unit == numskel.Currency {
+		f = newCurrencyFormat(tag, strings.ToUpper(sk.Currency))
+	} else {
+		u, err := skeletonUnit(&sk)
+		if err != nil {
+			return Format{}, fmt.Errorf("unit: skeleton %q: %w", s, err)
+		}
+		width := long
+		switch sk.UnitWidth {
+		case numskel.WidthShort:
+			width = short
+		case numskel.WidthNarrow:
+			width = narrow
+		}
+		f = newFormat(tag, u, width)
 	}
-	width := long
-	switch sk.UnitWidth {
-	case numskel.WidthShort:
-		width = short
-	case numskel.WidthNarrow:
-		width = narrow
-	}
-	f := newFormat(tag, u, width)
 	f.num = num
 	if sk.Notation == numskel.CompactShort || sk.Notation == numskel.CompactLong {
 		plain, err := number.Skeleton(tag, withoutCompact(s, &sk))
@@ -83,8 +92,6 @@ func withoutCompact(s string, sk *numskel.Skeleton) string {
 func skeletonUnit(sk *numskel.Skeleton) (Unit, error) {
 	var id string
 	switch {
-	case sk.Unit == numskel.Currency:
-		return Unit{}, errCurrencyNames
 	case sk.Unit == numskel.Percent:
 		id = "percent"
 	case sk.Unit == numskel.Permille:
@@ -109,4 +116,60 @@ func skeletonUnit(sk *numskel.Skeleton) (Unit, error) {
 func subtype(t string) string {
 	_, s, _ := strings.Cut(t, "-")
 	return strings.TrimSuffix(s, "-person")
+}
+
+// currencyFormat holds the patterns of a currency by plural category, from zero
+// to other, with its name in place of {1}, and its name in other.
+type currencyFormat struct {
+	patterns [otherField - zeroField + 1]string
+	name     string
+}
+
+// newCurrencyFormat returns the format of amounts of the currency code in the locale
+// of tag, with its names, as ICU's LongNameHandler::forCurrencyLongNames makes it.
+func newCurrencyFormat(tag locale.Tag, code string) Format {
+	c := new(currencyFormat)
+	f := Format{currency: c}
+	f.cardinal, _ = plural.LocaleFuncs(tag)
+	l := lookup(tag)
+	patterns := &currencyPatterns[currencyPatternsOf[l]]
+	for i, p := range patterns {
+		c.patterns[i] = strings.Replace(p, "{1}", currencyName(l, code, i), 1)
+	}
+	c.name = currencyName(l, code, otherField-zeroField)
+	return f
+}
+
+// currencyName returns the name of the currency code in locale l in plural
+// category i, from zero to other, as ICU's ucurr_getPluralName does: that in i,
+// or else in other, each from l or its nearest parent with one, or else the code.
+func currencyName(l uint16, code string, i int) string {
+	// The codes are sorted, 3 letters each.
+	c, ok := sort.Find(len(currencyCodes)/3, func(j int) int {
+		return strings.Compare(code, currencyCodes[3*j:3*j+3])
+	})
+	if !ok {
+		return code
+	}
+	for _, k := range [...]int{i, otherField - zeroField} {
+		key := uint16(c*8 + k)
+		for j := l; ; j = locales[j].parent {
+			start, end := currencyStarts[j], currencyStarts[j+1]
+			if n, ok := slices.BinarySearch(currencyKeys[start:end], key); ok {
+				return currencyNames[start+uint32(n)].String()
+			}
+			if j == 0 {
+				break
+			}
+		}
+	}
+	return code
+}
+
+// currencyText is the offset of a name in [currencyTexts],
+// with its length in the low textLengthBits bits.
+type currencyText uint32
+
+func (t currencyText) String() string {
+	return currencyTexts[t>>textLengthBits : t>>textLengthBits+t&(1<<textLengthBits-1)]
 }

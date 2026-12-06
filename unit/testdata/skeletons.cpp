@@ -29,7 +29,7 @@ static const std::vector<std::string> locales = {
 };
 
 // Every way that a skeleton names a unit, with the widths, compact notation,
-// signs and precisions that change its plural category.
+// signs and precisions that change its plural category, and currencies by name.
 static const std::vector<std::string> skeletons = {
     "measure-unit/duration-day", "measure-unit/duration-day unit-width-narrow",
     "measure-unit/duration-day unit-width-full-name",
@@ -41,11 +41,16 @@ static const std::vector<std::string> skeletons = {
     "measure-unit/digital-byte unit-width-full-name sign-accounting-always",
     "measure-unit/temperature-celsius unit-width-full-name scientific",
     "percent compact-short", "permille compact-long", "percent unit-width-full-name",
+    "currency/EUR unit-width-full-name", "currency/EUR unit-width-full-name compact-long",
+    "currency/CHF unit-width-full-name precision-integer sign-accounting",
+    "currency/XAU unit-width-full-name",
 };
 
-// The skeletons whose formats differ most by locale.
+// The skeletons whose formats differ most by locale, with the names of a currency
+// of 2 fraction digits and of one of none, in every plural category.
 static const std::vector<std::string> sweep = {
     "measure-unit/duration-day unit-width-full-name compact-long", "percent compact-short",
+    "currency/USD unit-width-full-name", "currency/JPY unit-width-full-name",
 };
 
 // Numbers of every plural category, in compact notation too, a large number,

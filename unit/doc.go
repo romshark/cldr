@@ -16,7 +16,8 @@
 // Short and narrow percentages use the unit patterns of CLDR, such as 5٪ in ar.
 // ICU uses those of [number.Percent] instead, 5%.
 //
-// The data takes about 1.6 MB of a binary.
+// The data takes about 1.6 MB of a binary, and the names of currencies,
+// which only [Skeleton] uses, 1.4 MB more.
 //
 // [units]: https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements
 // [CLDR 49]: https://www.unicode.org/cldr/charts/49/by_type/units.speed_and_acceleration.html

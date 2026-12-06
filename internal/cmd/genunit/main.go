@@ -17,9 +17,10 @@ import (
 	"github.com/romshark/cldr/locale"
 )
 
-// cldrFS holds units.json, which the package doc tells how to extract.
+// cldrFS holds units.json and currencies.json, which the package doc tells how
+// to extract.
 //
-//go:embed units.json
+//go:embed units.json currencies.json
 var cldrFS embed.FS
 
 // ModelVersion omits _unicodeVersion, which cldr-json doesn't keep current.
@@ -55,6 +56,17 @@ func generate(path, pkgName string, fsys fs.FS) error {
 	}
 	t, err := build(data.Locales)
 	if err != nil {
+		return err
+	}
+	currencies, err := gen.ReadJSON[ModelCurrencies](fsys, "currencies.json")
+	if err != nil {
+		return err
+	}
+	if currencies.Version != data.Version {
+		return fmt.Errorf("currencies.json is of CLDR %s, units.json of %s",
+			currencies.Version.CLDRVersion, data.Version.CLDRVersion)
+	}
+	if err := buildCurrencies(t, currencies.Locales); err != nil {
 		return err
 	}
 	var buffer bytes.Buffer
@@ -97,6 +109,14 @@ type tables struct {
 	ids     phash.Table
 	records []record        // Each distinct record once.
 	locales []localeRecords // The root locale first.
+
+	currencyCodes []string // The codes of the currencies with names, sorted.
+	// currencyPatterns holds each distinct set of the unit patterns of currencies
+	// by plural category, and currencyPatternsOf the index of that of each locale.
+	currencyPatterns   [][len(categories)]string
+	currencyPatternsOf []int
+	// currencyNames holds the names by which each locale differs, sorted by key.
+	currencyNames [][]currencyName
 }
 
 // localeRecords holds the records by which a locale differs from its
@@ -377,7 +397,7 @@ func merge(parent, l ModelLocale) ModelLocale {
 
 // truncate returns the nearest parent of l by truncation in own, or und,
 // as the extraction of units.json does.
-func truncate(l string, own map[string]ModelLocale) string {
+func truncate[V any](l string, own map[string]V) string {
 	for {
 		i := strings.LastIndexByte(l, '-')
 		if i < 0 {
@@ -463,7 +483,10 @@ func write(b *bytes.Buffer, pkgName, cldrVersion string, t *tables) error {
 	writef("\n}\n\n")
 
 	writeLocales(writef, t)
-	return writeLocaleIDs(writef, t)
+	if err := writeLocaleIDs(writef, t); err != nil {
+		return err
+	}
+	return writeCurrencies(writef, t)
 }
 
 // writeUnits writes the unit identifiers, and a variable per unit by category.

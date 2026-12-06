@@ -40,8 +40,17 @@ func TestSkeletons(t *testing.T) {
 		if len(fields) != 2+2*len(numbers) {
 			t.Fatalf("line %q", line)
 		}
-		if fields[0] == "sr-Cyrl-ME" {
+		switch fields[0] {
+		case "sr-Cyrl-ME":
 			// ICU writes it in Latin, as in testdata/units.txt.
+			continue
+		case "en-US-u-va-posix":
+			// cldr-json lacks its data.
+			continue
+		}
+		if fields[0] == "my" && strings.HasPrefix(fields[1], "currency/") {
+			// ICU lacks the pattern of currency names of my, {1} {0},
+			// and takes {0} {1} from root.
 			continue
 		}
 		tag := locale.MustParse(fields[0])
@@ -140,6 +149,22 @@ func TestSkeleton(t *testing.T) {
 			"en", "measure-unit/duration-day compact-long", 1e300,
 			"1" + strings.Repeat(",000", 96) + " trillion days",
 		},
+		// Currencies take their names by plural form, from parent locales too,
+		// with the fraction digits of the currency.
+		{"en", "currency/EUR unit-width-full-name", 5, "5.00 euros"},
+		{"en", "currency/JPY unit-width-full-name", 1, "1 Japanese yen"},
+		{"en-AU", "currency/USD unit-width-full-name", 1.5, "1.50 US dollars"},
+		{"ru", "currency/RUB unit-width-full-name .", 2, "2 российских рубля"},
+		{"ru", "currency/RUB unit-width-full-name .", 5, "5 российских рублей"},
+		{"ru", "currency/RUB unit-width-full-name", 2, "2,00 российского рубля"},
+		{
+			"de-CH", "currency/CHF unit-width-full-name", -1234.5,
+			"-1'234.50 Schweizer Franken",
+		},
+		// The number before compaction selects the name.
+		{"en", "currency/EUR unit-width-full-name compact-long", 1, "1 euro"},
+		// The root locale has no names, so it takes the codes.
+		{"und", "currency/EUR unit-width-full-name", 5, "5.00 EUR"},
 		// Skeletons without units take the formats of number.Skeleton.
 		{"en", "compact-short", 1234, "1.2K"},
 		{"en", "base-unit", 5, "5"},
@@ -169,7 +194,8 @@ func TestSkeletonErr(t *testing.T) {
 		{"unit/foot-and-inch", errUnknown},
 		{"unit/kilometer-per-second-per-second", errUnknown},
 		{"measure-unit/length-xyz", errUnknown},
-		{"currency/EUR unit-width-full-name", errCurrencyNames},
+		// A currency that package currency doesn't know.
+		{"currency/QQQ unit-width-full-name", nil},
 	} {
 		f, err := Skeleton(en, c.skeleton)
 		if c.err != nil {
@@ -193,6 +219,7 @@ func TestSkeletonAllocs(t *testing.T) {
 		"measure-unit/duration-day unit-width-full-name",
 		"measure-unit/duration-day unit-width-full-name compact-long",
 		"unit/liter-per-megabyte sign-always .00", "compact-short",
+		"currency/RUB unit-width-full-name compact-long",
 	} {
 		f, err := Skeleton(tag, s)
 		test.RequireNoErr(t, err, "%q", s)

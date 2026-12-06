@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"maps"
 	"os"
 	"path/filepath"
@@ -71,6 +72,12 @@ func TestWrite(t *testing.T) {
 		}},
 	})
 	test.RequireNoErr(t, err)
+	test.RequireNoErr(t, buildCurrencies(tables, map[string]ModelCurrencyLocale{
+		"und": {Patterns: map[string]string{"other": "{0} {1}"}},
+		"en": {Names: map[string]map[string]string{
+			"USD": {"one": "US dollar", "other": "US dollars"},
+		}},
+	}))
 	var b bytes.Buffer
 	test.RequireNoErr(t, write(&b, "unit", "49", tables))
 	out := b.String()
@@ -101,6 +108,17 @@ func TestWrite(t *testing.T) {
 		"var localesByID = [...]uint16{\n",
 		"1, // en-US\n",
 		"2, // en-GB\n",
+		"const currencyCodes = \"USD\"\n",
+		"var currencyPatterns = [...][6]string{\n" +
+			`{"{0} {1}","{0} {1}","{0} {1}","{0} {1}","{0} {1}","{0} {1}",},` + "\n",
+		"var currencyPatternsOf = [...]uint8{\n0,0,0,\n}",
+		"const currencyTexts = \"\" +\n\"US dollars\"\n",
+		// und and en-GB have no names of their own, and en has 2.
+		"var currencyStarts = [...]uint32{\n0,0,2,2,\n}",
+		// The keys of USD, 0, in one and other, 1 and 5.
+		"var currencyKeys = [...]uint16{\n1,5,\n}",
+		// US dollar is inside US dollars.
+		"var currencyNames = [...]currencyText{\n9,10,\n}",
 	} {
 		test.RequireTrue(t, strings.Contains(out, s), "%q", s)
 	}
@@ -347,4 +365,97 @@ func TestGenerateErrData(t *testing.T) {
 	f(t, fstest.MapFS{}, "open units.json")
 	f(t, fstest.MapFS{"units.json": file("{")}, "units.json: unexpected end")
 	f(t, fstest.MapFS{"units.json": file("{}")}, "no units of the root locale und")
+
+	data, err := json.Marshal(ModelUnits{
+		Version: ModelVersion{CLDRVersion: "49"},
+		Locales: map[string]ModelLocale{"und": root()},
+	})
+	test.RequireNoErr(t, err)
+	units := &fstest.MapFile{Data: data}
+	f(t, fstest.MapFS{"units.json": units}, "open currencies.json")
+	f(t, fstest.MapFS{
+		"units.json":      units,
+		"currencies.json": file(`{"version": {"_cldrVersion": "48"}}`),
+	}, "currencies.json is of CLDR 48, units.json of 49")
+	f(t, fstest.MapFS{
+		"units.json":      units,
+		"currencies.json": file(`{"version": {"_cldrVersion": "49"}}`),
+	}, "no currencies of the root locale und")
+}
+
+// TestBuildCurrencies ensures that [buildCurrencies] keeps the names by which
+// the lookup of package unit would differ from ICU's.
+func TestBuildCurrencies(t *testing.T) {
+	tables, err := build(map[string]ModelLocale{
+		"und": root(), "en": {}, "en-AU": {}, "en-GB": {}, "fr": {}, "my": {},
+	})
+	test.RequireNoErr(t, err)
+	test.RequireNoErr(t, buildCurrencies(tables, map[string]ModelCurrencyLocale{
+		"und": {Patterns: map[string]string{"other": "{0} {1}"}},
+		"en": {
+			Patterns: map[string]string{"one": "{0} {1}"},
+			Names: map[string]map[string]string{
+				"EUR": {"name": "Euro", "one": "euro", "other": "euros"},
+				"USD": {"name": "US Dollar", "one": "US dollar", "other": "US dollars"},
+			},
+		},
+		// en-AU drops the name of USD in one, so it takes that in other.
+		"en-AU": {Names: map[string]map[string]string{"USD": {"one": ""}}},
+		// en-GB names EUR in other only, and keeps the name in one of en.
+		"en-GB": {Names: map[string]map[string]string{"EUR": {"other": "euros!"}}},
+		// fr names XAU by its display name only.
+		"fr": {Names: map[string]map[string]string{"XAU": {"name": "or"}}},
+		"my": {Patterns: map[string]string{"other": "{1} {0}"}},
+	}))
+	test.RequireDeepEqual(t, []string{"EUR", "USD", "XAU"}, tables.currencyCodes)
+	names := make(map[string][]currencyName)
+	patterns := make(map[string]int)
+	for i, l := range tables.locales {
+		names[l.tag] = tables.currencyNames[i]
+		patterns[l.tag] = tables.currencyPatternsOf[i]
+	}
+	const eur, usd, xau = 0, 8, 16
+	test.RequireEqual(t, 0, len(names["und"]))
+	test.RequireDeepEqual(t, []currencyName{
+		{eur + 1, "euro"},
+		{eur + other, "euros"},
+		{usd + 1, "US dollar"},
+		{usd + other, "US dollars"},
+	}, names["en"])
+	test.RequireDeepEqual(t, []currencyName{{usd + 1, "US dollars"}}, names["en-AU"])
+	test.RequireDeepEqual(t, []currencyName{{eur + other, "euros!"}}, names["en-GB"])
+	test.RequireDeepEqual(t, []currencyName{{xau + other, "or"}}, names["fr"])
+	test.RequireEqual(t, 0, len(names["my"]))
+	test.RequireEqual(t, 2, len(tables.currencyPatterns))
+	test.RequireEqual(t, patterns["und"], patterns["en"])
+	test.RequireEqual(t, "{1} {0}", tables.currencyPatterns[patterns["my"]][other])
+}
+
+// TestBuildCurrenciesErr ensures that [buildCurrencies] fails on data
+// that package unit can't use.
+func TestBuildCurrenciesErr(t *testing.T) {
+	f := func(t *testing.T, locales map[string]ModelCurrencyLocale, expect string) {
+		t.Helper()
+		tables, err := build(map[string]ModelLocale{"und": root(), "en": {}})
+		test.RequireNoErr(t, err)
+		test.RequireErrContains(t, buildCurrencies(tables, locales), expect)
+	}
+	und := ModelCurrencyLocale{Patterns: map[string]string{"other": "{0} {1}"}}
+	names := func(names map[string]map[string]string) map[string]ModelCurrencyLocale {
+		return map[string]ModelCurrencyLocale{"und": und, "en": {Names: names}}
+	}
+	f(t, map[string]ModelCurrencyLocale{"en": {}}, "no currencies of the root locale und")
+	f(t, map[string]ModelCurrencyLocale{"und": und, "e": {}}, `"e"`)
+	f(t, map[string]ModelCurrencyLocale{"und": und, "fr": {}},
+		"fr: currencies, but no units")
+	f(t, names(map[string]map[string]string{"usd": {"other": "$"}}),
+		`en: invalid currency code "usd"`)
+	f(t, map[string]ModelCurrencyLocale{"und": {}}, `und: invalid currency pattern ""`)
+	f(t, map[string]ModelCurrencyLocale{
+		"und": {Patterns: map[string]string{"other": "{0}"}},
+	}, `und: invalid currency pattern "{0}"`)
+	f(t, names(map[string]map[string]string{"USD": {"one": "{dollar}"}}),
+		`en: invalid name "{dollar}" of USD`)
+	f(t, names(map[string]map[string]string{"USD": {"other": "dollar''s"}}),
+		`en: invalid name "dollar''s" of USD`)
 }
