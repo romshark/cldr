@@ -55,7 +55,7 @@ that can:
 | Program | x/text | go-playground | cldr |
 |:-|-:|-:|-:|
 | Format numbers, percentages and euros, and select plural categories | 3.07 MB | 2.97 MB | 2.99 MB |
-| Format dates and times in their 4 lengths | | 3.15 MB | 2.98 MB |
+| Format dates and times in their 4 lengths | | 3.15 MB | 2.99 MB |
 | Name locales | 5.10 MB | | 5.12 MB |
 | Match Accept-Language headers | 2.77 MB | | 2.83 MB |
 

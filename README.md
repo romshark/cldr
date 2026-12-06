@@ -13,7 +13,7 @@ This Go module provides locale data generated from the
 | Package | Provides |
 |:-|:-|
 | [currency](https://pkg.go.dev/github.com/romshark/cldr/currency) | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency codes, with their fraction digits and their symbols in locales. |
-| [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, with UTC by name and other time zones as offsets from GMT. |
+| [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, and those that [skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) such as yMMMd select as ICU does, with UTC by name and other time zones as [offsets from GMT](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology). |
 | [display](https://pkg.go.dev/github.com/romshark/cldr/display) | Locale names, such as Swiss High German for de-CH in English and Schweizer Hochdeutsch in German, following the [locale display name algorithm](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm). |
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, and [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers. |
 | [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, percent and currency [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
@@ -74,6 +74,8 @@ de := locale.MustParse("de")
 t := time.Date(2026, time.December, 5, 15, 4, 5, 0, time.FixedZone("", 3600))
 fmt.Println(datetime.Date(de, datetime.Full).Format(t)) // Samstag, 5. Dezember 2026
 fmt.Println(datetime.Time(de, datetime.Full).Format(t)) // 15:04:05 GMT+01:00
+f, _ := datetime.Skeleton(de, "yMMMdjm")
+fmt.Println(f.Format(t)) // 5. Dez. 2026, 15:04
 
 s, _ = unit.Short(de, unit.KilometerPerHour).Format(120)
 fmt.Println(s) // 120 km/h
@@ -84,6 +86,50 @@ en := display.In(locale.MustParse("en"))
 fmt.Println(en.Name(locale.MustParse("fr-BE")))      // French (Belgium)
 fmt.Println(display.Self(locale.MustParse("de-CH"))) // Schweizer Hochdeutsch
 ```
+
+## Features
+
+Compared with [x/text](https://pkg.go.dev/golang.org/x/text)
+and [go-playground/locales](https://github.com/go-playground/locales):
+
+| Feature | x/text | go-playground | cldr |
+|:-|:-:|:-:|:-:|
+| [Parse language tags](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier) | ✅ | ❌ | ✅ |
+| [Replace aliases](https://www.unicode.org/reports/tr35/#LocaleId_Canonicalization) | partial* | ❌ | ✅ |
+| [Validate subtags](https://www.unicode.org/reports/tr35/#Validity_Data) | ✅ | ❌ | ✅ |
+| [Parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales) | ✅ | ❌ | ✅ |
+| [Likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) | partial* | ❌ | ✅ |
+| [Text direction](https://www.unicode.org/reports/tr35/tr35-general.html#Layout_Elements) | ❌ | ❌ | ✅ |
+| [Language matching](https://www.unicode.org/reports/tr35/#LanguageMatching) | ✅ | ❌ | ✅ |
+| [Plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules) | ✅ | ✅ | ✅ |
+| [Plural ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges) | ❌ | ✅ | ❌ |
+| [Decimal and percent formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) | ✅ | ✅ | ✅ |
+| [Scientific notation](https://www.unicode.org/reports/tr35/tr35-numbers.html#Scientific_Notation) | ✅ | ❌ | ❌ |
+| [Currency formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Currency_Formats) | partial* | ✅ | ✅ |
+| [Accounting currency formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Currency_Formats) | ❌ | ✅ | ❌ |
+| [Date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#dateFormats) | ❌ | ✅ | ✅ |
+| [Flexible day periods](https://www.unicode.org/reports/tr35/tr35-dates.html#Day_Period_Rule_Sets) | ❌ | ❌ | ✅ |
+| [Skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) | ❌ | ❌ | partial* |
+| [Time zone names](https://www.unicode.org/reports/tr35/tr35-dates.html#Using_Time_Zone_Names) | ❌ | partial* | partial* |
+| [Locale display names](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm) | ✅ | ❌ | ✅ |
+| [Units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) | ❌ | ❌ | ✅ |
+| [Ordinals in digits](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) | ❌ | ❌ | ✅ |
+| [Collation](https://www.unicode.org/reports/tr35/tr35-collation.html) | ✅ | ❌ | ❌ |
+
+\* Partial support:
+
+- x/text replaces some aliases, such as iw with he, but keeps others,
+  such as cmn-TW for zh-TW and en-SU for en-RU.
+- x/text guesses the missing language, script or region of a tag with
+  `Tag.Base`, `Tag.Script` and `Tag.Region`, but can't maximize or minimize a tag.
+- x/text puts the currency symbol first in every locale, as in € 1.234,50 in German.
+- cldr fails on skeletons with fields it can't format, such as weeks, quarters,
+  the day period b and the zone fields Z, V, X and x.
+- go-playground names a time zone by its abbreviation in Go, so it writes
+  Eastern Standard Time for EST in New York, but CET in Berlin and UTC in every locale.
+- cldr names UTC and writes other time zones as offsets from GMT, such as GMT+01:00.
+
+x/text uses the data of CLDR 32, go-playground of CLDR 36 and cldr of CLDR 49.
 
 ## Performance
 

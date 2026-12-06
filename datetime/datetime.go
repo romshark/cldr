@@ -29,22 +29,44 @@ type Format struct {
 }
 
 // localeData is a locale in the tables of datetime_gen.go.
-// A list of names is the index of its first name in [nameOffsets],
-// or 0 if no pattern of the locale uses it.
+// A list of names is the index of its first name for [name], or 0 if none.
+// Arrays of lists hold names by [context and width]. flexibleDayPeriods,
+// dateTime, appendItems and fieldNames hold [day periods], [date-time formats],
+// [append items] and the names of [calendar fields].
+//
+// [context and width]: https://www.unicode.org/reports/tr35/tr35-dates.html#months_days_quarters_eras
+// [day periods]: https://www.unicode.org/reports/tr35/tr35-dates.html#dayPeriods
+// [date-time formats]: https://www.unicode.org/reports/tr35/tr35-dates.html#dateTimeFormat
+// [append items]: https://www.unicode.org/reports/tr35/tr35-dates.html#Missing_Skeleton_Fields
+// [calendar fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Fields
 type localeData struct {
-	date, time         [4]uint16 // Indexes in [patterns] by [Length].
-	months, monthsAbbr uint16
-	weekdays           uint16 // From Sunday, as [time.Weekday] counts.
-	weekdaysAbbr       uint16
-	weekdaysStandAlone uint16 // For cccc.
-	dayPeriods         uint16 // AM and PM.
-	flexibleDayPeriods uint16 // One for each hour, such as "in the morning".
-	eras               uint16 // BC and AD.
-	monthNumerals      uint16 // Roman numerals for numeric months, as in haw.
-	zone               uint16 // Index in [zones].
-	utc                uint16 // The long and short UTC names, each empty if none.
-	zero               rune   // The digit 0 of the locale, followed by 1 to 9 in Unicode.
+	date, time         [4]uint16    // For [pattern], by [Length].
+	entries            uint16       // Index in [entryLists].
+	months             [2][3]uint16 // Format and stand-alone.
+	weekdays           [2][4]uint16 // Likewise, from Sunday as [time.Weekday] counts.
+	dayPeriods         [3]uint16    // AM and PM.
+	flexibleDayPeriods [3]uint16    // For the hours 0 to 23 and noon.
+	eras               [3]uint16    // BC and AD.
+	dateTime           uint16       // By [Length].
+	appendItems        uint16       // By field.
+	fieldNames         uint16       // By field.
+	decimal            uint16       // For fractions of seconds.
+	monthNumerals      uint16       // Roman numerals for numeric months, as in haw.
+	zone               uint16       // Index in [zones].
+	utc                uint16       // The long and short UTC names, each empty if none.
+	zero               rune         // The digit 0 of the locale, then 1 to 9 in Unicode.
 }
+
+// Widths of names, which index the arrays of localeData.
+const (
+	abbreviated = iota
+	wide
+	narrow
+	short
+)
+
+// width returns the width of names for a field of n letters, such as wide for MMMM.
+func width(n int) int { return max(n-3, abbreviated) }
 
 // zone is a [localized GMT format], such as GMT+01:00, split around the offset.
 //
@@ -69,7 +91,7 @@ var root = Date(locale.Root, Full)
 //	datetime.Date(de, datetime.Short).Format(t) // 05.12.26
 func Date(tag locale.Tag, length Length) Format {
 	l := &locales[lookup(tag)]
-	return Format{patterns[l.date[length]], l}
+	return Format{pattern(l.date[length]), l}
 }
 
 // Time returns the time format of the locale that tag identifies:
@@ -80,7 +102,7 @@ func Date(tag locale.Tag, length Length) Format {
 //	datetime.Time(en, datetime.Short).Format(t) // 3:04 PM
 func Time(tag locale.Tag, length Length) Format {
 	l := &locales[lookup(tag)]
-	return Format{patterns[l.time[length]], l}
+	return Format{pattern(l.time[length]), l}
 }
 
 // lookup returns the index of tag in [locales], or of its nearest parent.
@@ -190,14 +212,14 @@ func (v *values) clock() {
 }
 
 // appendField appends the field of the letter c repeated n times, such as MMMM.
-// gendatetime rejects patterns with other fields, and ensures that locales
-// have the names their patterns use.
+// gendatetime and [Skeleton] reject patterns with other fields,
+// and gendatetime ensures that locales have the names of all fields.
 func (f Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 	l := f.l
 	switch c {
 	case 'G':
 		v.date()
-		era := l.eras + 1
+		era := l.eras[width(n)] + 1
 		if v.year <= 0 {
 			era--
 		}
@@ -212,55 +234,69 @@ func (f Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 			y %= 100
 		}
 		return l.appendInt(dst, y, n)
-	case 'M':
+	case 'M', 'L':
 		v.date()
 		m := uint16(v.month) - 1
 		switch {
-		case n == 3:
-			return append(dst, name(l.monthsAbbr+m)...)
-		case n == 4:
-			return append(dst, name(l.months+m)...)
-		case l.monthNumerals != 0:
+		case n >= 3:
+			return append(dst, name(l.months[standAlone(c)][width(n)]+m)...)
+		case c == 'M' && l.monthNumerals != 0:
 			return append(dst, name(l.monthNumerals+m)...)
 		}
 		return l.appendInt(dst, int(m)+1, n)
 	case 'd':
 		v.date()
 		return l.appendInt(dst, v.day, n)
-	case 'E':
+	case 'E', 'e', 'c':
 		w := uint16(v.t.Weekday())
-		if n == 4 {
-			return append(dst, name(l.weekdays+w)...)
-		}
-		return append(dst, name(l.weekdaysAbbr+w)...)
-	case 'c':
-		return append(dst, name(l.weekdaysStandAlone+uint16(v.t.Weekday()))...)
+		return append(dst, name(l.weekdays[standAlone(c)][width(n)]+w)...)
 	case 'a':
 		v.clock()
-		p := l.dayPeriods
+		p := l.dayPeriods[width(n)]
 		if v.hour >= 12 {
 			p++
 		}
 		return append(dst, name(p)...)
 	case 'B':
 		v.clock()
-		return append(dst, name(l.flexibleDayPeriods+uint16(v.hour))...)
-	case 'h':
+		h := uint16(v.hour)
+		// As in ICU, noon is 12:00:00, ignoring the minutes and seconds that
+		// the pattern lacks. Locales without a name for noon use that of hour 12.
+		if h == 12 && (v.minute == 0 || !hasField(f.pattern, 'm')) &&
+			(v.second == 0 || !hasField(f.pattern, 's')) {
+			h = 24
+		}
+		return append(dst, name(l.flexibleDayPeriods[width(n)]+h)...)
+	case 'h', 'K':
 		v.clock()
 		h := v.hour % 12
-		if h == 0 {
+		if h == 0 && c == 'h' {
 			h = 12
 		}
 		return l.appendInt(dst, h, n)
-	case 'H':
+	case 'H', 'k':
 		v.clock()
-		return l.appendInt(dst, v.hour, n)
+		h := v.hour
+		if h == 0 && c == 'k' {
+			h = 24
+		}
+		return l.appendInt(dst, h, n)
 	case 'm':
 		v.clock()
 		return l.appendInt(dst, v.minute, n)
 	case 's':
 		v.clock()
 		return l.appendInt(dst, v.second, n)
+	case 'S':
+		// Truncated, as in ICU.
+		ns := v.t.Nanosecond()
+		for range 9 - n {
+			ns /= 10
+		}
+		return l.appendInt(dst, ns, n)
+	case 'O', 'v':
+		_, offset := v.t.Zone()
+		return l.appendGMT(dst, offset, n < 4)
 	case 'z':
 		// The abbreviation also matches Etc/UTC and a Local zone of UTC.
 		zone, offset := v.t.Zone()
@@ -278,16 +314,76 @@ func (f Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 	return dst
 }
 
-// name returns name i of [names]. [nameOffsets] holds the low 16 bits
-// of the offsets, which reach 1<<16 at [nameWrap].
-func name(i uint16) string {
-	start := int(nameOffsets[i])
-	if i >= nameWrap {
-		start += 1 << 16
+// standAlone returns 1 for L and c, whose names stand alone, or else 0.
+func standAlone(c byte) int {
+	if c == 'L' || c == 'c' {
+		return 1
 	}
-	// A name is shorter than 1<<16 bytes, so its length is the difference
+	return 0
+}
+
+// hasField reports whether pattern p has a field of letter c.
+func hasField(p string, c byte) bool {
+	quoted := false
+	for i := 0; i < len(p); i++ {
+		switch p[i] {
+		case '\'':
+			quoted = !quoted
+		case c:
+			if !quoted {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// items holds strings joined, the low 16 bits of their offsets, and for each
+// multiple of 1<<16 the index of the first offset to reach it.
+type items struct {
+	s              string
+	offsets, wraps []uint16
+}
+
+var (
+	nameItems    = items{names, nameOffsets[:], nameWraps[:]}
+	patternItems = items{patterns, patternOffsets[:], patternWraps[:]}
+	// skeletonItems holds the names and patterns that only [Skeleton] uses.
+	// Skeleton sets it, so that the linker drops them from programs without it.
+	skeletonItems struct{ names, patterns items }
+)
+
+// name returns name i of [names] or, from [firstSkeletonName] on,
+// of [skeletonNames].
+func name(i uint16) string {
+	t := &nameItems
+	if i >= firstSkeletonName {
+		t, i = &skeletonItems.names, i-firstSkeletonName
+	}
+	return t.item(i)
+}
+
+// pattern returns pattern i of [patterns] or, from [firstSkeletonPattern] on,
+// of [skeletonPatterns].
+func pattern(i uint16) string {
+	t := &patternItems
+	if i >= firstSkeletonPattern {
+		t, i = &skeletonItems.patterns, i-firstSkeletonPattern
+	}
+	return t.item(i)
+}
+
+// item returns item i of t.
+func (t *items) item(i uint16) string {
+	start := int(t.offsets[i])
+	for _, w := range t.wraps {
+		if i >= w {
+			start += 1 << 16
+		}
+	}
+	// An item is shorter than 1<<16 bytes, so its length is the difference
 	// of the low 16 bits, wrapped.
-	return names[start : start+int(nameOffsets[i+1]-nameOffsets[i])]
+	return t.s[start : start+int(t.offsets[i+1]-t.offsets[i])]
 }
 
 // appendInt appends n ≥ 0 in the digits of l, padded with zeros to width.

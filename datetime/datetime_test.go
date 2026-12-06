@@ -115,6 +115,31 @@ func TestDate(t *testing.T) {
 	f(t, "de", Medium, day(5, time.January, 2), "02.01.5")
 }
 
+// TestWithoutSkeletons ensures that [Date] and [Time] work in all locales
+// without the tables that [Skeleton] sets.
+func TestWithoutSkeletons(t *testing.T) {
+	saved := skeletonItems
+	defer func() { skeletonItems = saved }()
+	skeletonItems.names, skeletonItems.patterns = items{}, items{}
+	// Year 0 is 1 BC, and noon and UTC have names of their own.
+	tm := time.Date(0, time.December, 5, 12, 0, 0, 0, time.UTC)
+	for i := range locales {
+		l := &locales[i]
+		for _, patterns := range [...][4]uint16{l.date, l.time} {
+			for _, p := range patterns {
+				func() {
+					defer func() {
+						if r := recover(); r != nil {
+							t.Fatalf("locale %d, pattern %d: %v", i, p, r)
+						}
+					}()
+					Format{pattern(p), l}.Format(tm)
+				}()
+			}
+		}
+	}
+}
+
 // TestNames ensures that [Date] writes the names of each month and weekday.
 func TestNames(t *testing.T) {
 	en, fi := locale.MustParse("en"), locale.MustParse("fi")

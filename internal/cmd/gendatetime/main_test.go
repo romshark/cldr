@@ -30,22 +30,21 @@ func TestGenerate(t *testing.T) {
 	}
 }
 
-// months returns the names of the months by their keys, 1 to 12.
-func months(names string) map[string]string {
+// names maps keys to the space-separated names, in order.
+func names(keys []string, names string) map[string]string {
 	m := make(map[string]string)
 	for i, name := range strings.Fields(names) {
-		m[strconv.Itoa(i+1)] = name
+		m[keys[i]] = name
 	}
 	return m
 }
 
-// days returns the names of the weekdays by their keys, sun to sat.
-func days(names string) map[string]string {
-	m := make(map[string]string)
-	for i, name := range strings.Fields(names) {
-		m[weekdays[i]] = name
+// widths returns the abbreviated, wide, narrow and short names of keys.
+func widths(keys []string, abbreviated, wide, narrow, short string) ModelWidths {
+	return ModelWidths{
+		Abbreviated: names(keys, abbreviated), Wide: names(keys, wide),
+		Narrow: names(keys, narrow), Short: names(keys, short),
 	}
-	return m
 }
 
 // formats returns the patterns of the full, long, medium and short formats.
@@ -58,26 +57,36 @@ func formats(full, long, medium, short string) map[string]ModelPattern {
 
 // root returns data for the root locale und.
 func root() ModelDates {
+	months := widths(monthKeys(), "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec",
+		"January February March April May June July August "+
+			"September October November December",
+		"J F M A M J J A S O N D", "")
+	days := widths(weekdays[:], "Sun Mon Tue Wed Thu Fri Sat",
+		"Sunday Monday Tuesday Wednesday Thursday Friday Saturday",
+		"S M T W T F S", "Su Mo Tu We Th Fr Sa")
 	return ModelDates{
-		Digits: "0123456789",
-		Months: ModelNames{
-			Abbreviated: months("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec"),
-			Wide: months("January February March April May June July August " +
-				"September October November December"),
-		},
-		Days: ModelNames{
-			Wide: days("Sunday Monday Tuesday Wednesday Thursday Friday Saturday"),
-		},
-		DayPeriods:  map[string]string{"am": "AM", "pm": "PM"},
+		Digits:      "0123456789",
+		Decimal:     ".",
+		Months:      ModelContexts{Format: months, StandAlone: months},
+		Days:        ModelContexts{Format: days, StandAlone: days},
+		DayPeriods:  widths([]string{"am", "pm"}, "AM PM", "AM PM", "a p", ""),
+		Eras:        widths([]string{"0", "1"}, "BC AD", "BC AD", "B A", ""),
 		DateFormats: formats("EEEE, MMMM d, y", "MMMM d, y", "MMM d, y", "M/d/yy"),
 		TimeFormats: formats("h:mm:ss a zzzz", "h:mm:ss a z", "h:mm:ss a", "h:mm a"),
-		HourFormat:  "+HH:mm;-HH:mm",
-		GMTFormat:   "GMT{0}",
-		UTC:         []string{"Coordinated Universal Time", "UTC"},
+		DateTimeFormats: map[string]string{
+			"full": "{1} 'at' {0}", "long": "{1} 'at' {0}",
+			"medium": "{1}, {0}", "short": "{1}, {0}",
+		},
+		AvailableFormats: map[string]string{"yMMMd": "MMM d, y", "Hm": "HH:mm"},
+		AppendItems:      map[string]string{"Day": "{0} ({2}: {1})"},
+		Fields:           map[string]string{"day": "Day"},
+		HourFormat:       "+HH:mm;-HH:mm",
+		GMTFormat:        "GMT{0}",
+		UTC:              []string{"Coordinated Universal Time", "UTC"},
 	}
 }
 
-// periods holds the rules of the day periods of und and zh.
+// periods holds the day period rules of und and zh.
 var periods = func() *ModelDayPeriods {
 	var p ModelDayPeriods
 	p.Supplemental.Version.CLDRVersion = "49"
@@ -97,23 +106,44 @@ var periods = func() *ModelDayPeriods {
 	return &p
 }()
 
+// newTimeData returns time data from pairs of a key, such as US or fr-CA,
+// and its preferred hours.
+func newTimeData(keys ...string) *ModelTimeData {
+	var d ModelTimeData
+	d.Supplemental.TimeData = make(map[string]struct {
+		Preferred string `json:"_preferred"`
+	})
+	for i := 0; i < len(keys); i += 2 {
+		d.Supplemental.TimeData[keys[i]] = struct {
+			Preferred string `json:"_preferred"`
+		}{keys[i+1]}
+	}
+	return &d
+}
+
+// timeData holds the hours of a few regions.
+var timeData = newTimeData("US", "h", "GB", "H", "CA", "h", "fr-CA", "H")
+
 // TestWrite ensures that [write] registers each locale and its likely region,
-// and lists each list of names, pattern, zone and locale once.
+// writes each list of names, pattern, zone and locale once, and puts the names
+// and patterns of the date and time formats first.
 func TestWrite(t *testing.T) {
 	var b bytes.Buffer
-	test.RequireNoErr(t, write(&b, "datetime", periods, map[string]ModelDates{
+	test.RequireNoErr(t, write(&b, "datetime", periods, timeData, map[string]ModelDates{
 		"und": root(),
 		// en inherits everything, and en-GB has a pattern and a name of its own.
 		"en": {},
 		"en-GB": {
 			DateFormats: map[string]ModelPattern{"medium": {Value: "d MMM y"}},
-			Months:      ModelNames{Abbreviated: map[string]string{"9": "Sept"}},
+			Months: ModelContexts{Format: ModelWidths{
+				Abbreviated: map[string]string{"9": "Sept"},
+			}},
 		},
 		"de-CH":   {GMTFormat: "GMT {0}"},
 		"sr-Latn": {UTC: []string{"", "UTC"}},
 	}))
 	out := b.String()
-	// id returns the index of the locale of tag in localesByID, or "" if out lacks tag.
+	// id returns the locale index of tag in localesByID, or "" if out lacks tag.
 	_, byID, _ := strings.Cut(out, "var localesByID = [...]uint16{\n")
 	id := func(tag string) string {
 		for line := range strings.Lines(byID) {
@@ -137,22 +167,43 @@ func TestWrite(t *testing.T) {
 	test.RequireEqual(t, "", id("und-US"))
 	// The locales of und, en-GB, de-CH and sr-Latn.
 	test.RequireEqual(t, 4, strings.Count(out, "date: [4]uint16"))
-	// The patterns of und and the medium date format of en-GB.
-	patterns := out[strings.Index(out, "var patterns"):strings.Index(out, "var zones")]
-	test.RequireEqual(t, 9, strings.Count(patterns, ",\n"))
+	// lists counts the lists in the constant name.
+	lists := func(name string) int {
+		_, s, _ := strings.Cut(out, "const "+name+" = ")
+		s, _, _ = strings.Cut(s, "\n\n")
+		return strings.Count(s, " // ")
+	}
+	// The formats of und and the medium date format of en-GB, then the canonical
+	// items and the available formats of und but MMM d, y, a format of und.
+	test.RequireEqual(t, 8+1, lists("patterns"))
+	test.RequireEqual(t, 16+1, lists("skeletonPatterns"))
 	test.RequireEqual(t, 2, strings.Count(out, "prefix: \"GMT"))
-	// After the empty name 0, the names of und, then the abbreviated months of en-GB
-	// and the UTC names of sr-Latn.
+	// After the empty name 0 come the names that the formats of und use,
+	// the abbreviated months of en-GB and the UTC names of sr-Latn, then those
+	// that only skeletons use. Skeletons and entries come once each, entry 0 first.
 	for _, s := range [...]string{
-		"\"JanFebMarAprMayJunJulAugSepOctNovDec\" + // 13\n",
-		"\"AMPM\" + // 32\n",
+		"\"JanFebMarAprMayJunJulAugSepOctNovDec\" + // 1\n",
 		"\"Coordinated Universal TimeUTC\" + // 34\n",
 		"\"JanFebMarAprMayJunJulAugSeptOctNovDec\" + // 36\n",
 		"\"UTC\" // 48\n",
-		"var nameOffsets = [...]uint16{\n0, 0,\n7,",
-		"const nameWrap = ",
+		"\"JFMAMJJASOND\" + // 50\n",
+		"\"{1} 'at' {0}{1} 'at' {0}{1}, {0}{1}, {0}\" + // 89\n",
+		"var nameOffsets = [...]uint16{\n0, 0,\n3,",
+		"var nameWraps = [...]uint16{}",
+		"var skeletonNameOffsets = [...]uint16{\n0,\n1,",
+		"const firstSkeletonName = 50\n",
+		"var patternWraps = [...]uint16{}",
+		"const firstSkeletonPattern = 10\n",
+		"dateTime: 89, ",
 		"utc: 34, ",
 		"utc: 48, ",
+		"\"G\",\n",
+		"\"Hm\",\n",
+		"\"ahmm\",\n",
+		"\"yMMMMEEEEd\",\n",
+		"var entries = [...]entry{\n{0, 0, false},\n",
+		"var entryLists = [...]uint16{\n0,\n",
+		"// hour12Regions holds",
 	} {
 		test.RequireTrue(t, strings.Contains(out, s), "%q", s)
 	}
@@ -162,7 +213,7 @@ func TestWrite(t *testing.T) {
 func TestWriteErr(t *testing.T) {
 	f := func(t *testing.T, data map[string]ModelDates, expect string) {
 		t.Helper()
-		err := write(new(bytes.Buffer), "datetime", periods, data)
+		err := write(new(bytes.Buffer), "datetime", periods, timeData, data)
 		test.RequireErrContains(t, err, expect)
 	}
 
@@ -187,11 +238,17 @@ func TestWriteErr(t *testing.T) {
 	f(t, map[string]ModelDates{"und": bad},
 		`und: short date format "Q/yy": unsupported: field Q`)
 	bad = root()
-	bad.Months.Wide = months("January")
-	f(t, map[string]ModelDates{"und": bad}, "und: no name 2 of months")
+	bad.Months.StandAlone.Narrow = names(monthKeys(), "J")
+	f(t, map[string]ModelDates{"und": bad}, "und: no months 2")
 	bad = root()
-	bad.DateFormats["long"] = ModelPattern{Value: "EEE, MMMM d, y"}
-	f(t, map[string]ModelDates{"und": bad}, "und: no name sun of weekdaysAbbr")
+	bad.Days.Format.Short = nil
+	f(t, map[string]ModelDates{"und": bad}, "und: no weekdays sun")
+	bad = root()
+	delete(bad.DateTimeFormats, "medium")
+	f(t, map[string]ModelDates{"und": bad}, "und: no date-time formats medium")
+	bad = root()
+	bad.Decimal = ""
+	f(t, map[string]ModelDates{"und": bad}, "und: no decimal symbol")
 
 	bad = root()
 	bad.DateFormats["short"] = ModelPattern{Value: "d/M/yy", Numbers: "hebr"}
@@ -208,39 +265,85 @@ func TestWriteErr(t *testing.T) {
 	f(t, map[string]ModelDates{"und": bad}, `und: UTC names ["UTC"] aren't a pair`)
 
 	bad = root()
+	bad.AvailableFormats = map[string]string{"''": "'at'"}
+	f(t, map[string]ModelDates{"und": bad},
+		`und: available format '': invalid pattern: pattern "'at'" without fields`)
+
+	bad = root()
 	bad.GMTFormat = "GMT"
 	f(t, map[string]ModelDates{"und": bad}, `und: invalid gmtFormat "GMT"`)
 	bad = root()
 	bad.HourFormat = "+HH:mm"
 	f(t, map[string]ModelDates{"und": bad}, `und: invalid hourFormat "+HH:mm"`)
+
+	err := write(new(bytes.Buffer), "datetime", periods, newTimeData("US", "k"),
+		map[string]ModelDates{"und": root()})
+	test.RequireErrContains(t, err, `unsupported: preferred hours "k" of US`)
+}
+
+// TestHour12Regions ensures that [hour12Regions] returns the regions that prefer
+// the hours 1 to 12, and the languages that prefer other hours than their region.
+func TestHour12Regions(t *testing.T) {
+	keys, err := hour12Regions(newTimeData(
+		"US", "h", "GB", "H", "CA", "h", "fr-CA", "H", "en-CA", "h",
+		"001", "H", "en-001", "h", "de-AT", "H", "ar-EG", "h"))
+	test.RequireNoErr(t, err)
+	test.RequireDeepEqual(t,
+		[]string{"CA", "US", "ar-EG", "en-001", "fr-CA"},
+		keys)
+
+	f := func(t *testing.T, d *ModelTimeData, expect string) {
+		t.Helper()
+		_, err := hour12Regions(d)
+		test.RequireErrContains(t, err, expect)
+	}
+	f(t, newTimeData("US", "K"), `unsupported: preferred hours "K" of US`)
+	f(t, newTimeData("US", "h", "-US", "H"), "unsupported: time data of -US")
+	f(t, newTimeData("US", "h", "sr-Latn-RS", "H"),
+		"unsupported: time data of sr-Latn-RS")
+	f(t, newTimeData("GB", "H"), "no regions with the hours 1 to 12")
 }
 
 // TestResolve ensures that [resolve] gives each locale the data that it inherits
-// through truncation.
+// from its parents in CLDR.
 func TestResolve(t *testing.T) {
 	und := root()
-	resolved, err := resolve(map[string]ModelDates{
+	resolved := resolve(map[string]ModelDates{
 		"und": und,
-		"en":  {Months: ModelNames{Wide: map[string]string{"1": "Jan."}}},
-		// en-Latn-GB inherits from en, as en-Latn isn't there.
-		"en-Latn-GB": {HourFormat: "+HH.mm;-HH.mm"},
-		"de":         {Digits: "٠١٢٣٤٥٦٧٨٩", UTC: []string{"", "UTC"}},
+		"en": {Months: ModelContexts{Format: ModelWidths{
+			Wide: map[string]string{"1": "Jan."},
+		}}},
+		"en-001": {DateFormats: map[string]ModelPattern{"short": {Value: "dd/MM/y"}}},
+		// en-AU inherits from en-001, and en-Latn-GB from en, as en-Latn isn't there.
+		"en-AU":      {HourFormat: "+HH.mm;-HH.mm"},
+		"en-Latn-GB": {GMTFormat: "UTC{0}"},
+		// The parent of sr-Latn is und.
+		"sr":      {Digits: "٠١٢٣٤٥٦٧٨٩", UTC: []string{"", "UTC"}},
+		"sr-Latn": {},
+	}, map[string]string{
+		"und": "und", "en": "en", "en-001": "en-001", "en-AU": "en-AU",
+		"en-Latn-GB": "en-Latn-GB", "sr": "sr", "sr-Latn": "sr-Latn",
 	})
-	test.RequireNoErr(t, err)
+	au := resolved["en-AU"]
+	test.RequireEqual(t, "+HH.mm;-HH.mm", au.HourFormat)
+	test.RequireEqual(t, "dd/MM/y", au.DateFormats["short"].Value)
+	test.RequireEqual(t, und.DateFormats["long"], au.DateFormats["long"])
+	test.RequireEqual(t, "Jan.", au.Months.Format.Wide["1"])
+	test.RequireEqual(t, "February", au.Months.Format.Wide["2"])
+	test.RequireEqual(t, "Jan", au.Months.Format.Abbreviated["1"])
+	test.RequireEqual(t, und.GMTFormat, au.GMTFormat)
 	gb := resolved["en-Latn-GB"]
-	test.RequireEqual(t, "+HH.mm;-HH.mm", gb.HourFormat)
-	test.RequireEqual(t, "Jan.", gb.Months.Wide["1"])
-	test.RequireEqual(t, "February", gb.Months.Wide["2"])
-	test.RequireEqual(t, "Jan", gb.Months.Abbreviated["1"])
-	test.RequireEqual(t, und.GMTFormat, gb.GMTFormat)
-	test.RequireEqual(t, und.Digits, gb.Digits)
-	test.RequireEqual(t, "٠١٢٣٤٥٦٧٨٩", resolved["de"].Digits)
-	test.RequireEqual(t, und.TimeFormats["short"], resolved["de"].TimeFormats["short"])
-	// UTC names are inherited as a pair, so de has no long name.
-	test.RequireDeepEqual(t, und.UTC, gb.UTC)
-	test.RequireDeepEqual(t, []string{"", "UTC"}, resolved["de"].UTC)
+	test.RequireEqual(t, "UTC{0}", gb.GMTFormat)
+	test.RequireEqual(t, "Jan.", gb.Months.Format.Wide["1"])
+	test.RequireEqual(t, und.DateFormats["short"], gb.DateFormats["short"])
+	test.RequireEqual(t, "٠١٢٣٤٥٦٧٨٩", resolved["sr"].Digits)
+	test.RequireEqual(t, und.Digits, resolved["sr-Latn"].Digits)
+	// UTC names are inherited as a pair.
+	test.RequireDeepEqual(t, und.UTC, au.UTC)
+	test.RequireDeepEqual(t, []string{"", "UTC"}, resolved["sr"].UTC)
+	test.RequireDeepEqual(t, und.UTC, resolved["sr-Latn"].UTC)
 	// The root locale keeps its own maps.
-	test.RequireEqual(t, "January", resolved["und"].Months.Wide["1"])
+	test.RequireEqual(t, "January", resolved["und"].Months.Format.Wide["1"])
 }
 
 // TestUnmarshalPattern ensures that a [ModelPattern] decodes from a string
@@ -277,41 +380,62 @@ func TestFieldsOf(t *testing.T) {
 	test.RequireErrContains(t, err, "unterminated quote")
 }
 
-// TestListOf ensures that [listOf] returns the list of names of each supported
-// field and fails on the others.
-func TestListOf(t *testing.T) {
-	for f, expect := range map[field]string{
-		{'G', 1}: "eras", {'G', 3}: "eras",
-		{'y', 1}: "", {'y', 2}: "", {'d', 2}: "", {'h', 1}: "", {'H', 2}: "",
-		{'m', 1}: "", {'s', 2}: "", {'z', 1}: "utc", {'z', 4}: "utc",
-		{'M', 1}: "", {'M', 2}: "", {'M', 3}: "monthsAbbr", {'M', 4}: "months",
-		{'E', 1}: "weekdaysAbbr", {'E', 3}: "weekdaysAbbr", {'E', 4}: "weekdays",
-		{'c', 4}: "weekdaysStandAlone",
-		{'a', 1}: "dayPeriods", {'B', 1}: "flexibleDayPeriods",
-	} {
-		actual, err := listOf(f)
-		test.RequireNoErr(t, err, "%c%d", f.letter, f.count)
-		test.RequireEqual(t, expect, actual, "%c%d", f.letter, f.count)
+// TestLocaleDataNames ensures that [localeData.names] returns the lists of names
+// that appendField of package datetime takes for fields.
+func TestLocaleDataNames(t *testing.T) {
+	var l localeData
+	f := func(t *testing.T, c byte, n int, expect *int) {
+		t.Helper()
+		test.RequireTrue(t, l.names(field{c, n}) == expect, "%c%d", c, n)
 	}
-	const unsupported = "GGGG yyyy MMMMM L ddd EEEEE c aaaa b BBBB K k hhh S zzzzz " +
-		"v Z O Q w e"
+
+	f(t, 'G', 1, &l.eras[abbreviated])
+	f(t, 'G', 4, &l.eras[wide])
+	f(t, 'G', 5, &l.eras[narrow])
+	f(t, 'M', 2, nil)
+	f(t, 'M', 3, &l.months[0][abbreviated])
+	f(t, 'L', 4, &l.months[1][wide])
+	f(t, 'E', 6, &l.weekdays[0][short])
+	f(t, 'e', 3, &l.weekdays[0][abbreviated])
+	f(t, 'c', 4, &l.weekdays[1][wide])
+	f(t, 'a', 1, &l.dayPeriods[abbreviated])
+	f(t, 'B', 5, &l.flexibleDayPeriods[narrow])
+	f(t, 'z', 4, &l.utc)
+	f(t, 'y', 4, nil)
+	f(t, 'O', 4, nil)
+}
+
+// TestCheckPattern ensures that [checkPattern] accepts the fields that package
+// datetime supports and fails on the others.
+func TestCheckPattern(t *testing.T) {
+	const supported = "G GGGG GGGGG y yy yyyy yyyyyyyyy M MM MMM MMMM MMMMM " +
+		"L LL LLL LLLL LLLLL d dd E EEE EEEE EEEEE EEEEEE eee eeeeee ccc cccccc " +
+		"a aaaa aaaaa B BBBB BBBBB h hh H HH K KK k kk m mm s ss " +
+		"S SSS SSSSSSSSS z zzzz O OOOO v vvvv"
+	for s := range strings.FieldsSeq(supported) {
+		_, err := checkPattern(s)
+		test.RequireNoErr(t, err, s)
+	}
+	const unsupported = "GGGGGG yyyyyyyyyy MMMMMM LLLLLL ddd EEEEEEE e ee c cc " +
+		"aaaaaa b BBBBBB hhh SSSSSSSSSS zzzzz OO vv Y u U r Q q w W D F g Z V X x A C"
 	for s := range strings.FieldsSeq(unsupported) {
-		_, err := listOf(field{s[0], len(s)})
+		_, err := checkPattern("'x' " + s)
 		test.RequireErrContains(t, err, "unsupported: field "+s)
 	}
 }
 
-// TestFlexibleDayPeriods ensures that [flexibleDayPeriods] names the day period
-// of each hour by the rules of the locale or of its nearest parent.
+// TestFlexibleDayPeriods ensures that [flexibleDayPeriods] names the day periods
+// of the hours and noon by the rules of the locale or its nearest parent.
 func TestFlexibleDayPeriods(t *testing.T) {
 	names := map[string]string{
-		"am": "AM", "pm": "PM", "midnight": "MN",
+		"am": "AM", "pm": "PM", "midnight": "MN", "noon": "NN",
 		"morning1": "M", "afternoon1": "A", "night1": "N",
 	}
 	periods, err := flexibleDayPeriods("zh-Hant", names, periods.Supplemental.RuleSets)
 	test.RequireNoErr(t, err)
-	// zh-Hant takes the rules of zh, without midnight. evening1 has no name.
-	test.RequireEqual(t, "N N N N N M M M M M M M A A A A A A A PM PM PM PM PM",
+	// zh-Hant takes the rules of zh, without midnight or noon. evening1 has no name.
+	test.RequireEqual(t,
+		"N N N N N M M M M M M M A A A A A A A PM PM PM PM PM A",
 		strings.Join(periods, " "))
 
 	// A locale without rules of its own or of its parents takes those of und.
@@ -320,11 +444,12 @@ func TestFlexibleDayPeriods(t *testing.T) {
 			"pm":     {From: "12:00", Before: "22:00"},
 			"night1": {From: "22:00", Before: "05:00"},
 			"am":     {From: "05:00", Before: "12:00"},
+			"noon":   {At: "12:00"},
 		},
 	})
 	test.RequireNoErr(t, err)
 	test.RequireEqual(t,
-		"N N N N N AM AM AM AM AM AM AM PM PM PM PM PM PM PM PM PM PM N N",
+		"N N N N N AM AM AM AM AM AM AM PM PM PM PM PM PM PM PM PM PM N N NN",
 		strings.Join(periods, " "))
 
 	// A period may last all day.
@@ -332,7 +457,7 @@ func TestFlexibleDayPeriods(t *testing.T) {
 		"en": {"night1": {From: "00:00", Before: "24:00"}},
 	})
 	test.RequireNoErr(t, err)
-	test.RequireEqual(t, strings.Repeat("N ", 23)+"N", strings.Join(periods, " "))
+	test.RequireEqual(t, strings.Repeat("N ", 24)+"N", strings.Join(periods, " "))
 }
 
 // TestFlexibleDayPeriodsErr ensures that [flexibleDayPeriods] fails on rules
@@ -353,8 +478,8 @@ func TestFlexibleDayPeriodsErr(t *testing.T) {
 	_, err = flexibleDayPeriods("zh", map[string]string{"pm": "PM"},
 		periods.Supplemental.RuleSets)
 	test.RequireErrContains(t, err, "no name of day period night1 or am")
-	f(t, map[string]ModelDayPeriodRule{"am": am, "pm": pm, "noon": {At: "12:00"}},
-		"unsupported: day period noon at 12:00")
+	f(t, map[string]ModelDayPeriodRule{"am": am, "pm": pm, "noon": {At: "13:00"}},
+		"unsupported: day period noon at 13:00")
 	f(t, map[string]ModelDayPeriodRule{"am": am}, "no day period at 12:00")
 	f(t, map[string]ModelDayPeriodRule{
 		"am": am, "pm": pm, "night1": {From: "22:00", Before: "02:00"},
@@ -423,12 +548,20 @@ func TestGenerateErrData(t *testing.T) {
 		test.RequireErrContains(t, err, expect)
 	}
 	file := func(s string) *fstest.MapFile { return &fstest.MapFile{Data: []byte(s)} }
+	periods := file("{}")
+	timeData := file(`{"supplemental": {"timeData": {"US": {"_preferred": "h"}}}}`)
 
 	f(t, fstest.MapFS{}, "open dayPeriods.json")
 	f(t, fstest.MapFS{"dayPeriods.json": file("{")}, "dayPeriods.json: unexpected end")
-	f(t, fstest.MapFS{"dayPeriods.json": file("{}")}, "open dates.json")
-	f(t, fstest.MapFS{"dayPeriods.json": file("{}"), "dates.json": file("{")},
-		"dates.json: unexpected end")
-	f(t, fstest.MapFS{"dayPeriods.json": file("{}"), "dates.json": file("{}")},
-		"no dates of the root locale und")
+	f(t, fstest.MapFS{"dayPeriods.json": periods}, "open timeData.json")
+	f(t, fstest.MapFS{"dayPeriods.json": periods, "timeData.json": file("{")},
+		"timeData.json: unexpected end")
+	f(t, fstest.MapFS{"dayPeriods.json": periods, "timeData.json": timeData},
+		"open dates.json")
+	f(t, fstest.MapFS{
+		"dayPeriods.json": periods, "timeData.json": timeData, "dates.json": file("{"),
+	}, "dates.json: unexpected end")
+	f(t, fstest.MapFS{
+		"dayPeriods.json": periods, "timeData.json": timeData, "dates.json": file("{}"),
+	}, "no dates of the root locale und")
 }

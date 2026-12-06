@@ -53,3 +53,30 @@ func ExampleTime_utc() {
 	// fr "23:04:05 temps universel coordonné" "23:04:05 TU"
 	// ja "23時04分05秒 協定世界時" "23:04:05 UTC"
 }
+
+func ExampleSkeleton() {
+	t := time.Date(2026, time.December, 5, 15, 4, 5, 0, time.UTC)
+	for _, tag := range []string{"en", "en-GB", "de", "ja"} {
+		l := locale.MustParse(tag)
+		for _, skeleton := range []string{"yMMMd", "MMMMEEEEd", "jm"} {
+			f, err := datetime.Skeleton(l, skeleton)
+			if err != nil {
+				panic(err)
+			}
+			fmt.Printf("%s %s %q\n", tag, skeleton, f.Format(t))
+		}
+	}
+	// Output:
+	// en yMMMd "Dec 5, 2026"
+	// en MMMMEEEEd "Saturday, December 5"
+	// en jm "3:04\u202fPM"
+	// en-GB yMMMd "5 Dec 2026"
+	// en-GB MMMMEEEEd "Saturday 5 December"
+	// en-GB jm "15:04"
+	// de yMMMd "5. Dez. 2026"
+	// de MMMMEEEEd "Samstag, 5. Dezember"
+	// de jm "15:04"
+	// ja yMMMd "2026年12月5日"
+	// ja MMMMEEEEd "12月5日土曜日"
+	// ja jm "15:04"
+}

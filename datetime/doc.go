@@ -5,18 +5,38 @@
 //	datetime.Date(de, datetime.Full).Format(t) // Samstag, 5. Dezember 2026
 //	datetime.Time(de, datetime.Full).Format(t) // 15:04:05 GMT+01:00
 //
-// Formats use the Gregorian calendar and the default digits of the locale,
-// such as Arabic-Indic digits in ar-EG. They ignore the keywords ca, hc and nu
-// of a tag, and the calendars that some regions prefer, such as Buddhist in Thailand.
+// [Skeleton] picks formats by [skeleton], as ICU message arguments such as
+// {t, date, ::yMMMdjm} do:
 //
-// The full and long time formats write UTC by name, such as Coordinated Universal
-// Time in English, if the zone abbreviation of a time is UTC, as with [time.Time.UTC].
-// They write other zones as offsets from GMT, such as GMT-08:00, as CLDR does
-// for zones without a name. Zone names, such as Pacific Standard Time,
-// would take megabytes.
+//	f, _ := datetime.Skeleton(de, "yMMMdjm")
+//	f.Format(t) // 5. Dez. 2026, 15:04
+//
+// Formats use the Gregorian calendar and the digits of the [default numbering system]
+// of a locale, such as Arabic-Indic digits in ar-EG. They ignore the keywords
+// [ca], [hc], [nu] and [rg] of a tag, and the [calendars that regions prefer],
+// such as Buddhist in Thailand. [Fractions of seconds] keep their digits past
+// milliseconds, where ICU writes zeros.
+//
+// The [zone fields] z and zzzz, as in the full and long time formats, write UTC
+// by name, such as Coordinated Universal Time in English, if the zone abbreviation
+// of a time is UTC, as with [time.Time.UTC]. Otherwise they write
+// the [localized GMT format], such as GMT-08:00, as CLDR does for zones without
+// a name. So do the fields O and v, always. [Zone names], such as Pacific Standard
+// Time, would take megabytes.
 //
 // Based on [CLDR 49].
 //
 // [date and time formats]: https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns
+// [skeleton]: https://www.unicode.org/reports/tr35/tr35-dates.html#Matching_Skeletons
+// [default numbering system]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Default_Numbering_System
+// [ca]: https://www.unicode.org/reports/tr35/#Unicode_Calendar_Identifier
+// [hc]: https://www.unicode.org/reports/tr35/#UnicodeHourCycleIdentifier
+// [nu]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems
+// [rg]: https://www.unicode.org/reports/tr35/#Region_Override
+// [calendars that regions prefer]: https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Preference_Data
+// [Fractions of seconds]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-second
+// [zone fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-zone
+// [localized GMT format]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology
+// [Zone names]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names
 // [CLDR 49]: https://www.unicode.org/cldr/charts/49/by_type/date_&_time.gregorian.html
 package datetime
