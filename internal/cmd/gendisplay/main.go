@@ -448,7 +448,7 @@ func patternOf(p ModelPattern) (pattern, error) {
 			errUnsupported, p.Locale, p.Separator)
 	}
 	// As in ICU, a locale pattern with （ gets fullwidth brackets.
-	return pattern{open, close, sep, strings.Contains(p.Locale, "（")}, nil
+	return pattern{open, close, sep, strings.Contains(p.Locale, "\uff08")}, nil
 }
 
 // resolve completes the names of each locale with those of its parents by truncation.

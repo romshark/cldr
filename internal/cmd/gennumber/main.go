@@ -665,7 +665,7 @@ func zeroDigit(name string, systems *ModelNumberingSystems) (rune, error) {
 		return 0, fmt.Errorf("no numeric numbering system %q", name)
 	}
 	if system.Digits == hanidec {
-		return '〇', nil
+		return '\u3007', nil // '〇'
 	}
 	zero, _ := utf8.DecodeRuneInString(system.Digits)
 	i := 0

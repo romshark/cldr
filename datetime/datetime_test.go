@@ -48,12 +48,12 @@ func TestFormats(t *testing.T) {
 		tag := locale.MustParse(fields[1])
 		for l := Full; l <= Short; l++ {
 			// Node writes U+202F NARROW NO-BREAK SPACE as a space.
-			date := strings.ReplaceAll(Date(tag, l).Format(tm), " ", " ")
+			date := strings.ReplaceAll(Date(tag, l).Format(tm), "\u202f", " ")
 			test.RequireEqual(t,
 				fields[2+l],
 				date,
 				"%s %s date at %s", tag, lengthNames[l], fields[0])
-			tim := strings.ReplaceAll(Time(tag, l).Format(tm), " ", " ")
+			tim := strings.ReplaceAll(Time(tag, l).Format(tm), "\u202f", " ")
 			test.RequireEqual(t,
 				fields[6+l],
 				tim,
@@ -97,7 +97,7 @@ func TestDate(t *testing.T) {
 	f(t, "und", Full, dec5, "2026 M12 5, Sat")
 	f(t, "und", Short, dec5, "2026-12-05")
 	f(t, "ady", Full, dec5, "2026 тыгъэгъазэм 5, шэмбэт")
-	f(t, "be-tarask", Full, dec5, "субота, 5 снежня 2026 г.")
+	f(t, "be-tarask", Full, dec5, "субота, 5 снежня 2026\u202fг.")
 	// Tags without data take that of their parents, which for zh-TW is zh.
 	f(t, "de-CH-1996", Full, dec5, "Samstag, 5. Dezember 2026")
 	f(t, "en-150-u-hc-h12", Short, dec5, "05/12/2026")
@@ -181,24 +181,24 @@ func TestTime(t *testing.T) {
 			time.FixedZone("PST", offset))
 	}
 
-	f(t, "en", Full, at(15, 4, -8*3600), "3:04:05 PM GMT-08:00")
-	f(t, "en", Long, at(15, 4, -8*3600), "3:04:05 PM GMT-8")
-	f(t, "en", Medium, at(15, 4, -8*3600), "3:04:05 PM")
-	f(t, "en", Short, at(15, 4, -8*3600), "3:04 PM")
-	f(t, "en", Short, at(0, 5, 0), "12:05 AM")
-	f(t, "en", Short, at(12, 5, 0), "12:05 PM")
+	f(t, "en", Full, at(15, 4, -8*3600), "3:04:05\u202fPM GMT-08:00")
+	f(t, "en", Long, at(15, 4, -8*3600), "3:04:05\u202fPM GMT-8")
+	f(t, "en", Medium, at(15, 4, -8*3600), "3:04:05\u202fPM")
+	f(t, "en", Short, at(15, 4, -8*3600), "3:04\u202fPM")
+	f(t, "en", Short, at(0, 5, 0), "12:05\u202fAM")
+	f(t, "en", Short, at(12, 5, 0), "12:05\u202fPM")
 	f(t, "de", Full, at(15, 4, 3600), "15:04:05 GMT+01:00")
 	f(t, "und", Full, at(15, 4, 0), "15:04:05 GMT+00:00")
 	f(t, "ar-EG", Full, at(15, 4, 3600), "٣:٠٤:٠٥ م غرينتش+٠١:٠٠")
-	f(t, "en", Full, at(15, 4, 0), "3:04:05 PM GMT+00:00")
-	f(t, "en", Long, at(15, 4, 0), "3:04:05 PM GMT+0")
-	f(t, "en", Long, at(15, 4, -30*60), "3:04:05 PM GMT-0:30")
-	f(t, "en", Full, at(15, 4, 12*3600+45*60), "3:04:05 PM GMT+12:45")
-	f(t, "en", Long, at(15, 4, 12*3600+45*60), "3:04:05 PM GMT+12:45")
+	f(t, "en", Full, at(15, 4, 0), "3:04:05\u202fPM GMT+00:00")
+	f(t, "en", Long, at(15, 4, 0), "3:04:05\u202fPM GMT+0")
+	f(t, "en", Long, at(15, 4, -30*60), "3:04:05\u202fPM GMT-0:30")
+	f(t, "en", Full, at(15, 4, 12*3600+45*60), "3:04:05\u202fPM GMT+12:45")
+	f(t, "en", Long, at(15, 4, 12*3600+45*60), "3:04:05\u202fPM GMT+12:45")
 	// Before about 1900, zones used local mean time, whose offsets have seconds.
-	f(t, "en", Full, at(15, 4, -(16*60+8)), "3:04:05 PM GMT-00:16:08")
-	f(t, "en", Long, at(15, 4, -(16*60+8)), "3:04:05 PM GMT-0:16:08")
-	f(t, "en", Long, at(15, 4, 3600+1), "3:04:05 PM GMT+1:00:01")
+	f(t, "en", Full, at(15, 4, -(16*60+8)), "3:04:05\u202fPM GMT-00:16:08")
+	f(t, "en", Long, at(15, 4, -(16*60+8)), "3:04:05\u202fPM GMT-0:16:08")
+	f(t, "en", Long, at(15, 4, 3600+1), "3:04:05\u202fPM GMT+1:00:01")
 	f(t, "fi", Full, at(15, 4, -3*3600-30*60), "15.04.05 UTC-03.30")
 	f(t, "am", Full, at(15, 4, 3600), "3:04:05 ከሰዓት ጂ ኤም ቲ+0100")
 	// As in ICU, GMT-3 lacks the suffix of the offset in he.
@@ -208,8 +208,8 @@ func TestTime(t *testing.T) {
 	// Of the zones with offset 0, only UTC has names. The parent of az-Cyrl is und,
 	// so it lacks the long name of az.
 	utc := time.Date(2026, time.December, 5, 15, 4, 5, 0, time.UTC)
-	f(t, "en", Full, utc, "3:04:05 PM Coordinated Universal Time")
-	f(t, "en", Long, utc, "3:04:05 PM UTC")
+	f(t, "en", Full, utc, "3:04:05\u202fPM Coordinated Universal Time")
+	f(t, "en", Long, utc, "3:04:05\u202fPM UTC")
 	f(t, "fr", Long, utc, "15:04:05 TU")
 	f(t, "de", Full, at(15, 4, 3600).UTC(), "14:04:05 Koordinierte Weltzeit")
 	f(t, "de", Full, utc.In(time.FixedZone("UTC", 0)), "15:04:05 Koordinierte Weltzeit")

@@ -201,8 +201,8 @@ func TestZeroDigit(t *testing.T) {
 		test.RequireEqual(t, expect, zero, name)
 	}
 
-	f(t, "arab", '٠')
-	f(t, "hanidec", '〇')
+	f(t, "arab", '\u0660')
+	f(t, "hanidec", '\u3007')
 	var short ModelNumberingSystems
 	short.Supplemental.NumberingSystems = map[string]ModelNumberingSystem{
 		"short": {Digits: "012345678", Type: "numeric"},
@@ -285,9 +285,9 @@ func TestResolve(t *testing.T) {
 			"symbols": map[string]any{"group": "'"},
 		}}},
 		"en-IN": {"minimumGroupingDigits": "2"},
-	}, map[string]any{"arab": map[string]any{"symbols": map[string]any{"decimal": "٫"}}},
+	}, map[string]any{"arab": map[string]any{"symbols": map[string]any{"decimal": "\u066b"}}},
 		map[string]map[string]any{
-			"en-001": {"arab": map[string]any{"symbols": map[string]any{"group": "٬"}}},
+			"en-001": {"arab": map[string]any{"symbols": map[string]any{"group": "\u066c"}}},
 			// A locale that numbers.json lacks.
 			"en-AU": {"thai": map[string]any{"decimalFormat": "0"}},
 		})
@@ -299,8 +299,8 @@ func TestResolve(t *testing.T) {
 			DecimalFormat: "#,##0.###",
 		}
 	}
-	arab := ModelSystem{Symbols: map[string]string{"decimal": "٫"}}
-	arab001 := ModelSystem{Symbols: map[string]string{"decimal": "٫", "group": "٬"}}
+	arab := ModelSystem{Symbols: map[string]string{"decimal": "\u066b"}}
+	arab001 := ModelSystem{Symbols: map[string]string{"decimal": "\u066b", "group": "\u066c"}}
 	test.RequireDeepEqual(t, map[string]ModelLocale{
 		"und": {
 			MinimumGroupingDigits: "1", DefaultNumberingSystem: "latn",
@@ -367,7 +367,7 @@ func TestNumbersOf(t *testing.T) {
 		s.CompactShort = map[string]string{"1000-count-other": "0K"}
 	})
 	ar = with(ar, "arab", func(s *ModelSystem) {
-		s.Symbols = map[string]string{"decimal": "٫", "group": "٬"}
+		s.Symbols = map[string]string{"decimal": "\u066b", "group": "\u066c"}
 		s.PercentFormat = "#,##0 %"
 	})
 	g := newGenerator(t, map[string]ModelLocale{"und": root("0.###"), "ar": ar})
@@ -381,9 +381,9 @@ func TestNumbersOf(t *testing.T) {
 		return n
 	}
 
-	n := f(t, "", '٠', "٫", "#,##0 %")
+	n := f(t, "", '\u0660', "\u066b", "#,##0 %")
 	test.RequireDeepEqual(t, ModelSymbols{
-		Decimal: "٫", Group: "٬", CurrencyDecimal: "٫", CurrencyGroup: "٬",
+		Decimal: "\u066b", Group: "\u066c", CurrencyDecimal: "\u066b", CurrencyGroup: "\u066c",
 		PercentSign: "٪", MinusSign: "\u2212", Infinity: "∞", NaN: "NaN",
 	}, n.skeleton.symbols)
 	test.RequireEqual(t, "\u2212", n.decimal.negPrefix)
@@ -391,18 +391,18 @@ func TestNumbersOf(t *testing.T) {
 		{{3, 5, "0K"}}, {{3, 5, "0K"}}, nil,
 	}, n.skeleton.compact)
 	// In arab, the accounting format of root aliases its currency format.
-	n = f(t, "arab", '٠', "٫", "#,##0 %")
+	n = f(t, "arab", '\u0660', "\u066b", "#,##0 %")
 	test.RequireEqual(t, n.currency, n.accounting)
-	f(t, "native", '٠', "٫", "#,##0 %")
+	f(t, "native", '\u0660', "\u066b", "#,##0 %")
 	n = f(t, "latn", '0', ",", "#,##0%")
 	test.RequireEqual(t, "(¤", n.accounting.negPrefix)
 	test.RequireEqual(t, ")", n.accounting.negSuffix)
 	// traditio names roman, which is algorithmic.
 	f(t, "traditio", '0', ",", "#,##0%")
 	// ar has no finance numbering system.
-	f(t, "finance", '٠', "٫", "#,##0 %")
+	f(t, "finance", '\u0660', "\u066b", "#,##0 %")
 	// ar has no data in thai.
-	f(t, "thai", '๐', ",", "#,##0%")
+	f(t, "thai", '\u0e50', ",", "#,##0%")
 }
 
 // TestNumbersOfCurrencies ensures that, as in ICU, a currency takes its pattern
@@ -465,10 +465,10 @@ func TestNumbersOfCurrencies(t *testing.T) {
 // the keyword nu as package number does.
 func TestFind(t *testing.T) {
 	latn := &numbers{decimal: format{zero: '0'}}
-	arab := &numbers{decimal: format{zero: '٠'}}
+	arab := &numbers{decimal: format{zero: '\u0660'}}
 	arLatn := &numbers{decimal: format{zero: '0', decimal: "."}}
 	svArab := &numbers{decimal: format{zero: '0', decimal: ","}}
-	native := &numbers{decimal: format{zero: '๐'}}
+	native := &numbers{decimal: format{zero: '\u0e50'}}
 	g := newGenerator(t, map[string]ModelLocale{"und": root("0")})
 	g.keys = map[string]*numbers{
 		"und": latn, "ar": arab, "ar-u-nu-latn": arLatn, "sv-u-nu-arab": svArab,
@@ -485,10 +485,10 @@ func TestFind(t *testing.T) {
 	f(t, "ar-EG", "arab", arab)
 	// The data of a key with -u-nu- has the digits of latn, which find replaces.
 	f(t, "ar-EG", "latn", arLatn.withZero('0'))
-	f(t, "sv-SE", "arab", svArab.withZero('٠'))
+	f(t, "sv-SE", "arab", svArab.withZero('\u0660'))
 	f(t, "en", "latn", latn)
 	// The data in latn with the digits of arab.
-	f(t, "en", "arab", latn.withZero('٠'))
+	f(t, "en", "arab", latn.withZero('\u0660'))
 	f(t, "th-TH", "native", native)
 	f(t, "ar", "native", arab)
 	f(t, "en", "finance", latn)
@@ -500,12 +500,12 @@ func TestFind(t *testing.T) {
 // TestWithZero ensures that [numbers.withZero] sets the digits of every format.
 func TestWithZero(t *testing.T) {
 	n := &numbers{currencies: []currencyFormat{{"EUR", format{zero: '0'}}}}
-	m := n.withZero('٠')
+	m := n.withZero('\u0660')
 	test.RequireDeepEqual(t, &numbers{
-		decimal: format{zero: '٠'}, percent: format{zero: '٠'},
-		currency: format{zero: '٠'}, accounting: format{zero: '٠'},
-		currencies: []currencyFormat{{"EUR", format{zero: '٠'}}},
-		skeleton:   skeleton{zero: '٠'},
+		decimal: format{zero: '\u0660'}, percent: format{zero: '\u0660'},
+		currency: format{zero: '\u0660'}, accounting: format{zero: '\u0660'},
+		currencies: []currencyFormat{{"EUR", format{zero: '\u0660'}}},
+		skeleton:   skeleton{zero: '\u0660'},
 	}, m)
 	test.RequireEqual(t, '0', n.currencies[0].format.zero)
 }
@@ -526,7 +526,7 @@ func TestWrite(t *testing.T) {
 	es.Currencies = map[string]ModelCurrencyFormat{"USD": {Decimal: ","}}
 	// ar has the digits of arab by default, and th those of thai natively.
 	ar := with(localeOf("0.###"), "arab", func(s *ModelSystem) {
-		s.Symbols = map[string]string{"decimal": "٫"}
+		s.Symbols = map[string]string{"decimal": "\u066b"}
 	})
 	ar.DefaultNumberingSystem = "arab"
 	th := with(localeOf("#,##0.###"), "thai", func(s *ModelSystem) {})

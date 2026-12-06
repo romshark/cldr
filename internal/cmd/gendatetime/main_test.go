@@ -278,7 +278,7 @@ func TestWriteErr(t *testing.T) {
 	delete(bad.DateTimeFormats, "medium")
 	f(t, map[string]ModelDates{"und": bad}, "und: no date-time formats medium")
 	bad = root()
-	bad.Decimals = map[string]string{"arab": "٫"}
+	bad.Decimals = map[string]string{"arab": "\u066b"}
 	f(t, map[string]ModelDates{"und": bad}, "no decimal separators of latn")
 
 	bad = root()
@@ -548,9 +548,9 @@ func TestZoneOf(t *testing.T) {
 		prefix: "GMT",
 		pos:    offsetFormat{"+", ":", ""}, neg: offsetFormat{"-", ":", ""},
 	})
-	f(t, "{0} GMT", "+H.mm;−H.mm", zone{
+	f(t, "{0} GMT", "+H.mm;\u2212H.mm", zone{
 		suffix: " GMT",
-		pos:    offsetFormat{"+", ".", ""}, neg: offsetFormat{"−", ".", ""},
+		pos:    offsetFormat{"+", ".", ""}, neg: offsetFormat{"\u2212", ".", ""},
 	})
 	f(t, "UTC{0}", "+HHmm;-HHmm", zone{
 		prefix: "UTC",

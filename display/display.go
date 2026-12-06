@@ -131,10 +131,10 @@ func (n Namer) appendName(b []byte, start int, p *pattern, code string) ([]byte,
 			r = '['
 		case r == ')' && !p.fullwidth:
 			r = ']'
-		case r == '（' && p.fullwidth:
-			r = '［'
-		case r == '）' && p.fullwidth:
-			r = '］'
+		case r == '\uff08' && p.fullwidth: // '（'
+			r = '\uff3b' // '［'
+		case r == '\uff09' && p.fullwidth: // '）'
+			r = '\uff3d' // '］'
 		}
 		b = utf8.AppendRune(b, r)
 	}

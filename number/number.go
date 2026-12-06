@@ -312,7 +312,7 @@ type numberingSystem struct {
 
 // appendDigit appends the ASCII digit c in the digits that start at zero.
 func appendDigit(dst []byte, zero rune, c byte) []byte {
-	if zero == '〇' {
+	if zero == '\u3007' { // '〇'
 		return appendHanidec(dst, c)
 	}
 	return utf8.AppendRune(dst, zero+rune(c-'0'))
@@ -560,7 +560,7 @@ func (f Format) appendAffix(dst []byte, a string, isPrefix, digit bool) []byte {
 // appendCurrencyAffix is [Format.appendAffix] for a currency format.
 func (f Format) appendCurrencyAffix(dst []byte, a string, isPrefix, digit bool) []byte {
 	// Currency spacing needs [:digit:], which the digits of hanidec aren't.
-	digit = digit && f.zero() != '〇'
+	digit = digit && f.zero() != '\u3007' // '〇'
 	// The affixes are too short for strings.Cut to find ¤ faster.
 	i := 0
 	for i < len(a)-1 && a[i:i+2] != "¤" {
@@ -667,7 +667,7 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 			switch {
 			case ascii:
 				dst = append(dst, c)
-			case zero != '〇':
+			case zero != '\u3007': // '〇'
 				dst = utf8.AppendRune(dst, zero+rune(c-'0'))
 			default:
 				dst = appendHanidec(dst, c)
@@ -712,7 +712,7 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 				switch {
 				case ascii:
 					dst = append(dst, c)
-				case zero != '〇':
+				case zero != '\u3007': // '〇'
 					dst = utf8.AppendRune(dst, zero+rune(c-'0'))
 				default:
 					dst = appendHanidec(dst, c)

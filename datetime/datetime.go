@@ -497,7 +497,7 @@ func (l *localeData) appendInt(dst []byte, n, width int) []byte {
 
 // appendDigits appends the ASCII digits ascii in the digits of l.
 func (l *localeData) appendDigits(dst, ascii []byte) []byte {
-	if l.zero == '〇' {
+	if l.zero == '\u3007' { // '〇'
 		// The digits of hanidec aren't consecutive, and each takes 3 bytes.
 		for _, c := range ascii {
 			i := 3 * int(c-'0')

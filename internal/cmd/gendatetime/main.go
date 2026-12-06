@@ -995,7 +995,7 @@ func monthKeys() []string {
 // that ICU has from the CLDR XML and cldr-json lacks. It leaves out oc-ES,
 // for which ICU 79 has "." in 44 numbering systems besides latn.
 var icuDecimals = map[string]map[string]string{
-	"und":     {"arab": "٫", "arabext": "٫"},
+	"und":     {"arab": "\u066b", "arabext": "\u066b"}, // "٫"
 	"az":      {"arabext": ","},
 	"ha":      {"arab": ".", "arabext": "."},
 	"mn":      {"mong": ","},
