@@ -73,6 +73,16 @@ func ExampleFormat_WithFractionDigits() {
 	// 1,234.57
 }
 
+func ExampleFormat_WithGrouping() {
+	es := number.Decimal(locale.MustParse("es"))
+	a, _ := es.Format(1234)
+	b, _ := es.WithGrouping(3, 0, 1).Format(1234)
+	c, _ := es.WithGrouping(3, 2, 1).Format(1234567)
+	d, _ := es.WithGrouping(0, 0, 0).Format(1234567)
+	fmt.Println(a, b, c, d)
+	// Output: 1234 1.234 12.34.567 1234567
+}
+
 func ExampleFormat_Format() {
 	type celsius float64
 	f := number.Decimal(locale.MustParse("en")).WithFractionDigits(0, 9)

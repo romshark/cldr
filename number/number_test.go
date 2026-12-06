@@ -162,7 +162,7 @@ func TestWithSymbol(t *testing.T) {
 	// fraction has no integer digits next to the prefix.
 	fraction := newFormat(&format{
 		posPrefix: "¤", negPrefix: "-¤", decimal: ".", zero: '0',
-		currency: true, minFrac: 2, maxFrac: 2,
+		currency: true, layout: newLayout(2, 2, 0, 0, 0),
 	})
 	f := func(t *testing.T, f Format, symbol string, x float64, expect string) {
 		t.Helper()
@@ -228,6 +228,37 @@ func TestWithFractionDigits(t *testing.T) {
 	// Out of range.
 	f(t, -1, 30, 1e-19, "0")
 	f(t, 5, 2, 1.5, "1.50000")
+}
+
+// TestWithGrouping ensures that [Format.WithGrouping] sets group sizes and minimum.
+func TestWithGrouping(t *testing.T) {
+	f := func(t *testing.T, tag string, p, s, m int, x float64, expect string) {
+		t.Helper()
+		format := Decimal(locale.MustParse(tag)).WithGrouping(p, s, m)
+		test.RequireEqual(t,
+			expect,
+			str(format.FormatFloat(x)),
+			"%s %d %d %d", tag, p, s, m)
+	}
+
+	f(t, "en", 3, 2, 1, 1234567.5, "12,34,567.5")
+	f(t, "en", 3, 0, 1, 1234567, "1,234,567")
+	f(t, "en", 0, 0, 0, 1234567, "1234567")
+	f(t, "en", 4, 4, 1, 1234567, "123,4567")
+	f(t, "en", 3, 3, 3, 12345, "12345")
+	f(t, "en", 3, 3, 3, 123456, "123,456")
+	// They replace the Indian grouping of hi and the minimum grouping digits of es.
+	f(t, "hi", 3, 3, 1, 1234567, "1,234,567")
+	f(t, "es", 3, 3, 1, 1234, "1.234")
+	f(t, "ar-EG", 3, 2, 1, 1234567, "١٢٬٣٤٬٥٦٧")
+	// Out of range.
+	f(t, "en", -1, 3, 1, 1234567, "1234567")
+	f(t, "en", 300, 3, 1, 1234567, "1234567")
+	f(t, "en", 3, -1, 0, 1234, "1,234")
+
+	test.RequireEqual(t, "1,234", str(Format{}.WithGrouping(3, 3, 1).FormatInt(1234)))
+	c := Currency(locale.MustParse("en"), currency.USD).WithGrouping(0, 0, 0)
+	test.RequireEqual(t, "-$1234.50", str(c.FormatFloat(-1234.5)))
 }
 
 // TestFormatInt ensures that [Format.FormatInt] and [Format.FormatUint]
@@ -441,7 +472,7 @@ func requireFloat[T float32 | float64](
 		test.RequireEqual(t, expect, o, "%v: %s", x, b)
 	}
 	shortest := strconv.FormatFloat(x64, 'f', -1, bitSize)
-	if _, frac, _ := strings.Cut(shortest, "."); len(frac) <= int(f.maxFrac) {
+	if _, frac, _ := strings.Cut(shortest, "."); len(frac) <= f.layout.maxFrac() {
 		y, err := strconv.ParseFloat(s, bitSize)
 		test.RequireNoErr(t, err, "%v: %s", x, b)
 		test.RequireEqual(t, x64, y, "%s", b)

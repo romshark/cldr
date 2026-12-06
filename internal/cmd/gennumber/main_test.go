@@ -308,6 +308,10 @@ func TestWriteErr(t *testing.T) {
 	bad = und
 	bad.PercentFormat = "0‰"
 	f(t, map[string]ModelNumbers{"und": bad}, `und: percent format "0‰"`)
+	// The layout of package number holds sizes up to 255.
+	bad = und
+	bad.DecimalFormat = "0." + strings.Repeat("#", 256)
+	f(t, map[string]ModelNumbers{"und": bad}, "format sizes [0 256 0 0 1] out of range")
 }
 
 // TestGenerateErrData ensures that [generate] fails on a missing or malformed file.

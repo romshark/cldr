@@ -9,1549 +9,1549 @@ var formats = [...]format{
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "пчъагъэп", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "пчъагъэп", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "пчъагъэп", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "¤", negPrefix: "-", negSuffix: "¤",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "በቁጥር\u00a0ሊገለጽ\u00a0የማይችል", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "በቁጥር\u00a0ሊገለጽ\u00a0የማይችል", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ".", group: ",", nan: "በቁጥር\u00a0ሊገለጽ\u00a0የማይችል", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "\u200e-", negSuffix: "",
 		decimal: ".", group: ",", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u200e%\u200e", negPrefix: "\u200e-", negSuffix: "\u200e%\u200e",
 		decimal: ".", group: ",", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "\u200f", posSuffix: "\u00a0¤", negPrefix: "\u200f\u200e-", negSuffix: "\u00a0¤",
 		decimal: ".", group: ",", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "\u061c-", negSuffix: "",
 		decimal: "٫", group: "٬", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '\u0660',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "٪\u061c", negPrefix: "\u061c-", negSuffix: "٪\u061c",
 		decimal: "٫", group: "٬", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '\u0660',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "\u200f", posSuffix: "\u00a0¤", negPrefix: "\u061c-\u200f", negSuffix: "\u00a0¤",
 		decimal: "٫", group: "٬", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '\u0660',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "\u200e-", negSuffix: "",
 		decimal: ",", group: ".", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u200e%\u200e", negPrefix: "\u200e-", negSuffix: "\u200e%\u200e",
 		decimal: ",", group: ".", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "\u200f", posSuffix: "\u00a0¤", negPrefix: "\u200f\u200e-", negSuffix: "\u00a0¤",
 		decimal: ",", group: ".", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x102030000, // 0, 0, 3, 2, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: ".", nan: "ND", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: ".", nan: "ND", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: ".", nan: "ND", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "һан\u00a0түгел", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "һан\u00a0түгел", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "һан\u00a0түгел", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x203030300, // 0, 3, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x203030000, // 0, 0, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "¤", negPrefix: "-", negSuffix: "¤",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x203030000, // 0, 0, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "%\u00a0", posSuffix: "", negPrefix: "%\u00a0-", negSuffix: "",
 		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 2, secondary: 2, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x102020000, // 0, 0, 2, 2, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "¤\u00a0-", negSuffix: "",
 		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "¤", negPrefix: "-", negSuffix: "¤",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x102030000, // 0, 0, 3, 2, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\U00011136',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\U00011136',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "¤", negPrefix: "-", negSuffix: "¤",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\U00011136',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "Терхьаш\u00a0дац", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
 		decimal: ".", group: ",", nan: "Терхьаш\u00a0дац", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ".", group: ",", nan: "Терхьаш\u00a0дац", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "\u200f-", negSuffix: "",
 		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u0660',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0٪", negPrefix: "\u200f-", negSuffix: "\u00a0٪",
 		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u0660',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u200f-", negSuffix: "\u00a0¤",
 		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u0660',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "хисеп\u00a0мар", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
 		decimal: ",", group: "\u00a0", nan: "хисеп\u00a0мар", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "хисеп\u00a0мар", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "¤-", negSuffix: "",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "¤", negPrefix: "-", negSuffix: "¤",
 		decimal: ".", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "ཨང་མད", infinity: "གྲངས་མེད", zero: '\u0f20',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
 		decimal: ".", group: ",", nan: "ཨང་མད", infinity: "གྲངས་མེད", zero: '\u0f20',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x102030000, // 0, 0, 3, 2, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ".", group: ",", nan: "ཨང་མད", infinity: "གྲངས་མེད", zero: '\u0f20',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "mnn", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 3, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x303030300, // 0, 3, 3, 3, 3
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "mnn", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 3, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x303030000, // 0, 0, 3, 3, 3
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ".", group: ",", nan: "mnn", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 3, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x303030202, // 2, 2, 3, 3, 3
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "¤\u00a0-", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u202f¤", negPrefix: "-", negSuffix: "\u202f¤",
 		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x203030300, // 0, 3, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x203030000, // 0, 0, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "¤-", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "−", negSuffix: "\u00a0¤",
 		decimal: ".", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "−", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "−", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x203030300, // 0, 3, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "−", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x203030000, // 0, 0, 3, 3, 2
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "−¤\u00a0", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "−", negSuffix: "\u00a0¤",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "−", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "%\u00a0", posSuffix: "", negPrefix: "−%\u00a0", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "\u200e−", negSuffix: "",
 		decimal: "٫", group: "٬", nan: "ناعدد", infinity: "∞", zero: '\u06f0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "٪", negPrefix: "\u200e−", negSuffix: "٪",
 		decimal: "٫", group: "٬", nan: "ناعدد", infinity: "∞", zero: '\u06f0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "\u200e¤", posSuffix: "", negPrefix: "\u200e−\u200e¤", negSuffix: "",
 		decimal: "٫", group: "٬", nan: "ناعدد", infinity: "∞", zero: '\u06f0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u200e−¤\u00a0", negSuffix: "",
 		decimal: "٫", group: "٬", nan: "ناعدد", infinity: "∞", zero: '\u06f0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: "⹁", nan: "NaN", infinity: "∞", zero: '\U0001e950',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: "⹁", nan: "NaN", infinity: "∞", zero: '\U0001e950',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: "⹁", nan: "NaN", infinity: "∞", zero: '\U0001e950',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "−", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "epäluku", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "−", negSuffix: "\u00a0%",
 		decimal: ",", group: "\u00a0", nan: "epäluku", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "−", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "epäluku", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "−", negSuffix: "\u00a0%",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
 		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "'", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "'", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "¤\u00a0", negSuffix: "-",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "Nuimh", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "Nuimh", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ".", group: ",", nan: "Nuimh", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "−", negSuffix: "",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "−", negSuffix: "\u00a0%",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "−", negSuffix: "\u00a0¤",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "\u200e-", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "\u200e-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "\u200f", posSuffix: "\u00a0\u200f¤", negPrefix: "\u200f\u200e-", negSuffix: "\u00a0\u200f¤",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "ՈչԹ", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x203030300, // 0, 3, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "ՈչԹ", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x203030000, // 0, 0, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "ՈչԹ", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x203030000, // 0, 0, 3, 3, 2
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "¤\u00a0-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "¤-", negSuffix: "",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x203030300, // 0, 3, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x203030000, // 0, 0, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "არ\u00a0არის\u00a0რიცხვი", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x203030300, // 0, 3, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "არ\u00a0არის\u00a0რიცხვი", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x203030000, // 0, 0, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "არ\u00a0არის\u00a0რიცხვი", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "бжыгъэкъым", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "бжыгъэкъым", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "бжыгъэкъым", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: "$", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "сан\u00a0емес", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "сан\u00a0емес", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "сан\u00a0емес", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: "\u00a0", nan: "سان\u00a0ەمەس", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: "\u00a0", nan: "سان\u00a0ەمەس", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "¤", negPrefix: "-", negSuffix: "¤",
 		decimal: ".", group: "\u00a0", nan: "سان\u00a0ەمەس", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "\u200e-\u200e", negSuffix: "",
 		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "٪", negPrefix: "\u200e-\u200e", negSuffix: "٪",
 		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "\u200e-\u200e¤", negSuffix: "",
 		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "−", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "−", negSuffix: "\u00a0%",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "−", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "%", posSuffix: "", negPrefix: "-%", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "сан\u00a0эмес", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "сан\u00a0эмес", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "сан\u00a0эмес", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ",", group: "'", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: ".", nan: "ບໍ່\u200bແມ່ນ\u200bໂຕ\u200bເລກ", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: ".", nan: "ບໍ່\u200bແມ່ນ\u200bໂຕ\u200bເລກ", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "¤-", negSuffix: "",
 		decimal: ",", group: ".", nan: "ບໍ່\u200bແມ່ນ\u200bໂຕ\u200bເລກ", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u200e-\u200e¤\u00a0", negSuffix: "",
 		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "¤", negPrefix: "-", negSuffix: "¤",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "¤-\u00a0", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "NS", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x203030300, // 0, 3, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "NS", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x203030000, // 0, 0, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "NS", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "ဂဏန်းမဟုတ်သော", infinity: "∞", zero: '\u1040',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "ဂဏန်းမဟုတ်သော", infinity: "∞", zero: '\u1040',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ".", group: ",", nan: "ဂဏန်းမဟုတ်သော", infinity: "∞", zero: '\u1040',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x102030000, // 0, 0, 3, 2, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: "،", nan: "NaN", infinity: "∞", zero: '\u07c0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: "،", nan: "NaN", infinity: "∞", zero: '\u07c0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: "،", nan: "NaN", infinity: "∞", zero: '\u07c0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u202f%", negPrefix: "-", negSuffix: "\u202f%",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "НН", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "НН", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "НН", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: "$", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: "$", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: "$", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "не\u00a0число", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
 		decimal: ",", group: "\u00a0", nan: "не\u00a0число", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "не\u00a0число", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "не\u00a0число", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x203030300, // 0, 3, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
 		decimal: ",", group: "\u00a0", nan: "не\u00a0число", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x203030000, // 0, 0, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "не\u00a0число", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 2, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "чыыһыла\u00a0буотах", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "чыыһыла\u00a0буотах", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "чыыһыла\u00a0буотах", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u1c50',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u1c50',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u1c50',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "\u061c-", negSuffix: "",
 		decimal: ".", group: "٬", nan: "NaN", infinity: "∞", zero: '\u0660',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "٪\u061c", negPrefix: "\u061c-", negSuffix: "٪\u061c",
 		decimal: ".", group: "٬", nan: "NaN", infinity: "∞", zero: '\u0660',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u061c-", negSuffix: "\u00a0¤",
 		decimal: ".", group: "٬", nan: "NaN", infinity: "∞", zero: '\u0660',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "−", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x203030300, // 0, 3, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "−", negSuffix: "\u00a0%",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x203030000, // 0, 0, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "−", negSuffix: "\u00a0¤",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 2, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "epiloho", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
 		decimal: ",", group: "\u00a0", nan: "epiloho", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "epiloho", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "MaL", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "MaL", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ".", group: ",", nan: "MaL", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "ܠܝܬ\u00a0ܡܢܝܢܐ", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "ܠܝܬ\u00a0ܡܢܝܢܐ", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: ",", nan: "ܠܝܬ\u00a0ܡܢܝܢܐ", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "san\u00a0däl", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
 		decimal: ",", group: "\u00a0", nan: "san\u00a0däl", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "san\u00a0däl", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: "\u00a0", nan: "TF", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: "\u00a0", nan: "TF", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: "\u00a0", nan: "TF", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 2, secondary: 2, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x102020300, // 0, 3, 2, 2, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 2, secondary: 2, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x102020202, // 2, 2, 2, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ".", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "٪", negPrefix: "\u200e-", negSuffix: "٪",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "\u200e-¤", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "son\u00a0emas", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "son\u00a0emas", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "son\u00a0emas", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "ҳақиқий\u00a0сон\u00a0эмас", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ",", group: "\u00a0", nan: "ҳақиқий\u00a0сон\u00a0эмас", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "ҳақиқий\u00a0сон\u00a0эмас", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ".", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "非數值", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "非數值", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ".", group: ",", nan: "非數值", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "非数值", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 3,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
 		decimal: ".", group: ",", nan: "非数值", infinity: "∞", zero: '0',
-		minInt: 1, minFrac: 0, maxFrac: 0,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 2,
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ".", group: ",", nan: "非数值", infinity: "∞", zero: '0',
 		currency: true,
-		minInt:   1, minFrac: 2, maxFrac: 2,
-		primary: 3, secondary: 3, minGrouping: 1, scale: 0,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 }
 

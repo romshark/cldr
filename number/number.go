@@ -19,10 +19,27 @@ import (
 // Format formats numbers in the decimal, percent or currency format of a locale.
 // The zero value is the decimal format of [locale.Root].
 type Format struct {
-	f                *format
-	minFrac, maxFrac uint8
-	symbol           string // The currency symbol, which stands for ¤.
+	f      *format
+	layout layout // That of f, unless set by WithFractionDigits or WithGrouping.
+	symbol string // The currency symbol, which stands for ¤.
 }
+
+// layout packs the sizes that [newLayout] takes, a byte each from the lowest.
+// As one word, it passes a [Format] in fewer registers.
+type layout uint64
+
+func newLayout(minFrac, maxFrac, primary, secondary, minGrouping uint8) layout {
+	return layout(minFrac) | layout(maxFrac)<<8 | layout(primary)<<16 |
+		layout(secondary)<<24 | layout(minGrouping)<<32
+}
+
+func (l layout) minFrac() int     { return int(uint8(l)) }
+func (l layout) maxFrac() int     { return int(uint8(l >> 8)) }
+func (l layout) primary() int     { return int(uint8(l >> 16)) }
+func (l layout) secondary() int   { return int(uint8(l >> 24)) }
+func (l layout) minGrouping() int { return int(uint8(l >> 32)) }
+
+const fracBits layout = 0xffff
 
 // format is a decimal, percent or currency format of a locale, compiled from its pattern
 // with the symbols and digits of the locale. [localeIDs] holds the locales of CLDR,
@@ -36,10 +53,8 @@ type format struct {
 	zero                 rune  // The digit 0, which the digits 1 to 9 follow.
 	currency             bool  // Whether the affixes hold ¤ for the currency symbol.
 	minInt               uint8 // The least number of integer digits.
-	minFrac, maxFrac     uint8 // The least and most fraction digits.
-	primary, secondary   uint8 // The sizes of the last group and the others, or 0.
-	minGrouping          uint8 // The least number of digits before the first separator.
 	scale                uint8 // The power of 10 that multiplies numbers, 2 for percent.
+	layout               layout
 }
 
 // formatIDs are the indexes of the formats of a locale in [formats],
@@ -81,13 +96,12 @@ func Currency(tag locale.Tag, c currency.Code) Format {
 		}
 	}
 	d := uint8(c.Digits())
-	f := Format{f: &formats[i], minFrac: d, maxFrac: d}
+	f := newFormat(&formats[i])
+	f.layout = f.layout&^fracBits | newLayout(d, d, 0, 0, 0)
 	return f.WithSymbol(c.Symbol(tag))
 }
 
-func newFormat(f *format) Format {
-	return Format{f: f, minFrac: f.minFrac, maxFrac: f.maxFrac}
-}
+func newFormat(f *format) Format { return Format{f: f, layout: f.layout} }
 
 // lookup returns the formats of tag, or of its nearest parent in [localeIDs].
 func lookup(tag locale.Tag) formatIDs {
@@ -122,8 +136,32 @@ func (f Format) WithFractionDigits(minDigits, maxDigits int) Format {
 	if f.f == nil {
 		f = root
 	}
-	f.minFrac = uint8(min(max(minDigits, 0), maxFrac))
-	f.maxFrac = uint8(min(max(maxDigits, int(f.minFrac)), maxFrac))
+	minF := uint8(min(max(minDigits, 0), maxFrac))
+	maxF := uint8(min(max(maxDigits, int(minF)), maxFrac))
+	f.layout = f.layout&^fracBits | newLayout(minF, maxF, 0, 0, 0)
+	return f
+}
+
+// WithGrouping returns f with groups of primary digits before the decimal separator
+// and of secondary digits before those, such as 12,34,567 for 3 and 2. A primary
+// of 0 turns grouping off, and a secondary of 0 repeats primary. Numbers group only
+// with at least minGrouping digits before the first separator, which is 2 in es:
+//
+//	f := number.Decimal(locale.MustParse("es"))
+//	f.Format(1234)                          // 1234
+//	f.WithGrouping(3, 0, 1).Format(1234)    // 1.234
+//	f.WithGrouping(0, 0, 0).Format(1234567) // 1234567
+func (f Format) WithGrouping(primary, secondary, minGrouping int) Format {
+	if f.f == nil {
+		f = root
+	}
+	p := uint8(min(max(primary, 0), math.MaxUint8))
+	s := uint8(min(max(secondary, 0), math.MaxUint8))
+	if s == 0 {
+		s = p
+	}
+	m := uint8(min(max(minGrouping, 1), math.MaxUint8))
+	f.layout = f.layout&fracBits | newLayout(0, 0, p, s, m)
 	return f
 }
 
@@ -358,8 +396,8 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 	if d.n > 0 {
 		d.point += int(ff.scale)
 	}
-	if d.point+int(f.maxFrac) < d.n {
-		d.round(int(f.maxFrac))
+	if maxF := f.layout.maxFrac(); d.point+maxF < d.n {
+		d.round(maxF)
 	}
 	intDigits := max(d.point, 0)
 	width := max(intDigits, int(ff.minInt))
@@ -373,8 +411,8 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 	ascii := ff.zero == '0'
 	// next counts down the digits before the next separator, if any.
 	next := -1
-	primary, secondary := int(ff.primary), int(ff.secondary)
-	if primary > 0 && width >= primary+int(ff.minGrouping) {
+	primary, secondary := f.layout.primary(), f.layout.secondary()
+	if primary > 0 && width >= primary+f.layout.minGrouping() {
 		if next = (width - primary) % secondary; next == 0 {
 			next = secondary
 		}
@@ -424,7 +462,7 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 	}
 
 	frac := max(d.n-d.point, 0)
-	v := max(frac, int(f.minFrac))
+	v := max(frac, f.layout.minFrac())
 	if v > 0 {
 		dst = appendString(dst, ff.decimal)
 		if ascii && d.point >= 0 {

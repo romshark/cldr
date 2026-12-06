@@ -17,6 +17,7 @@ This Go module provides locale data generated from the
 | [display](https://pkg.go.dev/github.com/romshark/cldr/display) | Locale names, such as Swiss High German for de-CH in English and Schweizer Hochdeutsch in German, following the [locale display name algorithm](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm). |
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, and [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers. |
 | [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, percent and currency [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
+| [ordinal](https://pkg.go.dev/github.com/romshark/cldr/ordinal) | Integers as ordinals in digits by the [rule-based number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) of locales, such as 1st and 1er, also in their genders and cases. |
 | [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules): the plural categories of a locale and the category of a number. |
 | [unit](https://pkg.go.dev/github.com/romshark/cldr/unit) | Amounts in the [units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) of locales, such as 5 km/h and 5 Kilometer pro Stunde, in their long, short and narrow forms. |
 
@@ -66,6 +67,9 @@ fmt.Println(s) // 1.234,50 €
 s, o = number.Decimal(locale.MustParse("en")).WithFractionDigits(1, 1).Format(1)
 fmt.Println(s, cardinal(o)) // 1.0 other
 
+fmt.Println(ordinal.New(locale.MustParse("en")).Format(22)) // 22nd
+fmt.Println(ordinal.New(locale.MustParse("fr")).Format(1))  // 1er
+
 de := locale.MustParse("de")
 t := time.Date(2026, time.December, 5, 15, 4, 5, 0, time.FixedZone("", 3600))
 fmt.Println(datetime.Date(de, datetime.Full).Format(t)) // Samstag, 5. Dezember 2026
@@ -114,5 +118,6 @@ they generate code from. See
 [gennumber](internal/cmd/gennumber/doc.go) for the number formats,
 [gencurrency](internal/cmd/gencurrency/doc.go) for the currencies,
 [gendatetime](internal/cmd/gendatetime/doc.go) for the date and time formats,
-[gendisplay](internal/cmd/gendisplay/doc.go) for the locale names and
-[genunit](internal/cmd/genunit/doc.go) for the units.
+[gendisplay](internal/cmd/gendisplay/doc.go) for the locale names,
+[genunit](internal/cmd/genunit/doc.go) for the units and
+[genordinal](internal/cmd/genordinal/doc.go) for the ordinals.

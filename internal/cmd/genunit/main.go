@@ -603,7 +603,7 @@ func writeLocaleIDs(writef func(string, ...any), t *tables) error {
 	}
 	byID := maps.Clone(ids)
 	for _, l := range t.locales {
-		if tag, ok := likelyRegion(locale.MustParse(l.tag)); ok {
+		if tag, ok := gen.LikelyRegion(locale.MustParse(l.tag)); ok {
 			if _, ok := byID[tag.String()]; !ok {
 				byID[tag.String()] = nearest(tag, ids)
 			}
@@ -620,20 +620,4 @@ func writeLocaleIDs(writef func(string, ...any), t *tables) error {
 	}
 	writef("}\n")
 	return nil
-}
-
-// likelyRegion returns tag with the region that [locale.Tag.Maximize] adds,
-// such as en-US for en and zh-Hant-TW for zh-Hant. It reports false for the root
-// locale, a tag with subtags other than a language and a script,
-// or a tag without a likely region.
-func likelyRegion(tag locale.Tag) (locale.Tag, bool) {
-	base := tag.Language()
-	if s := tag.Script(); s != "" {
-		base += "-" + s
-	}
-	r := tag.Maximize().Region()
-	if tag == locale.Root || r == "" || locale.MustParse(base) != tag {
-		return locale.Tag{}, false
-	}
-	return locale.MustParse(base + "-" + r), true
 }

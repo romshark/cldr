@@ -248,9 +248,18 @@ func write(
 		if f.currency {
 			writef("currency: true,\n")
 		}
-		writef("minInt: %d, minFrac: %d, maxFrac: %d,\n", f.minInt, f.minFrac, f.maxFrac)
-		writef("primary: %d, secondary: %d, minGrouping: %d, scale: %d,\n",
-			f.primary, f.secondary, f.minGrouping, f.scale)
+		writef("minInt: %d, scale: %d,\n", f.minInt, f.scale)
+		// The layout of package number holds a byte each from the lowest.
+		sizes := []int{f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping}
+		layout := 0
+		for i, n := range sizes {
+			if n < 0 || n > 0xff {
+				return fmt.Errorf("format sizes %v out of range", sizes)
+			}
+			layout |= n << (8 * i)
+		}
+		writef("layout: %#x, // %d, %d, %d, %d, %d\n", layout,
+			f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping)
 		writef("},\n")
 	}
 	writef("}\n\n")
