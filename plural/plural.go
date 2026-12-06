@@ -2,9 +2,9 @@ package plural
 
 import (
 	"bytes"
-	"maps"
 	"slices"
 
+	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/locale"
 )
 
@@ -24,31 +24,13 @@ const (
 type Categories struct{ Zero, One, Two, Few, Many, Other bool }
 
 // localeRules holds the cardinal and ordinal plural rules of a locale:
-// the categories they use and the functions that select one.
+// the categories they use and the indexes in [selects] of the functions
+// that select one. [ruleEntries] holds those of each canonical tag
+// of [ruleIDs], such as pt-PT, at its index.
 type localeRules struct {
-	cardinal, ordinal         Categories
-	cardinalFunc, ordinalFunc func(Operands) string
-}
-
-// ruleEntry holds the rules of the locale with the canonical tag id
-// in [ruleEntries], with the indexes of their functions in [selects].
-type ruleEntry struct {
-	id                        string
 	cardinal, ordinal         Categories
 	cardinalFunc, ordinalFunc uint8
 }
-
-// rulesByID maps the canonical tag of each locale with rules,
-// such as pt-PT, to its rules.
-var rulesByID = func() map[string]localeRules {
-	m := make(map[string]localeRules, len(ruleEntries))
-	for _, e := range ruleEntries {
-		m[e.id] = localeRules{
-			e.cardinal, e.ordinal, selects[e.cardinalFunc], selects[e.ordinalFunc],
-		}
-	}
-	return m
-}()
 
 // LocaleCategories returns the categories of the cardinal and ordinal rules
 // of the locale that tag identifies.
@@ -73,7 +55,7 @@ func LocaleCategories(tag locale.Tag) (cardinal, ordinal Categories) {
 // of the locale as [LocaleCategories] does.
 func LocaleFuncs(tag locale.Tag) (cardinal, ordinal func(Operands) string) {
 	r := lookup(tag)
-	return r.cardinalFunc, r.ordinalFunc
+	return selects[r.cardinalFunc], selects[r.ordinalFunc]
 }
 
 // Locales returns the locales with rules of their own, sorted by their tags,
@@ -82,7 +64,11 @@ func LocaleFuncs(tag locale.Tag) (cardinal, ordinal func(Operands) string) {
 // and legacy codes under which CLDR also lists rules, such as mo,
 // which parses as ro, and sh, which parses as sr-Latn and falls back to sr.
 func Locales() []locale.Tag {
-	ids := slices.Sorted(maps.Keys(rulesByID))
+	ids := make([]string, ruleIDs.Len())
+	for i := range ids {
+		ids[i] = ruleIDs.Key(i)
+	}
+	slices.Sort(ids)
 	tags := make([]locale.Tag, len(ids))
 	for i, id := range ids {
 		tags[i] = locale.MustParse(id)
@@ -93,9 +79,8 @@ func Locales() []locale.Tag {
 // lookup returns the rules of tag without its extensions and private use
 // subtags, or of its nearest parent with rules, which it finds by removing
 // the last subtag: a variant, then the region, the script and the language.
-func lookup(tag locale.Tag) localeRules {
-	// The key stays on the stack unless it outgrows buf,
-	// and a map index with string(key) doesn't allocate.
+func lookup(tag locale.Tag) *localeRules {
+	// The key stays on the stack unless it outgrows buf.
 	var buf [64]byte
 	key, _ := tag.AppendText(buf[:0])
 	// The extensions and private use subtags start with a subtag of one character.
@@ -106,12 +91,12 @@ func lookup(tag locale.Tag) localeRules {
 		}
 	}
 	for {
-		if r, ok := rulesByID[string(key)]; ok {
-			return r
+		if i, ok := phash.Find(&ruleIDs, key); ok {
+			return &ruleEntries[i]
 		}
 		i := bytes.LastIndexByte(key, '-')
 		if i < 0 {
-			return rulesByID["und"]
+			return &ruleEntries[und]
 		}
 		key = key[:i]
 	}

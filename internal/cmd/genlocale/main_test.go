@@ -391,6 +391,8 @@ func TestBuildParentLocalesErr(t *testing.T) {
 	f(t, map[string]string{"und": "en"}, nonlikely, `parent locale of "und"`)
 	f(t, map[string]string{"root": "en"}, nonlikely, `parent locale of "root"`)
 	f(t, map[string]string{"en-IN": "root"}, nonlikely, `parent locale "root" of "en-IN"`)
+	f(t, map[string]string{"ca-ES-valencia": "ca"}, nonlikely,
+		"parent locale of ca-ES-valencia, which doesn't pack")
 	f(t, map[string]string{"en-IN": "en-001", "EN_in": "en-001"}, nonlikely,
 		"two parent locales of en-IN")
 	f(t, map[string]string{"en": "en"}, nonlikely, "parent locales of en in a cycle")

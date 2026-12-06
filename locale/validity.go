@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+
+	"github.com/romshark/cldr/internal/phash"
 )
 
 // Validate returns an error if t isn't a [valid] Unicode locale identifier.
@@ -136,11 +138,11 @@ func validateID(id languageID) ValidityError {
 // validateField returns an error if f isn't a key of the u or t extension
 // with a valid value.
 func validateField(f field) ValidityError {
-	k, ok := keys[f.key]
+	k, ok := phash.Find(&keyIDs, f.key)
 	switch {
 	case !ok:
 		return ValidityError{what: "key", subtag: f.key}
-	case !k.valid(f.value):
+	case !keys[k].valid(f.value):
 		return ValidityError{what: "value", subtag: f.value, key: f.key}
 	}
 	return ValidityError{}

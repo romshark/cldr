@@ -212,22 +212,22 @@ func TestValidateReplacements(t *testing.T) {
 			test.RequireTrue(t, validateID(to).IsZero(), "%+v", to)
 		}
 	}
-	for k, v := range uValueAliases {
+	for k, v := range aliasMap(&uValueAliases) {
 		key, _, _ := strings.Cut(k, "-")
 		test.RequireTrue(t, validateField(field{key, v}).IsZero(), "%s: %s", k, v)
 	}
-	for k, v := range tValueAliases {
+	for k, v := range aliasMap(&tValueAliases) {
 		key, _, _ := strings.Cut(k, "-")
 		test.RequireTrue(t, validateField(field{key, v}).IsZero(), "%s: %s", k, v)
 	}
-	for k, v := range subdivisionAliases {
+	for k, v := range aliasMap(&subdivisionAliases) {
 		// Some replacements, such as cz110 of cz10a, are deprecated,
 		// so they are values of sd but not of rg.
 		valid := validateField(field{"rg", v}).IsZero() ||
 			validateField(field{"sd", v}).IsZero()
 		test.RequireEqual(t, !broken[k], valid, "%s: %s", k, v)
 	}
-	for k, r := range legacyAliases {
+	for k, r := range aliasMap(&legacyAliases) {
 		test.RequireNoErr(t, MustParse(r).Validate(), "%s: %s", k, r)
 	}
 }

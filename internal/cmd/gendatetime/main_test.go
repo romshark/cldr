@@ -113,11 +113,15 @@ func TestWrite(t *testing.T) {
 		"sr-Latn": {UTC: []string{"", "UTC"}},
 	}))
 	out := b.String()
-	// id returns the index of the locale of tag, or "" if out lacks tag.
+	// id returns the index of the locale of tag in localesByID, or "" if out lacks tag.
+	_, byID, _ := strings.Cut(out, "var localesByID = [...]uint16{\n")
 	id := func(tag string) string {
-		_, s, _ := strings.Cut(out, "\n"+strconv.Quote(tag)+":")
-		s, _, _ = strings.Cut(s, ",")
-		return strings.TrimSpace(s)
+		for line := range strings.Lines(byID) {
+			if s, ok := strings.CutSuffix(line, ", // "+tag+"\n"); ok {
+				return s
+			}
+		}
+		return ""
 	}
 	for _, s := range [...]string{
 		"und", "en", "en-US", "en-GB", "de-CH", "sr-Latn", "sr-Latn-RS",

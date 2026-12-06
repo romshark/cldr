@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/locale"
 )
 
@@ -163,8 +164,7 @@ func (c Code) find(tag locale.Tag, narrow bool) (string, bool) {
 // or its nearest parent with symbols, or [root].
 func lookup(tag locale.Tag) uint16 {
 	for {
-		// The key stays on the stack unless it outgrows buf,
-		// and a map index with string(key) doesn't allocate.
+		// The key stays on the stack unless it outgrows buf.
 		var buf [64]byte
 		key, _ := tag.AppendText(buf[:0])
 		// The extensions and private use subtags start with a subtag of one character.
@@ -174,8 +174,8 @@ func lookup(tag locale.Tag) uint16 {
 				break
 			}
 		}
-		if i, ok := localesByID[string(key)]; ok {
-			return i
+		if i, ok := phash.Find(&localeIDs, key); ok {
+			return localesByID[i]
 		}
 		tag = tag.Parent()
 	}

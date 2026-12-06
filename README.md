@@ -96,13 +96,13 @@ on an Apple M4 Pro with Go 1.27.4:
 | Name `fr-BE` in English | 155 ns, 3 allocs | | 56 ns, 1 alloc |
 | Name `de-CH` in itself | 112 ns, 0 allocs | | 41 ns, 0 allocs |
 
-`number.Currency` takes another 34 ns to look up the format and symbol.
+`number.Currency` takes another 26 ns to look up the format and symbol.
 x/text writes € 1.234.567,89 instead of 1.234.567,89 €.
-`datetime.Date` and `datetime.Time` take another 12 ns to look up the format.
+`datetime.Date` and `datetime.Time` take another 10 ns to look up the format.
 In UTC, go-playground writes 15:04:05 UTC in every locale,
 where cldr writes 15:04:05 Koordinierte Weltzeit in German.
 Locale names take 2.4 MB in a binary with x/text, which has 261 locales
-from CLDR 32, and 2.8 MB with cldr, which has 657 locales from CLDR 49.
+from CLDR 32, and as much with cldr, which has 657 locales from CLDR 49.
 See [bench](bench/README.md) for more benchmarks and binary sizes.
 
 ## Updating CLDR

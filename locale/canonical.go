@@ -3,6 +3,8 @@ package locale
 import (
 	"slices"
 	"strings"
+
+	"github.com/romshark/cldr/internal/phash"
 )
 
 // aliasRule is an alias rule of Annex C of TR35:
@@ -15,14 +17,32 @@ type aliasRule struct{ from, to subtags }
 // in the order of the alias data, such as RU AM AZ for SU.
 type subtags [4]uint32
 
-func (s *subtags) field(i int) string {
-	return aliasSubtags[s[i]>>8 : s[i]>>8+s[i]&0xff]
-}
+func (s *subtags) field(i int) string { return aliasSubtag(s[i]) }
 
 func (s *subtags) language() string { return s.field(0) }
 func (s *subtags) script() string   { return s.field(1) }
 func (s *subtags) region() string   { return s.field(2) }
 func (s *subtags) variants() string { return s.field(3) }
+
+// aliasSubtag returns the subtags at offset<<8 | length r in [aliasSubtags].
+func aliasSubtag(r uint32) string { return aliasSubtags[r>>8 : r>>8+r&0xff] }
+
+// aliasTable maps aliases to their replacements.
+type aliasTable struct {
+	aliases phash.Table
+	// replacements holds the replacement of each alias at its index,
+	// as offset<<8 | length in [aliasSubtags].
+	replacements []uint32
+}
+
+// replacement returns the replacement of alias in t, and reports whether t has it.
+func replacement[K string | []byte](t *aliasTable, alias K) (string, bool) {
+	i, ok := phash.Find(&t.aliases, alias)
+	if !ok {
+		return "", false
+	}
+	return aliasSubtag(t.replacements[i]), true
+}
 
 // ruleIndex holds the positions in aliasRules of the rules whose first
 // nonempty field, in the order language, script, region and variants,
@@ -31,52 +51,27 @@ type ruleIndex struct {
 	language, script, region, variant subtagIndex
 }
 
-var rulesBySubtag = indexRules()
-
-func indexRules() ruleIndex {
-	var x ruleIndex
-	for i := range aliasRules {
-		from := &aliasRules[i].from
-		switch {
-		case from.language() != "":
-			x.language.add(from.language(), i)
-		case from.script() != "":
-			x.script.add(from.script(), i)
-		case from.region() != "":
-			x.region.add(from.region(), i)
-		default:
-			v, _, _ := strings.Cut(from.variants(), "-")
-			x.variant.add(v, i)
-		}
-	}
-	return x
-}
-
-// subtagIndex maps subtags to the positions of rules. Most subtags have none,
-// such as en and US, and pairs tells those of two letters apart faster than the map.
+// subtagIndex holds the positions of the rules of each subtag i of subtags
+// in positions[starts[i]:starts[i+1]]. Most subtags have none, such as en
+// and US, and pairs tells those of two letters apart faster than subtags.
 type subtagIndex struct {
-	positions map[string][]int
-	// pairs has the bit of pairBit for each subtag of two letters in positions.
+	subtags           phash.Table
+	starts, positions []uint16
+	// pairs has the bit of pairBit for each subtag of two letters in subtags.
 	pairs [26*26/64 + 1]uint64
 }
 
-func (x *subtagIndex) add(subtag string, i int) {
-	if x.positions == nil {
-		x.positions = make(map[string][]int)
-	}
-	x.positions[subtag] = append(x.positions[subtag], i)
-	if word, bit, ok := pairBit(subtag); ok {
-		x.pairs[word] |= bit
-	}
-}
-
 // get returns the positions of the rules of subtag.
-func (x *subtagIndex) get(subtag string) []int {
+func (x *subtagIndex) get(subtag string) []uint16 {
 	word, bit, ok := pairBit(subtag)
 	if subtag == "" || ok && x.pairs[word]&bit == 0 {
 		return nil
 	}
-	return x.positions[subtag]
+	i, ok := phash.Find(&x.subtags, subtag)
+	if !ok {
+		return nil
+	}
+	return x.positions[x.starts[i]:x.starts[i+1]]
 }
 
 // pairBit returns the word and the bit of subtag in a bitmap of the subtags
@@ -109,13 +104,13 @@ func canonicalizeID(id *languageID) {
 // firstRule returns the first rule of aliasRules that matches id, or nil if none does.
 func firstRule(id *languageID) *aliasRule {
 	first := len(aliasRules)
-	find := func(positions []int) {
+	find := func(positions []uint16) {
 		for _, i := range positions {
-			if i >= first {
+			if int(i) >= first {
 				return
 			}
 			if aliasRules[i].matches(id) {
-				first = i
+				first = int(i)
 				return
 			}
 		}

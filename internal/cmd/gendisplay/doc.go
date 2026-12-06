@@ -22,24 +22,26 @@
 // display_gen.go holds:
 //
 //   - names, the names of the locales, each once, though locales share many,
-//     such as those of countries.
+//     such as those of countries, without those inside others, such as
+//     German in Swiss High German, and overlapping where one ends as another
+//     starts.
 //   - entries, the offset in names and the length of each name of each locale
 //     that differs from those it inherits through [Tag.Parent], such as en-001
 //     for en-IN, with empty names for those it lacks.
-//   - keys, the index in codes of each name of a locale with few names.
+//   - keys, the key of each name of a locale with few names.
 //   - bitmaps and ranks, which mark the codes of the names of each locale
 //     with many names, and count the codes before each word of the bitmap.
 //     A bitmap is smaller than keys for those locales, and faster to search.
 //   - patterns, the locale patterns and separators.
 //   - locales, the range of each locale in entries and keys or bitmaps,
 //     and the indexes of its parent and pattern.
-//   - codes, which maps the canonical codes of languages, such as de-CH, scripts,
-//     regions and variants to their indexes. It lacks codes that package locale
-//     replaces, such as sh with sr-Latn.
-//   - localesByID, which maps the tags of the locales, in the canonical form
-//     of package locale, to their indexes in locales. So that common tags take
-//     one lookup, it also maps the likely region of each locale without one,
-//     such as en-US for en.
+//   - codes, a table of the canonical codes of languages, such as de-CH, scripts,
+//     regions and variants, whose indexes are their keys. It lacks codes
+//     that package locale replaces, such as sh with sr-Latn.
+//   - localeIDs, a table of the tags of the locales, in the canonical form
+//     of package locale, and localesByID, their indexes in locales. So that common
+//     tags take one lookup, localeIDs also holds the likely region of each locale
+//     without one, such as en-US for en.
 //
 // Gendisplay fails on invalid or inconsistent data, and on what package display
 // doesn't support: names in the root locale, language names with variants,

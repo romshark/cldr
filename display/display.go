@@ -5,6 +5,7 @@ import (
 	"slices"
 	"unicode/utf8"
 
+	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/locale"
 )
 
@@ -143,10 +144,11 @@ func (n Namer) appendName(b []byte, start int, p *pattern, code string) ([]byte,
 // name returns the name of code from the locale of n or its nearest parent
 // that has one, or "" if none.
 func (n Namer) name(code string) string {
-	key, ok := codes[code]
+	k, ok := phash.Find(&codes, code)
 	if !ok {
 		return ""
 	}
+	key := uint16(k)
 	for i := n.l; ; {
 		l := &locales[i]
 		if j, ok := l.find(key); ok {
@@ -177,8 +179,7 @@ func (l *localeData) find(key uint16) (uint32, bool) {
 // or its nearest parent with names.
 func lookup(tag locale.Tag) uint16 {
 	for {
-		// The key stays on the stack unless it outgrows buf,
-		// and a map index with string(key) doesn't allocate.
+		// The key stays on the stack unless it outgrows buf.
 		var buf [64]byte
 		key, _ := tag.AppendText(buf[:0])
 		// The extensions and private use subtags start with a subtag of one character.
@@ -188,8 +189,8 @@ func lookup(tag locale.Tag) uint16 {
 				break
 			}
 		}
-		if i, ok := localesByID[string(key)]; ok {
-			return i
+		if i, ok := phash.Find(&localeIDs, key); ok {
+			return localesByID[i]
 		}
 		tag = tag.Parent()
 	}

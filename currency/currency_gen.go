@@ -3,6 +3,8 @@
 
 package currency
 
+import "github.com/romshark/cldr/internal/phash"
+
 // The currencies in use, and XXX, which stands for none.
 var (
 	AED = Code{2}   // United Arab Emirates Dirham
@@ -3103,950 +3105,1091 @@ var locales = [...]localeSymbols{
 	{1724, 1728, 656, 664, root}, // zu
 }
 
-var localesByID = map[string]uint16{
-	"ady":            root,
-	"ady-JO":         root,
-	"ady-RU":         root,
-	"ady-TR":         root,
-	"af":             0,
-	"af-NA":          1,
-	"af-ZA":          0,
-	"agq":            root,
-	"agq-CM":         root,
-	"ak":             2,
-	"ak-GH":          2,
-	"am":             3,
-	"am-ET":          3,
-	"ar":             4,
-	"ar-AE":          5,
-	"ar-BH":          4,
-	"ar-DJ":          6,
-	"ar-DZ":          4,
-	"ar-EG":          4,
-	"ar-EH":          4,
-	"ar-ER":          7,
-	"ar-IL":          4,
-	"ar-IQ":          4,
-	"ar-JO":          4,
-	"ar-KM":          8,
-	"ar-KW":          4,
-	"ar-LB":          9,
-	"ar-LY":          4,
-	"ar-MA":          4,
-	"ar-MR":          4,
-	"ar-OM":          4,
-	"ar-PS":          4,
-	"ar-QA":          4,
-	"ar-SA":          4,
-	"ar-SD":          4,
-	"ar-SO":          10,
-	"ar-SS":          11,
-	"ar-SY":          4,
-	"ar-TD":          4,
-	"ar-TN":          4,
-	"ar-YE":          4,
-	"as":             12,
-	"as-IN":          12,
-	"asa":            13,
-	"asa-TZ":         13,
-	"ast":            14,
-	"ast-ES":         14,
-	"az":             15,
-	"az-AZ":          15,
-	"az-Cyrl":        16,
-	"az-Cyrl-AZ":     16,
-	"az-Latn":        15,
-	"az-Latn-AZ":     15,
-	"ba":             17,
-	"ba-RU":          17,
-	"bal-Latn":       18,
-	"bal-Latn-PK":    18,
-	"bas":            root,
-	"bas-CM":         root,
-	"be":             19,
-	"be-BY":          19,
-	"be-tarask":      19,
-	"bem":            20,
-	"bem-ZM":         20,
-	"bez":            21,
-	"bez-TZ":         21,
-	"bg":             22,
-	"bg-BG":          22,
-	"bgc":            root,
-	"bgc-IN":         root,
-	"bho":            root,
-	"bho-IN":         root,
-	"blo":            root,
-	"blo-BJ":         root,
-	"bm":             root,
-	"bm-ML":          root,
-	"bn":             23,
-	"bn-BD":          23,
-	"bn-IN":          24,
-	"bo":             25,
-	"bo-CN":          25,
-	"bo-IN":          26,
-	"br":             27,
-	"br-FR":          27,
-	"brx":            28,
-	"brx-IN":         28,
-	"bs":             29,
-	"bs-BA":          29,
-	"bs-Cyrl":        30,
-	"bs-Cyrl-BA":     30,
-	"bs-Latn":        29,
-	"bs-Latn-BA":     29,
-	"bua":            root,
-	"bua-RU":         root,
-	"ca":             31,
-	"ca-AD":          31,
-	"ca-ES":          31,
-	"ca-ES-valencia": 31,
-	"ca-FR":          32,
-	"ca-IT":          31,
-	"ccp":            33,
-	"ccp-BD":         33,
-	"ccp-IN":         33,
-	"ce":             34,
-	"ce-RU":          34,
-	"ceb":            35,
-	"ceb-PH":         35,
-	"cgg":            36,
-	"cgg-UG":         36,
-	"chr":            37,
-	"chr-US":         37,
-	"ckb":            38,
-	"ckb-IQ":         38,
-	"ckb-IR":         38,
-	"cop":            root,
-	"cop-EG":         root,
-	"cs":             39,
-	"cs-CZ":          39,
-	"csw":            root,
-	"csw-CA":         root,
-	"cv":             40,
-	"cv-RU":          40,
-	"cy":             41,
-	"cy-GB":          41,
-	"da":             42,
-	"da-DK":          42,
-	"da-GL":          42,
-	"dav":            43,
-	"dav-KE":         43,
-	"de":             44,
-	"de-AT":          44,
-	"de-BE":          44,
-	"de-CH":          45,
-	"de-DE":          44,
-	"de-IT":          44,
-	"de-LI":          46,
-	"de-LU":          47,
-	"dje":            root,
-	"dje-NE":         root,
-	"doi":            48,
-	"doi-IN":         48,
-	"dsb":            49,
-	"dsb-DE":         49,
-	"dua":            root,
-	"dua-CM":         root,
-	"dyo":            root,
-	"dyo-SN":         root,
-	"dz":             50,
-	"dz-BT":          50,
-	"ebu":            51,
-	"ebu-KE":         51,
-	"ee":             52,
-	"ee-GH":          52,
-	"ee-TG":          52,
-	"el":             53,
-	"el-CY":          53,
-	"el-GR":          53,
-	"el-polyton":     53,
-	"en":             54,
-	"en-001":         55,
-	"en-150":         55,
-	"en-AE":          54,
-	"en-AG":          56,
-	"en-AI":          57,
-	"en-AS":          54,
-	"en-AT":          55,
-	"en-AU":          58,
-	"en-BB":          59,
-	"en-BE":          55,
-	"en-BI":          60,
-	"en-BM":          61,
-	"en-BS":          62,
-	"en-BW":          63,
-	"en-BZ":          64,
-	"en-CA":          65,
-	"en-CC":          66,
-	"en-CH":          55,
-	"en-CK":          67,
-	"en-CM":          55,
-	"en-CX":          68,
-	"en-CY":          55,
-	"en-CZ":          55,
-	"en-DE":          55,
-	"en-DG":          55,
-	"en-DK":          69,
-	"en-DM":          70,
-	"en-EE":          55,
-	"en-ER":          71,
-	"en-ES":          55,
-	"en-FI":          55,
-	"en-FJ":          72,
-	"en-FK":          73,
-	"en-FM":          55,
-	"en-FR":          55,
-	"en-GB":          55,
-	"en-GD":          74,
-	"en-GE":          75,
-	"en-GG":          55,
-	"en-GH":          76,
-	"en-GI":          77,
-	"en-GM":          78,
-	"en-GS":          55,
-	"en-GU":          54,
-	"en-GY":          79,
-	"en-HK":          55,
-	"en-HU":          55,
-	"en-ID":          80,
-	"en-IE":          55,
-	"en-IL":          55,
-	"en-IM":          55,
-	"en-IN":          81,
-	"en-IO":          55,
-	"en-IT":          55,
-	"en-JE":          55,
-	"en-JM":          82,
-	"en-JP":          54,
-	"en-KE":          83,
-	"en-KI":          84,
-	"en-KN":          85,
-	"en-KY":          86,
-	"en-LC":          87,
-	"en-LR":          88,
-	"en-LS":          89,
-	"en-LT":          55,
-	"en-LV":          55,
-	"en-MG":          90,
-	"en-MH":          54,
-	"en-MO":          91,
-	"en-MP":          54,
-	"en-MS":          92,
-	"en-MT":          93,
-	"en-MU":          94,
-	"en-MV":          95,
-	"en-MW":          96,
-	"en-MY":          97,
-	"en-NA":          98,
-	"en-NF":          99,
-	"en-NG":          100,
-	"en-NL":          55,
-	"en-NO":          101,
-	"en-NR":          102,
-	"en-NU":          103,
-	"en-NZ":          104,
-	"en-PG":          105,
-	"en-PH":          54,
-	"en-PK":          106,
-	"en-PL":          55,
-	"en-PN":          107,
-	"en-PR":          54,
-	"en-PT":          55,
-	"en-PW":          55,
-	"en-RO":          55,
-	"en-RW":          108,
-	"en-SB":          109,
-	"en-SC":          110,
-	"en-SD":          55,
-	"en-SE":          111,
-	"en-SG":          112,
-	"en-SH":          113,
-	"en-SI":          55,
-	"en-SK":          55,
-	"en-SL":          114,
-	"en-SS":          115,
-	"en-SX":          116,
-	"en-SZ":          117,
-	"en-TC":          55,
-	"en-TK":          118,
-	"en-TO":          119,
-	"en-TT":          120,
-	"en-TV":          121,
-	"en-TZ":          122,
-	"en-UA":          55,
-	"en-UG":          123,
-	"en-UM":          54,
-	"en-US":          54,
-	"en-VC":          124,
-	"en-VG":          55,
-	"en-VI":          54,
-	"en-VU":          125,
-	"en-WS":          126,
-	"en-ZA":          127,
-	"en-ZM":          128,
-	"en-ZW":          55,
-	"eo":             129,
-	"eo-001":         129,
-	"es":             130,
-	"es-419":         131,
-	"es-AR":          132,
-	"es-BO":          133,
-	"es-BR":          134,
-	"es-BZ":          135,
-	"es-CL":          136,
-	"es-CO":          137,
-	"es-CR":          138,
-	"es-CU":          139,
-	"es-DO":          140,
-	"es-EA":          130,
-	"es-EC":          141,
-	"es-ES":          130,
-	"es-GQ":          142,
-	"es-GT":          143,
-	"es-HN":          144,
-	"es-IC":          130,
-	"es-MX":          145,
-	"es-NI":          146,
-	"es-PA":          147,
-	"es-PE":          148,
-	"es-PH":          149,
-	"es-PR":          150,
-	"es-PY":          151,
-	"es-SV":          152,
-	"es-US":          153,
-	"es-UY":          154,
-	"es-VE":          155,
-	"et":             156,
-	"et-EE":          156,
-	"eu":             157,
-	"eu-ES":          157,
-	"ewo":            root,
-	"ewo-CM":         root,
-	"fa":             158,
-	"fa-AF":          158,
-	"fa-IR":          158,
-	"ff":             root,
-	"ff-Adlm":        159,
-	"ff-Adlm-BF":     160,
-	"ff-Adlm-CM":     161,
-	"ff-Adlm-GH":     162,
-	"ff-Adlm-GM":     163,
-	"ff-Adlm-GN":     159,
-	"ff-Adlm-GW":     164,
-	"ff-Adlm-LR":     165,
-	"ff-Adlm-MR":     166,
-	"ff-Adlm-NE":     167,
-	"ff-Adlm-NG":     168,
-	"ff-Adlm-SL":     169,
-	"ff-Adlm-SN":     170,
-	"ff-Latn":        root,
-	"ff-Latn-BF":     root,
-	"ff-Latn-CM":     root,
-	"ff-Latn-GH":     171,
-	"ff-Latn-GM":     172,
-	"ff-Latn-GN":     173,
-	"ff-Latn-GW":     root,
-	"ff-Latn-LR":     174,
-	"ff-Latn-MR":     175,
-	"ff-Latn-NE":     root,
-	"ff-Latn-NG":     176,
-	"ff-Latn-SL":     177,
-	"ff-Latn-SN":     root,
-	"ff-SN":          root,
-	"fi":             178,
-	"fi-FI":          178,
-	"fil":            179,
-	"fil-PH":         179,
-	"fo":             180,
-	"fo-DK":          181,
-	"fo-FO":          180,
-	"fr":             182,
-	"fr-BE":          182,
-	"fr-BF":          182,
-	"fr-BI":          183,
-	"fr-BJ":          182,
-	"fr-BL":          182,
-	"fr-CA":          184,
-	"fr-CD":          185,
-	"fr-CF":          182,
-	"fr-CG":          182,
-	"fr-CH":          182,
-	"fr-CI":          182,
-	"fr-CM":          182,
-	"fr-DJ":          186,
-	"fr-DZ":          187,
-	"fr-FR":          182,
-	"fr-GA":          182,
-	"fr-GF":          182,
-	"fr-GN":          188,
-	"fr-GP":          182,
-	"fr-GQ":          182,
-	"fr-HT":          189,
-	"fr-KM":          190,
-	"fr-LU":          191,
-	"fr-MA":          182,
-	"fr-MC":          182,
-	"fr-MF":          182,
-	"fr-MG":          192,
-	"fr-ML":          182,
-	"fr-MQ":          182,
-	"fr-MR":          193,
-	"fr-MU":          194,
-	"fr-NC":          182,
-	"fr-NE":          182,
-	"fr-PF":          182,
-	"fr-PM":          182,
-	"fr-RE":          182,
-	"fr-RW":          195,
-	"fr-SC":          196,
-	"fr-SN":          182,
-	"fr-SY":          197,
-	"fr-TD":          182,
-	"fr-TG":          182,
-	"fr-TN":          198,
-	"fr-VU":          199,
-	"fr-WF":          182,
-	"fr-YT":          182,
-	"fur":            root,
-	"fur-IT":         root,
-	"fy":             200,
-	"fy-NL":          200,
-	"ga":             201,
-	"ga-GB":          201,
-	"ga-IE":          201,
-	"gaa":            root,
-	"gaa-GH":         root,
-	"gd":             202,
-	"gd-GB":          202,
-	"gl":             203,
-	"gl-ES":          203,
-	"gsw":            204,
-	"gsw-CH":         204,
-	"gsw-FR":         204,
-	"gsw-LI":         204,
-	"gu":             205,
-	"gu-IN":          205,
-	"guz":            206,
-	"guz-KE":         206,
-	"gv":             root,
-	"gv-IM":          root,
-	"ha":             207,
-	"ha-GH":          208,
-	"ha-NE":          207,
-	"ha-NG":          207,
-	"haw":            209,
-	"haw-US":         209,
-	"he":             210,
-	"he-IL":          210,
-	"hi":             211,
-	"hi-IN":          211,
-	"hi-Latn":        81,
-	"hi-Latn-IN":     81,
-	"hr":             212,
-	"hr-BA":          213,
-	"hr-HR":          212,
-	"hsb":            214,
-	"hsb-DE":         214,
-	"hu":             215,
-	"hu-HU":          215,
-	"hy":             216,
-	"hy-AM":          216,
-	"ia":             217,
-	"ia-001":         217,
-	"id":             218,
-	"id-ID":          218,
-	"ie":             root,
-	"ie-EE":          root,
-	"ig":             219,
-	"ig-NG":          219,
-	"ii":             220,
-	"ii-CN":          220,
-	"is":             221,
-	"is-IS":          221,
-	"it":             222,
-	"it-CH":          222,
-	"it-IT":          222,
-	"it-SM":          222,
-	"it-VA":          222,
-	"ja":             223,
-	"ja-JP":          223,
-	"jgo":            root,
-	"jgo-CM":         root,
-	"jmc":            224,
-	"jmc-TZ":         224,
-	"jv":             225,
-	"jv-ID":          225,
-	"ka":             226,
-	"ka-GE":          226,
-	"kab":            227,
-	"kab-DZ":         227,
-	"kam":            228,
-	"kam-KE":         228,
-	"kbd":            root,
-	"kbd-RU":         root,
-	"kbd-TR":         root,
-	"kde":            229,
-	"kde-TZ":         229,
-	"kea":            230,
-	"kea-CV":         230,
-	"kek":            231,
-	"kek-GT":         231,
-	"kgp":            232,
-	"kgp-BR":         232,
-	"khq":            root,
-	"khq-ML":         root,
-	"ki":             233,
-	"ki-KE":          233,
-	"kk":             234,
-	"kk-Arab":        235,
-	"kk-Arab-CN":     235,
-	"kk-Cyrl":        234,
-	"kk-Cyrl-KZ":     234,
-	"kk-KZ":          234,
-	"kkj":            root,
-	"kkj-CM":         root,
-	"kl":             236,
-	"kl-GL":          236,
-	"kln":            237,
-	"kln-KE":         237,
-	"km":             238,
-	"km-KH":          238,
-	"kn":             239,
-	"kn-IN":          239,
-	"ko":             240,
-	"ko-CN":          240,
-	"ko-KP":          240,
-	"ko-KR":          240,
-	"kok":            241,
-	"kok-Deva":       241,
-	"kok-Deva-IN":    241,
-	"kok-IN":         241,
-	"kok-Latn":       root,
-	"kok-Latn-IN":    root,
-	"ks":             242,
-	"ks-Arab":        242,
-	"ks-Arab-IN":     242,
-	"ks-Deva":        243,
-	"ks-Deva-IN":     243,
-	"ks-IN":          242,
-	"ksb":            244,
-	"ksb-TZ":         244,
-	"ksf":            root,
-	"ksf-CM":         root,
-	"ksh":            root,
-	"ksh-DE":         root,
-	"ku":             245,
-	"ku-Latn":        245,
-	"ku-Latn-IQ":     245,
-	"ku-Latn-SY":     245,
-	"ku-Latn-TR":     245,
-	"ku-TR":          245,
-	"kw":             root,
-	"kw-GB":          root,
-	"kxv":            root,
-	"kxv-Deva":       root,
-	"kxv-Deva-IN":    root,
-	"kxv-IN":         root,
-	"kxv-Latn":       root,
-	"kxv-Latn-IN":    root,
-	"kxv-Orya":       root,
-	"kxv-Orya-IN":    root,
-	"kxv-Telu":       root,
-	"kxv-Telu-IN":    root,
-	"ky":             246,
-	"ky-KG":          246,
-	"lag":            247,
-	"lag-TZ":         247,
-	"lb":             248,
-	"lb-LU":          248,
-	"lg":             249,
-	"lg-UG":          249,
-	"lij":            root,
-	"lij-IT":         root,
-	"lkt":            250,
-	"lkt-US":         250,
-	"lld":            root,
-	"lld-IT":         root,
-	"lmo":            root,
-	"lmo-IT":         root,
-	"ln":             251,
-	"ln-AO":          252,
-	"ln-CD":          251,
-	"ln-CF":          251,
-	"ln-CG":          251,
-	"lo":             253,
-	"lo-LA":          253,
-	"lrc":            254,
-	"lrc-IQ":         254,
-	"lrc-IR":         254,
-	"lt":             255,
-	"lt-LT":          255,
-	"lu":             256,
-	"lu-CD":          256,
-	"luo":            257,
-	"luo-KE":         257,
-	"luy":            258,
-	"luy-KE":         258,
-	"lv":             259,
-	"lv-LV":          259,
-	"mai":            260,
-	"mai-IN":         260,
-	"mas":            261,
-	"mas-KE":         261,
-	"mas-TZ":         262,
-	"mer":            263,
-	"mer-KE":         263,
-	"mfe":            264,
-	"mfe-MU":         264,
-	"mg":             265,
-	"mg-MG":          265,
-	"mgh":            266,
-	"mgh-MZ":         266,
-	"mgo":            root,
-	"mgo-CM":         root,
-	"mi":             267,
-	"mi-NZ":          267,
-	"mk":             268,
-	"mk-MK":          268,
-	"ml":             269,
-	"ml-IN":          269,
-	"mn":             270,
-	"mn-MN":          270,
-	"mni":            271,
-	"mni-Beng":       271,
-	"mni-Beng-IN":    271,
-	"mni-IN":         271,
-	"mr":             272,
-	"mr-IN":          272,
-	"ms":             273,
-	"ms-BN":          274,
-	"ms-ID":          275,
-	"ms-MY":          273,
-	"ms-SG":          276,
-	"mt":             277,
-	"mt-MT":          277,
-	"mua":            root,
-	"mua-CM":         root,
-	"my":             278,
-	"my-MM":          278,
-	"mzn":            279,
-	"mzn-IR":         279,
-	"naq":            280,
-	"naq-NA":         280,
-	"nb":             289,
-	"nb-NO":          289,
-	"nb-SJ":          289,
-	"nd":             root,
-	"nd-ZW":          root,
-	"nds":            root,
-	"nds-DE":         root,
-	"nds-NL":         root,
-	"ne":             281,
-	"ne-IN":          281,
-	"ne-NP":          281,
-	"nl":             282,
-	"nl-AW":          283,
-	"nl-BE":          282,
-	"nl-BQ":          284,
-	"nl-CW":          285,
-	"nl-NL":          282,
-	"nl-SR":          286,
-	"nl-SX":          287,
-	"nmg":            root,
-	"nmg-CM":         root,
-	"nn":             288,
-	"nn-NO":          288,
-	"nnh":            root,
-	"nnh-CM":         root,
-	"no":             289,
-	"no-NO":          289,
-	"nqo":            290,
-	"nqo-GN":         290,
-	"nso":            291,
-	"nso-ZA":         291,
-	"nus":            292,
-	"nus-SS":         292,
-	"nyn":            293,
-	"nyn-UG":         293,
-	"oc":             root,
-	"oc-ES":          root,
-	"oc-FR":          root,
-	"om":             294,
-	"om-ET":          294,
-	"om-KE":          295,
-	"or":             296,
-	"or-IN":          296,
-	"os":             297,
-	"os-GE":          297,
-	"os-RU":          298,
-	"pa":             299,
-	"pa-Arab":        300,
-	"pa-Arab-PK":     300,
-	"pa-Guru":        299,
-	"pa-Guru-IN":     299,
-	"pa-IN":          299,
-	"pcm":            301,
-	"pcm-NG":         301,
-	"pl":             302,
-	"pl-PL":          302,
-	"pms":            root,
-	"pms-IT":         root,
-	"prg":            root,
-	"prg-PL":         root,
-	"ps":             303,
-	"ps-AF":          303,
-	"ps-PK":          304,
-	"pt":             305,
-	"pt-AO":          306,
-	"pt-BR":          305,
-	"pt-CH":          311,
-	"pt-CV":          307,
-	"pt-GQ":          311,
-	"pt-GW":          311,
-	"pt-LU":          308,
-	"pt-MO":          309,
-	"pt-MZ":          310,
-	"pt-PT":          311,
-	"pt-ST":          312,
-	"pt-TL":          311,
-	"qu":             313,
-	"qu-BO":          314,
-	"qu-EC":          315,
-	"qu-PE":          313,
-	"quc":            316,
-	"quc-GT":         316,
-	"raj":            root,
-	"raj-IN":         root,
-	"rm":             317,
-	"rm-CH":          317,
-	"rn":             318,
-	"rn-BI":          318,
-	"ro":             319,
-	"ro-MD":          320,
-	"ro-RO":          319,
-	"rof":            321,
-	"rof-TZ":         321,
-	"ru":             322,
-	"ru-BY":          323,
-	"ru-KG":          324,
-	"ru-KZ":          325,
-	"ru-MD":          326,
-	"ru-RU":          322,
-	"ru-UA":          322,
-	"rw":             327,
-	"rw-RW":          327,
-	"rwk":            328,
-	"rwk-TZ":         328,
-	"sa":             root,
-	"sa-IN":          root,
-	"sah":            329,
-	"sah-RU":         329,
-	"saq":            330,
-	"saq-KE":         330,
-	"sat":            root,
-	"sat-IN":         root,
-	"sat-Olck":       root,
-	"sat-Olck-IN":    root,
-	"sbp":            331,
-	"sbp-TZ":         331,
-	"sc":             332,
-	"sc-IT":          332,
-	"scn":            root,
-	"scn-IT":         root,
-	"sd":             333,
-	"sd-Arab":        333,
-	"sd-Arab-PK":     333,
-	"sd-Deva":        334,
-	"sd-Deva-IN":     334,
-	"sd-PK":          333,
-	"se":             335,
-	"se-FI":          335,
-	"se-NO":          335,
-	"se-SE":          336,
-	"seh":            337,
-	"seh-MZ":         337,
-	"ses":            root,
-	"ses-ML":         root,
-	"sg":             root,
-	"sg-CF":          root,
-	"shi":            root,
-	"shi-Latn":       root,
-	"shi-Latn-MA":    root,
-	"shi-MA":         root,
-	"shi-Tfng":       root,
-	"shi-Tfng-MA":    root,
-	"shn":            root,
-	"shn-MM":         root,
-	"shn-TH":         root,
-	"si":             338,
-	"si-LK":          338,
-	"sk":             339,
-	"sk-SK":          339,
-	"sl":             340,
-	"sl-SI":          340,
-	"smn":            root,
-	"smn-FI":         root,
-	"sn":             root,
-	"sn-ZW":          root,
-	"so":             341,
-	"so-DJ":          342,
-	"so-ET":          343,
-	"so-KE":          344,
-	"so-SO":          341,
-	"sq":             345,
-	"sq-AL":          345,
-	"sq-MK":          346,
-	"sq-XK":          345,
-	"sr":             347,
-	"sr-Cyrl":        347,
-	"sr-Cyrl-BA":     347,
-	"sr-Cyrl-ME":     347,
-	"sr-Cyrl-RS":     347,
-	"sr-Cyrl-XK":     347,
-	"sr-Latn":        348,
-	"sr-Latn-BA":     348,
-	"sr-Latn-ME":     348,
-	"sr-Latn-RS":     348,
-	"sr-Latn-XK":     348,
-	"sr-RS":          347,
-	"st":             349,
-	"st-LS":          350,
-	"st-ZA":          349,
-	"su":             351,
-	"su-ID":          351,
-	"su-Latn":        351,
-	"su-Latn-ID":     351,
-	"suz-Sunu":       root,
-	"suz-Sunu-NP":    root,
-	"sv":             352,
-	"sv-AX":          352,
-	"sv-FI":          352,
-	"sv-SE":          352,
-	"sw":             353,
-	"sw-CD":          354,
-	"sw-KE":          355,
-	"sw-TZ":          353,
-	"sw-UG":          356,
-	"syr":            357,
-	"syr-IQ":         357,
-	"syr-SY":         357,
-	"szl":            358,
-	"szl-PL":         358,
-	"ta":             359,
-	"ta-IN":          359,
-	"ta-LK":          360,
-	"ta-MY":          361,
-	"ta-SG":          362,
-	"te":             363,
-	"te-IN":          363,
-	"teo":            364,
-	"teo-KE":         365,
-	"teo-UG":         364,
-	"tg":             366,
-	"tg-TJ":          366,
-	"th":             367,
-	"th-TH":          367,
-	"ti":             368,
-	"ti-ER":          369,
-	"ti-ET":          368,
-	"tk":             370,
-	"tk-TM":          370,
-	"tn":             371,
-	"tn-BW":          372,
-	"tn-ZA":          371,
-	"to":             373,
-	"to-TO":          373,
-	"tok":            root,
-	"tok-001":        root,
-	"tr":             374,
-	"tr-CY":          374,
-	"tr-TR":          374,
-	"tt":             375,
-	"tt-RU":          375,
-	"twq":            root,
-	"twq-NE":         root,
-	"tyv":            root,
-	"tyv-RU":         root,
-	"tzm":            root,
-	"tzm-MA":         root,
-	"ug":             376,
-	"ug-CN":          376,
-	"uk":             377,
-	"uk-UA":          377,
-	"und":            root,
-	"ur":             378,
-	"ur-IN":          379,
-	"ur-PK":          378,
-	"uz":             380,
-	"uz-Arab":        381,
-	"uz-Arab-AF":     381,
-	"uz-Cyrl":        382,
-	"uz-Cyrl-UZ":     382,
-	"uz-Latn":        380,
-	"uz-Latn-UZ":     380,
-	"uz-UZ":          380,
-	"vai":            383,
-	"vai-LR":         383,
-	"vai-Latn":       384,
-	"vai-Latn-LR":    384,
-	"vai-Vaii":       383,
-	"vai-Vaii-LR":    383,
-	"vec":            385,
-	"vec-IT":         385,
-	"vi":             386,
-	"vi-VN":          386,
-	"vmw":            root,
-	"vmw-MZ":         root,
-	"vun":            387,
-	"vun-TZ":         387,
-	"wae":            388,
-	"wae-CH":         388,
-	"wo":             389,
-	"wo-SN":          389,
-	"xh":             390,
-	"xh-ZA":          390,
-	"xnr":            root,
-	"xnr-IN":         root,
-	"xog":            391,
-	"xog-UG":         391,
-	"yav":            root,
-	"yav-CM":         root,
-	"yi":             root,
-	"yi-UA":          root,
-	"yo":             392,
-	"yo-BJ":          392,
-	"yo-NG":          392,
-	"yrl":            393,
-	"yrl-BR":         393,
-	"yrl-CO":         393,
-	"yrl-VE":         393,
-	"yue":            394,
-	"yue-HK":         394,
-	"yue-Hans":       395,
-	"yue-Hans-CN":    395,
-	"yue-Hant":       394,
-	"yue-Hant-CN":    394,
-	"yue-Hant-HK":    394,
-	"yue-Hant-MO":    394,
-	"za":             root,
-	"za-CN":          root,
-	"zgh":            root,
-	"zgh-MA":         root,
-	"zh":             396,
-	"zh-CN":          396,
-	"zh-Hans":        396,
-	"zh-Hans-CN":     396,
-	"zh-Hans-HK":     397,
-	"zh-Hans-MO":     398,
-	"zh-Hans-MY":     396,
-	"zh-Hans-SG":     399,
-	"zh-Hant":        400,
-	"zh-Hant-HK":     401,
-	"zh-Hant-MO":     402,
-	"zh-Hant-MY":     400,
-	"zh-Hant-TW":     400,
-	"zu":             403,
-	"zu-ZA":          403,
+var localeIDs = phash.Table{
+	Keys: "" +
+		"saqkdefr-MLfonl-CWprg-PLru-UAtnen-IDmixog-UGlv-LVbnso-DJff-Adlm-SLtr-CY" +
+		"hr-HRazshn-MMsmnagqde-LUks-INka-GEsyrbgc-INmren-TZfr-DZgdhi-INhu" +
+		"ne-NProen-FKen-SDeeks-Arab-INxnr-INbo-CNzaaren-SHks-Devagsw-FRfikhqen-IM" +
+		"qucsv-FIgsw-LIsr-Latn-MEsaq-KElmo-ITpl-PLis-ISkxv-Oryami-NZfa-AFquc-GTfr-NEda-DKceb-PHfo-DK" +
+		"nnhen-ZMsyr-SYen-GMen-FRuz-Cyrlady-JOsn-ZWguz-KEuguz-Arab-AFyrl-COblo-BJzuseen-US" +
+		"ar-ILza-CNsten-BBen-MOgv-IMgaa-GHdua-CMhyff-Adlm-GHbasit-VAshnasamasja-JP" +
+		"ff-Latn-GMel-GRkyen-KNlg-UGkm-KHen-KYen-ASes-VEsifr-BLwaehsben-IOen-TTes-NI" +
+		"ar-TDku-Latn-SYnlen-JMen-CXnds-DEguzshi-Latndzbs-BAbemast-ESkxv-Devaen-TKdsb-DEtok-001" +
+		"zh-Hans-MOyueprgbua-RUsd-PKfur-ITnqo-GNms-BNen-ESes-BZsi-LKtekkjen-VUsat-INsn" +
+		"amhapt-CVfr-GNhreoksfar-DJseh-MZkln-KEos-RUqu-PEha-GHmuaom-KEshi" +
+		"en-JEqurmlgff-Latn-LRse-FIvien-MTen-PLen-GGklnes-GTen-MHmnittte-IN" +
+		"en-SXslzh-Hantccp-INff-Adlm-GWcgg-UGsr-Cyrl-RSpa-Guru-INff-Latn-GWfr-BJen-SEkk-Cyrlmlen-150en-001kkj-CM" +
+		"nenbaz-Latn-AZkokff-SNkekseskok-INksb-TZen-SKluyccpvai-LRzh-Hans-SGbo-INcy-GB" +
+		"tg-TJde-ATzh-Hant-HKfr-LUshi-Latn-MAsqde-CHlrc-IQff-Adlm-NEde-BErn-BIsa-INbgen-KEhaw-USko" +
+		"shn-THltsgfr-YTmer-KEru-BYthen-UGgsw-CHbal-Latnswbg-BGen-GEsk-SKen-PRku-Latn" +
+		"tkto-TOar-ERba-RUsr-Latn-XKaklld-ITpt-MOkxv-Orya-INar-QAie-EEady-TRsuz-Sunu-NPen-BSyo-BJbua" +
+		"nl-BEuzmgoen-AUen-MVml-INvmwen-WSes-EApa-Arabee-TGites-UYkbd-RUar-TNvun" +
+		"ff-Adlm-LRen-BZtn-BWkk-KZtrpt-GWid-IDxogen-IExh-ZAes-MXyav-CMen-VInb-SJvai-Latn-LRie" +
+		"nds-NLdavzh-Hanskamkshln-AOms-MYtosmn-FIen-BMro-ROsr-Cyrl-BAundwo-SNmni-INko-KR" +
+		"en-BIen-LTen-SBks-Arabfr-MFhawbgcndfrkxv-Latn-INpt-AOde-ITsahyue-Hant-HKen-GIbal-Latn-PK" +
+		"gl-ESvaica-FRes-CRyue-Hansckbcs-CZar-OMcop-EGar-KWmy-MMbr-FRkbdtyvko-KPkbd-TR" +
+		"lmobezszlit-SMlurm-CHmua-CMel-CYfaen-LRor-INen-CChsb-DEen-GYsr-Cyrl-MEksf-CM" +
+		"en-UMbm-MLse-SEkw-GBfr-WFfr-GQso-KEdyoen-GBvai-Vaiirajoczh-Hans-MYky-KGsdady-RU" +
+		"deduafr-GPyrl-BRtt-RUnsoes-PRfr-RWtzmen-NApt-LUen-PWde-LIgu-INnd-ZWfr-MR" +
+		"en-ZAen-CYit-ITes-PYtgjv-IDoc-ESbslldff-Adlm-NGkxv-INff-Latn-GNlij-ITshi-MAdoinaq" +
+		"ar-KMen-TCbs-Cyrl-BAff-Adlm-GNfa-IRhegaace-RUpa-Arab-PKvec-ITkhq-MLen-NGak-GHfr-PMlag-TZes-ES" +
+		"bn-BDcsen-PGckb-IRbonmgwolo-LArwk-TZen-AIyrl-VEkxv-Deva-INsajmcfo-FObs-Latn-BA" +
+		"su-IDar-BHaslb-LUaz-Cyrl-AZsr-Latn-BAen-AEes-419ff-Latn-SNfr-CMszl-PLfr-NCmsoc-FRes-BOyue-Hant-CN" +
+		"isaf-NAbasq-ALmznen-MYfr-TDnoen-TOar-MRen-SZit-CHdav-KEar-IQen-NLscn" +
+		"ur-PKen-UAffar-LBkgp-BRlagbe-taraskbas-CMkea-CVen-AGeu-ESvecga-IEar-SYsd-Deva-INen-LC" +
+		"kxv-Latnom-ETes-PHtaso-ETkmfr-VUar-JOafku-TRewo-CMhi-Latn-INff-Latn-GHksh-DEfr-MGst-ZA" +
+		"oskues-PAkok-Devade-DEen-GDzh-Hans-HKskeo-001brxchr-USfurkk-Arabblotr-TRar-LY" +
+		"ln-CGes-COet-EEen-NZfy-NLbrx-INscn-ITen-MSfr-GAfr-MUmgh-MZaz-Cyrlfr-SYmtfr-CIcv-RU" +
+		"es-HNsr-RSccp-BDca-ES-valenciavun-TZps-AFsw-TZkearu-MDmai-INda-GLkl-GLen-DEeltifr-SN" +
+		"en-CKteo-UGen-FMtn-ZAff-Latn-BFcswnn-NOta-MYyue-HKff-Latn-NEsres-ARmg-MGst-LSsr-Latn-RSzu-ZA" +
+		"ig-NGlrciden-ITfyteo-KEur-INsu-Latn-IDpt-TLtwqlnyickb-IQmfejgoar-SA" +
+		"ha-NGuz-Latn-UZmas-KEru-KGln-CFdafr-FRkaen-SLvai-Latnbhoen-GHmr-INsd-Arab-PKglta-SG" +
+		"pssuz-Sunukde-TZtzm-MAff-Adlm-MRnmg-CMen-KIen-DGro-MDar-SOsyr-IQzh-Hant-MOrnta-INes-GQfil-PH" +
+		"ewoyrlpt-PTso-SOfr-BEnus-SSnl-BQnso-ZAjmc-TZar-SSff-Latn-SLchrfr-DJkabloko-CN" +
+		"cyen-EEen-DMff-Latn-MRca-ITes-CLsumfe-MUen-PTkok-Latn-INshi-Tfng-MAti-ERen-PNgd-GBen-INsr-Cyrl" +
+		"cvel-polytonnnmnfr-PFnb-NOen-NFsw-KEmghen-BWnyn-UGkek-GTha-NEas-INki-KEsc-IT" +
+		"ff-Latn-CMmni-Beng-INga-GBkwzh-Hans-CNkxv-Telurwkksbfr-BFkxv-Telu-INscff-Latn-NGkok-Deva-INluosg-CFdyo-SN" +
+		"kam-KEmgo-CMtoken-CAes-USdjeen-SIen-ZWdsbcggbs-Cyrletlt-LTsq-XKmas-TZpcm" +
+		"astnaq-NAmkes-PEar-AEen-NOen-CMks-Deva-INlvfilqu-ECuk-UAen-FJyaven-CZfr-HT" +
+		"csw-CAlijwae-CHaz-Latnen-SSen-GSruuz-UZne-INtwq-NEjgo-CMpcm-NGluy-KEnussr-Cyrl-XKsu-Latn" +
+		"no-NObn-INsokgpen-PHfr-MQaf-ZAyue-Hantcopeslben-HUadysbpfr-GFdoi-IN" +
+		"en-VCsbp-TZguxnrff-Adlm-CMshi-Tfnges-CUmt-MTpt-BRsat-Olckasa-TZklgaen-GUfr-TNru-KZ" +
+		"pt-MZee-GHpt-SToren-FIdz-BTam-ETuz-Latnnnh-CMursr-Latnes-SVbrtk-TMlkt-USms-ID" +
+		"jabeyi-UAes-DOzhfr-CHtyv-RUff-Adlm-SNln-CDes-ECbho-INen-NUnqoagq-CMxhar-PS" +
+		"vmw-MZnl-SXhi-Latnenpa-Guruen-ROar-DZpa-INmaibe-BYsv-SEff-Adlm-BFukhr-BAnl-AWkk-Arab-CN" +
+		"fr-CAteoiien-ILses-MLyue-Hans-CNsd-Devaen-MUia-001satmn-MNsw-CDen-LVth-THfr-CDvai-Vaii-LR" +
+		"ebukkar-MApt-CHfr-CFkab-DZar-EGqu-BOen-JPmeren-MGlktar-YErofen-HKta-LK" +
+		"fr-REraj-INbez-TZen-VGii-CNsat-Olck-INkn-INnynen-MWms-SGen-TVrof-TZlu-CDzgh-MAfr-MCbem-ZM" +
+		"se-NOku-Latn-IQmyfr-KMaz-AZpmsar-EHpahu-HUknsehpten-RWps-PKzghru-RU" +
+		"ndsigff-Adlmvi-VNca-ADbs-Latnzh-Hant-MYmni-Bengen-LSksyue-Hant-MOen-NRhe-ILpms-IThy-AMyo-NG" +
+		"en-BEluo-KEdje-NEsven-PKplceku-Latn-TRiazh-CNti-ETfi-FIsv-AXuz-Arabrw-RWfr-TG" +
+		"zh-Hant-TWfr-SCgvbmpt-GQcaen-SCmk-MKes-ICgswar-SDkk-Cyrl-KZug-CNen-MPca-ESlrc-IR" +
+		"nl-SRen-SGos-GEmgcebsw-UGyosl-SIff-Adlm-GMhifr-CGrwen-DKjvkifr-MA" +
+		"sd-Araben-CHes-BRsah-RUkxveusq-MKnl-NLff-Latnuz-Cyrl-UZomen-ERebu-KEfr-BIkok-Latnen-AT" +
+		"mzn-IR",
+	Ends: "" +
+		"\x00\x00\x03\x00\x06\x00\v\x00\r\x00\x12\x00\x18\x00\x1d\x00\x1f\x00$\x00&\x00,\x001\x003\x008\x00B\x00" +
+		"G\x00L\x00N\x00T\x00W\x00Z\x00_\x00d\x00i\x00l\x00r\x00t\x00y\x00~\x00\x80\x00\x85\x00" +
+		"\x87\x00\x8c\x00\x8e\x00\x93\x00\x98\x00\x9a\x00\xa4\x00\xaa\x00\xaf\x00\xb1\x00\xb3\x00\xb8\x00\xbf\x00\xc5\x00\xc7\x00\xca\x00" +
+		"\xcf\x00\xd2\x00\xd7\x00\xdd\x00\xe7\x00\xed\x00\xf3\x00\xf8\x00\xfd\x00\x05\x01\n\x01\x0f\x01\x15\x01\x1a\x01\x1f\x01%\x01" +
+		"*\x01-\x012\x018\x01=\x01B\x01I\x01O\x01T\x01Z\x01\\\x01f\x01l\x01r\x01t\x01v\x01" +
+		"{\x01\x80\x01\x85\x01\x87\x01\x8c\x01\x91\x01\x96\x01\x9c\x01\xa2\x01\xa4\x01\xae\x01\xb1\x01\xb6\x01\xb9\x01\xbc\x01\xbf\x01" +
+		"\xc4\x01\xce\x01\xd3\x01\xd5\x01\xda\x01\xdf\x01\xe4\x01\xe9\x01\xee\x01\xf3\x01\xf5\x01\xfa\x01\xfd\x01\x00\x02\x05\x02\n\x02" +
+		"\x0f\x02\x14\x02\x1e\x02 \x02%\x02*\x020\x023\x02;\x02=\x02B\x02E\x02K\x02S\x02X\x02^\x02" +
+		"e\x02o\x02r\x02u\x02{\x02\x80\x02\x86\x02\x8c\x02\x91\x02\x96\x02\x9b\x02\xa0\x02\xa2\x02\xa5\x02\xaa\x02\xb0\x02" +
+		"\xb2\x02\xb4\x02\xb6\x02\xbb\x02\xc0\x02\xc2\x02\xc4\x02\xc7\x02\xcc\x02\xd2\x02\xd8\x02\xdd\x02\xe2\x02\xe7\x02\xea\x02\xef\x02" +
+		"\xf2\x02\xf7\x02\xf9\x02\xfb\x02\xfd\x02\a\x03\f\x03\x0e\x03\x13\x03\x18\x03\x1d\x03 \x03%\x03*\x03-\x03/\x03" +
+		"4\x039\x03;\x03B\x03H\x03R\x03X\x03b\x03l\x03v\x03{\x03\x80\x03\x87\x03\x89\x03\x8f\x03\x95\x03" +
+		"\x9b\x03\x9d\x03\x9f\x03\xa9\x03\xac\x03\xb1\x03\xb4\x03\xb7\x03\xbd\x03\xc3\x03\xc8\x03\xcb\x03\xce\x03\xd4\x03\xde\x03\xe3\x03" +
+		"\xe8\x03\xed\x03\xf2\x03\xfc\x03\x01\x04\f\x04\x0e\x04\x13\x04\x19\x04#\x04(\x04-\x042\x044\x049\x04?\x04" +
+		"A\x04G\x04I\x04K\x04P\x04V\x04[\x04]\x04b\x04h\x04p\x04r\x04w\x04|\x04\x81\x04\x86\x04" +
+		"\x8d\x04\x8f\x04\x94\x04\x99\x04\x9e\x04\xa8\x04\xaa\x04\xb0\x04\xb5\x04\xc0\x04\xc5\x04\xca\x04\xd0\x04\xdb\x04\xe0\x04\xe5\x04" +
+		"\xe8\x04\xed\x04\xef\x04\xf2\x04\xf7\x04\xfc\x04\x01\x05\x04\x05\t\x05\x0e\x05\x15\x05\x1a\x05\x1c\x05!\x05'\x05,\x05" +
+		"/\x059\x05>\x05C\x05H\x05J\x05O\x05T\x05W\x05\\\x05a\x05f\x05l\x05q\x05v\x05\x81\x05" +
+		"\x83\x05\x89\x05\x8c\x05\x93\x05\x96\x05\x99\x05\x9e\x05\xa3\x05\xa5\x05\xab\x05\xb0\x05\xb5\x05\xbf\x05\xc2\x05\xc7\x05\xcd\x05" +
+		"\xd2\x05\xd7\x05\xdc\x05\xe1\x05\xe8\x05\xed\x05\xf0\x05\xf3\x05\xf5\x05\xf7\x05\x02\x06\a\x06\f\x06\x0f\x06\x1a\x06\x1f\x06" +
+		"*\x06/\x062\x067\x06<\x06D\x06G\x06L\x06Q\x06W\x06\\\x06a\x06f\x06i\x06l\x06q\x06" +
+		"w\x06z\x06}\x06\x80\x06\x85\x06\x87\x06\x8c\x06\x92\x06\x97\x06\x99\x06\x9e\x06\xa3\x06\xa8\x06\xae\x06\xb3\x06\xbd\x06" +
+		"\xc3\x06\xc8\x06\xcd\x06\xd2\x06\xd7\x06\xdc\x06\xe1\x06\xe6\x06\xe9\x06\xee\x06\xf6\x06\xf9\x06\xfb\x06\x05\a\n\a\f\a" +
+		"\x12\a\x14\a\x17\a\x1c\a\"\a'\a*\a/\a4\a7\a<\aA\aF\aK\aP\aU\a" +
+		"Z\a_\ad\ai\an\ap\au\az\a|\a\x7f\a\x89\a\x8f\a\x99\a\x9f\a\xa5\a\xa8\a" +
+		"\xab\a\xb0\a\xb5\a\xbf\a\xc9\a\xce\a\xd0\a\xd3\a\xd8\a\xe2\a\xe8\a\xee\a\xf3\a\xf8\a\xfd\a\x03\b" +
+		"\b\b\r\b\x0f\b\x14\b\x1a\b\x1c\b\x1f\b!\b&\b,\b1\b7\bB\bD\bG\bL\b" +
+		"V\b[\b`\bb\bg\bq\b{\b\x80\b\x86\b\x90\b\x95\b\x9b\b\xa0\b\xa2\b\xa7\b\xac\b" +
+		"\xb7\b\xb9\b\xbe\b\xc0\b\xc5\b\xc8\b\xcd\b\xd2\b\xd4\b\xd9\b\xde\b\xe3\b\xe8\b\xee\b\xf3\b\xf8\b" +
+		"\xfb\b\x00\t\x05\t\a\t\f\t\x12\t\x15\t\x1e\t$\t*\t/\t4\t7\t<\tA\tK\t" +
+		"P\tX\t]\tb\td\ti\tk\tp\tu\tw\t|\t\x82\t\x8c\t\x96\t\x9c\t\xa1\t" +
+		"\xa6\t\xa8\t\xaa\t\xaf\t\xb7\t\xbc\t\xc1\t\xcb\t\xcd\t\xd3\t\xd6\t\xdc\t\xdf\t\xe6\t\xe9\t\xee\t" +
+		"\xf3\t\xf8\t\xfd\t\x02\n\a\n\f\n\x12\n\x18\n\x1d\n\"\n'\n-\n4\n9\n;\n@\n" +
+		"E\nJ\nO\nU\nc\ni\nn\ns\nv\n{\n\x81\n\x86\n\x8b\n\x90\n\x92\n\x94\n" +
+		"\x99\n\x9e\n\xa4\n\xa9\n\xae\n\xb8\n\xbb\n\xc0\n\xc5\n\xcb\n\xd5\n\xd7\n\xdc\n\xe1\n\xe6\n\xf0\n" +
+		"\xf5\n\xfa\n\xfd\n\xff\n\x04\v\x06\v\f\v\x11\v\x1b\v \v#\v%\v'\v-\v0\v3\v" +
+		"8\v=\vG\vM\vR\vW\vY\v^\v`\ve\vm\vp\vu\vz\v\x84\v\x86\v" +
+		"\x8b\v\x8d\v\x95\v\x9b\v\xa1\v\xab\v\xb1\v\xb6\v\xbb\v\xc0\v\xc5\v\xcb\v\xd5\v\xd7\v\xdc\v\xe1\v" +
+		"\xe7\v\xea\v\xed\v\xf2\v\xf7\v\xfc\v\x02\f\a\f\r\f\x13\f\x18\f\"\f%\f*\f-\f/\f" +
+		"4\f6\f;\f@\fJ\fO\fT\fV\f\\\fa\fl\fw\f|\f\x81\f\x86\f\x8b\f" +
+		"\x92\f\x94\f\x9e\f\xa0\f\xa2\f\xa7\f\xac\f\xb1\f\xb6\f\xb9\f\xbe\f\xc4\f\xca\f\xcf\f\xd4\f\xd9\f" +
+		"\xde\f\xe8\f\xf3\f\xf8\f\xfa\f\x04\r\f\r\x0f\r\x12\r\x17\r\"\r$\r.\r9\r<\rA\r" +
+		"G\rM\rS\rV\r[\r`\rc\rh\rm\rp\rs\rz\r|\r\x81\r\x86\r\x8c\r" +
+		"\x8f\r\x92\r\x98\r\x9a\r\x9f\r\xa4\r\xa9\r\xae\r\xb8\r\xba\r\xbd\r\xc2\r\xc7\r\xcc\r\xcf\r\xd4\r" +
+		"\xd9\r\xdf\r\xe2\r\xe8\r\xef\r\xf4\r\xf9\r\xfb\r\x00\x0e\x05\x0e\v\x0e\x11\x0e\x17\x0e\x1d\x0e \x0e*\x0e" +
+		"1\x0e6\x0e;\x0e=\x0e@\x0eE\x0eJ\x0eO\x0eW\x0eZ\x0e\\\x0e^\x0ec\x0ef\x0ei\x0en\x0e" +
+		"t\x0ey\x0e\x7f\x0e\x81\x0e\x84\x0e\x8e\x0e\x96\x0e\x9b\x0e\xa0\x0e\xa5\x0e\xad\x0e\xb3\x0e\xb5\x0e\xb7\x0e\xbc\x0e\xc1\x0e" +
+		"\xc6\x0e\xcb\x0e\xd0\x0e\xd5\x0e\xd7\x0e\xdc\x0e\xe1\x0e\xe6\x0e\xed\x0e\xf3\x0e\xf5\x0e\xfc\x0e\x01\x0f\x03\x0f\b\x0f\x0e\x0f" +
+		"\x13\x0f\x15\x0f\x17\x0f\x1c\x0f!\x0f#\x0f(\x0f.\x0f8\x0f=\x0fB\x0fH\x0fM\x0fP\x0fV\x0fX\x0f" +
+		"]\x0fc\x0fh\x0fo\x0fq\x0fx\x0f}\x0f\x82\x0f\x87\x0f\x8a\x0f\x8f\x0f\x94\x0f\x9e\x0f\xa0\x0f\xa5\x0f\xaa\x0f" +
+		"\xb4\x0f\xb9\x0f\xbc\x0f\xbe\x0f\xc3\x0f\xc9\x0f\xd4\x0f\xdb\x0f\xe0\x0f\xe6\x0f\xe9\x0f\xee\x0f\xf3\x0f\xf8\x0f\xfd\x0f\x02\x10" +
+		"\r\x10\x10\x10\x12\x10\x17\x10\x1c\x10!\x10'\x10,\x101\x106\x109\x10>\x10A\x10F\x10I\x10N\x10" +
+		"S\x10X\x10^\x10d\x10i\x10n\x10y\x10~\x10\x81\x10\x86\x10\x8b\x10\x90\x10\x96\x10\x9b\x10\xa1\x10\xa6\x10" +
+		"\xac\x10\xb1\x10\xbb\x10\xbd\x10\xc2\x10\xc7\x10\xca\x10\xcf\x10\xd1\x10\xd6\x10\xd8\x10\xdb\x10\xdd\x10\xe2\x10\xe7\x10\xea\x10" +
+		"\xef\x10\xf2\x10\xf4\x10\xfb\x10\x00\x11\x05\x11\f\x11\x16\x11\x1e\x11#\x11%\x110\x115\x11:\x11@\x11E\x11" +
+		"J\x11O\x11U\x11[\x11]\x11b\x11d\x11f\x11p\x11r\x11w\x11|\x11\x81\x11\x86\x11\x8d\x11\x92\x11" +
+		"\x97\x11\xa1\x11\xa6\x11\xa8\x11\xaa\x11\xaf\x11\xb1\x11\xb6\x11\xbb\x11\xc0\x11\xc3\x11\xc8\x11\xd2\x11\xd7\x11\xdc\x11\xe1\x11" +
+		"\xe7\x11\xec\x11\xf1\x11\xf6\x11\xf8\x11\xfb\x11\x00\x12\x02\x12\a\x12\x11\x12\x13\x12\x18\x12\x1a\x12\x1f\x12!\x12#\x12" +
+		"(\x12/\x124\x129\x12?\x12B\x12D\x12I\x12N\x12U\x12_\x12a\x12f\x12l\x12q\x12y\x12" +
+		"~\x12\x84\x12",
+	Seeds: "" +
+		"\x05\x00\x12\x00\r\x00\x00\x002\x006\x00\x1a\x00)\x00<\x00u\x00@\x00\x06\x00D\x00\x02\x00\x00\x00\x1f\x00" +
+		"\x82\x00\x00\x00\x00\x00\v\x00>\x00\x00\x01+\x00\"\x00\x9f\x00\x14\x00\x03\x00,\x00\x01\x00\x00\x00\x90\x00\x0e\x00" +
+		"\x01\x00\x02\x00\\\x00\t\x00y\x00)\x00\x1b\x00\x06\x00\x0f\x00\x00\x00/\x00\x06\x00\x13\x00N\x01\x14\x00\x1a\x00" +
+		"\x14\x00\x06\x00\x06\x00\x10\x00\x18\x00/\x00*\x00\x02\x00\xe5\x00\x9b\x00\x00\x00\f\x00\x16\x00\x86\x00\t\x00\x84\x00" +
+		"\xfc\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\xd9\x00\a\x00\x12\x00\x06\x00\x8f\x02\a\x00*\x00\t\x00-\x00\x04\x00" +
+		"\v\x00\x10\x00\x06\x00\x10\x00e\x00\x03\x00,\x00B\x00\x0e\x00*\x00\x89\x01{\x00G\x00\xe5\x00\x19\x00\xc4\x00" +
+		"$\x00\a\x00\x94\x00'\x00`\x00\x1a\x00\x93\x00\r\x01\xdc\x02\x85\x00j\x01H\x00\x05\x01\x1c\x00\x02\x00\n\x00" +
+		"\x04\x00\x03\x00\x00\x00\x11\x00\n\x00\x00\x00\xc8\x00\x04\x00\a\x00\b\x00\x00\x00\x04\x00V\x00'\x03\b\x00]\x00" +
+		"\x8f\x00\x15\x00\x87\x00G\x00 \x00\x91\x00\b\x00`\b\x80\x01\x8b\x00%\x00\x01\x00\x82\x00\f\x00U\x01\x92\x00" +
+		"\x1e\x00\b\x00\x15\x00\x03\x00P\x00\t\x00^\x00&\x01\x10\x00\xba\a.\x00\x15\x00m\x00\x02\x00\x94\x00\x00\x00" +
+		"#\x00&\x01\b\x00\x03\x00\x00\x00\x06\x00;\x00\xee\x00\x04\x00\x11\x00'\x00\x01\x00\x00\x00F\x00j\x008\x00" +
+		"\t\x00\a\x00\xd0\x01\x00\x00\xf3\x00y\x01\xb7\x01\x18\x00\t\x00_\x03J\x00\xb1\x02\x00\x00(\x01\x8e\x00$\x00" +
+		"\x8a\x02\n\x00\xe8\x03\xe6\x04\x1c\x00[\x00\x01\x00\x1a\x00\t\x00B\x00'\x00\x06\x00C\v\x11\x00\x14\x00\x14\x00" +
+		"\xcf\b\x03\x00\x00\x00\x16\x00\x84\x00\x00\x000\x03\n\x00Q\x00L\b{\x02\x13\x00n\x00f\x01X\x00\x82\x0f" +
+		"\xa1\vs\x025\x00\x12\x00\x00\x004\x16\x9e\x00\xc4\x00\x19\x00\x0e\x00\x1d\r\xb5\x03\x10\x00",
+}
+
+var localesByID = [...]uint16{
+	330,  // saq
+	229,  // kde
+	182,  // fr-ML
+	180,  // fo
+	285,  // nl-CW
+	root, // prg-PL
+	322,  // ru-UA
+	371,  // tn
+	80,   // en-ID
+	267,  // mi
+	391,  // xog-UG
+	259,  // lv-LV
+	23,   // bn
+	342,  // so-DJ
+	169,  // ff-Adlm-SL
+	374,  // tr-CY
+	212,  // hr-HR
+	15,   // az
+	root, // shn-MM
+	root, // smn
+	root, // agq
+	47,   // de-LU
+	242,  // ks-IN
+	226,  // ka-GE
+	357,  // syr
+	root, // bgc-IN
+	272,  // mr
+	122,  // en-TZ
+	187,  // fr-DZ
+	202,  // gd
+	211,  // hi-IN
+	215,  // hu
+	281,  // ne-NP
+	319,  // ro
+	73,   // en-FK
+	55,   // en-SD
+	52,   // ee
+	242,  // ks-Arab-IN
+	root, // xnr-IN
+	25,   // bo-CN
+	root, // za
+	4,    // ar
+	113,  // en-SH
+	243,  // ks-Deva
+	204,  // gsw-FR
+	178,  // fi
+	root, // khq
+	55,   // en-IM
+	316,  // quc
+	352,  // sv-FI
+	204,  // gsw-LI
+	348,  // sr-Latn-ME
+	330,  // saq-KE
+	root, // lmo-IT
+	302,  // pl-PL
+	221,  // is-IS
+	root, // kxv-Orya
+	267,  // mi-NZ
+	158,  // fa-AF
+	316,  // quc-GT
+	182,  // fr-NE
+	42,   // da-DK
+	35,   // ceb-PH
+	181,  // fo-DK
+	root, // nnh
+	128,  // en-ZM
+	357,  // syr-SY
+	78,   // en-GM
+	55,   // en-FR
+	382,  // uz-Cyrl
+	root, // ady-JO
+	root, // sn-ZW
+	206,  // guz-KE
+	376,  // ug
+	381,  // uz-Arab-AF
+	393,  // yrl-CO
+	root, // blo-BJ
+	403,  // zu
+	335,  // se
+	54,   // en-US
+	4,    // ar-IL
+	root, // za-CN
+	349,  // st
+	59,   // en-BB
+	91,   // en-MO
+	root, // gv-IM
+	root, // gaa-GH
+	root, // dua-CM
+	216,  // hy
+	162,  // ff-Adlm-GH
+	root, // bas
+	222,  // it-VA
+	root, // shn
+	13,   // asa
+	261,  // mas
+	223,  // ja-JP
+	172,  // ff-Latn-GM
+	53,   // el-GR
+	246,  // ky
+	85,   // en-KN
+	249,  // lg-UG
+	238,  // km-KH
+	86,   // en-KY
+	54,   // en-AS
+	155,  // es-VE
+	338,  // si
+	182,  // fr-BL
+	388,  // wae
+	214,  // hsb
+	55,   // en-IO
+	120,  // en-TT
+	146,  // es-NI
+	4,    // ar-TD
+	245,  // ku-Latn-SY
+	282,  // nl
+	82,   // en-JM
+	68,   // en-CX
+	root, // nds-DE
+	206,  // guz
+	root, // shi-Latn
+	50,   // dz
+	29,   // bs-BA
+	20,   // bem
+	14,   // ast-ES
+	root, // kxv-Deva
+	118,  // en-TK
+	49,   // dsb-DE
+	root, // tok-001
+	398,  // zh-Hans-MO
+	394,  // yue
+	root, // prg
+	root, // bua-RU
+	333,  // sd-PK
+	root, // fur-IT
+	290,  // nqo-GN
+	274,  // ms-BN
+	55,   // en-ES
+	135,  // es-BZ
+	338,  // si-LK
+	363,  // te
+	root, // kkj
+	125,  // en-VU
+	root, // sat-IN
+	root, // sn
+	3,    // am
+	207,  // ha
+	307,  // pt-CV
+	188,  // fr-GN
+	212,  // hr
+	129,  // eo
+	root, // ksf
+	6,    // ar-DJ
+	337,  // seh-MZ
+	237,  // kln-KE
+	298,  // os-RU
+	313,  // qu-PE
+	208,  // ha-GH
+	root, // mua
+	295,  // om-KE
+	root, // shi
+	55,   // en-JE
+	313,  // qu
+	317,  // rm
+	249,  // lg
+	174,  // ff-Latn-LR
+	335,  // se-FI
+	386,  // vi
+	93,   // en-MT
+	55,   // en-PL
+	55,   // en-GG
+	237,  // kln
+	143,  // es-GT
+	54,   // en-MH
+	271,  // mni
+	375,  // tt
+	363,  // te-IN
+	116,  // en-SX
+	340,  // sl
+	400,  // zh-Hant
+	33,   // ccp-IN
+	164,  // ff-Adlm-GW
+	36,   // cgg-UG
+	347,  // sr-Cyrl-RS
+	299,  // pa-Guru-IN
+	root, // ff-Latn-GW
+	182,  // fr-BJ
+	111,  // en-SE
+	234,  // kk-Cyrl
+	269,  // ml
+	55,   // en-150
+	55,   // en-001
+	root, // kkj-CM
+	281,  // ne
+	289,  // nb
+	15,   // az-Latn-AZ
+	241,  // kok
+	root, // ff-SN
+	231,  // kek
+	root, // ses
+	241,  // kok-IN
+	244,  // ksb-TZ
+	55,   // en-SK
+	258,  // luy
+	33,   // ccp
+	383,  // vai-LR
+	399,  // zh-Hans-SG
+	26,   // bo-IN
+	41,   // cy-GB
+	366,  // tg-TJ
+	44,   // de-AT
+	401,  // zh-Hant-HK
+	191,  // fr-LU
+	root, // shi-Latn-MA
+	345,  // sq
+	45,   // de-CH
+	254,  // lrc-IQ
+	167,  // ff-Adlm-NE
+	44,   // de-BE
+	318,  // rn-BI
+	root, // sa-IN
+	22,   // bg
+	83,   // en-KE
+	209,  // haw-US
+	240,  // ko
+	root, // shn-TH
+	255,  // lt
+	root, // sg
+	182,  // fr-YT
+	263,  // mer-KE
+	323,  // ru-BY
+	367,  // th
+	123,  // en-UG
+	204,  // gsw-CH
+	18,   // bal-Latn
+	353,  // sw
+	22,   // bg-BG
+	75,   // en-GE
+	339,  // sk-SK
+	54,   // en-PR
+	245,  // ku-Latn
+	370,  // tk
+	373,  // to-TO
+	7,    // ar-ER
+	17,   // ba-RU
+	348,  // sr-Latn-XK
+	2,    // ak
+	root, // lld-IT
+	309,  // pt-MO
+	root, // kxv-Orya-IN
+	4,    // ar-QA
+	root, // ie-EE
+	root, // ady-TR
+	root, // suz-Sunu-NP
+	62,   // en-BS
+	392,  // yo-BJ
+	root, // bua
+	282,  // nl-BE
+	380,  // uz
+	root, // mgo
+	58,   // en-AU
+	95,   // en-MV
+	269,  // ml-IN
+	root, // vmw
+	126,  // en-WS
+	130,  // es-EA
+	300,  // pa-Arab
+	52,   // ee-TG
+	222,  // it
+	154,  // es-UY
+	root, // kbd-RU
+	4,    // ar-TN
+	387,  // vun
+	165,  // ff-Adlm-LR
+	64,   // en-BZ
+	372,  // tn-BW
+	234,  // kk-KZ
+	374,  // tr
+	311,  // pt-GW
+	218,  // id-ID
+	391,  // xog
+	55,   // en-IE
+	390,  // xh-ZA
+	145,  // es-MX
+	root, // yav-CM
+	54,   // en-VI
+	289,  // nb-SJ
+	384,  // vai-Latn-LR
+	root, // ie
+	root, // nds-NL
+	43,   // dav
+	396,  // zh-Hans
+	228,  // kam
+	root, // ksh
+	252,  // ln-AO
+	273,  // ms-MY
+	373,  // to
+	root, // smn-FI
+	61,   // en-BM
+	319,  // ro-RO
+	347,  // sr-Cyrl-BA
+	root, // und
+	389,  // wo-SN
+	271,  // mni-IN
+	240,  // ko-KR
+	60,   // en-BI
+	55,   // en-LT
+	109,  // en-SB
+	242,  // ks-Arab
+	182,  // fr-MF
+	209,  // haw
+	root, // bgc
+	root, // nd
+	182,  // fr
+	root, // kxv-Latn-IN
+	306,  // pt-AO
+	44,   // de-IT
+	329,  // sah
+	394,  // yue-Hant-HK
+	77,   // en-GI
+	18,   // bal-Latn-PK
+	203,  // gl-ES
+	383,  // vai
+	32,   // ca-FR
+	138,  // es-CR
+	395,  // yue-Hans
+	38,   // ckb
+	39,   // cs-CZ
+	4,    // ar-OM
+	root, // cop-EG
+	4,    // ar-KW
+	278,  // my-MM
+	27,   // br-FR
+	root, // kbd
+	root, // tyv
+	240,  // ko-KP
+	root, // kbd-TR
+	root, // lmo
+	21,   // bez
+	358,  // szl
+	222,  // it-SM
+	256,  // lu
+	317,  // rm-CH
+	root, // mua-CM
+	53,   // el-CY
+	158,  // fa
+	88,   // en-LR
+	296,  // or-IN
+	66,   // en-CC
+	214,  // hsb-DE
+	79,   // en-GY
+	347,  // sr-Cyrl-ME
+	root, // ksf-CM
+	54,   // en-UM
+	root, // bm-ML
+	336,  // se-SE
+	root, // kw-GB
+	182,  // fr-WF
+	182,  // fr-GQ
+	344,  // so-KE
+	root, // dyo
+	55,   // en-GB
+	383,  // vai-Vaii
+	root, // raj
+	root, // oc
+	396,  // zh-Hans-MY
+	246,  // ky-KG
+	333,  // sd
+	root, // ady-RU
+	44,   // de
+	root, // dua
+	182,  // fr-GP
+	393,  // yrl-BR
+	375,  // tt-RU
+	291,  // nso
+	150,  // es-PR
+	195,  // fr-RW
+	root, // tzm
+	98,   // en-NA
+	308,  // pt-LU
+	55,   // en-PW
+	46,   // de-LI
+	205,  // gu-IN
+	root, // nd-ZW
+	193,  // fr-MR
+	127,  // en-ZA
+	55,   // en-CY
+	222,  // it-IT
+	151,  // es-PY
+	366,  // tg
+	225,  // jv-ID
+	root, // oc-ES
+	29,   // bs
+	root, // lld
+	168,  // ff-Adlm-NG
+	root, // kxv-IN
+	173,  // ff-Latn-GN
+	root, // lij-IT
+	root, // shi-MA
+	48,   // doi
+	280,  // naq
+	8,    // ar-KM
+	55,   // en-TC
+	30,   // bs-Cyrl-BA
+	159,  // ff-Adlm-GN
+	158,  // fa-IR
+	210,  // he
+	root, // gaa
+	34,   // ce-RU
+	300,  // pa-Arab-PK
+	385,  // vec-IT
+	root, // khq-ML
+	100,  // en-NG
+	2,    // ak-GH
+	182,  // fr-PM
+	247,  // lag-TZ
+	130,  // es-ES
+	23,   // bn-BD
+	39,   // cs
+	105,  // en-PG
+	38,   // ckb-IR
+	25,   // bo
+	root, // nmg
+	389,  // wo
+	253,  // lo-LA
+	328,  // rwk-TZ
+	57,   // en-AI
+	393,  // yrl-VE
+	root, // kxv-Deva-IN
+	root, // sa
+	224,  // jmc
+	180,  // fo-FO
+	29,   // bs-Latn-BA
+	351,  // su-ID
+	4,    // ar-BH
+	12,   // as
+	248,  // lb-LU
+	16,   // az-Cyrl-AZ
+	348,  // sr-Latn-BA
+	54,   // en-AE
+	131,  // es-419
+	root, // ff-Latn-SN
+	182,  // fr-CM
+	358,  // szl-PL
+	182,  // fr-NC
+	273,  // ms
+	root, // oc-FR
+	133,  // es-BO
+	394,  // yue-Hant-CN
+	221,  // is
+	1,    // af-NA
+	17,   // ba
+	345,  // sq-AL
+	279,  // mzn
+	97,   // en-MY
+	182,  // fr-TD
+	289,  // no
+	119,  // en-TO
+	4,    // ar-MR
+	117,  // en-SZ
+	222,  // it-CH
+	43,   // dav-KE
+	4,    // ar-IQ
+	55,   // en-NL
+	root, // scn
+	378,  // ur-PK
+	55,   // en-UA
+	root, // ff
+	9,    // ar-LB
+	232,  // kgp-BR
+	247,  // lag
+	19,   // be-tarask
+	root, // bas-CM
+	230,  // kea-CV
+	56,   // en-AG
+	157,  // eu-ES
+	385,  // vec
+	201,  // ga-IE
+	4,    // ar-SY
+	334,  // sd-Deva-IN
+	87,   // en-LC
+	root, // kxv-Latn
+	294,  // om-ET
+	149,  // es-PH
+	359,  // ta
+	343,  // so-ET
+	238,  // km
+	199,  // fr-VU
+	4,    // ar-JO
+	0,    // af
+	245,  // ku-TR
+	root, // ewo-CM
+	81,   // hi-Latn-IN
+	171,  // ff-Latn-GH
+	root, // ksh-DE
+	192,  // fr-MG
+	349,  // st-ZA
+	297,  // os
+	245,  // ku
+	147,  // es-PA
+	241,  // kok-Deva
+	44,   // de-DE
+	74,   // en-GD
+	397,  // zh-Hans-HK
+	339,  // sk
+	129,  // eo-001
+	28,   // brx
+	37,   // chr-US
+	root, // fur
+	235,  // kk-Arab
+	root, // blo
+	374,  // tr-TR
+	4,    // ar-LY
+	251,  // ln-CG
+	137,  // es-CO
+	156,  // et-EE
+	104,  // en-NZ
+	200,  // fy-NL
+	28,   // brx-IN
+	root, // scn-IT
+	92,   // en-MS
+	182,  // fr-GA
+	194,  // fr-MU
+	266,  // mgh-MZ
+	16,   // az-Cyrl
+	197,  // fr-SY
+	277,  // mt
+	182,  // fr-CI
+	40,   // cv-RU
+	144,  // es-HN
+	347,  // sr-RS
+	33,   // ccp-BD
+	31,   // ca-ES-valencia
+	387,  // vun-TZ
+	303,  // ps-AF
+	353,  // sw-TZ
+	230,  // kea
+	326,  // ru-MD
+	260,  // mai-IN
+	42,   // da-GL
+	236,  // kl-GL
+	55,   // en-DE
+	53,   // el
+	368,  // ti
+	182,  // fr-SN
+	67,   // en-CK
+	364,  // teo-UG
+	55,   // en-FM
+	371,  // tn-ZA
+	root, // ff-Latn-BF
+	root, // csw
+	288,  // nn-NO
+	361,  // ta-MY
+	394,  // yue-HK
+	root, // ff-Latn-NE
+	347,  // sr
+	132,  // es-AR
+	265,  // mg-MG
+	350,  // st-LS
+	348,  // sr-Latn-RS
+	403,  // zu-ZA
+	219,  // ig-NG
+	254,  // lrc
+	218,  // id
+	55,   // en-IT
+	200,  // fy
+	365,  // teo-KE
+	379,  // ur-IN
+	351,  // su-Latn-ID
+	311,  // pt-TL
+	root, // twq
+	251,  // ln
+	root, // yi
+	38,   // ckb-IQ
+	264,  // mfe
+	root, // jgo
+	4,    // ar-SA
+	207,  // ha-NG
+	380,  // uz-Latn-UZ
+	261,  // mas-KE
+	324,  // ru-KG
+	251,  // ln-CF
+	42,   // da
+	182,  // fr-FR
+	226,  // ka
+	114,  // en-SL
+	384,  // vai-Latn
+	root, // bho
+	76,   // en-GH
+	272,  // mr-IN
+	333,  // sd-Arab-PK
+	203,  // gl
+	362,  // ta-SG
+	303,  // ps
+	root, // suz-Sunu
+	229,  // kde-TZ
+	root, // tzm-MA
+	166,  // ff-Adlm-MR
+	root, // nmg-CM
+	84,   // en-KI
+	55,   // en-DG
+	320,  // ro-MD
+	10,   // ar-SO
+	357,  // syr-IQ
+	402,  // zh-Hant-MO
+	318,  // rn
+	359,  // ta-IN
+	142,  // es-GQ
+	179,  // fil-PH
+	root, // ewo
+	393,  // yrl
+	311,  // pt-PT
+	341,  // so-SO
+	182,  // fr-BE
+	292,  // nus-SS
+	284,  // nl-BQ
+	291,  // nso-ZA
+	224,  // jmc-TZ
+	11,   // ar-SS
+	177,  // ff-Latn-SL
+	37,   // chr
+	186,  // fr-DJ
+	227,  // kab
+	253,  // lo
+	240,  // ko-CN
+	41,   // cy
+	55,   // en-EE
+	70,   // en-DM
+	175,  // ff-Latn-MR
+	31,   // ca-IT
+	136,  // es-CL
+	351,  // su
+	264,  // mfe-MU
+	55,   // en-PT
+	root, // kok-Latn-IN
+	root, // shi-Tfng-MA
+	369,  // ti-ER
+	107,  // en-PN
+	202,  // gd-GB
+	81,   // en-IN
+	347,  // sr-Cyrl
+	40,   // cv
+	53,   // el-polyton
+	288,  // nn
+	270,  // mn
+	182,  // fr-PF
+	289,  // nb-NO
+	99,   // en-NF
+	355,  // sw-KE
+	266,  // mgh
+	63,   // en-BW
+	293,  // nyn-UG
+	231,  // kek-GT
+	207,  // ha-NE
+	12,   // as-IN
+	233,  // ki-KE
+	332,  // sc-IT
+	root, // ff-Latn-CM
+	271,  // mni-Beng-IN
+	201,  // ga-GB
+	root, // kw
+	396,  // zh-Hans-CN
+	root, // kxv-Telu
+	328,  // rwk
+	244,  // ksb
+	182,  // fr-BF
+	root, // kxv-Telu-IN
+	332,  // sc
+	176,  // ff-Latn-NG
+	241,  // kok-Deva-IN
+	257,  // luo
+	root, // sg-CF
+	root, // dyo-SN
+	228,  // kam-KE
+	root, // mgo-CM
+	root, // tok
+	65,   // en-CA
+	153,  // es-US
+	root, // dje
+	55,   // en-SI
+	55,   // en-ZW
+	49,   // dsb
+	36,   // cgg
+	30,   // bs-Cyrl
+	156,  // et
+	255,  // lt-LT
+	345,  // sq-XK
+	262,  // mas-TZ
+	301,  // pcm
+	14,   // ast
+	280,  // naq-NA
+	268,  // mk
+	148,  // es-PE
+	5,    // ar-AE
+	101,  // en-NO
+	55,   // en-CM
+	243,  // ks-Deva-IN
+	259,  // lv
+	179,  // fil
+	315,  // qu-EC
+	377,  // uk-UA
+	72,   // en-FJ
+	root, // yav
+	55,   // en-CZ
+	189,  // fr-HT
+	root, // csw-CA
+	root, // lij
+	388,  // wae-CH
+	15,   // az-Latn
+	115,  // en-SS
+	55,   // en-GS
+	322,  // ru
+	380,  // uz-UZ
+	281,  // ne-IN
+	root, // twq-NE
+	root, // jgo-CM
+	301,  // pcm-NG
+	258,  // luy-KE
+	292,  // nus
+	347,  // sr-Cyrl-XK
+	351,  // su-Latn
+	289,  // no-NO
+	24,   // bn-IN
+	341,  // so
+	232,  // kgp
+	54,   // en-PH
+	182,  // fr-MQ
+	0,    // af-ZA
+	394,  // yue-Hant
+	root, // cop
+	130,  // es
+	248,  // lb
+	55,   // en-HU
+	root, // ady
+	331,  // sbp
+	182,  // fr-GF
+	48,   // doi-IN
+	124,  // en-VC
+	331,  // sbp-TZ
+	205,  // gu
+	root, // xnr
+	161,  // ff-Adlm-CM
+	root, // shi-Tfng
+	139,  // es-CU
+	277,  // mt-MT
+	305,  // pt-BR
+	root, // sat-Olck
+	13,   // asa-TZ
+	236,  // kl
+	201,  // ga
+	54,   // en-GU
+	198,  // fr-TN
+	325,  // ru-KZ
+	310,  // pt-MZ
+	52,   // ee-GH
+	312,  // pt-ST
+	296,  // or
+	55,   // en-FI
+	50,   // dz-BT
+	3,    // am-ET
+	380,  // uz-Latn
+	root, // nnh-CM
+	378,  // ur
+	348,  // sr-Latn
+	152,  // es-SV
+	27,   // br
+	370,  // tk-TM
+	250,  // lkt-US
+	275,  // ms-ID
+	223,  // ja
+	19,   // be
+	root, // yi-UA
+	140,  // es-DO
+	396,  // zh
+	182,  // fr-CH
+	root, // tyv-RU
+	170,  // ff-Adlm-SN
+	251,  // ln-CD
+	141,  // es-EC
+	root, // bho-IN
+	103,  // en-NU
+	290,  // nqo
+	root, // agq-CM
+	390,  // xh
+	4,    // ar-PS
+	root, // vmw-MZ
+	287,  // nl-SX
+	81,   // hi-Latn
+	54,   // en
+	299,  // pa-Guru
+	55,   // en-RO
+	4,    // ar-DZ
+	299,  // pa-IN
+	260,  // mai
+	19,   // be-BY
+	352,  // sv-SE
+	160,  // ff-Adlm-BF
+	377,  // uk
+	213,  // hr-BA
+	283,  // nl-AW
+	235,  // kk-Arab-CN
+	184,  // fr-CA
+	364,  // teo
+	220,  // ii
+	55,   // en-IL
+	root, // ses-ML
+	395,  // yue-Hans-CN
+	334,  // sd-Deva
+	94,   // en-MU
+	217,  // ia-001
+	root, // sat
+	270,  // mn-MN
+	354,  // sw-CD
+	55,   // en-LV
+	367,  // th-TH
+	185,  // fr-CD
+	383,  // vai-Vaii-LR
+	51,   // ebu
+	234,  // kk
+	4,    // ar-MA
+	311,  // pt-CH
+	182,  // fr-CF
+	227,  // kab-DZ
+	4,    // ar-EG
+	314,  // qu-BO
+	54,   // en-JP
+	263,  // mer
+	90,   // en-MG
+	250,  // lkt
+	4,    // ar-YE
+	321,  // rof
+	55,   // en-HK
+	360,  // ta-LK
+	182,  // fr-RE
+	root, // raj-IN
+	21,   // bez-TZ
+	55,   // en-VG
+	220,  // ii-CN
+	root, // sat-Olck-IN
+	239,  // kn-IN
+	293,  // nyn
+	96,   // en-MW
+	276,  // ms-SG
+	121,  // en-TV
+	321,  // rof-TZ
+	256,  // lu-CD
+	root, // zgh-MA
+	182,  // fr-MC
+	20,   // bem-ZM
+	335,  // se-NO
+	245,  // ku-Latn-IQ
+	278,  // my
+	190,  // fr-KM
+	15,   // az-AZ
+	root, // pms
+	4,    // ar-EH
+	299,  // pa
+	215,  // hu-HU
+	239,  // kn
+	337,  // seh
+	305,  // pt
+	108,  // en-RW
+	304,  // ps-PK
+	root, // zgh
+	322,  // ru-RU
+	root, // nds
+	219,  // ig
+	159,  // ff-Adlm
+	386,  // vi-VN
+	31,   // ca-AD
+	29,   // bs-Latn
+	400,  // zh-Hant-MY
+	271,  // mni-Beng
+	89,   // en-LS
+	242,  // ks
+	394,  // yue-Hant-MO
+	102,  // en-NR
+	210,  // he-IL
+	root, // pms-IT
+	216,  // hy-AM
+	392,  // yo-NG
+	55,   // en-BE
+	257,  // luo-KE
+	root, // dje-NE
+	352,  // sv
+	106,  // en-PK
+	302,  // pl
+	34,   // ce
+	245,  // ku-Latn-TR
+	217,  // ia
+	396,  // zh-CN
+	368,  // ti-ET
+	178,  // fi-FI
+	352,  // sv-AX
+	381,  // uz-Arab
+	327,  // rw-RW
+	182,  // fr-TG
+	400,  // zh-Hant-TW
+	196,  // fr-SC
+	root, // gv
+	root, // bm
+	311,  // pt-GQ
+	31,   // ca
+	110,  // en-SC
+	268,  // mk-MK
+	130,  // es-IC
+	204,  // gsw
+	4,    // ar-SD
+	234,  // kk-Cyrl-KZ
+	376,  // ug-CN
+	54,   // en-MP
+	31,   // ca-ES
+	254,  // lrc-IR
+	286,  // nl-SR
+	112,  // en-SG
+	297,  // os-GE
+	265,  // mg
+	35,   // ceb
+	356,  // sw-UG
+	392,  // yo
+	340,  // sl-SI
+	163,  // ff-Adlm-GM
+	211,  // hi
+	182,  // fr-CG
+	327,  // rw
+	69,   // en-DK
+	225,  // jv
+	233,  // ki
+	182,  // fr-MA
+	333,  // sd-Arab
+	55,   // en-CH
+	134,  // es-BR
+	329,  // sah-RU
+	root, // kxv
+	157,  // eu
+	346,  // sq-MK
+	282,  // nl-NL
+	root, // ff-Latn
+	382,  // uz-Cyrl-UZ
+	294,  // om
+	71,   // en-ER
+	51,   // ebu-KE
+	183,  // fr-BI
+	root, // kok-Latn
+	55,   // en-AT
+	279,  // mzn-IR
 }

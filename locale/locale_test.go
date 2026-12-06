@@ -414,6 +414,38 @@ func (s *subtags) id() languageID {
 	return languageID{s.language(), s.script(), s.region(), s.variants()}
 }
 
+// TestRulesBySubtag ensures that rulesBySubtag holds each rule once, in order,
+// under the subtag of its first nonempty field.
+func TestRulesBySubtag(t *testing.T) {
+	count := 0
+	for _, x := range [...]*subtagIndex{
+		&rulesBySubtag.language, &rulesBySubtag.script,
+		&rulesBySubtag.region, &rulesBySubtag.variant,
+	} {
+		for i := range x.subtags.Len() {
+			positions := x.get(x.subtags.Key(i))
+			test.RequireTrue(t, slices.IsSorted(positions))
+			count += len(positions)
+		}
+	}
+	test.RequireEqual(t, len(aliasRules), count)
+	for i := range aliasRules {
+		from := &aliasRules[i].from
+		x, subtag := &rulesBySubtag.language, from.language()
+		switch {
+		case subtag != "":
+		case from.script() != "":
+			x, subtag = &rulesBySubtag.script, from.script()
+		case from.region() != "":
+			x, subtag = &rulesBySubtag.region, from.region()
+		default:
+			x = &rulesBySubtag.variant
+			subtag, _, _ = strings.Cut(from.variants(), "-")
+		}
+		test.RequireTrue(t, slices.Contains(x.get(subtag), uint16(i)), "rule %d", i)
+	}
+}
+
 // TestAliasRules ensures that the replacements are canonical and the rules ordered.
 func TestAliasRules(t *testing.T) {
 	for _, r := range aliasRules {
@@ -440,9 +472,34 @@ func TestAliasRules(t *testing.T) {
 			position(languageID{language: "aa", variants: "saaho"}))
 }
 
+// aliasMap returns the aliases of t and their replacements.
+func aliasMap(t *aliasTable) map[string]string {
+	m := make(map[string]string)
+	for i := range t.aliases.Len() {
+		m[t.aliases.Key(i)] = aliasSubtag(t.replacements[i])
+	}
+	return m
+}
+
+// TestAliasTables ensures that replacement finds the replacement of each alias.
+func TestAliasTables(t *testing.T) {
+	for _, table := range [...]*aliasTable{
+		&legacyAliases, &uValueAliases, &tValueAliases, &subdivisionAliases,
+	} {
+		test.RequireEqual(t, table.aliases.Len(), len(table.replacements))
+		for alias, r := range aliasMap(table) {
+			found, ok := replacement(table, alias)
+			test.RequireTrue(t, ok, "%s", alias)
+			test.RequireEqual(t, r, found)
+			_, ok = replacement(table, alias+"x")
+			test.RequireFalse(t, ok, "%sx", alias)
+		}
+	}
+}
+
 // TestLegacyAliases ensures that legacy aliases are lowercase and replacements parse.
 func TestLegacyAliases(t *testing.T) {
-	for k, r := range legacyAliases {
+	for k, r := range aliasMap(&legacyAliases) {
 		test.RequireEqual(t, strings.ToLower(k), k)
 		_, err := Parse(r)
 		test.RequireNoErr(t, err, "%s: %s", k, r)

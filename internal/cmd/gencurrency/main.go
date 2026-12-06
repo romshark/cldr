@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"github.com/romshark/cldr/internal/gen"
+	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/locale"
 )
 
@@ -137,6 +138,7 @@ func write(
 		"DO NOT EDIT.\n")
 	writef("// CLDR Version: %s\n\n", data.Supplemental.Version.CLDRVersion)
 	writef("package %s\n\n", pkgName)
+	writef("import \"github.com/romshark/cldr/internal/phash\"\n\n")
 
 	writef("// The currencies in use, and XXX, which stands for none.\n")
 	writef("var (\n")
@@ -253,9 +255,14 @@ func write(
 			}
 		}
 	}
-	writef("var localesByID = map[string]uint16{\n")
-	for _, k := range slices.Sorted(maps.Keys(byID)) {
-		writef("%q: %s,\n", k, byID[k])
+	ids, err := phash.New(slices.Collect(maps.Keys(byID)))
+	if err != nil {
+		return err
+	}
+	writef("var localeIDs = %#v\n\n", ids)
+	writef("var localesByID = [...]uint16{\n")
+	for i := range ids.Len() {
+		writef("%s, // %s\n", byID[ids.Key(i)], ids.Key(i))
 	}
 	writef("}\n")
 	return nil

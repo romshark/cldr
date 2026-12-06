@@ -3,6 +3,8 @@
 
 package number
 
+import "github.com/romshark/cldr/internal/phash"
+
 var formats = [...]format{
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
@@ -1568,950 +1570,1091 @@ var currencyFormats = [...][]currencyFormat{
 	{{"CVE", 187}, {"PTE", 186}},
 }
 
-var formatsByID = map[string]formatIDs{
-	"ady":            {0, 1, 2, 0},
-	"ady-JO":         {0, 1, 2, 0},
-	"ady-RU":         {0, 1, 2, 0},
-	"ady-TR":         {0, 1, 2, 0},
-	"af":             {3, 4, 5, 0},
-	"af-NA":          {3, 4, 5, 0},
-	"af-ZA":          {3, 4, 5, 0},
-	"agq":            {3, 4, 6, 0},
-	"agq-CM":         {3, 4, 6, 0},
-	"ak":             {7, 8, 9, 0},
-	"ak-GH":          {7, 8, 9, 0},
-	"am":             {10, 11, 12, 0},
-	"am-ET":          {10, 11, 12, 0},
-	"ar":             {13, 14, 15, 0},
-	"ar-AE":          {13, 14, 15, 0},
-	"ar-BH":          {16, 17, 18, 0},
-	"ar-DJ":          {16, 17, 18, 0},
-	"ar-DZ":          {19, 20, 21, 0},
-	"ar-EG":          {16, 17, 18, 0},
-	"ar-EH":          {13, 14, 15, 0},
-	"ar-ER":          {16, 17, 18, 0},
-	"ar-IL":          {16, 17, 18, 0},
-	"ar-IQ":          {16, 17, 18, 0},
-	"ar-JO":          {16, 17, 18, 0},
-	"ar-KM":          {16, 17, 18, 0},
-	"ar-KW":          {16, 17, 18, 0},
-	"ar-LB":          {16, 17, 18, 0},
-	"ar-LY":          {19, 20, 21, 0},
-	"ar-MA":          {19, 20, 21, 0},
-	"ar-MR":          {16, 17, 18, 0},
-	"ar-OM":          {16, 17, 18, 0},
-	"ar-PS":          {16, 17, 18, 0},
-	"ar-QA":          {16, 17, 18, 0},
-	"ar-SA":          {16, 17, 18, 0},
-	"ar-SD":          {16, 17, 18, 0},
-	"ar-SO":          {16, 17, 18, 0},
-	"ar-SS":          {16, 17, 18, 0},
-	"ar-SY":          {16, 17, 18, 0},
-	"ar-TD":          {16, 17, 18, 0},
-	"ar-TN":          {19, 20, 21, 0},
-	"ar-YE":          {16, 17, 18, 0},
-	"as":             {22, 23, 24, 0},
-	"as-IN":          {22, 23, 24, 0},
-	"asa":            {7, 8, 25, 0},
-	"asa-TZ":         {7, 8, 25, 0},
-	"ast":            {26, 27, 28, 0},
-	"ast-ES":         {26, 27, 28, 0},
-	"az":             {29, 30, 31, 0},
-	"az-AZ":          {29, 30, 31, 0},
-	"az-Cyrl":        {29, 30, 31, 0},
-	"az-Cyrl-AZ":     {29, 30, 31, 0},
-	"az-Latn":        {29, 30, 31, 0},
-	"az-Latn-AZ":     {29, 30, 31, 0},
-	"ba":             {32, 33, 34, 0},
-	"ba-RU":          {32, 33, 34, 0},
-	"bal-Latn":       {7, 8, 35, 0},
-	"bal-Latn-PK":    {7, 8, 35, 0},
-	"bas":            {3, 36, 37, 0},
-	"bas-CM":         {3, 36, 37, 0},
-	"be":             {38, 39, 40, 0},
-	"be-BY":          {38, 39, 40, 0},
-	"be-tarask":      {38, 39, 40, 0},
-	"bem":            {7, 8, 9, 0},
-	"bem-ZM":         {7, 8, 9, 0},
-	"bez":            {7, 8, 41, 0},
-	"bez-TZ":         {7, 8, 41, 0},
-	"bg":             {38, 42, 40, 0},
-	"bg-BG":          {38, 42, 40, 0},
-	"bgc":            {43, 44, 45, 0},
-	"bgc-IN":         {43, 44, 45, 0},
-	"bho":            {43, 44, 46, 0},
-	"bho-IN":         {43, 44, 46, 0},
-	"blo":            {47, 48, 49, 0},
-	"blo-BJ":         {47, 48, 49, 0},
-	"bm":             {7, 8, 9, 0},
-	"bm-ML":          {7, 8, 9, 0},
-	"bn":             {22, 50, 51, 0},
-	"bn-BD":          {22, 50, 51, 0},
-	"bn-IN":          {52, 53, 54, 0},
-	"bo":             {7, 8, 35, 0},
-	"bo-CN":          {7, 8, 35, 0},
-	"bo-IN":          {7, 8, 35, 0},
-	"br":             {3, 36, 37, 0},
-	"br-FR":          {3, 36, 37, 0},
-	"brx":            {52, 53, 55, 0},
-	"brx-IN":         {52, 53, 55, 0},
-	"bs":             {29, 30, 31, 0},
-	"bs-BA":          {29, 30, 31, 0},
-	"bs-Cyrl":        {29, 30, 31, 0},
-	"bs-Cyrl-BA":     {29, 30, 31, 0},
-	"bs-Latn":        {29, 30, 31, 0},
-	"bs-Latn-BA":     {29, 30, 31, 0},
-	"bua":            {3, 36, 37, 0},
-	"bua-RU":         {3, 36, 37, 0},
-	"ca":             {29, 57, 31, 1},
-	"ca-AD":          {29, 57, 31, 1},
-	"ca-ES":          {29, 57, 31, 1},
-	"ca-ES-valencia": {29, 57, 31, 1},
-	"ca-FR":          {29, 57, 31, 1},
-	"ca-IT":          {29, 57, 31, 1},
-	"ccp":            {58, 59, 60, 0},
-	"ccp-BD":         {58, 59, 60, 0},
-	"ccp-IN":         {58, 59, 60, 0},
-	"ce":             {61, 62, 63, 0},
-	"ce-RU":          {61, 62, 63, 0},
-	"ceb":            {7, 8, 9, 0},
-	"ceb-PH":         {7, 8, 9, 0},
-	"cgg":            {7, 8, 9, 0},
-	"cgg-UG":         {7, 8, 9, 0},
-	"chr":            {7, 8, 9, 0},
-	"chr-US":         {7, 8, 9, 0},
-	"ckb":            {64, 65, 66, 0},
-	"ckb-IQ":         {64, 65, 66, 0},
-	"ckb-IR":         {64, 65, 66, 0},
-	"cop":            {7, 8, 9, 0},
-	"cop-EG":         {7, 8, 9, 0},
-	"cs":             {3, 36, 37, 0},
-	"cs-CZ":          {3, 36, 37, 0},
-	"csw":            {7, 8, 35, 0},
-	"csw-CA":         {7, 8, 35, 0},
-	"cv":             {67, 68, 69, 0},
-	"cv-RU":          {67, 68, 69, 0},
-	"cy":             {7, 8, 9, 0},
-	"cy-GB":          {7, 8, 9, 0},
-	"da":             {29, 57, 31, 0},
-	"da-DK":          {29, 57, 31, 0},
-	"da-GL":          {29, 57, 31, 0},
-	"dav":            {7, 8, 9, 0},
-	"dav-KE":         {7, 8, 9, 0},
-	"de":             {29, 57, 31, 0},
-	"de-AT":          {3, 36, 56, 0},
-	"de-BE":          {29, 57, 31, 0},
-	"de-CH":          {70, 71, 72, 0},
-	"de-DE":          {29, 57, 31, 0},
-	"de-IT":          {29, 57, 31, 0},
-	"de-LI":          {70, 71, 73, 0},
-	"de-LU":          {29, 57, 31, 2},
-	"dje":            {74, 75, 76, 0},
-	"dje-NE":         {74, 75, 76, 0},
-	"doi":            {7, 8, 9, 0},
-	"doi-IN":         {7, 8, 9, 0},
-	"dsb":            {29, 57, 31, 0},
-	"dsb-DE":         {29, 57, 31, 0},
-	"dua":            {3, 36, 37, 0},
-	"dua-CM":         {3, 36, 37, 0},
-	"dyo":            {3, 4, 37, 0},
-	"dyo-SN":         {3, 4, 37, 0},
-	"dz":             {77, 78, 79, 0},
-	"dz-BT":          {77, 78, 79, 0},
-	"ebu":            {7, 8, 9, 0},
-	"ebu-KE":         {7, 8, 9, 0},
-	"ee":             {80, 81, 82, 0},
-	"ee-GH":          {80, 81, 82, 0},
-	"ee-TG":          {80, 81, 82, 0},
-	"el":             {29, 30, 31, 0},
-	"el-CY":          {29, 30, 31, 0},
-	"el-GR":          {29, 30, 31, 0},
-	"el-polyton":     {29, 30, 31, 0},
-	"en":             {7, 8, 9, 0},
-	"en-001":         {7, 8, 9, 0},
-	"en-150":         {7, 8, 25, 3},
-	"en-AE":          {7, 8, 9, 0},
-	"en-AG":          {7, 8, 9, 0},
-	"en-AI":          {7, 8, 9, 0},
-	"en-AS":          {7, 8, 9, 0},
-	"en-AT":          {29, 57, 56, 0},
-	"en-AU":          {7, 8, 9, 0},
-	"en-BB":          {7, 8, 9, 0},
-	"en-BE":          {29, 30, 31, 3},
-	"en-BI":          {7, 8, 9, 0},
-	"en-BM":          {7, 8, 9, 0},
-	"en-BS":          {7, 8, 9, 0},
-	"en-BW":          {7, 8, 9, 0},
-	"en-BZ":          {7, 8, 9, 0},
-	"en-CA":          {7, 8, 9, 0},
-	"en-CC":          {7, 8, 9, 0},
-	"en-CH":          {70, 71, 72, 3},
-	"en-CK":          {7, 8, 9, 0},
-	"en-CM":          {7, 8, 9, 0},
-	"en-CX":          {7, 8, 9, 0},
-	"en-CY":          {7, 8, 9, 0},
-	"en-CZ":          {3, 4, 37, 3},
-	"en-DE":          {29, 57, 31, 3},
-	"en-DG":          {7, 8, 9, 0},
-	"en-DK":          {29, 57, 31, 3},
-	"en-DM":          {7, 8, 9, 0},
-	"en-EE":          {3, 4, 37, 3},
-	"en-ER":          {7, 8, 9, 0},
-	"en-ES":          {29, 30, 31, 3},
-	"en-FI":          {3, 36, 37, 3},
-	"en-FJ":          {7, 8, 9, 0},
-	"en-FK":          {7, 8, 9, 0},
-	"en-FM":          {7, 8, 9, 0},
-	"en-FR":          {47, 84, 83, 3},
-	"en-GB":          {7, 8, 9, 0},
-	"en-GD":          {7, 8, 9, 0},
-	"en-GE":          {47, 84, 83, 3},
-	"en-GG":          {7, 8, 9, 0},
-	"en-GH":          {7, 8, 9, 0},
-	"en-GI":          {7, 8, 9, 0},
-	"en-GM":          {7, 8, 9, 0},
-	"en-GS":          {7, 8, 9, 0},
-	"en-GU":          {7, 8, 9, 0},
-	"en-GY":          {7, 8, 9, 0},
-	"en-HK":          {7, 8, 9, 0},
-	"en-HU":          {3, 4, 37, 3},
-	"en-ID":          {29, 30, 85, 0},
-	"en-IE":          {7, 8, 9, 0},
-	"en-IL":          {7, 8, 9, 0},
-	"en-IM":          {7, 8, 9, 0},
-	"en-IN":          {52, 53, 54, 0},
-	"en-IO":          {7, 8, 9, 0},
-	"en-IT":          {29, 30, 31, 3},
-	"en-JE":          {7, 8, 9, 0},
-	"en-JM":          {7, 8, 9, 0},
-	"en-JP":          {7, 8, 9, 0},
-	"en-KE":          {7, 8, 9, 0},
-	"en-KI":          {7, 8, 9, 0},
-	"en-KN":          {7, 8, 9, 0},
-	"en-KY":          {7, 8, 9, 0},
-	"en-LC":          {7, 8, 9, 0},
-	"en-LR":          {7, 8, 9, 0},
-	"en-LS":          {7, 8, 9, 0},
-	"en-LT":          {3, 4, 37, 3},
-	"en-LV":          {3, 4, 37, 3},
-	"en-MG":          {7, 8, 9, 0},
-	"en-MH":          {7, 8, 9, 0},
-	"en-MO":          {7, 8, 9, 0},
-	"en-MP":          {7, 8, 9, 0},
-	"en-MS":          {7, 8, 9, 0},
-	"en-MT":          {7, 8, 9, 0},
-	"en-MU":          {7, 8, 9, 0},
-	"en-MV":          {7, 8, 35, 0},
-	"en-MW":          {7, 8, 9, 0},
-	"en-MY":          {7, 8, 9, 0},
-	"en-NA":          {7, 8, 9, 0},
-	"en-NF":          {7, 8, 9, 0},
-	"en-NG":          {7, 8, 9, 0},
-	"en-NL":          {29, 30, 86, 3},
-	"en-NO":          {3, 36, 37, 3},
-	"en-NR":          {7, 8, 9, 0},
-	"en-NU":          {7, 8, 9, 0},
-	"en-NZ":          {7, 8, 9, 0},
-	"en-PG":          {7, 8, 9, 0},
-	"en-PH":          {7, 8, 9, 0},
-	"en-PK":          {7, 8, 9, 0},
-	"en-PL":          {29, 30, 31, 3},
-	"en-PN":          {7, 8, 9, 0},
-	"en-PR":          {7, 8, 9, 0},
-	"en-PT":          {3, 4, 37, 3},
-	"en-PW":          {7, 8, 9, 0},
-	"en-RO":          {29, 30, 31, 3},
-	"en-RW":          {7, 8, 9, 0},
-	"en-SB":          {7, 8, 9, 0},
-	"en-SC":          {7, 8, 9, 0},
-	"en-SD":          {7, 8, 9, 0},
-	"en-SE":          {3, 36, 37, 3},
-	"en-SG":          {7, 8, 9, 0},
-	"en-SH":          {7, 8, 9, 0},
-	"en-SI":          {29, 30, 31, 3},
-	"en-SK":          {3, 4, 37, 3},
-	"en-SL":          {7, 8, 9, 0},
-	"en-SS":          {7, 8, 9, 0},
-	"en-SX":          {7, 8, 9, 0},
-	"en-SZ":          {7, 8, 9, 0},
-	"en-TC":          {7, 8, 9, 0},
-	"en-TK":          {7, 8, 9, 0},
-	"en-TO":          {7, 8, 9, 0},
-	"en-TT":          {7, 8, 9, 0},
-	"en-TV":          {7, 8, 9, 0},
-	"en-TZ":          {7, 8, 9, 0},
-	"en-UA":          {3, 4, 37, 3},
-	"en-UG":          {7, 8, 9, 0},
-	"en-UM":          {7, 8, 9, 0},
-	"en-US":          {7, 8, 9, 0},
-	"en-VC":          {7, 8, 9, 0},
-	"en-VG":          {7, 8, 9, 0},
-	"en-VI":          {7, 8, 9, 0},
-	"en-VU":          {7, 8, 9, 0},
-	"en-WS":          {7, 8, 9, 0},
-	"en-ZA":          {3, 4, 5, 0},
-	"en-ZM":          {7, 8, 9, 0},
-	"en-ZW":          {7, 8, 9, 0},
-	"eo":             {47, 84, 87, 0},
-	"eo-001":         {47, 84, 87, 0},
-	"es":             {88, 89, 90, 0},
-	"es-419":         {7, 8, 9, 0},
-	"es-AR":          {29, 30, 56, 0},
-	"es-BO":          {29, 30, 85, 0},
-	"es-BR":          {7, 8, 9, 0},
-	"es-BZ":          {7, 8, 9, 0},
-	"es-CL":          {29, 30, 91, 0},
-	"es-CO":          {29, 30, 56, 0},
-	"es-CR":          {3, 4, 5, 0},
-	"es-CU":          {7, 8, 9, 0},
-	"es-DO":          {7, 8, 9, 0},
-	"es-EA":          {88, 89, 90, 0},
-	"es-EC":          {29, 30, 91, 0},
-	"es-ES":          {88, 89, 90, 0},
-	"es-GQ":          {88, 89, 92, 0},
-	"es-GT":          {7, 8, 9, 0},
-	"es-HN":          {7, 8, 9, 0},
-	"es-IC":          {88, 89, 90, 0},
-	"es-MX":          {7, 8, 9, 0},
-	"es-NI":          {7, 8, 9, 0},
-	"es-PA":          {7, 8, 9, 0},
-	"es-PE":          {7, 8, 35, 0},
-	"es-PH":          {88, 89, 90, 0},
-	"es-PR":          {7, 8, 9, 0},
-	"es-PY":          {29, 30, 86, 0},
-	"es-SV":          {7, 8, 9, 0},
-	"es-US":          {7, 8, 9, 0},
-	"es-UY":          {29, 30, 56, 0},
-	"es-VE":          {29, 30, 91, 0},
-	"et":             {95, 96, 94, 4},
-	"et-EE":          {95, 96, 94, 4},
-	"eu":             {99, 100, 98, 5},
-	"eu-ES":          {99, 100, 98, 5},
-	"ewo":            {3, 4, 37, 0},
-	"ewo-CM":         {3, 4, 37, 0},
-	"fa":             {101, 102, 103, 0},
-	"fa-AF":          {101, 102, 104, 0},
-	"fa-IR":          {101, 102, 103, 0},
-	"ff":             {3, 4, 37, 0},
-	"ff-Adlm":        {105, 106, 107, 0},
-	"ff-Adlm-BF":     {105, 106, 107, 0},
-	"ff-Adlm-CM":     {105, 106, 107, 0},
-	"ff-Adlm-GH":     {105, 106, 107, 0},
-	"ff-Adlm-GM":     {105, 106, 107, 0},
-	"ff-Adlm-GN":     {105, 106, 107, 0},
-	"ff-Adlm-GW":     {105, 106, 107, 0},
-	"ff-Adlm-LR":     {105, 106, 107, 0},
-	"ff-Adlm-MR":     {105, 106, 107, 0},
-	"ff-Adlm-NE":     {105, 106, 107, 0},
-	"ff-Adlm-NG":     {105, 106, 107, 0},
-	"ff-Adlm-SL":     {105, 106, 107, 0},
-	"ff-Adlm-SN":     {105, 106, 107, 0},
-	"ff-Latn":        {3, 4, 37, 0},
-	"ff-Latn-BF":     {3, 4, 37, 0},
-	"ff-Latn-CM":     {3, 4, 37, 0},
-	"ff-Latn-GH":     {3, 4, 37, 0},
-	"ff-Latn-GM":     {3, 4, 37, 0},
-	"ff-Latn-GN":     {3, 4, 37, 0},
-	"ff-Latn-GW":     {3, 4, 37, 0},
-	"ff-Latn-LR":     {3, 4, 37, 0},
-	"ff-Latn-MR":     {3, 4, 37, 0},
-	"ff-Latn-NE":     {3, 4, 37, 0},
-	"ff-Latn-NG":     {3, 4, 37, 0},
-	"ff-Latn-SL":     {3, 4, 37, 0},
-	"ff-Latn-SN":     {3, 4, 37, 0},
-	"ff-SN":          {3, 4, 37, 0},
-	"fi":             {108, 109, 110, 0},
-	"fi-FI":          {108, 109, 110, 0},
-	"fil":            {7, 8, 9, 0},
-	"fil-PH":         {7, 8, 9, 0},
-	"fo":             {99, 111, 98, 0},
-	"fo-DK":          {99, 111, 98, 0},
-	"fo-FO":          {99, 111, 98, 0},
-	"fr":             {47, 112, 83, 0},
-	"fr-BE":          {47, 112, 83, 0},
-	"fr-BF":          {47, 112, 83, 0},
-	"fr-BI":          {47, 112, 83, 0},
-	"fr-BJ":          {47, 112, 83, 0},
-	"fr-BL":          {47, 112, 83, 0},
-	"fr-CA":          {3, 36, 37, 0},
-	"fr-CD":          {47, 112, 83, 0},
-	"fr-CF":          {47, 112, 83, 0},
-	"fr-CG":          {47, 112, 83, 0},
-	"fr-CH":          {113, 114, 115, 0},
-	"fr-CI":          {47, 112, 83, 0},
-	"fr-CM":          {47, 112, 83, 0},
-	"fr-DJ":          {47, 112, 83, 0},
-	"fr-DZ":          {47, 112, 83, 0},
-	"fr-FR":          {47, 112, 83, 0},
-	"fr-GA":          {47, 112, 83, 0},
-	"fr-GF":          {47, 112, 83, 0},
-	"fr-GN":          {47, 112, 83, 0},
-	"fr-GP":          {47, 112, 83, 0},
-	"fr-GQ":          {47, 112, 83, 0},
-	"fr-HT":          {47, 112, 83, 0},
-	"fr-KM":          {47, 112, 83, 0},
-	"fr-LU":          {29, 57, 31, 0},
-	"fr-MA":          {29, 57, 31, 0},
-	"fr-MC":          {47, 112, 83, 0},
-	"fr-MF":          {47, 112, 83, 0},
-	"fr-MG":          {47, 112, 83, 0},
-	"fr-ML":          {47, 112, 83, 0},
-	"fr-MQ":          {47, 112, 83, 0},
-	"fr-MR":          {47, 112, 83, 0},
-	"fr-MU":          {47, 112, 83, 0},
-	"fr-NC":          {47, 112, 83, 0},
-	"fr-NE":          {47, 112, 83, 0},
-	"fr-PF":          {47, 112, 83, 0},
-	"fr-PM":          {47, 112, 83, 0},
-	"fr-RE":          {47, 112, 83, 0},
-	"fr-RW":          {7, 116, 25, 0},
-	"fr-SC":          {47, 112, 83, 0},
-	"fr-SN":          {47, 112, 83, 0},
-	"fr-SY":          {47, 112, 83, 0},
-	"fr-TD":          {47, 112, 83, 0},
-	"fr-TG":          {47, 112, 83, 0},
-	"fr-TN":          {47, 112, 83, 0},
-	"fr-VU":          {47, 112, 83, 0},
-	"fr-WF":          {47, 112, 83, 0},
-	"fr-YT":          {47, 112, 83, 0},
-	"fur":            {29, 30, 56, 0},
-	"fur-IT":         {29, 30, 56, 0},
-	"fy":             {29, 30, 117, 0},
-	"fy-NL":          {29, 30, 117, 0},
-	"ga":             {118, 119, 120, 0},
-	"ga-GB":          {118, 119, 120, 0},
-	"ga-IE":          {118, 119, 120, 0},
-	"gaa":            {7, 8, 35, 0},
-	"gaa-GH":         {7, 8, 35, 0},
-	"gd":             {7, 8, 9, 0},
-	"gd-GB":          {7, 8, 9, 0},
-	"gl":             {3, 36, 37, 6},
-	"gl-ES":          {3, 36, 37, 6},
-	"gsw":            {121, 122, 123, 0},
-	"gsw-CH":         {121, 122, 123, 0},
-	"gsw-FR":         {121, 122, 123, 0},
-	"gsw-LI":         {121, 122, 123, 0},
-	"gu":             {52, 53, 54, 0},
-	"gu-IN":          {52, 53, 54, 0},
-	"guz":            {7, 8, 9, 0},
-	"guz-KE":         {7, 8, 9, 0},
-	"gv":             {7, 8, 9, 0},
-	"gv-IM":          {7, 8, 9, 0},
-	"ha":             {7, 8, 35, 0},
-	"ha-GH":          {7, 8, 35, 0},
-	"ha-NE":          {7, 8, 35, 0},
-	"ha-NG":          {7, 8, 35, 0},
-	"haw":            {7, 8, 9, 0},
-	"haw-US":         {7, 8, 9, 0},
-	"he":             {124, 125, 126, 0},
-	"he-IL":          {124, 125, 126, 0},
-	"hi":             {52, 53, 54, 0},
-	"hi-IN":          {52, 53, 54, 0},
-	"hi-Latn":        {52, 53, 54, 0},
-	"hi-Latn-IN":     {52, 53, 54, 0},
-	"hr":             {99, 111, 98, 0},
-	"hr-BA":          {99, 111, 98, 0},
-	"hr-HR":          {99, 111, 98, 0},
-	"hsb":            {29, 57, 31, 0},
-	"hsb-DE":         {29, 57, 31, 0},
-	"hu":             {38, 42, 40, 0},
-	"hu-HU":          {38, 42, 40, 0},
-	"hy":             {127, 128, 129, 0},
-	"hy-AM":          {127, 128, 129, 0},
-	"ia":             {88, 130, 131, 0},
-	"ia-001":         {88, 130, 131, 0},
-	"id":             {29, 30, 85, 0},
-	"id-ID":          {29, 30, 85, 0},
-	"ie":             {38, 42, 132, 0},
-	"ie-EE":          {38, 42, 132, 0},
-	"ig":             {7, 8, 9, 0},
-	"ig-NG":          {7, 8, 9, 0},
-	"ii":             {7, 8, 35, 0},
-	"ii-CN":          {7, 8, 35, 0},
-	"is":             {29, 30, 31, 0},
-	"is-IS":          {29, 30, 31, 0},
-	"it":             {88, 130, 90, 7},
-	"it-CH":          {134, 135, 133, 7},
-	"it-IT":          {88, 130, 90, 7},
-	"it-SM":          {88, 130, 90, 7},
-	"it-VA":          {88, 130, 90, 7},
-	"ja":             {7, 8, 9, 0},
-	"ja-JP":          {7, 8, 9, 0},
-	"jgo":            {29, 30, 56, 0},
-	"jgo-CM":         {29, 30, 56, 0},
-	"jmc":            {7, 8, 9, 0},
-	"jmc-TZ":         {7, 8, 9, 0},
-	"jv":             {29, 30, 56, 0},
-	"jv-ID":          {29, 30, 56, 0},
-	"ka":             {136, 137, 138, 0},
-	"ka-GE":          {136, 137, 138, 0},
-	"kab":            {3, 4, 6, 0},
-	"kab-DZ":         {3, 4, 6, 0},
-	"kam":            {7, 8, 9, 0},
-	"kam-KE":         {7, 8, 9, 0},
-	"kbd":            {139, 140, 141, 0},
-	"kbd-RU":         {139, 140, 141, 0},
-	"kbd-TR":         {139, 140, 141, 0},
-	"kde":            {7, 8, 9, 0},
-	"kde-TZ":         {7, 8, 9, 0},
-	"kea":            {3, 4, 37, 8},
-	"kea-CV":         {3, 4, 37, 8},
-	"kek":            {7, 8, 35, 0},
-	"kek-GT":         {7, 8, 35, 0},
-	"kgp":            {29, 30, 56, 0},
-	"kgp-BR":         {29, 30, 56, 0},
-	"khq":            {74, 75, 76, 0},
-	"khq-ML":         {74, 75, 76, 0},
-	"ki":             {7, 8, 9, 0},
-	"ki-KE":          {7, 8, 9, 0},
-	"kk":             {143, 144, 145, 0},
-	"kk-Arab":        {146, 147, 148, 0},
-	"kk-Arab-CN":     {146, 147, 148, 0},
-	"kk-Cyrl":        {143, 144, 145, 0},
-	"kk-Cyrl-KZ":     {143, 144, 145, 0},
-	"kk-KZ":          {143, 144, 145, 0},
-	"kkj":            {29, 30, 56, 0},
-	"kkj-CM":         {29, 30, 56, 0},
-	"kl":             {29, 57, 91, 0},
-	"kl-GL":          {29, 57, 91, 0},
-	"kln":            {7, 8, 9, 0},
-	"kln-KE":         {7, 8, 9, 0},
-	"km":             {7, 8, 41, 0},
-	"km-KH":          {7, 8, 41, 0},
-	"kn":             {7, 8, 9, 0},
-	"kn-IN":          {7, 8, 9, 0},
-	"ko":             {7, 8, 9, 0},
-	"ko-CN":          {7, 8, 9, 0},
-	"ko-KP":          {7, 8, 9, 0},
-	"ko-KR":          {7, 8, 9, 0},
-	"kok":            {52, 8, 54, 0},
-	"kok-Deva":       {52, 8, 54, 0},
-	"kok-Deva-IN":    {52, 8, 54, 0},
-	"kok-IN":         {52, 8, 54, 0},
-	"kok-Latn":       {52, 8, 54, 0},
-	"kok-Latn-IN":    {52, 8, 54, 0},
-	"ks":             {149, 150, 151, 0},
-	"ks-Arab":        {149, 150, 151, 0},
-	"ks-Arab-IN":     {149, 150, 151, 0},
-	"ks-Deva":        {7, 8, 35, 0},
-	"ks-Deva-IN":     {7, 8, 35, 0},
-	"ks-IN":          {149, 150, 151, 0},
-	"ksb":            {7, 8, 41, 0},
-	"ksb-TZ":         {7, 8, 41, 0},
-	"ksf":            {3, 4, 37, 0},
-	"ksf-CM":         {3, 4, 37, 0},
-	"ksh":            {152, 153, 154, 0},
-	"ksh-DE":         {152, 153, 154, 0},
-	"ku":             {29, 155, 31, 0},
-	"ku-Latn":        {29, 155, 31, 0},
-	"ku-Latn-IQ":     {29, 155, 31, 0},
-	"ku-Latn-SY":     {29, 155, 31, 0},
-	"ku-Latn-TR":     {29, 155, 31, 0},
-	"ku-TR":          {29, 155, 31, 0},
-	"kw":             {7, 8, 9, 0},
-	"kw-GB":          {7, 8, 9, 0},
-	"kxv":            {52, 8, 54, 0},
-	"kxv-Deva":       {52, 8, 54, 0},
-	"kxv-Deva-IN":    {52, 8, 54, 0},
-	"kxv-IN":         {52, 8, 54, 0},
-	"kxv-Latn":       {52, 8, 54, 0},
-	"kxv-Latn-IN":    {52, 8, 54, 0},
-	"kxv-Orya":       {52, 8, 54, 0},
-	"kxv-Orya-IN":    {52, 8, 54, 0},
-	"kxv-Telu":       {52, 8, 54, 0},
-	"kxv-Telu-IN":    {52, 8, 54, 0},
-	"ky":             {156, 157, 158, 0},
-	"ky-KG":          {156, 157, 158, 0},
-	"lag":            {7, 8, 35, 0},
-	"lag-TZ":         {7, 8, 35, 0},
-	"lb":             {29, 57, 31, 0},
-	"lb-LU":          {29, 57, 31, 0},
-	"lg":             {7, 8, 41, 0},
-	"lg-UG":          {7, 8, 41, 0},
-	"lij":            {29, 30, 31, 0},
-	"lij-IT":         {29, 30, 31, 0},
-	"lkt":            {7, 8, 35, 0},
-	"lkt-US":         {7, 8, 35, 0},
-	"lld":            {29, 30, 31, 0},
-	"lld-IT":         {29, 30, 31, 0},
-	"lmo":            {113, 114, 159, 0},
-	"lmo-IT":         {113, 114, 159, 0},
-	"ln":             {29, 30, 31, 0},
-	"ln-AO":          {29, 30, 31, 0},
-	"ln-CD":          {29, 30, 31, 0},
-	"ln-CF":          {29, 30, 31, 0},
-	"ln-CG":          {29, 30, 31, 0},
-	"lo":             {160, 161, 162, 0},
-	"lo-LA":          {160, 161, 162, 0},
-	"lrc":            {149, 150, 163, 0},
-	"lrc-IQ":         {149, 150, 163, 0},
-	"lrc-IR":         {149, 150, 163, 0},
-	"lt":             {152, 153, 154, 0},
-	"lt-LT":          {152, 153, 154, 0},
-	"lu":             {29, 30, 164, 0},
-	"lu-CD":          {29, 30, 164, 0},
-	"luo":            {7, 8, 41, 0},
-	"luo-KE":         {7, 8, 41, 0},
-	"luy":            {7, 8, 165, 0},
-	"luy-KE":         {7, 8, 165, 0},
-	"lv":             {166, 167, 168, 0},
-	"lv-LV":          {166, 167, 168, 0},
-	"mai":            {7, 8, 35, 0},
-	"mai-IN":         {7, 8, 35, 0},
-	"mas":            {7, 8, 9, 0},
-	"mas-KE":         {7, 8, 9, 0},
-	"mas-TZ":         {7, 8, 9, 0},
-	"mer":            {7, 8, 9, 0},
-	"mer-KE":         {7, 8, 9, 0},
-	"mfe":            {74, 75, 169, 0},
-	"mfe-MU":         {74, 75, 169, 0},
-	"mg":             {7, 8, 35, 0},
-	"mg-MG":          {7, 8, 35, 0},
-	"mgh":            {29, 30, 56, 0},
-	"mgh-MZ":         {29, 30, 56, 0},
-	"mgo":            {7, 8, 35, 0},
-	"mgo-CM":         {7, 8, 35, 0},
-	"mi":             {7, 8, 35, 0},
-	"mi-NZ":          {7, 8, 35, 0},
-	"mk":             {29, 57, 31, 0},
-	"mk-MK":          {29, 57, 31, 0},
-	"ml":             {52, 8, 9, 0},
-	"ml-IN":          {52, 8, 9, 0},
-	"mn":             {7, 8, 35, 0},
-	"mn-MN":          {7, 8, 35, 0},
-	"mni":            {170, 50, 171, 0},
-	"mni-Beng":       {170, 50, 171, 0},
-	"mni-Beng-IN":    {170, 50, 171, 0},
-	"mni-IN":         {170, 50, 171, 0},
-	"mr":             {172, 44, 46, 0},
-	"mr-IN":          {172, 44, 46, 0},
-	"ms":             {7, 8, 9, 0},
-	"ms-BN":          {29, 30, 56, 0},
-	"ms-ID":          {29, 30, 85, 0},
-	"ms-MY":          {7, 8, 9, 0},
-	"ms-SG":          {7, 8, 9, 0},
-	"mt":             {7, 8, 9, 0},
-	"mt-MT":          {7, 8, 9, 0},
-	"mua":            {29, 30, 85, 0},
-	"mua-CM":         {29, 30, 85, 0},
-	"my":             {173, 174, 175, 0},
-	"my-MM":          {173, 174, 175, 0},
-	"mzn":            {149, 150, 163, 0},
-	"mzn-IR":         {149, 150, 163, 0},
-	"naq":            {7, 8, 9, 0},
-	"naq-NA":         {7, 8, 9, 0},
-	"nb":             {152, 153, 154, 0},
-	"nb-NO":          {152, 153, 154, 0},
-	"nb-SJ":          {152, 153, 154, 0},
-	"nd":             {7, 8, 9, 0},
-	"nd-ZW":          {7, 8, 9, 0},
-	"nds":            {29, 57, 31, 0},
-	"nds-DE":         {29, 57, 31, 0},
-	"nds-NL":         {29, 57, 31, 0},
-	"ne":             {172, 176, 177, 0},
-	"ne-IN":          {172, 176, 177, 0},
-	"ne-NP":          {172, 176, 177, 0},
-	"nl":             {29, 30, 86, 0},
-	"nl-AW":          {29, 30, 86, 0},
-	"nl-BE":          {29, 30, 86, 0},
-	"nl-BQ":          {29, 30, 86, 0},
-	"nl-CW":          {29, 30, 86, 0},
-	"nl-NL":          {29, 30, 86, 0},
-	"nl-SR":          {29, 30, 86, 0},
-	"nl-SX":          {29, 30, 86, 0},
-	"nmg":            {3, 4, 37, 0},
-	"nmg-CM":         {3, 4, 37, 0},
-	"nn":             {152, 153, 154, 0},
-	"nn-NO":          {152, 153, 154, 0},
-	"nnh":            {29, 30, 56, 0},
-	"nnh-CM":         {29, 30, 56, 0},
-	"no":             {152, 153, 154, 0},
-	"no-NO":          {152, 153, 154, 0},
-	"nqo":            {178, 179, 180, 0},
-	"nqo-GN":         {178, 179, 180, 0},
-	"nso":            {7, 8, 35, 0},
-	"nso-ZA":         {7, 8, 35, 0},
-	"nus":            {7, 8, 9, 0},
-	"nus-SS":         {7, 8, 9, 0},
-	"nyn":            {7, 8, 9, 0},
-	"nyn-UG":         {7, 8, 9, 0},
-	"oc":             {3, 181, 6, 0},
-	"oc-ES":          {3, 181, 6, 0},
-	"oc-FR":          {3, 181, 6, 0},
-	"om":             {7, 8, 9, 0},
-	"om-ET":          {7, 8, 9, 0},
-	"om-KE":          {7, 8, 9, 0},
-	"or":             {52, 8, 9, 0},
-	"or-IN":          {52, 8, 9, 0},
-	"os":             {182, 183, 184, 0},
-	"os-GE":          {182, 183, 184, 0},
-	"os-RU":          {182, 183, 184, 0},
-	"pa":             {52, 53, 54, 0},
-	"pa-Arab":        {149, 150, 163, 0},
-	"pa-Arab-PK":     {149, 150, 163, 0},
-	"pa-Guru":        {52, 53, 54, 0},
-	"pa-Guru-IN":     {52, 53, 54, 0},
-	"pa-IN":          {52, 53, 54, 0},
-	"pcm":            {7, 8, 9, 0},
-	"pcm-NG":         {7, 8, 9, 0},
-	"pl":             {38, 42, 40, 0},
-	"pl-PL":          {38, 42, 40, 0},
-	"pms":            {29, 30, 31, 0},
-	"pms-IT":         {29, 30, 31, 0},
-	"prg":            {3, 4, 37, 0},
-	"prg-PL":         {3, 4, 37, 0},
-	"ps":             {149, 150, 163, 0},
-	"ps-AF":          {149, 150, 163, 0},
-	"ps-PK":          {149, 150, 163, 0},
-	"pt":             {29, 30, 56, 0},
-	"pt-AO":          {3, 4, 37, 9},
-	"pt-BR":          {29, 30, 56, 0},
-	"pt-CH":          {38, 42, 40, 10},
-	"pt-CV":          {38, 42, 40, 11},
-	"pt-GQ":          {38, 42, 40, 10},
-	"pt-GW":          {38, 42, 40, 10},
-	"pt-LU":          {38, 42, 40, 10},
-	"pt-MO":          {38, 42, 40, 10},
-	"pt-MZ":          {38, 42, 40, 10},
-	"pt-PT":          {38, 42, 40, 10},
-	"pt-ST":          {38, 42, 40, 10},
-	"pt-TL":          {38, 42, 40, 10},
-	"qu":             {7, 116, 35, 0},
-	"qu-BO":          {29, 57, 56, 0},
-	"qu-EC":          {7, 116, 35, 0},
-	"qu-PE":          {7, 116, 35, 0},
-	"quc":            {7, 8, 35, 0},
-	"quc-GT":         {7, 8, 35, 0},
-	"raj":            {43, 44, 45, 0},
-	"raj-IN":         {43, 44, 45, 0},
-	"rm":             {47, 84, 188, 0},
-	"rm-CH":          {47, 84, 188, 0},
-	"rn":             {29, 57, 164, 0},
-	"rn-BI":          {29, 57, 164, 0},
-	"ro":             {29, 57, 31, 0},
-	"ro-MD":          {29, 57, 31, 0},
-	"ro-RO":          {29, 57, 31, 0},
-	"rof":            {7, 8, 9, 0},
-	"rof-TZ":         {7, 8, 9, 0},
-	"ru":             {189, 190, 191, 0},
-	"ru-BY":          {189, 190, 191, 0},
-	"ru-KG":          {189, 190, 191, 0},
-	"ru-KZ":          {189, 190, 191, 0},
-	"ru-MD":          {189, 190, 191, 0},
-	"ru-RU":          {189, 190, 191, 0},
-	"ru-UA":          {192, 193, 194, 0},
-	"rw":             {29, 30, 56, 0},
-	"rw-RW":          {29, 30, 56, 0},
-	"rwk":            {7, 8, 41, 0},
-	"rwk-TZ":         {7, 8, 41, 0},
-	"sa":             {172, 176, 195, 0},
-	"sa-IN":          {172, 176, 195, 0},
-	"sah":            {196, 197, 198, 0},
-	"sah-RU":         {196, 197, 198, 0},
-	"saq":            {7, 8, 9, 0},
-	"saq-KE":         {7, 8, 9, 0},
-	"sat":            {199, 200, 201, 0},
-	"sat-IN":         {199, 200, 201, 0},
-	"sat-Olck":       {199, 200, 201, 0},
-	"sat-Olck-IN":    {199, 200, 201, 0},
-	"sbp":            {7, 8, 41, 0},
-	"sbp-TZ":         {7, 8, 41, 0},
-	"sc":             {29, 30, 31, 0},
-	"sc-IT":          {29, 30, 31, 0},
-	"scn":            {29, 30, 56, 0},
-	"scn-IT":         {29, 30, 56, 0},
-	"sd":             {202, 203, 204, 0},
-	"sd-Arab":        {202, 203, 204, 0},
-	"sd-Arab-PK":     {202, 203, 204, 0},
-	"sd-Deva":        {7, 8, 35, 0},
-	"sd-Deva-IN":     {7, 8, 35, 0},
-	"sd-PK":          {202, 203, 204, 0},
-	"se":             {152, 153, 154, 0},
-	"se-FI":          {152, 153, 154, 0},
-	"se-NO":          {152, 153, 154, 0},
-	"se-SE":          {152, 153, 154, 0},
-	"seh":            {29, 30, 164, 0},
-	"seh-MZ":         {29, 30, 164, 0},
-	"ses":            {74, 75, 76, 0},
-	"ses-ML":         {74, 75, 76, 0},
-	"sg":             {29, 30, 91, 0},
-	"sg-CF":          {29, 30, 91, 0},
-	"shi":            {3, 4, 6, 0},
-	"shi-Latn":       {3, 4, 6, 0},
-	"shi-Latn-MA":    {3, 4, 6, 0},
-	"shi-MA":         {3, 4, 6, 0},
-	"shi-Tfng":       {3, 4, 6, 0},
-	"shi-Tfng-MA":    {3, 4, 6, 0},
-	"shn":            {7, 8, 35, 0},
-	"shn-MM":         {7, 8, 35, 0},
-	"shn-TH":         {7, 8, 35, 0},
-	"si":             {7, 8, 9, 0},
-	"si-LK":          {7, 8, 9, 0},
-	"sk":             {3, 36, 37, 0},
-	"sk-SK":          {3, 36, 37, 0},
-	"sl":             {205, 206, 207, 0},
-	"sl-SI":          {205, 206, 207, 0},
-	"smn":            {208, 209, 210, 0},
-	"smn-FI":         {208, 209, 210, 0},
-	"sn":             {7, 8, 9, 0},
-	"sn-ZW":          {7, 8, 9, 0},
-	"so":             {211, 212, 213, 0},
-	"so-DJ":          {211, 212, 213, 0},
-	"so-ET":          {211, 212, 213, 0},
-	"so-KE":          {211, 212, 213, 0},
-	"so-SO":          {211, 212, 213, 0},
-	"sq":             {38, 42, 40, 0},
-	"sq-AL":          {38, 42, 40, 0},
-	"sq-MK":          {38, 42, 40, 0},
-	"sq-XK":          {38, 42, 40, 0},
-	"sr":             {29, 30, 31, 0},
-	"sr-Cyrl":        {29, 30, 31, 0},
-	"sr-Cyrl-BA":     {29, 30, 31, 0},
-	"sr-Cyrl-ME":     {29, 30, 31, 0},
-	"sr-Cyrl-RS":     {29, 30, 31, 0},
-	"sr-Cyrl-XK":     {29, 30, 31, 0},
-	"sr-Latn":        {29, 30, 31, 0},
-	"sr-Latn-BA":     {29, 30, 31, 0},
-	"sr-Latn-ME":     {29, 30, 31, 0},
-	"sr-Latn-RS":     {29, 30, 31, 0},
-	"sr-Latn-XK":     {29, 30, 31, 0},
-	"sr-RS":          {29, 30, 31, 0},
-	"st":             {7, 8, 9, 0},
-	"st-LS":          {7, 8, 9, 0},
-	"st-ZA":          {7, 8, 9, 0},
-	"su":             {29, 30, 85, 0},
-	"su-ID":          {29, 30, 85, 0},
-	"su-Latn":        {29, 30, 85, 0},
-	"su-Latn-ID":     {29, 30, 85, 0},
-	"suz-Sunu":       {7, 8, 35, 0},
-	"suz-Sunu-NP":    {7, 8, 35, 0},
-	"sv":             {152, 153, 154, 0},
-	"sv-AX":          {152, 153, 154, 0},
-	"sv-FI":          {152, 153, 154, 0},
-	"sv-SE":          {152, 153, 154, 0},
-	"sw":             {7, 8, 35, 0},
-	"sw-CD":          {29, 30, 56, 0},
-	"sw-KE":          {7, 8, 35, 0},
-	"sw-TZ":          {7, 8, 35, 0},
-	"sw-UG":          {7, 8, 35, 0},
-	"syr":            {214, 215, 216, 0},
-	"syr-IQ":         {214, 215, 216, 0},
-	"syr-SY":         {214, 215, 216, 0},
-	"szl":            {3, 4, 37, 0},
-	"szl-PL":         {3, 4, 37, 0},
-	"ta":             {52, 53, 35, 0},
-	"ta-IN":          {52, 53, 35, 0},
-	"ta-LK":          {52, 53, 35, 0},
-	"ta-MY":          {7, 8, 35, 0},
-	"ta-SG":          {7, 8, 35, 0},
-	"te":             {52, 8, 54, 0},
-	"te-IN":          {52, 8, 54, 0},
-	"teo":            {7, 8, 9, 0},
-	"teo-KE":         {7, 8, 9, 0},
-	"teo-UG":         {7, 8, 9, 0},
-	"tg":             {3, 4, 37, 0},
-	"tg-TJ":          {3, 4, 37, 0},
-	"th":             {7, 8, 9, 0},
-	"th-TH":          {7, 8, 9, 0},
-	"ti":             {7, 8, 9, 0},
-	"ti-ER":          {7, 8, 9, 0},
-	"ti-ET":          {7, 8, 9, 0},
-	"tk":             {217, 218, 219, 0},
-	"tk-TM":          {217, 218, 219, 0},
-	"tn":             {7, 8, 9, 0},
-	"tn-BW":          {7, 8, 9, 0},
-	"tn-ZA":          {7, 8, 9, 0},
-	"to":             {220, 221, 222, 0},
-	"to-TO":          {220, 221, 222, 0},
-	"tok":            {223, 4, 224, 0},
-	"tok-001":        {223, 4, 224, 0},
-	"tr":             {29, 155, 85, 0},
-	"tr-CY":          {29, 155, 85, 0},
-	"tr-TR":          {29, 155, 85, 0},
-	"tt":             {3, 36, 37, 0},
-	"tt-RU":          {3, 36, 37, 0},
-	"twq":            {74, 75, 76, 0},
-	"twq-NE":         {74, 75, 76, 0},
-	"tyv":            {74, 75, 225, 0},
-	"tyv-RU":         {74, 75, 225, 0},
-	"tzm":            {3, 4, 37, 0},
-	"tzm-MA":         {3, 4, 37, 0},
-	"ug":             {7, 8, 9, 0},
-	"ug-CN":          {7, 8, 9, 0},
-	"uk":             {3, 4, 37, 0},
-	"uk-UA":          {3, 4, 37, 0},
-	"und":            {7, 8, 35, 0},
-	"ur":             {124, 226, 227, 0},
-	"ur-IN":          {149, 150, 151, 0},
-	"ur-PK":          {124, 226, 227, 0},
-	"uz":             {228, 229, 230, 0},
-	"uz-Arab":        {149, 150, 163, 0},
-	"uz-Arab-AF":     {149, 150, 163, 0},
-	"uz-Cyrl":        {231, 232, 233, 0},
-	"uz-Cyrl-UZ":     {231, 232, 233, 0},
-	"uz-Latn":        {228, 229, 230, 0},
-	"uz-Latn-UZ":     {228, 229, 230, 0},
-	"uz-UZ":          {228, 229, 230, 0},
-	"vai":            {7, 8, 9, 0},
-	"vai-LR":         {7, 8, 9, 0},
-	"vai-Latn":       {7, 8, 9, 0},
-	"vai-Latn-LR":    {7, 8, 9, 0},
-	"vai-Vaii":       {7, 8, 9, 0},
-	"vai-Vaii-LR":    {7, 8, 9, 0},
-	"vec":            {47, 84, 87, 0},
-	"vec-IT":         {47, 84, 87, 0},
-	"vi":             {29, 30, 31, 0},
-	"vi-VN":          {29, 30, 31, 0},
-	"vmw":            {29, 30, 31, 0},
-	"vmw-MZ":         {29, 30, 31, 0},
-	"vun":            {7, 8, 9, 0},
-	"vun-TZ":         {7, 8, 9, 0},
-	"wae":            {113, 114, 159, 0},
-	"wae-CH":         {113, 114, 159, 0},
-	"wo":             {29, 30, 56, 0},
-	"wo-SN":          {29, 30, 56, 0},
-	"xh":             {74, 75, 234, 0},
-	"xh-ZA":          {74, 75, 234, 0},
-	"xnr":            {52, 53, 54, 0},
-	"xnr-IN":         {52, 53, 54, 0},
-	"xog":            {7, 8, 25, 0},
-	"xog-UG":         {7, 8, 25, 0},
-	"yav":            {3, 4, 37, 0},
-	"yav-CM":         {3, 4, 37, 0},
-	"yi":             {7, 8, 35, 0},
-	"yi-UA":          {7, 8, 35, 0},
-	"yo":             {7, 8, 9, 0},
-	"yo-BJ":          {7, 8, 9, 0},
-	"yo-NG":          {7, 8, 9, 0},
-	"yrl":            {29, 30, 56, 0},
-	"yrl-BR":         {29, 30, 56, 0},
-	"yrl-CO":         {29, 30, 56, 0},
-	"yrl-VE":         {29, 30, 56, 0},
-	"yue":            {235, 236, 237, 0},
-	"yue-HK":         {235, 236, 237, 0},
-	"yue-Hans":       {238, 239, 240, 0},
-	"yue-Hans-CN":    {238, 239, 240, 0},
-	"yue-Hant":       {235, 236, 237, 0},
-	"yue-Hant-CN":    {235, 236, 237, 0},
-	"yue-Hant-HK":    {235, 236, 237, 0},
-	"yue-Hant-MO":    {235, 236, 237, 0},
-	"za":             {7, 8, 35, 0},
-	"za-CN":          {7, 8, 35, 0},
-	"zgh":            {3, 36, 6, 0},
-	"zgh-MA":         {3, 36, 6, 0},
-	"zh":             {7, 8, 9, 0},
-	"zh-CN":          {7, 8, 9, 0},
-	"zh-Hans":        {7, 8, 9, 0},
-	"zh-Hans-CN":     {7, 8, 9, 0},
-	"zh-Hans-HK":     {7, 8, 9, 0},
-	"zh-Hans-MO":     {7, 8, 9, 0},
-	"zh-Hans-MY":     {7, 8, 9, 0},
-	"zh-Hans-SG":     {7, 8, 9, 0},
-	"zh-Hant":        {235, 236, 237, 0},
-	"zh-Hant-HK":     {235, 236, 237, 0},
-	"zh-Hant-MO":     {235, 236, 237, 0},
-	"zh-Hant-MY":     {235, 236, 237, 0},
-	"zh-Hant-TW":     {235, 236, 237, 0},
-	"zu":             {7, 8, 9, 0},
-	"zu-ZA":          {7, 8, 9, 0},
+var localeIDs = phash.Table{
+	Keys: "" +
+		"saqkdefr-MLfonl-CWprg-PLru-UAtnen-IDmixog-UGlv-LVbnso-DJff-Adlm-SLtr-CY" +
+		"hr-HRazshn-MMsmnagqde-LUks-INka-GEsyrbgc-INmren-TZfr-DZgdhi-INhu" +
+		"ne-NProen-FKen-SDeeks-Arab-INxnr-INbo-CNzaaren-SHks-Devagsw-FRfikhqen-IM" +
+		"qucsv-FIgsw-LIsr-Latn-MEsaq-KElmo-ITpl-PLis-ISkxv-Oryami-NZfa-AFquc-GTfr-NEda-DKceb-PHfo-DK" +
+		"nnhen-ZMsyr-SYen-GMen-FRuz-Cyrlady-JOsn-ZWguz-KEuguz-Arab-AFyrl-COblo-BJzuseen-US" +
+		"ar-ILza-CNsten-BBen-MOgv-IMgaa-GHdua-CMhyff-Adlm-GHbasit-VAshnasamasja-JP" +
+		"ff-Latn-GMel-GRkyen-KNlg-UGkm-KHen-KYen-ASes-VEsifr-BLwaehsben-IOen-TTes-NI" +
+		"ar-TDku-Latn-SYnlen-JMen-CXnds-DEguzshi-Latndzbs-BAbemast-ESkxv-Devaen-TKdsb-DEtok-001" +
+		"zh-Hans-MOyueprgbua-RUsd-PKfur-ITnqo-GNms-BNen-ESes-BZsi-LKtekkjen-VUsat-INsn" +
+		"amhapt-CVfr-GNhreoksfar-DJseh-MZkln-KEos-RUqu-PEha-GHmuaom-KEshi" +
+		"en-JEqurmlgff-Latn-LRse-FIvien-MTen-PLen-GGklnes-GTen-MHmnittte-IN" +
+		"en-SXslzh-Hantccp-INff-Adlm-GWcgg-UGsr-Cyrl-RSpa-Guru-INff-Latn-GWfr-BJen-SEkk-Cyrlmlen-150en-001kkj-CM" +
+		"nenbaz-Latn-AZkokff-SNkekseskok-INksb-TZen-SKluyccpvai-LRzh-Hans-SGbo-INcy-GB" +
+		"tg-TJde-ATzh-Hant-HKfr-LUshi-Latn-MAsqde-CHlrc-IQff-Adlm-NEde-BErn-BIsa-INbgen-KEhaw-USko" +
+		"shn-THltsgfr-YTmer-KEru-BYthen-UGgsw-CHbal-Latnswbg-BGen-GEsk-SKen-PRku-Latn" +
+		"tkto-TOar-ERba-RUsr-Latn-XKaklld-ITpt-MOkxv-Orya-INar-QAie-EEady-TRsuz-Sunu-NPen-BSyo-BJbua" +
+		"nl-BEuzmgoen-AUen-MVml-INvmwen-WSes-EApa-Arabee-TGites-UYkbd-RUar-TNvun" +
+		"ff-Adlm-LRen-BZtn-BWkk-KZtrpt-GWid-IDxogen-IExh-ZAes-MXyav-CMen-VInb-SJvai-Latn-LRie" +
+		"nds-NLdavzh-Hanskamkshln-AOms-MYtosmn-FIen-BMro-ROsr-Cyrl-BAundwo-SNmni-INko-KR" +
+		"en-BIen-LTen-SBks-Arabfr-MFhawbgcndfrkxv-Latn-INpt-AOde-ITsahyue-Hant-HKen-GIbal-Latn-PK" +
+		"gl-ESvaica-FRes-CRyue-Hansckbcs-CZar-OMcop-EGar-KWmy-MMbr-FRkbdtyvko-KPkbd-TR" +
+		"lmobezszlit-SMlurm-CHmua-CMel-CYfaen-LRor-INen-CChsb-DEen-GYsr-Cyrl-MEksf-CM" +
+		"en-UMbm-MLse-SEkw-GBfr-WFfr-GQso-KEdyoen-GBvai-Vaiirajoczh-Hans-MYky-KGsdady-RU" +
+		"deduafr-GPyrl-BRtt-RUnsoes-PRfr-RWtzmen-NApt-LUen-PWde-LIgu-INnd-ZWfr-MR" +
+		"en-ZAen-CYit-ITes-PYtgjv-IDoc-ESbslldff-Adlm-NGkxv-INff-Latn-GNlij-ITshi-MAdoinaq" +
+		"ar-KMen-TCbs-Cyrl-BAff-Adlm-GNfa-IRhegaace-RUpa-Arab-PKvec-ITkhq-MLen-NGak-GHfr-PMlag-TZes-ES" +
+		"bn-BDcsen-PGckb-IRbonmgwolo-LArwk-TZen-AIyrl-VEkxv-Deva-INsajmcfo-FObs-Latn-BA" +
+		"su-IDar-BHaslb-LUaz-Cyrl-AZsr-Latn-BAen-AEes-419ff-Latn-SNfr-CMszl-PLfr-NCmsoc-FRes-BOyue-Hant-CN" +
+		"isaf-NAbasq-ALmznen-MYfr-TDnoen-TOar-MRen-SZit-CHdav-KEar-IQen-NLscn" +
+		"ur-PKen-UAffar-LBkgp-BRlagbe-taraskbas-CMkea-CVen-AGeu-ESvecga-IEar-SYsd-Deva-INen-LC" +
+		"kxv-Latnom-ETes-PHtaso-ETkmfr-VUar-JOafku-TRewo-CMhi-Latn-INff-Latn-GHksh-DEfr-MGst-ZA" +
+		"oskues-PAkok-Devade-DEen-GDzh-Hans-HKskeo-001brxchr-USfurkk-Arabblotr-TRar-LY" +
+		"ln-CGes-COet-EEen-NZfy-NLbrx-INscn-ITen-MSfr-GAfr-MUmgh-MZaz-Cyrlfr-SYmtfr-CIcv-RU" +
+		"es-HNsr-RSccp-BDca-ES-valenciavun-TZps-AFsw-TZkearu-MDmai-INda-GLkl-GLen-DEeltifr-SN" +
+		"en-CKteo-UGen-FMtn-ZAff-Latn-BFcswnn-NOta-MYyue-HKff-Latn-NEsres-ARmg-MGst-LSsr-Latn-RSzu-ZA" +
+		"ig-NGlrciden-ITfyteo-KEur-INsu-Latn-IDpt-TLtwqlnyickb-IQmfejgoar-SA" +
+		"ha-NGuz-Latn-UZmas-KEru-KGln-CFdafr-FRkaen-SLvai-Latnbhoen-GHmr-INsd-Arab-PKglta-SG" +
+		"pssuz-Sunukde-TZtzm-MAff-Adlm-MRnmg-CMen-KIen-DGro-MDar-SOsyr-IQzh-Hant-MOrnta-INes-GQfil-PH" +
+		"ewoyrlpt-PTso-SOfr-BEnus-SSnl-BQnso-ZAjmc-TZar-SSff-Latn-SLchrfr-DJkabloko-CN" +
+		"cyen-EEen-DMff-Latn-MRca-ITes-CLsumfe-MUen-PTkok-Latn-INshi-Tfng-MAti-ERen-PNgd-GBen-INsr-Cyrl" +
+		"cvel-polytonnnmnfr-PFnb-NOen-NFsw-KEmghen-BWnyn-UGkek-GTha-NEas-INki-KEsc-IT" +
+		"ff-Latn-CMmni-Beng-INga-GBkwzh-Hans-CNkxv-Telurwkksbfr-BFkxv-Telu-INscff-Latn-NGkok-Deva-INluosg-CFdyo-SN" +
+		"kam-KEmgo-CMtoken-CAes-USdjeen-SIen-ZWdsbcggbs-Cyrletlt-LTsq-XKmas-TZpcm" +
+		"astnaq-NAmkes-PEar-AEen-NOen-CMks-Deva-INlvfilqu-ECuk-UAen-FJyaven-CZfr-HT" +
+		"csw-CAlijwae-CHaz-Latnen-SSen-GSruuz-UZne-INtwq-NEjgo-CMpcm-NGluy-KEnussr-Cyrl-XKsu-Latn" +
+		"no-NObn-INsokgpen-PHfr-MQaf-ZAyue-Hantcopeslben-HUadysbpfr-GFdoi-IN" +
+		"en-VCsbp-TZguxnrff-Adlm-CMshi-Tfnges-CUmt-MTpt-BRsat-Olckasa-TZklgaen-GUfr-TNru-KZ" +
+		"pt-MZee-GHpt-SToren-FIdz-BTam-ETuz-Latnnnh-CMursr-Latnes-SVbrtk-TMlkt-USms-ID" +
+		"jabeyi-UAes-DOzhfr-CHtyv-RUff-Adlm-SNln-CDes-ECbho-INen-NUnqoagq-CMxhar-PS" +
+		"vmw-MZnl-SXhi-Latnenpa-Guruen-ROar-DZpa-INmaibe-BYsv-SEff-Adlm-BFukhr-BAnl-AWkk-Arab-CN" +
+		"fr-CAteoiien-ILses-MLyue-Hans-CNsd-Devaen-MUia-001satmn-MNsw-CDen-LVth-THfr-CDvai-Vaii-LR" +
+		"ebukkar-MApt-CHfr-CFkab-DZar-EGqu-BOen-JPmeren-MGlktar-YErofen-HKta-LK" +
+		"fr-REraj-INbez-TZen-VGii-CNsat-Olck-INkn-INnynen-MWms-SGen-TVrof-TZlu-CDzgh-MAfr-MCbem-ZM" +
+		"se-NOku-Latn-IQmyfr-KMaz-AZpmsar-EHpahu-HUknsehpten-RWps-PKzghru-RU" +
+		"ndsigff-Adlmvi-VNca-ADbs-Latnzh-Hant-MYmni-Bengen-LSksyue-Hant-MOen-NRhe-ILpms-IThy-AMyo-NG" +
+		"en-BEluo-KEdje-NEsven-PKplceku-Latn-TRiazh-CNti-ETfi-FIsv-AXuz-Arabrw-RWfr-TG" +
+		"zh-Hant-TWfr-SCgvbmpt-GQcaen-SCmk-MKes-ICgswar-SDkk-Cyrl-KZug-CNen-MPca-ESlrc-IR" +
+		"nl-SRen-SGos-GEmgcebsw-UGyosl-SIff-Adlm-GMhifr-CGrwen-DKjvkifr-MA" +
+		"sd-Araben-CHes-BRsah-RUkxveusq-MKnl-NLff-Latnuz-Cyrl-UZomen-ERebu-KEfr-BIkok-Latnen-AT" +
+		"mzn-IR",
+	Ends: "" +
+		"\x00\x00\x03\x00\x06\x00\v\x00\r\x00\x12\x00\x18\x00\x1d\x00\x1f\x00$\x00&\x00,\x001\x003\x008\x00B\x00" +
+		"G\x00L\x00N\x00T\x00W\x00Z\x00_\x00d\x00i\x00l\x00r\x00t\x00y\x00~\x00\x80\x00\x85\x00" +
+		"\x87\x00\x8c\x00\x8e\x00\x93\x00\x98\x00\x9a\x00\xa4\x00\xaa\x00\xaf\x00\xb1\x00\xb3\x00\xb8\x00\xbf\x00\xc5\x00\xc7\x00\xca\x00" +
+		"\xcf\x00\xd2\x00\xd7\x00\xdd\x00\xe7\x00\xed\x00\xf3\x00\xf8\x00\xfd\x00\x05\x01\n\x01\x0f\x01\x15\x01\x1a\x01\x1f\x01%\x01" +
+		"*\x01-\x012\x018\x01=\x01B\x01I\x01O\x01T\x01Z\x01\\\x01f\x01l\x01r\x01t\x01v\x01" +
+		"{\x01\x80\x01\x85\x01\x87\x01\x8c\x01\x91\x01\x96\x01\x9c\x01\xa2\x01\xa4\x01\xae\x01\xb1\x01\xb6\x01\xb9\x01\xbc\x01\xbf\x01" +
+		"\xc4\x01\xce\x01\xd3\x01\xd5\x01\xda\x01\xdf\x01\xe4\x01\xe9\x01\xee\x01\xf3\x01\xf5\x01\xfa\x01\xfd\x01\x00\x02\x05\x02\n\x02" +
+		"\x0f\x02\x14\x02\x1e\x02 \x02%\x02*\x020\x023\x02;\x02=\x02B\x02E\x02K\x02S\x02X\x02^\x02" +
+		"e\x02o\x02r\x02u\x02{\x02\x80\x02\x86\x02\x8c\x02\x91\x02\x96\x02\x9b\x02\xa0\x02\xa2\x02\xa5\x02\xaa\x02\xb0\x02" +
+		"\xb2\x02\xb4\x02\xb6\x02\xbb\x02\xc0\x02\xc2\x02\xc4\x02\xc7\x02\xcc\x02\xd2\x02\xd8\x02\xdd\x02\xe2\x02\xe7\x02\xea\x02\xef\x02" +
+		"\xf2\x02\xf7\x02\xf9\x02\xfb\x02\xfd\x02\a\x03\f\x03\x0e\x03\x13\x03\x18\x03\x1d\x03 \x03%\x03*\x03-\x03/\x03" +
+		"4\x039\x03;\x03B\x03H\x03R\x03X\x03b\x03l\x03v\x03{\x03\x80\x03\x87\x03\x89\x03\x8f\x03\x95\x03" +
+		"\x9b\x03\x9d\x03\x9f\x03\xa9\x03\xac\x03\xb1\x03\xb4\x03\xb7\x03\xbd\x03\xc3\x03\xc8\x03\xcb\x03\xce\x03\xd4\x03\xde\x03\xe3\x03" +
+		"\xe8\x03\xed\x03\xf2\x03\xfc\x03\x01\x04\f\x04\x0e\x04\x13\x04\x19\x04#\x04(\x04-\x042\x044\x049\x04?\x04" +
+		"A\x04G\x04I\x04K\x04P\x04V\x04[\x04]\x04b\x04h\x04p\x04r\x04w\x04|\x04\x81\x04\x86\x04" +
+		"\x8d\x04\x8f\x04\x94\x04\x99\x04\x9e\x04\xa8\x04\xaa\x04\xb0\x04\xb5\x04\xc0\x04\xc5\x04\xca\x04\xd0\x04\xdb\x04\xe0\x04\xe5\x04" +
+		"\xe8\x04\xed\x04\xef\x04\xf2\x04\xf7\x04\xfc\x04\x01\x05\x04\x05\t\x05\x0e\x05\x15\x05\x1a\x05\x1c\x05!\x05'\x05,\x05" +
+		"/\x059\x05>\x05C\x05H\x05J\x05O\x05T\x05W\x05\\\x05a\x05f\x05l\x05q\x05v\x05\x81\x05" +
+		"\x83\x05\x89\x05\x8c\x05\x93\x05\x96\x05\x99\x05\x9e\x05\xa3\x05\xa5\x05\xab\x05\xb0\x05\xb5\x05\xbf\x05\xc2\x05\xc7\x05\xcd\x05" +
+		"\xd2\x05\xd7\x05\xdc\x05\xe1\x05\xe8\x05\xed\x05\xf0\x05\xf3\x05\xf5\x05\xf7\x05\x02\x06\a\x06\f\x06\x0f\x06\x1a\x06\x1f\x06" +
+		"*\x06/\x062\x067\x06<\x06D\x06G\x06L\x06Q\x06W\x06\\\x06a\x06f\x06i\x06l\x06q\x06" +
+		"w\x06z\x06}\x06\x80\x06\x85\x06\x87\x06\x8c\x06\x92\x06\x97\x06\x99\x06\x9e\x06\xa3\x06\xa8\x06\xae\x06\xb3\x06\xbd\x06" +
+		"\xc3\x06\xc8\x06\xcd\x06\xd2\x06\xd7\x06\xdc\x06\xe1\x06\xe6\x06\xe9\x06\xee\x06\xf6\x06\xf9\x06\xfb\x06\x05\a\n\a\f\a" +
+		"\x12\a\x14\a\x17\a\x1c\a\"\a'\a*\a/\a4\a7\a<\aA\aF\aK\aP\aU\a" +
+		"Z\a_\ad\ai\an\ap\au\az\a|\a\x7f\a\x89\a\x8f\a\x99\a\x9f\a\xa5\a\xa8\a" +
+		"\xab\a\xb0\a\xb5\a\xbf\a\xc9\a\xce\a\xd0\a\xd3\a\xd8\a\xe2\a\xe8\a\xee\a\xf3\a\xf8\a\xfd\a\x03\b" +
+		"\b\b\r\b\x0f\b\x14\b\x1a\b\x1c\b\x1f\b!\b&\b,\b1\b7\bB\bD\bG\bL\b" +
+		"V\b[\b`\bb\bg\bq\b{\b\x80\b\x86\b\x90\b\x95\b\x9b\b\xa0\b\xa2\b\xa7\b\xac\b" +
+		"\xb7\b\xb9\b\xbe\b\xc0\b\xc5\b\xc8\b\xcd\b\xd2\b\xd4\b\xd9\b\xde\b\xe3\b\xe8\b\xee\b\xf3\b\xf8\b" +
+		"\xfb\b\x00\t\x05\t\a\t\f\t\x12\t\x15\t\x1e\t$\t*\t/\t4\t7\t<\tA\tK\t" +
+		"P\tX\t]\tb\td\ti\tk\tp\tu\tw\t|\t\x82\t\x8c\t\x96\t\x9c\t\xa1\t" +
+		"\xa6\t\xa8\t\xaa\t\xaf\t\xb7\t\xbc\t\xc1\t\xcb\t\xcd\t\xd3\t\xd6\t\xdc\t\xdf\t\xe6\t\xe9\t\xee\t" +
+		"\xf3\t\xf8\t\xfd\t\x02\n\a\n\f\n\x12\n\x18\n\x1d\n\"\n'\n-\n4\n9\n;\n@\n" +
+		"E\nJ\nO\nU\nc\ni\nn\ns\nv\n{\n\x81\n\x86\n\x8b\n\x90\n\x92\n\x94\n" +
+		"\x99\n\x9e\n\xa4\n\xa9\n\xae\n\xb8\n\xbb\n\xc0\n\xc5\n\xcb\n\xd5\n\xd7\n\xdc\n\xe1\n\xe6\n\xf0\n" +
+		"\xf5\n\xfa\n\xfd\n\xff\n\x04\v\x06\v\f\v\x11\v\x1b\v \v#\v%\v'\v-\v0\v3\v" +
+		"8\v=\vG\vM\vR\vW\vY\v^\v`\ve\vm\vp\vu\vz\v\x84\v\x86\v" +
+		"\x8b\v\x8d\v\x95\v\x9b\v\xa1\v\xab\v\xb1\v\xb6\v\xbb\v\xc0\v\xc5\v\xcb\v\xd5\v\xd7\v\xdc\v\xe1\v" +
+		"\xe7\v\xea\v\xed\v\xf2\v\xf7\v\xfc\v\x02\f\a\f\r\f\x13\f\x18\f\"\f%\f*\f-\f/\f" +
+		"4\f6\f;\f@\fJ\fO\fT\fV\f\\\fa\fl\fw\f|\f\x81\f\x86\f\x8b\f" +
+		"\x92\f\x94\f\x9e\f\xa0\f\xa2\f\xa7\f\xac\f\xb1\f\xb6\f\xb9\f\xbe\f\xc4\f\xca\f\xcf\f\xd4\f\xd9\f" +
+		"\xde\f\xe8\f\xf3\f\xf8\f\xfa\f\x04\r\f\r\x0f\r\x12\r\x17\r\"\r$\r.\r9\r<\rA\r" +
+		"G\rM\rS\rV\r[\r`\rc\rh\rm\rp\rs\rz\r|\r\x81\r\x86\r\x8c\r" +
+		"\x8f\r\x92\r\x98\r\x9a\r\x9f\r\xa4\r\xa9\r\xae\r\xb8\r\xba\r\xbd\r\xc2\r\xc7\r\xcc\r\xcf\r\xd4\r" +
+		"\xd9\r\xdf\r\xe2\r\xe8\r\xef\r\xf4\r\xf9\r\xfb\r\x00\x0e\x05\x0e\v\x0e\x11\x0e\x17\x0e\x1d\x0e \x0e*\x0e" +
+		"1\x0e6\x0e;\x0e=\x0e@\x0eE\x0eJ\x0eO\x0eW\x0eZ\x0e\\\x0e^\x0ec\x0ef\x0ei\x0en\x0e" +
+		"t\x0ey\x0e\x7f\x0e\x81\x0e\x84\x0e\x8e\x0e\x96\x0e\x9b\x0e\xa0\x0e\xa5\x0e\xad\x0e\xb3\x0e\xb5\x0e\xb7\x0e\xbc\x0e\xc1\x0e" +
+		"\xc6\x0e\xcb\x0e\xd0\x0e\xd5\x0e\xd7\x0e\xdc\x0e\xe1\x0e\xe6\x0e\xed\x0e\xf3\x0e\xf5\x0e\xfc\x0e\x01\x0f\x03\x0f\b\x0f\x0e\x0f" +
+		"\x13\x0f\x15\x0f\x17\x0f\x1c\x0f!\x0f#\x0f(\x0f.\x0f8\x0f=\x0fB\x0fH\x0fM\x0fP\x0fV\x0fX\x0f" +
+		"]\x0fc\x0fh\x0fo\x0fq\x0fx\x0f}\x0f\x82\x0f\x87\x0f\x8a\x0f\x8f\x0f\x94\x0f\x9e\x0f\xa0\x0f\xa5\x0f\xaa\x0f" +
+		"\xb4\x0f\xb9\x0f\xbc\x0f\xbe\x0f\xc3\x0f\xc9\x0f\xd4\x0f\xdb\x0f\xe0\x0f\xe6\x0f\xe9\x0f\xee\x0f\xf3\x0f\xf8\x0f\xfd\x0f\x02\x10" +
+		"\r\x10\x10\x10\x12\x10\x17\x10\x1c\x10!\x10'\x10,\x101\x106\x109\x10>\x10A\x10F\x10I\x10N\x10" +
+		"S\x10X\x10^\x10d\x10i\x10n\x10y\x10~\x10\x81\x10\x86\x10\x8b\x10\x90\x10\x96\x10\x9b\x10\xa1\x10\xa6\x10" +
+		"\xac\x10\xb1\x10\xbb\x10\xbd\x10\xc2\x10\xc7\x10\xca\x10\xcf\x10\xd1\x10\xd6\x10\xd8\x10\xdb\x10\xdd\x10\xe2\x10\xe7\x10\xea\x10" +
+		"\xef\x10\xf2\x10\xf4\x10\xfb\x10\x00\x11\x05\x11\f\x11\x16\x11\x1e\x11#\x11%\x110\x115\x11:\x11@\x11E\x11" +
+		"J\x11O\x11U\x11[\x11]\x11b\x11d\x11f\x11p\x11r\x11w\x11|\x11\x81\x11\x86\x11\x8d\x11\x92\x11" +
+		"\x97\x11\xa1\x11\xa6\x11\xa8\x11\xaa\x11\xaf\x11\xb1\x11\xb6\x11\xbb\x11\xc0\x11\xc3\x11\xc8\x11\xd2\x11\xd7\x11\xdc\x11\xe1\x11" +
+		"\xe7\x11\xec\x11\xf1\x11\xf6\x11\xf8\x11\xfb\x11\x00\x12\x02\x12\a\x12\x11\x12\x13\x12\x18\x12\x1a\x12\x1f\x12!\x12#\x12" +
+		"(\x12/\x124\x129\x12?\x12B\x12D\x12I\x12N\x12U\x12_\x12a\x12f\x12l\x12q\x12y\x12" +
+		"~\x12\x84\x12",
+	Seeds: "" +
+		"\x05\x00\x12\x00\r\x00\x00\x002\x006\x00\x1a\x00)\x00<\x00u\x00@\x00\x06\x00D\x00\x02\x00\x00\x00\x1f\x00" +
+		"\x82\x00\x00\x00\x00\x00\v\x00>\x00\x00\x01+\x00\"\x00\x9f\x00\x14\x00\x03\x00,\x00\x01\x00\x00\x00\x90\x00\x0e\x00" +
+		"\x01\x00\x02\x00\\\x00\t\x00y\x00)\x00\x1b\x00\x06\x00\x0f\x00\x00\x00/\x00\x06\x00\x13\x00N\x01\x14\x00\x1a\x00" +
+		"\x14\x00\x06\x00\x06\x00\x10\x00\x18\x00/\x00*\x00\x02\x00\xe5\x00\x9b\x00\x00\x00\f\x00\x16\x00\x86\x00\t\x00\x84\x00" +
+		"\xfc\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\xd9\x00\a\x00\x12\x00\x06\x00\x8f\x02\a\x00*\x00\t\x00-\x00\x04\x00" +
+		"\v\x00\x10\x00\x06\x00\x10\x00e\x00\x03\x00,\x00B\x00\x0e\x00*\x00\x89\x01{\x00G\x00\xe5\x00\x19\x00\xc4\x00" +
+		"$\x00\a\x00\x94\x00'\x00`\x00\x1a\x00\x93\x00\r\x01\xdc\x02\x85\x00j\x01H\x00\x05\x01\x1c\x00\x02\x00\n\x00" +
+		"\x04\x00\x03\x00\x00\x00\x11\x00\n\x00\x00\x00\xc8\x00\x04\x00\a\x00\b\x00\x00\x00\x04\x00V\x00'\x03\b\x00]\x00" +
+		"\x8f\x00\x15\x00\x87\x00G\x00 \x00\x91\x00\b\x00`\b\x80\x01\x8b\x00%\x00\x01\x00\x82\x00\f\x00U\x01\x92\x00" +
+		"\x1e\x00\b\x00\x15\x00\x03\x00P\x00\t\x00^\x00&\x01\x10\x00\xba\a.\x00\x15\x00m\x00\x02\x00\x94\x00\x00\x00" +
+		"#\x00&\x01\b\x00\x03\x00\x00\x00\x06\x00;\x00\xee\x00\x04\x00\x11\x00'\x00\x01\x00\x00\x00F\x00j\x008\x00" +
+		"\t\x00\a\x00\xd0\x01\x00\x00\xf3\x00y\x01\xb7\x01\x18\x00\t\x00_\x03J\x00\xb1\x02\x00\x00(\x01\x8e\x00$\x00" +
+		"\x8a\x02\n\x00\xe8\x03\xe6\x04\x1c\x00[\x00\x01\x00\x1a\x00\t\x00B\x00'\x00\x06\x00C\v\x11\x00\x14\x00\x14\x00" +
+		"\xcf\b\x03\x00\x00\x00\x16\x00\x84\x00\x00\x000\x03\n\x00Q\x00L\b{\x02\x13\x00n\x00f\x01X\x00\x82\x0f" +
+		"\xa1\vs\x025\x00\x12\x00\x00\x004\x16\x9e\x00\xc4\x00\x19\x00\x0e\x00\x1d\r\xb5\x03\x10\x00",
+}
+
+var formatsByID = [...]formatIDs{
+	{7, 8, 9, 0},       // saq
+	{7, 8, 9, 0},       // kde
+	{47, 112, 83, 0},   // fr-ML
+	{99, 111, 98, 0},   // fo
+	{29, 30, 86, 0},    // nl-CW
+	{3, 4, 37, 0},      // prg-PL
+	{192, 193, 194, 0}, // ru-UA
+	{7, 8, 9, 0},       // tn
+	{29, 30, 85, 0},    // en-ID
+	{7, 8, 35, 0},      // mi
+	{7, 8, 25, 0},      // xog-UG
+	{166, 167, 168, 0}, // lv-LV
+	{22, 50, 51, 0},    // bn
+	{211, 212, 213, 0}, // so-DJ
+	{105, 106, 107, 0}, // ff-Adlm-SL
+	{29, 155, 85, 0},   // tr-CY
+	{99, 111, 98, 0},   // hr-HR
+	{29, 30, 31, 0},    // az
+	{7, 8, 35, 0},      // shn-MM
+	{208, 209, 210, 0}, // smn
+	{3, 4, 6, 0},       // agq
+	{29, 57, 31, 2},    // de-LU
+	{149, 150, 151, 0}, // ks-IN
+	{136, 137, 138, 0}, // ka-GE
+	{214, 215, 216, 0}, // syr
+	{43, 44, 45, 0},    // bgc-IN
+	{172, 44, 46, 0},   // mr
+	{7, 8, 9, 0},       // en-TZ
+	{47, 112, 83, 0},   // fr-DZ
+	{7, 8, 9, 0},       // gd
+	{52, 53, 54, 0},    // hi-IN
+	{38, 42, 40, 0},    // hu
+	{172, 176, 177, 0}, // ne-NP
+	{29, 57, 31, 0},    // ro
+	{7, 8, 9, 0},       // en-FK
+	{7, 8, 9, 0},       // en-SD
+	{80, 81, 82, 0},    // ee
+	{149, 150, 151, 0}, // ks-Arab-IN
+	{52, 53, 54, 0},    // xnr-IN
+	{7, 8, 35, 0},      // bo-CN
+	{7, 8, 35, 0},      // za
+	{13, 14, 15, 0},    // ar
+	{7, 8, 9, 0},       // en-SH
+	{7, 8, 35, 0},      // ks-Deva
+	{121, 122, 123, 0}, // gsw-FR
+	{108, 109, 110, 0}, // fi
+	{74, 75, 76, 0},    // khq
+	{7, 8, 9, 0},       // en-IM
+	{7, 8, 35, 0},      // quc
+	{152, 153, 154, 0}, // sv-FI
+	{121, 122, 123, 0}, // gsw-LI
+	{29, 30, 31, 0},    // sr-Latn-ME
+	{7, 8, 9, 0},       // saq-KE
+	{113, 114, 159, 0}, // lmo-IT
+	{38, 42, 40, 0},    // pl-PL
+	{29, 30, 31, 0},    // is-IS
+	{52, 8, 54, 0},     // kxv-Orya
+	{7, 8, 35, 0},      // mi-NZ
+	{101, 102, 104, 0}, // fa-AF
+	{7, 8, 35, 0},      // quc-GT
+	{47, 112, 83, 0},   // fr-NE
+	{29, 57, 31, 0},    // da-DK
+	{7, 8, 9, 0},       // ceb-PH
+	{99, 111, 98, 0},   // fo-DK
+	{29, 30, 56, 0},    // nnh
+	{7, 8, 9, 0},       // en-ZM
+	{214, 215, 216, 0}, // syr-SY
+	{7, 8, 9, 0},       // en-GM
+	{47, 84, 83, 3},    // en-FR
+	{231, 232, 233, 0}, // uz-Cyrl
+	{0, 1, 2, 0},       // ady-JO
+	{7, 8, 9, 0},       // sn-ZW
+	{7, 8, 9, 0},       // guz-KE
+	{7, 8, 9, 0},       // ug
+	{149, 150, 163, 0}, // uz-Arab-AF
+	{29, 30, 56, 0},    // yrl-CO
+	{47, 48, 49, 0},    // blo-BJ
+	{7, 8, 9, 0},       // zu
+	{152, 153, 154, 0}, // se
+	{7, 8, 9, 0},       // en-US
+	{16, 17, 18, 0},    // ar-IL
+	{7, 8, 35, 0},      // za-CN
+	{7, 8, 9, 0},       // st
+	{7, 8, 9, 0},       // en-BB
+	{7, 8, 9, 0},       // en-MO
+	{7, 8, 9, 0},       // gv-IM
+	{7, 8, 35, 0},      // gaa-GH
+	{3, 36, 37, 0},     // dua-CM
+	{127, 128, 129, 0}, // hy
+	{105, 106, 107, 0}, // ff-Adlm-GH
+	{3, 36, 37, 0},     // bas
+	{88, 130, 90, 7},   // it-VA
+	{7, 8, 35, 0},      // shn
+	{7, 8, 25, 0},      // asa
+	{7, 8, 9, 0},       // mas
+	{7, 8, 9, 0},       // ja-JP
+	{3, 4, 37, 0},      // ff-Latn-GM
+	{29, 30, 31, 0},    // el-GR
+	{156, 157, 158, 0}, // ky
+	{7, 8, 9, 0},       // en-KN
+	{7, 8, 41, 0},      // lg-UG
+	{7, 8, 41, 0},      // km-KH
+	{7, 8, 9, 0},       // en-KY
+	{7, 8, 9, 0},       // en-AS
+	{29, 30, 91, 0},    // es-VE
+	{7, 8, 9, 0},       // si
+	{47, 112, 83, 0},   // fr-BL
+	{113, 114, 159, 0}, // wae
+	{29, 57, 31, 0},    // hsb
+	{7, 8, 9, 0},       // en-IO
+	{7, 8, 9, 0},       // en-TT
+	{7, 8, 9, 0},       // es-NI
+	{16, 17, 18, 0},    // ar-TD
+	{29, 155, 31, 0},   // ku-Latn-SY
+	{29, 30, 86, 0},    // nl
+	{7, 8, 9, 0},       // en-JM
+	{7, 8, 9, 0},       // en-CX
+	{29, 57, 31, 0},    // nds-DE
+	{7, 8, 9, 0},       // guz
+	{3, 4, 6, 0},       // shi-Latn
+	{77, 78, 79, 0},    // dz
+	{29, 30, 31, 0},    // bs-BA
+	{7, 8, 9, 0},       // bem
+	{26, 27, 28, 0},    // ast-ES
+	{52, 8, 54, 0},     // kxv-Deva
+	{7, 8, 9, 0},       // en-TK
+	{29, 57, 31, 0},    // dsb-DE
+	{223, 4, 224, 0},   // tok-001
+	{7, 8, 9, 0},       // zh-Hans-MO
+	{235, 236, 237, 0}, // yue
+	{3, 4, 37, 0},      // prg
+	{3, 36, 37, 0},     // bua-RU
+	{202, 203, 204, 0}, // sd-PK
+	{29, 30, 56, 0},    // fur-IT
+	{178, 179, 180, 0}, // nqo-GN
+	{29, 30, 56, 0},    // ms-BN
+	{29, 30, 31, 3},    // en-ES
+	{7, 8, 9, 0},       // es-BZ
+	{7, 8, 9, 0},       // si-LK
+	{52, 8, 54, 0},     // te
+	{29, 30, 56, 0},    // kkj
+	{7, 8, 9, 0},       // en-VU
+	{199, 200, 201, 0}, // sat-IN
+	{7, 8, 9, 0},       // sn
+	{10, 11, 12, 0},    // am
+	{7, 8, 35, 0},      // ha
+	{38, 42, 40, 11},   // pt-CV
+	{47, 112, 83, 0},   // fr-GN
+	{99, 111, 98, 0},   // hr
+	{47, 84, 87, 0},    // eo
+	{3, 4, 37, 0},      // ksf
+	{16, 17, 18, 0},    // ar-DJ
+	{29, 30, 164, 0},   // seh-MZ
+	{7, 8, 9, 0},       // kln-KE
+	{182, 183, 184, 0}, // os-RU
+	{7, 116, 35, 0},    // qu-PE
+	{7, 8, 35, 0},      // ha-GH
+	{29, 30, 85, 0},    // mua
+	{7, 8, 9, 0},       // om-KE
+	{3, 4, 6, 0},       // shi
+	{7, 8, 9, 0},       // en-JE
+	{7, 116, 35, 0},    // qu
+	{47, 84, 188, 0},   // rm
+	{7, 8, 41, 0},      // lg
+	{3, 4, 37, 0},      // ff-Latn-LR
+	{152, 153, 154, 0}, // se-FI
+	{29, 30, 31, 0},    // vi
+	{7, 8, 9, 0},       // en-MT
+	{29, 30, 31, 3},    // en-PL
+	{7, 8, 9, 0},       // en-GG
+	{7, 8, 9, 0},       // kln
+	{7, 8, 9, 0},       // es-GT
+	{7, 8, 9, 0},       // en-MH
+	{170, 50, 171, 0},  // mni
+	{3, 36, 37, 0},     // tt
+	{52, 8, 54, 0},     // te-IN
+	{7, 8, 9, 0},       // en-SX
+	{205, 206, 207, 0}, // sl
+	{235, 236, 237, 0}, // zh-Hant
+	{58, 59, 60, 0},    // ccp-IN
+	{105, 106, 107, 0}, // ff-Adlm-GW
+	{7, 8, 9, 0},       // cgg-UG
+	{29, 30, 31, 0},    // sr-Cyrl-RS
+	{52, 53, 54, 0},    // pa-Guru-IN
+	{3, 4, 37, 0},      // ff-Latn-GW
+	{47, 112, 83, 0},   // fr-BJ
+	{3, 36, 37, 3},     // en-SE
+	{143, 144, 145, 0}, // kk-Cyrl
+	{52, 8, 9, 0},      // ml
+	{7, 8, 25, 3},      // en-150
+	{7, 8, 9, 0},       // en-001
+	{29, 30, 56, 0},    // kkj-CM
+	{172, 176, 177, 0}, // ne
+	{152, 153, 154, 0}, // nb
+	{29, 30, 31, 0},    // az-Latn-AZ
+	{52, 8, 54, 0},     // kok
+	{3, 4, 37, 0},      // ff-SN
+	{7, 8, 35, 0},      // kek
+	{74, 75, 76, 0},    // ses
+	{52, 8, 54, 0},     // kok-IN
+	{7, 8, 41, 0},      // ksb-TZ
+	{3, 4, 37, 3},      // en-SK
+	{7, 8, 165, 0},     // luy
+	{58, 59, 60, 0},    // ccp
+	{7, 8, 9, 0},       // vai-LR
+	{7, 8, 9, 0},       // zh-Hans-SG
+	{7, 8, 35, 0},      // bo-IN
+	{7, 8, 9, 0},       // cy-GB
+	{3, 4, 37, 0},      // tg-TJ
+	{3, 36, 56, 0},     // de-AT
+	{235, 236, 237, 0}, // zh-Hant-HK
+	{29, 57, 31, 0},    // fr-LU
+	{3, 4, 6, 0},       // shi-Latn-MA
+	{38, 42, 40, 0},    // sq
+	{70, 71, 72, 0},    // de-CH
+	{149, 150, 163, 0}, // lrc-IQ
+	{105, 106, 107, 0}, // ff-Adlm-NE
+	{29, 57, 31, 0},    // de-BE
+	{29, 57, 164, 0},   // rn-BI
+	{172, 176, 195, 0}, // sa-IN
+	{38, 42, 40, 0},    // bg
+	{7, 8, 9, 0},       // en-KE
+	{7, 8, 9, 0},       // haw-US
+	{7, 8, 9, 0},       // ko
+	{7, 8, 35, 0},      // shn-TH
+	{152, 153, 154, 0}, // lt
+	{29, 30, 91, 0},    // sg
+	{47, 112, 83, 0},   // fr-YT
+	{7, 8, 9, 0},       // mer-KE
+	{189, 190, 191, 0}, // ru-BY
+	{7, 8, 9, 0},       // th
+	{7, 8, 9, 0},       // en-UG
+	{121, 122, 123, 0}, // gsw-CH
+	{7, 8, 35, 0},      // bal-Latn
+	{7, 8, 35, 0},      // sw
+	{38, 42, 40, 0},    // bg-BG
+	{47, 84, 83, 3},    // en-GE
+	{3, 36, 37, 0},     // sk-SK
+	{7, 8, 9, 0},       // en-PR
+	{29, 155, 31, 0},   // ku-Latn
+	{217, 218, 219, 0}, // tk
+	{220, 221, 222, 0}, // to-TO
+	{16, 17, 18, 0},    // ar-ER
+	{32, 33, 34, 0},    // ba-RU
+	{29, 30, 31, 0},    // sr-Latn-XK
+	{7, 8, 9, 0},       // ak
+	{29, 30, 31, 0},    // lld-IT
+	{38, 42, 40, 10},   // pt-MO
+	{52, 8, 54, 0},     // kxv-Orya-IN
+	{16, 17, 18, 0},    // ar-QA
+	{38, 42, 132, 0},   // ie-EE
+	{0, 1, 2, 0},       // ady-TR
+	{7, 8, 35, 0},      // suz-Sunu-NP
+	{7, 8, 9, 0},       // en-BS
+	{7, 8, 9, 0},       // yo-BJ
+	{3, 36, 37, 0},     // bua
+	{29, 30, 86, 0},    // nl-BE
+	{228, 229, 230, 0}, // uz
+	{7, 8, 35, 0},      // mgo
+	{7, 8, 9, 0},       // en-AU
+	{7, 8, 35, 0},      // en-MV
+	{52, 8, 9, 0},      // ml-IN
+	{29, 30, 31, 0},    // vmw
+	{7, 8, 9, 0},       // en-WS
+	{88, 89, 90, 0},    // es-EA
+	{149, 150, 163, 0}, // pa-Arab
+	{80, 81, 82, 0},    // ee-TG
+	{88, 130, 90, 7},   // it
+	{29, 30, 56, 0},    // es-UY
+	{139, 140, 141, 0}, // kbd-RU
+	{19, 20, 21, 0},    // ar-TN
+	{7, 8, 9, 0},       // vun
+	{105, 106, 107, 0}, // ff-Adlm-LR
+	{7, 8, 9, 0},       // en-BZ
+	{7, 8, 9, 0},       // tn-BW
+	{143, 144, 145, 0}, // kk-KZ
+	{29, 155, 85, 0},   // tr
+	{38, 42, 40, 10},   // pt-GW
+	{29, 30, 85, 0},    // id-ID
+	{7, 8, 25, 0},      // xog
+	{7, 8, 9, 0},       // en-IE
+	{74, 75, 234, 0},   // xh-ZA
+	{7, 8, 9, 0},       // es-MX
+	{3, 4, 37, 0},      // yav-CM
+	{7, 8, 9, 0},       // en-VI
+	{152, 153, 154, 0}, // nb-SJ
+	{7, 8, 9, 0},       // vai-Latn-LR
+	{38, 42, 132, 0},   // ie
+	{29, 57, 31, 0},    // nds-NL
+	{7, 8, 9, 0},       // dav
+	{7, 8, 9, 0},       // zh-Hans
+	{7, 8, 9, 0},       // kam
+	{152, 153, 154, 0}, // ksh
+	{29, 30, 31, 0},    // ln-AO
+	{7, 8, 9, 0},       // ms-MY
+	{220, 221, 222, 0}, // to
+	{208, 209, 210, 0}, // smn-FI
+	{7, 8, 9, 0},       // en-BM
+	{29, 57, 31, 0},    // ro-RO
+	{29, 30, 31, 0},    // sr-Cyrl-BA
+	{7, 8, 35, 0},      // und
+	{29, 30, 56, 0},    // wo-SN
+	{170, 50, 171, 0},  // mni-IN
+	{7, 8, 9, 0},       // ko-KR
+	{7, 8, 9, 0},       // en-BI
+	{3, 4, 37, 3},      // en-LT
+	{7, 8, 9, 0},       // en-SB
+	{149, 150, 151, 0}, // ks-Arab
+	{47, 112, 83, 0},   // fr-MF
+	{7, 8, 9, 0},       // haw
+	{43, 44, 45, 0},    // bgc
+	{7, 8, 9, 0},       // nd
+	{47, 112, 83, 0},   // fr
+	{52, 8, 54, 0},     // kxv-Latn-IN
+	{3, 4, 37, 9},      // pt-AO
+	{29, 57, 31, 0},    // de-IT
+	{196, 197, 198, 0}, // sah
+	{235, 236, 237, 0}, // yue-Hant-HK
+	{7, 8, 9, 0},       // en-GI
+	{7, 8, 35, 0},      // bal-Latn-PK
+	{3, 36, 37, 6},     // gl-ES
+	{7, 8, 9, 0},       // vai
+	{29, 57, 31, 1},    // ca-FR
+	{3, 4, 5, 0},       // es-CR
+	{238, 239, 240, 0}, // yue-Hans
+	{64, 65, 66, 0},    // ckb
+	{3, 36, 37, 0},     // cs-CZ
+	{16, 17, 18, 0},    // ar-OM
+	{7, 8, 9, 0},       // cop-EG
+	{16, 17, 18, 0},    // ar-KW
+	{173, 174, 175, 0}, // my-MM
+	{3, 36, 37, 0},     // br-FR
+	{139, 140, 141, 0}, // kbd
+	{74, 75, 225, 0},   // tyv
+	{7, 8, 9, 0},       // ko-KP
+	{139, 140, 141, 0}, // kbd-TR
+	{113, 114, 159, 0}, // lmo
+	{7, 8, 41, 0},      // bez
+	{3, 4, 37, 0},      // szl
+	{88, 130, 90, 7},   // it-SM
+	{29, 30, 164, 0},   // lu
+	{47, 84, 188, 0},   // rm-CH
+	{29, 30, 85, 0},    // mua-CM
+	{29, 30, 31, 0},    // el-CY
+	{101, 102, 103, 0}, // fa
+	{7, 8, 9, 0},       // en-LR
+	{52, 8, 9, 0},      // or-IN
+	{7, 8, 9, 0},       // en-CC
+	{29, 57, 31, 0},    // hsb-DE
+	{7, 8, 9, 0},       // en-GY
+	{29, 30, 31, 0},    // sr-Cyrl-ME
+	{3, 4, 37, 0},      // ksf-CM
+	{7, 8, 9, 0},       // en-UM
+	{7, 8, 9, 0},       // bm-ML
+	{152, 153, 154, 0}, // se-SE
+	{7, 8, 9, 0},       // kw-GB
+	{47, 112, 83, 0},   // fr-WF
+	{47, 112, 83, 0},   // fr-GQ
+	{211, 212, 213, 0}, // so-KE
+	{3, 4, 37, 0},      // dyo
+	{7, 8, 9, 0},       // en-GB
+	{7, 8, 9, 0},       // vai-Vaii
+	{43, 44, 45, 0},    // raj
+	{3, 181, 6, 0},     // oc
+	{7, 8, 9, 0},       // zh-Hans-MY
+	{156, 157, 158, 0}, // ky-KG
+	{202, 203, 204, 0}, // sd
+	{0, 1, 2, 0},       // ady-RU
+	{29, 57, 31, 0},    // de
+	{3, 36, 37, 0},     // dua
+	{47, 112, 83, 0},   // fr-GP
+	{29, 30, 56, 0},    // yrl-BR
+	{3, 36, 37, 0},     // tt-RU
+	{7, 8, 35, 0},      // nso
+	{7, 8, 9, 0},       // es-PR
+	{7, 116, 25, 0},    // fr-RW
+	{3, 4, 37, 0},      // tzm
+	{7, 8, 9, 0},       // en-NA
+	{38, 42, 40, 10},   // pt-LU
+	{7, 8, 9, 0},       // en-PW
+	{70, 71, 73, 0},    // de-LI
+	{52, 53, 54, 0},    // gu-IN
+	{7, 8, 9, 0},       // nd-ZW
+	{47, 112, 83, 0},   // fr-MR
+	{3, 4, 5, 0},       // en-ZA
+	{7, 8, 9, 0},       // en-CY
+	{88, 130, 90, 7},   // it-IT
+	{29, 30, 86, 0},    // es-PY
+	{3, 4, 37, 0},      // tg
+	{29, 30, 56, 0},    // jv-ID
+	{3, 181, 6, 0},     // oc-ES
+	{29, 30, 31, 0},    // bs
+	{29, 30, 31, 0},    // lld
+	{105, 106, 107, 0}, // ff-Adlm-NG
+	{52, 8, 54, 0},     // kxv-IN
+	{3, 4, 37, 0},      // ff-Latn-GN
+	{29, 30, 31, 0},    // lij-IT
+	{3, 4, 6, 0},       // shi-MA
+	{7, 8, 9, 0},       // doi
+	{7, 8, 9, 0},       // naq
+	{16, 17, 18, 0},    // ar-KM
+	{7, 8, 9, 0},       // en-TC
+	{29, 30, 31, 0},    // bs-Cyrl-BA
+	{105, 106, 107, 0}, // ff-Adlm-GN
+	{101, 102, 103, 0}, // fa-IR
+	{124, 125, 126, 0}, // he
+	{7, 8, 35, 0},      // gaa
+	{61, 62, 63, 0},    // ce-RU
+	{149, 150, 163, 0}, // pa-Arab-PK
+	{47, 84, 87, 0},    // vec-IT
+	{74, 75, 76, 0},    // khq-ML
+	{7, 8, 9, 0},       // en-NG
+	{7, 8, 9, 0},       // ak-GH
+	{47, 112, 83, 0},   // fr-PM
+	{7, 8, 35, 0},      // lag-TZ
+	{88, 89, 90, 0},    // es-ES
+	{22, 50, 51, 0},    // bn-BD
+	{3, 36, 37, 0},     // cs
+	{7, 8, 9, 0},       // en-PG
+	{64, 65, 66, 0},    // ckb-IR
+	{7, 8, 35, 0},      // bo
+	{3, 4, 37, 0},      // nmg
+	{29, 30, 56, 0},    // wo
+	{160, 161, 162, 0}, // lo-LA
+	{7, 8, 41, 0},      // rwk-TZ
+	{7, 8, 9, 0},       // en-AI
+	{29, 30, 56, 0},    // yrl-VE
+	{52, 8, 54, 0},     // kxv-Deva-IN
+	{172, 176, 195, 0}, // sa
+	{7, 8, 9, 0},       // jmc
+	{99, 111, 98, 0},   // fo-FO
+	{29, 30, 31, 0},    // bs-Latn-BA
+	{29, 30, 85, 0},    // su-ID
+	{16, 17, 18, 0},    // ar-BH
+	{22, 23, 24, 0},    // as
+	{29, 57, 31, 0},    // lb-LU
+	{29, 30, 31, 0},    // az-Cyrl-AZ
+	{29, 30, 31, 0},    // sr-Latn-BA
+	{7, 8, 9, 0},       // en-AE
+	{7, 8, 9, 0},       // es-419
+	{3, 4, 37, 0},      // ff-Latn-SN
+	{47, 112, 83, 0},   // fr-CM
+	{3, 4, 37, 0},      // szl-PL
+	{47, 112, 83, 0},   // fr-NC
+	{7, 8, 9, 0},       // ms
+	{3, 181, 6, 0},     // oc-FR
+	{29, 30, 85, 0},    // es-BO
+	{235, 236, 237, 0}, // yue-Hant-CN
+	{29, 30, 31, 0},    // is
+	{3, 4, 5, 0},       // af-NA
+	{32, 33, 34, 0},    // ba
+	{38, 42, 40, 0},    // sq-AL
+	{149, 150, 163, 0}, // mzn
+	{7, 8, 9, 0},       // en-MY
+	{47, 112, 83, 0},   // fr-TD
+	{152, 153, 154, 0}, // no
+	{7, 8, 9, 0},       // en-TO
+	{16, 17, 18, 0},    // ar-MR
+	{7, 8, 9, 0},       // en-SZ
+	{134, 135, 133, 7}, // it-CH
+	{7, 8, 9, 0},       // dav-KE
+	{16, 17, 18, 0},    // ar-IQ
+	{29, 30, 86, 3},    // en-NL
+	{29, 30, 56, 0},    // scn
+	{124, 226, 227, 0}, // ur-PK
+	{3, 4, 37, 3},      // en-UA
+	{3, 4, 37, 0},      // ff
+	{16, 17, 18, 0},    // ar-LB
+	{29, 30, 56, 0},    // kgp-BR
+	{7, 8, 35, 0},      // lag
+	{38, 39, 40, 0},    // be-tarask
+	{3, 36, 37, 0},     // bas-CM
+	{3, 4, 37, 8},      // kea-CV
+	{7, 8, 9, 0},       // en-AG
+	{99, 100, 98, 5},   // eu-ES
+	{47, 84, 87, 0},    // vec
+	{118, 119, 120, 0}, // ga-IE
+	{16, 17, 18, 0},    // ar-SY
+	{7, 8, 35, 0},      // sd-Deva-IN
+	{7, 8, 9, 0},       // en-LC
+	{52, 8, 54, 0},     // kxv-Latn
+	{7, 8, 9, 0},       // om-ET
+	{88, 89, 90, 0},    // es-PH
+	{52, 53, 35, 0},    // ta
+	{211, 212, 213, 0}, // so-ET
+	{7, 8, 41, 0},      // km
+	{47, 112, 83, 0},   // fr-VU
+	{16, 17, 18, 0},    // ar-JO
+	{3, 4, 5, 0},       // af
+	{29, 155, 31, 0},   // ku-TR
+	{3, 4, 37, 0},      // ewo-CM
+	{52, 53, 54, 0},    // hi-Latn-IN
+	{3, 4, 37, 0},      // ff-Latn-GH
+	{152, 153, 154, 0}, // ksh-DE
+	{47, 112, 83, 0},   // fr-MG
+	{7, 8, 9, 0},       // st-ZA
+	{182, 183, 184, 0}, // os
+	{29, 155, 31, 0},   // ku
+	{7, 8, 9, 0},       // es-PA
+	{52, 8, 54, 0},     // kok-Deva
+	{29, 57, 31, 0},    // de-DE
+	{7, 8, 9, 0},       // en-GD
+	{7, 8, 9, 0},       // zh-Hans-HK
+	{3, 36, 37, 0},     // sk
+	{47, 84, 87, 0},    // eo-001
+	{52, 53, 55, 0},    // brx
+	{7, 8, 9, 0},       // chr-US
+	{29, 30, 56, 0},    // fur
+	{146, 147, 148, 0}, // kk-Arab
+	{47, 48, 49, 0},    // blo
+	{29, 155, 85, 0},   // tr-TR
+	{19, 20, 21, 0},    // ar-LY
+	{29, 30, 31, 0},    // ln-CG
+	{29, 30, 56, 0},    // es-CO
+	{95, 96, 94, 4},    // et-EE
+	{7, 8, 9, 0},       // en-NZ
+	{29, 30, 117, 0},   // fy-NL
+	{52, 53, 55, 0},    // brx-IN
+	{29, 30, 56, 0},    // scn-IT
+	{7, 8, 9, 0},       // en-MS
+	{47, 112, 83, 0},   // fr-GA
+	{47, 112, 83, 0},   // fr-MU
+	{29, 30, 56, 0},    // mgh-MZ
+	{29, 30, 31, 0},    // az-Cyrl
+	{47, 112, 83, 0},   // fr-SY
+	{7, 8, 9, 0},       // mt
+	{47, 112, 83, 0},   // fr-CI
+	{67, 68, 69, 0},    // cv-RU
+	{7, 8, 9, 0},       // es-HN
+	{29, 30, 31, 0},    // sr-RS
+	{58, 59, 60, 0},    // ccp-BD
+	{29, 57, 31, 1},    // ca-ES-valencia
+	{7, 8, 9, 0},       // vun-TZ
+	{149, 150, 163, 0}, // ps-AF
+	{7, 8, 35, 0},      // sw-TZ
+	{3, 4, 37, 8},      // kea
+	{189, 190, 191, 0}, // ru-MD
+	{7, 8, 35, 0},      // mai-IN
+	{29, 57, 31, 0},    // da-GL
+	{29, 57, 91, 0},    // kl-GL
+	{29, 57, 31, 3},    // en-DE
+	{29, 30, 31, 0},    // el
+	{7, 8, 9, 0},       // ti
+	{47, 112, 83, 0},   // fr-SN
+	{7, 8, 9, 0},       // en-CK
+	{7, 8, 9, 0},       // teo-UG
+	{7, 8, 9, 0},       // en-FM
+	{7, 8, 9, 0},       // tn-ZA
+	{3, 4, 37, 0},      // ff-Latn-BF
+	{7, 8, 35, 0},      // csw
+	{152, 153, 154, 0}, // nn-NO
+	{7, 8, 35, 0},      // ta-MY
+	{235, 236, 237, 0}, // yue-HK
+	{3, 4, 37, 0},      // ff-Latn-NE
+	{29, 30, 31, 0},    // sr
+	{29, 30, 56, 0},    // es-AR
+	{7, 8, 35, 0},      // mg-MG
+	{7, 8, 9, 0},       // st-LS
+	{29, 30, 31, 0},    // sr-Latn-RS
+	{7, 8, 9, 0},       // zu-ZA
+	{7, 8, 9, 0},       // ig-NG
+	{149, 150, 163, 0}, // lrc
+	{29, 30, 85, 0},    // id
+	{29, 30, 31, 3},    // en-IT
+	{29, 30, 117, 0},   // fy
+	{7, 8, 9, 0},       // teo-KE
+	{149, 150, 151, 0}, // ur-IN
+	{29, 30, 85, 0},    // su-Latn-ID
+	{38, 42, 40, 10},   // pt-TL
+	{74, 75, 76, 0},    // twq
+	{29, 30, 31, 0},    // ln
+	{7, 8, 35, 0},      // yi
+	{64, 65, 66, 0},    // ckb-IQ
+	{74, 75, 169, 0},   // mfe
+	{29, 30, 56, 0},    // jgo
+	{16, 17, 18, 0},    // ar-SA
+	{7, 8, 35, 0},      // ha-NG
+	{228, 229, 230, 0}, // uz-Latn-UZ
+	{7, 8, 9, 0},       // mas-KE
+	{189, 190, 191, 0}, // ru-KG
+	{29, 30, 31, 0},    // ln-CF
+	{29, 57, 31, 0},    // da
+	{47, 112, 83, 0},   // fr-FR
+	{136, 137, 138, 0}, // ka
+	{7, 8, 9, 0},       // en-SL
+	{7, 8, 9, 0},       // vai-Latn
+	{43, 44, 46, 0},    // bho
+	{7, 8, 9, 0},       // en-GH
+	{172, 44, 46, 0},   // mr-IN
+	{202, 203, 204, 0}, // sd-Arab-PK
+	{3, 36, 37, 6},     // gl
+	{7, 8, 35, 0},      // ta-SG
+	{149, 150, 163, 0}, // ps
+	{7, 8, 35, 0},      // suz-Sunu
+	{7, 8, 9, 0},       // kde-TZ
+	{3, 4, 37, 0},      // tzm-MA
+	{105, 106, 107, 0}, // ff-Adlm-MR
+	{3, 4, 37, 0},      // nmg-CM
+	{7, 8, 9, 0},       // en-KI
+	{7, 8, 9, 0},       // en-DG
+	{29, 57, 31, 0},    // ro-MD
+	{16, 17, 18, 0},    // ar-SO
+	{214, 215, 216, 0}, // syr-IQ
+	{235, 236, 237, 0}, // zh-Hant-MO
+	{29, 57, 164, 0},   // rn
+	{52, 53, 35, 0},    // ta-IN
+	{88, 89, 92, 0},    // es-GQ
+	{7, 8, 9, 0},       // fil-PH
+	{3, 4, 37, 0},      // ewo
+	{29, 30, 56, 0},    // yrl
+	{38, 42, 40, 10},   // pt-PT
+	{211, 212, 213, 0}, // so-SO
+	{47, 112, 83, 0},   // fr-BE
+	{7, 8, 9, 0},       // nus-SS
+	{29, 30, 86, 0},    // nl-BQ
+	{7, 8, 35, 0},      // nso-ZA
+	{7, 8, 9, 0},       // jmc-TZ
+	{16, 17, 18, 0},    // ar-SS
+	{3, 4, 37, 0},      // ff-Latn-SL
+	{7, 8, 9, 0},       // chr
+	{47, 112, 83, 0},   // fr-DJ
+	{3, 4, 6, 0},       // kab
+	{160, 161, 162, 0}, // lo
+	{7, 8, 9, 0},       // ko-CN
+	{7, 8, 9, 0},       // cy
+	{3, 4, 37, 3},      // en-EE
+	{7, 8, 9, 0},       // en-DM
+	{3, 4, 37, 0},      // ff-Latn-MR
+	{29, 57, 31, 1},    // ca-IT
+	{29, 30, 91, 0},    // es-CL
+	{29, 30, 85, 0},    // su
+	{74, 75, 169, 0},   // mfe-MU
+	{3, 4, 37, 3},      // en-PT
+	{52, 8, 54, 0},     // kok-Latn-IN
+	{3, 4, 6, 0},       // shi-Tfng-MA
+	{7, 8, 9, 0},       // ti-ER
+	{7, 8, 9, 0},       // en-PN
+	{7, 8, 9, 0},       // gd-GB
+	{52, 53, 54, 0},    // en-IN
+	{29, 30, 31, 0},    // sr-Cyrl
+	{67, 68, 69, 0},    // cv
+	{29, 30, 31, 0},    // el-polyton
+	{152, 153, 154, 0}, // nn
+	{7, 8, 35, 0},      // mn
+	{47, 112, 83, 0},   // fr-PF
+	{152, 153, 154, 0}, // nb-NO
+	{7, 8, 9, 0},       // en-NF
+	{7, 8, 35, 0},      // sw-KE
+	{29, 30, 56, 0},    // mgh
+	{7, 8, 9, 0},       // en-BW
+	{7, 8, 9, 0},       // nyn-UG
+	{7, 8, 35, 0},      // kek-GT
+	{7, 8, 35, 0},      // ha-NE
+	{22, 23, 24, 0},    // as-IN
+	{7, 8, 9, 0},       // ki-KE
+	{29, 30, 31, 0},    // sc-IT
+	{3, 4, 37, 0},      // ff-Latn-CM
+	{170, 50, 171, 0},  // mni-Beng-IN
+	{118, 119, 120, 0}, // ga-GB
+	{7, 8, 9, 0},       // kw
+	{7, 8, 9, 0},       // zh-Hans-CN
+	{52, 8, 54, 0},     // kxv-Telu
+	{7, 8, 41, 0},      // rwk
+	{7, 8, 41, 0},      // ksb
+	{47, 112, 83, 0},   // fr-BF
+	{52, 8, 54, 0},     // kxv-Telu-IN
+	{29, 30, 31, 0},    // sc
+	{3, 4, 37, 0},      // ff-Latn-NG
+	{52, 8, 54, 0},     // kok-Deva-IN
+	{7, 8, 41, 0},      // luo
+	{29, 30, 91, 0},    // sg-CF
+	{3, 4, 37, 0},      // dyo-SN
+	{7, 8, 9, 0},       // kam-KE
+	{7, 8, 35, 0},      // mgo-CM
+	{223, 4, 224, 0},   // tok
+	{7, 8, 9, 0},       // en-CA
+	{7, 8, 9, 0},       // es-US
+	{74, 75, 76, 0},    // dje
+	{29, 30, 31, 3},    // en-SI
+	{7, 8, 9, 0},       // en-ZW
+	{29, 57, 31, 0},    // dsb
+	{7, 8, 9, 0},       // cgg
+	{29, 30, 31, 0},    // bs-Cyrl
+	{95, 96, 94, 4},    // et
+	{152, 153, 154, 0}, // lt-LT
+	{38, 42, 40, 0},    // sq-XK
+	{7, 8, 9, 0},       // mas-TZ
+	{7, 8, 9, 0},       // pcm
+	{26, 27, 28, 0},    // ast
+	{7, 8, 9, 0},       // naq-NA
+	{29, 57, 31, 0},    // mk
+	{7, 8, 35, 0},      // es-PE
+	{13, 14, 15, 0},    // ar-AE
+	{3, 36, 37, 3},     // en-NO
+	{7, 8, 9, 0},       // en-CM
+	{7, 8, 35, 0},      // ks-Deva-IN
+	{166, 167, 168, 0}, // lv
+	{7, 8, 9, 0},       // fil
+	{7, 116, 35, 0},    // qu-EC
+	{3, 4, 37, 0},      // uk-UA
+	{7, 8, 9, 0},       // en-FJ
+	{3, 4, 37, 0},      // yav
+	{3, 4, 37, 3},      // en-CZ
+	{47, 112, 83, 0},   // fr-HT
+	{7, 8, 35, 0},      // csw-CA
+	{29, 30, 31, 0},    // lij
+	{113, 114, 159, 0}, // wae-CH
+	{29, 30, 31, 0},    // az-Latn
+	{7, 8, 9, 0},       // en-SS
+	{7, 8, 9, 0},       // en-GS
+	{189, 190, 191, 0}, // ru
+	{228, 229, 230, 0}, // uz-UZ
+	{172, 176, 177, 0}, // ne-IN
+	{74, 75, 76, 0},    // twq-NE
+	{29, 30, 56, 0},    // jgo-CM
+	{7, 8, 9, 0},       // pcm-NG
+	{7, 8, 165, 0},     // luy-KE
+	{7, 8, 9, 0},       // nus
+	{29, 30, 31, 0},    // sr-Cyrl-XK
+	{29, 30, 85, 0},    // su-Latn
+	{152, 153, 154, 0}, // no-NO
+	{52, 53, 54, 0},    // bn-IN
+	{211, 212, 213, 0}, // so
+	{29, 30, 56, 0},    // kgp
+	{7, 8, 9, 0},       // en-PH
+	{47, 112, 83, 0},   // fr-MQ
+	{3, 4, 5, 0},       // af-ZA
+	{235, 236, 237, 0}, // yue-Hant
+	{7, 8, 9, 0},       // cop
+	{88, 89, 90, 0},    // es
+	{29, 57, 31, 0},    // lb
+	{3, 4, 37, 3},      // en-HU
+	{0, 1, 2, 0},       // ady
+	{7, 8, 41, 0},      // sbp
+	{47, 112, 83, 0},   // fr-GF
+	{7, 8, 9, 0},       // doi-IN
+	{7, 8, 9, 0},       // en-VC
+	{7, 8, 41, 0},      // sbp-TZ
+	{52, 53, 54, 0},    // gu
+	{52, 53, 54, 0},    // xnr
+	{105, 106, 107, 0}, // ff-Adlm-CM
+	{3, 4, 6, 0},       // shi-Tfng
+	{7, 8, 9, 0},       // es-CU
+	{7, 8, 9, 0},       // mt-MT
+	{29, 30, 56, 0},    // pt-BR
+	{199, 200, 201, 0}, // sat-Olck
+	{7, 8, 25, 0},      // asa-TZ
+	{29, 57, 91, 0},    // kl
+	{118, 119, 120, 0}, // ga
+	{7, 8, 9, 0},       // en-GU
+	{47, 112, 83, 0},   // fr-TN
+	{189, 190, 191, 0}, // ru-KZ
+	{38, 42, 40, 10},   // pt-MZ
+	{80, 81, 82, 0},    // ee-GH
+	{38, 42, 40, 10},   // pt-ST
+	{52, 8, 9, 0},      // or
+	{3, 36, 37, 3},     // en-FI
+	{77, 78, 79, 0},    // dz-BT
+	{10, 11, 12, 0},    // am-ET
+	{228, 229, 230, 0}, // uz-Latn
+	{29, 30, 56, 0},    // nnh-CM
+	{124, 226, 227, 0}, // ur
+	{29, 30, 31, 0},    // sr-Latn
+	{7, 8, 9, 0},       // es-SV
+	{3, 36, 37, 0},     // br
+	{217, 218, 219, 0}, // tk-TM
+	{7, 8, 35, 0},      // lkt-US
+	{29, 30, 85, 0},    // ms-ID
+	{7, 8, 9, 0},       // ja
+	{38, 39, 40, 0},    // be
+	{7, 8, 35, 0},      // yi-UA
+	{7, 8, 9, 0},       // es-DO
+	{7, 8, 9, 0},       // zh
+	{113, 114, 115, 0}, // fr-CH
+	{74, 75, 225, 0},   // tyv-RU
+	{105, 106, 107, 0}, // ff-Adlm-SN
+	{29, 30, 31, 0},    // ln-CD
+	{29, 30, 91, 0},    // es-EC
+	{43, 44, 46, 0},    // bho-IN
+	{7, 8, 9, 0},       // en-NU
+	{178, 179, 180, 0}, // nqo
+	{3, 4, 6, 0},       // agq-CM
+	{74, 75, 234, 0},   // xh
+	{16, 17, 18, 0},    // ar-PS
+	{29, 30, 31, 0},    // vmw-MZ
+	{29, 30, 86, 0},    // nl-SX
+	{52, 53, 54, 0},    // hi-Latn
+	{7, 8, 9, 0},       // en
+	{52, 53, 54, 0},    // pa-Guru
+	{29, 30, 31, 3},    // en-RO
+	{19, 20, 21, 0},    // ar-DZ
+	{52, 53, 54, 0},    // pa-IN
+	{7, 8, 35, 0},      // mai
+	{38, 39, 40, 0},    // be-BY
+	{152, 153, 154, 0}, // sv-SE
+	{105, 106, 107, 0}, // ff-Adlm-BF
+	{3, 4, 37, 0},      // uk
+	{99, 111, 98, 0},   // hr-BA
+	{29, 30, 86, 0},    // nl-AW
+	{146, 147, 148, 0}, // kk-Arab-CN
+	{3, 36, 37, 0},     // fr-CA
+	{7, 8, 9, 0},       // teo
+	{7, 8, 35, 0},      // ii
+	{7, 8, 9, 0},       // en-IL
+	{74, 75, 76, 0},    // ses-ML
+	{238, 239, 240, 0}, // yue-Hans-CN
+	{7, 8, 35, 0},      // sd-Deva
+	{7, 8, 9, 0},       // en-MU
+	{88, 130, 131, 0},  // ia-001
+	{199, 200, 201, 0}, // sat
+	{7, 8, 35, 0},      // mn-MN
+	{29, 30, 56, 0},    // sw-CD
+	{3, 4, 37, 3},      // en-LV
+	{7, 8, 9, 0},       // th-TH
+	{47, 112, 83, 0},   // fr-CD
+	{7, 8, 9, 0},       // vai-Vaii-LR
+	{7, 8, 9, 0},       // ebu
+	{143, 144, 145, 0}, // kk
+	{19, 20, 21, 0},    // ar-MA
+	{38, 42, 40, 10},   // pt-CH
+	{47, 112, 83, 0},   // fr-CF
+	{3, 4, 6, 0},       // kab-DZ
+	{16, 17, 18, 0},    // ar-EG
+	{29, 57, 56, 0},    // qu-BO
+	{7, 8, 9, 0},       // en-JP
+	{7, 8, 9, 0},       // mer
+	{7, 8, 9, 0},       // en-MG
+	{7, 8, 35, 0},      // lkt
+	{16, 17, 18, 0},    // ar-YE
+	{7, 8, 9, 0},       // rof
+	{7, 8, 9, 0},       // en-HK
+	{52, 53, 35, 0},    // ta-LK
+	{47, 112, 83, 0},   // fr-RE
+	{43, 44, 45, 0},    // raj-IN
+	{7, 8, 41, 0},      // bez-TZ
+	{7, 8, 9, 0},       // en-VG
+	{7, 8, 35, 0},      // ii-CN
+	{199, 200, 201, 0}, // sat-Olck-IN
+	{7, 8, 9, 0},       // kn-IN
+	{7, 8, 9, 0},       // nyn
+	{7, 8, 9, 0},       // en-MW
+	{7, 8, 9, 0},       // ms-SG
+	{7, 8, 9, 0},       // en-TV
+	{7, 8, 9, 0},       // rof-TZ
+	{29, 30, 164, 0},   // lu-CD
+	{3, 36, 6, 0},      // zgh-MA
+	{47, 112, 83, 0},   // fr-MC
+	{7, 8, 9, 0},       // bem-ZM
+	{152, 153, 154, 0}, // se-NO
+	{29, 155, 31, 0},   // ku-Latn-IQ
+	{173, 174, 175, 0}, // my
+	{47, 112, 83, 0},   // fr-KM
+	{29, 30, 31, 0},    // az-AZ
+	{29, 30, 31, 0},    // pms
+	{13, 14, 15, 0},    // ar-EH
+	{52, 53, 54, 0},    // pa
+	{38, 42, 40, 0},    // hu-HU
+	{7, 8, 9, 0},       // kn
+	{29, 30, 164, 0},   // seh
+	{29, 30, 56, 0},    // pt
+	{7, 8, 9, 0},       // en-RW
+	{149, 150, 163, 0}, // ps-PK
+	{3, 36, 6, 0},      // zgh
+	{189, 190, 191, 0}, // ru-RU
+	{29, 57, 31, 0},    // nds
+	{7, 8, 9, 0},       // ig
+	{105, 106, 107, 0}, // ff-Adlm
+	{29, 30, 31, 0},    // vi-VN
+	{29, 57, 31, 1},    // ca-AD
+	{29, 30, 31, 0},    // bs-Latn
+	{235, 236, 237, 0}, // zh-Hant-MY
+	{170, 50, 171, 0},  // mni-Beng
+	{7, 8, 9, 0},       // en-LS
+	{149, 150, 151, 0}, // ks
+	{235, 236, 237, 0}, // yue-Hant-MO
+	{7, 8, 9, 0},       // en-NR
+	{124, 125, 126, 0}, // he-IL
+	{29, 30, 31, 0},    // pms-IT
+	{127, 128, 129, 0}, // hy-AM
+	{7, 8, 9, 0},       // yo-NG
+	{29, 30, 31, 3},    // en-BE
+	{7, 8, 41, 0},      // luo-KE
+	{74, 75, 76, 0},    // dje-NE
+	{152, 153, 154, 0}, // sv
+	{7, 8, 9, 0},       // en-PK
+	{38, 42, 40, 0},    // pl
+	{61, 62, 63, 0},    // ce
+	{29, 155, 31, 0},   // ku-Latn-TR
+	{88, 130, 131, 0},  // ia
+	{7, 8, 9, 0},       // zh-CN
+	{7, 8, 9, 0},       // ti-ET
+	{108, 109, 110, 0}, // fi-FI
+	{152, 153, 154, 0}, // sv-AX
+	{149, 150, 163, 0}, // uz-Arab
+	{29, 30, 56, 0},    // rw-RW
+	{47, 112, 83, 0},   // fr-TG
+	{235, 236, 237, 0}, // zh-Hant-TW
+	{47, 112, 83, 0},   // fr-SC
+	{7, 8, 9, 0},       // gv
+	{7, 8, 9, 0},       // bm
+	{38, 42, 40, 10},   // pt-GQ
+	{29, 57, 31, 1},    // ca
+	{7, 8, 9, 0},       // en-SC
+	{29, 57, 31, 0},    // mk-MK
+	{88, 89, 90, 0},    // es-IC
+	{121, 122, 123, 0}, // gsw
+	{16, 17, 18, 0},    // ar-SD
+	{143, 144, 145, 0}, // kk-Cyrl-KZ
+	{7, 8, 9, 0},       // ug-CN
+	{7, 8, 9, 0},       // en-MP
+	{29, 57, 31, 1},    // ca-ES
+	{149, 150, 163, 0}, // lrc-IR
+	{29, 30, 86, 0},    // nl-SR
+	{7, 8, 9, 0},       // en-SG
+	{182, 183, 184, 0}, // os-GE
+	{7, 8, 35, 0},      // mg
+	{7, 8, 9, 0},       // ceb
+	{7, 8, 35, 0},      // sw-UG
+	{7, 8, 9, 0},       // yo
+	{205, 206, 207, 0}, // sl-SI
+	{105, 106, 107, 0}, // ff-Adlm-GM
+	{52, 53, 54, 0},    // hi
+	{47, 112, 83, 0},   // fr-CG
+	{29, 30, 56, 0},    // rw
+	{29, 57, 31, 3},    // en-DK
+	{29, 30, 56, 0},    // jv
+	{7, 8, 9, 0},       // ki
+	{29, 57, 31, 0},    // fr-MA
+	{202, 203, 204, 0}, // sd-Arab
+	{70, 71, 72, 3},    // en-CH
+	{7, 8, 9, 0},       // es-BR
+	{196, 197, 198, 0}, // sah-RU
+	{52, 8, 54, 0},     // kxv
+	{99, 100, 98, 5},   // eu
+	{38, 42, 40, 0},    // sq-MK
+	{29, 30, 86, 0},    // nl-NL
+	{3, 4, 37, 0},      // ff-Latn
+	{231, 232, 233, 0}, // uz-Cyrl-UZ
+	{7, 8, 9, 0},       // om
+	{7, 8, 9, 0},       // en-ER
+	{7, 8, 9, 0},       // ebu-KE
+	{47, 112, 83, 0},   // fr-BI
+	{52, 8, 54, 0},     // kok-Latn
+	{29, 57, 56, 0},    // en-AT
+	{149, 150, 163, 0}, // mzn-IR
 }

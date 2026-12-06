@@ -1,6 +1,7 @@
 package locale
 
 import (
+	"encoding/binary"
 	"strings"
 	"testing"
 
@@ -84,10 +85,13 @@ func unpackID(k uint64) languageID {
 }
 
 // TestParentLocales ensures that the parent locales are canonical, lead to Root,
-// and that the keys of parents unpack into locales of which they are the parents.
+// and that the keys of children unpack into locales of which parents
+// holds the parents.
 func TestParentLocales(t *testing.T) {
-	for k, p := range parents {
-		id, parent := unpackID(k), parentIDs[p]
+	test.RequireEqual(t, children.Len(), len(parents))
+	for i := range children.Len() {
+		k := binary.LittleEndian.Uint64([]byte(children.Key(i)))
+		id, parent := unpackID(k), parentIDs[parents[i]]
 		pk, ok := packID(id)
 		test.RequireTrue(t, ok && pk == k, "%#x: %s", k, Tag{id: id})
 		test.RequireEqual(t, Tag{id: parent}, Tag{id: id}.Parent())

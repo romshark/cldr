@@ -105,15 +105,17 @@ func TestWrite(t *testing.T) {
 {1, 2, 0, 0, 0}, // en-AU
 {2, 3, 0, 1, root}, // ja
 }`,
-		`var localesByID = map[string]uint16{
-"en": root,
-"en-001": 0,
-"en-AU": 1,
-"en-US": root,
-"ja": 2,
-"ja-JP": 2,
-"und": root,
-}`,
+		"import \"github.com/romshark/cldr/internal/phash\"\n",
+		"var localeIDs = phash.Table{\n",
+		// localesByID follows the order of localeIDs.
+		"var localesByID = [...]uint16{\n",
+		"root, // en\n",
+		"0, // en-001\n",
+		"1, // en-AU\n",
+		"root, // en-US\n",
+		"2, // ja\n",
+		"2, // ja-JP\n",
+		"root, // und\n",
 	} {
 		test.RequireTrue(t, strings.Contains(out, s), "%q", s)
 	}

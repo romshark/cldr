@@ -3,1080 +3,1312 @@
 
 package locale
 
+import "github.com/romshark/cldr/internal/phash"
+
 // legacyAliases maps the BCP 47 language tags that aren't Unicode language
 // identifiers, in lowercase, to their replacements.
-var legacyAliases = map[string]string{
-	"en-gb-oed":   "en-GB-oxendict",
-	"i-ami":       "ami",
-	"i-bnn":       "bnn",
-	"i-default":   "en-x-i-default",
-	"i-enochian":  "und-x-i-enochian",
-	"i-hak":       "hak",
-	"i-klingon":   "tlh",
-	"i-lux":       "lb",
-	"i-mingo":     "see-x-i-mingo",
-	"i-navajo":    "nv",
-	"i-pwn":       "pwn",
-	"i-tao":       "tao",
-	"i-tay":       "tay",
-	"i-tsu":       "tsu",
-	"no-bok":      "nb",
-	"no-nyn":      "nn",
-	"sgn-be-fr":   "sfb",
-	"sgn-be-nl":   "vgt",
-	"sgn-ch-de":   "sgg",
-	"zh-cmn":      "zh",
-	"zh-cmn-hans": "zh-Hans",
-	"zh-cmn-hant": "zh-Hant",
-	"zh-gan":      "gan",
-	"zh-min":      "nan-x-zh-min",
-	"zh-min-nan":  "nan",
-	"zh-wuu":      "wuu",
-	"zh-yue":      "yue",
+var legacyAliases = aliasTable{
+	aliases: phash.Table{
+		Keys: "" +
+			"i-taoi-haki-defaulti-tsuzh-yuei-tayi-amizh-cmn-hanti-klingonsgn-ch-deno-nynno-bokzh-gani-pwnen-gb-oedzh-wuu" +
+			"i-mingozh-minsgn-be-nlzh-min-nani-navajozh-cmn-hansi-enochiani-luxi-bnnsgn-be-frzh-cmn",
+		Ends: "" +
+			"\x00\x00\x05\x00\n\x00\x13\x00\x18\x00\x1e\x00#\x00(\x003\x00<\x00E\x00K\x00Q\x00W\x00\\\x00e\x00" +
+			"k\x00r\x00x\x00\x81\x00\x8b\x00\x93\x00\x9e\x00\xa8\x00\xad\x00\xb2\x00\xbb\x00\xc1\x00",
+		Seeds: "" +
+			"\xf3\x00\x00\x00\x01\x00\f\x02\x04\x00\x00\x00\x95\r",
+	},
+	replacements: []uint32{
+		0x3,    // i-tao: tao
+		0x303,  // i-hak: hak
+		0x60e,  // i-default: en-x-i-default
+		0x1403, // i-tsu: tsu
+		0x1703, // zh-yue: yue
+		0x1a03, // i-tay: tay
+		0x1d03, // i-ami: ami
+		0x2007, // zh-cmn-hant: zh-Hant
+		0x2703, // i-klingon: tlh
+		0x2a03, // sgn-ch-de: sgg
+		0x2d02, // no-nyn: nn
+		0x2f02, // no-bok: nb
+		0x3103, // zh-gan: gan
+		0x3403, // i-pwn: pwn
+		0x370e, // en-gb-oed: en-GB-oxendict
+		0x4503, // zh-wuu: wuu
+		0x480d, // i-mingo: see-x-i-mingo
+		0x550c, // zh-min: nan-x-zh-min
+		0x6103, // sgn-be-nl: vgt
+		0x5503, // zh-min-nan: nan
+		0x6002, // i-navajo: nv
+		0x6407, // zh-cmn-hans: zh-Hans
+		0x6b10, // i-enochian: und-x-i-enochian
+		0x7b02, // i-lux: lb
+		0x7d03, // i-bnn: bnn
+		0x8003, // sgn-be-fr: sfb
+		0x2002, // zh-cmn: zh
+	},
 }
-
-// aliasSubtags holds the subtags of aliasRules.
-const aliasSubtags = "sgnBRbzsCOcsnDEgsgDKdslESsspFRfslGBbfiGRgssIEisgITiseJPjslMXmfsNIncsNLdseNOnsiPTpsrSEswlUSaseZAsfsaasaahossyartlojbanjbocelgaulishxtghyarevmdahywnobokmalnbnynorsknnzhguoyuhakkaxianghsnhepburn-heplocalalc97aamaarabkadpdzafragpapfaisamiajpapcajtaebajujrbakaalbsqalsamharbargarmasdsnzasmauektzavaaveaymayrayxnunazeazjbambmbaqeubaznvobccbalbclbikbelbenbgmbcgbhbhobhkfblbicbirbihbisbjddrlbjqbzcbkbebkblgibabodbosbrebtbbulmybxkluybxrbuacatccqrkiceschachechichucuchvcvcjrmomckacmrcldsyrclscmkxchcmncnrMEcorkwcoscoypijcququhcrecwdcymczedafdnjdandapnjzdeksqmdeudgodoidhdmwrdikdindiqzzaditdifdivdvdjldzedklaqddrhdrrkzkdrwAFduduthdujdwunldwldbtdzoekketellelpamqemkmanengepoeoeskesteuseweeefaofofasfijfjfinfrefryfyfucfffulgavdevgazgbcwnygbogrbgeogergfxvajggngvrggoesgggrgtugioaouglagdgleglggliglvgnogongomkokgregrngtinycguggujguvduzgyagbahaththauhbsLatnhdnhaiheahmnhebherhzhimsrxhinhmohrrjalhrvhunhyeibiopaiboidoiiiikeiuikuileieillilmilwgalinaipkislitaiwiziezajarjgkjavjvjegoybjiyijpnjwkalkankaskatkaukrkazkdvkgctdfkgdncqkghkmlkgmplukhkkhmkikkinkirkykmrknckngkojkwvkomkvkonkorkppjkmkpvkrmbmfktrdtpkuakurkvsgdjkwqyamkxetvdkxlkrukzhkzjkztlakksplaolatlavlbkbncenlliiraqlimltllolmmrmxltzlubluglvsmacmahmaomarmegcirmgxjbkmhrchmmkdmlgmtmntwnnromofxntmolmonmrdmgpmrimsamstmrymuprajmwdmwjmyamydaogmytnadxnynaunavnbfnrunblnbxgllncpkdzndendonepnlnazdnlrnrknnonnsnbrnnxnomcbrnoodtdnpinteekontsnxubppnyaociojgojioriormoryounpanpatkxrpcrperpesplipltpmchuwpmkcrrpmuphrpnblahpolporptppabfypprlcqprpprspryprtpuspuzpubquequzrmremxrmyrohronrumrussagsansapaqtscahlesccscrsgliskshlmrhsinskkslksloslvsmdkmbsmesmosnasndsomsotspaspyklnsqisrcsrdsrpsswsulsumulwsunswaswcCDswesvswhszdumitahtytamtattttdutggbjptgktglfilthctpothwthxtibtidtierastirtkktwmtlwweotmktdgtmptyjtnekaktnftontpwtpntsftajtsottqtmhtukturtwiuigdelwrouokemaurduzbuznvenvievolwelwgwwgbwitnolwiwnwowlnwolxbacaxxhoacnxkhwawxpekpexrqxsjsujxslxsszkoybdyddyenynqyidyiyyrmlrrymtyolenmyoryoszomyuuyugzaizapzhazhozirscvzkbkjhzsmzulzybQaaiZinh004008AL010AQ012DZ016AS020AD024AO028AG031AZ032AR036AUAT044BS048BH050BD051AM052BB056BE060BM062034 143064BT068BO070BA072BW074BV076084BZ086IO090SB092VG096BN100BG104MM108BI112BY116KH120CM124CA132CV136KY140CF144LK148TD152CL156CN158TW162CX166CC170172RU AM AZ BY GE KG KZ MD TJ TM UA UZ174KM175YT178CG180184CK188CR191HR192CU196CY200CZ SK204BJ208212DM214DO218EC222SV226GQ230ET231232ER233EE234FO238FK239GS242FJ246FI248AX249250254GF258PF260TF262DJ266GA268270GM275PS276278280288GH292GI296KI300304GL308GDGP316GU320GT324GN328GY332HT334HM336VA340HN344HK348HU352IS356IN360ID364IR368IQ372376IL380384CI388JM392398JO404KE408KP410KR414KW417418LA422LB426LS428LVLR434LY438LI440LT442LU446MO450MG454MW458MY462MV466ML470MT474MQ478MR480MU484MC496MN498499500MS504MA508MZ512OM516NA520NR524NP528530CW SX BQ531532533AW534535536SA IQ540NC548VU554NZ558562NE566NG570NU574NF578580MP581UM582FM MH MP PW583584586PK591PA598PG600PY604PEPH612PN616PL624GW626TL630PR634QA638RE642RO643646RW652BL654SH659KN660AI662LC663MF666PM670VC674SM678ST686SN688RS690SC694SL702SG703704VN705SI706SO710716ZW720YE724728SS729SD732EH736740SR744SJ748SZ752756CHSY764TH768TG772TK776TO780TT784AE788TN792TR795796TC798TV800UG804807MK810RU AM AZ BY EE GE KZ KG LV LT MD TJ TM UA UZ818EG826830JE GG831832833IM834TZ840850VI854BFUY860862VE876WF882WS886887890RS ME SI HR MK BA891894ZM958AA959QM960QN962QP963QQ964QR965QS966QT967EU968QV969QW970QX971QY972QZ973XA974XB975XC976XD977XE978XF979XG980XH981XI982XJ983XKXL985XM986XN987XO988XP989XQ990XR991XS992XT993XU994XVXW996XX997XY998XZ999ZZANBUCSCTDDDYFQAQ TFFXHVJTMINHNQNTPCPUPZQURHSUUKVDWKYDYUZRaalandarevelapolytoni"
 
 // aliasRules holds the alias rules in the order of Annex C of TR35.
 var aliasRules = [...]aliasRule{
-	{subtags{0x3, 0, 0x302, 0}, subtags{0x503, 0, 0, 0}},        // sgn-BR: bzs
-	{subtags{0x3, 0, 0x802, 0}, subtags{0xa03, 0, 0, 0}},        // sgn-CO: csn
-	{subtags{0x3, 0, 0xd02, 0}, subtags{0xf03, 0, 0, 0}},        // sgn-DE: gsg
-	{subtags{0x3, 0, 0x1202, 0}, subtags{0x1403, 0, 0, 0}},      // sgn-DK: dsl
-	{subtags{0x3, 0, 0x1702, 0}, subtags{0x1903, 0, 0, 0}},      // sgn-ES: ssp
-	{subtags{0x3, 0, 0x1c02, 0}, subtags{0x1e03, 0, 0, 0}},      // sgn-FR: fsl
-	{subtags{0x3, 0, 0x2102, 0}, subtags{0x2303, 0, 0, 0}},      // sgn-GB: bfi
-	{subtags{0x3, 0, 0x2602, 0}, subtags{0x2803, 0, 0, 0}},      // sgn-GR: gss
-	{subtags{0x3, 0, 0x2b02, 0}, subtags{0x2d03, 0, 0, 0}},      // sgn-IE: isg
-	{subtags{0x3, 0, 0x3002, 0}, subtags{0x3203, 0, 0, 0}},      // sgn-IT: ise
-	{subtags{0x3, 0, 0x3502, 0}, subtags{0x3703, 0, 0, 0}},      // sgn-JP: jsl
-	{subtags{0x3, 0, 0x3a02, 0}, subtags{0x3c03, 0, 0, 0}},      // sgn-MX: mfs
-	{subtags{0x3, 0, 0x3f02, 0}, subtags{0x4103, 0, 0, 0}},      // sgn-NI: ncs
-	{subtags{0x3, 0, 0x4402, 0}, subtags{0x4603, 0, 0, 0}},      // sgn-NL: dse
-	{subtags{0x3, 0, 0x4902, 0}, subtags{0x4b03, 0, 0, 0}},      // sgn-NO: nsi
-	{subtags{0x3, 0, 0x4e02, 0}, subtags{0x5003, 0, 0, 0}},      // sgn-PT: psr
-	{subtags{0x3, 0, 0x5302, 0}, subtags{0x5503, 0, 0, 0}},      // sgn-SE: swl
-	{subtags{0x3, 0, 0x5802, 0}, subtags{0x5a03, 0, 0, 0}},      // sgn-US: ase
-	{subtags{0x3, 0, 0x5d02, 0}, subtags{0x5f03, 0, 0, 0}},      // sgn-ZA: sfs
-	{subtags{0x6202, 0, 0, 0x6405}, subtags{0x6903, 0, 0, 0}},   // aa-saaho: ssy
-	{subtags{0x6c03, 0, 0, 0x6f06}, subtags{0x7503, 0, 0, 0}},   // art-lojban: jbo
-	{subtags{0x7803, 0, 0, 0x7b07}, subtags{0x8203, 0, 0, 0}},   // cel-gaulish: xtg
-	{subtags{0x8502, 0, 0, 0x8707}, subtags{0x8e03, 0, 0, 0}},   // hy-arevmda: hyw
-	{subtags{0x9102, 0, 0, 0x9306}, subtags{0x9902, 0, 0, 0}},   // no-bokmal: nb
-	{subtags{0x9102, 0, 0, 0x9b07}, subtags{0xa202, 0, 0, 0}},   // no-nynorsk: nn
-	{subtags{0xa402, 0, 0, 0xa605}, subtags{0xa402, 0, 0, 0}},   // zh-guoyu: zh
-	{subtags{0xa402, 0, 0, 0xab05}, subtags{0xab03, 0, 0, 0}},   // zh-hakka: hak
-	{subtags{0xa402, 0, 0, 0xb005}, subtags{0xb503, 0, 0, 0}},   // zh-xiang: hsn
-	{subtags{0, 0, 0, 0xb80e}, subtags{0, 0, 0, 0xc607}},        // und-hepburn-heploc: und-alalc97
-	{subtags{0xcd03, 0, 0, 0}, subtags{0x6203, 0, 0, 0}},        // aam: aas
-	{subtags{0xd003, 0, 0, 0}, subtags{0x6202, 0, 0, 0}},        // aar: aa
-	{subtags{0xd303, 0, 0, 0}, subtags{0xd302, 0, 0, 0}},        // abk: ab
-	{subtags{0xd603, 0, 0, 0}, subtags{0xd902, 0, 0, 0}},        // adp: dz
-	{subtags{0xdb03, 0, 0, 0}, subtags{0xdb02, 0, 0, 0}},        // afr: af
-	{subtags{0xde03, 0, 0, 0}, subtags{0xe103, 0, 0, 0}},        // agp: apf
-	{subtags{0xe403, 0, 0, 0}, subtags{0xe703, 0, 0, 0}},        // ais: ami
-	{subtags{0xea03, 0, 0, 0}, subtags{0xed03, 0, 0, 0}},        // ajp: apc
-	{subtags{0xf003, 0, 0, 0}, subtags{0xf303, 0, 0, 0}},        // ajt: aeb
-	{subtags{0xf603, 0, 0, 0}, subtags{0xf903, 0, 0, 0}},        // aju: jrb
-	{subtags{0xfc03, 0, 0, 0}, subtags{0xac02, 0, 0, 0}},        // aka: ak
-	{subtags{0xff03, 0, 0, 0}, subtags{0x10202, 0, 0, 0}},       // alb: sq
-	{subtags{0x10403, 0, 0, 0}, subtags{0x10202, 0, 0, 0}},      // als: sq
-	{subtags{0x10703, 0, 0, 0}, subtags{0xce02, 0, 0, 0}},       // amh: am
-	{subtags{0xd103, 0, 0, 0}, subtags{0x6c02, 0, 0, 0}},        // ara: ar
-	{subtags{0x10a03, 0, 0, 0}, subtags{0x6c02, 0, 0, 0}},       // arb: ar
-	{subtags{0x10d03, 0, 0, 0}, subtags{0x7302, 0, 0, 0}},       // arg: an
-	{subtags{0x11003, 0, 0, 0}, subtags{0x8502, 0, 0, 0}},       // arm: hy
-	{subtags{0x11303, 0, 0, 0}, subtags{0x11603, 0, 0, 0}},      // asd: snz
-	{subtags{0x11903, 0, 0, 0}, subtags{0x5a02, 0, 0, 0}},       // asm: as
-	{subtags{0x11c03, 0, 0, 0}, subtags{0x11f03, 0, 0, 0}},      // aue: ktz
-	{subtags{0x12203, 0, 0, 0}, subtags{0x12202, 0, 0, 0}},      // ava: av
-	{subtags{0x12503, 0, 0, 0}, subtags{0xf302, 0, 0, 0}},       // ave: ae
-	{subtags{0x12803, 0, 0, 0}, subtags{0x12802, 0, 0, 0}},      // aym: ay
-	{subtags{0x12b03, 0, 0, 0}, subtags{0x12802, 0, 0, 0}},      // ayr: ay
-	{subtags{0x12e03, 0, 0, 0}, subtags{0x13103, 0, 0, 0}},      // ayx: nun
-	{subtags{0x13403, 0, 0, 0}, subtags{0x13402, 0, 0, 0}},      // aze: az
-	{subtags{0x13703, 0, 0, 0}, subtags{0x13402, 0, 0, 0}},      // azj: az
-	{subtags{0xfb03, 0, 0, 0}, subtags{0x7202, 0, 0, 0}},        // bak: ba
-	{subtags{0x13a03, 0, 0, 0}, subtags{0x13d02, 0, 0, 0}},      // bam: bm
-	{subtags{0x13f03, 0, 0, 0}, subtags{0x14202, 0, 0, 0}},      // baq: eu
-	{subtags{0x14403, 0, 0, 0}, subtags{0x14703, 0, 0, 0}},      // baz: nvo
-	{subtags{0x14a03, 0, 0, 0}, subtags{0x14d03, 0, 0, 0}},      // bcc: bal
-	{subtags{0x15003, 0, 0, 0}, subtags{0x15303, 0, 0, 0}},      // bcl: bik
-	{subtags{0x15603, 0, 0, 0}, subtags{0x15602, 0, 0, 0}},      // bel: be
-	{subtags{0x15903, 0, 0, 0}, subtags{0x9a02, 0, 0, 0}},       // ben: bn
-	{subtags{0x15c03, 0, 0, 0}, subtags{0x15f03, 0, 0, 0}},      // bgm: bcg
-	{subtags{0x16202, 0, 0, 0}, subtags{0x16403, 0, 0, 0}},      // bh: bho
-	{subtags{0x16703, 0, 0, 0}, subtags{0x16a03, 0, 0, 0}},      // bhk: fbl
-	{subtags{0x16d03, 0, 0, 0}, subtags{0x17003, 0, 0, 0}},      // bic: bir
-	{subtags{0x17303, 0, 0, 0}, subtags{0x16403, 0, 0, 0}},      // bih: bho
-	{subtags{0x17603, 0, 0, 0}, subtags{0x15302, 0, 0, 0}},      // bis: bi
-	{subtags{0x17903, 0, 0, 0}, subtags{0x17c03, 0, 0, 0}},      // bjd: drl
-	{subtags{0x17f03, 0, 0, 0}, subtags{0x18203, 0, 0, 0}},      // bjq: bzc
-	{subtags{0x18503, 0, 0, 0}, subtags{0x18803, 0, 0, 0}},      // bkb: ebk
-	{subtags{0x18b03, 0, 0, 0}, subtags{0x18e03, 0, 0, 0}},      // blg: iba
-	{subtags{0x19103, 0, 0, 0}, subtags{0x7602, 0, 0, 0}},       // bod: bo
-	{subtags{0x19403, 0, 0, 0}, subtags{0x10102, 0, 0, 0}},      // bos: bs
-	{subtags{0x19703, 0, 0, 0}, subtags{0x19702, 0, 0, 0}},      // bre: br
-	{subtags{0x19a03, 0, 0, 0}, subtags{0x18703, 0, 0, 0}},      // btb: beb
-	{subtags{0x19d03, 0, 0, 0}, subtags{0x15c02, 0, 0, 0}},      // bul: bg
-	{subtags{0xbb03, 0, 0, 0}, subtags{0x1a002, 0, 0, 0}},       // bur: my
-	{subtags{0x1a203, 0, 0, 0}, subtags{0x1a503, 0, 0, 0}},      // bxk: luy
-	{subtags{0x1a803, 0, 0, 0}, subtags{0x1ab03, 0, 0, 0}},      // bxr: bua
-	{subtags{0x1ae03, 0, 0, 0}, subtags{0xc502, 0, 0, 0}},       // cat: ca
-	{subtags{0x1b103, 0, 0, 0}, subtags{0x1b403, 0, 0, 0}},      // ccq: rki
-	{subtags{0x1b703, 0, 0, 0}, subtags{0xa02, 0, 0, 0}},        // ces: cs
-	{subtags{0x1ba03, 0, 0, 0}, subtags{0x1ba02, 0, 0, 0}},      // cha: ch
-	{subtags{0x1bd03, 0, 0, 0}, subtags{0x7802, 0, 0, 0}},       // che: ce
-	{subtags{0x1c003, 0, 0, 0}, subtags{0xa402, 0, 0, 0}},       // chi: zh
-	{subtags{0x1c303, 0, 0, 0}, subtags{0x1c602, 0, 0, 0}},      // chu: cu
-	{subtags{0x1c803, 0, 0, 0}, subtags{0x1cb02, 0, 0, 0}},      // chv: cv
-	{subtags{0x1cd03, 0, 0, 0}, subtags{0x1d003, 0, 0, 0}},      // cjr: mom
-	{subtags{0x1d303, 0, 0, 0}, subtags{0x1d603, 0, 0, 0}},      // cka: cmr
-	{subtags{0x1d903, 0, 0, 0}, subtags{0x1dc03, 0, 0, 0}},      // cld: syr
-	{subtags{0x1df03, 0, 0, 0}, subtags{0x6102, 0, 0, 0}},       // cls: sa
-	{subtags{0x1e203, 0, 0, 0}, subtags{0x1e503, 0, 0, 0}},      // cmk: xch
-	{subtags{0x1e803, 0, 0, 0}, subtags{0xa402, 0, 0, 0}},       // cmn: zh
-	{subtags{0x1eb03, 0, 0, 0}, subtags{0x5102, 0, 0x1ee02, 0}}, // cnr: sr-ME
-	{subtags{0x1f003, 0, 0, 0}, subtags{0x1f302, 0, 0, 0}},      // cor: kw
-	{subtags{0x1f503, 0, 0, 0}, subtags{0x1f002, 0, 0, 0}},      // cos: co
-	{subtags{0x1f803, 0, 0, 0}, subtags{0x1fb03, 0, 0, 0}},      // coy: pij
-	{subtags{0x1fe03, 0, 0, 0}, subtags{0x20103, 0, 0, 0}},      // cqu: quh
-	{subtags{0x20403, 0, 0, 0}, subtags{0x20402, 0, 0, 0}},      // cre: cr
-	{subtags{0x20703, 0, 0, 0}, subtags{0x20402, 0, 0, 0}},      // cwd: cr
-	{subtags{0x20a03, 0, 0, 0}, subtags{0x20a02, 0, 0, 0}},      // cym: cy
-	{subtags{0x20d03, 0, 0, 0}, subtags{0xa02, 0, 0, 0}},        // cze: cs
-	{subtags{0x21003, 0, 0, 0}, subtags{0x21303, 0, 0, 0}},      // daf: dnj
-	{subtags{0x21603, 0, 0, 0}, subtags{0x8c02, 0, 0, 0}},       // dan: da
-	{subtags{0x21903, 0, 0, 0}, subtags{0x21c03, 0, 0, 0}},      // dap: njz
-	{subtags{0x21f03, 0, 0, 0}, subtags{0x22203, 0, 0, 0}},      // dek: sqm
-	{subtags{0x22503, 0, 0, 0}, subtags{0x21f02, 0, 0, 0}},      // deu: de
-	{subtags{0x22803, 0, 0, 0}, subtags{0x22b03, 0, 0, 0}},      // dgo: doi
-	{subtags{0x22e03, 0, 0, 0}, subtags{0x23103, 0, 0, 0}},      // dhd: mwr
-	{subtags{0x23403, 0, 0, 0}, subtags{0x23703, 0, 0, 0}},      // dik: din
-	{subtags{0x23a03, 0, 0, 0}, subtags{0x23d03, 0, 0, 0}},      // diq: zza
-	{subtags{0x24003, 0, 0, 0}, subtags{0x24303, 0, 0, 0}},      // dit: dif
-	{subtags{0x24603, 0, 0, 0}, subtags{0x24902, 0, 0, 0}},      // div: dv
-	{subtags{0x24b03, 0, 0, 0}, subtags{0x24e03, 0, 0, 0}},      // djl: dze
-	{subtags{0x25103, 0, 0, 0}, subtags{0x25403, 0, 0, 0}},      // dkl: aqd
-	{subtags{0x25703, 0, 0, 0}, subtags{0x1e902, 0, 0, 0}},      // drh: mn
-	{subtags{0x25a03, 0, 0, 0}, subtags{0x25d03, 0, 0, 0}},      // drr: kzk
-	{subtags{0x26003, 0, 0, 0}, subtags{0xe302, 0, 0x26302, 0}}, // drw: fa-AF
-	{subtags{0x26503, 0, 0, 0}, subtags{0x26803, 0, 0, 0}},      // dud: uth
-	{subtags{0x26b03, 0, 0, 0}, subtags{0x26e03, 0, 0, 0}},      // duj: dwu
-	{subtags{0x26703, 0, 0, 0}, subtags{0x27102, 0, 0, 0}},      // dut: nl
-	{subtags{0x27303, 0, 0, 0}, subtags{0x27603, 0, 0, 0}},      // dwl: dbt
-	{subtags{0x27903, 0, 0, 0}, subtags{0xd902, 0, 0, 0}},       // dzo: dz
-	{subtags{0x27c03, 0, 0, 0}, subtags{0x27f02, 0, 0, 0}},      // ekk: et
-	{subtags{0x28103, 0, 0, 0}, subtags{0x7902, 0, 0, 0}},       // ell: el
-	{subtags{0x28403, 0, 0, 0}, subtags{0x28703, 0, 0, 0}},      // elp: amq
-	{subtags{0x28a03, 0, 0, 0}, subtags{0x28d03, 0, 0, 0}},      // emk: man
-	{subtags{0x29003, 0, 0, 0}, subtags{0x15a02, 0, 0, 0}},      // eng: en
-	{subtags{0x29303, 0, 0, 0}, subtags{0x29602, 0, 0, 0}},      // epo: eo
-	{subtags{0x29803, 0, 0, 0}, subtags{0x15402, 0, 0, 0}},      // esk: ik
-	{subtags{0x29b03, 0, 0, 0}, subtags{0x27f02, 0, 0, 0}},      // est: et
-	{subtags{0x29e03, 0, 0, 0}, subtags{0x14202, 0, 0, 0}},      // eus: eu
-	{subtags{0x2a103, 0, 0, 0}, subtags{0x2a402, 0, 0, 0}},      // ewe: ee
-	{subtags{0x2a603, 0, 0, 0}, subtags{0x2a902, 0, 0, 0}},      // fao: fo
-	{subtags{0x2ab03, 0, 0, 0}, subtags{0xe302, 0, 0, 0}},       // fas: fa
-	{subtags{0x2ae03, 0, 0, 0}, subtags{0x2b102, 0, 0, 0}},      // fij: fj
-	{subtags{0x2b303, 0, 0, 0}, subtags{0x2402, 0, 0, 0}},       // fin: fi
-	{subtags{0xdc03, 0, 0, 0}, subtags{0xdc02, 0, 0, 0}},        // fra: fr
-	{subtags{0x2b603, 0, 0, 0}, subtags{0xdc02, 0, 0, 0}},       // fre: fr
-	{subtags{0x2b903, 0, 0, 0}, subtags{0x2bc02, 0, 0, 0}},      // fry: fy
-	{subtags{0x2be03, 0, 0, 0}, subtags{0x2c102, 0, 0, 0}},      // fuc: ff
-	{subtags{0x2c303, 0, 0, 0}, subtags{0x2c102, 0, 0, 0}},      // ful: ff
-	{subtags{0x2c603, 0, 0, 0}, subtags{0x2c903, 0, 0, 0}},      // gav: dev
-	{subtags{0x2cc03, 0, 0, 0}, subtags{0x1d102, 0, 0, 0}},      // gaz: om
-	{subtags{0x2cf03, 0, 0, 0}, subtags{0x2d203, 0, 0, 0}},      // gbc: wny
-	{subtags{0x2d503, 0, 0, 0}, subtags{0x2d803, 0, 0, 0}},      // gbo: grb
-	{subtags{0x2db03, 0, 0, 0}, subtags{0xae02, 0, 0, 0}},       // geo: ka
-	{subtags{0x2de03, 0, 0, 0}, subtags{0x21f02, 0, 0, 0}},      // ger: de
-	{subtags{0x2e103, 0, 0, 0}, subtags{0x2e403, 0, 0, 0}},      // gfx: vaj
-	{subtags{0x2e703, 0, 0, 0}, subtags{0x2ea03, 0, 0, 0}},      // ggn: gvr
-	{subtags{0x2ed03, 0, 0, 0}, subtags{0x2f003, 0, 0, 0}},      // ggo: esg
-	{subtags{0x2f303, 0, 0, 0}, subtags{0x2f603, 0, 0, 0}},      // ggr: gtu
-	{subtags{0x2f903, 0, 0, 0}, subtags{0x2fc03, 0, 0, 0}},      // gio: aou
-	{subtags{0x2ff03, 0, 0, 0}, subtags{0x30202, 0, 0, 0}},      // gla: gd
-	{subtags{0x30403, 0, 0, 0}, subtags{0x7b02, 0, 0, 0}},       // gle: ga
-	{subtags{0x30703, 0, 0, 0}, subtags{0x2ff02, 0, 0, 0}},      // glg: gl
-	{subtags{0x30a03, 0, 0, 0}, subtags{0x25d03, 0, 0, 0}},      // gli: kzk
-	{subtags{0x30d03, 0, 0, 0}, subtags{0x2ea02, 0, 0, 0}},      // glv: gv
-	{subtags{0x31003, 0, 0, 0}, subtags{0x31303, 0, 0, 0}},      // gno: gon
-	{subtags{0x31603, 0, 0, 0}, subtags{0x31903, 0, 0, 0}},      // gom: kok
-	{subtags{0x31c03, 0, 0, 0}, subtags{0x7902, 0, 0, 0}},       // gre: el
-	{subtags{0x31f03, 0, 0, 0}, subtags{0x102, 0, 0, 0}},        // grn: gn
-	{subtags{0x32203, 0, 0, 0}, subtags{0x32503, 0, 0, 0}},      // gti: nyc
-	{subtags{0x32803, 0, 0, 0}, subtags{0x102, 0, 0, 0}},        // gug: gn
-	{subtags{0x32b03, 0, 0, 0}, subtags{0xa602, 0, 0, 0}},       // guj: gu
-	{subtags{0x32e03, 0, 0, 0}, subtags{0x33103, 0, 0, 0}},      // guv: duz
-	{subtags{0x33403, 0, 0, 0}, subtags{0x33703, 0, 0, 0}},      // gya: gba
-	{subtags{0x33a03, 0, 0, 0}, subtags{0x33d02, 0, 0, 0}},      // hat: ht
-	{subtags{0x33f03, 0, 0, 0}, subtags{0xab02, 0, 0, 0}},       // hau: ha
-	{subtags{0x34203, 0, 0, 0}, subtags{0x5102, 0x34504, 0, 0}}, // hbs: sr-Latn
-	{subtags{0x34903, 0, 0, 0}, subtags{0x34c03, 0, 0, 0}},      // hdn: hai
-	{subtags{0x34f03, 0, 0, 0}, subtags{0x35203, 0, 0, 0}},      // hea: hmn
-	{subtags{0x35503, 0, 0, 0}, subtags{0xb802, 0, 0, 0}},       // heb: he
-	{subtags{0x35803, 0, 0, 0}, subtags{0x35b02, 0, 0, 0}},      // her: hz
-	{subtags{0x35d03, 0, 0, 0}, subtags{0x36003, 0, 0, 0}},      // him: srx
-	{subtags{0x36303, 0, 0, 0}, subtags{0x1c102, 0, 0, 0}},      // hin: hi
-	{subtags{0x36603, 0, 0, 0}, subtags{0x6702, 0, 0, 0}},       // hmo: ho
-	{subtags{0x36903, 0, 0, 0}, subtags{0x36c03, 0, 0, 0}},      // hrr: jal
-	{subtags{0x36f03, 0, 0, 0}, subtags{0x36902, 0, 0, 0}},      // hrv: hr
-	{subtags{0x37203, 0, 0, 0}, subtags{0x1c402, 0, 0, 0}},      // hun: hu
-	{subtags{0x37503, 0, 0, 0}, subtags{0x8502, 0, 0, 0}},       // hye: hy
-	{subtags{0x37803, 0, 0, 0}, subtags{0x37b03, 0, 0, 0}},      // ibi: opa
-	{subtags{0x37e03, 0, 0, 0}, subtags{0x30c02, 0, 0, 0}},      // ibo: ig
-	{subtags{0x1b603, 0, 0, 0}, subtags{0x2d02, 0, 0, 0}},       // ice: is
-	{subtags{0x38103, 0, 0, 0}, subtags{0x2fa02, 0, 0, 0}},      // ido: io
-	{subtags{0x38403, 0, 0, 0}, subtags{0x38402, 0, 0, 0}},      // iii: ii
-	{subtags{0x38703, 0, 0, 0}, subtags{0x38a02, 0, 0, 0}},      // ike: iu
-	{subtags{0x38c03, 0, 0, 0}, subtags{0x38a02, 0, 0, 0}},      // iku: iu
-	{subtags{0x38f03, 0, 0, 0}, subtags{0x39202, 0, 0, 0}},      // ile: ie
-	{subtags{0x39403, 0, 0, 0}, subtags{0x39703, 0, 0, 0}},      // ill: ilm
-	{subtags{0x39a03, 0, 0, 0}, subtags{0x39d03, 0, 0, 0}},      // ilw: gal
-	{subtags{0x23802, 0, 0, 0}, subtags{0x22d02, 0, 0, 0}},      // in: id
-	{subtags{0x3a003, 0, 0, 0}, subtags{0xb102, 0, 0, 0}},       // ina: ia
-	{subtags{0x23803, 0, 0, 0}, subtags{0x22d02, 0, 0, 0}},      // ind: id
-	{subtags{0x3a303, 0, 0, 0}, subtags{0x15402, 0, 0, 0}},      // ipk: ik
-	{subtags{0x3a603, 0, 0, 0}, subtags{0x2d02, 0, 0, 0}},       // isl: is
-	{subtags{0x3a903, 0, 0, 0}, subtags{0x24102, 0, 0, 0}},      // ita: it
-	{subtags{0x3ac02, 0, 0, 0}, subtags{0xb802, 0, 0, 0}},       // iw: he
-	{subtags{0x3ae03, 0, 0, 0}, subtags{0x3b103, 0, 0, 0}},      // izi: eza
-	{subtags{0x3b403, 0, 0, 0}, subtags{0x3b703, 0, 0, 0}},      // jar: jgk
-	{subtags{0x3ba03, 0, 0, 0}, subtags{0x3bd02, 0, 0, 0}},      // jav: jv
-	{subtags{0x3bf03, 0, 0, 0}, subtags{0x3c203, 0, 0, 0}},      // jeg: oyb
-	{subtags{0x3c502, 0, 0, 0}, subtags{0x3c702, 0, 0, 0}},      // ji: yi
-	{subtags{0x3c903, 0, 0, 0}, subtags{0x36c02, 0, 0, 0}},      // jpn: ja
-	{subtags{0x3cc02, 0, 0, 0}, subtags{0x3bd02, 0, 0, 0}},      // jw: jv
-	{subtags{0x3ce03, 0, 0, 0}, subtags{0x1a402, 0, 0, 0}},      // kal: kl
-	{subtags{0x3d103, 0, 0, 0}, subtags{0xa102, 0, 0, 0}},       // kan: kn
-	{subtags{0x3d403, 0, 0, 0}, subtags{0x22102, 0, 0, 0}},      // kas: ks
-	{subtags{0x3d703, 0, 0, 0}, subtags{0xae02, 0, 0, 0}},       // kat: ka
-	{subtags{0x3da03, 0, 0, 0}, subtags{0x3dd02, 0, 0, 0}},      // kau: kr
-	{subtags{0x3df03, 0, 0, 0}, subtags{0xad02, 0, 0, 0}},       // kaz: kk
-	{subtags{0x3e203, 0, 0, 0}, subtags{0x25e03, 0, 0, 0}},      // kdv: zkd
-	{subtags{0x3e503, 0, 0, 0}, subtags{0x3e803, 0, 0, 0}},      // kgc: tdf
-	{subtags{0x3eb03, 0, 0, 0}, subtags{0x3ee03, 0, 0, 0}},      // kgd: ncq
-	{subtags{0x3f103, 0, 0, 0}, subtags{0x3f403, 0, 0, 0}},      // kgh: kml
-	{subtags{0x3f703, 0, 0, 0}, subtags{0x3fa03, 0, 0, 0}},      // kgm: plu
-	{subtags{0x3fd03, 0, 0, 0}, subtags{0x1e902, 0, 0, 0}},      // khk: mn
-	{subtags{0x40003, 0, 0, 0}, subtags{0x9502, 0, 0, 0}},       // khm: km
-	{subtags{0x40303, 0, 0, 0}, subtags{0x1b502, 0, 0, 0}},      // kik: ki
-	{subtags{0x40603, 0, 0, 0}, subtags{0x26102, 0, 0, 0}},      // kin: rw
-	{subtags{0x40903, 0, 0, 0}, subtags{0x40c02, 0, 0, 0}},      // kir: ky
-	{subtags{0x40e03, 0, 0, 0}, subtags{0x38d02, 0, 0, 0}},      // kmr: ku
-	{subtags{0x41103, 0, 0, 0}, subtags{0x3dd02, 0, 0, 0}},      // knc: kr
-	{subtags{0x41403, 0, 0, 0}, subtags{0x31b02, 0, 0, 0}},      // kng: kg
-	{subtags{0x41703, 0, 0, 0}, subtags{0x41a03, 0, 0, 0}},      // koj: kwv
-	{subtags{0x41d03, 0, 0, 0}, subtags{0x42002, 0, 0, 0}},      // kom: kv
-	{subtags{0x42203, 0, 0, 0}, subtags{0x31b02, 0, 0, 0}},      // kon: kg
-	{subtags{0x42503, 0, 0, 0}, subtags{0x31902, 0, 0, 0}},      // kor: ko
-	{subtags{0x42803, 0, 0, 0}, subtags{0x42b03, 0, 0, 0}},      // kpp: jkm
-	{subtags{0x42e03, 0, 0, 0}, subtags{0x42002, 0, 0, 0}},      // kpv: kv
-	{subtags{0x43103, 0, 0, 0}, subtags{0x43403, 0, 0, 0}},      // krm: bmf
-	{subtags{0x43703, 0, 0, 0}, subtags{0x43a03, 0, 0, 0}},      // ktr: dtp
-	{subtags{0x43d03, 0, 0, 0}, subtags{0x3b902, 0, 0, 0}},      // kua: kj
-	{subtags{0x44003, 0, 0, 0}, subtags{0x38d02, 0, 0, 0}},      // kur: ku
-	{subtags{0x44303, 0, 0, 0}, subtags{0x44603, 0, 0, 0}},      // kvs: gdj
-	{subtags{0x44903, 0, 0, 0}, subtags{0x44c03, 0, 0, 0}},      // kwq: yam
-	{subtags{0x44f03, 0, 0, 0}, subtags{0x45203, 0, 0, 0}},      // kxe: tvd
-	{subtags{0x45503, 0, 0, 0}, subtags{0x45803, 0, 0, 0}},      // kxl: kru
-	{subtags{0x45b03, 0, 0, 0}, subtags{0x30303, 0, 0, 0}},      // kzh: dgl
-	{subtags{0x45e03, 0, 0, 0}, subtags{0x43a03, 0, 0, 0}},      // kzj: dtp
-	{subtags{0x46103, 0, 0, 0}, subtags{0x43a03, 0, 0, 0}},      // kzt: dtp
-	{subtags{0x46403, 0, 0, 0}, subtags{0x46703, 0, 0, 0}},      // lak: ksp
-	{subtags{0x46a03, 0, 0, 0}, subtags{0x6f02, 0, 0, 0}},       // lao: lo
-	{subtags{0x46d03, 0, 0, 0}, subtags{0xc702, 0, 0, 0}},       // lat: la
-	{subtags{0x47003, 0, 0, 0}, subtags{0x30e02, 0, 0, 0}},      // lav: lv
-	{subtags{0x47303, 0, 0, 0}, subtags{0x47603, 0, 0, 0}},      // lbk: bnc
-	{subtags{0x30503, 0, 0, 0}, subtags{0x47903, 0, 0, 0}},      // leg: enl
-	{subtags{0x47c03, 0, 0, 0}, subtags{0x47f03, 0, 0, 0}},      // lii: raq
-	{subtags{0x48203, 0, 0, 0}, subtags{0x7e02, 0, 0, 0}},       // lim: li
-	{subtags{0x39f03, 0, 0, 0}, subtags{0x9802, 0, 0, 0}},       // lin: ln
-	{subtags{0x3a803, 0, 0, 0}, subtags{0x48502, 0, 0, 0}},      // lit: lt
-	{subtags{0x48703, 0, 0, 0}, subtags{0x32103, 0, 0, 0}},      // llo: ngt
-	{subtags{0x48a03, 0, 0, 0}, subtags{0x48d03, 0, 0, 0}},      // lmm: rmx
-	{subtags{0x49003, 0, 0, 0}, subtags{0x10002, 0, 0, 0}},      // ltz: lb
-	{subtags{0x49303, 0, 0, 0}, subtags{0x1a502, 0, 0, 0}},      // lub: lu
-	{subtags{0x49603, 0, 0, 0}, subtags{0x7a02, 0, 0, 0}},       // lug: lg
-	{subtags{0x49903, 0, 0, 0}, subtags{0x30e02, 0, 0, 0}},      // lvs: lv
-	{subtags{0x49c03, 0, 0, 0}, subtags{0x1e302, 0, 0, 0}},      // mac: mk
-	{subtags{0x49f03, 0, 0, 0}, subtags{0x10802, 0, 0, 0}},      // mah: mh
-	{subtags{0x9603, 0, 0, 0}, subtags{0x3f502, 0, 0, 0}},       // mal: ml
-	{subtags{0x4a203, 0, 0, 0}, subtags{0xe802, 0, 0, 0}},       // mao: mi
-	{subtags{0x4a503, 0, 0, 0}, subtags{0x1d702, 0, 0, 0}},      // mar: mr
-	{subtags{0x12a03, 0, 0, 0}, subtags{0x35f02, 0, 0, 0}},      // may: ms
-	{subtags{0x4a803, 0, 0, 0}, subtags{0x4ab03, 0, 0, 0}},      // meg: cir
-	{subtags{0x4ae03, 0, 0, 0}, subtags{0x4b103, 0, 0, 0}},      // mgx: jbk
-	{subtags{0x4b403, 0, 0, 0}, subtags{0x4b703, 0, 0, 0}},      // mhr: chm
-	{subtags{0x4ba03, 0, 0, 0}, subtags{0x1e302, 0, 0, 0}},      // mkd: mk
-	{subtags{0x4bd03, 0, 0, 0}, subtags{0x4ae02, 0, 0, 0}},      // mlg: mg
-	{subtags{0x48403, 0, 0, 0}, subtags{0x4c002, 0, 0, 0}},      // mlt: mt
-	{subtags{0x4c203, 0, 0, 0}, subtags{0x4c503, 0, 0, 0}},      // mnt: wnn
-	{subtags{0x1d002, 0, 0, 0}, subtags{0x4c802, 0, 0, 0}},      // mo: ro
-	{subtags{0x4ca03, 0, 0, 0}, subtags{0x4cd03, 0, 0, 0}},      // mof: xnt
-	{subtags{0x4d003, 0, 0, 0}, subtags{0x4c802, 0, 0, 0}},      // mol: ro
-	{subtags{0x4d303, 0, 0, 0}, subtags{0x1e902, 0, 0, 0}},      // mon: mn
-	{subtags{0x4d603, 0, 0, 0}, subtags{0x4d903, 0, 0, 0}},      // mrd: mgp
-	{subtags{0x4dc03, 0, 0, 0}, subtags{0xe802, 0, 0, 0}},       // mri: mi
-	{subtags{0x4df03, 0, 0, 0}, subtags{0x35f02, 0, 0, 0}},      // msa: ms
-	{subtags{0x4e203, 0, 0, 0}, subtags{0x4e503, 0, 0, 0}},      // mst: mry
-	{subtags{0x4e803, 0, 0, 0}, subtags{0x4eb03, 0, 0, 0}},      // mup: raj
-	{subtags{0x4ee03, 0, 0, 0}, subtags{0x23003, 0, 0, 0}},      // mwd: dmw
-	{subtags{0x4f103, 0, 0, 0}, subtags{0x2e403, 0, 0, 0}},      // mwj: vaj
-	{subtags{0x4f403, 0, 0, 0}, subtags{0x1a002, 0, 0, 0}},      // mya: my
-	{subtags{0x4f703, 0, 0, 0}, subtags{0x4fa03, 0, 0, 0}},      // myd: aog
-	{subtags{0x4fd03, 0, 0, 0}, subtags{0x4e503, 0, 0, 0}},      // myt: mry
-	{subtags{0x50003, 0, 0, 0}, subtags{0x50303, 0, 0, 0}},      // nad: xny
-	{subtags{0x50603, 0, 0, 0}, subtags{0x13302, 0, 0, 0}},      // nau: na
-	{subtags{0x50903, 0, 0, 0}, subtags{0x14702, 0, 0, 0}},      // nav: nv
-	{subtags{0x50c03, 0, 0, 0}, subtags{0x50f03, 0, 0, 0}},      // nbf: nru
-	{subtags{0x51203, 0, 0, 0}, subtags{0x1ec02, 0, 0, 0}},      // nbl: nr
-	{subtags{0x51503, 0, 0, 0}, subtags{0x51803, 0, 0, 0}},      // nbx: gll
-	{subtags{0x51b03, 0, 0, 0}, subtags{0x51e03, 0, 0, 0}},      // ncp: kdz
-	{subtags{0x52103, 0, 0, 0}, subtags{0x21802, 0, 0, 0}},      // nde: nd
-	{subtags{0x52403, 0, 0, 0}, subtags{0xb302, 0, 0, 0}},       // ndo: ng
-	{subtags{0x52703, 0, 0, 0}, subtags{0x28f02, 0, 0, 0}},      // nep: ne
-	{subtags{0x27103, 0, 0, 0}, subtags{0x27102, 0, 0, 0}},      // nld: nl
-	{subtags{0x52a03, 0, 0, 0}, subtags{0x52d03, 0, 0, 0}},      // nln: azd
-	{subtags{0x53003, 0, 0, 0}, subtags{0x53303, 0, 0, 0}},      // nlr: nrk
-	{subtags{0x53603, 0, 0, 0}, subtags{0xa202, 0, 0, 0}},       // nno: nn
-	{subtags{0x53903, 0, 0, 0}, subtags{0x53c03, 0, 0, 0}},      // nns: nbr
-	{subtags{0x53f03, 0, 0, 0}, subtags{0x2e903, 0, 0, 0}},      // nnx: ngv
-	{subtags{0x9103, 0, 0, 0}, subtags{0x9902, 0, 0, 0}},        // nob: nb
-	{subtags{0x54203, 0, 0, 0}, subtags{0x54503, 0, 0, 0}},      // nom: cbr
-	{subtags{0x54803, 0, 0, 0}, subtags{0x54b03, 0, 0, 0}},      // noo: dtd
-	{subtags{0x9d03, 0, 0, 0}, subtags{0x9102, 0, 0, 0}},        // nor: no
-	{subtags{0x54e03, 0, 0, 0}, subtags{0x28f02, 0, 0, 0}},      // npi: ne
-	{subtags{0x55103, 0, 0, 0}, subtags{0x55403, 0, 0, 0}},      // nte: eko
-	{subtags{0x55703, 0, 0, 0}, subtags{0x1fb03, 0, 0, 0}},      // nts: pij
-	{subtags{0x55a03, 0, 0, 0}, subtags{0x55d03, 0, 0, 0}},      // nxu: bpp
-	{subtags{0x56003, 0, 0, 0}, subtags{0x9b02, 0, 0, 0}},       // nya: ny
-	{subtags{0x56303, 0, 0, 0}, subtags{0x7702, 0, 0, 0}},       // oci: oc
-	{subtags{0x56603, 0, 0, 0}, subtags{0x7002, 0, 0, 0}},       // ojg: oj
-	{subtags{0x56903, 0, 0, 0}, subtags{0x7002, 0, 0, 0}},       // oji: oj
-	{subtags{0x56c03, 0, 0, 0}, subtags{0x9e02, 0, 0, 0}},       // ori: or
-	{subtags{0x56f03, 0, 0, 0}, subtags{0x1d102, 0, 0, 0}},      // orm: om
-	{subtags{0x57203, 0, 0, 0}, subtags{0x9e02, 0, 0, 0}},       // ory: or
-	{subtags{0x6803, 0, 0, 0}, subtags{0x6802, 0, 0, 0}},        // oss: os
-	{subtags{0x57503, 0, 0, 0}, subtags{0x2e403, 0, 0, 0}},      // oun: vaj
-	{subtags{0x57803, 0, 0, 0}, subtags{0xe002, 0, 0, 0}},       // pan: pa
-	{subtags{0x57b03, 0, 0, 0}, subtags{0x57e03, 0, 0, 0}},      // pat: kxr
-	{subtags{0xba03, 0, 0, 0}, subtags{0x5002, 0, 0, 0}},        // pbu: ps
-	{subtags{0x58103, 0, 0, 0}, subtags{0x50103, 0, 0, 0}},      // pcr: adx
-	{subtags{0x58403, 0, 0, 0}, subtags{0xe302, 0, 0, 0}},       // per: fa
-	{subtags{0x58703, 0, 0, 0}, subtags{0xe302, 0, 0, 0}},       // pes: fa
-	{subtags{0x58a03, 0, 0, 0}, subtags{0x1fb02, 0, 0, 0}},      // pli: pi
-	{subtags{0x58d03, 0, 0, 0}, subtags{0x4ae02, 0, 0, 0}},      // plt: mg
-	{subtags{0x59003, 0, 0, 0}, subtags{0x59303, 0, 0, 0}},      // pmc: huw
-	{subtags{0x59603, 0, 0, 0}, subtags{0x59903, 0, 0, 0}},      // pmk: crr
-	{subtags{0x59c03, 0, 0, 0}, subtags{0x59f03, 0, 0, 0}},      // pmu: phr
-	{subtags{0x5a203, 0, 0, 0}, subtags{0x5a503, 0, 0, 0}},      // pnb: lah
-	{subtags{0x5a803, 0, 0, 0}, subtags{0xc202, 0, 0, 0}},       // pol: pl
-	{subtags{0x5ab03, 0, 0, 0}, subtags{0x5ae02, 0, 0, 0}},      // por: pt
-	{subtags{0x5b003, 0, 0, 0}, subtags{0x5b303, 0, 0, 0}},      // ppa: bfy
-	{subtags{0x5b603, 0, 0, 0}, subtags{0x5b903, 0, 0, 0}},      // ppr: lcq
-	{subtags{0x5bc03, 0, 0, 0}, subtags{0xa602, 0, 0, 0}},       // prp: gu
-	{subtags{0x5bf03, 0, 0, 0}, subtags{0xe302, 0, 0x26302, 0}}, // prs: fa-AF
-	{subtags{0x5c203, 0, 0, 0}, subtags{0x5c503, 0, 0, 0}},      // pry: prt
-	{subtags{0x5c803, 0, 0, 0}, subtags{0x5002, 0, 0, 0}},       // pus: ps
-	{subtags{0x5cb03, 0, 0, 0}, subtags{0x5ce03, 0, 0, 0}},      // puz: pub
-	{subtags{0x5d103, 0, 0, 0}, subtags{0x1ff02, 0, 0, 0}},      // que: qu
-	{subtags{0x5d403, 0, 0, 0}, subtags{0x1ff02, 0, 0, 0}},      // quz: qu
-	{subtags{0x5d703, 0, 0, 0}, subtags{0x5da03, 0, 0, 0}},      // rmr: emx
-	{subtags{0x5dd03, 0, 0, 0}, subtags{0x4c803, 0, 0, 0}},      // rmy: rom
-	{subtags{0x5e003, 0, 0, 0}, subtags{0x11102, 0, 0, 0}},      // roh: rm
-	{subtags{0x5e303, 0, 0, 0}, subtags{0x4c802, 0, 0, 0}},      // ron: ro
-	{subtags{0x5e603, 0, 0, 0}, subtags{0x4c802, 0, 0, 0}},      // rum: ro
-	{subtags{0x51003, 0, 0, 0}, subtags{0xbd02, 0, 0, 0}},       // run: rn
-	{subtags{0x5e903, 0, 0, 0}, subtags{0x45902, 0, 0, 0}},      // rus: ru
-	{subtags{0x5ec03, 0, 0, 0}, subtags{0x2, 0, 0, 0}},          // sag: sg
-	{subtags{0x5ef03, 0, 0, 0}, subtags{0x6102, 0, 0, 0}},       // san: sa
-	{subtags{0x5f203, 0, 0, 0}, subtags{0x5f503, 0, 0, 0}},      // sap: aqt
-	{subtags{0x5f803, 0, 0, 0}, subtags{0x5fb03, 0, 0, 0}},      // sca: hle
-	{subtags{0x5fe03, 0, 0, 0}, subtags{0x5102, 0, 0, 0}},       // scc: sr
-	{subtags{0x60103, 0, 0, 0}, subtags{0x36902, 0, 0, 0}},      // scr: hr
-	{subtags{0x60403, 0, 0, 0}, subtags{0x60703, 0, 0, 0}},      // sgl: isk
-	{subtags{0x8002, 0, 0, 0}, subtags{0x5102, 0x34504, 0, 0}},  // sh: sr-Latn
-	{subtags{0x60a03, 0, 0, 0}, subtags{0x60d03, 0, 0, 0}},      // shl: mrh
-	{subtags{0x61003, 0, 0, 0}, subtags{0x4c02, 0, 0, 0}},       // sin: si
-	{subtags{0x61303, 0, 0, 0}, subtags{0x3c203, 0, 0, 0}},      // skk: oyb
-	{subtags{0x61603, 0, 0, 0}, subtags{0xa002, 0, 0, 0}},       // slk: sk
-	{subtags{0x61903, 0, 0, 0}, subtags{0xa002, 0, 0, 0}},       // slo: sk
-	{subtags{0x61c03, 0, 0, 0}, subtags{0x1502, 0, 0, 0}},       // slv: sl
-	{subtags{0x61f03, 0, 0, 0}, subtags{0x62203, 0, 0, 0}},      // smd: kmb
-	{subtags{0x62503, 0, 0, 0}, subtags{0x3302, 0, 0, 0}},       // sme: se
-	{subtags{0x62803, 0, 0, 0}, subtags{0x11a02, 0, 0, 0}},      // smo: sm
-	{subtags{0x62b03, 0, 0, 0}, subtags{0xb02, 0, 0, 0}},        // sna: sn
-	{subtags{0x53b03, 0, 0, 0}, subtags{0x18e03, 0, 0, 0}},      // snb: iba
-	{subtags{0x62e03, 0, 0, 0}, subtags{0x11402, 0, 0, 0}},      // snd: sd
-	{subtags{0x63103, 0, 0, 0}, subtags{0x63102, 0, 0, 0}},      // som: so
-	{subtags{0x63403, 0, 0, 0}, subtags{0x29c02, 0, 0, 0}},      // sot: st
-	{subtags{0x63703, 0, 0, 0}, subtags{0x1b802, 0, 0, 0}},      // spa: es
-	{subtags{0x63a03, 0, 0, 0}, subtags{0x63d03, 0, 0, 0}},      // spy: kln
-	{subtags{0x64003, 0, 0, 0}, subtags{0x10202, 0, 0, 0}},      // sqi: sq
-	{subtags{0x64303, 0, 0, 0}, subtags{0x1b902, 0, 0, 0}},      // src: sc
-	{subtags{0x64603, 0, 0, 0}, subtags{0x1b902, 0, 0, 0}},      // srd: sc
-	{subtags{0x64903, 0, 0, 0}, subtags{0x5102, 0, 0, 0}},       // srp: sr
-	{subtags{0x64c03, 0, 0, 0}, subtags{0x1902, 0, 0, 0}},       // ssw: ss
-	{subtags{0x64f03, 0, 0, 0}, subtags{0x44503, 0, 0, 0}},      // sul: sgd
-	{subtags{0x65203, 0, 0, 0}, subtags{0x65503, 0, 0, 0}},      // sum: ulw
-	{subtags{0x65803, 0, 0, 0}, subtags{0x64f02, 0, 0, 0}},      // sun: su
-	{subtags{0x65b03, 0, 0, 0}, subtags{0x5502, 0, 0, 0}},       // swa: sw
-	{subtags{0x65e03, 0, 0, 0}, subtags{0x5502, 0, 0x66102, 0}}, // swc: sw-CD
-	{subtags{0x66303, 0, 0, 0}, subtags{0x66602, 0, 0, 0}},      // swe: sv
-	{subtags{0x66803, 0, 0, 0}, subtags{0x5502, 0, 0, 0}},       // swh: sw
-	{subtags{0x66b03, 0, 0, 0}, subtags{0x66e03, 0, 0, 0}},      // szd: umi
-	{subtags{0x67103, 0, 0, 0}, subtags{0x67402, 0, 0, 0}},      // tah: ty
-	{subtags{0x67603, 0, 0, 0}, subtags{0xf202, 0, 0, 0}},       // tam: ta
-	{subtags{0x67903, 0, 0, 0}, subtags{0x67c02, 0, 0, 0}},      // tat: tt
-	{subtags{0x67e03, 0, 0, 0}, subtags{0x43a03, 0, 0, 0}},      // tdu: dtp
-	{subtags{0x28003, 0, 0, 0}, subtags{0x28002, 0, 0, 0}},      // tel: te
-	{subtags{0x68103, 0, 0, 0}, subtags{0x68403, 0, 0, 0}},      // tgg: bjp
-	{subtags{0x68703, 0, 0, 0}, subtags{0x8302, 0, 0, 0}},       // tgk: tg
-	{subtags{0x68a03, 0, 0, 0}, subtags{0x68d03, 0, 0, 0}},      // tgl: fil
-	{subtags{0x33e03, 0, 0, 0}, subtags{0x26902, 0, 0, 0}},      // tha: th
-	{subtags{0x69003, 0, 0, 0}, subtags{0x69303, 0, 0, 0}},      // thc: tpo
-	{subtags{0x69603, 0, 0, 0}, subtags{0x46c03, 0, 0, 0}},      // thw: ola
-	{subtags{0x69903, 0, 0, 0}, subtags{0x3c203, 0, 0, 0}},      // thx: oyb
-	{subtags{0x69c03, 0, 0, 0}, subtags{0x7602, 0, 0, 0}},       // tib: bo
-	{subtags{0x69f03, 0, 0, 0}, subtags{0x24103, 0, 0, 0}},      // tid: itd
-	{subtags{0x6a203, 0, 0, 0}, subtags{0x6a503, 0, 0, 0}},      // tie: ras
-	{subtags{0x6a803, 0, 0, 0}, subtags{0x32302, 0, 0, 0}},      // tir: ti
-	{subtags{0x6ab03, 0, 0, 0}, subtags{0x6ae03, 0, 0, 0}},      // tkk: twm
-	{subtags{0x6e02, 0, 0, 0}, subtags{0x68d03, 0, 0, 0}},       // tl: fil
-	{subtags{0x6b103, 0, 0, 0}, subtags{0x6b403, 0, 0, 0}},      // tlw: weo
-	{subtags{0x6b703, 0, 0, 0}, subtags{0x6ba03, 0, 0, 0}},      // tmk: tdg
-	{subtags{0x6bd03, 0, 0, 0}, subtags{0x6c003, 0, 0, 0}},      // tmp: tyj
-	{subtags{0x6c303, 0, 0, 0}, subtags{0x6c603, 0, 0, 0}},      // tne: kak
-	{subtags{0x6c903, 0, 0, 0}, subtags{0xe302, 0, 0x26302, 0}}, // tnf: fa-AF
-	{subtags{0x6cc03, 0, 0, 0}, subtags{0x6cc02, 0, 0, 0}},      // ton: to
-	{subtags{0x6cf03, 0, 0, 0}, subtags{0x6d203, 0, 0, 0}},      // tpw: tpn
-	{subtags{0x6d503, 0, 0, 0}, subtags{0x6d803, 0, 0, 0}},      // tsf: taj
-	{subtags{0x55803, 0, 0, 0}, subtags{0x34702, 0, 0, 0}},      // tsn: tn
-	{subtags{0x6db03, 0, 0, 0}, subtags{0x55802, 0, 0, 0}},      // tso: ts
-	{subtags{0x6de03, 0, 0, 0}, subtags{0x6e103, 0, 0, 0}},      // ttq: tmh
-	{subtags{0x6e403, 0, 0, 0}, subtags{0x3d902, 0, 0, 0}},      // tuk: tk
-	{subtags{0x6e703, 0, 0, 0}, subtags{0x43802, 0, 0, 0}},      // tur: tr
-	{subtags{0x4c402, 0, 0, 0}, subtags{0xac02, 0, 0, 0}},       // tw: ak
-	{subtags{0x6ea03, 0, 0, 0}, subtags{0xac02, 0, 0, 0}},       // twi: ak
-	{subtags{0x6ed03, 0, 0, 0}, subtags{0x2f802, 0, 0, 0}},      // uig: ug
-	{subtags{0x3dc03, 0, 0, 0}, subtags{0x3dc02, 0, 0, 0}},      // ukr: uk
-	{subtags{0x65303, 0, 0, 0}, subtags{0x6f003, 0, 0, 0}},      // umu: del
-	{subtags{0x57603, 0, 0, 0}, subtags{0x6f303, 0, 0, 0}},      // unp: wro
-	{subtags{0x6f603, 0, 0, 0}, subtags{0x6f903, 0, 0, 0}},      // uok: ema
-	{subtags{0x6fc03, 0, 0, 0}, subtags{0xbc02, 0, 0, 0}},       // urd: ur
-	{subtags{0x6ff03, 0, 0, 0}, subtags{0x33202, 0, 0, 0}},      // uzb: uz
-	{subtags{0x70203, 0, 0, 0}, subtags{0x33202, 0, 0, 0}},      // uzn: uz
-	{subtags{0x70503, 0, 0, 0}, subtags{0x12602, 0, 0, 0}},      // ven: ve
-	{subtags{0x70803, 0, 0, 0}, subtags{0x70802, 0, 0, 0}},      // vie: vi
-	{subtags{0x70b03, 0, 0, 0}, subtags{0x14802, 0, 0, 0}},      // vol: vo
-	{subtags{0x70e03, 0, 0, 0}, subtags{0x20a02, 0, 0, 0}},      // wel: cy
-	{subtags{0x71103, 0, 0, 0}, subtags{0x71403, 0, 0, 0}},      // wgw: wgb
-	{subtags{0x71703, 0, 0, 0}, subtags{0x71a03, 0, 0, 0}},      // wit: nol
-	{subtags{0x71d03, 0, 0, 0}, subtags{0x72003, 0, 0, 0}},      // wiw: nwo
-	{subtags{0x72303, 0, 0, 0}, subtags{0x65c02, 0, 0, 0}},      // wln: wa
-	{subtags{0x72603, 0, 0, 0}, subtags{0x72102, 0, 0, 0}},      // wol: wo
-	{subtags{0x72903, 0, 0, 0}, subtags{0x72c03, 0, 0, 0}},      // xba: cax
-	{subtags{0x72f03, 0, 0, 0}, subtags{0x36202, 0, 0, 0}},      // xho: xh
-	{subtags{0xb003, 0, 0, 0}, subtags{0x73203, 0, 0, 0}},       // xia: acn
-	{subtags{0x73503, 0, 0, 0}, subtags{0x73803, 0, 0, 0}},      // xkh: waw
-	{subtags{0x73b03, 0, 0, 0}, subtags{0x73e03, 0, 0, 0}},      // xpe: kpe
-	{subtags{0x74103, 0, 0, 0}, subtags{0x23003, 0, 0, 0}},      // xrq: dmw
-	{subtags{0x74403, 0, 0, 0}, subtags{0x74703, 0, 0, 0}},      // xsj: suj
-	{subtags{0x74a03, 0, 0, 0}, subtags{0x52203, 0, 0, 0}},      // xsl: den
-	{subtags{0x74d03, 0, 0, 0}, subtags{0x75003, 0, 0, 0}},      // xss: zko
-	{subtags{0x75303, 0, 0, 0}, subtags{0x1b403, 0, 0, 0}},      // ybd: rki
-	{subtags{0x75603, 0, 0, 0}, subtags{0x3c702, 0, 0, 0}},      // ydd: yi
-	{subtags{0x75903, 0, 0, 0}, subtags{0x75c03, 0, 0, 0}},      // yen: ynq
-	{subtags{0x75f03, 0, 0, 0}, subtags{0x3c702, 0, 0, 0}},      // yid: yi
-	{subtags{0x76203, 0, 0, 0}, subtags{0x76503, 0, 0, 0}},      // yiy: yrm
-	{subtags{0x12903, 0, 0, 0}, subtags{0x76803, 0, 0, 0}},      // yma: lrr
-	{subtags{0x76b03, 0, 0, 0}, subtags{0x4c003, 0, 0, 0}},      // ymt: mtm
-	{subtags{0x76e03, 0, 0, 0}, subtags{0x77103, 0, 0, 0}},      // yol: enm
-	{subtags{0x77403, 0, 0, 0}, subtags{0x57402, 0, 0, 0}},      // yor: yo
-	{subtags{0x77703, 0, 0, 0}, subtags{0x77a03, 0, 0, 0}},      // yos: zom
-	{subtags{0x77d03, 0, 0, 0}, subtags{0x78003, 0, 0, 0}},      // yuu: yug
-	{subtags{0x78303, 0, 0, 0}, subtags{0x78603, 0, 0, 0}},      // zai: zap
-	{subtags{0x78903, 0, 0, 0}, subtags{0xda02, 0, 0, 0}},       // zha: za
-	{subtags{0x78c03, 0, 0, 0}, subtags{0xa402, 0, 0, 0}},       // zho: zh
-	{subtags{0x78f03, 0, 0, 0}, subtags{0x79203, 0, 0, 0}},      // zir: scv
-	{subtags{0x79503, 0, 0, 0}, subtags{0x79803, 0, 0, 0}},      // zkb: kjh
-	{subtags{0x79b03, 0, 0, 0}, subtags{0x35f02, 0, 0, 0}},      // zsm: ms
-	{subtags{0x79e03, 0, 0, 0}, subtags{0x79e02, 0, 0, 0}},      // zul: zu
-	{subtags{0x7a103, 0, 0, 0}, subtags{0xda02, 0, 0, 0}},       // zyb: za
-	{subtags{0, 0x7a404, 0, 0}, subtags{0, 0x7a804, 0, 0}},      // und-Qaai: und-Zinh
-	{subtags{0, 0, 0x7ac03, 0}, subtags{0, 0, 0x26302, 0}},      // und-004: und-AF
-	{subtags{0, 0, 0x7af03, 0}, subtags{0, 0, 0x7b202, 0}},      // und-008: und-AL
-	{subtags{0, 0, 0x7b403, 0}, subtags{0, 0, 0x7b702, 0}},      // und-010: und-AQ
-	{subtags{0, 0, 0x7b903, 0}, subtags{0, 0, 0x7bc02, 0}},      // und-012: und-DZ
-	{subtags{0, 0, 0x7be03, 0}, subtags{0, 0, 0x7c102, 0}},      // und-016: und-AS
-	{subtags{0, 0, 0x7c303, 0}, subtags{0, 0, 0x7c602, 0}},      // und-020: und-AD
-	{subtags{0, 0, 0x7c803, 0}, subtags{0, 0, 0x7cb02, 0}},      // und-024: und-AO
-	{subtags{0, 0, 0x7cd03, 0}, subtags{0, 0, 0x7d002, 0}},      // und-028: und-AG
-	{subtags{0, 0, 0x7d203, 0}, subtags{0, 0, 0x7d502, 0}},      // und-031: und-AZ
-	{subtags{0, 0, 0x7d703, 0}, subtags{0, 0, 0x7da02, 0}},      // und-032: und-AR
-	{subtags{0, 0, 0x7dc03, 0}, subtags{0, 0, 0x7df02, 0}},      // und-036: und-AU
-	{subtags{0, 0, 0x7ad03, 0}, subtags{0, 0, 0x7e102, 0}},      // und-040: und-AT
-	{subtags{0, 0, 0x7e303, 0}, subtags{0, 0, 0x7e602, 0}},      // und-044: und-BS
-	{subtags{0, 0, 0x7e803, 0}, subtags{0, 0, 0x7eb02, 0}},      // und-048: und-BH
-	{subtags{0, 0, 0x7ed03, 0}, subtags{0, 0, 0x7f002, 0}},      // und-050: und-BD
-	{subtags{0, 0, 0x7f203, 0}, subtags{0, 0, 0x7f502, 0}},      // und-051: und-AM
-	{subtags{0, 0, 0x7f703, 0}, subtags{0, 0, 0x7fa02, 0}},      // und-052: und-BB
-	{subtags{0, 0, 0x7fc03, 0}, subtags{0, 0, 0x7ff02, 0}},      // und-056: und-BE
-	{subtags{0, 0, 0x80103, 0}, subtags{0, 0, 0x80402, 0}},      // und-060: und-BM
-	{subtags{0, 0, 0x80603, 0}, subtags{0, 0, 0x80907, 0}},      // und-062: und-034, 143
-	{subtags{0, 0, 0x81003, 0}, subtags{0, 0, 0x81302, 0}},      // und-064: und-BT
-	{subtags{0, 0, 0x81503, 0}, subtags{0, 0, 0x81802, 0}},      // und-068: und-BO
-	{subtags{0, 0, 0x81a03, 0}, subtags{0, 0, 0x81d02, 0}},      // und-070: und-BA
-	{subtags{0, 0, 0x81f03, 0}, subtags{0, 0, 0x82202, 0}},      // und-072: und-BW
-	{subtags{0, 0, 0x82403, 0}, subtags{0, 0, 0x82702, 0}},      // und-074: und-BV
-	{subtags{0, 0, 0x82903, 0}, subtags{0, 0, 0x302, 0}},        // und-076: und-BR
-	{subtags{0, 0, 0x82c03, 0}, subtags{0, 0, 0x82f02, 0}},      // und-084: und-BZ
-	{subtags{0, 0, 0x83103, 0}, subtags{0, 0, 0x83402, 0}},      // und-086: und-IO
-	{subtags{0, 0, 0x83603, 0}, subtags{0, 0, 0x83902, 0}},      // und-090: und-SB
-	{subtags{0, 0, 0x83b03, 0}, subtags{0, 0, 0x83e02, 0}},      // und-092: und-VG
-	{subtags{0, 0, 0x84003, 0}, subtags{0, 0, 0x84302, 0}},      // und-096: und-BN
-	{subtags{0, 0, 0x84503, 0}, subtags{0, 0, 0x84802, 0}},      // und-100: und-BG
-	{subtags{0, 0, 0x84a03, 0}, subtags{0, 0, 0x84d02, 0}},      // und-104: und-MM
-	{subtags{0, 0, 0x84f03, 0}, subtags{0, 0, 0x85202, 0}},      // und-108: und-BI
-	{subtags{0, 0, 0x85403, 0}, subtags{0, 0, 0x85702, 0}},      // und-112: und-BY
-	{subtags{0, 0, 0x85903, 0}, subtags{0, 0, 0x85c02, 0}},      // und-116: und-KH
-	{subtags{0, 0, 0x85e03, 0}, subtags{0, 0, 0x86102, 0}},      // und-120: und-CM
-	{subtags{0, 0, 0x86303, 0}, subtags{0, 0, 0x86602, 0}},      // und-124: und-CA
-	{subtags{0, 0, 0x86803, 0}, subtags{0, 0, 0x86b02, 0}},      // und-132: und-CV
-	{subtags{0, 0, 0x86d03, 0}, subtags{0, 0, 0x87002, 0}},      // und-136: und-KY
-	{subtags{0, 0, 0x87203, 0}, subtags{0, 0, 0x87502, 0}},      // und-140: und-CF
-	{subtags{0, 0, 0x87703, 0}, subtags{0, 0, 0x87a02, 0}},      // und-144: und-LK
-	{subtags{0, 0, 0x87c03, 0}, subtags{0, 0, 0x87f02, 0}},      // und-148: und-TD
-	{subtags{0, 0, 0x88103, 0}, subtags{0, 0, 0x88402, 0}},      // und-152: und-CL
-	{subtags{0, 0, 0x88603, 0}, subtags{0, 0, 0x88902, 0}},      // und-156: und-CN
-	{subtags{0, 0, 0x88b03, 0}, subtags{0, 0, 0x88e02, 0}},      // und-158: und-TW
-	{subtags{0, 0, 0x89003, 0}, subtags{0, 0, 0x89302, 0}},      // und-162: und-CX
-	{subtags{0, 0, 0x89503, 0}, subtags{0, 0, 0x89802, 0}},      // und-166: und-CC
-	{subtags{0, 0, 0x89a03, 0}, subtags{0, 0, 0x802, 0}},        // und-170: und-CO
-	{subtags{0, 0, 0x89d03, 0}, subtags{0, 0, 0x8a023, 0}},      // und-172: und-RU, AM, AZ, BY, GE, KG, KZ, MD, TJ, TM, UA, UZ
-	{subtags{0, 0, 0x8c303, 0}, subtags{0, 0, 0x8c602, 0}},      // und-174: und-KM
-	{subtags{0, 0, 0x8c803, 0}, subtags{0, 0, 0x8cb02, 0}},      // und-175: und-YT
-	{subtags{0, 0, 0x8cd03, 0}, subtags{0, 0, 0x8d002, 0}},      // und-178: und-CG
-	{subtags{0, 0, 0x8d203, 0}, subtags{0, 0, 0x66102, 0}},      // und-180: und-CD
-	{subtags{0, 0, 0x8d503, 0}, subtags{0, 0, 0x8d802, 0}},      // und-184: und-CK
-	{subtags{0, 0, 0x8da03, 0}, subtags{0, 0, 0x8dd02, 0}},      // und-188: und-CR
-	{subtags{0, 0, 0x8df03, 0}, subtags{0, 0, 0x8e202, 0}},      // und-191: und-HR
-	{subtags{0, 0, 0x8e403, 0}, subtags{0, 0, 0x8e702, 0}},      // und-192: und-CU
-	{subtags{0, 0, 0x8e903, 0}, subtags{0, 0, 0x8ec02, 0}},      // und-196: und-CY
-	{subtags{0, 0, 0x8ee03, 0}, subtags{0, 0, 0x8f105, 0}},      // und-200: und-CZ, SK
-	{subtags{0, 0, 0x80803, 0}, subtags{0, 0, 0x8f102, 0}},      // und-203: und-CZ
-	{subtags{0, 0, 0x8f603, 0}, subtags{0, 0, 0x8f902, 0}},      // und-204: und-BJ
-	{subtags{0, 0, 0x8fb03, 0}, subtags{0, 0, 0x1202, 0}},       // und-208: und-DK
-	{subtags{0, 0, 0x8fe03, 0}, subtags{0, 0, 0x90102, 0}},      // und-212: und-DM
-	{subtags{0, 0, 0x90303, 0}, subtags{0, 0, 0x90602, 0}},      // und-214: und-DO
-	{subtags{0, 0, 0x90803, 0}, subtags{0, 0, 0x90b02, 0}},      // und-218: und-EC
-	{subtags{0, 0, 0x90d03, 0}, subtags{0, 0, 0x91002, 0}},      // und-222: und-SV
-	{subtags{0, 0, 0x91203, 0}, subtags{0, 0, 0x91502, 0}},      // und-226: und-GQ
-	{subtags{0, 0, 0x91703, 0}, subtags{0, 0, 0x91a02, 0}},      // und-230: und-ET
-	{subtags{0, 0, 0x91c03, 0}, subtags{0, 0, 0x91a02, 0}},      // und-231: und-ET
-	{subtags{0, 0, 0x91f03, 0}, subtags{0, 0, 0x92202, 0}},      // und-232: und-ER
-	{subtags{0, 0, 0x92403, 0}, subtags{0, 0, 0x92702, 0}},      // und-233: und-EE
-	{subtags{0, 0, 0x92903, 0}, subtags{0, 0, 0x92c02, 0}},      // und-234: und-FO
-	{subtags{0, 0, 0x92e03, 0}, subtags{0, 0, 0x93102, 0}},      // und-238: und-FK
-	{subtags{0, 0, 0x93303, 0}, subtags{0, 0, 0x93602, 0}},      // und-239: und-GS
-	{subtags{0, 0, 0x93803, 0}, subtags{0, 0, 0x93b02, 0}},      // und-242: und-FJ
-	{subtags{0, 0, 0x93d03, 0}, subtags{0, 0, 0x94002, 0}},      // und-246: und-FI
-	{subtags{0, 0, 0x94203, 0}, subtags{0, 0, 0x94502, 0}},      // und-248: und-AX
-	{subtags{0, 0, 0x94703, 0}, subtags{0, 0, 0x1c02, 0}},       // und-249: und-FR
-	{subtags{0, 0, 0x94a03, 0}, subtags{0, 0, 0x1c02, 0}},       // und-250: und-FR
-	{subtags{0, 0, 0x94d03, 0}, subtags{0, 0, 0x95002, 0}},      // und-254: und-GF
-	{subtags{0, 0, 0x95203, 0}, subtags{0, 0, 0x95502, 0}},      // und-258: und-PF
-	{subtags{0, 0, 0x95703, 0}, subtags{0, 0, 0x95a02, 0}},      // und-260: und-TF
-	{subtags{0, 0, 0x95c03, 0}, subtags{0, 0, 0x95f02, 0}},      // und-262: und-DJ
-	{subtags{0, 0, 0x96103, 0}, subtags{0, 0, 0x96402, 0}},      // und-266: und-GA
-	{subtags{0, 0, 0x96603, 0}, subtags{0, 0, 0x8ac02, 0}},      // und-268: und-GE
-	{subtags{0, 0, 0x96903, 0}, subtags{0, 0, 0x96c02, 0}},      // und-270: und-GM
-	{subtags{0, 0, 0x96e03, 0}, subtags{0, 0, 0x97102, 0}},      // und-275: und-PS
-	{subtags{0, 0, 0x97303, 0}, subtags{0, 0, 0xd02, 0}},        // und-276: und-DE
-	{subtags{0, 0, 0x97603, 0}, subtags{0, 0, 0xd02, 0}},        // und-278: und-DE
-	{subtags{0, 0, 0x97903, 0}, subtags{0, 0, 0xd02, 0}},        // und-280: und-DE
-	{subtags{0, 0, 0x97c03, 0}, subtags{0, 0, 0x97f02, 0}},      // und-288: und-GH
-	{subtags{0, 0, 0x98103, 0}, subtags{0, 0, 0x98402, 0}},      // und-292: und-GI
-	{subtags{0, 0, 0x98603, 0}, subtags{0, 0, 0x98902, 0}},      // und-296: und-KI
-	{subtags{0, 0, 0x98b03, 0}, subtags{0, 0, 0x2602, 0}},       // und-300: und-GR
-	{subtags{0, 0, 0x98e03, 0}, subtags{0, 0, 0x99102, 0}},      // und-304: und-GL
-	{subtags{0, 0, 0x99303, 0}, subtags{0, 0, 0x99602, 0}},      // und-308: und-GD
-	{subtags{0, 0, 0x91d03, 0}, subtags{0, 0, 0x99802, 0}},      // und-312: und-GP
-	{subtags{0, 0, 0x99a03, 0}, subtags{0, 0, 0x99d02, 0}},      // und-316: und-GU
-	{subtags{0, 0, 0x99f03, 0}, subtags{0, 0, 0x9a202, 0}},      // und-320: und-GT
-	{subtags{0, 0, 0x9a403, 0}, subtags{0, 0, 0x9a702, 0}},      // und-324: und-GN
-	{subtags{0, 0, 0x9a903, 0}, subtags{0, 0, 0x9ac02, 0}},      // und-328: und-GY
-	{subtags{0, 0, 0x9ae03, 0}, subtags{0, 0, 0x9b102, 0}},      // und-332: und-HT
-	{subtags{0, 0, 0x9b303, 0}, subtags{0, 0, 0x9b602, 0}},      // und-334: und-HM
-	{subtags{0, 0, 0x9b803, 0}, subtags{0, 0, 0x9bb02, 0}},      // und-336: und-VA
-	{subtags{0, 0, 0x9bd03, 0}, subtags{0, 0, 0x9c002, 0}},      // und-340: und-HN
-	{subtags{0, 0, 0x9c203, 0}, subtags{0, 0, 0x9c502, 0}},      // und-344: und-HK
-	{subtags{0, 0, 0x9c703, 0}, subtags{0, 0, 0x9ca02, 0}},      // und-348: und-HU
-	{subtags{0, 0, 0x9cc03, 0}, subtags{0, 0, 0x9cf02, 0}},      // und-352: und-IS
-	{subtags{0, 0, 0x9d103, 0}, subtags{0, 0, 0x9d402, 0}},      // und-356: und-IN
-	{subtags{0, 0, 0x9d603, 0}, subtags{0, 0, 0x9d902, 0}},      // und-360: und-ID
-	{subtags{0, 0, 0x9db03, 0}, subtags{0, 0, 0x9de02, 0}},      // und-364: und-IR
-	{subtags{0, 0, 0x9e003, 0}, subtags{0, 0, 0x9e302, 0}},      // und-368: und-IQ
-	{subtags{0, 0, 0x9e503, 0}, subtags{0, 0, 0x2b02, 0}},       // und-372: und-IE
-	{subtags{0, 0, 0x9e803, 0}, subtags{0, 0, 0x9eb02, 0}},      // und-376: und-IL
-	{subtags{0, 0, 0x9ed03, 0}, subtags{0, 0, 0x3002, 0}},       // und-380: und-IT
-	{subtags{0, 0, 0x9f003, 0}, subtags{0, 0, 0x9f302, 0}},      // und-384: und-CI
-	{subtags{0, 0, 0x9f503, 0}, subtags{0, 0, 0x9f802, 0}},      // und-388: und-JM
-	{subtags{0, 0, 0x9fa03, 0}, subtags{0, 0, 0x3502, 0}},       // und-392: und-JP
-	{subtags{0, 0, 0x9fd03, 0}, subtags{0, 0, 0x8b202, 0}},      // und-398: und-KZ
-	{subtags{0, 0, 0x7ae03, 0}, subtags{0, 0, 0xa0002, 0}},      // und-400: und-JO
-	{subtags{0, 0, 0xa0203, 0}, subtags{0, 0, 0xa0502, 0}},      // und-404: und-KE
-	{subtags{0, 0, 0xa0703, 0}, subtags{0, 0, 0xa0a02, 0}},      // und-408: und-KP
-	{subtags{0, 0, 0xa0c03, 0}, subtags{0, 0, 0xa0f02, 0}},      // und-410: und-KR
-	{subtags{0, 0, 0xa1103, 0}, subtags{0, 0, 0xa1402, 0}},      // und-414: und-KW
-	{subtags{0, 0, 0xa1603, 0}, subtags{0, 0, 0x8af02, 0}},      // und-417: und-KG
-	{subtags{0, 0, 0xa1903, 0}, subtags{0, 0, 0xa1c02, 0}},      // und-418: und-LA
-	{subtags{0, 0, 0xa1e03, 0}, subtags{0, 0, 0xa2102, 0}},      // und-422: und-LB
-	{subtags{0, 0, 0xa2303, 0}, subtags{0, 0, 0xa2602, 0}},      // und-426: und-LS
-	{subtags{0, 0, 0xa2803, 0}, subtags{0, 0, 0xa2b02, 0}},      // und-428: und-LV
-	{subtags{0, 0, 0x80e03, 0}, subtags{0, 0, 0xa2d02, 0}},      // und-430: und-LR
-	{subtags{0, 0, 0xa2f03, 0}, subtags{0, 0, 0xa3202, 0}},      // und-434: und-LY
-	{subtags{0, 0, 0xa3403, 0}, subtags{0, 0, 0xa3702, 0}},      // und-438: und-LI
-	{subtags{0, 0, 0xa3903, 0}, subtags{0, 0, 0xa3c02, 0}},      // und-440: und-LT
-	{subtags{0, 0, 0xa3e03, 0}, subtags{0, 0, 0xa4102, 0}},      // und-442: und-LU
-	{subtags{0, 0, 0xa4303, 0}, subtags{0, 0, 0xa4602, 0}},      // und-446: und-MO
-	{subtags{0, 0, 0xa4803, 0}, subtags{0, 0, 0xa4b02, 0}},      // und-450: und-MG
-	{subtags{0, 0, 0xa4d03, 0}, subtags{0, 0, 0xa5002, 0}},      // und-454: und-MW
-	{subtags{0, 0, 0xa5203, 0}, subtags{0, 0, 0xa5502, 0}},      // und-458: und-MY
-	{subtags{0, 0, 0xa5703, 0}, subtags{0, 0, 0xa5a02, 0}},      // und-462: und-MV
-	{subtags{0, 0, 0xa5c03, 0}, subtags{0, 0, 0xa5f02, 0}},      // und-466: und-ML
-	{subtags{0, 0, 0xa6103, 0}, subtags{0, 0, 0xa6402, 0}},      // und-470: und-MT
-	{subtags{0, 0, 0xa6603, 0}, subtags{0, 0, 0xa6902, 0}},      // und-474: und-MQ
-	{subtags{0, 0, 0xa6b03, 0}, subtags{0, 0, 0xa6e02, 0}},      // und-478: und-MR
-	{subtags{0, 0, 0xa7003, 0}, subtags{0, 0, 0xa7302, 0}},      // und-480: und-MU
-	{subtags{0, 0, 0xa7503, 0}, subtags{0, 0, 0x3a02, 0}},       // und-484: und-MX
-	{subtags{0, 0, 0x94803, 0}, subtags{0, 0, 0xa7802, 0}},      // und-492: und-MC
-	{subtags{0, 0, 0xa7a03, 0}, subtags{0, 0, 0xa7d02, 0}},      // und-496: und-MN
-	{subtags{0, 0, 0xa7f03, 0}, subtags{0, 0, 0x8b502, 0}},      // und-498: und-MD
-	{subtags{0, 0, 0xa8203, 0}, subtags{0, 0, 0x1ee02, 0}},      // und-499: und-ME
-	{subtags{0, 0, 0xa8503, 0}, subtags{0, 0, 0xa8802, 0}},      // und-500: und-MS
-	{subtags{0, 0, 0xa8a03, 0}, subtags{0, 0, 0xa8d02, 0}},      // und-504: und-MA
-	{subtags{0, 0, 0xa8f03, 0}, subtags{0, 0, 0xa9202, 0}},      // und-508: und-MZ
-	{subtags{0, 0, 0xa9403, 0}, subtags{0, 0, 0xa9702, 0}},      // und-512: und-OM
-	{subtags{0, 0, 0xa9903, 0}, subtags{0, 0, 0xa9c02, 0}},      // und-516: und-NA
-	{subtags{0, 0, 0xa9e03, 0}, subtags{0, 0, 0xaa102, 0}},      // und-520: und-NR
-	{subtags{0, 0, 0xaa303, 0}, subtags{0, 0, 0xaa602, 0}},      // und-524: und-NP
-	{subtags{0, 0, 0xaa803, 0}, subtags{0, 0, 0x4402, 0}},       // und-528: und-NL
-	{subtags{0, 0, 0xaab03, 0}, subtags{0, 0, 0xaae08, 0}},      // und-530: und-CW, SX, BQ
-	{subtags{0, 0, 0xab603, 0}, subtags{0, 0, 0xaae02, 0}},      // und-531: und-CW
-	{subtags{0, 0, 0xab903, 0}, subtags{0, 0, 0xaae08, 0}},      // und-532: und-CW, SX, BQ
-	{subtags{0, 0, 0xabc03, 0}, subtags{0, 0, 0xabf02, 0}},      // und-533: und-AW
-	{subtags{0, 0, 0xac103, 0}, subtags{0, 0, 0xab102, 0}},      // und-534: und-SX
-	{subtags{0, 0, 0xac403, 0}, subtags{0, 0, 0xab402, 0}},      // und-535: und-BQ
-	{subtags{0, 0, 0xac703, 0}, subtags{0, 0, 0xaca05, 0}},      // und-536: und-SA, IQ
-	{subtags{0, 0, 0xacf03, 0}, subtags{0, 0, 0xad202, 0}},      // und-540: und-NC
-	{subtags{0, 0, 0xad403, 0}, subtags{0, 0, 0xad702, 0}},      // und-548: und-VU
-	{subtags{0, 0, 0xad903, 0}, subtags{0, 0, 0xadc02, 0}},      // und-554: und-NZ
-	{subtags{0, 0, 0xade03, 0}, subtags{0, 0, 0x3f02, 0}},       // und-558: und-NI
-	{subtags{0, 0, 0xae103, 0}, subtags{0, 0, 0xae402, 0}},      // und-562: und-NE
-	{subtags{0, 0, 0xae603, 0}, subtags{0, 0, 0xae902, 0}},      // und-566: und-NG
-	{subtags{0, 0, 0xaeb03, 0}, subtags{0, 0, 0xaee02, 0}},      // und-570: und-NU
-	{subtags{0, 0, 0xaf003, 0}, subtags{0, 0, 0xaf302, 0}},      // und-574: und-NF
-	{subtags{0, 0, 0xaf503, 0}, subtags{0, 0, 0x4902, 0}},       // und-578: und-NO
-	{subtags{0, 0, 0xaf803, 0}, subtags{0, 0, 0xafb02, 0}},      // und-580: und-MP
-	{subtags{0, 0, 0xafd03, 0}, subtags{0, 0, 0xb0002, 0}},      // und-581: und-UM
-	{subtags{0, 0, 0xb0203, 0}, subtags{0, 0, 0xb050b, 0}},      // und-582: und-FM, MH, MP, PW
-	{subtags{0, 0, 0xb1003, 0}, subtags{0, 0, 0xb0502, 0}},      // und-583: und-FM
-	{subtags{0, 0, 0xb1303, 0}, subtags{0, 0, 0xb0802, 0}},      // und-584: und-MH
-	{subtags{0, 0, 0xadf03, 0}, subtags{0, 0, 0xb0e02, 0}},      // und-585: und-PW
-	{subtags{0, 0, 0xb1603, 0}, subtags{0, 0, 0xb1902, 0}},      // und-586: und-PK
-	{subtags{0, 0, 0xb1b03, 0}, subtags{0, 0, 0xb1e02, 0}},      // und-591: und-PA
-	{subtags{0, 0, 0xb2003, 0}, subtags{0, 0, 0xb2302, 0}},      // und-598: und-PG
-	{subtags{0, 0, 0xb2503, 0}, subtags{0, 0, 0xb2802, 0}},      // und-600: und-PY
-	{subtags{0, 0, 0xb2a03, 0}, subtags{0, 0, 0xb2d02, 0}},      // und-604: und-PE
-	{subtags{0, 0, 0x82b03, 0}, subtags{0, 0, 0xb2f02, 0}},      // und-608: und-PH
-	{subtags{0, 0, 0xb3103, 0}, subtags{0, 0, 0xb3402, 0}},      // und-612: und-PN
-	{subtags{0, 0, 0xb3603, 0}, subtags{0, 0, 0xb3902, 0}},      // und-616: und-PL
-	{subtags{0, 0, 0x80703, 0}, subtags{0, 0, 0x4e02, 0}},       // und-620: und-PT
-	{subtags{0, 0, 0xb3b03, 0}, subtags{0, 0, 0xb3e02, 0}},      // und-624: und-GW
-	{subtags{0, 0, 0xb4003, 0}, subtags{0, 0, 0xb4302, 0}},      // und-626: und-TL
-	{subtags{0, 0, 0xb4503, 0}, subtags{0, 0, 0xb4802, 0}},      // und-630: und-PR
-	{subtags{0, 0, 0xb4a03, 0}, subtags{0, 0, 0xb4d02, 0}},      // und-634: und-QA
-	{subtags{0, 0, 0xb4f03, 0}, subtags{0, 0, 0xb5202, 0}},      // und-638: und-RE
-	{subtags{0, 0, 0xb5403, 0}, subtags{0, 0, 0xb5702, 0}},      // und-642: und-RO
-	{subtags{0, 0, 0xb5903, 0}, subtags{0, 0, 0x8a002, 0}},      // und-643: und-RU
-	{subtags{0, 0, 0xb5c03, 0}, subtags{0, 0, 0xb5f02, 0}},      // und-646: und-RW
-	{subtags{0, 0, 0xb6103, 0}, subtags{0, 0, 0xb6402, 0}},      // und-652: und-BL
-	{subtags{0, 0, 0xb6603, 0}, subtags{0, 0, 0xb6902, 0}},      // und-654: und-SH
-	{subtags{0, 0, 0xb6b03, 0}, subtags{0, 0, 0xb6e02, 0}},      // und-659: und-KN
-	{subtags{0, 0, 0xb7003, 0}, subtags{0, 0, 0xb7302, 0}},      // und-660: und-AI
-	{subtags{0, 0, 0xb7503, 0}, subtags{0, 0, 0xb7802, 0}},      // und-662: und-LC
-	{subtags{0, 0, 0xb7a03, 0}, subtags{0, 0, 0xb7d02, 0}},      // und-663: und-MF
-	{subtags{0, 0, 0xb7f03, 0}, subtags{0, 0, 0xb8202, 0}},      // und-666: und-PM
-	{subtags{0, 0, 0xb8403, 0}, subtags{0, 0, 0xb8702, 0}},      // und-670: und-VC
-	{subtags{0, 0, 0xb8903, 0}, subtags{0, 0, 0xb8c02, 0}},      // und-674: und-SM
-	{subtags{0, 0, 0xb8e03, 0}, subtags{0, 0, 0xb9102, 0}},      // und-678: und-ST
-	{subtags{0, 0, 0x96703, 0}, subtags{0, 0, 0xaca02, 0}},      // und-682: und-SA
-	{subtags{0, 0, 0xb9303, 0}, subtags{0, 0, 0xb9602, 0}},      // und-686: und-SN
-	{subtags{0, 0, 0xb9803, 0}, subtags{0, 0, 0xb9b02, 0}},      // und-688: und-RS
-	{subtags{0, 0, 0xb9d03, 0}, subtags{0, 0, 0xba002, 0}},      // und-690: und-SC
-	{subtags{0, 0, 0xba203, 0}, subtags{0, 0, 0xba502, 0}},      // und-694: und-SL
-	{subtags{0, 0, 0xba703, 0}, subtags{0, 0, 0xbaa02, 0}},      // und-702: und-SG
-	{subtags{0, 0, 0xbac03, 0}, subtags{0, 0, 0x8f402, 0}},      // und-703: und-SK
-	{subtags{0, 0, 0xbaf03, 0}, subtags{0, 0, 0xbb202, 0}},      // und-704: und-VN
-	{subtags{0, 0, 0xbb403, 0}, subtags{0, 0, 0xbb702, 0}},      // und-705: und-SI
-	{subtags{0, 0, 0xbb903, 0}, subtags{0, 0, 0xbbc02, 0}},      // und-706: und-SO
-	{subtags{0, 0, 0xbbe03, 0}, subtags{0, 0, 0x5d02, 0}},       // und-710: und-ZA
-	{subtags{0, 0, 0xbc103, 0}, subtags{0, 0, 0xbc402, 0}},      // und-716: und-ZW
-	{subtags{0, 0, 0xbc603, 0}, subtags{0, 0, 0xbc902, 0}},      // und-720: und-YE
-	{subtags{0, 0, 0xbcb03, 0}, subtags{0, 0, 0x1702, 0}},       // und-724: und-ES
-	{subtags{0, 0, 0xbce03, 0}, subtags{0, 0, 0xbd102, 0}},      // und-728: und-SS
-	{subtags{0, 0, 0xbd303, 0}, subtags{0, 0, 0xbd602, 0}},      // und-729: und-SD
-	{subtags{0, 0, 0xbd803, 0}, subtags{0, 0, 0xbdb02, 0}},      // und-732: und-EH
-	{subtags{0, 0, 0xbdd03, 0}, subtags{0, 0, 0xbd602, 0}},      // und-736: und-SD
-	{subtags{0, 0, 0xbe003, 0}, subtags{0, 0, 0xbe302, 0}},      // und-740: und-SR
-	{subtags{0, 0, 0xbe503, 0}, subtags{0, 0, 0xbe802, 0}},      // und-744: und-SJ
-	{subtags{0, 0, 0xbea03, 0}, subtags{0, 0, 0xbed02, 0}},      // und-748: und-SZ
-	{subtags{0, 0, 0xbef03, 0}, subtags{0, 0, 0x5302, 0}},       // und-752: und-SE
-	{subtags{0, 0, 0xbf203, 0}, subtags{0, 0, 0xbf502, 0}},      // und-756: und-CH
-	{subtags{0, 0, 0x82a03, 0}, subtags{0, 0, 0xbf702, 0}},      // und-760: und-SY
-	{subtags{0, 0, 0x97403, 0}, subtags{0, 0, 0x8b802, 0}},      // und-762: und-TJ
-	{subtags{0, 0, 0xbf903, 0}, subtags{0, 0, 0xbfc02, 0}},      // und-764: und-TH
-	{subtags{0, 0, 0xbfe03, 0}, subtags{0, 0, 0xc0102, 0}},      // und-768: und-TG
-	{subtags{0, 0, 0xc0303, 0}, subtags{0, 0, 0xc0602, 0}},      // und-772: und-TK
-	{subtags{0, 0, 0xc0803, 0}, subtags{0, 0, 0xc0b02, 0}},      // und-776: und-TO
-	{subtags{0, 0, 0xc0d03, 0}, subtags{0, 0, 0xc1002, 0}},      // und-780: und-TT
-	{subtags{0, 0, 0xc1203, 0}, subtags{0, 0, 0xc1502, 0}},      // und-784: und-AE
-	{subtags{0, 0, 0xc1703, 0}, subtags{0, 0, 0xc1a02, 0}},      // und-788: und-TN
-	{subtags{0, 0, 0xc1c03, 0}, subtags{0, 0, 0xc1f02, 0}},      // und-792: und-TR
-	{subtags{0, 0, 0xc2103, 0}, subtags{0, 0, 0x8bb02, 0}},      // und-795: und-TM
-	{subtags{0, 0, 0xc2403, 0}, subtags{0, 0, 0xc2702, 0}},      // und-796: und-TC
-	{subtags{0, 0, 0xc2903, 0}, subtags{0, 0, 0xc2c02, 0}},      // und-798: und-TV
-	{subtags{0, 0, 0xc2e03, 0}, subtags{0, 0, 0xc3102, 0}},      // und-800: und-UG
-	{subtags{0, 0, 0xc3303, 0}, subtags{0, 0, 0x7e002, 0}},      // und-804: und-UA
-	{subtags{0, 0, 0xc3603, 0}, subtags{0, 0, 0xc3902, 0}},      // und-807: und-MK
-	{subtags{0, 0, 0xc3b03, 0}, subtags{0, 0, 0xc3e2c, 0}},      // und-810: und-RU, AM, AZ, BY, EE, GE, KZ, KG, LV, LT, MD, TJ, TM, UA, UZ
-	{subtags{0, 0, 0xc6a03, 0}, subtags{0, 0, 0xc6d02, 0}},      // und-818: und-EG
-	{subtags{0, 0, 0xc6f03, 0}, subtags{0, 0, 0x2102, 0}},       // und-826: und-GB
-	{subtags{0, 0, 0xc7203, 0}, subtags{0, 0, 0xc7505, 0}},      // und-830: und-JE, GG
-	{subtags{0, 0, 0xc7a03, 0}, subtags{0, 0, 0xc7802, 0}},      // und-831: und-GG
-	{subtags{0, 0, 0xc7d03, 0}, subtags{0, 0, 0xc7502, 0}},      // und-832: und-JE
-	{subtags{0, 0, 0xc8003, 0}, subtags{0, 0, 0xc8302, 0}},      // und-833: und-IM
-	{subtags{0, 0, 0xc8503, 0}, subtags{0, 0, 0xc8802, 0}},      // und-834: und-TZ
-	{subtags{0, 0, 0xc8a03, 0}, subtags{0, 0, 0x5802, 0}},       // und-840: und-US
-	{subtags{0, 0, 0xc8d03, 0}, subtags{0, 0, 0xc9002, 0}},      // und-850: und-VI
-	{subtags{0, 0, 0xc9203, 0}, subtags{0, 0, 0xc9502, 0}},      // und-854: und-BF
-	{subtags{0, 0, 0xaf703, 0}, subtags{0, 0, 0xc9702, 0}},      // und-858: und-UY
-	{subtags{0, 0, 0xc9903, 0}, subtags{0, 0, 0x8c102, 0}},      // und-860: und-UZ
-	{subtags{0, 0, 0xc9c03, 0}, subtags{0, 0, 0xc9f02, 0}},      // und-862: und-VE
-	{subtags{0, 0, 0xca103, 0}, subtags{0, 0, 0xca402, 0}},      // und-876: und-WF
-	{subtags{0, 0, 0xca603, 0}, subtags{0, 0, 0xca902, 0}},      // und-882: und-WS
-	{subtags{0, 0, 0xcab03, 0}, subtags{0, 0, 0xbc902, 0}},      // und-886: und-YE
-	{subtags{0, 0, 0xcae03, 0}, subtags{0, 0, 0xbc902, 0}},      // und-887: und-YE
-	{subtags{0, 0, 0xcb103, 0}, subtags{0, 0, 0xcb411, 0}},      // und-890: und-RS, ME, SI, HR, MK, BA
-	{subtags{0, 0, 0xcc503, 0}, subtags{0, 0, 0xcb405, 0}},      // und-891: und-RS, ME
-	{subtags{0, 0, 0xcc803, 0}, subtags{0, 0, 0xccb02, 0}},      // und-894: und-ZM
-	{subtags{0, 0, 0xccd03, 0}, subtags{0, 0, 0xcd002, 0}},      // und-958: und-AA
-	{subtags{0, 0, 0xcd203, 0}, subtags{0, 0, 0xcd502, 0}},      // und-959: und-QM
-	{subtags{0, 0, 0xcd703, 0}, subtags{0, 0, 0xcda02, 0}},      // und-960: und-QN
-	{subtags{0, 0, 0xcdc03, 0}, subtags{0, 0, 0xcdf02, 0}},      // und-962: und-QP
-	{subtags{0, 0, 0xce103, 0}, subtags{0, 0, 0xce402, 0}},      // und-963: und-QQ
-	{subtags{0, 0, 0xce603, 0}, subtags{0, 0, 0xce902, 0}},      // und-964: und-QR
-	{subtags{0, 0, 0xceb03, 0}, subtags{0, 0, 0xcee02, 0}},      // und-965: und-QS
-	{subtags{0, 0, 0xcf003, 0}, subtags{0, 0, 0xcf302, 0}},      // und-966: und-QT
-	{subtags{0, 0, 0xcf503, 0}, subtags{0, 0, 0xcf802, 0}},      // und-967: und-EU
-	{subtags{0, 0, 0xcfa03, 0}, subtags{0, 0, 0xcfd02, 0}},      // und-968: und-QV
-	{subtags{0, 0, 0xcff03, 0}, subtags{0, 0, 0xd0202, 0}},      // und-969: und-QW
-	{subtags{0, 0, 0xd0403, 0}, subtags{0, 0, 0xd0702, 0}},      // und-970: und-QX
-	{subtags{0, 0, 0xd0903, 0}, subtags{0, 0, 0xd0c02, 0}},      // und-971: und-QY
-	{subtags{0, 0, 0xd0e03, 0}, subtags{0, 0, 0xd1102, 0}},      // und-972: und-QZ
-	{subtags{0, 0, 0xd1303, 0}, subtags{0, 0, 0xd1602, 0}},      // und-973: und-XA
-	{subtags{0, 0, 0xd1803, 0}, subtags{0, 0, 0xd1b02, 0}},      // und-974: und-XB
-	{subtags{0, 0, 0xd1d03, 0}, subtags{0, 0, 0xd2002, 0}},      // und-975: und-XC
-	{subtags{0, 0, 0xd2203, 0}, subtags{0, 0, 0xd2502, 0}},      // und-976: und-XD
-	{subtags{0, 0, 0xd2703, 0}, subtags{0, 0, 0xd2a02, 0}},      // und-977: und-XE
-	{subtags{0, 0, 0xd2c03, 0}, subtags{0, 0, 0xd2f02, 0}},      // und-978: und-XF
-	{subtags{0, 0, 0xd3103, 0}, subtags{0, 0, 0xd3402, 0}},      // und-979: und-XG
-	{subtags{0, 0, 0xd3603, 0}, subtags{0, 0, 0xd3902, 0}},      // und-980: und-XH
-	{subtags{0, 0, 0xd3b03, 0}, subtags{0, 0, 0xd3e02, 0}},      // und-981: und-XI
-	{subtags{0, 0, 0xd4003, 0}, subtags{0, 0, 0xd4302, 0}},      // und-982: und-XJ
-	{subtags{0, 0, 0xd4503, 0}, subtags{0, 0, 0xd4802, 0}},      // und-983: und-XK
-	{subtags{0, 0, 0xa8003, 0}, subtags{0, 0, 0xd4a02, 0}},      // und-984: und-XL
-	{subtags{0, 0, 0xd4c03, 0}, subtags{0, 0, 0xd4f02, 0}},      // und-985: und-XM
-	{subtags{0, 0, 0xd5103, 0}, subtags{0, 0, 0xd5402, 0}},      // und-986: und-XN
-	{subtags{0, 0, 0xd5603, 0}, subtags{0, 0, 0xd5902, 0}},      // und-987: und-XO
-	{subtags{0, 0, 0xd5b03, 0}, subtags{0, 0, 0xd5e02, 0}},      // und-988: und-XP
-	{subtags{0, 0, 0xd6003, 0}, subtags{0, 0, 0xd6302, 0}},      // und-989: und-XQ
-	{subtags{0, 0, 0xd6503, 0}, subtags{0, 0, 0xd6802, 0}},      // und-990: und-XR
-	{subtags{0, 0, 0xd6a03, 0}, subtags{0, 0, 0xd6d02, 0}},      // und-991: und-XS
-	{subtags{0, 0, 0xd6f03, 0}, subtags{0, 0, 0xd7202, 0}},      // und-992: und-XT
-	{subtags{0, 0, 0xd7403, 0}, subtags{0, 0, 0xd7702, 0}},      // und-993: und-XU
-	{subtags{0, 0, 0xd7903, 0}, subtags{0, 0, 0xd7c02, 0}},      // und-994: und-XV
-	{subtags{0, 0, 0xa8303, 0}, subtags{0, 0, 0xd7e02, 0}},      // und-995: und-XW
-	{subtags{0, 0, 0xd8003, 0}, subtags{0, 0, 0xd8302, 0}},      // und-996: und-XX
-	{subtags{0, 0, 0xd8503, 0}, subtags{0, 0, 0xd8802, 0}},      // und-997: und-XY
-	{subtags{0, 0, 0xd8a03, 0}, subtags{0, 0, 0xd8d02, 0}},      // und-998: und-XZ
-	{subtags{0, 0, 0xd8f03, 0}, subtags{0, 0, 0xd9202, 0}},      // und-999: und-ZZ
-	{subtags{0, 0, 0xd9402, 0}, subtags{0, 0, 0xaae08, 0}},      // und-AN: und-CW, SX, BQ
-	{subtags{0, 0, 0xd9602, 0}, subtags{0, 0, 0x84d02, 0}},      // und-BU: und-MM
-	{subtags{0, 0, 0xd9802, 0}, subtags{0, 0, 0xcb405, 0}},      // und-CS: und-RS, ME
-	{subtags{0, 0, 0xd9a02, 0}, subtags{0, 0, 0x98902, 0}},      // und-CT: und-KI
-	{subtags{0, 0, 0xd9c02, 0}, subtags{0, 0, 0xd02, 0}},        // und-DD: und-DE
-	{subtags{0, 0, 0xd9e02, 0}, subtags{0, 0, 0x8f902, 0}},      // und-DY: und-BJ
-	{subtags{0, 0, 0xda002, 0}, subtags{0, 0, 0xda205, 0}},      // und-FQ: und-AQ, TF
-	{subtags{0, 0, 0xda702, 0}, subtags{0, 0, 0x1c02, 0}},       // und-FX: und-FR
-	{subtags{0, 0, 0xda902, 0}, subtags{0, 0, 0xc9502, 0}},      // und-HV: und-BF
-	{subtags{0, 0, 0xdab02, 0}, subtags{0, 0, 0xb0002, 0}},      // und-JT: und-UM
-	{subtags{0, 0, 0xdad02, 0}, subtags{0, 0, 0xb0002, 0}},      // und-MI: und-UM
-	{subtags{0, 0, 0xdaf02, 0}, subtags{0, 0, 0xad702, 0}},      // und-NH: und-VU
-	{subtags{0, 0, 0xdb102, 0}, subtags{0, 0, 0x7b702, 0}},      // und-NQ: und-AQ
-	{subtags{0, 0, 0xdb302, 0}, subtags{0, 0, 0xaca05, 0}},      // und-NT: und-SA, IQ
-	{subtags{0, 0, 0xdb502, 0}, subtags{0, 0, 0xb050b, 0}},      // und-PC: und-FM, MH, MP, PW
-	{subtags{0, 0, 0xdb702, 0}, subtags{0, 0, 0xb0002, 0}},      // und-PU: und-UM
-	{subtags{0, 0, 0xdb902, 0}, subtags{0, 0, 0xb1e02, 0}},      // und-PZ: und-PA
-	{subtags{0, 0, 0xdbb02, 0}, subtags{0, 0, 0xcf802, 0}},      // und-QU: und-EU
-	{subtags{0, 0, 0xdbd02, 0}, subtags{0, 0, 0xbc402, 0}},      // und-RH: und-ZW
-	{subtags{0, 0, 0xdbf02, 0}, subtags{0, 0, 0xc3e2c, 0}},      // und-SU: und-RU, AM, AZ, BY, EE, GE, KZ, KG, LV, LT, MD, TJ, TM, UA, UZ
-	{subtags{0, 0, 0xdb402, 0}, subtags{0, 0, 0xb4302, 0}},      // und-TP: und-TL
-	{subtags{0, 0, 0xdc102, 0}, subtags{0, 0, 0x2102, 0}},       // und-UK: und-GB
-	{subtags{0, 0, 0xdc302, 0}, subtags{0, 0, 0xbb202, 0}},      // und-VD: und-VN
-	{subtags{0, 0, 0xdc502, 0}, subtags{0, 0, 0xb0002, 0}},      // und-WK: und-UM
-	{subtags{0, 0, 0xdc702, 0}, subtags{0, 0, 0xbc902, 0}},      // und-YD: und-YE
-	{subtags{0, 0, 0xdc902, 0}, subtags{0, 0, 0xcb405, 0}},      // und-YU: und-RS, ME
-	{subtags{0, 0, 0xdcb02, 0}, subtags{0, 0, 0x66102, 0}},      // und-ZR: und-CD
-	{subtags{0, 0, 0, 0xdcd06}, subtags{0, 0, 0x94502, 0}},      // und-aaland: und-AX
-	{subtags{0, 0, 0, 0xdd307}, subtags{0, 0, 0, 0}},            // und-arevela: und
-	{subtags{0, 0, 0, 0x8707}, subtags{0, 0, 0, 0}},             // und-arevmda: und
-	{subtags{0, 0, 0, 0x9306}, subtags{0, 0, 0, 0}},             // und-bokmal: und
-	{subtags{0, 0, 0, 0xab05}, subtags{0, 0, 0, 0}},             // und-hakka: und
-	{subtags{0, 0, 0, 0xc006}, subtags{0, 0, 0, 0xc607}},        // und-heploc: und-alalc97
-	{subtags{0, 0, 0, 0x6f06}, subtags{0, 0, 0, 0}},             // und-lojban: und
-	{subtags{0, 0, 0, 0x9b07}, subtags{0, 0, 0, 0}},             // und-nynorsk: und
-	{subtags{0, 0, 0, 0xdda08}, subtags{0, 0, 0, 0xdda07}},      // und-polytoni: und-polyton
-	{subtags{0, 0, 0, 0x6405}, subtags{0, 0, 0, 0}},             // und-saaho: und
-	{subtags{0, 0, 0, 0xb005}, subtags{0, 0, 0, 0}},             // und-xiang: und
+	{subtags{0x8303, 0, 0x8602, 0}, subtags{0x8803, 0, 0, 0}},    // sgn-BR: bzs
+	{subtags{0x8303, 0, 0x8b02, 0}, subtags{0x8d03, 0, 0, 0}},    // sgn-CO: csn
+	{subtags{0x8303, 0, 0x9002, 0}, subtags{0x9203, 0, 0, 0}},    // sgn-DE: gsg
+	{subtags{0x8303, 0, 0x9502, 0}, subtags{0x9703, 0, 0, 0}},    // sgn-DK: dsl
+	{subtags{0x8303, 0, 0x9a02, 0}, subtags{0x9c03, 0, 0, 0}},    // sgn-ES: ssp
+	{subtags{0x8303, 0, 0x9f02, 0}, subtags{0xa103, 0, 0, 0}},    // sgn-FR: fsl
+	{subtags{0x8303, 0, 0x3a02, 0}, subtags{0xa403, 0, 0, 0}},    // sgn-GB: bfi
+	{subtags{0x8303, 0, 0xa702, 0}, subtags{0xa903, 0, 0, 0}},    // sgn-GR: gss
+	{subtags{0x8303, 0, 0xac02, 0}, subtags{0xae03, 0, 0, 0}},    // sgn-IE: isg
+	{subtags{0x8303, 0, 0xb102, 0}, subtags{0xb303, 0, 0, 0}},    // sgn-IT: ise
+	{subtags{0x8303, 0, 0xb602, 0}, subtags{0xb803, 0, 0, 0}},    // sgn-JP: jsl
+	{subtags{0x8303, 0, 0xbb02, 0}, subtags{0xbd03, 0, 0, 0}},    // sgn-MX: mfs
+	{subtags{0x8303, 0, 0xc002, 0}, subtags{0xc203, 0, 0, 0}},    // sgn-NI: ncs
+	{subtags{0x8303, 0, 0xc502, 0}, subtags{0xc703, 0, 0, 0}},    // sgn-NL: dse
+	{subtags{0x8303, 0, 0xca02, 0}, subtags{0xcc03, 0, 0, 0}},    // sgn-NO: nsi
+	{subtags{0x8303, 0, 0xcf02, 0}, subtags{0xd103, 0, 0, 0}},    // sgn-PT: psr
+	{subtags{0x8303, 0, 0xd402, 0}, subtags{0xd603, 0, 0, 0}},    // sgn-SE: swl
+	{subtags{0x8303, 0, 0xd902, 0}, subtags{0xdb03, 0, 0, 0}},    // sgn-US: ase
+	{subtags{0x8303, 0, 0xde02, 0}, subtags{0xe003, 0, 0, 0}},    // sgn-ZA: sfs
+	{subtags{0xe302, 0, 0, 0xe505}, subtags{0xea03, 0, 0, 0}},    // aa-saaho: ssy
+	{subtags{0xed03, 0, 0, 0xf006}, subtags{0xf603, 0, 0, 0}},    // art-lojban: jbo
+	{subtags{0xf903, 0, 0, 0xfc07}, subtags{0x10303, 0, 0, 0}},   // cel-gaulish: xtg
+	{subtags{0x10602, 0, 0, 0x10807}, subtags{0x10f03, 0, 0, 0}}, // hy-arevmda: hyw
+	{subtags{0x7402, 0, 0, 0x11206}, subtags{0x2f02, 0, 0, 0}},   // no-bokmal: nb
+	{subtags{0x7402, 0, 0, 0x11807}, subtags{0x2d02, 0, 0, 0}},   // no-nynorsk: nn
+	{subtags{0x2002, 0, 0, 0x11f05}, subtags{0x2002, 0, 0, 0}},   // zh-guoyu: zh
+	{subtags{0x2002, 0, 0, 0x12405}, subtags{0x303, 0, 0, 0}},    // zh-hakka: hak
+	{subtags{0x2002, 0, 0, 0x12905}, subtags{0x12e03, 0, 0, 0}},  // zh-xiang: hsn
+	{subtags{0, 0, 0, 0x1310e}, subtags{0, 0, 0, 0x13f07}},       // und-hepburn-heploc: und-alalc97
+	{subtags{0x14603, 0, 0, 0}, subtags{0xe303, 0, 0, 0}},        // aam: aas
+	{subtags{0x14903, 0, 0, 0}, subtags{0xe302, 0, 0, 0}},        // aar: aa
+	{subtags{0x14c03, 0, 0, 0}, subtags{0x14c02, 0, 0, 0}},       // abk: ab
+	{subtags{0x14f03, 0, 0, 0}, subtags{0x15202, 0, 0, 0}},       // adp: dz
+	{subtags{0x15403, 0, 0, 0}, subtags{0x15402, 0, 0, 0}},       // afr: af
+	{subtags{0x15703, 0, 0, 0}, subtags{0x15a03, 0, 0, 0}},       // agp: apf
+	{subtags{0x15d03, 0, 0, 0}, subtags{0x1d03, 0, 0, 0}},        // ais: ami
+	{subtags{0x16003, 0, 0, 0}, subtags{0x16303, 0, 0, 0}},       // ajp: apc
+	{subtags{0x16603, 0, 0, 0}, subtags{0x16903, 0, 0, 0}},       // ajt: aeb
+	{subtags{0x16c03, 0, 0, 0}, subtags{0x16f03, 0, 0, 0}},       // aju: jrb
+	{subtags{0x17203, 0, 0, 0}, subtags{0x402, 0, 0, 0}},         // aka: ak
+	{subtags{0x17503, 0, 0, 0}, subtags{0x17802, 0, 0, 0}},       // alb: sq
+	{subtags{0x17a03, 0, 0, 0}, subtags{0x17802, 0, 0, 0}},       // als: sq
+	{subtags{0x17d03, 0, 0, 0}, subtags{0x1d02, 0, 0, 0}},        // amh: am
+	{subtags{0x14a03, 0, 0, 0}, subtags{0xed02, 0, 0, 0}},        // ara: ar
+	{subtags{0x18003, 0, 0, 0}, subtags{0xed02, 0, 0, 0}},        // arb: ar
+	{subtags{0x18303, 0, 0, 0}, subtags{0x2402, 0, 0, 0}},        // arg: an
+	{subtags{0x18603, 0, 0, 0}, subtags{0x10602, 0, 0, 0}},       // arm: hy
+	{subtags{0x18903, 0, 0, 0}, subtags{0x18c03, 0, 0, 0}},       // asd: snz
+	{subtags{0x18f03, 0, 0, 0}, subtags{0xdb02, 0, 0, 0}},        // asm: as
+	{subtags{0x19203, 0, 0, 0}, subtags{0x19503, 0, 0, 0}},       // aue: ktz
+	{subtags{0x19803, 0, 0, 0}, subtags{0x19802, 0, 0, 0}},       // ava: av
+	{subtags{0x19b03, 0, 0, 0}, subtags{0x16902, 0, 0, 0}},       // ave: ae
+	{subtags{0x19e03, 0, 0, 0}, subtags{0x1b02, 0, 0, 0}},        // aym: ay
+	{subtags{0x1a103, 0, 0, 0}, subtags{0x1b02, 0, 0, 0}},        // ayr: ay
+	{subtags{0x1a403, 0, 0, 0}, subtags{0x1a703, 0, 0, 0}},       // ayx: nun
+	{subtags{0x1aa03, 0, 0, 0}, subtags{0x1aa02, 0, 0, 0}},       // aze: az
+	{subtags{0x1ad03, 0, 0, 0}, subtags{0x1aa02, 0, 0, 0}},       // azj: az
+	{subtags{0x17103, 0, 0, 0}, subtags{0xf302, 0, 0, 0}},        // bak: ba
+	{subtags{0x1b003, 0, 0, 0}, subtags{0x1b302, 0, 0, 0}},       // bam: bm
+	{subtags{0x1b503, 0, 0, 0}, subtags{0x1b802, 0, 0, 0}},       // baq: eu
+	{subtags{0x1ba03, 0, 0, 0}, subtags{0x1bd03, 0, 0, 0}},       // baz: nvo
+	{subtags{0x1c003, 0, 0, 0}, subtags{0x1c303, 0, 0, 0}},       // bcc: bal
+	{subtags{0x1c603, 0, 0, 0}, subtags{0x1c903, 0, 0, 0}},       // bcl: bik
+	{subtags{0x1cc03, 0, 0, 0}, subtags{0x1cc02, 0, 0, 0}},       // bel: be
+	{subtags{0x1cf03, 0, 0, 0}, subtags{0x7d02, 0, 0, 0}},        // ben: bn
+	{subtags{0x1d203, 0, 0, 0}, subtags{0x1d503, 0, 0, 0}},       // bgm: bcg
+	{subtags{0x1d802, 0, 0, 0}, subtags{0x1da03, 0, 0, 0}},       // bh: bho
+	{subtags{0x1dd03, 0, 0, 0}, subtags{0x1e003, 0, 0, 0}},       // bhk: fbl
+	{subtags{0x1e303, 0, 0, 0}, subtags{0x1e603, 0, 0, 0}},       // bic: bir
+	{subtags{0x1e903, 0, 0, 0}, subtags{0x1da03, 0, 0, 0}},       // bih: bho
+	{subtags{0x1ec03, 0, 0, 0}, subtags{0x1c902, 0, 0, 0}},       // bis: bi
+	{subtags{0x1ef03, 0, 0, 0}, subtags{0x1f203, 0, 0, 0}},       // bjd: drl
+	{subtags{0x1f503, 0, 0, 0}, subtags{0x1f803, 0, 0, 0}},       // bjq: bzc
+	{subtags{0x1fb03, 0, 0, 0}, subtags{0x1fe03, 0, 0, 0}},       // bkb: ebk
+	{subtags{0x20103, 0, 0, 0}, subtags{0x20403, 0, 0, 0}},       // blg: iba
+	{subtags{0x20703, 0, 0, 0}, subtags{0xf702, 0, 0, 0}},        // bod: bo
+	{subtags{0x20a03, 0, 0, 0}, subtags{0x8202, 0, 0, 0}},        // bos: bs
+	{subtags{0x20d03, 0, 0, 0}, subtags{0x20d02, 0, 0, 0}},       // bre: br
+	{subtags{0x21003, 0, 0, 0}, subtags{0x1fd03, 0, 0, 0}},       // btb: beb
+	{subtags{0x21303, 0, 0, 0}, subtags{0x3002, 0, 0, 0}},        // bul: bg
+	{subtags{0x13403, 0, 0, 0}, subtags{0x21602, 0, 0, 0}},       // bur: my
+	{subtags{0x21803, 0, 0, 0}, subtags{0x21b03, 0, 0, 0}},       // bxk: luy
+	{subtags{0x21e03, 0, 0, 0}, subtags{0x22103, 0, 0, 0}},       // bxr: bua
+	{subtags{0x22403, 0, 0, 0}, subtags{0x13e02, 0, 0, 0}},       // cat: ca
+	{subtags{0x22703, 0, 0, 0}, subtags{0x22a03, 0, 0, 0}},       // ccq: rki
+	{subtags{0x22d03, 0, 0, 0}, subtags{0x8d02, 0, 0, 0}},        // ces: cs
+	{subtags{0x23003, 0, 0, 0}, subtags{0x7602, 0, 0, 0}},        // cha: ch
+	{subtags{0x23303, 0, 0, 0}, subtags{0xf902, 0, 0, 0}},        // che: ce
+	{subtags{0x7603, 0, 0, 0}, subtags{0x2002, 0, 0, 0}},         // chi: zh
+	{subtags{0x23603, 0, 0, 0}, subtags{0x23902, 0, 0, 0}},       // chu: cu
+	{subtags{0x23b03, 0, 0, 0}, subtags{0x23e02, 0, 0, 0}},       // chv: cv
+	{subtags{0x24003, 0, 0, 0}, subtags{0x24303, 0, 0, 0}},       // cjr: mom
+	{subtags{0x24603, 0, 0, 0}, subtags{0x24903, 0, 0, 0}},       // cka: cmr
+	{subtags{0x24c03, 0, 0, 0}, subtags{0x24f03, 0, 0, 0}},       // cld: syr
+	{subtags{0x25203, 0, 0, 0}, subtags{0xe202, 0, 0, 0}},        // cls: sa
+	{subtags{0x25503, 0, 0, 0}, subtags{0x25803, 0, 0, 0}},       // cmk: xch
+	{subtags{0x25b03, 0, 0, 0}, subtags{0x2002, 0, 0, 0}},        // cmn: zh
+	{subtags{0x25e03, 0, 0, 0}, subtags{0xd202, 0, 0x26102, 0}},  // cnr: sr-ME
+	{subtags{0x26303, 0, 0, 0}, subtags{0x26602, 0, 0, 0}},       // cor: kw
+	{subtags{0x26803, 0, 0, 0}, subtags{0x26302, 0, 0, 0}},       // cos: co
+	{subtags{0x26b03, 0, 0, 0}, subtags{0x26e03, 0, 0, 0}},       // coy: pij
+	{subtags{0x27103, 0, 0, 0}, subtags{0x27403, 0, 0, 0}},       // cqu: quh
+	{subtags{0x27703, 0, 0, 0}, subtags{0x27702, 0, 0, 0}},       // cre: cr
+	{subtags{0x27a03, 0, 0, 0}, subtags{0x27702, 0, 0, 0}},       // cwd: cr
+	{subtags{0x27d03, 0, 0, 0}, subtags{0x27d02, 0, 0, 0}},       // cym: cy
+	{subtags{0x28003, 0, 0, 0}, subtags{0x8d02, 0, 0, 0}},        // cze: cs
+	{subtags{0x28303, 0, 0, 0}, subtags{0x28603, 0, 0, 0}},       // daf: dnj
+	{subtags{0x28903, 0, 0, 0}, subtags{0x10d02, 0, 0, 0}},       // dan: da
+	{subtags{0x28c03, 0, 0, 0}, subtags{0x28f03, 0, 0, 0}},       // dap: njz
+	{subtags{0x29203, 0, 0, 0}, subtags{0x29503, 0, 0, 0}},       // dek: sqm
+	{subtags{0x29803, 0, 0, 0}, subtags{0xd02, 0, 0, 0}},         // deu: de
+	{subtags{0x29b03, 0, 0, 0}, subtags{0x29e03, 0, 0, 0}},       // dgo: doi
+	{subtags{0x2a103, 0, 0, 0}, subtags{0x2a403, 0, 0, 0}},       // dhd: mwr
+	{subtags{0x2a703, 0, 0, 0}, subtags{0x2aa03, 0, 0, 0}},       // dik: din
+	{subtags{0x2ad03, 0, 0, 0}, subtags{0x2b003, 0, 0, 0}},       // diq: zza
+	{subtags{0x2b303, 0, 0, 0}, subtags{0x2b603, 0, 0, 0}},       // dit: dif
+	{subtags{0x2b903, 0, 0, 0}, subtags{0x2bc02, 0, 0, 0}},       // div: dv
+	{subtags{0x2be03, 0, 0, 0}, subtags{0x2c103, 0, 0, 0}},       // djl: dze
+	{subtags{0x2c403, 0, 0, 0}, subtags{0x2c703, 0, 0, 0}},       // dkl: aqd
+	{subtags{0x2ca03, 0, 0, 0}, subtags{0x25c02, 0, 0, 0}},       // drh: mn
+	{subtags{0x2cd03, 0, 0, 0}, subtags{0x2d003, 0, 0, 0}},       // drr: kzk
+	{subtags{0x2d303, 0, 0, 0}, subtags{0xf02, 0, 0x2d602, 0}},   // drw: fa-AF
+	{subtags{0x2d803, 0, 0, 0}, subtags{0x2db03, 0, 0, 0}},       // dud: uth
+	{subtags{0x2de03, 0, 0, 0}, subtags{0x2e103, 0, 0, 0}},       // duj: dwu
+	{subtags{0x2da03, 0, 0, 0}, subtags{0x7a02, 0, 0, 0}},        // dut: nl
+	{subtags{0x2e403, 0, 0, 0}, subtags{0x2e703, 0, 0, 0}},       // dwl: dbt
+	{subtags{0x2ea03, 0, 0, 0}, subtags{0x15202, 0, 0, 0}},       // dzo: dz
+	{subtags{0x2ed03, 0, 0, 0}, subtags{0x1902, 0, 0, 0}},        // ekk: et
+	{subtags{0x2f003, 0, 0, 0}, subtags{0xfa02, 0, 0, 0}},        // ell: el
+	{subtags{0x2f303, 0, 0, 0}, subtags{0x2f603, 0, 0, 0}},       // elp: amq
+	{subtags{0x2f903, 0, 0, 0}, subtags{0x2fc03, 0, 0, 0}},       // emk: man
+	{subtags{0x2ff03, 0, 0, 0}, subtags{0x602, 0, 0, 0}},         // eng: en
+	{subtags{0x30203, 0, 0, 0}, subtags{0x30502, 0, 0, 0}},       // epo: eo
+	{subtags{0x30703, 0, 0, 0}, subtags{0x1ca02, 0, 0, 0}},       // esk: ik
+	{subtags{0x30a03, 0, 0, 0}, subtags{0x1902, 0, 0, 0}},        // est: et
+	{subtags{0x30d03, 0, 0, 0}, subtags{0x1b802, 0, 0, 0}},       // eus: eu
+	{subtags{0x31003, 0, 0, 0}, subtags{0x4902, 0, 0, 0}},        // ewe: ee
+	{subtags{0x31303, 0, 0, 0}, subtags{0x31602, 0, 0, 0}},       // fao: fo
+	{subtags{0x31803, 0, 0, 0}, subtags{0xf02, 0, 0, 0}},         // fas: fa
+	{subtags{0x31b03, 0, 0, 0}, subtags{0x31e02, 0, 0, 0}},       // fij: fj
+	{subtags{0x32003, 0, 0, 0}, subtags{0xa502, 0, 0, 0}},        // fin: fi
+	{subtags{0x15503, 0, 0, 0}, subtags{0x15502, 0, 0, 0}},       // fra: fr
+	{subtags{0x32303, 0, 0, 0}, subtags{0x15502, 0, 0, 0}},       // fre: fr
+	{subtags{0x32603, 0, 0, 0}, subtags{0x32902, 0, 0, 0}},       // fry: fy
+	{subtags{0x32b03, 0, 0, 0}, subtags{0x32e02, 0, 0, 0}},       // fuc: ff
+	{subtags{0x33003, 0, 0, 0}, subtags{0x32e02, 0, 0, 0}},       // ful: ff
+	{subtags{0x33303, 0, 0, 0}, subtags{0x33603, 0, 0, 0}},       // gav: dev
+	{subtags{0x33903, 0, 0, 0}, subtags{0x24402, 0, 0, 0}},       // gaz: om
+	{subtags{0x33c03, 0, 0, 0}, subtags{0x33f03, 0, 0, 0}},       // gbc: wny
+	{subtags{0x34203, 0, 0, 0}, subtags{0x34503, 0, 0, 0}},       // gbo: grb
+	{subtags{0x34803, 0, 0, 0}, subtags{0x12702, 0, 0, 0}},       // geo: ka
+	{subtags{0x34b03, 0, 0, 0}, subtags{0xd02, 0, 0, 0}},         // ger: de
+	{subtags{0x34e03, 0, 0, 0}, subtags{0x35103, 0, 0, 0}},       // gfx: vaj
+	{subtags{0x2b03, 0, 0, 0}, subtags{0x35403, 0, 0, 0}},        // ggn: gvr
+	{subtags{0x35703, 0, 0, 0}, subtags{0x35a03, 0, 0, 0}},       // ggo: esg
+	{subtags{0x35d03, 0, 0, 0}, subtags{0x36003, 0, 0, 0}},       // ggr: gtu
+	{subtags{0x36303, 0, 0, 0}, subtags{0x36603, 0, 0, 0}},       // gio: aou
+	{subtags{0x36903, 0, 0, 0}, subtags{0x36c02, 0, 0, 0}},       // gla: gd
+	{subtags{0x36e03, 0, 0, 0}, subtags{0x3102, 0, 0, 0}},        // gle: ga
+	{subtags{0x37103, 0, 0, 0}, subtags{0x36902, 0, 0, 0}},       // glg: gl
+	{subtags{0x37403, 0, 0, 0}, subtags{0x2d003, 0, 0, 0}},       // gli: kzk
+	{subtags{0x37703, 0, 0, 0}, subtags{0x35402, 0, 0, 0}},       // glv: gv
+	{subtags{0x37a03, 0, 0, 0}, subtags{0x5303, 0, 0, 0}},        // gno: gon
+	{subtags{0x37d03, 0, 0, 0}, subtags{0x38003, 0, 0, 0}},       // gom: kok
+	{subtags{0x38303, 0, 0, 0}, subtags{0xfa02, 0, 0, 0}},        // gre: el
+	{subtags{0x38603, 0, 0, 0}, subtags{0x2c02, 0, 0, 0}},        // grn: gn
+	{subtags{0x38903, 0, 0, 0}, subtags{0x38c03, 0, 0, 0}},       // gti: nyc
+	{subtags{0x38f03, 0, 0, 0}, subtags{0x2c02, 0, 0, 0}},        // gug: gn
+	{subtags{0x39203, 0, 0, 0}, subtags{0x11f02, 0, 0, 0}},       // guj: gu
+	{subtags{0x39503, 0, 0, 0}, subtags{0x39803, 0, 0, 0}},       // guv: duz
+	{subtags{0x39b03, 0, 0, 0}, subtags{0x39e03, 0, 0, 0}},       // gya: gba
+	{subtags{0x3a103, 0, 0, 0}, subtags{0x3a402, 0, 0, 0}},       // hat: ht
+	{subtags{0x3a603, 0, 0, 0}, subtags{0x302, 0, 0, 0}},         // hau: ha
+	{subtags{0x3a903, 0, 0, 0}, subtags{0xd202, 0x3ac04, 0, 0}},  // hbs: sr-Latn
+	{subtags{0x3b003, 0, 0, 0}, subtags{0x3b303, 0, 0, 0}},       // hdn: hai
+	{subtags{0x3b603, 0, 0, 0}, subtags{0x3b903, 0, 0, 0}},       // hea: hmn
+	{subtags{0x3bc03, 0, 0, 0}, subtags{0x13102, 0, 0, 0}},       // heb: he
+	{subtags{0x3bf03, 0, 0, 0}, subtags{0x3c202, 0, 0, 0}},       // her: hz
+	{subtags{0x3c403, 0, 0, 0}, subtags{0x3c703, 0, 0, 0}},       // him: srx
+	{subtags{0x3ca03, 0, 0, 0}, subtags{0x7702, 0, 0, 0}},        // hin: hi
+	{subtags{0x3cd03, 0, 0, 0}, subtags{0xe802, 0, 0, 0}},        // hmo: ho
+	{subtags{0x3d003, 0, 0, 0}, subtags{0x3d303, 0, 0, 0}},       // hrr: jal
+	{subtags{0x3d603, 0, 0, 0}, subtags{0x3d002, 0, 0, 0}},       // hrv: hr
+	{subtags{0x3d903, 0, 0, 0}, subtags{0x23702, 0, 0, 0}},       // hun: hu
+	{subtags{0x3dc03, 0, 0, 0}, subtags{0x10602, 0, 0, 0}},       // hye: hy
+	{subtags{0x3df03, 0, 0, 0}, subtags{0x3e203, 0, 0, 0}},       // ibi: opa
+	{subtags{0x3e503, 0, 0, 0}, subtags{0x37602, 0, 0, 0}},       // ibo: ig
+	{subtags{0x22c03, 0, 0, 0}, subtags{0xae02, 0, 0, 0}},        // ice: is
+	{subtags{0x3e803, 0, 0, 0}, subtags{0x36402, 0, 0, 0}},       // ido: io
+	{subtags{0x3eb03, 0, 0, 0}, subtags{0x3eb02, 0, 0, 0}},       // iii: ii
+	{subtags{0x3ee03, 0, 0, 0}, subtags{0x3f102, 0, 0, 0}},       // ike: iu
+	{subtags{0x3f303, 0, 0, 0}, subtags{0x3f102, 0, 0, 0}},       // iku: iu
+	{subtags{0x3f603, 0, 0, 0}, subtags{0x3f902, 0, 0, 0}},       // ile: ie
+	{subtags{0x3fb03, 0, 0, 0}, subtags{0x3fe03, 0, 0, 0}},       // ill: ilm
+	{subtags{0x40103, 0, 0, 0}, subtags{0x40403, 0, 0, 0}},       // ilw: gal
+	{subtags{0x5102, 0, 0, 0}, subtags{0x2a002, 0, 0, 0}},        // in: id
+	{subtags{0x40703, 0, 0, 0}, subtags{0x7802, 0, 0, 0}},        // ina: ia
+	{subtags{0x2ab03, 0, 0, 0}, subtags{0x2a002, 0, 0, 0}},       // ind: id
+	{subtags{0x40a03, 0, 0, 0}, subtags{0x1ca02, 0, 0, 0}},       // ipk: ik
+	{subtags{0x40d03, 0, 0, 0}, subtags{0xae02, 0, 0, 0}},        // isl: is
+	{subtags{0x41003, 0, 0, 0}, subtags{0x2b402, 0, 0, 0}},       // ita: it
+	{subtags{0x41302, 0, 0, 0}, subtags{0x13102, 0, 0, 0}},       // iw: he
+	{subtags{0x41503, 0, 0, 0}, subtags{0x41803, 0, 0, 0}},       // izi: eza
+	{subtags{0x41b03, 0, 0, 0}, subtags{0x41e03, 0, 0, 0}},       // jar: jgk
+	{subtags{0x42103, 0, 0, 0}, subtags{0x42402, 0, 0, 0}},       // jav: jv
+	{subtags{0x42603, 0, 0, 0}, subtags{0x42903, 0, 0, 0}},       // jeg: oyb
+	{subtags{0x42c02, 0, 0, 0}, subtags{0x42e02, 0, 0, 0}},       // ji: yi
+	{subtags{0x43003, 0, 0, 0}, subtags{0x3d302, 0, 0, 0}},       // jpn: ja
+	{subtags{0x43302, 0, 0, 0}, subtags{0x42402, 0, 0, 0}},       // jw: jv
+	{subtags{0x43503, 0, 0, 0}, subtags{0x21a02, 0, 0, 0}},       // kal: kl
+	{subtags{0x43803, 0, 0, 0}, subtags{0x43b02, 0, 0, 0}},       // kan: kn
+	{subtags{0x43d03, 0, 0, 0}, subtags{0x29402, 0, 0, 0}},       // kas: ks
+	{subtags{0x44003, 0, 0, 0}, subtags{0x12702, 0, 0, 0}},       // kat: ka
+	{subtags{0x44303, 0, 0, 0}, subtags{0x44602, 0, 0, 0}},       // kau: kr
+	{subtags{0x44803, 0, 0, 0}, subtags{0x12602, 0, 0, 0}},       // kaz: kk
+	{subtags{0x44b03, 0, 0, 0}, subtags{0x2d103, 0, 0, 0}},       // kdv: zkd
+	{subtags{0x44e03, 0, 0, 0}, subtags{0x45103, 0, 0, 0}},       // kgc: tdf
+	{subtags{0x45403, 0, 0, 0}, subtags{0x45703, 0, 0, 0}},       // kgd: ncq
+	{subtags{0x45a03, 0, 0, 0}, subtags{0x45d03, 0, 0, 0}},       // kgh: kml
+	{subtags{0x46003, 0, 0, 0}, subtags{0x46303, 0, 0, 0}},       // kgm: plu
+	{subtags{0x46603, 0, 0, 0}, subtags{0x25c02, 0, 0, 0}},       // khk: mn
+	{subtags{0x46903, 0, 0, 0}, subtags{0x11402, 0, 0, 0}},       // khm: km
+	{subtags{0x46c03, 0, 0, 0}, subtags{0x22b02, 0, 0, 0}},       // kik: ki
+	{subtags{0x46f03, 0, 0, 0}, subtags{0x2d402, 0, 0, 0}},       // kin: rw
+	{subtags{0x47203, 0, 0, 0}, subtags{0x47502, 0, 0, 0}},       // kir: ky
+	{subtags{0x47703, 0, 0, 0}, subtags{0x3f402, 0, 0, 0}},       // kmr: ku
+	{subtags{0x47a03, 0, 0, 0}, subtags{0x44602, 0, 0, 0}},       // knc: kr
+	{subtags{0x47d03, 0, 0, 0}, subtags{0x11e02, 0, 0, 0}},       // kng: kg
+	{subtags{0x48003, 0, 0, 0}, subtags{0x48303, 0, 0, 0}},       // koj: kwv
+	{subtags{0x48603, 0, 0, 0}, subtags{0x48902, 0, 0, 0}},       // kom: kv
+	{subtags{0x48b03, 0, 0, 0}, subtags{0x11e02, 0, 0, 0}},       // kon: kg
+	{subtags{0x48e03, 0, 0, 0}, subtags{0x38002, 0, 0, 0}},       // kor: ko
+	{subtags{0x49103, 0, 0, 0}, subtags{0x49403, 0, 0, 0}},       // kpp: jkm
+	{subtags{0x49703, 0, 0, 0}, subtags{0x48902, 0, 0, 0}},       // kpv: kv
+	{subtags{0x49a03, 0, 0, 0}, subtags{0x49d03, 0, 0, 0}},       // krm: bmf
+	{subtags{0x4a003, 0, 0, 0}, subtags{0x4a303, 0, 0, 0}},       // ktr: dtp
+	{subtags{0x4a603, 0, 0, 0}, subtags{0x42002, 0, 0, 0}},       // kua: kj
+	{subtags{0x4a903, 0, 0, 0}, subtags{0x3f402, 0, 0, 0}},       // kur: ku
+	{subtags{0x4ac03, 0, 0, 0}, subtags{0x4af03, 0, 0, 0}},       // kvs: gdj
+	{subtags{0x4b203, 0, 0, 0}, subtags{0x1c03, 0, 0, 0}},        // kwq: yam
+	{subtags{0x4b503, 0, 0, 0}, subtags{0x4b803, 0, 0, 0}},       // kxe: tvd
+	{subtags{0x4bb03, 0, 0, 0}, subtags{0x4be03, 0, 0, 0}},       // kxl: kru
+	{subtags{0x4c103, 0, 0, 0}, subtags{0x36d03, 0, 0, 0}},       // kzh: dgl
+	{subtags{0x4c403, 0, 0, 0}, subtags{0x4a303, 0, 0, 0}},       // kzj: dtp
+	{subtags{0x4c703, 0, 0, 0}, subtags{0x4a303, 0, 0, 0}},       // kzt: dtp
+	{subtags{0x4ca03, 0, 0, 0}, subtags{0x4cd03, 0, 0, 0}},       // lak: ksp
+	{subtags{0x4d003, 0, 0, 0}, subtags{0xf002, 0, 0, 0}},        // lao: lo
+	{subtags{0x4d303, 0, 0, 0}, subtags{0x14002, 0, 0, 0}},       // lat: la
+	{subtags{0x4d603, 0, 0, 0}, subtags{0x37802, 0, 0, 0}},       // lav: lv
+	{subtags{0x4d903, 0, 0, 0}, subtags{0x4dc03, 0, 0, 0}},       // lbk: bnc
+	{subtags{0x36f03, 0, 0, 0}, subtags{0x4df03, 0, 0, 0}},       // leg: enl
+	{subtags{0x4e203, 0, 0, 0}, subtags{0x4e503, 0, 0, 0}},       // lii: raq
+	{subtags{0x4e803, 0, 0, 0}, subtags{0xff02, 0, 0, 0}},        // lim: li
+	{subtags{0x40603, 0, 0, 0}, subtags{0x11702, 0, 0, 0}},       // lin: ln
+	{subtags{0x40f03, 0, 0, 0}, subtags{0x1202, 0, 0, 0}},        // lit: lt
+	{subtags{0x4eb03, 0, 0, 0}, subtags{0x38803, 0, 0, 0}},       // llo: ngt
+	{subtags{0x4ee03, 0, 0, 0}, subtags{0x4f103, 0, 0, 0}},       // lmm: rmx
+	{subtags{0x4f403, 0, 0, 0}, subtags{0x7b02, 0, 0, 0}},        // ltz: lb
+	{subtags{0x4f703, 0, 0, 0}, subtags{0x21b02, 0, 0, 0}},       // lub: lu
+	{subtags{0x4fa03, 0, 0, 0}, subtags{0xfb02, 0, 0, 0}},        // lug: lg
+	{subtags{0x4fd03, 0, 0, 0}, subtags{0x37802, 0, 0, 0}},       // lvs: lv
+	{subtags{0x50003, 0, 0, 0}, subtags{0x25602, 0, 0, 0}},       // mac: mk
+	{subtags{0x50303, 0, 0, 0}, subtags{0x17e02, 0, 0, 0}},       // mah: mh
+	{subtags{0x11503, 0, 0, 0}, subtags{0x45e02, 0, 0, 0}},       // mal: ml
+	{subtags{0x50603, 0, 0, 0}, subtags{0x1e02, 0, 0, 0}},        // mao: mi
+	{subtags{0x50903, 0, 0, 0}, subtags{0x24a02, 0, 0, 0}},       // mar: mr
+	{subtags{0x1a003, 0, 0, 0}, subtags{0x3c602, 0, 0, 0}},       // may: ms
+	{subtags{0x50c03, 0, 0, 0}, subtags{0x50f03, 0, 0, 0}},       // meg: cir
+	{subtags{0x51203, 0, 0, 0}, subtags{0x51503, 0, 0, 0}},       // mgx: jbk
+	{subtags{0x51803, 0, 0, 0}, subtags{0x51b03, 0, 0, 0}},       // mhr: chm
+	{subtags{0x51e03, 0, 0, 0}, subtags{0x25602, 0, 0, 0}},       // mkd: mk
+	{subtags{0x52103, 0, 0, 0}, subtags{0x51202, 0, 0, 0}},       // mlg: mg
+	{subtags{0x52403, 0, 0, 0}, subtags{0x52702, 0, 0, 0}},       // mlt: mt
+	{subtags{0x52903, 0, 0, 0}, subtags{0x52c03, 0, 0, 0}},       // mnt: wnn
+	{subtags{0x24302, 0, 0, 0}, subtags{0x52f02, 0, 0, 0}},       // mo: ro
+	{subtags{0x53103, 0, 0, 0}, subtags{0x53403, 0, 0, 0}},       // mof: xnt
+	{subtags{0x53703, 0, 0, 0}, subtags{0x52f02, 0, 0, 0}},       // mol: ro
+	{subtags{0x53a03, 0, 0, 0}, subtags{0x25c02, 0, 0, 0}},       // mon: mn
+	{subtags{0x53d03, 0, 0, 0}, subtags{0x54003, 0, 0, 0}},       // mrd: mgp
+	{subtags{0x54303, 0, 0, 0}, subtags{0x1e02, 0, 0, 0}},        // mri: mi
+	{subtags{0x54603, 0, 0, 0}, subtags{0x3c602, 0, 0, 0}},       // msa: ms
+	{subtags{0x54903, 0, 0, 0}, subtags{0x54c03, 0, 0, 0}},       // mst: mry
+	{subtags{0x54f03, 0, 0, 0}, subtags{0x55203, 0, 0, 0}},       // mup: raj
+	{subtags{0x55503, 0, 0, 0}, subtags{0x2a303, 0, 0, 0}},       // mwd: dmw
+	{subtags{0x55803, 0, 0, 0}, subtags{0x35103, 0, 0, 0}},       // mwj: vaj
+	{subtags{0x55b03, 0, 0, 0}, subtags{0x21602, 0, 0, 0}},       // mya: my
+	{subtags{0x55e03, 0, 0, 0}, subtags{0x56103, 0, 0, 0}},       // myd: aog
+	{subtags{0x56403, 0, 0, 0}, subtags{0x54c03, 0, 0, 0}},       // myt: mry
+	{subtags{0x56703, 0, 0, 0}, subtags{0x56a03, 0, 0, 0}},       // nad: xny
+	{subtags{0x56d03, 0, 0, 0}, subtags{0x5502, 0, 0, 0}},        // nau: na
+	{subtags{0x57003, 0, 0, 0}, subtags{0x6002, 0, 0, 0}},        // nav: nv
+	{subtags{0x57303, 0, 0, 0}, subtags{0x57603, 0, 0, 0}},       // nbf: nru
+	{subtags{0x57903, 0, 0, 0}, subtags{0x25f02, 0, 0, 0}},       // nbl: nr
+	{subtags{0x57c03, 0, 0, 0}, subtags{0x57f03, 0, 0, 0}},       // nbx: gll
+	{subtags{0x58203, 0, 0, 0}, subtags{0x58503, 0, 0, 0}},       // ncp: kdz
+	{subtags{0x58803, 0, 0, 0}, subtags{0x4002, 0, 0, 0}},        // nde: nd
+	{subtags{0x58b03, 0, 0, 0}, subtags{0x5202, 0, 0, 0}},        // ndo: ng
+	{subtags{0x58e03, 0, 0, 0}, subtags{0x3602, 0, 0, 0}},        // nep: ne
+	{subtags{0x59103, 0, 0, 0}, subtags{0x7a02, 0, 0, 0}},        // nld: nl
+	{subtags{0x59403, 0, 0, 0}, subtags{0x59703, 0, 0, 0}},       // nln: azd
+	{subtags{0x59a03, 0, 0, 0}, subtags{0x59d03, 0, 0, 0}},       // nlr: nrk
+	{subtags{0x5a003, 0, 0, 0}, subtags{0x2d02, 0, 0, 0}},        // nno: nn
+	{subtags{0x7e03, 0, 0, 0}, subtags{0x5a303, 0, 0, 0}},        // nns: nbr
+	{subtags{0x5a603, 0, 0, 0}, subtags{0x5a903, 0, 0, 0}},       // nnx: ngv
+	{subtags{0x5ac03, 0, 0, 0}, subtags{0x2f02, 0, 0, 0}},        // nob: nb
+	{subtags{0x5af03, 0, 0, 0}, subtags{0x5b203, 0, 0, 0}},       // nom: cbr
+	{subtags{0x5b503, 0, 0, 0}, subtags{0x5b803, 0, 0, 0}},       // noo: dtd
+	{subtags{0x11a03, 0, 0, 0}, subtags{0x7402, 0, 0, 0}},        // nor: no
+	{subtags{0x5bb03, 0, 0, 0}, subtags{0x3602, 0, 0, 0}},        // npi: ne
+	{subtags{0x5be03, 0, 0, 0}, subtags{0x5c103, 0, 0, 0}},       // nte: eko
+	{subtags{0x5c403, 0, 0, 0}, subtags{0x26e03, 0, 0, 0}},       // nts: pij
+	{subtags{0x5c703, 0, 0, 0}, subtags{0x5ca03, 0, 0, 0}},       // nxu: bpp
+	{subtags{0x5cd03, 0, 0, 0}, subtags{0x11802, 0, 0, 0}},       // nya: ny
+	{subtags{0x5d003, 0, 0, 0}, subtags{0x7502, 0, 0, 0}},        // oci: oc
+	{subtags{0x5d303, 0, 0, 0}, subtags{0xf102, 0, 0, 0}},        // ojg: oj
+	{subtags{0x5d603, 0, 0, 0}, subtags{0xf102, 0, 0, 0}},        // oji: oj
+	{subtags{0x5d903, 0, 0, 0}, subtags{0x11b02, 0, 0, 0}},       // ori: or
+	{subtags{0x5dc03, 0, 0, 0}, subtags{0x24402, 0, 0, 0}},       // orm: om
+	{subtags{0x5df03, 0, 0, 0}, subtags{0x11b02, 0, 0, 0}},       // ory: or
+	{subtags{0xe903, 0, 0, 0}, subtags{0xe902, 0, 0, 0}},         // oss: os
+	{subtags{0x5e203, 0, 0, 0}, subtags{0x35103, 0, 0, 0}},       // oun: vaj
+	{subtags{0x5e503, 0, 0, 0}, subtags{0x15902, 0, 0, 0}},       // pan: pa
+	{subtags{0x5e803, 0, 0, 0}, subtags{0x5eb03, 0, 0, 0}},       // pat: kxr
+	{subtags{0x13303, 0, 0, 0}, subtags{0xd102, 0, 0, 0}},        // pbu: ps
+	{subtags{0x5ee03, 0, 0, 0}, subtags{0x56803, 0, 0, 0}},       // pcr: adx
+	{subtags{0x5f103, 0, 0, 0}, subtags{0xf02, 0, 0, 0}},         // per: fa
+	{subtags{0x5f403, 0, 0, 0}, subtags{0xf02, 0, 0, 0}},         // pes: fa
+	{subtags{0x5f703, 0, 0, 0}, subtags{0x26e02, 0, 0, 0}},       // pli: pi
+	{subtags{0x5fa03, 0, 0, 0}, subtags{0x51202, 0, 0, 0}},       // plt: mg
+	{subtags{0x5fd03, 0, 0, 0}, subtags{0x60003, 0, 0, 0}},       // pmc: huw
+	{subtags{0x60303, 0, 0, 0}, subtags{0x60603, 0, 0, 0}},       // pmk: crr
+	{subtags{0x60903, 0, 0, 0}, subtags{0x60c03, 0, 0, 0}},       // pmu: phr
+	{subtags{0x60f03, 0, 0, 0}, subtags{0x61203, 0, 0, 0}},       // pnb: lah
+	{subtags{0x61503, 0, 0, 0}, subtags{0x13b02, 0, 0, 0}},       // pol: pl
+	{subtags{0x61803, 0, 0, 0}, subtags{0x61b02, 0, 0, 0}},       // por: pt
+	{subtags{0x61d03, 0, 0, 0}, subtags{0x62003, 0, 0, 0}},       // ppa: bfy
+	{subtags{0x62303, 0, 0, 0}, subtags{0x62603, 0, 0, 0}},       // ppr: lcq
+	{subtags{0x62903, 0, 0, 0}, subtags{0x11f02, 0, 0, 0}},       // prp: gu
+	{subtags{0x62c03, 0, 0, 0}, subtags{0xf02, 0, 0x2d602, 0}},   // prs: fa-AF
+	{subtags{0x62f03, 0, 0, 0}, subtags{0x63203, 0, 0, 0}},       // pry: prt
+	{subtags{0x63503, 0, 0, 0}, subtags{0xd102, 0, 0, 0}},        // pus: ps
+	{subtags{0x63803, 0, 0, 0}, subtags{0x63b03, 0, 0, 0}},       // puz: pub
+	{subtags{0x63e03, 0, 0, 0}, subtags{0x27202, 0, 0, 0}},       // que: qu
+	{subtags{0x64103, 0, 0, 0}, subtags{0x27202, 0, 0, 0}},       // quz: qu
+	{subtags{0x64403, 0, 0, 0}, subtags{0x64703, 0, 0, 0}},       // rmr: emx
+	{subtags{0x64a03, 0, 0, 0}, subtags{0x52f03, 0, 0, 0}},       // rmy: rom
+	{subtags{0x64d03, 0, 0, 0}, subtags{0x18702, 0, 0, 0}},       // roh: rm
+	{subtags{0x65003, 0, 0, 0}, subtags{0x52f02, 0, 0, 0}},       // ron: ro
+	{subtags{0x65303, 0, 0, 0}, subtags{0x52f02, 0, 0, 0}},       // rum: ro
+	{subtags{0x57703, 0, 0, 0}, subtags{0x13602, 0, 0, 0}},       // run: rn
+	{subtags{0x65603, 0, 0, 0}, subtags{0x4bf02, 0, 0, 0}},       // rus: ru
+	{subtags{0x65903, 0, 0, 0}, subtags{0x2a02, 0, 0, 0}},        // sag: sg
+	{subtags{0x65c03, 0, 0, 0}, subtags{0xe202, 0, 0, 0}},        // san: sa
+	{subtags{0x65f03, 0, 0, 0}, subtags{0x66203, 0, 0, 0}},       // sap: aqt
+	{subtags{0x66503, 0, 0, 0}, subtags{0x66803, 0, 0, 0}},       // sca: hle
+	{subtags{0x66b03, 0, 0, 0}, subtags{0xd202, 0, 0, 0}},        // scc: sr
+	{subtags{0x66e03, 0, 0, 0}, subtags{0x3d002, 0, 0, 0}},       // scr: hr
+	{subtags{0x67103, 0, 0, 0}, subtags{0x67403, 0, 0, 0}},       // sgl: isk
+	{subtags{0x10102, 0, 0, 0}, subtags{0xd202, 0x3ac04, 0, 0}},  // sh: sr-Latn
+	{subtags{0x67703, 0, 0, 0}, subtags{0x67a03, 0, 0, 0}},       // shl: mrh
+	{subtags{0x67d03, 0, 0, 0}, subtags{0xcd02, 0, 0, 0}},        // sin: si
+	{subtags{0x68003, 0, 0, 0}, subtags{0x42903, 0, 0, 0}},       // skk: oyb
+	{subtags{0x68303, 0, 0, 0}, subtags{0x11d02, 0, 0, 0}},       // slk: sk
+	{subtags{0x68603, 0, 0, 0}, subtags{0x11d02, 0, 0, 0}},       // slo: sk
+	{subtags{0x68903, 0, 0, 0}, subtags{0x9802, 0, 0, 0}},        // slv: sl
+	{subtags{0x68c03, 0, 0, 0}, subtags{0x68f03, 0, 0, 0}},       // smd: kmb
+	{subtags{0x69203, 0, 0, 0}, subtags{0x4802, 0, 0, 0}},        // sme: se
+	{subtags{0x69503, 0, 0, 0}, subtags{0x19002, 0, 0, 0}},       // smo: sm
+	{subtags{0x69803, 0, 0, 0}, subtags{0x8e02, 0, 0, 0}},        // sna: sn
+	{subtags{0x69b03, 0, 0, 0}, subtags{0x20403, 0, 0, 0}},       // snb: iba
+	{subtags{0x69e03, 0, 0, 0}, subtags{0x18a02, 0, 0, 0}},       // snd: sd
+	{subtags{0x6a103, 0, 0, 0}, subtags{0x6a102, 0, 0, 0}},       // som: so
+	{subtags{0x6a403, 0, 0, 0}, subtags{0x30b02, 0, 0, 0}},       // sot: st
+	{subtags{0x6a703, 0, 0, 0}, subtags{0x22e02, 0, 0, 0}},       // spa: es
+	{subtags{0x6aa03, 0, 0, 0}, subtags{0x6ad03, 0, 0, 0}},       // spy: kln
+	{subtags{0x6b003, 0, 0, 0}, subtags{0x17802, 0, 0, 0}},       // sqi: sq
+	{subtags{0x6b303, 0, 0, 0}, subtags{0x22f02, 0, 0, 0}},       // src: sc
+	{subtags{0x6b603, 0, 0, 0}, subtags{0x22f02, 0, 0, 0}},       // srd: sc
+	{subtags{0x6b903, 0, 0, 0}, subtags{0xd202, 0, 0, 0}},        // srp: sr
+	{subtags{0x6bc03, 0, 0, 0}, subtags{0x9c02, 0, 0, 0}},        // ssw: ss
+	{subtags{0x6bf03, 0, 0, 0}, subtags{0x4ae03, 0, 0, 0}},       // sul: sgd
+	{subtags{0x6c203, 0, 0, 0}, subtags{0x6c503, 0, 0, 0}},       // sum: ulw
+	{subtags{0x6a03, 0, 0, 0}, subtags{0x1502, 0, 0, 0}},         // sun: su
+	{subtags{0x6c803, 0, 0, 0}, subtags{0xd602, 0, 0, 0}},        // swa: sw
+	{subtags{0x6cb03, 0, 0, 0}, subtags{0xd602, 0, 0x6ce02, 0}},  // swc: sw-CD
+	{subtags{0x6d003, 0, 0, 0}, subtags{0x6d302, 0, 0, 0}},       // swe: sv
+	{subtags{0x6d503, 0, 0, 0}, subtags{0xd602, 0, 0, 0}},        // swh: sw
+	{subtags{0x6d803, 0, 0, 0}, subtags{0x6db03, 0, 0, 0}},       // szd: umi
+	{subtags{0x6de03, 0, 0, 0}, subtags{0x6e102, 0, 0, 0}},       // tah: ty
+	{subtags{0x6e303, 0, 0, 0}, subtags{0x2, 0, 0, 0}},           // tam: ta
+	{subtags{0x6e603, 0, 0, 0}, subtags{0x1302, 0, 0, 0}},        // tat: tt
+	{subtags{0x6e903, 0, 0, 0}, subtags{0x4a303, 0, 0, 0}},       // tdu: dtp
+	{subtags{0x6ec03, 0, 0, 0}, subtags{0x30c02, 0, 0, 0}},       // tel: te
+	{subtags{0x6ef03, 0, 0, 0}, subtags{0x6f203, 0, 0, 0}},       // tgg: bjp
+	{subtags{0x6f503, 0, 0, 0}, subtags{0x10402, 0, 0, 0}},       // tgk: tg
+	{subtags{0x6f803, 0, 0, 0}, subtags{0x6fb03, 0, 0, 0}},       // tgl: fil
+	{subtags{0x3a503, 0, 0, 0}, subtags{0x2dc02, 0, 0, 0}},       // tha: th
+	{subtags{0x6fe03, 0, 0, 0}, subtags{0x70103, 0, 0, 0}},       // thc: tpo
+	{subtags{0x70403, 0, 0, 0}, subtags{0x4d203, 0, 0, 0}},       // thw: ola
+	{subtags{0x70703, 0, 0, 0}, subtags{0x42903, 0, 0, 0}},       // thx: oyb
+	{subtags{0x70a03, 0, 0, 0}, subtags{0xf702, 0, 0, 0}},        // tib: bo
+	{subtags{0x70d03, 0, 0, 0}, subtags{0x2b403, 0, 0, 0}},       // tid: itd
+	{subtags{0x71003, 0, 0, 0}, subtags{0x71303, 0, 0, 0}},       // tie: ras
+	{subtags{0x71603, 0, 0, 0}, subtags{0x38a02, 0, 0, 0}},       // tir: ti
+	{subtags{0x71903, 0, 0, 0}, subtags{0x71c03, 0, 0, 0}},       // tkk: twm
+	{subtags{0x2702, 0, 0, 0}, subtags{0x6fb03, 0, 0, 0}},        // tl: fil
+	{subtags{0x71f03, 0, 0, 0}, subtags{0x72203, 0, 0, 0}},       // tlw: weo
+	{subtags{0x72503, 0, 0, 0}, subtags{0x72803, 0, 0, 0}},       // tmk: tdg
+	{subtags{0x72b03, 0, 0, 0}, subtags{0x72e03, 0, 0, 0}},       // tmp: tyj
+	{subtags{0x73103, 0, 0, 0}, subtags{0x73403, 0, 0, 0}},       // tne: kak
+	{subtags{0x73703, 0, 0, 0}, subtags{0xf02, 0, 0x2d602, 0}},   // tnf: fa-AF
+	{subtags{0x73a03, 0, 0, 0}, subtags{0x73a02, 0, 0, 0}},       // ton: to
+	{subtags{0x73d03, 0, 0, 0}, subtags{0x74003, 0, 0, 0}},       // tpw: tpn
+	{subtags{0x74303, 0, 0, 0}, subtags{0x74603, 0, 0, 0}},       // tsf: taj
+	{subtags{0x5c503, 0, 0, 0}, subtags{0x3ae02, 0, 0, 0}},       // tsn: tn
+	{subtags{0x74903, 0, 0, 0}, subtags{0x1402, 0, 0, 0}},        // tso: ts
+	{subtags{0x74c03, 0, 0, 0}, subtags{0x74f03, 0, 0, 0}},       // ttq: tmh
+	{subtags{0x75203, 0, 0, 0}, subtags{0x44202, 0, 0, 0}},       // tuk: tk
+	{subtags{0x75503, 0, 0, 0}, subtags{0x4a102, 0, 0, 0}},       // tur: tr
+	{subtags{0x4402, 0, 0, 0}, subtags{0x402, 0, 0, 0}},          // tw: ak
+	{subtags{0x75803, 0, 0, 0}, subtags{0x402, 0, 0, 0}},         // twi: ak
+	{subtags{0x75b03, 0, 0, 0}, subtags{0x36202, 0, 0, 0}},       // uig: ug
+	{subtags{0x44503, 0, 0, 0}, subtags{0x44502, 0, 0, 0}},       // ukr: uk
+	{subtags{0x6c303, 0, 0, 0}, subtags{0x75e03, 0, 0, 0}},       // umu: del
+	{subtags{0x5e303, 0, 0, 0}, subtags{0x76103, 0, 0, 0}},       // unp: wro
+	{subtags{0x76403, 0, 0, 0}, subtags{0x76703, 0, 0, 0}},       // uok: ema
+	{subtags{0x76a03, 0, 0, 0}, subtags{0x13502, 0, 0, 0}},       // urd: ur
+	{subtags{0x76d03, 0, 0, 0}, subtags{0x39902, 0, 0, 0}},       // uzb: uz
+	{subtags{0x77003, 0, 0, 0}, subtags{0x39902, 0, 0, 0}},       // uzn: uz
+	{subtags{0x77303, 0, 0, 0}, subtags{0x19c02, 0, 0, 0}},       // ven: ve
+	{subtags{0x77603, 0, 0, 0}, subtags{0x77602, 0, 0, 0}},       // vie: vi
+	{subtags{0x77903, 0, 0, 0}, subtags{0x1be02, 0, 0, 0}},       // vol: vo
+	{subtags{0x77c03, 0, 0, 0}, subtags{0x27d02, 0, 0, 0}},       // wel: cy
+	{subtags{0x77f03, 0, 0, 0}, subtags{0x78203, 0, 0, 0}},       // wgw: wgb
+	{subtags{0x78503, 0, 0, 0}, subtags{0x78803, 0, 0, 0}},       // wit: nol
+	{subtags{0x78b03, 0, 0, 0}, subtags{0x78e03, 0, 0, 0}},       // wiw: nwo
+	{subtags{0x79103, 0, 0, 0}, subtags{0x6c902, 0, 0, 0}},       // wln: wa
+	{subtags{0x79403, 0, 0, 0}, subtags{0x78f02, 0, 0, 0}},       // wol: wo
+	{subtags{0x79703, 0, 0, 0}, subtags{0x79a03, 0, 0, 0}},       // xba: cax
+	{subtags{0x79d03, 0, 0, 0}, subtags{0x3c902, 0, 0, 0}},       // xho: xh
+	{subtags{0x12903, 0, 0, 0}, subtags{0x7a003, 0, 0, 0}},       // xia: acn
+	{subtags{0x7a303, 0, 0, 0}, subtags{0x7a603, 0, 0, 0}},       // xkh: waw
+	{subtags{0x7a903, 0, 0, 0}, subtags{0x7ac03, 0, 0, 0}},       // xpe: kpe
+	{subtags{0x7af03, 0, 0, 0}, subtags{0x2a303, 0, 0, 0}},       // xrq: dmw
+	{subtags{0x7b203, 0, 0, 0}, subtags{0x7b503, 0, 0, 0}},       // xsj: suj
+	{subtags{0x7b803, 0, 0, 0}, subtags{0x58903, 0, 0, 0}},       // xsl: den
+	{subtags{0x7bb03, 0, 0, 0}, subtags{0x7be03, 0, 0, 0}},       // xss: zko
+	{subtags{0x7c103, 0, 0, 0}, subtags{0x22a03, 0, 0, 0}},       // ybd: rki
+	{subtags{0x7c403, 0, 0, 0}, subtags{0x42e02, 0, 0, 0}},       // ydd: yi
+	{subtags{0x7c703, 0, 0, 0}, subtags{0x7ca03, 0, 0, 0}},       // yen: ynq
+	{subtags{0x7cd03, 0, 0, 0}, subtags{0x42e02, 0, 0, 0}},       // yid: yi
+	{subtags{0x7d003, 0, 0, 0}, subtags{0x7d303, 0, 0, 0}},       // yiy: yrm
+	{subtags{0x19f03, 0, 0, 0}, subtags{0x7d603, 0, 0, 0}},       // yma: lrr
+	{subtags{0x7d903, 0, 0, 0}, subtags{0x52703, 0, 0, 0}},       // ymt: mtm
+	{subtags{0x7dc03, 0, 0, 0}, subtags{0x7df03, 0, 0, 0}},       // yol: enm
+	{subtags{0x7e203, 0, 0, 0}, subtags{0x5e102, 0, 0, 0}},       // yor: yo
+	{subtags{0x7e503, 0, 0, 0}, subtags{0x7e803, 0, 0, 0}},       // yos: zom
+	{subtags{0x7eb03, 0, 0, 0}, subtags{0x7ee03, 0, 0, 0}},       // yuu: yug
+	{subtags{0x7f103, 0, 0, 0}, subtags{0x7f403, 0, 0, 0}},       // zai: zap
+	{subtags{0x7f703, 0, 0, 0}, subtags{0x15302, 0, 0, 0}},       // zha: za
+	{subtags{0x7fa03, 0, 0, 0}, subtags{0x2002, 0, 0, 0}},        // zho: zh
+	{subtags{0x7fd03, 0, 0, 0}, subtags{0x80003, 0, 0, 0}},       // zir: scv
+	{subtags{0x80303, 0, 0, 0}, subtags{0x80603, 0, 0, 0}},       // zkb: kjh
+	{subtags{0x80903, 0, 0, 0}, subtags{0x3c602, 0, 0, 0}},       // zsm: ms
+	{subtags{0x80c03, 0, 0, 0}, subtags{0x80c02, 0, 0, 0}},       // zul: zu
+	{subtags{0x80f03, 0, 0, 0}, subtags{0x15302, 0, 0, 0}},       // zyb: za
+	{subtags{0, 0x81204, 0, 0}, subtags{0, 0x81604, 0, 0}},       // und-Qaai: und-Zinh
+	{subtags{0, 0, 0x81a03, 0}, subtags{0, 0, 0x2d602, 0}},       // und-004: und-AF
+	{subtags{0, 0, 0x81d03, 0}, subtags{0, 0, 0x82002, 0}},       // und-008: und-AL
+	{subtags{0, 0, 0x82203, 0}, subtags{0, 0, 0x82502, 0}},       // und-010: und-AQ
+	{subtags{0, 0, 0x82703, 0}, subtags{0, 0, 0x82a02, 0}},       // und-012: und-DZ
+	{subtags{0, 0, 0x82c03, 0}, subtags{0, 0, 0x82f02, 0}},       // und-016: und-AS
+	{subtags{0, 0, 0x83103, 0}, subtags{0, 0, 0x83402, 0}},       // und-020: und-AD
+	{subtags{0, 0, 0x83603, 0}, subtags{0, 0, 0x83902, 0}},       // und-024: und-AO
+	{subtags{0, 0, 0x83b03, 0}, subtags{0, 0, 0x83e02, 0}},       // und-028: und-AG
+	{subtags{0, 0, 0x84003, 0}, subtags{0, 0, 0x84302, 0}},       // und-031: und-AZ
+	{subtags{0, 0, 0x84503, 0}, subtags{0, 0, 0x84802, 0}},       // und-032: und-AR
+	{subtags{0, 0, 0x84a03, 0}, subtags{0, 0, 0x84d02, 0}},       // und-036: und-AU
+	{subtags{0, 0, 0x81b03, 0}, subtags{0, 0, 0x84f02, 0}},       // und-040: und-AT
+	{subtags{0, 0, 0x85103, 0}, subtags{0, 0, 0x85402, 0}},       // und-044: und-BS
+	{subtags{0, 0, 0x85603, 0}, subtags{0, 0, 0x85902, 0}},       // und-048: und-BH
+	{subtags{0, 0, 0x85b03, 0}, subtags{0, 0, 0x85e02, 0}},       // und-050: und-BD
+	{subtags{0, 0, 0x86003, 0}, subtags{0, 0, 0x86302, 0}},       // und-051: und-AM
+	{subtags{0, 0, 0x86503, 0}, subtags{0, 0, 0x86802, 0}},       // und-052: und-BB
+	{subtags{0, 0, 0x86a03, 0}, subtags{0, 0, 0x86d02, 0}},       // und-056: und-BE
+	{subtags{0, 0, 0x86f03, 0}, subtags{0, 0, 0x87202, 0}},       // und-060: und-BM
+	{subtags{0, 0, 0x87403, 0}, subtags{0, 0, 0x87707, 0}},       // und-062: und-034, 143
+	{subtags{0, 0, 0x87e03, 0}, subtags{0, 0, 0x88102, 0}},       // und-064: und-BT
+	{subtags{0, 0, 0x88303, 0}, subtags{0, 0, 0x88602, 0}},       // und-068: und-BO
+	{subtags{0, 0, 0x88803, 0}, subtags{0, 0, 0x88b02, 0}},       // und-070: und-BA
+	{subtags{0, 0, 0x88d03, 0}, subtags{0, 0, 0x89002, 0}},       // und-072: und-BW
+	{subtags{0, 0, 0x89203, 0}, subtags{0, 0, 0x89502, 0}},       // und-074: und-BV
+	{subtags{0, 0, 0x89703, 0}, subtags{0, 0, 0x8602, 0}},        // und-076: und-BR
+	{subtags{0, 0, 0x89a03, 0}, subtags{0, 0, 0x89d02, 0}},       // und-084: und-BZ
+	{subtags{0, 0, 0x89f03, 0}, subtags{0, 0, 0x8a202, 0}},       // und-086: und-IO
+	{subtags{0, 0, 0x8a403, 0}, subtags{0, 0, 0x8a702, 0}},       // und-090: und-SB
+	{subtags{0, 0, 0x8a903, 0}, subtags{0, 0, 0x8ac02, 0}},       // und-092: und-VG
+	{subtags{0, 0, 0x8ae03, 0}, subtags{0, 0, 0x8b102, 0}},       // und-096: und-BN
+	{subtags{0, 0, 0x8b303, 0}, subtags{0, 0, 0x8b602, 0}},       // und-100: und-BG
+	{subtags{0, 0, 0x8b803, 0}, subtags{0, 0, 0x8bb02, 0}},       // und-104: und-MM
+	{subtags{0, 0, 0x8bd03, 0}, subtags{0, 0, 0x8c002, 0}},       // und-108: und-BI
+	{subtags{0, 0, 0x8c203, 0}, subtags{0, 0, 0x8c502, 0}},       // und-112: und-BY
+	{subtags{0, 0, 0x8c703, 0}, subtags{0, 0, 0x8ca02, 0}},       // und-116: und-KH
+	{subtags{0, 0, 0x8cc03, 0}, subtags{0, 0, 0x8cf02, 0}},       // und-120: und-CM
+	{subtags{0, 0, 0x8d103, 0}, subtags{0, 0, 0x8d402, 0}},       // und-124: und-CA
+	{subtags{0, 0, 0x8d603, 0}, subtags{0, 0, 0x8d902, 0}},       // und-132: und-CV
+	{subtags{0, 0, 0x8db03, 0}, subtags{0, 0, 0x8de02, 0}},       // und-136: und-KY
+	{subtags{0, 0, 0x8e003, 0}, subtags{0, 0, 0x8e302, 0}},       // und-140: und-CF
+	{subtags{0, 0, 0x8e503, 0}, subtags{0, 0, 0x8e802, 0}},       // und-144: und-LK
+	{subtags{0, 0, 0x8ea03, 0}, subtags{0, 0, 0x8ed02, 0}},       // und-148: und-TD
+	{subtags{0, 0, 0x8ef03, 0}, subtags{0, 0, 0x8f202, 0}},       // und-152: und-CL
+	{subtags{0, 0, 0x8f403, 0}, subtags{0, 0, 0x8f702, 0}},       // und-156: und-CN
+	{subtags{0, 0, 0x8f903, 0}, subtags{0, 0, 0x8fc02, 0}},       // und-158: und-TW
+	{subtags{0, 0, 0x8fe03, 0}, subtags{0, 0, 0x90102, 0}},       // und-162: und-CX
+	{subtags{0, 0, 0x90303, 0}, subtags{0, 0, 0x90602, 0}},       // und-166: und-CC
+	{subtags{0, 0, 0x90803, 0}, subtags{0, 0, 0x8b02, 0}},        // und-170: und-CO
+	{subtags{0, 0, 0x90b03, 0}, subtags{0, 0, 0x90e23, 0}},       // und-172: und-RU, AM, AZ, BY, GE, KG, KZ, MD, TJ, TM, UA, UZ
+	{subtags{0, 0, 0x93103, 0}, subtags{0, 0, 0x93402, 0}},       // und-174: und-KM
+	{subtags{0, 0, 0x93603, 0}, subtags{0, 0, 0x93902, 0}},       // und-175: und-YT
+	{subtags{0, 0, 0x93b03, 0}, subtags{0, 0, 0x93e02, 0}},       // und-178: und-CG
+	{subtags{0, 0, 0x94003, 0}, subtags{0, 0, 0x6ce02, 0}},       // und-180: und-CD
+	{subtags{0, 0, 0x94303, 0}, subtags{0, 0, 0x94602, 0}},       // und-184: und-CK
+	{subtags{0, 0, 0x94803, 0}, subtags{0, 0, 0x94b02, 0}},       // und-188: und-CR
+	{subtags{0, 0, 0x94d03, 0}, subtags{0, 0, 0x95002, 0}},       // und-191: und-HR
+	{subtags{0, 0, 0x95203, 0}, subtags{0, 0, 0x95502, 0}},       // und-192: und-CU
+	{subtags{0, 0, 0x95703, 0}, subtags{0, 0, 0x95a02, 0}},       // und-196: und-CY
+	{subtags{0, 0, 0x95c03, 0}, subtags{0, 0, 0x95f05, 0}},       // und-200: und-CZ, SK
+	{subtags{0, 0, 0x87603, 0}, subtags{0, 0, 0x95f02, 0}},       // und-203: und-CZ
+	{subtags{0, 0, 0x96403, 0}, subtags{0, 0, 0x96702, 0}},       // und-204: und-BJ
+	{subtags{0, 0, 0x96903, 0}, subtags{0, 0, 0x9502, 0}},        // und-208: und-DK
+	{subtags{0, 0, 0x96c03, 0}, subtags{0, 0, 0x96f02, 0}},       // und-212: und-DM
+	{subtags{0, 0, 0x97103, 0}, subtags{0, 0, 0x97402, 0}},       // und-214: und-DO
+	{subtags{0, 0, 0x97603, 0}, subtags{0, 0, 0x97902, 0}},       // und-218: und-EC
+	{subtags{0, 0, 0x97b03, 0}, subtags{0, 0, 0x97e02, 0}},       // und-222: und-SV
+	{subtags{0, 0, 0x98003, 0}, subtags{0, 0, 0x98302, 0}},       // und-226: und-GQ
+	{subtags{0, 0, 0x98503, 0}, subtags{0, 0, 0x98802, 0}},       // und-230: und-ET
+	{subtags{0, 0, 0x98a03, 0}, subtags{0, 0, 0x98802, 0}},       // und-231: und-ET
+	{subtags{0, 0, 0x98d03, 0}, subtags{0, 0, 0x99002, 0}},       // und-232: und-ER
+	{subtags{0, 0, 0x99203, 0}, subtags{0, 0, 0x99502, 0}},       // und-233: und-EE
+	{subtags{0, 0, 0x99703, 0}, subtags{0, 0, 0x99a02, 0}},       // und-234: und-FO
+	{subtags{0, 0, 0x99c03, 0}, subtags{0, 0, 0x99f02, 0}},       // und-238: und-FK
+	{subtags{0, 0, 0x9a103, 0}, subtags{0, 0, 0x9a402, 0}},       // und-239: und-GS
+	{subtags{0, 0, 0x9a603, 0}, subtags{0, 0, 0x9a902, 0}},       // und-242: und-FJ
+	{subtags{0, 0, 0x9ab03, 0}, subtags{0, 0, 0x9ae02, 0}},       // und-246: und-FI
+	{subtags{0, 0, 0x9b003, 0}, subtags{0, 0, 0x9b302, 0}},       // und-248: und-AX
+	{subtags{0, 0, 0x9b503, 0}, subtags{0, 0, 0x9f02, 0}},        // und-249: und-FR
+	{subtags{0, 0, 0x9b803, 0}, subtags{0, 0, 0x9f02, 0}},        // und-250: und-FR
+	{subtags{0, 0, 0x9bb03, 0}, subtags{0, 0, 0x9be02, 0}},       // und-254: und-GF
+	{subtags{0, 0, 0x9c003, 0}, subtags{0, 0, 0x9c302, 0}},       // und-258: und-PF
+	{subtags{0, 0, 0x9c503, 0}, subtags{0, 0, 0x9c802, 0}},       // und-260: und-TF
+	{subtags{0, 0, 0x9ca03, 0}, subtags{0, 0, 0x9cd02, 0}},       // und-262: und-DJ
+	{subtags{0, 0, 0x9cf03, 0}, subtags{0, 0, 0x9d202, 0}},       // und-266: und-GA
+	{subtags{0, 0, 0x9d403, 0}, subtags{0, 0, 0x91a02, 0}},       // und-268: und-GE
+	{subtags{0, 0, 0x9d703, 0}, subtags{0, 0, 0x9da02, 0}},       // und-270: und-GM
+	{subtags{0, 0, 0x9dc03, 0}, subtags{0, 0, 0x9df02, 0}},       // und-275: und-PS
+	{subtags{0, 0, 0x9e103, 0}, subtags{0, 0, 0x9002, 0}},        // und-276: und-DE
+	{subtags{0, 0, 0x9e403, 0}, subtags{0, 0, 0x9002, 0}},        // und-278: und-DE
+	{subtags{0, 0, 0x9e703, 0}, subtags{0, 0, 0x9002, 0}},        // und-280: und-DE
+	{subtags{0, 0, 0x9ea03, 0}, subtags{0, 0, 0x9ed02, 0}},       // und-288: und-GH
+	{subtags{0, 0, 0x9ef03, 0}, subtags{0, 0, 0x9f202, 0}},       // und-292: und-GI
+	{subtags{0, 0, 0x9f403, 0}, subtags{0, 0, 0x9f702, 0}},       // und-296: und-KI
+	{subtags{0, 0, 0x9f903, 0}, subtags{0, 0, 0xa702, 0}},        // und-300: und-GR
+	{subtags{0, 0, 0x9fc03, 0}, subtags{0, 0, 0x9ff02, 0}},       // und-304: und-GL
+	{subtags{0, 0, 0xa0103, 0}, subtags{0, 0, 0xa0402, 0}},       // und-308: und-GD
+	{subtags{0, 0, 0x98b03, 0}, subtags{0, 0, 0xa0602, 0}},       // und-312: und-GP
+	{subtags{0, 0, 0xa0803, 0}, subtags{0, 0, 0xa0b02, 0}},       // und-316: und-GU
+	{subtags{0, 0, 0xa0d03, 0}, subtags{0, 0, 0xa1002, 0}},       // und-320: und-GT
+	{subtags{0, 0, 0xa1203, 0}, subtags{0, 0, 0xa1502, 0}},       // und-324: und-GN
+	{subtags{0, 0, 0xa1703, 0}, subtags{0, 0, 0xa1a02, 0}},       // und-328: und-GY
+	{subtags{0, 0, 0xa1c03, 0}, subtags{0, 0, 0xa1f02, 0}},       // und-332: und-HT
+	{subtags{0, 0, 0xa2103, 0}, subtags{0, 0, 0xa2402, 0}},       // und-334: und-HM
+	{subtags{0, 0, 0xa2603, 0}, subtags{0, 0, 0xa2902, 0}},       // und-336: und-VA
+	{subtags{0, 0, 0xa2b03, 0}, subtags{0, 0, 0xa2e02, 0}},       // und-340: und-HN
+	{subtags{0, 0, 0xa3003, 0}, subtags{0, 0, 0xa3302, 0}},       // und-344: und-HK
+	{subtags{0, 0, 0xa3503, 0}, subtags{0, 0, 0xa3802, 0}},       // und-348: und-HU
+	{subtags{0, 0, 0xa3a03, 0}, subtags{0, 0, 0xa3d02, 0}},       // und-352: und-IS
+	{subtags{0, 0, 0xa3f03, 0}, subtags{0, 0, 0xa4202, 0}},       // und-356: und-IN
+	{subtags{0, 0, 0xa4403, 0}, subtags{0, 0, 0xa4702, 0}},       // und-360: und-ID
+	{subtags{0, 0, 0xa4903, 0}, subtags{0, 0, 0xa4c02, 0}},       // und-364: und-IR
+	{subtags{0, 0, 0xa4e03, 0}, subtags{0, 0, 0xa5102, 0}},       // und-368: und-IQ
+	{subtags{0, 0, 0xa5303, 0}, subtags{0, 0, 0xac02, 0}},        // und-372: und-IE
+	{subtags{0, 0, 0xa5603, 0}, subtags{0, 0, 0xa5902, 0}},       // und-376: und-IL
+	{subtags{0, 0, 0xa5b03, 0}, subtags{0, 0, 0xb102, 0}},        // und-380: und-IT
+	{subtags{0, 0, 0xa5e03, 0}, subtags{0, 0, 0xa6102, 0}},       // und-384: und-CI
+	{subtags{0, 0, 0xa6303, 0}, subtags{0, 0, 0xa6602, 0}},       // und-388: und-JM
+	{subtags{0, 0, 0xa6803, 0}, subtags{0, 0, 0xb602, 0}},        // und-392: und-JP
+	{subtags{0, 0, 0xa6b03, 0}, subtags{0, 0, 0x92002, 0}},       // und-398: und-KZ
+	{subtags{0, 0, 0x81c03, 0}, subtags{0, 0, 0xa6e02, 0}},       // und-400: und-JO
+	{subtags{0, 0, 0xa7003, 0}, subtags{0, 0, 0xa7302, 0}},       // und-404: und-KE
+	{subtags{0, 0, 0xa7503, 0}, subtags{0, 0, 0xa7802, 0}},       // und-408: und-KP
+	{subtags{0, 0, 0xa7a03, 0}, subtags{0, 0, 0xa7d02, 0}},       // und-410: und-KR
+	{subtags{0, 0, 0xa7f03, 0}, subtags{0, 0, 0xa8202, 0}},       // und-414: und-KW
+	{subtags{0, 0, 0xa8403, 0}, subtags{0, 0, 0x91d02, 0}},       // und-417: und-KG
+	{subtags{0, 0, 0xa8703, 0}, subtags{0, 0, 0xa8a02, 0}},       // und-418: und-LA
+	{subtags{0, 0, 0xa8c03, 0}, subtags{0, 0, 0xa8f02, 0}},       // und-422: und-LB
+	{subtags{0, 0, 0xa9103, 0}, subtags{0, 0, 0xa9402, 0}},       // und-426: und-LS
+	{subtags{0, 0, 0xa9603, 0}, subtags{0, 0, 0xa9902, 0}},       // und-428: und-LV
+	{subtags{0, 0, 0x87c03, 0}, subtags{0, 0, 0xa9b02, 0}},       // und-430: und-LR
+	{subtags{0, 0, 0xa9d03, 0}, subtags{0, 0, 0xaa002, 0}},       // und-434: und-LY
+	{subtags{0, 0, 0xaa203, 0}, subtags{0, 0, 0xaa502, 0}},       // und-438: und-LI
+	{subtags{0, 0, 0xaa703, 0}, subtags{0, 0, 0xaaa02, 0}},       // und-440: und-LT
+	{subtags{0, 0, 0xaac03, 0}, subtags{0, 0, 0xaaf02, 0}},       // und-442: und-LU
+	{subtags{0, 0, 0xab103, 0}, subtags{0, 0, 0xab402, 0}},       // und-446: und-MO
+	{subtags{0, 0, 0xab603, 0}, subtags{0, 0, 0xab902, 0}},       // und-450: und-MG
+	{subtags{0, 0, 0xabb03, 0}, subtags{0, 0, 0xabe02, 0}},       // und-454: und-MW
+	{subtags{0, 0, 0xac003, 0}, subtags{0, 0, 0xac302, 0}},       // und-458: und-MY
+	{subtags{0, 0, 0xac503, 0}, subtags{0, 0, 0xac802, 0}},       // und-462: und-MV
+	{subtags{0, 0, 0xaca03, 0}, subtags{0, 0, 0xacd02, 0}},       // und-466: und-ML
+	{subtags{0, 0, 0xacf03, 0}, subtags{0, 0, 0xad202, 0}},       // und-470: und-MT
+	{subtags{0, 0, 0xad403, 0}, subtags{0, 0, 0xad702, 0}},       // und-474: und-MQ
+	{subtags{0, 0, 0xad903, 0}, subtags{0, 0, 0xadc02, 0}},       // und-478: und-MR
+	{subtags{0, 0, 0xade03, 0}, subtags{0, 0, 0xae102, 0}},       // und-480: und-MU
+	{subtags{0, 0, 0xae303, 0}, subtags{0, 0, 0xbb02, 0}},        // und-484: und-MX
+	{subtags{0, 0, 0x9b603, 0}, subtags{0, 0, 0xae602, 0}},       // und-492: und-MC
+	{subtags{0, 0, 0xae803, 0}, subtags{0, 0, 0xaeb02, 0}},       // und-496: und-MN
+	{subtags{0, 0, 0xaed03, 0}, subtags{0, 0, 0x92302, 0}},       // und-498: und-MD
+	{subtags{0, 0, 0xaf003, 0}, subtags{0, 0, 0x26102, 0}},       // und-499: und-ME
+	{subtags{0, 0, 0xaf303, 0}, subtags{0, 0, 0xaf602, 0}},       // und-500: und-MS
+	{subtags{0, 0, 0xaf803, 0}, subtags{0, 0, 0xafb02, 0}},       // und-504: und-MA
+	{subtags{0, 0, 0xafd03, 0}, subtags{0, 0, 0xb0002, 0}},       // und-508: und-MZ
+	{subtags{0, 0, 0xb0203, 0}, subtags{0, 0, 0xb0502, 0}},       // und-512: und-OM
+	{subtags{0, 0, 0xb0703, 0}, subtags{0, 0, 0xb0a02, 0}},       // und-516: und-NA
+	{subtags{0, 0, 0xb0c03, 0}, subtags{0, 0, 0xb0f02, 0}},       // und-520: und-NR
+	{subtags{0, 0, 0xb1103, 0}, subtags{0, 0, 0xb1402, 0}},       // und-524: und-NP
+	{subtags{0, 0, 0xb1603, 0}, subtags{0, 0, 0xc502, 0}},        // und-528: und-NL
+	{subtags{0, 0, 0xb1903, 0}, subtags{0, 0, 0xb1c08, 0}},       // und-530: und-CW, SX, BQ
+	{subtags{0, 0, 0xb2403, 0}, subtags{0, 0, 0xb1c02, 0}},       // und-531: und-CW
+	{subtags{0, 0, 0xb2703, 0}, subtags{0, 0, 0xb1c08, 0}},       // und-532: und-CW, SX, BQ
+	{subtags{0, 0, 0xb2a03, 0}, subtags{0, 0, 0xb2d02, 0}},       // und-533: und-AW
+	{subtags{0, 0, 0xb2f03, 0}, subtags{0, 0, 0xb1f02, 0}},       // und-534: und-SX
+	{subtags{0, 0, 0xb3203, 0}, subtags{0, 0, 0xb2202, 0}},       // und-535: und-BQ
+	{subtags{0, 0, 0xb3503, 0}, subtags{0, 0, 0xb3805, 0}},       // und-536: und-SA, IQ
+	{subtags{0, 0, 0xb3d03, 0}, subtags{0, 0, 0xb4002, 0}},       // und-540: und-NC
+	{subtags{0, 0, 0xb4203, 0}, subtags{0, 0, 0xb4502, 0}},       // und-548: und-VU
+	{subtags{0, 0, 0xb4703, 0}, subtags{0, 0, 0xb4a02, 0}},       // und-554: und-NZ
+	{subtags{0, 0, 0xb4c03, 0}, subtags{0, 0, 0xc002, 0}},        // und-558: und-NI
+	{subtags{0, 0, 0xb4f03, 0}, subtags{0, 0, 0xb5202, 0}},       // und-562: und-NE
+	{subtags{0, 0, 0xb5403, 0}, subtags{0, 0, 0xb5702, 0}},       // und-566: und-NG
+	{subtags{0, 0, 0xb5903, 0}, subtags{0, 0, 0xb5c02, 0}},       // und-570: und-NU
+	{subtags{0, 0, 0xb5e03, 0}, subtags{0, 0, 0xb6102, 0}},       // und-574: und-NF
+	{subtags{0, 0, 0xb6303, 0}, subtags{0, 0, 0xca02, 0}},        // und-578: und-NO
+	{subtags{0, 0, 0xb6603, 0}, subtags{0, 0, 0xb6902, 0}},       // und-580: und-MP
+	{subtags{0, 0, 0xb6b03, 0}, subtags{0, 0, 0xb6e02, 0}},       // und-581: und-UM
+	{subtags{0, 0, 0xb7003, 0}, subtags{0, 0, 0xb730b, 0}},       // und-582: und-FM, MH, MP, PW
+	{subtags{0, 0, 0xb7e03, 0}, subtags{0, 0, 0xb7302, 0}},       // und-583: und-FM
+	{subtags{0, 0, 0xb8103, 0}, subtags{0, 0, 0xb7602, 0}},       // und-584: und-MH
+	{subtags{0, 0, 0xb4d03, 0}, subtags{0, 0, 0xb7c02, 0}},       // und-585: und-PW
+	{subtags{0, 0, 0xb8403, 0}, subtags{0, 0, 0xb8702, 0}},       // und-586: und-PK
+	{subtags{0, 0, 0xb8903, 0}, subtags{0, 0, 0xb8c02, 0}},       // und-591: und-PA
+	{subtags{0, 0, 0xb8e03, 0}, subtags{0, 0, 0xb9102, 0}},       // und-598: und-PG
+	{subtags{0, 0, 0xb9303, 0}, subtags{0, 0, 0xb9602, 0}},       // und-600: und-PY
+	{subtags{0, 0, 0xb9803, 0}, subtags{0, 0, 0xb9b02, 0}},       // und-604: und-PE
+	{subtags{0, 0, 0x89903, 0}, subtags{0, 0, 0xb9d02, 0}},       // und-608: und-PH
+	{subtags{0, 0, 0xb9f03, 0}, subtags{0, 0, 0xba202, 0}},       // und-612: und-PN
+	{subtags{0, 0, 0xba403, 0}, subtags{0, 0, 0xba702, 0}},       // und-616: und-PL
+	{subtags{0, 0, 0x87503, 0}, subtags{0, 0, 0xcf02, 0}},        // und-620: und-PT
+	{subtags{0, 0, 0xba903, 0}, subtags{0, 0, 0xbac02, 0}},       // und-624: und-GW
+	{subtags{0, 0, 0xbae03, 0}, subtags{0, 0, 0xbb102, 0}},       // und-626: und-TL
+	{subtags{0, 0, 0xbb303, 0}, subtags{0, 0, 0xbb602, 0}},       // und-630: und-PR
+	{subtags{0, 0, 0xbb803, 0}, subtags{0, 0, 0xbbb02, 0}},       // und-634: und-QA
+	{subtags{0, 0, 0xbbd03, 0}, subtags{0, 0, 0xbc002, 0}},       // und-638: und-RE
+	{subtags{0, 0, 0xbc203, 0}, subtags{0, 0, 0xbc502, 0}},       // und-642: und-RO
+	{subtags{0, 0, 0xbc703, 0}, subtags{0, 0, 0x90e02, 0}},       // und-643: und-RU
+	{subtags{0, 0, 0xbca03, 0}, subtags{0, 0, 0xbcd02, 0}},       // und-646: und-RW
+	{subtags{0, 0, 0xbcf03, 0}, subtags{0, 0, 0xbd202, 0}},       // und-652: und-BL
+	{subtags{0, 0, 0xbd403, 0}, subtags{0, 0, 0xbd702, 0}},       // und-654: und-SH
+	{subtags{0, 0, 0xbd903, 0}, subtags{0, 0, 0xbdc02, 0}},       // und-659: und-KN
+	{subtags{0, 0, 0xbde03, 0}, subtags{0, 0, 0xbe102, 0}},       // und-660: und-AI
+	{subtags{0, 0, 0xbe303, 0}, subtags{0, 0, 0xbe602, 0}},       // und-662: und-LC
+	{subtags{0, 0, 0xbe803, 0}, subtags{0, 0, 0xbeb02, 0}},       // und-663: und-MF
+	{subtags{0, 0, 0xbed03, 0}, subtags{0, 0, 0xbf002, 0}},       // und-666: und-PM
+	{subtags{0, 0, 0xbf203, 0}, subtags{0, 0, 0xbf502, 0}},       // und-670: und-VC
+	{subtags{0, 0, 0xbf703, 0}, subtags{0, 0, 0xbfa02, 0}},       // und-674: und-SM
+	{subtags{0, 0, 0xbfc03, 0}, subtags{0, 0, 0xbff02, 0}},       // und-678: und-ST
+	{subtags{0, 0, 0x9d503, 0}, subtags{0, 0, 0xb3802, 0}},       // und-682: und-SA
+	{subtags{0, 0, 0xc0103, 0}, subtags{0, 0, 0xc0402, 0}},       // und-686: und-SN
+	{subtags{0, 0, 0xc0603, 0}, subtags{0, 0, 0xc0902, 0}},       // und-688: und-RS
+	{subtags{0, 0, 0xc0b03, 0}, subtags{0, 0, 0xc0e02, 0}},       // und-690: und-SC
+	{subtags{0, 0, 0xc1003, 0}, subtags{0, 0, 0xc1302, 0}},       // und-694: und-SL
+	{subtags{0, 0, 0xc1503, 0}, subtags{0, 0, 0xc1802, 0}},       // und-702: und-SG
+	{subtags{0, 0, 0xc1a03, 0}, subtags{0, 0, 0x96202, 0}},       // und-703: und-SK
+	{subtags{0, 0, 0xc1d03, 0}, subtags{0, 0, 0xc2002, 0}},       // und-704: und-VN
+	{subtags{0, 0, 0xc2203, 0}, subtags{0, 0, 0xc2502, 0}},       // und-705: und-SI
+	{subtags{0, 0, 0xc2703, 0}, subtags{0, 0, 0xc2a02, 0}},       // und-706: und-SO
+	{subtags{0, 0, 0xc2c03, 0}, subtags{0, 0, 0xde02, 0}},        // und-710: und-ZA
+	{subtags{0, 0, 0xc2f03, 0}, subtags{0, 0, 0xc3202, 0}},       // und-716: und-ZW
+	{subtags{0, 0, 0xc3403, 0}, subtags{0, 0, 0xc3702, 0}},       // und-720: und-YE
+	{subtags{0, 0, 0xc3903, 0}, subtags{0, 0, 0x9a02, 0}},        // und-724: und-ES
+	{subtags{0, 0, 0xc3c03, 0}, subtags{0, 0, 0xc3f02, 0}},       // und-728: und-SS
+	{subtags{0, 0, 0xc4103, 0}, subtags{0, 0, 0xc4402, 0}},       // und-729: und-SD
+	{subtags{0, 0, 0xc4603, 0}, subtags{0, 0, 0xc4902, 0}},       // und-732: und-EH
+	{subtags{0, 0, 0xc4b03, 0}, subtags{0, 0, 0xc4402, 0}},       // und-736: und-SD
+	{subtags{0, 0, 0xc4e03, 0}, subtags{0, 0, 0xc5102, 0}},       // und-740: und-SR
+	{subtags{0, 0, 0xc5303, 0}, subtags{0, 0, 0xc5602, 0}},       // und-744: und-SJ
+	{subtags{0, 0, 0xc5803, 0}, subtags{0, 0, 0xc5b02, 0}},       // und-748: und-SZ
+	{subtags{0, 0, 0xc5d03, 0}, subtags{0, 0, 0xd402, 0}},        // und-752: und-SE
+	{subtags{0, 0, 0xc6003, 0}, subtags{0, 0, 0xc6302, 0}},       // und-756: und-CH
+	{subtags{0, 0, 0x89803, 0}, subtags{0, 0, 0xc6502, 0}},       // und-760: und-SY
+	{subtags{0, 0, 0x9e203, 0}, subtags{0, 0, 0x92602, 0}},       // und-762: und-TJ
+	{subtags{0, 0, 0xc6703, 0}, subtags{0, 0, 0xc6a02, 0}},       // und-764: und-TH
+	{subtags{0, 0, 0xc6c03, 0}, subtags{0, 0, 0xc6f02, 0}},       // und-768: und-TG
+	{subtags{0, 0, 0xc7103, 0}, subtags{0, 0, 0xc7402, 0}},       // und-772: und-TK
+	{subtags{0, 0, 0xc7603, 0}, subtags{0, 0, 0xc7902, 0}},       // und-776: und-TO
+	{subtags{0, 0, 0xc7b03, 0}, subtags{0, 0, 0xc7e02, 0}},       // und-780: und-TT
+	{subtags{0, 0, 0xc8003, 0}, subtags{0, 0, 0xc8302, 0}},       // und-784: und-AE
+	{subtags{0, 0, 0xc8503, 0}, subtags{0, 0, 0xc8802, 0}},       // und-788: und-TN
+	{subtags{0, 0, 0xc8a03, 0}, subtags{0, 0, 0xc8d02, 0}},       // und-792: und-TR
+	{subtags{0, 0, 0xc8f03, 0}, subtags{0, 0, 0x92902, 0}},       // und-795: und-TM
+	{subtags{0, 0, 0xc9203, 0}, subtags{0, 0, 0xc9502, 0}},       // und-796: und-TC
+	{subtags{0, 0, 0xc9703, 0}, subtags{0, 0, 0xc9a02, 0}},       // und-798: und-TV
+	{subtags{0, 0, 0xc9c03, 0}, subtags{0, 0, 0xc9f02, 0}},       // und-800: und-UG
+	{subtags{0, 0, 0xca103, 0}, subtags{0, 0, 0x84e02, 0}},       // und-804: und-UA
+	{subtags{0, 0, 0xca403, 0}, subtags{0, 0, 0xca702, 0}},       // und-807: und-MK
+	{subtags{0, 0, 0xca903, 0}, subtags{0, 0, 0xcac2c, 0}},       // und-810: und-RU, AM, AZ, BY, EE, GE, KZ, KG, LV, LT, MD, TJ, TM, UA, UZ
+	{subtags{0, 0, 0xcd803, 0}, subtags{0, 0, 0xcdb02, 0}},       // und-818: und-EG
+	{subtags{0, 0, 0xcdd03, 0}, subtags{0, 0, 0x3a02, 0}},        // und-826: und-GB
+	{subtags{0, 0, 0xce003, 0}, subtags{0, 0, 0xce305, 0}},       // und-830: und-JE, GG
+	{subtags{0, 0, 0xce803, 0}, subtags{0, 0, 0xce602, 0}},       // und-831: und-GG
+	{subtags{0, 0, 0xceb03, 0}, subtags{0, 0, 0xce302, 0}},       // und-832: und-JE
+	{subtags{0, 0, 0xcee03, 0}, subtags{0, 0, 0xcf102, 0}},       // und-833: und-IM
+	{subtags{0, 0, 0xcf303, 0}, subtags{0, 0, 0xcf602, 0}},       // und-834: und-TZ
+	{subtags{0, 0, 0xcf803, 0}, subtags{0, 0, 0xd902, 0}},        // und-840: und-US
+	{subtags{0, 0, 0xcfb03, 0}, subtags{0, 0, 0xcfe02, 0}},       // und-850: und-VI
+	{subtags{0, 0, 0xd0003, 0}, subtags{0, 0, 0xd0302, 0}},       // und-854: und-BF
+	{subtags{0, 0, 0xb6503, 0}, subtags{0, 0, 0xd0502, 0}},       // und-858: und-UY
+	{subtags{0, 0, 0xd0703, 0}, subtags{0, 0, 0x92f02, 0}},       // und-860: und-UZ
+	{subtags{0, 0, 0xd0a03, 0}, subtags{0, 0, 0xd0d02, 0}},       // und-862: und-VE
+	{subtags{0, 0, 0xd0f03, 0}, subtags{0, 0, 0xd1202, 0}},       // und-876: und-WF
+	{subtags{0, 0, 0xd1403, 0}, subtags{0, 0, 0xd1702, 0}},       // und-882: und-WS
+	{subtags{0, 0, 0xd1903, 0}, subtags{0, 0, 0xc3702, 0}},       // und-886: und-YE
+	{subtags{0, 0, 0xd1c03, 0}, subtags{0, 0, 0xc3702, 0}},       // und-887: und-YE
+	{subtags{0, 0, 0xd1f03, 0}, subtags{0, 0, 0xd2211, 0}},       // und-890: und-RS, ME, SI, HR, MK, BA
+	{subtags{0, 0, 0xd3303, 0}, subtags{0, 0, 0xd2205, 0}},       // und-891: und-RS, ME
+	{subtags{0, 0, 0xd3603, 0}, subtags{0, 0, 0xd3902, 0}},       // und-894: und-ZM
+	{subtags{0, 0, 0xd3b03, 0}, subtags{0, 0, 0xd3e02, 0}},       // und-958: und-AA
+	{subtags{0, 0, 0xd4003, 0}, subtags{0, 0, 0xd4302, 0}},       // und-959: und-QM
+	{subtags{0, 0, 0xd4503, 0}, subtags{0, 0, 0xd4802, 0}},       // und-960: und-QN
+	{subtags{0, 0, 0xd4a03, 0}, subtags{0, 0, 0xd4d02, 0}},       // und-962: und-QP
+	{subtags{0, 0, 0xd4f03, 0}, subtags{0, 0, 0xd5202, 0}},       // und-963: und-QQ
+	{subtags{0, 0, 0xd5403, 0}, subtags{0, 0, 0xd5702, 0}},       // und-964: und-QR
+	{subtags{0, 0, 0xd5903, 0}, subtags{0, 0, 0xd5c02, 0}},       // und-965: und-QS
+	{subtags{0, 0, 0xd5e03, 0}, subtags{0, 0, 0xd6102, 0}},       // und-966: und-QT
+	{subtags{0, 0, 0xd6303, 0}, subtags{0, 0, 0xd6602, 0}},       // und-967: und-EU
+	{subtags{0, 0, 0xd6803, 0}, subtags{0, 0, 0xd6b02, 0}},       // und-968: und-QV
+	{subtags{0, 0, 0xd6d03, 0}, subtags{0, 0, 0xd7002, 0}},       // und-969: und-QW
+	{subtags{0, 0, 0xd7203, 0}, subtags{0, 0, 0xd7502, 0}},       // und-970: und-QX
+	{subtags{0, 0, 0xd7703, 0}, subtags{0, 0, 0xd7a02, 0}},       // und-971: und-QY
+	{subtags{0, 0, 0xd7c03, 0}, subtags{0, 0, 0xd7f02, 0}},       // und-972: und-QZ
+	{subtags{0, 0, 0xd8103, 0}, subtags{0, 0, 0xd8402, 0}},       // und-973: und-XA
+	{subtags{0, 0, 0xd8603, 0}, subtags{0, 0, 0xd8902, 0}},       // und-974: und-XB
+	{subtags{0, 0, 0xd8b03, 0}, subtags{0, 0, 0xd8e02, 0}},       // und-975: und-XC
+	{subtags{0, 0, 0xd9003, 0}, subtags{0, 0, 0xd9302, 0}},       // und-976: und-XD
+	{subtags{0, 0, 0xd9503, 0}, subtags{0, 0, 0xd9802, 0}},       // und-977: und-XE
+	{subtags{0, 0, 0xd9a03, 0}, subtags{0, 0, 0xd9d02, 0}},       // und-978: und-XF
+	{subtags{0, 0, 0xd9f03, 0}, subtags{0, 0, 0xda202, 0}},       // und-979: und-XG
+	{subtags{0, 0, 0xda403, 0}, subtags{0, 0, 0xda702, 0}},       // und-980: und-XH
+	{subtags{0, 0, 0xda903, 0}, subtags{0, 0, 0xdac02, 0}},       // und-981: und-XI
+	{subtags{0, 0, 0xdae03, 0}, subtags{0, 0, 0xdb102, 0}},       // und-982: und-XJ
+	{subtags{0, 0, 0xdb303, 0}, subtags{0, 0, 0xdb602, 0}},       // und-983: und-XK
+	{subtags{0, 0, 0xaee03, 0}, subtags{0, 0, 0xdb802, 0}},       // und-984: und-XL
+	{subtags{0, 0, 0xdba03, 0}, subtags{0, 0, 0xdbd02, 0}},       // und-985: und-XM
+	{subtags{0, 0, 0xdbf03, 0}, subtags{0, 0, 0xdc202, 0}},       // und-986: und-XN
+	{subtags{0, 0, 0xdc403, 0}, subtags{0, 0, 0xdc702, 0}},       // und-987: und-XO
+	{subtags{0, 0, 0xdc903, 0}, subtags{0, 0, 0xdcc02, 0}},       // und-988: und-XP
+	{subtags{0, 0, 0xdce03, 0}, subtags{0, 0, 0xdd102, 0}},       // und-989: und-XQ
+	{subtags{0, 0, 0xdd303, 0}, subtags{0, 0, 0xdd602, 0}},       // und-990: und-XR
+	{subtags{0, 0, 0xdd803, 0}, subtags{0, 0, 0xddb02, 0}},       // und-991: und-XS
+	{subtags{0, 0, 0xddd03, 0}, subtags{0, 0, 0xde002, 0}},       // und-992: und-XT
+	{subtags{0, 0, 0xde203, 0}, subtags{0, 0, 0xde502, 0}},       // und-993: und-XU
+	{subtags{0, 0, 0xde703, 0}, subtags{0, 0, 0xdea02, 0}},       // und-994: und-XV
+	{subtags{0, 0, 0xaf103, 0}, subtags{0, 0, 0xdec02, 0}},       // und-995: und-XW
+	{subtags{0, 0, 0xdee03, 0}, subtags{0, 0, 0xdf102, 0}},       // und-996: und-XX
+	{subtags{0, 0, 0xdf303, 0}, subtags{0, 0, 0xdf602, 0}},       // und-997: und-XY
+	{subtags{0, 0, 0xdf803, 0}, subtags{0, 0, 0xdfb02, 0}},       // und-998: und-XZ
+	{subtags{0, 0, 0xdfd03, 0}, subtags{0, 0, 0xe0002, 0}},       // und-999: und-ZZ
+	{subtags{0, 0, 0xe0202, 0}, subtags{0, 0, 0xb1c08, 0}},       // und-AN: und-CW, SX, BQ
+	{subtags{0, 0, 0xe0402, 0}, subtags{0, 0, 0x8bb02, 0}},       // und-BU: und-MM
+	{subtags{0, 0, 0xe0602, 0}, subtags{0, 0, 0xd2205, 0}},       // und-CS: und-RS, ME
+	{subtags{0, 0, 0xe0802, 0}, subtags{0, 0, 0x9f702, 0}},       // und-CT: und-KI
+	{subtags{0, 0, 0xe0a02, 0}, subtags{0, 0, 0x9002, 0}},        // und-DD: und-DE
+	{subtags{0, 0, 0xe0c02, 0}, subtags{0, 0, 0x96702, 0}},       // und-DY: und-BJ
+	{subtags{0, 0, 0xe0e02, 0}, subtags{0, 0, 0xe1005, 0}},       // und-FQ: und-AQ, TF
+	{subtags{0, 0, 0xe1502, 0}, subtags{0, 0, 0x9f02, 0}},        // und-FX: und-FR
+	{subtags{0, 0, 0xe1702, 0}, subtags{0, 0, 0xd0302, 0}},       // und-HV: und-BF
+	{subtags{0, 0, 0xe1902, 0}, subtags{0, 0, 0xb6e02, 0}},       // und-JT: und-UM
+	{subtags{0, 0, 0xe1b02, 0}, subtags{0, 0, 0xb6e02, 0}},       // und-MI: und-UM
+	{subtags{0, 0, 0xe1d02, 0}, subtags{0, 0, 0xb4502, 0}},       // und-NH: und-VU
+	{subtags{0, 0, 0xe1f02, 0}, subtags{0, 0, 0x82502, 0}},       // und-NQ: und-AQ
+	{subtags{0, 0, 0xe2102, 0}, subtags{0, 0, 0xb3805, 0}},       // und-NT: und-SA, IQ
+	{subtags{0, 0, 0xe2302, 0}, subtags{0, 0, 0xb730b, 0}},       // und-PC: und-FM, MH, MP, PW
+	{subtags{0, 0, 0xe2502, 0}, subtags{0, 0, 0xb6e02, 0}},       // und-PU: und-UM
+	{subtags{0, 0, 0xe2702, 0}, subtags{0, 0, 0xb8c02, 0}},       // und-PZ: und-PA
+	{subtags{0, 0, 0xe2902, 0}, subtags{0, 0, 0xd6602, 0}},       // und-QU: und-EU
+	{subtags{0, 0, 0xe2b02, 0}, subtags{0, 0, 0xc3202, 0}},       // und-RH: und-ZW
+	{subtags{0, 0, 0xe2d02, 0}, subtags{0, 0, 0xcac2c, 0}},       // und-SU: und-RU, AM, AZ, BY, EE, GE, KZ, KG, LV, LT, MD, TJ, TM, UA, UZ
+	{subtags{0, 0, 0xe2202, 0}, subtags{0, 0, 0xbb102, 0}},       // und-TP: und-TL
+	{subtags{0, 0, 0xe2f02, 0}, subtags{0, 0, 0x3a02, 0}},        // und-UK: und-GB
+	{subtags{0, 0, 0xe3102, 0}, subtags{0, 0, 0xc2002, 0}},       // und-VD: und-VN
+	{subtags{0, 0, 0xe3302, 0}, subtags{0, 0, 0xb6e02, 0}},       // und-WK: und-UM
+	{subtags{0, 0, 0xe3502, 0}, subtags{0, 0, 0xc3702, 0}},       // und-YD: und-YE
+	{subtags{0, 0, 0xe3702, 0}, subtags{0, 0, 0xd2205, 0}},       // und-YU: und-RS, ME
+	{subtags{0, 0, 0xe3902, 0}, subtags{0, 0, 0x6ce02, 0}},       // und-ZR: und-CD
+	{subtags{0, 0, 0, 0xe3b06}, subtags{0, 0, 0x9b302, 0}},       // und-aaland: und-AX
+	{subtags{0, 0, 0, 0xe4107}, subtags{0, 0, 0, 0}},             // und-arevela: und
+	{subtags{0, 0, 0, 0x10807}, subtags{0, 0, 0, 0}},             // und-arevmda: und
+	{subtags{0, 0, 0, 0x11206}, subtags{0, 0, 0, 0}},             // und-bokmal: und
+	{subtags{0, 0, 0, 0x12405}, subtags{0, 0, 0, 0}},             // und-hakka: und
+	{subtags{0, 0, 0, 0x13906}, subtags{0, 0, 0, 0x13f07}},       // und-heploc: und-alalc97
+	{subtags{0, 0, 0, 0xf006}, subtags{0, 0, 0, 0}},              // und-lojban: und
+	{subtags{0, 0, 0, 0x11807}, subtags{0, 0, 0, 0}},             // und-nynorsk: und
+	{subtags{0, 0, 0, 0xe4808}, subtags{0, 0, 0, 0xe4807}},       // und-polytoni: und-polyton
+	{subtags{0, 0, 0, 0xe505}, subtags{0, 0, 0, 0}},              // und-saaho: und
+	{subtags{0, 0, 0, 0x12905}, subtags{0, 0, 0, 0}},             // und-xiang: und
+}
+
+// rulesBySubtag holds the positions in aliasRules of the rules by the subtag
+// of their first nonempty field.
+var rulesBySubtag = ruleIndex{
+	language: subtagIndex{
+		subtags: phash.Table{
+			Keys: "" +
+				"krmcnrazjpcrymtcoytirkiksmdbxknpiyosshkatkgccka" +
+				"lavcorszddrrclslaksglpnbkomcymbaqscadhdbjdajpggr" +
+				"chikvsdjldankwqxsjprpiiilugavapataakojpolbhnlr" +
+				"ibogfxswasinyolmartiekghxsstgkrunhrrarakppewelmm" +
+				"panmupgeraisdektamppabamktrfascresrdkirheaguvzir" +
+				"divmrirmrbodlaokinbjqmaosndtatipkgeognoditslkdgo" +
+				"arghauzhopesasmtllitzhaturxslpltltzpmcyorzulmst" +
+				"bellloglgdutdappmunepxbamayhdngujymacwdkztkgdori" +
+				"swhntsbazsmosmeyddliiayxsswjavjarkmrsanjwemknbl" +
+				"fryvieggovolnyatuktahbtbasdekkazekngbclsapiwkzj" +
+				"illuokgiomydnomfinbenalbxpegugxrqmltnobengpusbur" +
+				"gtiellkuatontlwtwmodwlmolnlnajthimmsaounwelhat" +
+				"jegarmkxedkldiqdudlvsartmntkorocitnfbhkcldyuunld" +
+				"twichemkdnxudikthwafrprybxrbgmdrhwolnbxmhrfreces" +
+				"umuitablgglvkalamhikemrdilwhrvxhoosshyfucoryaam" +
+				"hyendeglelatpprpliabktggmwdherileunplubojgarbbre" +
+				"ggnibizhslvadpajuuigsnbfranauurdsrcspyskkjiprs" +
+				"nnoswesulgazcmkbosaarmonruspmkgregombuluzbhbsduj" +
+				"tsfmacttqelpqueglakxlnoncpnooeposgnzaiagpindhun" +
+				"aymchvauegrnbisyidhintglmyanadnbfestcjrzybicedeu" +
+				"avekhmkauchutibjpntmpinmegfaonorbkbdafthasnakgm" +
+				"inacquxiakazpbulimsrpormmytfulmallinizimahgavgbo" +
+				"ybdwlnakamwjkpvtneporislnnsnavtduhebsccsagsomthc" +
+				"ntewittsowgwidohmocatmlgtmkalslbksunthxgbctidbcc" +
+				"shlxkhspasumperndomofrohukrtkkeusquzrumkdvkontpw" +
+				"mgxzsmgyakzhkanyiypuzkasyenscrikusotczesloojibic" +
+				"sqidzotelbaknnxchaeskccqtsnglilegzkbronrmycmncos" +
+				"uznkurkhkfijdrwvenbihcelwiwswckncayr",
+			Ends: "" +
+				"\x00\x00\x03\x00\x06\x00\t\x00\f\x00\x0f\x00\x12\x00\x15\x00\x18\x00\x1b\x00\x1e\x00!\x00$\x00&\x00)\x00,\x00" +
+				"/\x002\x005\x008\x00;\x00>\x00A\x00D\x00G\x00J\x00M\x00P\x00S\x00V\x00Y\x00\\\x00" +
+				"_\x00b\x00e\x00h\x00k\x00n\x00q\x00t\x00w\x00z\x00}\x00\x80\x00\x82\x00\x85\x00\x88\x00\x8a\x00" +
+				"\x8d\x00\x90\x00\x93\x00\x96\x00\x99\x00\x9c\x00\x9f\x00\xa2\x00\xa5\x00\xa8\x00\xab\x00\xae\x00\xb1\x00\xb4\x00\xb7\x00\xba\x00" +
+				"\xbd\x00\xc0\x00\xc3\x00\xc6\x00\xc9\x00\xcc\x00\xcf\x00\xd2\x00\xd5\x00\xd8\x00\xdb\x00\xde\x00\xe1\x00\xe4\x00\xe7\x00\xea\x00" +
+				"\xed\x00\xf0\x00\xf3\x00\xf6\x00\xf9\x00\xfc\x00\xff\x00\x02\x01\x05\x01\b\x01\v\x01\x0e\x01\x11\x01\x14\x01\x17\x01\x1a\x01" +
+				"\x1d\x01 \x01#\x01&\x01)\x01,\x01.\x011\x014\x017\x01:\x01=\x01@\x01C\x01F\x01I\x01" +
+				"L\x01O\x01R\x01U\x01X\x01[\x01^\x01a\x01d\x01g\x01j\x01m\x01p\x01s\x01v\x01y\x01" +
+				"|\x01\x7f\x01\x82\x01\x85\x01\x88\x01\x8b\x01\x8e\x01\x91\x01\x94\x01\x97\x01\x9a\x01\x9d\x01\xa0\x01\xa3\x01\xa5\x01\xa8\x01" +
+				"\xab\x01\xae\x01\xb1\x01\xb4\x01\xb7\x01\xba\x01\xbd\x01\xc0\x01\xc3\x01\xc6\x01\xc9\x01\xcc\x01\xcf\x01\xd2\x01\xd5\x01\xd7\x01" +
+				"\xda\x01\xdd\x01\xe0\x01\xe3\x01\xe6\x01\xe9\x01\xec\x01\xef\x01\xf2\x01\xf5\x01\xf8\x01\xfb\x01\xfe\x01\x01\x02\x04\x02\a\x02" +
+				"\n\x02\r\x02\x10\x02\x13\x02\x16\x02\x19\x02\x1b\x02\x1d\x02 \x02#\x02&\x02)\x02,\x02/\x022\x025\x02" +
+				"8\x02;\x02>\x02A\x02D\x02G\x02J\x02M\x02P\x02S\x02V\x02Y\x02\\\x02_\x02b\x02e\x02" +
+				"h\x02k\x02n\x02q\x02t\x02w\x02z\x02}\x02\x80\x02\x83\x02\x86\x02\x89\x02\x8c\x02\x8f\x02\x92\x02\x95\x02" +
+				"\x98\x02\x9b\x02\x9e\x02\xa1\x02\xa4\x02\xa7\x02\xaa\x02\xad\x02\xb0\x02\xb3\x02\xb6\x02\xb9\x02\xbc\x02\xbe\x02\xc1\x02\xc4\x02" +
+				"\xc7\x02\xca\x02\xcd\x02\xd0\x02\xd3\x02\xd6\x02\xd9\x02\xdc\x02\xdf\x02\xe2\x02\xe5\x02\xe8\x02\xeb\x02\xee\x02\xf1\x02\xf4\x02" +
+				"\xf7\x02\xfa\x02\xfd\x02\xff\x02\x02\x03\x05\x03\b\x03\v\x03\x0e\x03\x11\x03\x14\x03\x17\x03\x1a\x03\x1d\x03 \x03\"\x03" +
+				"%\x03(\x03+\x03.\x031\x034\x037\x03:\x03=\x03@\x03C\x03F\x03I\x03L\x03O\x03R\x03" +
+				"U\x03X\x03[\x03^\x03a\x03d\x03g\x03j\x03l\x03o\x03r\x03u\x03x\x03{\x03~\x03\x81\x03" +
+				"\x84\x03\x87\x03\x8a\x03\x8d\x03\x90\x03\x93\x03\x96\x03\x99\x03\x9c\x03\x9f\x03\xa2\x03\xa5\x03\xa8\x03\xab\x03\xae\x03\xb1\x03" +
+				"\xb4\x03\xb7\x03\xba\x03\xbd\x03\xc0\x03\xc3\x03\xc6\x03\xc9\x03\xcb\x03\xce\x03\xd1\x03\xd4\x03\xd7\x03\xda\x03\xdd\x03\xe0\x03" +
+				"\xe3\x03\xe6\x03\xe9\x03\xec\x03\xef\x03\xf2\x03\xf5\x03\xf8\x03\xfb\x03\xfe\x03\x01\x04\x04\x04\a\x04\n\x04\r\x04\x10\x04" +
+				"\x13\x04\x16\x04\x19\x04\x1c\x04\x1f\x04\"\x04%\x04(\x04+\x04.\x041\x044\x047\x04:\x04=\x04@\x04" +
+				"C\x04F\x04I\x04L\x04O\x04R\x04U\x04X\x04[\x04^\x04a\x04d\x04g\x04j\x04m\x04p\x04" +
+				"s\x04v\x04y\x04|\x04\x7f\x04\x82\x04\x85\x04\x88\x04\x8b\x04\x8e\x04\x91\x04\x94\x04\x97\x04\x9a\x04\x9d\x04\xa0\x04" +
+				"\xa3\x04\xa6\x04\xa9\x04\xac\x04\xaf\x04\xb2\x04\xb5\x04\xb8\x04\xbb\x04\xbe\x04\xc1\x04\xc4\x04\xc7\x04\xca\x04\xcd\x04\xd0\x04" +
+				"\xd3\x04\xd6\x04\xd9\x04\xdc\x04\xdf\x04\xe2\x04\xe5\x04\xe8\x04\xeb\x04\xee\x04\xf1\x04\xf4\x04\xf7\x04\xfa\x04\xfd\x04\x00\x05" +
+				"\x03\x05\x06\x05\t\x05\f\x05\x0f\x05\x12\x05\x15\x05\x18\x05\x1b\x05\x1e\x05!\x05$\x05'\x05",
+			Seeds: "" +
+				"\x00\x00\x1f\x00T\x00\x18\x00%\x00\x11\x00H\x00\x1f\x00\x1f\x00%\x00\x16\x00\x00\x00\x01\x00\x00\x00Y\x01\f\x00" +
+				"\x9b\x01\x15\x00%\x00\x02\x00-\x00;\x00\t\x00\x1b\x00\x7f\x01'\x00]\x00\x03\x00\x02\x00\x10\x00I\x00\x00\x00" +
+				"'\x00\x03\x00\x01\x00A\x00\x00\x00\x02\x00\xce\x00\x03\x00a\x00A\x00\x01\x00\f\x00>\x00y\x01\x00\x01\x17\x00" +
+				"2\x00\xaa\x00P\x00e\x00o\x00s\x01\b\x00\xa8\x01?\x01\a\x000\x00\n\x00\x03\x00\x05\x00\x04\x00\x04\x00" +
+				"i\x00\x1b\x00\x03\x00\x02\x00t\x00\b\x00\t\x00\a\x00\x83\x00\xae\x00?\x00 \x00\x1a\x00\x19\x00\x17\x00B\x00" +
+				"\x02\x00\x8d\x013\x00\x14\x00>\x00|\x00\x01\x00\x82\x01*\x02\xb1\x00\xf1\x00>\x00\n\x00\x13\x00\x95\x00\x03\x00" +
+				"^\x02\x00\x00\x00\x00\f\x00\x1f\x024\x00\x04\x00%\x06\n \x03\x02\a\x00\xb3\x00\x95\x00\x03\x00\x05\x00",
+		},
+		starts:    []uint16{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 299, 300, 301, 302, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465},
+		positions: []uint16{234, 97, 56, 324, 453, 100, 403, 222, 365, 81, 308, 456, 358, 212, 216, 92, 248, 98, 387, 120, 94, 245, 357, 332, 229, 104, 59, 354, 112, 71, 36, 155, 88, 238, 117, 107, 239, 444, 337, 189, 259, 50, 322, 19, 228, 333, 66, 300, 186, 152, 383, 360, 454, 265, 402, 218, 446, 394, 349, 181, 43, 232, 136, 256, 321, 282, 151, 35, 109, 389, 335, 58, 235, 138, 102, 377, 224, 175, 169, 461, 116, 279, 344, 75, 246, 223, 72, 264, 370, 390, 198, 150, 162, 115, 362, 111, 45, 172, 460, 326, 48, 405, 254, 459, 418, 445, 328, 257, 329, 455, 464, 281, 63, 255, 159, 124, 108, 331, 297, 438, 266, 174, 168, 452, 103, 244, 217, 316, 386, 310, 60, 367, 366, 448, 251, 54, 379, 204, 203, 225, 352, 208, 130, 292, 143, 430, 154, 431, 312, 417, 388, 78, 47, 127, 55, 227, 62, 353, 201, 243, 193, 425, 156, 286, 305, 140, 64, 40, 442, 167, 443, 272, 304, 131, 340, 80, 166, 128, 236, 411, 406, 419, 274, 125, 276, 299, 37, 178, 280, 320, 432, 171, 205, 46, 240, 118, 114, 122, 260, 20, 273, 231, 313, 410, 67, 93, 457, 298, 420, 87, 270, 311, 113, 398, 33, 339, 82, 65, 119, 437, 293, 269, 142, 85, 423, 200, 74, 161, 209, 42, 190, 278, 194, 182, 439, 319, 22, 144, 318, 29, 184, 295, 158, 247, 336, 327, 31, 393, 283, 177, 192, 424, 258, 314, 44, 77, 153, 185, 25, 26, 27, 364, 32, 38, 421, 369, 141, 289, 426, 376, 374, 361, 206, 338, 301, 385, 380, 147, 95, 76, 30, 277, 350, 330, 164, 163, 79, 427, 173, 123, 413, 261, 416, 129, 342, 157, 241, 23, 24, 294, 306, 132, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 458, 34, 197, 183, 52, 90, 49, 165, 70, 450, 179, 395, 285, 288, 291, 134, 91, 465, 187, 110, 51, 221, 213, 89, 400, 207, 408, 195, 267, 137, 307, 73, 106, 396, 368, 219, 196, 101, 440, 214, 323, 252, 378, 317, 287, 145, 263, 253, 202, 262, 146, 149, 447, 436, 39, 284, 233, 409, 334, 199, 302, 290, 391, 176, 355, 351, 371, 397, 309, 434, 415, 433, 188, 180, 83, 271, 407, 41, 249, 382, 399, 148, 401, 61, 359, 441, 373, 381, 325, 296, 275, 346, 422, 404, 135, 343, 348, 215, 230, 412, 268, 463, 170, 242, 210, 451, 341, 211, 449, 356, 191, 372, 105, 363, 315, 68, 375, 126, 392, 57, 303, 86, 133, 84, 414, 160, 250, 462, 347, 345, 96, 99, 428, 237, 220, 139, 121, 429, 69, 21, 435, 384, 226, 53},
+		pairs:     [...]uint64{0x200000001, 0x0, 0x0, 0x4004020004000, 0x1, 0x100000040, 0x0, 0x200000008000000, 0x10, 0x0, 0x20000},
+	},
+	script: subtagIndex{
+		subtags: phash.Table{
+			Keys: "" +
+				"Qaai",
+			Ends: "" +
+				"\x00\x00\x04\x00",
+			Seeds: "" +
+				"\x00\x00",
+		},
+		starts:    []uint16{0, 1},
+		positions: []uint16{466},
+		pairs:     [...]uint64{0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0},
+	},
+	region: subtagIndex{
+		subtags: phash.Table{
+			Keys: "" +
+				"203524976PU566958776FQ328728ZRDD580208418983" +
+				"050250729260PZ332076YD652434450662454784972092" +
+				"NH096232300112204BU060242132997SU144428392196" +
+				"987288246266963960583100238438CS834086480270638" +
+				"796072670659016FX184800364804AN562504090VD780" +
+				"368850040YU788CT968764762484975604498710222807" +
+				"995772642965858962982831690124136882304426966558" +
+				"024760140234890308792860981052969410492230HV994" +
+				"048554062348268688591756686967752854992324646360" +
+				"528616398979152417466233010044296977876974231478" +
+				"051068NQ012959999008798032624070004158162120442" +
+				"678036706978548584826462508278570986654249188500" +
+				"MI064512226660212704WK894388985320QU768PC970" +
+				"736832446973971988340810818376166740496720705540" +
+				"DY980586430998643964020531218148744840334516666" +
+				"NTUK600795536830703585993833440180886056074200" +
+				"344316312534031984156732470608535292276630108991" +
+				"356172104499702674474214336891404634748084414JT" +
+				"258626400533598170192174990887352989175254275724" +
+				"RH384574116862422191458694530408178372620380996" +
+				"532262612520716TP028581578582248280682239663",
+			Ends: "" +
+				"\x00\x00\x03\x00\x06\x00\t\x00\v\x00\x0e\x00\x11\x00\x14\x00\x16\x00\x19\x00\x1c\x00\x1e\x00 \x00#\x00&\x00)\x00" +
+				",\x00/\x002\x005\x008\x00:\x00=\x00@\x00B\x00E\x00H\x00K\x00N\x00Q\x00T\x00W\x00" +
+				"Z\x00\\\x00_\x00b\x00e\x00h\x00k\x00m\x00p\x00s\x00v\x00y\x00{\x00~\x00\x81\x00\x84\x00" +
+				"\x87\x00\x8a\x00\x8d\x00\x90\x00\x93\x00\x96\x00\x99\x00\x9c\x00\x9f\x00\xa2\x00\xa5\x00\xa7\x00\xaa\x00\xad\x00\xb0\x00\xb3\x00" +
+				"\xb6\x00\xb9\x00\xbc\x00\xbf\x00\xc2\x00\xc5\x00\xc7\x00\xca\x00\xcd\x00\xd0\x00\xd3\x00\xd5\x00\xd8\x00\xdb\x00\xde\x00\xe0\x00" +
+				"\xe3\x00\xe6\x00\xe9\x00\xec\x00\xee\x00\xf1\x00\xf3\x00\xf6\x00\xf9\x00\xfc\x00\xff\x00\x02\x01\x05\x01\b\x01\v\x01\x0e\x01" +
+				"\x11\x01\x14\x01\x17\x01\x1a\x01\x1d\x01 \x01#\x01&\x01)\x01,\x01/\x012\x015\x018\x01;\x01>\x01" +
+				"A\x01D\x01G\x01J\x01M\x01P\x01S\x01V\x01Y\x01\\\x01_\x01b\x01e\x01h\x01k\x01m\x01" +
+				"p\x01s\x01v\x01y\x01|\x01\x7f\x01\x82\x01\x85\x01\x88\x01\x8b\x01\x8e\x01\x91\x01\x94\x01\x97\x01\x9a\x01\x9d\x01" +
+				"\xa0\x01\xa3\x01\xa6\x01\xa9\x01\xac\x01\xaf\x01\xb2\x01\xb5\x01\xb8\x01\xbb\x01\xbe\x01\xc1\x01\xc4\x01\xc7\x01\xca\x01\xcd\x01" +
+				"\xd0\x01\xd3\x01\xd6\x01\xd8\x01\xdb\x01\xde\x01\xe1\x01\xe4\x01\xe7\x01\xea\x01\xed\x01\xf0\x01\xf3\x01\xf6\x01\xf9\x01\xfc\x01" +
+				"\xff\x01\x02\x02\x05\x02\b\x02\v\x02\x0e\x02\x11\x02\x14\x02\x17\x02\x1a\x02\x1d\x02 \x02#\x02&\x02)\x02,\x02" +
+				"/\x021\x024\x027\x02:\x02=\x02@\x02C\x02E\x02H\x02K\x02N\x02Q\x02S\x02V\x02X\x02" +
+				"[\x02^\x02a\x02d\x02g\x02j\x02m\x02p\x02s\x02v\x02y\x02|\x02\x7f\x02\x82\x02\x85\x02\x88\x02" +
+				"\x8b\x02\x8d\x02\x90\x02\x93\x02\x96\x02\x99\x02\x9c\x02\x9f\x02\xa2\x02\xa5\x02\xa8\x02\xab\x02\xae\x02\xb1\x02\xb4\x02\xb7\x02" +
+				"\xba\x02\xbc\x02\xbe\x02\xc1\x02\xc4\x02\xc7\x02\xca\x02\xcd\x02\xd0\x02\xd3\x02\xd6\x02\xd9\x02\xdc\x02\xdf\x02\xe2\x02\xe5\x02" +
+				"\xe8\x02\xeb\x02\xee\x02\xf1\x02\xf4\x02\xf7\x02\xfa\x02\xfd\x02\x00\x03\x03\x03\x06\x03\t\x03\f\x03\x0f\x03\x12\x03\x15\x03" +
+				"\x18\x03\x1b\x03\x1e\x03!\x03$\x03'\x03*\x03-\x030\x033\x036\x039\x03<\x03?\x03B\x03E\x03" +
+				"G\x03J\x03M\x03P\x03S\x03V\x03Y\x03\\\x03_\x03b\x03e\x03h\x03k\x03n\x03q\x03t\x03" +
+				"w\x03y\x03|\x03\x7f\x03\x82\x03\x85\x03\x88\x03\x8b\x03\x8e\x03\x91\x03\x94\x03\x97\x03\x9a\x03\x9d\x03\xa0\x03\xa3\x03" +
+				"\xa6\x03\xa9\x03\xac\x03\xaf\x03\xb2\x03\xb5\x03\xb7\x03\xba\x03\xbd\x03\xc0\x03\xc3\x03\xc6\x03\xc9\x03\xcc\x03\xcf\x03\xd2\x03",
+			Seeds: "" +
+				"\x06\x00\x06\x00\x17\x00+\x00C\x00\x00\x00C\x014\x00^\x00\b\x00\x06\x00W\x00\b\x007\x00\xbd\x00~\x00" +
+				"\x00\x00\x0e\x00\x11\x00\x00\x00\x18\x01\xa1\x00\x14\x00\x03\x00R\x00\x18\x00\x17\x00\x00\x00S\x00\n\x00$\x00\x0f\x00" +
+				"\x02\x00\x0e\x00\x00\x00\b\x00\x13\x00h\x00I\x01\x05\x00F\x00\xcc\x00\x00\x00\x04\x00\x1d\x01s\x00\x8c\x01L\x00" +
+				"^\x00\x16\x00E\x00\x00\x00\x84\x01\xa5\x03D\x00\x00\x00G\x00\x04\x00z\x05\x13\x00d\x01\x04\x00\x87\x00\x06\x00" +
+				"r\x009\x00\xc7\x05\x01\x00\x1e\x00X\x00\x00\x00\xdd\x00\x00\x00K\x00\x02\x00\x83\x00\t\x00\x17\x00\x8c\x002\x00" +
+				"k\x03+\x006\x03\x1b\x00",
+		},
+		starts:    []uint16{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335},
+		positions: []uint16{527, 623, 751, 790, 637, 734, 702, 781, 568, 688, 801, 779, 641, 529, 593, 758, 481, 546, 689, 549, 791, 569, 492, 799, 664, 598, 603, 668, 604, 704, 747, 496, 786, 497, 537, 561, 501, 528, 776, 485, 542, 505, 772, 794, 508, 596, 585, 525, 762, 558, 543, 551, 738, 736, 644, 498, 540, 599, 777, 720, 494, 611, 553, 660, 708, 490, 671, 666, 471, 782, 521, 710, 578, 711, 775, 636, 618, 495, 797, 703, 579, 722, 478, 800, 705, 778, 743, 699, 698, 612, 750, 651, 615, 684, 533, 712, 770, 701, 661, 740, 724, 737, 757, 717, 677, 504, 506, 728, 562, 595, 741, 635, 473, 697, 507, 539, 731, 563, 706, 725, 756, 483, 744, 590, 613, 535, 783, 769, 480, 634, 486, 574, 552, 676, 648, 696, 675, 742, 695, 723, 767, 567, 663, 577, 624, 654, 586, 754, 510, 592, 607, 538, 469, 479, 560, 752, 727, 749, 536, 610, 482, 488, 787, 470, 735, 774, 468, 709, 476, 656, 489, 467, 512, 513, 503, 601, 673, 477, 683, 753, 633, 645, 715, 606, 619, 556, 638, 761, 665, 545, 522, 617, 785, 487, 620, 534, 667, 530, 681, 798, 733, 584, 760, 566, 792, 700, 789, 745, 691, 718, 602, 748, 746, 763, 572, 713, 714, 581, 514, 692, 614, 686, 682, 632, 780, 755, 647, 597, 773, 662, 739, 472, 626, 532, 509, 693, 721, 570, 621, 670, 788, 796, 650, 707, 631, 716, 680, 646, 768, 719, 600, 520, 729, 484, 491, 526, 573, 565, 564, 629, 475, 759, 511, 690, 608, 652, 630, 559, 555, 658, 500, 766, 576, 516, 499, 616, 679, 672, 609, 531, 571, 732, 588, 659, 694, 493, 591, 784, 548, 657, 587, 628, 649, 515, 524, 517, 765, 730, 575, 764, 518, 547, 554, 687, 793, 583, 639, 502, 726, 594, 523, 605, 678, 625, 589, 519, 580, 655, 582, 771, 627, 550, 653, 622, 685, 795, 474, 642, 640, 643, 544, 557, 674, 541, 669},
+		pairs:     [...]uint64{0x400000002000, 0x40000200c0, 0x2040000, 0x2000000000000800, 0x0, 0x2402000001, 0x10000084000100, 0x2000010000000002, 0x2000040000, 0x8000000000040, 0x8000010},
+	},
+	variant: subtagIndex{
+		subtags: phash.Table{
+			Keys: "" +
+				"hepburnnynorskxiangpolytoniarevelasaahoheploclojbanbokmalhakkaaalandarevmda",
+			Ends: "" +
+				"\x00\x00\a\x00\x0e\x00\x13\x00\x1b\x00\"\x00'\x00-\x003\x009\x00>\x00D\x00K\x00",
+			Seeds: "" +
+				"\x06\x00t\x00\x01\x00",
+		},
+		starts:    []uint16{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12},
+		positions: []uint16{28, 809, 812, 810, 803, 811, 807, 808, 805, 806, 802, 804},
+		pairs:     [...]uint64{0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0},
+	},
 }
 
 // uValueAliases maps a key of the u extension and an alias
 // or a deprecated value, joined by "-", to the canonical value.
-var uValueAliases = map[string]string{
-	"ca-ethiopic-amete-alem": "ethioaa",
-	"ca-islamicc":            "islamic-civil",
-	"kb-yes":                 "true",
-	"kc-yes":                 "true",
-	"kh-yes":                 "true",
-	"kk-yes":                 "true",
-	"kn-yes":                 "true",
-	"ks-primary":             "level1",
-	"ks-tertiary":            "level3",
-	"ms-imperial":            "uksystem",
-	"tz-aqams":               "aqmcm",
-	"tz-aukns":               "auhba",
-	"tz-caffs":               "cawnp",
-	"tz-camtr":               "cator",
-	"tz-canpg":               "cator",
-	"tz-capnt":               "caiql",
-	"tz-cathu":               "cator",
-	"tz-cayzf":               "caedm",
-	"tz-cet":                 "bebru",
-	"tz-cnckg":               "cnsha",
-	"tz-cnhrb":               "cnsha",
-	"tz-cnkhg":               "cnurc",
-	"tz-cuba":                "cuhav",
-	"tz-eet":                 "grath",
-	"tz-egypt":               "egcai",
-	"tz-eire":                "iedub",
-	"tz-est":                 "papty",
-	"tz-factory":             "unk",
-	"tz-gaza":                "gazastrp",
-	"tz-gmt0":                "gmt",
-	"tz-hongkong":            "hkhkg",
-	"tz-hst":                 "ushnl",
-	"tz-iceland":             "isrey",
-	"tz-iran":                "irthr",
-	"tz-israel":              "jeruslm",
-	"tz-jamaica":             "jmkin",
-	"tz-japan":               "jptyo",
-	"tz-libya":               "lytip",
-	"tz-met":                 "bebru",
-	"tz-mncoq":               "mnuln",
-	"tz-mst":                 "usphx",
-	"tz-mxstis":              "mxtij",
-	"tz-navajo":              "usden",
-	"tz-poland":              "plwaw",
-	"tz-portugal":            "ptlis",
-	"tz-prc":                 "cnsha",
-	"tz-roc":                 "twtpe",
-	"tz-rok":                 "krsel",
-	"tz-turkey":              "trist",
-	"tz-uaozh":               "uaiev",
-	"tz-uauzh":               "uaiev",
-	"tz-uct":                 "utc",
-	"tz-umjon":               "ushnl",
-	"tz-usnavajo":            "usden",
-	"tz-wet":                 "ptlis",
-	"tz-zulu":                "utc",
+var uValueAliases = aliasTable{
+	aliases: phash.Table{
+		Keys: "" +
+			"kh-yestz-mncoqkc-yestz-libyatz-factorytz-gazatz-irantz-wetca-islamicctz-umjontz-turkeytz-metms-imperialkb-yestz-roctz-navajo" +
+			"tz-auknstz-polandtz-zulutz-hsttz-hongkongkn-yestz-cnckgtz-esttz-ucttz-aqamstz-cettz-eettz-egypttz-caffsks-primarytz-uauzh" +
+			"tz-cubatz-mxstistz-icelandtz-gmt0tz-roktz-cnkhgtz-japantz-cayzfkk-yestz-jamaicaca-ethiopic-amete-alemtz-cathutz-camtrtz-usnavajotz-prctz-cnhrb" +
+			"tz-canpgtz-uaozhtz-israeltz-mstks-tertiarytz-capnttz-portugaltz-eire",
+		Ends: "" +
+			"\x00\x00\x06\x00\x0e\x00\x14\x00\x1c\x00&\x00-\x004\x00:\x00E\x00M\x00V\x00\\\x00g\x00m\x00s\x00" +
+			"|\x00\x84\x00\x8d\x00\x94\x00\x9a\x00\xa5\x00\xab\x00\xb3\x00\xb9\x00\xbf\x00\xc7\x00\xcd\x00\xd3\x00\xdb\x00\xe3\x00\xed\x00" +
+			"\xf5\x00\xfc\x00\x05\x01\x0f\x01\x16\x01\x1c\x01$\x01,\x014\x01:\x01D\x01Z\x01b\x01j\x01u\x01{\x01" +
+			"\x83\x01\x8b\x01\x93\x01\x9c\x01\xa2\x01\xad\x01\xb5\x01\xc0\x01\xc7\x01",
+		Seeds: "" +
+			"\x00\x00\x01\x00\x8f\x00\x01\x00\x00\x00\xa5\x01\n\x00\xc4\x01\v\x00#\x00|\x00\x18\x00\xcb\x00\x13\x01",
+	},
+	replacements: []uint32{
+		0xe5004, // kh-yes: true
+		0xe5405, // tz-mncoq: mnuln
+		0xe5004, // kc-yes: true
+		0xe5905, // tz-libya: lytip
+		0xe5e03, // tz-factory: unk
+		0xe6108, // tz-gaza: gazastrp
+		0xe6905, // tz-iran: irthr
+		0xe6e05, // tz-wet: ptlis
+		0xe730d, // ca-islamicc: islamic-civil
+		0xe8005, // tz-umjon: ushnl
+		0xe8505, // tz-turkey: trist
+		0xe8a05, // tz-met: bebru
+		0xe8f08, // ms-imperial: uksystem
+		0xe5004, // kb-yes: true
+		0xe9705, // tz-roc: twtpe
+		0xe9c05, // tz-navajo: usden
+		0xea105, // tz-aukns: auhba
+		0xea605, // tz-poland: plwaw
+		0xeab03, // tz-zulu: utc
+		0xe8005, // tz-hst: ushnl
+		0xeae05, // tz-hongkong: hkhkg
+		0xe5004, // kn-yes: true
+		0xeb305, // tz-cnckg: cnsha
+		0xeb805, // tz-est: papty
+		0xeab03, // tz-uct: utc
+		0xebd05, // tz-aqams: aqmcm
+		0xe8a05, // tz-cet: bebru
+		0xec205, // tz-eet: grath
+		0xec705, // tz-egypt: egcai
+		0xecc05, // tz-caffs: cawnp
+		0xed106, // ks-primary: level1
+		0xed705, // tz-uauzh: uaiev
+		0xedc05, // tz-cuba: cuhav
+		0xee105, // tz-mxstis: mxtij
+		0xee605, // tz-iceland: isrey
+		0xeeb03, // tz-gmt0: gmt
+		0xeee05, // tz-rok: krsel
+		0xef305, // tz-cnkhg: cnurc
+		0xef805, // tz-japan: jptyo
+		0xefd05, // tz-cayzf: caedm
+		0xe5004, // kk-yes: true
+		0xf0205, // tz-jamaica: jmkin
+		0xf0707, // ca-ethiopic-amete-alem: ethioaa
+		0xf0e05, // tz-cathu: cator
+		0xf0e05, // tz-camtr: cator
+		0xe9c05, // tz-usnavajo: usden
+		0xeb305, // tz-prc: cnsha
+		0xeb305, // tz-cnhrb: cnsha
+		0xf0e05, // tz-canpg: cator
+		0xed705, // tz-uaozh: uaiev
+		0xf1307, // tz-israel: jeruslm
+		0xf1a05, // tz-mst: usphx
+		0xf1f06, // ks-tertiary: level3
+		0xf2505, // tz-capnt: caiql
+		0xe6e05, // tz-portugal: ptlis
+		0xf2a05, // tz-eire: iedub
+	},
 }
 
 // tValueAliases maps a key of the t extension and an alias
 // or a deprecated value, joined by "-", to the canonical value.
-var tValueAliases = map[string]string{
-	"d0-name":           "charname",
-	"m0-beta-metsehaf":  "betamets",
-	"m0-ies-jes":        "iesjes",
-	"m0-names":          "prprname",
-	"m0-tekie-alibekit": "tekieali",
+var tValueAliases = aliasTable{
+	aliases: phash.Table{
+		Keys: "" +
+			"m0-namesm0-ies-jesm0-tekie-alibekitm0-beta-metsehafd0-name",
+		Ends: "" +
+			"\x00\x00\b\x00\x12\x00#\x003\x00:\x00",
+		Seeds: "" +
+			"\x06\x00\x01\x00",
+	},
+	replacements: []uint32{
+		0xf2f08, // m0-names: prprname
+		0xf3706, // m0-ies-jes: iesjes
+		0xf3d08, // m0-tekie-alibekit: tekieali
+		0xf4508, // m0-beta-metsehaf: betamets
+		0xf4d08, // d0-name: charname
+	},
 }
 
 // subdivisionAliases maps a subdivision alias to the canonical value
 // of the keys rg and sd.
-var subdivisionAliases = map[string]string{
-	"cn11":  "cnbj",
-	"cn12":  "cntj",
-	"cn13":  "cnhe",
-	"cn14":  "cnsx",
-	"cn15":  "cnmn",
-	"cn21":  "cnln",
-	"cn22":  "cnjl",
-	"cn23":  "cnhl",
-	"cn31":  "cnsh",
-	"cn32":  "cnjs",
-	"cn33":  "cnzj",
-	"cn34":  "cnah",
-	"cn35":  "cnfj",
-	"cn36":  "cnjx",
-	"cn37":  "cnsd",
-	"cn41":  "cnha",
-	"cn42":  "cnhb",
-	"cn43":  "cnhn",
-	"cn44":  "cngd",
-	"cn45":  "cngx",
-	"cn46":  "cnhi",
-	"cn50":  "cncq",
-	"cn51":  "cnsc",
-	"cn52":  "cngz",
-	"cn53":  "cnyn",
-	"cn54":  "cnxz",
-	"cn61":  "cnsn",
-	"cn62":  "cngs",
-	"cn63":  "cnqh",
-	"cn64":  "cnnx",
-	"cn65":  "cnxj",
-	"cn71":  "twzzzz",
-	"cn91":  "hkzzzz",
-	"cn92":  "mozzzz",
-	"cz10a": "cz110",
-	"cz10b": "cz111",
-	"cz10c": "cz112",
-	"cz10d": "cz113",
-	"cz10e": "cz114",
-	"cz10f": "cz115",
-	"cz611": "cz663",
-	"cz612": "cz632",
-	"cz613": "cz633",
-	"cz614": "cz634",
-	"cz615": "cz635",
-	"cz621": "cz641",
-	"cz622": "cz642",
-	"cz623": "cz643",
-	"cz624": "cz644",
-	"cz626": "cz646",
-	"cz627": "cz647",
-	"czjc":  "cz31",
-	"czjm":  "cz64",
-	"czka":  "cz41",
-	"czkr":  "cz52",
-	"czli":  "cz51",
-	"czmo":  "cz80",
-	"czol":  "cz71",
-	"czpa":  "cz53",
-	"czpl":  "cz32",
-	"czpr":  "cz10",
-	"czst":  "cz20",
-	"czus":  "cz42",
-	"czvy":  "cz63",
-	"czzl":  "cz72",
-	"fi01":  "axzzzz",
-	"fra":   "frges",
-	"frb":   "frnaq",
-	"frbl":  "blzzzz",
-	"frc":   "frara",
-	"frcp":  "cpzzzz",
-	"frd":   "frbfc",
-	"fre":   "frbre",
-	"frf":   "frcvl",
-	"frg":   "frges",
-	"frgf":  "gfzzzz",
-	"frgp":  "gpzzzz",
-	"frgua": "gpzzzz",
-	"frh":   "frcor",
-	"fri":   "frbfc",
-	"frj":   "fridf",
-	"frk":   "frocc",
-	"frl":   "frnaq",
-	"frlre": "rezzzz",
-	"frm":   "frges",
-	"frmay": "ytzzzz",
-	"frmf":  "mfzzzz",
-	"frmq":  "mqzzzz",
-	"frn":   "frocc",
-	"frnc":  "nczzzz",
-	"fro":   "frhdf",
-	"frp":   "frnor",
-	"frpf":  "pfzzzz",
-	"frpm":  "pmzzzz",
-	"frq":   "frnor",
-	"frr":   "frpdl",
-	"frre":  "rezzzz",
-	"frs":   "frhdf",
-	"frt":   "frnaq",
-	"frtf":  "tfzzzz",
-	"fru":   "frpac",
-	"frv":   "frara",
-	"frwf":  "wfzzzz",
-	"fryt":  "ytzzzz",
-	"laxn":  "laxs",
-	"lud":   "lucl",
-	"lug":   "luec",
-	"lul":   "luca",
-	"mrnkc": "mr13",
-	"nlaw":  "awzzzz",
-	"nlcw":  "cwzzzz",
-	"nlsx":  "sxzzzz",
-	"no23":  "no50",
-	"nzn":   "nzauk",
-	"nzs":   "nzcan",
-	"omba":  "ombj",
-	"omsh":  "omsj",
-	"plds":  "pl02",
-	"plkp":  "pl04",
-	"pllb":  "pl08",
-	"plld":  "pl10",
-	"pllu":  "pl06",
-	"plma":  "pl12",
-	"plmz":  "pl14",
-	"plop":  "pl16",
-	"plpd":  "pl20",
-	"plpk":  "pl18",
-	"plpm":  "pl22",
-	"plsk":  "pl26",
-	"plsl":  "pl24",
-	"plwn":  "pl28",
-	"plwp":  "pl30",
-	"plzp":  "pl32",
-	"shta":  "tazzzz",
-	"tteto": "tttob",
-	"ttrcm": "ttmrc",
-	"ttwto": "tttob",
-	"twkhq": "twkhh",
-	"twtnq": "twtnn",
-	"twtpq": "twnwt",
-	"twtxq": "twtxg",
-	"usas":  "aszzzz",
-	"usgu":  "guzzzz",
-	"usmp":  "mpzzzz",
-	"uspr":  "przzzz",
-	"usum":  "umzzzz",
-	"usvi":  "vizzzz",
+var subdivisionAliases = aliasTable{
+	aliases: phash.Table{
+		Keys: "" +
+			"fi01frretwtxqfrbczjcplpdfrtludfrifrcptwkhqcn35frrlaxnczvyczkr" +
+			"cn63nlawfrwfczmopllbczustwtpqfrmayfrpusmpplpkfrdczplplwpplpmcz623" +
+			"plkpfrmcz624cn41czjmplslfrgpusvifrytplmzpldsnznnlsxfrnczprcn31" +
+			"frpffrhpllucz626frguacn21frcfrocz612lugcz622plzpcz10eplopcz10dcn14" +
+			"czolfrblfrlrefrlcz10cplldombacn52nzscn91cn22usumcz10afrecn23cn61" +
+			"frtffrqcn43cz10ffrfplskfrmfcn50mrnkccz10bcn46czstcn45cz613cz621cn53" +
+			"cn34frmqfrkcz614ttetoplmashtatwtnqfrafrpmusprcn36cn92cn62frjcn32" +
+			"frgfcn12cn71czpaczzlcn42nlcwcz627cn54cn65usascz615cn13no23frsplwn" +
+			"cz611omshcn33frncfrgttwtousgucn44frvczkacn11cn64ttrcmfrululcn51" +
+			"cn37cn15czli",
+		Ends: "" +
+			"\x00\x00\x04\x00\b\x00\r\x00\x10\x00\x14\x00\x18\x00\x1b\x00\x1e\x00!\x00%\x00*\x00.\x001\x005\x009\x00" +
+			"=\x00A\x00E\x00I\x00M\x00Q\x00U\x00Z\x00_\x00b\x00f\x00j\x00m\x00q\x00u\x00y\x00" +
+			"~\x00\x82\x00\x85\x00\x8a\x00\x8e\x00\x92\x00\x96\x00\x9a\x00\x9e\x00\xa2\x00\xa6\x00\xaa\x00\xad\x00\xb1\x00\xb4\x00\xb8\x00" +
+			"\xbc\x00\xc0\x00\xc3\x00\xc7\x00\xcc\x00\xd1\x00\xd5\x00\xd8\x00\xdb\x00\xe0\x00\xe3\x00\xe8\x00\xec\x00\xf1\x00\xf5\x00\xfa\x00" +
+			"\xfe\x00\x02\x01\x06\x01\v\x01\x0e\x01\x13\x01\x17\x01\x1b\x01\x1f\x01\"\x01&\x01*\x01.\x013\x016\x01:\x01" +
+			">\x01B\x01E\x01I\x01N\x01Q\x01U\x01Y\x01]\x01b\x01g\x01k\x01o\x01s\x01x\x01}\x01" +
+			"\x81\x01\x85\x01\x89\x01\x8c\x01\x91\x01\x96\x01\x9a\x01\x9e\x01\xa3\x01\xa6\x01\xaa\x01\xae\x01\xb2\x01\xb6\x01\xba\x01\xbd\x01" +
+			"\xc1\x01\xc5\x01\xc9\x01\xcd\x01\xd1\x01\xd5\x01\xd9\x01\xdd\x01\xe2\x01\xe6\x01\xea\x01\xee\x01\xf3\x01\xf7\x01\xfb\x01\xfe\x01" +
+			"\x02\x02\a\x02\v\x02\x0f\x02\x13\x02\x16\x02\x1b\x02\x1f\x02#\x02&\x02*\x02.\x022\x027\x02:\x02=\x02" +
+			"A\x02E\x02I\x02M\x02",
+		Seeds: "" +
+			" \x00.\x00\a\x00\x06\x007\x00\x87\x00S\x00\x00\x00B\x00,\x00\x03\x00.\x00b\x00\x00\x00\x03\x00\x03\x00" +
+			"\x03\x00\\\x00\x05\x00\a\x00\x00\x00\x00\x00\x04\x00\xe9\x02\x83\x00\x02\x00\x19\x00p\x04@\x00\xb1\x00}\x017\x01" +
+			"\x1a\x005\x04\x01\x01\xfe\bA\x00",
+	},
+	replacements: []uint32{
+		0xf5506,  // fi01: axzzzz
+		0xf5b06,  // frre: rezzzz
+		0xf6105,  // twtxq: twtxg
+		0xf6605,  // frb: frnaq
+		0xf6b04,  // czjc: cz31
+		0xf6f04,  // plpd: pl20
+		0xf6605,  // frt: frnaq
+		0xf7304,  // lud: lucl
+		0xf7705,  // fri: frbfc
+		0xf7c06,  // frcp: cpzzzz
+		0xf8205,  // twkhq: twkhh
+		0xf8704,  // cn35: cnfj
+		0xf8b05,  // frr: frpdl
+		0xf9004,  // laxn: laxs
+		0xf9404,  // czvy: cz63
+		0xf9804,  // czkr: cz52
+		0xf9c04,  // cn63: cnqh
+		0xfa006,  // nlaw: awzzzz
+		0xfa606,  // frwf: wfzzzz
+		0xfac04,  // czmo: cz80
+		0xfb004,  // pllb: pl08
+		0xfb404,  // czus: cz42
+		0xfb805,  // twtpq: twnwt
+		0xfbd06,  // frmay: ytzzzz
+		0xfc305,  // frp: frnor
+		0xfc806,  // usmp: mpzzzz
+		0xfce04,  // plpk: pl18
+		0xf7705,  // frd: frbfc
+		0xfd204,  // czpl: cz32
+		0xfd604,  // plwp: pl30
+		0xfda04,  // plpm: pl22
+		0xfde05,  // cz623: cz643
+		0xfe304,  // plkp: pl04
+		0xfe705,  // frm: frges
+		0xfec05,  // cz624: cz644
+		0xff104,  // cn41: cnha
+		0xfde04,  // czjm: cz64
+		0xff504,  // plsl: pl24
+		0xff906,  // frgp: gpzzzz
+		0xfff06,  // usvi: vizzzz
+		0xfbd06,  // fryt: ytzzzz
+		0x100504, // plmz: pl14
+		0x100904, // plds: pl02
+		0x100d05, // nzn: nzauk
+		0x101206, // nlsx: sxzzzz
+		0x101805, // frn: frocc
+		0x101d04, // czpr: cz10
+		0xeb304,  // cn31: cnsh
+		0x102106, // frpf: pfzzzz
+		0x102705, // frh: frcor
+		0x102c04, // pllu: pl06
+		0x103005, // cz626: cz646
+		0xff906,  // frgua: gpzzzz
+		0x103504, // cn21: cnln
+		0x103905, // frc: frara
+		0x103e05, // fro: frhdf
+		0x104305, // cz612: cz632
+		0x104804, // lug: luec
+		0x104c05, // cz622: cz642
+		0x105104, // plzp: pl32
+		0x105505, // cz10e: cz114
+		0x105a04, // plop: pl16
+		0x105e05, // cz10d: cz113
+		0x106304, // cn14: cnsx
+		0x106704, // czol: cz71
+		0x106b06, // frbl: blzzzz
+		0xf5b06,  // frlre: rezzzz
+		0xf6605,  // frl: frnaq
+		0x107105, // cz10c: cz112
+		0x107604, // plld: pl10
+		0x107a04, // omba: ombj
+		0x107e04, // cn52: cngz
+		0x108205, // nzs: nzcan
+		0x108706, // cn91: hkzzzz
+		0x108d04, // cn22: cnjl
+		0x109106, // usum: umzzzz
+		0x109705, // cz10a: cz110
+		0x109c05, // fre: frbre
+		0x10a104, // cn23: cnhl
+		0x10a504, // cn61: cnsn
+		0x10a906, // frtf: tfzzzz
+		0xfc305,  // frq: frnor
+		0x10af04, // cn43: cnhn
+		0x10b305, // cz10f: cz115
+		0x10b805, // frf: frcvl
+		0x10bd04, // plsk: pl26
+		0x10c106, // frmf: mfzzzz
+		0x10c704, // cn50: cncq
+		0x10cb04, // mrnkc: mr13
+		0x10cf05, // cz10b: cz111
+		0x10d404, // cn46: cnhi
+		0x10d804, // czst: cz20
+		0x10dc04, // cn45: cngx
+		0x10e005, // cz613: cz633
+		0x10e505, // cz621: cz641
+		0x10ea04, // cn53: cnyn
+		0x10ee04, // cn34: cnah
+		0x10f206, // frmq: mqzzzz
+		0x101805, // frk: frocc
+		0x10f805, // cz614: cz634
+		0x10fd05, // tteto: tttob
+		0x110204, // plma: pl12
+		0x110606, // shta: tazzzz
+		0x110c05, // twtnq: twtnn
+		0xfe705,  // fra: frges
+		0x111106, // frpm: pmzzzz
+		0x111706, // uspr: przzzz
+		0x111d04, // cn36: cnjx
+		0x112106, // cn92: mozzzz
+		0x112704, // cn62: cngs
+		0x112b05, // frj: fridf
+		0x113004, // cn32: cnjs
+		0x113406, // frgf: gfzzzz
+		0x113a04, // cn12: cntj
+		0x113e06, // cn71: twzzzz
+		0x114404, // czpa: cz53
+		0x114804, // czzl: cz72
+		0x114c04, // cn42: cnhb
+		0x115006, // nlcw: cwzzzz
+		0x115605, // cz627: cz647
+		0x115b04, // cn54: cnxz
+		0x115f04, // cn65: cnxj
+		0x116306, // usas: aszzzz
+		0x116905, // cz615: cz635
+		0x116e04, // cn13: cnhe
+		0x117204, // no23: no50
+		0x103e05, // frs: frhdf
+		0x117604, // plwn: pl28
+		0x117a05, // cz611: cz663
+		0x117f04, // omsh: omsj
+		0x118304, // cn33: cnzj
+		0x118706, // frnc: nczzzz
+		0xfe705,  // frg: frges
+		0x10fd05, // ttwto: tttob
+		0x118d06, // usgu: guzzzz
+		0x119304, // cn44: cngd
+		0x103905, // frv: frara
+		0x119704, // czka: cz41
+		0x119b04, // cn11: cnbj
+		0x119f04, // cn64: cnnx
+		0x11a305, // ttrcm: ttmrc
+		0x11a805, // fru: frpac
+		0x11ad04, // lul: luca
+		0x11b104, // cn51: cnsc
+		0x11b504, // cn37: cnsd
+		0x11b904, // cn15: cnmn
+		0x11bd04, // czli: cz51
+	},
 }
+
+// aliasSubtags holds the subtags of aliasRules and the replacements of the alias tables.
+const aliasSubtags = "taohaken-x-i-defaulttsuyuetayamizh-Hanttlhsggnnnbganpwnen-GB-oxendictwuusee-x-i-mingonan-x-zh-minvgtzh-Hansund-x-i-enochianlbbnnsfbsgnBRbzsCOcsnDEgsgDKdslESsspFRfslbfiGRgssIEisgITiseJPjslMXmfsNIncsNLdseNOnsiPTpsrSEswlUSaseZAsfsaasaahossyartlojbanjbocelgaulishxtghyarevmdahywbokmalnynorskguoyuhakkaxianghsnhepburn-heplocalalc97aamaarabkadpdzafragpapfaisajpapcajtaebajujrbakaalbsqalsamharbargarmasdsnzasmauektzavaaveaymayrayxnunazeazjbambmbaqeubaznvobccbalbclbikbelbenbgmbcgbhbhobhkfblbicbirbihbisbjddrlbjqbzcbkbebkblgibabodbosbrebtbbulmybxkluybxrbuacatccqrkiceschachechucuchvcvcjrmomckacmrcldsyrclscmkxchcmncnrMEcorkwcoscoypijcququhcrecwdcymczedafdnjdandapnjzdeksqmdeudgodoidhdmwrdikdindiqzzaditdifdivdvdjldzedklaqddrhdrrkzkdrwAFduduthdujdwudwldbtdzoekkellelpamqemkmanengepoeoeskesteusewefaofofasfijfjfinfrefryfyfucfffulgavdevgazgbcwnygbogrbgeogergfxvajgvrggoesgggrgtugioaouglagdgleglggliglvgnogomkokgregrngtinycguggujguvduzgyagbahaththauhbsLatnhdnhaiheahmnhebherhzhimsrxhinhmohrrjalhrvhunhyeibiopaiboidoiiiikeiuikuileieillilmilwgalinaipkislitaiwiziezajarjgkjavjvjegoybjiyijpnjwkalkanknkaskatkaukrkazkdvkgctdfkgdncqkghkmlkgmplukhkkhmkikkinkirkykmrknckngkojkwvkomkvkonkorkppjkmkpvkrmbmfktrdtpkuakurkvsgdjkwqkxetvdkxlkrukzhkzjkztlakksplaolatlavlbkbncenlliiraqlimllolmmrmxltzlubluglvsmacmahmaomarmegcirmgxjbkmhrchmmkdmlgmltmtmntwnnromofxntmolmonmrdmgpmrimsamstmrymuprajmwdmwjmyamydaogmytnadxnynaunavnbfnrunblnbxgllncpkdzndendonepnldnlnazdnlrnrknnonbrnnxngvnobnomcbrnoodtdnpinteekontsnxubppnyaociojgojioriormoryounpanpatkxrpcrperpesplipltpmchuwpmkcrrpmuphrpnblahpolporptppabfypprlcqprpprspryprtpuspuzpubquequzrmremxrmyrohronrumrussagsansapaqtscahlesccscrsgliskshlmrhsinskkslksloslvsmdkmbsmesmosnasnbsndsomsotspaspyklnsqisrcsrdsrpsswsulsumulwswaswcCDswesvswhszdumitahtytamtattduteltggbjptgktglfilthctpothwthxtibtidtierastirtkktwmtlwweotmktdgtmptyjtnekaktnftontpwtpntsftajtsottqtmhtukturtwiuigdelwrouokemaurduzbuznvenvievolwelwgwwgbwitnolwiwnwowlnwolxbacaxxhoacnxkhwawxpekpexrqxsjsujxslxsszkoybdyddyenynqyidyiyyrmlrrymtyolenmyoryoszomyuuyugzaizapzhazhozirscvzkbkjhzsmzulzybQaaiZinh004008AL010AQ012DZ016AS020AD024AO028AG031AZ032AR036AUAT044BS048BH050BD051AM052BB056BE060BM062034 143064BT068BO070BA072BW074BV076084BZ086IO090SB092VG096BN100BG104MM108BI112BY116KH120CM124CA132CV136KY140CF144LK148TD152CL156CN158TW162CX166CC170172RU AM AZ BY GE KG KZ MD TJ TM UA UZ174KM175YT178CG180184CK188CR191HR192CU196CY200CZ SK204BJ208212DM214DO218EC222SV226GQ230ET231232ER233EE234FO238FK239GS242FJ246FI248AX249250254GF258PF260TF262DJ266GA268270GM275PS276278280288GH292GI296KI300304GL308GDGP316GU320GT324GN328GY332HT334HM336VA340HN344HK348HU352IS356IN360ID364IR368IQ372376IL380384CI388JM392398JO404KE408KP410KR414KW417418LA422LB426LS428LVLR434LY438LI440LT442LU446MO450MG454MW458MY462MV466ML470MT474MQ478MR480MU484MC496MN498499500MS504MA508MZ512OM516NA520NR524NP528530CW SX BQ531532533AW534535536SA IQ540NC548VU554NZ558562NE566NG570NU574NF578580MP581UM582FM MH MP PW583584586PK591PA598PG600PY604PEPH612PN616PL624GW626TL630PR634QA638RE642RO643646RW652BL654SH659KN660AI662LC663MF666PM670VC674SM678ST686SN688RS690SC694SL702SG703704VN705SI706SO710716ZW720YE724728SS729SD732EH736740SR744SJ748SZ752756CHSY764TH768TG772TK776TO780TT784AE788TN792TR795796TC798TV800UG804807MK810RU AM AZ BY EE GE KZ KG LV LT MD TJ TM UA UZ818EG826830JE GG831832833IM834TZ840850VI854BFUY860862VE876WF882WS886887890RS ME SI HR MK BA891894ZM958AA959QM960QN962QP963QQ964QR965QS966QT967EU968QV969QW970QX971QY972QZ973XA974XB975XC976XD977XE978XF979XG980XH981XI982XJ983XKXL985XM986XN987XO988XP989XQ990XR991XS992XT993XU994XVXW996XX997XY998XZ999ZZANBUCSCTDDDYFQAQ TFFXHVJTMINHNQNTPCPUPZQURHSUUKVDWKYDYUZRaalandarevelapolytonitruemnulnlytipunkgazastrpirthrptlisislamic-civilushnltristbebruuksystemtwtpeusdenauhbaplwawutchkhkgcnshapaptyaqmcmgrathegcaicawnplevel1uaievcuhavmxtijisreygmtkrselcnurcjptyocaedmjmkinethioaacatorjeruslmusphxlevel3caiqliedubprprnameiesjestekiealibetametscharnameaxzzzzrezzzztwtxgfrnaqcz31pl20luclfrbfccpzzzztwkhhcnfjfrpdllaxscz63cz52cnqhawzzzzwfzzzzcz80pl08cz42twnwtytzzzzfrnormpzzzzpl18cz32pl30pl22cz643pl04frgescz644cnhapl24gpzzzzvizzzzpl14pl02nzauksxzzzzfrocccz10pfzzzzfrcorpl06cz646cnlnfrarafrhdfcz632lueccz642pl32cz114pl16cz113cnsxcz71blzzzzcz112pl10ombjcngznzcanhkzzzzcnjlumzzzzcz110frbrecnhlcnsntfzzzzcnhncz115frcvlpl26mfzzzzcncqmr13cz111cnhicz20cngxcz633cz641cnyncnahmqzzzzcz634tttobpl12tazzzztwtnnpmzzzzprzzzzcnjxmozzzzcngsfridfcnjsgfzzzzcntjtwzzzzcz53cz72cnhbcwzzzzcz647cnxzcnxjaszzzzcz635cnheno50pl28cz663omsjcnzjnczzzzguzzzzcngdcz41cnbjcnnxttmrcfrpaclucacnsccnsdcnmncz51"
 
 // languages holds the language subtags of the validity data.
 var languages = codeSet{width: 3, codes: "" +
@@ -2069,45 +2301,59 @@ var keyValueEnds = [...]uint16{
 	4938, 4943,
 }
 
-// keys maps each key of the u and t extensions to its values.
-var keys = map[string]keyValues{
-	"ca": {valueType: valueIncremental, first: 0, n: 19},
-	"cf": {valueType: valueSingle, first: 19, n: 2},
-	"co": {valueType: valueSingle, first: 21, n: 19},
-	"cu": {valueType: valueSingle, first: 40, n: 307},
-	"d0": {valueType: valueSingle, first: 347, n: 23},
-	"dx": {valueType: valueMultiple, indirect: scriptCode},
-	"em": {valueType: valueSingle, first: 370, n: 3},
-	"fw": {valueType: valueSingle, first: 373, n: 7},
-	"h0": {valueType: valueSingle, first: 380, n: 1},
-	"hc": {valueType: valueSingle, first: 381, n: 6},
-	"i0": {valueType: valueSingle, first: 387, n: 4},
-	"k0": {valueType: valueSingle, first: 391, n: 29},
-	"ka": {valueType: valueSingle, first: 420, n: 2},
-	"kb": {valueType: valueSingle, first: 422, n: 2},
-	"kc": {valueType: valueSingle, first: 424, n: 2},
-	"kf": {valueType: valueSingle, first: 426, n: 3},
-	"kh": {valueType: valueSingle, first: 429, n: 2},
-	"kk": {valueType: valueSingle, first: 431, n: 2},
-	"kn": {valueType: valueSingle, first: 433, n: 2},
-	"kr": {valueType: valueMultiple, indirect: reorderCode, first: 435, n: 5},
-	"ks": {valueType: valueSingle, first: 440, n: 5},
-	"kv": {valueType: valueSingle, first: 445, n: 4},
-	"lb": {valueType: valueSingle, first: 449, n: 3},
-	"lw": {valueType: valueSingle, first: 452, n: 4},
-	"m0": {valueType: valueSingle, first: 456, n: 32},
-	"ms": {valueType: valueSingle, first: 488, n: 3},
-	"mu": {valueType: valueSingle, first: 491, n: 3},
-	"nu": {valueType: valueSingle, first: 494, n: 100},
-	"rg": {valueType: valueSingle, indirect: rgKeyValue},
-	"s0": {valueType: valueSingle, first: 594, n: 7},
-	"sd": {valueType: valueSingle, indirect: subdivisionCode},
-	"ss": {valueType: valueSingle, first: 601, n: 2},
-	"t0": {valueType: valueSingle, first: 603, n: 1},
-	"tz": {valueType: valueSingle, first: 604, n: 469},
-	"va": {valueType: valueSingle, first: 1073, n: 1},
-	"vt": {valueType: valueMultiple, indirect: codepoints},
-	"x0": {valueType: valueAny, indirect: privateUse},
+// keyIDs holds the keys of the u and t extensions.
+var keyIDs = phash.Table{
+	Keys: "" +
+		"cukalwt0kvcokckhkrrgcai0kfhctzfw" +
+		"lbh0kkd0ksvasdx0mskbcfssdxs0knmu" +
+		"vtnuk0m0em",
+	Ends: "" +
+		"\x00\x00\x02\x00\x04\x00\x06\x00\b\x00\n\x00\f\x00\x0e\x00\x10\x00\x12\x00\x14\x00\x16\x00\x18\x00\x1a\x00\x1c\x00\x1e\x00" +
+		" \x00\"\x00$\x00&\x00(\x00*\x00,\x00.\x000\x002\x004\x006\x008\x00:\x00<\x00>\x00" +
+		"@\x00B\x00D\x00F\x00H\x00J\x00",
+	Seeds: "" +
+		"\x03\x00\x8e\x00\a\x00\x14\x00\x16\x00\x04\x00\x03\x00\xaa\x00\x10\x00\x16\x01",
+}
+
+// keys holds the values of each key of keyIDs at its index.
+var keys = [...]keyValues{
+	{valueType: valueSingle, first: 40, n: 307},                         // cu
+	{valueType: valueSingle, first: 420, n: 2},                          // ka
+	{valueType: valueSingle, first: 452, n: 4},                          // lw
+	{valueType: valueSingle, first: 603, n: 1},                          // t0
+	{valueType: valueSingle, first: 445, n: 4},                          // kv
+	{valueType: valueSingle, first: 21, n: 19},                          // co
+	{valueType: valueSingle, first: 424, n: 2},                          // kc
+	{valueType: valueSingle, first: 429, n: 2},                          // kh
+	{valueType: valueMultiple, indirect: reorderCode, first: 435, n: 5}, // kr
+	{valueType: valueSingle, indirect: rgKeyValue},                      // rg
+	{valueType: valueIncremental, first: 0, n: 19},                      // ca
+	{valueType: valueSingle, first: 387, n: 4},                          // i0
+	{valueType: valueSingle, first: 426, n: 3},                          // kf
+	{valueType: valueSingle, first: 381, n: 6},                          // hc
+	{valueType: valueSingle, first: 604, n: 469},                        // tz
+	{valueType: valueSingle, first: 373, n: 7},                          // fw
+	{valueType: valueSingle, first: 449, n: 3},                          // lb
+	{valueType: valueSingle, first: 380, n: 1},                          // h0
+	{valueType: valueSingle, first: 431, n: 2},                          // kk
+	{valueType: valueSingle, first: 347, n: 23},                         // d0
+	{valueType: valueSingle, first: 440, n: 5},                          // ks
+	{valueType: valueSingle, first: 1073, n: 1},                         // va
+	{valueType: valueSingle, indirect: subdivisionCode},                 // sd
+	{valueType: valueAny, indirect: privateUse},                         // x0
+	{valueType: valueSingle, first: 488, n: 3},                          // ms
+	{valueType: valueSingle, first: 422, n: 2},                          // kb
+	{valueType: valueSingle, first: 19, n: 2},                           // cf
+	{valueType: valueSingle, first: 601, n: 2},                          // ss
+	{valueType: valueMultiple, indirect: scriptCode},                    // dx
+	{valueType: valueSingle, first: 594, n: 7},                          // s0
+	{valueType: valueSingle, first: 433, n: 2},                          // kn
+	{valueType: valueSingle, first: 491, n: 3},                          // mu
+	{valueType: valueMultiple, indirect: codepoints},                    // vt
+	{valueType: valueSingle, first: 494, n: 100},                        // nu
+	{valueType: valueSingle, first: 391, n: 29},                         // k0
+	{valueType: valueSingle, first: 456, n: 32},                         // m0
+	{valueType: valueSingle, first: 370, n: 3},                          // em
 }
 
 // parentIDs holds the parent locales of parents. The root locale is {}.
@@ -2122,207 +2368,244 @@ var parentIDs = [...]languageID{
 	{language: "zh", script: "Hant", region: "HK"}, // zh-Hant-HK
 }
 
-// parents maps the locales with a parent, packed by packID, to the index of their parent
-// in parentIDs, such as en-IN to en-001.
-var parents = map[uint64]uint8{
-	0x3a0064110000:  0, // az-Arab: und
-	0x3a00f3260000:  0, // az-Cyrl: und
-	0x416303470000:  0, // bal-Latn: und
-	0x4ca303470000:  0, // blt-Latn: und
-	0x4d0396f78000:  0, // bm-Nkoo: und
-	0x5300f3260000:  0, // bs-Cyrl: und
-	0x597303470000:  0, // byn-Latn: und
-	0x7501d8138000:  0, // cu-Glag: und
-	0x8a2864110000:  0, // dje-Arab: und
-	0x997864110000:  0, // dyo-Arab: und
-	0xae00000046b0:  2, // en-150: en-001
-	0xae00000004e0:  2, // en-AG: en-001
-	0xae0000000520:  2, // en-AI: en-001
-	0xae0000000680:  3, // en-AT: en-150
-	0xae00000006a0:  2, // en-AU: en-001
-	0xae0000000840:  2, // en-BB: en-001
-	0xae00000008a0:  3, // en-BE: en-150
-	0xae00000009a0:  2, // en-BM: en-001
-	0xae0000000a60:  2, // en-BS: en-001
-	0xae0000000ae0:  2, // en-BW: en-001
-	0xae0000000b40:  2, // en-BZ: en-001
-	0xae0000000c60:  2, // en-CC: en-001
-	0xae0000000d00:  3, // en-CH: en-150
-	0xae0000000d60:  2, // en-CK: en-001
-	0xae0000000da0:  2, // en-CM: en-001
-	0xae0000000f00:  2, // en-CX: en-001
-	0xae0000000f20:  2, // en-CY: en-001
-	0xae0000000f40:  3, // en-CZ: en-150
-	0xae00000010a0:  3, // en-DE: en-150
-	0xae00000010e0:  2, // en-DG: en-001
-	0xae0000001160:  3, // en-DK: en-150
-	0xae00000011a0:  2, // en-DM: en-001
-	0xae01272a0000:  0, // en-Dsrt: und
-	0xae00000014a0:  3, // en-EE: en-150
-	0xae0000001640:  2, // en-ER: en-001
-	0xae0000001660:  3, // en-ES: en-150
-	0xae0000001920:  3, // en-FI: en-150
-	0xae0000001940:  2, // en-FJ: en-001
-	0xae0000001960:  2, // en-FK: en-001
-	0xae00000019a0:  2, // en-FM: en-001
-	0xae0000001a40:  3, // en-FR: en-150
-	0xae0000001c40:  2, // en-GB: en-001
-	0xae0000001c80:  2, // en-GD: en-001
-	0xae0000001ca0:  3, // en-GE: en-150
-	0xae0000001ce0:  2, // en-GG: en-001
-	0xae0000001d00:  2, // en-GH: en-001
-	0xae0000001d20:  2, // en-GI: en-001
-	0xae0000001da0:  2, // en-GM: en-001
-	0xae0000001e60:  2, // en-GS: en-001
-	0xae0000001f20:  2, // en-GY: en-001
-	0xae0000002160:  2, // en-HK: en-001
-	0xae00000022a0:  3, // en-HU: en-150
-	0xae0000002480:  2, // en-ID: en-001
-	0xae00000024a0:  2, // en-IE: en-001
-	0xae0000002580:  2, // en-IL: en-001
-	0xae00000025a0:  2, // en-IM: en-001
-	0xae00000025c0:  2, // en-IN: en-001
-	0xae00000025e0:  2, // en-IO: en-001
-	0xae0000002680:  3, // en-IT: en-150
-	0xae00000028a0:  2, // en-JE: en-001
-	0xae00000029a0:  2, // en-JM: en-001
-	0xae0000002ca0:  2, // en-KE: en-001
-	0xae0000002d20:  2, // en-KI: en-001
-	0xae0000002dc0:  2, // en-KN: en-001
-	0xae0000002f20:  2, // en-KY: en-001
-	0xae0000003060:  2, // en-LC: en-001
-	0xae0000003240:  2, // en-LR: en-001
-	0xae0000003260:  2, // en-LS: en-001
-	0xae0000003280:  3, // en-LT: en-150
-	0xae00000032c0:  3, // en-LV: en-150
-	0xae00000034e0:  2, // en-MG: en-001
-	0xae00000035e0:  2, // en-MO: en-001
-	0xae0000003660:  2, // en-MS: en-001
-	0xae0000003680:  2, // en-MT: en-001
-	0xae00000036a0:  2, // en-MU: en-001
-	0xae00000036c0:  2, // en-MV: en-001
-	0xae00000036e0:  2, // en-MW: en-001
-	0xae0000003720:  2, // en-MY: en-001
-	0xae0000003820:  2, // en-NA: en-001
-	0xae00000038c0:  2, // en-NF: en-001
-	0xae00000038e0:  2, // en-NG: en-001
-	0xae0000003980:  3, // en-NL: en-150
-	0xae00000039e0:  3, // en-NO: en-150
-	0xae0000003a40:  2, // en-NR: en-001
-	0xae0000003aa0:  2, // en-NU: en-001
-	0xae0000003b40:  2, // en-NZ: en-001
-	0xae00000040e0:  2, // en-PG: en-001
-	0xae0000004160:  2, // en-PK: en-001
-	0xae0000004180:  3, // en-PL: en-150
-	0xae00000041c0:  2, // en-PN: en-001
-	0xae0000004280:  3, // en-PT: en-150
-	0xae00000042e0:  2, // en-PW: en-001
-	0xae00000049e0:  3, // en-RO: en-150
-	0xae0000004ae0:  2, // en-RW: en-001
-	0xae0000004c40:  2, // en-SB: en-001
-	0xae0000004c60:  2, // en-SC: en-001
-	0xae0000004c80:  2, // en-SD: en-001
-	0xae0000004ca0:  3, // en-SE: en-150
-	0xae0000004ce0:  2, // en-SG: en-001
-	0xae0000004d00:  2, // en-SH: en-001
-	0xae0000004d20:  3, // en-SI: en-150
-	0xae0000004d60:  3, // en-SK: en-150
-	0xae0000004d80:  2, // en-SL: en-001
-	0xae0000004e60:  2, // en-SS: en-001
-	0xae0000004f00:  2, // en-SX: en-001
-	0xae0000004f40:  2, // en-SZ: en-001
-	0xae04d01b8000:  0, // en-Shaw: und
-	0xae0000005060:  2, // en-TC: en-001
-	0xae0000005160:  2, // en-TK: en-001
-	0xae00000051e0:  2, // en-TO: en-001
-	0xae0000005280:  2, // en-TT: en-001
-	0xae00000052c0:  2, // en-TV: en-001
-	0xae0000005340:  2, // en-TZ: en-001
-	0xae0000005420:  3, // en-UA: en-150
-	0xae00000054e0:  2, // en-UG: en-001
-	0xae0000005860:  2, // en-VC: en-001
-	0xae00000058e0:  2, // en-VG: en-001
-	0xae0000005aa0:  2, // en-VU: en-001
-	0xae0000005e60:  2, // en-WS: en-001
-	0xae0000006820:  2, // en-ZA: en-001
-	0xae00000069a0:  2, // en-ZM: en-001
-	0xae0000006ae0:  2, // en-ZW: en-001
-	0xb30000000640:  5, // es-AR: es-419
-	0xb300000009e0:  5, // es-BO: es-419
-	0xb30000000a40:  5, // es-BR: es-419
-	0xb30000000b40:  5, // es-BZ: es-419
-	0xb30000000d80:  5, // es-CL: es-419
-	0xb30000000de0:  5, // es-CO: es-419
-	0xb30000000e40:  5, // es-CR: es-419
-	0xb30000000ea0:  5, // es-CU: es-419
-	0xb300000011e0:  5, // es-DO: es-419
-	0xb30000001460:  5, // es-EC: es-419
-	0xb30000001e80:  5, // es-GT: es-419
-	0xb300000021c0:  5, // es-HN: es-419
-	0xb30000002a00:  5, // es-JP: es-419
-	0xb30000003700:  5, // es-MX: es-419
-	0xb30000003920:  5, // es-NI: es-419
-	0xb30000004020:  5, // es-PA: es-419
-	0xb300000040a0:  5, // es-PE: es-419
-	0xb30000004240:  5, // es-PR: es-419
-	0xb30000004320:  5, // es-PY: es-419
-	0xb30000004ec0:  5, // es-SV: es-419
-	0xb30000005660:  5, // es-US: es-419
-	0xb30000005720:  5, // es-UY: es-419
-	0xb300000058a0:  5, // es-VE: es-419
-	0xc60048c68000:  0, // ff-Adlm: und
-	0xc60064110000:  0, // ff-Arab: und
-	0x1010064110000: 0, // ha-Arab: und
-	0x1090303470000: 4, // hi-Latn: en-IN
-	0x1350303470000: 0, // iu-Latn: und
-	0x1610b03470000: 0, // kaa-Latn: und
-	0x16b0064110000: 0, // kk-Arab: und
-	0x16f5b03470000: 0, // kok-Latn: und
-	0x173010b608000: 0, // ks-Deva: und
-	0x1750064110000: 0, // ku-Arab: und
-	0x178b10b608000: 0, // kxv-Deva: und
-	0x178b3e5908000: 0, // kxv-Orya: und
-	0x178b50aca8000: 0, // kxv-Telu: und
-	0x1790064110000: 0, // ky-Arab: und
-	0x1790303470000: 0, // ky-Latn: und
-	0x1ac0064110000: 0, // ml-Arab: und
-	0x1ae035ee38000: 0, // mn-Mong: und
-	0x1ae4b68548000: 0, // mni-Mtei: und
-	0x1b30064110000: 0, // ms-Arab: und
-	0x1c20000000000: 1, // nb: no
-	0x1ce0000000000: 1, // nn: no
-	0x1cf00000039e0: 1, // no-NO: no
-	0x2010064110000: 0, // pa-Arab: und
-	0x21400000005e0: 6, // pt-AO: pt-PT
-	0x2140000000d00: 6, // pt-CH: pt-PT
-	0x2140000000ec0: 6, // pt-CV: pt-PT
-	0x2140000001a40: 6, // pt-FR: pt-PT
-	0x2140000001e20: 6, // pt-GQ: pt-PT
-	0x2140000001ee0: 6, // pt-GW: pt-PT
-	0x21400000032a0: 6, // pt-LU: pt-PT
-	0x21400000035e0: 6, // pt-MO: pt-PT
-	0x2140000003740: 6, // pt-MZ: pt-PT
-	0x2140000004e80: 6, // pt-ST: pt-PT
-	0x2140000005180: 6, // pt-TL: pt-PT
-	0x261a10b608000: 0, // sat-Deva: und
-	0x264010b608000: 0, // sd-Deva: und
-	0x26402d0f50000: 0, // sd-Khoj: und
-	0x26404d2e20000: 0, // sd-Sind: und
-	0x2684b03470000: 0, // shi-Latn: und
-	0x26f0064110000: 0, // so-Arab: und
-	0x2720303470000: 0, // sr-Latn: und
-	0x275d4eaea8000: 0, // suz-Sunu: und
-	0x2770064110000: 0, // sw-Arab: und
-	0x2870064110000: 0, // tg-Arab: und
-	0x2a700f3260000: 0, // ug-Cyrl: und
-	0x2ba0064110000: 0, // uz-Arab: und
-	0x2ba00f3260000: 0, // uz-Cyrl: und
-	0x2c14b03470000: 0, // vai-Latn: und
-	0x2ef0064110000: 0, // wo-Arab: und
-	0x32f0064110000: 0, // yo-Arab: und
-	0x3352a02e98000: 0, // yue-Hans: und
-	0x3480202ea0000: 0, // zh-Hant: und
-	0x3480202ea35e0: 7, // zh-Hant-MO: zh-Hant-HK
+// children holds the locales with a parent, packed by packID.
+var children = phash.Table{
+	Keys: "" +
+		"\x00\x00&\xf3\x00:\x00\x00@\v\x00\x00\x00\xb3\x00\x00\xc06\x00\x00\x00\xae\x00\x00\xe06\x00\x00\x00\xae\x00\x00@;\x00\x00\x00\xae\x00\x00\x80&\x00\x00\x00\xae\x00\x00@\x1a\x00\x00\x00\x14\x02\x00\xa0%\x00\x00\x00\xae\x00\x00@O\x00\x00\x00\xae\x00\x00\x00\x80\x13\xd8\x01u\x00\x00\xe05\x00\x00\x00\x14\x02\x00\xc02\x00\x00\x00\xae\x00\x00\x00\x00&\xf3\x00\xba\x02\x00\xe0\r\x00\x00\x00\xb3\x00\x00 /\x00\x00\x00\xae\x00\x00\xe0B\x00\x00\x00\xae\x00\x00" +
+		"`0\x00\x00\x00\xae\x00\x00\x802\x00\x00\x00\xae\x00\x00 h\x00\x00\x00\xae\x00\x00\xa0$\x00\x00\x00\xae\x00\x00\x00\x80`\v\xa1a\x02\x00\xe0I\x00\x00\x00\xae\x00\x00\xc0R\x00\x00\x00\xae\x00\x00\x80\r\x00\x00\x00\xb3\x00\x00\x00\x00\xea\x02\x02H\x03\x00\x80Q\x00\x00\x00\x14\x02\x00\xe04\x00\x00\x00\xae\x00\x00\x00\x80\xca\n\xb5x\x01\x00\xa0i\x00\x00\x00\xae\x00\x00 W\x00\x00\x00\xb3\x00\x00\x00\x00\x11d\x00w\x02\x00\x80B\x00\x00\x00\xae\x00\x00" +
+		"\x80\x06\x00\x00\x00\xae\x00\x00@\x06\x00\x00\x00\xb3\x00\x00\xe0L\x00\x00\x00\xae\x00\x00`P\x00\x00\x00\xae\x00\x00`2\x00\x00\x00\xae\x00\x00@:\x00\x00\x00\xae\x00\x00\x00\x00G\x03\xa3L\x00\x00\x00\x80\xf7\x96\x03M\x00\x00\xe0\x1e\x00\x00\x00\x14\x02\x00\x00\x00\xe2\xd2\x04d\x02\x00\x809\x00\x00\x00\xae\x00\x00`M\x00\x00\x00\xae\x00\x00\xc08\x00\x00\x00\xae\x00\x00\xa0Z\x00\x00\x00\xae\x00\x00@\n\x00\x00\x00\xb3\x00\x00\xe0\t\x00\x00\x00\xb3\x00\x00" +
+		"\xa0\x06\x00\x00\x00\xae\x00\x00@B\x00\x00\x00\xb3\x00\x00\xe0\x1c\x00\x00\x00\xae\x00\x00\x007\x00\x00\x00\xb3\x00\x00\xa0\"\x00\x00\x00\xae\x00\x00\x00\x80`\v\x01s\x01\x00\x00\x00\x11d\x00/\x03\x00`V\x00\x00\x00\xb3\x00\x00\x00\x00G\x03Kh\x02\x00@\v\x00\x00\x00\xae\x00\x00`\x14\x00\x00\x00\xb3\x00\x00\xc0A\x00\x00\x00\xae\x00\x00\x00\x00\x11d\x00o\x02\x00\xc0!\x00\x00\x00\xb3\x00\x00\x00\x00&\xf3\x00\xa7\x02\x00\x80\x1e\x00\x00\x00\xb3\x00\x00" +
+		"`\r\x00\x00\x00\xae\x00\x00 \x19\x00\x00\x00\xae\x00\x00\xa0\b\x00\x00\x00\xae\x00\x00`A\x00\x00\x00\xae\x00\x00`\n\x00\x00\x00\xae\x00\x00\x00\x00\xf5\xd0\x02d\x02\x00\xa0\x0e\x00\x00\x00\xb3\x00\x00\x00\r\x00\x00\x00\xae\x00\x00\x00\x00G\x03\x03r\x02\x00\x00\x00\x11d(\x8a\x00\x00`!\x00\x00\x00\xae\x00\x00\xa0\x10\x00\x00\x00\xae\x00\x00\x00\x00\x11d\x00u\x01\x00\xa0\x1c\x00\x00\x00\xae\x00\x00 7\x00\x00\x00\xae\x00\x00\xe05\x00\x00\x00\xae\x00\x00" +
+		"\x00\x00G\x03\x03\t\x01\x00\x00\x80\xc6H\x00\xc6\x00\x00\xe0\x05\x00\x00\x00\x14\x02\x00\x00\x80\xe3^\x03\xae\x01\x00\x00\x80\xea\xea\xd4u\x02\x00\x00\x00\x11d\x00\xc6\x00\x00 \x1d\x00\x00\x00\xae\x00\x00\xe0\x10\x00\x00\x00\xae\x00\x00\x00\x00\x00\x00\x00\xce\x01\x00\xa0L\x00\x00\x00\xae\x00\x00\xe0\x11\x00\x00\x00\xb3\x00\x00\xa0\x11\x00\x00\x00\xae\x00\x00\x80M\x00\x00\x00\xae\x00\x00`\x1e\x00\x00\x00\xae\x00\x00@\x16\x00\x00\x00\xae\x00\x00\xa0:\x00\x00\x00\xae\x00\x00" +
+		"\x00\r\x00\x00\x00\x14\x02\x00`N\x00\x00\x00\xae\x00\x00\x00\x80\x1b\xd0\x04\xae\x00\x00\x00O\x00\x00\x00\xae\x00\x00@\b\x00\x00\x00\xae\x00\x00\x00\x00\x11d\x00:\x00\x00\x00\x00&\xf3\x00S\x00\x00\x00M\x00\x00\x00\xae\x00\x00\xb0F\x00\x00\x00\xae\x00\x00 @\x00\x00\x00\xb3\x00\x00\x00\x00\x11d\x00y\x01\x00 C\x00\x00\x00\xb3\x00\x00\xc0-\x00\x00\x00\xae\x00\x00@S\x00\x00\x00\xae\x00\x00\xa06\x00\x00\x00\xae\x00\x00\xe0j\x00\x00\x00\xae\x00\x00" +
+		"\x00\x00\x11d\x00\xba\x02\x00 \x0f\x00\x00\x00\xae\x00\x00\x00\x00\x11d\x00k\x01\x00 \x1e\x00\x00\x00\x14\x02\x00\xa0\t\x00\x00\x00\xae\x00\x00 \x05\x00\x00\x00\xae\x00\x00\xe0T\x00\x00\x00\xae\x00\x00\xe0@\x00\x00\x00\xae\x00\x00`X\x00\x00\x00\xae\x00\x00`\x11\x00\x00\x00\xae\x00\x00@\x0f\x00\x00\x00\xae\x00\x00 T\x00\x00\x00\xae\x00\x00\x00\x80\xe9\x02*5\x03\x00\x80%\x00\x00\x00\xae\x00\x00@\x0e\x00\x00\x00\xb3\x00\x00`\x19\x00\x00\x00\xae\x00\x00" +
+		"\xc0%\x00\x00\x00\xae\x00\x00\x00\x80`\v\x01d\x02\x00 8\x00\x00\x00\xae\x00\x00\xa0X\x00\x00\x00\xb3\x00\x00\x00\x00\x11dx\x99\x00\x00`Q\x00\x00\x00\xae\x00\x00`^\x00\x00\x00\xae\x00\x00\xe09\x00\x00\x00\xcf\x01\x00\x80N\x00\x00\x00\x14\x02\x00@\x1c\x00\x00\x00\xae\x00\x00\x00\x00G\x03sY\x00\x00\x00\x80ThK\xae\x01\x00`\f\x00\x00\x00\xae\x00\x00\xc0N\x00\x00\x00\xb3\x00\x00`6\x00\x00\x00\xae\x00\x00@\x19\x00\x00\x00\xae\x00\x00" +
+		"\x806\x00\x00\x00\xae\x00\x00\xe0Q\x00\x00\x00\xae\x00\x00@L\x00\x00\x00\xae\x00\x00\x00\x00\x11d\x00\xac\x01\x00\x00\x00G\x03\va\x01\x00\x00\x00*'\x01\xae\x00\x00\xe0%\x00\x00\x00\xae\x00\x00\xe0\n\x00\x00\x00\xae\x00\x00\x00\x00G\x03[o\x01\x00@2\x00\x00\x00\xae\x00\x00\xa0\x14\x00\x00\x00\xae\x00\x00\x00*\x00\x00\x00\xb3\x00\x00\x00\x00G\x03\x03y\x01\x00\x00\x1d\x00\x00\x00\xae\x00\x00\xa0(\x00\x00\x00\xae\x00\x00`\x16\x00\x00\x00\xae\x00\x00" +
+		"\x80R\x00\x00\x00\xae\x00\x00@7\x00\x00\x00\x14\x02\x00\xa0)\x00\x00\x00\xae\x00\x00\x80L\x00\x00\x00\xae\x00\x00\x00\x00G\x03cA\x00\x00\xa0,\x00\x00\x00\xae\x00\x00\xc0\x0e\x00\x00\x00\x14\x02\x00\x00\x80`\v\xb1x\x01\x00 M\x00\x00\x00\xae\x00\x00\x00\x80\x90\xe5\xb3x\x01\x00\x00\x00\x11d\x00\xef\x02\x00\x00\x00\x00\x00\x00\xc2\x01\x00\xa0\x19\x00\x00\x00\xae\x00\x00\xe09\x00\x00\x00\xae\x00\x00@\x1a\x00\x00\x00\xae\x00\x00\x00\x00\x11d\x00\xb3\x01\x00" +
+		" 9\x00\x00\x00\xb3\x00\x00\xa0@\x00\x00\x00\xb3\x00\x00\xe08\x00\x00\x00\xae\x00\x00\x00\x00\x11d\x00\x01\x02\x00\xa0\x1d\x00\x00\x00\xae\x00\x00\xa02\x00\x00\x00\x14\x02\x00\xe0X\x00\x00\x00\xae\x00\x00\xe0J\x00\x00\x00\xae\x00\x00\x00\x00G\x03K\xc1\x02\x00 \x1f\x00\x00\x00\xae\x00\x00 -\x00\x00\x00\xae\x00\x00\xe0\x04\x00\x00\x00\xae\x00\x00\x80$\x00\x00\x00\xae\x00\x00\x80A\x00\x00\x00\xae\x00\x00\x00\x00G\x03\x035\x01\x00\xe05\xea\x02\x02H\x03\x00" +
+		"`L\x00\x00\x00\xae\x00\x00\xa0\r\x00\x00\x00\xae\x00\x00\x00\x00\x11d\x00\x87\x02\x00\x80\x1c\x00\x00\x00\xae\x00\x00\x00\x00\x11d\x00\x01\x01\x00\x00\x0f\x00\x00\x00\xae\x00\x00",
+	Ends: "" +
+		"\x00\x00\b\x00\x10\x00\x18\x00 \x00(\x000\x008\x00@\x00H\x00P\x00X\x00`\x00h\x00p\x00x\x00" +
+		"\x80\x00\x88\x00\x90\x00\x98\x00\xa0\x00\xa8\x00\xb0\x00\xb8\x00\xc0\x00\xc8\x00\xd0\x00\xd8\x00\xe0\x00\xe8\x00\xf0\x00\xf8\x00" +
+		"\x00\x01\b\x01\x10\x01\x18\x01 \x01(\x010\x018\x01@\x01H\x01P\x01X\x01`\x01h\x01p\x01x\x01" +
+		"\x80\x01\x88\x01\x90\x01\x98\x01\xa0\x01\xa8\x01\xb0\x01\xb8\x01\xc0\x01\xc8\x01\xd0\x01\xd8\x01\xe0\x01\xe8\x01\xf0\x01\xf8\x01" +
+		"\x00\x02\b\x02\x10\x02\x18\x02 \x02(\x020\x028\x02@\x02H\x02P\x02X\x02`\x02h\x02p\x02x\x02" +
+		"\x80\x02\x88\x02\x90\x02\x98\x02\xa0\x02\xa8\x02\xb0\x02\xb8\x02\xc0\x02\xc8\x02\xd0\x02\xd8\x02\xe0\x02\xe8\x02\xf0\x02\xf8\x02" +
+		"\x00\x03\b\x03\x10\x03\x18\x03 \x03(\x030\x038\x03@\x03H\x03P\x03X\x03`\x03h\x03p\x03x\x03" +
+		"\x80\x03\x88\x03\x90\x03\x98\x03\xa0\x03\xa8\x03\xb0\x03\xb8\x03\xc0\x03\xc8\x03\xd0\x03\xd8\x03\xe0\x03\xe8\x03\xf0\x03\xf8\x03" +
+		"\x00\x04\b\x04\x10\x04\x18\x04 \x04(\x040\x048\x04@\x04H\x04P\x04X\x04`\x04h\x04p\x04x\x04" +
+		"\x80\x04\x88\x04\x90\x04\x98\x04\xa0\x04\xa8\x04\xb0\x04\xb8\x04\xc0\x04\xc8\x04\xd0\x04\xd8\x04\xe0\x04\xe8\x04\xf0\x04\xf8\x04" +
+		"\x00\x05\b\x05\x10\x05\x18\x05 \x05(\x050\x058\x05@\x05H\x05P\x05X\x05`\x05h\x05p\x05x\x05" +
+		"\x80\x05\x88\x05\x90\x05\x98\x05\xa0\x05\xa8\x05\xb0\x05\xb8\x05\xc0\x05\xc8\x05\xd0\x05\xd8\x05\xe0\x05\xe8\x05\xf0\x05\xf8\x05" +
+		"\x00\x06\b\x06\x10\x06\x18\x06 \x06(\x060\x06",
+	Seeds: "" +
+		"\x03\x01\x11\x00\x05\x00\xd1\x00\x01\x00A\x00\x00\x00\x10\x00:\x00g\x00\x1f\x004\x00\b\x00\x01\x00\t\x01*\x01" +
+		"\x03\x00\a\x00\n\x00\x9b\x00\x01\x00=\x00\f\x00D\x006\x00\x1f\x01\xac\x00\x02\x00z\x00\x19\x00\x01\x00\x13\x00" +
+		"0\x00\x17\x00\x02\x00\x1c\x00\x00\x00\x13\x00\xe1\a'\x00\x03\x00_\x00\x00\x00i\x00\r\x00\a\x00\x1f\x00\xa5\x01" +
+		"y\x03S\x00",
+}
+
+// parents holds the index in parentIDs of the parent of each locale of children
+// at its index, such as en-001 for en-IN.
+var parents = [...]uint8{
+	0, // az-Cyrl: und
+	5, // es-BZ: es-419
+	2, // en-MV: en-001
+	2, // en-MW: en-001
+	2, // en-NZ: en-001
+	3, // en-IT: en-150
+	6, // pt-FR: pt-PT
+	2, // en-IM: en-001
+	2, // en-SZ: en-001
+	0, // cu-Glag: und
+	6, // pt-MO: pt-PT
+	3, // en-LV: en-150
+	0, // uz-Cyrl: und
+	5, // es-CO: es-419
+	2, // en-KY: en-001
+	2, // en-PW: en-001
+	2, // en-LC: en-001
+	3, // en-LT: en-150
+	2, // en-ZA: en-001
+	2, // en-IE: en-001
+	0, // sat-Deva: und
+	3, // en-RO: en-150
+	2, // en-TV: en-001
+	5, // es-CL: es-419
+	0, // zh-Hant: und
+	6, // pt-TL: pt-PT
+	2, // en-MG: en-001
+	0, // kxv-Telu: und
+	2, // en-ZM: en-001
+	5, // es-UY: es-419
+	0, // sw-Arab: und
+	3, // en-PT: en-150
+	3, // en-AT: en-150
+	5, // es-AR: es-419
+	2, // en-SG: en-001
+	2, // en-TC: en-001
+	2, // en-LS: en-001
+	2, // en-NR: en-001
+	0, // blt-Latn: und
+	0, // bm-Nkoo: und
+	6, // pt-GW: pt-PT
+	0, // sd-Sind: und
+	3, // en-NL: en-150
+	3, // en-SK: en-150
+	2, // en-NF: en-001
+	2, // en-VU: en-001
+	5, // es-BR: es-419
+	5, // es-BO: es-419
+	2, // en-AU: en-001
+	5, // es-PR: es-419
+	2, // en-GG: en-001
+	5, // es-MX: es-419
+	3, // en-HU: en-150
+	0, // ks-Deva: und
+	0, // yo-Arab: und
+	5, // es-US: es-419
+	0, // shi-Latn: und
+	2, // en-BZ: en-001
+	5, // es-EC: es-419
+	2, // en-PN: en-001
+	0, // so-Arab: und
+	5, // es-HN: es-419
+	0, // ug-Cyrl: und
+	5, // es-GT: es-419
+	2, // en-CK: en-001
+	3, // en-FI: en-150
+	3, // en-BE: en-150
+	2, // en-PK: en-001
+	2, // en-BS: en-001
+	0, // sd-Khoj: und
+	5, // es-CU: es-419
+	3, // en-CH: en-150
+	0, // sr-Latn: und
+	0, // dje-Arab: und
+	2, // en-HK: en-001
+	3, // en-DE: en-150
+	0, // ku-Arab: und
+	3, // en-GE: en-150
+	2, // en-MY: en-001
+	2, // en-MO: en-001
+	4, // hi-Latn: en-IN
+	0, // ff-Adlm: und
+	6, // pt-AO: pt-PT
+	0, // mn-Mong: und
+	0, // suz-Sunu: und
+	0, // ff-Arab: und
+	2, // en-GI: en-001
+	2, // en-DG: en-001
+	1, // nn: no
+	3, // en-SE: en-150
+	5, // es-DO: es-419
+	2, // en-DM: en-001
+	2, // en-SL: en-001
+	2, // en-GS: en-001
+	2, // en-ER: en-001
+	2, // en-NU: en-001
+	6, // pt-CH: pt-PT
+	2, // en-SS: en-001
+	0, // en-Shaw: und
+	2, // en-SX: en-001
+	2, // en-BB: en-001
+	0, // az-Arab: und
+	0, // bs-Cyrl: und
+	2, // en-SH: en-001
+	2, // en-150: en-001
+	5, // es-PA: es-419
+	0, // ky-Arab: und
+	5, // es-PY: es-419
+	2, // en-KN: en-001
+	2, // en-TZ: en-001
+	2, // en-MU: en-001
+	2, // en-ZW: en-001
+	0, // uz-Arab: und
+	2, // en-CY: en-001
+	0, // kk-Arab: und
+	6, // pt-GQ: pt-PT
+	2, // en-BM: en-001
+	2, // en-AI: en-001
+	2, // en-UG: en-001
+	2, // en-PG: en-001
+	2, // en-VC: en-001
+	3, // en-DK: en-150
+	3, // en-CZ: en-150
+	3, // en-UA: en-150
+	0, // yue-Hans: und
+	2, // en-IL: en-001
+	5, // es-CR: es-419
+	2, // en-FK: en-001
+	2, // en-IN: en-001
+	0, // sd-Deva: und
+	2, // en-NA: en-001
+	5, // es-VE: es-419
+	0, // dyo-Arab: und
+	2, // en-TK: en-001
+	2, // en-WS: en-001
+	1, // no-NO: no
+	6, // pt-ST: pt-PT
+	2, // en-GB: en-001
+	0, // byn-Latn: und
+	0, // mni-Mtei: und
+	2, // en-CC: en-001
+	5, // es-SV: es-419
+	2, // en-MS: en-001
+	2, // en-FJ: en-001
+	2, // en-MT: en-001
+	2, // en-TO: en-001
+	2, // en-SB: en-001
+	0, // ml-Arab: und
+	0, // kaa-Latn: und
+	0, // en-Dsrt: und
+	2, // en-IO: en-001
+	2, // en-BW: en-001
+	0, // kok-Latn: und
+	2, // en-LR: en-001
+	3, // en-EE: en-150
+	5, // es-JP: es-419
+	0, // ky-Latn: und
+	2, // en-GH: en-001
+	2, // en-JE: en-001
+	3, // en-ES: en-150
+	2, // en-TT: en-001
+	6, // pt-MZ: pt-PT
+	2, // en-JM: en-001
+	2, // en-SD: en-001
+	0, // bal-Latn: und
+	2, // en-KE: en-001
+	6, // pt-CV: pt-PT
+	0, // kxv-Deva: und
+	3, // en-SI: en-150
+	0, // kxv-Orya: und
+	0, // wo-Arab: und
+	1, // nb: no
+	2, // en-FM: en-001
+	3, // en-NO: en-150
+	3, // en-FR: en-150
+	0, // ms-Arab: und
+	5, // es-NI: es-419
+	5, // es-PE: es-419
+	2, // en-NG: en-001
+	0, // pa-Arab: und
+	2, // en-GM: en-001
+	6, // pt-LU: pt-PT
+	2, // en-VG: en-001
+	2, // en-RW: en-001
+	0, // vai-Latn: und
+	2, // en-GY: en-001
+	2, // en-KI: en-001
+	2, // en-AG: en-001
+	2, // en-ID: en-001
+	3, // en-PL: en-150
+	0, // iu-Latn: und
+	7, // zh-Hant-MO: zh-Hant-HK
+	2, // en-SC: en-001
+	2, // en-CM: en-001
+	0, // tg-Arab: und
+	2, // en-GD: en-001
+	0, // ha-Arab: und
+	2, // en-CX: en-001
 }
 
 // likelyScripts holds the scripts of likelyLanguages.

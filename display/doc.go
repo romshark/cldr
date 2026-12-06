@@ -9,7 +9,7 @@
 // text, such as немецкий for de in Russian, so a language picker may need
 // to capitalize them.
 //
-// The names take about 2.8 MB in a binary.
+// The names take about 2.4 MB in a binary.
 //
 // Based on [CLDR 49].
 //

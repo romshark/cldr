@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/romshark/cldr/currency"
+	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/plural"
 )
@@ -24,8 +25,9 @@ type Format struct {
 }
 
 // format is a decimal, percent or currency format of a locale, compiled from its pattern
-// with the symbols and digits of the locale. [formatsByID] maps the locales of CLDR,
-// and common tags such as en-US, to the indexes of their formats in [formats].
+// with the symbols and digits of the locale. [localeIDs] holds the locales of CLDR,
+// and common tags such as en-US, and [formatsByID] the indexes of their formats
+// in [formats].
 type format struct {
 	posPrefix, posSuffix string // The affixes of positive numbers and 0.
 	negPrefix, negSuffix string // The affixes of negative numbers, with the minus sign.
@@ -87,11 +89,10 @@ func newFormat(f *format) Format {
 	return Format{f: f, minFrac: f.minFrac, maxFrac: f.maxFrac}
 }
 
-// lookup returns the formats of tag, or of its nearest parent in [formatsByID].
+// lookup returns the formats of tag, or of its nearest parent in [localeIDs].
 func lookup(tag locale.Tag) formatIDs {
 	for {
-		// The key stays on the stack unless it outgrows buf,
-		// and a map index with string(key) doesn't allocate.
+		// The key stays on the stack unless it outgrows buf.
 		var buf [64]byte
 		key, _ := tag.AppendText(buf[:0])
 		// The extensions and private use subtags start with a subtag of one character.
@@ -101,8 +102,8 @@ func lookup(tag locale.Tag) formatIDs {
 				break
 			}
 		}
-		if ids, ok := formatsByID[string(key)]; ok {
-			return ids
+		if i, ok := phash.Find(&localeIDs, key); ok {
+			return formatsByID[i]
 		}
 		tag = tag.Parent()
 	}

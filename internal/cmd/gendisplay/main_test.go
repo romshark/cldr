@@ -68,22 +68,23 @@ func TestWrite(t *testing.T) {
 	for _, s := range [...]string{
 		"// CLDR Version: 49\n",
 		"package display\n",
-		"\"\" + // und\n",
-		"\"SwitzerlandGermanSwiss High German\" + // en\n",
-		"\"Swiss\" + // en-AU\n",
-		// en-NZ shares the name of en-AU.
-		"\"\" + // en-NZ\n",
-		"\"SuisseFranceallemandhaut allemand suissefrançaischinois\" + // fr\n",
-		"\"中文\" // zh\n",
+		"import \"github.com/romshark/cldr/internal/phash\"\n",
+		// The keys of the codes, their indexes in codes, are 0 for fr, then de,
+		// de-CH, zh, FR and CH, and the names of each locale follow them.
+		"var codes = phash.Table{\nKeys: \"\" +\n\"frdede-CHzhFRCH\",\n",
+		// German and Swiss, which en-NZ shares with en-AU, are inside
+		// Swiss High German, and allemand inside haut allemand suisse.
+		"const names = \"\" +\n" +
+			"\"Swiss High GermanSwitzerland" +
+			"françaishaut allemand suissechinoisFranceSuisse中文\"\n",
 		// Offsets in names shifted by 10 bits, plus lengths.
 		"var entries = [...]uint32{\n" +
-			"11,11270,17425,\n" +
-			"34821,\n" +
-			"34821,\n" +
-			"39942,46086,52232,60436,80905,90119,\n" +
-			"97286,\n}",
-		// The codes CH, FR, de, de-CH, fr and zh, by locale.
-		"var keys = [...]uint16{\n0,2,3,\n0,\n0,\n5,\n}",
+			"11270,17,17419,\n" +
+			"5,\n" +
+			"5,\n" +
+			"28681,43016,37908,58375,65542,71686,\n" +
+			"77830,\n}",
+		"var keys = [...]uint16{\n1,2,5,\n5,\n5,\n3,\n}",
 		"var bitmaps = [...]uint64{\n0x3f,\n}",
 		"var ranks = [...]uint16{\n0,\n}",
 		"{open: \" (\", close: \")\", separator: \", \"},\n",
@@ -94,16 +95,36 @@ func TestWrite(t *testing.T) {
 		"{first: 4, keys: 4, n: 1, parent: 1, pattern: 0}, // en-NZ\n",
 		"{first: 5, keys: 0, dense: true, parent: 0, pattern: 0}, // fr\n",
 		"{first: 11, keys: 5, n: 1, parent: 0, pattern: 1}, // zh\n",
-		"\"CH\": 0,\n",
-		"\"zh\": 5,\n",
-		"\"en-US\": 1,\n",
-		"\"fr-FR\": 4,\n",
-		"\"zh-CN\": 5,\n",
+		// The locales by tag, in the order of localeIDs, with their likely regions.
+		"var localesByID = [...]uint16{\n",
+		"1, // en\n",
+		"1, // en-US\n",
+		"4, // fr-FR\n",
+		"5, // zh-CN\n",
 	} {
 		test.RequireTrue(t, strings.Contains(out, s), "%q", s)
 	}
-	test.RequireFalse(t, strings.Contains(out, "\"und-US\""))
-	test.RequireFalse(t, strings.Contains(out, "\"en-AU-"))
+	test.RequireFalse(t, strings.Contains(out, "// und-US\n"))
+	test.RequireFalse(t, strings.Contains(out, "// en-AU-"))
+}
+
+// TestOverlap ensures that overlap overlaps the ends and starts of names,
+// the longest overlaps first, and not in a cycle.
+func TestOverlap(t *testing.T) {
+	f := func(t *testing.T, names []string, expect string) {
+		t.Helper()
+		all, starts := overlap(names)
+		test.RequireEqual(t, expect, all)
+		for i, s := range names {
+			test.RequireEqual(t, s, all[starts[i]:starts[i]+len(s)])
+		}
+	}
+	f(t, nil, "")
+	f(t, []string{"Swiss High German", "Germany"}, "Swiss High Germany")
+	f(t, []string{"cde", "abc", "bcd", "xyz"}, "abcdexyz")
+	f(t, []string{"abcd", "cdxy", "bcdz"}, "abcdzcdxy")
+	// ab follows ba, so ba can't follow ab.
+	f(t, []string{"ab", "ba"}, "bab")
 }
 
 // TestWriteErr ensures that [write] fails on invalid data and on data

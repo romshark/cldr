@@ -3,891 +3,713 @@
 
 package plural
 
-var ruleEntries = [...]ruleEntry{
-	{"af",
-		Categories{One: true, Other: true},
-		Categories{Few: true, Other: true},
-		0, 1},
-	{"ak",
-		Categories{One: true, Other: true},
+import "github.com/romshark/cldr/internal/phash"
+
+var ruleIDs = phash.Table{
+	Keys: "" +
+		"sdvunfihekwsyrwaeyijmckmsatiavoglmyuz" +
+		"nnmrescyeougkabiigdukckbnynkok-Latnomdsbss" +
+		"hrserobemelksslnnhbhojgoprgsinsoruseskcg" +
+		"dvlijscnbgjvndiuitgasmstemnbrxkeagswkok" +
+		"trjboetkuaftkmsmtakteomasioarpt-PTdznb" +
+		"cggambsmlsehyonosgsscviswnlwalgknpa" +
+		"isvebezgvcebbloguwsgkodoilvtpinaqlaganbal" +
+		"skzusrlnsaqxogbnlktrmgupappcmasalldrwkvec" +
+		"zhnyhykdetntscswdahusmjwosvtosmakkjos" +
+		"psasttasdhmksahsnfilkknqosmioreebeptksh" +
+		"bohnjlbssyksbharofklsofalomgonrpltzmde" +
+		"hawieidfrfojaxhchrenbmceshitgurkajth" +
+		"tigmgcsyueffasarssqeufyosatisucasmncv" +
+		"undltigkanahazkyfurhihsbstbrne",
+	Ends: "" +
+		"\x00\x00\x02\x00\x05\x00\a\x00\t\x00\v\x00\x0e\x00\x11\x00\x13\x00\x16\x00\x18\x00\x1b\x00\x1d\x00\x1f\x00!\x00#\x00" +
+		"%\x00'\x00)\x00+\x00-\x00/\x001\x004\x006\x008\x00:\x00=\x00@\x00H\x00J\x00M\x00" +
+		"O\x00Q\x00S\x00U\x00X\x00Z\x00\\\x00^\x00a\x00d\x00g\x00j\x00l\x00o\x00q\x00t\x00" +
+		"w\x00y\x00|\x00\x7f\x00\x81\x00\x83\x00\x85\x00\x87\x00\x89\x00\x8b\x00\x8e\x00\x90\x00\x92\x00\x95\x00\x98\x00\x9b\x00" +
+		"\x9e\x00\xa0\x00\xa3\x00\xa5\x00\xa7\x00\xa9\x00\xab\x00\xad\x00\xaf\x00\xb1\x00\xb4\x00\xb7\x00\xb9\x00\xbb\x00\xc0\x00\xc2\x00" +
+		"\xc4\x00\xc7\x00\xc9\x00\xcb\x00\xcd\x00\xd0\x00\xd2\x00\xd4\x00\xd7\x00\xd9\x00\xdb\x00\xdd\x00\xdf\x00\xe1\x00\xe3\x00\xe5\x00" +
+		"\xe7\x00\xe9\x00\xeb\x00\xee\x00\xf0\x00\xf3\x00\xf6\x00\xf9\x00\xfb\x00\xfd\x00\x00\x01\x02\x01\x05\x01\b\x01\v\x01\r\x01" +
+		"\x10\x01\x12\x01\x14\x01\x16\x01\x18\x01\x1b\x01\x1e\x01 \x01#\x01%\x01'\x01*\x01-\x010\x013\x016\x01" +
+		"9\x01;\x01=\x01?\x01B\x01D\x01F\x01I\x01K\x01M\x01P\x01R\x01T\x01V\x01Y\x01\\\x01" +
+		"^\x01`\x01c\x01e\x01h\x01j\x01m\x01o\x01r\x01t\x01w\x01z\x01|\x01~\x01\x80\x01\x82\x01" +
+		"\x85\x01\x87\x01\x8a\x01\x8c\x01\x8f\x01\x92\x01\x94\x01\x97\x01\x99\x01\x9b\x01\x9d\x01\x9f\x01\xa2\x01\xa4\x01\xa6\x01\xa9\x01" +
+		"\xab\x01\xae\x01\xb0\x01\xb2\x01\xb4\x01\xb6\x01\xb8\x01\xba\x01\xbd\x01\xbf\x01\xc1\x01\xc3\x01\xc6\x01\xc8\x01\xca\x01\xcd\x01" +
+		"\xcf\x01\xd2\x01\xd4\x01\xd6\x01\xd9\x01\xdb\x01\xdd\x01\xe0\x01\xe2\x01\xe4\x01\xe6\x01\xe9\x01\xeb\x01\xed\x01\xef\x01\xf2\x01" +
+		"\xf4\x01\xf7\x01\xf9\x01\xfb\x01\xfd\x01\x00\x02\x02\x02\x04\x02\a\x02\t\x02\f\x02\x0e\x02\x10\x02\x12\x02",
+	Seeds: "" +
+		"\x1c\x00\x04\x00\x01\x00\x03\x00\b\x00\x00\x00O\x00\x01\x00\x15\x00\x02\x00L\x00\x06\x005\x00^\x00\v\x00\x01\x00" +
+		"\x01\x00n\x00\xd1\x00\x9c\x01\x05\x00\x14\x02\f\x00\f\x00\x00\x00\x03\x00\x00\x00\x03\x069\x00)\x01&\x00\x8c\x01" +
+		"\x88\x00>\x00\xeb\x03\xbd\t\b\x00}\x02\x19\x00\x00\x00\x1e\x006\x00 \x06\r\x00\x00\x00\x0f\x00\x00\x00\\\x00" +
+		"\n\x02?\x00\t\x00\x0e\x00V\t\x03\x00z\x00W\x00",
+}
+
+// und is the index of the root locale in ruleIDs.
+const und = 208
+
+var ruleEntries = [...]localeRules{
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 3},
-	{"am",
-		Categories{One: true, Other: true},
+		0, 1}, // sd
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		4, 3},
-	{"an",
-		Categories{One: true, Other: true},
+		0, 1}, // vun
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"ar",
-		Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
+		2, 1}, // fi
+	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
-		5, 3},
-	{"ars",
-		Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
+		3, 1}, // he
+	{Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
+		Categories{One: true, Many: true, Other: true},
+		4, 5}, // kw
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		5, 3},
-	{"as",
-		Categories{One: true, Other: true},
-		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
-		4, 6},
-	{"asa",
-		Categories{One: true, Other: true},
+		0, 1}, // syr
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"ast",
-		Categories{One: true, Other: true},
+		0, 1}, // wae
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		7, 3},
-	{"az",
-		Categories{One: true, Other: true},
-		Categories{One: true, Few: true, Many: true, Other: true},
-		0, 8},
-	{"bal",
-		Categories{One: true, Other: true},
-		Categories{One: true, Other: true},
-		0, 0},
-	{"be",
-		Categories{One: true, Few: true, Many: true, Other: true},
-		Categories{Few: true, Other: true},
-		9, 10},
-	{"bem",
-		Categories{One: true, Other: true},
+		2, 1}, // yi
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"bez",
-		Categories{One: true, Other: true},
+		0, 1}, // jmc
+	{Categories{Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"bg",
-		Categories{One: true, Other: true},
+		1, 1}, // km
+	{Categories{One: true, Two: true, Other: true},
+		Categories{Other: true},
+		6, 1}, // sat
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		2, 1}, // ia
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // vo
+	{Categories{One: true, Many: true, Other: true},
+		Categories{Other: true},
+		7, 1}, // gl
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // my
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // uz
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // nn
+	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Other: true},
-		0, 11},
-	{"bho",
+		0, 8}, // mr
+	{Categories{One: true, Many: true, Other: true},
 		Categories{One: true, Other: true},
+		9, 10}, // es
+	{Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
+		Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
+		11, 12}, // cy
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 3},
-	{"blo",
-		Categories{Zero: true, One: true, Other: true},
+		0, 1}, // eo
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // ug
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		13, 1}, // kab
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // ii
+	{Categories{One: true, Two: true, Few: true, Other: true},
+		Categories{One: true, Two: true, Few: true, Other: true},
+		14, 15}, // gd
+	{Categories{One: true, Few: true, Many: true, Other: true},
+		Categories{Few: true, Other: true},
+		16, 17}, // uk
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // ckb
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // nyn
+	{Categories{One: true, Other: true},
+		Categories{One: true, Two: true, Few: true, Other: true},
+		18, 8}, // kok-Latn
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // om
+	{Categories{One: true, Two: true, Few: true, Other: true},
+		Categories{Other: true},
+		19, 1}, // dsb
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // ss
+	{Categories{One: true, Few: true, Other: true},
+		Categories{Other: true},
+		20, 1}, // hr
+	{Categories{One: true, Two: true, Other: true},
+		Categories{Other: true},
+		6, 1}, // se
+	{Categories{One: true, Few: true, Other: true},
+		Categories{One: true, Other: true},
+		21, 0}, // ro
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // bem
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // el
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // ks
+	{Categories{One: true, Two: true, Few: true, Other: true},
+		Categories{Other: true},
+		22, 1}, // sl
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // nnh
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		23, 1}, // bho
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // jgo
+	{Categories{Zero: true, One: true, Other: true},
+		Categories{Other: true},
+		24, 1}, // prg
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		25, 1}, // si
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		23, 1}, // nso
+	{Categories{One: true, Few: true, Many: true, Other: true},
+		Categories{Other: true},
+		16, 1}, // ru
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // ses
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // kcg
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // dv
+	{Categories{One: true, Other: true},
+		Categories{Many: true, Other: true},
+		2, 26}, // lij
+	{Categories{One: true, Many: true, Other: true},
+		Categories{Many: true, Other: true},
+		7, 26}, // scn
+	{Categories{One: true, Other: true},
+		Categories{One: true, Two: true, Few: true, Other: true},
+		0, 27}, // bg
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // jv
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // nd
+	{Categories{One: true, Two: true, Other: true},
+		Categories{Other: true},
+		6, 1}, // iu
+	{Categories{One: true, Many: true, Other: true},
+		Categories{Many: true, Other: true},
+		7, 28}, // it
+	{Categories{One: true, Two: true, Few: true, Many: true, Other: true},
+		Categories{One: true, Other: true},
+		29, 0}, // ga
+	{Categories{One: true, Two: true, Other: true},
+		Categories{Other: true},
+		6, 1}, // sms
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // te
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // mn
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // brx
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // kea
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // gsw
+	{Categories{One: true, Other: true},
+		Categories{One: true, Two: true, Few: true, Other: true},
+		18, 8}, // kok
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // tr
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // jbo
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		2, 1}, // et
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // ku
+	{Categories{One: true, Other: true},
+		Categories{Few: true, Other: true},
+		0, 30}, // af
+	{Categories{One: true, Other: true},
+		Categories{Few: true, Other: true},
+		0, 31}, // tk
+	{Categories{Other: true},
+		Categories{One: true, Other: true},
+		1, 0}, // ms
+	{Categories{One: true, Two: true, Few: true, Many: true, Other: true},
+		Categories{Other: true},
+		32, 1}, // mt
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		23, 1}, // ak
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // teo
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // mas
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		2, 1}, // io
+	{Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
+		Categories{Other: true},
+		33, 1}, // ar
+	{Categories{One: true, Many: true, Other: true},
+		Categories{Other: true},
+		7, 1}, // pt-PT
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // dz
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // nb
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // cgg
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		18, 1}, // am
+	{Categories{One: true, Few: true, Other: true},
+		Categories{Other: true},
+		20, 1}, // bs
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // ml
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // seh
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // yo
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // no
+	{Categories{One: true, Two: true, Few: true, Many: true, Other: true},
+		Categories{Other: true},
+		34, 1}, // sgs
+	{Categories{One: true, Other: true},
+		Categories{Many: true, Other: true},
+		2, 28}, // sc
+	{Categories{One: true, Other: true},
+		Categories{One: true, Other: true},
+		18, 0}, // vi
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		2, 1}, // sw
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		2, 1}, // nl
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		23, 1}, // wa
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // lg
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		18, 1}, // kn
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		23, 1}, // pa
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		35, 1}, // is
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // ve
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // bez
+	{Categories{One: true, Two: true, Few: true, Many: true, Other: true},
+		Categories{Other: true},
+		36, 1}, // gv
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		37, 1}, // ceb
+	{Categories{Zero: true, One: true, Other: true},
 		Categories{Zero: true, One: true, Few: true, Other: true},
-		12, 13},
-	{"bm",
+		38, 39}, // blo
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
+		23, 1}, // guw
+	{Categories{Other: true},
 		Categories{Other: true},
-		3, 3},
-	{"bn",
+		1, 1}, // sg
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // ko
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		18, 1}, // doi
+	{Categories{Zero: true, One: true, Other: true},
+		Categories{Other: true},
+		24, 1}, // lv
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // tpi
+	{Categories{One: true, Two: true, Other: true},
+		Categories{Other: true},
+		6, 1}, // naq
+	{Categories{Zero: true, One: true, Other: true},
+		Categories{Other: true},
+		40, 1}, // lag
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // an
+	{Categories{One: true, Other: true},
 		Categories{One: true, Other: true},
+		0, 0}, // bal
+	{Categories{One: true, Few: true, Many: true, Other: true},
+		Categories{Other: true},
+		41, 1}, // sk
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		18, 1}, // zu
+	{Categories{One: true, Few: true, Other: true},
+		Categories{Other: true},
+		20, 1}, // sr
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		23, 1}, // ln
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // saq
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // xog
+	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
-		4, 6},
-	{"bo",
+		18, 42}, // bn
+	{Categories{Other: true},
 		Categories{Other: true},
+		1, 1}, // lkt
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		3, 3},
-	{"br",
+		0, 1}, // rm
+	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
+		18, 43}, // gu
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		14, 3},
-	{"brx",
-		Categories{One: true, Other: true},
+		0, 1}, // pap
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"bs",
-		Categories{One: true, Few: true, Other: true},
+		18, 1}, // pcm
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		15, 3},
-	{"ca",
-		Categories{One: true, Many: true, Other: true},
-		Categories{One: true, Two: true, Few: true, Other: true},
-		16, 17},
-	{"ce",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"ceb",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		18, 3},
-	{"cgg",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"chr",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"ckb",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"cs",
-		Categories{One: true, Few: true, Many: true, Other: true},
-		Categories{Other: true},
-		19, 3},
-	{"csw",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		2, 3},
-	{"cv",
-		Categories{Zero: true, One: true, Other: true},
-		Categories{Other: true},
-		12, 3},
-	{"cy",
-		Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
-		Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
-		20, 21},
-	{"da",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		22, 3},
-	{"de",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		7, 3},
-	{"doi",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		4, 3},
-	{"dsb",
-		Categories{One: true, Two: true, Few: true, Other: true},
-		Categories{Other: true},
-		23, 3},
-	{"dv",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"dz",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"ee",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"el",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"en",
-		Categories{One: true, Other: true},
-		Categories{One: true, Two: true, Few: true, Other: true},
-		7, 24},
-	{"eo",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"es",
-		Categories{One: true, Many: true, Other: true},
-		Categories{One: true, Other: true},
-		25, 26},
-	{"et",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		7, 3},
-	{"eu",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"fa",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		4, 3},
-	{"ff",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		27, 3},
-	{"fi",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		7, 3},
-	{"fil",
-		Categories{One: true, Other: true},
-		Categories{One: true, Other: true},
-		18, 0},
-	{"fo",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"fr",
-		Categories{One: true, Many: true, Other: true},
-		Categories{One: true, Other: true},
-		28, 0},
-	{"fur",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"fy",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		7, 3},
-	{"ga",
-		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
-		Categories{One: true, Other: true},
-		29, 0},
-	{"gd",
-		Categories{One: true, Two: true, Few: true, Other: true},
-		Categories{One: true, Two: true, Few: true, Other: true},
-		30, 31},
-	{"gl",
-		Categories{One: true, Many: true, Other: true},
-		Categories{Other: true},
-		16, 3},
-	{"gsw",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"gu",
-		Categories{One: true, Other: true},
-		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
-		4, 32},
-	{"guw",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		2, 3},
-	{"gv",
-		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
-		Categories{Other: true},
-		33, 3},
-	{"ha",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"haw",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"he",
-		Categories{One: true, Two: true, Other: true},
-		Categories{Other: true},
-		34, 3},
-	{"hi",
-		Categories{One: true, Other: true},
-		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
-		4, 32},
-	{"hnj",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"hr",
-		Categories{One: true, Few: true, Other: true},
-		Categories{Other: true},
-		15, 3},
-	{"hsb",
-		Categories{One: true, Two: true, Few: true, Other: true},
-		Categories{Other: true},
-		23, 3},
-	{"hu",
-		Categories{One: true, Other: true},
-		Categories{One: true, Other: true},
-		0, 35},
-	{"hy",
-		Categories{One: true, Other: true},
-		Categories{One: true, Other: true},
-		27, 0},
-	{"ia",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		7, 3},
-	{"id",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"ie",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		7, 3},
-	{"ig",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"ii",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"io",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		7, 3},
-	{"is",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		36, 3},
-	{"it",
-		Categories{One: true, Many: true, Other: true},
+		0, 1}, // asa
+	{Categories{One: true, Many: true, Other: true},
 		Categories{Many: true, Other: true},
-		16, 37},
-	{"iu",
-		Categories{One: true, Two: true, Other: true},
+		7, 28}, // lld
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		38, 3},
-	{"ja",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"jbo",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"jgo",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"jmc",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"jv",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"ka",
-		Categories{One: true, Other: true},
-		Categories{One: true, Many: true, Other: true},
-		0, 39},
-	{"kab",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		27, 3},
-	{"kaj",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"kcg",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"kde",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"kea",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"kk",
-		Categories{One: true, Other: true},
+		0, 1}, // rwk
+	{Categories{One: true, Many: true, Other: true},
 		Categories{Many: true, Other: true},
-		0, 40},
-	{"kkj",
+		7, 28}, // vec
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // zh
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // ny
+	{Categories{One: true, Other: true},
 		Categories{One: true, Other: true},
+		13, 0}, // hy
+	{Categories{Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"kl",
+		1, 1}, // kde
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // tn
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // ts
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		23, 1}, // csw
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		44, 1}, // da
+	{Categories{One: true, Other: true},
 		Categories{One: true, Other: true},
+		0, 45}, // hu
+	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"km",
+		6, 1}, // smj
+	{Categories{Other: true},
 		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"kn",
+		1, 1}, // wo
+	{Categories{One: true, Other: true},
 		Categories{One: true, Other: true},
+		2, 46}, // sv
+	{Categories{Other: true},
 		Categories{Other: true},
-		4, 3},
-	{"ko",
+		1, 1}, // to
+	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
+		6, 1}, // sma
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		3, 3},
-	{"kok",
-		Categories{One: true, Other: true},
-		Categories{One: true, Two: true, Few: true, Other: true},
-		4, 41},
-	{"kok-Latn",
-		Categories{One: true, Other: true},
-		Categories{One: true, Two: true, Few: true, Other: true},
-		4, 41},
-	{"ks",
-		Categories{One: true, Other: true},
+		0, 1}, // kkj
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"ksb",
-		Categories{One: true, Other: true},
+		0, 1}, // os
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"ksh",
-		Categories{Zero: true, One: true, Other: true},
+		0, 1}, // ps
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		12, 3},
-	{"ku",
-		Categories{One: true, Other: true},
+		2, 1}, // ast
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"kw",
-		Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
-		Categories{One: true, Many: true, Other: true},
-		42, 43},
-	{"ky",
-		Categories{One: true, Other: true},
+		0, 1}, // ta
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"lag",
-		Categories{Zero: true, One: true, Other: true},
-		Categories{Other: true},
-		44, 3},
-	{"lb",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"lg",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"lij",
-		Categories{One: true, Other: true},
-		Categories{Many: true, Other: true},
-		7, 45},
-	{"lkt",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"lld",
-		Categories{One: true, Many: true, Other: true},
-		Categories{Many: true, Other: true},
-		16, 37},
-	{"ln",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		2, 3},
-	{"lo",
-		Categories{Other: true},
-		Categories{One: true, Other: true},
-		3, 0},
-	{"lt",
-		Categories{One: true, Few: true, Many: true, Other: true},
-		Categories{Other: true},
-		46, 3},
-	{"lv",
-		Categories{Zero: true, One: true, Other: true},
-		Categories{Other: true},
-		47, 3},
-	{"mas",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"mg",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		2, 3},
-	{"mgo",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"mk",
-		Categories{One: true, Other: true},
+		0, 1}, // sdh
+	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Many: true, Other: true},
-		48, 49},
-	{"ml",
+		47, 48}, // mk
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // sah
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // sn
+	{Categories{One: true, Other: true},
 		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"mn",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"mr",
-		Categories{One: true, Other: true},
-		Categories{One: true, Two: true, Few: true, Other: true},
-		0, 41},
-	{"ms",
-		Categories{Other: true},
-		Categories{One: true, Other: true},
-		3, 0},
-	{"mt",
-		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
-		Categories{Other: true},
-		50, 3},
-	{"my",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"nah",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"naq",
-		Categories{One: true, Two: true, Other: true},
-		Categories{Other: true},
-		38, 3},
-	{"nb",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"nd",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"ne",
-		Categories{One: true, Other: true},
-		Categories{One: true, Other: true},
-		0, 51},
-	{"nl",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		7, 3},
-	{"nn",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"nnh",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"no",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"nqo",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"nr",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"nso",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		2, 3},
-	{"ny",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"nyn",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"om",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"or",
-		Categories{One: true, Other: true},
-		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
-		0, 52},
-	{"os",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"osa",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"pa",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		2, 3},
-	{"pap",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"pcm",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		4, 3},
-	{"pl",
-		Categories{One: true, Few: true, Many: true, Other: true},
-		Categories{Other: true},
-		53, 3},
-	{"prg",
-		Categories{Zero: true, One: true, Other: true},
-		Categories{Other: true},
-		47, 3},
-	{"ps",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"pt",
-		Categories{One: true, Many: true, Other: true},
-		Categories{Other: true},
-		28, 3},
-	{"pt-PT",
-		Categories{One: true, Many: true, Other: true},
-		Categories{Other: true},
-		16, 3},
-	{"rm",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"ro",
-		Categories{One: true, Few: true, Other: true},
-		Categories{One: true, Other: true},
-		54, 0},
-	{"rof",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"ru",
-		Categories{One: true, Few: true, Many: true, Other: true},
-		Categories{Other: true},
-		55, 3},
-	{"rwk",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"sah",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"saq",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"sat",
-		Categories{One: true, Two: true, Other: true},
-		Categories{Other: true},
-		38, 3},
-	{"sc",
-		Categories{One: true, Other: true},
+		37, 0}, // fil
+	{Categories{One: true, Other: true},
 		Categories{Many: true, Other: true},
-		7, 37},
-	{"scn",
-		Categories{One: true, Many: true, Other: true},
-		Categories{Many: true, Other: true},
-		16, 45},
-	{"sd",
-		Categories{One: true, Other: true},
+		0, 49}, // kk
+	{Categories{Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"sdh",
-		Categories{One: true, Other: true},
+		1, 1}, // nqo
+	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"se",
-		Categories{One: true, Two: true, Other: true},
-		Categories{Other: true},
-		38, 3},
-	{"seh",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"ses",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"sg",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"sgs",
+		6, 1}, // smi
+	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
+		0, 50}, // or
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		56, 3},
-	{"shi",
-		Categories{One: true, Few: true, Other: true},
-		Categories{Other: true},
-		57, 3},
-	{"si",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		58, 3},
-	{"sk",
-		Categories{One: true, Few: true, Many: true, Other: true},
-		Categories{Other: true},
-		19, 3},
-	{"sl",
-		Categories{One: true, Two: true, Few: true, Other: true},
-		Categories{Other: true},
-		59, 3},
-	{"sma",
-		Categories{One: true, Two: true, Other: true},
-		Categories{Other: true},
-		38, 3},
-	{"smi",
-		Categories{One: true, Two: true, Other: true},
-		Categories{Other: true},
-		38, 3},
-	{"smj",
-		Categories{One: true, Two: true, Other: true},
-		Categories{Other: true},
-		38, 3},
-	{"smn",
-		Categories{One: true, Two: true, Other: true},
-		Categories{Other: true},
-		38, 3},
-	{"sms",
-		Categories{One: true, Two: true, Other: true},
-		Categories{Other: true},
-		38, 3},
-	{"sn",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"so",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"sq",
-		Categories{One: true, Other: true},
-		Categories{One: true, Many: true, Other: true},
-		0, 60},
-	{"sr",
-		Categories{One: true, Few: true, Other: true},
-		Categories{Other: true},
-		15, 3},
-	{"ss",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"ssy",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"st",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"su",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"sv",
-		Categories{One: true, Other: true},
-		Categories{One: true, Other: true},
-		7, 61},
-	{"sw",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		7, 3},
-	{"syr",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"ta",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"te",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"teo",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"tg",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		4, 3},
-	{"th",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"ti",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		2, 3},
-	{"tig",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"tk",
-		Categories{One: true, Other: true},
+		0, 1}, // ee
+	{Categories{One: true, Few: true, Many: true, Other: true},
 		Categories{Few: true, Other: true},
-		0, 62},
-	{"tn",
+		51, 52}, // be
+	{Categories{One: true, Many: true, Other: true},
+		Categories{Other: true},
+		53, 1}, // pt
+	{Categories{Zero: true, One: true, Other: true},
+		Categories{Other: true},
+		38, 1}, // ksh
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // bo
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // hnj
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // lb
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // ssy
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // ksb
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // ha
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // rof
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // kl
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // so
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		18, 1}, // fa
+	{Categories{Other: true},
 		Categories{One: true, Other: true},
+		1, 0}, // lo
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"to",
+		0, 1}, // mgo
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
+		0, 1}, // nr
+	{Categories{One: true, Few: true, Many: true, Other: true},
 		Categories{Other: true},
-		3, 3},
-	{"tpi",
+		54, 1}, // pl
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
+		55, 1}, // tzm
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		3, 3},
-	{"tr",
+		2, 1}, // de
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // haw
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		2, 1}, // ie
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // id
+	{Categories{One: true, Many: true, Other: true},
 		Categories{One: true, Other: true},
+		53, 0}, // fr
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"ts",
-		Categories{One: true, Other: true},
+		0, 1}, // fo
+	{Categories{Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"tzm",
-		Categories{One: true, Other: true},
+		1, 1}, // ja
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		63, 3},
-	{"ug",
-		Categories{One: true, Other: true},
+		0, 1}, // xh
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"uk",
-		Categories{One: true, Few: true, Many: true, Other: true},
-		Categories{Few: true, Other: true},
-		55, 64},
-	{"und",
+		0, 1}, // chr
+	{Categories{One: true, Other: true},
+		Categories{One: true, Two: true, Few: true, Other: true},
+		2, 56}, // en
+	{Categories{Other: true},
 		Categories{Other: true},
+		1, 1}, // bm
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		3, 3},
-	{"ur",
-		Categories{One: true, Other: true},
+		0, 1}, // ce
+	{Categories{One: true, Few: true, Other: true},
 		Categories{Other: true},
-		7, 3},
-	{"uz",
-		Categories{One: true, Other: true},
+		57, 1}, // shi
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"ve",
-		Categories{One: true, Other: true},
+		18, 1}, // tg
+	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 3},
-	{"vec",
+		2, 1}, // ur
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // kaj
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // th
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // tig
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		23, 1}, // mg
+	{Categories{One: true, Few: true, Many: true, Other: true},
+		Categories{Other: true},
+		41, 1}, // cs
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // yue
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		13, 1}, // ff
+	{Categories{One: true, Other: true},
+		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
+		18, 42}, // as
+	{Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
+		Categories{Other: true},
+		33, 1}, // ars
+	{Categories{One: true, Other: true},
 		Categories{One: true, Many: true, Other: true},
-		Categories{Many: true, Other: true},
-		16, 37},
-	{"vi",
+		0, 58}, // sq
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // eu
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		2, 1}, // fy
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // osa
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		23, 1}, // ti
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // su
+	{Categories{One: true, Many: true, Other: true},
+		Categories{One: true, Two: true, Few: true, Other: true},
+		7, 59}, // ca
+	{Categories{One: true, Two: true, Other: true},
+		Categories{Other: true},
+		6, 1}, // smn
+	{Categories{Zero: true, One: true, Other: true},
+		Categories{Other: true},
+		38, 1}, // cv
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // und
+	{Categories{One: true, Few: true, Many: true, Other: true},
+		Categories{Other: true},
+		60, 1}, // lt
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1}, // ig
+	{Categories{One: true, Other: true},
+		Categories{One: true, Many: true, Other: true},
+		0, 61}, // ka
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // nah
+	{Categories{One: true, Other: true},
+		Categories{One: true, Few: true, Many: true, Other: true},
+		0, 62}, // az
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // ky
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // fur
+	{Categories{One: true, Other: true},
+		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
+		18, 43}, // hi
+	{Categories{One: true, Two: true, Few: true, Other: true},
+		Categories{Other: true},
+		19, 1}, // hsb
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1}, // st
+	{Categories{One: true, Two: true, Few: true, Many: true, Other: true},
+		Categories{Other: true},
+		63, 1}, // br
+	{Categories{One: true, Other: true},
 		Categories{One: true, Other: true},
-		Categories{One: true, Other: true},
-		4, 0},
-	{"vo",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"vun",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"wa",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		2, 3},
-	{"wae",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"wo",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"xh",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"xog",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 3},
-	{"yi",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		7, 3},
-	{"yo",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"yue",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"zh",
-		Categories{Other: true},
-		Categories{Other: true},
-		3, 3},
-	{"zu",
-		Categories{One: true, Other: true},
-		Categories{Other: true},
-		4, 3},
+		0, 64}, // ne
 }
 
 var selects = [...]func(Operands) string{
@@ -968,63 +790,77 @@ func select0(o Operands) string {
 	return Other
 }
 
-// select1 selects by the rules:
-//
-//	few: i % 100 = 2..19
+// select1 selects [Other].
 func select1(o Operands) string {
-	if o.I%100 >= 2 && o.I%100 <= 19 {
-		return Few
-	}
 	return Other
 }
 
 // select2 selects by the rules:
 //
-//	one: n = 0..1
+//	one: i = 1 and v = 0
 func select2(o Operands) string {
-	if o.F == 0 && o.I <= 1 {
+	if o.I == 1 && o.V == 0 {
 		return One
 	}
 	return Other
 }
 
-// select3 selects [Other].
+// select3 selects by the rules:
+//
+//	one: i = 1 and v = 0 or i = 0 and v != 0
+//	two: i = 2 and v = 0
 func select3(o Operands) string {
+	if o.I == 1 && o.V == 0 ||
+		o.I == 0 && o.V != 0 {
+		return One
+	}
+	if o.I == 2 && o.V == 0 {
+		return Two
+	}
 	return Other
 }
 
 // select4 selects by the rules:
 //
-//	one: i = 0 or n = 1
-func select4(o Operands) string {
-	if o.I == 0 ||
-		o.F == 0 && o.I == 1 {
-		return One
-	}
-	return Other
-}
-
-// select5 selects by the rules:
-//
 //	zero: n = 0
 //	one: n = 1
-//	two: n = 2
-//	few: n % 100 = 3..10
-//	many: n % 100 = 11..99
-func select5(o Operands) string {
+//	two: n % 100 = 2,22,42,62,82
+//	    or n % 1000 = 0 and n % 100000 = 1000..20000,40000,60000,80000
+//	    or n != 0 and n % 1000000 = 100000
+//	few: n % 100 = 3,23,43,63,83
+//	many: n != 1 and n % 100 = 1,21,41,61,81
+func select4(o Operands) string {
 	if o.F == 0 && o.I == 0 {
 		return Zero
 	}
 	if o.F == 0 && o.I == 1 {
 		return One
 	}
-	if o.F == 0 && o.I == 2 {
+	if o.F == 0 && (o.I%100 == 2 || o.I%100 == 22 || o.I%100 == 42 || o.I%100 == 62 || o.I%100 == 82) ||
+		o.F == 0 && o.I%1000 == 0 && ((o.I%100000 >= 1000 && o.I%100000 <= 20000) || o.I%100000 == 40000 || o.I%100000 == 60000 || o.I%100000 == 80000) ||
+		o.F == 0 && o.I != 0 && o.I%1000000 == 100000 {
 		return Two
 	}
-	if o.F == 0 && o.I%100 >= 3 && o.I%100 <= 10 {
+	if o.F == 0 && (o.I%100 == 3 || o.I%100 == 23 || o.I%100 == 43 || o.I%100 == 63 || o.I%100 == 83) {
 		return Few
 	}
-	if o.F == 0 && o.I%100 >= 11 && o.I%100 <= 99 {
+	if o.F == 0 && o.I != 1 && (o.I%100 == 1 || o.I%100 == 21 || o.I%100 == 41 || o.I%100 == 61 || o.I%100 == 81) {
+		return Many
+	}
+	return Other
+}
+
+// select5 selects by the rules:
+//
+//	one: n = 1..4 or n % 100 = 1..4,21..24,41..44,61..64,81..84
+//	many: n = 5 or n % 100 = 5
+func select5(o Operands) string {
+	if o.F == 0 && o.I >= 1 && o.I <= 4 ||
+		o.F == 0 && ((o.I%100 >= 1 && o.I%100 <= 4) || (o.I%100 >= 21 && o.I%100 <= 24) || (o.I%100 >= 41 && o.I%100 <= 44) || (o.I%100 >= 61 && o.I%100 <= 64) || (o.I%100 >= 81 && o.I%100 <= 84)) {
+		return One
+	}
+	if o.F == 0 && o.I == 5 ||
+		o.F == 0 && o.I%100 == 5 {
 		return Many
 	}
 	return Other
@@ -1032,22 +868,14 @@ func select5(o Operands) string {
 
 // select6 selects by the rules:
 //
-//	one: n = 1,5,7,8,9,10
-//	two: n = 2,3
-//	few: n = 4
-//	many: n = 6
+//	one: n = 1
+//	two: n = 2
 func select6(o Operands) string {
-	if o.F == 0 && (o.I == 1 || o.I == 5 || o.I == 7 || o.I == 8 || o.I == 9 || o.I == 10) {
+	if o.F == 0 && o.I == 1 {
 		return One
 	}
-	if o.F == 0 && (o.I == 2 || o.I == 3) {
+	if o.F == 0 && o.I == 2 {
 		return Two
-	}
-	if o.F == 0 && o.I == 4 {
-		return Few
-	}
-	if o.F == 0 && o.I == 6 {
-		return Many
 	}
 	return Other
 }
@@ -1055,159 +883,8 @@ func select6(o Operands) string {
 // select7 selects by the rules:
 //
 //	one: i = 1 and v = 0
-func select7(o Operands) string {
-	if o.I == 1 && o.V == 0 {
-		return One
-	}
-	return Other
-}
-
-// select8 selects by the rules:
-//
-//	one: i % 10 = 1,2,5,7,8 or i % 100 = 20,50,70,80
-//	few: i % 10 = 3,4 or i % 1000 = 100,200,300,400,500,600,700,800,900
-//	many: i = 0 or i % 10 = 6 or i % 100 = 40,60,90
-func select8(o Operands) string {
-	if (o.I%10 == 1 || o.I%10 == 2 || o.I%10 == 5 || o.I%10 == 7 || o.I%10 == 8) ||
-		(o.I%100 == 20 || o.I%100 == 50 || o.I%100 == 70 || o.I%100 == 80) {
-		return One
-	}
-	if (o.I%10 == 3 || o.I%10 == 4) ||
-		(o.I%1000 == 100 || o.I%1000 == 200 || o.I%1000 == 300 || o.I%1000 == 400 || o.I%1000 == 500 || o.I%1000 == 600 || o.I%1000 == 700 || o.I%1000 == 800 || o.I%1000 == 900) {
-		return Few
-	}
-	if o.I == 0 ||
-		o.I%10 == 6 ||
-		(o.I%100 == 40 || o.I%100 == 60 || o.I%100 == 90) {
-		return Many
-	}
-	return Other
-}
-
-// select9 selects by the rules:
-//
-//	one: n % 10 = 1 and n % 100 != 11
-//	few: n % 10 = 2..4 and n % 100 != 12..14
-//	many: n % 10 = 0 or n % 10 = 5..9 or n % 100 = 11..14
-func select9(o Operands) string {
-	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 {
-		return One
-	}
-	if o.F == 0 && o.I%10 >= 2 && o.I%10 <= 4 && (o.I%100 < 12 || o.I%100 > 14) {
-		return Few
-	}
-	if o.F == 0 && o.I%10 == 0 ||
-		o.F == 0 && o.I%10 >= 5 && o.I%10 <= 9 ||
-		o.F == 0 && o.I%100 >= 11 && o.I%100 <= 14 {
-		return Many
-	}
-	return Other
-}
-
-// select10 selects by the rules:
-//
-//	few: n % 10 = 2,3 and n % 100 != 12,13
-func select10(o Operands) string {
-	if o.F == 0 && (o.I%10 == 2 || o.I%10 == 3) && o.I%100 != 12 && o.I%100 != 13 {
-		return Few
-	}
-	return Other
-}
-
-// select11 selects by the rules:
-//
-//	one: i % 10 = 1 and i % 100 != 11
-//	two: i % 10 = 2 and i % 100 != 12
-//	few: i % 10 = 3,4 and i % 100 != 13,14
-func select11(o Operands) string {
-	if o.I%10 == 1 && o.I%100 != 11 {
-		return One
-	}
-	if o.I%10 == 2 && o.I%100 != 12 {
-		return Two
-	}
-	if (o.I%10 == 3 || o.I%10 == 4) && o.I%100 != 13 && o.I%100 != 14 {
-		return Few
-	}
-	return Other
-}
-
-// select12 selects by the rules:
-//
-//	zero: n = 0
-//	one: n = 1
-func select12(o Operands) string {
-	if o.F == 0 && o.I == 0 {
-		return Zero
-	}
-	if o.F == 0 && o.I == 1 {
-		return One
-	}
-	return Other
-}
-
-// select13 selects by the rules:
-//
-//	zero: i = 0
-//	one: i = 1
-//	few: i = 2,3,4,5,6
-func select13(o Operands) string {
-	if o.I == 0 {
-		return Zero
-	}
-	if o.I == 1 {
-		return One
-	}
-	if o.I == 2 || o.I == 3 || o.I == 4 || o.I == 5 || o.I == 6 {
-		return Few
-	}
-	return Other
-}
-
-// select14 selects by the rules:
-//
-//	one: n % 10 = 1 and n % 100 != 11,71,91
-//	two: n % 10 = 2 and n % 100 != 12,72,92
-//	few: n % 10 = 3..4,9 and n % 100 != 10..19,70..79,90..99
-//	many: n != 0 and n % 1000000 = 0
-func select14(o Operands) string {
-	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 && o.I%100 != 71 && o.I%100 != 91 {
-		return One
-	}
-	if o.F == 0 && o.I%10 == 2 && o.I%100 != 12 && o.I%100 != 72 && o.I%100 != 92 {
-		return Two
-	}
-	if o.F == 0 && ((o.I%10 >= 3 && o.I%10 <= 4) || o.I%10 == 9) && (o.I%100 < 10 || o.I%100 > 19) && (o.I%100 < 70 || o.I%100 > 79) && (o.I%100 < 90 || o.I%100 > 99) {
-		return Few
-	}
-	if o.F == 0 && o.I != 0 && o.I%1000000 == 0 {
-		return Many
-	}
-	return Other
-}
-
-// select15 selects by the rules:
-//
-//	one: v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11
-//	few: v = 0 and i % 10 = 2..4 and i % 100 != 12..14
-//	    or f % 10 = 2..4 and f % 100 != 12..14
-func select15(o Operands) string {
-	if o.V == 0 && o.I%10 == 1 && o.I%100 != 11 ||
-		o.F%10 == 1 && o.F%100 != 11 {
-		return One
-	}
-	if o.V == 0 && o.I%10 >= 2 && o.I%10 <= 4 && (o.I%100 < 12 || o.I%100 > 14) ||
-		o.F%10 >= 2 && o.F%10 <= 4 && (o.F%100 < 12 || o.F%100 > 14) {
-		return Few
-	}
-	return Other
-}
-
-// select16 selects by the rules:
-//
-//	one: i = 1 and v = 0
 //	many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
-func select16(o Operands) string {
+func select7(o Operands) string {
 	if o.I == 1 && o.V == 0 {
 		return One
 	}
@@ -1218,16 +895,16 @@ func select16(o Operands) string {
 	return Other
 }
 
-// select17 selects by the rules:
+// select8 selects by the rules:
 //
-//	one: n = 1,3
-//	two: n = 2
+//	one: n = 1
+//	two: n = 2,3
 //	few: n = 4
-func select17(o Operands) string {
-	if o.F == 0 && (o.I == 1 || o.I == 3) {
+func select8(o Operands) string {
+	if o.F == 0 && o.I == 1 {
 		return One
 	}
-	if o.F == 0 && o.I == 2 {
+	if o.F == 0 && (o.I == 2 || o.I == 3) {
 		return Two
 	}
 	if o.F == 0 && o.I == 4 {
@@ -1236,44 +913,39 @@ func select17(o Operands) string {
 	return Other
 }
 
-// select18 selects by the rules:
+// select9 selects by the rules:
 //
-//	one: v = 0 and i = 1,2,3 or v = 0 and i % 10 != 4,6,9 or v != 0 and f % 10 != 4,6,9
-func select18(o Operands) string {
-	if o.V == 0 && (o.I == 1 || o.I == 2 || o.I == 3) ||
-		o.V == 0 && o.I%10 != 4 && o.I%10 != 6 && o.I%10 != 9 ||
-		o.V != 0 && o.F%10 != 4 && o.F%10 != 6 && o.F%10 != 9 {
+//	one: n = 1
+//	many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
+func select9(o Operands) string {
+	if o.F == 0 && o.I == 1 {
 		return One
 	}
-	return Other
-}
-
-// select19 selects by the rules:
-//
-//	one: i = 1 and v = 0
-//	few: i = 2..4 and v = 0
-//	many: v != 0
-func select19(o Operands) string {
-	if o.I == 1 && o.V == 0 {
-		return One
-	}
-	if o.I >= 2 && o.I <= 4 && o.V == 0 {
-		return Few
-	}
-	if o.V != 0 {
+	if o.C == 0 && o.I != 0 && o.I%1000000 == 0 && o.V == 0 ||
+		o.C > 5 {
 		return Many
 	}
 	return Other
 }
 
-// select20 selects by the rules:
+// select10 selects by the rules:
+//
+//	one: n % 10 = 1,3 and n % 100 != 11
+func select10(o Operands) string {
+	if o.F == 0 && (o.I%10 == 1 || o.I%10 == 3) && o.I%100 != 11 {
+		return One
+	}
+	return Other
+}
+
+// select11 selects by the rules:
 //
 //	zero: n = 0
 //	one: n = 1
 //	two: n = 2
 //	few: n = 3
 //	many: n = 6
-func select20(o Operands) string {
+func select11(o Operands) string {
 	if o.F == 0 && o.I == 0 {
 		return Zero
 	}
@@ -1292,14 +964,14 @@ func select20(o Operands) string {
 	return Other
 }
 
-// select21 selects by the rules:
+// select12 selects by the rules:
 //
 //	zero: n = 0,7,8,9
 //	one: n = 1
 //	two: n = 2
 //	few: n = 3,4
 //	many: n = 5,6
-func select21(o Operands) string {
+func select12(o Operands) string {
 	if o.F == 0 && (o.I == 0 || o.I == 7 || o.I == 8 || o.I == 9) {
 		return Zero
 	}
@@ -1318,23 +990,99 @@ func select21(o Operands) string {
 	return Other
 }
 
-// select22 selects by the rules:
+// select13 selects by the rules:
 //
-//	one: n = 1 or t != 0 and i = 0,1
-func select22(o Operands) string {
-	if o.F == 0 && o.I == 1 ||
-		o.T != 0 && (o.I == 0 || o.I == 1) {
+//	one: i = 0,1
+func select13(o Operands) string {
+	if o.I == 0 || o.I == 1 {
 		return One
 	}
 	return Other
 }
 
-// select23 selects by the rules:
+// select14 selects by the rules:
+//
+//	one: n = 1,11
+//	two: n = 2,12
+//	few: n = 3..10,13..19
+func select14(o Operands) string {
+	if o.F == 0 && (o.I == 1 || o.I == 11) {
+		return One
+	}
+	if o.F == 0 && (o.I == 2 || o.I == 12) {
+		return Two
+	}
+	if o.F == 0 && ((o.I >= 3 && o.I <= 10) || (o.I >= 13 && o.I <= 19)) {
+		return Few
+	}
+	return Other
+}
+
+// select15 selects by the rules:
+//
+//	one: n = 1,11
+//	two: n = 2,12
+//	few: n = 3,13
+func select15(o Operands) string {
+	if o.F == 0 && (o.I == 1 || o.I == 11) {
+		return One
+	}
+	if o.F == 0 && (o.I == 2 || o.I == 12) {
+		return Two
+	}
+	if o.F == 0 && (o.I == 3 || o.I == 13) {
+		return Few
+	}
+	return Other
+}
+
+// select16 selects by the rules:
+//
+//	one: v = 0 and i % 10 = 1 and i % 100 != 11
+//	few: v = 0 and i % 10 = 2..4 and i % 100 != 12..14
+//	many: v = 0 and i % 10 = 0 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 11..14
+func select16(o Operands) string {
+	if o.V == 0 && o.I%10 == 1 && o.I%100 != 11 {
+		return One
+	}
+	if o.V == 0 && o.I%10 >= 2 && o.I%10 <= 4 && (o.I%100 < 12 || o.I%100 > 14) {
+		return Few
+	}
+	if o.V == 0 && o.I%10 == 0 ||
+		o.V == 0 && o.I%10 >= 5 && o.I%10 <= 9 ||
+		o.V == 0 && o.I%100 >= 11 && o.I%100 <= 14 {
+		return Many
+	}
+	return Other
+}
+
+// select17 selects by the rules:
+//
+//	few: n % 10 = 3 and n % 100 != 13
+func select17(o Operands) string {
+	if o.F == 0 && o.I%10 == 3 && o.I%100 != 13 {
+		return Few
+	}
+	return Other
+}
+
+// select18 selects by the rules:
+//
+//	one: i = 0 or n = 1
+func select18(o Operands) string {
+	if o.I == 0 ||
+		o.F == 0 && o.I == 1 {
+		return One
+	}
+	return Other
+}
+
+// select19 selects by the rules:
 //
 //	one: v = 0 and i % 100 = 1 or f % 100 = 1
 //	two: v = 0 and i % 100 = 2 or f % 100 = 2
 //	few: v = 0 and i % 100 = 3..4 or f % 100 = 3..4
-func select23(o Operands) string {
+func select19(o Operands) string {
 	if o.V == 0 && o.I%100 == 1 ||
 		o.F%100 == 1 {
 		return One
@@ -1350,69 +1098,132 @@ func select23(o Operands) string {
 	return Other
 }
 
-// select24 selects by the rules:
+// select20 selects by the rules:
 //
-//	one: n % 10 = 1 and n % 100 != 11
-//	two: n % 10 = 2 and n % 100 != 12
-//	few: n % 10 = 3 and n % 100 != 13
-func select24(o Operands) string {
-	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 {
+//	one: v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11
+//	few: v = 0 and i % 10 = 2..4 and i % 100 != 12..14
+//	    or f % 10 = 2..4 and f % 100 != 12..14
+func select20(o Operands) string {
+	if o.V == 0 && o.I%10 == 1 && o.I%100 != 11 ||
+		o.F%10 == 1 && o.F%100 != 11 {
 		return One
 	}
-	if o.F == 0 && o.I%10 == 2 && o.I%100 != 12 {
+	if o.V == 0 && o.I%10 >= 2 && o.I%10 <= 4 && (o.I%100 < 12 || o.I%100 > 14) ||
+		o.F%10 >= 2 && o.F%10 <= 4 && (o.F%100 < 12 || o.F%100 > 14) {
+		return Few
+	}
+	return Other
+}
+
+// select21 selects by the rules:
+//
+//	one: i = 1 and v = 0
+//	few: v != 0 or n = 0 or n != 1 and n % 100 = 1..19
+func select21(o Operands) string {
+	if o.I == 1 && o.V == 0 {
+		return One
+	}
+	if o.V != 0 ||
+		o.F == 0 && o.I == 0 ||
+		o.F == 0 && o.I != 1 && o.I%100 >= 1 && o.I%100 <= 19 {
+		return Few
+	}
+	return Other
+}
+
+// select22 selects by the rules:
+//
+//	one: v = 0 and i % 100 = 1
+//	two: v = 0 and i % 100 = 2
+//	few: v = 0 and i % 100 = 3..4 or v != 0
+func select22(o Operands) string {
+	if o.V == 0 && o.I%100 == 1 {
+		return One
+	}
+	if o.V == 0 && o.I%100 == 2 {
 		return Two
 	}
-	if o.F == 0 && o.I%10 == 3 && o.I%100 != 13 {
+	if o.V == 0 && o.I%100 >= 3 && o.I%100 <= 4 ||
+		o.V != 0 {
 		return Few
+	}
+	return Other
+}
+
+// select23 selects by the rules:
+//
+//	one: n = 0..1
+func select23(o Operands) string {
+	if o.F == 0 && o.I <= 1 {
+		return One
+	}
+	return Other
+}
+
+// select24 selects by the rules:
+//
+//	zero: n % 10 = 0 or n % 100 = 11..19 or v = 2 and f % 100 = 11..19
+//	one: n % 10 = 1 and n % 100 != 11
+//	    or v = 2 and f % 10 = 1 and f % 100 != 11
+//	    or v != 2 and f % 10 = 1
+func select24(o Operands) string {
+	if o.F == 0 && o.I%10 == 0 ||
+		o.F == 0 && o.I%100 >= 11 && o.I%100 <= 19 ||
+		o.V == 2 && o.F%100 >= 11 && o.F%100 <= 19 {
+		return Zero
+	}
+	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 ||
+		o.V == 2 && o.F%10 == 1 && o.F%100 != 11 ||
+		o.V != 2 && o.F%10 == 1 {
+		return One
 	}
 	return Other
 }
 
 // select25 selects by the rules:
 //
-//	one: n = 1
-//	many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
+//	one: n = 0,1 or i = 0 and f = 1
 func select25(o Operands) string {
-	if o.F == 0 && o.I == 1 {
+	if o.F == 0 && (o.I == 0 || o.I == 1) ||
+		o.I == 0 && o.F == 1 {
 		return One
-	}
-	if o.C == 0 && o.I != 0 && o.I%1000000 == 0 && o.V == 0 ||
-		o.C > 5 {
-		return Many
 	}
 	return Other
 }
 
 // select26 selects by the rules:
 //
-//	one: n % 10 = 1,3 and n % 100 != 11
+//	many: n = 11,8,80..89,800..899
 func select26(o Operands) string {
-	if o.F == 0 && (o.I%10 == 1 || o.I%10 == 3) && o.I%100 != 11 {
-		return One
+	if o.F == 0 && (o.I == 11 || o.I == 8 || (o.I >= 80 && o.I <= 89) || (o.I >= 800 && o.I <= 899)) {
+		return Many
 	}
 	return Other
 }
 
 // select27 selects by the rules:
 //
-//	one: i = 0,1
+//	one: i % 10 = 1 and i % 100 != 11
+//	two: i % 10 = 2 and i % 100 != 12
+//	few: i % 10 = 3,4 and i % 100 != 13,14
 func select27(o Operands) string {
-	if o.I == 0 || o.I == 1 {
+	if o.I%10 == 1 && o.I%100 != 11 {
 		return One
+	}
+	if o.I%10 == 2 && o.I%100 != 12 {
+		return Two
+	}
+	if (o.I%10 == 3 || o.I%10 == 4) && o.I%100 != 13 && o.I%100 != 14 {
+		return Few
 	}
 	return Other
 }
 
 // select28 selects by the rules:
 //
-//	one: i = 0..1
-//	many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
+//	many: n = 11,8,80,800
 func select28(o Operands) string {
-	if o.I <= 1 {
-		return One
-	}
-	if o.C == 0 && o.I != 0 && o.I%1000000 == 0 && o.V == 0 ||
-		o.C > 5 {
+	if o.F == 0 && (o.I == 11 || o.I == 8 || o.I == 80 || o.I == 800) {
 		return Many
 	}
 	return Other
@@ -1442,17 +1253,9 @@ func select29(o Operands) string {
 
 // select30 selects by the rules:
 //
-//	one: n = 1,11
-//	two: n = 2,12
-//	few: n = 3..10,13..19
+//	few: i % 100 = 2..19
 func select30(o Operands) string {
-	if o.F == 0 && (o.I == 1 || o.I == 11) {
-		return One
-	}
-	if o.F == 0 && (o.I == 2 || o.I == 12) {
-		return Two
-	}
-	if o.F == 0 && ((o.I >= 3 && o.I <= 10) || (o.I >= 13 && o.I <= 19)) {
+	if o.I%100 >= 2 && o.I%100 <= 19 {
 		return Few
 	}
 	return Other
@@ -1460,17 +1263,10 @@ func select30(o Operands) string {
 
 // select31 selects by the rules:
 //
-//	one: n = 1,11
-//	two: n = 2,12
-//	few: n = 3,13
+//	few: n % 10 = 6,9 or n = 10
 func select31(o Operands) string {
-	if o.F == 0 && (o.I == 1 || o.I == 11) {
-		return One
-	}
-	if o.F == 0 && (o.I == 2 || o.I == 12) {
-		return Two
-	}
-	if o.F == 0 && (o.I == 3 || o.I == 13) {
+	if o.F == 0 && (o.I%10 == 6 || o.I%10 == 9) ||
+		o.F == 0 && o.I == 10 {
 		return Few
 	}
 	return Other
@@ -1479,296 +1275,10 @@ func select31(o Operands) string {
 // select32 selects by the rules:
 //
 //	one: n = 1
-//	two: n = 2,3
-//	few: n = 4
-//	many: n = 6
-func select32(o Operands) string {
-	if o.F == 0 && o.I == 1 {
-		return One
-	}
-	if o.F == 0 && (o.I == 2 || o.I == 3) {
-		return Two
-	}
-	if o.F == 0 && o.I == 4 {
-		return Few
-	}
-	if o.F == 0 && o.I == 6 {
-		return Many
-	}
-	return Other
-}
-
-// select33 selects by the rules:
-//
-//	one: v = 0 and i % 10 = 1
-//	two: v = 0 and i % 10 = 2
-//	few: v = 0 and i % 100 = 0,20,40,60,80
-//	many: v != 0
-func select33(o Operands) string {
-	if o.V == 0 && o.I%10 == 1 {
-		return One
-	}
-	if o.V == 0 && o.I%10 == 2 {
-		return Two
-	}
-	if o.V == 0 && (o.I%100 == 0 || o.I%100 == 20 || o.I%100 == 40 || o.I%100 == 60 || o.I%100 == 80) {
-		return Few
-	}
-	if o.V != 0 {
-		return Many
-	}
-	return Other
-}
-
-// select34 selects by the rules:
-//
-//	one: i = 1 and v = 0 or i = 0 and v != 0
-//	two: i = 2 and v = 0
-func select34(o Operands) string {
-	if o.I == 1 && o.V == 0 ||
-		o.I == 0 && o.V != 0 {
-		return One
-	}
-	if o.I == 2 && o.V == 0 {
-		return Two
-	}
-	return Other
-}
-
-// select35 selects by the rules:
-//
-//	one: n = 1,5
-func select35(o Operands) string {
-	if o.F == 0 && (o.I == 1 || o.I == 5) {
-		return One
-	}
-	return Other
-}
-
-// select36 selects by the rules:
-//
-//	one: t = 0 and i % 10 = 1 and i % 100 != 11 or t % 10 = 1 and t % 100 != 11
-func select36(o Operands) string {
-	if o.T == 0 && o.I%10 == 1 && o.I%100 != 11 ||
-		o.T%10 == 1 && o.T%100 != 11 {
-		return One
-	}
-	return Other
-}
-
-// select37 selects by the rules:
-//
-//	many: n = 11,8,80,800
-func select37(o Operands) string {
-	if o.F == 0 && (o.I == 11 || o.I == 8 || o.I == 80 || o.I == 800) {
-		return Many
-	}
-	return Other
-}
-
-// select38 selects by the rules:
-//
-//	one: n = 1
-//	two: n = 2
-func select38(o Operands) string {
-	if o.F == 0 && o.I == 1 {
-		return One
-	}
-	if o.F == 0 && o.I == 2 {
-		return Two
-	}
-	return Other
-}
-
-// select39 selects by the rules:
-//
-//	one: i = 1
-//	many: i = 0 or i % 100 = 2..20,40,60,80
-func select39(o Operands) string {
-	if o.I == 1 {
-		return One
-	}
-	if o.I == 0 ||
-		((o.I%100 >= 2 && o.I%100 <= 20) || o.I%100 == 40 || o.I%100 == 60 || o.I%100 == 80) {
-		return Many
-	}
-	return Other
-}
-
-// select40 selects by the rules:
-//
-//	many: n % 10 = 6 or n % 10 = 9 or n % 10 = 0 and n != 0
-func select40(o Operands) string {
-	if o.F == 0 && o.I%10 == 6 ||
-		o.F == 0 && o.I%10 == 9 ||
-		o.F == 0 && o.I%10 == 0 && o.I != 0 {
-		return Many
-	}
-	return Other
-}
-
-// select41 selects by the rules:
-//
-//	one: n = 1
-//	two: n = 2,3
-//	few: n = 4
-func select41(o Operands) string {
-	if o.F == 0 && o.I == 1 {
-		return One
-	}
-	if o.F == 0 && (o.I == 2 || o.I == 3) {
-		return Two
-	}
-	if o.F == 0 && o.I == 4 {
-		return Few
-	}
-	return Other
-}
-
-// select42 selects by the rules:
-//
-//	zero: n = 0
-//	one: n = 1
-//	two: n % 100 = 2,22,42,62,82
-//	    or n % 1000 = 0 and n % 100000 = 1000..20000,40000,60000,80000
-//	    or n != 0 and n % 1000000 = 100000
-//	few: n % 100 = 3,23,43,63,83
-//	many: n != 1 and n % 100 = 1,21,41,61,81
-func select42(o Operands) string {
-	if o.F == 0 && o.I == 0 {
-		return Zero
-	}
-	if o.F == 0 && o.I == 1 {
-		return One
-	}
-	if o.F == 0 && (o.I%100 == 2 || o.I%100 == 22 || o.I%100 == 42 || o.I%100 == 62 || o.I%100 == 82) ||
-		o.F == 0 && o.I%1000 == 0 && ((o.I%100000 >= 1000 && o.I%100000 <= 20000) || o.I%100000 == 40000 || o.I%100000 == 60000 || o.I%100000 == 80000) ||
-		o.F == 0 && o.I != 0 && o.I%1000000 == 100000 {
-		return Two
-	}
-	if o.F == 0 && (o.I%100 == 3 || o.I%100 == 23 || o.I%100 == 43 || o.I%100 == 63 || o.I%100 == 83) {
-		return Few
-	}
-	if o.F == 0 && o.I != 1 && (o.I%100 == 1 || o.I%100 == 21 || o.I%100 == 41 || o.I%100 == 61 || o.I%100 == 81) {
-		return Many
-	}
-	return Other
-}
-
-// select43 selects by the rules:
-//
-//	one: n = 1..4 or n % 100 = 1..4,21..24,41..44,61..64,81..84
-//	many: n = 5 or n % 100 = 5
-func select43(o Operands) string {
-	if o.F == 0 && o.I >= 1 && o.I <= 4 ||
-		o.F == 0 && ((o.I%100 >= 1 && o.I%100 <= 4) || (o.I%100 >= 21 && o.I%100 <= 24) || (o.I%100 >= 41 && o.I%100 <= 44) || (o.I%100 >= 61 && o.I%100 <= 64) || (o.I%100 >= 81 && o.I%100 <= 84)) {
-		return One
-	}
-	if o.F == 0 && o.I == 5 ||
-		o.F == 0 && o.I%100 == 5 {
-		return Many
-	}
-	return Other
-}
-
-// select44 selects by the rules:
-//
-//	zero: n = 0
-//	one: i = 0,1 and n != 0
-func select44(o Operands) string {
-	if o.F == 0 && o.I == 0 {
-		return Zero
-	}
-	if (o.I == 0 || o.I == 1) && (o.F != 0 || o.I != 0) {
-		return One
-	}
-	return Other
-}
-
-// select45 selects by the rules:
-//
-//	many: n = 11,8,80..89,800..899
-func select45(o Operands) string {
-	if o.F == 0 && (o.I == 11 || o.I == 8 || (o.I >= 80 && o.I <= 89) || (o.I >= 800 && o.I <= 899)) {
-		return Many
-	}
-	return Other
-}
-
-// select46 selects by the rules:
-//
-//	one: n % 10 = 1 and n % 100 != 11..19
-//	few: n % 10 = 2..9 and n % 100 != 11..19
-//	many: f != 0
-func select46(o Operands) string {
-	if o.F == 0 && o.I%10 == 1 && (o.I%100 < 11 || o.I%100 > 19) {
-		return One
-	}
-	if o.F == 0 && o.I%10 >= 2 && o.I%10 <= 9 && (o.I%100 < 11 || o.I%100 > 19) {
-		return Few
-	}
-	if o.F != 0 {
-		return Many
-	}
-	return Other
-}
-
-// select47 selects by the rules:
-//
-//	zero: n % 10 = 0 or n % 100 = 11..19 or v = 2 and f % 100 = 11..19
-//	one: n % 10 = 1 and n % 100 != 11
-//	    or v = 2 and f % 10 = 1 and f % 100 != 11
-//	    or v != 2 and f % 10 = 1
-func select47(o Operands) string {
-	if o.F == 0 && o.I%10 == 0 ||
-		o.F == 0 && o.I%100 >= 11 && o.I%100 <= 19 ||
-		o.V == 2 && o.F%100 >= 11 && o.F%100 <= 19 {
-		return Zero
-	}
-	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 ||
-		o.V == 2 && o.F%10 == 1 && o.F%100 != 11 ||
-		o.V != 2 && o.F%10 == 1 {
-		return One
-	}
-	return Other
-}
-
-// select48 selects by the rules:
-//
-//	one: v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11
-func select48(o Operands) string {
-	if o.V == 0 && o.I%10 == 1 && o.I%100 != 11 ||
-		o.F%10 == 1 && o.F%100 != 11 {
-		return One
-	}
-	return Other
-}
-
-// select49 selects by the rules:
-//
-//	one: i % 10 = 1 and i % 100 != 11
-//	two: i % 10 = 2 and i % 100 != 12
-//	many: i % 10 = 7,8 and i % 100 != 17,18
-func select49(o Operands) string {
-	if o.I%10 == 1 && o.I%100 != 11 {
-		return One
-	}
-	if o.I%10 == 2 && o.I%100 != 12 {
-		return Two
-	}
-	if (o.I%10 == 7 || o.I%10 == 8) && o.I%100 != 17 && o.I%100 != 18 {
-		return Many
-	}
-	return Other
-}
-
-// select50 selects by the rules:
-//
-//	one: n = 1
 //	two: n = 2
 //	few: n = 0 or n % 100 = 3..10
 //	many: n % 100 = 11..19
-func select50(o Operands) string {
+func select32(o Operands) string {
 	if o.F == 0 && o.I == 1 {
 		return One
 	}
@@ -1785,23 +1295,286 @@ func select50(o Operands) string {
 	return Other
 }
 
-// select51 selects by the rules:
+// select33 selects by the rules:
 //
-//	one: n = 1..4
-func select51(o Operands) string {
-	if o.F == 0 && o.I >= 1 && o.I <= 4 {
+//	zero: n = 0
+//	one: n = 1
+//	two: n = 2
+//	few: n % 100 = 3..10
+//	many: n % 100 = 11..99
+func select33(o Operands) string {
+	if o.F == 0 && o.I == 0 {
+		return Zero
+	}
+	if o.F == 0 && o.I == 1 {
+		return One
+	}
+	if o.F == 0 && o.I == 2 {
+		return Two
+	}
+	if o.F == 0 && o.I%100 >= 3 && o.I%100 <= 10 {
+		return Few
+	}
+	if o.F == 0 && o.I%100 >= 11 && o.I%100 <= 99 {
+		return Many
+	}
+	return Other
+}
+
+// select34 selects by the rules:
+//
+//	one: n % 10 = 1 and n % 100 != 11
+//	two: n = 2
+//	few: n != 2 and n % 10 = 2..9 and n % 100 != 11..19
+//	many: f != 0
+func select34(o Operands) string {
+	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 {
+		return One
+	}
+	if o.F == 0 && o.I == 2 {
+		return Two
+	}
+	if o.F == 0 && o.I != 2 && o.I%10 >= 2 && o.I%10 <= 9 && (o.I%100 < 11 || o.I%100 > 19) {
+		return Few
+	}
+	if o.F != 0 {
+		return Many
+	}
+	return Other
+}
+
+// select35 selects by the rules:
+//
+//	one: t = 0 and i % 10 = 1 and i % 100 != 11 or t % 10 = 1 and t % 100 != 11
+func select35(o Operands) string {
+	if o.T == 0 && o.I%10 == 1 && o.I%100 != 11 ||
+		o.T%10 == 1 && o.T%100 != 11 {
 		return One
 	}
 	return Other
 }
 
-// select52 selects by the rules:
+// select36 selects by the rules:
+//
+//	one: v = 0 and i % 10 = 1
+//	two: v = 0 and i % 10 = 2
+//	few: v = 0 and i % 100 = 0,20,40,60,80
+//	many: v != 0
+func select36(o Operands) string {
+	if o.V == 0 && o.I%10 == 1 {
+		return One
+	}
+	if o.V == 0 && o.I%10 == 2 {
+		return Two
+	}
+	if o.V == 0 && (o.I%100 == 0 || o.I%100 == 20 || o.I%100 == 40 || o.I%100 == 60 || o.I%100 == 80) {
+		return Few
+	}
+	if o.V != 0 {
+		return Many
+	}
+	return Other
+}
+
+// select37 selects by the rules:
+//
+//	one: v = 0 and i = 1,2,3 or v = 0 and i % 10 != 4,6,9 or v != 0 and f % 10 != 4,6,9
+func select37(o Operands) string {
+	if o.V == 0 && (o.I == 1 || o.I == 2 || o.I == 3) ||
+		o.V == 0 && o.I%10 != 4 && o.I%10 != 6 && o.I%10 != 9 ||
+		o.V != 0 && o.F%10 != 4 && o.F%10 != 6 && o.F%10 != 9 {
+		return One
+	}
+	return Other
+}
+
+// select38 selects by the rules:
+//
+//	zero: n = 0
+//	one: n = 1
+func select38(o Operands) string {
+	if o.F == 0 && o.I == 0 {
+		return Zero
+	}
+	if o.F == 0 && o.I == 1 {
+		return One
+	}
+	return Other
+}
+
+// select39 selects by the rules:
+//
+//	zero: i = 0
+//	one: i = 1
+//	few: i = 2,3,4,5,6
+func select39(o Operands) string {
+	if o.I == 0 {
+		return Zero
+	}
+	if o.I == 1 {
+		return One
+	}
+	if o.I == 2 || o.I == 3 || o.I == 4 || o.I == 5 || o.I == 6 {
+		return Few
+	}
+	return Other
+}
+
+// select40 selects by the rules:
+//
+//	zero: n = 0
+//	one: i = 0,1 and n != 0
+func select40(o Operands) string {
+	if o.F == 0 && o.I == 0 {
+		return Zero
+	}
+	if (o.I == 0 || o.I == 1) && (o.F != 0 || o.I != 0) {
+		return One
+	}
+	return Other
+}
+
+// select41 selects by the rules:
+//
+//	one: i = 1 and v = 0
+//	few: i = 2..4 and v = 0
+//	many: v != 0
+func select41(o Operands) string {
+	if o.I == 1 && o.V == 0 {
+		return One
+	}
+	if o.I >= 2 && o.I <= 4 && o.V == 0 {
+		return Few
+	}
+	if o.V != 0 {
+		return Many
+	}
+	return Other
+}
+
+// select42 selects by the rules:
+//
+//	one: n = 1,5,7,8,9,10
+//	two: n = 2,3
+//	few: n = 4
+//	many: n = 6
+func select42(o Operands) string {
+	if o.F == 0 && (o.I == 1 || o.I == 5 || o.I == 7 || o.I == 8 || o.I == 9 || o.I == 10) {
+		return One
+	}
+	if o.F == 0 && (o.I == 2 || o.I == 3) {
+		return Two
+	}
+	if o.F == 0 && o.I == 4 {
+		return Few
+	}
+	if o.F == 0 && o.I == 6 {
+		return Many
+	}
+	return Other
+}
+
+// select43 selects by the rules:
+//
+//	one: n = 1
+//	two: n = 2,3
+//	few: n = 4
+//	many: n = 6
+func select43(o Operands) string {
+	if o.F == 0 && o.I == 1 {
+		return One
+	}
+	if o.F == 0 && (o.I == 2 || o.I == 3) {
+		return Two
+	}
+	if o.F == 0 && o.I == 4 {
+		return Few
+	}
+	if o.F == 0 && o.I == 6 {
+		return Many
+	}
+	return Other
+}
+
+// select44 selects by the rules:
+//
+//	one: n = 1 or t != 0 and i = 0,1
+func select44(o Operands) string {
+	if o.F == 0 && o.I == 1 ||
+		o.T != 0 && (o.I == 0 || o.I == 1) {
+		return One
+	}
+	return Other
+}
+
+// select45 selects by the rules:
+//
+//	one: n = 1,5
+func select45(o Operands) string {
+	if o.F == 0 && (o.I == 1 || o.I == 5) {
+		return One
+	}
+	return Other
+}
+
+// select46 selects by the rules:
+//
+//	one: n % 10 = 1,2 and n % 100 != 11,12
+func select46(o Operands) string {
+	if o.F == 0 && (o.I%10 == 1 || o.I%10 == 2) && o.I%100 != 11 && o.I%100 != 12 {
+		return One
+	}
+	return Other
+}
+
+// select47 selects by the rules:
+//
+//	one: v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11
+func select47(o Operands) string {
+	if o.V == 0 && o.I%10 == 1 && o.I%100 != 11 ||
+		o.F%10 == 1 && o.F%100 != 11 {
+		return One
+	}
+	return Other
+}
+
+// select48 selects by the rules:
+//
+//	one: i % 10 = 1 and i % 100 != 11
+//	two: i % 10 = 2 and i % 100 != 12
+//	many: i % 10 = 7,8 and i % 100 != 17,18
+func select48(o Operands) string {
+	if o.I%10 == 1 && o.I%100 != 11 {
+		return One
+	}
+	if o.I%10 == 2 && o.I%100 != 12 {
+		return Two
+	}
+	if (o.I%10 == 7 || o.I%10 == 8) && o.I%100 != 17 && o.I%100 != 18 {
+		return Many
+	}
+	return Other
+}
+
+// select49 selects by the rules:
+//
+//	many: n % 10 = 6 or n % 10 = 9 or n % 10 = 0 and n != 0
+func select49(o Operands) string {
+	if o.F == 0 && o.I%10 == 6 ||
+		o.F == 0 && o.I%10 == 9 ||
+		o.F == 0 && o.I%10 == 0 && o.I != 0 {
+		return Many
+	}
+	return Other
+}
+
+// select50 selects by the rules:
 //
 //	one: n = 1,5,7..9
 //	two: n = 2,3
 //	few: n = 4
 //	many: n = 6
-func select52(o Operands) string {
+func select50(o Operands) string {
 	if o.F == 0 && (o.I == 1 || o.I == 5 || (o.I >= 7 && o.I <= 9)) {
 		return One
 	}
@@ -1817,14 +1590,59 @@ func select52(o Operands) string {
 	return Other
 }
 
+// select51 selects by the rules:
+//
+//	one: n % 10 = 1 and n % 100 != 11
+//	few: n % 10 = 2..4 and n % 100 != 12..14
+//	many: n % 10 = 0 or n % 10 = 5..9 or n % 100 = 11..14
+func select51(o Operands) string {
+	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 {
+		return One
+	}
+	if o.F == 0 && o.I%10 >= 2 && o.I%10 <= 4 && (o.I%100 < 12 || o.I%100 > 14) {
+		return Few
+	}
+	if o.F == 0 && o.I%10 == 0 ||
+		o.F == 0 && o.I%10 >= 5 && o.I%10 <= 9 ||
+		o.F == 0 && o.I%100 >= 11 && o.I%100 <= 14 {
+		return Many
+	}
+	return Other
+}
+
+// select52 selects by the rules:
+//
+//	few: n % 10 = 2,3 and n % 100 != 12,13
+func select52(o Operands) string {
+	if o.F == 0 && (o.I%10 == 2 || o.I%10 == 3) && o.I%100 != 12 && o.I%100 != 13 {
+		return Few
+	}
+	return Other
+}
+
 // select53 selects by the rules:
+//
+//	one: i = 0..1
+//	many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
+func select53(o Operands) string {
+	if o.I <= 1 {
+		return One
+	}
+	if o.C == 0 && o.I != 0 && o.I%1000000 == 0 && o.V == 0 ||
+		o.C > 5 {
+		return Many
+	}
+	return Other
+}
+
+// select54 selects by the rules:
 //
 //	one: i = 1 and v = 0
 //	few: v = 0 and i % 10 = 2..4 and i % 100 != 12..14
 //	many: v = 0 and i != 1 and i % 10 = 0..1
 //	    or v = 0 and i % 10 = 5..9
 //	    or v = 0 and i % 100 = 12..14
-func select53(o Operands) string {
+func select54(o Operands) string {
 	if o.I == 1 && o.V == 0 {
 		return One
 	}
@@ -1839,38 +1657,13 @@ func select53(o Operands) string {
 	return Other
 }
 
-// select54 selects by the rules:
-//
-//	one: i = 1 and v = 0
-//	few: v != 0 or n = 0 or n != 1 and n % 100 = 1..19
-func select54(o Operands) string {
-	if o.I == 1 && o.V == 0 {
-		return One
-	}
-	if o.V != 0 ||
-		o.F == 0 && o.I == 0 ||
-		o.F == 0 && o.I != 1 && o.I%100 >= 1 && o.I%100 <= 19 {
-		return Few
-	}
-	return Other
-}
-
 // select55 selects by the rules:
 //
-//	one: v = 0 and i % 10 = 1 and i % 100 != 11
-//	few: v = 0 and i % 10 = 2..4 and i % 100 != 12..14
-//	many: v = 0 and i % 10 = 0 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 11..14
+//	one: n = 0..1 or n = 11..99
 func select55(o Operands) string {
-	if o.V == 0 && o.I%10 == 1 && o.I%100 != 11 {
+	if o.F == 0 && o.I <= 1 ||
+		o.F == 0 && o.I >= 11 && o.I <= 99 {
 		return One
-	}
-	if o.V == 0 && o.I%10 >= 2 && o.I%10 <= 4 && (o.I%100 < 12 || o.I%100 > 14) {
-		return Few
-	}
-	if o.V == 0 && o.I%10 == 0 ||
-		o.V == 0 && o.I%10 >= 5 && o.I%10 <= 9 ||
-		o.V == 0 && o.I%100 >= 11 && o.I%100 <= 14 {
-		return Many
 	}
 	return Other
 }
@@ -1878,21 +1671,17 @@ func select55(o Operands) string {
 // select56 selects by the rules:
 //
 //	one: n % 10 = 1 and n % 100 != 11
-//	two: n = 2
-//	few: n != 2 and n % 10 = 2..9 and n % 100 != 11..19
-//	many: f != 0
+//	two: n % 10 = 2 and n % 100 != 12
+//	few: n % 10 = 3 and n % 100 != 13
 func select56(o Operands) string {
 	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 {
 		return One
 	}
-	if o.F == 0 && o.I == 2 {
+	if o.F == 0 && o.I%10 == 2 && o.I%100 != 12 {
 		return Two
 	}
-	if o.F == 0 && o.I != 2 && o.I%10 >= 2 && o.I%10 <= 9 && (o.I%100 < 11 || o.I%100 > 19) {
+	if o.F == 0 && o.I%10 == 3 && o.I%100 != 13 {
 		return Few
-	}
-	if o.F != 0 {
-		return Many
 	}
 	return Other
 }
@@ -1914,39 +1703,9 @@ func select57(o Operands) string {
 
 // select58 selects by the rules:
 //
-//	one: n = 0,1 or i = 0 and f = 1
-func select58(o Operands) string {
-	if o.F == 0 && (o.I == 0 || o.I == 1) ||
-		o.I == 0 && o.F == 1 {
-		return One
-	}
-	return Other
-}
-
-// select59 selects by the rules:
-//
-//	one: v = 0 and i % 100 = 1
-//	two: v = 0 and i % 100 = 2
-//	few: v = 0 and i % 100 = 3..4 or v != 0
-func select59(o Operands) string {
-	if o.V == 0 && o.I%100 == 1 {
-		return One
-	}
-	if o.V == 0 && o.I%100 == 2 {
-		return Two
-	}
-	if o.V == 0 && o.I%100 >= 3 && o.I%100 <= 4 ||
-		o.V != 0 {
-		return Few
-	}
-	return Other
-}
-
-// select60 selects by the rules:
-//
 //	one: n = 1
 //	many: n % 10 = 4 and n % 100 != 14
-func select60(o Operands) string {
+func select58(o Operands) string {
 	if o.F == 0 && o.I == 1 {
 		return One
 	}
@@ -1956,44 +1715,107 @@ func select60(o Operands) string {
 	return Other
 }
 
+// select59 selects by the rules:
+//
+//	one: n = 1,3
+//	two: n = 2
+//	few: n = 4
+func select59(o Operands) string {
+	if o.F == 0 && (o.I == 1 || o.I == 3) {
+		return One
+	}
+	if o.F == 0 && o.I == 2 {
+		return Two
+	}
+	if o.F == 0 && o.I == 4 {
+		return Few
+	}
+	return Other
+}
+
+// select60 selects by the rules:
+//
+//	one: n % 10 = 1 and n % 100 != 11..19
+//	few: n % 10 = 2..9 and n % 100 != 11..19
+//	many: f != 0
+func select60(o Operands) string {
+	if o.F == 0 && o.I%10 == 1 && (o.I%100 < 11 || o.I%100 > 19) {
+		return One
+	}
+	if o.F == 0 && o.I%10 >= 2 && o.I%10 <= 9 && (o.I%100 < 11 || o.I%100 > 19) {
+		return Few
+	}
+	if o.F != 0 {
+		return Many
+	}
+	return Other
+}
+
 // select61 selects by the rules:
 //
-//	one: n % 10 = 1,2 and n % 100 != 11,12
+//	one: i = 1
+//	many: i = 0 or i % 100 = 2..20,40,60,80
 func select61(o Operands) string {
-	if o.F == 0 && (o.I%10 == 1 || o.I%10 == 2) && o.I%100 != 11 && o.I%100 != 12 {
+	if o.I == 1 {
 		return One
+	}
+	if o.I == 0 ||
+		((o.I%100 >= 2 && o.I%100 <= 20) || o.I%100 == 40 || o.I%100 == 60 || o.I%100 == 80) {
+		return Many
 	}
 	return Other
 }
 
 // select62 selects by the rules:
 //
-//	few: n % 10 = 6,9 or n = 10
+//	one: i % 10 = 1,2,5,7,8 or i % 100 = 20,50,70,80
+//	few: i % 10 = 3,4 or i % 1000 = 100,200,300,400,500,600,700,800,900
+//	many: i = 0 or i % 10 = 6 or i % 100 = 40,60,90
 func select62(o Operands) string {
-	if o.F == 0 && (o.I%10 == 6 || o.I%10 == 9) ||
-		o.F == 0 && o.I == 10 {
+	if (o.I%10 == 1 || o.I%10 == 2 || o.I%10 == 5 || o.I%10 == 7 || o.I%10 == 8) ||
+		(o.I%100 == 20 || o.I%100 == 50 || o.I%100 == 70 || o.I%100 == 80) {
+		return One
+	}
+	if (o.I%10 == 3 || o.I%10 == 4) ||
+		(o.I%1000 == 100 || o.I%1000 == 200 || o.I%1000 == 300 || o.I%1000 == 400 || o.I%1000 == 500 || o.I%1000 == 600 || o.I%1000 == 700 || o.I%1000 == 800 || o.I%1000 == 900) {
 		return Few
+	}
+	if o.I == 0 ||
+		o.I%10 == 6 ||
+		(o.I%100 == 40 || o.I%100 == 60 || o.I%100 == 90) {
+		return Many
 	}
 	return Other
 }
 
 // select63 selects by the rules:
 //
-//	one: n = 0..1 or n = 11..99
+//	one: n % 10 = 1 and n % 100 != 11,71,91
+//	two: n % 10 = 2 and n % 100 != 12,72,92
+//	few: n % 10 = 3..4,9 and n % 100 != 10..19,70..79,90..99
+//	many: n != 0 and n % 1000000 = 0
 func select63(o Operands) string {
-	if o.F == 0 && o.I <= 1 ||
-		o.F == 0 && o.I >= 11 && o.I <= 99 {
+	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 && o.I%100 != 71 && o.I%100 != 91 {
 		return One
+	}
+	if o.F == 0 && o.I%10 == 2 && o.I%100 != 12 && o.I%100 != 72 && o.I%100 != 92 {
+		return Two
+	}
+	if o.F == 0 && ((o.I%10 >= 3 && o.I%10 <= 4) || o.I%10 == 9) && (o.I%100 < 10 || o.I%100 > 19) && (o.I%100 < 70 || o.I%100 > 79) && (o.I%100 < 90 || o.I%100 > 99) {
+		return Few
+	}
+	if o.F == 0 && o.I != 0 && o.I%1000000 == 0 {
+		return Many
 	}
 	return Other
 }
 
 // select64 selects by the rules:
 //
-//	few: n % 10 = 3 and n % 100 != 13
+//	one: n = 1..4
 func select64(o Operands) string {
-	if o.F == 0 && o.I%10 == 3 && o.I%100 != 13 {
-		return Few
+	if o.F == 0 && o.I >= 1 && o.I <= 4 {
+		return One
 	}
 	return Other
 }

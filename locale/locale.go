@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+
+	"github.com/romshark/cldr/internal/phash"
 )
 
 //go:generate go run ../internal/cmd/genlocale
@@ -291,17 +293,16 @@ func legacyAlias(subtags []string) (string, bool) {
 		return "", false
 	}
 	var buf [64]byte
-	r, ok := legacyAliases[string(appendJoined(buf[:0], subtags))]
-	return r, ok
+	return replacement(&legacyAliases, appendJoined(buf[:0], subtags))
 }
 
 // legacyShapes has the bit that shape returns for each of legacyAliases,
 // so that legacyAlias looks up only the subtags that may be one.
 var legacyShapes = func() uint64 {
 	var shapes uint64
-	for alias := range legacyAliases {
+	for i := range legacyAliases.aliases.Len() {
 		var buf [8]string
-		subtags, _ := split(buf[:0], alias)
+		subtags, _ := split(buf[:0], legacyAliases.aliases.Key(i))
 		shapes |= shape(subtags)
 	}
 	return shapes
@@ -514,9 +515,9 @@ func (p *parser) uExtension(b []byte, posix bool) ([]byte, SyntaxError) {
 		b = append(append(b, '-'), a...)
 	}
 	for i, f := range keywords {
-		f.value = canonicalValue(uValueAliases, f)
+		f.value = canonicalValue(&uValueAliases, f)
 		if f.key == "rg" || f.key == "sd" {
-			if r, ok := subdivisionAliases[f.value]; ok {
+			if r, ok := replacement(&subdivisionAliases, f.value); ok {
 				f.value = r
 			}
 		}
@@ -567,7 +568,7 @@ func (p *parser) tExtension(b []byte) ([]byte, SyntaxError) {
 		if f.value == "" {
 			return nil, SyntaxError{kind: syntaxKeyWithoutValue, subtag: key}
 		}
-		f.value = canonicalValue(tValueAliases, f)
+		f.value = canonicalValue(&tValueAliases, f)
 		fields = append(fields, f)
 	}
 	return appendFields(b, fields), SyntaxError{}
@@ -586,9 +587,10 @@ func (p *parser) value(key string) string {
 		return s
 	}
 	// The value isn't in the input in lowercase, joined by "-".
-	k := keys[key]
-	if i, ok := k.find(string(b)); ok {
-		return k.value(i)
+	if k, ok := phash.Find(&keyIDs, key); ok {
+		if i, ok := keys[k].find(string(b)); ok {
+			return keys[k].value(i)
+		}
 	}
 	return string(b)
 }
@@ -608,8 +610,10 @@ func hasKey(fields []field, key string) bool {
 
 // canonicalValue returns the canonical value of f. aliases maps a key
 // and an alias or a deprecated value, joined by "-", to the canonical value.
-func canonicalValue(aliases map[string]string, f field) string {
-	if r, ok := aliases[f.key+"-"+f.value]; ok {
+func canonicalValue(aliases *aliasTable, f field) string {
+	var buf [64]byte
+	alias := append(append(append(buf[:0], f.key...), '-'), f.value...)
+	if r, ok := replacement(aliases, alias); ok {
 		return r
 	}
 	return f.value

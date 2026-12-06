@@ -52,10 +52,10 @@ that can:
 
 | Program | x/text | go-playground | cldr |
 |:-|-:|-:|-:|
-| Format numbers, percentages and euros, and select plural categories | 3.07 MB | 2.97 MB | 3.00 MB |
-| Format dates and times in their 4 lengths | | 3.15 MB | 2.97 MB |
-| Name locales | 5.10 MB | | 5.50 MB |
-| Match Accept-Language headers | 2.77 MB | | 2.80 MB |
+| Format numbers, percentages and euros, and select plural categories | 3.07 MB | 2.97 MB | 2.97 MB |
+| Format dates and times in their 4 lengths | | 3.15 MB | 2.98 MB |
+| Name locales | 5.10 MB | | 5.12 MB |
+| Match Accept-Language headers | 2.77 MB | | 2.83 MB |
 
 Go's runtime and fmt take about 2.4 MB of each. go-playground links only the 20
 locales, which need a package each. x/text has 261 locales from CLDR 32,

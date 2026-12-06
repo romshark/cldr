@@ -1,6 +1,10 @@
 package locale
 
-import "strings"
+import (
+	"strings"
+
+	"github.com/romshark/cldr/internal/phash"
+)
 
 // Parent returns the locale from which t inherits the locale data it lacks,
 // according to the [parent locales] of CLDR:
@@ -27,8 +31,8 @@ func (t Tag) Parent() Tag {
 // parent returns the parent of id, which isn't the root locale.
 func (id languageID) parent() languageID {
 	if k, ok := packID(id); ok {
-		if p, ok := parents[k]; ok {
-			return parentIDs[p]
+		if i, ok := phash.FindUint64(&children, k); ok {
+			return parentIDs[parents[i]]
 		}
 	}
 	switch {
@@ -49,8 +53,8 @@ func (id languageID) parent() languageID {
 }
 
 // packID returns the subtags of id in 5 bits per character, if it has no variants
-// and a language of at most 3 letters, as do the keys of [parents], which hash
-// faster than the four strings of a languageID.
+// and a language of at most 3 letters, as do the keys of [children],
+// which take 8 bytes, little-endian.
 func packID(id languageID) (uint64, bool) {
 	if len(id.language) > 3 || id.variants != "" {
 		return 0, false

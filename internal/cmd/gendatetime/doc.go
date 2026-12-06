@@ -31,10 +31,10 @@
 //     on names of 1<<17 bytes or more.
 //   - patterns and zones, the date and time patterns and localized GMT formats.
 //   - locales, the indexes of the patterns, names and zone of each locale.
-//   - localesByID, which maps the tags of the locales, in the canonical form
-//     of package locale, to their indexes in locales. So that common tags take
-//     one lookup, it also maps the likely region of each locale without one,
-//     such as en-US for en.
+//   - localeIDs, a table of the tags of the locales, in the canonical form
+//     of package locale, and localesByID, their indexes in locales. So that common
+//     tags take one lookup, localeIDs also holds the likely region of each locale
+//     without one, such as en-US for en.
 //
 // Gendatetime fails on invalid or inconsistent data, and on what package datetime
 // doesn't support:

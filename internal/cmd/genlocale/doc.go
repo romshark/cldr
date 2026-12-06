@@ -36,7 +36,8 @@
 //     Package locale replaces only a whole tag.
 //   - aliasRules holds the other language aliases, and the script,
 //     territory and variant aliases, as rules in the order of Annex C,
-//     with their subtags in aliasSubtags.
+//     with their subtags in aliasSubtags. rulesBySubtag indexes them
+//     by the subtag of their first nonempty field.
 //     Like Annex C, genlocale discards aliases of ill-formed subtags, such as AAA.
 //   - uValueAliases and tValueAliases map the aliases and deprecated values
 //     of the keys of the u and t extensions to the canonical values, such as
@@ -47,6 +48,8 @@
 //     one replacement, such as lud, gets the first, as in ICU,
 //     because TR35 doesn't specify one.
 //
+// These four tables of aliases hold their replacements in aliasSubtags too.
+//
 // It also holds the tables of [Tag.Validate]:
 //
 //   - languages, scripts, regions and variants hold the codes of the validity data
@@ -54,16 +57,17 @@
 //   - subdivisions, unknownSubdivisions and otherSubdivisions hold the regular,
 //     the unknown, such as uszzzz, and the other subdivisions, such as deprecated:
 //     rg accepts the regular and unknown ones, and sd all but the unknown ones.
-//   - keys maps each key of the u and t extensions to its value type,
-//     such as incremental for ca, and its type names: values, such as buddhist,
+//   - keyIDs holds the keys of the u and t extensions, and keys their value types,
+//     such as incremental for ca, and their type names: values, such as buddhist,
 //     in keyValueNames and keyValueEnds, and indirect type names, which stand
 //     for sets of values, such as REORDER_CODE.
 //
 // The tables of [Tag.Parent]:
 //
-//   - parents maps locales, packed into integers, to their parents in parentIDs,
-//     such as en-IN to en-001. Genlocale fails on a locale that doesn't pack,
-//     and ignores the parents of components, such as collations.
+//   - children holds the locales with a parent, packed into integers,
+//     and parents their parents in parentIDs, such as en-001 for en-IN.
+//     Genlocale fails on a locale that doesn't pack, and ignores the parents
+//     of components, such as collations.
 //
 // The tables of [Tag.Maximize], which canonicalization and [Tag.Parent] also use:
 //

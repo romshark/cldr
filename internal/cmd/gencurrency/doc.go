@@ -38,10 +38,10 @@
 //     A symbol is the offset and length of its text in symbolNames.
 //   - locales, which holds the range of each locale in symbols and
 //     narrowSymbols, and the index of its nearest parent there.
-//   - localesByID, which maps the tags of the locales, in the canonical form
-//     of package locale, to their indexes in locales. So that common tags take
-//     one lookup, it also maps the likely region of each locale without one,
-//     such as en-US for en.
+//   - localeIDs, a table of the tags of the locales, in the canonical form
+//     of package locale, and localesByID, their indexes in locales. So that common
+//     tags take one lookup, localeIDs also holds the likely region of each locale
+//     without one, such as en-US for en.
 //
 // Gencurrency fails on invalid or inconsistent data, on rounding increments,
 // which package currency doesn't support, and on a locale without the narrow

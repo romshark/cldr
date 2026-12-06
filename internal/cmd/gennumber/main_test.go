@@ -185,11 +185,16 @@ func TestWrite(t *testing.T) {
 		"sr-Latn": numbers("0.###"),
 	}))
 	out := b.String()
-	// ids returns the indexes of the formats of tag, or "" if out lacks tag.
+	// ids returns the indexes of the formats of tag in formatsByID,
+	// or "" if out lacks tag.
+	_, byID, _ := strings.Cut(out, "var formatsByID = [...]formatIDs{\n")
 	ids := func(tag string) string {
-		_, s, _ := strings.Cut(out, `"`+tag+`":`)
-		s, _, _ = strings.Cut(s, "\n")
-		return strings.TrimSpace(s)
+		for line := range strings.Lines(byID) {
+			if s, ok := strings.CutSuffix(line, " // "+tag+"\n"); ok {
+				return s
+			}
+		}
+		return ""
 	}
 	for _, s := range [...]string{
 		"und", "en", "en-US", "de-CH", "es", "es-ES", "sr-Latn-RS",

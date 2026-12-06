@@ -21,9 +21,9 @@
 //
 // # Output
 //
-// For each locale, plural_gen.go lists the categories of its cardinal
-// and ordinal rules, and the indexes in selects of the functions
-// that select one of them.
+// plural_gen.go holds ruleIDs, a table of the locales with rules, and in its order
+// ruleEntries, the categories of the cardinal and ordinal rules of each locale,
+// and the indexes in selects of the functions that select one of them.
 // A locale without ordinal rules gets only the category other.
 // Package plural finds the rules of other locales by removing trailing subtags.
 //
@@ -36,7 +36,7 @@
 // The tags use the rules of ro, sr and fil, which the aliases must have.
 //
 // Locales with equal rules share a function. Genplural names the functions
-// select0, select1 and so on, in the order in which the sorted locales use them.
+// select0, select1 and so on, in the order in which the locales of ruleIDs use them.
 // New rules can change the numbers of the following functions,
 // so a small change of the rules can change much of plural_gen.go.
 //

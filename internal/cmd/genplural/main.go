@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"github.com/romshark/cldr/internal/gen"
+	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/locale"
 )
 
@@ -162,6 +163,7 @@ func write(
 	writef("// CLDR Version: %s\n\n", cardinals.Supplemental.Version.CLDRVersion)
 
 	writef("package %s\n\n", pkgName)
+	writef("import \"github.com/romshark/cldr/internal/phash\"\n\n")
 
 	// Locales share the functions of equal rule sets.
 	funcIndexes := map[ruleSet]int{}
@@ -176,14 +178,21 @@ func write(
 		return i
 	}
 
-	// A table, unlike a call for each locale, takes little code.
-	writef("var ruleEntries = [...]ruleEntry{\n")
-	for _, k := range locales {
-		cardinal := cardinalRules[k].ruleSet()
-		ordinal := ordinalRules[k].ruleSet()
-		writef("{%q,\n%s,\n%s,\n%d, %d},\n", k,
+	// Tables, unlike a call for each locale, take little code.
+	ids, err := phash.New(locales)
+	if err != nil {
+		return err
+	}
+	writef("var ruleIDs = %#v\n\n", ids)
+	und, _ := phash.Find(&ids, "und")
+	writef("// und is the index of the root locale in ruleIDs.\nconst und = %d\n\n", und)
+	writef("var ruleEntries = [...]localeRules{\n")
+	for i := range ids.Len() {
+		cardinal := cardinalRules[ids.Key(i)].ruleSet()
+		ordinal := ordinalRules[ids.Key(i)].ruleSet()
+		writef("{%s,\n%s,\n%d, %d}, // %s\n",
 			categoriesLiteral(cardinal), categoriesLiteral(ordinal),
-			funcIndex(cardinal), funcIndex(ordinal))
+			funcIndex(cardinal), funcIndex(ordinal), ids.Key(i))
 	}
 	writef("}\n\n")
 	if len(funcRuleSets) > 1<<8 {
