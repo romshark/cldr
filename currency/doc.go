@@ -1,9 +1,10 @@
 // Package currency provides the [ISO 4217] currency codes that [CLDR 49] knows,
-// with their fraction digits and their symbols in locales:
+// with their fraction digits, cash rounding and symbols in locales:
 //
 //	en := locale.MustParse("en")
 //	currency.CHF.Symbol(en)       // CHF
 //	currency.CHF.NarrowSymbol(en) // Fr.
+//	currency.CHF.CashRounding()   // 2, 5: to multiples of 0.05
 //	currency.JPY.Digits()         // 0
 //
 // [github.com/romshark/cldr/number.Currency] formats amounts of money.

@@ -8,8 +8,10 @@
 //	s, _ = unit.Long(de, unit.Day).Format(1)                 // 1 Tag
 //	s, _ = unit.Long(de, unit.Day).Format(2.5)               // 2,5 Tage
 //
-// Numbers are written as by [number.Decimal]. Names are always in the
-// nominative case, as the package has no grammatical cases or genders.
+// Numbers are written as by [number.Decimal]. [Skeleton] takes ICU number skeletons
+// instead, such as unit/meter unit-width-full-name, and writes numbers as
+// [number.Skeleton] does. Names are always in the nominative case, as the package
+// has no grammatical cases or genders.
 //
 // Short and narrow percentages use the unit patterns of CLDR, such as 5٪ in ar.
 // ICU uses those of [number.Percent] instead, 5%.

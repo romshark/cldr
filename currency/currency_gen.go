@@ -163,11 +163,33 @@ var (
 	ZWG = Code{304} // Zimbabwean Gold
 )
 
+var cashRoundings = [...]cashRounding{
+	{7, 0, 0},    // AMD
+	{58, 2, 5},   // CAD
+	{61, 2, 5},   // CHF
+	{70, 0, 0},   // CRC
+	{77, 0, 0},   // CZK
+	{81, 2, 50},  // DKK
+	{112, 0, 0},  // GYD
+	{118, 0, 5},  // HUF
+	{168, 0, 0},  // MNT
+	{171, 2, 20}, // MRU
+	{174, 0, 0},  // MUR
+	{190, 0, 0},  // NOK
+	{200, 0, 0},  // PKR
+	{209, 0, 0},  // RSD
+	{219, 0, 0},  // SEK
+	{247, 0, 0},  // TWD
+	{248, 0, 0},  // TZS
+	{260, 0, 0},  // UZS
+	{263, 0, 0},  // VEF
+}
+
 const codes = "XXXADPAEDAFAAFNALKALLAMDANGAOAAOKAONAORARAARLARMARPARSATSAUDAWGAZMAZNBADBAMBANBBDBDTBECBEFBELBGLBGMBGNBGOBHDBIFBMDBNDBOBBOLBOPBOVBRBBRCBREBRLBRNBRRBRZBSDBTNBUKBWPBYBBYNBYRBZDCADCDFCHECHFCHWCLECLFCLPCNHCNYCOPCOUCRCCSDCSKCUCCUPCVECYPCZKDDMDEMDJFDKKDOPDZDECSECVEEKEGPERNESAESBESPETBEURFIMFJDFKPFRFGBPGEKGELGHCGHSGIPGMDGNFGNSGQEGRDGTQGWEGWPGYDHKDHNLHRDHRKHTGHUFIDRIEPILPILRILSINRIQDIRRISJISKITLJMDJODJPYKESKGSKHRKMFKPWKRHKROKRWKWDKYDKZTLAKLBPLKRLRDLSLLTLLTTLUCLUFLULLVLLVRLYDMADMAFMCFMDCMDLMGAMGFMKDMKNMLFMMKMNTMOPMROMRUMTLMTPMURMVPMVRMWKMXNMXPMXVMYRMZEMZMMZNNADNGNNICNIONLGNOKNPRNZDOMRPABPEIPENPESPGKPHPPKRPLNPLZPTEPYGQARRHDROLRONRSDRUBRURRWFSARSBDSCRSDDSDGSDPSEKSGDSHPSITSKKSLESLLSOSSRDSRGSSPSTDSTNSURSVCSYPSZLTHBTJRTJSTMMTMTTNDTOPTPETRLTRYTTDTWDTZSUAHUAKUGSUGXUSDUSNUSSUYIUYPUYUUYWUZSVEBVEDVEFVESVNDVNNVUVWSTXADXAFXAGXAUXBAXBBXBCXBDXCDXCGXDRXEUXFOXFUXOFXPDXPFXPTXREXSUXTSXUAYDDYERYUDYUMYUNYURZALZARZMKZMWZRNZRZZWDZWGZWLZWR"
 
 const digits = "2022020222222222222222222222222222230222222222222222222202222222402202222222222202222222222022222222222220222222222222002222200200230222002203220022222202223222220022202202222222222222222222222322222222220222222202222222222220022202220222202322022222220222022422222020220222222222222020222222022222202220222"
 
-const symbolNames = "¤A$R$CA$CN¥€£HK$₪₹JP¥₩MX$NZ$₱NT$US$₫FCFAEC$Cg.F\u202fCFACFPF؋֏Kz₼KM৳BsFr.₡KčkrE£₧₾GH₵FGQLknFtRp⃀៛₸₭L£RsLtLsAr₮RM₦zł₲lei₽RFDb฿₺₴ZKCADMXNPHPUSDIrak dinaaAASAU$ብርد.إ.\u200fد.ب.\u200fد.ج.\u200fج.م.\u200fUK£د.ع.\u200fر.إ.د.أ.\u200fد.ك.\u200fل.ل.\u200fد.ل.\u200fد.م.\u200fأ.م.ر.ع.\u200fر.ق.\u200fر.س.\u200fد.س.\u200fج.س.ل.س.\u200fد.ت.\u200fر.ي.\u200fFdjNfkSDGGB£TShXXXр.XAFF CFAAWGAALBLARMDNLAGANGKARJPARBFAZRMBHBMBRBDBGDTBLGLBRDFBRMDBRNDBLWBBHMDBTNNBTSPBLRRBLZDKN$KNGFSWZFCNYÁCHNYKLBPKRKKBKPCBAPKWRECHKKDJBFDNMKDOMPALJDMSRPERTNETPBBRTPJRJLGNASGBRPGMBDGWNFGTMKHGKDHNDLKRSKHTNGHGRFENDRHNDRERNRISLKJMKDKINSKGSSKMBRKMRFSHKWZBKWKMIDKZKTLTKKLBNPSRLRLSTLLBYDMRKDMLDLMLGAMKDDMNMKMNGTMKNPMRTUMURRMLDRMLWKMKS$MLRGMZBMNMBDNJRNNKGCNRWKNPLRPNMBPRSLPLPPPKRSPLNZPRGGRMNLSRBDRUSRRWDFSCLRSDNPSWDKSGPDSHLPSLNLSRLLSÓMSSRNDZRSPSTPDSURPSWZLTÁIBTNSDTRKLTDTDNTWDTNZSYKNHYUGSYRGPOZBSWNZBWTNDDARFRKB$RACFZAPRZMBKBRLBrNZDAUDлв.GBPHKDILSINRJPYKRWщ.д.VNDXCD$A£ RU$ HK$ ZN$ SUए.इ.दिअलए.एम.दिए.एन.जिए.अ.एए.आर.एसए.दब्ल्यु.जिए.जेत.एनबि.ए.एमबि.बि.दिबि.जि.एनबि.ऐत्स.दिबि.आइ.एफबि.एम.डिबि.अ.बिबि.एस.दिबि.दब्ल्यु.पिबि.वाई.एनबि.जेद.डिसि.ए $सि.दि.एफसि.ऐत्स.एफसि.एल.पिसि.एन.ऐत्ससिएन¥सि.अ.पिसि.आर.सिसि.इउ.सिसि.इउ.पिसि.भि.इसि.जेद.केदि.जे.एफदि.के.केडि.अ.पिदि.जेत.दिई.जि.पिइ.आर.एनइ.ति.बिएफ.के.पिजि.इ.एलजि.ऐत्स.एसजि.आइ.पिजि.एम.दिजि.एन.एफजि.ति.किउजि.वाई.दिऐत्स.के$ऐत्स.एन.एलऐत्स.आर.केऐत्स.ति.जिऐत्स.इउ.एफआइ.किउ.दिआई.एस.केजे.एम.दिजे.अ.दिके.इ.एसके.जि.एसके.एम.एफके.पि.दब्ल्युके.दब्ल्यु.दिके.वाई.दिके.जेत.तिएल.बि.पिएल.आर.दिएल.एस.एलएल.वाई.दिएम.ए.दिएम.डि.एलएम.जि.एएम.के.दिएम.एन.तिएम.अ.पिएम.आर.इउएम.इउ.आरएम.दब्ल्यु.केएम.एक्स $एम.जेत.एनएन.ए.दिएन.जि.एनएन.आई.अएन.अ.केअ.एम.आरपि.ए.बिपि.इ.एनपि.एल.एनपि.आई.जिकिउ.ए.आरआर.अ.एनआर.एस.दिरूबएस.ए.आरएस.सि.आरएस.दि.जिएस.इ.केएस.ऐत्स.पिएस.एल.इएस.एल.एलएस.अ.एसएस.आर.डिएस.एस.पिएस.ति.एनएस.वाई.पिएस.जेत.एलति.जे.एसति.एम.तिति.एन.दिति.आर.वाईति.ति.डिएन.ति$ति.जेत.एसइउ.ए.ऐत्सइउ.जि.एक्सइउ.वाई.इउइउ.जेत.एसभि.इ.एसइ.सि $वाई.इ.आरजेत.ए.आरdin.XPFКМКчзлдин.ТлXCGUS $UShKčsECUkr.KshöSBGKBGJEURNu.KR₩TH฿ΔρχXOFFBuMOP$RfLeNAf.VTWS$THBRD$MRUB/.S/Gs.UPBs.Bs.S¥CN$HKریال$MX$ECفرانک\u202fCFA𞤀𞤊𞤀𞤐𞤐𞤘𞤑𞤆𞤘𞤆𞤆𞤖𞤊𞤅𞤊𞤀GNFmk$AR$AU$BM$BN$BZ$CL$CO£CY$FJ£FK£GB£GI£IE£IL₤IT£LB£MT$NA$RH$SB$SG$SR$TT$UY$WSFCFPARS$\u00a0AUBMDBNDBZDCLPCOPFJDFKPGIP$\u00a0HKNAD$\u00a0NZSBD$\u00a0SGSRDTTD$\u00a0USUYUWSTFRFFJ$SI$ƒ\u200eCN¥\u200eל״יCf元￥\u200bGAWDBBDBMDBSPCUPDOLHNGHTDJMDKYCNIBPAgC.FJCVẽj.SMKЛСЛឡូទីरॉनсомMTnден.AflनेरूZiGAfl.ߊߐߘߊߝߊߊߟߟߊߡߘߊ߲ߕߝߊ߲ߜ߭ߎߊߜ߭ߞߊߜ߭ߝߊߖ߭ߔ$ߐߊߥߖ߭ߊߖߣߓߍߡߓߓߘߓߘߕߓߜ߭ߟߓߤߘߓߙߝߓߡߘߓߣߘߓߏߓߓߛߘߓߕߒߓߥߔߓߌߙߞߝߛߥߝߛߟߔߛߦߤߛߣߦߞߐߔߞߙߞߞߎ߳ߞߞߎ߳ߔߍߛߞߗߞߞߖߓߝߘߞߞߘߏߔߊߟߘߡߛߔߋߙߝߋߗߓ$ ߝߖߝߞߔߖ߭ߐߟߜ߭ߛߘߖ߭ߓߔ£ߜ߭ߓߘ߿ߖߛ߾ߕߖߋߜ߭ߕߞߖߓߍߖߓߔߜ߭ߎ߳ߘߤߞߘߤߘߟߞߛߞߤߕߜ߭ߤߜ߭ߝߍ߲ߘߙߌߞߘߌߙߙߌߛߞߖߡߘߖߐߘߗ߭ߔߦߞߋߛߞߜ߭ߛߞߓߙߞߡߝߞߞߥߞߥߘߞߌߘߞߗ߭ߕߟߊߞߟߓ£ߟߞߙߟ߾ߟߛߟߟߓߘߡߘߤߡߙߝߡߘߟߡߘߙߡߘߝߡߞߘߡߡߞߡߣߕߡߏߔߡߙߏߡߎߜ߭ߡߙߔߡߝ߭ߙߡߟߞߡߞ$ߡߦߙߡߖ߭ߋߡߖߡߡߖ߭ߡߣߡߘߣߌߏߣߐߞߣߔߙ$ߣߖ߭ߏߡߙߔߊߓߔߋߛߔߖߞߔߟߗ߭ߔߙߜ߭ߞߊߙߖ߭ߓߘߙߎߟߙߛߘߌߎߙߙߥߝߛߊߙߛߓߘߛߛߥߛߘߘߛߘߜ߭ߛߘߔߛߥߞߛߜ߭ߘߛߤߔߛߙߔߛߡߛߛߎߘߛߛߔߛߕߘߛߔߘߛߌߔߛߖ߭ߟߕߘߓߕߖߛߕߡߕߕߣߘߕߏߔߕߎߟߕߕߘߕߥߘߕߖ߭ߛߌߞߤߎߜ߭ߥߎߜ߭ߛߊߞߘ$ߎߗ߭ߛߝ߭ߋߓߝ߭ߕߝ߭$ߥߛߝߛߝߛߟߘ߾ ߝߛߝߦߡߙߥߝߙߖ߭ߓߞߖ߭ߓߥߖ߭ߙߖ߭ߙߖ߭ߖ߭ߥߘߖ߭ߥߟߖ߭ߥߙGELKA$Esc.PTEBBGPENXXXXТМТRURDIPDkrSkrNkrරු.සිෆ්එNISLekëdenBds$BR$BS$EkrEG£IkrJM$Rs.сом.Kg.AUD$NZD$крб.soʻmсўмEGPPGHS.GIIPGT QHRKSVote MDLNGN.I-CNHICg.IZWGBUBSCRu￦frleuBB$CO$CU$DO$GY$KY$$LRDKKISKNOKSEKleyS£KwLpCUC$$MNÍkrCI$руб.AMDAZNBDTBSDCRCDOPGYDKHRKYDKZTLAKMNTPYGRONSGDSSPTRYUAH£ E$ Tके.आरजि.ऐत्स₵एफ.जिके.एनएफ.तिसि.एफएल£लेईआर.एफदि.बिजेत.केBs FлейBWPZARZMWBr.Cub$Fl£F.G.F.RwSYPTkKr₨SD£p.Fr.\u200e𞤊𞤘AOABAMBOBCZKESPGTQHNLHUFIDRKMFKPWLTLLVLMGAMMKMYRNIONPRRWFSHPSTDTOPVEFfr.£Eરૂ.NKrレイಲೀLEKnzlrbߖ߭ߞlejGHCლෆ්\u200dරෑ.AFNHKSSTNF$Vote $Vote FtVote leiVESZkP.Zł"
+const symbolNames = "¤A$R$CA$CN¥€£HK$₪₹JP¥₩MX$NZ$₱NT$US$₫FCFAEC$Cg.F\u202fCFACFPF؋֏Kz₼KM৳BsFr.₡KčkrE£₧₾GH₵FGQLknFtRp⃀៛₸₭L£RsLtLsAr₮RM₦zł₲lei₽RFDb฿₺₴ZKCADMXNPHPUSDIrak dinaaAASAU$ብርد.إ.\u200fد.ب.\u200fد.ج.\u200fج.م.\u200fUK£د.ع.\u200fر.إ.د.أ.\u200fد.ك.\u200fل.ل.\u200fد.ل.\u200fد.م.\u200fأ.م.ر.ع.\u200fر.ق.\u200fر.س.\u200fد.س.\u200fج.س.ل.س.\u200fد.ت.\u200fر.ي.\u200fFdjNfkSDGGB£TShXXXр.XAFF CFAAWGAALBLARMDNLAGANGKARJPARBFAZRMBHBMBRBDBGDTBLGLBRDFBRMDBRNDBLWBBHMDBTNNBTSPBLRRBLZDKN$KNGFSWZFCNYÁCHNYKLBPKRKKBKPCBAPKWRECHKKDJBFDNMKDOMPALJDMSRPERTNETPBBRTPJRJLGNASGBRPGMBDGWNFGTMKHGKDHNDLKRSKHTNGHGRFENDRHNDRERNRISLKJMKDKINSKGSSKMBRKMRFSHKWZBKWKMIDKZKTLTKKLBNPSRLRLSTLLBYDMRKDMLDLMLGAMKDDMNMKMNGTMKNPMRTUMURRMLDRMLWKMKS$MLRGMZBMNMBDNJRNNKGCNRWKNPLRPNMBPRSLPLPPPKRSPLNZPRGGRMNLSRBDRUSRRWDFSCLRSDNPSWDKSGPDSHLPSLNLSRLLSÓMSSRNDZRSPSTPDSURPSWZLTÁIBTNSDTRKLTDTDNTWDTNZSYKNHYUGSYRGPOZBSWNZBWTNDDARFRKB$RACFZAPRZMBKBRLBrNZDAUDлв.GBPHKDILSINRJPYKRWщ.д.VNDXCD$A£ RU$ HK$ ZN$ SUए.इ.दिअलए.एम.दिए.एन.जिए.अ.एए.आर.एसए.दब्ल्यु.जिए.जेत.एनबि.ए.एमबि.बि.दिबि.जि.एनबि.ऐत्स.दिबि.आइ.एफबि.एम.डिबि.अ.बिबि.एस.दिबि.दब्ल्यु.पिबि.वाई.एनबि.जेद.डिसि.ए $सि.दि.एफसि.ऐत्स.एफसि.एल.पिसि.एन.ऐत्ससिएन¥सि.अ.पिसि.आर.सिसि.इउ.सिसि.इउ.पिसि.भि.इसि.जेद.केदि.जे.एफदि.के.केडि.अ.पिदि.जेत.दिई.जि.पिइ.आर.एनइ.ति.बिएफ.के.पिजि.इ.एलजि.ऐत्स.एसजि.आइ.पिजि.एम.दिजि.एन.एफजि.ति.किउजि.वाई.दिऐत्स.के$ऐत्स.एन.एलऐत्स.आर.केऐत्स.ति.जिऐत्स.इउ.एफआइ.किउ.दिआई.एस.केजे.एम.दिजे.अ.दिके.इ.एसके.जि.एसके.एम.एफके.पि.दब्ल्युके.दब्ल्यु.दिके.वाई.दिके.जेत.तिएल.बि.पिएल.आर.दिएल.एस.एलएल.वाई.दिएम.ए.दिएम.डि.एलएम.जि.एएम.के.दिएम.एन.तिएम.अ.पिएम.आर.इउएम.इउ.आरएम.दब्ल्यु.केएम.एक्स $एम.जेत.एनएन.ए.दिएन.जि.एनएन.आई.अएन.अ.केअ.एम.आरपि.ए.बिपि.इ.एनपि.एल.एनपि.आई.जिकिउ.ए.आरआर.अ.एनआर.एस.दिरूबएस.ए.आरएस.सि.आरएस.दि.जिएस.इ.केएस.ऐत्स.पिएस.एल.इएस.एल.एलएस.अ.एसएस.आर.डिएस.एस.पिएस.ति.एनएस.वाई.पिएस.जेत.एलति.जे.एसति.एम.तिति.एन.दिति.आर.वाईति.ति.डिएन.ति$ति.जेत.एसइउ.ए.ऐत्सइउ.जि.एक्सइउ.वाई.इउइउ.जेत.एसभि.इ.एसइ.सि $वाई.इ.आरजेत.ए.आरdin.XPFКМКчзлдин.ТлXCGUS $UShKčsECUkr.KshöSBGKBGJEURNu.KR₩TH฿ΔρχXOFFBuMOP$RfLeNAf.VTWS$THBRD$MRUB/.S/Gs.UPBs.Bs.S¥CN$HKریال$MX$ECفرانک\u202fCFA𞤀𞤊𞤀𞤐𞤐𞤘𞤑𞤆𞤘𞤆𞤆𞤖𞤊𞤅𞤊𞤀GNFmk$AR$AU$BM$BN$BZ$CL$CO£CY$FJ£FK£GB£GI£IE£IL₤IT£LB£MT$NA$RH$SB$SG$SR$TT$UY$WSFCFPARS$\u00a0AUBMDBNDBZDCLPCOPFJDFKPGIP$\u00a0HKNAD$\u00a0NZSBD$\u00a0SGSRDTTD$\u00a0USUYUWSTFRFFJ$SI$ƒ\u200eCN¥\u200eל״יCf元￥\u200bGAWDBBDBMDBSPCUPDOLHNGHTDJMDKYCNIBPAgC.FJCVẽj.SMKЛСЛឡូទីरॉनсомMTnден.AflनेरूZiGAfl.ߊߐߘߊߝߊߊߟߟߊߡߘߊ߲ߕߝߊ߲ߜ߭ߎߊߜ߭ߞߊߜ߭ߝߊߖ߭ߔ$ߐߊߥߖ߭ߊߖߣߓߍߡߓߓߘߓߘߕߓߜ߭ߟߓߤߘߓߙߝߓߡߘߓߣߘߓߏߓߓߛߘߓߕߒߓߥߔߓߌߙߞߝߛߥߝߛߟߔߛߦߤߛߣߦߞߐߔߞߙߞߞߎ߳ߞߞߎ߳ߔߍߛߞߗߞߞߖߓߝߘߞߞߘߏߔߊߟߘߡߛߔߋߙߝߋߗߓ$ ߝߖߝߞߔߖ߭ߐߟߜ߭ߛߘߖ߭ߓߔ£ߜ߭ߓߘ߿ߖߛ߾ߕߖߋߜ߭ߕߞߖߓߍߖߓߔߜ߭ߎ߳ߘߤߞߘߤߘߟߞߛߞߤߕߜ߭ߤߜ߭ߝߍ߲ߘߙߌߞߘߌߙߙߌߛߞߖߡߘߖߐߘߗ߭ߔߦߞߋߛߞߜ߭ߛߞߓߙߞߡߝߞߞߥߞߥߘߞߌߘߞߗ߭ߕߟߊߞߟߓ£ߟߞߙߟ߾ߟߛߟߟߓߘߡߘߤߡߙߝߡߘߟߡߘߙߡߘߝߡߞߘߡߡߞߡߣߕߡߏߔߡߙߏߡߎߜ߭ߡߙߔߡߝ߭ߙߡߟߞߡߞ$ߡߦߙߡߖ߭ߋߡߖߡߡߖ߭ߡߣߡߘߣߌߏߣߐߞߣߔߙ$ߣߖ߭ߏߡߙߔߊߓߔߋߛߔߖߞߔߟߗ߭ߔߙߜ߭ߞߊߙߖ߭ߓߘߙߎߟߙߛߘߌߎߙߙߥߝߛߊߙߛߓߘߛߛߥߛߘߘߛߘߜ߭ߛߘߔߛߥߞߛߜ߭ߘߛߤߔߛߙߔߛߡߛߛߎߘߛߛߔߛߕߘߛߔߘߛߌߔߛߖ߭ߟߕߘߓߕߖߛߕߡߕߕߣߘߕߏߔߕߎߟߕߕߘߕߥߘߕߖ߭ߛߌߞߤߎߜ߭ߥߎߜ߭ߛߊߞߘ$ߎߗ߭ߛߝ߭ߋߓߝ߭ߕߝ߭$ߥߛߝߛߝߛߟߘ߾ ߝߛߝߦߡߙߥߝߙߖ߭ߓߞߖ߭ߓߥߖ߭ߙߖ߭ߙߖ߭ߖ߭ߥߘߖ߭ߥߟߖ߭ߥߙGELKA$Esc.PTEBBGPENXXXXТМТRURDIPDkrSkrNkrරු.සිෆ්එNISLekëdenBds$BR$BS$EkrEG£IkrJM$Rs.сом.Kg.AUD$NZD$крб.soʻmсўмEGPPGHS.GIIPGT QHRKSVote MDLNGN.I-CNHICg.IZWGBUBSCRu￦frleuBB$CO$CU$DO$GY$KY$$LRDKKISKNOKSEKleyS£KwLpCUC$$MNÍkrCI$руб.AMDAZNBDTBSDCRCDOPGYDKHRKYDKZTLAKMNTPYGRONSGDSSPTRYUAH£ E$ Tके.आरजि.ऐत्स₵एफ.जिके.एनएफ.तिसि.एफएल£लेईआर.एफदि.बिजेत.केBs FлейBWPZARZMWBr.Cub$Fl£F.G.F.RwSYPTkKr₨SD£p.Fr.\u200e𞤊𞤘AOABAMBOBCZKESPGTQHNLHUFIDRKMFKPWLTLLVLMGAMMKMYRNIONPRRWFSHPSTDTOPVEFfr.£Eરૂ.NKrレイಲೀLEKnzlrbߖ߭ߞlejGHCლෆ්\u200dරෑ.AFNHKSSTNF$Vote $Vote FtVote leiVESZkP.Złман.ति.एलդր.ລາຣີ[₾]грн.\u20c3\u20c2\u20c4⃁"
 
 var rootSymbols = [len(codes) / 3]symbolText{
 	0:   {0, 2},  // "¤"
@@ -2696,6 +2718,43 @@ var narrowSymbols = [...]symbol{
 	{201, symbolText{5728, 3}},  // "Zł"
 	{219, symbolText{5528, 2}},  // "Kr"
 	{247, symbolText{43, 3}},    // "NT$"
+}
+
+var formalSymbols = [...]altSymbol{
+	{400, 247, symbolText{43, 3}}, // zh-Hant "NT$"
+}
+
+var variantSymbols = [...]altSymbol{
+	{0, 210, symbolText{164, 3}},     // af "₽"
+	{14, 210, symbolText{164, 3}},    // ast "₽"
+	{16, 22, symbolText{5731, 7}},    // az-Cyrl "ман."
+	{28, 245, symbolText{5738, 13}},  // brx "ति.एल"
+	{129, 245, symbolText{5326, 3}},  // eo "TRY"
+	{158, 210, symbolText{164, 3}},   // fa "₽"
+	{182, 245, symbolText{676, 2}},   // fr "LT"
+	{184, 245, symbolText{675, 2}},   // fr-CA "TL"
+	{210, 210, symbolText{164, 3}},   // he "₽"
+	{211, 100, symbolText{5670, 3}},  // hi "ლ"
+	{216, 7, symbolText{5751, 5}},    // hy "դր."
+	{223, 213, symbolText{565, 2}},   // ja "SR"
+	{253, 100, symbolText{5756, 12}}, // lo "ລາຣີ"
+	{255, 210, symbolText{164, 3}},   // lt "₽"
+	{270, 210, symbolText{164, 3}},   // mn "₽"
+	{272, 100, symbolText{5768, 5}},  // mr "[₾]"
+	{281, 191, symbolText{139, 2}},   // ne "Rs"
+	{282, 100, symbolText{5670, 3}},  // nl "ლ"
+	{290, 245, symbolText{4808, 4}},  // nqo "ߟߕ"
+	{322, 249, symbolText{5773, 7}},  // ru "грн."
+	{338, 210, symbolText{164, 3}},   // si "₽"
+	{339, 210, symbolText{164, 3}},   // sk "₽"
+	{345, 245, symbolText{5326, 3}},  // sq "TRY"
+	{367, 210, symbolText{164, 3}},   // th "₽"
+	{377, 249, symbolText{5773, 6}},  // uk "грн"
+	{root, 2, symbolText{5780, 3}},   // und "\u20c3"
+	{root, 176, symbolText{5783, 3}}, // und "\u20c2"
+	{root, 193, symbolText{5786, 3}}, // und "\u20c4"
+	{root, 213, symbolText{5789, 3}}, // und "⃁"
+	{root, 245, symbolText{675, 2}},  // und "TL"
 }
 
 var locales = [...]localeSymbols{

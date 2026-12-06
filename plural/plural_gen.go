@@ -830,8 +830,11 @@ func select3(o Operands) string {
 //	few: n % 100 = 3,23,43,63,83
 //	many: n != 1 and n % 100 = 1,21,41,61,81
 func select4(o Operands) string {
-	if o.F == 0 && o.I == 0 {
-		return Zero
+	if o.F == 0 && (o.I%100 == 3 || o.I%100 == 23 || o.I%100 == 43 || o.I%100 == 63 || o.I%100 == 83) {
+		return Few
+	}
+	if o.F == 0 && o.I != 1 && (o.I%100 == 1 || o.I%100 == 21 || o.I%100 == 41 || o.I%100 == 61 || o.I%100 == 81) {
+		return Many
 	}
 	if o.F == 0 && o.I == 1 {
 		return One
@@ -841,11 +844,8 @@ func select4(o Operands) string {
 		o.F == 0 && o.I != 0 && o.I%1000000 == 100000 {
 		return Two
 	}
-	if o.F == 0 && (o.I%100 == 3 || o.I%100 == 23 || o.I%100 == 43 || o.I%100 == 63 || o.I%100 == 83) {
-		return Few
-	}
-	if o.F == 0 && o.I != 1 && (o.I%100 == 1 || o.I%100 == 21 || o.I%100 == 41 || o.I%100 == 61 || o.I%100 == 81) {
-		return Many
+	if o.F == 0 && o.I == 0 {
+		return Zero
 	}
 	return Other
 }
@@ -855,13 +855,13 @@ func select4(o Operands) string {
 //	one: n = 1..4 or n % 100 = 1..4,21..24,41..44,61..64,81..84
 //	many: n = 5 or n % 100 = 5
 func select5(o Operands) string {
-	if o.F == 0 && o.I >= 1 && o.I <= 4 ||
-		o.F == 0 && ((o.I%100 >= 1 && o.I%100 <= 4) || (o.I%100 >= 21 && o.I%100 <= 24) || (o.I%100 >= 41 && o.I%100 <= 44) || (o.I%100 >= 61 && o.I%100 <= 64) || (o.I%100 >= 81 && o.I%100 <= 84)) {
-		return One
-	}
 	if o.F == 0 && o.I == 5 ||
 		o.F == 0 && o.I%100 == 5 {
 		return Many
+	}
+	if o.F == 0 && o.I >= 1 && o.I <= 4 ||
+		o.F == 0 && ((o.I%100 >= 1 && o.I%100 <= 4) || (o.I%100 >= 21 && o.I%100 <= 24) || (o.I%100 >= 41 && o.I%100 <= 44) || (o.I%100 >= 61 && o.I%100 <= 64) || (o.I%100 >= 81 && o.I%100 <= 84)) {
+		return One
 	}
 	return Other
 }
@@ -885,12 +885,12 @@ func select6(o Operands) string {
 //	one: i = 1 and v = 0
 //	many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
 func select7(o Operands) string {
+	if o.C == 0 && o.I != 0 && o.I%1000000 == 0 && o.V == 0 ||
+		(o.C < 0 || o.C > 5) {
+		return Many
+	}
 	if o.I == 1 && o.V == 0 {
 		return One
-	}
-	if o.C == 0 && o.I != 0 && o.I%1000000 == 0 && o.V == 0 ||
-		o.C > 5 {
-		return Many
 	}
 	return Other
 }
@@ -901,14 +901,14 @@ func select7(o Operands) string {
 //	two: n = 2,3
 //	few: n = 4
 func select8(o Operands) string {
+	if o.F == 0 && o.I == 4 {
+		return Few
+	}
 	if o.F == 0 && o.I == 1 {
 		return One
 	}
 	if o.F == 0 && (o.I == 2 || o.I == 3) {
 		return Two
-	}
-	if o.F == 0 && o.I == 4 {
-		return Few
 	}
 	return Other
 }
@@ -918,12 +918,12 @@ func select8(o Operands) string {
 //	one: n = 1
 //	many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
 func select9(o Operands) string {
+	if o.C == 0 && o.I != 0 && o.I%1000000 == 0 && o.V == 0 ||
+		(o.C < 0 || o.C > 5) {
+		return Many
+	}
 	if o.F == 0 && o.I == 1 {
 		return One
-	}
-	if o.C == 0 && o.I != 0 && o.I%1000000 == 0 && o.V == 0 ||
-		o.C > 5 {
-		return Many
 	}
 	return Other
 }
@@ -946,8 +946,11 @@ func select10(o Operands) string {
 //	few: n = 3
 //	many: n = 6
 func select11(o Operands) string {
-	if o.F == 0 && o.I == 0 {
-		return Zero
+	if o.F == 0 && o.I == 3 {
+		return Few
+	}
+	if o.F == 0 && o.I == 6 {
+		return Many
 	}
 	if o.F == 0 && o.I == 1 {
 		return One
@@ -955,11 +958,8 @@ func select11(o Operands) string {
 	if o.F == 0 && o.I == 2 {
 		return Two
 	}
-	if o.F == 0 && o.I == 3 {
-		return Few
-	}
-	if o.F == 0 && o.I == 6 {
-		return Many
+	if o.F == 0 && o.I == 0 {
+		return Zero
 	}
 	return Other
 }
@@ -972,8 +972,11 @@ func select11(o Operands) string {
 //	few: n = 3,4
 //	many: n = 5,6
 func select12(o Operands) string {
-	if o.F == 0 && (o.I == 0 || o.I == 7 || o.I == 8 || o.I == 9) {
-		return Zero
+	if o.F == 0 && (o.I == 3 || o.I == 4) {
+		return Few
+	}
+	if o.F == 0 && (o.I == 5 || o.I == 6) {
+		return Many
 	}
 	if o.F == 0 && o.I == 1 {
 		return One
@@ -981,11 +984,8 @@ func select12(o Operands) string {
 	if o.F == 0 && o.I == 2 {
 		return Two
 	}
-	if o.F == 0 && (o.I == 3 || o.I == 4) {
-		return Few
-	}
-	if o.F == 0 && (o.I == 5 || o.I == 6) {
-		return Many
+	if o.F == 0 && (o.I == 0 || o.I == 7 || o.I == 8 || o.I == 9) {
+		return Zero
 	}
 	return Other
 }
@@ -1006,14 +1006,14 @@ func select13(o Operands) string {
 //	two: n = 2,12
 //	few: n = 3..10,13..19
 func select14(o Operands) string {
+	if o.F == 0 && ((o.I >= 3 && o.I <= 10) || (o.I >= 13 && o.I <= 19)) {
+		return Few
+	}
 	if o.F == 0 && (o.I == 1 || o.I == 11) {
 		return One
 	}
 	if o.F == 0 && (o.I == 2 || o.I == 12) {
 		return Two
-	}
-	if o.F == 0 && ((o.I >= 3 && o.I <= 10) || (o.I >= 13 && o.I <= 19)) {
-		return Few
 	}
 	return Other
 }
@@ -1024,14 +1024,14 @@ func select14(o Operands) string {
 //	two: n = 2,12
 //	few: n = 3,13
 func select15(o Operands) string {
+	if o.F == 0 && (o.I == 3 || o.I == 13) {
+		return Few
+	}
 	if o.F == 0 && (o.I == 1 || o.I == 11) {
 		return One
 	}
 	if o.F == 0 && (o.I == 2 || o.I == 12) {
 		return Two
-	}
-	if o.F == 0 && (o.I == 3 || o.I == 13) {
-		return Few
 	}
 	return Other
 }
@@ -1042,9 +1042,6 @@ func select15(o Operands) string {
 //	few: v = 0 and i % 10 = 2..4 and i % 100 != 12..14
 //	many: v = 0 and i % 10 = 0 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 11..14
 func select16(o Operands) string {
-	if o.V == 0 && o.I%10 == 1 && o.I%100 != 11 {
-		return One
-	}
 	if o.V == 0 && o.I%10 >= 2 && o.I%10 <= 4 && (o.I%100 < 12 || o.I%100 > 14) {
 		return Few
 	}
@@ -1052,6 +1049,9 @@ func select16(o Operands) string {
 		o.V == 0 && o.I%10 >= 5 && o.I%10 <= 9 ||
 		o.V == 0 && o.I%100 >= 11 && o.I%100 <= 14 {
 		return Many
+	}
+	if o.V == 0 && o.I%10 == 1 && o.I%100 != 11 {
+		return One
 	}
 	return Other
 }
@@ -1083,6 +1083,10 @@ func select18(o Operands) string {
 //	two: v = 0 and i % 100 = 2 or f % 100 = 2
 //	few: v = 0 and i % 100 = 3..4 or f % 100 = 3..4
 func select19(o Operands) string {
+	if o.V == 0 && o.I%100 >= 3 && o.I%100 <= 4 ||
+		o.F%100 >= 3 && o.F%100 <= 4 {
+		return Few
+	}
 	if o.V == 0 && o.I%100 == 1 ||
 		o.F%100 == 1 {
 		return One
@@ -1090,10 +1094,6 @@ func select19(o Operands) string {
 	if o.V == 0 && o.I%100 == 2 ||
 		o.F%100 == 2 {
 		return Two
-	}
-	if o.V == 0 && o.I%100 >= 3 && o.I%100 <= 4 ||
-		o.F%100 >= 3 && o.F%100 <= 4 {
-		return Few
 	}
 	return Other
 }
@@ -1104,13 +1104,13 @@ func select19(o Operands) string {
 //	few: v = 0 and i % 10 = 2..4 and i % 100 != 12..14
 //	    or f % 10 = 2..4 and f % 100 != 12..14
 func select20(o Operands) string {
-	if o.V == 0 && o.I%10 == 1 && o.I%100 != 11 ||
-		o.F%10 == 1 && o.F%100 != 11 {
-		return One
-	}
 	if o.V == 0 && o.I%10 >= 2 && o.I%10 <= 4 && (o.I%100 < 12 || o.I%100 > 14) ||
 		o.F%10 >= 2 && o.F%10 <= 4 && (o.F%100 < 12 || o.F%100 > 14) {
 		return Few
+	}
+	if o.V == 0 && o.I%10 == 1 && o.I%100 != 11 ||
+		o.F%10 == 1 && o.F%100 != 11 {
+		return One
 	}
 	return Other
 }
@@ -1120,13 +1120,13 @@ func select20(o Operands) string {
 //	one: i = 1 and v = 0
 //	few: v != 0 or n = 0 or n != 1 and n % 100 = 1..19
 func select21(o Operands) string {
-	if o.I == 1 && o.V == 0 {
-		return One
-	}
 	if o.V != 0 ||
 		o.F == 0 && o.I == 0 ||
 		o.F == 0 && o.I != 1 && o.I%100 >= 1 && o.I%100 <= 19 {
 		return Few
+	}
+	if o.I == 1 && o.V == 0 {
+		return One
 	}
 	return Other
 }
@@ -1137,15 +1137,15 @@ func select21(o Operands) string {
 //	two: v = 0 and i % 100 = 2
 //	few: v = 0 and i % 100 = 3..4 or v != 0
 func select22(o Operands) string {
+	if o.V == 0 && o.I%100 >= 3 && o.I%100 <= 4 ||
+		o.V != 0 {
+		return Few
+	}
 	if o.V == 0 && o.I%100 == 1 {
 		return One
 	}
 	if o.V == 0 && o.I%100 == 2 {
 		return Two
-	}
-	if o.V == 0 && o.I%100 >= 3 && o.I%100 <= 4 ||
-		o.V != 0 {
-		return Few
 	}
 	return Other
 }
@@ -1167,15 +1167,15 @@ func select23(o Operands) string {
 //	    or v = 2 and f % 10 = 1 and f % 100 != 11
 //	    or v != 2 and f % 10 = 1
 func select24(o Operands) string {
-	if o.F == 0 && o.I%10 == 0 ||
-		o.F == 0 && o.I%100 >= 11 && o.I%100 <= 19 ||
-		o.V == 2 && o.F%100 >= 11 && o.F%100 <= 19 {
-		return Zero
-	}
 	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 ||
 		o.V == 2 && o.F%10 == 1 && o.F%100 != 11 ||
 		o.V != 2 && o.F%10 == 1 {
 		return One
+	}
+	if o.F == 0 && o.I%10 == 0 ||
+		o.F == 0 && o.I%100 >= 11 && o.I%100 <= 19 ||
+		o.V == 2 && o.F%100 >= 11 && o.F%100 <= 19 {
+		return Zero
 	}
 	return Other
 }
@@ -1207,14 +1207,14 @@ func select26(o Operands) string {
 //	two: i % 10 = 2 and i % 100 != 12
 //	few: i % 10 = 3,4 and i % 100 != 13,14
 func select27(o Operands) string {
+	if (o.I%10 == 3 || o.I%10 == 4) && o.I%100 != 13 && o.I%100 != 14 {
+		return Few
+	}
 	if o.I%10 == 1 && o.I%100 != 11 {
 		return One
 	}
 	if o.I%10 == 2 && o.I%100 != 12 {
 		return Two
-	}
-	if (o.I%10 == 3 || o.I%10 == 4) && o.I%100 != 13 && o.I%100 != 14 {
-		return Few
 	}
 	return Other
 }
@@ -1236,17 +1236,17 @@ func select28(o Operands) string {
 //	few: n = 3..6
 //	many: n = 7..10
 func select29(o Operands) string {
-	if o.F == 0 && o.I == 1 {
-		return One
-	}
-	if o.F == 0 && o.I == 2 {
-		return Two
-	}
 	if o.F == 0 && o.I >= 3 && o.I <= 6 {
 		return Few
 	}
 	if o.F == 0 && o.I >= 7 && o.I <= 10 {
 		return Many
+	}
+	if o.F == 0 && o.I == 1 {
+		return One
+	}
+	if o.F == 0 && o.I == 2 {
+		return Two
 	}
 	return Other
 }
@@ -1279,18 +1279,18 @@ func select31(o Operands) string {
 //	few: n = 0 or n % 100 = 3..10
 //	many: n % 100 = 11..19
 func select32(o Operands) string {
-	if o.F == 0 && o.I == 1 {
-		return One
-	}
-	if o.F == 0 && o.I == 2 {
-		return Two
-	}
 	if o.F == 0 && o.I == 0 ||
 		o.F == 0 && o.I%100 >= 3 && o.I%100 <= 10 {
 		return Few
 	}
 	if o.F == 0 && o.I%100 >= 11 && o.I%100 <= 19 {
 		return Many
+	}
+	if o.F == 0 && o.I == 1 {
+		return One
+	}
+	if o.F == 0 && o.I == 2 {
+		return Two
 	}
 	return Other
 }
@@ -1303,8 +1303,11 @@ func select32(o Operands) string {
 //	few: n % 100 = 3..10
 //	many: n % 100 = 11..99
 func select33(o Operands) string {
-	if o.F == 0 && o.I == 0 {
-		return Zero
+	if o.F == 0 && o.I%100 >= 3 && o.I%100 <= 10 {
+		return Few
+	}
+	if o.F == 0 && o.I%100 >= 11 && o.I%100 <= 99 {
+		return Many
 	}
 	if o.F == 0 && o.I == 1 {
 		return One
@@ -1312,11 +1315,8 @@ func select33(o Operands) string {
 	if o.F == 0 && o.I == 2 {
 		return Two
 	}
-	if o.F == 0 && o.I%100 >= 3 && o.I%100 <= 10 {
-		return Few
-	}
-	if o.F == 0 && o.I%100 >= 11 && o.I%100 <= 99 {
-		return Many
+	if o.F == 0 && o.I == 0 {
+		return Zero
 	}
 	return Other
 }
@@ -1328,17 +1328,17 @@ func select33(o Operands) string {
 //	few: n != 2 and n % 10 = 2..9 and n % 100 != 11..19
 //	many: f != 0
 func select34(o Operands) string {
-	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 {
-		return One
-	}
-	if o.F == 0 && o.I == 2 {
-		return Two
-	}
 	if o.F == 0 && o.I != 2 && o.I%10 >= 2 && o.I%10 <= 9 && (o.I%100 < 11 || o.I%100 > 19) {
 		return Few
 	}
 	if o.F != 0 {
 		return Many
+	}
+	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 {
+		return One
+	}
+	if o.F == 0 && o.I == 2 {
+		return Two
 	}
 	return Other
 }
@@ -1361,17 +1361,17 @@ func select35(o Operands) string {
 //	few: v = 0 and i % 100 = 0,20,40,60,80
 //	many: v != 0
 func select36(o Operands) string {
-	if o.V == 0 && o.I%10 == 1 {
-		return One
-	}
-	if o.V == 0 && o.I%10 == 2 {
-		return Two
-	}
 	if o.V == 0 && (o.I%100 == 0 || o.I%100 == 20 || o.I%100 == 40 || o.I%100 == 60 || o.I%100 == 80) {
 		return Few
 	}
 	if o.V != 0 {
 		return Many
+	}
+	if o.V == 0 && o.I%10 == 1 {
+		return One
+	}
+	if o.V == 0 && o.I%10 == 2 {
+		return Two
 	}
 	return Other
 }
@@ -1393,11 +1393,11 @@ func select37(o Operands) string {
 //	zero: n = 0
 //	one: n = 1
 func select38(o Operands) string {
-	if o.F == 0 && o.I == 0 {
-		return Zero
-	}
 	if o.F == 0 && o.I == 1 {
 		return One
+	}
+	if o.F == 0 && o.I == 0 {
+		return Zero
 	}
 	return Other
 }
@@ -1408,14 +1408,14 @@ func select38(o Operands) string {
 //	one: i = 1
 //	few: i = 2,3,4,5,6
 func select39(o Operands) string {
-	if o.I == 0 {
-		return Zero
+	if o.I == 2 || o.I == 3 || o.I == 4 || o.I == 5 || o.I == 6 {
+		return Few
 	}
 	if o.I == 1 {
 		return One
 	}
-	if o.I == 2 || o.I == 3 || o.I == 4 || o.I == 5 || o.I == 6 {
-		return Few
+	if o.I == 0 {
+		return Zero
 	}
 	return Other
 }
@@ -1425,11 +1425,11 @@ func select39(o Operands) string {
 //	zero: n = 0
 //	one: i = 0,1 and n != 0
 func select40(o Operands) string {
-	if o.F == 0 && o.I == 0 {
-		return Zero
-	}
 	if (o.I == 0 || o.I == 1) && (o.F != 0 || o.I != 0) {
 		return One
+	}
+	if o.F == 0 && o.I == 0 {
+		return Zero
 	}
 	return Other
 }
@@ -1440,14 +1440,14 @@ func select40(o Operands) string {
 //	few: i = 2..4 and v = 0
 //	many: v != 0
 func select41(o Operands) string {
-	if o.I == 1 && o.V == 0 {
-		return One
-	}
 	if o.I >= 2 && o.I <= 4 && o.V == 0 {
 		return Few
 	}
 	if o.V != 0 {
 		return Many
+	}
+	if o.I == 1 && o.V == 0 {
+		return One
 	}
 	return Other
 }
@@ -1459,17 +1459,17 @@ func select41(o Operands) string {
 //	few: n = 4
 //	many: n = 6
 func select42(o Operands) string {
-	if o.F == 0 && (o.I == 1 || o.I == 5 || o.I == 7 || o.I == 8 || o.I == 9 || o.I == 10) {
-		return One
-	}
-	if o.F == 0 && (o.I == 2 || o.I == 3) {
-		return Two
-	}
 	if o.F == 0 && o.I == 4 {
 		return Few
 	}
 	if o.F == 0 && o.I == 6 {
 		return Many
+	}
+	if o.F == 0 && (o.I == 1 || o.I == 5 || o.I == 7 || o.I == 8 || o.I == 9 || o.I == 10) {
+		return One
+	}
+	if o.F == 0 && (o.I == 2 || o.I == 3) {
+		return Two
 	}
 	return Other
 }
@@ -1481,17 +1481,17 @@ func select42(o Operands) string {
 //	few: n = 4
 //	many: n = 6
 func select43(o Operands) string {
-	if o.F == 0 && o.I == 1 {
-		return One
-	}
-	if o.F == 0 && (o.I == 2 || o.I == 3) {
-		return Two
-	}
 	if o.F == 0 && o.I == 4 {
 		return Few
 	}
 	if o.F == 0 && o.I == 6 {
 		return Many
+	}
+	if o.F == 0 && o.I == 1 {
+		return One
+	}
+	if o.F == 0 && (o.I == 2 || o.I == 3) {
+		return Two
 	}
 	return Other
 }
@@ -1544,14 +1544,14 @@ func select47(o Operands) string {
 //	two: i % 10 = 2 and i % 100 != 12
 //	many: i % 10 = 7,8 and i % 100 != 17,18
 func select48(o Operands) string {
+	if (o.I%10 == 7 || o.I%10 == 8) && o.I%100 != 17 && o.I%100 != 18 {
+		return Many
+	}
 	if o.I%10 == 1 && o.I%100 != 11 {
 		return One
 	}
 	if o.I%10 == 2 && o.I%100 != 12 {
 		return Two
-	}
-	if (o.I%10 == 7 || o.I%10 == 8) && o.I%100 != 17 && o.I%100 != 18 {
-		return Many
 	}
 	return Other
 }
@@ -1575,17 +1575,17 @@ func select49(o Operands) string {
 //	few: n = 4
 //	many: n = 6
 func select50(o Operands) string {
-	if o.F == 0 && (o.I == 1 || o.I == 5 || (o.I >= 7 && o.I <= 9)) {
-		return One
-	}
-	if o.F == 0 && (o.I == 2 || o.I == 3) {
-		return Two
-	}
 	if o.F == 0 && o.I == 4 {
 		return Few
 	}
 	if o.F == 0 && o.I == 6 {
 		return Many
+	}
+	if o.F == 0 && (o.I == 1 || o.I == 5 || (o.I >= 7 && o.I <= 9)) {
+		return One
+	}
+	if o.F == 0 && (o.I == 2 || o.I == 3) {
+		return Two
 	}
 	return Other
 }
@@ -1596,9 +1596,6 @@ func select50(o Operands) string {
 //	few: n % 10 = 2..4 and n % 100 != 12..14
 //	many: n % 10 = 0 or n % 10 = 5..9 or n % 100 = 11..14
 func select51(o Operands) string {
-	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 {
-		return One
-	}
 	if o.F == 0 && o.I%10 >= 2 && o.I%10 <= 4 && (o.I%100 < 12 || o.I%100 > 14) {
 		return Few
 	}
@@ -1606,6 +1603,9 @@ func select51(o Operands) string {
 		o.F == 0 && o.I%10 >= 5 && o.I%10 <= 9 ||
 		o.F == 0 && o.I%100 >= 11 && o.I%100 <= 14 {
 		return Many
+	}
+	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 {
+		return One
 	}
 	return Other
 }
@@ -1625,12 +1625,12 @@ func select52(o Operands) string {
 //	one: i = 0..1
 //	many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
 func select53(o Operands) string {
+	if o.C == 0 && o.I != 0 && o.I%1000000 == 0 && o.V == 0 ||
+		(o.C < 0 || o.C > 5) {
+		return Many
+	}
 	if o.I <= 1 {
 		return One
-	}
-	if o.C == 0 && o.I != 0 && o.I%1000000 == 0 && o.V == 0 ||
-		o.C > 5 {
-		return Many
 	}
 	return Other
 }
@@ -1643,9 +1643,6 @@ func select53(o Operands) string {
 //	    or v = 0 and i % 10 = 5..9
 //	    or v = 0 and i % 100 = 12..14
 func select54(o Operands) string {
-	if o.I == 1 && o.V == 0 {
-		return One
-	}
 	if o.V == 0 && o.I%10 >= 2 && o.I%10 <= 4 && (o.I%100 < 12 || o.I%100 > 14) {
 		return Few
 	}
@@ -1653,6 +1650,9 @@ func select54(o Operands) string {
 		o.V == 0 && o.I%10 >= 5 && o.I%10 <= 9 ||
 		o.V == 0 && o.I%100 >= 12 && o.I%100 <= 14 {
 		return Many
+	}
+	if o.I == 1 && o.V == 0 {
+		return One
 	}
 	return Other
 }
@@ -1674,14 +1674,14 @@ func select55(o Operands) string {
 //	two: n % 10 = 2 and n % 100 != 12
 //	few: n % 10 = 3 and n % 100 != 13
 func select56(o Operands) string {
+	if o.F == 0 && o.I%10 == 3 && o.I%100 != 13 {
+		return Few
+	}
 	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 {
 		return One
 	}
 	if o.F == 0 && o.I%10 == 2 && o.I%100 != 12 {
 		return Two
-	}
-	if o.F == 0 && o.I%10 == 3 && o.I%100 != 13 {
-		return Few
 	}
 	return Other
 }
@@ -1691,12 +1691,12 @@ func select56(o Operands) string {
 //	one: i = 0 or n = 1
 //	few: n = 2..10
 func select57(o Operands) string {
+	if o.F == 0 && o.I >= 2 && o.I <= 10 {
+		return Few
+	}
 	if o.I == 0 ||
 		o.F == 0 && o.I == 1 {
 		return One
-	}
-	if o.F == 0 && o.I >= 2 && o.I <= 10 {
-		return Few
 	}
 	return Other
 }
@@ -1706,11 +1706,11 @@ func select57(o Operands) string {
 //	one: n = 1
 //	many: n % 10 = 4 and n % 100 != 14
 func select58(o Operands) string {
-	if o.F == 0 && o.I == 1 {
-		return One
-	}
 	if o.F == 0 && o.I%10 == 4 && o.I%100 != 14 {
 		return Many
+	}
+	if o.F == 0 && o.I == 1 {
+		return One
 	}
 	return Other
 }
@@ -1721,14 +1721,14 @@ func select58(o Operands) string {
 //	two: n = 2
 //	few: n = 4
 func select59(o Operands) string {
+	if o.F == 0 && o.I == 4 {
+		return Few
+	}
 	if o.F == 0 && (o.I == 1 || o.I == 3) {
 		return One
 	}
 	if o.F == 0 && o.I == 2 {
 		return Two
-	}
-	if o.F == 0 && o.I == 4 {
-		return Few
 	}
 	return Other
 }
@@ -1739,14 +1739,14 @@ func select59(o Operands) string {
 //	few: n % 10 = 2..9 and n % 100 != 11..19
 //	many: f != 0
 func select60(o Operands) string {
-	if o.F == 0 && o.I%10 == 1 && (o.I%100 < 11 || o.I%100 > 19) {
-		return One
-	}
 	if o.F == 0 && o.I%10 >= 2 && o.I%10 <= 9 && (o.I%100 < 11 || o.I%100 > 19) {
 		return Few
 	}
 	if o.F != 0 {
 		return Many
+	}
+	if o.F == 0 && o.I%10 == 1 && (o.I%100 < 11 || o.I%100 > 19) {
+		return One
 	}
 	return Other
 }
@@ -1756,12 +1756,12 @@ func select60(o Operands) string {
 //	one: i = 1
 //	many: i = 0 or i % 100 = 2..20,40,60,80
 func select61(o Operands) string {
-	if o.I == 1 {
-		return One
-	}
 	if o.I == 0 ||
 		((o.I%100 >= 2 && o.I%100 <= 20) || o.I%100 == 40 || o.I%100 == 60 || o.I%100 == 80) {
 		return Many
+	}
+	if o.I == 1 {
+		return One
 	}
 	return Other
 }
@@ -1772,10 +1772,6 @@ func select61(o Operands) string {
 //	few: i % 10 = 3,4 or i % 1000 = 100,200,300,400,500,600,700,800,900
 //	many: i = 0 or i % 10 = 6 or i % 100 = 40,60,90
 func select62(o Operands) string {
-	if (o.I%10 == 1 || o.I%10 == 2 || o.I%10 == 5 || o.I%10 == 7 || o.I%10 == 8) ||
-		(o.I%100 == 20 || o.I%100 == 50 || o.I%100 == 70 || o.I%100 == 80) {
-		return One
-	}
 	if (o.I%10 == 3 || o.I%10 == 4) ||
 		(o.I%1000 == 100 || o.I%1000 == 200 || o.I%1000 == 300 || o.I%1000 == 400 || o.I%1000 == 500 || o.I%1000 == 600 || o.I%1000 == 700 || o.I%1000 == 800 || o.I%1000 == 900) {
 		return Few
@@ -1784,6 +1780,10 @@ func select62(o Operands) string {
 		o.I%10 == 6 ||
 		(o.I%100 == 40 || o.I%100 == 60 || o.I%100 == 90) {
 		return Many
+	}
+	if (o.I%10 == 1 || o.I%10 == 2 || o.I%10 == 5 || o.I%10 == 7 || o.I%10 == 8) ||
+		(o.I%100 == 20 || o.I%100 == 50 || o.I%100 == 70 || o.I%100 == 80) {
+		return One
 	}
 	return Other
 }
@@ -1795,17 +1795,17 @@ func select62(o Operands) string {
 //	few: n % 10 = 3..4,9 and n % 100 != 10..19,70..79,90..99
 //	many: n != 0 and n % 1000000 = 0
 func select63(o Operands) string {
-	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 && o.I%100 != 71 && o.I%100 != 91 {
-		return One
-	}
-	if o.F == 0 && o.I%10 == 2 && o.I%100 != 12 && o.I%100 != 72 && o.I%100 != 92 {
-		return Two
-	}
 	if o.F == 0 && ((o.I%10 >= 3 && o.I%10 <= 4) || o.I%10 == 9) && (o.I%100 < 10 || o.I%100 > 19) && (o.I%100 < 70 || o.I%100 > 79) && (o.I%100 < 90 || o.I%100 > 99) {
 		return Few
 	}
 	if o.F == 0 && o.I != 0 && o.I%1000000 == 0 {
 		return Many
+	}
+	if o.F == 0 && o.I%10 == 1 && o.I%100 != 11 && o.I%100 != 71 && o.I%100 != 91 {
+		return One
+	}
+	if o.F == 0 && o.I%10 == 2 && o.I%100 != 12 && o.I%100 != 72 && o.I%100 != 92 {
+		return Two
 	}
 	return Other
 }

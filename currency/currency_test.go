@@ -77,6 +77,51 @@ func TestCode(t *testing.T) {
 	f(t, MustParse("DEM"), "DEM", 2)
 }
 
+// TestCashRounding ensures that [Code.CashRounding] returns the digits and
+// increment for cash, those of [Code.Digits] and 0 if they don't differ.
+func TestCashRounding(t *testing.T) {
+	f := func(t *testing.T, c Code, digits, increment int) {
+		t.Helper()
+		d, i := c.CashRounding()
+		test.RequireEqual(t, digits, d, c)
+		test.RequireEqual(t, increment, i, c)
+	}
+
+	f(t, CHF, 2, 5)
+	f(t, DKK, 2, 50)
+	f(t, HUF, 0, 5)
+	f(t, SEK, 0, 0)
+	f(t, USD, 2, 0)
+	f(t, JPY, 0, 0)
+	f(t, XXX, 2, 0)
+}
+
+// TestAltSymbol ensures that [Code.FormalSymbol] and [Code.VariantSymbol]
+// return the symbols of a locale, inherited through its parent locales,
+// or [Code.Symbol].
+func TestAltSymbol(t *testing.T) {
+	f := func(t *testing.T, c Code, tag, formal, variant string) {
+		t.Helper()
+		l := locale.MustParse(tag)
+		test.RequireEqual(t, formal, c.FormalSymbol(l), tag, c)
+		test.RequireEqual(t, variant, c.VariantSymbol(l), tag, c)
+	}
+
+	f(t, TWD, "zh-Hant", "NT$", "$")
+	f(t, TWD, "zh-Hant-HK", "NT$", "NT$")
+	f(t, TWD, "zh", "NT$", "NT$")
+	f(t, SAR, "en", "SAR", "⃁")
+	f(t, SAR, "ja", "SAR", "SR")
+	f(t, TRY, "en", "TRY", "TL")
+	f(t, TRY, "fr", "TRY", "LT")
+	f(t, TRY, "fr-CA", "TRY", "TL")
+	// hi has a variant symbol of GEL, but the parent of hi-Latn is en-IN.
+	f(t, GEL, "hi", "GEL", "ლ")
+	f(t, GEL, "hi-Latn", "GEL", "GEL")
+	f(t, USD, "en", "$", "$")
+	f(t, USD, "qaa", "US$", "US$")
+}
+
 // TestSymbol ensures that [Code.Symbol] and [Code.NarrowSymbol] return
 // the symbols of a locale, inherited through its parent locales.
 func TestSymbol(t *testing.T) {
@@ -109,13 +154,14 @@ func TestSymbol(t *testing.T) {
 		"US$", "$")
 }
 
-// TestSymbolAllocs ensures that [Code.Symbol] and [Code.NarrowSymbol]
-// don't allocate.
+// TestSymbolAllocs ensures that the symbols of a code don't allocate.
 func TestSymbolAllocs(t *testing.T) {
 	tag := locale.MustParse("en-CA-u-ca-buddhist")
 	allocs := testing.AllocsPerRun(100, func() {
 		_ = USD.Symbol(tag)
 		_ = USD.NarrowSymbol(tag)
+		_ = USD.FormalSymbol(tag)
+		_ = USD.VariantSymbol(tag)
 	})
 	test.RequireEqual(t, 0.0, allocs)
 }

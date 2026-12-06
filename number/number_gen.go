@@ -147,6 +147,31 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "\u200e-", negSuffix: "٪",
+		decimal: ".", group: ",", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u200e-\u200e", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "\u200e-\u200e", negSuffix: "٪",
+		decimal: "٫", group: "٬", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "\u200f", posSuffix: "\u00a0¤", negPrefix: "\u200f\u200e-\u200e", negSuffix: "\u00a0¤",
+		decimal: "٫", group: "٬", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
 		minInt: 1, scale: 0,
@@ -161,6 +186,25 @@ var formats = [...]format{
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x102030000, // 0, 0, 3, 2, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x102030202, // 2, 2, 3, 2, 1
@@ -192,6 +236,25 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u200f-", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "\u200f-", negSuffix: "٪",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u200f-", negSuffix: "\u00a0¤",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
@@ -212,6 +275,44 @@ var formats = [...]format{
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: "٫", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "-", negSuffix: "٪",
+		decimal: "٫", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
+		decimal: "٫", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ",", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "~", negPrefix: "-", negSuffix: "~",
+		decimal: ",", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
+		decimal: ",", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "һан\u00a0түгел", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
 		layout: 0x103030300, // 0, 3, 3, 3, 1
@@ -225,6 +326,25 @@ var formats = [...]format{
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "һан\u00a0түгел", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u200e-\u200e", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "\u200e-\u200e", negSuffix: "٪",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u200e-\u200e", negSuffix: "\u00a0¤",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
@@ -340,18 +460,6 @@ var formats = [...]format{
 		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
-		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
-		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, scale: 0,
-		layout: 0x102030300, // 0, 3, 3, 2, 1
-	},
-	{
-		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
-		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, scale: 2,
-		layout: 0x102030000, // 0, 0, 3, 2, 1
-	},
-	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
@@ -359,11 +467,87 @@ var formats = [...]format{
 		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
-		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "¤", negPrefix: "-", negSuffix: "¤",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "ཨང་མེན་", infinity: "∞", zero: '\u0f20',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "ཨང་མེན་", infinity: "∞", zero: '\u0f20',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: ".", group: ",", nan: "ཨང་མེན་", infinity: "∞", zero: '\u0f20',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u061c-", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0٪\u061c", negPrefix: "\u061c-", negSuffix: "\u00a0٪\u061c",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u061c-", negSuffix: "\u00a0¤",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
+		minInt: 1, scale: 2,
+		layout: 0x102030000, // 0, 0, 3, 2, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0٪", negPrefix: "\u200e-\u200e", negSuffix: "\u00a0٪",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
@@ -371,12 +555,6 @@ var formats = [...]format{
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
-	},
-	{
-		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
-		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, scale: 2,
-		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
@@ -455,6 +633,44 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u061c-", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "хисеп\u00a0мар", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0٪\u061c", negPrefix: "\u061c-", negSuffix: "\u00a0٪\u061c",
+		decimal: "٫", group: "٬", nan: "хисеп\u00a0мар", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u061c-", negSuffix: "\u00a0¤",
+		decimal: "٫", group: "٬", nan: "хисеп\u00a0мар", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u200e-\u200e", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "хисеп\u00a0мар", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0٪", negPrefix: "\u200e-\u200e", negSuffix: "\u00a0٪",
+		decimal: "٫", group: "٬", nan: "хисеп\u00a0мар", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u200e-\u200e", negSuffix: "\u00a0¤",
+		decimal: "٫", group: "٬", nan: "хисеп\u00a0мар", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
@@ -519,6 +735,12 @@ var formats = [...]format{
 		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
+		posPrefix: "", posSuffix: "\u00a0%", negPrefix: "-", negSuffix: "\u00a0%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x102030000, // 0, 0, 3, 2, 1
+	},
+	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "mnn", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
@@ -538,17 +760,17 @@ var formats = [...]format{
 		layout: 0x303030202, // 2, 2, 3, 3, 3
 	},
 	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
-	},
-	{
-		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
-		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, scale: 2,
-		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
@@ -605,20 +827,6 @@ var formats = [...]format{
 		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
-		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "−", negSuffix: "\u00a0¤",
-		decimal: ".", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		currency: true,
-		minInt:   1, scale: 0,
-		layout: 0x203030202, // 2, 2, 3, 3, 2
-	},
-	{
-		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "−", negSuffix: "\u00a0¤",
-		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
-		currency: true,
-		minInt:   1, scale: 0,
-		layout: 0x203030202, // 2, 2, 3, 3, 2
-	},
-	{
 		posPrefix: "", posSuffix: "", negPrefix: "−", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
@@ -631,18 +839,18 @@ var formats = [...]format{
 		layout: 0x203030000, // 0, 0, 3, 3, 2
 	},
 	{
-		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "−¤\u00a0", negSuffix: "",
-		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "−", negSuffix: "\u00a0¤",
+		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
-		layout: 0x103030202, // 2, 2, 3, 3, 1
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "−", negSuffix: "\u00a0¤",
-		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
+		decimal: ".", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
-		layout: 0x103030202, // 2, 2, 3, 3, 1
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "−", negSuffix: "",
@@ -655,6 +863,39 @@ var formats = [...]format{
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		minInt: 1, scale: 2,
 		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "−", negSuffix: "\u00a0¤",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "−¤\u00a0", negSuffix: "",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪\u061c", negPrefix: "-", negSuffix: "٪\u061c",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "\u200e−", negSuffix: "",
@@ -683,6 +924,51 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u200e−", negSuffix: "",
+		decimal: ".", group: ",", nan: "ناعدد", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "\u200e−", negSuffix: "%",
+		decimal: ".", group: ",", nan: "ناعدد", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u200e−¤\u00a0", negSuffix: "",
+		decimal: ".", group: ",", nan: "ناعدد", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u061c-", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "ناعدد", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "\u061c-", negSuffix: "٪",
+		decimal: "٫", group: "٬", nan: "ناعدد", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "\u200e¤", posSuffix: "", negPrefix: "\u061c-\u200e¤", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "ناعدد", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "\u200e¤\u00a0", posSuffix: "", negPrefix: "\u200e−\u200e¤\u00a0", negSuffix: "",
+		decimal: ".", group: ",", nan: "ناعدد", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: "⹁", nan: "NaN", infinity: "∞", zero: '\U0001e950',
 		minInt: 1, scale: 0,
@@ -697,6 +983,25 @@ var formats = [...]format{
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: "⹁", nan: "NaN", infinity: "∞", zero: '\U0001e950',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: "⹁", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: "⹁", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: ".", group: "⹁", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
@@ -733,6 +1038,12 @@ var formats = [...]format{
 		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
+		posPrefix: "", posSuffix: "٪\u061c", negPrefix: "\u061c-", negSuffix: "٪\u061c",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "'", nan: "NaN", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
@@ -747,6 +1058,13 @@ var formats = [...]format{
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u061c-", negSuffix: "\u00a0¤",
+		decimal: ".", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
@@ -784,6 +1102,25 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "\u061c-", negSuffix: "٪",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "-", negSuffix: "٪",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
 		posPrefix: "", posSuffix: "", negPrefix: "−", negSuffix: "",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
@@ -798,6 +1135,44 @@ var formats = [...]format{
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "−", negSuffix: "\u00a0¤",
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0ae6',
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0ae6',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0ae6',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: ".", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
@@ -820,6 +1195,13 @@ var formats = [...]format{
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
@@ -861,11 +1243,17 @@ var formats = [...]format{
 		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
-		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "¤-", negSuffix: "",
-		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
+		posPrefix: "", posSuffix: "\u00a0٪\u200f", negPrefix: "\u200f-", negSuffix: "\u00a0٪\u200f",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "\u200f-¤", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
-		layout: 0x203030202, // 2, 2, 3, 3, 2
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
@@ -878,6 +1266,13 @@ var formats = [...]format{
 		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
 		minInt: 1, scale: 2,
 		layout: 0x203030000, // 0, 0, 3, 3, 2
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "¤-", negSuffix: "",
+		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
@@ -963,6 +1358,69 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '\u17e0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '\u17e0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "¤", negPrefix: "-", negSuffix: "¤",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '\u17e0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0ce6',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0ce6',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0ce6',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪\u061c", negPrefix: "\u200f-", negSuffix: "٪\u061c",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "0/0", infinity: "∞", zero: '\u0966',
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "0/0", infinity: "∞", zero: '\u0966',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "0/0", infinity: "∞", zero: '\u0966',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
 		posPrefix: "", posSuffix: "", negPrefix: "\u200e-\u200e", negSuffix: "",
 		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
 		minInt: 1, scale: 0,
@@ -977,6 +1435,31 @@ var formats = [...]format{
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "\u200e-\u200e¤", negSuffix: "",
 		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: "،", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: "،", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: "،", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
@@ -1005,6 +1488,44 @@ var formats = [...]format{
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		minInt: 1, scale: 2,
 		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0b66',
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0b66',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0b66',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0c66',
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0c66',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0c66',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
@@ -1047,6 +1568,25 @@ var formats = [...]format{
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "¤-", negSuffix: "",
 		decimal: ",", group: ".", nan: "ບໍ່\u200bແມ່ນ\u200bໂຕ\u200bເລກ", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ",", group: ".", nan: "ບໍ່\u200bແມ່ນ\u200bໂຕ\u200bເລກ", infinity: "∞", zero: '\u0ed0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ",", group: ".", nan: "ບໍ່\u200bແມ່ນ\u200bໂຕ\u200bເລກ", infinity: "∞", zero: '\u0ed0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "¤-", negSuffix: "",
+		decimal: ",", group: ".", nan: "ບໍ່\u200bແມ່ນ\u200bໂຕ\u200bເລກ", infinity: "∞", zero: '\u0ed0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
@@ -1100,6 +1640,32 @@ var formats = [...]format{
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0d66',
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0d66',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0d66',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
 		minInt: 1, scale: 0,
 		layout: 0x103030300, // 0, 3, 3, 3, 1
@@ -1112,10 +1678,30 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
-		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
-		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
+		posPrefix: "", posSuffix: "", negPrefix: "\u200e-\u200e", negSuffix: "",
+		decimal: ".", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
-		layout: 0x102030300, // 0, 3, 3, 2, 1
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "\u200e-\u200e", negSuffix: "٪",
+		decimal: ".", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u200e-\u200e¤\u00a0", negSuffix: "",
+		decimal: ".", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "\u200e-\u200e¤", negSuffix: "",
+		decimal: ".", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
@@ -1137,17 +1723,68 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
-		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
-		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
-		minInt: 1, scale: 2,
-		layout: 0x102030000, // 0, 0, 3, 2, 1
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "ဂဏန်းမဟုတ်သော", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
 	},
 	{
-		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
-		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "ဂဏန်းမဟုတ်သော", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
+		decimal: ".", group: ",", nan: "ဂဏန်းမဟုတ်သော", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
-		layout: 0x102030202, // 2, 2, 3, 2, 1
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u061c−", negSuffix: "",
+		decimal: "٫", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0٪\u061c", negPrefix: "\u061c−", negSuffix: "\u00a0٪\u061c",
+		decimal: "٫", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u061c−¤\u00a0", negSuffix: "",
+		decimal: "٫", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u200e−\u200e", negSuffix: "",
+		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0٪", negPrefix: "\u200e−\u200e", negSuffix: "\u00a0٪",
+		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u200e−\u200e¤\u00a0", negSuffix: "",
+		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "−¤\u00a0", negSuffix: "",
+		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
@@ -1164,6 +1801,13 @@ var formats = [...]format{
 	{
 		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
 		decimal: ".", group: "،", nan: "NaN", infinity: "∞", zero: '\u07c0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: ".", group: "،", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
@@ -1175,6 +1819,32 @@ var formats = [...]format{
 		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
+		posPrefix: "", posSuffix: "\u202f%", negPrefix: "-", negSuffix: "\u202f%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u202f٪", negPrefix: "\u200e-\u200e", negSuffix: "\u202f٪",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "¤", negPrefix: "\u200e-\u200e", negSuffix: "¤",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0b66',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "НН", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
@@ -1194,8 +1864,65 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
-		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
-		decimal: "$", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u200e-¤\u00a0", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: "٫", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "-", negSuffix: "٪",
+		decimal: "٫", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x102030000, // 0, 0, 3, 2, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: "٫", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0a66',
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0a66',
+		minInt: 1, scale: 2,
+		layout: 0x102030000, // 0, 0, 3, 2, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0a66',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u200e−", negSuffix: "",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "\u200e−", negSuffix: "%",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u200e−¤\u00a0", negSuffix: "",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
@@ -1205,11 +1932,18 @@ var formats = [...]format{
 		decimal: "$", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
-		layout: 0x203030202, // 2, 2, 3, 3, 2
+		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: "$", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
+		decimal: "$", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x203030202, // 2, 2, 3, 3, 2
@@ -1258,13 +1992,6 @@ var formats = [...]format{
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x203030202, // 2, 2, 3, 3, 2
-	},
-	{
-		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
-		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
-		currency: true,
-		minInt:   1, scale: 0,
-		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
@@ -1324,6 +2051,37 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "-", negSuffix: "٪",
+		decimal: ".", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x100000000, // 0, 0, 0, 0, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x100000000, // 0, 0, 0, 0, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u200e-\u200e", negSuffix: "",
+		decimal: ".", group: "،", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "\u200e-\u200e", negSuffix: "٪",
+		decimal: ".", group: "،", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u200e-\u200e¤\u00a0", negSuffix: "",
+		decimal: ".", group: "،", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
 		posPrefix: "", posSuffix: "", negPrefix: "−", negSuffix: "",
 		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
@@ -1381,6 +2139,33 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "\u200e-\u200e¤", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪\u061c", negPrefix: "\u061c−", negSuffix: "٪\u061c",
+		decimal: "٫", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u061c−", negSuffix: "\u00a0¤",
+		decimal: "٫", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u200e−\u200e", negSuffix: "\u00a0¤",
+		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ".", group: ",", nan: "ܠܝܬ\u00a0ܡܢܝܢܐ", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
@@ -1401,6 +2186,62 @@ var formats = [...]format{
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0be6',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0be6',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0be6',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0be6',
+		minInt: 1, scale: 0,
+		layout: 0x102030300, // 0, 3, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0be6',
+		minInt: 1, scale: 2,
+		layout: 0x102030000, // 0, 0, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0c66',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0e50',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0e50',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0e50',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "san\u00a0däl", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
 		layout: 0x103030300, // 0, 3, 3, 3, 1
@@ -1414,6 +2255,25 @@ var formats = [...]format{
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "san\u00a0däl", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u200e-\u200e", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "San\u00a0däl", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0٪", negPrefix: "\u200e-\u200e", negSuffix: "\u00a0٪",
+		decimal: "٫", group: "٬", nan: "San\u00a0däl", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u200e-\u200e", negSuffix: "\u00a0¤",
+		decimal: "٫", group: "٬", nan: "San\u00a0däl", infinity: "∞", zero: '0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
@@ -1471,6 +2331,25 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u061c-", negSuffix: "",
+		decimal: "،", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "\u061c-", negSuffix: "٪",
+		decimal: "،", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u061c-", negSuffix: "\u00a0¤",
+		decimal: "،", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "\u00a0", nan: "son\u00a0emas", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
@@ -1504,6 +2383,69 @@ var formats = [...]format{
 	{
 		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
 		decimal: ",", group: "\u00a0", nan: "ҳақиқий\u00a0сон\u00a0эмас", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "ҳақиқий\u00a0сон\u00a0эмас", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪\u061c", negPrefix: "-", negSuffix: "٪\u061c",
+		decimal: "٫", group: "٬", nan: "ҳақиқий\u00a0сон\u00a0эмас", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
+		decimal: "٫", group: "٬", nan: "ҳақиқий\u00a0сон\u00a0эмас", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "-", negSuffix: "٪",
+		decimal: "٫", group: "٬", nan: "ҳақиқий\u00a0сон\u00a0эмас", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "son\u00a0emas", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "-", negSuffix: "٪",
+		decimal: "٫", group: "٬", nan: "son\u00a0emas", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
+		decimal: "٫", group: "٬", nan: "son\u00a0emas", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\ua620',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\ua620',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\ua620',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
@@ -1553,1108 +2495,7651 @@ var formats = [...]format{
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "非数值", infinity: "∞", zero: '\u3007',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "非数值", infinity: "∞", zero: '\u3007',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "非数值", infinity: "∞", zero: '\u3007',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "非數值", infinity: "∞", zero: '\u3007',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "非數值", infinity: "∞", zero: '\u3007',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "非數值", infinity: "∞", zero: '\u3007',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "非數值", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪\u061c", negPrefix: "-", negSuffix: "٪\u061c",
+		decimal: "٫", group: "٬", nan: "非數值", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "-", negSuffix: "\u00a0¤",
+		decimal: "٫", group: "٬", nan: "非數值", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u200e-\u200e", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "非數值", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "\u200e-\u200e", negSuffix: "٪",
+		decimal: "٫", group: "٬", nan: "非數值", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "\u200e-\u200e¤", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "非數值", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "\u061c-¤", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u3007',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "%", negPrefix: "-", negSuffix: "%",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u3007',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u3007',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
 }
 
 var currencyFormats = [...][]currencyFormat{
 	{},
-	{{"ESP", 56}},
-	{{"LUF", 25}},
+	{{"ESP", 85}},
+	{{"LUF", 32}},
 	{{"EUR", 9}},
-	{{"EEK", 93}},
-	{{"ESP", 97}},
-	{{"ESP", 83}},
-	{{"ITL", 131}},
-	{{"CVE", 142}},
-	{{"PTE", 185}},
-	{{"PTE", 186}},
-	{{"CVE", 187}, {"PTE", 186}},
+	{{"EEK", 131}},
+	{{"ESP", 135}},
+	{{"ESP", 119}},
+	{{"ITL", 191}},
+	{{"CVE", 204}},
+	{{"PTE", 300}},
+	{{"CVE", 301}, {"PTE", 302}},
+	{{"PTE", 302}},
 }
 
 var localeIDs = phash.Table{
 	Keys: "" +
-		"saqkdefr-MLfonl-CWprg-PLru-UAtnen-IDmixog-UGlv-LVbnso-DJff-Adlm-SLtr-CY" +
-		"hr-HRazshn-MMsmnagqde-LUks-INka-GEsyrbgc-INmren-TZfr-DZgdhi-INhu" +
-		"ne-NProen-FKen-SDeeks-Arab-INxnr-INbo-CNzaaren-SHks-Devagsw-FRfikhqen-IM" +
-		"qucsv-FIgsw-LIsr-Latn-MEsaq-KElmo-ITpl-PLis-ISkxv-Oryami-NZfa-AFquc-GTfr-NEda-DKceb-PHfo-DK" +
-		"nnhen-ZMsyr-SYen-GMen-FRuz-Cyrlady-JOsn-ZWguz-KEuguz-Arab-AFyrl-COblo-BJzuseen-US" +
-		"ar-ILza-CNsten-BBen-MOgv-IMgaa-GHdua-CMhyff-Adlm-GHbasit-VAshnasamasja-JP" +
-		"ff-Latn-GMel-GRkyen-KNlg-UGkm-KHen-KYen-ASes-VEsifr-BLwaehsben-IOen-TTes-NI" +
-		"ar-TDku-Latn-SYnlen-JMen-CXnds-DEguzshi-Latndzbs-BAbemast-ESkxv-Devaen-TKdsb-DEtok-001" +
-		"zh-Hans-MOyueprgbua-RUsd-PKfur-ITnqo-GNms-BNen-ESes-BZsi-LKtekkjen-VUsat-INsn" +
-		"amhapt-CVfr-GNhreoksfar-DJseh-MZkln-KEos-RUqu-PEha-GHmuaom-KEshi" +
-		"en-JEqurmlgff-Latn-LRse-FIvien-MTen-PLen-GGklnes-GTen-MHmnittte-IN" +
-		"en-SXslzh-Hantccp-INff-Adlm-GWcgg-UGsr-Cyrl-RSpa-Guru-INff-Latn-GWfr-BJen-SEkk-Cyrlmlen-150en-001kkj-CM" +
-		"nenbaz-Latn-AZkokff-SNkekseskok-INksb-TZen-SKluyccpvai-LRzh-Hans-SGbo-INcy-GB" +
-		"tg-TJde-ATzh-Hant-HKfr-LUshi-Latn-MAsqde-CHlrc-IQff-Adlm-NEde-BErn-BIsa-INbgen-KEhaw-USko" +
-		"shn-THltsgfr-YTmer-KEru-BYthen-UGgsw-CHbal-Latnswbg-BGen-GEsk-SKen-PRku-Latn" +
-		"tkto-TOar-ERba-RUsr-Latn-XKaklld-ITpt-MOkxv-Orya-INar-QAie-EEady-TRsuz-Sunu-NPen-BSyo-BJbua" +
-		"nl-BEuzmgoen-AUen-MVml-INvmwen-WSes-EApa-Arabee-TGites-UYkbd-RUar-TNvun" +
-		"ff-Adlm-LRen-BZtn-BWkk-KZtrpt-GWid-IDxogen-IExh-ZAes-MXyav-CMen-VInb-SJvai-Latn-LRie" +
-		"nds-NLdavzh-Hanskamkshln-AOms-MYtosmn-FIen-BMro-ROsr-Cyrl-BAundwo-SNmni-INko-KR" +
-		"en-BIen-LTen-SBks-Arabfr-MFhawbgcndfrkxv-Latn-INpt-AOde-ITsahyue-Hant-HKen-GIbal-Latn-PK" +
-		"gl-ESvaica-FRes-CRyue-Hansckbcs-CZar-OMcop-EGar-KWmy-MMbr-FRkbdtyvko-KPkbd-TR" +
-		"lmobezszlit-SMlurm-CHmua-CMel-CYfaen-LRor-INen-CChsb-DEen-GYsr-Cyrl-MEksf-CM" +
-		"en-UMbm-MLse-SEkw-GBfr-WFfr-GQso-KEdyoen-GBvai-Vaiirajoczh-Hans-MYky-KGsdady-RU" +
-		"deduafr-GPyrl-BRtt-RUnsoes-PRfr-RWtzmen-NApt-LUen-PWde-LIgu-INnd-ZWfr-MR" +
-		"en-ZAen-CYit-ITes-PYtgjv-IDoc-ESbslldff-Adlm-NGkxv-INff-Latn-GNlij-ITshi-MAdoinaq" +
-		"ar-KMen-TCbs-Cyrl-BAff-Adlm-GNfa-IRhegaace-RUpa-Arab-PKvec-ITkhq-MLen-NGak-GHfr-PMlag-TZes-ES" +
-		"bn-BDcsen-PGckb-IRbonmgwolo-LArwk-TZen-AIyrl-VEkxv-Deva-INsajmcfo-FObs-Latn-BA" +
-		"su-IDar-BHaslb-LUaz-Cyrl-AZsr-Latn-BAen-AEes-419ff-Latn-SNfr-CMszl-PLfr-NCmsoc-FRes-BOyue-Hant-CN" +
-		"isaf-NAbasq-ALmznen-MYfr-TDnoen-TOar-MRen-SZit-CHdav-KEar-IQen-NLscn" +
-		"ur-PKen-UAffar-LBkgp-BRlagbe-taraskbas-CMkea-CVen-AGeu-ESvecga-IEar-SYsd-Deva-INen-LC" +
-		"kxv-Latnom-ETes-PHtaso-ETkmfr-VUar-JOafku-TRewo-CMhi-Latn-INff-Latn-GHksh-DEfr-MGst-ZA" +
-		"oskues-PAkok-Devade-DEen-GDzh-Hans-HKskeo-001brxchr-USfurkk-Arabblotr-TRar-LY" +
-		"ln-CGes-COet-EEen-NZfy-NLbrx-INscn-ITen-MSfr-GAfr-MUmgh-MZaz-Cyrlfr-SYmtfr-CIcv-RU" +
-		"es-HNsr-RSccp-BDca-ES-valenciavun-TZps-AFsw-TZkearu-MDmai-INda-GLkl-GLen-DEeltifr-SN" +
-		"en-CKteo-UGen-FMtn-ZAff-Latn-BFcswnn-NOta-MYyue-HKff-Latn-NEsres-ARmg-MGst-LSsr-Latn-RSzu-ZA" +
-		"ig-NGlrciden-ITfyteo-KEur-INsu-Latn-IDpt-TLtwqlnyickb-IQmfejgoar-SA" +
-		"ha-NGuz-Latn-UZmas-KEru-KGln-CFdafr-FRkaen-SLvai-Latnbhoen-GHmr-INsd-Arab-PKglta-SG" +
-		"pssuz-Sunukde-TZtzm-MAff-Adlm-MRnmg-CMen-KIen-DGro-MDar-SOsyr-IQzh-Hant-MOrnta-INes-GQfil-PH" +
-		"ewoyrlpt-PTso-SOfr-BEnus-SSnl-BQnso-ZAjmc-TZar-SSff-Latn-SLchrfr-DJkabloko-CN" +
-		"cyen-EEen-DMff-Latn-MRca-ITes-CLsumfe-MUen-PTkok-Latn-INshi-Tfng-MAti-ERen-PNgd-GBen-INsr-Cyrl" +
-		"cvel-polytonnnmnfr-PFnb-NOen-NFsw-KEmghen-BWnyn-UGkek-GTha-NEas-INki-KEsc-IT" +
-		"ff-Latn-CMmni-Beng-INga-GBkwzh-Hans-CNkxv-Telurwkksbfr-BFkxv-Telu-INscff-Latn-NGkok-Deva-INluosg-CFdyo-SN" +
-		"kam-KEmgo-CMtoken-CAes-USdjeen-SIen-ZWdsbcggbs-Cyrletlt-LTsq-XKmas-TZpcm" +
-		"astnaq-NAmkes-PEar-AEen-NOen-CMks-Deva-INlvfilqu-ECuk-UAen-FJyaven-CZfr-HT" +
-		"csw-CAlijwae-CHaz-Latnen-SSen-GSruuz-UZne-INtwq-NEjgo-CMpcm-NGluy-KEnussr-Cyrl-XKsu-Latn" +
-		"no-NObn-INsokgpen-PHfr-MQaf-ZAyue-Hantcopeslben-HUadysbpfr-GFdoi-IN" +
-		"en-VCsbp-TZguxnrff-Adlm-CMshi-Tfnges-CUmt-MTpt-BRsat-Olckasa-TZklgaen-GUfr-TNru-KZ" +
-		"pt-MZee-GHpt-SToren-FIdz-BTam-ETuz-Latnnnh-CMursr-Latnes-SVbrtk-TMlkt-USms-ID" +
-		"jabeyi-UAes-DOzhfr-CHtyv-RUff-Adlm-SNln-CDes-ECbho-INen-NUnqoagq-CMxhar-PS" +
-		"vmw-MZnl-SXhi-Latnenpa-Guruen-ROar-DZpa-INmaibe-BYsv-SEff-Adlm-BFukhr-BAnl-AWkk-Arab-CN" +
-		"fr-CAteoiien-ILses-MLyue-Hans-CNsd-Devaen-MUia-001satmn-MNsw-CDen-LVth-THfr-CDvai-Vaii-LR" +
-		"ebukkar-MApt-CHfr-CFkab-DZar-EGqu-BOen-JPmeren-MGlktar-YErofen-HKta-LK" +
-		"fr-REraj-INbez-TZen-VGii-CNsat-Olck-INkn-INnynen-MWms-SGen-TVrof-TZlu-CDzgh-MAfr-MCbem-ZM" +
-		"se-NOku-Latn-IQmyfr-KMaz-AZpmsar-EHpahu-HUknsehpten-RWps-PKzghru-RU" +
-		"ndsigff-Adlmvi-VNca-ADbs-Latnzh-Hant-MYmni-Bengen-LSksyue-Hant-MOen-NRhe-ILpms-IThy-AMyo-NG" +
-		"en-BEluo-KEdje-NEsven-PKplceku-Latn-TRiazh-CNti-ETfi-FIsv-AXuz-Arabrw-RWfr-TG" +
-		"zh-Hant-TWfr-SCgvbmpt-GQcaen-SCmk-MKes-ICgswar-SDkk-Cyrl-KZug-CNen-MPca-ESlrc-IR" +
-		"nl-SRen-SGos-GEmgcebsw-UGyosl-SIff-Adlm-GMhifr-CGrwen-DKjvkifr-MA" +
-		"sd-Araben-CHes-BRsah-RUkxveusq-MKnl-NLff-Latnuz-Cyrl-UZomen-ERebu-KEfr-BIkok-Latnen-AT" +
-		"mzn-IR",
+		"qu-PEcynn-u-nu-gujrkn-u-nu-traditioskelbs-u-nu-lanathamraj-u-nu-nativear-TDbho-INkdedeoc-ES-u-nu-rohgyuece-RUfr-CA" +
+		"ky-KGbhoen-PLbe-BYpt-CVen-SKndnn-u-nu-mteinn-u-nu-lanayo-BJom-ETas-INba-u-nu-bhksno-u-nu-limbnqo-GNyue-HK" +
+		"rwba-u-nu-mymrshanbho-u-nu-latnoc-ES-u-nu-nkoolgyrl-VEastuz-Arab-AFbs-u-nu-talurwkmsbs-u-nu-khmrlij-ITbua-RUvmwba-u-nu-mathsans" +
+		"kxv-Oryaba-u-nu-sundpa-u-nu-arabextso-u-nu-mongoc-ES-u-nu-soraha-u-nu-arabextkshur-PKsv-u-nu-arabextnn-u-nu-khmrsaq-KEno-u-nu-gurucopkxv-Orya-u-nu-traditionn-u-nu-takrno-u-nu-sora" +
+		"nus-SSquc-GToc-ES-u-nu-vaiikxv-Orya-u-nu-nativebs-u-nu-gurukn-INba-u-nu-mymrepkaar-EGnsoso-u-nu-lanathamks-Deva-INfr-FRbn-BDxhen-NLmgh" +
+		"bgthocnnhnn-u-nu-nkoobs-u-nu-balikucgg-UGfa-u-nu-arabkok-INesar-MRnd-ZWnnde-LIkxv" +
+		"sd-Deva-u-nu-araboc-ES-u-nu-mlymba-u-nu-devateo-UGba-u-nu-balies-MXgucebtg-TJarlijkabitoc-ES-u-nu-bengen-EScs" +
+		"de-LUbs-u-nu-vaiiso-u-nu-kndaoc-ES-u-nu-laoobs-u-nu-champmsks-Deva-u-nu-arabyavte-u-nu-traditioknbs-u-nu-sundewo-CMes-GTkk-Arabar-SDos-GE" +
+		"ar-TNba-u-nu-hanidecpcmsd-u-nu-arabextnn-u-nu-laoobrx-u-nu-traditioaffa-u-nu-latnblo-BJprg-PLkw-GBbal-Latn-PKba-u-nu-mymrheprgtok" +
+		"bloyo-NGba-u-nu-fullwidept-AOso-u-nu-mymrshanbg-BGnso-ZAba-u-nu-garasaqkokno-u-nu-oryaugshi-Latnno-u-nu-tibtnn-u-nu-kndavun-TZ" +
+		"ja-JPno-u-nu-bengks-Deva-u-nu-arabextde-DEba-u-nu-sinhuz-Cyrl-u-nu-arabroso-u-nu-gongkekit-CHhy-AMha-u-nu-arabeu-ESoc-ES-u-nu-takrmuaar-SS" +
+		"fr-LUdyofa-AFso-u-nu-mymrba-u-nu-kndabho-u-nu-nativevmw-MZgd-u-nu-arabptbho-u-nu-traditioba-u-nu-sunuchr-USkde-TZps-AFlusd-Deva" +
+		"ba-u-nu-lepcsedsbjmc-TZlven-DKmni-INks-Devagu-INba-u-nu-tamldecis-ISoc-ES-u-nu-adlmdav-KEbrxgswnnh-CM" +
+		"sr-Latn-RSen-NOdua-CMmer-KEbs-u-nu-bengbs-u-nu-lepcbs-u-nu-lananmg-CMhi-INkk-KZdzorsesmua-CMno-u-nu-brahno-u-nu-laoo" +
+		"bs-u-nu-mymrshantr-TRen-USmlpaur-u-nu-traditiokohioc-ES-u-nu-gongso-u-nu-sundsc-ITeuccp-u-nu-latnebu-KEyosn-ZW" +
+		"eetksnen-EEoc-ES-u-nu-lanathamba-u-nu-segmentar-SA-u-nu-latnta-SG-u-nu-tamldecba-u-nu-oryamrsyr-IQrn-BIie-EExh-ZAno-u-nu-saurba-u-nu-modi" +
+		"wo-SNba-u-nu-outlinedba-u-nu-guruba-u-nu-takrar-SO-u-nu-latnpms-ITruen-HUfr-CHamewono-NOff-SNbs-u-nu-javagamfe" +
+		"en-150no-u-nu-gujrbrx-INfilto-u-nu-arabba-u-nu-rohgkspa-u-nu-arabba-u-nu-lanano-u-nu-cakmshi-Latn-MAnn-u-nu-shrdyue-Hansms-ID-u-nu-arabextnoig" +
+		"oc-ES-u-nu-thaibo-u-nu-nativeca-ESba-u-nu-telucv-u-nu-arabyrl-BRks-u-nu-latnnn-u-nu-sorabn-IN-u-nu-traditioen-LTit-ITba-u-nu-tibtklnnn-u-nu-tibtchrmt-MT" +
+		"ta-u-nu-tamldecfr-CH-u-nu-arabba-u-nu-mymrpaotrdavid-IDmy-MMmai-u-nu-traditiose-NOzuhe-ILnn-u-nu-limbno-u-nu-mlymno-u-nu-mymrkiso-u-nu-vaii" +
+		"dyo-SNoc-ES-u-nu-sundno-u-nu-lepcsat-u-nu-nativevai-LRsvbs-u-nu-olckbn-INmk-MKhunl-NLccp-BDshnbmkk-Arab-CNbs-u-nu-mong" +
+		"ar-LB-u-nu-latnas-u-nu-latnms-MYmtast-ESlmo-ITzh-Hant-u-nu-nativekbd-RUes-PEoc-FRluy-KEfurmai-u-nu-nativenn-u-nu-devalu-CDoc-ES-u-nu-fullwide" +
+		"kxv-Deva-INrof-TZbs-u-nu-gujrxog-UGso-u-nu-lepcba-u-nu-wchonn-u-nu-brahar-JOnn-u-nu-telufokok-Latn-INtanaqbesota-SG-u-nu-native" +
+		"ckb-u-nu-arabextguz-KEmg-MGbs-u-nu-kndaielnlmosd-Deva-u-nu-devascn-ITwae-CHdoioc-ES-u-nu-tamldecaz-u-nu-arabno-u-nu-hanidecckbte-u-nu-telu" +
+		"ba-u-nu-nkooar-PSkxv-Devasahyilv-LVkgp-BRmyfr-CA-u-nu-arabbsta-u-nu-nativegd-u-nu-arabextduatn-ZAso-u-nu-taluba-u-nu-mathdbl" +
+		"ar-LBnn-u-nu-bengnn-u-nu-mlymba-u-nu-hmngen-IDbs-u-nu-shrdnmgnn-u-nu-javaba-u-nu-tirhjvlg-UGso-SOraj-u-nu-traditioidgves-VE" +
+		"en-UAzh-Hant-HK-u-nu-arabextjmcyi-UAso-u-nu-tibtba-RUbs-u-nu-rohgbs-u-nu-cakmazlo-u-nu-nativeug-u-nu-traditioksfkxv-Telu-u-nu-nativetk-u-nu-arabextzgh-MAtt" +
+		"tino-u-nu-mteioc-ESoc-ES-u-nu-hanideckea-CVsmn-FIba-u-nu-thaishifur-ITshi-MAoses-419ee-GHborofen-ZA" +
+		"gu-u-nu-gujrsqxnrscnhi-Latn-INba-u-nu-kraizh-Hantcasikbdbo-u-nu-tibtug-CNen-GEluo-KEglbrx-u-nu-native" +
+		"ar-ILsehml-u-nu-nativebs-u-nu-thaiia-001fi-FIoc-ES-u-nu-osmanlar-QAba-u-nu-taluvai-Latn-u-nu-nativear-IQvai-u-nu-nativezh-Hant-u-nu-arabextdz-BTbs-u-nu-kali" +
+		"su-IDsw-TZnyn-UGar-SYfrzh-Hant-HK-u-nu-arabbs-u-nu-saurgl-ESba-u-nu-diaktwq-NEmgh-MZno-u-nu-balibs-u-nu-tibtlrc-IRpltyv-RU" +
+		"jann-u-nu-cakmko-KRbs-u-nu-laoobal-Latnba-u-nu-nagmuz-Arab-u-nu-latnes-USbr-FRagqkxv-Telu-u-nu-traditiono-u-nu-mymrshaneott-RUoc-ES-u-nu-hmnpff-Adlm" +
+		"kxv-Deva-u-nu-traditiokok-Latnkxv-Deva-u-nu-nativeba-u-nu-saurbs-Cyrl-BAsbp-TZur-u-nu-arabextba-u-nu-arabextxnr-u-nu-traditiomr-INzhnaq-NAffsw-CDnn-u-nu-arabextmas-KE" +
+		"et-EEady-RUbo-u-nu-traditioms-BN-u-nu-arabextam-ETaz-Cyrl-AZnl-u-nu-arabaz-Cyrldjends-DEor-INen-ATso-u-nu-limbbs-u-nu-osmakok-u-nu-traditioku-TR" +
+		"nn-u-nu-tamldecasa-TZlo-u-nu-traditiose-FIbs-u-nu-mymraz-u-nu-arabextar-u-nu-nativeiabs-u-nu-mteiklrwk-TZmr-u-nu-latnkmta-INta-MYno-u-nu-fullwide" +
+		"ba-u-nu-lanathamkxv-Telu-INbs-u-nu-nkooba-u-nu-onaoel-GRtnno-u-nu-thaimai-INen-INnn-u-nu-olckff-Adlm-GNba-u-nu-vaiiba-u-nu-brahqucmzn-IRur-u-nu-arab" +
+		"lbnn-u-nu-kalioc-ES-u-nu-kndavec-ITbez-TZuz-Cyrl-u-nu-arabextta-MY-u-nu-nativeen-FRoc-ES-u-nu-saurfr-RWksh-DEno-u-nu-lanaen-SIps-u-nu-arabhu-HUuz-Cyrl-UZ" +
+		"nn-u-nu-hanidechaw-USdz-u-nu-latnen-FIkeaso-u-nu-chamnuszh-Hant-HK-u-nu-nativeba-u-nu-chambs-u-nu-hanidecba-u-nu-gujrkkj-CMsd-Deva-u-nu-arabextbgc-u-nu-nativekxv-INbr" +
+		"cesr-Latngsw-CHsr-RSar-LYps-u-nu-latnba-u-nu-ahomno-u-nu-mongccpes-ARksb-TZbs-Cyrlbgc-u-nu-traditiobn-IN-u-nu-nativeteowo" +
+		"sv-SEoc-ES-u-nu-gujrpt-PTzh-u-nu-arabvi-VNuk-UAnn-u-nu-thaies-UYen-ITms-u-nu-arabextsrba-u-nu-gonmlldndsjgopa-u-nu-traditio" +
+		"ar-SAbs-u-nu-adlmisor-u-nu-traditioltbo-CNoc-ES-u-nu-mteite-u-nu-nativeba-u-nu-osmann-u-nu-chamksbvai-Latnlt-LTno-u-nu-shrdor-u-nu-nativeso-u-nu-thai" +
+		"eo-001en-DEta-SGbgcsmntzm-MAff-Adlm-u-nu-latnundoc-ES-u-nu-kaliagq-CMadytwqszl-PLno-u-nu-devams-IDmer" +
+		"sudje-NEba-u-nu-mathboldar-MAshn-MMoc-ES-u-nu-taluen-CHen-MVak-GHig-u-nu-arabzh-Hant-TWses-MLxnr-INno-u-nu-chamfr-MAyue-Hans-u-nu-native" +
+		"oc-ES-u-nu-brahno-u-nu-nkoojv-IDdoi-INyrl-CObs-u-nu-devaso-u-nu-araben-LVen-PTsk-SKru-UAkxv-Orya-INen-ROxoghi-u-nu-nativekkj" +
+		"ebuno-u-nu-olcknn-NOveczh-Hant-HKsq-ALbn-IN-u-nu-bengmnto-TOlld-ITyue-u-nu-nativemi-NZth-THba-u-nu-limbaz-AZur-IN" +
+		"zh-CNkln-KEes-PYta-MY-u-nu-tamldecpa-u-nu-nativeno-u-nu-telurnar-ERviloba-u-nu-tnsanqoes-CRpt-BRks-INda-DK" +
+		"ba-u-nu-cakmbs-u-nu-limbkhq-MLar-KMzghml-INzu-ZAuz-Araboc-ES-u-nu-devaar-BHvai-Latn-u-nu-traditiouz-u-nu-arabnene-u-nu-latnmn-u-nu-mongha-NG" +
+		"no-u-nu-osmavaiso-u-nu-lanalo-u-nu-laoono-u-nu-taluba-u-nu-laoogu-u-nu-traditiormnn-u-nu-fullwidenn-u-nu-saurti-ETkok-u-nu-devapcm-NGpl-PLakto" +
+		"sd-u-nu-devayav-CMbnba-u-nu-mathsanbxnr-u-nu-nativemni-u-nu-nativeckb-u-nu-latnkaoc-ES-u-nu-monggu-u-nu-nativear-OMhr-HRba-u-nu-javakm-u-nu-nativemzntyv" +
+		"fil-PHbemnn-u-nu-lanathamsa-u-nu-latngdne-NPcgguzsd-Deva-INoc-ES-u-nu-arabextsatba-u-nu-mroocv-RUbs-u-nu-fullwidesdkek-GT" +
+		"sd-u-nu-latnkl-GLcop-EGnn-u-nu-mymren-AUno-u-nu-sundar-DJsv-u-nu-araboc-ES-u-nu-mymrsah-RUund-u-nu-arabsyrko-u-nu-arabswbs-u-nu-gonmar-YE" +
+		"oc-ES-u-nu-cakmba-u-nu-bengde-CHhadatgslno-u-nu-vaiiuz-UZtok-001en-SEpa-Arab-u-nu-latnfaso-u-nu-tamldeckwnn-u-nu-talu" +
+		"eu-u-nu-arabcv-u-nu-arabextdoi-u-nu-traditiono-u-nu-tamldecluocy-GBhrkm-u-nu-khmraf-ZAte-INso-u-nu-takrba-u-nu-kawikn-u-nu-nativebem-ZMszlbez" +
+		"no-u-nu-lanathamtk-TMgd-GBoc-ES-u-nu-shrdksf-CMnn-u-nu-vaiiar-DZnynba-u-nu-sindoc-ES-u-nu-telubm-MLrm-CHes-CObauz-Cyrldsb-DE" +
+		"no-u-nu-kndaso-u-nu-kalickb-IQsw-KEkxv-Teluzh-u-nu-nativekab-DZnn-u-nu-arabcvseh-MZba-u-nu-mongvai-Latn-LRensd-PKscba-u-nu-khmr" +
+		"pa-INoc-ES-u-nu-limbmioc-ES-u-nu-oryath-u-nu-traditionn-u-nu-sundnn-u-nu-mongsttzmbs-u-nu-telues-GQbgc-INlb-LUlrcar-SOyue-Hans-CN" +
+		"guzso-u-nu-telubs-u-nu-arabextsl-SIhyoc-ES-u-nu-mymrshanba-u-nu-warabs-u-nu-oryaba-u-nu-hmnpoc-ES-u-nu-guruba-u-nu-soraba-u-nu-shrdoc-ES-u-nu-gonmnn-u-nu-gurulo-LAast-u-nu-arab" +
+		"basteoc-ES-u-nu-khmrmni-u-nu-traditiokhqro-ROpa-Arabka-GEmasmfe-MUes-CLund-u-nu-arabexthsboc-ES-u-nu-javath-u-nu-nativeno-u-nu-java" +
+		"ug-u-nu-arabextbas-CMluybr-u-nu-arabug-u-nu-nativequmainn-u-nu-osmaukso-u-nu-balino-u-nu-takrmn-MNkyrajms-BNno-u-nu-arabext" +
+		"ba-u-nu-mathmonoig-NGfo-FOpsnn-u-nu-lepces-EScs-CZga-IEen-GBnn-u-nu-oryaml-u-nu-traditiosbphi-u-nu-traditiokkfybn-u-nu-latn" +
+		"waesgurde-AThawdoi-u-nu-nativesat-INur-u-nu-nativees-DOkok-u-nu-nativeomvai-u-nu-traditiooc-ES-u-nu-chambs-u-nu-gongst-ZAet" +
+		"buabs-u-nu-brahen-BEfa-AF-u-nu-latnba-u-nu-mymrtlngar-MR-u-nu-latnba-u-nu-adlmfioc-ES-u-nu-olckasabs-u-nu-mlymar-u-nu-arabsi-LKen-CZno-u-nu-kalisa-IN" +
+		"uz-u-nu-arabextjgo-CMqu-BOba-u-nu-newasat-u-nu-traditiomy-u-nu-latnfr-u-nu-arabyrlno-u-nu-arabru-RUoc-ES-u-nu-lepcsg-CFzh-Hant-u-nu-arabfa-IRbs-BAkam-KE" +
+		"oc-ES-u-nu-tibtba-u-nu-kalies-ECmgceb-PHar-u-nu-traditiovunnn-u-nu-mymrshanba-u-nu-gongki-KEraj-INoc-ES-u-nu-balikm-KHba-u-nu-olckar-u-nu-arabextar-KW" +
+		"mnioc-ES-u-nu-lanabs-u-nu-takrpa-Arab-PKkm-u-nu-traditionn-u-nu-balikamfy-NLhi-Latnrw-RWln-CDmkbs-u-nu-sorahsb-DEba-u-nu-mlymnqo-u-nu-latn" +
+		"ba-u-nu-mteiba-u-nu-gukhsaso-u-nu-arabextno-u-nu-khmrgv-IMassat-u-nu-latnes-BObs-u-nu-tamldeckgp",
 	Ends: "" +
-		"\x00\x00\x03\x00\x06\x00\v\x00\r\x00\x12\x00\x18\x00\x1d\x00\x1f\x00$\x00&\x00,\x001\x003\x008\x00B\x00" +
-		"G\x00L\x00N\x00T\x00W\x00Z\x00_\x00d\x00i\x00l\x00r\x00t\x00y\x00~\x00\x80\x00\x85\x00" +
-		"\x87\x00\x8c\x00\x8e\x00\x93\x00\x98\x00\x9a\x00\xa4\x00\xaa\x00\xaf\x00\xb1\x00\xb3\x00\xb8\x00\xbf\x00\xc5\x00\xc7\x00\xca\x00" +
-		"\xcf\x00\xd2\x00\xd7\x00\xdd\x00\xe7\x00\xed\x00\xf3\x00\xf8\x00\xfd\x00\x05\x01\n\x01\x0f\x01\x15\x01\x1a\x01\x1f\x01%\x01" +
-		"*\x01-\x012\x018\x01=\x01B\x01I\x01O\x01T\x01Z\x01\\\x01f\x01l\x01r\x01t\x01v\x01" +
-		"{\x01\x80\x01\x85\x01\x87\x01\x8c\x01\x91\x01\x96\x01\x9c\x01\xa2\x01\xa4\x01\xae\x01\xb1\x01\xb6\x01\xb9\x01\xbc\x01\xbf\x01" +
-		"\xc4\x01\xce\x01\xd3\x01\xd5\x01\xda\x01\xdf\x01\xe4\x01\xe9\x01\xee\x01\xf3\x01\xf5\x01\xfa\x01\xfd\x01\x00\x02\x05\x02\n\x02" +
-		"\x0f\x02\x14\x02\x1e\x02 \x02%\x02*\x020\x023\x02;\x02=\x02B\x02E\x02K\x02S\x02X\x02^\x02" +
-		"e\x02o\x02r\x02u\x02{\x02\x80\x02\x86\x02\x8c\x02\x91\x02\x96\x02\x9b\x02\xa0\x02\xa2\x02\xa5\x02\xaa\x02\xb0\x02" +
-		"\xb2\x02\xb4\x02\xb6\x02\xbb\x02\xc0\x02\xc2\x02\xc4\x02\xc7\x02\xcc\x02\xd2\x02\xd8\x02\xdd\x02\xe2\x02\xe7\x02\xea\x02\xef\x02" +
-		"\xf2\x02\xf7\x02\xf9\x02\xfb\x02\xfd\x02\a\x03\f\x03\x0e\x03\x13\x03\x18\x03\x1d\x03 \x03%\x03*\x03-\x03/\x03" +
-		"4\x039\x03;\x03B\x03H\x03R\x03X\x03b\x03l\x03v\x03{\x03\x80\x03\x87\x03\x89\x03\x8f\x03\x95\x03" +
-		"\x9b\x03\x9d\x03\x9f\x03\xa9\x03\xac\x03\xb1\x03\xb4\x03\xb7\x03\xbd\x03\xc3\x03\xc8\x03\xcb\x03\xce\x03\xd4\x03\xde\x03\xe3\x03" +
-		"\xe8\x03\xed\x03\xf2\x03\xfc\x03\x01\x04\f\x04\x0e\x04\x13\x04\x19\x04#\x04(\x04-\x042\x044\x049\x04?\x04" +
-		"A\x04G\x04I\x04K\x04P\x04V\x04[\x04]\x04b\x04h\x04p\x04r\x04w\x04|\x04\x81\x04\x86\x04" +
-		"\x8d\x04\x8f\x04\x94\x04\x99\x04\x9e\x04\xa8\x04\xaa\x04\xb0\x04\xb5\x04\xc0\x04\xc5\x04\xca\x04\xd0\x04\xdb\x04\xe0\x04\xe5\x04" +
-		"\xe8\x04\xed\x04\xef\x04\xf2\x04\xf7\x04\xfc\x04\x01\x05\x04\x05\t\x05\x0e\x05\x15\x05\x1a\x05\x1c\x05!\x05'\x05,\x05" +
-		"/\x059\x05>\x05C\x05H\x05J\x05O\x05T\x05W\x05\\\x05a\x05f\x05l\x05q\x05v\x05\x81\x05" +
-		"\x83\x05\x89\x05\x8c\x05\x93\x05\x96\x05\x99\x05\x9e\x05\xa3\x05\xa5\x05\xab\x05\xb0\x05\xb5\x05\xbf\x05\xc2\x05\xc7\x05\xcd\x05" +
-		"\xd2\x05\xd7\x05\xdc\x05\xe1\x05\xe8\x05\xed\x05\xf0\x05\xf3\x05\xf5\x05\xf7\x05\x02\x06\a\x06\f\x06\x0f\x06\x1a\x06\x1f\x06" +
-		"*\x06/\x062\x067\x06<\x06D\x06G\x06L\x06Q\x06W\x06\\\x06a\x06f\x06i\x06l\x06q\x06" +
-		"w\x06z\x06}\x06\x80\x06\x85\x06\x87\x06\x8c\x06\x92\x06\x97\x06\x99\x06\x9e\x06\xa3\x06\xa8\x06\xae\x06\xb3\x06\xbd\x06" +
-		"\xc3\x06\xc8\x06\xcd\x06\xd2\x06\xd7\x06\xdc\x06\xe1\x06\xe6\x06\xe9\x06\xee\x06\xf6\x06\xf9\x06\xfb\x06\x05\a\n\a\f\a" +
-		"\x12\a\x14\a\x17\a\x1c\a\"\a'\a*\a/\a4\a7\a<\aA\aF\aK\aP\aU\a" +
-		"Z\a_\ad\ai\an\ap\au\az\a|\a\x7f\a\x89\a\x8f\a\x99\a\x9f\a\xa5\a\xa8\a" +
-		"\xab\a\xb0\a\xb5\a\xbf\a\xc9\a\xce\a\xd0\a\xd3\a\xd8\a\xe2\a\xe8\a\xee\a\xf3\a\xf8\a\xfd\a\x03\b" +
-		"\b\b\r\b\x0f\b\x14\b\x1a\b\x1c\b\x1f\b!\b&\b,\b1\b7\bB\bD\bG\bL\b" +
-		"V\b[\b`\bb\bg\bq\b{\b\x80\b\x86\b\x90\b\x95\b\x9b\b\xa0\b\xa2\b\xa7\b\xac\b" +
-		"\xb7\b\xb9\b\xbe\b\xc0\b\xc5\b\xc8\b\xcd\b\xd2\b\xd4\b\xd9\b\xde\b\xe3\b\xe8\b\xee\b\xf3\b\xf8\b" +
-		"\xfb\b\x00\t\x05\t\a\t\f\t\x12\t\x15\t\x1e\t$\t*\t/\t4\t7\t<\tA\tK\t" +
-		"P\tX\t]\tb\td\ti\tk\tp\tu\tw\t|\t\x82\t\x8c\t\x96\t\x9c\t\xa1\t" +
-		"\xa6\t\xa8\t\xaa\t\xaf\t\xb7\t\xbc\t\xc1\t\xcb\t\xcd\t\xd3\t\xd6\t\xdc\t\xdf\t\xe6\t\xe9\t\xee\t" +
-		"\xf3\t\xf8\t\xfd\t\x02\n\a\n\f\n\x12\n\x18\n\x1d\n\"\n'\n-\n4\n9\n;\n@\n" +
-		"E\nJ\nO\nU\nc\ni\nn\ns\nv\n{\n\x81\n\x86\n\x8b\n\x90\n\x92\n\x94\n" +
-		"\x99\n\x9e\n\xa4\n\xa9\n\xae\n\xb8\n\xbb\n\xc0\n\xc5\n\xcb\n\xd5\n\xd7\n\xdc\n\xe1\n\xe6\n\xf0\n" +
-		"\xf5\n\xfa\n\xfd\n\xff\n\x04\v\x06\v\f\v\x11\v\x1b\v \v#\v%\v'\v-\v0\v3\v" +
-		"8\v=\vG\vM\vR\vW\vY\v^\v`\ve\vm\vp\vu\vz\v\x84\v\x86\v" +
-		"\x8b\v\x8d\v\x95\v\x9b\v\xa1\v\xab\v\xb1\v\xb6\v\xbb\v\xc0\v\xc5\v\xcb\v\xd5\v\xd7\v\xdc\v\xe1\v" +
-		"\xe7\v\xea\v\xed\v\xf2\v\xf7\v\xfc\v\x02\f\a\f\r\f\x13\f\x18\f\"\f%\f*\f-\f/\f" +
-		"4\f6\f;\f@\fJ\fO\fT\fV\f\\\fa\fl\fw\f|\f\x81\f\x86\f\x8b\f" +
-		"\x92\f\x94\f\x9e\f\xa0\f\xa2\f\xa7\f\xac\f\xb1\f\xb6\f\xb9\f\xbe\f\xc4\f\xca\f\xcf\f\xd4\f\xd9\f" +
-		"\xde\f\xe8\f\xf3\f\xf8\f\xfa\f\x04\r\f\r\x0f\r\x12\r\x17\r\"\r$\r.\r9\r<\rA\r" +
-		"G\rM\rS\rV\r[\r`\rc\rh\rm\rp\rs\rz\r|\r\x81\r\x86\r\x8c\r" +
-		"\x8f\r\x92\r\x98\r\x9a\r\x9f\r\xa4\r\xa9\r\xae\r\xb8\r\xba\r\xbd\r\xc2\r\xc7\r\xcc\r\xcf\r\xd4\r" +
-		"\xd9\r\xdf\r\xe2\r\xe8\r\xef\r\xf4\r\xf9\r\xfb\r\x00\x0e\x05\x0e\v\x0e\x11\x0e\x17\x0e\x1d\x0e \x0e*\x0e" +
-		"1\x0e6\x0e;\x0e=\x0e@\x0eE\x0eJ\x0eO\x0eW\x0eZ\x0e\\\x0e^\x0ec\x0ef\x0ei\x0en\x0e" +
-		"t\x0ey\x0e\x7f\x0e\x81\x0e\x84\x0e\x8e\x0e\x96\x0e\x9b\x0e\xa0\x0e\xa5\x0e\xad\x0e\xb3\x0e\xb5\x0e\xb7\x0e\xbc\x0e\xc1\x0e" +
-		"\xc6\x0e\xcb\x0e\xd0\x0e\xd5\x0e\xd7\x0e\xdc\x0e\xe1\x0e\xe6\x0e\xed\x0e\xf3\x0e\xf5\x0e\xfc\x0e\x01\x0f\x03\x0f\b\x0f\x0e\x0f" +
-		"\x13\x0f\x15\x0f\x17\x0f\x1c\x0f!\x0f#\x0f(\x0f.\x0f8\x0f=\x0fB\x0fH\x0fM\x0fP\x0fV\x0fX\x0f" +
-		"]\x0fc\x0fh\x0fo\x0fq\x0fx\x0f}\x0f\x82\x0f\x87\x0f\x8a\x0f\x8f\x0f\x94\x0f\x9e\x0f\xa0\x0f\xa5\x0f\xaa\x0f" +
-		"\xb4\x0f\xb9\x0f\xbc\x0f\xbe\x0f\xc3\x0f\xc9\x0f\xd4\x0f\xdb\x0f\xe0\x0f\xe6\x0f\xe9\x0f\xee\x0f\xf3\x0f\xf8\x0f\xfd\x0f\x02\x10" +
-		"\r\x10\x10\x10\x12\x10\x17\x10\x1c\x10!\x10'\x10,\x101\x106\x109\x10>\x10A\x10F\x10I\x10N\x10" +
-		"S\x10X\x10^\x10d\x10i\x10n\x10y\x10~\x10\x81\x10\x86\x10\x8b\x10\x90\x10\x96\x10\x9b\x10\xa1\x10\xa6\x10" +
-		"\xac\x10\xb1\x10\xbb\x10\xbd\x10\xc2\x10\xc7\x10\xca\x10\xcf\x10\xd1\x10\xd6\x10\xd8\x10\xdb\x10\xdd\x10\xe2\x10\xe7\x10\xea\x10" +
-		"\xef\x10\xf2\x10\xf4\x10\xfb\x10\x00\x11\x05\x11\f\x11\x16\x11\x1e\x11#\x11%\x110\x115\x11:\x11@\x11E\x11" +
-		"J\x11O\x11U\x11[\x11]\x11b\x11d\x11f\x11p\x11r\x11w\x11|\x11\x81\x11\x86\x11\x8d\x11\x92\x11" +
-		"\x97\x11\xa1\x11\xa6\x11\xa8\x11\xaa\x11\xaf\x11\xb1\x11\xb6\x11\xbb\x11\xc0\x11\xc3\x11\xc8\x11\xd2\x11\xd7\x11\xdc\x11\xe1\x11" +
-		"\xe7\x11\xec\x11\xf1\x11\xf6\x11\xf8\x11\xfb\x11\x00\x12\x02\x12\a\x12\x11\x12\x13\x12\x18\x12\x1a\x12\x1f\x12!\x12#\x12" +
-		"(\x12/\x124\x129\x12?\x12B\x12D\x12I\x12N\x12U\x12_\x12a\x12f\x12l\x12q\x12y\x12" +
-		"~\x12\x84\x12",
+		"\x00\x00\x05\x00\a\x00\x13\x00#\x00%\x00'\x007\x00F\x00K\x00Q\x00T\x00V\x00e\x00h\x00m\x00" +
+		"r\x00w\x00z\x00\x7f\x00\x84\x00\x89\x00\x8e\x00\x90\x00\x9c\x00\xa8\x00\xad\x00\xb2\x00\xb7\x00\xc3\x00\xcf\x00\xd5\x00" +
+		"\xdb\x00\xdd\x00\xed\x00\xfa\x00\t\x01\v\x01\x11\x01\x14\x01\x1e\x01*\x01-\x01/\x01;\x01A\x01G\x01J\x01" +
+		"Z\x01b\x01n\x01}\x01\x89\x01\x98\x01\xa7\x01\xaa\x01\xaf\x01\xbe\x01\xca\x01\xd0\x01\xdc\x01\xdf\x01\xf5\x01\x01\x02" +
+		"\r\x02\x13\x02\x19\x02(\x02<\x02H\x02M\x02]\x02b\x02e\x02u\x02\x7f\x02\x84\x02\x89\x02\x8b\x02\x90\x02" +
+		"\x93\x02\x95\x02\x97\x02\x99\x02\x9c\x02\xa8\x02\xb4\x02\xb6\x02\xbc\x02\xc8\x02\xce\x02\xd0\x02\xd5\x02\xda\x02\xdc\x02\xe1\x02" +
+		"\xe4\x02\xf5\x02\x04\x03\x10\x03\x16\x03\"\x03'\x03)\x03,\x031\x033\x036\x039\x03;\x03J\x03O\x03" +
+		"Q\x03V\x03b\x03n\x03}\x03\x89\x03\x8c\x03\x9d\x03\xa0\x03\xb0\x03\xb2\x03\xbe\x03\xc4\x03\xc9\x03\xd0\x03\xd5\x03" +
+		"\xda\x03\xdf\x03\xee\x03\xf1\x03\x00\x04\f\x04\x1d\x04\x1f\x04+\x041\x047\x04<\x04G\x04S\x04U\x04X\x04" +
+		"[\x04^\x04c\x04s\x04x\x04\x88\x04\x8d\x04\x93\x04\x9f\x04\xa2\x04\xa5\x04\xb1\x04\xb3\x04\xbb\x04\xc7\x04\xd3\x04" +
+		"\xd9\x04\xde\x04\xea\x04\xfe\x04\x03\x05\x0f\x05 \x05\"\x05.\x051\x056\x05;\x05G\x05L\x05[\x05^\x05" +
+		"c\x05h\x05k\x05p\x05|\x05\x88\x05\x97\x05\x9d\x05\xa9\x05\xab\x05\xbc\x05\xc8\x05\xce\x05\xd4\x05\xd9\x05\xdb\x05" +
+		"\xe2\x05\xee\x05\xf0\x05\xf3\x05\xf9\x05\xfb\x05\x00\x06\x06\x06\r\x06\x12\x06!\x06&\x065\x06;\x06>\x06A\x06" +
+		"G\x06Q\x06V\x06\\\x06b\x06n\x06z\x06\x86\x06\x8c\x06\x91\x06\x96\x06\x98\x06\x9a\x06\x9d\x06\xa3\x06\xaf\x06" +
+		"\xbb\x06\xcb\x06\xd0\x06\xd5\x06\xd7\x06\xd9\x06\xe9\x06\xeb\x06\xed\x06\xfc\x06\b\a\r\a\x0f\a\x1c\a\"\a$\a" +
+		")\a+\a-\a/\a4\aG\aV\ae\aw\a\x83\a\x85\a\x8b\a\x90\a\x95\a\x9a\a\xa6\a" +
+		"\xb2\a\xb7\a\xc7\a\xd3\a\xdf\a\xee\a\xf4\a\xf6\a\xfb\a\x00\b\x02\b\x05\b\n\b\x0f\b\x1b\b\x1d\b" +
+		" \b&\b2\b8\b;\bG\bS\bU\ba\bm\by\b\x84\b\x90\b\x98\b\xaa\b\xac\b" +
+		"\xae\b\xbd\b\xcb\b\xd0\b\xdc\b\xe8\b\xee\b\xfa\b\x06\t\x19\t\x1e\t#\t/\t2\t>\tA\t" +
+		"F\tU\td\ts\tu\tx\t}\t\x82\t\x93\t\x98\t\x9a\t\x9f\t\xab\t\xb7\t\xc3\t\xc5\t" +
+		"\xd1\t\xd7\t\xe6\t\xf2\t\x01\n\a\n\t\n\x15\n\x1a\n\x1f\n!\n&\n,\n/\n1\n;\n" +
+		"G\nV\nb\ng\ni\no\nu\n\x88\n\x8e\n\x93\n\x98\n\x9e\n\xa1\n\xb0\n\xbc\n\xc1\n" +
+		"\xd4\n\xdf\n\xe5\n\xf1\n\xf7\n\x03\v\x0f\v\x1b\v \v,\v.\v9\v;\v>\v@\vB\v" +
+		"S\vc\vi\vn\vz\v|\v~\v\x81\v\x92\v\x98\v\x9e\v\xa1\v\xb3\v\xbf\v\xce\v\xd1\v" +
+		"\xdd\v\xe9\v\xee\v\xf6\v\xf9\v\xfb\v\x00\f\x06\f\b\f\x17\f\x19\f'\f6\f9\f>\fJ\f" +
+		"Y\f^\fj\fv\f\x82\f\x87\f\x93\f\x96\f\xa2\f\xae\f\xb0\f\xb5\f\xba\f\xcb\f\xcd\f\xcf\f" +
+		"\xd4\f\xd9\f\xf0\f\xf3\f\xf8\f\x04\r\t\r\x15\r!\r#\r1\rA\rD\rX\rg\rm\r" +
+		"o\rq\r}\r\x82\r\x94\r\x9a\r\xa0\r\xac\r\xaf\r\xb5\r\xbb\r\xbd\r\xc3\r\xc8\r\xca\r\xcd\r" +
+		"\xd2\r\xde\r\xe0\r\xe3\r\xe6\r\xf0\r\xfc\r\x03\x0e\x05\x0e\a\x0e\n\x0e\x16\x0e\x1b\x0e \x0e&\x0e(\x0e" +
+		"7\x0e<\x0e?\x0eM\x0eY\x0e_\x0ed\x0es\x0eu\x0ez\x0e\x86\x0e\x9a\x0e\x9f\x0e\xae\x0e\xc2\x0e\xc7\x0e" +
+		"\xd3\x0e\xd8\x0e\xdd\x0e\xe3\x0e\xe8\x0e\xea\x0e\xfe\x0e\n\x0f\x0f\x0f\x1b\x0f!\x0f'\x0f3\x0f?\x0fE\x0fG\x0f" +
+		"M\x0fO\x0f[\x0f`\x0fl\x0ft\x0f\x80\x0f\x91\x0f\x96\x0f\x9b\x0f\x9e\x0f\xb4\x0f\xc4\x0f\xc6\x0f\xcb\x0f\xda\x0f" +
+		"\xe1\x0f\xf7\x0f\xff\x0f\x13\x10\x1f\x10)\x10/\x10>\x10M\x10^\x10c\x10e\x10k\x10m\x10r\x10\x81\x10" +
+		"\x87\x10\x8c\x10\x92\x10\xa2\x10\xb4\x10\xb9\x10\xc3\x10\xcf\x10\xd6\x10\xd9\x10\xdf\x10\xe4\x10\xe9\x10\xf5\x10\x01\x11\x12\x11" +
+		"\x17\x11&\x11,\x11<\x11A\x11M\x11\\\x11j\x11l\x11x\x11z\x11\x80\x11\x8c\x11\x8e\x11\x93\x11\x98\x11" +
+		"\xa8\x11\xb8\x11\xc3\x11\xcf\x11\xdb\x11\xe0\x11\xe2\x11\xee\x11\xf4\x11\xf9\x11\x05\x12\x0f\x12\x1b\x12'\x12*\x120\x12" +
+		"<\x12>\x12J\x12Y\x12_\x12e\x12y\x12\x8a\x12\x8f\x12\x9e\x12\xa3\x12\xa9\x12\xb5\x12\xba\x12\xc6\x12\xcb\x12" +
+		"\xd5\x12\xe4\x12\xea\x12\xf6\x12\xfb\x12\xfe\x12\n\x13\r\x13#\x13/\x13>\x13J\x13P\x13d\x13s\x13y\x13" +
+		"{\x13}\x13\x84\x13\x8a\x13\x8f\x13\x94\x13\xa0\x13\xac\x13\xb8\x13\xbb\x13\xc0\x13\xc6\x13\xcd\x13\xde\x13\xef\x13\xf2\x13" +
+		"\xf4\x13\xf9\x13\b\x14\r\x14\x19\x14\x1e\x14#\x14/\x144\x149\x14H\x14J\x14V\x14Y\x14\\\x14_\x14" +
+		"o\x14t\x14\x80\x14\x82\x14\x92\x14\x94\x14\x99\x14\xa8\x14\xb6\x14\xc2\x14\xce\x14\xd1\x14\xd9\x14\xde\x14\xea\x14\xf8\x14" +
+		"\x04\x15\n\x15\x0f\x15\x14\x15\x17\x15\x1a\x15 \x151\x154\x15C\x15I\x15L\x15O\x15U\x15a\x15f\x15" +
+		"i\x15k\x15q\x15\x81\x15\x86\x15\x8c\x15\x9b\x15\xa0\x15\xa5\x15\xaa\x15\xb6\x15\xc0\x15\xc6\x15\xcc\x15\xd8\x15\xdd\x15" +
+		"\xf1\x15\x00\x16\f\x16\x11\x16\x17\x16\x1d\x16)\x165\x16:\x16?\x16D\x16I\x16T\x16Y\x16\\\x16j\x16" +
+		"m\x16p\x16|\x16\x81\x16\x84\x16\x8e\x16\x93\x16\xa2\x16\xa4\x16\xa9\x16\xaf\x16\xbe\x16\xc3\x16\xc8\x16\xd4\x16\xd9\x16" +
+		"\xde\x16\xe3\x16\xe9\x16\xee\x16\x00\x17\x0e\x17\x1a\x17\x1c\x17!\x17#\x17%\x171\x174\x179\x17>\x17C\x17" +
+		"H\x17T\x17`\x17f\x17k\x17n\x17s\x17x\x17\x7f\x17\x8e\x17\x93\x17\xa9\x17\xb5\x17\xb7\x17\xc3\x17\xcf\x17" +
+		"\xd4\x17\xe0\x17\xe3\x17\xef\x17\xfb\x17\a\x18\x13\x18#\x18%\x185\x18A\x18F\x18S\x18Y\x18^\x18`\x18" +
+		"b\x18n\x18t\x18v\x18\x86\x18\x95\x18\xa4\x18\xb1\x18\xb3\x18\xc2\x18\xd0\x18\xd5\x18\xda\x18\xe6\x18\xf4\x18\xf7\x18" +
+		"\xfa\x18\x00\x19\x03\x19\x13\x19\x1f\x19!\x19&\x19)\x19+\x195\x19G\x19J\x19V\x19[\x19k\x19m\x19" +
+		"s\x19\x7f\x19\x84\x19\x8a\x19\x96\x19\x9b\x19\xa7\x19\xac\x19\xb8\x19\xc7\x19\xcd\x19\xda\x19\xdd\x19\xe9\x19\xeb\x19\xf7\x19" +
+		"\xfc\x19\v\x1a\x17\x1a\x1c\x1a\x1e\x1a \x1a\"\x1a$\x1a0\x1a5\x1a<\x1aA\x1aR\x1aT\x1ac\x1ae\x1a" +
+		"q\x1a}\x1a\x8c\x1a\x9d\x1a\xac\x1a\xaf\x1a\xb4\x1a\xb6\x1a\xc2\x1a\xc7\x1a\xcc\x1a\xd8\x1a\xe4\x1a\xf2\x1a\xf8\x1a\xfb\x1a" +
+		"\xfe\x1a\x0e\x1b\x13\x1b\x18\x1b'\x1b-\x1b9\x1b>\x1bA\x1bM\x1b\\\x1ba\x1bf\x1bk\x1bm\x1bt\x1b" +
+		"z\x1b\x86\x1b\x92\x1b\x98\x1b\x9d\x1b\xa5\x1b\xb3\x1b\xb9\x1b\xc5\x1b\xc7\x1b\xcd\x1b\xd9\x1b\xe4\x1b\xe6\x1b\xeb\x1b\xed\x1b" +
+		"\xf9\x1b\xfe\x1b\r\x1c\x0f\x1c\x1e\x1c.\x1c:\x1cF\x1cH\x1cK\x1cW\x1c\\\x1cb\x1cg\x1cj\x1co\x1c" +
+		"z\x1c}\x1c\x89\x1c\x98\x1c\x9d\x1c\x9f\x1c\xb2\x1c\xbe\x1c\xca\x1c\xd6\x1c\xe5\x1c\xf1\x1c\xfd\x1c\f\x1d\x18\x1d\x1d\x1d" +
+		"*\x1d-\x1d/\x1d>\x1dO\x1dR\x1dW\x1d^\x1dc\x1df\x1dl\x1dq\x1d\x81\x1d\x84\x1d\x93\x1d\xa1\x1d" +
+		"\xad\x1d\xbc\x1d\xc2\x1d\xc5\x1d\xd1\x1d\xdf\x1d\xe1\x1d\xe4\x1d\xf0\x1d\xf2\x1d\xfe\x1d\n\x1e\x0f\x1e\x11\x1e\x14\x1e\x19\x1e" +
+		"(\x1e8\x1e=\x1eB\x1eD\x1eP\x1eU\x1eZ\x1e_\x1ed\x1ep\x1e\x80\x1e\x83\x1e\x93\x1e\x95\x1e\x97\x1e" +
+		"\xa3\x1e\xa6\x1e\xa8\x1e\xaa\x1e\xaf\x1e\xb2\x1e\xc1\x1e\xc7\x1e\xd5\x1e\xda\x1e\xe9\x1e\xeb\x1e\xfc\x1e\v\x1f\x17\x1f\x1c\x1f" +
+		"\x1e\x1f!\x1f-\x1f2\x1fA\x1fQ\x1f`\x1fl\x1fn\x1f}\x1f\x80\x1f\x8c\x1f\x98\x1f\x9d\x1f\xa2\x1f\xae\x1f" +
+		"\xb3\x1f\xc2\x1f\xc8\x1f\xcd\x1f\xd9\x1f\xea\x1f\xf6\x1f\x02 \x05 \x11 \x16 % * ; @ E " +
+		"K Z f k m s \x83 \x86 \x96 \xa2 \xa7 \xad \xbc \xc1 \xcd \xdc " +
+		"\xe1 \xe4 \xf3 \xff \t!\x19!%!(!-!4!9!>!@!L!R!^!" +
+		"k!w!\x83!\x85!\x94!\xa0!\xa5!\xa7!\xb4!\xb9!\xc8!\xcb!",
 	Seeds: "" +
-		"\x05\x00\x12\x00\r\x00\x00\x002\x006\x00\x1a\x00)\x00<\x00u\x00@\x00\x06\x00D\x00\x02\x00\x00\x00\x1f\x00" +
-		"\x82\x00\x00\x00\x00\x00\v\x00>\x00\x00\x01+\x00\"\x00\x9f\x00\x14\x00\x03\x00,\x00\x01\x00\x00\x00\x90\x00\x0e\x00" +
-		"\x01\x00\x02\x00\\\x00\t\x00y\x00)\x00\x1b\x00\x06\x00\x0f\x00\x00\x00/\x00\x06\x00\x13\x00N\x01\x14\x00\x1a\x00" +
-		"\x14\x00\x06\x00\x06\x00\x10\x00\x18\x00/\x00*\x00\x02\x00\xe5\x00\x9b\x00\x00\x00\f\x00\x16\x00\x86\x00\t\x00\x84\x00" +
-		"\xfc\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\xd9\x00\a\x00\x12\x00\x06\x00\x8f\x02\a\x00*\x00\t\x00-\x00\x04\x00" +
-		"\v\x00\x10\x00\x06\x00\x10\x00e\x00\x03\x00,\x00B\x00\x0e\x00*\x00\x89\x01{\x00G\x00\xe5\x00\x19\x00\xc4\x00" +
-		"$\x00\a\x00\x94\x00'\x00`\x00\x1a\x00\x93\x00\r\x01\xdc\x02\x85\x00j\x01H\x00\x05\x01\x1c\x00\x02\x00\n\x00" +
-		"\x04\x00\x03\x00\x00\x00\x11\x00\n\x00\x00\x00\xc8\x00\x04\x00\a\x00\b\x00\x00\x00\x04\x00V\x00'\x03\b\x00]\x00" +
-		"\x8f\x00\x15\x00\x87\x00G\x00 \x00\x91\x00\b\x00`\b\x80\x01\x8b\x00%\x00\x01\x00\x82\x00\f\x00U\x01\x92\x00" +
-		"\x1e\x00\b\x00\x15\x00\x03\x00P\x00\t\x00^\x00&\x01\x10\x00\xba\a.\x00\x15\x00m\x00\x02\x00\x94\x00\x00\x00" +
-		"#\x00&\x01\b\x00\x03\x00\x00\x00\x06\x00;\x00\xee\x00\x04\x00\x11\x00'\x00\x01\x00\x00\x00F\x00j\x008\x00" +
-		"\t\x00\a\x00\xd0\x01\x00\x00\xf3\x00y\x01\xb7\x01\x18\x00\t\x00_\x03J\x00\xb1\x02\x00\x00(\x01\x8e\x00$\x00" +
-		"\x8a\x02\n\x00\xe8\x03\xe6\x04\x1c\x00[\x00\x01\x00\x1a\x00\t\x00B\x00'\x00\x06\x00C\v\x11\x00\x14\x00\x14\x00" +
-		"\xcf\b\x03\x00\x00\x00\x16\x00\x84\x00\x00\x000\x03\n\x00Q\x00L\b{\x02\x13\x00n\x00f\x01X\x00\x82\x0f" +
-		"\xa1\vs\x025\x00\x12\x00\x00\x004\x16\x9e\x00\xc4\x00\x19\x00\x0e\x00\x1d\r\xb5\x03\x10\x00",
+		"\x12\x00\x83\x00\x06\x00\x00\x00\x8d\x00\x01\x009\x00p\x00\f\x00\x02\x00\x03\x00\x02\x00\x03\x00\x12\x00\x11\x00h\x00" +
+		"\x02\x00@\x00\x02\x00\t\x00\x01\x00E\x00T\x00\xcc\x00\x00\x00\x00\x009\x00.\x00\x7f\x00\x06\x00\t\x00\b\x00" +
+		"\x00\x00W\x00\x10\x00\x01\x00\x10\x00\x00\x00!\x00g\x00\x12\x008\x00!\x004\x00\x00\x00\x03\x00\x01\x00\x7f\x01" +
+		"H\x00\x05\x00\x03\x00Z\x01\x03\x00`\x00\x04\x00\x02\x00n\x00\x06\x00N\x00\xd2\x01\x00\x00\x00\x00\x04\x00\b\x00" +
+		"\x00\x00\x00\x00\x0e\x00\x87\x00\xc1\x00\x01\x00B\x00\xa6\x00\x01\x00R\x00V\x00\x90\x00\x00\x00:\x00\b\x00\x05\x00" +
+		"L\x01%\x00\x04\x009\x00\a\x00\f\x00\x01\x00\x03\x00\xe2\x01I\x00i\x00\x13\x00=\x00C\x00\x04\x00\x02\x00" +
+		"\x06\x00B\x003\x00\x14\x00v\x00\r\x00\x00\x00\x92\x01\x16\x00X\x00/\x00+\x01I\x00)\x00\x1b\x00\x85\x00" +
+		"\x88\x00:\x00\xe9\x04/\x008\x00=\x01\x17\x01\x19\x00-\x00\n\x00\x1b\x00\x01\x00\xc2\x00\x04\x00O\x02&\x00" +
+		"\xed\x00\x00\x00\x06\x00F\x00'\x00A\x00\x11\x00\x05\x00#\x00\x01\x00>\x00\x0e\x00\t\x00\x05\x00\x1e\x00\x91\x00" +
+		"\xa0\x00\xab\x012\x007\x04\x99\x00\x8d\x00\xdb\x02\x01\x00\x1b\x01\x9a\x02\x06\x00\xff\x021\x01\x00\x00V\x00\x03\x00" +
+		"\x1d\x00\x00\x00O\x01V\x00\n\x00\x10\x00\x00\x00~\x00|\x03H\x00_\x00=\x00\xb7\x00\x10\x00\x00\x00\x7f\x00" +
+		"\x02\x00\x04\x00\x94\x00H\x00\x02\x00\t\x00\xd7\x00&\x00L\x00\x98\x01]\x00l\x01\x14\x00\x1e\x00\x03\x00\x05\x00" +
+		"\x1c\x01\x10\x00\x06\x00\xc4\x00\x00\x00\x0f\x00\x14\x02&\x00\xef\x03\xd8\x00b\x00\x9a\x03\x00\x00K\x00o\x00\x00\x00" +
+		"\xe5\x05\x00\x00\xf0\x01a\x00\x03\x00\xd8\x02\r\x01\xab\x04\x84\r&\x00x\x03\x00\x00\x05\x00\xae\x04\x11\x00\x01\x00" +
+		"\xe1\x00\xce\t\x06\x02K\x04!\x00[\x05\x12\x00=\x01\xb1\x00\t\x00&\x05U\x01\a\x00\f\x00!\f\b\x00" +
+		"\x84\x021\x05\x7f\x06k\x00\x1f\x00k\x04\x14\x00\xea\x008\x05m\x00;\x05\x03\x00\x1d\x00Q\x00\xc3\f\r\a" +
+		"\x13\x00\x00\x00\x13\x00\x00\x00\x94\x00}\x05\xf4\x00",
 }
 
 var formatsByID = [...]formatIDs{
-	{7, 8, 9, 0},       // saq
-	{7, 8, 9, 0},       // kde
-	{47, 112, 83, 0},   // fr-ML
-	{99, 111, 98, 0},   // fo
-	{29, 30, 86, 0},    // nl-CW
-	{3, 4, 37, 0},      // prg-PL
-	{192, 193, 194, 0}, // ru-UA
-	{7, 8, 9, 0},       // tn
-	{29, 30, 85, 0},    // en-ID
-	{7, 8, 35, 0},      // mi
-	{7, 8, 25, 0},      // xog-UG
-	{166, 167, 168, 0}, // lv-LV
-	{22, 50, 51, 0},    // bn
-	{211, 212, 213, 0}, // so-DJ
-	{105, 106, 107, 0}, // ff-Adlm-SL
-	{29, 155, 85, 0},   // tr-CY
-	{99, 111, 98, 0},   // hr-HR
-	{29, 30, 31, 0},    // az
-	{7, 8, 35, 0},      // shn-MM
-	{208, 209, 210, 0}, // smn
-	{3, 4, 6, 0},       // agq
-	{29, 57, 31, 2},    // de-LU
-	{149, 150, 151, 0}, // ks-IN
-	{136, 137, 138, 0}, // ka-GE
-	{214, 215, 216, 0}, // syr
-	{43, 44, 45, 0},    // bgc-IN
-	{172, 44, 46, 0},   // mr
-	{7, 8, 9, 0},       // en-TZ
-	{47, 112, 83, 0},   // fr-DZ
-	{7, 8, 9, 0},       // gd
-	{52, 53, 54, 0},    // hi-IN
-	{38, 42, 40, 0},    // hu
-	{172, 176, 177, 0}, // ne-NP
-	{29, 57, 31, 0},    // ro
-	{7, 8, 9, 0},       // en-FK
-	{7, 8, 9, 0},       // en-SD
-	{80, 81, 82, 0},    // ee
-	{149, 150, 151, 0}, // ks-Arab-IN
-	{52, 53, 54, 0},    // xnr-IN
-	{7, 8, 35, 0},      // bo-CN
-	{7, 8, 35, 0},      // za
-	{13, 14, 15, 0},    // ar
-	{7, 8, 9, 0},       // en-SH
-	{7, 8, 35, 0},      // ks-Deva
-	{121, 122, 123, 0}, // gsw-FR
-	{108, 109, 110, 0}, // fi
-	{74, 75, 76, 0},    // khq
-	{7, 8, 9, 0},       // en-IM
-	{7, 8, 35, 0},      // quc
-	{152, 153, 154, 0}, // sv-FI
-	{121, 122, 123, 0}, // gsw-LI
-	{29, 30, 31, 0},    // sr-Latn-ME
-	{7, 8, 9, 0},       // saq-KE
-	{113, 114, 159, 0}, // lmo-IT
-	{38, 42, 40, 0},    // pl-PL
-	{29, 30, 31, 0},    // is-IS
-	{52, 8, 54, 0},     // kxv-Orya
-	{7, 8, 35, 0},      // mi-NZ
-	{101, 102, 104, 0}, // fa-AF
-	{7, 8, 35, 0},      // quc-GT
-	{47, 112, 83, 0},   // fr-NE
-	{29, 57, 31, 0},    // da-DK
-	{7, 8, 9, 0},       // ceb-PH
-	{99, 111, 98, 0},   // fo-DK
-	{29, 30, 56, 0},    // nnh
-	{7, 8, 9, 0},       // en-ZM
-	{214, 215, 216, 0}, // syr-SY
-	{7, 8, 9, 0},       // en-GM
-	{47, 84, 83, 3},    // en-FR
-	{231, 232, 233, 0}, // uz-Cyrl
-	{0, 1, 2, 0},       // ady-JO
-	{7, 8, 9, 0},       // sn-ZW
-	{7, 8, 9, 0},       // guz-KE
-	{7, 8, 9, 0},       // ug
-	{149, 150, 163, 0}, // uz-Arab-AF
-	{29, 30, 56, 0},    // yrl-CO
-	{47, 48, 49, 0},    // blo-BJ
-	{7, 8, 9, 0},       // zu
-	{152, 153, 154, 0}, // se
-	{7, 8, 9, 0},       // en-US
-	{16, 17, 18, 0},    // ar-IL
-	{7, 8, 35, 0},      // za-CN
-	{7, 8, 9, 0},       // st
-	{7, 8, 9, 0},       // en-BB
-	{7, 8, 9, 0},       // en-MO
-	{7, 8, 9, 0},       // gv-IM
-	{7, 8, 35, 0},      // gaa-GH
-	{3, 36, 37, 0},     // dua-CM
-	{127, 128, 129, 0}, // hy
-	{105, 106, 107, 0}, // ff-Adlm-GH
-	{3, 36, 37, 0},     // bas
-	{88, 130, 90, 7},   // it-VA
-	{7, 8, 35, 0},      // shn
-	{7, 8, 25, 0},      // asa
-	{7, 8, 9, 0},       // mas
-	{7, 8, 9, 0},       // ja-JP
-	{3, 4, 37, 0},      // ff-Latn-GM
-	{29, 30, 31, 0},    // el-GR
-	{156, 157, 158, 0}, // ky
-	{7, 8, 9, 0},       // en-KN
-	{7, 8, 41, 0},      // lg-UG
-	{7, 8, 41, 0},      // km-KH
-	{7, 8, 9, 0},       // en-KY
-	{7, 8, 9, 0},       // en-AS
-	{29, 30, 91, 0},    // es-VE
-	{7, 8, 9, 0},       // si
-	{47, 112, 83, 0},   // fr-BL
-	{113, 114, 159, 0}, // wae
-	{29, 57, 31, 0},    // hsb
-	{7, 8, 9, 0},       // en-IO
-	{7, 8, 9, 0},       // en-TT
-	{7, 8, 9, 0},       // es-NI
-	{16, 17, 18, 0},    // ar-TD
-	{29, 155, 31, 0},   // ku-Latn-SY
-	{29, 30, 86, 0},    // nl
-	{7, 8, 9, 0},       // en-JM
-	{7, 8, 9, 0},       // en-CX
-	{29, 57, 31, 0},    // nds-DE
-	{7, 8, 9, 0},       // guz
-	{3, 4, 6, 0},       // shi-Latn
-	{77, 78, 79, 0},    // dz
-	{29, 30, 31, 0},    // bs-BA
-	{7, 8, 9, 0},       // bem
-	{26, 27, 28, 0},    // ast-ES
-	{52, 8, 54, 0},     // kxv-Deva
-	{7, 8, 9, 0},       // en-TK
-	{29, 57, 31, 0},    // dsb-DE
-	{223, 4, 224, 0},   // tok-001
-	{7, 8, 9, 0},       // zh-Hans-MO
-	{235, 236, 237, 0}, // yue
-	{3, 4, 37, 0},      // prg
-	{3, 36, 37, 0},     // bua-RU
-	{202, 203, 204, 0}, // sd-PK
-	{29, 30, 56, 0},    // fur-IT
-	{178, 179, 180, 0}, // nqo-GN
-	{29, 30, 56, 0},    // ms-BN
-	{29, 30, 31, 3},    // en-ES
-	{7, 8, 9, 0},       // es-BZ
-	{7, 8, 9, 0},       // si-LK
-	{52, 8, 54, 0},     // te
-	{29, 30, 56, 0},    // kkj
-	{7, 8, 9, 0},       // en-VU
-	{199, 200, 201, 0}, // sat-IN
-	{7, 8, 9, 0},       // sn
-	{10, 11, 12, 0},    // am
-	{7, 8, 35, 0},      // ha
-	{38, 42, 40, 11},   // pt-CV
-	{47, 112, 83, 0},   // fr-GN
-	{99, 111, 98, 0},   // hr
-	{47, 84, 87, 0},    // eo
-	{3, 4, 37, 0},      // ksf
-	{16, 17, 18, 0},    // ar-DJ
-	{29, 30, 164, 0},   // seh-MZ
-	{7, 8, 9, 0},       // kln-KE
-	{182, 183, 184, 0}, // os-RU
-	{7, 116, 35, 0},    // qu-PE
-	{7, 8, 35, 0},      // ha-GH
-	{29, 30, 85, 0},    // mua
-	{7, 8, 9, 0},       // om-KE
-	{3, 4, 6, 0},       // shi
-	{7, 8, 9, 0},       // en-JE
-	{7, 116, 35, 0},    // qu
-	{47, 84, 188, 0},   // rm
-	{7, 8, 41, 0},      // lg
-	{3, 4, 37, 0},      // ff-Latn-LR
-	{152, 153, 154, 0}, // se-FI
-	{29, 30, 31, 0},    // vi
-	{7, 8, 9, 0},       // en-MT
-	{29, 30, 31, 3},    // en-PL
-	{7, 8, 9, 0},       // en-GG
-	{7, 8, 9, 0},       // kln
-	{7, 8, 9, 0},       // es-GT
-	{7, 8, 9, 0},       // en-MH
-	{170, 50, 171, 0},  // mni
-	{3, 36, 37, 0},     // tt
-	{52, 8, 54, 0},     // te-IN
-	{7, 8, 9, 0},       // en-SX
-	{205, 206, 207, 0}, // sl
-	{235, 236, 237, 0}, // zh-Hant
-	{58, 59, 60, 0},    // ccp-IN
-	{105, 106, 107, 0}, // ff-Adlm-GW
-	{7, 8, 9, 0},       // cgg-UG
-	{29, 30, 31, 0},    // sr-Cyrl-RS
-	{52, 53, 54, 0},    // pa-Guru-IN
-	{3, 4, 37, 0},      // ff-Latn-GW
-	{47, 112, 83, 0},   // fr-BJ
-	{3, 36, 37, 3},     // en-SE
-	{143, 144, 145, 0}, // kk-Cyrl
-	{52, 8, 9, 0},      // ml
-	{7, 8, 25, 3},      // en-150
-	{7, 8, 9, 0},       // en-001
-	{29, 30, 56, 0},    // kkj-CM
-	{172, 176, 177, 0}, // ne
-	{152, 153, 154, 0}, // nb
-	{29, 30, 31, 0},    // az-Latn-AZ
-	{52, 8, 54, 0},     // kok
-	{3, 4, 37, 0},      // ff-SN
-	{7, 8, 35, 0},      // kek
-	{74, 75, 76, 0},    // ses
-	{52, 8, 54, 0},     // kok-IN
-	{7, 8, 41, 0},      // ksb-TZ
-	{3, 4, 37, 3},      // en-SK
-	{7, 8, 165, 0},     // luy
-	{58, 59, 60, 0},    // ccp
-	{7, 8, 9, 0},       // vai-LR
-	{7, 8, 9, 0},       // zh-Hans-SG
-	{7, 8, 35, 0},      // bo-IN
-	{7, 8, 9, 0},       // cy-GB
-	{3, 4, 37, 0},      // tg-TJ
-	{3, 36, 56, 0},     // de-AT
-	{235, 236, 237, 0}, // zh-Hant-HK
-	{29, 57, 31, 0},    // fr-LU
-	{3, 4, 6, 0},       // shi-Latn-MA
-	{38, 42, 40, 0},    // sq
-	{70, 71, 72, 0},    // de-CH
-	{149, 150, 163, 0}, // lrc-IQ
-	{105, 106, 107, 0}, // ff-Adlm-NE
-	{29, 57, 31, 0},    // de-BE
-	{29, 57, 164, 0},   // rn-BI
-	{172, 176, 195, 0}, // sa-IN
-	{38, 42, 40, 0},    // bg
-	{7, 8, 9, 0},       // en-KE
-	{7, 8, 9, 0},       // haw-US
-	{7, 8, 9, 0},       // ko
-	{7, 8, 35, 0},      // shn-TH
-	{152, 153, 154, 0}, // lt
-	{29, 30, 91, 0},    // sg
-	{47, 112, 83, 0},   // fr-YT
-	{7, 8, 9, 0},       // mer-KE
-	{189, 190, 191, 0}, // ru-BY
-	{7, 8, 9, 0},       // th
-	{7, 8, 9, 0},       // en-UG
-	{121, 122, 123, 0}, // gsw-CH
-	{7, 8, 35, 0},      // bal-Latn
-	{7, 8, 35, 0},      // sw
-	{38, 42, 40, 0},    // bg-BG
-	{47, 84, 83, 3},    // en-GE
-	{3, 36, 37, 0},     // sk-SK
-	{7, 8, 9, 0},       // en-PR
-	{29, 155, 31, 0},   // ku-Latn
-	{217, 218, 219, 0}, // tk
-	{220, 221, 222, 0}, // to-TO
-	{16, 17, 18, 0},    // ar-ER
-	{32, 33, 34, 0},    // ba-RU
-	{29, 30, 31, 0},    // sr-Latn-XK
-	{7, 8, 9, 0},       // ak
-	{29, 30, 31, 0},    // lld-IT
-	{38, 42, 40, 10},   // pt-MO
-	{52, 8, 54, 0},     // kxv-Orya-IN
-	{16, 17, 18, 0},    // ar-QA
-	{38, 42, 132, 0},   // ie-EE
-	{0, 1, 2, 0},       // ady-TR
-	{7, 8, 35, 0},      // suz-Sunu-NP
-	{7, 8, 9, 0},       // en-BS
-	{7, 8, 9, 0},       // yo-BJ
-	{3, 36, 37, 0},     // bua
-	{29, 30, 86, 0},    // nl-BE
-	{228, 229, 230, 0}, // uz
-	{7, 8, 35, 0},      // mgo
-	{7, 8, 9, 0},       // en-AU
-	{7, 8, 35, 0},      // en-MV
-	{52, 8, 9, 0},      // ml-IN
-	{29, 30, 31, 0},    // vmw
-	{7, 8, 9, 0},       // en-WS
-	{88, 89, 90, 0},    // es-EA
-	{149, 150, 163, 0}, // pa-Arab
-	{80, 81, 82, 0},    // ee-TG
-	{88, 130, 90, 7},   // it
-	{29, 30, 56, 0},    // es-UY
-	{139, 140, 141, 0}, // kbd-RU
-	{19, 20, 21, 0},    // ar-TN
-	{7, 8, 9, 0},       // vun
-	{105, 106, 107, 0}, // ff-Adlm-LR
-	{7, 8, 9, 0},       // en-BZ
-	{7, 8, 9, 0},       // tn-BW
-	{143, 144, 145, 0}, // kk-KZ
-	{29, 155, 85, 0},   // tr
-	{38, 42, 40, 10},   // pt-GW
-	{29, 30, 85, 0},    // id-ID
-	{7, 8, 25, 0},      // xog
-	{7, 8, 9, 0},       // en-IE
-	{74, 75, 234, 0},   // xh-ZA
-	{7, 8, 9, 0},       // es-MX
-	{3, 4, 37, 0},      // yav-CM
-	{7, 8, 9, 0},       // en-VI
-	{152, 153, 154, 0}, // nb-SJ
-	{7, 8, 9, 0},       // vai-Latn-LR
-	{38, 42, 132, 0},   // ie
-	{29, 57, 31, 0},    // nds-NL
-	{7, 8, 9, 0},       // dav
-	{7, 8, 9, 0},       // zh-Hans
-	{7, 8, 9, 0},       // kam
-	{152, 153, 154, 0}, // ksh
-	{29, 30, 31, 0},    // ln-AO
-	{7, 8, 9, 0},       // ms-MY
-	{220, 221, 222, 0}, // to
-	{208, 209, 210, 0}, // smn-FI
-	{7, 8, 9, 0},       // en-BM
-	{29, 57, 31, 0},    // ro-RO
-	{29, 30, 31, 0},    // sr-Cyrl-BA
-	{7, 8, 35, 0},      // und
-	{29, 30, 56, 0},    // wo-SN
-	{170, 50, 171, 0},  // mni-IN
-	{7, 8, 9, 0},       // ko-KR
-	{7, 8, 9, 0},       // en-BI
-	{3, 4, 37, 3},      // en-LT
-	{7, 8, 9, 0},       // en-SB
-	{149, 150, 151, 0}, // ks-Arab
-	{47, 112, 83, 0},   // fr-MF
-	{7, 8, 9, 0},       // haw
-	{43, 44, 45, 0},    // bgc
-	{7, 8, 9, 0},       // nd
-	{47, 112, 83, 0},   // fr
-	{52, 8, 54, 0},     // kxv-Latn-IN
-	{3, 4, 37, 9},      // pt-AO
-	{29, 57, 31, 0},    // de-IT
-	{196, 197, 198, 0}, // sah
-	{235, 236, 237, 0}, // yue-Hant-HK
-	{7, 8, 9, 0},       // en-GI
-	{7, 8, 35, 0},      // bal-Latn-PK
-	{3, 36, 37, 6},     // gl-ES
-	{7, 8, 9, 0},       // vai
-	{29, 57, 31, 1},    // ca-FR
-	{3, 4, 5, 0},       // es-CR
-	{238, 239, 240, 0}, // yue-Hans
-	{64, 65, 66, 0},    // ckb
-	{3, 36, 37, 0},     // cs-CZ
-	{16, 17, 18, 0},    // ar-OM
-	{7, 8, 9, 0},       // cop-EG
-	{16, 17, 18, 0},    // ar-KW
-	{173, 174, 175, 0}, // my-MM
-	{3, 36, 37, 0},     // br-FR
-	{139, 140, 141, 0}, // kbd
-	{74, 75, 225, 0},   // tyv
-	{7, 8, 9, 0},       // ko-KP
-	{139, 140, 141, 0}, // kbd-TR
-	{113, 114, 159, 0}, // lmo
-	{7, 8, 41, 0},      // bez
-	{3, 4, 37, 0},      // szl
-	{88, 130, 90, 7},   // it-SM
-	{29, 30, 164, 0},   // lu
-	{47, 84, 188, 0},   // rm-CH
-	{29, 30, 85, 0},    // mua-CM
-	{29, 30, 31, 0},    // el-CY
-	{101, 102, 103, 0}, // fa
-	{7, 8, 9, 0},       // en-LR
-	{52, 8, 9, 0},      // or-IN
-	{7, 8, 9, 0},       // en-CC
-	{29, 57, 31, 0},    // hsb-DE
-	{7, 8, 9, 0},       // en-GY
-	{29, 30, 31, 0},    // sr-Cyrl-ME
-	{3, 4, 37, 0},      // ksf-CM
-	{7, 8, 9, 0},       // en-UM
-	{7, 8, 9, 0},       // bm-ML
-	{152, 153, 154, 0}, // se-SE
-	{7, 8, 9, 0},       // kw-GB
-	{47, 112, 83, 0},   // fr-WF
-	{47, 112, 83, 0},   // fr-GQ
-	{211, 212, 213, 0}, // so-KE
-	{3, 4, 37, 0},      // dyo
-	{7, 8, 9, 0},       // en-GB
-	{7, 8, 9, 0},       // vai-Vaii
-	{43, 44, 45, 0},    // raj
-	{3, 181, 6, 0},     // oc
-	{7, 8, 9, 0},       // zh-Hans-MY
-	{156, 157, 158, 0}, // ky-KG
-	{202, 203, 204, 0}, // sd
-	{0, 1, 2, 0},       // ady-RU
-	{29, 57, 31, 0},    // de
-	{3, 36, 37, 0},     // dua
-	{47, 112, 83, 0},   // fr-GP
-	{29, 30, 56, 0},    // yrl-BR
-	{3, 36, 37, 0},     // tt-RU
-	{7, 8, 35, 0},      // nso
-	{7, 8, 9, 0},       // es-PR
-	{7, 116, 25, 0},    // fr-RW
-	{3, 4, 37, 0},      // tzm
-	{7, 8, 9, 0},       // en-NA
-	{38, 42, 40, 10},   // pt-LU
-	{7, 8, 9, 0},       // en-PW
-	{70, 71, 73, 0},    // de-LI
-	{52, 53, 54, 0},    // gu-IN
-	{7, 8, 9, 0},       // nd-ZW
-	{47, 112, 83, 0},   // fr-MR
-	{3, 4, 5, 0},       // en-ZA
-	{7, 8, 9, 0},       // en-CY
-	{88, 130, 90, 7},   // it-IT
-	{29, 30, 86, 0},    // es-PY
-	{3, 4, 37, 0},      // tg
-	{29, 30, 56, 0},    // jv-ID
-	{3, 181, 6, 0},     // oc-ES
-	{29, 30, 31, 0},    // bs
-	{29, 30, 31, 0},    // lld
-	{105, 106, 107, 0}, // ff-Adlm-NG
-	{52, 8, 54, 0},     // kxv-IN
-	{3, 4, 37, 0},      // ff-Latn-GN
-	{29, 30, 31, 0},    // lij-IT
-	{3, 4, 6, 0},       // shi-MA
-	{7, 8, 9, 0},       // doi
-	{7, 8, 9, 0},       // naq
-	{16, 17, 18, 0},    // ar-KM
-	{7, 8, 9, 0},       // en-TC
-	{29, 30, 31, 0},    // bs-Cyrl-BA
-	{105, 106, 107, 0}, // ff-Adlm-GN
-	{101, 102, 103, 0}, // fa-IR
-	{124, 125, 126, 0}, // he
-	{7, 8, 35, 0},      // gaa
-	{61, 62, 63, 0},    // ce-RU
-	{149, 150, 163, 0}, // pa-Arab-PK
-	{47, 84, 87, 0},    // vec-IT
-	{74, 75, 76, 0},    // khq-ML
-	{7, 8, 9, 0},       // en-NG
-	{7, 8, 9, 0},       // ak-GH
-	{47, 112, 83, 0},   // fr-PM
-	{7, 8, 35, 0},      // lag-TZ
-	{88, 89, 90, 0},    // es-ES
-	{22, 50, 51, 0},    // bn-BD
-	{3, 36, 37, 0},     // cs
-	{7, 8, 9, 0},       // en-PG
-	{64, 65, 66, 0},    // ckb-IR
-	{7, 8, 35, 0},      // bo
-	{3, 4, 37, 0},      // nmg
-	{29, 30, 56, 0},    // wo
-	{160, 161, 162, 0}, // lo-LA
-	{7, 8, 41, 0},      // rwk-TZ
-	{7, 8, 9, 0},       // en-AI
-	{29, 30, 56, 0},    // yrl-VE
-	{52, 8, 54, 0},     // kxv-Deva-IN
-	{172, 176, 195, 0}, // sa
-	{7, 8, 9, 0},       // jmc
-	{99, 111, 98, 0},   // fo-FO
-	{29, 30, 31, 0},    // bs-Latn-BA
-	{29, 30, 85, 0},    // su-ID
-	{16, 17, 18, 0},    // ar-BH
-	{22, 23, 24, 0},    // as
-	{29, 57, 31, 0},    // lb-LU
-	{29, 30, 31, 0},    // az-Cyrl-AZ
-	{29, 30, 31, 0},    // sr-Latn-BA
-	{7, 8, 9, 0},       // en-AE
-	{7, 8, 9, 0},       // es-419
-	{3, 4, 37, 0},      // ff-Latn-SN
-	{47, 112, 83, 0},   // fr-CM
-	{3, 4, 37, 0},      // szl-PL
-	{47, 112, 83, 0},   // fr-NC
-	{7, 8, 9, 0},       // ms
-	{3, 181, 6, 0},     // oc-FR
-	{29, 30, 85, 0},    // es-BO
-	{235, 236, 237, 0}, // yue-Hant-CN
-	{29, 30, 31, 0},    // is
-	{3, 4, 5, 0},       // af-NA
-	{32, 33, 34, 0},    // ba
-	{38, 42, 40, 0},    // sq-AL
-	{149, 150, 163, 0}, // mzn
-	{7, 8, 9, 0},       // en-MY
-	{47, 112, 83, 0},   // fr-TD
-	{152, 153, 154, 0}, // no
-	{7, 8, 9, 0},       // en-TO
-	{16, 17, 18, 0},    // ar-MR
-	{7, 8, 9, 0},       // en-SZ
-	{134, 135, 133, 7}, // it-CH
-	{7, 8, 9, 0},       // dav-KE
-	{16, 17, 18, 0},    // ar-IQ
-	{29, 30, 86, 3},    // en-NL
-	{29, 30, 56, 0},    // scn
-	{124, 226, 227, 0}, // ur-PK
-	{3, 4, 37, 3},      // en-UA
-	{3, 4, 37, 0},      // ff
-	{16, 17, 18, 0},    // ar-LB
-	{29, 30, 56, 0},    // kgp-BR
-	{7, 8, 35, 0},      // lag
-	{38, 39, 40, 0},    // be-tarask
-	{3, 36, 37, 0},     // bas-CM
-	{3, 4, 37, 8},      // kea-CV
-	{7, 8, 9, 0},       // en-AG
-	{99, 100, 98, 5},   // eu-ES
-	{47, 84, 87, 0},    // vec
-	{118, 119, 120, 0}, // ga-IE
-	{16, 17, 18, 0},    // ar-SY
-	{7, 8, 35, 0},      // sd-Deva-IN
-	{7, 8, 9, 0},       // en-LC
-	{52, 8, 54, 0},     // kxv-Latn
-	{7, 8, 9, 0},       // om-ET
-	{88, 89, 90, 0},    // es-PH
-	{52, 53, 35, 0},    // ta
-	{211, 212, 213, 0}, // so-ET
-	{7, 8, 41, 0},      // km
-	{47, 112, 83, 0},   // fr-VU
-	{16, 17, 18, 0},    // ar-JO
-	{3, 4, 5, 0},       // af
-	{29, 155, 31, 0},   // ku-TR
-	{3, 4, 37, 0},      // ewo-CM
-	{52, 53, 54, 0},    // hi-Latn-IN
-	{3, 4, 37, 0},      // ff-Latn-GH
-	{152, 153, 154, 0}, // ksh-DE
-	{47, 112, 83, 0},   // fr-MG
-	{7, 8, 9, 0},       // st-ZA
-	{182, 183, 184, 0}, // os
-	{29, 155, 31, 0},   // ku
-	{7, 8, 9, 0},       // es-PA
-	{52, 8, 54, 0},     // kok-Deva
-	{29, 57, 31, 0},    // de-DE
-	{7, 8, 9, 0},       // en-GD
-	{7, 8, 9, 0},       // zh-Hans-HK
-	{3, 36, 37, 0},     // sk
-	{47, 84, 87, 0},    // eo-001
-	{52, 53, 55, 0},    // brx
-	{7, 8, 9, 0},       // chr-US
-	{29, 30, 56, 0},    // fur
-	{146, 147, 148, 0}, // kk-Arab
-	{47, 48, 49, 0},    // blo
-	{29, 155, 85, 0},   // tr-TR
-	{19, 20, 21, 0},    // ar-LY
-	{29, 30, 31, 0},    // ln-CG
-	{29, 30, 56, 0},    // es-CO
-	{95, 96, 94, 4},    // et-EE
-	{7, 8, 9, 0},       // en-NZ
-	{29, 30, 117, 0},   // fy-NL
-	{52, 53, 55, 0},    // brx-IN
-	{29, 30, 56, 0},    // scn-IT
-	{7, 8, 9, 0},       // en-MS
-	{47, 112, 83, 0},   // fr-GA
-	{47, 112, 83, 0},   // fr-MU
-	{29, 30, 56, 0},    // mgh-MZ
-	{29, 30, 31, 0},    // az-Cyrl
-	{47, 112, 83, 0},   // fr-SY
-	{7, 8, 9, 0},       // mt
-	{47, 112, 83, 0},   // fr-CI
-	{67, 68, 69, 0},    // cv-RU
-	{7, 8, 9, 0},       // es-HN
-	{29, 30, 31, 0},    // sr-RS
-	{58, 59, 60, 0},    // ccp-BD
-	{29, 57, 31, 1},    // ca-ES-valencia
-	{7, 8, 9, 0},       // vun-TZ
-	{149, 150, 163, 0}, // ps-AF
-	{7, 8, 35, 0},      // sw-TZ
-	{3, 4, 37, 8},      // kea
-	{189, 190, 191, 0}, // ru-MD
-	{7, 8, 35, 0},      // mai-IN
-	{29, 57, 31, 0},    // da-GL
-	{29, 57, 91, 0},    // kl-GL
-	{29, 57, 31, 3},    // en-DE
-	{29, 30, 31, 0},    // el
-	{7, 8, 9, 0},       // ti
-	{47, 112, 83, 0},   // fr-SN
-	{7, 8, 9, 0},       // en-CK
-	{7, 8, 9, 0},       // teo-UG
-	{7, 8, 9, 0},       // en-FM
-	{7, 8, 9, 0},       // tn-ZA
-	{3, 4, 37, 0},      // ff-Latn-BF
-	{7, 8, 35, 0},      // csw
-	{152, 153, 154, 0}, // nn-NO
-	{7, 8, 35, 0},      // ta-MY
-	{235, 236, 237, 0}, // yue-HK
-	{3, 4, 37, 0},      // ff-Latn-NE
-	{29, 30, 31, 0},    // sr
-	{29, 30, 56, 0},    // es-AR
-	{7, 8, 35, 0},      // mg-MG
-	{7, 8, 9, 0},       // st-LS
-	{29, 30, 31, 0},    // sr-Latn-RS
-	{7, 8, 9, 0},       // zu-ZA
-	{7, 8, 9, 0},       // ig-NG
-	{149, 150, 163, 0}, // lrc
-	{29, 30, 85, 0},    // id
-	{29, 30, 31, 3},    // en-IT
-	{29, 30, 117, 0},   // fy
-	{7, 8, 9, 0},       // teo-KE
-	{149, 150, 151, 0}, // ur-IN
-	{29, 30, 85, 0},    // su-Latn-ID
-	{38, 42, 40, 10},   // pt-TL
-	{74, 75, 76, 0},    // twq
-	{29, 30, 31, 0},    // ln
-	{7, 8, 35, 0},      // yi
-	{64, 65, 66, 0},    // ckb-IQ
-	{74, 75, 169, 0},   // mfe
-	{29, 30, 56, 0},    // jgo
-	{16, 17, 18, 0},    // ar-SA
-	{7, 8, 35, 0},      // ha-NG
-	{228, 229, 230, 0}, // uz-Latn-UZ
-	{7, 8, 9, 0},       // mas-KE
-	{189, 190, 191, 0}, // ru-KG
-	{29, 30, 31, 0},    // ln-CF
-	{29, 57, 31, 0},    // da
-	{47, 112, 83, 0},   // fr-FR
-	{136, 137, 138, 0}, // ka
-	{7, 8, 9, 0},       // en-SL
-	{7, 8, 9, 0},       // vai-Latn
-	{43, 44, 46, 0},    // bho
-	{7, 8, 9, 0},       // en-GH
-	{172, 44, 46, 0},   // mr-IN
-	{202, 203, 204, 0}, // sd-Arab-PK
-	{3, 36, 37, 6},     // gl
-	{7, 8, 35, 0},      // ta-SG
-	{149, 150, 163, 0}, // ps
-	{7, 8, 35, 0},      // suz-Sunu
-	{7, 8, 9, 0},       // kde-TZ
-	{3, 4, 37, 0},      // tzm-MA
-	{105, 106, 107, 0}, // ff-Adlm-MR
-	{3, 4, 37, 0},      // nmg-CM
-	{7, 8, 9, 0},       // en-KI
-	{7, 8, 9, 0},       // en-DG
-	{29, 57, 31, 0},    // ro-MD
-	{16, 17, 18, 0},    // ar-SO
-	{214, 215, 216, 0}, // syr-IQ
-	{235, 236, 237, 0}, // zh-Hant-MO
-	{29, 57, 164, 0},   // rn
-	{52, 53, 35, 0},    // ta-IN
-	{88, 89, 92, 0},    // es-GQ
-	{7, 8, 9, 0},       // fil-PH
-	{3, 4, 37, 0},      // ewo
-	{29, 30, 56, 0},    // yrl
-	{38, 42, 40, 10},   // pt-PT
-	{211, 212, 213, 0}, // so-SO
-	{47, 112, 83, 0},   // fr-BE
-	{7, 8, 9, 0},       // nus-SS
-	{29, 30, 86, 0},    // nl-BQ
-	{7, 8, 35, 0},      // nso-ZA
-	{7, 8, 9, 0},       // jmc-TZ
-	{16, 17, 18, 0},    // ar-SS
-	{3, 4, 37, 0},      // ff-Latn-SL
-	{7, 8, 9, 0},       // chr
-	{47, 112, 83, 0},   // fr-DJ
-	{3, 4, 6, 0},       // kab
-	{160, 161, 162, 0}, // lo
-	{7, 8, 9, 0},       // ko-CN
+	{7, 166, 54, 0},    // qu-PE
 	{7, 8, 9, 0},       // cy
-	{3, 4, 37, 3},      // en-EE
-	{7, 8, 9, 0},       // en-DM
-	{3, 4, 37, 0},      // ff-Latn-MR
-	{29, 57, 31, 1},    // ca-IT
-	{29, 30, 91, 0},    // es-CL
-	{29, 30, 85, 0},    // su
-	{74, 75, 169, 0},   // mfe-MU
-	{3, 4, 37, 3},      // en-PT
-	{52, 8, 54, 0},     // kok-Latn-IN
-	{3, 4, 6, 0},       // shi-Tfng-MA
-	{7, 8, 9, 0},       // ti-ER
-	{7, 8, 9, 0},       // en-PN
-	{7, 8, 9, 0},       // gd-GB
-	{52, 53, 54, 0},    // en-IN
-	{29, 30, 31, 0},    // sr-Cyrl
-	{67, 68, 69, 0},    // cv
-	{29, 30, 31, 0},    // el-polyton
-	{152, 153, 154, 0}, // nn
-	{7, 8, 35, 0},      // mn
-	{47, 112, 83, 0},   // fr-PF
-	{152, 153, 154, 0}, // nb-NO
-	{7, 8, 9, 0},       // en-NF
-	{7, 8, 35, 0},      // sw-KE
-	{29, 30, 56, 0},    // mgh
-	{7, 8, 9, 0},       // en-BW
-	{7, 8, 9, 0},       // nyn-UG
-	{7, 8, 35, 0},      // kek-GT
-	{7, 8, 35, 0},      // ha-NE
-	{22, 23, 24, 0},    // as-IN
-	{7, 8, 9, 0},       // ki-KE
-	{29, 30, 31, 0},    // sc-IT
-	{3, 4, 37, 0},      // ff-Latn-CM
-	{170, 50, 171, 0},  // mni-Beng-IN
-	{118, 119, 120, 0}, // ga-GB
-	{7, 8, 9, 0},       // kw
-	{7, 8, 9, 0},       // zh-Hans-CN
-	{52, 8, 54, 0},     // kxv-Telu
-	{7, 8, 41, 0},      // rwk
-	{7, 8, 41, 0},      // ksb
-	{47, 112, 83, 0},   // fr-BF
-	{52, 8, 54, 0},     // kxv-Telu-IN
-	{29, 30, 31, 0},    // sc
-	{3, 4, 37, 0},      // ff-Latn-NG
-	{52, 8, 54, 0},     // kok-Deva-IN
-	{7, 8, 41, 0},      // luo
-	{29, 30, 91, 0},    // sg-CF
-	{3, 4, 37, 0},      // dyo-SN
-	{7, 8, 9, 0},       // kam-KE
-	{7, 8, 35, 0},      // mgo-CM
-	{223, 4, 224, 0},   // tok
-	{7, 8, 9, 0},       // en-CA
-	{7, 8, 9, 0},       // es-US
-	{74, 75, 76, 0},    // dje
-	{29, 30, 31, 3},    // en-SI
-	{7, 8, 9, 0},       // en-ZW
-	{29, 57, 31, 0},    // dsb
-	{7, 8, 9, 0},       // cgg
-	{29, 30, 31, 0},    // bs-Cyrl
-	{95, 96, 94, 4},    // et
-	{152, 153, 154, 0}, // lt-LT
-	{38, 42, 40, 0},    // sq-XK
-	{7, 8, 9, 0},       // mas-TZ
-	{7, 8, 9, 0},       // pcm
-	{26, 27, 28, 0},    // ast
-	{7, 8, 9, 0},       // naq-NA
-	{29, 57, 31, 0},    // mk
-	{7, 8, 35, 0},      // es-PE
-	{13, 14, 15, 0},    // ar-AE
-	{3, 36, 37, 3},     // en-NO
-	{7, 8, 9, 0},       // en-CM
-	{7, 8, 35, 0},      // ks-Deva-IN
-	{166, 167, 168, 0}, // lv
-	{7, 8, 9, 0},       // fil
-	{7, 116, 35, 0},    // qu-EC
-	{3, 4, 37, 0},      // uk-UA
-	{7, 8, 9, 0},       // en-FJ
-	{3, 4, 37, 0},      // yav
-	{3, 4, 37, 3},      // en-CZ
-	{47, 112, 83, 0},   // fr-HT
-	{7, 8, 35, 0},      // csw-CA
-	{29, 30, 31, 0},    // lij
-	{113, 114, 159, 0}, // wae-CH
-	{29, 30, 31, 0},    // az-Latn
-	{7, 8, 9, 0},       // en-SS
-	{7, 8, 9, 0},       // en-GS
-	{189, 190, 191, 0}, // ru
-	{228, 229, 230, 0}, // uz-UZ
-	{172, 176, 177, 0}, // ne-IN
-	{74, 75, 76, 0},    // twq-NE
-	{29, 30, 56, 0},    // jgo-CM
-	{7, 8, 9, 0},       // pcm-NG
-	{7, 8, 165, 0},     // luy-KE
-	{7, 8, 9, 0},       // nus
-	{29, 30, 31, 0},    // sr-Cyrl-XK
-	{29, 30, 85, 0},    // su-Latn
-	{152, 153, 154, 0}, // no-NO
-	{52, 53, 54, 0},    // bn-IN
-	{211, 212, 213, 0}, // so
-	{29, 30, 56, 0},    // kgp
-	{7, 8, 9, 0},       // en-PH
-	{47, 112, 83, 0},   // fr-MQ
-	{3, 4, 5, 0},       // af-ZA
-	{235, 236, 237, 0}, // yue-Hant
+	{228, 229, 277, 0}, // nn-u-nu-gujr
+	{214, 215, 216, 0}, // kn-u-nu-traditio
+	{3, 55, 56, 0},     // sk
+	{39, 40, 41, 0},    // el
+	{39, 83, 41, 0},    // bs-u-nu-lanatham
+	{7, 8, 54, 0},      // raj-u-nu-native
+	{16, 17, 18, 0},    // ar-TD
+	{62, 63, 65, 0},    // bho-IN
+	{7, 8, 9, 0},       // kde
+	{39, 83, 41, 0},    // de
+	{7, 283, 60, 0},    // oc-ES-u-nu-rohg
+	{383, 384, 385, 0}, // yue
+	{89, 90, 91, 0},    // ce-RU
+	{3, 55, 56, 0},     // fr-CA
+	{238, 239, 240, 0}, // ky-KG
+	{62, 63, 65, 0},    // bho
+	{39, 40, 41, 3},    // en-PL
+	{57, 58, 59, 0},    // be-BY
+	{57, 61, 59, 10},   // pt-CV
+	{3, 4, 56, 3},      // en-SK
+	{7, 8, 9, 0},       // nd
+	{228, 229, 277, 0}, // nn-u-nu-mtei
+	{228, 229, 277, 0}, // nn-u-nu-lana
+	{7, 8, 9, 0},       // yo-BJ
+	{7, 8, 9, 0},       // om-ET
+	{26, 27, 28, 0},    // as-IN
+	{48, 49, 50, 0},    // ba-u-nu-bhks
+	{228, 229, 277, 0}, // no-u-nu-limb
+	{278, 279, 280, 0}, // nqo-GN
+	{383, 384, 385, 0}, // yue-HK
+	{39, 40, 85, 0},    // rw
+	{48, 49, 50, 0},    // ba-u-nu-mymrshan
+	{7, 8, 9, 0},       // bho-u-nu-latn
+	{7, 283, 60, 0},    // oc-ES-u-nu-nkoo
+	{7, 8, 60, 0},      // lg
+	{39, 40, 85, 0},    // yrl-VE
+	{33, 34, 35, 0},    // ast
+	{221, 222, 248, 0}, // uz-Arab-AF
+	{39, 83, 41, 0},    // bs-u-nu-talu
+	{7, 8, 60, 0},      // rwk
+	{7, 8, 9, 0},       // ms
+	{39, 83, 41, 0},    // bs-u-nu-khmr
+	{39, 40, 41, 0},    // lij-IT
+	{3, 55, 56, 0},     // bua-RU
+	{39, 40, 41, 0},    // vmw
+	{48, 49, 50, 0},    // ba-u-nu-mathsans
+	{29, 8, 71, 0},     // kxv-Orya
+	{48, 49, 50, 0},    // ba-u-nu-sund
+	{291, 292, 293, 0}, // pa-u-nu-arabext
+	{7, 8, 9, 0},       // so-u-nu-mong
+	{7, 283, 60, 0},    // oc-ES-u-nu-sora
+	{180, 181, 182, 0}, // ha-u-nu-arabext
+	{228, 229, 230, 0}, // ksh
+	{183, 361, 362, 0}, // ur-PK
+	{274, 275, 336, 0}, // sv-u-nu-arabext
+	{228, 229, 277, 0}, // nn-u-nu-khmr
+	{7, 8, 9, 0},       // saq-KE
+	{228, 229, 277, 0}, // no-u-nu-guru
 	{7, 8, 9, 0},       // cop
-	{88, 89, 90, 0},    // es
-	{29, 57, 31, 0},    // lb
-	{3, 4, 37, 3},      // en-HU
-	{0, 1, 2, 0},       // ady
-	{7, 8, 41, 0},      // sbp
-	{47, 112, 83, 0},   // fr-GF
-	{7, 8, 9, 0},       // doi-IN
-	{7, 8, 9, 0},       // en-VC
-	{7, 8, 41, 0},      // sbp-TZ
-	{52, 53, 54, 0},    // gu
-	{52, 53, 54, 0},    // xnr
-	{105, 106, 107, 0}, // ff-Adlm-CM
-	{3, 4, 6, 0},       // shi-Tfng
-	{7, 8, 9, 0},       // es-CU
-	{7, 8, 9, 0},       // mt-MT
-	{29, 30, 56, 0},    // pt-BR
-	{199, 200, 201, 0}, // sat-Olck
-	{7, 8, 25, 0},      // asa-TZ
-	{29, 57, 91, 0},    // kl
-	{118, 119, 120, 0}, // ga
-	{7, 8, 9, 0},       // en-GU
-	{47, 112, 83, 0},   // fr-TN
-	{189, 190, 191, 0}, // ru-KZ
-	{38, 42, 40, 10},   // pt-MZ
-	{80, 81, 82, 0},    // ee-GH
-	{38, 42, 40, 10},   // pt-ST
-	{52, 8, 9, 0},      // or
-	{3, 36, 37, 3},     // en-FI
-	{77, 78, 79, 0},    // dz-BT
-	{10, 11, 12, 0},    // am-ET
-	{228, 229, 230, 0}, // uz-Latn
-	{29, 30, 56, 0},    // nnh-CM
-	{124, 226, 227, 0}, // ur
-	{29, 30, 31, 0},    // sr-Latn
-	{7, 8, 9, 0},       // es-SV
-	{3, 36, 37, 0},     // br
-	{217, 218, 219, 0}, // tk-TM
-	{7, 8, 35, 0},      // lkt-US
-	{29, 30, 85, 0},    // ms-ID
-	{7, 8, 9, 0},       // ja
-	{38, 39, 40, 0},    // be
-	{7, 8, 35, 0},      // yi-UA
-	{7, 8, 9, 0},       // es-DO
-	{7, 8, 9, 0},       // zh
-	{113, 114, 115, 0}, // fr-CH
-	{74, 75, 225, 0},   // tyv-RU
-	{105, 106, 107, 0}, // ff-Adlm-SN
-	{29, 30, 31, 0},    // ln-CD
-	{29, 30, 91, 0},    // es-EC
-	{43, 44, 46, 0},    // bho-IN
-	{7, 8, 9, 0},       // en-NU
-	{178, 179, 180, 0}, // nqo
-	{3, 4, 6, 0},       // agq-CM
-	{74, 75, 234, 0},   // xh
-	{16, 17, 18, 0},    // ar-PS
-	{29, 30, 31, 0},    // vmw-MZ
-	{29, 30, 86, 0},    // nl-SX
-	{52, 53, 54, 0},    // hi-Latn
-	{7, 8, 9, 0},       // en
-	{52, 53, 54, 0},    // pa-Guru
-	{29, 30, 31, 3},    // en-RO
-	{19, 20, 21, 0},    // ar-DZ
-	{52, 53, 54, 0},    // pa-IN
-	{7, 8, 35, 0},      // mai
-	{38, 39, 40, 0},    // be-BY
-	{152, 153, 154, 0}, // sv-SE
-	{105, 106, 107, 0}, // ff-Adlm-BF
-	{3, 4, 37, 0},      // uk
-	{99, 111, 98, 0},   // hr-BA
-	{29, 30, 86, 0},    // nl-AW
-	{146, 147, 148, 0}, // kk-Arab-CN
-	{3, 36, 37, 0},     // fr-CA
-	{7, 8, 9, 0},       // teo
-	{7, 8, 35, 0},      // ii
-	{7, 8, 9, 0},       // en-IL
-	{74, 75, 76, 0},    // ses-ML
-	{238, 239, 240, 0}, // yue-Hans-CN
-	{7, 8, 35, 0},      // sd-Deva
-	{7, 8, 9, 0},       // en-MU
-	{88, 130, 131, 0},  // ia-001
-	{199, 200, 201, 0}, // sat
-	{7, 8, 35, 0},      // mn-MN
-	{29, 30, 56, 0},    // sw-CD
-	{3, 4, 37, 3},      // en-LV
-	{7, 8, 9, 0},       // th-TH
-	{47, 112, 83, 0},   // fr-CD
-	{7, 8, 9, 0},       // vai-Vaii-LR
-	{7, 8, 9, 0},       // ebu
-	{143, 144, 145, 0}, // kk
-	{19, 20, 21, 0},    // ar-MA
-	{38, 42, 40, 10},   // pt-CH
-	{47, 112, 83, 0},   // fr-CF
-	{3, 4, 6, 0},       // kab-DZ
-	{16, 17, 18, 0},    // ar-EG
-	{29, 57, 56, 0},    // qu-BO
-	{7, 8, 9, 0},       // en-JP
-	{7, 8, 9, 0},       // mer
-	{7, 8, 9, 0},       // en-MG
-	{7, 8, 35, 0},      // lkt
-	{16, 17, 18, 0},    // ar-YE
-	{7, 8, 9, 0},       // rof
-	{7, 8, 9, 0},       // en-HK
-	{52, 53, 35, 0},    // ta-LK
-	{47, 112, 83, 0},   // fr-RE
-	{43, 44, 45, 0},    // raj-IN
-	{7, 8, 41, 0},      // bez-TZ
-	{7, 8, 9, 0},       // en-VG
-	{7, 8, 35, 0},      // ii-CN
-	{199, 200, 201, 0}, // sat-Olck-IN
+	{232, 233, 234, 0}, // kxv-Orya-u-nu-traditio
+	{228, 229, 277, 0}, // nn-u-nu-takr
+	{228, 229, 277, 0}, // no-u-nu-sora
+	{7, 8, 9, 0},       // nus-SS
+	{7, 8, 54, 0},      // quc-GT
+	{7, 283, 60, 0},    // oc-ES-u-nu-vaii
+	{232, 233, 234, 0}, // kxv-Orya-u-nu-native
+	{39, 83, 41, 0},    // bs-u-nu-guru
 	{7, 8, 9, 0},       // kn-IN
-	{7, 8, 9, 0},       // nyn
-	{7, 8, 9, 0},       // en-MW
-	{7, 8, 9, 0},       // ms-SG
-	{7, 8, 9, 0},       // en-TV
-	{7, 8, 9, 0},       // rof-TZ
-	{29, 30, 164, 0},   // lu-CD
-	{3, 36, 6, 0},      // zgh-MA
-	{47, 112, 83, 0},   // fr-MC
-	{7, 8, 9, 0},       // bem-ZM
-	{152, 153, 154, 0}, // se-NO
-	{29, 155, 31, 0},   // ku-Latn-IQ
-	{173, 174, 175, 0}, // my
-	{47, 112, 83, 0},   // fr-KM
-	{29, 30, 31, 0},    // az-AZ
-	{29, 30, 31, 0},    // pms
-	{13, 14, 15, 0},    // ar-EH
-	{52, 53, 54, 0},    // pa
-	{38, 42, 40, 0},    // hu-HU
-	{7, 8, 9, 0},       // kn
-	{29, 30, 164, 0},   // seh
-	{29, 30, 56, 0},    // pt
-	{7, 8, 9, 0},       // en-RW
-	{149, 150, 163, 0}, // ps-PK
-	{3, 36, 6, 0},      // zgh
-	{189, 190, 191, 0}, // ru-RU
-	{29, 57, 31, 0},    // nds
-	{7, 8, 9, 0},       // ig
-	{105, 106, 107, 0}, // ff-Adlm
-	{29, 30, 31, 0},    // vi-VN
-	{29, 57, 31, 1},    // ca-AD
-	{29, 30, 31, 0},    // bs-Latn
-	{235, 236, 237, 0}, // zh-Hant-MY
-	{170, 50, 171, 0},  // mni-Beng
-	{7, 8, 9, 0},       // en-LS
-	{149, 150, 151, 0}, // ks
-	{235, 236, 237, 0}, // yue-Hant-MO
-	{7, 8, 9, 0},       // en-NR
-	{124, 125, 126, 0}, // he-IL
-	{29, 30, 31, 0},    // pms-IT
-	{127, 128, 129, 0}, // hy-AM
-	{7, 8, 9, 0},       // yo-NG
-	{29, 30, 31, 3},    // en-BE
-	{7, 8, 41, 0},      // luo-KE
-	{74, 75, 76, 0},    // dje-NE
-	{152, 153, 154, 0}, // sv
-	{7, 8, 9, 0},       // en-PK
-	{38, 42, 40, 0},    // pl
-	{61, 62, 63, 0},    // ce
-	{29, 155, 31, 0},   // ku-Latn-TR
-	{88, 130, 131, 0},  // ia
-	{7, 8, 9, 0},       // zh-CN
-	{7, 8, 9, 0},       // ti-ET
-	{108, 109, 110, 0}, // fi-FI
-	{152, 153, 154, 0}, // sv-AX
-	{149, 150, 163, 0}, // uz-Arab
-	{29, 30, 56, 0},    // rw-RW
-	{47, 112, 83, 0},   // fr-TG
-	{235, 236, 237, 0}, // zh-Hant-TW
-	{47, 112, 83, 0},   // fr-SC
-	{7, 8, 9, 0},       // gv
-	{7, 8, 9, 0},       // bm
-	{38, 42, 40, 10},   // pt-GQ
-	{29, 57, 31, 1},    // ca
-	{7, 8, 9, 0},       // en-SC
-	{29, 57, 31, 0},    // mk-MK
-	{88, 89, 90, 0},    // es-IC
-	{121, 122, 123, 0}, // gsw
-	{16, 17, 18, 0},    // ar-SD
-	{143, 144, 145, 0}, // kk-Cyrl-KZ
-	{7, 8, 9, 0},       // ug-CN
-	{7, 8, 9, 0},       // en-MP
-	{29, 57, 31, 1},    // ca-ES
-	{149, 150, 163, 0}, // lrc-IR
-	{29, 30, 86, 0},    // nl-SR
-	{7, 8, 9, 0},       // en-SG
-	{182, 183, 184, 0}, // os-GE
-	{7, 8, 35, 0},      // mg
+	{48, 49, 50, 0},    // ba-u-nu-mymrepka
+	{16, 17, 18, 0},    // ar-EG
+	{7, 8, 54, 0},      // nso
+	{7, 8, 9, 0},       // so-u-nu-lanatham
+	{7, 8, 54, 0},      // ks-Deva-IN
+	{66, 160, 119, 0},  // fr-FR
+	{26, 69, 70, 0},    // bn-BD
+	{108, 109, 382, 0}, // xh
+	{39, 40, 121, 3},   // en-NL
+	{39, 40, 85, 0},    // mgh
+	{57, 61, 59, 0},    // bg
+	{7, 8, 9, 0},       // th
+	{3, 282, 6, 0},     // oc
+	{39, 40, 85, 0},    // nnh
+	{228, 229, 277, 0}, // nn-u-nu-nkoo
+	{39, 83, 41, 0},    // bs-u-nu-bali
+	{39, 231, 41, 0},   // ku
+	{7, 8, 9, 0},       // cgg-UG
+	{146, 147, 148, 0}, // fa-u-nu-arab
+	{29, 8, 71, 0},     // kok-IN
+	{123, 124, 125, 0}, // es
+	{16, 17, 18, 0},    // ar-MR
+	{7, 8, 9, 0},       // nd-ZW
+	{228, 229, 230, 0}, // nn
+	{104, 105, 107, 0}, // de-LI
+	{29, 8, 71, 0},     // kxv
+	{136, 224, 138, 0}, // sd-Deva-u-nu-arab
+	{7, 283, 60, 0},    // oc-ES-u-nu-mlym
+	{48, 49, 50, 0},    // ba-u-nu-deva
+	{7, 8, 9, 0},       // teo-UG
+	{48, 49, 50, 0},    // ba-u-nu-bali
+	{7, 8, 9, 0},       // es-MX
+	{29, 30, 71, 0},    // gu
 	{7, 8, 9, 0},       // ceb
-	{7, 8, 35, 0},      // sw-UG
-	{7, 8, 9, 0},       // yo
-	{205, 206, 207, 0}, // sl-SI
-	{105, 106, 107, 0}, // ff-Adlm-GM
-	{52, 53, 54, 0},    // hi
-	{47, 112, 83, 0},   // fr-CG
-	{29, 30, 56, 0},    // rw
-	{29, 57, 31, 3},    // en-DK
-	{29, 30, 56, 0},    // jv
-	{7, 8, 9, 0},       // ki
-	{29, 57, 31, 0},    // fr-MA
-	{202, 203, 204, 0}, // sd-Arab
-	{70, 71, 72, 3},    // en-CH
-	{7, 8, 9, 0},       // es-BR
-	{196, 197, 198, 0}, // sah-RU
-	{52, 8, 54, 0},     // kxv
-	{99, 100, 98, 5},   // eu
-	{38, 42, 40, 0},    // sq-MK
-	{29, 30, 86, 0},    // nl-NL
-	{3, 4, 37, 0},      // ff-Latn
-	{231, 232, 233, 0}, // uz-Cyrl-UZ
-	{7, 8, 9, 0},       // om
-	{7, 8, 9, 0},       // en-ER
+	{3, 4, 56, 0},      // tg-TJ
+	{13, 14, 15, 0},    // ar
+	{39, 40, 41, 0},    // lij
+	{3, 4, 6, 0},       // kab
+	{123, 190, 125, 7}, // it
+	{7, 283, 60, 0},    // oc-ES-u-nu-beng
+	{39, 40, 41, 3},    // en-ES
+	{3, 55, 56, 0},     // cs
+	{39, 83, 41, 2},    // de-LU
+	{39, 83, 41, 0},    // bs-u-nu-vaii
+	{7, 8, 9, 0},       // so-u-nu-knda
+	{7, 283, 60, 0},    // oc-ES-u-nu-laoo
+	{39, 83, 41, 0},    // bs-u-nu-cham
+	{39, 40, 41, 0},    // pms
+	{136, 224, 138, 0}, // ks-Deva-u-nu-arab
+	{3, 4, 56, 0},      // yav
+	{345, 236, 237, 0}, // te-u-nu-traditio
+	{7, 8, 9, 0},       // kn
+	{39, 83, 41, 0},    // bs-u-nu-sund
+	{3, 4, 56, 0},      // ewo-CM
+	{7, 8, 9, 0},       // es-GT
+	{208, 209, 210, 0}, // kk-Arab
+	{16, 17, 18, 0},    // ar-SD
+	{287, 288, 289, 0}, // os-GE
+	{19, 20, 21, 0},    // ar-TN
+	{48, 49, 50, 0},    // ba-u-nu-hanidec
+	{7, 8, 9, 0},       // pcm
+	{321, 322, 323, 0}, // sd-u-nu-arabext
+	{228, 229, 277, 0}, // nn-u-nu-laoo
+	{80, 81, 82, 0},    // brx-u-nu-traditio
+	{3, 4, 5, 0},       // af
+	{143, 144, 149, 0}, // fa-u-nu-latn
+	{66, 67, 68, 0},    // blo-BJ
+	{3, 4, 56, 0},      // prg-PL
+	{7, 8, 9, 0},       // kw-GB
+	{7, 8, 54, 0},      // bal-Latn-PK
+	{48, 49, 50, 0},    // ba-u-nu-mymr
+	{183, 184, 185, 0}, // he
+	{3, 4, 56, 0},      // prg
+	{358, 4, 359, 0},   // tok
+	{66, 67, 68, 0},    // blo
+	{7, 8, 9, 0},       // yo-NG
+	{48, 49, 50, 0},    // ba-u-nu-fullwide
+	{3, 4, 56, 9},      // pt-AO
+	{7, 8, 9, 0},       // so-u-nu-mymrshan
+	{57, 61, 59, 0},    // bg-BG
+	{7, 8, 54, 0},      // nso-ZA
+	{48, 49, 50, 0},    // ba-u-nu-gara
+	{7, 8, 9, 0},       // saq
+	{29, 8, 71, 0},     // kok
+	{228, 229, 277, 0}, // no-u-nu-orya
+	{7, 8, 9, 0},       // ug
+	{3, 4, 6, 0},       // shi-Latn
+	{228, 229, 277, 0}, // no-u-nu-tibt
+	{228, 229, 277, 0}, // nn-u-nu-knda
+	{7, 8, 9, 0},       // vun-TZ
+	{7, 8, 9, 0},       // ja-JP
+	{228, 229, 277, 0}, // no-u-nu-beng
+	{136, 172, 173, 0}, // ks-Deva-u-nu-arabext
+	{39, 83, 41, 0},    // de-DE
+	{48, 49, 50, 0},    // ba-u-nu-sinh
+	{372, 373, 374, 0}, // uz-Cyrl-u-nu-arab
+	{39, 83, 41, 0},    // ro
+	{7, 8, 9, 0},       // so-u-nu-gong
+	{7, 8, 54, 0},      // kek
+	{195, 196, 197, 7}, // it-CH
+	{187, 188, 189, 0}, // hy-AM
+	{7, 8, 32, 0},      // ha-u-nu-arab
+	{132, 133, 134, 5}, // eu-ES
+	{7, 283, 60, 0},    // oc-ES-u-nu-takr
+	{39, 40, 120, 0},   // mua
+	{16, 17, 18, 0},    // ar-SS
+	{39, 83, 41, 0},    // fr-LU
+	{3, 4, 56, 0},      // dyo
+	{139, 140, 142, 0}, // fa-AF
+	{7, 8, 9, 0},       // so-u-nu-mymr
+	{48, 49, 50, 0},    // ba-u-nu-knda
+	{7, 8, 9, 0},       // bho-u-nu-native
+	{39, 40, 41, 0},    // vmw-MZ
+	{77, 171, 79, 0},   // gd-u-nu-arab
+	{39, 40, 85, 0},    // pt
+	{7, 8, 9, 0},       // bho-u-nu-traditio
+	{48, 49, 50, 0},    // ba-u-nu-sunu
+	{7, 8, 9, 0},       // chr-US
+	{7, 8, 9, 0},       // kde-TZ
+	{221, 222, 248, 0}, // ps-AF
+	{39, 40, 249, 0},   // lu
+	{7, 8, 54, 0},      // sd-Deva
+	{48, 49, 50, 0},    // ba-u-nu-lepc
+	{228, 229, 230, 0}, // se
+	{39, 83, 41, 0},    // dsb
+	{7, 8, 9, 0},       // jmc-TZ
+	{251, 252, 253, 0}, // lv
+	{39, 83, 41, 3},    // en-DK
+	{259, 69, 260, 0},  // mni-IN
+	{7, 8, 54, 0},      // ks-Deva
+	{29, 30, 71, 0},    // gu-IN
+	{48, 49, 50, 0},    // ba-u-nu-tamldec
+	{39, 40, 41, 0},    // is-IS
+	{7, 283, 60, 0},    // oc-ES-u-nu-adlm
+	{7, 8, 9, 0},       // dav-KE
+	{29, 30, 31, 0},    // brx
+	{174, 175, 176, 0}, // gsw
+	{39, 40, 85, 0},    // nnh-CM
+	{39, 40, 41, 0},    // sr-Latn-RS
+	{3, 55, 56, 3},     // en-NO
+	{3, 55, 56, 0},     // dua-CM
+	{7, 8, 9, 0},       // mer-KE
+	{39, 83, 41, 0},    // bs-u-nu-beng
+	{39, 83, 41, 0},    // bs-u-nu-lepc
+	{39, 83, 41, 0},    // bs-u-nu-lana
+	{3, 4, 56, 0},      // nmg-CM
+	{29, 30, 71, 0},    // hi-IN
+	{205, 206, 207, 0}, // kk-KZ
+	{111, 112, 113, 0}, // dz
+	{29, 8, 9, 0},      // or
+	{108, 109, 110, 0}, // ses
+	{39, 40, 120, 0},   // mua-CM
+	{228, 229, 277, 0}, // no-u-nu-brah
+	{228, 229, 277, 0}, // no-u-nu-laoo
+	{39, 83, 41, 0},    // bs-u-nu-mymrshan
+	{39, 231, 120, 0},  // tr-TR
+	{7, 8, 9, 0},       // en-US
+	{29, 8, 9, 0},      // ml
+	{29, 30, 71, 0},    // pa
+	{221, 222, 223, 0}, // ur-u-nu-traditio
+	{7, 8, 9, 0},       // ko
+	{29, 30, 71, 0},    // hi
+	{7, 283, 60, 0},    // oc-ES-u-nu-gong
+	{7, 8, 9, 0},       // so-u-nu-sund
+	{39, 40, 41, 0},    // sc-IT
+	{132, 133, 134, 5}, // eu
+	{29, 30, 73, 0},    // ccp-u-nu-latn
 	{7, 8, 9, 0},       // ebu-KE
-	{47, 112, 83, 0},   // fr-BI
-	{52, 8, 54, 0},     // kok-Latn
-	{29, 57, 56, 0},    // en-AT
-	{149, 150, 163, 0}, // mzn-IR
+	{7, 8, 9, 0},       // yo
+	{7, 8, 9, 0},       // sn-ZW
+	{115, 116, 117, 0}, // ee
+	{349, 350, 351, 0}, // tk
+	{7, 8, 9, 0},       // sn
+	{3, 4, 56, 3},      // en-EE
+	{7, 283, 60, 0},    // oc-ES-u-nu-lanatham
+	{48, 49, 50, 0},    // ba-u-nu-segment
+	{13, 22, 15, 0},    // ar-SA-u-nu-latn
+	{340, 341, 342, 0}, // ta-SG-u-nu-tamldec
+	{48, 49, 50, 0},    // ba-u-nu-orya
+	{80, 63, 65, 0},    // mr
+	{337, 338, 339, 0}, // syr-IQ
+	{39, 83, 249, 0},   // rn-BI
+	{57, 61, 192, 0},   // ie-EE
+	{108, 109, 382, 0}, // xh-ZA
+	{228, 229, 277, 0}, // no-u-nu-saur
+	{48, 49, 50, 0},    // ba-u-nu-modi
+	{39, 40, 85, 0},    // wo-SN
+	{48, 49, 50, 0},    // ba-u-nu-outlined
+	{48, 49, 50, 0},    // ba-u-nu-guru
+	{48, 49, 50, 0},    // ba-u-nu-takr
+	{13, 22, 15, 0},    // ar-SO-u-nu-latn
+	{39, 40, 41, 0},    // pms-IT
+	{304, 305, 306, 0}, // ru
+	{3, 4, 56, 3},      // en-HU
+	{162, 163, 164, 0}, // fr-CH
+	{10, 11, 12, 0},    // am
+	{3, 4, 56, 0},      // ewo
+	{228, 229, 230, 0}, // no-NO
+	{3, 4, 56, 0},      // ff-SN
+	{39, 83, 41, 0},    // bs-u-nu-java
+	{168, 169, 170, 0}, // ga
+	{108, 109, 254, 0}, // mfe
+	{7, 8, 32, 3},      // en-150
+	{228, 229, 277, 0}, // no-u-nu-gujr
+	{29, 30, 31, 0},    // brx-IN
+	{7, 8, 9, 0},       // fil
+	{36, 217, 38, 0},   // to-u-nu-arab
+	{48, 49, 50, 0},    // ba-u-nu-rohg
+	{221, 222, 223, 0}, // ks
+	{29, 8, 71, 0},     // pa-u-nu-arab
+	{48, 49, 50, 0},    // ba-u-nu-lana
+	{228, 229, 277, 0}, // no-u-nu-cakm
+	{3, 4, 6, 0},       // shi-Latn-MA
+	{228, 229, 277, 0}, // nn-u-nu-shrd
+	{386, 387, 388, 0}, // yue-Hans
+	{261, 262, 264, 0}, // ms-ID-u-nu-arabext
+	{228, 229, 230, 0}, // no
+	{7, 8, 9, 0},       // ig
+	{7, 283, 60, 0},    // oc-ES-u-nu-thai
+	{74, 75, 76, 0},    // bo-u-nu-native
+	{39, 83, 41, 1},    // ca-ES
+	{48, 49, 50, 0},    // ba-u-nu-telu
+	{98, 99, 100, 0},   // cv-u-nu-arab
+	{39, 40, 85, 0},    // yrl-BR
+	{225, 226, 227, 0}, // ks-u-nu-latn
+	{228, 229, 277, 0}, // nn-u-nu-sora
+	{26, 69, 72, 0},    // bn-IN-u-nu-traditio
+	{3, 4, 56, 3},      // en-LT
+	{123, 190, 125, 7}, // it-IT
+	{48, 49, 50, 0},    // ba-u-nu-tibt
+	{7, 8, 9, 0},       // kln
+	{228, 229, 277, 0}, // nn-u-nu-tibt
+	{7, 8, 9, 0},       // chr
+	{7, 8, 9, 0},       // mt-MT
+	{343, 344, 342, 0}, // ta-u-nu-tamldec
+	{77, 161, 165, 0},  // fr-CH-u-nu-arab
+	{48, 49, 50, 0},    // ba-u-nu-mymrpao
+	{39, 231, 120, 0},  // tr
+	{7, 8, 9, 0},       // dav
+	{39, 40, 120, 0},   // id-ID
+	{265, 266, 267, 0}, // my-MM
+	{62, 63, 64, 0},    // mai-u-nu-traditio
+	{228, 229, 230, 0}, // se-NO
+	{7, 8, 9, 0},       // zu
+	{183, 184, 185, 0}, // he-IL
+	{228, 229, 277, 0}, // nn-u-nu-limb
+	{228, 229, 277, 0}, // no-u-nu-mlym
+	{228, 229, 277, 0}, // no-u-nu-mymr
+	{7, 8, 9, 0},       // ki
+	{7, 8, 9, 0},       // so-u-nu-vaii
+	{3, 4, 56, 0},      // dyo-SN
+	{7, 283, 60, 0},    // oc-ES-u-nu-sund
+	{228, 229, 277, 0}, // no-u-nu-lepc
+	{7, 8, 54, 0},      // sat-u-nu-native
+	{7, 8, 9, 0},       // vai-LR
+	{228, 229, 230, 0}, // sv
+	{39, 83, 41, 0},    // bs-u-nu-olck
+	{29, 30, 71, 0},    // bn-IN
+	{39, 83, 41, 0},    // mk-MK
+	{57, 61, 59, 0},    // hu
+	{39, 40, 121, 0},   // nl-NL
+	{86, 87, 88, 0},    // ccp-BD
+	{7, 8, 54, 0},      // shn
+	{7, 8, 9, 0},       // bm
+	{208, 209, 210, 0}, // kk-Arab-CN
+	{39, 83, 41, 0},    // bs-u-nu-mong
+	{19, 20, 21, 0},    // ar-LB-u-nu-latn
+	{29, 30, 31, 0},    // as-u-nu-latn
+	{7, 8, 9, 0},       // ms-MY
+	{7, 8, 9, 0},       // mt
+	{33, 34, 35, 0},    // ast-ES
+	{162, 163, 241, 0}, // lmo-IT
+	{392, 393, 394, 0}, // zh-Hant-u-nu-native
+	{201, 202, 203, 0}, // kbd-RU
+	{7, 8, 54, 0},      // es-PE
+	{3, 282, 6, 0},     // oc-FR
+	{7, 8, 250, 0},     // luy-KE
+	{39, 40, 85, 0},    // fur
+	{62, 63, 64, 0},    // mai-u-nu-native
+	{228, 229, 277, 0}, // nn-u-nu-deva
+	{39, 40, 249, 0},   // lu-CD
+	{7, 283, 60, 0},    // oc-ES-u-nu-fullwide
+	{29, 8, 71, 0},     // kxv-Deva-IN
+	{7, 8, 9, 0},       // rof-TZ
+	{39, 83, 41, 0},    // bs-u-nu-gujr
+	{7, 8, 32, 0},      // xog-UG
+	{7, 8, 9, 0},       // so-u-nu-lepc
+	{48, 49, 50, 0},    // ba-u-nu-wcho
+	{228, 229, 277, 0}, // nn-u-nu-brah
+	{16, 17, 18, 0},    // ar-JO
+	{228, 229, 277, 0}, // nn-u-nu-telu
+	{132, 159, 134, 0}, // fo
+	{29, 8, 71, 0},     // kok-Latn-IN
+	{29, 30, 54, 0},    // ta
+	{7, 8, 9, 0},       // naq
+	{57, 58, 59, 0},    // be
+	{330, 331, 332, 0}, // so
+	{340, 341, 342, 0}, // ta-SG-u-nu-native
+	{51, 84, 53, 0},    // ckb-u-nu-arabext
+	{7, 8, 9, 0},       // guz-KE
+	{7, 8, 54, 0},      // mg-MG
+	{39, 83, 41, 0},    // bs-u-nu-knda
+	{57, 61, 192, 0},   // ie
+	{39, 40, 41, 0},    // ln
+	{162, 163, 241, 0}, // lmo
+	{7, 320, 54, 0},    // sd-Deva-u-nu-deva
+	{39, 40, 85, 0},    // scn-IT
+	{162, 163, 241, 0}, // wae-CH
+	{7, 8, 9, 0},       // doi
+	{7, 283, 60, 0},    // oc-ES-u-nu-tamldec
+	{42, 43, 44, 0},    // az-u-nu-arab
+	{228, 229, 277, 0}, // no-u-nu-hanidec
+	{92, 93, 94, 0},    // ckb
+	{345, 236, 237, 0}, // te-u-nu-telu
+	{48, 49, 50, 0},    // ba-u-nu-nkoo
+	{16, 17, 18, 0},    // ar-PS
+	{29, 8, 71, 0},     // kxv-Deva
+	{310, 311, 312, 0}, // sah
+	{7, 8, 54, 0},      // yi
+	{251, 252, 253, 0}, // lv-LV
+	{39, 40, 85, 0},    // kgp-BR
+	{265, 266, 267, 0}, // my
+	{77, 161, 79, 0},   // fr-CA-u-nu-arab
+	{39, 40, 41, 0},    // bs
+	{343, 344, 342, 0}, // ta-u-nu-native
+	{136, 172, 173, 0}, // gd-u-nu-arabext
+	{3, 55, 56, 0},     // dua
+	{7, 8, 9, 0},       // tn-ZA
+	{7, 8, 9, 0},       // so-u-nu-talu
+	{48, 49, 50, 0},    // ba-u-nu-mathdbl
+	{16, 17, 18, 0},    // ar-LB
+	{228, 229, 277, 0}, // nn-u-nu-beng
+	{228, 229, 277, 0}, // nn-u-nu-mlym
+	{48, 49, 50, 0},    // ba-u-nu-hmng
+	{39, 40, 120, 0},   // en-ID
+	{39, 83, 41, 0},    // bs-u-nu-shrd
+	{3, 4, 56, 0},      // nmg
+	{228, 229, 277, 0}, // nn-u-nu-java
+	{48, 49, 50, 0},    // ba-u-nu-tirh
+	{39, 40, 85, 0},    // jv
+	{7, 8, 60, 0},      // lg-UG
+	{330, 331, 332, 0}, // so-SO
+	{7, 8, 54, 0},      // raj-u-nu-traditio
+	{39, 40, 120, 0},   // id
+	{7, 8, 9, 0},       // gv
+	{39, 40, 126, 0},   // es-VE
+	{3, 4, 56, 3},      // en-UA
+	{398, 399, 400, 0}, // zh-Hant-HK-u-nu-arabext
+	{7, 8, 9, 0},       // jmc
+	{7, 8, 54, 0},      // yi-UA
+	{7, 8, 9, 0},       // so-u-nu-tibt
+	{48, 49, 50, 0},    // ba-RU
+	{39, 83, 41, 0},    // bs-u-nu-rohg
+	{39, 83, 41, 0},    // bs-u-nu-cakm
+	{39, 40, 41, 0},    // az
+	{245, 246, 247, 0}, // lo-u-nu-native
+	{221, 222, 223, 0}, // ug-u-nu-traditio
+	{3, 4, 56, 0},      // ksf
+	{235, 236, 237, 0}, // kxv-Telu-u-nu-native
+	{352, 353, 354, 0}, // tk-u-nu-arabext
+	{3, 55, 6, 0},      // zgh-MA
+	{3, 55, 56, 0},     // tt
+	{7, 8, 9, 0},       // ti
+	{228, 229, 277, 0}, // no-u-nu-mtei
+	{3, 282, 6, 0},     // oc-ES
+	{7, 283, 60, 0},    // oc-ES-u-nu-hanidec
+	{3, 4, 56, 8},      // kea-CV
+	{327, 328, 329, 0}, // smn-FI
+	{48, 49, 50, 0},    // ba-u-nu-thai
+	{3, 4, 6, 0},       // shi
+	{39, 40, 85, 0},    // fur-IT
+	{3, 4, 6, 0},       // shi-MA
+	{287, 288, 289, 0}, // os
+	{7, 8, 9, 0},       // es-419
+	{115, 116, 117, 0}, // ee-GH
+	{7, 8, 54, 0},      // bo
+	{7, 8, 9, 0},       // rof
+	{3, 4, 5, 0},       // en-ZA
+	{177, 178, 179, 0}, // gu-u-nu-gujr
+	{57, 61, 59, 0},    // sq
+	{29, 30, 71, 0},    // xnr
+	{39, 40, 85, 0},    // scn
+	{29, 30, 71, 0},    // hi-Latn-IN
+	{48, 49, 50, 0},    // ba-u-nu-krai
+	{383, 384, 385, 0}, // zh-Hant
+	{39, 83, 41, 1},    // ca
+	{7, 8, 9, 0},       // si
+	{201, 202, 203, 0}, // kbd
+	{74, 75, 76, 0},    // bo-u-nu-tibt
+	{7, 8, 9, 0},       // ug-CN
+	{66, 118, 119, 3},  // en-GE
+	{7, 8, 60, 0},      // luo-KE
+	{3, 55, 56, 6},     // gl
+	{80, 81, 82, 0},    // brx-u-nu-native
+	{16, 17, 18, 0},    // ar-IL
+	{39, 40, 249, 0},   // seh
+	{255, 256, 257, 0}, // ml-u-nu-native
+	{39, 83, 41, 0},    // bs-u-nu-thai
+	{123, 190, 191, 0}, // ia-001
+	{156, 157, 158, 0}, // fi-FI
+	{7, 283, 60, 0},    // oc-ES-u-nu-osma
+	{39, 40, 121, 0},   // nl
+	{16, 17, 18, 0},    // ar-QA
+	{48, 49, 50, 0},    // ba-u-nu-talu
+	{379, 380, 381, 0}, // vai-Latn-u-nu-native
+	{16, 17, 18, 0},    // ar-IQ
+	{379, 380, 381, 0}, // vai-u-nu-native
+	{398, 399, 400, 0}, // zh-Hant-u-nu-arabext
+	{111, 112, 113, 0}, // dz-BT
+	{39, 83, 41, 0},    // bs-u-nu-kali
+	{39, 40, 120, 0},   // su-ID
+	{7, 8, 54, 0},      // sw-TZ
+	{7, 8, 9, 0},       // nyn-UG
+	{16, 17, 18, 0},    // ar-SY
+	{66, 160, 119, 0},  // fr
+	{395, 396, 397, 0}, // zh-Hant-HK-u-nu-arab
+	{39, 83, 41, 0},    // bs-u-nu-saur
+	{3, 55, 56, 6},     // gl-ES
+	{48, 49, 50, 0},    // ba-u-nu-diak
+	{108, 109, 110, 0}, // twq-NE
+	{39, 40, 85, 0},    // mgh-MZ
+	{228, 229, 277, 0}, // no-u-nu-bali
+	{39, 83, 41, 0},    // bs-u-nu-tibt
+	{221, 222, 248, 0}, // lrc-IR
+	{57, 61, 59, 0},    // pl
+	{108, 109, 360, 0}, // tyv-RU
+	{7, 8, 9, 0},       // ja
+	{228, 229, 277, 0}, // nn-u-nu-cakm
+	{7, 8, 9, 0},       // ko-KR
+	{39, 83, 41, 0},    // bs-u-nu-laoo
+	{7, 8, 54, 0},      // bal-Latn
+	{48, 49, 50, 0},    // ba-u-nu-nagm
+	{297, 298, 299, 0}, // uz-Arab-u-nu-latn
+	{7, 8, 9, 0},       // es-US
+	{3, 55, 56, 0},     // br-FR
+	{3, 4, 6, 0},       // agq
+	{235, 236, 237, 0}, // kxv-Telu-u-nu-traditio
+	{228, 229, 277, 0}, // no-u-nu-mymrshan
+	{66, 118, 122, 0},  // eo
+	{3, 55, 56, 0},     // tt-RU
+	{7, 283, 60, 0},    // oc-ES-u-nu-hmnp
+	{150, 151, 152, 0}, // ff-Adlm
+	{80, 63, 186, 0},   // kxv-Deva-u-nu-traditio
+	{29, 8, 71, 0},     // kok-Latn
+	{80, 63, 186, 0},   // kxv-Deva-u-nu-native
+	{48, 49, 50, 0},    // ba-u-nu-saur
+	{39, 40, 41, 0},    // bs-Cyrl-BA
+	{7, 8, 60, 0},      // sbp-TZ
+	{221, 222, 223, 0}, // ur-u-nu-arabext
+	{51, 52, 53, 0},    // ba-u-nu-arabext
+	{80, 81, 186, 0},   // xnr-u-nu-traditio
+	{80, 63, 65, 0},    // mr-IN
+	{7, 8, 9, 0},       // zh
+	{7, 8, 9, 0},       // naq-NA
+	{3, 4, 56, 0},      // ff
+	{39, 40, 85, 0},    // sw-CD
+	{274, 275, 276, 0}, // nn-u-nu-arabext
+	{7, 8, 9, 0},       // mas-KE
+	{128, 129, 130, 4}, // et-EE
+	{0, 1, 2, 0},       // ady-RU
+	{74, 75, 76, 0},    // bo-u-nu-traditio
+	{261, 262, 263, 0}, // ms-BN-u-nu-arabext
+	{10, 11, 12, 0},    // am-ET
+	{39, 40, 41, 0},    // az-Cyrl-AZ
+	{77, 78, 79, 0},    // nl-u-nu-arab
+	{39, 40, 41, 0},    // az-Cyrl
+	{108, 109, 110, 0}, // dje
+	{39, 83, 41, 0},    // nds-DE
+	{29, 8, 9, 0},      // or-IN
+	{39, 83, 85, 0},    // en-AT
+	{7, 8, 9, 0},       // so-u-nu-limb
+	{39, 83, 41, 0},    // bs-u-nu-osma
+	{218, 219, 220, 0}, // kok-u-nu-traditio
+	{39, 231, 41, 0},   // ku-TR
+	{228, 229, 277, 0}, // nn-u-nu-tamldec
+	{7, 8, 32, 0},      // asa-TZ
+	{245, 246, 247, 0}, // lo-u-nu-traditio
+	{228, 229, 230, 0}, // se-FI
+	{39, 83, 41, 0},    // bs-u-nu-mymr
+	{45, 46, 47, 0},    // az-u-nu-arabext
+	{16, 17, 18, 0},    // ar-u-nu-native
+	{123, 190, 191, 0}, // ia
+	{39, 83, 41, 0},    // bs-u-nu-mtei
+	{39, 83, 126, 0},   // kl
+	{7, 8, 60, 0},      // rwk-TZ
+	{29, 8, 9, 0},      // mr-u-nu-latn
+	{7, 8, 60, 0},      // km
+	{29, 30, 54, 0},    // ta-IN
+	{7, 8, 54, 0},      // ta-MY
+	{228, 229, 277, 0}, // no-u-nu-fullwide
+	{48, 49, 50, 0},    // ba-u-nu-lanatham
+	{29, 8, 71, 0},     // kxv-Telu-IN
+	{39, 83, 41, 0},    // bs-u-nu-nkoo
+	{48, 49, 50, 0},    // ba-u-nu-onao
+	{39, 40, 41, 0},    // el-GR
+	{7, 8, 9, 0},       // tn
+	{228, 229, 277, 0}, // no-u-nu-thai
+	{7, 8, 54, 0},      // mai-IN
+	{29, 30, 71, 0},    // en-IN
+	{228, 229, 277, 0}, // nn-u-nu-olck
+	{150, 151, 152, 0}, // ff-Adlm-GN
+	{48, 49, 50, 0},    // ba-u-nu-vaii
+	{48, 49, 50, 0},    // ba-u-nu-brah
+	{7, 8, 54, 0},      // quc
+	{221, 222, 248, 0}, // mzn-IR
+	{363, 364, 365, 0}, // ur-u-nu-arab
+	{39, 83, 41, 0},    // lb
+	{228, 229, 277, 0}, // nn-u-nu-kali
+	{7, 283, 60, 0},    // oc-ES-u-nu-knda
+	{66, 118, 122, 0},  // vec-IT
+	{7, 8, 60, 0},      // bez-TZ
+	{372, 375, 374, 0}, // uz-Cyrl-u-nu-arabext
+	{340, 341, 342, 0}, // ta-MY-u-nu-native
+	{66, 118, 119, 3},  // en-FR
+	{7, 283, 60, 0},    // oc-ES-u-nu-saur
+	{7, 166, 32, 0},    // fr-RW
+	{228, 229, 230, 0}, // ksh-DE
+	{228, 229, 277, 0}, // no-u-nu-lana
+	{39, 40, 41, 3},    // en-SI
+	{77, 161, 79, 0},   // ps-u-nu-arab
+	{57, 61, 59, 0},    // hu-HU
+	{369, 370, 371, 0}, // uz-Cyrl-UZ
+	{228, 229, 277, 0}, // nn-u-nu-hanidec
+	{7, 8, 9, 0},       // haw-US
+	{29, 114, 71, 0},   // dz-u-nu-latn
+	{3, 55, 56, 3},     // en-FI
+	{3, 4, 56, 8},      // kea
+	{7, 8, 9, 0},       // so-u-nu-cham
+	{7, 8, 9, 0},       // nus
+	{392, 393, 394, 0}, // zh-Hant-HK-u-nu-native
+	{48, 49, 50, 0},    // ba-u-nu-cham
+	{39, 83, 41, 0},    // bs-u-nu-hanidec
+	{48, 49, 50, 0},    // ba-u-nu-gujr
+	{39, 40, 85, 0},    // kkj-CM
+	{180, 319, 182, 0}, // sd-Deva-u-nu-arabext
+	{7, 8, 54, 0},      // bgc-u-nu-native
+	{29, 8, 71, 0},     // kxv-IN
+	{3, 55, 56, 0},     // br
+	{89, 90, 91, 0},    // ce
+	{39, 40, 41, 0},    // sr-Latn
+	{174, 175, 176, 0}, // gsw-CH
+	{39, 40, 41, 0},    // sr-RS
+	{19, 20, 21, 0},    // ar-LY
+	{297, 298, 299, 0}, // ps-u-nu-latn
+	{48, 49, 50, 0},    // ba-u-nu-ahom
+	{228, 229, 277, 0}, // no-u-nu-mong
+	{86, 87, 88, 0},    // ccp
+	{39, 40, 85, 0},    // es-AR
+	{7, 8, 60, 0},      // ksb-TZ
+	{39, 40, 41, 0},    // bs-Cyrl
+	{7, 8, 54, 0},      // bgc-u-nu-traditio
+	{26, 69, 72, 0},    // bn-IN-u-nu-native
+	{7, 8, 9, 0},       // teo
+	{39, 40, 85, 0},    // wo
+	{228, 229, 230, 0}, // sv-SE
+	{7, 283, 60, 0},    // oc-ES-u-nu-gujr
+	{57, 61, 59, 11},   // pt-PT
+	{77, 161, 401, 0},  // zh-u-nu-arab
+	{39, 40, 41, 0},    // vi-VN
+	{3, 4, 56, 0},      // uk-UA
+	{228, 229, 277, 0}, // nn-u-nu-thai
+	{39, 40, 85, 0},    // es-UY
+	{39, 40, 41, 3},    // en-IT
+	{261, 262, 264, 0}, // ms-u-nu-arabext
+	{39, 40, 41, 0},    // sr
+	{48, 49, 50, 0},    // ba-u-nu-gonm
+	{39, 40, 41, 0},    // lld
+	{39, 83, 41, 0},    // nds
+	{39, 40, 85, 0},    // jgo
+	{294, 295, 296, 0}, // pa-u-nu-traditio
+	{16, 17, 18, 0},    // ar-SA
+	{39, 83, 41, 0},    // bs-u-nu-adlm
+	{39, 40, 41, 0},    // is
+	{232, 233, 286, 0}, // or-u-nu-traditio
+	{228, 229, 230, 0}, // lt
+	{7, 8, 54, 0},      // bo-CN
+	{7, 283, 60, 0},    // oc-ES-u-nu-mtei
+	{345, 236, 237, 0}, // te-u-nu-native
+	{48, 49, 50, 0},    // ba-u-nu-osma
+	{228, 229, 277, 0}, // nn-u-nu-cham
+	{7, 8, 60, 0},      // ksb
+	{7, 8, 9, 0},       // vai-Latn
+	{228, 229, 230, 0}, // lt-LT
+	{228, 229, 277, 0}, // no-u-nu-shrd
+	{232, 233, 286, 0}, // or-u-nu-native
+	{7, 8, 9, 0},       // so-u-nu-thai
+	{66, 118, 122, 0},  // eo-001
+	{39, 83, 41, 3},    // en-DE
+	{7, 8, 54, 0},      // ta-SG
+	{62, 63, 64, 0},    // bgc
+	{327, 328, 329, 0}, // smn
+	{3, 4, 56, 0},      // tzm-MA
+	{153, 154, 155, 0}, // ff-Adlm-u-nu-latn
+	{7, 8, 54, 0},      // und
+	{7, 283, 60, 0},    // oc-ES-u-nu-kali
+	{3, 4, 6, 0},       // agq-CM
+	{0, 1, 2, 0},       // ady
+	{108, 109, 110, 0}, // twq
+	{3, 4, 56, 0},      // szl-PL
+	{228, 229, 277, 0}, // no-u-nu-deva
+	{39, 40, 120, 0},   // ms-ID
+	{7, 8, 9, 0},       // mer
+	{39, 40, 120, 0},   // su
+	{108, 109, 110, 0}, // dje-NE
+	{48, 49, 50, 0},    // ba-u-nu-mathbold
+	{19, 20, 21, 0},    // ar-MA
+	{7, 8, 54, 0},      // shn-MM
+	{7, 283, 60, 0},    // oc-ES-u-nu-talu
+	{104, 105, 106, 3}, // en-CH
+	{7, 8, 54, 0},      // en-MV
+	{7, 8, 9, 0},       // ak-GH
+	{36, 193, 194, 0},  // ig-u-nu-arab
+	{383, 384, 385, 0}, // zh-Hant-TW
+	{108, 109, 110, 0}, // ses-ML
+	{29, 30, 71, 0},    // xnr-IN
+	{228, 229, 277, 0}, // no-u-nu-cham
+	{39, 83, 41, 0},    // fr-MA
+	{389, 390, 391, 0}, // yue-Hans-u-nu-native
+	{7, 283, 60, 0},    // oc-ES-u-nu-brah
+	{228, 229, 277, 0}, // no-u-nu-nkoo
+	{39, 40, 85, 0},    // jv-ID
+	{7, 8, 9, 0},       // doi-IN
+	{39, 40, 85, 0},    // yrl-CO
+	{39, 83, 41, 0},    // bs-u-nu-deva
+	{77, 161, 79, 0},   // so-u-nu-arab
+	{3, 4, 56, 3},      // en-LV
+	{3, 4, 56, 3},      // en-PT
+	{3, 55, 56, 0},     // sk-SK
+	{307, 308, 309, 0}, // ru-UA
+	{29, 8, 71, 0},     // kxv-Orya-IN
+	{39, 40, 41, 3},    // en-RO
+	{7, 8, 32, 0},      // xog
+	{80, 81, 186, 0},   // hi-u-nu-native
+	{39, 40, 85, 0},    // kkj
+	{7, 8, 9, 0},       // ebu
+	{228, 229, 277, 0}, // no-u-nu-olck
+	{228, 229, 230, 0}, // nn-NO
+	{66, 118, 122, 0},  // vec
+	{383, 384, 385, 0}, // zh-Hant-HK
+	{57, 61, 59, 0},    // sq-AL
+	{26, 69, 72, 0},    // bn-IN-u-nu-beng
+	{7, 8, 54, 0},      // mn
+	{355, 356, 357, 0}, // to-TO
+	{39, 40, 41, 0},    // lld-IT
+	{392, 393, 394, 0}, // yue-u-nu-native
+	{7, 8, 54, 0},      // mi-NZ
+	{7, 8, 9, 0},       // th-TH
+	{48, 49, 50, 0},    // ba-u-nu-limb
+	{39, 40, 41, 0},    // az-AZ
+	{221, 222, 223, 0}, // ur-IN
+	{7, 8, 9, 0},       // zh-CN
+	{7, 8, 9, 0},       // kln-KE
+	{39, 40, 121, 0},   // es-PY
+	{340, 341, 342, 0}, // ta-MY-u-nu-tamldec
+	{294, 295, 296, 0}, // pa-u-nu-native
+	{228, 229, 277, 0}, // no-u-nu-telu
+	{39, 83, 249, 0},   // rn
+	{16, 17, 18, 0},    // ar-ER
+	{39, 40, 41, 0},    // vi
+	{242, 243, 244, 0}, // lo
+	{48, 49, 50, 0},    // ba-u-nu-tnsa
+	{278, 279, 280, 0}, // nqo
+	{3, 4, 5, 0},       // es-CR
+	{39, 40, 85, 0},    // pt-BR
+	{221, 222, 223, 0}, // ks-IN
+	{39, 83, 41, 0},    // da-DK
+	{48, 49, 50, 0},    // ba-u-nu-cakm
+	{39, 83, 41, 0},    // bs-u-nu-limb
+	{108, 109, 110, 0}, // khq-ML
+	{16, 17, 18, 0},    // ar-KM
+	{3, 55, 6, 0},      // zgh
+	{29, 8, 9, 0},      // ml-IN
+	{7, 8, 9, 0},       // zu-ZA
+	{221, 222, 248, 0}, // uz-Arab
+	{7, 283, 60, 0},    // oc-ES-u-nu-deva
+	{16, 17, 18, 0},    // ar-BH
+	{379, 380, 381, 0}, // vai-Latn-u-nu-traditio
+	{77, 161, 79, 0},   // uz-u-nu-arab
+	{80, 81, 82, 0},    // ne
+	{29, 8, 31, 0},     // ne-u-nu-latn
+	{3, 4, 258, 0},     // mn-u-nu-mong
+	{7, 8, 54, 0},      // ha-NG
+	{228, 229, 277, 0}, // no-u-nu-osma
+	{7, 8, 9, 0},       // vai
+	{7, 8, 9, 0},       // so-u-nu-lana
+	{245, 246, 247, 0}, // lo-u-nu-laoo
+	{228, 229, 277, 0}, // no-u-nu-talu
+	{48, 49, 50, 0},    // ba-u-nu-laoo
+	{177, 178, 179, 0}, // gu-u-nu-traditio
+	{66, 118, 303, 0},  // rm
+	{228, 229, 277, 0}, // nn-u-nu-fullwide
+	{228, 229, 277, 0}, // nn-u-nu-saur
+	{7, 8, 9, 0},       // ti-ET
+	{218, 219, 220, 0}, // kok-u-nu-deva
+	{7, 8, 9, 0},       // pcm-NG
+	{57, 61, 59, 0},    // pl-PL
+	{7, 8, 9, 0},       // ak
+	{355, 356, 357, 0}, // to
+	{225, 226, 281, 0}, // sd-u-nu-deva
+	{3, 4, 56, 0},      // yav-CM
+	{26, 69, 70, 0},    // bn
+	{48, 49, 50, 0},    // ba-u-nu-mathsanb
+	{80, 81, 186, 0},   // xnr-u-nu-native
+	{7, 8, 54, 0},      // mni-u-nu-native
+	{7, 8, 54, 0},      // ckb-u-nu-latn
+	{198, 199, 200, 0}, // ka
+	{7, 283, 60, 0},    // oc-ES-u-nu-mong
+	{177, 178, 179, 0}, // gu-u-nu-native
+	{16, 17, 18, 0},    // ar-OM
+	{132, 159, 134, 0}, // hr-HR
+	{48, 49, 50, 0},    // ba-u-nu-java
+	{211, 212, 213, 0}, // km-u-nu-native
+	{221, 222, 248, 0}, // mzn
+	{108, 109, 360, 0}, // tyv
+	{7, 8, 9, 0},       // fil-PH
+	{7, 8, 9, 0},       // bem
+	{228, 229, 277, 0}, // nn-u-nu-lanatham
+	{29, 30, 71, 0},    // sa-u-nu-latn
+	{7, 8, 9, 0},       // gd
+	{80, 81, 82, 0},    // ne-NP
+	{7, 8, 9, 0},       // cgg
+	{366, 367, 368, 0}, // uz
+	{7, 8, 54, 0},      // sd-Deva-IN
+	{51, 284, 285, 0},  // oc-ES-u-nu-arabext
+	{313, 314, 315, 0}, // sat
+	{48, 49, 50, 0},    // ba-u-nu-mroo
+	{95, 96, 97, 0},    // cv-RU
+	{39, 83, 41, 0},    // bs-u-nu-fullwide
+	{316, 317, 318, 0}, // sd
+	{7, 8, 54, 0},      // kek-GT
+	{7, 8, 54, 0},      // sd-u-nu-latn
+	{39, 83, 126, 0},   // kl-GL
+	{7, 8, 9, 0},       // cop-EG
+	{228, 229, 277, 0}, // nn-u-nu-mymr
+	{7, 8, 9, 0},       // en-AU
+	{228, 229, 277, 0}, // no-u-nu-sund
+	{16, 17, 18, 0},    // ar-DJ
+	{271, 334, 335, 0}, // sv-u-nu-arab
+	{7, 283, 60, 0},    // oc-ES-u-nu-mymr
+	{310, 311, 312, 0}, // sah-RU
+	{77, 161, 79, 0},   // und-u-nu-arab
+	{337, 338, 339, 0}, // syr
+	{36, 217, 38, 0},   // ko-u-nu-arab
+	{7, 8, 54, 0},      // sw
+	{39, 83, 41, 0},    // bs-u-nu-gonm
+	{16, 17, 18, 0},    // ar-YE
+	{7, 283, 60, 0},    // oc-ES-u-nu-cakm
+	{48, 49, 50, 0},    // ba-u-nu-beng
+	{104, 105, 106, 0}, // de-CH
+	{7, 8, 54, 0},      // ha
+	{39, 83, 41, 0},    // da
+	{3, 4, 56, 0},      // tg
+	{324, 325, 326, 0}, // sl
+	{228, 229, 277, 0}, // no-u-nu-vaii
+	{366, 367, 368, 0}, // uz-UZ
+	{358, 4, 359, 0},   // tok-001
+	{3, 55, 56, 3},     // en-SE
+	{183, 184, 290, 0}, // pa-Arab-u-nu-latn
+	{139, 140, 141, 0}, // fa
+	{7, 8, 9, 0},       // so-u-nu-tamldec
+	{7, 8, 9, 0},       // kw
+	{228, 229, 277, 0}, // nn-u-nu-talu
+	{136, 137, 138, 1}, // eu-u-nu-arab
+	{101, 102, 103, 0}, // cv-u-nu-arabext
+	{62, 63, 65, 0},    // doi-u-nu-traditio
+	{228, 229, 277, 0}, // no-u-nu-tamldec
+	{7, 8, 60, 0},      // luo
+	{7, 8, 9, 0},       // cy-GB
+	{132, 159, 134, 0}, // hr
+	{211, 212, 213, 0}, // km-u-nu-khmr
+	{3, 4, 5, 0},       // af-ZA
+	{29, 8, 71, 0},     // te-IN
+	{7, 8, 9, 0},       // so-u-nu-takr
+	{48, 49, 50, 0},    // ba-u-nu-kawi
+	{214, 215, 216, 0}, // kn-u-nu-native
+	{7, 8, 9, 0},       // bem-ZM
+	{3, 4, 56, 0},      // szl
+	{7, 8, 60, 0},      // bez
+	{228, 229, 277, 0}, // no-u-nu-lanatham
+	{349, 350, 351, 0}, // tk-TM
+	{7, 8, 9, 0},       // gd-GB
+	{7, 283, 60, 0},    // oc-ES-u-nu-shrd
+	{3, 4, 56, 0},      // ksf-CM
+	{228, 229, 277, 0}, // nn-u-nu-vaii
+	{19, 20, 21, 0},    // ar-DZ
+	{7, 8, 9, 0},       // nyn
+	{48, 49, 50, 0},    // ba-u-nu-sind
+	{7, 283, 60, 0},    // oc-ES-u-nu-telu
+	{7, 8, 9, 0},       // bm-ML
+	{66, 118, 303, 0},  // rm-CH
+	{39, 40, 85, 0},    // es-CO
+	{48, 49, 50, 0},    // ba
+	{369, 370, 371, 0}, // uz-Cyrl
+	{39, 83, 41, 0},    // dsb-DE
+	{228, 229, 277, 0}, // no-u-nu-knda
+	{7, 8, 9, 0},       // so-u-nu-kali
+	{92, 93, 94, 0},    // ckb-IQ
+	{7, 8, 54, 0},      // sw-KE
+	{29, 8, 71, 0},     // kxv-Telu
+	{402, 403, 404, 0}, // zh-u-nu-native
+	{3, 4, 6, 0},       // kab-DZ
+	{271, 272, 273, 0}, // nn-u-nu-arab
+	{95, 96, 97, 0},    // cv
+	{39, 40, 249, 0},   // seh-MZ
+	{48, 49, 50, 0},    // ba-u-nu-mong
+	{7, 8, 9, 0},       // vai-Latn-LR
+	{7, 8, 9, 0},       // en
+	{316, 317, 318, 0}, // sd-PK
+	{39, 40, 41, 0},    // sc
+	{48, 49, 50, 0},    // ba-u-nu-khmr
+	{29, 30, 71, 0},    // pa-IN
+	{7, 283, 60, 0},    // oc-ES-u-nu-limb
+	{7, 8, 54, 0},      // mi
+	{7, 283, 60, 0},    // oc-ES-u-nu-orya
+	{346, 347, 348, 0}, // th-u-nu-traditio
+	{228, 229, 277, 0}, // nn-u-nu-sund
+	{228, 229, 277, 0}, // nn-u-nu-mong
+	{7, 8, 9, 0},       // st
+	{3, 4, 56, 0},      // tzm
+	{39, 83, 41, 0},    // bs-u-nu-telu
+	{123, 124, 127, 0}, // es-GQ
+	{62, 63, 64, 0},    // bgc-IN
+	{39, 83, 41, 0},    // lb-LU
+	{221, 222, 248, 0}, // lrc
+	{16, 17, 18, 0},    // ar-SO
+	{386, 387, 388, 0}, // yue-Hans-CN
+	{7, 8, 9, 0},       // guz
+	{7, 8, 9, 0},       // so-u-nu-telu
+	{51, 84, 53, 0},    // bs-u-nu-arabext
+	{324, 325, 326, 0}, // sl-SI
+	{187, 188, 189, 0}, // hy
+	{7, 283, 60, 0},    // oc-ES-u-nu-mymrshan
+	{48, 49, 50, 0},    // ba-u-nu-wara
+	{39, 83, 41, 0},    // bs-u-nu-orya
+	{48, 49, 50, 0},    // ba-u-nu-hmnp
+	{7, 283, 60, 0},    // oc-ES-u-nu-guru
+	{48, 49, 50, 0},    // ba-u-nu-sora
+	{48, 49, 50, 0},    // ba-u-nu-shrd
+	{7, 283, 60, 0},    // oc-ES-u-nu-gonm
+	{228, 229, 277, 0}, // nn-u-nu-guru
+	{242, 243, 244, 0}, // lo-LA
+	{36, 37, 38, 0},    // ast-u-nu-arab
+	{3, 55, 56, 0},     // bas
+	{29, 8, 71, 0},     // te
+	{7, 283, 60, 0},    // oc-ES-u-nu-khmr
+	{7, 8, 54, 0},      // mni-u-nu-traditio
+	{108, 109, 110, 0}, // khq
+	{39, 83, 41, 0},    // ro-RO
+	{221, 222, 248, 0}, // pa-Arab
+	{198, 199, 200, 0}, // ka-GE
+	{7, 8, 9, 0},       // mas
+	{108, 109, 254, 0}, // mfe-MU
+	{39, 40, 126, 0},   // es-CL
+	{221, 222, 248, 0}, // und-u-nu-arabext
+	{39, 83, 41, 0},    // hsb
+	{7, 283, 60, 0},    // oc-ES-u-nu-java
+	{346, 347, 348, 0}, // th-u-nu-native
+	{228, 229, 277, 0}, // no-u-nu-java
+	{221, 222, 223, 0}, // ug-u-nu-arabext
+	{3, 55, 56, 0},     // bas-CM
+	{7, 8, 250, 0},     // luy
+	{77, 78, 79, 0},    // br-u-nu-arab
+	{221, 222, 223, 0}, // ug-u-nu-native
+	{7, 166, 54, 0},    // qu
+	{7, 8, 54, 0},      // mai
+	{228, 229, 277, 0}, // nn-u-nu-osma
+	{3, 4, 56, 0},      // uk
+	{7, 8, 9, 0},       // so-u-nu-bali
+	{228, 229, 277, 0}, // no-u-nu-takr
+	{7, 8, 54, 0},      // mn-MN
+	{238, 239, 240, 0}, // ky
+	{62, 63, 64, 0},    // raj
+	{39, 40, 85, 0},    // ms-BN
+	{274, 275, 276, 0}, // no-u-nu-arabext
+	{48, 49, 50, 0},    // ba-u-nu-mathmono
+	{7, 8, 9, 0},       // ig-NG
+	{132, 159, 134, 0}, // fo-FO
+	{221, 222, 248, 0}, // ps
+	{228, 229, 277, 0}, // nn-u-nu-lepc
+	{123, 124, 125, 0}, // es-ES
+	{3, 55, 56, 0},     // cs-CZ
+	{168, 169, 170, 0}, // ga-IE
+	{7, 8, 9, 0},       // en-GB
+	{228, 229, 277, 0}, // nn-u-nu-orya
+	{255, 256, 257, 0}, // ml-u-nu-traditio
+	{7, 8, 60, 0},      // sbp
+	{80, 81, 186, 0},   // hi-u-nu-traditio
+	{205, 206, 207, 0}, // kk
+	{39, 40, 167, 0},   // fy
+	{29, 30, 73, 0},    // bn-u-nu-latn
+	{162, 163, 241, 0}, // wae
+	{39, 40, 126, 0},   // sg
+	{183, 361, 362, 0}, // ur
+	{3, 55, 85, 0},     // de-AT
+	{7, 8, 9, 0},       // haw
+	{62, 63, 65, 0},    // doi-u-nu-native
+	{313, 314, 315, 0}, // sat-IN
+	{221, 222, 223, 0}, // ur-u-nu-native
+	{7, 8, 9, 0},       // es-DO
+	{218, 219, 220, 0}, // kok-u-nu-native
+	{7, 8, 9, 0},       // om
+	{379, 380, 381, 0}, // vai-u-nu-traditio
+	{7, 283, 60, 0},    // oc-ES-u-nu-cham
+	{39, 83, 41, 0},    // bs-u-nu-gong
+	{7, 8, 9, 0},       // st-ZA
+	{128, 129, 130, 4}, // et
+	{3, 55, 56, 0},     // bua
+	{39, 83, 41, 0},    // bs-u-nu-brah
+	{39, 40, 41, 3},    // en-BE
+	{143, 144, 145, 0}, // fa-AF-u-nu-latn
+	{48, 49, 50, 0},    // ba-u-nu-mymrtlng
+	{19, 20, 21, 0},    // ar-MR-u-nu-latn
+	{48, 49, 50, 0},    // ba-u-nu-adlm
+	{156, 157, 158, 0}, // fi
+	{7, 283, 60, 0},    // oc-ES-u-nu-olck
+	{7, 8, 32, 0},      // asa
+	{39, 83, 41, 0},    // bs-u-nu-mlym
+	{16, 17, 18, 0},    // ar-u-nu-arab
+	{7, 8, 9, 0},       // si-LK
+	{3, 4, 56, 3},      // en-CZ
+	{228, 229, 277, 0}, // no-u-nu-kali
+	{80, 81, 186, 0},   // sa-IN
+	{376, 377, 378, 0}, // uz-u-nu-arabext
+	{39, 40, 85, 0},    // jgo-CM
+	{39, 83, 85, 0},    // qu-BO
+	{48, 49, 50, 0},    // ba-u-nu-newa
+	{7, 8, 54, 0},      // sat-u-nu-traditio
+	{268, 269, 270, 0}, // my-u-nu-latn
+	{77, 161, 79, 0},   // fr-u-nu-arab
+	{39, 40, 85, 0},    // yrl
+	{271, 272, 273, 0}, // no-u-nu-arab
+	{304, 305, 306, 0}, // ru-RU
+	{7, 283, 60, 0},    // oc-ES-u-nu-lepc
+	{39, 40, 126, 0},   // sg-CF
+	{395, 396, 397, 0}, // zh-Hant-u-nu-arab
+	{139, 140, 141, 0}, // fa-IR
+	{39, 40, 41, 0},    // bs-BA
+	{7, 8, 9, 0},       // kam-KE
+	{7, 283, 60, 0},    // oc-ES-u-nu-tibt
+	{48, 49, 50, 0},    // ba-u-nu-kali
+	{39, 40, 126, 0},   // es-EC
+	{7, 8, 54, 0},      // mg
+	{7, 8, 9, 0},       // ceb-PH
+	{16, 17, 18, 0},    // ar-u-nu-traditio
+	{7, 8, 9, 0},       // vun
+	{228, 229, 277, 0}, // nn-u-nu-mymrshan
+	{48, 49, 50, 0},    // ba-u-nu-gong
+	{7, 8, 9, 0},       // ki-KE
+	{62, 63, 64, 0},    // raj-IN
+	{7, 283, 60, 0},    // oc-ES-u-nu-bali
+	{7, 8, 60, 0},      // km-KH
+	{48, 49, 50, 0},    // ba-u-nu-olck
+	{23, 24, 25, 0},    // ar-u-nu-arabext
+	{16, 17, 18, 0},    // ar-KW
+	{259, 69, 260, 0},  // mni
+	{7, 283, 60, 0},    // oc-ES-u-nu-lana
+	{39, 83, 41, 0},    // bs-u-nu-takr
+	{221, 222, 248, 0}, // pa-Arab-PK
+	{211, 212, 213, 0}, // km-u-nu-traditio
+	{228, 229, 277, 0}, // nn-u-nu-bali
+	{7, 8, 9, 0},       // kam
+	{39, 40, 167, 0},   // fy-NL
+	{29, 30, 71, 0},    // hi-Latn
+	{39, 40, 85, 0},    // rw-RW
+	{39, 40, 41, 0},    // ln-CD
+	{39, 83, 41, 0},    // mk
+	{39, 83, 41, 0},    // bs-u-nu-sora
+	{39, 83, 41, 0},    // hsb-DE
+	{48, 49, 50, 0},    // ba-u-nu-mlym
+	{225, 226, 281, 0}, // nqo-u-nu-latn
+	{48, 49, 50, 0},    // ba-u-nu-mtei
+	{48, 49, 50, 0},    // ba-u-nu-gukh
+	{80, 81, 186, 0},   // sa
+	{51, 52, 333, 0},   // so-u-nu-arabext
+	{228, 229, 277, 0}, // no-u-nu-khmr
+	{7, 8, 9, 0},       // gv-IM
+	{26, 27, 28, 0},    // as
+	{7, 8, 54, 0},      // sat-u-nu-latn
+	{39, 40, 120, 0},   // es-BO
+	{39, 83, 41, 0},    // bs-u-nu-tamldec
+	{39, 40, 85, 0},    // kgp
+}
+
+var numberingSystems = [...]numberingSystem{
+	{"adlm", '\U0001e950'},
+	{"ahom", '\U00011730'},
+	{"arab", '\u0660'},
+	{"arabext", '\u06f0'},
+	{"armn", '0'},
+	{"armnlow", '0'},
+	{"bali", '\u1b50'},
+	{"beng", '\u09e6'},
+	{"bhks", '\U00011c50'},
+	{"brah", '\U00011066'},
+	{"cakm", '\U00011136'},
+	{"cham", '\uaa50'},
+	{"cyrl", '0'},
+	{"deva", '\u0966'},
+	{"diak", '\U00011950'},
+	{"ethi", '0'},
+	{"fullwide", '\uff10'},
+	{"gara", '\U00010d40'},
+	{"geor", '0'},
+	{"gong", '\U00011da0'},
+	{"gonm", '\U00011d50'},
+	{"grek", '0'},
+	{"greklow", '0'},
+	{"gujr", '\u0ae6'},
+	{"gukh", '\U00016130'},
+	{"guru", '\u0a66'},
+	{"hanidays", '0'},
+	{"hanidec", '\u3007'},
+	{"hans", '0'},
+	{"hansfin", '0'},
+	{"hant", '0'},
+	{"hantfin", '0'},
+	{"hebr", '0'},
+	{"hmng", '\U00016b50'},
+	{"hmnp", '\U0001e140'},
+	{"java", '\ua9d0'},
+	{"jpan", '0'},
+	{"jpanfin", '0'},
+	{"jpanyear", '0'},
+	{"kali", '\ua900'},
+	{"kawi", '\U00011f50'},
+	{"khmr", '\u17e0'},
+	{"knda", '\u0ce6'},
+	{"krai", '\U00016d70'},
+	{"lana", '\u1a80'},
+	{"lanatham", '\u1a90'},
+	{"laoo", '\u0ed0'},
+	{"latn", '0'},
+	{"lepc", '\u1c40'},
+	{"limb", '\u1946'},
+	{"mathbold", '\U0001d7ce'},
+	{"mathdbl", '\U0001d7d8'},
+	{"mathmono", '\U0001d7f6'},
+	{"mathsanb", '\U0001d7ec'},
+	{"mathsans", '\U0001d7e2'},
+	{"mlym", '\u0d66'},
+	{"modi", '\U00011650'},
+	{"mong", '\u1810'},
+	{"mroo", '\U00016a60'},
+	{"mtei", '\uabf0'},
+	{"mymr", '\u1040'},
+	{"mymrepka", '\U000116da'},
+	{"mymrpao", '\U000116d0'},
+	{"mymrshan", '\u1090'},
+	{"mymrtlng", '\ua9f0'},
+	{"nagm", '\U0001e4f0'},
+	{"newa", '\U00011450'},
+	{"nkoo", '\u07c0'},
+	{"olck", '\u1c50'},
+	{"onao", '\U0001e5f1'},
+	{"orya", '\u0b66'},
+	{"osma", '\U000104a0'},
+	{"outlined", '\U0001ccf0'},
+	{"rohg", '\U00010d30'},
+	{"roman", '0'},
+	{"romanlow", '0'},
+	{"saur", '\ua8d0'},
+	{"segment", '\U0001fbf0'},
+	{"shrd", '\U000111d0'},
+	{"sind", '\U000112f0'},
+	{"sinh", '\u0de6'},
+	{"sora", '\U000110f0'},
+	{"sund", '\u1bb0'},
+	{"sunu", '\U00011bf0'},
+	{"takr", '\U000116c0'},
+	{"talu", '\u19d0'},
+	{"taml", '0'},
+	{"tamldec", '\u0be6'},
+	{"telu", '\u0c66'},
+	{"thai", '\u0e50'},
+	{"tibt", '\u0f20'},
+	{"tirh", '\U000114d0'},
+	{"tnsa", '\U00016ac0'},
+	{"tols", '\U00011de0'},
+	{"vaii", '\ua620'},
+	{"wara", '\U000118e0'},
+	{"wcho", '\U0001e2f0'},
+}
+
+// The tables below are those of skeletons only.
+
+var skeletonsByID = [...]uint16{
+	259, // qu-PE
+	60,  // cy
+	231, // nn-u-nu-gujr
+	174, // kn-u-nu-traditio
+	285, // sk
+	73,  // el
+	44,  // bs-u-nu-lanatham
+	29,  // raj-u-nu-native
+	6,   // ar-TD
+	30,  // bho-IN
+	25,  // kde
+	62,  // de
+	239, // oc-ES-u-nu-rohg
+	347, // yue
+	49,  // ce-RU
+	124, // fr-CA
+	191, // ky-KG
+	30,  // bho
+	89,  // en-PL
+	24,  // be-BY
+	257, // pt-CV
+	93,  // en-SK
+	25,  // nd
+	231, // nn-u-nu-mtei
+	231, // nn-u-nu-lana
+	344, // yo-BJ
+	241, // om-ET
+	10,  // as-IN
+	20,  // ba-u-nu-bhks
+	235, // no-u-nu-limb
+	236, // nqo-GN
+	347, // yue-HK
+	131, // rw
+	20,  // ba-u-nu-mymrshan
+	31,  // bho-u-nu-latn
+	239, // oc-ES-u-nu-nkoo
+	26,  // lg
+	346, // yrl-VE
+	13,  // ast
+	198, // uz-Arab-AF
+	44,  // bs-u-nu-talu
+	26,  // rwk
+	214, // ms
+	44,  // bs-u-nu-khmr
+	193, // lij-IT
+	23,  // bua-RU
+	16,  // vmw
+	20,  // ba-u-nu-mathsans
+	187, // kxv-Orya
+	20,  // ba-u-nu-sund
+	248, // pa-u-nu-arabext
+	291, // so-u-nu-mong
+	239, // oc-ES-u-nu-sora
+	143, // ha-u-nu-arabext
+	184, // ksh
+	325, // ur-PK
+	298, // sv-u-nu-arabext
+	231, // nn-u-nu-khmr
+	25,  // saq-KE
+	235, // no-u-nu-guru
+	55,  // cop
+	189, // kxv-Orya-u-nu-traditio
+	231, // nn-u-nu-takr
+	235, // no-u-nu-sora
+	25,  // nus-SS
+	261, // quc-GT
+	239, // oc-ES-u-nu-vaii
+	189, // kxv-Orya-u-nu-native
+	44,  // bs-u-nu-guru
+	173, // kn-IN
+	20,  // ba-u-nu-mymrepka
+	6,   // ar-EG
+	204, // nso
+	291, // so-u-nu-lanatham
+	29,  // ks-Deva-IN
+	123, // fr-FR
+	33,  // bn-BD
+	339, // xh
+	88,  // en-NL
+	131, // mgh
+	27,  // bg
+	310, // th
+	238, // oc
+	131, // nnh
+	231, // nn-u-nu-nkoo
+	44,  // bs-u-nu-bali
+	185, // ku
+	31,  // cgg-UG
+	116, // fa-u-nu-arab
+	177, // kok-IN
+	96,  // es
+	6,   // ar-MR
+	25,  // nd-ZW
+	228, // nn
+	65,  // de-LI
+	186, // kxv
+	181, // sd-Deva-u-nu-arab
+	239, // oc-ES-u-nu-mlym
+	20,  // ba-u-nu-deva
+	25,  // teo-UG
+	20,  // ba-u-nu-bali
+	106, // es-MX
+	139, // gu
+	50,  // ceb
+	309, // tg-TJ
+	5,   // ar
+	193, // lij
+	163, // kab
+	158, // it
+	239, // oc-ES-u-nu-beng
+	78,  // en-ES
+	56,  // cs
+	66,  // de-LU
+	44,  // bs-u-nu-vaii
+	291, // so-u-nu-knda
+	239, // oc-ES-u-nu-laoo
+	44,  // bs-u-nu-cham
+	16,  // pms
+	181, // ks-Deva-u-nu-arab
+	342, // yav
+	308, // te-u-nu-traditio
+	173, // kn
+	44,  // bs-u-nu-sund
+	69,  // ewo-CM
+	105, // es-GT
+	169, // kk-Arab
+	6,   // ar-SD
+	244, // os-GE
+	7,   // ar-TN
+	20,  // ba-u-nu-hanidec
+	250, // pcm
+	277, // sd-u-nu-arabext
+	231, // nn-u-nu-laoo
+	41,  // brx-u-nu-traditio
+	1,   // af
+	117, // fa-u-nu-latn
+	32,  // blo-BJ
+	69,  // prg-PL
+	31,  // kw-GB
+	22,  // bal-Latn-PK
+	20,  // ba-u-nu-mymr
+	144, // he
+	69,  // prg
+	317, // tok
+	32,  // blo
+	343, // yo-NG
+	20,  // ba-u-nu-fullwide
+	256, // pt-AO
+	291, // so-u-nu-mymrshan
+	27,  // bg-BG
+	204, // nso-ZA
+	20,  // ba-u-nu-gara
+	25,  // saq
+	177, // kok
+	235, // no-u-nu-orya
+	321, // ug
+	2,   // shi-Latn
+	235, // no-u-nu-tibt
+	231, // nn-u-nu-knda
+	31,  // vun-TZ
+	160, // ja-JP
+	235, // no-u-nu-beng
+	182, // ks-Deva-u-nu-arabext
+	62,  // de-DE
+	20,  // ba-u-nu-sinh
+	331, // uz-Cyrl-u-nu-arab
+	264, // ro
+	291, // so-u-nu-gong
+	166, // kek
+	159, // it-CH
+	151, // hy-AM
+	142, // ha-u-nu-arab
+	111, // eu-ES
+	239, // oc-ES-u-nu-takr
+	220, // mua
+	6,   // ar-SS
+	128, // fr-LU
+	69,  // dyo
+	114, // fa-AF
+	291, // so-u-nu-mymr
+	20,  // ba-u-nu-knda
+	31,  // bho-u-nu-native
+	16,  // vmw-MZ
+	135, // gd-u-nu-arab
+	255, // pt
+	31,  // bho-u-nu-traditio
+	20,  // ba-u-nu-sunu
+	51,  // chr-US
+	25,  // kde-TZ
+	252, // ps-AF
+	200, // lu
+	29,  // sd-Deva
+	20,  // ba-u-nu-lepc
+	280, // se
+	68,  // dsb
+	31,  // jmc-TZ
+	202, // lv
+	81,  // en-DK
+	211, // mni-IN
+	29,  // ks-Deva
+	139, // gu-IN
+	20,  // ba-u-nu-tamldec
+	157, // is-IS
+	239, // oc-ES-u-nu-adlm
+	25,  // dav-KE
+	40,  // brx
+	138, // gsw
+	131, // nnh-CM
+	294, // sr-Latn-RS
+	82,  // en-NO
+	23,  // dua-CM
+	25,  // mer-KE
+	44,  // bs-u-nu-beng
+	44,  // bs-u-nu-lepc
+	44,  // bs-u-nu-lana
+	69,  // nmg-CM
+	145, // hi-IN
+	168, // kk-KZ
+	70,  // dz
+	242, // or
+	67,  // ses
+	220, // mua-CM
+	235, // no-u-nu-brah
+	235, // no-u-nu-laoo
+	44,  // bs-u-nu-mymrshan
+	318, // tr-TR
+	74,  // en-US
+	207, // ml
+	245, // pa
+	326, // ur-u-nu-traditio
+	175, // ko
+	145, // hi
+	239, // oc-ES-u-nu-gong
+	291, // so-u-nu-sund
+	272, // sc-IT
+	111, // eu
+	48,  // ccp-u-nu-latn
+	25,  // ebu-KE
+	343, // yo
+	25,  // sn-ZW
+	72,  // ee
+	313, // tk
+	25,  // sn
+	80,  // en-EE
+	239, // oc-ES-u-nu-lanatham
+	20,  // ba-u-nu-segment
+	8,   // ar-SA-u-nu-latn
+	305, // ta-SG-u-nu-tamldec
+	20,  // ba-u-nu-orya
+	212, // mr
+	302, // syr-IQ
+	263, // rn-BI
+	154, // ie-EE
+	339, // xh-ZA
+	235, // no-u-nu-saur
+	20,  // ba-u-nu-modi
+	338, // wo-SN
+	20,  // ba-u-nu-outlined
+	20,  // ba-u-nu-guru
+	20,  // ba-u-nu-takr
+	8,   // ar-SO-u-nu-latn
+	16,  // pms-IT
+	265, // ru
+	80,  // en-HU
+	126, // fr-CH
+	4,   // am
+	69,  // ewo
+	232, // no-NO
+	69,  // ff-SN
+	44,  // bs-u-nu-java
+	133, // ga
+	203, // mfe
+	75,  // en-150
+	235, // no-u-nu-gujr
+	40,  // brx-IN
+	121, // fil
+	316, // to-u-nu-arab
+	20,  // ba-u-nu-rohg
+	180, // ks
+	247, // pa-u-nu-arab
+	20,  // ba-u-nu-lana
+	235, // no-u-nu-cakm
+	2,   // shi-Latn-MA
+	231, // nn-u-nu-shrd
+	348, // yue-Hans
+	218, // ms-ID-u-nu-arabext
+	232, // no
+	155, // ig
+	239, // oc-ES-u-nu-thai
+	37,  // bo-u-nu-native
+	46,  // ca-ES
+	20,  // ba-u-nu-telu
+	58,  // cv-u-nu-arab
+	345, // yrl-BR
+	183, // ks-u-nu-latn
+	231, // nn-u-nu-sora
+	35,  // bn-IN-u-nu-traditio
+	80,  // en-LT
+	158, // it-IT
+	20,  // ba-u-nu-tibt
+	25,  // kln
+	231, // nn-u-nu-tibt
+	51,  // chr
+	31,  // mt-MT
+	306, // ta-u-nu-tamldec
+	127, // fr-CH-u-nu-arab
+	20,  // ba-u-nu-mymrpao
+	318, // tr
+	25,  // dav
+	153, // id-ID
+	221, // my-MM
+	28,  // mai-u-nu-traditio
+	280, // se-NO
+	363, // zu
+	144, // he-IL
+	231, // nn-u-nu-limb
+	235, // no-u-nu-mlym
+	235, // no-u-nu-mymr
+	25,  // ki
+	291, // so-u-nu-vaii
+	69,  // dyo-SN
+	239, // oc-ES-u-nu-sund
+	235, // no-u-nu-lepc
+	271, // sat-u-nu-native
+	25,  // vai-LR
+	296, // sv
+	44,  // bs-u-nu-olck
+	34,  // bn-IN
+	206, // mk-MK
+	150, // hu
+	226, // nl-NL
+	47,  // ccp-BD
+	283, // shn
+	25,  // bm
+	169, // kk-Arab-CN
+	44,  // bs-u-nu-mong
+	7,   // ar-LB-u-nu-latn
+	11,  // as-u-nu-latn
+	214, // ms-MY
+	31,  // mt
+	13,  // ast-ES
+	195, // lmo-IT
+	360, // zh-Hant-u-nu-native
+	164, // kbd-RU
+	107, // es-PE
+	238, // oc-FR
+	201, // luy-KE
+	131, // fur
+	28,  // mai-u-nu-native
+	231, // nn-u-nu-deva
+	200, // lu-CD
+	239, // oc-ES-u-nu-fullwide
+	187, // kxv-Deva-IN
+	31,  // rof-TZ
+	44,  // bs-u-nu-gujr
+	12,  // xog-UG
+	291, // so-u-nu-lepc
+	20,  // ba-u-nu-wcho
+	231, // nn-u-nu-brah
+	6,   // ar-JO
+	231, // nn-u-nu-telu
+	122, // fo
+	178, // kok-Latn-IN
+	303, // ta
+	31,  // naq
+	24,  // be
+	288, // so
+	305, // ta-SG-u-nu-native
+	53,  // ckb-u-nu-arabext
+	25,  // guz-KE
+	204, // mg-MG
+	44,  // bs-u-nu-knda
+	154, // ie
+	16,  // ln
+	195, // lmo
+	276, // sd-Deva-u-nu-deva
+	273, // scn-IT
+	195, // wae-CH
+	31,  // doi
+	239, // oc-ES-u-nu-tamldec
+	17,  // az-u-nu-arab
+	235, // no-u-nu-hanidec
+	52,  // ckb
+	308, // te-u-nu-telu
+	20,  // ba-u-nu-nkoo
+	6,   // ar-PS
+	187, // kxv-Deva
+	269, // sah
+	29,  // yi
+	202, // lv-LV
+	167, // kgp-BR
+	221, // my
+	125, // fr-CA-u-nu-arab
+	42,  // bs
+	306, // ta-u-nu-native
+	136, // gd-u-nu-arabext
+	23,  // dua
+	31,  // tn-ZA
+	291, // so-u-nu-talu
+	20,  // ba-u-nu-mathdbl
+	6,   // ar-LB
+	231, // nn-u-nu-beng
+	231, // nn-u-nu-mlym
+	20,  // ba-u-nu-hmng
+	85,  // en-ID
+	44,  // bs-u-nu-shrd
+	69,  // nmg
+	231, // nn-u-nu-java
+	20,  // ba-u-nu-tirh
+	161, // jv
+	26,  // lg-UG
+	288, // so-SO
+	29,  // raj-u-nu-traditio
+	153, // id
+	31,  // gv
+	100, // es-VE
+	80,  // en-UA
+	356, // zh-Hant-HK-u-nu-arabext
+	31,  // jmc
+	29,  // yi-UA
+	291, // so-u-nu-tibt
+	19,  // ba-RU
+	44,  // bs-u-nu-rohg
+	44,  // bs-u-nu-cakm
+	15,  // az
+	197, // lo-u-nu-native
+	322, // ug-u-nu-traditio
+	69,  // ksf
+	190, // kxv-Telu-u-nu-native
+	314, // tk-u-nu-arabext
+	351, // zgh-MA
+	319, // tt
+	312, // ti
+	235, // no-u-nu-mtei
+	238, // oc-ES
+	239, // oc-ES-u-nu-hanidec
+	165, // kea-CV
+	287, // smn-FI
+	20,  // ba-u-nu-thai
+	2,   // shi
+	131, // fur-IT
+	2,   // shi-MA
+	244, // os
+	97,  // es-419
+	72,  // ee-GH
+	29,  // bo
+	31,  // rof
+	94,  // en-ZA
+	140, // gu-u-nu-gujr
+	292, // sq
+	340, // xnr
+	273, // scn
+	146, // hi-Latn-IN
+	20,  // ba-u-nu-krai
+	353, // zh-Hant
+	46,  // ca
+	284, // si
+	164, // kbd
+	37,  // bo-u-nu-tibt
+	321, // ug-CN
+	83,  // en-GE
+	26,  // luo-KE
+	137, // gl
+	41,  // brx-u-nu-native
+	6,   // ar-IL
+	200, // seh
+	208, // ml-u-nu-native
+	44,  // bs-u-nu-thai
+	152, // ia-001
+	120, // fi-FI
+	239, // oc-ES-u-nu-osma
+	226, // nl
+	6,   // ar-QA
+	20,  // ba-u-nu-talu
+	335, // vai-Latn-u-nu-native
+	6,   // ar-IQ
+	335, // vai-u-nu-native
+	359, // zh-Hant-u-nu-arabext
+	70,  // dz-BT
+	44,  // bs-u-nu-kali
+	295, // su-ID
+	299, // sw-TZ
+	31,  // nyn-UG
+	6,   // ar-SY
+	123, // fr
+	355, // zh-Hant-HK-u-nu-arab
+	44,  // bs-u-nu-saur
+	137, // gl-ES
+	20,  // ba-u-nu-diak
+	67,  // twq-NE
+	131, // mgh-MZ
+	235, // no-u-nu-bali
+	44,  // bs-u-nu-tibt
+	198, // lrc-IR
+	251, // pl
+	320, // tyv-RU
+	160, // ja
+	231, // nn-u-nu-cakm
+	175, // ko-KR
+	44,  // bs-u-nu-laoo
+	22,  // bal-Latn
+	20,  // ba-u-nu-nagm
+	329, // uz-Arab-u-nu-latn
+	109, // es-US
+	38,  // br-FR
+	2,   // agq
+	190, // kxv-Telu-u-nu-traditio
+	235, // no-u-nu-mymrshan
+	95,  // eo
+	319, // tt-RU
+	239, // oc-ES-u-nu-hmnp
+	118, // ff-Adlm
+	188, // kxv-Deva-u-nu-traditio
+	178, // kok-Latn
+	188, // kxv-Deva-u-nu-native
+	20,  // ba-u-nu-saur
+	43,  // bs-Cyrl-BA
+	26,  // sbp-TZ
+	326, // ur-u-nu-arabext
+	21,  // ba-u-nu-arabext
+	341, // xnr-u-nu-traditio
+	212, // mr-IN
+	352, // zh
+	31,  // naq-NA
+	69,  // ff
+	300, // sw-CD
+	230, // nn-u-nu-arabext
+	25,  // mas-KE
+	110, // et-EE
+	0,   // ady-RU
+	37,  // bo-u-nu-traditio
+	216, // ms-BN-u-nu-arabext
+	4,   // am-ET
+	16,  // az-Cyrl-AZ
+	227, // nl-u-nu-arab
+	16,  // az-Cyrl
+	67,  // dje
+	223, // nds-DE
+	242, // or-IN
+	76,  // en-AT
+	291, // so-u-nu-limb
+	44,  // bs-u-nu-osma
+	179, // kok-u-nu-traditio
+	185, // ku-TR
+	231, // nn-u-nu-tamldec
+	12,  // asa-TZ
+	197, // lo-u-nu-traditio
+	281, // se-FI
+	44,  // bs-u-nu-mymr
+	18,  // az-u-nu-arabext
+	6,   // ar-u-nu-native
+	152, // ia
+	44,  // bs-u-nu-mtei
+	170, // kl
+	26,  // rwk-TZ
+	213, // mr-u-nu-latn
+	171, // km
+	303, // ta-IN
+	304, // ta-MY
+	235, // no-u-nu-fullwide
+	20,  // ba-u-nu-lanatham
+	187, // kxv-Telu-IN
+	44,  // bs-u-nu-nkoo
+	20,  // ba-u-nu-onao
+	73,  // el-GR
+	31,  // tn
+	235, // no-u-nu-thai
+	29,  // mai-IN
+	86,  // en-IN
+	231, // nn-u-nu-olck
+	118, // ff-Adlm-GN
+	20,  // ba-u-nu-vaii
+	20,  // ba-u-nu-brah
+	261, // quc
+	198, // mzn-IR
+	327, // ur-u-nu-arab
+	192, // lb
+	231, // nn-u-nu-kali
+	239, // oc-ES-u-nu-knda
+	336, // vec-IT
+	26,  // bez-TZ
+	332, // uz-Cyrl-u-nu-arabext
+	305, // ta-MY-u-nu-native
+	83,  // en-FR
+	239, // oc-ES-u-nu-saur
+	129, // fr-RW
+	184, // ksh-DE
+	235, // no-u-nu-lana
+	92,  // en-SI
+	253, // ps-u-nu-arab
+	150, // hu-HU
+	330, // uz-Cyrl-UZ
+	231, // nn-u-nu-hanidec
+	25,  // haw-US
+	71,  // dz-u-nu-latn
+	82,  // en-FI
+	165, // kea
+	291, // so-u-nu-cham
+	25,  // nus
+	357, // zh-Hant-HK-u-nu-native
+	20,  // ba-u-nu-cham
+	44,  // bs-u-nu-hanidec
+	20,  // ba-u-nu-gujr
+	131, // kkj-CM
+	275, // sd-Deva-u-nu-arabext
+	29,  // bgc-u-nu-native
+	186, // kxv-IN
+	38,  // br
+	49,  // ce
+	294, // sr-Latn
+	138, // gsw-CH
+	293, // sr-RS
+	7,   // ar-LY
+	254, // ps-u-nu-latn
+	20,  // ba-u-nu-ahom
+	235, // no-u-nu-mong
+	47,  // ccp
+	98,  // es-AR
+	26,  // ksb-TZ
+	43,  // bs-Cyrl
+	29,  // bgc-u-nu-traditio
+	35,  // bn-IN-u-nu-native
+	25,  // teo
+	338, // wo
+	296, // sv-SE
+	239, // oc-ES-u-nu-gujr
+	258, // pt-PT
+	361, // zh-u-nu-arab
+	337, // vi-VN
+	323, // uk-UA
+	231, // nn-u-nu-thai
+	98,  // es-UY
+	78,  // en-IT
+	219, // ms-u-nu-arabext
+	293, // sr
+	20,  // ba-u-nu-gonm
+	194, // lld
+	223, // nds
+	131, // jgo
+	249, // pa-u-nu-traditio
+	6,   // ar-SA
+	44,  // bs-u-nu-adlm
+	157, // is
+	243, // or-u-nu-traditio
+	199, // lt
+	29,  // bo-CN
+	239, // oc-ES-u-nu-mtei
+	308, // te-u-nu-native
+	20,  // ba-u-nu-osma
+	231, // nn-u-nu-cham
+	26,  // ksb
+	25,  // vai-Latn
+	199, // lt-LT
+	235, // no-u-nu-shrd
+	243, // or-u-nu-native
+	291, // so-u-nu-thai
+	95,  // eo-001
+	81,  // en-DE
+	304, // ta-SG
+	28,  // bgc
+	287, // smn
+	69,  // tzm-MA
+	119, // ff-Adlm-u-nu-latn
+	29,  // und
+	239, // oc-ES-u-nu-kali
+	2,   // agq-CM
+	0,   // ady
+	67,  // twq
+	69,  // szl-PL
+	235, // no-u-nu-deva
+	217, // ms-ID
+	25,  // mer
+	295, // su
+	67,  // dje-NE
+	20,  // ba-u-nu-mathbold
+	7,   // ar-MA
+	283, // shn-MM
+	239, // oc-ES-u-nu-talu
+	79,  // en-CH
+	87,  // en-MV
+	3,   // ak-GH
+	156, // ig-u-nu-arab
+	353, // zh-Hant-TW
+	67,  // ses-ML
+	340, // xnr-IN
+	235, // no-u-nu-cham
+	128, // fr-MA
+	349, // yue-Hans-u-nu-native
+	239, // oc-ES-u-nu-brah
+	235, // no-u-nu-nkoo
+	161, // jv-ID
+	31,  // doi-IN
+	346, // yrl-CO
+	44,  // bs-u-nu-deva
+	289, // so-u-nu-arab
+	80,  // en-LV
+	90,  // en-PT
+	285, // sk-SK
+	266, // ru-UA
+	187, // kxv-Orya-IN
+	89,  // en-RO
+	12,  // xog
+	147, // hi-u-nu-native
+	131, // kkj
+	25,  // ebu
+	235, // no-u-nu-olck
+	228, // nn-NO
+	336, // vec
+	354, // zh-Hant-HK
+	292, // sq-AL
+	35,  // bn-IN-u-nu-beng
+	209, // mn
+	315, // to-TO
+	194, // lld-IT
+	350, // yue-u-nu-native
+	205, // mi-NZ
+	310, // th-TH
+	20,  // ba-u-nu-limb
+	15,  // az-AZ
+	326, // ur-IN
+	352, // zh-CN
+	25,  // kln-KE
+	108, // es-PY
+	305, // ta-MY-u-nu-tamldec
+	249, // pa-u-nu-native
+	235, // no-u-nu-telu
+	263, // rn
+	6,   // ar-ER
+	337, // vi
+	196, // lo
+	20,  // ba-u-nu-tnsa
+	236, // nqo
+	102, // es-CR
+	255, // pt-BR
+	180, // ks-IN
+	61,  // da-DK
+	20,  // ba-u-nu-cakm
+	44,  // bs-u-nu-limb
+	67,  // khq-ML
+	6,   // ar-KM
+	351, // zgh
+	207, // ml-IN
+	363, // zu-ZA
+	198, // uz-Arab
+	239, // oc-ES-u-nu-deva
+	6,   // ar-BH
+	335, // vai-Latn-u-nu-traditio
+	333, // uz-u-nu-arab
+	224, // ne
+	225, // ne-u-nu-latn
+	210, // mn-u-nu-mong
+	141, // ha-NG
+	235, // no-u-nu-osma
+	25,  // vai
+	291, // so-u-nu-lana
+	197, // lo-u-nu-laoo
+	235, // no-u-nu-talu
+	20,  // ba-u-nu-laoo
+	140, // gu-u-nu-traditio
+	262, // rm
+	231, // nn-u-nu-fullwide
+	231, // nn-u-nu-saur
+	312, // ti-ET
+	179, // kok-u-nu-deva
+	250, // pcm-NG
+	251, // pl-PL
+	3,   // ak
+	315, // to
+	278, // sd-u-nu-deva
+	342, // yav-CM
+	33,  // bn
+	20,  // ba-u-nu-mathsanb
+	341, // xnr-u-nu-native
+	29,  // mni-u-nu-native
+	54,  // ckb-u-nu-latn
+	162, // ka
+	239, // oc-ES-u-nu-mong
+	140, // gu-u-nu-native
+	6,   // ar-OM
+	148, // hr-HR
+	20,  // ba-u-nu-java
+	172, // km-u-nu-native
+	198, // mzn
+	320, // tyv
+	121, // fil-PH
+	25,  // bem
+	231, // nn-u-nu-lanatham
+	268, // sa-u-nu-latn
+	134, // gd
+	224, // ne-NP
+	31,  // cgg
+	328, // uz
+	29,  // sd-Deva-IN
+	240, // oc-ES-u-nu-arabext
+	270, // sat
+	20,  // ba-u-nu-mroo
+	57,  // cv-RU
+	44,  // bs-u-nu-fullwide
+	274, // sd
+	166, // kek-GT
+	279, // sd-u-nu-latn
+	170, // kl-GL
+	55,  // cop-EG
+	231, // nn-u-nu-mymr
+	77,  // en-AU
+	235, // no-u-nu-sund
+	6,   // ar-DJ
+	297, // sv-u-nu-arab
+	239, // oc-ES-u-nu-mymr
+	269, // sah-RU
+	324, // und-u-nu-arab
+	302, // syr
+	176, // ko-u-nu-arab
+	299, // sw
+	44,  // bs-u-nu-gonm
+	6,   // ar-YE
+	239, // oc-ES-u-nu-cakm
+	20,  // ba-u-nu-beng
+	64,  // de-CH
+	141, // ha
+	61,  // da
+	309, // tg
+	286, // sl
+	235, // no-u-nu-vaii
+	328, // uz-UZ
+	317, // tok-001
+	91,  // en-SE
+	246, // pa-Arab-u-nu-latn
+	113, // fa
+	291, // so-u-nu-tamldec
+	31,  // kw
+	231, // nn-u-nu-talu
+	112, // eu-u-nu-arab
+	59,  // cv-u-nu-arabext
+	30,  // doi-u-nu-traditio
+	235, // no-u-nu-tamldec
+	26,  // luo
+	60,  // cy-GB
+	148, // hr
+	172, // km-u-nu-khmr
+	1,   // af-ZA
+	307, // te-IN
+	291, // so-u-nu-takr
+	20,  // ba-u-nu-kawi
+	174, // kn-u-nu-native
+	25,  // bem-ZM
+	69,  // szl
+	26,  // bez
+	235, // no-u-nu-lanatham
+	313, // tk-TM
+	134, // gd-GB
+	239, // oc-ES-u-nu-shrd
+	69,  // ksf-CM
+	231, // nn-u-nu-vaii
+	7,   // ar-DZ
+	31,  // nyn
+	20,  // ba-u-nu-sind
+	239, // oc-ES-u-nu-telu
+	25,  // bm-ML
+	262, // rm-CH
+	101, // es-CO
+	19,  // ba
+	330, // uz-Cyrl
+	68,  // dsb-DE
+	235, // no-u-nu-knda
+	291, // so-u-nu-kali
+	52,  // ckb-IQ
+	301, // sw-KE
+	187, // kxv-Telu
+	362, // zh-u-nu-native
+	163, // kab-DZ
+	229, // nn-u-nu-arab
+	57,  // cv
+	200, // seh-MZ
+	20,  // ba-u-nu-mong
+	25,  // vai-Latn-LR
+	74,  // en
+	274, // sd-PK
+	272, // sc
+	20,  // ba-u-nu-khmr
+	245, // pa-IN
+	239, // oc-ES-u-nu-limb
+	205, // mi
+	239, // oc-ES-u-nu-orya
+	311, // th-u-nu-traditio
+	231, // nn-u-nu-sund
+	231, // nn-u-nu-mong
+	31,  // st
+	69,  // tzm
+	44,  // bs-u-nu-telu
+	104, // es-GQ
+	28,  // bgc-IN
+	192, // lb-LU
+	198, // lrc
+	6,   // ar-SO
+	348, // yue-Hans-CN
+	25,  // guz
+	291, // so-u-nu-telu
+	45,  // bs-u-nu-arabext
+	286, // sl-SI
+	151, // hy
+	239, // oc-ES-u-nu-mymrshan
+	20,  // ba-u-nu-wara
+	44,  // bs-u-nu-orya
+	20,  // ba-u-nu-hmnp
+	239, // oc-ES-u-nu-guru
+	20,  // ba-u-nu-sora
+	20,  // ba-u-nu-shrd
+	239, // oc-ES-u-nu-gonm
+	231, // nn-u-nu-guru
+	196, // lo-LA
+	14,  // ast-u-nu-arab
+	23,  // bas
+	307, // te
+	239, // oc-ES-u-nu-khmr
+	29,  // mni-u-nu-traditio
+	67,  // khq
+	264, // ro-RO
+	198, // pa-Arab
+	162, // ka-GE
+	25,  // mas
+	203, // mfe-MU
+	100, // es-CL
+	198, // und-u-nu-arabext
+	149, // hsb
+	239, // oc-ES-u-nu-java
+	311, // th-u-nu-native
+	235, // no-u-nu-java
+	322, // ug-u-nu-arabext
+	23,  // bas-CM
+	201, // luy
+	39,  // br-u-nu-arab
+	322, // ug-u-nu-native
+	259, // qu
+	29,  // mai
+	231, // nn-u-nu-osma
+	323, // uk
+	291, // so-u-nu-bali
+	235, // no-u-nu-takr
+	209, // mn-MN
+	191, // ky
+	28,  // raj
+	215, // ms-BN
+	234, // no-u-nu-arabext
+	20,  // ba-u-nu-mathmono
+	155, // ig-NG
+	122, // fo-FO
+	252, // ps
+	231, // nn-u-nu-lepc
+	96,  // es-ES
+	56,  // cs-CZ
+	133, // ga-IE
+	84,  // en-GB
+	231, // nn-u-nu-orya
+	208, // ml-u-nu-traditio
+	26,  // sbp
+	147, // hi-u-nu-traditio
+	168, // kk
+	132, // fy
+	36,  // bn-u-nu-latn
+	195, // wae
+	282, // sg
+	325, // ur
+	63,  // de-AT
+	25,  // haw
+	30,  // doi-u-nu-native
+	270, // sat-IN
+	326, // ur-u-nu-native
+	103, // es-DO
+	179, // kok-u-nu-native
+	241, // om
+	335, // vai-u-nu-traditio
+	239, // oc-ES-u-nu-cham
+	44,  // bs-u-nu-gong
+	31,  // st-ZA
+	110, // et
+	23,  // bua
+	44,  // bs-u-nu-brah
+	78,  // en-BE
+	115, // fa-AF-u-nu-latn
+	20,  // ba-u-nu-mymrtlng
+	7,   // ar-MR-u-nu-latn
+	20,  // ba-u-nu-adlm
+	120, // fi
+	239, // oc-ES-u-nu-olck
+	12,  // asa
+	44,  // bs-u-nu-mlym
+	6,   // ar-u-nu-arab
+	284, // si-LK
+	80,  // en-CZ
+	235, // no-u-nu-kali
+	267, // sa-IN
+	334, // uz-u-nu-arabext
+	131, // jgo-CM
+	260, // qu-BO
+	20,  // ba-u-nu-newa
+	271, // sat-u-nu-traditio
+	222, // my-u-nu-latn
+	130, // fr-u-nu-arab
+	345, // yrl
+	233, // no-u-nu-arab
+	265, // ru-RU
+	239, // oc-ES-u-nu-lepc
+	282, // sg-CF
+	358, // zh-Hant-u-nu-arab
+	113, // fa-IR
+	42,  // bs-BA
+	25,  // kam-KE
+	239, // oc-ES-u-nu-tibt
+	20,  // ba-u-nu-kali
+	100, // es-EC
+	204, // mg
+	50,  // ceb-PH
+	6,   // ar-u-nu-traditio
+	31,  // vun
+	231, // nn-u-nu-mymrshan
+	20,  // ba-u-nu-gong
+	25,  // ki-KE
+	28,  // raj-IN
+	239, // oc-ES-u-nu-bali
+	171, // km-KH
+	20,  // ba-u-nu-olck
+	9,   // ar-u-nu-arabext
+	6,   // ar-KW
+	211, // mni
+	239, // oc-ES-u-nu-lana
+	44,  // bs-u-nu-takr
+	198, // pa-Arab-PK
+	172, // km-u-nu-traditio
+	231, // nn-u-nu-bali
+	25,  // kam
+	132, // fy-NL
+	146, // hi-Latn
+	131, // rw-RW
+	16,  // ln-CD
+	206, // mk
+	44,  // bs-u-nu-sora
+	149, // hsb-DE
+	20,  // ba-u-nu-mlym
+	237, // nqo-u-nu-latn
+	20,  // ba-u-nu-mtei
+	20,  // ba-u-nu-gukh
+	267, // sa
+	290, // so-u-nu-arabext
+	235, // no-u-nu-khmr
+	31,  // gv-IM
+	10,  // as
+	271, // sat-u-nu-latn
+	99,  // es-BO
+	44,  // bs-u-nu-tamldec
+	167, // kgp
+}
+
+var skeletons = [...]skeletonData{
+	{0, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{1, [4]uint16{0, 1, 3, 4}, [3]uint16{2, 3, 4}, 0, 1, '0'},
+	{1, [4]uint16{0, 1, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 5, 6}, 0, 1, '0'},
+	{3, [4]uint16{0, 1, 3, 4}, [3]uint16{7, 8, 9}, 0, 1, '0'},
+	{4, [4]uint16{0, 1, 6, 7}, [3]uint16{10, 11, 12}, 0, 1, '0'},
+	{5, [4]uint16{0, 1, 8, 8}, [3]uint16{10, 11, 12}, 0, 1, '\u0660'},
+	{6, [4]uint16{0, 1, 6, 7}, [3]uint16{10, 11, 12}, 0, 1, '0'},
+	{7, [4]uint16{0, 1, 6, 7}, [3]uint16{10, 11, 12}, 0, 1, '0'},
+	{8, [4]uint16{0, 1, 6, 7}, [3]uint16{10, 11, 12}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 11, 4}, [3]uint16{13, 14, 15}, 0, 1, '\u09e6'},
+	{2, [4]uint16{9, 10, 11, 4}, [3]uint16{13, 14, 15}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{9, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 16, 17}, 0, 1, '0'},
+	{10, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 16, 17}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{18, 19, 20}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{12, [4]uint16{0, 1, 12, 12}, [3]uint16{18, 19, 20}, 0, 1, '0'},
+	{13, [4]uint16{0, 1, 12, 12}, [3]uint16{18, 19, 20}, 0, 1, '0'},
+	{14, [4]uint16{0, 1, 12, 12}, [3]uint16{21, 22, 23}, 0, 1, '0'},
+	{14, [4]uint16{0, 1, 12, 13}, [3]uint16{21, 22, 23}, 0, 1, '0'},
+	{15, [4]uint16{0, 1, 12, 13}, [3]uint16{21, 22, 23}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{24, 25, 26}, 0, 1, '0'},
+	{1, [4]uint16{0, 14, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{1, [4]uint16{0, 14, 12, 12}, [3]uint16{27, 28, 29}, 0, 2, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{30, 31, 32}, 0, 2, '0'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
+	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{16, [4]uint16{0, 15, 16, 16}, [3]uint16{33, 34, 35}, 0, 1, '0'},
+	{2, [4]uint16{9, 1, 17, 18}, [3]uint16{36, 37, 38}, 0, 1, '\u09e6'},
+	{2, [4]uint16{9, 10, 19, 20}, [3]uint16{36, 37, 38}, 0, 1, '0'},
+	{2, [4]uint16{9, 1, 19, 20}, [3]uint16{36, 37, 38}, 0, 1, '\u09e6'},
+	{2, [4]uint16{9, 10, 17, 18}, [3]uint16{36, 37, 38}, 0, 1, '0'},
+	{17, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '\u0f20'},
+	{1, [4]uint16{0, 14, 12, 13}, [3]uint16{39, 40, 41}, 0, 1, '0'},
+	{18, [4]uint16{0, 14, 12, 12}, [3]uint16{39, 40, 41}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 11, 4}, [3]uint16{42, 43, 44}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 11, 4}, [3]uint16{42, 43, 44}, 0, 1, '\u0966'},
+	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{45, 46, 47}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{48, 49, 50}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{45, 46, 47}, 0, 1, '0'},
+	{15, [4]uint16{0, 14, 12, 12}, [3]uint16{45, 46, 47}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 13}, [3]uint16{51, 52, 53}, 1, 1, '0'},
+	{2, [4]uint16{9, 1, 17, 18}, [3]uint16{0, 0, 54}, 0, 1, '\U00011136'},
+	{2, [4]uint16{9, 10, 17, 18}, [3]uint16{0, 0, 54}, 0, 1, '0'},
+	{19, [4]uint16{0, 14, 12, 12}, [3]uint16{55, 56, 57}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 59, 60}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 61, 60}, 0, 1, '0'},
+	{10, [4]uint16{0, 14, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '\u0660'},
+	{15, [4]uint16{0, 14, 12, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{20, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{62, 63, 64}, 0, 1, '0'},
+	{1, [4]uint16{0, 14, 12, 12}, [3]uint16{65, 66, 67}, 0, 1, '0'},
+	{21, [4]uint16{0, 14, 12, 13}, [3]uint16{68, 69, 70}, 0, 1, '0'},
+	{22, [4]uint16{0, 14, 12, 13}, [3]uint16{68, 69, 70}, 0, 1, '0'},
+	{23, [4]uint16{0, 14, 12, 13}, [3]uint16{68, 69, 70}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{71, 72, 73}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{74, 75, 76}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{77, 78, 79}, 0, 1, '0'},
+	{24, [4]uint16{0, 14, 2, 2}, [3]uint16{77, 78, 79}, 0, 1, '0'},
+	{25, [4]uint16{0, 1, 21, 21}, [3]uint16{77, 78, 80}, 0, 1, '0'},
+	{25, [4]uint16{0, 1, 2, 2}, [3]uint16{77, 78, 79}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{77, 78, 79}, 2, 1, '0'},
+	{26, [4]uint16{0, 1, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{81, 82, 83}, 0, 1, '0'},
+	{1, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{27, [4]uint16{9, 22, 19, 19}, [3]uint16{0, 84, 1}, 0, 1, '\u0f20'},
+	{2, [4]uint16{9, 22, 19, 19}, [3]uint16{0, 84, 1}, 0, 1, '0'},
+	{28, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 85, 60}, 0, 3, '0'},
+	{29, [4]uint16{0, 1, 12, 12}, [3]uint16{86, 87, 88}, 3, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{89, 90, 60}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{11, [4]uint16{0, 14, 2, 2}, [3]uint16{89, 90, 60}, 5, 1, '0'},
+	{30, [4]uint16{0, 1, 3, 4}, [3]uint16{89, 90, 60}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{25, [4]uint16{0, 1, 21, 21}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{1, [4]uint16{0, 1, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{1, [4]uint16{0, 14, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{16, [4]uint16{0, 1, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{91, 90, 92}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 3, 4}, [3]uint16{89, 90, 60}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 19, 4}, [3]uint16{93, 94, 95}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{89, 90, 60}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 16, 23}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{11, [4]uint16{0, 1, 12, 13}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{31, [4]uint16{0, 14, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{29, [4]uint16{0, 1, 12, 13}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{32, [4]uint16{0, 1, 12, 13}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{1, [4]uint16{0, 1, 3, 4}, [3]uint16{89, 90, 60}, 0, 1, '0'},
+	{16, [4]uint16{0, 1, 24, 25}, [3]uint16{96, 97, 98}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{99, 100, 101}, 0, 2, '0'},
+	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 2, 23}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 3, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 26, 26}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{1, [4]uint16{0, 1, 3, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 3, 3}, [3]uint16{99, 100, 101}, 0, 2, '0'},
+	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{102, 100, 104}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{105, 100, 106}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{102, 100, 107}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 16, 16}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{108, 100, 109}, 0, 1, '0'},
+	{33, [4]uint16{0, 1, 12, 13}, [3]uint16{110, 111, 112}, 6, 2, '0'},
+	{34, [4]uint16{0, 27, 12, 13}, [3]uint16{113, 114, 115}, 1, 1, '0'},
+	{35, [4]uint16{0, 1, 12, 12}, [3]uint16{113, 114, 115}, 1, 1, '0'},
+	{36, [4]uint16{0, 1, 28, 13}, [3]uint16{116, 117, 118}, 0, 1, '\u06f0'},
+	{36, [4]uint16{0, 1, 2, 29}, [3]uint16{116, 117, 118}, 0, 1, '\u06f0'},
+	{37, [4]uint16{0, 1, 2, 29}, [3]uint16{116, 117, 118}, 0, 1, '0'},
+	{38, [4]uint16{0, 1, 28, 28}, [3]uint16{116, 117, 118}, 0, 1, '0'},
+	{37, [4]uint16{0, 1, 30, 13}, [3]uint16{116, 117, 118}, 0, 1, '0'},
+	{39, [4]uint16{0, 1, 2, 2}, [3]uint16{119, 120, 121}, 0, 1, '\U0001e950'},
+	{40, [4]uint16{0, 1, 2, 2}, [3]uint16{119, 120, 121}, 0, 1, '0'},
+	{41, [4]uint16{0, 14, 12, 12}, [3]uint16{122, 123, 124}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 125, 60}, 0, 1, '0'},
+	{34, [4]uint16{0, 14, 12, 13}, [3]uint16{126, 127, 128}, 0, 1, '0'},
+	{16, [4]uint16{0, 14, 12, 13}, [3]uint16{129, 130, 131}, 0, 1, '0'},
+	{1, [4]uint16{0, 14, 12, 13}, [3]uint16{132, 133, 134}, 0, 1, '0'},
+	{42, [4]uint16{0, 1, 12, 12}, [3]uint16{132, 133, 134}, 0, 1, '0'},
+	{43, [4]uint16{0, 1, 12, 13}, [3]uint16{129, 130, 131}, 0, 1, '0'},
+	{44, [4]uint16{0, 1, 12, 12}, [3]uint16{129, 130, 131}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 13}, [3]uint16{129, 130, 131}, 0, 1, '0'},
+	{2, [4]uint16{0, 14, 12, 13}, [3]uint16{129, 130, 131}, 0, 1, '0'},
+	{42, [4]uint16{0, 1, 12, 12}, [3]uint16{129, 130, 131}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 31, 23}, [3]uint16{135, 136, 1}, 0, 1, '0'},
+	{45, [4]uint16{0, 1, 3, 4}, [3]uint16{137, 138, 139}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{140, 141, 142}, 0, 1, '0'},
+	{46, [4]uint16{0, 1, 12, 12}, [3]uint16{140, 141, 142}, 0, 1, '0'},
+	{47, [4]uint16{0, 1, 3, 4}, [3]uint16{140, 141, 142}, 0, 1, '0'},
+	{1, [4]uint16{0, 14, 12, 13}, [3]uint16{113, 143, 144}, 7, 1, '0'},
+	{48, [4]uint16{0, 14, 12, 12}, [3]uint16{145, 146, 147}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 19, 20}, [3]uint16{148, 149, 150}, 0, 1, '0'},
+	{2, [4]uint16{9, 1, 3, 20}, [3]uint16{148, 149, 150}, 0, 1, '\u0ae6'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{151, 152, 153}, 0, 1, '0'},
+	{49, [4]uint16{0, 1, 12, 12}, [3]uint16{151, 152, 153}, 0, 1, '0'},
+	{50, [4]uint16{0, 1, 2, 2}, [3]uint16{151, 152, 153}, 0, 1, '0'},
+	{51, [4]uint16{0, 1, 32, 32}, [3]uint16{154, 155, 156}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 19, 19}, [3]uint16{157, 158, 159}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 19, 19}, [3]uint16{93, 94, 95}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 19, 19}, [3]uint16{157, 158, 159}, 0, 1, '\u0966'},
+	{34, [4]uint16{0, 14, 12, 12}, [3]uint16{160, 161, 162}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{81, 163, 83}, 0, 1, '0'},
+	{1, [4]uint16{0, 1, 12, 12}, [3]uint16{164, 165, 166}, 0, 2, '0'},
+	{52, [4]uint16{0, 1, 12, 12}, [3]uint16{167, 168, 169}, 0, 2, '0'},
+	{11, [4]uint16{0, 1, 2, 23}, [3]uint16{170, 171, 172}, 0, 2, '0'},
+	{11, [4]uint16{0, 1, 3, 3}, [3]uint16{173, 174, 175}, 0, 1, '0'},
+	{1, [4]uint16{0, 1, 16, 16}, [3]uint16{0, 0, 1}, 0, 2, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 176, 177}, 0, 1, '0'},
+	{53, [4]uint16{0, 14, 3, 3}, [3]uint16{0, 176, 177}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{178, 179, 180}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{181, 182, 183}, 8, 2, '0'},
+	{25, [4]uint16{0, 1, 21, 21}, [3]uint16{181, 182, 183}, 8, 2, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{184, 184, 185}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{186, 187, 188}, 0, 1, '0'},
+	{54, [4]uint16{0, 1, 12, 12}, [3]uint16{189, 190, 191}, 0, 2, '0'},
+	{1, [4]uint16{0, 1, 5, 5}, [3]uint16{0, 0, 192}, 0, 1, '0'},
+	{55, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{193, 194, 1}, 9, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{195, 196, 197}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{198, 199, 200}, 0, 1, '0'},
+	{56, [4]uint16{0, 1, 12, 12}, [3]uint16{201, 202, 203}, 0, 1, '0'},
+	{57, [4]uint16{0, 1, 5, 33}, [3]uint16{204, 205, 206}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 26, 26}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 5, 33}, [3]uint16{207, 208, 209}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 5, 33}, [3]uint16{207, 208, 209}, 0, 1, '\u17e0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{210, 211, 212}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{210, 211, 212}, 0, 1, '\u0ce6'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{213, 213, 214}, 0, 1, '0'},
+	{58, [4]uint16{0, 1, 12, 12}, [3]uint16{213, 213, 214}, 0, 1, '0'},
+	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{215, 216, 217}, 0, 1, '0'},
+	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{218, 219, 220}, 0, 1, '0'},
+	{59, [4]uint16{9, 1, 19, 19}, [3]uint16{215, 216, 217}, 0, 1, '\u0966'},
+	{15, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u06f0'},
+	{60, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{61, [4]uint16{0, 1, 3, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{62, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{33, [4]uint16{0, 14, 12, 12}, [3]uint16{221, 222, 1}, 0, 1, '0'},
+	{11, [4]uint16{0, 34, 12, 13}, [3]uint16{223, 224, 225}, 0, 1, '0'},
+	{2, [4]uint16{9, 1, 19, 4}, [3]uint16{226, 227, 228}, 0, 1, '0'},
+	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
+	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{0, 0, 1}, 0, 1, '\u0b66'},
+	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{0, 0, 1}, 0, 1, '\u0c66'},
+	{63, [4]uint16{0, 1, 12, 12}, [3]uint16{229, 230, 231}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{232, 233, 1}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 12, 13}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{234, 235, 236}, 0, 1, '0'},
+	{64, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{65, [4]uint16{0, 1, 26, 26}, [3]uint16{237, 238, 239}, 0, 1, '0'},
+	{65, [4]uint16{0, 1, 26, 26}, [3]uint16{240, 241, 242}, 0, 1, '\u0ed0'},
+	{15, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '\u06f0'},
+	{33, [4]uint16{0, 14, 12, 12}, [3]uint16{243, 244, 245}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 35, 35}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{66, [4]uint16{0, 1, 12, 12}, [3]uint16{246, 247, 248}, 0, 2, '0'},
+	{26, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 249}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{250, 251, 252}, 0, 1, '0'},
+	{2, [4]uint16{9, 1, 3, 4}, [3]uint16{58, 253, 60}, 0, 1, '0'},
+	{2, [4]uint16{9, 1, 3, 4}, [3]uint16{58, 253, 60}, 0, 1, '\u0d66'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{254, 255, 256}, 0, 1, '0'},
+	{1, [4]uint16{0, 1, 2, 2}, [3]uint16{254, 255, 256}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '\u09e6'},
+	{2, [4]uint16{9, 1, 3, 4}, [3]uint16{257, 258, 259}, 0, 1, '\u0966'},
+	{2, [4]uint16{9, 1, 3, 4}, [3]uint16{257, 258, 259}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{260, 261, 262}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 2, 4}, [3]uint16{260, 261, 262}, 0, 1, '0'},
+	{67, [4]uint16{0, 1, 2, 4}, [3]uint16{260, 261, 262}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 3, 3}, [3]uint16{260, 261, 262}, 0, 1, '0'},
+	{67, [4]uint16{0, 1, 3, 3}, [3]uint16{260, 261, 262}, 0, 1, '0'},
+	{67, [4]uint16{0, 1, 3, 4}, [3]uint16{260, 261, 262}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{68, [4]uint16{0, 1, 12, 2}, [3]uint16{263, 264, 265}, 0, 1, '\u1040'},
+	{68, [4]uint16{0, 1, 12, 2}, [3]uint16{263, 264, 265}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 11, 11}, [3]uint16{266, 267, 268}, 0, 1, '\u0966'},
+	{2, [4]uint16{9, 1, 11, 11}, [3]uint16{266, 267, 268}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 16, 23}, [3]uint16{135, 269, 270}, 0, 1, '0'},
+	{18, [4]uint16{0, 14, 12, 12}, [3]uint16{135, 269, 270}, 0, 1, '0'},
+	{69, [4]uint16{0, 14, 12, 23}, [3]uint16{271, 272, 273}, 0, 1, '0'},
+	{70, [4]uint16{0, 14, 2, 2}, [3]uint16{271, 272, 273}, 0, 1, '0'},
+	{71, [4]uint16{0, 14, 2, 2}, [3]uint16{271, 272, 273}, 0, 1, '0'},
+	{69, [4]uint16{0, 14, 2, 2}, [3]uint16{271, 272, 273}, 0, 1, '0'},
+	{69, [4]uint16{0, 14, 12, 23}, [3]uint16{271, 274, 273}, 0, 1, '0'},
+	{70, [4]uint16{0, 14, 2, 2}, [3]uint16{271, 274, 273}, 0, 1, '0'},
+	{71, [4]uint16{0, 14, 2, 2}, [3]uint16{271, 274, 273}, 0, 1, '0'},
+	{69, [4]uint16{0, 14, 2, 2}, [3]uint16{271, 274, 273}, 0, 1, '0'},
+	{62, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '\u07c0'},
+	{62, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{1, [4]uint16{0, 36, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 36, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{15, [4]uint16{0, 36, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 275, 276}, 0, 1, '0'},
+	{2, [4]uint16{9, 1, 3, 4}, [3]uint16{277, 278, 279}, 0, 1, '0'},
+	{2, [4]uint16{9, 1, 3, 4}, [3]uint16{277, 278, 279}, 0, 1, '\u0b66'},
+	{72, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 19, 2}, [3]uint16{280, 281, 282}, 0, 1, '0'},
+	{51, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{280, 281, 282}, 0, 1, '0'},
+	{73, [4]uint16{9, 10, 19, 2}, [3]uint16{280, 281, 282}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 19, 2}, [3]uint16{280, 281, 282}, 0, 1, '\u0a66'},
+	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{58, 283, 60}, 0, 1, '0'},
+	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{284, 285, 286}, 0, 2, '0'},
+	{15, [4]uint16{0, 1, 2, 4}, [3]uint16{287, 288, 289}, 0, 1, '\u06f0'},
+	{74, [4]uint16{0, 1, 12, 12}, [3]uint16{287, 288, 289}, 0, 1, '0'},
+	{75, [4]uint16{0, 1, 2, 4}, [3]uint16{287, 288, 289}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{290, 291, 292}, 0, 1, '0'},
+	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{293, 294, 295}, 10, 1, '0'},
+	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{293, 294, 295}, 11, 2, '0'},
+	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{293, 294, 295}, 10, 2, '0'},
+	{2, [4]uint16{0, 14, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{296, 297, 298}, 0, 1, '0'},
+	{16, [4]uint16{0, 1, 3, 4}, [3]uint16{299, 300, 301}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{11, [4]uint16{0, 14, 12, 13}, [3]uint16{302, 303, 304}, 0, 1, '0'},
+	{76, [4]uint16{0, 14, 12, 12}, [3]uint16{27, 305, 29}, 0, 1, '0'},
+	{76, [4]uint16{0, 14, 12, 12}, [3]uint16{27, 305, 29}, 0, 2, '0'},
+	{2, [4]uint16{9, 10, 19, 2}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
+	{2, [4]uint16{9, 10, 19, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{77, [4]uint16{0, 1, 12, 12}, [3]uint16{306, 307, 308}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 309}, 0, 1, '\u1c50'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 309}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 12, 13}, [3]uint16{310, 311, 312}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 313, 1}, 0, 1, '0'},
+	{78, [4]uint16{0, 1, 12, 12}, [3]uint16{314, 315, 316}, 0, 1, '\u0660'},
+	{79, [4]uint16{0, 37, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 37, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{80, [4]uint16{0, 1, 2, 4}, [3]uint16{314, 315, 316}, 0, 1, '0'},
+	{62, [4]uint16{0, 1, 2, 4}, [3]uint16{314, 315, 316}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 4}, [3]uint16{314, 315, 316}, 0, 1, '0'},
+	{81, [4]uint16{0, 14, 12, 12}, [3]uint16{317, 318, 1}, 0, 1, '0'},
+	{81, [4]uint16{0, 14, 12, 12}, [3]uint16{317, 319, 1}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 26, 26}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 320, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{321, 322, 323}, 0, 1, '0'},
+	{32, [4]uint16{0, 14, 12, 13}, [3]uint16{65, 324, 67}, 0, 1, '0'},
+	{82, [4]uint16{0, 14, 12, 13}, [3]uint16{325, 326, 327}, 0, 2, '0'},
+	{83, [4]uint16{0, 14, 12, 12}, [3]uint16{0, 328, 1}, 0, 1, '0'},
+	{84, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 329, 60}, 0, 1, '0'},
+	{85, [4]uint16{0, 1, 12, 12}, [3]uint16{58, 329, 60}, 0, 1, '0'},
+	{86, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 329, 60}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 329, 60}, 0, 1, '0'},
+	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{330, 331, 332}, 0, 2, '0'},
+	{11, [4]uint16{0, 1, 12, 13}, [3]uint16{333, 334, 335}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 12, 13}, [3]uint16{45, 46, 47}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{33, [4]uint16{0, 14, 12, 12}, [3]uint16{336, 337, 338}, 0, 1, '0'},
+	{87, [4]uint16{0, 1, 12, 12}, [3]uint16{336, 337, 338}, 0, 1, '0'},
+	{71, [4]uint16{0, 14, 12, 12}, [3]uint16{336, 337, 338}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{339, 340, 341}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{339, 340, 341}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{342, 343, 344}, 0, 1, '0'},
+	{88, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 2, 4}, [3]uint16{89, 345, 60}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 2, 4}, [3]uint16{89, 345, 60}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{89, 345, 60}, 0, 1, '\u0be6'},
+	{2, [4]uint16{9, 10, 3, 4}, [3]uint16{89, 345, 60}, 0, 1, '\u0be6'},
+	{2, [4]uint16{9, 1, 19, 4}, [3]uint16{346, 347, 348}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 19, 4}, [3]uint16{346, 347, 348}, 0, 1, '\u0c66'},
+	{1, [4]uint16{0, 1, 12, 12}, [3]uint16{349, 350, 351}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{62, 352, 64}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{62, 352, 64}, 0, 1, '\u0e50'},
+	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{353, 354, 355}, 0, 1, '0'},
+	{89, [4]uint16{0, 14, 12, 12}, [3]uint16{356, 357, 358}, 0, 1, '0'},
+	{90, [4]uint16{0, 14, 12, 12}, [3]uint16{356, 357, 358}, 0, 1, '0'},
+	{91, [4]uint16{0, 1, 2, 2}, [3]uint16{359, 360, 361}, 0, 1, '0'},
+	{58, [4]uint16{0, 1, 12, 12}, [3]uint16{359, 360, 361}, 0, 1, '0'},
+	{1, [4]uint16{38, 1, 39, 39}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{11, [4]uint16{0, 34, 3, 4}, [3]uint16{362, 363, 364}, 12, 1, '0'},
+	{1, [4]uint16{0, 14, 12, 12}, [3]uint16{365, 22, 366}, 0, 1, '0'},
+	{26, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{367, 368, 1}, 0, 1, '0'},
+	{15, [4]uint16{0, 1, 3, 4}, [3]uint16{367, 368, 1}, 0, 1, '\u06f0'},
+	{92, [4]uint16{0, 1, 12, 12}, [3]uint16{369, 370, 371}, 0, 1, '0'},
+	{18, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{93, [4]uint16{0, 1, 3, 4}, [3]uint16{372, 373, 374}, 0, 1, '0'},
+	{15, [4]uint16{0, 1, 3, 4}, [3]uint16{372, 373, 374}, 0, 1, '\u06f0'},
+	{94, [4]uint16{0, 1, 12, 12}, [3]uint16{372, 373, 374}, 0, 1, '0'},
+	{95, [4]uint16{0, 1, 12, 33}, [3]uint16{375, 376, 377}, 0, 1, '0'},
+	{75, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{96, [4]uint16{0, 1, 12, 12}, [3]uint16{378, 379, 380}, 0, 1, '0'},
+	{97, [4]uint16{0, 1, 12, 12}, [3]uint16{378, 379, 380}, 0, 1, '0'},
+	{98, [4]uint16{0, 1, 12, 12}, [3]uint16{378, 379, 380}, 0, 1, '0'},
+	{74, [4]uint16{0, 1, 12, 12}, [3]uint16{375, 376, 377}, 0, 1, '0'},
+	{99, [4]uint16{0, 1, 12, 33}, [3]uint16{375, 376, 377}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 0, 1}, 0, 1, '\ua620'},
+	{16, [4]uint16{0, 1, 24, 24}, [3]uint16{381, 382, 383}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{384, 385, 386}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{62, 387, 249}, 0, 1, '0'},
+	{26, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 0, 60}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 19, 19}, [3]uint16{388, 389, 390}, 0, 1, '0'},
+	{2, [4]uint16{9, 10, 19, 19}, [3]uint16{388, 389, 390}, 0, 1, '\u0966'},
+	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 391, 177}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 392, 177}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{393, 394, 395}, 0, 1, '0'},
+	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{393, 396, 395}, 0, 1, '0'},
+	{100, [4]uint16{0, 1, 3, 4}, [3]uint16{397, 397, 398}, 0, 1, '0'},
+	{101, [4]uint16{0, 1, 3, 4}, [3]uint16{399, 399, 400}, 0, 1, '0'},
+	{101, [4]uint16{0, 1, 3, 4}, [3]uint16{399, 399, 400}, 0, 1, '\u3007'},
+	{100, [4]uint16{0, 1, 3, 4}, [3]uint16{397, 397, 398}, 0, 1, '\u3007'},
+	{1, [4]uint16{0, 14, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{401, 401, 402}, 0, 1, '0'},
+	{100, [4]uint16{0, 1, 3, 4}, [3]uint16{403, 403, 404}, 0, 1, '0'},
+	{100, [4]uint16{0, 1, 3, 4}, [3]uint16{62, 62, 64}, 0, 1, '0'},
+	{102, [4]uint16{0, 1, 12, 12}, [3]uint16{62, 62, 64}, 0, 1, '0'},
+	{103, [4]uint16{0, 1, 3, 4}, [3]uint16{62, 62, 64}, 0, 1, '0'},
+	{100, [4]uint16{0, 1, 3, 4}, [3]uint16{62, 62, 64}, 0, 1, '\u3007'},
+	{102, [4]uint16{0, 1, 12, 12}, [3]uint16{403, 403, 404}, 0, 1, '0'},
+	{103, [4]uint16{0, 1, 3, 4}, [3]uint16{403, 403, 404}, 0, 1, '0'},
+	{100, [4]uint16{0, 1, 3, 4}, [3]uint16{403, 403, 404}, 0, 1, '\u3007'},
+	{18, [4]uint16{0, 1, 3, 3}, [3]uint16{401, 401, 402}, 0, 1, '0'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{401, 401, 402}, 0, 1, '\u3007'},
+	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 405, 60}, 0, 1, '0'},
+}
+
+var skeletonSymbols = [...]symbols{
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "пчъагъэп",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "በቁጥር\u00a0ሊገለጽ\u00a0የማይችል",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "\u200e%\u200e", perMille: "‰", plus: "\u200e+", minus: "\u200e-",
+		exponential: "E", infinity: "∞", nan: "ليس\u00a0رقمًا",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪\u061c", perMille: "؉", plus: "\u061c+", minus: "\u061c-",
+		exponential: "أس", infinity: "∞", nan: "ليس\u00a0رقمًا",
+	},
+	{
+		decimal: ",", group: ".", currencyDecimal: ",", currencyGroup: ".",
+		percent: "\u200e%\u200e", perMille: "‰", plus: "\u200e+", minus: "\u200e-",
+		exponential: "E", infinity: "∞", nan: "ليس\u00a0رقمًا",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "٪", perMille: "‰", plus: "\u200e+", minus: "\u200e-",
+		exponential: "E", infinity: "∞", nan: "ليس\u00a0رقمًا",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "\u200e+\u200e", minus: "\u200e-\u200e",
+		exponential: "×۱۰^", infinity: "∞", nan: "ليس\u00a0رقمًا",
+	},
+	{
+		decimal: ",", group: ".", currencyDecimal: ",", currencyGroup: ".",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "ND",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "\u200f+", minus: "\u200f-",
+		exponential: "اس", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: ".", currencyDecimal: ",", currencyGroup: ".",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: "٫", group: ",", currencyDecimal: "٫", currencyGroup: ",",
+		percent: "٪", perMille: "؉", plus: "+", minus: "-",
+		exponential: "اس", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "٬", currencyDecimal: ",", currencyGroup: "٬",
+		percent: "~", perMille: "؉", plus: "+", minus: "-",
+		exponential: "×۱۰^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "һан\u00a0түгел",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "\u200e+\u200e", minus: "\u200e-\u200e",
+		exponential: "×۱۰^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u202f", currencyDecimal: ",", currencyGroup: "\u202f",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "ཨང་མེན་",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪\u061c", perMille: "؉", plus: "\u061c+", minus: "\u061c-",
+		exponential: "اس", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "Терхьаш\u00a0дац",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "\u200e+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "хисеп\u00a0мар",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪\u061c", perMille: "؉", plus: "\u061c+", minus: "\u061c-",
+		exponential: "اس", infinity: "∞", nan: "хисеп\u00a0мар",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "\u200e+\u200e", minus: "\u200e-\u200e",
+		exponential: "×۱۰^", infinity: "∞", nan: "хисеп\u00a0мар",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: ".",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: "'", currencyDecimal: ".", currencyGroup: "'",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: "\u00a0", currencyDecimal: ".", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "གྲངས་མེད", nan: "ཨང་མད",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "mnn",
+	},
+	{
+		decimal: ",", group: ".", currencyDecimal: ",", currencyGroup: ".",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "e", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "e", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "×10^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "e", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "−",
+		exponential: "×10^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: ".", currencyDecimal: ",", currencyGroup: ".",
+		percent: "%", perMille: "‰", plus: "+", minus: "−",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪\u061c", perMille: "؉", plus: "+", minus: "-",
+		exponential: "اس", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "\u200e+", minus: "\u200e−",
+		exponential: "×۱۰^", infinity: "∞", nan: "ناعدد",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "\u200e+", minus: "\u200e−",
+		exponential: "E", infinity: "∞", nan: "ناعدد",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "\u061c+", minus: "\u061c-",
+		exponential: "E", infinity: "∞", nan: "ناعدد",
+	},
+	{
+		decimal: ".", group: "⹁", currencyDecimal: ".", currencyGroup: "⹁",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "𞤉", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: "⹁", currencyDecimal: ".", currencyGroup: "⹁",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "−",
+		exponential: "E", infinity: "∞", nan: "epäluku",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪\u061c", perMille: "؉", plus: "\u200f+", minus: "\u061c-",
+		exponential: "اس", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "'", currencyDecimal: ".", currencyGroup: "'",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: ".", currencyGroup: "٬",
+		percent: "٪\u061c", perMille: "؉", plus: "\u200f+", minus: "\u061c-",
+		exponential: "اس", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "Nuimh",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "\u061c+", minus: "\u061c-",
+		exponential: "اس", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "\u200e+\u200e", minus: "-",
+		exponential: "×۱۰^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: "'", currencyDecimal: ".", currencyGroup: "'",
+		percent: "%", perMille: "‰", plus: "+", minus: "−",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: "٬", currencyDecimal: ".", currencyGroup: "٬",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "\u200e+", minus: "\u200e-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "ՈչԹ",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪\u200f", perMille: "؉", plus: "\u200f+", minus: "\u200f-",
+		exponential: "اس", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "არ\u00a0არის\u00a0რიცხვი",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "бжыгъэкъым",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "сан\u00a0емес",
+	},
+	{
+		decimal: ".", group: "\u00a0", currencyDecimal: ".", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "سان\u00a0ەمەس",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪\u061c", perMille: "؉", plus: "\u200f+", minus: "\u200f-",
+		exponential: "اس", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "0/0",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "%", perMille: "؉", plus: "+", minus: "-",
+		exponential: "اس", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "+", minus: "-",
+		exponential: "×۱۰^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: "،", currencyDecimal: ".", currencyGroup: "،",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "сан\u00a0эмес",
+	},
+	{
+		decimal: ",", group: "'", currencyDecimal: ",", currencyGroup: "'",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: ".", currencyDecimal: ",", currencyGroup: ".",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "ບໍ່\u200bແມ່ນ\u200bໂຕ\u200bເລກ",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "NS",
+	},
+	{
+		decimal: ".", group: "٬", currencyDecimal: ".", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "\u200e+\u200e", minus: "\u200e-\u200e",
+		exponential: "×۱۰^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "ဂဏန်းမဟုတ်သော",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "−",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: "٫", group: "\u00a0", currencyDecimal: "٫", currencyGroup: "\u00a0",
+		percent: "٪\u061c", perMille: "؉", plus: "\u061c+", minus: "\u061c−",
+		exponential: "اس", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "٪", perMille: "؉", plus: "\u200e+\u200e", minus: "\u200e−\u200e",
+		exponential: "×۱۰^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "НН",
+	},
+	{
+		decimal: "٫", group: ",", currencyDecimal: "٫", currencyGroup: ",",
+		percent: "٪", perMille: "؉", plus: "+", minus: "-",
+		exponential: "×۱۰^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪\u061c", perMille: "؉", plus: "\u061c+", minus: "\u061c-",
+		exponential: "^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: ".", currencyDecimal: ",", currencyGroup: ".",
+		percent: "%", perMille: "‰", plus: "\u200e+", minus: "\u200e−",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "не\u00a0число",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "чыыһыла\u00a0буотах",
+	},
+	{
+		decimal: ".", group: "٬", currencyDecimal: ".", currencyGroup: "٬",
+		percent: "٪\u061c", perMille: "؉", plus: "\u061c+", minus: "\u061c-",
+		exponential: "اس", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: "٬", currencyDecimal: ".", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "+", minus: "-",
+		exponential: "×۱۰^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: "،", currencyDecimal: ".", currencyGroup: "،",
+		percent: "٪", perMille: "؉", plus: "\u200e+\u200e", minus: "\u200e-\u200e",
+		exponential: "×۱۰^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "−",
+		exponential: "·10^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: ".", currencyDecimal: ",", currencyGroup: ".",
+		percent: "%", perMille: "‰", plus: "+", minus: "−",
+		exponential: "e", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "epiloho",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "MaL",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪\u061c", perMille: "؉", plus: "\u061c+", minus: "\u061c-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "\u200e+\u200e", minus: "\u200e-\u200e",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: "٫", group: "\u00a0", currencyDecimal: "٫", currencyGroup: "\u00a0",
+		percent: "٪\u061c", perMille: "؉\u200f", plus: "\u061c+", minus: "\u061c−",
+		exponential: "×۱۰^", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "ܠܝܬ\u00a0ܡܢܝܢܐ",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "san\u00a0däl",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "\u200e+\u200e", minus: "\u200e-\u200e",
+		exponential: "×۱۰^", infinity: "∞", nan: "San\u00a0däl",
+	},
+	{
+		decimal: ".", group: "\u00a0", currencyDecimal: ".", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "TF",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "Е", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "٪", perMille: "‰", plus: "\u200e+", minus: "\u200e-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: "،", group: ",", currencyDecimal: "،", currencyGroup: ",",
+		percent: "٪", perMille: "؉", plus: "+", minus: "\u061c-",
+		exponential: "E", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "son\u00a0emas",
+	},
+	{
+		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "ҳақиқий\u00a0сон\u00a0эмас",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪\u061c", perMille: "؉", plus: "+", minus: "-",
+		exponential: "اس", infinity: "∞", nan: "ҳақиқий\u00a0сон\u00a0эмас",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "+", minus: "-",
+		exponential: "×۱۰^", infinity: "∞", nan: "ҳақиқий\u00a0сон\u00a0эмас",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "+", minus: "-",
+		exponential: "×۱۰^", infinity: "∞", nan: "son\u00a0emas",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "非數值",
+	},
+	{
+		decimal: ".", group: ",", currencyDecimal: ".", currencyGroup: ",",
+		percent: "%", perMille: "‰", plus: "+", minus: "-",
+		exponential: "E", infinity: "∞", nan: "非数值",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪\u061c", perMille: "؉", plus: "\u061c+", minus: "-",
+		exponential: "اس", infinity: "∞", nan: "非數值",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "+\u200e", minus: "\u200e-\u200e",
+		exponential: "×۱۰^", infinity: "∞", nan: "非數值",
+	},
+}
+
+var skeletonPatterns = [...]string{
+	"#,##0.###",
+	"#,##0%",
+	"¤\u00a0#,##0.00",
+	"¤#,##0.00",
+	"¤#,##0.00;(¤#,##0.00)",
+	"#,##0.00¤",
+	"\u200f#,##0.00\u00a0¤;\u200f-#,##0.00\u00a0¤",
+	"\u061c#,##0.00¤;(\u061c#,##0.00¤)",
+	"\u200f#,##0.00\u00a0¤",
+	"#,##,##0.###",
+	"#,##,##0%",
+	"¤\u00a0#,##,##0.00",
+	"#,##0.00\u00a0¤",
+	"#,##0.00\u00a0¤;(#,##0.00\u00a0¤)",
+	"#,##0\u00a0%",
+	"%\u00a0#,#0;%\u00a0-#,#0",
+	"¤\u00a0#,##0.00;¤\u00a0-#,##0.00",
+	"#,##,##0.00¤",
+	"#,##,##0.00¤;(#,##,##0.00¤)",
+	"¤#,##,##0.00",
+	"¤#,##,##0.00;(¤#,##,##0.00)",
+	"¤\u00a0#,##0.00;¤-#,##0.00",
+	"#,##,##0\u00a0%",
+	"¤\u00a0#,##0.00;(¤\u00a0#,##0.00)",
+	"#,##0.00\u202f¤",
+	"#,##0.00\u202f¤;(#,##0.00\u202f¤)",
+	"¤#,##0.00;¤-#,##0.00",
+	"%\u00a0#,##0",
+	"\u200e¤#,##0.00",
+	"¤\u00a0#,##0.00;\u200e(¤\u00a0#,##0.00)",
+	"\u200e¤\u00a0#,##0.00",
+	"¤\u00a0#,##0.00;¤\u00a0#,##0.00-",
+	"\u200f#,##0.00\u00a0\u200f¤;\u200f-#,##0.00\u00a0\u200f¤",
+	"#,##0.00¤;(#,##0.00¤)",
+	"%#,##0",
+	"¤#,##0.00;¤-\u00a0#,##0.00",
+	"#,##0\u202f%",
+	"0%",
+	"#,#0.###",
+	"¤#,#0.00",
+}
+
+var currencyPatterns = [...][]currencyPattern{
+	{},
+	{{"ESP", 2, ",", "."}},
+	{{"LUF", 12, ".", ","}},
+	{{"GRD", 12, ",", "."}},
+	{{"EUR", 3, ".", ","}},
+	{{"EUR", 2, ",", "."}},
+	{{"EEK", 12, ".", "\u00a0"}},
+	{{"ESP", 12, ",", "\u202f"}},
+	{{"ITL", 2, ",", "."}},
+	{{"CVE", 12, "$", "\u00a0"}},
+	{{"PTE", 12, "$", ","}},
+	{{"CVE", 12, "$", "\u00a0"}, {"PTE", 12, "$", ","}},
+	{{"TRY", 3, ",", "."}},
+}
+
+const compactText = "" +
+	"¤\u00a00G¤\u00a000G¤\u00a0000G\u00a0¤00\u00a0अ॰000 duisend000 miljoen000 biljoen¤0\u00a0k¤00\u00a0kuma 000 ᎢᏳᏆᏗᏅᏛ¤000\u00a0kM\u00a0¤0\u00a0M'.'M'.'¤0\u00a0m'.'¤00\u00a0m'.'¤000\u00a0m'.'\u00a0¤\u00a00B;¤\u00a0-0B;-0B¤0\u00a0mjd'.'¤0\u00a0bn'.'¤00\u00a0bn'.'ɔpepem 000 ទ្រីលានɔpepepem 000\u00a0ទ្រីលាន¤\u00a0elfu\u00a0000;¤\u00a0elfu\u00a0-000 ట్రిలియన్లుɔpepepepem 000 மில்லியன்¤000K\u00a0¤\u00a0000\u00a0MRDubu 000 बिलियन¤0G¤00B¤000G¤0ພັນ¤0T¤00T000 ሺ000 ሚሊዮን000 ቢሊዮን000 ትሪሊዮን¤0\u00a0ሺ¤00\u00a0ሺ¤000\u00a0ሺ¤0\u00a0ሚ¤00\u00a0ሚ¤000\u00a0ሚ¤0\u00a0ቢ¤00\u00a0ቢ¤000\u00a0ቢ¤0\u00a0ት¤00\u00a0ት¤000\u00a0ት0 آلاف000 ألف00 ملايين000 مليون000 مليار000 ترليون\u200f0\u00a0ألف\u00a0¤000ట్రి\u200f0\u00a0آلاف\u00a0¤00\u00a0હજાર\u200f00\u00a0ألف\u00a0¤000ಟ್ರಿ\u200f000\u00a0ألف\u00a0¤00\u00a0કરોડ\u200f0\u00a0مليون\u00a0¤0\u00a0हज़ार\u200f00\u00a0مليون\u00a0¤\u00a00\u00a0নিযুত\u200f000\u00a0مليون\u00a0¤\u00a0000\u00a0শঃ\u00a0কঃ\u200f0\u00a0مليار\u00a0¤\u00a000\u00a0हजार\u200f00\u00a0مليار\u00a0¤\u00a000\u00a0শঃ\u00a0পঃ\u200f000\u00a0مليار\u00a0¤\u00a0000\u00a0শঃ\u00a0পঃ\u200f0\u00a0ترليون\u00a0¤0\u00a0નિખર્વ\u200f00\u00a0ترليون\u00a0¤\u00a00\u00a0শঃ\u00a0কোঃ\u200f000\u00a0ترليون\u00a0¤\u00a00\u00a0ᱜᱮᱞᱥᱟᱭ0\u00a0শঃকোঃ000\u00a0শঃপঃ00 হাজাৰ000 নিযুত000 millares000 millones000M\u00a0¤00\u00a0क॰000T\u00a0¤00\u00a0ख॰000 milyon000 milyard000 trilyon000\u00a0mln\u00a0¤\u00a0ɩkt\u00a0000 ລ້ານລ້ານ000\u00a0mlrd\u00a0¤0\u00a0ਅਰਬ000\u00a0trln\u00a0¤0\u00a0ਖਰਬ000 мең000\u00a0мең\u00a0¤\u00a000B;¤\u00a0-00B;-00B000\u00a0млн\u00a0¤\u00a000T;¤\u00a0-00T;-00Triliyan 000 მილიონი000\u00a0млрд\u00a0¤000ລ້ານລ້ານ000\u00a0трлн\u00a0¤0\u00a0कोटी¤\u00a00H¤\u00a000H¤\u00a0000H\u00a0¤0लाख¤\u00a00Kr¤\u00a000Kr¤\u00a0000Kr000 тысяча000 тысячы000 мільёны000 мільёнаў000 мільярды000 трыльёны000\u00a0тыс'.'\u00a0¤00\u00a0ລ້ານ0 хил'.'000 хиляди000 милиона000 милиарда000 трилиона000\u00a0хил'.'\u00a0¤00\u00a0कोटी000\u00a0млн'.'\u00a0¤00\u00a0अब्ज000\u00a0млрд'.'\u00a0¤" +
+	"\u00a000\u00a0करोड000\u00a0трлн'.'\u00a0¤0\u00a0ਹਜ਼ਾਰɩkotoku 000 লাখ কোটিbʊkuli 000\u00a0ប៊ីលាន¤\u00a0elfu\u00a000;¤\u00a0elfu\u00a0-00\u00a0ميلليون\u00a0¤000ພັນຕື້baa ŋkrǝ 000 त्रिलियन¤\u00a0kt\u00a0000 ಮಿಲಿಯನ್00 হাজার00000 কোটি00\u00a0হা¤\u00a0ŋkl\u00a0000 ട്രില്യൺ00\u00a0লা¤\u00a0ŋkr\u00a0000 ଲକ୍ଷକୋଟି000\u00a0কো¤0\u00a0ਨੀਲ0\u00a0শত\u00a0কো¤\u00a00\u00a0करोड0শত\u00a0কো¤0\u00a0अब्ज0কো¤\u00a0bkl\u00a0000 هزارمیلیارد000 miliad000 viliad000 a viliadoù000 v/milioni 00;milioni -000 ଶହକୋଟି000 a v/milionoù000 viliard000 a viliardoù000 v/bilioni 00;bilioni -000 миллионов000 a v/bilionoù000k\u00a0¤\u00a0000\u00a0milj'.'\u00a0¤00ಟ್ರಿ000 रोजा000 निजुत¤\u00a00के¤\u00a00एम¤\u00a00बि¤\u00a00ति000 hiljada000 hiljade000 milionaj000 milijardelfu 0;elfu -0\u00a0ကောဋိ\u00a0¤\u00a00\u00a0হাজাৰ000 milijardi000 bilionaj000\u00a0mil'.'\u00a0¤00ట్రి000\u00a0mlrd'.'\u00a0¤\u00a00\u00a0লাখ000\u00a0bil'.'\u00a0¤\u00a0000\u00a0Mio'.'\u00a0¤0कोटी000 млрд000\u00a0хиљ\u00a0¤\u00a0000\u00a0Mrd'.'\u00a0¤0अब्ज000\u00a0мил\u00a0¤\u00a0000\u00a0Bio'.'\u00a0¤00\u00a0ພັນ000\u00a0бил\u00a0¤\u00a0000𞤁𞤶000 milions0 miler de milions000 milers de milions000 bilions000\u00a0k\u00a0¤0\u00a0ہزار000\u00a0B\u00a0¤0\u00a0لاکھ000T¤0ຕື້000 эзар000\u00a0эзар\u00a0¤0\u00a0खर्व000 ka libo000 ka milyon000 ka bilyon000 ka trilyon¤0B¤000B000 ᎢᏯᎦᏴᎵ000 thousand000 trillion000 tisíce000 milionů000 milionu000 miliardy000 bilionů000 bilionu000\u00a0tis'.'\u00a0¤00\u00a0લાખ000 пин000 млн000 трлн000\u00a0пин\u00a0¤00\u00a0लाख000 miliwn000 biliwn000 triliwn000 tusind000 millioner000 milliarder000 billioner000\u00a0t\u00a0¤0\u00a0کروڑ000\u00a0mio'.'\u00a0¤00\u00a0नील000\u00a0bio'.'\u00a0¤0ಟ್ರಿ000 Tausend000 Millionen000 Milliarden000 Billionen000 tysac000 milionow0 miliarźe000 miliardow000 bilionow000\u00a0tys'.'\u00a0¤00\u00a0ຕື້000\u00a0mrd'.'\u00a0¤0ລ້ານསྟོང་ཕྲག 0 หมื่นล้านཁྲི་ཕྲག 0 મહાપદ્મའབ" +
+	"ུམ་ཕྲག 0\u00a0သောင်း\u00a0¤\u00a000\u00a0শঃ\u00a0কোঃབྱེ་བ་ 0\u00a0تريلليون\u00a0¤\u00a000\u00a0হাজাৰདུང་ཕྱུར་ 00\u00a0მლრდ'.'\u00a0¤0हज'.'निख'.'དུང་ཕྱུར་བརྒྱ་ 0 မိုၼ်ႇလၢၼ်ႉདུང་ཕྱུར་སྟོང 0 δισεκατομμύριοདུང་ཕྱུར་ཁྲི་ 0 ႁဵင်လၢၼ်ႉདུང་ཕྱུར་འབུམ་ 0 τρισεκατομμύριοདུང་ཕྱུར་ས་ཡ་ 0 သႅၼ်လၢၼ်ႉbiliɔn 0000ພັນລ້ານ0 triliɔn 000 ᎢᏯᏦᎠᏗᏅᏛ0 χιλιάδα000 χιλιάδες000\u00a0χιλ'.'\u00a0¤00\u00a0खर्व000\u00a0εκ'.'\u00a0¤\u00a00\u00a0নিঃ000\u00a0δισ'.'\u00a0¤00\u00a0पद्म000\u00a0τρισ'.'\u00a0¤ට්\u200dරි000 ಟ್ರಿಲಿಯನ್\u200c¤000k\u202f¤\u00a0akl\u00a0000\u00a0লা'.'কো'.'¤0\u00a0મહાપદ્મ¤0m¤00m¤000m\u00a0¤0निख¤0bn¤00bn¤000bn¤0tn¤00tn¤000tn00000\u202fcrore000\u202flakh\u202fcrorelfu\u00a0000;elfu\u00a0-000 လၢၼ်ႉလၢၼ်ႉ¤0Cr¤00Cr¤000Cr¤0KCr¤00KCr¤0LCr¤00LCr¤000LCr000 milionoj000 miliardoj000 duilionoj000 mil millones000 billones000\u00a0mil\u00a0¤\u00a0000के¤0\u00a0K¤0000\u00a0Mld\u00a0¤\u00a00\u00a0Mrd'.'¤0\u00a0B¤00\u00a0B¤000\u00a0Bln\u00a0¤\u00a00\u00a0Bio'.'¤0000MR\u00a0¤\u00a000ति¤00MRD¤000MRD¤\u00a00\u00a0K¤\u00a000\u00a0Kuma 000 ஆயிரம்¤\u00a0000\u00a0K\u00a0¤000\u00a0bn'.'¤\u00a00000\u00a0Mln\u00a0¤\u00a00\u00a0Mio'.'¤\u00a000\u00a0MRD¤00\u00a0K¤000\u00a0K000 miljonit000 miljardit000 triljonit000\u00a0tuh\u00a0¤\u00a0000एम000\u00a0mld\u00a0¤\u00a0000बि000000 milioi000 bilioi000000\u00a0M\u00a0¤000T\u00a0biu'.'000 میلیارد0K¤00\u00a0miu'.'\u200e¤\u00a00\u00a0هزار\u200e¤\u00a000\u00a0هزار\u200e¤\u00a0000\u00a0هزار\u200e¤\u00a00\u00a0میلیون\u200e¤\u00a000\u00a0میلیون\u200e¤\u00a0000\u00a0میلیونه\u200e¤\u00a00\u00a0میلیارد\u200e¤\u00a000\u00a0میلیارد\u200e¤\u00a0000\u00a0میلیارد\u200e¤\u00a00\u00a0تریلیون\u200e¤\u00a000\u00a0تریلیون\u200e¤\u00a0000\u00a0تریلیون¤\u00a00𞤓¤\u00a000𞤓¤\u00a0000𞤓¤\u00a00𞤚¤\u00a000𞤚¤\u00a0000𞤚000 tuhatta000 miljoonaa000 miljardia000 biljoonaa000\u00a0t'.'\u00a0¤\u00a00M;¤\u00a0-0Miliyan 000 ദശലക്ഷം000 libo000 na libo00" +
+	"0 na milyon000 bilyon000 na bilyon000 na trilyon000 túsund000 milliónir000 milliardir000 billiónir000\u00a0tús'.'\u00a0¤00अब्ज000\u00a0mió'.'\u00a0¤0hoz'.'nikh'.'000\u00a0bió'.'\u00a0¤000\u00a0ພັນ0 millier000 millions000 milliards000 billions000\u00a0Md\u00a0¤00लाख000\u00a0Bn\u00a0¤00निख000\u00a0G\u00a0¤0\u00a0کھرب000\u00a0T\u00a0¤\u00a0000\u00a0tiriiliyoona 000 𞤵𞤶𞤵𞤲𞤫𞤪𞤫000 tûzen0 mhíle000 míle0 mhilliún000 milliún0 bhilliún00 mbilliún000 billiún0 thrilliún000 trilliún000 mhìle000 mìltean000 mìle000 mhillean000 milleanan000 bhillean000 billeanan000 thrillean000 trilleanan000000 millóns000 billóns000\u00a0M¤\u00a0000\u00a0trilj'.'\u00a0¤\u00a00\u00a0ٽرلين000 Tuusig000 Millioone000 Billioone000\u00a0Tsg'.'\u00a0¤\u00a0000\u00a0mln'.'\u00a0¤\u00a000\u00a0Bio'.'00 હજાર00 લાખ00 કરોડ00 અબજ0 નિખર્વ0 શંકુ0 જલધિ¤00D¤000D\u200f0 אלף\u200f00 אלף\u200f000 אלף\u200f0 מיליון\u200f00 מיליון\u200f000 מיליון\u200f0 מיליארד\u200f00 מיליארד\u200f000 מיליארד\u200f0 טריליון\u200f00 טריליון\u200f000 טריליון\u200f0\u00a0א׳\u200f\u00a0\u200f¤000\u00a0ລ້ານ\u200f0K\u200f\u00a0\u200f¤\u00a0000\u00a0mld'.'\u00a0¤00\u00a0અબજ\u200f00K\u200f\u00a0\u200f¤000\u00a0ຕື້\u200f000K\u200f\u00a0\u200f¤0\u00a0पद्म\u200f0M\u200f\u00a0\u200f¤\u00a0000\u00a0bln'.'\u200f00M\u200f\u00a0\u200f¤00ລ້ານ\u200f000M\u200f\u00a0\u200f¤\u00a000\u00a0लाख\u200f0B\u200f\u00a0\u200f¤0ଟ୍ରି\u200f00B\u200f\u00a0\u200f¤\u00a00\u00a0लाख\u200f000B\u200f\u00a0\u200f¤\u00a000\u00a0अरब\u200f0T\u200f\u00a0\u200f¤00\u00a0ਲੱਖ\u200f00T\u200f\u00a0\u200f¤\u00a00\u00a0अरब\u200f000T\u200f\u00a0\u200f¤\u00a000\u00a0खरब00 हज़ार00 लाख0000 खरब¤0\u00a0क॰¤0\u00a0अ॰¤0\u00a0ख॰000 tisuća000 tisuće000 milijuna000 bilijuna000\u00a0mlr'.'\u00a0¤00\u00a0ਅਰਬ0 miliardźe000 ezer000 milliárd000\u00a0E\u00a0¤00\u00a0mjd'.'000 հազար000 միլիոն000 միլիարդ000 տրիլիոն000\u00a0հզր\u00a0¤00\u00a0ਖਰਬ000\u00a0մլն\u00a0¤00\u00a0ਨੀਲ000\u00a0մլրդ\u00a0¤\u00a000\u00a0शंख000\u00a0տրլն\u00a0¤000ଟ୍ରି000 milles000 milliones000 milliardos000 billiones¤\u00a00\u00a0miliɔn 000 ಬಿಲಿಯನ್¤\u00a000\u00a0milioni 0;milioni -0 พันล้าน000 ribu000 juta000 triliun¤0\u00a0rbaa ŋkulo 000 బ" +
+	"ిలియన్లు¤00\u00a0rbaa gakuli 000 మిలియన్లు¤000\u00a0rbaa kotoku 000 பில்லியன்¤0\u00a0jt¤00\u00a0jt¤000\u00a0jt000 nde000 ijeri000 puku ijeri¤00G000 þúsund000 milljónir000 milljarður000 milljarðar000 billjónir000\u00a0þ'.'\u00a0¤0\u00a0ພັນ000\u00a0ma'.'\u00a0¤0\u00a0ຕື້000\u00a0bn\u00a0¤00ຕື້0 milione000 milioni 000;milioni -000 𞤣𞤵𞤶𞤵𞤲𞤫𞤪𞤫000 miliardi0 mille miliardi000 mila miliardi¤0000万¤0億¤00億¤000億¤0000億¤0兆¤00兆¤000兆¤0000兆¤0京¤00京¤000京¤0000京000 èwu000 yuta000 trilyun¤\u00a00È¤\u00a000È¤\u00a0000È¤\u00a00Y¤\u00a000Y¤\u00a0000Y000 ათასი000\u00a0ათ'.'\u00a0¤00\u00a0ਕਰੋੜ000\u00a0მლნ'.'\u00a0¤00ພັນຕື້000\u00a0მლრ'.'\u00a0¤\u00a00\u00a0শঃ\u00a0পঃ000\u00a0ტრლ'.'\u00a0¤00\u00a0हज़ार000L¤00M'.'M'.'000\u00a0MM000 milhãu000 mil milhãu000 bilhãu000 mil de millones000 trillones¤\u00a00MM¤\u00a000MM¤\u00a0000MM000 milhão ag000 bilhão ag000 trilhão ag¤\u00a00\u00a0biiliyoona 000 ტრილიონი¤\u00a000\u00a0bilioni 0;bilioni -0 แสนล้าน¤\u00a0000\u00a0bilj'.'\u00a0¤00कोटी¤\u00a00\u00a0trilioni 0;trilioni -0\u00a0ميلليارد\u00a0¤\u00a0elfu\u00a00;¤\u00a0elfu\u00a0-0 εκατομμύριο¤\u00a000\u00a0trilioni 00;trilioni -000 ബില്യൺ000 мың00\u00a0мың\u00a0¤000ຕື້000\u00a0м'.'\u00a0¤\u00a000\u00a0mln'.'000 مىڭ000 ميلليون000 ميلليارد000 تريلليون000\u00a0مىڭ\u00a0¤\u00a00\u00a0ملين000\u00a0ملن\u00a0¤\u00a00\u00a0بلين000\u00a0ملرد\u00a0¤0\u00a0ਕਰੋੜ000\u00a0ترلن\u00a0¤\u00a0000\u00a0ملين00 ពាន់000ពាន់¤0ట్రి000 លាន000\u00a0ពាន់¤\u00a0000\u00a0ٽرلين000\u00a0លាន¤\u00a00\u00a0खरब000 ಸಾವಿರ¤0ಸಾ¤00ಸಾ¤000ಸಾ¤0ಮಿ¤00ಮಿ¤000ಮಿ¤0ಬಿ¤00ಬಿ¤000ಬಿ¤0천¤0만¤00만¤000만¤0000만¤0억¤00억¤000억¤0000억¤0조¤00조¤000조00 हजार निखर्व00 कोटी00 अब्ज¤00हज00 hozar nikhorv00 lakh00 kotti00 obz000 nikhorv¤00hoz¤0lakrǝ 000\u00a0их\u00a0наяд\u00a0¤\u00a000\u00a0নিযুত¤00lakulo 000 শত কোটি¤0ko¤00ko¤0obz¤00obz¤0nikh¤00nik" +
+	"h¤000nikh000\u00a0tsd000 Dousend000 Milljuhne000 Milljarde000 Billjuhn000 hezar000TN\u00a0¤00\u00a0mil\u00a0M000 hjar¤0\u00a0h¤00\u00a0h¤000\u00a0hilj'.'\u00a0¤0\u00a0हजार¤0\u00a0tri¤00\u00a0tri¤000\u00a0tril'.'\u00a0¤\u00a000M;¤\u00a0-00M;-00M000 миң000\u00a0миң\u00a0¤\u00a000\u00a0Mio'.'000\u00a0млд\u00a0¤\u00a000\u00a0Mrd'.'000\u00a0Dsd'.'000 Dausend000 Milliounen000 Billiounen000 miliuns000 miliarg000 biliuns000\u00a0Mlg\u00a0¤000\u00a0mil\u00a0M\u00a0¤0000ຕື້00 ພັນ0 ແສນ000 ຕື້¤00ລລ¤000ລລ000 tūkstantis000 tūkstančiai000 tūkstančio000 tūkstančių000 milijonas000 milijonai000 milijonų000 milijardas000 milijardai000 milijardo000 milijardų000 trilijonas000 trilijonai000 trilijono000 trilijonų000\u00a0tūkst'.'\u00a0¤\u00a000\u00a0ٽرلين000\u00a0trln'.'\u00a0¤\u00a00\u00a0शंख0 tūkstošu000 tūkstoši000 tūkstotis0 miljonu000 miljons0 miljardu000 miljards0 triljonu000 triljons000\u00a0mljrd'.'\u00a0¤\u00a0000\u00a0بلين000\u00a0М000\u00a0ми'.'000 илјада000 илјади000 милиони000 билиони000\u00a0илј'.'\u00a0¤\u00a0000M;¤\u00a0-000M;-000M\u202f¤\u00a0akr\u00a0000 ᎢᏯᏔᎳᏗᏅᏛ000\u00a0мил'.'\u00a0¤\u00a0000B;¤\u00a0-000B;-000Biliyan 000 миллиардов00\u00a0милј'.'\u00a0¤000\u00a0ٹریلین000\u00a0мј'.'\u00a0¤00ଟ୍ରି000\u00a0бил'.'\u00a0¤\u00a0000T;¤\u00a0-000T;-000T\u202f¤\u00a000एम000 ആയിരം000\u00a0т'.'бум00\u00a0и'.'наяд000 мянга000 сая000 тэрбум000 их наяд000\u00a0мян\u00a0¤\u00a000𞤁𞤶000\u00a0сая\u00a0¤0\u00a0લાખ000\u00a0тэрбум\u00a0¤00\u00a0ਹਜ਼ਾਰ¤\u00a0000ИН00 खर्व00 पद्म000 trilioni 000;trilioni -000 𞤣𞤵𞤦𞤵𞤲𞤫𞤪𞤫¤0J¤00J¤000J0 ထောင်0000 ကုဋေ 0 သောင်းကုဋေ 0 သိန်းကုဋေ 0 သန်း0 ကောဋိ00\u00a0ကုဋေ\u00a0¤\u00a00\u00a0हजार000\u00a0ဋေ\u00a0¤0\u00a0અબજဋေ\u00a00\u00a0ထ\u00a0¤00\u00a0ٹریلینဋေ\u00a00\u00a0သ\u00a0¤00\u00a0हजारဋေ\u00a00\u00a0သိန်း\u00a0¤0\u00a0ລ້ານລ້ານဋေ\u00a00\u00a0သန်း\u00a0¤\u00a0000\u00a0ᱜᱮᱞᱥᱟᱭ000 करोड़000 अरब00 शंख000 duizend000 tusen000 millionar000 milliardar000 billionar000\u00a0mill'.'\u00a0¤\u00a000\u00a0ملين000\u00a0" +
+	"bill'.'\u00a0¤\u00a000\u00a0بلين000 ହଜାର000 ନିୟୁତ¤0ହ¤00ହ¤000ହ¤0ନି¤00ନି¤000ନି¤0ବି¤00ବି¤000ବି00 ਹਜ਼ਾਰ00 ਲੱਖ00 ਕਰੋੜ00 ਅਰਬ00 ਖਰਬ00 ਨੀਲ000 Taúzan000 Míliọn000 Bíliọn000 Tríliọn000 tysiące000 tysięcy000 tysiąca000 miliony000 milionów000 miliardów000 miliarda000 biliony000 bilionów000\u00a0bln\u00a0¤\u00a00𞤁𞤶000\u00a0زره000 زره000 میلیونه000 بیلیونه000 ټریلیونه000 milhões000 bilhões000 trilhões000 mil milhões0 bilião000 biliões000\u00a0mM\u00a0¤\u00a00\u00a0mln'.'000\u00a0Bi\u00a0¤\u00a00\u00a0mld'.'0 trillón¤0MM¤00MM¤000MM¤0M'.'M'.'000 milliuns000 milliardas000 billiuns¤0\u00a0miu'.'¤0\u00a0mia'.'¤00\u00a0mia'.'¤0\u00a0biu'.'¤00\u00a0biu'.'000 mie000 mii000 de miiliyoona 000 მილიარდი000 milioane000 de milioanelfu\u00a00;elfu\u00a0-0\u00a0ထောင်\u00a0¤0\u00a0ᱜᱮᱞᱥᱟᱭ000 miliarde000 de miliardelfu 00;elfu -000 триллиона000 trilioane000 de trilioanelfu\u00a000;elfu\u00a0-000 миллиарда000 тысячи000 миллиона000 тыһыынча000 мөлүйүөн000\u00a0тыһ'.'\u00a0¤0\u00a0હજાર000\u00a0мөл\u00a0¤0\u00a0लाख0 milliardu000 mìgia milliardos000\u00a0mìg\u00a0¤\u00a00T;¤\u00a0-0T;-0T0 migghiaru0 miliuni000 miliuna0 miliardu0 biliuni000 biliuna00 ھزار000 ملين000 بلين000 ٽرلين000\u00a0dt000 duhát000 duháhat000 miljonat000 biljonat000 dtrilliún000 mn000 miljárdat000 md000 biljovdnat000 bnදහස 000 ล้านล้านමිලියන 000 শত পৰাৰ্দ্ধබිලියන 000 τρισεκατομμύριαට්\u200dරිලියන 000 டிரில்லியன்¤ද000 ប៊ីលាន¤මි000 триллионов¤බි000 трильйонів000 tisíca0 milióny000 miliónov000 milióna000 miliárd0 bilióny000 biliónov000 bilióna000 tisoč000 milijoni000 milijonov000 bilijona000 bilijoni000 bilijonov000 tuhháát000 miljovn000 biljovn0 kun000 Kun000 Milyan000 Bilyan000 Tirilyan000 mijë000\u00a0mijë\u00a0¤\u00a000\u00a0mld'.'000 хиљада000 хиљаде000 бил" +
+	"иона000\u00a0хиљ'.'\u00a0¤0\u00a0કરોડ000 miljoner000 miljarder000 biljoner000\u00a0tn\u00a0¤\u00a00\u00a0bln'.'000\u00a0mn\u00a0¤000M'.'M'.'000\u00a0md\u00a0¤000\u00a0miu'.'¤\u00a0M000 निखर्व¤\u00a0B000 милијарда¤\u00a0T000 милијарди0 వేయి000 వేలు¤0వే¤00వే¤000వే¤0మి¤00మి¤000మి¤0బి¤00బి¤000బి000 ҳазор000\u00a0ҳзр'.'\u00a0¤0\u00a0શંકુ000 ሽሕ000 ሚልዮን000 ቢልዮን000 ትሪልዮን¤0\u00a0ሽ¤00\u00a0ሽ¤000\u00a0ሽ000 müň000\u00a0müň\u00a0¤\u00a000\u00a0bln'.'0 afe0 mano0 kilu000 piliona000 tiliona¤\u00a00a¤\u00a00mpem 000 мільярдаў¤\u00a00k¤\u00a00P¤\u00a000P¤\u00a0000P000 bin¤0\u00a0Mn¤00\u00a0Mn¤000\u00a0Mn¤0\u00a0Mr¤00\u00a0Mr¤000\u00a0Mrd\u00a0¤\u00a0000ति¤0\u00a0Tn¤00\u00a0Tn¤000\u00a0Tn000млрд\u00a0¤0\u00a0नील000مىڭ000مىليون000مىليارد000 مىليون000 مىليارد000 تىرىليون000 тисяча000 тисячі000 мільйони000 мільйонів000 мільйона000 мільярди000 мільярдів000 трильйони000 трильйона000\u00a0тис'.'\u00a0¤0\u00a0જલધિ00 ہزار00 لاکھ00 کروڑ00 ارب00 کھرب000 ٹریلین¤0\u00a0ارب¤00\u00a0ارب000 ming000\u00a0ming\u00a0¤00\u00a0ہزار000 минг000минг\u00a0¤00\u00a0M'.'M'.'000млн\u00a0¤00\u00a0لاکھ000трлн\u00a0¤000निख000 bilioni 000;bilioni -000 𞤼𞤵𞤶𞤵𞤲𞤫𞤪𞤫000\u00a0mila\u202f¤0\u00a0ਲੱਖ000\u00a0mln\u202f¤00\u00a0کروڑ000\u00a0mld\u202f¤00\u00a0کھرب000\u00a0bln\u202f¤000\u00a0mjd'.'000 triệu000 tỷ000 nghìn tỷ000\u00a0N\u00a0¤\u00a0gkl\u00a0000 εκατομμύρια000\u00a0Tr\u00a0¤000\u00a0mia'.'\u00a0¤000\u00a0M'.'M'.'000\u00a0NT\u00a0¤000\u00a0biu'.'Vote 00MVote 000MN\u00a0¤\u00a000बिVote 000G\u202f¤\u00a000के00 लख¤0\u00a0लख¤00\u00a0लख000 ẹgbẹ̀rún000 mílíọ̀nù000 bilíọ̀nù000 tiriliọ̀nù000 ɛgbɛ̀rún000 mílíɔ̀nù000 bilíɔ̀nù000 tiriliɔ̀nù000 miu000 miliãu-ita000 biliãu-ita000 tiriliãu-itakpe 000 трыльёнаў¤\u00a00\u00a0miu¤\u00a000\u00a0miu¤\u00a0000\u00a0miu¤\u00a00\u00a0tiri¤\u00a000\u00a0tiri000 millón-ita000 billón-ita000 tirillón-itapem 000 милијарде¤0千¤0萬¤00萬¤000萬¤0000萬¤0亿¤00亿¤" +
+	"000亿¤0000亿¤0万亿¤00万亿¤000万亿000 inkulungwanelfu 000;elfu -000 δισεκατομμύρια000 isigidi sezigidi000 isigidintathu"
+
+var compactPatterns = [...]text{
+	0x18702,  // "0K"
+	0x18603,  // "00K"
+	0x18504,  // "000K"
+	0x52a02,  // "0M"
+	0x52903,  // "00M"
+	0x52804,  // "000M"
+	0x402,    // "0G"
+	0xa03,    // "00G"
+	0x1104,   // "000G"
+	0x1ce02,  // "0T"
+	0x1d203,  // "00T"
+	0x53a04,  // "000T"
+	0x6ac06,  // "¤\u00a00K"
+	0x6b307,  // "¤\u00a000K"
+	0x6bb08,  // "¤\u00a0000K"
+	0x17c006, // "¤\u00a00M"
+	0x237907, // "¤\u00a000M"
+	0x238108, // "¤\u00a0000M"
+	0x6,      // "¤\u00a00G"
+	0x607,    // "¤\u00a000G"
+	0xd08,    // "¤\u00a0000G"
+	0x34a606, // "¤\u00a00T"
+	0x60707,  // "¤\u00a000T"
+	0x2c9e08, // "¤\u00a0000T"
+	0x4604,   // "0\u00a0k"
+	0x4c05,   // "00\u00a0k"
+	0x6d06,   // "000\u00a0k"
+	0x8507,   // "0\u00a0m'.'"
+	0x8e08,   // "00\u00a0m'.'"
+	0x9809,   // "000\u00a0m'.'"
+	0xb709,   // "0\u00a0mjd'.'"
+	0x1e810a, // "00\u00a0mjd'.'"
+	0x3d8c0b, // "000\u00a0mjd'.'"
+	0xc208,   // "0\u00a0bn'.'"
+	0xcc09,   // "00\u00a0bn'.'"
+	0x154d0a, // "000\u00a0bn'.'"
+	0x2509,   // "0 duisend"
+	0x240a,   // "00 duisend"
+	0x230b,   // "000 duisend"
+	0x3009,   // "0 miljoen"
+	0x2f0a,   // "00 miljoen"
+	0x2e0b,   // "000 miljoen"
+	0x159b09, // "0 miljard"
+	0x159a0a, // "00 miljard"
+	0x15990b, // "000 miljard"
+	0x3b09,   // "0 biljoen"
+	0x3a0a,   // "00 biljoen"
+	0x390b,   // "000 biljoen"
+	0x4406,   // "¤0\u00a0k"
+	0x4a07,   // "¤00\u00a0k"
+	0x6b08,   // "¤000\u00a0k"
+	0x8309,   // "¤0\u00a0m'.'"
+	0x8c0a,   // "¤00\u00a0m'.'"
+	0x960b,   // "¤000\u00a0m'.'"
+	0xb50b,   // "¤0\u00a0mjd'.'"
+	0x1e7f0c, // "¤00\u00a0mjd'.'"
+	0x3d8a0d, // "¤000\u00a0mjd'.'"
+	0xc00a,   // "¤0\u00a0bn'.'"
+	0xca0b,   // "¤00\u00a0bn'.'"
+	0x154b0c, // "¤000\u00a0bn'.'"
+	0x3fb806, // "apem 0"
+	0x3a3a07, // "mpem 00"
+	0x3a3a08, // "mpem 000"
+	0xd509,   // "ɔpepem 0"
+	0xd50a,   // "ɔpepem 00"
+	0xd50b,   // "ɔpepem 000"
+	0xf60b,   // "ɔpepepem 0"
+	0xf60c,   // "ɔpepepem 00"
+	0xf60d,   // "ɔpepepem 000"
+	0x1580d,  // "ɔpepepepem 0"
+	0x1580e,  // "ɔpepepepem 00"
+	0x1580f,  // "ɔpepepepem 000"
+	0x142e04, // "¤0K"
+	0x143405, // "¤00K"
+	0x18306,  // "¤000K"
+	0x326704, // "¤0M"
+	0x150505, // "¤00M"
+	0x150c06, // "¤000M"
+	0x1b104,  // "¤0G"
+	0x5e507,  // "¤\u00a000B"
+	0x1b505,  // "¤00B"
+	0x1ba06,  // "¤000G"
+	0x1cc04,  // "¤0T"
+	0x1d005,  // "¤00T"
+	0x160306, // "¤000T"
+	0x21106,  // "0\u00a0ሺ"
+	0x21907,  // "00\u00a0ሺ"
+	0x22208,  // "000\u00a0ሺ"
+	0x22c06,  // "0\u00a0ሚ"
+	0x23407,  // "00\u00a0ሚ"
+	0x23d08,  // "000\u00a0ሚ"
+	0x24706,  // "0\u00a0ቢ"
+	0x24f07,  // "00\u00a0ቢ"
+	0x25808,  // "000\u00a0ቢ"
+	0x26206,  // "0\u00a0ት"
+	0x26a07,  // "00\u00a0ት"
+	0x27308,  // "000\u00a0ት"
+	0x1d705,  // "0 ሺ"
+	0x1d606,  // "00 ሺ"
+	0x1d507,  // "000 ሺ"
+	0x1de0e,  // "0 ሚሊዮን"
+	0x1dd0f,  // "00 ሚሊዮን"
+	0x1dc10,  // "000 ሚሊዮን"
+	0x1ee0e,  // "0 ቢሊዮን"
+	0x1ed0f,  // "00 ቢሊዮን"
+	0x1ec10,  // "000 ቢሊዮን"
+	0x1fe11,  // "0 ትሪሊዮን"
+	0x1fd12,  // "00 ትሪሊዮን"
+	0x1fc13,  // "000 ትሪሊዮን"
+	0x20f08,  // "¤0\u00a0ሺ"
+	0x21709,  // "¤00\u00a0ሺ"
+	0x2200a,  // "¤000\u00a0ሺ"
+	0x22a08,  // "¤0\u00a0ሚ"
+	0x23209,  // "¤00\u00a0ሚ"
+	0x23b0a,  // "¤000\u00a0ሚ"
+	0x24508,  // "¤0\u00a0ቢ"
+	0x24d09,  // "¤00\u00a0ቢ"
+	0x2560a,  // "¤000\u00a0ቢ"
+	0x26008,  // "¤0\u00a0ት"
+	0x26809,  // "¤00\u00a0ት"
+	0x2710a,  // "¤000\u00a0ት"
+	0x2cd09,  // "0\u00a0ألف"
+	0x2ec0b,  // "0\u00a0آلاف"
+	0x30e0a,  // "00\u00a0ألف"
+	0x32e0b,  // "000\u00a0ألف"
+	0x3500d,  // "0\u00a0مليون"
+	0x3760e,  // "00\u00a0مليون"
+	0x39f0f,  // "000\u00a0مليون"
+	0x3ca0d,  // "0\u00a0مليار"
+	0x3f00e,  // "00\u00a0مليار"
+	0x4190f,  // "000\u00a0مليار"
+	0x4440f,  // "0\u00a0ترليون"
+	0x46f10,  // "00\u00a0ترليون"
+	0x49c11,  // "000\u00a0ترليون"
+	0x28708,  // "0 ألف"
+	0x27b0a,  // "0 آلاف"
+	0x28609,  // "00 ألف"
+	0x2850a,  // "000 ألف"
+	0x2a00c,  // "0 مليون"
+	0x2900e,  // "0 ملايين"
+	0x29f0d,  // "00 مليون"
+	0x28f0f,  // "00 ملايين"
+	0x29e0e,  // "000 مليون"
+	0x2ae0c,  // "0 مليار"
+	0x2ad0d,  // "00 مليار"
+	0x2ac0e,  // "000 مليار"
+	0x2bc0e,  // "0 ترليون"
+	0x2bb0f,  // "00 ترليون"
+	0x2ba10,  // "000 ترليون"
+	0x2ca10,  // "\u200f0\u00a0ألف\u00a0¤"
+	0x2e912,  // "\u200f0\u00a0آلاف\u00a0¤"
+	0x30b11,  // "\u200f00\u00a0ألف\u00a0¤"
+	0x32b12,  // "\u200f000\u00a0ألف\u00a0¤"
+	0x34d14,  // "\u200f0\u00a0مليون\u00a0¤"
+	0x37315,  // "\u200f00\u00a0مليون\u00a0¤"
+	0x39c16,  // "\u200f000\u00a0مليون\u00a0¤"
+	0x3c714,  // "\u200f0\u00a0مليار\u00a0¤"
+	0x3ed15,  // "\u200f00\u00a0مليار\u00a0¤"
+	0x41616,  // "\u200f000\u00a0مليار\u00a0¤"
+	0x44116,  // "\u200f0\u00a0ترليون\u00a0¤"
+	0x46c17,  // "\u200f00\u00a0ترليون\u00a0¤"
+	0x49918,  // "\u200f000\u00a0ترليون\u00a0¤"
+	0xb9b12,  // "0\u00a0হাজাৰ"
+	0x107213, // "00\u00a0হাজাৰ"
+	0xbf50c,  // "0\u00a0লাখ"
+	0x38a12,  // "0\u00a0নিযুত"
+	0x27a913, // "00\u00a0নিযুত"
+	0x12d40c, // "0\u00a0নিঃ"
+	0x4c812,  // "0\u00a0শঃকোঃ"
+	0x48514,  // "0\u00a0শঃ\u00a0কোঃ"
+	0x103115, // "00\u00a0শঃ\u00a0কোঃ"
+	0x3b413,  // "000\u00a0শঃ\u00a0কঃ"
+	0x40511,  // "0\u00a0শঃ\u00a0পঃ"
+	0x40412,  // "00\u00a0শঃ\u00a0পঃ"
+	0x4da11,  // "000\u00a0শঃপঃ"
+	0x42e13,  // "000\u00a0শঃ\u00a0পঃ"
+	0x4ec11,  // "0 হাজাৰ"
+	0x4eb12,  // "00 হাজাৰ"
+	0x8440b,  // "0 লাখ"
+	0x4ff11,  // "0 নিযুত"
+	0x4fe12,  // "00 নিযুত"
+	0x4fd13,  // "000 নিযুত"
+	0x27c915, // "0 শত কোটি"
+	0x27c816, // "00 শত কোটি"
+	0x27c717, // "000 শত কোটি"
+	0x35d221, // "0 শত পৰাৰ্দ্ধ"
+	0x35d122, // "00 শত পৰাৰ্দ্ধ"
+	0x35d023, // "000 শত পৰাৰ্দ্ধ"
+	0xb9716,  // "¤\u00a00\u00a0হাজাৰ"
+	0x106e17, // "¤\u00a000\u00a0হাজাৰ"
+	0xbf110,  // "¤\u00a00\u00a0লাখ"
+	0x38616,  // "¤\u00a00\u00a0নিযুত"
+	0x27a517, // "¤\u00a000\u00a0নিযুত"
+	0x12d010, // "¤\u00a00\u00a0নিঃ"
+	0x48118,  // "¤\u00a00\u00a0শঃ\u00a0কোঃ"
+	0x102d19, // "¤\u00a000\u00a0শঃ\u00a0কোঃ"
+	0x3b017,  // "¤\u00a0000\u00a0শঃ\u00a0কঃ"
+	0x22d915, // "¤\u00a00\u00a0শঃ\u00a0পঃ"
+	0x40016,  // "¤\u00a000\u00a0শঃ\u00a0পঃ"
+	0x42a17,  // "¤\u00a0000\u00a0শঃ\u00a0পঃ"
+	0x51208,  // "0 millar"
+	0x5120a,  // "0 millares"
+	0x5110b,  // "00 millares"
+	0x5100c,  // "000 millares"
+	0x1a4e09, // "0 millón"
+	0x51e0a,  // "0 millones"
+	0x51d0b,  // "00 millones"
+	0x51c0c,  // "000 millones"
+	0x18706,  // "0K\u00a0¤"
+	0x18607,  // "00K\u00a0¤"
+	0x18508,  // "000K\u00a0¤"
+	0x52a06,  // "0M\u00a0¤"
+	0x52907,  // "00M\u00a0¤"
+	0x52808,  // "000M\u00a0¤"
+	0x1306,   // "0G\u00a0¤"
+	0x1207,   // "00G\u00a0¤"
+	0x1108,   // "000G\u00a0¤"
+	0x53c06,  // "0T\u00a0¤"
+	0x53b07,  // "00T\u00a0¤"
+	0x53a08,  // "000T\u00a0¤"
+	0x56e06,  // "0\u00a0mln"
+	0x56d07,  // "00\u00a0mln"
+	0x56c08,  // "000\u00a0mln"
+	0x59e07,  // "0\u00a0mlrd"
+	0x59d08,  // "00\u00a0mlrd"
+	0x59c09,  // "000\u00a0mlrd"
+	0x5b707,  // "0\u00a0trln"
+	0x5b608,  // "00\u00a0trln"
+	0x5b509,  // "000\u00a0trln"
+	0x3c7c05, // "0 min"
+	0x3c7b06, // "00 min"
+	0x3c7a07, // "000 min"
+	0x54e08,  // "0 milyon"
+	0x54d09,  // "00 milyon"
+	0x54c0a,  // "000 milyon"
+	0x55809,  // "0 milyard"
+	0x5570a,  // "00 milyard"
+	0x5560b,  // "000 milyard"
+	0x56309,  // "0 trilyon"
+	0x5620a,  // "00 trilyon"
+	0x5610b,  // "000 trilyon"
+	0x56e0a,  // "0\u00a0mln\u00a0¤"
+	0x56d0b,  // "00\u00a0mln\u00a0¤"
+	0x56c0c,  // "000\u00a0mln\u00a0¤"
+	0x59e0b,  // "0\u00a0mlrd\u00a0¤"
+	0x59d0c,  // "00\u00a0mlrd\u00a0¤"
+	0x59c0d,  // "000\u00a0mlrd\u00a0¤"
+	0x5b70b,  // "0\u00a0trln\u00a0¤"
+	0x5b60c,  // "00\u00a0trln\u00a0¤"
+	0x5b50d,  // "000\u00a0trln\u00a0¤"
+	0x5da09,  // "0\u00a0мең"
+	0x5d90a,  // "00\u00a0мең"
+	0x5d80b,  // "000\u00a0мең"
+	0x5fc09,  // "0\u00a0млн"
+	0x5fb0a,  // "00\u00a0млн"
+	0x5fa0b,  // "000\u00a0млн"
+	0x63f0b,  // "0\u00a0млрд"
+	0x63e0c,  // "00\u00a0млрд"
+	0x63d0d,  // "000\u00a0млрд"
+	0x66b0b,  // "0\u00a0трлн"
+	0x66a0c,  // "00\u00a0трлн"
+	0x6690d,  // "000\u00a0трлн"
+	0x5d008,  // "0 мең"
+	0x5cf09,  // "00 мең"
+	0x5ce0a,  // "000 мең"
+	0xaac10,  // "0 миллион"
+	0xaab11,  // "00 миллион"
+	0xaaa12,  // "000 миллион"
+	0x2c3612, // "0 миллиард"
+	0x2c3513, // "00 миллиард"
+	0x2c3414, // "000 миллиард"
+	0x339d12, // "0 триллион"
+	0x339c13, // "00 триллион"
+	0x339b14, // "000 триллион"
+	0x5da0d,  // "0\u00a0мең\u00a0¤"
+	0x5d90e,  // "00\u00a0мең\u00a0¤"
+	0x5d80f,  // "000\u00a0мең\u00a0¤"
+	0x5fc0d,  // "0\u00a0млн\u00a0¤"
+	0x5fb0e,  // "00\u00a0млн\u00a0¤"
+	0x5fa0f,  // "000\u00a0млн\u00a0¤"
+	0x63f0f,  // "0\u00a0млрд\u00a0¤"
+	0x63e10,  // "00\u00a0млрд\u00a0¤"
+	0x63d11,  // "000\u00a0млрд\u00a0¤"
+	0x66b0f,  // "0\u00a0трлн\u00a0¤"
+	0x66a10,  // "00\u00a0трлн\u00a0¤"
+	0x66911,  // "000\u00a0трлн\u00a0¤"
+	0x68d02,  // "0H"
+	0x69303,  // "00H"
+	0x69a04,  // "000H"
+	0x6b003,  // "0Kr"
+	0x6b704,  // "00Kr"
+	0x6bf05,  // "000Kr"
+	0x68906,  // "¤\u00a00H"
+	0x68f07,  // "¤\u00a000H"
+	0x69608,  // "¤\u00a0000H"
+	0x6ac07,  // "¤\u00a00Kr"
+	0x6b308,  // "¤\u00a000Kr"
+	0x6bb09,  // "¤\u00a0000Kr"
+	0x7340c,  // "0\u00a0тыс'.'"
+	0x7330d,  // "00\u00a0тыс'.'"
+	0x7320e,  // "000\u00a0тыс'.'"
+	0x6c60e,  // "0 тысяча"
+	0x6d60e,  // "0 тысячы"
+	0x6c60c,  // "0 тысяч"
+	0x6c50f,  // "00 тысяча"
+	0x6d50f,  // "00 тысячы"
+	0x6c50d,  // "00 тысяч"
+	0x6c410,  // "000 тысяча"
+	0x6d410,  // "000 тысячы"
+	0x6c40e,  // "000 тысяч"
+	0x6e60e,  // "0 мільён"
+	0x6e610,  // "0 мільёны"
+	0x6f812,  // "0 мільёнаў"
+	0x6f810,  // "0 мільёна"
+	0x6e50f,  // "00 мільён"
+	0x6e511,  // "00 мільёны"
+	0x6f713,  // "00 мільёнаў"
+	0x6f711,  // "00 мільёна"
+	0x6e410,  // "000 мільён"
+	0x6e412,  // "000 мільёны"
+	0x6f614,  // "000 мільёнаў"
+	0x6f612,  // "000 мільёна"
+	0x70c10,  // "0 мільярд"
+	0x70c12,  // "0 мільярды"
+	0x3a4114, // "0 мільярдаў"
+	0x3a4112, // "0 мільярда"
+	0x70b11,  // "00 мільярд"
+	0x70b13,  // "00 мільярды"
+	0x3a4015, // "00 мільярдаў"
+	0x3a4013, // "00 мільярда"
+	0x70a12,  // "000 мільярд"
+	0x70a14,  // "000 мільярды"
+	0x3a3f16, // "000 мільярдаў"
+	0x3a3f14, // "000 мільярда"
+	0x72010,  // "0 трыльён"
+	0x72012,  // "0 трыльёны"
+	0x3f3e14, // "0 трыльёнаў"
+	0x3f3e12, // "0 трыльёна"
+	0x71f11,  // "00 трыльён"
+	0x71f13,  // "00 трыльёны"
+	0x3f3d15, // "00 трыльёнаў"
+	0x3f3d13, // "00 трыльёна"
+	0x71e12,  // "000 трыльён"
+	0x71e14,  // "000 трыльёны"
+	0x3f3c16, // "000 трыльёнаў"
+	0x3f3c14, // "000 трыльёна"
+	0x73410,  // "0\u00a0тыс'.'\u00a0¤"
+	0x73311,  // "00\u00a0тыс'.'\u00a0¤"
+	0x73212,  // "000\u00a0тыс'.'\u00a0¤"
+	0x7ab0c,  // "0\u00a0хил'.'"
+	0x7aa0d,  // "00\u00a0хил'.'"
+	0x7a90e,  // "000\u00a0хил'.'"
+	0x7cd0c,  // "0\u00a0млн'.'"
+	0x7cc0d,  // "00\u00a0млн'.'"
+	0x7cb0e,  // "000\u00a0млн'.'"
+	0x7ef0e,  // "0\u00a0млрд'.'"
+	0x7ee0f,  // "00\u00a0млрд'.'"
+	0x7ed10,  // "000\u00a0млрд'.'"
+	0x8150e,  // "0\u00a0трлн'.'"
+	0x8140f,  // "00\u00a0трлн'.'"
+	0x81310,  // "000\u00a0трлн'.'"
+	0x7540b,  // "0 хил'.'"
+	0x7610e,  // "0 хиляди"
+	0x7600f,  // "00 хиляди"
+	0x75f10,  // "000 хиляди"
+	0x7710e,  // "0 милион"
+	0x77110,  // "0 милиона"
+	0x77011,  // "00 милиона"
+	0x76f12,  // "000 милиона"
+	0x78310,  // "0 милиард"
+	0x78312,  // "0 милиарда"
+	0x78213,  // "00 милиарда"
+	0x78114,  // "000 милиарда"
+	0x79710,  // "0 трилион"
+	0x79712,  // "0 трилиона"
+	0x79613,  // "00 трилиона"
+	0x79514,  // "000 трилиона"
+	0x7ab10,  // "0\u00a0хил'.'\u00a0¤"
+	0x7aa11,  // "00\u00a0хил'.'\u00a0¤"
+	0x7a912,  // "000\u00a0хил'.'\u00a0¤"
+	0x7cd10,  // "0\u00a0млн'.'\u00a0¤"
+	0x7cc11,  // "00\u00a0млн'.'\u00a0¤"
+	0x7cb12,  // "000\u00a0млн'.'\u00a0¤"
+	0x7ef12,  // "0\u00a0млрд'.'\u00a0¤"
+	0x7ee13,  // "00\u00a0млрд'.'\u00a0¤"
+	0x7ed14,  // "000\u00a0млрд'.'\u00a0¤"
+	0x81512,  // "0\u00a0трлн'.'\u00a0¤"
+	0x81413,  // "00\u00a0трлн'.'\u00a0¤"
+	0x81314,  // "000\u00a0трлн'.'\u00a0¤"
+	0x57c05,  // "kt\u00a00"
+	0x57a07,  // "ɩkt\u00a00"
+	0x57c06,  // "kt\u00a000"
+	0x57a08,  // "ɩkt\u00a000"
+	0x57c07,  // "kt\u00a0000"
+	0x57a09,  // "ɩkt\u00a0000"
+	0x3dc506, // "gkl\u00a00"
+	0x9f206,  // "bkl\u00a00"
+	0x3dc507, // "gkl\u00a000"
+	0x9f207,  // "bkl\u00a000"
+	0x3dc508, // "gkl\u00a0000"
+	0x9f208,  // "bkl\u00a0000"
+	0x93807,  // "ŋkl\u00a00"
+	0x135406, // "akl\u00a00"
+	0x93808,  // "ŋkl\u00a000"
+	0x135407, // "akl\u00a000"
+	0x93809,  // "ŋkl\u00a0000"
+	0x135408, // "akl\u00a0000"
+	0x96807,  // "ŋkr\u00a00"
+	0x2be706, // "akr\u00a00"
+	0x96808,  // "ŋkr\u00a000"
+	0x2be707, // "akr\u00a000"
+	0x96809,  // "ŋkr\u00a0000"
+	0x2be708, // "akr\u00a0000"
+	0x20550c, // "baa kotoku 0"
+	0x83b08,  // "kotoku 0"
+	0x8390a,  // "ɩkotoku 0"
+	0x20550d, // "baa kotoku 00"
+	0x83b09,  // "kotoku 00"
+	0x8390b,  // "ɩkotoku 00"
+	0x20550e, // "baa kotoku 000"
+	0x83b0a,  // "kotoku 000"
+	0x8390c,  // "ɩkotoku 000"
+	0x20230c, // "baa gakuli 0"
+	0x202708, // "gakuli 0"
+	0x85c09,  // "bʊkuli 0"
+	0x20230d, // "baa gakuli 00"
+	0x202709, // "gakuli 00"
+	0x85c0a,  // "bʊkuli 00"
+	0x20230e, // "baa gakuli 000"
+	0x20270a, // "gakuli 000"
+	0x85c0b,  // "bʊkuli 000"
+	0x1ff20c, // "baa ŋkulo 0"
+	0x1ff608, // "ŋkulo 0"
+	0x27c107, // "akulo 0"
+	0x1ff20d, // "baa ŋkulo 00"
+	0x1ff609, // "ŋkulo 00"
+	0x27c108, // "akulo 00"
+	0x1ff20e, // "baa ŋkulo 000"
+	0x1ff60a, // "ŋkulo 000"
+	0x27c109, // "akulo 000"
+	0x8be0c,  // "baa ŋkrǝ 0"
+	0x8c208,  // "ŋkrǝ 0"
+	0x278a07, // "akrǝ 0"
+	0x8be0d,  // "baa ŋkrǝ 00"
+	0x8c209,  // "ŋkrǝ 00"
+	0x278a08, // "akrǝ 00"
+	0x8be0e,  // "baa ŋkrǝ 000"
+	0x8c20a,  // "ŋkrǝ 000"
+	0x278a09, // "akrǝ 000"
+	0x8e509,  // "¤\u00a0kt\u00a00"
+	0x5760b,  // "¤\u00a0ɩkt\u00a00"
+	0x8e50a,  // "¤\u00a0kt\u00a000"
+	0x5760c,  // "¤\u00a0ɩkt\u00a000"
+	0x8e50b,  // "¤\u00a0kt\u00a0000"
+	0x5760d,  // "¤\u00a0ɩkt\u00a0000"
+	0x3dc10a, // "¤\u00a0gkl\u00a00"
+	0x9ee0a,  // "¤\u00a0bkl\u00a00"
+	0x3dc10b, // "¤\u00a0gkl\u00a000"
+	0x9ee0b,  // "¤\u00a0bkl\u00a000"
+	0x3dc10c, // "¤\u00a0gkl\u00a0000"
+	0x9ee0c,  // "¤\u00a0bkl\u00a0000"
+	0x9340b,  // "¤\u00a0ŋkl\u00a00"
+	0x13500a, // "¤\u00a0akl\u00a00"
+	0x9340c,  // "¤\u00a0ŋkl\u00a000"
+	0x13500b, // "¤\u00a0akl\u00a000"
+	0x9340d,  // "¤\u00a0ŋkl\u00a0000"
+	0x13500c, // "¤\u00a0akl\u00a0000"
+	0x9640b,  // "¤\u00a0ŋkr\u00a00"
+	0x2be30a, // "¤\u00a0akr\u00a00"
+	0x9640c,  // "¤\u00a0ŋkr\u00a000"
+	0x2be30b, // "¤\u00a0akr\u00a000"
+	0x9640d,  // "¤\u00a0ŋkr\u00a0000"
+	0x2be30c, // "¤\u00a0akr\u00a0000"
+	0x92b09,  // "0\u00a0হা"
+	0x92a0a,  // "00\u00a0হা"
+	0x95b09,  // "0\u00a0লা"
+	0x95a0a,  // "00\u00a0লা"
+	0x98c09,  // "0\u00a0কো"
+	0x98b0a,  // "00\u00a0কো"
+	0x98a0b,  // "000\u00a0কো"
+	0x9a311,  // "0\u00a0শত\u00a0কো"
+	0x9c70f,  // "0শত\u00a0কো"
+	0x9e707,  // "0কো"
+	0x135b15, // "0\u00a0লা'.'কো'.'"
+	0x135a16, // "00\u00a0লা'.'কো'.'"
+	0x135917, // "000\u00a0লা'.'কো'.'"
+	0x90711,  // "0 হাজার"
+	0x90612,  // "00 হাজার"
+	0x8430c,  // "00 লাখ"
+	0x91c0e,  // "0 কোটি"
+	0x91b0f,  // "00 কোটি"
+	0x91a10,  // "000 কোটি"
+	0x91911,  // "0000 কোটি"
+	0x91812,  // "00000 কোটি"
+	0x84418,  // "0 লাখ কোটি"
+	0x84319,  // "00 লাখ কোটি"
+	0x8421a,  // "000 লাখ কোটি"
+	0x92b0b,  // "0\u00a0হা¤"
+	0x92a0c,  // "00\u00a0হা¤"
+	0x95b0b,  // "0\u00a0লা¤"
+	0x95a0c,  // "00\u00a0লা¤"
+	0x98c0b,  // "0\u00a0কো¤"
+	0x98b0c,  // "00\u00a0কো¤"
+	0x98a0d,  // "000\u00a0কো¤"
+	0x9a313,  // "0\u00a0শত\u00a0কো¤"
+	0x9c711,  // "0শত\u00a0কো¤"
+	0x9e709,  // "0কো¤"
+	0x135b17, // "0\u00a0লা'.'কো'.'¤"
+	0x135a18, // "00\u00a0লা'.'কো'.'¤"
+	0x135919, // "000\u00a0লা'.'কো'.'¤"
+	0xad302,  // "0k"
+	0xad203,  // "00k"
+	0xad104,  // "000k"
+	0xa1308,  // "0 miliad"
+	0xa1d08,  // "0 viliad"
+	0xa270d,  // "0 a viliadoù"
+	0xa1209,  // "00 miliad"
+	0xa1c09,  // "00 viliad"
+	0xa260e,  // "00 a viliadoù"
+	0xa110a,  // "000 miliad"
+	0xa1b0a,  // "000 viliad"
+	0xa250f,  // "000 a viliadoù"
+	0xb6008,  // "0 milion"
+	0xa360a,  // "0 v/milion"
+	0xa660f,  // "0 a v/milionoù"
+	0xb5f09,  // "00 milion"
+	0xa350b,  // "00 v/milion"
+	0xa6510,  // "00 a v/milionoù"
+	0xb5e0a,  // "000 milion"
+	0xa340c,  // "000 v/milion"
+	0xa6411,  // "000 a v/milionoù"
+	0xddf09,  // "0 miliard"
+	0xa7709,  // "0 viliard"
+	0xa820e,  // "0 a viliardoù"
+	0xdde0a,  // "00 miliard"
+	0xa760a,  // "00 viliard"
+	0xa810f,  // "00 a viliardoù"
+	0xddd0b,  // "000 miliard"
+	0xa750b,  // "000 viliard"
+	0xa8010,  // "000 a viliardoù"
+	0xbbc08,  // "0 bilion"
+	0xa920a,  // "0 v/bilion"
+	0xac20f,  // "0 a v/bilionoù"
+	0xbbb09,  // "00 bilion"
+	0xa910b,  // "00 v/bilion"
+	0xac110,  // "00 a v/bilionoù"
+	0xbba0a,  // "000 bilion"
+	0xa900c,  // "000 v/bilion"
+	0xac011,  // "000 a v/bilionoù"
+	0xad306,  // "0k\u00a0¤"
+	0xad207,  // "00k\u00a0¤"
+	0xad108,  // "000k\u00a0¤"
+	0xb2007,  // "0के"
+	0x14a108, // "00के"
+	0x14a009, // "000के"
+	0xb2b07,  // "0एम"
+	0x15c208, // "00एम"
+	0x15c109, // "000एम"
+	0xb3607,  // "0बि"
+	0x15d908, // "00बि"
+	0x15d809, // "000बि"
+	0xb4107,  // "0ति"
+	0x14fd08, // "00ति"
+	0x3aae09, // "000ति"
+	0xafb0e,  // "0 रोजा"
+	0xafa0f,  // "00 रोजा"
+	0xaf910,  // "000 रोजा"
+	0xb0b11,  // "0 निजुत"
+	0xb0a12,  // "00 निजुत"
+	0xb0913,  // "000 निजुत"
+	0x19d14,  // "0 बिलियन"
+	0x19c15,  // "00 बिलियन"
+	0x19b16,  // "000 बिलियन"
+	0x8cb1a,  // "0 त्रिलियन"
+	0x8ca1b,  // "00 त्रिलियन"
+	0x8c91c,  // "000 त्रिलियन"
+	0xb1c0b,  // "¤\u00a00के"
+	0x3e4d0c, // "¤\u00a000के"
+	0x149c0d, // "¤\u00a0000के"
+	0xb270b,  // "¤\u00a00एम"
+	0x2cb90c, // "¤\u00a000एम"
+	0x15bd0d, // "¤\u00a0000एम"
+	0xb320b,  // "¤\u00a00बि"
+	0x3e350c, // "¤\u00a000बि"
+	0x15d40d, // "¤\u00a0000बि"
+	0xb3d0b,  // "¤\u00a00ति"
+	0x14f90c, // "¤\u00a000ति"
+	0x3aaa0d, // "¤\u00a0000ति"
+	0x287c0a, // "0\u00a0hilj'.'"
+	0x287b0b, // "00\u00a0hilj'.'"
+	0x287a0c, // "000\u00a0hilj'.'"
+	0xbc809,  // "0\u00a0mil'.'"
+	0xbc70a,  // "00\u00a0mil'.'"
+	0xbc60b,  // "000\u00a0mil'.'"
+	0xbe50a,  // "0\u00a0mlrd'.'"
+	0xbe40b,  // "00\u00a0mlrd'.'"
+	0xbe30c,  // "000\u00a0mlrd'.'"
+	0xc0309,  // "0\u00a0bil'.'"
+	0xc020a,  // "00\u00a0bil'.'"
+	0xc010b,  // "000\u00a0bil'.'"
+	0xb4a09,  // "0 hiljada"
+	0xb5509,  // "0 hiljade"
+	0xb490a,  // "00 hiljada"
+	0xb540a,  // "00 hiljade"
+	0xb480b,  // "000 hiljada"
+	0xb530b,  // "000 hiljade"
+	0xb6009,  // "0 miliona"
+	0xb5f0a,  // "00 miliona"
+	0xb5e0b,  // "000 miliona"
+	0x2a2d0b, // "0 milijarda"
+	0xb6c0b,  // "0 milijarde"
+	0xbaf0b,  // "0 milijardi"
+	0x2a2c0c, // "00 milijarda"
+	0xb6b0c,  // "00 milijarde"
+	0xbae0c,  // "00 milijardi"
+	0x2a2b0d, // "000 milijarda"
+	0xb6a0d,  // "000 milijarde"
+	0xbad0d,  // "000 milijardi"
+	0xbbc09,  // "0 biliona"
+	0xbbb0a,  // "00 biliona"
+	0xbba0b,  // "000 biliona"
+	0x287c0e, // "0\u00a0hilj'.'\u00a0¤"
+	0x287b0f, // "00\u00a0hilj'.'\u00a0¤"
+	0x287a10, // "000\u00a0hilj'.'\u00a0¤"
+	0xbc80d,  // "0\u00a0mil'.'\u00a0¤"
+	0xbc70e,  // "00\u00a0mil'.'\u00a0¤"
+	0xbc60f,  // "000\u00a0mil'.'\u00a0¤"
+	0xbe50e,  // "0\u00a0mlrd'.'\u00a0¤"
+	0xbe40f,  // "00\u00a0mlrd'.'\u00a0¤"
+	0xbe310,  // "000\u00a0mlrd'.'\u00a0¤"
+	0xc030d,  // "0\u00a0bil'.'\u00a0¤"
+	0xc020e,  // "00\u00a0bil'.'\u00a0¤"
+	0xc010f,  // "000\u00a0bil'.'\u00a0¤"
+	0x401,    // "0"
+	0xc3b0a,  // "00\u00a0хиљ"
+	0xc3a0b,  // "000\u00a0хиљ"
+	0xc6909,  // "0\u00a0мил"
+	0xc680a,  // "00\u00a0мил"
+	0xc670b,  // "000\u00a0мил"
+	0xc9609,  // "0\u00a0бил"
+	0xc950a,  // "00\u00a0бил"
+	0xc940b,  // "000\u00a0бил"
+	0x37dc09, // "00 хиљ"
+	0x37db0a, // "000 хиљ"
+	0x77108,  // "0 мил"
+	0x77009,  // "00 мил"
+	0x76f0a,  // "000 мил"
+	0xc300a,  // "0 млрд"
+	0xc2f0b,  // "00 млрд"
+	0xc2e0c,  // "000 млрд"
+	0x2ba808, // "0 бил"
+	0x2ba709, // "00 бил"
+	0x2ba60a, // "000 бил"
+	0xc3b0e,  // "00\u00a0хиљ\u00a0¤"
+	0xc3a0f,  // "000\u00a0хиљ\u00a0¤"
+	0xc690d,  // "0\u00a0мил\u00a0¤"
+	0xc680e,  // "00\u00a0мил\u00a0¤"
+	0xc670f,  // "000\u00a0мил\u00a0¤"
+	0xc960d,  // "0\u00a0бил\u00a0¤"
+	0xc950e,  // "00\u00a0бил\u00a0¤"
+	0xc940f,  // "000\u00a0бил\u00a0¤"
+	0x7804,   // "0\u00a0M"
+	0x19005,  // "00\u00a0M"
+	0x18f06,  // "000\u00a0M"
+	0x14b107, // "0000\u00a0M"
+	0x6e06,   // "00\u00a0kM"
+	0x6d07,   // "000\u00a0kM"
+	0xc7a04,  // "0\u00a0B"
+	0xc7905,  // "00\u00a0B"
+	0xc7806,  // "000\u00a0B"
+	0xcbb07,  // "0 miler"
+	0xccf08,  // "0 milers"
+	0xcce09,  // "00 milers"
+	0xccd0a,  // "000 milers"
+	0x36cf08, // "0 milió"
+	0xcb209,  // "0 milions"
+	0xcb10a,  // "00 milions"
+	0xcb00b,  // "000 milions"
+	0xcbb12,  // "0 miler de milions"
+	0xccf13,  // "0 milers de milions"
+	0xcce14,  // "00 milers de milions"
+	0xccd15,  // "000 milers de milions"
+	0x36fe08, // "0 bilió"
+	0xce409,  // "0 bilions"
+	0xce30a,  // "00 bilions"
+	0xce20b,  // "000 bilions"
+	0xcef08,  // "0\u00a0k\u00a0¤"
+	0xcee09,  // "00\u00a0k\u00a0¤"
+	0xced0a,  // "000\u00a0k\u00a0¤"
+	0x15fd08, // "0\u00a0M\u00a0¤"
+	0x15fc09, // "00\u00a0M\u00a0¤"
+	0x15fb0a, // "000\u00a0M\u00a0¤"
+	0x15fa0b, // "0000\u00a0M\u00a0¤"
+	0x6e0a,   // "00\u00a0kM\u00a0¤"
+	0x6d0b,   // "000\u00a0kM\u00a0¤"
+	0xd0408,  // "0\u00a0B\u00a0¤"
+	0xd0309,  // "00\u00a0B\u00a0¤"
+	0xd020a,  // "000\u00a0B\u00a0¤"
+	0x404,    // "0G¤"
+	0xa05,    // "00G¤"
+	0x1bc06,  // "000G¤"
+	0x1ce04,  // "0T¤"
+	0xd1805,  // "00T¤"
+	0xd1706,  // "000T¤"
+	0xd350b,  // "0\u00a0эзар"
+	0xd340c,  // "00\u00a0эзар"
+	0xd330d,  // "000\u00a0эзар"
+	0xd290a,  // "0 эзар"
+	0xd280b,  // "00 эзар"
+	0xd270c,  // "000 эзар"
+	0xd350f,  // "0\u00a0эзар\u00a0¤"
+	0xd3410,  // "00\u00a0эзар\u00a0¤"
+	0xd3311,  // "000\u00a0эзар\u00a0¤"
+	0xa702,   // "0B"
+	0x1b703,  // "00B"
+	0xd8c04,  // "000B"
+	0xd5509,  // "0 ka libo"
+	0xd540a,  // "00 ka libo"
+	0xd530b,  // "000 ka libo"
+	0xd600b,  // "0 ka milyon"
+	0xd5f0c,  // "00 ka milyon"
+	0xd5e0d,  // "000 ka milyon"
+	0xd6d0b,  // "0 ka bilyon"
+	0xd6c0c,  // "00 ka bilyon"
+	0xd6b0d,  // "000 ka bilyon"
+	0xd7a0c,  // "0 ka trilyon"
+	0xd790d,  // "00 ka trilyon"
+	0xd780e,  // "000 ka trilyon"
+	0xd8604,  // "¤0B"
+	0xd8a06,  // "¤000B"
+	0xd9211,  // "0 ᎢᏯᎦᏴᎵ"
+	0xd9112,  // "00 ᎢᏯᎦᏴᎵ"
+	0xd9013,  // "000 ᎢᏯᎦᏴᎵ"
+	0x5714,   // "0 ᎢᏳᏆᏗᏅᏛ"
+	0x5615,   // "00 ᎢᏳᏆᏗᏅᏛ"
+	0x5516,   // "000 ᎢᏳᏆᏗᏅᏛ"
+	0x2bee17, // "0 ᎢᏯᏔᎳᏗᏅᏛ"
+	0x2bed18, // "00 ᎢᏯᏔᎳᏗᏅᏛ"
+	0x2bec19, // "000 ᎢᏯᏔᎳᏗᏅᏛ"
+	0x126517, // "0 ᎢᏯᏦᎠᏗᏅᏛ"
+	0x126418, // "00 ᎢᏯᏦᎠᏗᏅᏛ"
+	0x126319, // "000 ᎢᏯᏦᎠᏗᏅᏛ"
+	0xda50a,  // "0 thousand"
+	0xda40b,  // "00 thousand"
+	0xda30c,  // "000 thousand"
+	0xe8309,  // "0 million"
+	0xe820a,  // "00 million"
+	0xe810b,  // "000 million"
+	0xe9e09,  // "0 billion"
+	0xe9d0a,  // "00 billion"
+	0xe9c0b,  // "000 billion"
+	0xdb10a,  // "0 trillion"
+	0xdb00b,  // "00 trillion"
+	0xdaf0c,  // "000 trillion"
+	0xe0209,  // "0\u00a0tis'.'"
+	0xe010a,  // "00\u00a0tis'.'"
+	0xe000b,  // "000\u00a0tis'.'"
+	0x1c5909, // "0\u00a0mld'.'"
+	0x1c580a, // "00\u00a0mld'.'"
+	0x1c570b, // "000\u00a0mld'.'"
+	0xdbd08,  // "0 tisíc"
+	0xdbd09,  // "0 tisíce"
+	0xdbc09,  // "00 tisíc"
+	0xdbc0a,  // "00 tisíce"
+	0xdbb0a,  // "000 tisíc"
+	0xdbb0b,  // "000 tisíce"
+	0x313b09, // "0 miliony"
+	0xdd409,  // "0 milionu"
+	0xdc80a,  // "0 milionů"
+	0xdc70b,  // "00 milionů"
+	0xdd30a,  // "00 milionu"
+	0xdc60c,  // "000 milionů"
+	0xdd20b,  // "000 milionu"
+	0x31610a, // "0 miliarda"
+	0xddf0a,  // "0 miliardy"
+	0xdde0b,  // "00 miliardy"
+	0xddd0c,  // "000 miliardy"
+	0x316d09, // "0 biliony"
+	0xdf709,  // "0 bilionu"
+	0xdeb0a,  // "0 bilionů"
+	0xdea0b,  // "00 bilionů"
+	0xdf60a,  // "00 bilionu"
+	0xde90c,  // "000 bilionů"
+	0xdf50b,  // "000 bilionu"
+	0xe020d,  // "0\u00a0tis'.'\u00a0¤"
+	0xe010e,  // "00\u00a0tis'.'\u00a0¤"
+	0xe000f,  // "000\u00a0tis'.'\u00a0¤"
+	0x1c590d, // "0\u00a0mld'.'\u00a0¤"
+	0x1c580e, // "00\u00a0mld'.'\u00a0¤"
+	0x1c570f, // "000\u00a0mld'.'\u00a0¤"
+	0xe3e09,  // "0\u00a0пин"
+	0xe3d0a,  // "00\u00a0пин"
+	0xe3c0b,  // "000\u00a0пин"
+	0xe1e08,  // "0 пин"
+	0xe1d09,  // "00 пин"
+	0xe1c0a,  // "000 пин"
+	0xe2808,  // "0 млн"
+	0xe2709,  // "00 млн"
+	0xe260a,  // "000 млн"
+	0xe320a,  // "0 трлн"
+	0xe310b,  // "00 трлн"
+	0xe300c,  // "000 трлн"
+	0xe3e0d,  // "0\u00a0пин\u00a0¤"
+	0xe3d0e,  // "00\u00a0пин\u00a0¤"
+	0xe3c0f,  // "000\u00a0пин\u00a0¤"
+	0x3005,   // "0 mil"
+	0x2f06,   // "00 mil"
+	0x2e07,   // "000 mil"
+	0xe5a08,  // "0 miliwn"
+	0xe5909,  // "00 miliwn"
+	0xe580a,  // "000 miliwn"
+	0xe6408,  // "0 biliwn"
+	0xe6309,  // "00 biliwn"
+	0xe620a,  // "000 biliwn"
+	0xe6e09,  // "0 triliwn"
+	0xe6d0a,  // "00 triliwn"
+	0xe6c0b,  // "000 triliwn"
+	0x5b704,  // "0\u00a0t"
+	0x5b605,  // "00\u00a0t"
+	0x5b506,  // "000\u00a0t"
+	0xec009,  // "0\u00a0mio'.'"
+	0xebf0a,  // "00\u00a0mio'.'"
+	0xebe0b,  // "000\u00a0mio'.'"
+	0x32b709, // "0\u00a0mia'.'"
+	0x32c20a, // "00\u00a0mia'.'"
+	0x3def0b, // "000\u00a0mia'.'"
+	0xedc09,  // "0\u00a0bio'.'"
+	0xedb0a,  // "00\u00a0bio'.'"
+	0xeda0b,  // "000\u00a0bio'.'"
+	0xe7908,  // "0 tusind"
+	0xe7809,  // "00 tusind"
+	0xe770a,  // "000 tusind"
+	0xe830b,  // "0 millioner"
+	0xe820c,  // "00 millioner"
+	0xe810d,  // "000 millioner"
+	0xe900a,  // "0 milliard"
+	0xe900c,  // "0 milliarder"
+	0xe8f0d,  // "00 milliarder"
+	0xe8e0e,  // "000 milliarder"
+	0xe9e0b,  // "0 billioner"
+	0xe9d0c,  // "00 billioner"
+	0xe9c0d,  // "000 billioner"
+	0xeab08,  // "0\u00a0t\u00a0¤"
+	0xeaa09,  // "00\u00a0t\u00a0¤"
+	0xea90a,  // "000\u00a0t\u00a0¤"
+	0xec00d,  // "0\u00a0mio'.'\u00a0¤"
+	0xebf0e,  // "00\u00a0mio'.'\u00a0¤"
+	0xebe0f,  // "000\u00a0mio'.'\u00a0¤"
+	0x3df10d, // "0\u00a0mia'.'\u00a0¤"
+	0x3df00e, // "00\u00a0mia'.'\u00a0¤"
+	0x3def0f, // "000\u00a0mia'.'\u00a0¤"
+	0xedc0d,  // "0\u00a0bio'.'\u00a0¤"
+	0xedb0e,  // "00\u00a0bio'.'\u00a0¤"
+	0xeda0f,  // "000\u00a0bio'.'\u00a0¤"
+	0xc1409,  // "0\u00a0Mio'.'"
+	0xc130a,  // "00\u00a0Mio'.'"
+	0xc120b,  // "000\u00a0Mio'.'"
+	0xc4d09,  // "0\u00a0Mrd'.'"
+	0xc4c0a,  // "00\u00a0Mrd'.'"
+	0xc4b0b,  // "000\u00a0Mrd'.'"
+	0xc7a09,  // "0\u00a0Bio'.'"
+	0xc790a,  // "00\u00a0Bio'.'"
+	0xc780b,  // "000\u00a0Bio'.'"
+	0xef809,  // "0 Tausend"
+	0xef70a,  // "00 Tausend"
+	0xef60b,  // "000 Tausend"
+	0xf0309,  // "0 Million"
+	0xf030b,  // "0 Millionen"
+	0xf020c,  // "00 Millionen"
+	0xf010d,  // "000 Millionen"
+	0xf100b,  // "0 Milliarde"
+	0xf100c,  // "0 Milliarden"
+	0xf0f0d,  // "00 Milliarden"
+	0xf0e0e,  // "000 Milliarden"
+	0xf1e09,  // "0 Billion"
+	0xf1e0b,  // "0 Billionen"
+	0xf1d0c,  // "00 Billionen"
+	0xf1c0d,  // "000 Billionen"
+	0xc140d,  // "0\u00a0Mio'.'\u00a0¤"
+	0xc130e,  // "00\u00a0Mio'.'\u00a0¤"
+	0xc120f,  // "000\u00a0Mio'.'\u00a0¤"
+	0xc4d0d,  // "0\u00a0Mrd'.'\u00a0¤"
+	0xc4c0e,  // "00\u00a0Mrd'.'\u00a0¤"
+	0xc4b0f,  // "000\u00a0Mrd'.'\u00a0¤"
+	0xc7a0d,  // "0\u00a0Bio'.'\u00a0¤"
+	0xc790e,  // "00\u00a0Bio'.'\u00a0¤"
+	0xc780f,  // "000\u00a0Bio'.'\u00a0¤"
+	0x15660d, // "¤\u00a00\u00a0Mio'.'"
+	0x28e60e, // "¤\u00a000\u00a0Mio'.'"
+	0xc0e0f,  // "¤\u00a0000\u00a0Mio'.'"
+	0x14bc0d, // "¤\u00a00\u00a0Mrd'.'"
+	0x29010e, // "¤\u00a000\u00a0Mrd'.'"
+	0xc470f,  // "¤\u00a0000\u00a0Mrd'.'"
+	0x14e20d, // "¤\u00a00\u00a0Bio'.'"
+	0x1ad00e, // "¤\u00a000\u00a0Bio'.'"
+	0xc740f,  // "¤\u00a0000\u00a0Bio'.'"
+	0xf6409,  // "0\u00a0tys'.'"
+	0xf630a,  // "00\u00a0tys'.'"
+	0xf620b,  // "000\u00a0tys'.'"
+	0xf8009,  // "0\u00a0mrd'.'"
+	0xf7f0a,  // "00\u00a0mrd'.'"
+	0xf7e0b,  // "000\u00a0mrd'.'"
+	0xf2b07,  // "0 tysac"
+	0xf2a08,  // "00 tysac"
+	0xf2909,  // "000 tysac"
+	0xf340a,  // "0 milionow"
+	0xf330b,  // "00 milionow"
+	0xf320c,  // "000 milionow"
+	0xf3e0b,  // "0 miliarźe"
+	0xf4b0b,  // "0 miliardow"
+	0xf4a0c,  // "00 miliardow"
+	0xf490d,  // "000 miliardow"
+	0xf580a,  // "0 bilionow"
+	0xf570b,  // "00 bilionow"
+	0xf560c,  // "000 bilionow"
+	0xf640d,  // "0\u00a0tys'.'\u00a0¤"
+	0xf630e,  // "00\u00a0tys'.'\u00a0¤"
+	0xf620f,  // "000\u00a0tys'.'\u00a0¤"
+	0xf800d,  // "0\u00a0mrd'.'\u00a0¤"
+	0xf7f0e,  // "00\u00a0mrd'.'\u00a0¤"
+	0xf7e0f,  // "000\u00a0mrd'.'\u00a0¤"
+	0xf9a1a,  // "སྟོང་ཕྲག 0"
+	0xfd017,  // "ཁྲི་ཕྲག 0"
+	0xffd1a,  // "འབུམ་ཕྲག 0"
+	0x120d0e, // "ས་ཡ་ 0"
+	0x104614, // "བྱེ་བ་ 0"
+	0x10851d, // "དུང་ཕྱུར་ 0"
+	0x10851e, // "དུང་ཕྱུར་ 00"
+	0x10ce2c, // "དུང་ཕྱུར་བརྒྱ་ 0"
+	0x111c29, // "དུང་ཕྱུར་སྟོང 0"
+	0x116229, // "དུང་ཕྱུར་ཁྲི་ 0"
+	0x11a72c, // "དུང་ཕྱུར་འབུམ་ 0"
+	0x11f229, // "དུང་ཕྱུར་ས་ཡ་ 0"
+	0x3f3706, // "akpe 0"
+	0x3f3707, // "akpe 00"
+	0x3f3708, // "akpe 000"
+	0x1f7e09, // "miliɔn 0"
+	0x1f7e0a, // "miliɔn 00"
+	0x1f7e0b, // "miliɔn 000"
+	0x123709, // "biliɔn 0"
+	0x12370a, // "biliɔn 00"
+	0x12370b, // "biliɔn 000"
+	0x12580a, // "0 triliɔn"
+	0x125a0b, // "triliɔn 00"
+	0x125a0c, // "triliɔn 000"
+	0x12a20c, // "0\u00a0χιλ'.'"
+	0x12a10d, // "00\u00a0χιλ'.'"
+	0x12a00e, // "000\u00a0χιλ'.'"
+	0x12c40a, // "0\u00a0εκ'.'"
+	0x12c30b, // "00\u00a0εκ'.'"
+	0x12c20c, // "000\u00a0εκ'.'"
+	0x12e20c, // "0\u00a0δισ'.'"
+	0x12e10d, // "00\u00a0δισ'.'"
+	0x12e00e, // "000\u00a0δισ'.'"
+	0x13040e, // "0\u00a0τρισ'.'"
+	0x13030f, // "00\u00a0τρισ'.'"
+	0x130210, // "000\u00a0τρισ'.'"
+	0x127c10, // "0 χιλιάδα"
+	0x128e12, // "0 χιλιάδες"
+	0x128d13, // "00 χιλιάδες"
+	0x128c14, // "000 χιλιάδες"
+	0x247f18, // "0 εκατομμύριο"
+	0x3dcc18, // "0 εκατομμύρια"
+	0x3dcb19, // "00 εκατομμύρια"
+	0x3dca1a, // "000 εκατομμύρια"
+	0x11441e, // "0 δισεκατομμύριο"
+	0x40531e, // "0 δισεκατομμύρια"
+	0x40521f, // "00 δισεκατομμύρια"
+	0x405120, // "000 δισεκατομμύρια"
+	0x11d220, // "0 τρισεκατομμύριο"
+	0x360820, // "0 τρισεκατομμύρια"
+	0x360721, // "00 τρισεκατομμύρια"
+	0x360622, // "000 τρισεκατομμύρια"
+	0x12a210, // "0\u00a0χιλ'.'\u00a0¤"
+	0x12a111, // "00\u00a0χιλ'.'\u00a0¤"
+	0x12a012, // "000\u00a0χιλ'.'\u00a0¤"
+	0x12c40e, // "0\u00a0εκ'.'\u00a0¤"
+	0x12c30f, // "00\u00a0εκ'.'\u00a0¤"
+	0x12c210, // "000\u00a0εκ'.'\u00a0¤"
+	0x12e210, // "0\u00a0δισ'.'\u00a0¤"
+	0x12e111, // "00\u00a0δισ'.'\u00a0¤"
+	0x12e012, // "000\u00a0δισ'.'\u00a0¤"
+	0x130412, // "0\u00a0τρισ'.'\u00a0¤"
+	0x130313, // "00\u00a0τρισ'.'\u00a0¤"
+	0x130214, // "000\u00a0τρισ'.'\u00a0¤"
+	0x138c02, // "0m"
+	0x139003, // "00m"
+	0x139504, // "000m"
+	0x13a903, // "0bn"
+	0x13ae04, // "00bn"
+	0x13b405, // "000bn"
+	0x13bb03, // "0tn"
+	0x13c004, // "00tn"
+	0x13c605, // "000tn"
+	0x27de04, // "¤0k"
+	0x27e305, // "¤00k"
+	0x134706, // "¤000k"
+	0x138a04, // "¤0m"
+	0x138e05, // "¤00m"
+	0x139306, // "¤000m"
+	0x13a705, // "¤0bn"
+	0x13ac06, // "¤00bn"
+	0x13b207, // "¤000bn"
+	0x13b905, // "¤0tn"
+	0x13be06, // "¤00tn"
+	0x13c407, // "¤000tn"
+	0x143d02, // "0L"
+	0x144303, // "00L"
+	0x141e03, // "0Cr"
+	0x142304, // "00Cr"
+	0x142905, // "000Cr"
+	0x143004, // "0KCr"
+	0x143605, // "00KCr"
+	0x143d04, // "0LCr"
+	0x144305, // "00LCr"
+	0x144a06, // "000LCr"
+	0x13da08, // "0\u202flakh"
+	0x13d909, // "00\u202flakh"
+	0x13cf09, // "0\u202fcrore"
+	0x13ce0a, // "00\u202fcrore"
+	0x13cd0b, // "000\u202fcrore"
+	0x13cc0c, // "0000\u202fcrore"
+	0x13cb0d, // "00000\u202fcrore"
+	0x13da10, // "0\u202flakh\u202fcrore"
+	0x13d911, // "00\u202flakh\u202fcrore"
+	0x13d812, // "000\u202flakh\u202fcrore"
+	0x143b04, // "¤0L"
+	0x144105, // "¤00L"
+	0x141c05, // "¤0Cr"
+	0x142106, // "¤00Cr"
+	0x142707, // "¤000Cr"
+	0x142e06, // "¤0KCr"
+	0x143407, // "¤00KCr"
+	0x143b06, // "¤0LCr"
+	0x144107, // "¤00LCr"
+	0x144808, // "¤000LCr"
+	0xf3409,  // "0 miliono"
+	0x14510b, // "00 milionoj"
+	0x14500c, // "000 milionoj"
+	0xf4b0a,  // "0 miliardo"
+	0x145e0b, // "0 miliardoj"
+	0x145d0c, // "00 miliardoj"
+	0x145c0d, // "000 miliardoj"
+	0x146b0a, // "0 duiliono"
+	0x146b0b, // "0 duilionoj"
+	0x146a0c, // "00 duilionoj"
+	0x14690d, // "000 duilionoj"
+	0x134b07, // "0k\u202f¤"
+	0x134a08, // "00k\u202f¤"
+	0x134909, // "000k\u202f¤"
+	0x2bde07, // "0M\u202f¤"
+	0x2bdd08, // "00M\u202f¤"
+	0x2bdc09, // "000M\u202f¤"
+	0x3e4807, // "0G\u202f¤"
+	0x3e4708, // "00G\u202f¤"
+	0x3e4609, // "000G\u202f¤"
+	0x2cb407, // "0T\u202f¤"
+	0x2cb308, // "00T\u202f¤"
+	0x2cb209, // "000T\u202f¤"
+	0xadd06,  // "0\u00a0mil"
+	0xadc07,  // "00\u00a0mil"
+	0xadb08,  // "000\u00a0mil"
+	0x28590a, // "00\u00a0mil\u00a0M"
+	0x296e0b, // "000\u00a0mil\u00a0M"
+	0x14780e, // "0 mil millones"
+	0x14770f, // "00 mil millones"
+	0x147610, // "000 mil millones"
+	0x1a5a09, // "0 billón"
+	0x14880a, // "0 billones"
+	0x14870b, // "00 billones"
+	0x14860c, // "000 billones"
+	0x14940a, // "0\u00a0mil\u00a0¤"
+	0x14930b, // "00\u00a0mil\u00a0¤"
+	0x14920c, // "000\u00a0mil\u00a0¤"
+	0x296f0e, // "00\u00a0mil\u00a0M\u00a0¤"
+	0x296e0f, // "000\u00a0mil\u00a0M\u00a0¤"
+	0x14ab04, // "0\u00a0K"
+	0x14a906, // "¤0\u00a0K"
+	0x7606,   // "¤0\u00a0M"
+	0x3a7e07, // "¤00\u00a0M"
+	0x3a8608, // "¤000\u00a0M"
+	0x14af09, // "¤0000\u00a0M"
+	0x28570c, // "¤00\u00a0mil\u00a0M"
+	0x296c0d, // "¤000\u00a0mil\u00a0M"
+	0x14c906, // "¤0\u00a0B"
+	0x14cf07, // "¤00\u00a0B"
+	0x14d608, // "¤000\u00a0B"
+	0x14ef07, // "¤0000M"
+	0x150507, // "¤00MRD"
+	0x150c08, // "¤000MRD"
+	0x151408, // "¤\u00a00\u00a0K"
+	0x151c09, // "¤\u00a000\u00a0K"
+	0x153f0a, // "¤\u00a0000\u00a0K"
+	0x14bc08, // "¤\u00a00\u00a0M"
+	0x157309, // "¤\u00a000\u00a0M"
+	0x18b0a,  // "¤\u00a0000\u00a0M"
+	0x15570b, // "¤\u00a00000\u00a0M"
+	0x15730b, // "¤\u00a000\u00a0MRD"
+	0x18b0c,  // "¤\u00a0000\u00a0MRD"
+	0x14e208, // "¤\u00a00\u00a0B"
+	0x1ad009, // "¤\u00a000\u00a0B"
+	0xc740a,  // "¤\u00a0000\u00a0B"
+	0x152005, // "00\u00a0K"
+	0x154306, // "000\u00a0K"
+	0x157e07, // "¤00\u00a0K"
+	0x158508, // "¤000\u00a0K"
+	0x15b506, // "0\u00a0tuh"
+	0x15b407, // "00\u00a0tuh"
+	0x15b308, // "000\u00a0tuh"
+	0x15cc06, // "0\u00a0mld"
+	0x15cb07, // "00\u00a0mld"
+	0x15ca08, // "000\u00a0mld"
+	0x178507, // "0 tuhat"
+	0x178408, // "00 tuhat"
+	0x178309, // "000 tuhat"
+	0x158f08, // "0 miljon"
+	0x158f0a, // "0 miljonit"
+	0x158e0b, // "00 miljonit"
+	0x158d0c, // "000 miljonit"
+	0x159b0b, // "0 miljardit"
+	0x159a0c, // "00 miljardit"
+	0x15990d, // "000 miljardit"
+	0x15a809, // "0 triljon"
+	0x15a80b, // "0 triljonit"
+	0x15a70c, // "00 triljonit"
+	0x15a60d, // "000 triljonit"
+	0x15b50a, // "0\u00a0tuh\u00a0¤"
+	0x15b40b, // "00\u00a0tuh\u00a0¤"
+	0x15b30c, // "000\u00a0tuh\u00a0¤"
+	0x15cc0a, // "0\u00a0mld\u00a0¤"
+	0x15cb0b, // "00\u00a0mld\u00a0¤"
+	0x15ca0c, // "000\u00a0mld\u00a0¤"
+	0x15f908, // "00000\u00a0M"
+	0x15f809, // "000000\u00a0M"
+	0x15e608, // "0 milioi"
+	0x15e509, // "00 milioi"
+	0x15e40a, // "000 milioi"
+	0x15e30b, // "0000 milioi"
+	0x15e20c, // "00000 milioi"
+	0x15e10d, // "000000 milioi"
+	0x15f008, // "0 bilioi"
+	0x15ef09, // "00 bilioi"
+	0x15ee0a, // "000 bilioi"
+	0x15f90c, // "00000\u00a0M\u00a0¤"
+	0x15f80d, // "000000\u00a0M\u00a0¤"
+	0x16380b, // "0\u00a0هزار"
+	0x164a0c, // "00\u00a0هزار"
+	0x165d0d, // "000\u00a0هزار"
+	0x16710f, // "0\u00a0میلیون"
+	0x168710, // "00\u00a0میلیون"
+	0x169e11, // "000\u00a0میلیون"
+	0x16b811, // "0\u00a0میلیارد"
+	0x16d012, // "00\u00a0میلیارد"
+	0x16e913, // "000\u00a0میلیارد"
+	0x170311, // "0\u00a0تریلیون"
+	0x171b12, // "00\u00a0تریلیون"
+	0x173413, // "000\u00a0تریلیون"
+	0x9f90a,  // "0 هزار"
+	0x9f80b,  // "00 هزار"
+	0x9f70c,  // "000 هزار"
+	0x31b10e, // "0 میلیون"
+	0x31b00f, // "00 میلیون"
+	0x31af10, // "000 میلیون"
+	0x161310, // "0 میلیارد"
+	0x161211, // "00 میلیارد"
+	0x161112, // "000 میلیارد"
+	0x9f918,  // "0 هزارمیلیارد"
+	0x9f819,  // "00 هزارمیلیارد"
+	0x9f71a,  // "000 هزارمیلیارد"
+	0x162304, // "0K¤"
+	0x163112, // "\u200e¤\u00a00\u00a0هزار"
+	0x164313, // "\u200e¤\u00a000\u00a0هزار"
+	0x165614, // "\u200e¤\u00a0000\u00a0هزار"
+	0x166a16, // "\u200e¤\u00a00\u00a0میلیون"
+	0x168017, // "\u200e¤\u00a000\u00a0میلیون"
+	0x169718, // "\u200e¤\u00a0000\u00a0میلیون"
+	0x16b118, // "\u200e¤\u00a00\u00a0میلیارد"
+	0x16c919, // "\u200e¤\u00a000\u00a0میلیارد"
+	0x16e21a, // "\u200e¤\u00a0000\u00a0میلیارد"
+	0x16fc18, // "\u200e¤\u00a00\u00a0تریلیون"
+	0x171419, // "\u200e¤\u00a000\u00a0تریلیون"
+	0x172d1a, // "\u200e¤\u00a0000\u00a0تریلیون"
+	0x174b05, // "0𞤓"
+	0x175406, // "00𞤓"
+	0x175e07, // "000𞤓"
+	0xca705,  // "0𞤁"
+	0xca606,  // "00𞤁"
+	0xca507,  // "000𞤁"
+	0xca709,  // "0𞤁𞤶"
+	0xca60a,  // "00𞤁𞤶"
+	0xca50b,  // "000𞤁𞤶"
+	0x176905, // "0𞤚"
+	0x177206, // "00𞤚"
+	0x177c07, // "000𞤚"
+	0x19511e, // "0 𞤵𞤶𞤵𞤲𞤫𞤪𞤫"
+	0x19501f, // "00 𞤵𞤶𞤵𞤲𞤫𞤪𞤫"
+	0x194f20, // "000 𞤵𞤶𞤵𞤲𞤫𞤪𞤫"
+	0x2dd622, // "0 𞤣𞤵𞤦𞤵𞤲𞤫𞤪𞤫"
+	0x2dd523, // "00 𞤣𞤵𞤦𞤵𞤲𞤫𞤪𞤫"
+	0x2dd424, // "000 𞤣𞤵𞤦𞤵𞤲𞤫𞤪𞤫"
+	0x216e22, // "0 𞤣𞤵𞤶𞤵𞤲𞤫𞤪𞤫"
+	0x216d23, // "00 𞤣𞤵𞤶𞤵𞤲𞤫𞤪𞤫"
+	0x216c24, // "000 𞤣𞤵𞤶𞤵𞤲𞤫𞤪𞤫"
+	0x3d1122, // "0 𞤼𞤵𞤶𞤵𞤲𞤫𞤪𞤫"
+	0x3d1023, // "00 𞤼𞤵𞤶𞤵𞤲𞤫𞤪𞤫"
+	0x3d0f24, // "000 𞤼𞤵𞤶𞤵𞤲𞤫𞤪𞤫"
+	0x174709, // "¤\u00a00𞤓"
+	0x17500a, // "¤\u00a000𞤓"
+	0x175a0b, // "¤\u00a0000𞤓"
+	0x318d09, // "¤\u00a00𞤁"
+	0x2d3f0a, // "¤\u00a000𞤁"
+	0xca10b,  // "¤\u00a0000𞤁"
+	0x318d0d, // "¤\u00a00𞤁𞤶"
+	0x2d3f0e, // "¤\u00a000𞤁𞤶"
+	0xca10f,  // "¤\u00a0000𞤁𞤶"
+	0x176509, // "¤\u00a00𞤚"
+	0x176e0a, // "¤\u00a000𞤚"
+	0x17780b, // "¤\u00a0000𞤚"
+	0x17b707, // "0\u00a0t'.'"
+	0x17b608, // "00\u00a0t'.'"
+	0x17b509, // "000\u00a0t'.'"
+	0xadd0a,  // "0\u00a0milj'.'"
+	0xadc0b,  // "00\u00a0milj'.'"
+	0xadb0c,  // "000\u00a0milj'.'"
+	0x241b0a, // "0\u00a0bilj'.'"
+	0x241a0b, // "00\u00a0bilj'.'"
+	0x24190c, // "000\u00a0bilj'.'"
+	0x178509, // "0 tuhatta"
+	0x17840a, // "00 tuhatta"
+	0x17830b, // "000 tuhatta"
+	0x17900a, // "0 miljoona"
+	0x17900b, // "0 miljoonaa"
+	0x178f0c, // "00 miljoonaa"
+	0x178e0d, // "000 miljoonaa"
+	0x159b0a, // "0 miljardi"
+	0x179d0b, // "0 miljardia"
+	0x179c0c, // "00 miljardia"
+	0x179b0d, // "000 miljardia"
+	0x17aa0a, // "0 biljoona"
+	0x17aa0b, // "0 biljoonaa"
+	0x17a90c, // "00 biljoonaa"
+	0x17a80d, // "000 biljoonaa"
+	0x17b70b, // "0\u00a0t'.'\u00a0¤"
+	0x17b60c, // "00\u00a0t'.'\u00a0¤"
+	0x17b50d, // "000\u00a0t'.'\u00a0¤"
+	0xadd0e,  // "0\u00a0milj'.'\u00a0¤"
+	0xadc0f,  // "00\u00a0milj'.'\u00a0¤"
+	0xadb10,  // "000\u00a0milj'.'\u00a0¤"
+	0x241b0e, // "0\u00a0bilj'.'\u00a0¤"
+	0x241a0f, // "00\u00a0bilj'.'\u00a0¤"
+	0x241910, // "000\u00a0bilj'.'\u00a0¤"
+	0x17f006, // "0 libo"
+	0x17f809, // "0 na libo"
+	0x17ef07, // "00 libo"
+	0x17f70a, // "00 na libo"
+	0x17ee08, // "000 libo"
+	0x17f60b, // "000 na libo"
+	0x18030b, // "0 na milyon"
+	0x18020c, // "00 na milyon"
+	0x18010d, // "000 na milyon"
+	0x181008, // "0 bilyon"
+	0x181a0b, // "0 na bilyon"
+	0x180f09, // "00 bilyon"
+	0x18190c, // "00 na bilyon"
+	0x180e0a, // "000 bilyon"
+	0x18180d, // "000 na bilyon"
+	0x18270c, // "0 na trilyon"
+	0x18260d, // "00 na trilyon"
+	0x18250e, // "000 na trilyon"
+	0x186a0a, // "0\u00a0tús'.'"
+	0x18690b, // "00\u00a0tús'.'"
+	0x18680c, // "000\u00a0tús'.'"
+	0x18880a, // "0\u00a0mió'.'"
+	0x18870b, // "00\u00a0mió'.'"
+	0x188609, // "000\u00a0mió"
+	0x3def08, // "000\u00a0mia"
+	0x18a60a, // "0\u00a0bió'.'"
+	0x18a50b, // "00\u00a0bió'.'"
+	0x18a40c, // "000\u00a0bió'.'"
+	0x183509, // "0 túsund"
+	0x18340a, // "00 túsund"
+	0x18330b, // "000 túsund"
+	0x18400a, // "0 millión"
+	0x18400c, // "0 milliónir"
+	0x183f0d, // "00 milliónir"
+	0x183e0e, // "000 milliónir"
+	0x184e0c, // "0 milliardir"
+	0x184d0d, // "00 milliardir"
+	0x184c0e, // "000 milliardir"
+	0x185c0a, // "0 billión"
+	0x185c0c, // "0 billiónir"
+	0x185b0d, // "00 billiónir"
+	0x185a0e, // "000 billiónir"
+	0x186a0e, // "0\u00a0tús'.'\u00a0¤"
+	0x18690f, // "00\u00a0tús'.'\u00a0¤"
+	0x186810, // "000\u00a0tús'.'\u00a0¤"
+	0x18880e, // "0\u00a0mió'.'\u00a0¤"
+	0x18870f, // "00\u00a0mió'.'\u00a0¤"
+	0x188610, // "000\u00a0mió'.'\u00a0¤"
+	0x18a60e, // "0\u00a0bió'.'\u00a0¤"
+	0x18a50f, // "00\u00a0bió'.'\u00a0¤"
+	0x18a410, // "000\u00a0bió'.'\u00a0¤"
+	0x18f205, // "0\u00a0Md"
+	0x18f106, // "00\u00a0Md"
+	0x18f007, // "000\u00a0Md"
+	0x190805, // "0\u00a0Bn"
+	0x190706, // "00\u00a0Bn"
+	0x190607, // "000\u00a0Bn"
+	0x18c209, // "0 millier"
+	0x1a0a07, // "0 mille"
+	0x1a0c05, // "mille"
+	0x1a0908, // "00 mille"
+	0x1a0809, // "000 mille"
+	0x18cd0a, // "0 millions"
+	0x18cc0b, // "00 millions"
+	0x18cb0c, // "000 millions"
+	0x18d90b, // "0 milliards"
+	0xe8f0b,  // "00 milliard"
+	0x18d80c, // "00 milliards"
+	0xe8e0c,  // "000 milliard"
+	0x18d70d, // "000 milliards"
+	0x18e60a, // "0 billions"
+	0x18e50b, // "00 billions"
+	0x18e40c, // "000 billions"
+	0x18f209, // "0\u00a0Md\u00a0¤"
+	0x18f10a, // "00\u00a0Md\u00a0¤"
+	0x18f00b, // "000\u00a0Md\u00a0¤"
+	0x190809, // "0\u00a0Bn\u00a0¤"
+	0x19070a, // "00\u00a0Bn\u00a0¤"
+	0x19060b, // "000\u00a0Bn\u00a0¤"
+	0x191e04, // "0\u00a0G"
+	0x191d05, // "00\u00a0G"
+	0x191c06, // "000\u00a0G"
+	0x193304, // "0\u00a0T"
+	0x193205, // "00\u00a0T"
+	0x193106, // "000\u00a0T"
+	0x191e08, // "0\u00a0G\u00a0¤"
+	0x191d09, // "00\u00a0G\u00a0¤"
+	0x191c0a, // "000\u00a0G\u00a0¤"
+	0x193308, // "0\u00a0T\u00a0¤"
+	0x193209, // "00\u00a0T\u00a0¤"
+	0x19310a, // "000\u00a0T\u00a0¤"
+	0x1ac509, // "0\u00a0mln'.'"
+	0x1ac40a, // "00\u00a0mln'.'"
+	0x1ac30b, // "000\u00a0mln'.'"
+	0x1cc409, // "0\u00a0bln'.'"
+	0x1cc30a, // "00\u00a0bln'.'"
+	0x1cc20b, // "000\u00a0bln'.'"
+	0x197108, // "0 tûzen"
+	0x197009, // "00 tûzen"
+	0x196f0a, // "000 tûzen"
+	0x197908, // "0 mhíle"
+	0x198307, // "0 míle"
+	0x198208, // "00 míle"
+	0x198109, // "000 míle"
+	0x198a0b, // "0 mhilliún"
+	0x19970a, // "0 milliún"
+	0x19960b, // "00 milliún"
+	0x19950c, // "000 milliún"
+	0x19a10b, // "0 bhilliún"
+	0x19ad0b, // "0 mbilliún"
+	0x19ba0a, // "0 billiún"
+	0x19b90b, // "00 billiún"
+	0x19ac0c, // "00 mbilliún"
+	0x19b80c, // "000 billiún"
+	0x19d20b, // "0 trilliún"
+	0x19c40c, // "0 thrilliún"
+	0x355d0c, // "0 dtrilliún"
+	0x19d10c, // "00 trilliún"
+	0x355c0d, // "00 dtrilliún"
+	0x19d00d, // "000 trilliún"
+	0x19df08, // "0 mhìle"
+	0x19e90a, // "0 mìltean"
+	0x19f507, // "0 mìle"
+	0x19de09, // "00 mhìle"
+	0x19e80b, // "00 mìltean"
+	0x19f408, // "00 mìle"
+	0x19dd0a, // "000 mhìle"
+	0x19e70c, // "000 mìltean"
+	0x19f309, // "000 mìle"
+	0x19fe0a, // "0 mhillean"
+	0x1a0a0b, // "0 milleanan"
+	0x1a0a09, // "0 millean"
+	0x19fd0b, // "00 mhillean"
+	0x1a090c, // "00 milleanan"
+	0x1a090a, // "00 millean"
+	0x19fc0c, // "000 mhillean"
+	0x1a080d, // "000 milleanan"
+	0x1a080b, // "000 millean"
+	0x1a170a, // "0 bhillean"
+	0x1a230b, // "0 billeanan"
+	0x1a2309, // "0 billean"
+	0x1a160b, // "00 bhillean"
+	0x1a220c, // "00 billeanan"
+	0x1a220a, // "00 billean"
+	0x1a150c, // "000 bhillean"
+	0x1a210d, // "000 billeanan"
+	0x1a210b, // "000 billean"
+	0x1a3d0a, // "0 trillean"
+	0x1a300b, // "0 thrillean"
+	0x1a3d0c, // "0 trilleanan"
+	0x1a3c0b, // "00 trillean"
+	0x1a2f0c, // "00 thrillean"
+	0x1a3c0d, // "00 trilleanan"
+	0x1a3b0c, // "000 trillean"
+	0x1a2e0d, // "000 thrillean"
+	0x1a3b0e, // "000 trilleanan"
+	0x1a4e0a, // "0 millóns"
+	0x1a4d0b, // "00 millóns"
+	0x1a4c0c, // "000 millóns"
+	0x1a4b0d, // "0000 millóns"
+	0x1a4a0e, // "00000 millóns"
+	0x1a490f, // "000000 millóns"
+	0x1a5a0a, // "0 billóns"
+	0x1a590b, // "00 billóns"
+	0x1a580c, // "000 billóns"
+	0x1a6408, // "000\u00a0M¤"
+	0x1ab409, // "0\u00a0Tsg'.'"
+	0x1ab30a, // "00\u00a0Tsg'.'"
+	0x1ab20b, // "000\u00a0Tsg'.'"
+	0x1a9008, // "0 Tuusig"
+	0x1a8f09, // "00 Tuusig"
+	0x1a8e0a, // "000 Tuusig"
+	0x1a9a0a, // "0 Millioon"
+	0x1a9a0b, // "0 Millioone"
+	0x1a990b, // "00 Millioon"
+	0x1a990c, // "00 Millioone"
+	0x1a980c, // "000 Millioon"
+	0x1a980d, // "000 Millioone"
+	0xf0f0c,  // "00 Milliarde"
+	0xf0e0d,  // "000 Milliarde"
+	0x1aa70a, // "0 Billioon"
+	0x1aa70b, // "0 Billioone"
+	0x1aa60b, // "00 Billioon"
+	0x1aa60c, // "00 Billioone"
+	0x1aa50c, // "000 Billioon"
+	0x1aa50d, // "000 Billioone"
+	0x1ab40d, // "0\u00a0Tsg'.'\u00a0¤"
+	0x1ab30e, // "00\u00a0Tsg'.'\u00a0¤"
+	0x1ab20f, // "000\u00a0Tsg'.'\u00a0¤"
+	0x2fc0f,  // "0\u00a0હજાર"
+	0x2fb10,  // "00\u00a0હજાર"
+	0xe100c,  // "0\u00a0લાખ"
+	0xe0f0d,  // "00\u00a0લાખ"
+	0x33e0f,  // "0\u00a0કરોડ"
+	0x33d10,  // "00\u00a0કરોડ"
+	0x1c670c, // "0\u00a0અબજ"
+	0x1c660d, // "00\u00a0અબજ"
+	0x45715,  // "0\u00a0નિખર્વ"
+	0x137218, // "0\u00a0મહાપદ્મ"
+	0x397e0f, // "0\u00a0શંકુ"
+	0x3c0f0f, // "0\u00a0જલધિ"
+	0x1adf0e, // "0 હજાર"
+	0x1ade0f, // "00 હજાર"
+	0x1aee0b, // "0 લાખ"
+	0x1aed0c, // "00 લાખ"
+	0x1afa0e, // "0 કરોડ"
+	0x1af90f, // "00 કરોડ"
+	0x1b090b, // "0 અબજ"
+	0x1b080c, // "00 અબજ"
+	0x1b1414, // "0 નિખર્વ"
+	0xfe617,  // "0 મહાપદ્મ"
+	0x1b280e, // "0 શંકુ"
+	0x1b360e, // "0 જલધિ"
+	0x344f11, // "¤0\u00a0હજાર"
+	0x2f912,  // "¤00\u00a0હજાર"
+	0x2d5a0e, // "¤0\u00a0લાખ"
+	0xe0d0f,  // "¤00\u00a0લાખ"
+	0x381d11, // "¤0\u00a0કરોડ"
+	0x33b12,  // "¤00\u00a0કરોડ"
+	0x2eba0e, // "¤0\u00a0અબજ"
+	0x1c640f, // "¤00\u00a0અબજ"
+	0x45517,  // "¤0\u00a0નિખર્વ"
+	0x13701a, // "¤0\u00a0મહાપદ્મ"
+	0x397c11, // "¤0\u00a0શંકુ"
+	0x3c0d11, // "¤0\u00a0જલધિ"
+	0x1b4603, // "00D"
+	0x1b4b04, // "000D"
+	0x19606,  // "Dubu 0"
+	0x19607,  // "Dubu 00"
+	0x19608,  // "Dubu 000"
+	0x17cd09, // "Miliyan 0"
+	0x17cd0a, // "Miliyan 00"
+	0x17cd0b, // "Miliyan 000"
+	0x2c2c09, // "Biliyan 0"
+	0x2c2c0a, // "Biliyan 00"
+	0x2c2c0b, // "Biliyan 000"
+	0x61b0a,  // "Triliyan 0"
+	0x61b0b,  // "Triliyan 00"
+	0x61b0c,  // "Triliyan 000"
+	0x1b4405, // "¤00D"
+	0x1b4906, // "¤000D"
+	0x1c4905, // "0K\u200f"
+	0x1c7606, // "00K\u200f"
+	0x1c9407, // "000K\u200f"
+	0x1cb405, // "0M\u200f"
+	0x1cd006, // "00M\u200f"
+	0x1cee07, // "000M\u200f"
+	0x1d0e05, // "0B\u200f"
+	0x1d2a06, // "00B\u200f"
+	0x1d4807, // "000B\u200f"
+	0x1d6805, // "0T\u200f"
+	0x1d8406, // "00T\u200f"
+	0x1da207, // "000T\u200f"
+	0x1b4f0b, // "\u200f0 אלף"
+	0x1b5a0c, // "\u200f00 אלף"
+	0x1b660d, // "\u200f000 אלף"
+	0x1b7311, // "\u200f0 מיליון"
+	0x1b8412, // "\u200f00 מיליון"
+	0x1b9613, // "\u200f000 מיליון"
+	0x1ba913, // "\u200f0 מיליארד"
+	0x1bbc14, // "\u200f00 מיליארד"
+	0x1bd015, // "\u200f000 מיליארד"
+	0x1be513, // "\u200f0 טריליון"
+	0x1bf814, // "\u200f00 טריליון"
+	0x1c0c15, // "\u200f000 טריליון"
+	0x1c2114, // "\u200f0\u00a0א׳\u200f\u00a0\u200f¤"
+	0x1c460f, // "\u200f0K\u200f\u00a0\u200f¤"
+	0x1c7310, // "\u200f00K\u200f\u00a0\u200f¤"
+	0x1c9111, // "\u200f000K\u200f\u00a0\u200f¤"
+	0x1cb10f, // "\u200f0M\u200f\u00a0\u200f¤"
+	0x1ccd10, // "\u200f00M\u200f\u00a0\u200f¤"
+	0x1ceb11, // "\u200f000M\u200f\u00a0\u200f¤"
+	0x1d0b0f, // "\u200f0B\u200f\u00a0\u200f¤"
+	0x1d2710, // "\u200f00B\u200f\u00a0\u200f¤"
+	0x1d4511, // "\u200f000B\u200f\u00a0\u200f¤"
+	0x1d650f, // "\u200f0T\u200f\u00a0\u200f¤"
+	0x1d8110, // "\u200f00T\u200f\u00a0\u200f¤"
+	0x1d9f11, // "\u200f000T\u200f\u00a0\u200f¤"
+	0x36112,  // "0\u00a0हज़ार"
+	0x230313, // "00\u00a0हज़ार"
+	0xe4c0c,  // "0\u00a0लाख"
+	0xe4b0d,  // "00\u00a0लाख"
+	0x53109,  // "0\u00a0क॰"
+	0x5300a,  // "00\u00a0क॰"
+	0x1a09,   // "0\u00a0अ॰"
+	0x190a,   // "00\u00a0अ॰"
+	0x54309,  // "0\u00a0ख॰"
+	0x5420a,  // "00\u00a0ख॰"
+	0xece0c,  // "0\u00a0नील"
+	0xecd0d,  // "00\u00a0नील"
+	0x1dc011, // "0 हज़ार"
+	0x1dbf12, // "00 हज़ार"
+	0x1dd20b, // "0 लाख"
+	0x1dd10c, // "00 लाख"
+	0x2f7b11, // "0 करोड़"
+	0x2f7a12, // "00 करोड़"
+	0x2f8e0b, // "0 अरब"
+	0x2f8d0c, // "00 अरब"
+	0x1de00b, // "0 खरब"
+	0x1ddf0c, // "00 खरब"
+	0x1dde0d, // "000 खरब"
+	0x1ddd0e, // "0000 खरब"
+	0x35f14,  // "¤0\u00a0हज़ार"
+	0x230115, // "¤00\u00a0हज़ार"
+	0x346d0e, // "¤0\u00a0लाख"
+	0xe490f,  // "¤00\u00a0लाख"
+	0x1deb0b, // "¤0\u00a0क॰"
+	0x52e0c,  // "¤00\u00a0क॰"
+	0x1df60b, // "¤0\u00a0अ॰"
+	0x170c,   // "¤00\u00a0अ॰"
+	0x1e010b, // "¤0\u00a0ख॰"
+	0x5400c,  // "¤00\u00a0ख॰"
+	0x3adc0e, // "¤0\u00a0नील"
+	0xecb0f,  // "¤00\u00a0नील"
+	0x1e3c09, // "0\u00a0mlr'.'"
+	0x1e3b0a, // "00\u00a0mlr'.'"
+	0x1e3a0b, // "000\u00a0mlr'.'"
+	0x1e0e09, // "0 tisuća"
+	0x1e1909, // "0 tisuće"
+	0x1e0d0a, // "00 tisuća"
+	0x1e180a, // "00 tisuće"
+	0x1e0c0b, // "000 tisuća"
+	0x1e170b, // "000 tisuće"
+	0x1e2409, // "0 milijun"
+	0x1e240a, // "0 milijuna"
+	0x1e230a, // "00 milijun"
+	0x1e230b, // "00 milijuna"
+	0x1e220b, // "000 milijun"
+	0x1e220c, // "000 milijuna"
+	0x1e3009, // "0 bilijun"
+	0x1e300a, // "0 bilijuna"
+	0x1e2f0a, // "00 bilijun"
+	0x1e2f0b, // "00 bilijuna"
+	0x1e2e0b, // "000 bilijun"
+	0x1e2e0c, // "000 bilijuna"
+	0x1e3c0d, // "0\u00a0mlr'.'\u00a0¤"
+	0x1e3b0e, // "00\u00a0mlr'.'\u00a0¤"
+	0x1e3a0f, // "000\u00a0mlr'.'\u00a0¤"
+	0xb600a,  // "0 milionaj"
+	0x1e560c, // "0 miliardźe"
+	0xbbc0a,  // "0 bilionaj"
+	0x1e7904, // "0\u00a0E"
+	0x1e7805, // "00\u00a0E"
+	0x1e7706, // "000\u00a0E"
+	0xc4d06,  // "0\u00a0Mrd"
+	0xc4c07,  // "00\u00a0Mrd"
+	0xc4b08,  // "000\u00a0Mrd"
+	0x1e6406, // "0 ezer"
+	0x1e6307, // "00 ezer"
+	0x1e6208, // "000 ezer"
+	0x184009, // "0 millió"
+	0x183f0a, // "00 millió"
+	0x183e0b, // "000 millió"
+	0x1e6c0b, // "0 milliárd"
+	0x1e6b0c, // "00 milliárd"
+	0x1e6a0d, // "000 milliárd"
+	0x185c09, // "0 billió"
+	0x185b0a, // "00 billió"
+	0x185a0b, // "000 billió"
+	0x1e7908, // "0\u00a0E\u00a0¤"
+	0x1e7809, // "00\u00a0E\u00a0¤"
+	0x1e770a, // "000\u00a0E\u00a0¤"
+	0x3aa20a, // "0\u00a0Mrd\u00a0¤"
+	0x3aa10b, // "00\u00a0Mrd\u00a0¤"
+	0x3aa00c, // "000\u00a0Mrd\u00a0¤"
+	0x1ecf09, // "0\u00a0հզր"
+	0x1ece0a, // "00\u00a0հզր"
+	0x1ecd0b, // "000\u00a0հզր"
+	0x1eeb09, // "0\u00a0մլն"
+	0x1eea0a, // "00\u00a0մլն"
+	0x1ee90b, // "000\u00a0մլն"
+	0x1f070b, // "0\u00a0մլրդ"
+	0x1f060c, // "00\u00a0մլրդ"
+	0x1f050d, // "000\u00a0մլրդ"
+	0x1f270b, // "0\u00a0տրլն"
+	0x1f260c, // "00\u00a0տրլն"
+	0x1f250d, // "000\u00a0տրլն"
+	0x1e8d0c, // "0 հազար"
+	0x1e8c0d, // "00 հազար"
+	0x1e8b0e, // "000 հազար"
+	0x1e9b0e, // "0 միլիոն"
+	0x1e9a0f, // "00 միլիոն"
+	0x1e9910, // "000 միլիոն"
+	0x1eab10, // "0 միլիարդ"
+	0x1eaa11, // "00 միլիարդ"
+	0x1ea912, // "000 միլիարդ"
+	0x1ebd10, // "0 տրիլիոն"
+	0x1ebc11, // "00 տրիլիոն"
+	0x1ebb12, // "000 տրիլիոն"
+	0x1ecf0d, // "0\u00a0հզր\u00a0¤"
+	0x1ece0e, // "00\u00a0հզր\u00a0¤"
+	0x1ecd0f, // "000\u00a0հզր\u00a0¤"
+	0x1eeb0d, // "0\u00a0մլն\u00a0¤"
+	0x1eea0e, // "00\u00a0մլն\u00a0¤"
+	0x1ee90f, // "000\u00a0մլն\u00a0¤"
+	0x1f070f, // "0\u00a0մլրդ\u00a0¤"
+	0x1f0610, // "00\u00a0մլրդ\u00a0¤"
+	0x1f0511, // "000\u00a0մլրդ\u00a0¤"
+	0x1f270f, // "0\u00a0տրլն\u00a0¤"
+	0x1f2610, // "00\u00a0տրլն\u00a0¤"
+	0x1f2511, // "000\u00a0տրլն\u00a0¤"
+	0x1cc406, // "0\u00a0bln"
+	0x1cc307, // "00\u00a0bln"
+	0x1cc208, // "000\u00a0bln"
+	0x1f4708, // "0 milles"
+	0x1f4609, // "00 milles"
+	0x1f450a, // "000 milles"
+	0x1f510b, // "0 milliones"
+	0x1f500c, // "00 milliones"
+	0x1f4f0d, // "000 milliones"
+	0x1f5e0b, // "0 milliardo"
+	0x1f5e0c, // "0 milliardos"
+	0x1f5d0c, // "00 milliardo"
+	0x1f5d0d, // "00 milliardos"
+	0x1f5c0d, // "000 milliardo"
+	0x1f5c0e, // "000 milliardos"
+	0x1f6c0b, // "0 billiones"
+	0x1f6b0c, // "00 billiones"
+	0x1f6a0d, // "000 billiones"
+	0x1f770a, // "¤\u00a00\u00a0mil"
+	0x1f9f0b, // "¤\u00a000\u00a0mil"
+	0xad70c,  // "¤\u00a0000\u00a0mil"
+	0x323a0a, // "¤\u00a00\u00a0mln"
+	0x24fb0b, // "¤\u00a000\u00a0mln"
+	0x1abf0c, // "¤\u00a0000\u00a0mln"
+	0x32500a, // "¤\u00a00\u00a0mld"
+	0x37cd0b, // "¤\u00a000\u00a0mld"
+	0x1c530c, // "¤\u00a0000\u00a0mld"
+	0x385c0a, // "¤\u00a00\u00a0bln"
+	0x39fa0b, // "¤\u00a000\u00a0bln"
+	0x1cbe0c, // "¤\u00a0000\u00a0bln"
+	0x1fee05, // "0\u00a0rb"
+	0x201e06, // "00\u00a0rb"
+	0x204f07, // "000\u00a0rb"
+	0x208105, // "0\u00a0jt"
+	0x208806, // "00\u00a0jt"
+	0x209007, // "000\u00a0jt"
+	0x1fd306, // "0 ribu"
+	0x1fd207, // "00 ribu"
+	0x1fd108, // "000 ribu"
+	0x1fdb06, // "0 juta"
+	0x1fda07, // "00 juta"
+	0x1fd908, // "000 juta"
+	0xddf08,  // "0 miliar"
+	0xdde09,  // "00 miliar"
+	0xddd0a,  // "000 miliar"
+	0x1fe309, // "0 triliun"
+	0x1fe20a, // "00 triliun"
+	0x1fe10b, // "000 triliun"
+	0x1fec07, // "¤0\u00a0rb"
+	0x201c08, // "¤00\u00a0rb"
+	0x204d09, // "¤000\u00a0rb"
+	0x207f07, // "¤0\u00a0jt"
+	0x208608, // "¤00\u00a0jt"
+	0x208e09, // "¤000\u00a0jt"
+	0x3ab706, // "¤0\u00a0T"
+	0x3abe07, // "¤00\u00a0T"
+	0x3ac608, // "¤000\u00a0T"
+	0x20a906, // "0 puku"
+	0x20a807, // "00 puku"
+	0x20a708, // "000 puku"
+	0x209905, // "0 nde"
+	0x209806, // "00 nde"
+	0x209707, // "000 nde"
+	0x20a007, // "0 ijeri"
+	0x209f08, // "00 ijeri"
+	0x209e09, // "000 ijeri"
+	0x20a90c, // "0 puku ijeri"
+	0x20a80d, // "00 puku ijeri"
+	0x20a70e, // "000 puku ijeri"
+	0x20b505, // "¤00G"
+	0x210208, // "0\u00a0þ'.'"
+	0x210109, // "00\u00a0þ'.'"
+	0x21000a, // "000\u00a0þ'.'"
+	0x211c08, // "0\u00a0ma'.'"
+	0x211b09, // "00\u00a0ma'.'"
+	0x211a0a, // "000\u00a0ma'.'"
+	0xc205,   // "0\u00a0bn"
+	0xcc06,   // "00\u00a0bn"
+	0x154d07, // "000\u00a0bn"
+	0x20bc0a, // "0 þúsund"
+	0x20bb0b, // "00 þúsund"
+	0x20ba0c, // "000 þúsund"
+	0x20c80a, // "0 milljón"
+	0x20c80c, // "0 milljónir"
+	0x20c70b, // "00 milljón"
+	0x20c70d, // "00 milljónir"
+	0x20c60c, // "000 milljón"
+	0x20c60e, // "000 milljónir"
+	0x20d60d, // "0 milljarður"
+	0x20e50d, // "0 milljarðar"
+	0x20d50e, // "00 milljarður"
+	0x20e40e, // "00 milljarðar"
+	0x20d40f, // "000 milljarður"
+	0x20e30f, // "000 milljarðar"
+	0x20f40a, // "0 billjón"
+	0x20f40c, // "0 billjónir"
+	0x20f30b, // "00 billjón"
+	0x20f30d, // "00 billjónir"
+	0x20f20c, // "000 billjón"
+	0x20f20e, // "000 billjónir"
+	0x21020c, // "0\u00a0þ'.'\u00a0¤"
+	0x21010d, // "00\u00a0þ'.'\u00a0¤"
+	0x21000e, // "000\u00a0þ'.'\u00a0¤"
+	0x9a0b,   // "0\u00a0m'.'\u00a0¤"
+	0x990c,   // "00\u00a0m'.'\u00a0¤"
+	0x980d,   // "000\u00a0m'.'\u00a0¤"
+	0x211c0c, // "0\u00a0ma'.'\u00a0¤"
+	0x211b0d, // "00\u00a0ma'.'\u00a0¤"
+	0x211a0e, // "000\u00a0ma'.'\u00a0¤"
+	0x213609, // "0\u00a0bn\u00a0¤"
+	0x21350a, // "00\u00a0bn\u00a0¤"
+	0x21340b, // "000\u00a0bn\u00a0¤"
+	0x155e06, // "0\u00a0Mln"
+	0x155d07, // "00\u00a0Mln"
+	0x155c08, // "000\u00a0Mln"
+	0x14b406, // "0\u00a0Mld"
+	0x14b307, // "00\u00a0Mld"
+	0x14b208, // "000\u00a0Mld"
+	0x14da06, // "0\u00a0Bln"
+	0x14d907, // "00\u00a0Bln"
+	0x14d808, // "000\u00a0Bln"
+	0x21ae06, // "0 mila"
+	0x21ad07, // "00 mila"
+	0x21ac08, // "000 mila"
+	0x214a09, // "0 milione"
+	0x215509, // "0 milioni"
+	0x21540a, // "00 milioni"
+	0x21530b, // "000 milioni"
+	0x21920a, // "0 miliardi"
+	0x21910b, // "00 miliardi"
+	0x21900c, // "000 miliardi"
+	0x219c10, // "0 mille miliardi"
+	0x21ae0f, // "0 mila miliardi"
+	0x21ad10, // "00 mila miliardi"
+	0x21ac11, // "000 mila miliardi"
+	0x155e0a, // "0\u00a0Mln\u00a0¤"
+	0x155d0b, // "00\u00a0Mln\u00a0¤"
+	0x155c0c, // "000\u00a0Mln\u00a0¤"
+	0x14b40a, // "0\u00a0Mld\u00a0¤"
+	0x14b30b, // "00\u00a0Mld\u00a0¤"
+	0x14b20c, // "000\u00a0Mld\u00a0¤"
+	0x14da0a, // "0\u00a0Bln\u00a0¤"
+	0x14d90b, // "00\u00a0Bln\u00a0¤"
+	0x14d80c, // "000\u00a0Bln\u00a0¤"
+	0x21c204, // "0万"
+	0x21c105, // "00万"
+	0x21c006, // "000万"
+	0x21bf07, // "0000万"
+	0x21c804, // "0億"
+	0x21ce05, // "00億"
+	0x21d506, // "000億"
+	0x21dd07, // "0000億"
+	0x21e604, // "0兆"
+	0x21ec05, // "00兆"
+	0x21f306, // "000兆"
+	0x21fb07, // "0000兆"
+	0x220404, // "0京"
+	0x220a05, // "00京"
+	0x221106, // "000京"
+	0x221907, // "0000京"
+	0x401506, // "¤0万"
+	0x401e07, // "¤00万"
+	0x402808, // "¤000万"
+	0x21bd09, // "¤0000万"
+	0x21c606, // "¤0億"
+	0x21cc07, // "¤00億"
+	0x21d308, // "¤000億"
+	0x21db09, // "¤0000億"
+	0x21e406, // "¤0兆"
+	0x21ea07, // "¤00兆"
+	0x21f108, // "¤000兆"
+	0x21f909, // "¤0000兆"
+	0x220206, // "¤0京"
+	0x220807, // "¤00京"
+	0x220f08, // "¤000京"
+	0x221709, // "¤0000京"
+	0x223f03, // "0È"
+	0x224604, // "00È"
+	0x224e05, // "000È"
+	0x225702, // "0Y"
+	0x225d03, // "00Y"
+	0x226404, // "000Y"
+	0x222206, // "0 èwu"
+	0x222107, // "00 èwu"
+	0x222008, // "000 èwu"
+	0x222a06, // "0 yuta"
+	0x222907, // "00 yuta"
+	0x222808, // "000 yuta"
+	0x55808,  // "0 milyar"
+	0x55709,  // "00 milyar"
+	0x5560a,  // "000 milyar"
+	0x223209, // "0 trilyun"
+	0x22310a, // "00 trilyun"
+	0x22300b, // "000 trilyun"
+	0x223b07, // "¤\u00a00È"
+	0x224208, // "¤\u00a000È"
+	0x224a09, // "¤\u00a0000È"
+	0x225306, // "¤\u00a00Y"
+	0x225907, // "¤\u00a000Y"
+	0x226008, // "¤\u00a0000Y"
+	0x227d0c, // "0\u00a0ათ'.'"
+	0x227c0d, // "00\u00a0ათ'.'"
+	0x227b0e, // "000\u00a0ათ'.'"
+	0x229f0f, // "0\u00a0მლნ'.'"
+	0x229e10, // "00\u00a0მლნ'.'"
+	0x229d11, // "000\u00a0მლნ'.'"
+	0x10a212, // "0\u00a0მლრდ'.'"
+	0x10a113, // "00\u00a0მლრდ'.'"
+	0x22c611, // "000\u00a0მლრ'.'"
+	0x22f00f, // "0\u00a0ტრლ'.'"
+	0x22ef10, // "00\u00a0ტრლ'.'"
+	0x22ee11, // "000\u00a0ტრლ'.'"
+	0x226a11, // "0 ათასი"
+	0x226912, // "00 ათასი"
+	0x226813, // "000 ათასი"
+	0x62617,  // "0 მილიონი"
+	0x62518,  // "00 მილიონი"
+	0x62419,  // "000 მილიონი"
+	0x33051a, // "0 მილიარდი"
+	0x33041b, // "00 მილიარდი"
+	0x33031c, // "000 მილიარდი"
+	0x23c91a, // "0 ტრილიონი"
+	0x23c81b, // "00 ტრილიონი"
+	0x23c71c, // "000 ტრილიონი"
+	0x227d10, // "0\u00a0ათ'.'\u00a0¤"
+	0x227c11, // "00\u00a0ათ'.'\u00a0¤"
+	0x227b12, // "000\u00a0ათ'.'\u00a0¤"
+	0x229f13, // "0\u00a0მლნ'.'\u00a0¤"
+	0x229e14, // "00\u00a0მლნ'.'\u00a0¤"
+	0x229d15, // "000\u00a0მლნ'.'\u00a0¤"
+	0x10a216, // "0\u00a0მლრდ'.'\u00a0¤"
+	0x10a117, // "00\u00a0მლრდ'.'\u00a0¤"
+	0x22c615, // "000\u00a0მლრ'.'\u00a0¤"
+	0x22f013, // "0\u00a0ტრლ'.'\u00a0¤"
+	0x22ef14, // "00\u00a0ტრლ'.'\u00a0¤"
+	0x22ee15, // "000\u00a0ტრლ'.'\u00a0¤"
+	0x231804, // "0L¤"
+	0x231705, // "00L¤"
+	0x231606, // "000L¤"
+	0x232805, // "0\u00a0MM"
+	0x232706, // "00\u00a0MM"
+	0x232607, // "000\u00a0MM"
+	0xc7a05,  // "0\u00a0Bi"
+	0xc7906,  // "00\u00a0Bi"
+	0xc7807,  // "000\u00a0Bi"
+	0x232f09, // "0 milhãu"
+	0x232e0a, // "00 milhãu"
+	0x232d0b, // "000 milhãu"
+	0x233a0d, // "0 mil milhãu"
+	0x23390e, // "00 mil milhãu"
+	0x23380f, // "000 mil milhãu"
+	0x234909, // "0 bilhãu"
+	0x23480a, // "00 bilhãu"
+	0x23470b, // "000 bilhãu"
+	0x237603, // "0MM"
+	0x237d04, // "00MM"
+	0x238505, // "000MM"
+	0x231d09, // "0M'.'M'.'"
+	0x231c0a, // "00M'.'M'.'"
+	0x38740b, // "000M'.'M'.'"
+	0x235411, // "0 mil de millones"
+	0x235312, // "00 mil de millones"
+	0x235213, // "000 mil de millones"
+	0x23670b, // "0 trillones"
+	0x23660c, // "00 trillones"
+	0x23650d, // "000 trillones"
+	0x237207, // "¤\u00a00MM"
+	0x237908, // "¤\u00a000MM"
+	0x238109, // "¤\u00a0000MM"
+	0x760d,   // "¤0\u00a0M'.'M'.'"
+	0x3cb40e, // "¤00\u00a0M'.'M'.'"
+	0x3dfc0f, // "¤000\u00a0M'.'M'.'"
+	0xadd05,  // "0\u00a0mi"
+	0xadc06,  // "00\u00a0mi"
+	0xadb07,  // "000\u00a0mi"
+	0xc0305,  // "0\u00a0bi"
+	0xc0206,  // "00\u00a0bi"
+	0xc0107,  // "000\u00a0bi"
+	0x1a7006, // "0\u00a0tri"
+	0x1a6f07, // "00\u00a0tri"
+	0x1a6e08, // "000\u00a0tri"
+	0x238c09, // "0 milhão"
+	0x238c0c, // "0 milhão ag"
+	0x238b0a, // "00 milhão"
+	0x238b0d, // "00 milhão ag"
+	0x238a0b, // "000 milhão"
+	0x238a0e, // "000 milhão ag"
+	0x239a09, // "0 bilhão"
+	0x239a0c, // "0 bilhão ag"
+	0x23990a, // "00 bilhão"
+	0x23990d, // "00 bilhão ag"
+	0x23980b, // "000 bilhão"
+	0x23980e, // "000 bilhão ag"
+	0x23a80a, // "0 trilhão"
+	0x23a80d, // "0 trilhão ag"
+	0x23a70b, // "00 trilhão"
+	0x23a70e, // "00 trilhão ag"
+	0x23a60c, // "000 trilhão"
+	0x23a60f, // "000 trilhão ag"
+	0x1f7709, // "¤\u00a00\u00a0mi"
+	0x1f9f0a, // "¤\u00a000\u00a0mi"
+	0xad70b,  // "¤\u00a0000\u00a0mi"
+	0x23b509, // "¤\u00a00\u00a0bi"
+	0x23e30a, // "¤\u00a000\u00a0bi"
+	0x24150b, // "¤\u00a0000\u00a0bi"
+	0x24370a, // "¤\u00a00\u00a0tri"
+	0x24970b, // "¤\u00a000\u00a0tri"
+	0x1a6a0c, // "¤\u00a0000\u00a0tri"
+	0x24d609, // "0\u00a0мың"
+	0x24d50a, // "00\u00a0мың"
+	0x24ef0a, // "000\u00a0м'.'"
+	0x24cd08, // "0 мың"
+	0x24cc09, // "00 мың"
+	0x24cb0a, // "000 мың"
+	0x24d60d, // "0\u00a0мың\u00a0¤"
+	0x24d50e, // "00\u00a0мың\u00a0¤"
+	0x24ef0e, // "000\u00a0м'.'\u00a0¤"
+	0x254f09, // "0\u00a0مىڭ"
+	0x254e0a, // "00\u00a0مىڭ"
+	0x254d0b, // "000\u00a0مىڭ"
+	0x89411,  // "0\u00a0ميلليون"
+	0x89312,  // "00\u00a0ميلليون"
+	0x25690b, // "000\u00a0ملن"
+	0x245313, // "0\u00a0ميلليارد"
+	0x25860c, // "00\u00a0ملرد"
+	0x25850d, // "000\u00a0ملرد"
+	0x105913, // "0\u00a0تريلليون"
+	0x25a60c, // "00\u00a0ترلن"
+	0x25a50d, // "000\u00a0ترلن"
+	0x250b08, // "0 مىڭ"
+	0x250a09, // "00 مىڭ"
+	0x25090a, // "000 مىڭ"
+	0x251510, // "0 ميلليون"
+	0x251411, // "00 ميلليون"
+	0x251312, // "000 ميلليون"
+	0x252712, // "0 ميلليارد"
+	0x252613, // "00 ميلليارد"
+	0x252514, // "000 ميلليارد"
+	0x253b12, // "0 تريلليون"
+	0x253a13, // "00 تريلليون"
+	0x253914, // "000 تريلليون"
+	0x254f0d, // "0\u00a0مىڭ\u00a0¤"
+	0x254e0e, // "00\u00a0مىڭ\u00a0¤"
+	0x254d0f, // "000\u00a0مىڭ\u00a0¤"
+	0x89415,  // "0\u00a0ميلليون\u00a0¤"
+	0x89316,  // "00\u00a0ميلليون\u00a0¤"
+	0x25690f, // "000\u00a0ملن\u00a0¤"
+	0x245317, // "0\u00a0ميلليارد\u00a0¤"
+	0x258610, // "00\u00a0ملرد\u00a0¤"
+	0x258511, // "000\u00a0ملرد\u00a0¤"
+	0x105917, // "0\u00a0تريلليون\u00a0¤"
+	0x25a610, // "00\u00a0ترلن\u00a0¤"
+	0x25a511, // "000\u00a0ترلن\u00a0¤"
+	0x25d60d, // "0ពាន់"
+	0x260010, // "00\u00a0ពាន់"
+	0x25ff11, // "000\u00a0ពាន់"
+	0x26250c, // "0\u00a0លាន"
+	0x26240d, // "00\u00a0លាន"
+	0x26230e, // "000\u00a0លាន"
+	0x86615,  // "0\u00a0ប៊ីលាន"
+	0x86516,  // "00\u00a0ប៊ីលាន"
+	0x86417,  // "000\u00a0ប៊ីលាន"
+	0x10218,  // "0\u00a0ទ្រីលាន"
+	0x10119,  // "00\u00a0ទ្រីលាន"
+	0x1001a,  // "000\u00a0ទ្រីលាន"
+	0x25c60e, // "0 ពាន់"
+	0x25c50f, // "00 ពាន់"
+	0x25d40f, // "000ពាន់"
+	0x25f40b, // "0 លាន"
+	0x25f30c, // "00 លាន"
+	0x25f20d, // "000 លាន"
+	0x367014, // "0 ប៊ីលាន"
+	0x366f15, // "00 ប៊ីលាន"
+	0x366e16, // "000 ប៊ីលាន"
+	0xdf17,   // "0 ទ្រីលាន"
+	0xde18,   // "00 ទ្រីលាន"
+	0xdd19,   // "000 ទ្រីលាន"
+	0x25d60f, // "0ពាន់¤"
+	0x260012, // "00\u00a0ពាន់¤"
+	0x25ff13, // "000\u00a0ពាន់¤"
+	0x26250e, // "0\u00a0លាន¤"
+	0x26240f, // "00\u00a0លាន¤"
+	0x262310, // "000\u00a0លាន¤"
+	0x86617,  // "0\u00a0ប៊ីលាន¤"
+	0x86518,  // "00\u00a0ប៊ីលាន¤"
+	0x86419,  // "000\u00a0ប៊ីលាន¤"
+	0x1021a,  // "0\u00a0ទ្រីលាន¤"
+	0x1011b,  // "00\u00a0ទ្រីលាន¤"
+	0x1001c,  // "000\u00a0ទ្រីលាន¤"
+	0x265607, // "0ಸಾ"
+	0x265f08, // "00ಸಾ"
+	0x266909, // "000ಸಾ"
+	0x267407, // "0ಮಿ"
+	0x267d08, // "00ಮಿ"
+	0x268709, // "000ಮಿ"
+	0x269207, // "0ಬಿ"
+	0x269b08, // "00ಬಿ"
+	0x26a509, // "000ಬಿ"
+	0x31e0d,  // "0ಟ್ರಿ"
+	0x31d0e,  // "00ಟ್ರಿ"
+	0x31c0f,  // "000ಟ್ರಿ"
+	0x264311, // "0 ಸಾವಿರ"
+	0x264212, // "00 ಸಾವಿರ"
+	0x264113, // "000 ಸಾವಿರ"
+	0x8ef17,  // "0 ಮಿಲಿಯನ್"
+	0x8ee18,  // "00 ಮಿಲಿಯನ್"
+	0x8ed19,  // "000 ಮಿಲಿಯನ್"
+	0x1f8817, // "0 ಬಿಲಿಯನ್"
+	0x1f8718, // "00 ಬಿಲಿಯನ್"
+	0x1f8619, // "000 ಬಿಲಿಯನ್"
+	0x132720, // "0 ಟ್ರಿಲಿಯನ್\u200c"
+	0x132621, // "00 ಟ್ರಿಲಿಯನ್\u200c"
+	0x132522, // "000 ಟ್ರಿಲಿಯನ್\u200c"
+	0x265409, // "¤0ಸಾ"
+	0x265d0a, // "¤00ಸಾ"
+	0x26670b, // "¤000ಸಾ"
+	0x267209, // "¤0ಮಿ"
+	0x267b0a, // "¤00ಮಿ"
+	0x26850b, // "¤000ಮಿ"
+	0x269009, // "¤0ಬಿ"
+	0x26990a, // "¤00ಬಿ"
+	0x26a30b, // "¤000ಬಿ"
+	0xee70f,  // "¤0ಟ್ರಿ"
+	0xae910,  // "¤00ಟ್ರಿ"
+	0x31a11,  // "¤000ಟ್ರಿ"
+	0x26b004, // "0천"
+	0x26b604, // "0만"
+	0x26bc05, // "00만"
+	0x26c306, // "000만"
+	0x26cb07, // "0000만"
+	0x26d404, // "0억"
+	0x26da05, // "00억"
+	0x26e106, // "000억"
+	0x26e907, // "0000억"
+	0x26f204, // "0조"
+	0x26f805, // "00조"
+	0x26ff06, // "000조"
+	0x26ae06, // "¤0천"
+	0x26b406, // "¤0만"
+	0x26ba07, // "¤00만"
+	0x26c108, // "¤000만"
+	0x26c909, // "¤0000만"
+	0x26d206, // "¤0억"
+	0x26d807, // "¤00억"
+	0x26df08, // "¤000억"
+	0x26e709, // "¤0000억"
+	0x26f006, // "¤0조"
+	0x26f607, // "¤00조"
+	0x26fd08, // "¤000조"
+	0x10b807, // "0हज"
+	0x274708, // "00हज"
+	0x6a20a,  // "0लाख"
+	0x18fb0b, // "00लाख"
+	0xc210d,  // "0कोटी"
+	0x24290e, // "00कोटी"
+	0xc5a0d,  // "0अब्ज"
+	0x18780e, // "00अब्ज"
+	0x139d0a, // "0निख"
+	0x19110b, // "00निख"
+	0x3cea0c, // "000निख"
+	0x10b816, // "0हज'.'निख'.'"
+	0x27060e, // "0 हजार"
+	0x27050f, // "00 हजार"
+	0x27280e, // "0 कोटी"
+	0x27270f, // "00 कोटी"
+	0x27370e, // "0 अब्ज"
+	0x27360f, // "00 अब्ज"
+	0x389c14, // "0 निखर्व"
+	0x389b15, // "00 निखर्व"
+	0x389a16, // "000 निखर्व"
+	0x270621, // "0 हजार निखर्व"
+	0x10b609, // "¤0हज"
+	0x27450a, // "¤00हज"
+	0x6a00c,  // "¤0लाख"
+	0x18f90d, // "¤00लाख"
+	0xc1f0f,  // "¤0कोटी"
+	0x242710, // "¤00कोटी"
+	0xc580f,  // "¤0अब्ज"
+	0x187610, // "¤00अब्ज"
+	0x139b0c, // "¤0निख"
+	0x190f0d, // "¤00निख"
+	0x3ce80e, // "¤000निख"
+	0x10b618, // "¤0हज'.'निख'.'"
+	0x189604, // "0hoz"
+	0x278105, // "00hoz"
+	0x278804, // "0lak"
+	0x27be05, // "00lak"
+	0x27e003, // "0ko"
+	0x27e504, // "00ko"
+	0x27eb04, // "0obz"
+	0x27f105, // "00obz"
+	0x27f805, // "0nikh"
+	0x27ff06, // "00nikh"
+	0x280707, // "000nikh"
+	0x18960e, // "0hoz'.'nikh'.'"
+	0x275007, // "0 hozar"
+	0x274f08, // "00 hozar"
+	0x276006, // "0 lakh"
+	0x275f07, // "00 lakh"
+	0x276707, // "0 kotti"
+	0x276608, // "00 kotti"
+	0x276f05, // "0 obz"
+	0x276e06, // "00 obz"
+	0x277609, // "0 nikhorv"
+	0x27750a, // "00 nikhorv"
+	0x27740b, // "000 nikhorv"
+	0x27500f, // "0 hozar nikhorv"
+	0x189406, // "¤0hoz"
+	0x277f07, // "¤00hoz"
+	0x278606, // "¤0lak"
+	0x27bc07, // "¤00lak"
+	0x27de05, // "¤0ko"
+	0x27e306, // "¤00ko"
+	0x27e906, // "¤0obz"
+	0x27ef07, // "¤00obz"
+	0x27f607, // "¤0nikh"
+	0x27fd08, // "¤00nikh"
+	0x280509, // "¤000nikh"
+	0x189410, // "¤0hoz'.'nikh'.'"
+	0x281006, // "0\u00a0tsd"
+	0x280f07, // "00\u00a0tsd"
+	0x280e08, // "000\u00a0tsd"
+	0xc1406,  // "0\u00a0Mio"
+	0xc1307,  // "00\u00a0Mio"
+	0xc1208,  // "000\u00a0Mio"
+	0xc7a06,  // "0\u00a0Bio"
+	0xc7907,  // "00\u00a0Bio"
+	0xc7808,  // "000\u00a0Bio"
+	0x281809, // "0 Dousend"
+	0x28170a, // "00 Dousend"
+	0x28160b, // "000 Dousend"
+	0x28230b, // "0 Milljuhne"
+	0x28220c, // "00 Milljuhne"
+	0x28210d, // "000 Milljuhne"
+	0x28300a, // "0 Milljard"
+	0x28300b, // "0 Milljarde"
+	0x282f0c, // "00 Milljarde"
+	0x282e0d, // "000 Milljarde"
+	0x283d0a, // "0 Billjuhn"
+	0x283c0b, // "00 Billjuhn"
+	0xf1d0a,  // "00 Billion"
+	0x283b0c, // "000 Billjuhn"
+	0xf1c0b,  // "000 Billion"
+	0x3e3003, // "0MN"
+	0x3e2f04, // "00MN"
+	0x3e2e05, // "000MN"
+	0x14f403, // "0MR"
+	0x14f304, // "00MR"
+	0x14f205, // "000MR"
+	0x285203, // "0TN"
+	0x285104, // "00TN"
+	0x285005, // "000TN"
+	0x284907, // "0 hezar"
+	0x284808, // "00 hezar"
+	0x284709, // "000 hezar"
+	0x69c06,  // "0H\u00a0¤"
+	0x69b07,  // "00H\u00a0¤"
+	0x69a08,  // "000H\u00a0¤"
+	0x3e3007, // "0MN\u00a0¤"
+	0x3e2f08, // "00MN\u00a0¤"
+	0x3e2e09, // "000MN\u00a0¤"
+	0x14f407, // "0MR\u00a0¤"
+	0x14f308, // "00MR\u00a0¤"
+	0x14f209, // "000MR\u00a0¤"
+	0x285207, // "0TN\u00a0¤"
+	0x285108, // "00TN\u00a0¤"
+	0x285009, // "000TN\u00a0¤"
+	0x286d04, // "0\u00a0h"
+	0x287305, // "00\u00a0h"
+	0x287a06, // "000\u00a0h"
+	0x286506, // "0 hjar"
+	0x286407, // "00 hjar"
+	0x286308, // "000 hjar"
+	0x286b06, // "¤0\u00a0h"
+	0x287107, // "¤00\u00a0h"
+	0x287808, // "¤000\u00a0h"
+	0x32aa07, // "¤0\u00a0mi"
+	0x162508, // "¤00\u00a0mi"
+	0x296c09, // "¤000\u00a0mi"
+	0x32cc07, // "¤0\u00a0bi"
+	0x32d708, // "¤00\u00a0bi"
+	0x3e1409, // "¤000\u00a0bi"
+	0x289908, // "¤0\u00a0tri"
+	0x28a109, // "¤00\u00a0tri"
+	0x28aa0a, // "¤000\u00a0tri"
+	0x28db09, // "0\u00a0миң"
+	0x28da0a, // "00\u00a0миң"
+	0x28d90b, // "000\u00a0миң"
+	0x28f609, // "0\u00a0млд"
+	0x28f50a, // "00\u00a0млд"
+	0x28f40b, // "000\u00a0млд"
+	0x28d108, // "0 миң"
+	0x28d009, // "00 миң"
+	0x28cf0a, // "000 миң"
+	0x28db0d, // "0\u00a0миң\u00a0¤"
+	0x28da0e, // "00\u00a0миң\u00a0¤"
+	0x28d90f, // "000\u00a0миң\u00a0¤"
+	0x28f60d, // "0\u00a0млд\u00a0¤"
+	0x28f50e, // "00\u00a0млд\u00a0¤"
+	0x28f40f, // "000\u00a0млд\u00a0¤"
+	0x291109, // "0\u00a0Dsd'.'"
+	0x29100a, // "00\u00a0Dsd'.'"
+	0x290f0b, // "000\u00a0Dsd'.'"
+	0x291c09, // "0 Dausend"
+	0x291b0a, // "00 Dausend"
+	0x291a0b, // "000 Dausend"
+	0x29270a, // "0 Millioun"
+	0x29270c, // "0 Milliounen"
+	0x29260d, // "00 Milliounen"
+	0x29250e, // "000 Milliounen"
+	0xf100a,  // "0 Milliard"
+	0x29350a, // "0 Billioun"
+	0x29350c, // "0 Billiounen"
+	0x29340d, // "00 Billiounen"
+	0x29330e, // "000 Billiounen"
+	0x296406, // "0\u00a0Mlg"
+	0x296307, // "00\u00a0Mlg"
+	0x296208, // "000\u00a0Mlg"
+	0xcbd04,  // "mile"
+	0xcbb06,  // "0 mile"
+	0xcce07,  // "00 mile"
+	0xccd08,  // "000 mile"
+	0x294308, // "0 miliun"
+	0x294309, // "0 miliuns"
+	0x29420a, // "00 miliuns"
+	0x29410b, // "000 miliuns"
+	0x294e09, // "0 miliarg"
+	0x294d0a, // "00 miliarg"
+	0x294c0b, // "000 miliarg"
+	0x295908, // "0 biliun"
+	0x295909, // "0 biliuns"
+	0x29580a, // "00 biliuns"
+	0x29570b, // "000 biliuns"
+	0x139706, // "0m\u00a0¤"
+	0x139607, // "00m\u00a0¤"
+	0x139508, // "000m\u00a0¤"
+	0x29640a, // "0\u00a0Mlg\u00a0¤"
+	0x29630b, // "00\u00a0Mlg\u00a0¤"
+	0x29620c, // "000\u00a0Mlg\u00a0¤"
+	0xc880c,  // "0\u00a0ພັນ"
+	0xc870d,  // "00\u00a0ພັນ"
+	0x18b40e, // "000\u00a0ພັນ"
+	0x7450f,  // "0\u00a0ລ້ານ"
+	0x74410,  // "00\u00a0ລ້ານ"
+	0x1c3511, // "000\u00a0ລ້ານ"
+	0xf720c,  // "0\u00a0ຕື້"
+	0xf710d,  // "00\u00a0ຕື້"
+	0x1c830e, // "000\u00a0ຕື້"
+	0x2f2a1b, // "0\u00a0ລ້ານລ້ານ"
+	0x29b008, // "00ລລ"
+	0x29ba09, // "000ລລ"
+	0x298b0b, // "0 ພັນ"
+	0x298a0c, // "00 ພັນ"
+	0x29960b, // "0 ແສນ"
+	0x5820e,  // "0 ລ້ານ"
+	0x5810f,  // "00 ລ້ານ"
+	0x58010,  // "000 ລ້ານ"
+	0x29a30b, // "0 ຕື້"
+	0x29a20c, // "00 ຕື້"
+	0x29a10d, // "000 ຕື້"
+	0x5821a,  // "0 ລ້ານລ້ານ"
+	0x5811b,  // "00 ລ້ານລ້ານ"
+	0x5801c,  // "000 ລ້ານລ້ານ"
+	0x210c0e, // "¤0\u00a0ພັນ"
+	0xc850f,  // "¤00\u00a0ພັນ"
+	0x18b210, // "¤000\u00a0ພັນ"
+	0x2f2811, // "¤0\u00a0ລ້ານ"
+	0x74212,  // "¤00\u00a0ລ້ານ"
+	0x1c3313, // "¤000\u00a0ລ້ານ"
+	0x21260e, // "¤0\u00a0ຕື້"
+	0xf6f0f,  // "¤00\u00a0ຕື້"
+	0x1c8110, // "¤000\u00a0ຕື້"
+	0x2f281d, // "¤0\u00a0ລ້ານລ້ານ"
+	0x29ae0a, // "¤00ລລ"
+	0x29b80b, // "¤000ລລ"
+	0x1c20a,  // "0ພັນ"
+	0x8aa0b,  // "00ພັນ"
+	0x8a90c,  // "000ພັນ"
+	0x6500d,  // "0ລ້ານ"
+	0x64f0e,  // "00ລ້ານ"
+	0x64e0f,  // "000ລ້ານ"
+	0xd1d0a,  // "0ຕື້"
+	0x213f0b, // "00ຕື້"
+	0x24e30c, // "000ຕື້"
+	0x297d0d, // "0000ຕື້"
+	0x8aa14,  // "00ພັນຕື້"
+	0x8a915,  // "000ພັນຕື້"
+	0x124216, // "0ພັນລ້ານ"
+	0x124117, // "00ພັນລ້ານ"
+	0x124018, // "000ພັນລ້ານ"
+	0x123f19, // "0000ພັນລ້ານ"
+	0x64f1a,  // "00ລ້ານລ້ານ"
+	0x64e1b,  // "000ລ້ານລ້ານ"
+	0x1c00c,  // "¤0ພັນ"
+	0x22b00d, // "¤00ພັນ"
+	0x8a70e,  // "¤000ພັນ"
+	0xf8b0f,  // "¤0ລ້ານ"
+	0x1cdb10, // "¤00ລ້ານ"
+	0x64c11,  // "¤000ລ້ານ"
+	0xd1b0c,  // "¤0ຕື້"
+	0x213d0d, // "¤00ຕື້"
+	0x24e10e, // "¤000ຕື້"
+	0x297b0f, // "¤0000ຕື້"
+	0x22b016, // "¤00ພັນຕື້"
+	0x8a717,  // "¤000ພັນຕື້"
+	0x2a9b0c, // "0\u00a0tūkst'.'"
+	0x2a9a0d, // "00\u00a0tūkst'.'"
+	0x2a990e, // "000\u00a0tūkst'.'"
+	0x2abd0a, // "0\u00a0trln'.'"
+	0x2abc0b, // "00\u00a0trln'.'"
+	0x2abb0c, // "000\u00a0trln'.'"
+	0x29c50d, // "0 tūkstantis"
+	0x29d40f, // "0 tūkstančiai"
+	0x29e50e, // "0 tūkstančio"
+	0x29f50f, // "0 tūkstančių"
+	0x29c40e, // "00 tūkstantis"
+	0x29d310, // "00 tūkstančiai"
+	0x29e40f, // "00 tūkstančio"
+	0x29f410, // "00 tūkstančių"
+	0x29c30f, // "000 tūkstantis"
+	0x29d211, // "000 tūkstančiai"
+	0x29e310, // "000 tūkstančio"
+	0x29f311, // "000 tūkstančių"
+	0x2a060b, // "0 milijonas"
+	0x2a130b, // "0 milijonai"
+	0x37390a, // "0 milijono"
+	0x2a200b, // "0 milijonų"
+	0x2a050c, // "00 milijonas"
+	0x2a120c, // "00 milijonai"
+	0x37380b, // "00 milijono"
+	0x2a1f0c, // "00 milijonų"
+	0x2a040d, // "000 milijonas"
+	0x2a110d, // "000 milijonai"
+	0x37370c, // "000 milijono"
+	0x2a1e0d, // "000 milijonų"
+	0x2a2d0c, // "0 milijardas"
+	0x2a3b0c, // "0 milijardai"
+	0x2a490b, // "0 milijardo"
+	0x2a560c, // "0 milijardų"
+	0x2a2c0d, // "00 milijardas"
+	0x2a3a0d, // "00 milijardai"
+	0x2a480c, // "00 milijardo"
+	0x2a550d, // "00 milijardų"
+	0x2a2b0e, // "000 milijardas"
+	0x2a390e, // "000 milijardai"
+	0x2a470d, // "000 milijardo"
+	0x2a540e, // "000 milijardų"
+	0x2a640c, // "0 trilijonas"
+	0x2a720c, // "0 trilijonai"
+	0x2a800b, // "0 trilijono"
+	0x2a8d0c, // "0 trilijonų"
+	0x2a630d, // "00 trilijonas"
+	0x2a710d, // "00 trilijonai"
+	0x2a7f0c, // "00 trilijono"
+	0x2a8c0d, // "00 trilijonų"
+	0x2a620e, // "000 trilijonas"
+	0x2a700e, // "000 trilijonai"
+	0x2a7e0d, // "000 trilijono"
+	0x2a8b0e, // "000 trilijonų"
+	0x2a9b10, // "0\u00a0tūkst'.'\u00a0¤"
+	0x2a9a11, // "00\u00a0tūkst'.'\u00a0¤"
+	0x2a9912, // "000\u00a0tūkst'.'\u00a0¤"
+	0x1ac50d, // "0\u00a0mln'.'\u00a0¤"
+	0x1ac40e, // "00\u00a0mln'.'\u00a0¤"
+	0x1ac30f, // "000\u00a0mln'.'\u00a0¤"
+	0x2abd0e, // "0\u00a0trln'.'\u00a0¤"
+	0x2abc0f, // "00\u00a0trln'.'\u00a0¤"
+	0x2abb10, // "000\u00a0trln'.'\u00a0¤"
+	0x2b430b, // "0\u00a0mljrd'.'"
+	0x2b420c, // "00\u00a0mljrd'.'"
+	0x2b410d, // "000\u00a0mljrd'.'"
+	0x1a700b, // "0\u00a0trilj'.'"
+	0x1a6f0c, // "00\u00a0trilj'.'"
+	0x1a6e0d, // "000\u00a0trilj'.'"
+	0x2ad90c, // "0 tūkstošu"
+	0x2af50c, // "0 tūkstotis"
+	0x2ae70c, // "0 tūkstoši"
+	0x2ae60d, // "00 tūkstoši"
+	0x2af40d, // "00 tūkstotis"
+	0x2ae50e, // "000 tūkstoši"
+	0x2af30e, // "000 tūkstotis"
+	0x2b0109, // "0 miljonu"
+	0x2b0c09, // "0 miljons"
+	0x158f09, // "0 miljoni"
+	0x158e0a, // "00 miljoni"
+	0x2b0b0a, // "00 miljons"
+	0x158d0b, // "000 miljoni"
+	0x2b0a0b, // "000 miljons"
+	0x2b150a, // "0 miljardu"
+	0x2b210a, // "0 miljards"
+	0x159a0b, // "00 miljardi"
+	0x2b200b, // "00 miljards"
+	0x15990c, // "000 miljardi"
+	0x2b1f0c, // "000 miljards"
+	0x2b2b0a, // "0 triljonu"
+	0x2b370a, // "0 triljons"
+	0x15a80a, // "0 triljoni"
+	0x15a70b, // "00 triljoni"
+	0x2b360b, // "00 triljons"
+	0x15a60c, // "000 triljoni"
+	0x2b350c, // "000 triljons"
+	0x2b430f, // "0\u00a0mljrd'.'\u00a0¤"
+	0x2b4210, // "00\u00a0mljrd'.'\u00a0¤"
+	0x2b4111, // "000\u00a0mljrd'.'\u00a0¤"
+	0x1a700f, // "0\u00a0trilj'.'\u00a0¤"
+	0x1a6f10, // "00\u00a0trilj'.'\u00a0¤"
+	0x1a6e11, // "000\u00a0trilj'.'\u00a0¤"
+	0xa306,   // "¤\u00a00B"
+	0x2c1508, // "¤\u00a0000B"
+	0x2bba0c, // "0\u00a0илј'.'"
+	0x2bb90d, // "00\u00a0илј'.'"
+	0x2bb80e, // "000\u00a0илј'.'"
+	0x2c070c, // "0\u00a0мил'.'"
+	0x2c060d, // "00\u00a0мил'.'"
+	0x2b6107, // "000\u00a0М"
+	0x2c4d0e, // "0\u00a0милј'.'"
+	0x2c4c0f, // "00\u00a0милј'.'"
+	0x2c700c, // "000\u00a0мј'.'"
+	0x2b680c, // "000\u00a0ми'.'"
+	0x2c900c, // "0\u00a0бил'.'"
+	0x2c8f0d, // "00\u00a0бил'.'"
+	0x2c8e0e, // "000\u00a0бил'.'"
+	0x2b760e, // "0 илјада"
+	0x2b860e, // "0 илјади"
+	0x2b750f, // "00 илјада"
+	0x2b850f, // "00 илјади"
+	0x2b7410, // "000 илјада"
+	0x2b8410, // "000 илјади"
+	0x2b9610, // "0 милиони"
+	0x7700f,  // "00 милион"
+	0x2b9511, // "00 милиони"
+	0x76f10,  // "000 милион"
+	0x2b9412, // "000 милиони"
+	0x38b714, // "0 милијарда"
+	0x38d214, // "0 милијарди"
+	0x38b615, // "00 милијарда"
+	0x38d115, // "00 милијарди"
+	0x38b516, // "000 милијарда"
+	0x38d016, // "000 милијарди"
+	0x2ba80e, // "0 билион"
+	0x2ba810, // "0 билиони"
+	0x2ba70f, // "00 билион"
+	0x2ba711, // "00 билиони"
+	0x2ba610, // "000 билион"
+	0x2ba612, // "000 билиони"
+	0x2bba10, // "0\u00a0илј'.'\u00a0¤"
+	0x2bb911, // "00\u00a0илј'.'\u00a0¤"
+	0x2bb812, // "000\u00a0илј'.'\u00a0¤"
+	0x2c0710, // "0\u00a0мил'.'\u00a0¤"
+	0x2c0611, // "00\u00a0мил'.'\u00a0¤"
+	0x2c0512, // "000\u00a0мил'.'\u00a0¤"
+	0x2c4d12, // "0\u00a0милј'.'\u00a0¤"
+	0x2c4c13, // "00\u00a0милј'.'\u00a0¤"
+	0x2c7010, // "000\u00a0мј'.'\u00a0¤"
+	0x2c9010, // "0\u00a0бил'.'\u00a0¤"
+	0x2c8f11, // "00\u00a0бил'.'\u00a0¤"
+	0x2c8e12, // "000\u00a0бил'.'\u00a0¤"
+	0x2cc711, // "0 ആയിരം"
+	0x2cc612, // "00 ആയിരം"
+	0x2cc513, // "000 ആയിരം"
+	0x17d717, // "0 ദശലക്ഷം"
+	0x17d618, // "00 ദശലക്ഷം"
+	0x17d519, // "000 ദശലക്ഷം"
+	0x24b714, // "0 ബില്യൺ"
+	0x24b615, // "00 ബില്യൺ"
+	0x24b516, // "000 ബില്യൺ"
+	0x9401a,  // "0 ട്രില്യൺ"
+	0x93f1b,  // "00 ട്രില്യൺ"
+	0x93e1c,  // "000 ട്രില്യൺ"
+	0x2d3409, // "0\u00a0мян"
+	0x2d330a, // "00\u00a0мян"
+	0x2d320b, // "000\u00a0мян"
+	0x2d4f09, // "0\u00a0сая"
+	0x2d4e0a, // "00\u00a0сая"
+	0x2d4d0b, // "000\u00a0сая"
+	0x2d6a0f, // "0\u00a0тэрбум"
+	0x2d6910, // "00\u00a0тэрбум"
+	0x2cd810, // "000\u00a0т'.'бум"
+	0x279211, // "0\u00a0их\u00a0наяд"
+	0x2ce811, // "00\u00a0и'.'наяд"
+	0x279013, // "000\u00a0их\u00a0наяд"
+	0x2cfb0c, // "0 мянга"
+	0x2cfa0d, // "00 мянга"
+	0x2cf90e, // "000 мянга"
+	0x2d0908, // "0 сая"
+	0x2d0809, // "00 сая"
+	0x2d070a, // "000 сая"
+	0x2d130e, // "0 тэрбум"
+	0x2d120f, // "00 тэрбум"
+	0x2d1110, // "000 тэрбум"
+	0x2d230f, // "0 их наяд"
+	0x2d2210, // "00 их наяд"
+	0x2d2111, // "000 их наяд"
+	0x2d340d, // "0\u00a0мян\u00a0¤"
+	0x2d330e, // "00\u00a0мян\u00a0¤"
+	0x2d320f, // "000\u00a0мян\u00a0¤"
+	0x2d4f0d, // "0\u00a0сая\u00a0¤"
+	0x2d4e0e, // "00\u00a0сая\u00a0¤"
+	0x2d4d0f, // "000\u00a0сая\u00a0¤"
+	0x2d6a13, // "0\u00a0тэрбум\u00a0¤"
+	0x2d6914, // "00\u00a0тэрбум\u00a0¤"
+	0x2d6815, // "000\u00a0тэрбум\u00a0¤"
+	0x279215, // "0\u00a0их\u00a0наяд\u00a0¤"
+	0x279116, // "00\u00a0их\u00a0наяд\u00a0¤"
+	0x279017, // "000\u00a0их\u00a0наяд\u00a0¤"
+	0x2d900b, // "¤\u00a0000ИН"
+	0x36106,  // "0\u00a0ह"
+	0x3dd07,  // "00\u00a0ह"
+	0x67a0f,  // "0\u00a0कोटी"
+	0x7bb10,  // "00\u00a0कोटी"
+	0x7de0f,  // "0\u00a0अब्ज"
+	0x7dd10,  // "00\u00a0अब्ज"
+	0xd440f,  // "0\u00a0खर्व"
+	0x12b210, // "00\u00a0खर्व"
+	0x12f30f, // "0\u00a0पद्म"
+	0x12f210, // "00\u00a0पद्म"
+	0x2d9c0e, // "0 खर्व"
+	0x2d9b0f, // "00 खर्व"
+	0x2dab0e, // "0 पद्म"
+	0x2daa0f, // "00 पद्म"
+	0x35f08,  // "¤0\u00a0ह"
+	0x230109, // "¤00\u00a0ह"
+	0x67811,  // "¤0\u00a0कोटी"
+	0x7b912,  // "¤00\u00a0कोटी"
+	0x9d611,  // "¤0\u00a0अब्ज"
+	0x7db12,  // "¤00\u00a0अब्ज"
+	0xd4211,  // "¤0\u00a0खर्व"
+	0x12b012, // "¤00\u00a0खर्व"
+	0x1ca011, // "¤0\u00a0पद्म"
+	0x12f012, // "¤00\u00a0पद्म"
+	0x2dfa02, // "0J"
+	0x2dfe03, // "00J"
+	0x2e0304, // "000J"
+	0x2dbb09, // "0 trilion"
+	0x2dba0a, // "00 trilion"
+	0x2db90b, // "000 trilion"
+	0x2df804, // "¤0J"
+	0x2dfc05, // "¤00J"
+	0x2e0106, // "¤000J"
+	0x334812, // "0\u00a0ထောင်"
+	0x101615, // "0\u00a0သောင်း"
+	0x2f1412, // "0\u00a0သိန်း"
+	0x2f4d0f, // "0\u00a0သန်း"
+	0x2e890f, // "0\u00a0ကုဋေ"
+	0x2e8810, // "00\u00a0ကုဋေ"
+	0x2ead0b, // "000\u00a0ဋေ"
+	0x2ec80e, // "ဋေ\u00a00\u00a0ထ"
+	0x2eea0e, // "ဋေ\u00a00\u00a0သ"
+	0x2f0c1a, // "ဋေ\u00a00\u00a0သိန်း"
+	0x2f4517, // "ဋေ\u00a00\u00a0သန်း"
+	0xb8312,  // "0\u00a0ကောဋိ"
+	0x2e0711, // "0 ထောင်"
+	0x2e2a14, // "0 သောင်း"
+	0x2e4b11, // "0 သိန်း"
+	0x2e690e, // "0 သန်း"
+	0x2e1b0e, // "0 ကုဋေ"
+	0x2e1a0f, // "00 ကုဋေ"
+	0x2e1910, // "000 ကုဋေ"
+	0x2e1811, // "0000 ကုဋေ"
+	0x2e1d21, // "ကုဋေ 0 သောင်း"
+	0x2e3e1e, // "ကုဋေ 0 သိန်း"
+	0x2e5c1b, // "ကုဋေ 0 သန်း"
+	0x2e7711, // "0 ကောဋိ"
+	0x334816, // "0\u00a0ထောင်\u00a0¤"
+	0x101619, // "0\u00a0သောင်း\u00a0¤"
+	0x2f1416, // "0\u00a0သိန်း\u00a0¤"
+	0x2f4d13, // "0\u00a0သန်း\u00a0¤"
+	0x2e8913, // "0\u00a0ကုဋေ\u00a0¤"
+	0x2e8814, // "00\u00a0ကုဋေ\u00a0¤"
+	0x2ead0f, // "000\u00a0ဋေ\u00a0¤"
+	0x2ec812, // "ဋေ\u00a00\u00a0ထ\u00a0¤"
+	0x2eea12, // "ဋေ\u00a00\u00a0သ\u00a0¤"
+	0x2f0c1e, // "ဋေ\u00a00\u00a0သိန်း\u00a0¤"
+	0x2f451b, // "ဋေ\u00a00\u00a0သန်း\u00a0¤"
+	0xb8316,  // "0\u00a0ကောဋိ\u00a0¤"
+	0x3de0f,  // "0\u00a0हजार"
+	0x3dd10,  // "00\u00a0हजार"
+	0x8040f,  // "0\u00a0करोड"
+	0x80310,  // "00\u00a0करोड"
+	0x1d590c, // "0\u00a0अरब"
+	0x1d580d, // "00\u00a0अरब"
+	0x1db30c, // "0\u00a0खरब"
+	0x1db20d, // "00\u00a0खरब"
+	0x1f190c, // "0\u00a0शंख"
+	0x1f180d, // "00\u00a0शंख"
+	0x2f7b0e, // "0 करोड"
+	0x2f7a0f, // "00 करोड"
+	0x2f7910, // "000 करोड"
+	0x2f8c0d, // "000 अरब"
+	0x2f9a0b, // "0 शंख"
+	0x2f990c, // "00 शंख"
+	0x2e9a13, // "¤\u00a00\u00a0हजार"
+	0x3d914,  // "¤\u00a000\u00a0हजार"
+	0x1d3510, // "¤\u00a00\u00a0लाख"
+	0x1cfa11, // "¤\u00a000\u00a0लाख"
+	0x9b413,  // "¤\u00a00\u00a0करोड"
+	0x7ff14,  // "¤\u00a000\u00a0करोड"
+	0x1d8f10, // "¤\u00a00\u00a0अरब"
+	0x1d5411, // "¤\u00a000\u00a0अरब"
+	0x263110, // "¤\u00a00\u00a0खरब"
+	0x1dae11, // "¤\u00a000\u00a0खरब"
+	0x2ac910, // "¤\u00a00\u00a0शंख"
+	0x1f1411, // "¤\u00a000\u00a0शंख"
+	0x2fa709, // "0 duizend"
+	0x2fa60a, // "00 duizend"
+	0x2fa50b, // "000 duizend"
+	0x323a0d, // "¤\u00a00\u00a0mln'.'"
+	0x24fb0e, // "¤\u00a000\u00a0mln'.'"
+	0x1abf0f, // "¤\u00a0000\u00a0mln'.'"
+	0x32500d, // "¤\u00a00\u00a0mld'.'"
+	0x37cd0e, // "¤\u00a000\u00a0mld'.'"
+	0x1c530f, // "¤\u00a0000\u00a0mld'.'"
+	0x385c0d, // "¤\u00a00\u00a0bln'.'"
+	0x39fa0e, // "¤\u00a000\u00a0bln'.'"
+	0x1cbe0f, // "¤\u00a0000\u00a0bln'.'"
+	0x2fe30a, // "0\u00a0mill'.'"
+	0x2fe20b, // "00\u00a0mill'.'"
+	0x2fe10c, // "000\u00a0mill'.'"
+	0x30010a, // "0\u00a0bill'.'"
+	0x30000b, // "00\u00a0bill'.'"
+	0x2fff0c, // "000\u00a0bill'.'"
+	0x2fb207, // "0 tusen"
+	0x2fb108, // "00 tusen"
+	0x2fb009, // "000 tusen"
+	0x2fbb0b, // "0 millionar"
+	0x2fba0c, // "00 millionar"
+	0x2fb90d, // "000 millionar"
+	0x2fc80c, // "0 milliardar"
+	0x2fc70d, // "00 milliardar"
+	0x2fc60e, // "000 milliardar"
+	0x2fd60b, // "0 billionar"
+	0x2fd50c, // "00 billionar"
+	0x2fd40d, // "000 billionar"
+	0x2fe30e, // "0\u00a0mill'.'\u00a0¤"
+	0x2fe20f, // "00\u00a0mill'.'\u00a0¤"
+	0x2fe110, // "000\u00a0mill'.'\u00a0¤"
+	0x30010e, // "0\u00a0bill'.'\u00a0¤"
+	0x30000f, // "00\u00a0bill'.'\u00a0¤"
+	0x2fff10, // "000\u00a0bill'.'\u00a0¤"
+	0x152406, // "Kuma 0"
+	0x5006,   // "kuma 0"
+	0x5007,   // "kuma 00"
+	0x5008,   // "kuma 000"
+	0x32f80c, // "miiliyoona 0"
+	0x32f80d, // "miiliyoona 00"
+	0x32f80e, // "miiliyoona 000"
+	0x23bc0c, // "biiliyoona 0"
+	0x23bc0d, // "biiliyoona 00"
+	0x23bc0e, // "biiliyoona 000"
+	0x19420e, // "tiriiliyoona 0"
+	0x19420f, // "tiriiliyoona 00"
+	0x194210, // "tiriiliyoona 000"
+	0x304204, // "0ହ"
+	0x304805, // "00ହ"
+	0x304f06, // "000ହ"
+	0x305707, // "0ନି"
+	0x306008, // "00ନି"
+	0x306a09, // "000ନି"
+	0x307507, // "0ବି"
+	0x307e08, // "00ବି"
+	0x308809, // "000ବି"
+	0x1d1a0d, // "0ଟ୍ରି"
+	0x1f370e, // "00ଟ୍ରି"
+	0x1f360f, // "000ଟ୍ରି"
+	0x301f0e, // "0 ହଜାର"
+	0x301e0f, // "00 ହଜାର"
+	0x301d10, // "000 ହଜାର"
+	0x302f11, // "0 ନିୟୁତ"
+	0x302e12, // "00 ନିୟୁତ"
+	0x302d13, // "000 ନିୟୁତ"
+	0xa5014,  // "0 ଶହକୋଟି"
+	0xa4f15,  // "00 ଶହକୋଟି"
+	0xa4e16,  // "000 ଶହକୋଟି"
+	0x9701a,  // "0 ଲକ୍ଷକୋଟି"
+	0x96f1b,  // "00 ଲକ୍ଷକୋଟି"
+	0x96e1c,  // "000 ଲକ୍ଷକୋଟି"
+	0x304006, // "¤0ହ"
+	0x304607, // "¤00ହ"
+	0x304d08, // "¤000ହ"
+	0x305509, // "¤0ନି"
+	0x305e0a, // "¤00ନି"
+	0x30680b, // "¤000ନି"
+	0x307309, // "¤0ବି"
+	0x307c0a, // "¤00ବି"
+	0x30860b, // "¤000ବି"
+	0x1d180f, // "¤0ଟ୍ରି"
+	0x2c7e10, // "¤00ଟ୍ରି"
+	0x1f3411, // "¤000ଟ୍ରି"
+	0x82712,  // "0\u00a0ਹਜ਼ਾਰ"
+	0x2d7d13, // "00\u00a0ਹਜ਼ਾਰ"
+	0x1d750c, // "0\u00a0ਲੱਖ"
+	0x1d740d, // "00\u00a0ਲੱਖ"
+	0x228e0f, // "0\u00a0ਕਰੋੜ"
+	0x228d10, // "00\u00a0ਕਰੋੜ"
+	0x5a90c,  // "0\u00a0ਅਰਬ"
+	0x1e490d, // "00\u00a0ਅਰਬ"
+	0x5c20c,  // "0\u00a0ਖਰਬ"
+	0x1edc0d, // "00\u00a0ਖਰਬ"
+	0x9970c,  // "0\u00a0ਨੀਲ"
+	0x1ef80d, // "00\u00a0ਨੀਲ"
+	0x309211, // "0 ਹਜ਼ਾਰ"
+	0x309112, // "00 ਹਜ਼ਾਰ"
+	0x30a40b, // "0 ਲੱਖ"
+	0x30a30c, // "00 ਲੱਖ"
+	0x30b00e, // "0 ਕਰੋੜ"
+	0x30af0f, // "00 ਕਰੋੜ"
+	0x30bf0b, // "0 ਅਰਬ"
+	0x30be0c, // "00 ਅਰਬ"
+	0x30cb0b, // "0 ਖਰਬ"
+	0x30ca0c, // "00 ਖਰਬ"
+	0x30d70b, // "0 ਨੀਲ"
+	0x30d60c, // "00 ਨੀਲ"
+	0x82514,  // "¤0\u00a0ਹਜ਼ਾਰ"
+	0x2d7b15, // "¤00\u00a0ਹਜ਼ਾਰ"
+	0x3d3f0e, // "¤0\u00a0ਲੱਖ"
+	0x1d720f, // "¤00\u00a0ਲੱਖ"
+	0x259411, // "¤0\u00a0ਕਰੋੜ"
+	0x228b12, // "¤00\u00a0ਕਰੋੜ"
+	0x5a70e,  // "¤0\u00a0ਅਰਬ"
+	0x1e470f, // "¤00\u00a0ਅਰਬ"
+	0x5c00e,  // "¤0\u00a0ਖਰਬ"
+	0x1eda0f, // "¤00\u00a0ਖਰਬ"
+	0x9950e,  // "¤0\u00a0ਨੀਲ"
+	0x1ef60f, // "¤00\u00a0ਨੀਲ"
+	0x30e409, // "0 Taúzan"
+	0x30e30a, // "00 Taúzan"
+	0x30e20b, // "000 Taúzan"
+	0x30ef0b, // "0 Míliọn"
+	0x30ee0c, // "00 Míliọn"
+	0x30ed0d, // "000 Míliọn"
+	0x30fc0b, // "0 Bíliọn"
+	0x30fb0c, // "00 Bíliọn"
+	0x30fa0d, // "000 Bíliọn"
+	0x31090c, // "0 Tríliọn"
+	0x31080d, // "00 Tríliọn"
+	0x31070e, // "000 Tríliọn"
+	0x311709, // "0 tysiąc"
+	0x31170a, // "0 tysiące"
+	0x31230a, // "0 tysięcy"
+	0x312f0a, // "0 tysiąca"
+	0x31160a, // "00 tysiąc"
+	0x31160b, // "00 tysiące"
+	0x31220b, // "00 tysięcy"
+	0x312e0b, // "00 tysiąca"
+	0x31150b, // "000 tysiąc"
+	0x31150c, // "000 tysiące"
+	0x31210c, // "000 tysięcy"
+	0x312d0c, // "000 tysiąca"
+	0x31460b, // "0 milionów"
+	0x313a0a, // "00 miliony"
+	0x31450c, // "00 milionów"
+	0x31390b, // "000 miliony"
+	0x31440d, // "000 milionów"
+	0x31530c, // "0 miliardów"
+	0x31520d, // "00 miliardów"
+	0x31600b, // "00 miliarda"
+	0x31510e, // "000 miliardów"
+	0x315f0c, // "000 miliarda"
+	0x31780b, // "0 bilionów"
+	0x316c0a, // "00 biliony"
+	0x31770c, // "00 bilionów"
+	0x316b0b, // "000 biliony"
+	0x31760d, // "000 bilionów"
+	0x31850a, // "0\u00a0bln\u00a0¤"
+	0x31840b, // "00\u00a0bln\u00a0¤"
+	0x31830c, // "000\u00a0bln\u00a0¤"
+	0x319c09, // "0\u00a0زره"
+	0x319b0a, // "00\u00a0زره"
+	0x319a0b, // "000\u00a0زره"
+	0x16a011, // "0\u00a0میلیونه"
+	0x169f12, // "00\u00a0میلیونه"
+	0x169e13, // "000\u00a0میلیونه"
+	0x31a708, // "0 زره"
+	0x31a609, // "00 زره"
+	0x31a50a, // "000 زره"
+	0x31b110, // "0 میلیونه"
+	0x31b011, // "00 میلیونه"
+	0x31af12, // "000 میلیونه"
+	0x31c310, // "0 بیلیونه"
+	0x31c211, // "00 بیلیونه"
+	0x31c112, // "000 بیلیونه"
+	0x31d512, // "0 ټریلیونه"
+	0x31d413, // "00 ټریلیونه"
+	0x31d314, // "000 ټریلیونه"
+	0x31e90a, // "0 milhões"
+	0x31e80b, // "00 milhões"
+	0x31e70c, // "000 milhões"
+	0x31f50a, // "0 bilhões"
+	0x31f40b, // "00 bilhões"
+	0x31f30c, // "000 bilhões"
+	0x32010b, // "0 trilhões"
+	0x32000c, // "00 trilhões"
+	0x31ff0d, // "000 trilhões"
+	0x323305, // "0\u00a0mM"
+	0x323206, // "00\u00a0mM"
+	0x323107, // "000\u00a0mM"
+	0x320e0e, // "0 mil milhões"
+	0x320d0f, // "00 mil milhões"
+	0x320c10, // "000 mil milhões"
+	0x321c09, // "0 bilião"
+	0x32270a, // "0 biliões"
+	0x32260b, // "00 biliões"
+	0x32250c, // "000 biliões"
+	0x323309, // "0\u00a0mM\u00a0¤"
+	0x32320a, // "00\u00a0mM\u00a0¤"
+	0x32310b, // "000\u00a0mM\u00a0¤"
+	0x324909, // "0\u00a0Bi\u00a0¤"
+	0x32480a, // "00\u00a0Bi\u00a0¤"
+	0x32470b, // "000\u00a0Bi\u00a0¤"
+	0x1a4c0b, // "000 millón"
+	0x325d0a, // "0 trillón"
+	0x326705, // "¤0MM"
+	0x326c06, // "¤00MM"
+	0x327207, // "¤000MM"
+	0x32790b, // "¤0M'.'M'.'"
+	0x231a0c, // "¤00M'.'M'.'"
+	0x38720d, // "¤000M'.'M'.'"
+	0x162809, // "0\u00a0miu'.'"
+	0x16270a, // "00\u00a0miu'.'"
+	0x388a0b, // "000\u00a0miu'.'"
+	0x32ce09, // "0\u00a0biu'.'"
+	0x32d90a, // "00\u00a0biu'.'"
+	0x16050c, // "000T\u00a0biu'.'"
+	0x3e160b, // "000\u00a0biu'.'"
+	0x328609, // "0 milliun"
+	0x32860a, // "0 milliuns"
+	0x32850b, // "00 milliuns"
+	0x32840c, // "000 milliuns"
+	0x2fc80b, // "0 milliarda"
+	0x32920c, // "0 milliardas"
+	0x32910d, // "00 milliardas"
+	0x32900e, // "000 milliardas"
+	0x32a009, // "0 billiun"
+	0x32a00a, // "0 billiuns"
+	0x329f0b, // "00 billiuns"
+	0x329e0c, // "000 billiuns"
+	0x32aa0b, // "¤0\u00a0miu'.'"
+	0x16250c, // "¤00\u00a0miu'.'"
+	0x38880d, // "¤000\u00a0miu'.'"
+	0x32b50b, // "¤0\u00a0mia'.'"
+	0x32c00c, // "¤00\u00a0mia'.'"
+	0x3ded0d, // "¤000\u00a0mia'.'"
+	0x32cc0b, // "¤0\u00a0biu'.'"
+	0x32d70c, // "¤00\u00a0biu'.'"
+	0x16030e, // "¤000T\u00a0biu'.'"
+	0x3e140d, // "¤000\u00a0biu'.'"
+	0x28ae0a, // "0\u00a0tril'.'"
+	0x28ad0b, // "00\u00a0tril'.'"
+	0x28ac0c, // "000\u00a0tril'.'"
+	0x32e505, // "0 mie"
+	0x32ec05, // "0 mii"
+	0x32f308, // "0 de mii"
+	0x32e406, // "00 mie"
+	0x32eb06, // "00 mii"
+	0x32f209, // "00 de mii"
+	0x32e307, // "000 mie"
+	0x32ea07, // "000 mii"
+	0x32f10a, // "000 de mii"
+	0x33210a, // "0 milioane"
+	0x332d0d, // "0 de milioane"
+	0x33200b, // "00 milioane"
+	0x332c0e, // "00 de milioane"
+	0x331f0c, // "000 milioane"
+	0x332b0f, // "000 de milioane"
+	0x33750a, // "0 miliarde"
+	0x33810d, // "0 de miliarde"
+	0x33740b, // "00 miliarde"
+	0x33800e, // "00 de miliarde"
+	0x33730c, // "000 miliarde"
+	0x337f0f, // "000 de miliarde"
+	0x33b30b, // "0 trilioane"
+	0x33c00e, // "0 de trilioane"
+	0x33b20c, // "00 trilioane"
+	0x33bf0f, // "00 de trilioane"
+	0x33b10d, // "000 trilioane"
+	0x33be10, // "000 de trilioane"
+	0x154508, // "0\u00a0K\u00a0¤"
+	0x154409, // "00\u00a0K\u00a0¤"
+	0x15430a, // "000\u00a0K\u00a0¤"
+	0x28ae0e, // "0\u00a0tril'.'\u00a0¤"
+	0x28ad0f, // "00\u00a0tril'.'\u00a0¤"
+	0x28ac10, // "000\u00a0tril'.'\u00a0¤"
+	0x33f50e, // "0 тысячи"
+	0x33f40f, // "00 тысячи"
+	0x33f310, // "000 тысячи"
+	0x340512, // "0 миллиона"
+	0xaac14,  // "0 миллионов"
+	0x340413, // "00 миллиона"
+	0xaab15,  // "00 миллионов"
+	0x340314, // "000 миллиона"
+	0xaaa16,  // "000 миллионов"
+	0x33df14, // "0 миллиарда"
+	0x2c3616, // "0 миллиардов"
+	0x33de15, // "00 миллиарда"
+	0x2c3517, // "00 миллиардов"
+	0x33dd16, // "000 миллиарда"
+	0x2c3418, // "000 миллиардов"
+	0x339d14, // "0 триллиона"
+	0x368e16, // "0 триллионов"
+	0x339c15, // "00 триллиона"
+	0x368d17, // "00 триллионов"
+	0x339b16, // "000 триллиона"
+	0x368c18, // "000 триллионов"
+	0x34410c, // "0\u00a0тыһ'.'"
+	0x34400d, // "00\u00a0тыһ'.'"
+	0x343f0e, // "000\u00a0тыһ'.'"
+	0x346209, // "0\u00a0мөл"
+	0x34610a, // "00\u00a0мөл"
+	0x34600b, // "000\u00a0мөл"
+	0x341912, // "0 тыһыынча"
+	0x341813, // "00 тыһыынча"
+	0x341714, // "000 тыһыынча"
+	0x342d12, // "0 мөлүйүөн"
+	0x342c13, // "00 мөлүйүөн"
+	0x342b14, // "000 мөлүйүөн"
+	0x344110, // "0\u00a0тыһ'.'\u00a0¤"
+	0x344011, // "00\u00a0тыһ'.'\u00a0¤"
+	0x343f12, // "000\u00a0тыһ'.'\u00a0¤"
+	0x34620d, // "0\u00a0мөл\u00a0¤"
+	0x34610e, // "00\u00a0мөл\u00a0¤"
+	0x34600f, // "000\u00a0мөл\u00a0¤"
+	0x335c17, // "¤0\u00a0ᱜᱮᱞᱥᱟᱭ"
+	0x4af19,  // "¤\u00a00\u00a0ᱜᱮᱞᱥᱟᱭ"
+	0x2f5e1b, // "¤\u00a0000\u00a0ᱜᱮᱞᱥᱟᱭ"
+	0x349d07, // "0\u00a0mìg"
+	0x349c08, // "00\u00a0mìg"
+	0x349b09, // "000\u00a0mìg"
+	0x348808, // "0 mìgia"
+	0x348709, // "00 mìgia"
+	0x34860a, // "000 mìgia"
+	0xe830a,  // "0 millione"
+	0x347b0b, // "0 milliardu"
+	0x348813, // "0 mìgia milliardos"
+	0x348714, // "00 mìgia milliardos"
+	0x348615, // "000 mìgia milliardos"
+	0x349d0b, // "0\u00a0mìg\u00a0¤"
+	0x349c0c, // "00\u00a0mìg\u00a0¤"
+	0x349b0d, // "000\u00a0mìg\u00a0¤"
+	0x34b80b, // "0 migghiaru"
+	0x34c309, // "0 miliuni"
+	0x34ce09, // "0 miliuna"
+	0x34cd0a, // "00 miliuna"
+	0x34cc0b, // "000 miliuna"
+	0x34d70a, // "0 miliardu"
+	0x34e109, // "0 biliuni"
+	0x34ec09, // "0 biliuna"
+	0x34eb0a, // "00 biliuna"
+	0x34ea0b, // "000 biliuna"
+	0x255e0b, // "0\u00a0ملين"
+	0x25b90c, // "00\u00a0ملين"
+	0x25b80d, // "000\u00a0ملين"
+	0x257a0b, // "0\u00a0بلين"
+	0x2b550c, // "00\u00a0بلين"
+	0x2b540d, // "000\u00a0بلين"
+	0x1a810d, // "0\u00a0ٽرلين"
+	0x26150e, // "00\u00a0ٽرلين"
+	0x26140f, // "000\u00a0ٽرلين"
+	0x34f60a, // "0 ھزار"
+	0x34f50b, // "00 ھزار"
+	0x35020a, // "0 ملين"
+	0x35010b, // "00 ملين"
+	0x35000c, // "000 ملين"
+	0x350e0a, // "0 بلين"
+	0x350d0b, // "00 بلين"
+	0x350c0c, // "000 بلين"
+	0x351a0c, // "0 ٽرلين"
+	0x35190d, // "00 ٽرلين"
+	0x35180e, // "000 ٽرلين"
+	0x16340f, // "¤\u00a00\u00a0هزار"
+	0x164610, // "¤\u00a000\u00a0هزار"
+	0x165911, // "¤\u00a0000\u00a0هزار"
+	0x255a0f, // "¤\u00a00\u00a0ملين"
+	0x2fef10, // "¤\u00a000\u00a0ملين"
+	0x25b411, // "¤\u00a0000\u00a0ملين"
+	0x25760f, // "¤\u00a00\u00a0بلين"
+	0x300d10, // "¤\u00a000\u00a0بلين"
+	0x2b5011, // "¤\u00a0000\u00a0بلين"
+	0x1a7d11, // "¤\u00a00\u00a0ٽرلين"
+	0x2aa912, // "¤\u00a000\u00a0ٽرلين"
+	0x261013, // "¤\u00a0000\u00a0ٽرلين"
+	0x352805, // "0\u00a0dt"
+	0x352706, // "00\u00a0dt"
+	0x352607, // "000\u00a0dt"
+	0x386b05, // "0\u00a0mn"
+	0x386a06, // "00\u00a0mn"
+	0x386907, // "000\u00a0mn"
+	0x388105, // "0\u00a0md"
+	0x388006, // "00\u00a0md"
+	0x387f07, // "000\u00a0md"
+	0x352f08, // "0 duhát"
+	0x35390a, // "0 duháhat"
+	0x352e09, // "00 duhát"
+	0x35380b, // "00 duháhat"
+	0x352d0a, // "000 duhát"
+	0x35370c, // "000 duháhat"
+	0x354509, // "0 miljona"
+	0x35450a, // "0 miljonat"
+	0x35440a, // "00 miljona"
+	0x35440b, // "00 miljonat"
+	0x35430b, // "000 miljona"
+	0x35430c, // "000 miljonat"
+	0x355109, // "0 biljona"
+	0x35510a, // "0 biljonat"
+	0x35500a, // "00 biljona"
+	0x35500b, // "00 biljonat"
+	0x354f0b, // "000 biljona"
+	0x354f0c, // "000 biljonat"
+	0x355d04, // "0 dt"
+	0x355c05, // "00 dt"
+	0x355b06, // "000 dt"
+	0x356b04, // "0 mn"
+	0x356a05, // "00 mn"
+	0x356906, // "000 mn"
+	0x35710b, // "0 miljárda"
+	0x35710c, // "0 miljárdat"
+	0x35700d, // "00 miljárdat"
+	0x357e05, // "00 md"
+	0x356f0e, // "000 miljárdat"
+	0x357d06, // "000 md"
+	0x35850b, // "0 biljovdna"
+	0x359304, // "0 bn"
+	0x35850c, // "0 biljovdnat"
+	0x35840d, // "00 biljovdnat"
+	0x359205, // "00 bn"
+	0x35830e, // "000 biljovdnat"
+	0x359106, // "000 bn"
+	0x118a0e, // "0 ႁဵင်"
+	0x10f914, // "0 မိုၼ်ႇ"
+	0x121a0e, // "0 သႅၼ်"
+	0x13fc11, // "0 လၢၼ်ႉ"
+	0x13fb12, // "00 လၢၼ်ႉ"
+	0x13fa13, // "000 လၢၼ်ႉ"
+	0x118a1d, // "0 ႁဵင်လၢၼ်ႉ"
+	0x10f923, // "0 မိုၼ်ႇလၢၼ်ႉ"
+	0x121a1d, // "0 သႅၼ်လၢၼ်ႉ"
+	0x13fc20, // "0 လၢၼ်ႉလၢၼ်ႉ"
+	0x13fb21, // "00 လၢၼ်ႉလၢၼ်ႉ"
+	0x13fa22, // "000 လၢၼ်ႉလၢၼ်ႉ"
+	0x366b04, // "ද0"
+	0x366b05, // "ද00"
+	0x366b06, // "ද000"
+	0x368607, // "මි0"
+	0x368608, // "මි00"
+	0x368609, // "මි000"
+	0x36a607, // "බි0"
+	0x36a608, // "බි00"
+	0x36a609, // "බි000"
+	0x131610, // "ට්\u200dරි0"
+	0x131611, // "ට්\u200dරි00"
+	0x131612, // "ට්\u200dරි000"
+	0x35970b, // "දහස 0"
+	0x35970c, // "දහස 00"
+	0x35970d, // "දහස 000"
+	0x35bd14, // "මිලියන 0"
+	0x35bd15, // "මිලියන 00"
+	0x35bd16, // "මිලියන 000"
+	0x35f314, // "බිලියන 0"
+	0x35f315, // "බිලියන 00"
+	0x35f316, // "බිලියන 000"
+	0x36281d, // "ට්\u200dරිලියන 0"
+	0x36281e, // "ට්\u200dරිලියන 00"
+	0x36281f, // "ට්\u200dරිලියන 000"
+	0x366906, // "¤ද0"
+	0x366907, // "¤ද00"
+	0x366908, // "¤ද000"
+	0x368409, // "¤මි0"
+	0x36840a, // "¤මි00"
+	0x36840b, // "¤මි000"
+	0x36a409, // "¤බි0"
+	0x36a40a, // "¤බි00"
+	0x36a40b, // "¤බි000"
+	0x131412, // "¤ට්\u200dරි0"
+	0x131413, // "¤ට්\u200dරි00"
+	0x131414, // "¤ට්\u200dරි000"
+	0x36c609, // "0 tisíca"
+	0x36c50a, // "00 tisíca"
+	0x36c40b, // "000 tisíca"
+	0x36cf09, // "0 milión"
+	0x36cf0a, // "0 milióny"
+	0x36e80a, // "0 milióna"
+	0x36db0b, // "0 miliónov"
+	0x36da0c, // "00 miliónov"
+	0x36e70b, // "00 milióna"
+	0x36d90d, // "000 miliónov"
+	0x36e60c, // "000 milióna"
+	0x36f40a, // "0 miliárd"
+	0x36f30b, // "00 miliárd"
+	0x36f20c, // "000 miliárd"
+	0x36fe09, // "0 bilión"
+	0x36fe0a, // "0 bilióny"
+	0x37170a, // "0 bilióna"
+	0x370a0b, // "0 biliónov"
+	0x37090c, // "00 biliónov"
+	0x37160b, // "00 bilióna"
+	0x37080d, // "000 biliónov"
+	0x37150c, // "000 bilióna"
+	0x372308, // "0 tisoč"
+	0x372209, // "00 tisoč"
+	0x37210a, // "000 tisoč"
+	0x2a0609, // "0 milijon"
+	0x2a060a, // "0 milijona"
+	0x372d0a, // "0 milijoni"
+	0x37390b, // "0 milijonov"
+	0x2a050a, // "00 milijon"
+	0x2a050b, // "00 milijona"
+	0x37380c, // "00 milijonov"
+	0x2a040b, // "000 milijon"
+	0x2a040c, // "000 milijona"
+	0x372b0c, // "000 milijoni"
+	0x37370d, // "000 milijonov"
+	0xb6c0a,  // "0 milijard"
+	0xb6b0b,  // "00 milijard"
+	0xb6a0c,  // "000 milijard"
+	0x374609, // "0 bilijon"
+	0x37460a, // "0 bilijona"
+	0x37520a, // "0 bilijoni"
+	0x375e0b, // "0 bilijonov"
+	0x37450a, // "00 bilijon"
+	0x37450b, // "00 bilijona"
+	0x37510b, // "00 bilijoni"
+	0x375d0c, // "00 bilijonov"
+	0x37440b, // "000 bilijon"
+	0x37440c, // "000 bilijona"
+	0x37500c, // "000 bilijoni"
+	0x375c0d, // "000 bilijonov"
+	0x376b0b, // "0 tuhháát"
+	0x376a0c, // "00 tuhháát"
+	0x37690d, // "000 tuhháát"
+	0x377809, // "0 miljovn"
+	0x37770a, // "00 miljovn"
+	0x37760b, // "000 miljovn"
+	0x378309, // "0 biljovn"
+	0x37820a, // "00 biljovn"
+	0x37810b, // "000 biljovn"
+	0x378c05, // "0 kun"
+	0x379305, // "0 Kun"
+	0x379206, // "00 Kun"
+	0x379107, // "000 Kun"
+	0x379a08, // "0 Milyan"
+	0x379909, // "00 Milyan"
+	0x37980a, // "000 Milyan"
+	0x37a408, // "0 Bilyan"
+	0x37a309, // "00 Bilyan"
+	0x37a20a, // "000 Bilyan"
+	0x37ae0a, // "0 Tirilyan"
+	0x37ad0b, // "00 Tirilyan"
+	0x37ac0c, // "000 Tirilyan"
+	0x37c308, // "0\u00a0mijë"
+	0x37c209, // "00\u00a0mijë"
+	0x37c10a, // "000\u00a0mijë"
+	0x37ba07, // "0 mijë"
+	0x37b908, // "00 mijë"
+	0x37b809, // "000 mijë"
+	0x37c30c, // "0\u00a0mijë\u00a0¤"
+	0x37c20d, // "00\u00a0mijë\u00a0¤"
+	0x37c10e, // "000\u00a0mijë\u00a0¤"
+	0x380f0c, // "0\u00a0хиљ'.'"
+	0x380e0d, // "00\u00a0хиљ'.'"
+	0x380d0e, // "000\u00a0хиљ'.'"
+	0x2c050e, // "000\u00a0мил'.'"
+	0x37dd0e, // "0 хиљада"
+	0x37ed0e, // "0 хиљаде"
+	0x37dc0f, // "00 хиљада"
+	0x37ec0f, // "00 хиљаде"
+	0x37db10, // "000 хиљада"
+	0x37eb10, // "000 хиљаде"
+	0x3fbf14, // "0 милијарде"
+	0x3fbe15, // "00 милијарде"
+	0x3fbd16, // "000 милијарде"
+	0x37fd10, // "0 билиона"
+	0x37fc11, // "00 билиона"
+	0x37fb12, // "000 билиона"
+	0x380f10, // "0\u00a0хиљ'.'\u00a0¤"
+	0x380e11, // "00\u00a0хиљ'.'\u00a0¤"
+	0x380d12, // "000\u00a0хиљ'.'\u00a0¤"
+	0x385505, // "0\u00a0tn"
+	0x385406, // "00\u00a0tn"
+	0x385307, // "000\u00a0tn"
+	0x38300a, // "0 miljoner"
+	0x158e09, // "00 miljon"
+	0x382f0b, // "00 miljoner"
+	0x382e0c, // "000 miljoner"
+	0x383c0b, // "0 miljarder"
+	0x383b0c, // "00 miljarder"
+	0x383a0d, // "000 miljarder"
+	0x355108, // "0 biljon"
+	0x38490a, // "0 biljoner"
+	0x38480b, // "00 biljoner"
+	0x38470c, // "000 biljoner"
+	0x385509, // "0\u00a0tn\u00a0¤"
+	0x38540a, // "00\u00a0tn\u00a0¤"
+	0x38530b, // "000\u00a0tn\u00a0¤"
+	0x386b09, // "0\u00a0mn\u00a0¤"
+	0x386a0a, // "00\u00a0mn\u00a0¤"
+	0x38690b, // "000\u00a0mn\u00a0¤"
+	0x388109, // "0\u00a0md\u00a0¤"
+	0x38800a, // "00\u00a0md\u00a0¤"
+	0x387f0b, // "000\u00a0md\u00a0¤"
+	0x333910, // "elfu\u00a00;elfu\u00a0-0"
+	0x33cd12, // "elfu\u00a000;elfu\u00a0-00"
+	0x13e914, // "elfu\u00a0000;elfu\u00a0-000"
+	0x28c708, // "00M;-00M"
+	0x2bd60a, // "000M;-000M"
+	0xaf06,   // "0B;-0B"
+	0x5f208,  // "00B;-00B"
+	0x2c230a, // "000B;-000B"
+	0x34b206, // "0T;-0T"
+	0x61408,  // "00T;-00T"
+	0x2cac0a, // "000T;-000T"
+	0xb760e,  // "elfu 0;elfu -0"
+	0x338d10, // "elfu 00;elfu -00"
+	0x404212, // "elfu 000;elfu -000"
+	0x1fa714, // "milioni 0;milioni -0"
+	0xa3a16,  // "milioni 00;milioni -00"
+	0x215718, // "milioni 000;milioni -000"
+	0x23eb14, // "bilioni 0;bilioni -0"
+	0xa9616,  // "bilioni 00;bilioni -00"
+	0x3cfa18, // "bilioni 000;bilioni -000"
+	0x243e16, // "trilioni 0;trilioni -0"
+	0x249f18, // "trilioni 00;trilioni -00"
+	0x2dbd1a, // "trilioni 000;trilioni -000"
+	0x246818, // "¤\u00a0elfu\u00a00;¤\u00a0elfu\u00a0-0"
+	0x87b1a,  // "¤\u00a0elfu\u00a000;¤\u00a0elfu\u00a0-00"
+	0x11a1c,  // "¤\u00a0elfu\u00a0000;¤\u00a0elfu\u00a0-000"
+	0x17c00e, // "¤\u00a00M;¤\u00a0-0M"
+	0x28ba10, // "¤\u00a000M;¤\u00a0-00M"
+	0x2bc812, // "¤\u00a0000M;¤\u00a0-000M"
+	0xa30e,   // "¤\u00a00B;¤\u00a0-0B"
+	0x5e510,  // "¤\u00a000B;¤\u00a0-00B"
+	0x2c1512, // "¤\u00a0000B;¤\u00a0-000B"
+	0x34a60e, // "¤\u00a00T;¤\u00a0-0T"
+	0x60710,  // "¤\u00a000T;¤\u00a0-00T"
+	0x2c9e12, // "¤\u00a0000T;¤\u00a0-000T"
+	0x11e07,  // "elfu\u00a00"
+	0x11e08,  // "elfu\u00a000"
+	0x11e09,  // "elfu\u00a0000"
+	0x232c02, // "M0"
+	0x232c03, // "M00"
+	0x232c04, // "M000"
+	0x5f902,  // "B0"
+	0x5f903,  // "B00"
+	0x5f904,  // "B000"
+	0x1d402,  // "T0"
+	0x1d403,  // "T00"
+	0x1d404,  // "T000"
+	0x338d07, // "elfu 00"
+	0x404208, // "elfu 000"
+	0xa3a09,  // "milioni 0"
+	0xa3a0a,  // "milioni 00"
+	0x21570b, // "milioni 000"
+	0xa9609,  // "bilioni 0"
+	0xa960a,  // "bilioni 00"
+	0x3cfa0b, // "bilioni 000"
+	0x243e0a, // "trilioni 0"
+	0x249f0b, // "trilioni 00"
+	0x2dbd0c, // "trilioni 000"
+	0x11a0b,  // "¤\u00a0elfu\u00a00"
+	0x11a0c,  // "¤\u00a0elfu\u00a000"
+	0x11a0d,  // "¤\u00a0elfu\u00a0000"
+	0x389506, // "¤\u00a0M0"
+	0x389507, // "¤\u00a0M00"
+	0x389508, // "¤\u00a0M000"
+	0x38b006, // "¤\u00a0B0"
+	0x38b007, // "¤\u00a0B00"
+	0x38b008, // "¤\u00a0B000"
+	0x38cb06, // "¤\u00a0T0"
+	0x38cb07, // "¤\u00a0T00"
+	0x38cb08, // "¤\u00a0T000"
+	0x152b14, // "0 ஆயிரம்"
+	0x152a15, // "00 ஆயிரம்"
+	0x152916, // "000 ஆயிரம்"
+	0x1661d,  // "0 மில்லியன்"
+	0x1651e,  // "00 மில்லியன்"
+	0x1641f,  // "000 மில்லியன்"
+	0x20621d, // "0 பில்லியன்"
+	0x20611e, // "00 பில்லியன்"
+	0x20601f, // "000 பில்லியன்"
+	0x364623, // "0 டிரில்லியன்"
+	0x364524, // "00 டிரில்லியன்"
+	0x364425, // "000 டிரில்லியன்"
+	0x390607, // "0వే"
+	0x390f08, // "00వే"
+	0x391909, // "000వే"
+	0x392407, // "0మి"
+	0x392d08, // "00మి"
+	0x393709, // "000మి"
+	0x394207, // "0బి"
+	0x394b08, // "00బి"
+	0x395509, // "000బి"
+	0x2dc0d,  // "0ట్రి"
+	0x2db0e,  // "00ట్రి"
+	0x2da0f,  // "000ట్రి"
+	0x38e60e, // "0 వేయి"
+	0x38f60e, // "0 వేలు"
+	0x38f50f, // "00 వేలు"
+	0x38f410, // "000 వేలు"
+	0x203017, // "0 మిలియన్"
+	0x20301d, // "0 మిలియన్లు"
+	0x202f1e, // "00 మిలియన్లు"
+	0x202e1f, // "000 మిలియన్లు"
+	0x1fff17, // "0 బిలియన్"
+	0x1fff1d, // "0 బిలియన్లు"
+	0x1ffe1e, // "00 బిలియన్లు"
+	0x1ffd1f, // "000 బిలియన్లు"
+	0x1351d,  // "0 ట్రిలియన్"
+	0x13523,  // "0 ట్రిలియన్లు"
+	0x13424,  // "00 ట్రిలియన్లు"
+	0x13325,  // "000 ట్రిలియన్లు"
+	0x390409, // "¤0వే"
+	0x390d0a, // "¤00వే"
+	0x39170b, // "¤000వే"
+	0x392209, // "¤0మి"
+	0x392b0a, // "¤00మి"
+	0x39350b, // "¤000మి"
+	0x394009, // "¤0బి"
+	0x39490a, // "¤00బి"
+	0x39530b, // "¤000బి"
+	0x25e30f, // "¤0ట్రి"
+	0xbd310,  // "¤00ట్రి"
+	0x2d811,  // "¤000ట్రి"
+	0x396e0c, // "0\u00a0ҳзр'.'"
+	0x396d0d, // "00\u00a0ҳзр'.'"
+	0x396c0e, // "000\u00a0ҳзр'.'"
+	0x39600c, // "0 ҳазор"
+	0x395f0d, // "00 ҳазор"
+	0x395e0e, // "000 ҳазор"
+	0x396e10, // "0\u00a0ҳзр'.'\u00a0¤"
+	0x396d11, // "00\u00a0ҳзр'.'\u00a0¤"
+	0x396c12, // "000\u00a0ҳзр'.'\u00a0¤"
+	0x1fba0b, // "0 พัน"
+	0xfb311,  // "0 หมื่น"
+	0x23fe0b, // "0 แสน"
+	0x35a30e, // "0 ล้าน"
+	0x35a20f, // "00 ล้าน"
+	0x35a110, // "000 ล้าน"
+	0x1fba17, // "0 พันล้าน"
+	0xfb31d,  // "0 หมื่นล้าน"
+	0x23fe17, // "0 แสนล้าน"
+	0x35a31a, // "0 ล้านล้าน"
+	0x35a21b, // "00 ล้านล้าน"
+	0x35a11c, // "000 ล้านล้าน"
+	0x39cc06, // "0\u00a0ሽ"
+	0x39d407, // "00\u00a0ሽ"
+	0x39dd08, // "000\u00a0ሽ"
+	0x398f08, // "0 ሽሕ"
+	0x398e09, // "00 ሽሕ"
+	0x398d0a, // "000 ሽሕ"
+	0x39990e, // "0 ሚልዮን"
+	0x39980f, // "00 ሚልዮን"
+	0x399710, // "000 ሚልዮን"
+	0x39a90e, // "0 ቢልዮን"
+	0x39a80f, // "00 ቢልዮን"
+	0x39a710, // "000 ቢልዮን"
+	0x39b911, // "0 ትሪልዮን"
+	0x39b812, // "00 ትሪልዮን"
+	0x39b713, // "000 ትሪልዮን"
+	0x39ca08, // "¤0\u00a0ሽ"
+	0x39d209, // "¤00\u00a0ሽ"
+	0x39db0a, // "¤000\u00a0ሽ"
+	0x39f008, // "0\u00a0müň"
+	0x39ef09, // "00\u00a0müň"
+	0x39ee0a, // "000\u00a0müň"
+	0x39e707, // "0 müň"
+	0x39e608, // "00 müň"
+	0x39e509, // "000 müň"
+	0x39f00c, // "0\u00a0müň\u00a0¤"
+	0x39ef0d, // "00\u00a0müň\u00a0¤"
+	0x39ee0e, // "000\u00a0müň\u00a0¤"
+	0x3a3302, // "0a"
+	0x3a5f02, // "0P"
+	0x3a6503, // "00P"
+	0x3a6c04, // "000P"
+	0x3a0805, // "0 afe"
+	0x3a0d06, // "0 mano"
+	0x3a1306, // "0 kilu"
+	0x3a1b09, // "0 piliona"
+	0x3a1a0a, // "00 piliona"
+	0x3a190b, // "000 piliona"
+	0x3a2609, // "0 tiliona"
+	0x3a250a, // "00 tiliona"
+	0x3a240b, // "000 tiliona"
+	0x3a2f06, // "¤\u00a00a"
+	0x3a3506, // "¤\u00a00m"
+	0x3a5506, // "¤\u00a00k"
+	0x3a5b06, // "¤\u00a00P"
+	0x3a6107, // "¤\u00a000P"
+	0x3a6808, // "¤\u00a0000P"
+	0x3a7905, // "0\u00a0Mn"
+	0x3a8006, // "00\u00a0Mn"
+	0x3a8807, // "000\u00a0Mn"
+	0xc4d05,  // "0\u00a0Mr"
+	0xc4c06,  // "00\u00a0Mr"
+	0xc4b07,  // "000\u00a0Mr"
+	0x3ab905, // "0\u00a0Tn"
+	0x3ac006, // "00\u00a0Tn"
+	0x3ac807, // "000\u00a0Tn"
+	0x3a7205, // "0 bin"
+	0x3a7106, // "00 bin"
+	0x3a7007, // "000 bin"
+	0x3a7707, // "¤0\u00a0Mn"
+	0x3a7e08, // "¤00\u00a0Mn"
+	0x3a8609, // "¤000\u00a0Mn"
+	0x3a8f07, // "¤0\u00a0Mr"
+	0x3a9608, // "¤00\u00a0Mr"
+	0x3a9e09, // "¤000\u00a0Mr"
+	0x3ab707, // "¤0\u00a0Tn"
+	0x3abe08, // "¤00\u00a0Tn"
+	0x3ac609, // "¤000\u00a0Tn"
+	0x3acf0b, // "000млрд"
+	0x3acf0f, // "000млрд\u00a0¤"
+	0x3aec07, // "0مىڭ"
+	0x3aeb08, // "00مىڭ"
+	0x3aea09, // "000مىڭ"
+	0x3af50d, // "0مىليون"
+	0x3af40e, // "00مىليون"
+	0x3af30f, // "000مىليون"
+	0x3b040f, // "0مىليارد"
+	0x3b0310, // "00مىليارد"
+	0x3b0211, // "000مىليارد"
+	0x3b150e, // "0 مىليون"
+	0x3b140f, // "00 مىليون"
+	0x3b1310, // "000 مىليون"
+	0x3b2510, // "0 مىليارد"
+	0x3b2411, // "00 مىليارد"
+	0x3b2312, // "000 مىليارد"
+	0x3b3712, // "0 تىرىليون"
+	0x3b3613, // "00 تىرىليون"
+	0x3b3514, // "000 تىرىليون"
+	0x3bff0c, // "0\u00a0тис'.'"
+	0x3bfe0d, // "00\u00a0тис'.'"
+	0x3bfd0e, // "000\u00a0тис'.'"
+	0x3b4b0e, // "0 тисяча"
+	0x3b5b0e, // "0 тисячі"
+	0x3b4b0c, // "0 тисяч"
+	0x3b4a0f, // "00 тисяча"
+	0x3b5a0f, // "00 тисячі"
+	0x3b4a0d, // "00 тисяч"
+	0x3b4910, // "000 тисяча"
+	0x3b5910, // "000 тисячі"
+	0x3b490e, // "000 тисяч"
+	0x3b6b10, // "0 мільйон"
+	0x3b6b12, // "0 мільйони"
+	0x3b7f14, // "0 мільйонів"
+	0x3b9512, // "0 мільйона"
+	0x3b6a11, // "00 мільйон"
+	0x3b6a13, // "00 мільйони"
+	0x3b7e15, // "00 мільйонів"
+	0x3b9413, // "00 мільйона"
+	0x3b6912, // "000 мільйон"
+	0x3b6914, // "000 мільйони"
+	0x3b7d16, // "000 мільйонів"
+	0x3b9314, // "000 мільйона"
+	0x3ba912, // "0 мільярди"
+	0x3bbd14, // "0 мільярдів"
+	0x3ba813, // "00 мільярди"
+	0x3bbc15, // "00 мільярдів"
+	0x3ba714, // "000 мільярди"
+	0x3bbb16, // "000 мільярдів"
+	0x36ae12, // "0 трильйон"
+	0x3bd314, // "0 трильйони"
+	0x36ae16, // "0 трильйонів"
+	0x3be914, // "0 трильйона"
+	0x36ad13, // "00 трильйон"
+	0x3bd215, // "00 трильйони"
+	0x36ad17, // "00 трильйонів"
+	0x3be815, // "00 трильйона"
+	0x36ac14, // "000 трильйон"
+	0x3bd116, // "000 трильйони"
+	0x36ac18, // "000 трильйонів"
+	0x3be716, // "000 трильйона"
+	0x3bff10, // "0\u00a0тис'.'\u00a0¤"
+	0x3bfe11, // "00\u00a0тис'.'\u00a0¤"
+	0x3bfd12, // "000\u00a0тис'.'\u00a0¤"
+	0xcf70b,  // "0\u00a0ہزار"
+	0x3c8f0c, // "00\u00a0ہزار"
+	0xd0c0b,  // "0\u00a0لاکھ"
+	0x3ccf0c, // "00\u00a0لاکھ"
+	0xeb30b,  // "0\u00a0کروڑ"
+	0x3d5a0c, // "00\u00a0کروڑ"
+	0x3c6509, // "0\u00a0ارب"
+	0x3c700a, // "00\u00a0ارب"
+	0x19260b, // "0\u00a0کھرب"
+	0x3d730c, // "00\u00a0کھرب"
+	0x2c6010, // "00\u00a0ٹریلین"
+	0x2c5f11, // "000\u00a0ٹریلین"
+	0x3c1f0a, // "0 ہزار"
+	0x3c1e0b, // "00 ہزار"
+	0x3c2a0a, // "0 لاکھ"
+	0x3c290b, // "00 لاکھ"
+	0x3c350a, // "0 کروڑ"
+	0x3c340b, // "00 کروڑ"
+	0x3c4008, // "0 ارب"
+	0x3c3f09, // "00 ارب"
+	0x3c490a, // "0 کھرب"
+	0x3c480b, // "00 کھرب"
+	0x3c540f, // "00 ٹریلین"
+	0x3c5310, // "000 ٹریلین"
+	0xcf50d,  // "¤0\u00a0ہزار"
+	0x3c8d0e, // "¤00\u00a0ہزار"
+	0xd0a0d,  // "¤0\u00a0لاکھ"
+	0x3ccd0e, // "¤00\u00a0لاکھ"
+	0xeb10d,  // "¤0\u00a0کروڑ"
+	0x3d580e, // "¤00\u00a0کروڑ"
+	0x3c630b, // "¤0\u00a0ارب"
+	0x3c6e0c, // "¤00\u00a0ارب"
+	0x19240d, // "¤0\u00a0کھرب"
+	0x3d710e, // "¤00\u00a0کھرب"
+	0x2ed812, // "¤00\u00a0ٹریلین"
+	0x2c5d13, // "¤000\u00a0ٹریلین"
+	0x3c8407, // "0\u00a0ming"
+	0x3c8308, // "00\u00a0ming"
+	0x3c8209, // "000\u00a0ming"
+	0x3c7c06, // "0 ming"
+	0x3c7b07, // "00 ming"
+	0x3c7a08, // "000 ming"
+	0x3c840b, // "0\u00a0ming\u00a0¤"
+	0x3c830c, // "00\u00a0ming\u00a0¤"
+	0x3c820d, // "000\u00a0ming\u00a0¤"
+	0x3ca909, // "0минг"
+	0x3ca80a, // "00минг"
+	0x3ca70b, // "000минг"
+	0x3cc407, // "0млн"
+	0x3cc308, // "00млн"
+	0x3cc209, // "000млн"
+	0x3ad109, // "0млрд"
+	0x3ad00a, // "00млрд"
+	0x3cdd09, // "0трлн"
+	0x3cdc0a, // "00трлн"
+	0x3cdb0b, // "000трлн"
+	0x3c9d0a, // "0 минг"
+	0x3c9c0b, // "00 минг"
+	0x3c9b0c, // "000 минг"
+	0x79611,  // "00 трилион"
+	0x79512,  // "000 трилион"
+	0x3ca90d, // "0минг\u00a0¤"
+	0x3ca80e, // "00минг\u00a0¤"
+	0x3ca70f, // "000минг\u00a0¤"
+	0x3cc40b, // "0млн\u00a0¤"
+	0x3cc30c, // "00млн\u00a0¤"
+	0x3cc20d, // "000млн\u00a0¤"
+	0x3ad10d, // "0млрд\u00a0¤"
+	0x3ad00e, // "00млрд\u00a0¤"
+	0x3cdd0d, // "0трлн\u00a0¤"
+	0x3cdc0e, // "00трлн\u00a0¤"
+	0x3cdb0f, // "000трлн\u00a0¤"
+	0x3d3507, // "0\u00a0mila"
+	0x3d3408, // "00\u00a0mila"
+	0x3d3309, // "000\u00a0mila"
+	0x3cf809, // "0 bilioni"
+	0x3cf70a, // "00 bilioni"
+	0x3cf60b, // "000 bilioni"
+	0x3d350c, // "0\u00a0mila\u202f¤"
+	0x3d340d, // "00\u00a0mila\u202f¤"
+	0x3d330e, // "000\u00a0mila\u202f¤"
+	0x3d4f0b, // "0\u00a0mln\u202f¤"
+	0x3d4e0c, // "00\u00a0mln\u202f¤"
+	0x3d4d0d, // "000\u00a0mln\u202f¤"
+	0x3d680b, // "0\u00a0mld\u202f¤"
+	0x3d670c, // "00\u00a0mld\u202f¤"
+	0x3d660d, // "000\u00a0mld\u202f¤"
+	0x3d810b, // "0\u00a0bln\u202f¤"
+	0x3d800c, // "00\u00a0bln\u202f¤"
+	0x3d7f0d, // "000\u00a0bln\u202f¤"
+	0x3dbb04, // "0\u00a0N"
+	0x3dba05, // "00\u00a0N"
+	0x3db906, // "000\u00a0N"
+	0x3de605, // "0\u00a0Tr"
+	0x3de506, // "00\u00a0Tr"
+	0x3de407, // "000\u00a0Tr"
+	0x3e0d05, // "0\u00a0NT"
+	0x3e0c06, // "00\u00a0NT"
+	0x3e0b07, // "000\u00a0NT"
+	0x3dac08, // "0 nghìn"
+	0x3dab09, // "00 nghìn"
+	0x3daa0a, // "000 nghìn"
+	0x3d9909, // "0 triệu"
+	0x3d980a, // "00 triệu"
+	0x3d970b, // "000 triệu"
+	0x3da406, // "0 tỷ"
+	0x3da307, // "00 tỷ"
+	0x3da208, // "000 tỷ"
+	0x3dac0d, // "0 nghìn tỷ"
+	0x3dab0e, // "00 nghìn tỷ"
+	0x3daa0f, // "000 nghìn tỷ"
+	0x3dbb08, // "0\u00a0N\u00a0¤"
+	0x3dba09, // "00\u00a0N\u00a0¤"
+	0x3db90a, // "000\u00a0N\u00a0¤"
+	0x3de609, // "0\u00a0Tr\u00a0¤"
+	0x3de50a, // "00\u00a0Tr\u00a0¤"
+	0x3de40b, // "000\u00a0Tr\u00a0¤"
+	0x3e0d09, // "0\u00a0NT\u00a0¤"
+	0x3e0c0a, // "00\u00a0NT\u00a0¤"
+	0x3e0b0b, // "000\u00a0NT\u00a0¤"
+	0x3e2108, // "Vote 00M"
+	0x3e2909, // "Vote 000M"
+	0x3e4109, // "Vote 000G"
+	0x3e6409, // "0\u00a0लख"
+	0x3e6f0a, // "00\u00a0लख"
+	0x3e5a08, // "0 लख"
+	0x3e5909, // "00 लख"
+	0x288811, // "¤0\u00a0हजार"
+	0x2efa12, // "¤00\u00a0हजार"
+	0x3e620b, // "¤0\u00a0लख"
+	0x3e6d0c, // "¤00\u00a0लख"
+	0x3e7b10, // "0 ẹgbẹ̀rún"
+	0x3e7a11, // "00 ẹgbẹ̀rún"
+	0x3e7912, // "000 ẹgbẹ̀rún"
+	0x3e8d10, // "0 mílíọ̀nù"
+	0x3e8c11, // "00 mílíọ̀nù"
+	0x3e8b12, // "000 mílíọ̀nù"
+	0x3e9f0f, // "0 bilíọ̀nù"
+	0x3e9e10, // "00 bilíọ̀nù"
+	0x3e9d11, // "000 bilíọ̀nù"
+	0x3eb010, // "0 tiriliọ̀nù"
+	0x3eaf11, // "00 tiriliọ̀nù"
+	0x3eae12, // "000 tiriliọ̀nù"
+	0x3ec20e, // "0 ɛgbɛ̀rún"
+	0x3ec10f, // "00 ɛgbɛ̀rún"
+	0x3ec010, // "000 ɛgbɛ̀rún"
+	0x3ed20f, // "0 mílíɔ̀nù"
+	0x3ed110, // "00 mílíɔ̀nù"
+	0x3ed011, // "000 mílíɔ̀nù"
+	0x3ee30e, // "0 bilíɔ̀nù"
+	0x3ee20f, // "00 bilíɔ̀nù"
+	0x3ee110, // "000 bilíɔ̀nù"
+	0x3ef30f, // "0 tiriliɔ̀nù"
+	0x3ef210, // "00 tiriliɔ̀nù"
+	0x3ef111, // "000 tiriliɔ̀nù"
+	0x162806, // "0\u00a0miu"
+	0x162707, // "00\u00a0miu"
+	0x388a08, // "000\u00a0miu"
+	0x193f07, // "0\u00a0tiri"
+	0x193e08, // "00\u00a0tiri"
+	0x193d09, // "000\u00a0tiri"
+	0x3f0405, // "0 miu"
+	0x3f0306, // "00 miu"
+	0x3f0207, // "000 miu"
+	0x3f0b09, // "0 miliãu"
+	0x3f0b0d, // "0 miliãu-ita"
+	0x3f0a0a, // "00 miliãu"
+	0x3f0a0e, // "00 miliãu-ita"
+	0x3f090b, // "000 miliãu"
+	0x3f090f, // "000 miliãu-ita"
+	0x3f1a09, // "0 biliãu"
+	0x3f1a0d, // "0 biliãu-ita"
+	0x3f190a, // "00 biliãu"
+	0x3f190e, // "00 biliãu-ita"
+	0x3f180b, // "000 biliãu"
+	0x3f180f, // "000 biliãu-ita"
+	0x3f290b, // "0 tiriliãu"
+	0x3f290f, // "0 tiriliãu-ita"
+	0x3f280c, // "00 tiriliãu"
+	0x3f2810, // "00 tiriliãu-ita"
+	0x3f270d, // "000 tiriliãu"
+	0x3f2711, // "000 tiriliãu-ita"
+	0x3f520a, // "¤\u00a00\u00a0miu"
+	0x3f5c0b, // "¤\u00a000\u00a0miu"
+	0x3f670c, // "¤\u00a0000\u00a0miu"
+	0x3f730b, // "¤\u00a00\u00a0tiri"
+	0x3f7e0c, // "¤\u00a000\u00a0tiri"
+	0x19390d, // "¤\u00a0000\u00a0tiri"
+	0x3f8c0d, // "0 millón-ita"
+	0x1a4d0a, // "00 millón"
+	0x3f8b0e, // "00 millón-ita"
+	0x3f8a0f, // "000 millón-ita"
+	0x3f9b0d, // "0 billón-ita"
+	0x1a590a, // "00 billón"
+	0x3f9a0e, // "00 billón-ita"
+	0x1a580b, // "000 billón"
+	0x3f990f, // "000 billón-ita"
+	0x3faa0b, // "0 tirillón"
+	0x3faa0f, // "0 tirillón-ita"
+	0x3fa90c, // "00 tirillón"
+	0x3fa910, // "00 tirillón-ita"
+	0x3fa80d, // "000 tirillón"
+	0x3fa811, // "000 tirillón-ita"
+	0x3fd504, // "0千"
+	0x3fdb04, // "0萬"
+	0x3fe105, // "00萬"
+	0x3fe806, // "000萬"
+	0x3ff007, // "0000萬"
+	0x3fd306, // "¤0千"
+	0x3fd906, // "¤0萬"
+	0x3fdf07, // "¤00萬"
+	0x3fe608, // "¤000萬"
+	0x3fee09, // "¤0000萬"
+	0x3ff904, // "0亿"
+	0x3fff05, // "00亿"
+	0x400606, // "000亿"
+	0x400e07, // "0000亿"
+	0x3ff706, // "¤0亿"
+	0x3ffd07, // "¤00亿"
+	0x400408, // "¤000亿"
+	0x400c09, // "¤0000亿"
+	0x401707, // "0万亿"
+	0x402008, // "00万亿"
+	0x402a09, // "000万亿"
+	0x401509, // "¤0万亿"
+	0x401e0a, // "¤00万亿"
+	0x40280b, // "¤000万亿"
+	0x40350e, // "0 inkulungwane"
+	0x40340f, // "00 inkulungwane"
+	0x403310, // "000 inkulungwane"
+	0x407309, // "0 isigidi"
+	0x40720a, // "00 isigidi"
+	0x40710b, // "000 isigidi"
+	0x407312, // "0 isigidi sezigidi"
+	0x407213, // "00 isigidi sezigidi"
+	0x407114, // "000 isigidi sezigidi"
+	0x40870f, // "0 isigidintathu"
+	0x408610, // "00 isigidintathu"
+	0x408511, // "000 isigidintathu"
+}
+
+var compactEntries = [...]compactEntry{
+	{3, 5, 0}, {4, 5, 1}, {5, 5, 2}, {6, 5, 3}, {7, 5, 4}, {8, 5, 5}, {9, 5, 6}, {10, 5, 7}, {11, 5, 8}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 5, 12}, {4, 5, 13}, {5, 5, 14}, {6, 5, 15}, {7, 5, 16}, {8, 5, 17}, {9, 5, 18}, {10, 5, 19}, {11, 5, 20}, {12, 5, 21}, {13, 5, 22}, {14, 5, 23},
+	{3, 1, 24}, {3, 5, 24}, {4, 1, 25}, {4, 5, 25}, {5, 1, 26}, {5, 5, 26}, {6, 1, 27}, {6, 5, 27}, {7, 1, 28}, {7, 5, 28}, {8, 1, 29}, {8, 5, 29}, {9, 1, 30}, {9, 5, 30}, {10, 1, 31}, {10, 5, 31}, {11, 1, 32}, {11, 5, 32}, {12, 1, 33}, {12, 5, 33}, {13, 1, 34}, {13, 5, 34}, {14, 1, 35}, {14, 5, 35},
+	{3, 1, 36}, {3, 5, 36}, {4, 1, 37}, {4, 5, 37}, {5, 1, 38}, {5, 5, 38}, {6, 1, 39}, {6, 5, 39}, {7, 1, 40}, {7, 5, 40}, {8, 1, 41}, {8, 5, 41}, {9, 1, 42}, {9, 5, 42}, {10, 1, 43}, {10, 5, 43}, {11, 1, 44}, {11, 5, 44}, {12, 1, 45}, {12, 5, 45}, {13, 1, 46}, {13, 5, 46}, {14, 1, 47}, {14, 5, 47},
+	{3, 1, 48}, {3, 5, 48}, {4, 1, 49}, {4, 5, 49}, {5, 1, 50}, {5, 5, 50}, {6, 1, 51}, {6, 5, 51}, {7, 1, 52}, {7, 5, 52}, {8, 1, 53}, {8, 5, 53}, {9, 1, 54}, {9, 5, 54}, {10, 1, 55}, {10, 5, 55}, {11, 1, 56}, {11, 5, 56}, {12, 1, 57}, {12, 5, 57}, {13, 1, 58}, {13, 5, 58}, {14, 1, 59}, {14, 5, 59},
+	{3, 1, 60}, {3, 5, 60}, {4, 1, 61}, {4, 5, 61}, {5, 1, 62}, {5, 5, 62}, {6, 1, 63}, {6, 5, 63}, {7, 1, 64}, {7, 5, 64}, {8, 1, 65}, {8, 5, 65}, {9, 1, 66}, {9, 5, 66}, {10, 1, 67}, {10, 5, 67}, {11, 1, 68}, {11, 5, 68}, {12, 1, 69}, {12, 5, 69}, {13, 1, 70}, {13, 5, 70}, {14, 1, 71}, {14, 5, 71},
+	{3, 1, 72}, {3, 5, 72}, {4, 1, 73}, {4, 5, 73}, {5, 1, 74}, {5, 5, 74}, {6, 1, 75}, {6, 5, 75}, {7, 1, 76}, {7, 5, 76}, {8, 1, 77}, {8, 5, 77}, {9, 1, 78}, {9, 5, 78}, {10, 1, 79}, {10, 5, 80}, {11, 1, 81}, {11, 5, 81}, {12, 1, 82}, {12, 5, 82}, {13, 1, 83}, {13, 5, 83}, {14, 1, 84}, {14, 5, 84},
+	{3, 1, 85}, {3, 5, 85}, {4, 1, 86}, {4, 5, 86}, {5, 1, 87}, {5, 5, 87}, {6, 1, 88}, {6, 5, 88}, {7, 1, 89}, {7, 5, 89}, {8, 1, 90}, {8, 5, 90}, {9, 1, 91}, {9, 5, 91}, {10, 1, 92}, {10, 5, 92}, {11, 1, 93}, {11, 5, 93}, {12, 1, 94}, {12, 5, 94}, {13, 1, 95}, {13, 5, 95}, {14, 1, 96}, {14, 5, 96},
+	{3, 1, 97}, {3, 5, 97}, {4, 1, 98}, {4, 5, 98}, {5, 1, 99}, {5, 5, 99}, {6, 1, 100}, {6, 5, 100}, {7, 1, 101}, {7, 5, 101}, {8, 1, 102}, {8, 5, 102}, {9, 1, 103}, {9, 5, 103}, {10, 1, 104}, {10, 5, 104}, {11, 1, 105}, {11, 5, 105}, {12, 1, 106}, {12, 5, 106}, {13, 1, 107}, {13, 5, 107}, {14, 1, 108}, {14, 5, 108},
+	{3, 1, 109}, {3, 5, 109}, {4, 1, 110}, {4, 5, 110}, {5, 1, 111}, {5, 5, 111}, {6, 1, 112}, {6, 5, 112}, {7, 1, 113}, {7, 5, 113}, {8, 1, 114}, {8, 5, 114}, {9, 1, 115}, {9, 5, 115}, {10, 1, 116}, {10, 5, 116}, {11, 1, 117}, {11, 5, 117}, {12, 1, 118}, {12, 5, 118}, {13, 1, 119}, {13, 5, 119}, {14, 1, 120}, {14, 5, 120},
+	{3, 0, 121}, {3, 1, 121}, {3, 2, 121}, {3, 3, 122}, {3, 4, 121}, {3, 5, 121}, {4, 0, 123}, {4, 1, 123}, {4, 2, 123}, {4, 3, 123}, {4, 4, 123}, {4, 5, 123}, {5, 0, 124}, {5, 1, 124}, {5, 2, 124}, {5, 3, 124}, {5, 4, 124}, {5, 5, 124}, {6, 0, 125}, {6, 1, 125}, {6, 2, 125}, {6, 3, 125}, {6, 4, 125}, {6, 5, 125}, {7, 0, 126}, {7, 1, 126}, {7, 2, 126}, {7, 3, 126}, {7, 4, 126}, {7, 5, 126}, {8, 0, 127}, {8, 1, 127}, {8, 2, 127}, {8, 3, 127}, {8, 4, 127}, {8, 5, 127}, {9, 0, 128}, {9, 1, 128}, {9, 2, 128}, {9, 3, 128}, {9, 4, 128}, {9, 5, 128}, {10, 0, 129}, {10, 1, 129}, {10, 2, 129}, {10, 3, 129}, {10, 4, 129}, {10, 5, 129}, {11, 0, 130}, {11, 1, 130}, {11, 2, 130}, {11, 3, 130}, {11, 4, 130}, {11, 5, 130}, {12, 0, 131}, {12, 1, 131}, {12, 2, 131}, {12, 3, 131}, {12, 4, 131}, {12, 5, 131}, {13, 0, 132}, {13, 1, 132}, {13, 2, 132}, {13, 3, 132}, {13, 4, 132}, {13, 5, 132}, {14, 0, 133}, {14, 1, 133}, {14, 2, 133}, {14, 3, 133}, {14, 4, 133}, {14, 5, 133},
+	{3, 0, 134}, {3, 1, 134}, {3, 2, 134}, {3, 3, 135}, {3, 4, 134}, {3, 5, 134}, {4, 0, 136}, {4, 1, 136}, {4, 2, 136}, {4, 3, 136}, {4, 4, 136}, {4, 5, 136}, {5, 0, 137}, {5, 1, 137}, {5, 2, 137}, {5, 3, 137}, {5, 4, 137}, {5, 5, 137}, {6, 0, 138}, {6, 1, 138}, {6, 2, 138}, {6, 3, 139}, {6, 4, 138}, {6, 5, 138}, {7, 0, 140}, {7, 1, 140}, {7, 2, 140}, {7, 3, 141}, {7, 4, 140}, {7, 5, 140}, {8, 0, 142}, {8, 1, 142}, {8, 2, 142}, {8, 3, 142}, {8, 4, 142}, {8, 5, 142}, {9, 0, 143}, {9, 1, 143}, {9, 2, 143}, {9, 3, 143}, {9, 4, 143}, {9, 5, 143}, {10, 0, 144}, {10, 1, 144}, {10, 2, 144}, {10, 3, 144}, {10, 4, 144}, {10, 5, 144}, {11, 0, 145}, {11, 1, 145}, {11, 2, 145}, {11, 3, 145}, {11, 4, 145}, {11, 5, 145}, {12, 0, 146}, {12, 1, 146}, {12, 2, 146}, {12, 3, 146}, {12, 4, 146}, {12, 5, 146}, {13, 0, 147}, {13, 1, 147}, {13, 2, 147}, {13, 3, 147}, {13, 4, 147}, {13, 5, 147}, {14, 0, 148}, {14, 1, 148}, {14, 2, 148}, {14, 3, 148}, {14, 4, 148}, {14, 5, 148},
+	{3, 0, 149}, {3, 1, 149}, {3, 2, 149}, {3, 3, 150}, {3, 4, 149}, {3, 5, 149}, {4, 0, 151}, {4, 1, 151}, {4, 2, 151}, {4, 3, 151}, {4, 4, 151}, {4, 5, 151}, {5, 0, 152}, {5, 1, 152}, {5, 2, 152}, {5, 3, 152}, {5, 4, 152}, {5, 5, 152}, {6, 0, 153}, {6, 1, 153}, {6, 2, 153}, {6, 3, 153}, {6, 4, 153}, {6, 5, 153}, {7, 0, 154}, {7, 1, 154}, {7, 2, 154}, {7, 3, 154}, {7, 4, 154}, {7, 5, 154}, {8, 0, 155}, {8, 1, 155}, {8, 2, 155}, {8, 3, 155}, {8, 4, 155}, {8, 5, 155}, {9, 0, 156}, {9, 1, 156}, {9, 2, 156}, {9, 3, 156}, {9, 4, 156}, {9, 5, 156}, {10, 0, 157}, {10, 1, 157}, {10, 2, 157}, {10, 3, 157}, {10, 4, 157}, {10, 5, 157}, {11, 0, 158}, {11, 1, 158}, {11, 2, 158}, {11, 3, 158}, {11, 4, 158}, {11, 5, 158}, {12, 0, 159}, {12, 1, 159}, {12, 2, 159}, {12, 3, 159}, {12, 4, 159}, {12, 5, 159}, {13, 0, 160}, {13, 1, 160}, {13, 2, 160}, {13, 3, 160}, {13, 4, 160}, {13, 5, 160}, {14, 0, 161}, {14, 1, 161}, {14, 2, 161}, {14, 3, 161}, {14, 4, 161}, {14, 5, 161},
+	{3, 1, 162}, {3, 5, 162}, {4, 1, 163}, {4, 5, 163}, {5, 1, 164}, {5, 5, 164}, {6, 1, 165}, {6, 5, 165}, {7, 1, 166}, {7, 5, 166}, {8, 1, 167}, {8, 5, 167}, {9, 1, 168}, {9, 5, 169}, {10, 1, 170}, {10, 5, 170}, {11, 1, 171}, {11, 5, 171}, {12, 1, 172}, {12, 5, 172}, {13, 1, 173}, {13, 5, 173}, {14, 1, 174}, {14, 5, 175},
+	{3, 1, 176}, {3, 5, 176}, {4, 1, 177}, {4, 5, 177}, {5, 1, 178}, {5, 5, 178}, {6, 1, 179}, {6, 5, 179}, {7, 1, 180}, {7, 5, 180}, {8, 1, 181}, {8, 5, 181}, {9, 1, 182}, {9, 5, 182}, {10, 1, 183}, {10, 5, 183}, {11, 1, 184}, {11, 5, 184}, {12, 1, 185}, {12, 5, 185}, {13, 1, 186}, {13, 5, 186}, {14, 1, 187}, {14, 5, 187},
+	{3, 1, 188}, {3, 5, 188}, {4, 1, 189}, {4, 5, 189}, {5, 1, 190}, {5, 5, 190}, {6, 1, 191}, {6, 5, 191}, {7, 1, 192}, {7, 5, 192}, {8, 1, 193}, {8, 5, 193}, {9, 1, 194}, {9, 5, 194}, {10, 1, 195}, {10, 5, 195}, {11, 1, 196}, {11, 5, 196}, {12, 1, 197}, {12, 5, 197}, {13, 1, 198}, {13, 5, 198}, {14, 1, 199}, {14, 5, 199},
+	{3, 1, 200}, {3, 5, 201}, {4, 1, 202}, {4, 5, 202}, {5, 1, 203}, {5, 5, 203}, {6, 1, 204}, {6, 5, 205}, {7, 1, 206}, {7, 5, 206}, {8, 1, 207}, {8, 5, 207},
+	{3, 1, 208}, {3, 5, 208}, {4, 1, 209}, {4, 5, 209}, {5, 1, 210}, {5, 5, 210}, {6, 1, 211}, {6, 5, 211}, {7, 1, 212}, {7, 5, 212}, {8, 1, 213}, {8, 5, 213}, {9, 1, 214}, {9, 5, 214}, {10, 1, 215}, {10, 5, 215}, {11, 1, 216}, {11, 5, 216}, {12, 1, 217}, {12, 5, 217}, {13, 1, 218}, {13, 5, 218}, {14, 1, 219}, {14, 5, 219},
+	{3, 5, 0}, {4, 5, 1}, {5, 5, 2}, {6, 1, 220}, {6, 5, 220}, {7, 1, 221}, {7, 5, 221}, {8, 1, 222}, {8, 5, 222}, {9, 1, 223}, {9, 5, 223}, {10, 1, 224}, {10, 5, 224}, {11, 1, 225}, {11, 5, 225}, {12, 1, 226}, {12, 5, 226}, {13, 1, 227}, {13, 5, 227}, {14, 1, 228}, {14, 5, 228},
+	{3, 1, 229}, {3, 5, 229}, {4, 1, 230}, {4, 5, 230}, {5, 1, 231}, {5, 5, 231}, {6, 1, 232}, {6, 5, 232}, {7, 1, 233}, {7, 5, 233}, {8, 1, 234}, {8, 5, 234}, {9, 1, 235}, {9, 5, 235}, {10, 1, 236}, {10, 5, 236}, {11, 1, 237}, {11, 5, 237}, {12, 1, 238}, {12, 5, 238}, {13, 1, 239}, {13, 5, 239}, {14, 1, 240}, {14, 5, 240},
+	{3, 1, 208}, {3, 5, 208}, {4, 1, 209}, {4, 5, 209}, {5, 1, 210}, {5, 5, 210}, {6, 1, 241}, {6, 5, 241}, {7, 1, 242}, {7, 5, 242}, {8, 1, 243}, {8, 5, 243}, {9, 1, 244}, {9, 5, 244}, {10, 1, 245}, {10, 5, 245}, {11, 1, 246}, {11, 5, 246}, {12, 1, 247}, {12, 5, 247}, {13, 1, 248}, {13, 5, 248}, {14, 1, 249}, {14, 5, 249},
+	{3, 5, 250}, {4, 5, 251}, {5, 5, 252}, {6, 5, 253}, {7, 5, 254}, {8, 5, 255}, {9, 5, 256}, {10, 5, 257}, {11, 5, 258}, {12, 5, 259}, {13, 5, 260}, {14, 5, 261},
+	{3, 5, 262}, {4, 5, 263}, {5, 5, 264}, {6, 5, 265}, {7, 5, 266}, {8, 5, 267}, {9, 5, 268}, {10, 5, 269}, {11, 5, 270}, {12, 5, 271}, {13, 5, 272}, {14, 5, 273},
+	{3, 5, 274}, {4, 5, 275}, {5, 5, 276}, {6, 5, 277}, {7, 5, 278}, {8, 5, 279}, {9, 5, 280}, {10, 5, 281}, {11, 5, 282}, {12, 5, 283}, {13, 5, 284}, {14, 5, 285},
+	{3, 1, 286}, {3, 5, 286}, {4, 1, 287}, {4, 5, 287}, {5, 1, 288}, {5, 5, 288}, {6, 5, 3}, {7, 5, 4}, {8, 5, 5}, {9, 1, 289}, {9, 5, 289}, {10, 1, 290}, {10, 5, 290}, {11, 1, 291}, {11, 5, 291}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 1, 286}, {3, 5, 286}, {4, 1, 287}, {4, 5, 287}, {5, 1, 288}, {5, 5, 288}, {6, 5, 3}, {7, 5, 4}, {8, 5, 5}, {9, 1, 289}, {9, 5, 289}, {10, 1, 290}, {10, 5, 290}, {11, 1, 291}, {11, 5, 291},
+	{3, 1, 292}, {3, 5, 292}, {4, 1, 293}, {4, 5, 293}, {5, 1, 294}, {5, 5, 294}, {6, 5, 15}, {7, 5, 16}, {8, 5, 17}, {9, 1, 295}, {9, 5, 295}, {10, 1, 296}, {10, 5, 296}, {11, 1, 297}, {11, 5, 297}, {12, 5, 21}, {13, 5, 22}, {14, 5, 23},
+	{3, 1, 298}, {3, 3, 298}, {3, 4, 298}, {3, 5, 298}, {4, 1, 299}, {4, 3, 299}, {4, 4, 299}, {4, 5, 299}, {5, 1, 300}, {5, 3, 300}, {5, 4, 300}, {5, 5, 300}, {6, 1, 253}, {6, 3, 253}, {6, 4, 253}, {6, 5, 253}, {7, 1, 254}, {7, 3, 254}, {7, 4, 254}, {7, 5, 254}, {8, 1, 255}, {8, 3, 255}, {8, 4, 255}, {8, 5, 255}, {9, 1, 256}, {9, 3, 256}, {9, 4, 256}, {9, 5, 256}, {10, 1, 257}, {10, 3, 257}, {10, 4, 257}, {10, 5, 257}, {11, 1, 258}, {11, 3, 258}, {11, 4, 258}, {11, 5, 258}, {12, 1, 259}, {12, 3, 259}, {12, 4, 259}, {12, 5, 259}, {13, 1, 260}, {13, 3, 260}, {13, 4, 260}, {13, 5, 260}, {14, 1, 261}, {14, 3, 261}, {14, 4, 261}, {14, 5, 261},
+	{3, 1, 301}, {3, 3, 302}, {3, 4, 303}, {3, 5, 302}, {4, 1, 304}, {4, 3, 305}, {4, 4, 306}, {4, 5, 305}, {5, 1, 307}, {5, 3, 308}, {5, 4, 309}, {5, 5, 308}, {6, 1, 310}, {6, 3, 311}, {6, 4, 312}, {6, 5, 313}, {7, 1, 314}, {7, 3, 315}, {7, 4, 316}, {7, 5, 317}, {8, 1, 318}, {8, 3, 319}, {8, 4, 320}, {8, 5, 321}, {9, 1, 322}, {9, 3, 323}, {9, 4, 324}, {9, 5, 325}, {10, 1, 326}, {10, 3, 327}, {10, 4, 328}, {10, 5, 329}, {11, 1, 330}, {11, 3, 331}, {11, 4, 332}, {11, 5, 333}, {12, 1, 334}, {12, 3, 335}, {12, 4, 336}, {12, 5, 337}, {13, 1, 338}, {13, 3, 339}, {13, 4, 340}, {13, 5, 341}, {14, 1, 342}, {14, 3, 343}, {14, 4, 344}, {14, 5, 345},
+	{3, 1, 346}, {3, 3, 346}, {3, 4, 346}, {3, 5, 346}, {4, 1, 347}, {4, 3, 347}, {4, 4, 347}, {4, 5, 347}, {5, 1, 348}, {5, 3, 348}, {5, 4, 348}, {5, 5, 348}, {6, 1, 277}, {6, 3, 277}, {6, 4, 277}, {6, 5, 277}, {7, 1, 278}, {7, 3, 278}, {7, 4, 278}, {7, 5, 278}, {8, 1, 279}, {8, 3, 279}, {8, 4, 279}, {8, 5, 279}, {9, 1, 280}, {9, 3, 280}, {9, 4, 280}, {9, 5, 280}, {10, 1, 281}, {10, 3, 281}, {10, 4, 281}, {10, 5, 281}, {11, 1, 282}, {11, 3, 282}, {11, 4, 282}, {11, 5, 282}, {12, 1, 283}, {12, 3, 283}, {12, 4, 283}, {12, 5, 283}, {13, 1, 284}, {13, 3, 284}, {13, 4, 284}, {13, 5, 284}, {14, 1, 285}, {14, 3, 285}, {14, 4, 285}, {14, 5, 285},
+	{3, 1, 349}, {3, 5, 349}, {4, 1, 350}, {4, 5, 350}, {5, 1, 351}, {5, 5, 351}, {6, 1, 352}, {6, 5, 352}, {7, 1, 353}, {7, 5, 353}, {8, 1, 354}, {8, 5, 354}, {9, 1, 355}, {9, 5, 355}, {10, 1, 356}, {10, 5, 356}, {11, 1, 357}, {11, 5, 357}, {12, 1, 358}, {12, 5, 358}, {13, 1, 359}, {13, 5, 359}, {14, 1, 360}, {14, 5, 360},
+	{3, 1, 361}, {3, 5, 362}, {4, 1, 363}, {4, 5, 363}, {5, 1, 364}, {5, 5, 364}, {6, 1, 365}, {6, 5, 366}, {7, 1, 367}, {7, 5, 367}, {8, 1, 368}, {8, 5, 368}, {9, 1, 369}, {9, 5, 370}, {10, 1, 371}, {10, 5, 371}, {11, 1, 372}, {11, 5, 372}, {12, 1, 373}, {12, 5, 374}, {13, 1, 375}, {13, 5, 375}, {14, 1, 376}, {14, 5, 376},
+	{3, 1, 377}, {3, 5, 377}, {4, 1, 378}, {4, 5, 378}, {5, 1, 379}, {5, 5, 379}, {6, 1, 380}, {6, 5, 380}, {7, 1, 381}, {7, 5, 381}, {8, 1, 382}, {8, 5, 382}, {9, 1, 383}, {9, 5, 383}, {10, 1, 384}, {10, 5, 384}, {11, 1, 385}, {11, 5, 385}, {12, 1, 386}, {12, 5, 386}, {13, 1, 387}, {13, 5, 387}, {14, 1, 388}, {14, 5, 388},
+	{3, 0, 389}, {3, 1, 389}, {3, 5, 390}, {4, 0, 391}, {4, 1, 391}, {4, 5, 392}, {5, 0, 393}, {5, 1, 393}, {5, 5, 394}, {6, 0, 395}, {6, 1, 395}, {6, 5, 396}, {7, 0, 397}, {7, 1, 397}, {7, 5, 398}, {8, 0, 399}, {8, 1, 399}, {8, 5, 400}, {9, 0, 401}, {9, 1, 401}, {9, 5, 402}, {10, 0, 403}, {10, 1, 403}, {10, 5, 404}, {11, 0, 405}, {11, 1, 405}, {11, 5, 406}, {12, 0, 407}, {12, 1, 407}, {12, 5, 408}, {13, 0, 409}, {13, 1, 409}, {13, 5, 410}, {14, 0, 411}, {14, 1, 411}, {14, 5, 412},
+	{3, 0, 413}, {3, 1, 414}, {3, 5, 415}, {4, 0, 416}, {4, 1, 417}, {4, 5, 418}, {5, 0, 419}, {5, 1, 420}, {5, 5, 421}, {6, 0, 422}, {6, 1, 423}, {6, 5, 424}, {7, 0, 425}, {7, 1, 426}, {7, 5, 427}, {8, 0, 428}, {8, 1, 429}, {8, 5, 430}, {9, 0, 431}, {9, 1, 432}, {9, 5, 433}, {10, 0, 434}, {10, 1, 435}, {10, 5, 436}, {11, 0, 437}, {11, 1, 438}, {11, 5, 439}, {12, 0, 440}, {12, 1, 441}, {12, 5, 442}, {13, 0, 443}, {13, 1, 444}, {13, 5, 445}, {14, 0, 446}, {14, 1, 447}, {14, 5, 448},
+	{3, 0, 449}, {3, 1, 449}, {3, 5, 450}, {4, 0, 451}, {4, 1, 451}, {4, 5, 452}, {5, 0, 453}, {5, 1, 453}, {5, 5, 454}, {6, 0, 455}, {6, 1, 455}, {6, 5, 456}, {7, 0, 457}, {7, 1, 457}, {7, 5, 458}, {8, 0, 459}, {8, 1, 459}, {8, 5, 460}, {9, 0, 461}, {9, 1, 461}, {9, 5, 462}, {10, 0, 463}, {10, 1, 463}, {10, 5, 464}, {11, 0, 465}, {11, 1, 465}, {11, 5, 466}, {12, 0, 467}, {12, 1, 467}, {12, 5, 468}, {13, 0, 469}, {13, 1, 469}, {13, 5, 470}, {14, 0, 471}, {14, 1, 471}, {14, 5, 472},
+	{3, 1, 473}, {3, 5, 473}, {4, 1, 474}, {4, 5, 474}, {5, 1, 475}, {5, 5, 475}, {6, 1, 476}, {6, 5, 476}, {7, 1, 477}, {7, 5, 477}, {8, 1, 478}, {8, 5, 478}, {9, 1, 479}, {9, 5, 479}, {10, 1, 480}, {10, 5, 481}, {11, 1, 482}, {11, 5, 482}, {12, 1, 483}, {12, 5, 483}, {13, 1, 484}, {13, 5, 484}, {14, 1, 485}, {14, 5, 485},
+	{3, 1, 486}, {3, 5, 486}, {4, 1, 487}, {4, 5, 487}, {5, 1, 178}, {5, 5, 178}, {6, 1, 488}, {6, 5, 488}, {7, 1, 489}, {7, 5, 489}, {8, 1, 490}, {8, 5, 490}, {9, 1, 491}, {9, 5, 491}, {10, 1, 492}, {10, 5, 492}, {11, 1, 493}, {11, 5, 493}, {12, 1, 494}, {12, 5, 494}, {13, 1, 495}, {13, 5, 495}, {14, 1, 496}, {14, 5, 496},
+	{3, 1, 497}, {3, 5, 497}, {4, 1, 498}, {4, 5, 498}, {5, 1, 499}, {5, 5, 499}, {6, 1, 500}, {6, 5, 500}, {7, 1, 501}, {7, 5, 501}, {8, 1, 502}, {8, 5, 502}, {9, 1, 503}, {9, 5, 503}, {10, 1, 504}, {10, 5, 505}, {11, 1, 506}, {11, 5, 506}, {12, 1, 507}, {12, 5, 507}, {13, 1, 508}, {13, 5, 508}, {14, 1, 509}, {14, 5, 509},
+	{3, 1, 510}, {3, 2, 510}, {3, 3, 510}, {3, 4, 510}, {3, 5, 510}, {4, 1, 511}, {4, 2, 511}, {4, 3, 511}, {4, 4, 511}, {4, 5, 511}, {5, 1, 512}, {5, 2, 512}, {5, 3, 512}, {5, 4, 512}, {5, 5, 512}, {6, 5, 3}, {7, 5, 4}, {8, 5, 5}, {9, 5, 6}, {10, 5, 7}, {11, 5, 8}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 1, 513}, {3, 2, 514}, {3, 3, 513}, {3, 4, 515}, {3, 5, 513}, {4, 1, 516}, {4, 2, 517}, {4, 3, 516}, {4, 4, 518}, {4, 5, 516}, {5, 1, 519}, {5, 2, 520}, {5, 3, 519}, {5, 4, 521}, {5, 5, 519}, {6, 1, 522}, {6, 2, 523}, {6, 3, 522}, {6, 4, 524}, {6, 5, 522}, {7, 1, 525}, {7, 2, 526}, {7, 3, 525}, {7, 4, 527}, {7, 5, 525}, {8, 1, 528}, {8, 2, 529}, {8, 3, 528}, {8, 4, 530}, {8, 5, 528}, {9, 1, 531}, {9, 2, 532}, {9, 3, 531}, {9, 4, 533}, {9, 5, 531}, {10, 1, 534}, {10, 2, 535}, {10, 3, 534}, {10, 4, 536}, {10, 5, 534}, {11, 1, 537}, {11, 2, 538}, {11, 3, 537}, {11, 4, 539}, {11, 5, 537}, {12, 1, 540}, {12, 2, 541}, {12, 3, 540}, {12, 4, 542}, {12, 5, 540}, {13, 1, 543}, {13, 2, 544}, {13, 3, 543}, {13, 4, 545}, {13, 5, 543}, {14, 1, 546}, {14, 2, 547}, {14, 3, 546}, {14, 4, 548}, {14, 5, 546},
+	{3, 1, 549}, {3, 2, 549}, {3, 3, 549}, {3, 4, 549}, {3, 5, 549}, {4, 1, 550}, {4, 2, 550}, {4, 3, 550}, {4, 4, 550}, {4, 5, 550}, {5, 1, 551}, {5, 2, 551}, {5, 3, 551}, {5, 4, 551}, {5, 5, 551}, {6, 1, 211}, {6, 2, 211}, {6, 3, 211}, {6, 4, 211}, {6, 5, 211}, {7, 1, 212}, {7, 2, 212}, {7, 3, 212}, {7, 4, 212}, {7, 5, 212}, {8, 1, 213}, {8, 2, 213}, {8, 3, 213}, {8, 4, 213}, {8, 5, 213}, {9, 1, 214}, {9, 2, 214}, {9, 3, 214}, {9, 4, 214}, {9, 5, 214}, {10, 1, 215}, {10, 2, 215}, {10, 3, 215}, {10, 4, 215}, {10, 5, 215}, {11, 1, 216}, {11, 2, 216}, {11, 3, 216}, {11, 4, 216}, {11, 5, 216}, {12, 1, 217}, {12, 2, 217}, {12, 3, 217}, {12, 4, 217}, {12, 5, 217}, {13, 1, 218}, {13, 2, 218}, {13, 3, 218}, {13, 4, 218}, {13, 5, 218}, {14, 1, 219}, {14, 2, 219}, {14, 3, 219}, {14, 4, 219}, {14, 5, 219},
+	{3, 1, 552}, {3, 5, 552}, {4, 1, 553}, {4, 5, 553}, {5, 1, 554}, {5, 5, 554}, {6, 1, 555}, {6, 5, 555}, {7, 1, 556}, {7, 5, 556}, {8, 1, 557}, {8, 5, 557}, {9, 1, 558}, {9, 5, 558}, {10, 1, 559}, {10, 5, 559}, {11, 1, 560}, {11, 5, 560}, {12, 1, 561}, {12, 5, 561}, {13, 1, 562}, {13, 5, 562}, {14, 1, 563}, {14, 5, 563},
+	{3, 1, 564}, {3, 5, 564}, {4, 1, 565}, {4, 5, 565}, {5, 1, 566}, {5, 5, 566}, {6, 1, 567}, {6, 5, 567}, {7, 1, 568}, {7, 5, 568}, {8, 1, 569}, {8, 5, 569}, {9, 1, 570}, {9, 5, 570}, {10, 1, 571}, {10, 5, 571}, {11, 1, 572}, {11, 5, 572}, {12, 1, 573}, {12, 5, 573}, {13, 1, 574}, {13, 5, 574}, {14, 1, 575}, {14, 5, 575},
+	{3, 1, 576}, {3, 5, 576}, {4, 1, 577}, {4, 5, 577}, {5, 1, 578}, {5, 5, 578}, {6, 1, 579}, {6, 5, 579}, {7, 1, 580}, {7, 5, 580}, {8, 1, 581}, {8, 5, 581}, {9, 1, 582}, {9, 5, 582}, {10, 1, 583}, {10, 5, 583}, {11, 1, 584}, {11, 5, 584}, {12, 1, 585}, {12, 5, 585}, {13, 1, 586}, {13, 5, 586}, {14, 1, 587}, {14, 5, 587},
+	{3, 1, 588}, {3, 3, 588}, {3, 5, 588}, {4, 1, 589}, {4, 3, 589}, {4, 5, 589}, {5, 1, 590}, {5, 3, 590}, {5, 5, 590}, {6, 1, 591}, {6, 3, 591}, {6, 5, 591}, {7, 1, 592}, {7, 3, 592}, {7, 5, 592}, {8, 1, 593}, {8, 3, 593}, {8, 5, 593}, {9, 1, 594}, {9, 3, 594}, {9, 5, 594}, {10, 1, 595}, {10, 3, 595}, {10, 5, 595}, {11, 1, 596}, {11, 3, 596}, {11, 5, 596}, {12, 1, 597}, {12, 3, 597}, {12, 5, 597}, {13, 1, 598}, {13, 3, 598}, {13, 5, 598}, {14, 1, 599}, {14, 3, 599}, {14, 5, 599},
+	{3, 1, 600}, {3, 3, 601}, {3, 5, 600}, {4, 1, 602}, {4, 3, 603}, {4, 5, 602}, {5, 1, 604}, {5, 3, 605}, {5, 5, 604}, {6, 1, 522}, {6, 3, 606}, {6, 5, 606}, {7, 1, 525}, {7, 3, 607}, {7, 5, 607}, {8, 1, 528}, {8, 3, 608}, {8, 5, 608}, {9, 1, 609}, {9, 3, 610}, {9, 5, 611}, {10, 1, 612}, {10, 3, 613}, {10, 5, 614}, {11, 1, 615}, {11, 3, 616}, {11, 5, 617}, {12, 1, 540}, {12, 3, 618}, {12, 5, 618}, {13, 1, 543}, {13, 3, 619}, {13, 5, 619}, {14, 1, 546}, {14, 3, 620}, {14, 5, 620},
+	{3, 1, 621}, {3, 3, 621}, {3, 5, 621}, {4, 1, 622}, {4, 3, 622}, {4, 5, 622}, {5, 1, 623}, {5, 3, 623}, {5, 5, 623}, {6, 1, 624}, {6, 3, 624}, {6, 5, 624}, {7, 1, 625}, {7, 3, 625}, {7, 5, 625}, {8, 1, 626}, {8, 3, 626}, {8, 5, 626}, {9, 1, 627}, {9, 3, 627}, {9, 5, 627}, {10, 1, 628}, {10, 3, 628}, {10, 5, 628}, {11, 1, 629}, {11, 3, 629}, {11, 5, 629}, {12, 1, 630}, {12, 3, 630}, {12, 5, 630}, {13, 1, 631}, {13, 3, 631}, {13, 5, 631}, {14, 1, 632}, {14, 3, 632}, {14, 5, 632},
+	{3, 1, 633}, {3, 3, 633}, {3, 5, 633}, {4, 1, 634}, {4, 3, 634}, {4, 5, 634}, {5, 1, 635}, {5, 3, 635}, {5, 5, 635}, {6, 1, 636}, {6, 3, 636}, {6, 5, 636}, {7, 1, 637}, {7, 3, 637}, {7, 5, 637}, {8, 1, 638}, {8, 3, 638}, {8, 5, 638}, {9, 1, 256}, {9, 3, 256}, {9, 5, 256}, {10, 1, 257}, {10, 3, 257}, {10, 5, 257}, {11, 1, 258}, {11, 3, 258}, {11, 5, 258}, {12, 1, 639}, {12, 3, 639}, {12, 5, 639}, {13, 1, 640}, {13, 3, 640}, {13, 5, 640}, {14, 1, 641}, {14, 3, 641}, {14, 5, 641},
+	{3, 1, 633}, {3, 3, 633}, {3, 5, 633}, {4, 1, 642}, {4, 3, 642}, {4, 5, 642}, {5, 1, 643}, {5, 3, 643}, {5, 5, 643}, {6, 1, 644}, {6, 3, 644}, {6, 5, 644}, {7, 1, 645}, {7, 3, 645}, {7, 5, 645}, {8, 1, 646}, {8, 3, 646}, {8, 5, 646}, {9, 1, 647}, {9, 3, 647}, {9, 5, 647}, {10, 1, 648}, {10, 3, 648}, {10, 5, 648}, {11, 1, 649}, {11, 3, 649}, {11, 5, 649}, {12, 1, 650}, {12, 3, 650}, {12, 5, 650}, {13, 1, 651}, {13, 3, 651}, {13, 5, 651}, {14, 1, 652}, {14, 3, 652}, {14, 5, 652},
+	{3, 1, 633}, {3, 3, 633}, {3, 5, 633}, {4, 1, 653}, {4, 3, 653}, {4, 5, 653}, {5, 1, 654}, {5, 3, 654}, {5, 5, 654}, {6, 1, 655}, {6, 3, 655}, {6, 5, 655}, {7, 1, 656}, {7, 3, 656}, {7, 5, 656}, {8, 1, 657}, {8, 3, 657}, {8, 5, 657}, {9, 1, 280}, {9, 3, 280}, {9, 5, 280}, {10, 1, 281}, {10, 3, 281}, {10, 5, 281}, {11, 1, 282}, {11, 3, 282}, {11, 5, 282}, {12, 1, 658}, {12, 3, 658}, {12, 5, 658}, {13, 1, 659}, {13, 3, 659}, {13, 5, 659}, {14, 1, 660}, {14, 3, 660}, {14, 5, 660},
+	{3, 1, 24}, {3, 5, 24}, {4, 1, 25}, {4, 5, 25}, {5, 1, 26}, {5, 5, 26}, {6, 1, 661}, {6, 5, 661}, {7, 1, 662}, {7, 5, 662}, {8, 1, 663}, {8, 5, 663}, {9, 1, 664}, {9, 5, 664}, {10, 1, 665}, {10, 5, 665}, {11, 1, 666}, {11, 5, 666}, {12, 1, 667}, {12, 5, 667}, {13, 1, 668}, {13, 5, 668}, {14, 1, 669}, {14, 5, 669},
+	{3, 1, 670}, {3, 5, 671}, {4, 1, 672}, {4, 5, 672}, {5, 1, 673}, {5, 5, 673}, {6, 1, 674}, {6, 5, 675}, {7, 1, 676}, {7, 5, 676}, {8, 1, 677}, {8, 5, 677}, {9, 1, 678}, {9, 5, 679}, {10, 1, 680}, {10, 5, 680}, {11, 1, 681}, {11, 5, 681}, {12, 1, 682}, {12, 5, 683}, {13, 1, 684}, {13, 5, 684}, {14, 1, 685}, {14, 5, 685},
+	{3, 1, 686}, {3, 5, 686}, {4, 1, 687}, {4, 5, 687}, {5, 1, 688}, {5, 5, 688}, {6, 1, 689}, {6, 5, 689}, {7, 1, 690}, {7, 5, 690}, {8, 1, 691}, {8, 5, 691}, {9, 1, 692}, {9, 5, 692}, {10, 1, 693}, {10, 5, 693}, {11, 1, 694}, {11, 5, 694}, {12, 1, 695}, {12, 5, 695}, {13, 1, 696}, {13, 5, 696}, {14, 1, 697}, {14, 5, 697},
+	{3, 5, 12}, {4, 5, 13}, {5, 5, 14}, {6, 5, 15}, {7, 5, 16}, {8, 5, 17}, {9, 5, 698}, {10, 5, 699}, {11, 5, 700}, {12, 5, 701}, {13, 5, 702}, {14, 5, 703},
+	{3, 1, 704}, {3, 5, 704}, {4, 1, 705}, {4, 5, 705}, {5, 1, 706}, {5, 5, 706}, {6, 1, 253}, {6, 5, 253}, {7, 1, 254}, {7, 5, 254}, {8, 1, 255}, {8, 5, 255}, {9, 1, 256}, {9, 5, 256}, {10, 1, 257}, {10, 5, 257}, {11, 1, 258}, {11, 5, 258}, {12, 1, 259}, {12, 5, 259}, {13, 1, 260}, {13, 5, 260}, {14, 1, 261}, {14, 5, 261},
+	{3, 1, 707}, {3, 5, 707}, {4, 1, 708}, {4, 5, 708}, {5, 1, 709}, {5, 5, 709}, {6, 1, 265}, {6, 5, 265}, {7, 1, 266}, {7, 5, 266}, {8, 1, 267}, {8, 5, 267}, {9, 1, 268}, {9, 5, 268}, {10, 1, 269}, {10, 5, 269}, {11, 1, 270}, {11, 5, 270}, {12, 1, 271}, {12, 5, 271}, {13, 1, 272}, {13, 5, 272}, {14, 1, 273}, {14, 5, 273},
+	{3, 1, 710}, {3, 5, 710}, {4, 1, 711}, {4, 5, 711}, {5, 1, 712}, {5, 5, 712}, {6, 1, 277}, {6, 5, 277}, {7, 1, 278}, {7, 5, 278}, {8, 1, 279}, {8, 5, 279}, {9, 1, 280}, {9, 5, 280}, {10, 1, 281}, {10, 5, 281}, {11, 1, 282}, {11, 5, 282}, {12, 1, 283}, {12, 5, 283}, {13, 1, 284}, {13, 5, 284}, {14, 1, 285}, {14, 5, 285},
+	{3, 5, 0}, {4, 5, 1}, {5, 5, 2}, {6, 5, 3}, {7, 5, 4}, {8, 5, 5}, {9, 1, 713}, {9, 5, 713}, {10, 1, 714}, {10, 5, 714}, {11, 1, 715}, {11, 5, 715}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 1, 716}, {3, 5, 716}, {4, 1, 717}, {4, 5, 717}, {5, 1, 718}, {5, 5, 718}, {6, 1, 719}, {6, 5, 719}, {7, 1, 720}, {7, 5, 720}, {8, 1, 721}, {8, 5, 721}, {9, 1, 722}, {9, 5, 722}, {10, 1, 723}, {10, 5, 723}, {11, 1, 724}, {11, 5, 724}, {12, 1, 725}, {12, 5, 725}, {13, 1, 726}, {13, 5, 726}, {14, 1, 727}, {14, 5, 727},
+	{3, 1, 72}, {3, 5, 72}, {4, 1, 73}, {4, 5, 73}, {5, 1, 74}, {5, 5, 74}, {6, 1, 75}, {6, 5, 75}, {7, 1, 76}, {7, 5, 76}, {8, 1, 77}, {8, 5, 77}, {9, 1, 728}, {9, 5, 728}, {10, 1, 80}, {10, 5, 80}, {11, 1, 729}, {11, 5, 729}, {12, 1, 82}, {12, 5, 82}, {13, 1, 83}, {13, 5, 83}, {14, 1, 84}, {14, 5, 84},
+	{3, 1, 730}, {3, 5, 730}, {4, 1, 731}, {4, 5, 731}, {5, 1, 732}, {5, 5, 732}, {6, 1, 733}, {6, 5, 733}, {7, 1, 734}, {7, 5, 734}, {8, 1, 735}, {8, 5, 735}, {9, 1, 736}, {9, 5, 736}, {10, 1, 737}, {10, 5, 737}, {11, 1, 738}, {11, 5, 738}, {12, 1, 739}, {12, 5, 739}, {13, 1, 740}, {13, 5, 740}, {14, 1, 741}, {14, 5, 741},
+	{3, 5, 0}, {4, 5, 1}, {5, 5, 2}, {6, 5, 3}, {7, 5, 4}, {8, 5, 5}, {9, 5, 713}, {10, 5, 714}, {11, 5, 715}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 5, 742}, {4, 5, 743}, {5, 5, 744}, {6, 5, 745}, {7, 5, 746}, {8, 5, 747}, {9, 5, 748}, {10, 5, 749}, {11, 5, 750}, {12, 5, 751}, {13, 5, 752}, {14, 5, 753},
+	{3, 5, 72}, {4, 5, 73}, {5, 5, 74}, {6, 5, 75}, {7, 5, 76}, {8, 5, 77}, {9, 5, 728}, {10, 5, 80}, {11, 5, 729}, {12, 5, 82}, {13, 5, 83}, {14, 5, 84},
+	{3, 1, 754}, {3, 3, 754}, {3, 4, 754}, {3, 5, 754}, {4, 1, 755}, {4, 3, 755}, {4, 4, 755}, {4, 5, 755}, {5, 1, 756}, {5, 3, 756}, {5, 4, 756}, {5, 5, 756}, {6, 1, 591}, {6, 3, 591}, {6, 4, 591}, {6, 5, 591}, {7, 1, 592}, {7, 3, 592}, {7, 4, 592}, {7, 5, 592}, {8, 1, 593}, {8, 3, 593}, {8, 4, 593}, {8, 5, 593}, {9, 1, 757}, {9, 3, 757}, {9, 4, 757}, {9, 5, 757}, {10, 1, 758}, {10, 3, 758}, {10, 4, 758}, {10, 5, 758}, {11, 1, 759}, {11, 3, 759}, {11, 4, 759}, {11, 5, 759}, {12, 1, 597}, {12, 3, 597}, {12, 4, 597}, {12, 5, 597}, {13, 1, 598}, {13, 3, 598}, {13, 4, 598}, {13, 5, 598}, {14, 1, 599}, {14, 3, 599}, {14, 4, 599}, {14, 5, 599},
+	{3, 1, 760}, {3, 3, 761}, {3, 4, 761}, {3, 5, 760}, {4, 1, 762}, {4, 3, 762}, {4, 4, 763}, {4, 5, 762}, {5, 1, 764}, {5, 3, 764}, {5, 4, 765}, {5, 5, 764}, {6, 1, 522}, {6, 3, 766}, {6, 4, 767}, {6, 5, 768}, {7, 1, 769}, {7, 3, 769}, {7, 4, 770}, {7, 5, 769}, {8, 1, 771}, {8, 3, 771}, {8, 4, 772}, {8, 5, 771}, {9, 1, 773}, {9, 3, 774}, {9, 4, 774}, {9, 5, 531}, {10, 1, 534}, {10, 3, 534}, {10, 4, 775}, {10, 5, 534}, {11, 1, 537}, {11, 3, 537}, {11, 4, 776}, {11, 5, 537}, {12, 1, 540}, {12, 3, 777}, {12, 4, 778}, {12, 5, 779}, {13, 1, 780}, {13, 3, 780}, {13, 4, 781}, {13, 5, 780}, {14, 1, 782}, {14, 3, 782}, {14, 4, 783}, {14, 5, 782},
+	{3, 1, 784}, {3, 3, 784}, {3, 4, 784}, {3, 5, 784}, {4, 1, 785}, {4, 3, 785}, {4, 4, 785}, {4, 5, 785}, {5, 1, 786}, {5, 3, 786}, {5, 4, 786}, {5, 5, 786}, {6, 1, 624}, {6, 3, 624}, {6, 4, 624}, {6, 5, 624}, {7, 1, 625}, {7, 3, 625}, {7, 4, 625}, {7, 5, 625}, {8, 1, 626}, {8, 3, 626}, {8, 4, 626}, {8, 5, 626}, {9, 1, 787}, {9, 3, 787}, {9, 4, 787}, {9, 5, 787}, {10, 1, 788}, {10, 3, 788}, {10, 4, 788}, {10, 5, 788}, {11, 1, 789}, {11, 3, 789}, {11, 4, 789}, {11, 5, 789}, {12, 1, 630}, {12, 3, 630}, {12, 4, 630}, {12, 5, 630}, {13, 1, 631}, {13, 3, 631}, {13, 4, 631}, {13, 5, 631}, {14, 1, 632}, {14, 3, 632}, {14, 4, 632}, {14, 5, 632},
+	{3, 0, 790}, {3, 1, 790}, {3, 5, 790}, {4, 0, 791}, {4, 1, 791}, {4, 5, 791}, {5, 0, 792}, {5, 1, 792}, {5, 5, 792}, {6, 0, 253}, {6, 1, 253}, {6, 5, 253}, {7, 0, 254}, {7, 1, 254}, {7, 5, 254}, {8, 0, 255}, {8, 1, 255}, {8, 5, 255}, {9, 0, 256}, {9, 1, 256}, {9, 5, 256}, {10, 0, 257}, {10, 1, 257}, {10, 5, 257}, {11, 0, 258}, {11, 1, 258}, {11, 5, 258}, {12, 0, 259}, {12, 1, 259}, {12, 5, 259}, {13, 0, 260}, {13, 1, 260}, {13, 5, 260}, {14, 0, 261}, {14, 1, 261}, {14, 5, 261},
+	{3, 0, 793}, {3, 1, 793}, {3, 5, 793}, {4, 0, 794}, {4, 1, 794}, {4, 5, 794}, {5, 0, 795}, {5, 1, 795}, {5, 5, 795}, {6, 0, 796}, {6, 1, 796}, {6, 5, 796}, {7, 0, 797}, {7, 1, 797}, {7, 5, 797}, {8, 0, 798}, {8, 1, 798}, {8, 5, 798}, {9, 0, 647}, {9, 1, 647}, {9, 5, 647}, {10, 0, 648}, {10, 1, 648}, {10, 5, 648}, {11, 0, 649}, {11, 1, 649}, {11, 5, 649}, {12, 0, 799}, {12, 1, 799}, {12, 5, 799}, {13, 0, 800}, {13, 1, 800}, {13, 5, 800}, {14, 0, 801}, {14, 1, 801}, {14, 5, 801},
+	{3, 0, 802}, {3, 1, 802}, {3, 5, 802}, {4, 0, 803}, {4, 1, 803}, {4, 5, 803}, {5, 0, 804}, {5, 1, 804}, {5, 5, 804}, {6, 0, 277}, {6, 1, 277}, {6, 5, 277}, {7, 0, 278}, {7, 1, 278}, {7, 5, 278}, {8, 0, 279}, {8, 1, 279}, {8, 5, 279}, {9, 0, 280}, {9, 1, 280}, {9, 5, 280}, {10, 0, 281}, {10, 1, 281}, {10, 5, 281}, {11, 0, 282}, {11, 1, 282}, {11, 5, 282}, {12, 0, 283}, {12, 1, 283}, {12, 5, 283}, {13, 0, 284}, {13, 1, 284}, {13, 5, 284}, {14, 0, 285}, {14, 1, 285}, {14, 5, 285},
+	{3, 5, 0}, {4, 5, 1}, {5, 5, 2}, {6, 5, 3}, {7, 5, 4}, {8, 5, 5}, {9, 0, 713}, {9, 1, 713}, {9, 2, 713}, {9, 3, 713}, {9, 4, 713}, {9, 5, 713}, {10, 0, 714}, {10, 1, 714}, {10, 2, 714}, {10, 3, 714}, {10, 4, 714}, {10, 5, 714}, {11, 0, 715}, {11, 1, 715}, {11, 2, 715}, {11, 3, 715}, {11, 4, 715}, {11, 5, 715}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 0, 805}, {3, 1, 805}, {3, 2, 0}, {3, 3, 0}, {3, 4, 0}, {3, 5, 805}, {4, 0, 1}, {4, 1, 806}, {4, 2, 1}, {4, 3, 1}, {4, 4, 1}, {4, 5, 806}, {5, 0, 2}, {5, 1, 807}, {5, 2, 2}, {5, 3, 2}, {5, 4, 2}, {5, 5, 807}, {6, 0, 3}, {6, 1, 808}, {6, 2, 3}, {6, 3, 3}, {6, 4, 3}, {6, 5, 808}, {7, 0, 4}, {7, 1, 809}, {7, 2, 4}, {7, 3, 4}, {7, 4, 4}, {7, 5, 809}, {8, 0, 5}, {8, 1, 810}, {8, 2, 5}, {8, 3, 5}, {8, 4, 5}, {8, 5, 810}, {9, 0, 713}, {9, 1, 811}, {9, 2, 713}, {9, 3, 713}, {9, 4, 713}, {9, 5, 811}, {10, 0, 714}, {10, 1, 812}, {10, 2, 714}, {10, 3, 714}, {10, 4, 714}, {10, 5, 812}, {11, 0, 715}, {11, 1, 813}, {11, 2, 715}, {11, 3, 715}, {11, 4, 715}, {11, 5, 813}, {12, 0, 9}, {12, 1, 814}, {12, 2, 9}, {12, 3, 9}, {12, 4, 9}, {12, 5, 814}, {13, 0, 10}, {13, 1, 815}, {13, 2, 10}, {13, 3, 10}, {13, 4, 10}, {13, 5, 815}, {14, 0, 11}, {14, 1, 11}, {14, 2, 11}, {14, 3, 11}, {14, 4, 11}, {14, 5, 816},
+	{3, 0, 72}, {3, 1, 72}, {3, 2, 72}, {3, 3, 72}, {3, 4, 72}, {3, 5, 72}, {4, 0, 73}, {4, 1, 73}, {4, 2, 73}, {4, 3, 73}, {4, 4, 73}, {4, 5, 73}, {5, 0, 74}, {5, 1, 74}, {5, 2, 74}, {5, 3, 74}, {5, 4, 74}, {5, 5, 74}, {6, 0, 75}, {6, 1, 75}, {6, 2, 75}, {6, 3, 75}, {6, 4, 75}, {6, 5, 75}, {7, 0, 76}, {7, 1, 76}, {7, 2, 76}, {7, 3, 76}, {7, 4, 76}, {7, 5, 76}, {8, 0, 77}, {8, 1, 77}, {8, 2, 77}, {8, 3, 77}, {8, 4, 77}, {8, 5, 77}, {9, 0, 728}, {9, 1, 728}, {9, 2, 728}, {9, 3, 728}, {9, 4, 728}, {9, 5, 728}, {10, 0, 80}, {10, 1, 80}, {10, 2, 80}, {10, 3, 80}, {10, 4, 80}, {10, 5, 80}, {11, 0, 729}, {11, 1, 729}, {11, 2, 729}, {11, 3, 729}, {11, 4, 729}, {11, 5, 729}, {12, 0, 82}, {12, 1, 82}, {12, 2, 82}, {12, 3, 82}, {12, 4, 82}, {12, 5, 82}, {13, 0, 83}, {13, 1, 83}, {13, 2, 83}, {13, 3, 83}, {13, 4, 83}, {13, 5, 83}, {14, 0, 84}, {14, 1, 84}, {14, 2, 84}, {14, 3, 84}, {14, 4, 84}, {14, 5, 84},
+	{3, 1, 817}, {3, 5, 817}, {4, 1, 818}, {4, 5, 818}, {5, 1, 819}, {5, 5, 819}, {6, 1, 820}, {6, 5, 820}, {7, 1, 821}, {7, 5, 821}, {8, 1, 822}, {8, 5, 822}, {9, 1, 823}, {9, 5, 823}, {10, 1, 824}, {10, 5, 824}, {11, 1, 825}, {11, 5, 825}, {12, 1, 826}, {12, 5, 826}, {13, 1, 827}, {13, 5, 827}, {14, 1, 828}, {14, 5, 828},
+	{3, 1, 829}, {3, 5, 829}, {4, 1, 830}, {4, 5, 830}, {5, 1, 831}, {5, 5, 831}, {6, 1, 745}, {6, 5, 832}, {7, 1, 833}, {7, 5, 833}, {8, 1, 834}, {8, 5, 834}, {9, 1, 835}, {9, 5, 836}, {10, 1, 837}, {10, 5, 837}, {11, 1, 838}, {11, 5, 838}, {12, 1, 748}, {12, 5, 839}, {13, 1, 840}, {13, 5, 840}, {14, 1, 841}, {14, 5, 841},
+	{3, 1, 842}, {3, 5, 842}, {4, 1, 843}, {4, 5, 843}, {5, 1, 844}, {5, 5, 844}, {6, 1, 845}, {6, 5, 845}, {7, 1, 846}, {7, 5, 846}, {8, 1, 847}, {8, 5, 847}, {9, 1, 848}, {9, 5, 848}, {10, 1, 849}, {10, 5, 849}, {11, 1, 850}, {11, 5, 850}, {12, 1, 851}, {12, 5, 851}, {13, 1, 852}, {13, 5, 852}, {14, 1, 853}, {14, 5, 853},
+	{3, 1, 633}, {3, 5, 633}, {4, 1, 633}, {4, 5, 633}, {5, 1, 633}, {5, 5, 633}, {6, 1, 854}, {6, 5, 854}, {7, 1, 855}, {7, 5, 855}, {8, 1, 856}, {8, 5, 856}, {9, 1, 857}, {9, 5, 857}, {10, 1, 858}, {10, 5, 858}, {11, 1, 859}, {11, 5, 859}, {12, 1, 860}, {12, 5, 860}, {13, 1, 861}, {13, 5, 861}, {14, 1, 862}, {14, 5, 862},
+	{3, 1, 863}, {3, 5, 863}, {4, 1, 864}, {4, 5, 864}, {5, 1, 865}, {5, 5, 865}, {6, 1, 866}, {6, 5, 867}, {7, 1, 868}, {7, 5, 868}, {8, 1, 869}, {8, 5, 869}, {9, 1, 870}, {9, 5, 871}, {10, 1, 872}, {10, 5, 872}, {11, 1, 873}, {11, 5, 873}, {12, 1, 874}, {12, 5, 875}, {13, 1, 876}, {13, 5, 876}, {14, 1, 877}, {14, 5, 877},
+	{3, 1, 633}, {3, 5, 633}, {4, 1, 633}, {4, 5, 633}, {5, 1, 633}, {5, 5, 633}, {6, 1, 878}, {6, 5, 878}, {7, 1, 879}, {7, 5, 879}, {8, 1, 880}, {8, 5, 880}, {9, 1, 881}, {9, 5, 881}, {10, 1, 882}, {10, 5, 882}, {11, 1, 883}, {11, 5, 883}, {12, 1, 884}, {12, 5, 884}, {13, 1, 885}, {13, 5, 885}, {14, 1, 886}, {14, 5, 886},
+	{3, 1, 633}, {3, 5, 633}, {4, 1, 633}, {4, 5, 633}, {5, 1, 633}, {5, 5, 633}, {6, 1, 887}, {6, 5, 887}, {7, 1, 888}, {7, 5, 888}, {8, 1, 889}, {8, 5, 889}, {9, 1, 890}, {9, 5, 890}, {10, 1, 891}, {10, 5, 891}, {11, 1, 892}, {11, 5, 892}, {12, 1, 893}, {12, 5, 893}, {13, 1, 894}, {13, 5, 894}, {14, 1, 895}, {14, 5, 895},
+	{3, 1, 896}, {3, 2, 896}, {3, 3, 896}, {3, 5, 896}, {4, 1, 897}, {4, 2, 897}, {4, 3, 897}, {4, 5, 897}, {5, 1, 898}, {5, 2, 898}, {5, 3, 898}, {5, 5, 898}, {6, 1, 820}, {6, 2, 820}, {6, 3, 820}, {6, 5, 820}, {7, 1, 821}, {7, 2, 821}, {7, 3, 821}, {7, 5, 821}, {8, 1, 822}, {8, 2, 822}, {8, 3, 822}, {8, 5, 822}, {9, 1, 899}, {9, 2, 899}, {9, 3, 899}, {9, 5, 899}, {10, 1, 900}, {10, 2, 900}, {10, 3, 900}, {10, 5, 900}, {11, 1, 901}, {11, 2, 901}, {11, 3, 901}, {11, 5, 901}, {12, 1, 597}, {12, 2, 597}, {12, 3, 597}, {12, 5, 597}, {13, 1, 598}, {13, 2, 598}, {13, 3, 598}, {13, 5, 598}, {14, 1, 599}, {14, 2, 599}, {14, 3, 599}, {14, 5, 599},
+	{3, 1, 902}, {3, 2, 902}, {3, 3, 902}, {3, 5, 902}, {4, 1, 903}, {4, 2, 903}, {4, 3, 903}, {4, 5, 903}, {5, 1, 904}, {5, 2, 904}, {5, 3, 904}, {5, 5, 904}, {6, 1, 522}, {6, 2, 606}, {6, 3, 766}, {6, 5, 905}, {7, 1, 906}, {7, 2, 906}, {7, 3, 906}, {7, 5, 906}, {8, 1, 907}, {8, 2, 907}, {8, 3, 907}, {8, 5, 907}, {9, 1, 773}, {9, 2, 908}, {9, 3, 774}, {9, 5, 909}, {10, 1, 910}, {10, 2, 910}, {10, 3, 910}, {10, 5, 910}, {11, 1, 911}, {11, 2, 911}, {11, 3, 911}, {11, 5, 911}, {12, 1, 540}, {12, 2, 618}, {12, 3, 777}, {12, 5, 912}, {13, 1, 913}, {13, 2, 913}, {13, 3, 913}, {13, 5, 913}, {14, 1, 914}, {14, 2, 914}, {14, 3, 914}, {14, 5, 914},
+	{3, 1, 915}, {3, 2, 915}, {3, 3, 915}, {3, 5, 915}, {4, 1, 916}, {4, 2, 916}, {4, 3, 916}, {4, 5, 916}, {5, 1, 917}, {5, 2, 917}, {5, 3, 917}, {5, 5, 917}, {6, 1, 845}, {6, 2, 845}, {6, 3, 845}, {6, 5, 845}, {7, 1, 846}, {7, 2, 846}, {7, 3, 846}, {7, 5, 846}, {8, 1, 847}, {8, 2, 847}, {8, 3, 847}, {8, 5, 847}, {9, 1, 918}, {9, 2, 918}, {9, 3, 918}, {9, 5, 918}, {10, 1, 919}, {10, 2, 919}, {10, 3, 919}, {10, 5, 919}, {11, 1, 920}, {11, 2, 920}, {11, 3, 920}, {11, 5, 920}, {12, 1, 630}, {12, 2, 630}, {12, 3, 630}, {12, 5, 630}, {13, 1, 631}, {13, 2, 631}, {13, 3, 631}, {13, 5, 631}, {14, 1, 632}, {14, 2, 632}, {14, 3, 632}, {14, 5, 632},
+	{3, 5, 921}, {4, 5, 922}, {5, 5, 923}, {6, 5, 924}, {7, 5, 925}, {8, 5, 926}, {9, 5, 927}, {10, 5, 928}, {11, 5, 929}, {12, 5, 930}, {13, 5, 931}, {14, 5, 932},
+	{3, 1, 933}, {3, 5, 933}, {4, 1, 934}, {4, 5, 934}, {5, 1, 935}, {5, 5, 935}, {6, 1, 936}, {6, 5, 936}, {7, 1, 937}, {7, 5, 937}, {8, 1, 938}, {8, 5, 938}, {9, 1, 939}, {9, 5, 939}, {10, 1, 940}, {10, 5, 940}, {11, 1, 941}, {11, 5, 941}, {12, 1, 942}, {12, 5, 942}, {13, 1, 943}, {13, 5, 943}, {14, 1, 944}, {14, 5, 944},
+	{3, 1, 945}, {3, 5, 945}, {4, 1, 946}, {4, 5, 946}, {5, 1, 947}, {5, 5, 947}, {6, 1, 948}, {6, 5, 948}, {7, 1, 949}, {7, 5, 949}, {8, 1, 950}, {8, 5, 950}, {9, 1, 951}, {9, 5, 951}, {10, 1, 952}, {10, 5, 952}, {11, 1, 953}, {11, 5, 953}, {12, 1, 954}, {12, 5, 954}, {13, 1, 955}, {13, 5, 955}, {14, 1, 956}, {14, 5, 956},
+	{3, 1, 957}, {3, 5, 958}, {4, 1, 959}, {4, 5, 959}, {5, 1, 960}, {5, 5, 960}, {6, 1, 961}, {6, 5, 962}, {7, 1, 963}, {7, 5, 963}, {8, 1, 964}, {8, 5, 964}, {9, 1, 965}, {9, 5, 966}, {10, 1, 967}, {10, 5, 967}, {11, 1, 968}, {11, 5, 968}, {12, 1, 969}, {12, 5, 970}, {13, 1, 971}, {13, 5, 971}, {14, 1, 972}, {14, 5, 972},
+	{3, 1, 973}, {3, 5, 973}, {4, 1, 974}, {4, 5, 974}, {5, 1, 975}, {5, 5, 975}, {6, 1, 976}, {6, 5, 976}, {7, 1, 977}, {7, 5, 977}, {8, 1, 978}, {8, 5, 978}, {9, 1, 979}, {9, 5, 979}, {10, 1, 980}, {10, 5, 980}, {11, 1, 981}, {11, 5, 981}, {12, 1, 982}, {12, 5, 982}, {13, 1, 983}, {13, 5, 983}, {14, 1, 984}, {14, 5, 984},
+	{3, 1, 0}, {3, 5, 0}, {4, 1, 1}, {4, 5, 1}, {5, 1, 2}, {5, 5, 2}, {6, 1, 3}, {6, 5, 3}, {7, 1, 4}, {7, 5, 4}, {8, 1, 5}, {8, 5, 5}, {9, 1, 713}, {9, 5, 713}, {10, 1, 714}, {10, 5, 714}, {11, 1, 715}, {11, 5, 715}, {12, 1, 9}, {12, 5, 9}, {13, 1, 10}, {13, 5, 10}, {14, 1, 11}, {14, 5, 11},
+	{3, 1, 742}, {3, 5, 742}, {4, 1, 743}, {4, 5, 743}, {5, 1, 744}, {5, 5, 744}, {6, 1, 745}, {6, 5, 745}, {7, 1, 746}, {7, 5, 746}, {8, 1, 747}, {8, 5, 747}, {9, 1, 748}, {9, 5, 748}, {10, 1, 749}, {10, 5, 749}, {11, 1, 750}, {11, 5, 750}, {12, 1, 751}, {12, 5, 751}, {13, 1, 752}, {13, 5, 752}, {14, 1, 753}, {14, 5, 753},
+	{3, 1, 510}, {3, 5, 510}, {4, 1, 511}, {4, 5, 511}, {5, 1, 512}, {5, 5, 512}, {6, 1, 985}, {6, 5, 985}, {7, 1, 986}, {7, 5, 986}, {8, 1, 987}, {8, 5, 987}, {9, 1, 988}, {9, 5, 988}, {10, 1, 989}, {10, 5, 989}, {11, 1, 990}, {11, 5, 990}, {12, 1, 991}, {12, 5, 991}, {13, 1, 992}, {13, 5, 992}, {14, 1, 993}, {14, 5, 993},
+	{3, 1, 994}, {3, 5, 994}, {4, 1, 995}, {4, 5, 995}, {5, 1, 996}, {5, 5, 996}, {6, 1, 997}, {6, 5, 997}, {7, 1, 998}, {7, 5, 998}, {8, 1, 999}, {8, 5, 999}, {9, 1, 1000}, {9, 5, 1000}, {10, 1, 1001}, {10, 5, 1001}, {11, 1, 1002}, {11, 5, 1002}, {12, 1, 1003}, {12, 5, 1003}, {13, 1, 1004}, {13, 5, 1004}, {14, 1, 1005}, {14, 5, 1005},
+	{3, 1, 0}, {3, 5, 0}, {4, 1, 1}, {4, 5, 1}, {5, 1, 1006}, {5, 5, 1006}, {6, 1, 1007}, {6, 5, 1007}, {7, 1, 1008}, {7, 5, 1008}, {8, 1, 1009}, {8, 5, 1009}, {9, 1, 1010}, {9, 5, 1010}, {10, 1, 1011}, {10, 5, 1011}, {11, 1, 1012}, {11, 5, 1012}, {12, 1, 1013}, {12, 5, 1013}, {13, 1, 1014}, {13, 5, 1014}, {14, 1, 1015}, {14, 5, 1015},
+	{3, 1, 742}, {3, 5, 742}, {4, 1, 743}, {4, 5, 743}, {5, 1, 1016}, {5, 5, 1016}, {6, 1, 1017}, {6, 5, 1017}, {7, 1, 1018}, {7, 5, 1018}, {8, 1, 1019}, {8, 5, 1019}, {9, 1, 1020}, {9, 5, 1020}, {10, 1, 1021}, {10, 5, 1021}, {11, 1, 1022}, {11, 5, 1022}, {12, 1, 1023}, {12, 5, 1023}, {13, 1, 1024}, {13, 5, 1024}, {14, 1, 1025}, {14, 5, 1025},
+	{3, 1, 72}, {3, 5, 72}, {4, 1, 73}, {4, 5, 73}, {5, 1, 1026}, {5, 5, 1026}, {6, 1, 1027}, {6, 5, 1027}, {7, 1, 1028}, {7, 5, 1028}, {8, 1, 1029}, {8, 5, 1029}, {9, 1, 1030}, {9, 5, 1030}, {10, 1, 1031}, {10, 5, 1031}, {11, 1, 1032}, {11, 5, 1032}, {12, 1, 1033}, {12, 5, 1033}, {13, 1, 1034}, {13, 5, 1034}, {14, 1, 1035}, {14, 5, 1035},
+	{3, 1, 510}, {3, 5, 510}, {4, 1, 511}, {4, 5, 511}, {5, 1, 512}, {5, 5, 512}, {6, 5, 3}, {7, 5, 4}, {8, 5, 5}, {9, 5, 6}, {10, 5, 7}, {11, 5, 8}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 1, 805}, {3, 5, 805}, {4, 1, 806}, {4, 5, 806}, {5, 1, 807}, {5, 5, 807}, {6, 1, 1036}, {6, 5, 1036}, {7, 1, 1037}, {7, 5, 1037}, {8, 1, 1038}, {8, 5, 1038}, {9, 1, 1039}, {9, 5, 1040}, {10, 1, 1041}, {10, 5, 1041}, {11, 1, 1042}, {11, 5, 1042}, {12, 1, 1043}, {12, 5, 1044}, {13, 1, 1045}, {13, 5, 1045}, {14, 1, 1046}, {14, 5, 1046},
+	{3, 1, 1047}, {3, 5, 1047}, {4, 1, 1048}, {4, 5, 1048}, {5, 1, 1049}, {5, 5, 1049}, {6, 1, 1050}, {6, 5, 1050}, {7, 1, 1051}, {7, 5, 1051}, {8, 1, 1052}, {8, 5, 1052}, {9, 1, 1053}, {9, 5, 1053}, {10, 1, 1054}, {10, 5, 1054}, {11, 1, 1055}, {11, 5, 1055}, {12, 1, 1056}, {12, 5, 1056}, {13, 1, 1057}, {13, 5, 1057}, {14, 1, 1058}, {14, 5, 1058},
+	{3, 1, 1059}, {3, 5, 1059}, {4, 1, 1060}, {4, 5, 1060}, {5, 1, 1061}, {5, 5, 1061}, {6, 1, 661}, {6, 5, 661}, {7, 1, 662}, {7, 5, 662}, {8, 1, 663}, {8, 5, 663}, {9, 1, 664}, {9, 5, 664}, {10, 1, 1062}, {10, 5, 1062}, {11, 1, 1063}, {11, 5, 1063}, {12, 1, 667}, {12, 5, 667}, {13, 1, 668}, {13, 5, 668}, {14, 1, 669}, {14, 5, 669},
+	{3, 1, 805}, {3, 5, 805}, {4, 1, 806}, {4, 5, 806}, {5, 1, 807}, {5, 5, 807}, {6, 1, 204}, {6, 5, 205}, {7, 1, 206}, {7, 5, 206}, {8, 1, 207}, {8, 5, 207}, {9, 1, 1064}, {9, 5, 1064}, {10, 1, 1065}, {10, 5, 1065}, {11, 1, 1066}, {11, 5, 1066}, {12, 1, 1067}, {12, 5, 1068}, {13, 1, 1069}, {13, 5, 1069}, {14, 1, 1070}, {14, 5, 1070},
+	{3, 1, 1071}, {3, 5, 1071}, {4, 1, 1072}, {4, 5, 1072}, {5, 1, 1073}, {5, 5, 1073}, {6, 1, 689}, {6, 5, 689}, {7, 1, 690}, {7, 5, 690}, {8, 1, 691}, {8, 5, 691}, {9, 1, 692}, {9, 5, 692}, {10, 1, 1074}, {10, 5, 1074}, {11, 1, 1075}, {11, 5, 1075}, {12, 1, 695}, {12, 5, 695}, {13, 1, 696}, {13, 5, 696}, {14, 1, 697}, {14, 5, 697},
+	{3, 1, 1076}, {3, 5, 1076}, {4, 1, 25}, {4, 5, 25}, {5, 1, 26}, {5, 5, 26}, {6, 1, 661}, {6, 5, 661}, {7, 1, 662}, {7, 5, 662}, {8, 1, 663}, {8, 5, 663}, {9, 1, 664}, {9, 5, 664}, {10, 1, 1062}, {10, 5, 1062}, {11, 1, 1063}, {11, 5, 1063}, {12, 1, 667}, {12, 5, 667}, {13, 1, 668}, {13, 5, 668}, {14, 1, 669}, {14, 5, 669},
+	{3, 1, 1077}, {3, 5, 1077}, {4, 1, 49}, {4, 5, 49}, {5, 1, 50}, {5, 5, 50}, {6, 1, 1078}, {6, 5, 1078}, {7, 1, 1079}, {7, 5, 1079}, {8, 1, 1080}, {8, 5, 1080}, {9, 1, 1081}, {9, 5, 1081}, {10, 1, 1082}, {10, 5, 1082}, {11, 1, 1083}, {11, 5, 1083}, {12, 1, 1084}, {12, 5, 1084}, {13, 1, 1085}, {13, 5, 1085}, {14, 1, 1086}, {14, 5, 1086},
+	{3, 1, 72}, {3, 5, 72}, {4, 1, 73}, {4, 5, 73}, {5, 1, 74}, {5, 5, 74}, {6, 1, 75}, {6, 5, 75}, {7, 1, 76}, {7, 5, 76}, {8, 1, 77}, {8, 5, 77}, {9, 1, 1087}, {9, 5, 1087}, {10, 1, 1088}, {10, 5, 1088}, {11, 1, 1089}, {11, 5, 1089}, {12, 1, 1084}, {12, 5, 1084}, {13, 1, 1085}, {13, 5, 1085}, {14, 1, 1086}, {14, 5, 1086},
+	{3, 1, 24}, {3, 5, 24}, {4, 1, 25}, {4, 5, 25}, {5, 1, 26}, {5, 5, 26}, {6, 1, 661}, {6, 5, 661}, {7, 1, 662}, {7, 5, 662}, {8, 1, 663}, {8, 5, 663}, {9, 1, 664}, {9, 5, 664}, {10, 1, 1062}, {10, 5, 1062}, {11, 1, 1063}, {11, 5, 1063}, {12, 1, 667}, {12, 5, 667}, {13, 1, 668}, {13, 5, 668}, {14, 1, 669}, {14, 5, 669},
+	{3, 1, 48}, {3, 5, 48}, {4, 1, 49}, {4, 5, 49}, {5, 1, 50}, {5, 5, 50}, {6, 1, 1078}, {6, 5, 1078}, {7, 1, 1079}, {7, 5, 1079}, {8, 1, 1080}, {8, 5, 1080}, {9, 1, 1081}, {9, 5, 1081}, {10, 1, 1082}, {10, 5, 1082}, {11, 1, 1083}, {11, 5, 1083}, {12, 1, 1084}, {12, 5, 1084}, {13, 1, 1085}, {13, 5, 1085}, {14, 1, 1086}, {14, 5, 1086},
+	{3, 1, 1090}, {3, 5, 1090}, {4, 1, 1091}, {4, 5, 1091}, {5, 1, 1092}, {5, 5, 1092}, {6, 1, 1093}, {6, 5, 1093}, {7, 1, 1094}, {7, 5, 1094}, {8, 1, 1095}, {8, 5, 1095}, {9, 1, 1096}, {9, 5, 1096}, {10, 1, 1097}, {10, 5, 1097}, {11, 1, 1098}, {11, 5, 1098}, {12, 1, 1099}, {12, 5, 1099}, {13, 1, 1100}, {13, 5, 1100}, {14, 1, 1101}, {14, 5, 1101},
+	{3, 1, 1076}, {3, 5, 1076}, {4, 1, 1102}, {4, 5, 1102}, {5, 1, 1103}, {5, 5, 1103}, {6, 1, 661}, {6, 5, 661}, {7, 1, 662}, {7, 5, 662}, {8, 1, 663}, {8, 5, 663}, {9, 1, 664}, {9, 5, 664}, {10, 1, 1062}, {10, 5, 1062}, {11, 1, 1063}, {11, 5, 1063}, {12, 1, 667}, {12, 5, 667}, {13, 1, 668}, {13, 5, 668}, {14, 1, 669}, {14, 5, 669},
+	{3, 1, 1077}, {3, 5, 1077}, {4, 1, 1104}, {4, 5, 1104}, {5, 1, 1105}, {5, 5, 1105}, {6, 1, 1078}, {6, 5, 1078}, {7, 1, 1079}, {7, 5, 1079}, {8, 1, 1080}, {8, 5, 1080}, {9, 1, 1081}, {9, 5, 1081}, {10, 1, 1082}, {10, 5, 1082}, {11, 1, 1083}, {11, 5, 1083}, {12, 1, 1084}, {12, 5, 1084}, {13, 1, 1085}, {13, 5, 1085}, {14, 1, 1086}, {14, 5, 1086},
+	{3, 1, 1106}, {3, 5, 1106}, {4, 1, 1107}, {4, 5, 1107}, {5, 1, 1108}, {5, 5, 1108}, {6, 1, 220}, {6, 5, 220}, {7, 1, 221}, {7, 5, 221}, {8, 1, 222}, {8, 5, 222}, {9, 1, 1109}, {9, 5, 1109}, {10, 1, 1110}, {10, 5, 1110}, {11, 1, 1111}, {11, 5, 1111}, {12, 1, 226}, {12, 5, 226}, {13, 1, 227}, {13, 5, 227}, {14, 1, 228}, {14, 5, 228},
+	{3, 1, 1112}, {3, 5, 1112}, {4, 1, 1113}, {4, 5, 1113}, {5, 1, 1114}, {5, 5, 1114}, {6, 1, 1115}, {6, 5, 1116}, {7, 1, 1117}, {7, 5, 1117}, {8, 1, 1118}, {8, 5, 1118}, {9, 1, 42}, {9, 5, 1119}, {10, 1, 1120}, {10, 5, 1120}, {11, 1, 1121}, {11, 5, 1121}, {12, 1, 1122}, {12, 5, 1123}, {13, 1, 1124}, {13, 5, 1124}, {14, 1, 1125}, {14, 5, 1125},
+	{3, 1, 1126}, {3, 5, 1126}, {4, 1, 1127}, {4, 5, 1127}, {5, 1, 1128}, {5, 5, 1128}, {6, 1, 241}, {6, 5, 241}, {7, 1, 242}, {7, 5, 242}, {8, 1, 243}, {8, 5, 243}, {9, 1, 1129}, {9, 5, 1129}, {10, 1, 1130}, {10, 5, 1130}, {11, 1, 1131}, {11, 5, 1131}, {12, 1, 247}, {12, 5, 247}, {13, 1, 248}, {13, 5, 248}, {14, 1, 249}, {14, 5, 249},
+	{3, 1, 633}, {3, 5, 633}, {4, 1, 633}, {4, 5, 633}, {5, 1, 633}, {5, 5, 633}, {6, 1, 661}, {6, 5, 661}, {7, 1, 662}, {7, 5, 662}, {8, 1, 663}, {8, 5, 663}, {9, 1, 664}, {9, 5, 664}, {10, 1, 1132}, {10, 5, 1132}, {11, 1, 1133}, {11, 5, 1133}, {12, 1, 667}, {12, 5, 667}, {13, 1, 668}, {13, 5, 668}, {14, 1, 669}, {14, 5, 669},
+	{3, 1, 633}, {3, 5, 633}, {4, 1, 633}, {4, 5, 633}, {5, 1, 633}, {5, 5, 633}, {6, 1, 1134}, {6, 5, 1134}, {7, 1, 1135}, {7, 5, 1135}, {8, 1, 1136}, {8, 5, 1136}, {9, 1, 1137}, {9, 5, 1137}, {10, 1, 1138}, {10, 5, 1138}, {11, 1, 1139}, {11, 5, 1139}, {12, 1, 1140}, {12, 5, 1140}, {13, 1, 1141}, {13, 5, 1141}, {14, 1, 1142}, {14, 5, 1142},
+	{3, 1, 633}, {3, 5, 633}, {4, 1, 633}, {4, 5, 633}, {5, 1, 633}, {5, 5, 633}, {6, 1, 689}, {6, 5, 689}, {7, 1, 690}, {7, 5, 690}, {8, 1, 691}, {8, 5, 691}, {9, 1, 692}, {9, 5, 692}, {10, 1, 1143}, {10, 5, 1143}, {11, 1, 1144}, {11, 5, 1144}, {12, 1, 695}, {12, 5, 695}, {13, 1, 696}, {13, 5, 696}, {14, 1, 697}, {14, 5, 697},
+	{3, 1, 1145}, {3, 5, 1145}, {4, 1, 1146}, {4, 5, 1146}, {5, 1, 1147}, {5, 5, 1147}, {6, 1, 1148}, {6, 5, 1148}, {7, 1, 1149}, {7, 5, 1149}, {8, 1, 1150}, {8, 5, 1150}, {9, 1, 1151}, {9, 5, 1151}, {10, 1, 1152}, {10, 5, 1152}, {11, 1, 1153}, {11, 5, 1153}, {12, 1, 1154}, {12, 5, 1154}, {13, 1, 1155}, {13, 5, 1155}, {14, 1, 1156}, {14, 5, 1156},
+	{3, 1, 1157}, {3, 5, 1157}, {4, 1, 1158}, {4, 5, 1158}, {5, 1, 1159}, {5, 5, 1159}, {6, 1, 1160}, {6, 5, 1160}, {7, 1, 1161}, {7, 5, 1161}, {8, 1, 1162}, {8, 5, 1162}, {9, 1, 1163}, {9, 5, 1163}, {10, 1, 1164}, {10, 5, 1164}, {11, 1, 1165}, {11, 5, 1165}, {12, 1, 1166}, {12, 5, 1166}, {13, 1, 1167}, {13, 5, 1167}, {14, 1, 1168}, {14, 5, 1168},
+	{3, 1, 1169}, {3, 5, 1170}, {4, 1, 1171}, {4, 5, 1171}, {5, 1, 1172}, {5, 5, 1172}, {6, 1, 1173}, {6, 5, 1173}, {7, 1, 1174}, {7, 5, 1174}, {8, 1, 1175}, {8, 5, 1175}, {9, 1, 1176}, {9, 5, 1176}, {10, 1, 1177}, {10, 5, 1177}, {11, 1, 1178}, {11, 5, 1178}, {12, 1, 1179}, {12, 5, 1179}, {13, 1, 1180}, {13, 5, 1180}, {14, 1, 1181}, {14, 5, 1181},
+	{3, 1, 1182}, {3, 5, 1182}, {4, 1, 1183}, {4, 5, 1183}, {5, 1, 1184}, {5, 5, 1184}, {6, 1, 1185}, {6, 5, 1185}, {7, 1, 1186}, {7, 5, 1186}, {8, 1, 1187}, {8, 5, 1187}, {9, 1, 1188}, {9, 5, 1188}, {10, 1, 1189}, {10, 5, 1189}, {11, 1, 1190}, {11, 5, 1190}, {12, 1, 1191}, {12, 5, 1191}, {13, 1, 1192}, {13, 5, 1192}, {14, 1, 1193}, {14, 5, 1193},
+	{3, 1, 1194}, {3, 5, 1194}, {4, 1, 1195}, {4, 5, 1195}, {5, 1, 1196}, {5, 5, 1196}, {6, 1, 1197}, {6, 5, 1197}, {7, 1, 1198}, {7, 5, 1198}, {8, 1, 1199}, {8, 5, 1199}, {9, 1, 1200}, {9, 5, 1200}, {10, 1, 1201}, {10, 5, 1201}, {11, 1, 1202}, {11, 5, 1202}, {12, 1, 1203}, {12, 5, 1203}, {13, 1, 1204}, {13, 5, 1204}, {14, 1, 1205}, {14, 5, 1205},
+	{3, 1, 1206}, {3, 5, 1206}, {4, 1, 1207}, {4, 5, 1207}, {5, 1, 1208}, {5, 5, 1208}, {6, 1, 1209}, {6, 5, 1209}, {7, 1, 1210}, {7, 5, 1210}, {8, 1, 1211}, {8, 5, 1211}, {9, 1, 1212}, {9, 5, 1212}, {10, 1, 1213}, {10, 5, 1213}, {11, 1, 1214}, {11, 5, 1214}, {12, 1, 1215}, {12, 5, 1215}, {13, 1, 1216}, {13, 5, 1216}, {14, 1, 1217}, {14, 5, 1217},
+	{3, 1, 1218}, {3, 5, 1218}, {4, 1, 1219}, {4, 5, 1219}, {5, 1, 1220}, {5, 5, 1220}, {6, 1, 1221}, {6, 5, 1221}, {7, 1, 1222}, {7, 5, 1222}, {8, 1, 1223}, {8, 5, 1223}, {9, 1, 899}, {9, 5, 899}, {10, 1, 900}, {10, 5, 900}, {11, 1, 901}, {11, 5, 901}, {12, 1, 1224}, {12, 5, 1224}, {13, 1, 1225}, {13, 5, 1225}, {14, 1, 1226}, {14, 5, 1226},
+	{3, 1, 1112}, {3, 5, 1227}, {4, 1, 1228}, {4, 5, 1228}, {5, 1, 1229}, {5, 5, 1229}, {6, 1, 1230}, {6, 5, 1231}, {7, 1, 1232}, {7, 5, 1232}, {8, 1, 1233}, {8, 5, 1233}, {9, 1, 1234}, {9, 5, 1235}, {10, 1, 1236}, {10, 5, 1236}, {11, 1, 1237}, {11, 5, 1237}, {12, 1, 1238}, {12, 5, 1239}, {13, 1, 1240}, {13, 5, 1240}, {14, 1, 1241}, {14, 5, 1241},
+	{3, 1, 1242}, {3, 5, 1242}, {4, 1, 1243}, {4, 5, 1243}, {5, 1, 1244}, {5, 5, 1244}, {6, 1, 1245}, {6, 5, 1245}, {7, 1, 1246}, {7, 5, 1246}, {8, 1, 1247}, {8, 5, 1247}, {9, 1, 918}, {9, 5, 918}, {10, 1, 919}, {10, 5, 919}, {11, 1, 920}, {11, 5, 920}, {12, 1, 1248}, {12, 5, 1248}, {13, 1, 1249}, {13, 5, 1249}, {14, 1, 1250}, {14, 5, 1250},
+	{3, 1, 1251}, {3, 5, 1252}, {4, 1, 1253}, {4, 5, 1254}, {5, 1, 1255}, {5, 5, 1256}, {6, 1, 232}, {6, 5, 1257}, {7, 1, 233}, {7, 5, 1258}, {8, 1, 234}, {8, 5, 1259}, {9, 1, 1260}, {9, 5, 1261}, {10, 1, 1262}, {10, 5, 1263}, {11, 1, 1264}, {11, 5, 1265}, {12, 1, 238}, {12, 5, 1266}, {13, 1, 239}, {13, 5, 1267}, {14, 1, 240}, {14, 5, 1268},
+	{3, 1, 1269}, {3, 5, 1269}, {4, 1, 1270}, {4, 5, 1270}, {5, 1, 1271}, {5, 5, 1271}, {6, 1, 1272}, {6, 5, 1272}, {7, 1, 1273}, {7, 5, 1273}, {8, 1, 1274}, {8, 5, 1274}, {9, 1, 823}, {9, 5, 823}, {10, 1, 824}, {10, 5, 824}, {11, 1, 1275}, {11, 5, 1275}, {12, 1, 1276}, {12, 5, 1276}, {13, 1, 1277}, {13, 5, 1277}, {14, 1, 1278}, {14, 5, 1278},
+	{3, 1, 1279}, {3, 5, 1279}, {4, 1, 1280}, {4, 5, 1280}, {5, 1, 1281}, {5, 5, 1281}, {6, 1, 1282}, {6, 5, 1283}, {7, 1, 1284}, {7, 5, 1284}, {8, 1, 1285}, {8, 5, 1285}, {9, 1, 835}, {9, 5, 1286}, {10, 1, 1287}, {10, 5, 1287}, {11, 1, 1288}, {11, 5, 1288}, {12, 1, 1289}, {12, 5, 1290}, {13, 1, 1291}, {13, 5, 1291}, {14, 1, 1292}, {14, 5, 1292},
+	{3, 1, 1293}, {3, 5, 1293}, {4, 1, 1294}, {4, 5, 1294}, {5, 1, 1295}, {5, 5, 1295}, {6, 1, 1296}, {6, 5, 1296}, {7, 1, 1297}, {7, 5, 1297}, {8, 1, 1298}, {8, 5, 1298}, {9, 1, 848}, {9, 5, 848}, {10, 1, 849}, {10, 5, 849}, {11, 1, 850}, {11, 5, 850}, {12, 1, 1299}, {12, 5, 1299}, {13, 1, 1300}, {13, 5, 1300}, {14, 1, 1301}, {14, 5, 1301},
+	{3, 1, 24}, {3, 5, 24}, {4, 1, 25}, {4, 5, 25}, {5, 1, 26}, {5, 5, 26}, {6, 1, 661}, {6, 5, 661}, {7, 1, 662}, {7, 5, 662}, {8, 1, 663}, {8, 5, 663}, {9, 1, 1302}, {9, 5, 1302}, {10, 1, 1303}, {10, 5, 1303}, {11, 1, 1304}, {11, 5, 1304}, {12, 1, 1305}, {12, 5, 1305}, {13, 1, 1306}, {13, 5, 1306}, {14, 1, 1307}, {14, 5, 1307},
+	{3, 1, 1308}, {3, 5, 1309}, {3, 7, 1310}, {4, 1, 1311}, {4, 5, 1311}, {5, 1, 1312}, {5, 5, 1312}, {6, 1, 745}, {6, 5, 1313}, {7, 1, 746}, {7, 5, 1314}, {8, 1, 747}, {8, 5, 1315}, {9, 1, 835}, {9, 5, 1316}, {10, 1, 1317}, {10, 5, 1318}, {11, 1, 1319}, {11, 5, 1320}, {12, 1, 748}, {12, 5, 1321}, {13, 1, 749}, {13, 5, 1322}, {14, 1, 750}, {14, 5, 1323},
+	{3, 1, 686}, {3, 5, 686}, {4, 1, 687}, {4, 5, 687}, {5, 1, 688}, {5, 5, 688}, {6, 1, 689}, {6, 5, 689}, {7, 1, 690}, {7, 5, 690}, {8, 1, 691}, {8, 5, 691}, {9, 1, 1324}, {9, 5, 1324}, {10, 1, 1325}, {10, 5, 1325}, {11, 1, 1326}, {11, 5, 1326}, {12, 1, 1327}, {12, 5, 1327}, {13, 1, 1328}, {13, 5, 1328}, {14, 1, 1329}, {14, 5, 1329},
+	{3, 1, 24}, {3, 5, 24}, {4, 1, 25}, {4, 5, 25}, {5, 1, 26}, {5, 5, 26}, {6, 1, 661}, {6, 5, 661}, {7, 1, 662}, {7, 5, 662}, {8, 1, 663}, {8, 5, 663}, {9, 1, 1330}, {9, 5, 1330}, {10, 1, 1331}, {10, 5, 1331}, {11, 1, 1332}, {11, 5, 1332}, {12, 1, 1333}, {12, 5, 1333}, {13, 1, 1334}, {13, 5, 1334}, {14, 1, 1335}, {14, 5, 1335},
+	{3, 1, 1309}, {3, 5, 1309}, {3, 7, 1309}, {4, 1, 1311}, {4, 5, 1311}, {5, 1, 1312}, {5, 5, 1312}, {6, 1, 745}, {6, 5, 1313}, {7, 1, 746}, {7, 5, 1314}, {8, 1, 747}, {8, 5, 1315}, {9, 1, 835}, {9, 5, 1316}, {10, 1, 1317}, {10, 5, 1318}, {11, 1, 1319}, {11, 5, 1320}, {12, 1, 748}, {12, 5, 1321}, {13, 1, 749}, {13, 5, 1322}, {14, 1, 750}, {14, 5, 1323},
+	{3, 1, 686}, {3, 5, 686}, {4, 1, 687}, {4, 5, 687}, {5, 1, 688}, {5, 5, 688}, {6, 1, 689}, {6, 5, 689}, {7, 1, 690}, {7, 5, 690}, {8, 1, 691}, {8, 5, 691}, {9, 1, 1336}, {9, 5, 1336}, {10, 1, 1337}, {10, 5, 1337}, {11, 1, 1338}, {11, 5, 1338}, {12, 1, 1339}, {12, 5, 1339}, {13, 1, 1340}, {13, 5, 1340}, {14, 1, 1341}, {14, 5, 1341},
+	{3, 5, 0}, {4, 5, 1}, {5, 5, 2}, {6, 1, 1342}, {6, 5, 1342}, {7, 1, 1343}, {7, 5, 1343}, {8, 1, 1344}, {8, 5, 1344}, {9, 1, 757}, {9, 5, 757}, {10, 1, 758}, {10, 5, 758}, {11, 1, 759}, {11, 5, 759}, {12, 1, 1345}, {12, 5, 1345}, {13, 1, 1346}, {13, 5, 1346}, {14, 1, 1347}, {14, 5, 1347},
+	{3, 1, 1348}, {3, 5, 1348}, {4, 1, 1349}, {4, 5, 1349}, {5, 1, 1350}, {5, 5, 1350}, {6, 1, 39}, {6, 5, 39}, {7, 1, 40}, {7, 5, 40}, {8, 1, 41}, {8, 5, 41}, {9, 1, 42}, {9, 5, 42}, {10, 1, 43}, {10, 5, 43}, {11, 1, 44}, {11, 5, 44}, {12, 1, 45}, {12, 5, 45}, {13, 1, 46}, {13, 5, 46}, {14, 1, 47}, {14, 5, 47},
+	{3, 1, 510}, {3, 2, 510}, {3, 3, 510}, {3, 4, 510}, {3, 5, 510}, {4, 1, 511}, {4, 2, 511}, {4, 3, 511}, {4, 4, 511}, {4, 5, 511}, {5, 1, 512}, {5, 2, 512}, {5, 3, 512}, {5, 4, 512}, {5, 5, 512}, {6, 5, 3}, {7, 5, 4}, {8, 5, 5}, {9, 1, 713}, {9, 2, 713}, {9, 3, 713}, {9, 4, 713}, {9, 5, 713}, {10, 1, 714}, {10, 2, 714}, {10, 3, 714}, {10, 4, 714}, {10, 5, 714}, {11, 1, 715}, {11, 2, 715}, {11, 3, 715}, {11, 4, 715}, {11, 5, 715}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 1, 1351}, {3, 2, 1351}, {3, 3, 1351}, {3, 4, 1352}, {3, 5, 1352}, {4, 1, 1353}, {4, 2, 1353}, {4, 3, 1353}, {4, 4, 1353}, {4, 5, 1353}, {5, 1, 1354}, {5, 2, 1354}, {5, 3, 1354}, {5, 4, 1354}, {5, 5, 1354}, {6, 1, 1355}, {6, 2, 1355}, {6, 3, 1355}, {6, 4, 1356}, {6, 5, 1356}, {7, 1, 1357}, {7, 2, 1357}, {7, 3, 1357}, {7, 4, 1357}, {7, 5, 1357}, {8, 1, 1358}, {8, 2, 1358}, {8, 3, 1358}, {8, 4, 1358}, {8, 5, 1358}, {9, 1, 1359}, {9, 2, 1359}, {9, 3, 1359}, {9, 4, 1360}, {9, 5, 1361}, {10, 1, 1362}, {10, 2, 1362}, {10, 3, 1362}, {10, 4, 1363}, {10, 5, 1362}, {11, 1, 1364}, {11, 2, 1364}, {11, 3, 1364}, {11, 4, 1364}, {11, 5, 1364}, {12, 1, 1365}, {12, 2, 1366}, {12, 3, 1366}, {12, 4, 1367}, {12, 5, 1365}, {13, 1, 1368}, {13, 2, 1368}, {13, 3, 1368}, {13, 4, 1369}, {13, 5, 1368}, {14, 1, 1370}, {14, 2, 1370}, {14, 3, 1370}, {14, 4, 1370}, {14, 5, 1370},
+	{3, 1, 994}, {3, 2, 994}, {3, 3, 994}, {3, 4, 994}, {3, 5, 994}, {4, 1, 995}, {4, 2, 995}, {4, 3, 995}, {4, 4, 995}, {4, 5, 995}, {5, 1, 996}, {5, 2, 996}, {5, 3, 996}, {5, 4, 996}, {5, 5, 996}, {6, 1, 75}, {6, 2, 75}, {6, 3, 75}, {6, 4, 75}, {6, 5, 75}, {7, 1, 76}, {7, 2, 76}, {7, 3, 76}, {7, 4, 76}, {7, 5, 76}, {8, 1, 77}, {8, 2, 77}, {8, 3, 77}, {8, 4, 77}, {8, 5, 77}, {9, 1, 728}, {9, 2, 728}, {9, 3, 728}, {9, 4, 728}, {9, 5, 728}, {10, 1, 80}, {10, 2, 80}, {10, 3, 80}, {10, 4, 80}, {10, 5, 80}, {11, 1, 729}, {11, 2, 729}, {11, 3, 729}, {11, 4, 729}, {11, 5, 729}, {12, 1, 82}, {12, 2, 82}, {12, 3, 82}, {12, 4, 82}, {12, 5, 82}, {13, 1, 83}, {13, 2, 83}, {13, 3, 83}, {13, 4, 83}, {13, 5, 83}, {14, 1, 84}, {14, 2, 84}, {14, 3, 84}, {14, 4, 84}, {14, 5, 84},
+	{3, 5, 0}, {4, 5, 1}, {5, 5, 2}, {6, 5, 3}, {7, 5, 4}, {8, 5, 5}, {9, 1, 713}, {9, 2, 713}, {9, 3, 713}, {9, 5, 713}, {10, 1, 714}, {10, 2, 714}, {10, 3, 714}, {10, 5, 714}, {11, 1, 715}, {11, 2, 715}, {11, 3, 715}, {11, 5, 715}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 1, 1371}, {3, 2, 1371}, {3, 3, 1372}, {3, 5, 1373}, {4, 1, 1374}, {4, 2, 1374}, {4, 3, 1375}, {4, 5, 1376}, {5, 1, 1377}, {5, 2, 1377}, {5, 3, 1378}, {5, 5, 1379}, {6, 1, 1380}, {6, 2, 1380}, {6, 3, 1381}, {6, 5, 1382}, {7, 1, 1383}, {7, 2, 1383}, {7, 3, 1384}, {7, 5, 1385}, {8, 1, 1386}, {8, 2, 1386}, {8, 3, 1387}, {8, 5, 1388}, {9, 1, 1389}, {9, 2, 1389}, {9, 3, 1390}, {9, 5, 1391}, {10, 1, 1392}, {10, 2, 1392}, {10, 3, 1393}, {10, 5, 1394}, {11, 1, 1395}, {11, 2, 1395}, {11, 3, 1396}, {11, 5, 1397}, {12, 1, 1398}, {12, 2, 1399}, {12, 3, 1400}, {12, 5, 1398}, {13, 1, 1401}, {13, 2, 1402}, {13, 3, 1403}, {13, 5, 1401}, {14, 1, 1404}, {14, 2, 1405}, {14, 3, 1406}, {14, 5, 1404},
+	{3, 1, 72}, {3, 2, 72}, {3, 3, 72}, {3, 5, 72}, {4, 1, 73}, {4, 2, 73}, {4, 3, 73}, {4, 5, 73}, {5, 1, 74}, {5, 2, 74}, {5, 3, 74}, {5, 5, 74}, {6, 1, 75}, {6, 2, 75}, {6, 3, 75}, {6, 5, 75}, {7, 1, 76}, {7, 2, 76}, {7, 3, 76}, {7, 5, 76}, {8, 1, 77}, {8, 2, 77}, {8, 3, 77}, {8, 5, 77}, {9, 1, 728}, {9, 2, 728}, {9, 3, 728}, {9, 5, 728}, {10, 1, 80}, {10, 2, 80}, {10, 3, 80}, {10, 5, 80}, {11, 1, 729}, {11, 2, 729}, {11, 3, 729}, {11, 5, 729}, {12, 1, 82}, {12, 2, 82}, {12, 3, 82}, {12, 5, 82}, {13, 1, 83}, {13, 2, 83}, {13, 3, 83}, {13, 5, 83}, {14, 1, 84}, {14, 2, 84}, {14, 3, 84}, {14, 5, 84},
+	{3, 1, 633}, {3, 5, 633}, {4, 1, 633}, {4, 5, 633}, {5, 1, 633}, {5, 5, 633}, {6, 1, 204}, {6, 5, 1407}, {7, 1, 1408}, {7, 5, 1408}, {8, 1, 1409}, {8, 5, 1409}, {9, 1, 1410}, {9, 5, 1410}, {10, 1, 1411}, {10, 5, 1411}, {11, 1, 1412}, {11, 5, 1412}, {12, 1, 1067}, {12, 5, 1413}, {13, 1, 1414}, {13, 5, 1414}, {14, 1, 1415}, {14, 5, 1415},
+	{3, 1, 633}, {3, 5, 633}, {4, 1, 633}, {4, 5, 633}, {5, 1, 633}, {5, 5, 633}, {6, 1, 689}, {6, 5, 689}, {7, 1, 690}, {7, 5, 690}, {8, 1, 1416}, {8, 5, 691}, {9, 1, 692}, {9, 5, 692}, {10, 1, 1143}, {10, 5, 1143}, {11, 1, 1144}, {11, 5, 1144}, {12, 1, 695}, {12, 5, 695}, {13, 1, 696}, {13, 5, 696}, {14, 1, 697}, {14, 5, 697},
+	{3, 1, 1417}, {3, 5, 1417}, {4, 1, 1418}, {4, 5, 1418}, {5, 1, 1419}, {5, 5, 1419}, {6, 1, 854}, {6, 5, 854}, {7, 1, 855}, {7, 5, 855}, {8, 1, 856}, {8, 5, 856}, {9, 1, 857}, {9, 5, 857}, {10, 1, 858}, {10, 5, 858}, {11, 1, 859}, {11, 5, 859}, {12, 1, 860}, {12, 5, 860}, {13, 1, 861}, {13, 5, 861}, {14, 1, 862}, {14, 5, 862},
+	{3, 1, 1420}, {3, 5, 1420}, {4, 1, 1421}, {4, 5, 1421}, {5, 1, 1422}, {5, 5, 1422}, {6, 1, 1423}, {6, 5, 1424}, {7, 1, 1425}, {7, 5, 1426}, {8, 1, 1427}, {8, 5, 1428}, {9, 1, 870}, {9, 5, 870}, {10, 1, 1429}, {10, 5, 1429}, {11, 1, 1430}, {11, 5, 1430}, {12, 1, 1431}, {12, 5, 1432}, {13, 1, 1433}, {13, 5, 1434}, {14, 1, 1435}, {14, 5, 1436},
+	{3, 1, 1437}, {3, 5, 1437}, {4, 1, 1438}, {4, 5, 1438}, {5, 1, 1439}, {5, 5, 1439}, {6, 1, 878}, {6, 5, 878}, {7, 1, 879}, {7, 5, 879}, {8, 1, 880}, {8, 5, 880}, {9, 1, 881}, {9, 5, 881}, {10, 1, 882}, {10, 5, 882}, {11, 1, 883}, {11, 5, 883}, {12, 1, 884}, {12, 5, 884}, {13, 1, 885}, {13, 5, 885}, {14, 1, 886}, {14, 5, 886},
+	{3, 1, 1440}, {3, 5, 1440}, {4, 1, 1441}, {4, 5, 1441}, {5, 1, 1442}, {5, 5, 1442}, {6, 1, 1443}, {6, 5, 1443}, {7, 1, 1444}, {7, 5, 1444}, {8, 1, 1445}, {8, 5, 1445}, {9, 1, 1446}, {9, 5, 1446}, {10, 1, 1447}, {10, 5, 1447}, {11, 1, 1448}, {11, 5, 1448}, {12, 1, 1449}, {12, 5, 1449}, {13, 1, 1450}, {13, 5, 1450}, {14, 1, 1451}, {14, 5, 1451},
+	{3, 1, 1452}, {3, 5, 1452}, {4, 1, 1453}, {4, 5, 1453}, {5, 1, 1454}, {5, 5, 1454}, {6, 1, 1455}, {6, 5, 1455}, {7, 1, 1456}, {7, 5, 1456}, {8, 1, 1457}, {8, 5, 1457}, {9, 1, 1458}, {9, 5, 1458}, {10, 1, 1459}, {10, 5, 1459}, {11, 1, 1460}, {11, 5, 1460}, {12, 1, 1461}, {12, 5, 1461}, {13, 1, 1462}, {13, 5, 1462}, {14, 1, 1463}, {14, 5, 1463},
+	{3, 1, 1464}, {3, 5, 1464}, {4, 1, 1465}, {4, 5, 1465}, {5, 1, 1466}, {5, 5, 1466}, {6, 1, 1467}, {6, 5, 1467}, {7, 1, 1468}, {7, 5, 1468}, {8, 1, 1469}, {8, 5, 1469}, {9, 1, 1470}, {9, 5, 1470}, {10, 1, 1471}, {10, 5, 1471}, {11, 1, 1472}, {11, 5, 1472}, {12, 1, 1473}, {12, 5, 1473}, {13, 1, 1474}, {13, 5, 1474}, {14, 1, 1475}, {14, 5, 1475},
+	{3, 1, 0}, {3, 5, 0}, {4, 1, 1476}, {4, 5, 1476}, {5, 1, 1477}, {5, 5, 1477}, {6, 5, 3}, {7, 5, 4}, {8, 5, 5}, {9, 1, 713}, {9, 5, 713}, {10, 1, 714}, {10, 5, 714}, {11, 1, 715}, {11, 5, 715}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 1, 1478}, {3, 5, 1478}, {4, 1, 1479}, {4, 5, 1479}, {5, 1, 1480}, {5, 5, 1480}, {6, 1, 1481}, {6, 5, 1481}, {7, 1, 1482}, {7, 5, 1482}, {8, 1, 1483}, {8, 5, 1483}, {9, 1, 1484}, {9, 5, 1484}, {10, 1, 1485}, {10, 5, 1485}, {11, 1, 1486}, {11, 5, 1486}, {12, 1, 1487}, {12, 5, 1487}, {13, 1, 1488}, {13, 5, 1488}, {14, 1, 1489}, {14, 5, 1489},
+	{3, 1, 72}, {3, 5, 72}, {4, 1, 1490}, {4, 5, 1490}, {5, 1, 1491}, {5, 5, 1491}, {6, 1, 75}, {6, 5, 75}, {7, 1, 76}, {7, 5, 76}, {8, 1, 77}, {8, 5, 77}, {9, 1, 728}, {9, 5, 728}, {10, 1, 80}, {10, 5, 80}, {11, 1, 729}, {11, 5, 729}, {12, 1, 82}, {12, 5, 82}, {13, 1, 83}, {13, 5, 83}, {14, 1, 84}, {14, 5, 84},
+	{3, 1, 1492}, {3, 2, 1492}, {3, 5, 1492}, {4, 1, 1493}, {4, 2, 1493}, {4, 5, 1493}, {5, 1, 1494}, {5, 2, 1494}, {5, 5, 1494}, {6, 1, 1495}, {6, 2, 1495}, {6, 5, 1495}, {7, 1, 1496}, {7, 2, 1496}, {7, 5, 1496}, {8, 1, 1497}, {8, 2, 1497}, {8, 5, 1497}, {9, 1, 1498}, {9, 2, 1498}, {9, 5, 1498}, {10, 1, 1499}, {10, 2, 1499}, {10, 5, 1499}, {11, 1, 1500}, {11, 2, 1500}, {11, 5, 1500}, {12, 1, 1501}, {12, 2, 1501}, {12, 5, 1501}, {13, 1, 1502}, {13, 2, 1502}, {13, 5, 1502}, {14, 1, 1503}, {14, 2, 1503}, {14, 5, 1503},
+	{3, 1, 1504}, {3, 2, 1504}, {3, 4, 1504}, {3, 5, 1504}, {4, 1, 1505}, {4, 2, 1505}, {4, 4, 1505}, {4, 5, 1505}, {5, 1, 1506}, {5, 2, 1506}, {5, 4, 1506}, {5, 5, 1506}, {6, 1, 1507}, {6, 2, 1507}, {6, 4, 1507}, {6, 5, 1507}, {7, 1, 1508}, {7, 2, 1508}, {7, 4, 1508}, {7, 5, 1508}, {8, 1, 1509}, {8, 2, 1509}, {8, 4, 1509}, {8, 5, 1509}, {9, 1, 1510}, {9, 2, 1510}, {9, 4, 1510}, {9, 5, 1510}, {10, 1, 1511}, {10, 2, 1511}, {10, 4, 1511}, {10, 5, 1511}, {11, 1, 1512}, {11, 2, 1512}, {11, 4, 1512}, {11, 5, 1512}, {12, 1, 1513}, {12, 2, 1513}, {12, 4, 1513}, {12, 5, 1513}, {13, 1, 1514}, {13, 2, 1514}, {13, 4, 1514}, {13, 5, 1514}, {14, 1, 1515}, {14, 2, 1515}, {14, 4, 1515}, {14, 5, 1515},
+	{3, 1, 1516}, {3, 2, 1517}, {3, 5, 1517}, {4, 1, 1518}, {4, 2, 1518}, {4, 5, 1518}, {5, 1, 1519}, {5, 2, 1519}, {5, 5, 1519}, {6, 1, 1520}, {6, 2, 1520}, {6, 5, 1520}, {7, 1, 1521}, {7, 2, 1521}, {7, 5, 1521}, {8, 1, 1522}, {8, 2, 1522}, {8, 5, 1522}, {9, 1, 1523}, {9, 2, 1523}, {9, 5, 1523}, {10, 1, 1524}, {10, 2, 1524}, {10, 5, 1524}, {11, 1, 1525}, {11, 2, 1525}, {11, 5, 1525}, {12, 1, 1526}, {12, 2, 1526}, {12, 5, 1526}, {13, 1, 1527}, {13, 2, 1527}, {13, 5, 1527}, {14, 1, 1528}, {14, 2, 1528}, {14, 5, 1528},
+	{3, 1, 1529}, {3, 5, 1529}, {4, 1, 1530}, {4, 5, 1530}, {5, 1, 1531}, {5, 5, 1531}, {6, 1, 1532}, {6, 5, 1532}, {7, 1, 1533}, {7, 5, 1533}, {8, 1, 1534}, {8, 5, 1534}, {9, 1, 1535}, {9, 5, 1535}, {10, 1, 1536}, {10, 5, 1536}, {11, 1, 1537}, {11, 5, 1537}, {12, 1, 1538}, {12, 5, 1538}, {13, 1, 1539}, {13, 5, 1539}, {14, 1, 1540}, {14, 5, 1540},
+	{3, 1, 1541}, {3, 5, 1541}, {4, 1, 1542}, {4, 5, 1542}, {5, 1, 1543}, {5, 5, 1543}, {6, 1, 1544}, {6, 5, 1544}, {7, 1, 1545}, {7, 5, 1545}, {8, 1, 1546}, {8, 5, 1546}, {9, 1, 1547}, {9, 5, 1547}, {10, 1, 1548}, {10, 5, 1548}, {11, 1, 1549}, {11, 5, 1549}, {12, 1, 1550}, {12, 5, 1550}, {13, 1, 1551}, {13, 5, 1551}, {14, 1, 1552}, {14, 5, 1552},
+	{3, 1, 1553}, {3, 5, 1553}, {4, 1, 1554}, {4, 5, 1554}, {5, 1, 1555}, {5, 5, 1555}, {6, 1, 1556}, {6, 5, 1556}, {7, 1, 1557}, {7, 5, 1557}, {8, 1, 1558}, {8, 5, 1558}, {9, 1, 1559}, {9, 5, 1559}, {10, 1, 1560}, {10, 5, 1560}, {11, 1, 1561}, {11, 5, 1561}, {12, 1, 1562}, {12, 5, 1562}, {13, 1, 1563}, {13, 5, 1563}, {14, 1, 1564}, {14, 5, 1564},
+	{3, 1, 754}, {3, 3, 754}, {3, 5, 754}, {4, 1, 755}, {4, 3, 755}, {4, 5, 755}, {5, 1, 756}, {5, 3, 756}, {5, 5, 756}, {6, 1, 591}, {6, 3, 591}, {6, 5, 591}, {7, 1, 592}, {7, 3, 592}, {7, 5, 592}, {8, 1, 593}, {8, 3, 593}, {8, 5, 593}, {9, 1, 1565}, {9, 3, 1565}, {9, 5, 1565}, {10, 1, 1566}, {10, 3, 1566}, {10, 5, 1566}, {11, 1, 1567}, {11, 3, 1567}, {11, 5, 1567}, {12, 1, 597}, {12, 3, 597}, {12, 5, 597}, {13, 1, 598}, {13, 3, 598}, {13, 5, 598}, {14, 1, 599}, {14, 3, 599}, {14, 5, 599},
+	{3, 1, 1568}, {3, 3, 1569}, {3, 5, 1568}, {4, 1, 1570}, {4, 3, 1571}, {4, 5, 1570}, {5, 1, 1572}, {5, 3, 1573}, {5, 5, 1572}, {6, 1, 1574}, {6, 3, 1575}, {6, 5, 1575}, {7, 1, 1576}, {7, 3, 1577}, {7, 5, 1577}, {8, 1, 1578}, {8, 3, 1579}, {8, 5, 1579}, {9, 1, 609}, {9, 3, 610}, {9, 5, 611}, {10, 1, 612}, {10, 3, 613}, {10, 5, 614}, {11, 1, 615}, {11, 3, 616}, {11, 5, 617}, {12, 1, 1580}, {12, 3, 1581}, {12, 5, 1581}, {13, 1, 1582}, {13, 3, 1583}, {13, 5, 1583}, {14, 1, 1584}, {14, 3, 1585}, {14, 5, 1585},
+	{3, 1, 784}, {3, 3, 784}, {3, 5, 784}, {4, 1, 785}, {4, 3, 785}, {4, 5, 785}, {5, 1, 786}, {5, 3, 786}, {5, 5, 786}, {6, 1, 624}, {6, 3, 624}, {6, 5, 624}, {7, 1, 625}, {7, 3, 625}, {7, 5, 625}, {8, 1, 626}, {8, 3, 626}, {8, 5, 626}, {9, 1, 1586}, {9, 3, 1586}, {9, 5, 1586}, {10, 1, 1587}, {10, 3, 1587}, {10, 5, 1587}, {11, 1, 1588}, {11, 3, 1588}, {11, 5, 1588}, {12, 1, 630}, {12, 3, 630}, {12, 5, 630}, {13, 1, 631}, {13, 3, 631}, {13, 5, 631}, {14, 1, 632}, {14, 3, 632}, {14, 5, 632},
+	{3, 1, 902}, {3, 2, 902}, {3, 3, 902}, {3, 5, 902}, {4, 1, 903}, {4, 2, 903}, {4, 3, 903}, {4, 5, 903}, {5, 1, 904}, {5, 2, 904}, {5, 3, 904}, {5, 5, 904}, {6, 1, 522}, {6, 2, 1589}, {6, 3, 766}, {6, 5, 905}, {7, 1, 906}, {7, 2, 906}, {7, 3, 906}, {7, 5, 906}, {8, 1, 907}, {8, 2, 907}, {8, 3, 907}, {8, 5, 907}, {9, 1, 773}, {9, 2, 1590}, {9, 3, 774}, {9, 5, 909}, {10, 1, 910}, {10, 2, 910}, {10, 3, 910}, {10, 5, 910}, {11, 1, 911}, {11, 2, 911}, {11, 3, 911}, {11, 5, 911}, {12, 1, 540}, {12, 2, 1591}, {12, 3, 777}, {12, 5, 912}, {13, 1, 913}, {13, 2, 913}, {13, 3, 913}, {13, 5, 913}, {14, 1, 914}, {14, 2, 914}, {14, 3, 914}, {14, 5, 914},
+	{3, 1, 1592}, {3, 5, 1592}, {4, 1, 1593}, {4, 5, 1593}, {5, 1, 1594}, {5, 5, 1594}, {6, 1, 661}, {6, 5, 661}, {7, 1, 662}, {7, 5, 662}, {8, 1, 663}, {8, 5, 663}, {9, 1, 1595}, {9, 5, 1595}, {10, 1, 1596}, {10, 5, 1596}, {11, 1, 1597}, {11, 5, 1597}, {12, 1, 667}, {12, 5, 667}, {13, 1, 668}, {13, 5, 668}, {14, 1, 669}, {14, 5, 669},
+	{3, 1, 1598}, {3, 5, 1598}, {4, 1, 1599}, {4, 5, 1599}, {5, 1, 1600}, {5, 5, 1600}, {6, 1, 1601}, {6, 5, 1601}, {7, 1, 1602}, {7, 5, 1602}, {8, 1, 1603}, {8, 5, 1603}, {9, 1, 1604}, {9, 5, 1604}, {10, 1, 1605}, {10, 5, 1605}, {11, 1, 1606}, {11, 5, 1606}, {12, 1, 1607}, {12, 5, 1607}, {13, 1, 1608}, {13, 5, 1608}, {14, 1, 1609}, {14, 5, 1609},
+	{3, 1, 1610}, {3, 5, 1610}, {4, 1, 1611}, {4, 5, 1611}, {5, 1, 1612}, {5, 5, 1612}, {6, 1, 689}, {6, 5, 689}, {7, 1, 690}, {7, 5, 690}, {8, 1, 691}, {8, 5, 691}, {9, 1, 1613}, {9, 5, 1613}, {10, 1, 1614}, {10, 5, 1614}, {11, 1, 1615}, {11, 5, 1615}, {12, 1, 695}, {12, 5, 695}, {13, 1, 696}, {13, 5, 696}, {14, 1, 697}, {14, 5, 697},
+	{3, 1, 1616}, {3, 5, 1616}, {4, 1, 1617}, {4, 5, 1617}, {5, 1, 1618}, {5, 5, 1618}, {6, 1, 1619}, {6, 5, 1619}, {7, 1, 1620}, {7, 5, 1620}, {8, 1, 1621}, {8, 5, 1621}, {9, 1, 1622}, {9, 5, 1622}, {10, 1, 1623}, {10, 5, 1623}, {11, 1, 1624}, {11, 5, 1624}, {12, 1, 1625}, {12, 5, 1625}, {13, 1, 1626}, {13, 5, 1626}, {14, 1, 1627}, {14, 5, 1627},
+	{3, 1, 1628}, {3, 5, 1628}, {4, 1, 1629}, {4, 5, 1629}, {5, 1, 1630}, {5, 5, 1630}, {6, 1, 1631}, {6, 5, 1631}, {7, 1, 1632}, {7, 5, 1632}, {8, 1, 1633}, {8, 5, 1633}, {9, 1, 1634}, {9, 5, 1634}, {10, 1, 1635}, {10, 5, 1635}, {11, 1, 1636}, {11, 5, 1636}, {12, 1, 1637}, {12, 5, 1637}, {13, 1, 1638}, {13, 5, 1638}, {14, 1, 1639}, {14, 5, 1639},
+	{3, 1, 1640}, {3, 5, 1640}, {4, 1, 1641}, {4, 5, 1641}, {5, 1, 1642}, {5, 5, 1642}, {6, 1, 1643}, {6, 5, 1643}, {7, 1, 1644}, {7, 5, 1644}, {8, 1, 1645}, {8, 5, 1645}, {9, 1, 1646}, {9, 5, 1646}, {10, 1, 1647}, {10, 5, 1647}, {11, 1, 1648}, {11, 5, 1648}, {12, 1, 1649}, {12, 5, 1649}, {13, 1, 1650}, {13, 5, 1650}, {14, 1, 1651}, {14, 5, 1651},
+	{3, 1, 1059}, {3, 5, 1059}, {4, 1, 1060}, {4, 5, 1060}, {5, 1, 1061}, {5, 5, 1061}, {6, 1, 220}, {6, 5, 220}, {7, 1, 221}, {7, 5, 221}, {8, 1, 222}, {8, 5, 222}, {9, 1, 1109}, {9, 5, 1109}, {10, 1, 1110}, {10, 5, 1110}, {11, 1, 1111}, {11, 5, 1111}, {12, 1, 1652}, {12, 5, 1652}, {13, 1, 1653}, {13, 5, 1653}, {14, 1, 1654}, {14, 5, 1654},
+	{3, 1, 1309}, {3, 5, 1655}, {4, 1, 1311}, {4, 5, 1656}, {5, 1, 1312}, {5, 5, 1657}, {6, 1, 745}, {6, 5, 1658}, {7, 1, 746}, {7, 5, 1659}, {8, 1, 747}, {8, 5, 1660}, {9, 1, 1661}, {9, 5, 1662}, {10, 1, 1663}, {10, 5, 1664}, {11, 1, 1665}, {11, 5, 1666}, {12, 1, 748}, {12, 5, 1667}, {13, 1, 749}, {13, 5, 1668}, {14, 1, 750}, {14, 5, 1669},
+	{3, 1, 1670}, {3, 5, 1670}, {4, 1, 1671}, {4, 5, 1671}, {5, 1, 1672}, {5, 5, 1672}, {6, 1, 1673}, {6, 5, 1673}, {7, 1, 1674}, {7, 5, 1674}, {8, 1, 1675}, {8, 5, 1675}, {9, 1, 1676}, {9, 5, 1676}, {10, 1, 1677}, {10, 5, 1677}, {11, 1, 1678}, {11, 5, 1678}, {12, 1, 1679}, {12, 5, 1679}, {13, 1, 1680}, {13, 5, 1680}, {14, 1, 1681}, {14, 5, 1681},
+	{3, 5, 1682}, {4, 5, 1683}, {5, 5, 1684}, {6, 5, 1685}, {7, 5, 1686}, {8, 5, 1687}, {9, 5, 661}, {10, 5, 662}, {11, 5, 663}, {12, 5, 1333}, {13, 5, 1334}, {14, 5, 1335},
+	{3, 5, 1688}, {4, 5, 1689}, {5, 5, 1690}, {6, 5, 1691}, {7, 5, 1692}, {8, 5, 1693}, {9, 5, 1694}, {10, 5, 1695}, {11, 5, 1696}, {12, 5, 1697}, {13, 5, 1698}, {14, 5, 1699},
+	{3, 5, 1700}, {4, 5, 1701}, {5, 5, 1702}, {6, 5, 1703}, {7, 5, 1704}, {8, 5, 1705}, {9, 5, 1078}, {10, 5, 1079}, {11, 5, 1080}, {12, 5, 1706}, {13, 5, 1707}, {14, 5, 1708},
+	{3, 5, 1709}, {4, 5, 1710}, {5, 5, 1711}, {6, 5, 1712}, {7, 5, 1713}, {8, 5, 1714}, {9, 5, 1715}, {10, 5, 1716}, {11, 5, 1717}, {12, 5, 1718}, {13, 5, 1719}, {14, 5, 1720},
+	{3, 5, 72}, {4, 5, 73}, {5, 5, 74}, {6, 5, 75}, {7, 5, 76}, {8, 5, 77}, {9, 5, 78}, {10, 5, 1721}, {11, 5, 81}, {12, 5, 82}, {13, 5, 83}, {14, 5, 84},
+	{3, 1, 1722}, {3, 5, 1722}, {4, 1, 1723}, {4, 5, 1723}, {5, 1, 1724}, {5, 5, 1724}, {6, 1, 27}, {6, 5, 27}, {7, 1, 28}, {7, 5, 28}, {8, 1, 29}, {8, 5, 29}, {9, 1, 1725}, {9, 5, 1725}, {10, 1, 1726}, {10, 5, 1726}, {11, 1, 1727}, {11, 5, 1727}, {12, 1, 1728}, {12, 5, 1728}, {13, 1, 1729}, {13, 5, 1729}, {14, 1, 1730}, {14, 5, 1730},
+	{3, 1, 1731}, {3, 5, 1731}, {4, 1, 1732}, {4, 5, 1732}, {5, 1, 1733}, {5, 5, 1733}, {6, 1, 1734}, {6, 5, 1735}, {7, 1, 1736}, {7, 5, 1737}, {8, 1, 1738}, {8, 5, 1739}, {9, 1, 1740}, {9, 5, 1741}, {10, 1, 1742}, {10, 5, 1743}, {11, 1, 1744}, {11, 5, 1745}, {12, 1, 1746}, {12, 5, 1747}, {13, 1, 1748}, {13, 5, 1749}, {14, 1, 1750}, {14, 5, 1751},
+	{3, 1, 1752}, {3, 5, 1752}, {4, 1, 1753}, {4, 5, 1753}, {5, 1, 1754}, {5, 5, 1754}, {6, 1, 1755}, {6, 5, 1755}, {7, 1, 1756}, {7, 5, 1756}, {8, 1, 1757}, {8, 5, 1757}, {9, 1, 1758}, {9, 5, 1758}, {10, 1, 1759}, {10, 5, 1759}, {11, 1, 1760}, {11, 5, 1760}, {12, 1, 1761}, {12, 5, 1761}, {13, 1, 1762}, {13, 5, 1762}, {14, 1, 1763}, {14, 5, 1763},
+	{3, 5, 0}, {4, 5, 1}, {5, 5, 2}, {6, 1, 1764}, {6, 5, 1764}, {7, 1, 1765}, {7, 5, 1765}, {8, 1, 1766}, {8, 5, 1766}, {9, 1, 1767}, {9, 5, 1767}, {10, 1, 1768}, {10, 5, 1768}, {11, 1, 1769}, {11, 5, 1769}, {12, 1, 1770}, {12, 5, 1770}, {13, 1, 1771}, {13, 5, 1771}, {14, 1, 1772}, {14, 5, 1772},
+	{3, 1, 1310}, {3, 5, 1773}, {4, 1, 1774}, {4, 5, 1774}, {5, 1, 1775}, {5, 5, 1775}, {6, 1, 1776}, {6, 5, 1777}, {7, 1, 1778}, {7, 5, 1778}, {8, 1, 1779}, {8, 5, 1779}, {9, 1, 1039}, {9, 5, 1780}, {10, 1, 1781}, {10, 5, 1781}, {11, 1, 1782}, {11, 5, 1782}, {12, 1, 1783}, {12, 5, 1784}, {13, 1, 1785}, {13, 5, 1785}, {14, 1, 1786}, {14, 5, 1786},
+	{3, 1, 208}, {3, 5, 208}, {4, 1, 209}, {4, 5, 209}, {5, 1, 210}, {5, 5, 210}, {6, 1, 1787}, {6, 5, 1787}, {7, 1, 1788}, {7, 5, 1788}, {8, 1, 1789}, {8, 5, 1789}, {9, 1, 1790}, {9, 5, 1790}, {10, 1, 1791}, {10, 5, 1791}, {11, 1, 1792}, {11, 5, 1792}, {12, 1, 1793}, {12, 5, 1793}, {13, 1, 1794}, {13, 5, 1794}, {14, 1, 1795}, {14, 5, 1795},
+	{3, 5, 633}, {4, 5, 1796}, {5, 5, 1797}, {6, 5, 1798}, {7, 5, 1799}, {8, 5, 1800}, {9, 5, 1801}, {10, 5, 1802}, {11, 5, 1803}, {12, 5, 1804}, {13, 5, 1805}, {14, 5, 1806}, {15, 5, 1807}, {16, 5, 1808}, {17, 5, 1809}, {18, 5, 1810}, {19, 5, 1811},
+	{3, 5, 633}, {4, 5, 1812}, {5, 5, 1813}, {6, 5, 1814}, {7, 5, 1815}, {8, 5, 1816}, {9, 5, 1817}, {10, 5, 1818}, {11, 5, 1819}, {12, 5, 1820}, {13, 5, 1821}, {14, 5, 1822}, {15, 5, 1823}, {16, 5, 1824}, {17, 5, 1825}, {18, 5, 1826}, {19, 5, 1827},
+	{3, 5, 1828}, {4, 5, 1829}, {5, 5, 1830}, {6, 5, 1831}, {7, 5, 1832}, {8, 5, 1833}, {9, 5, 3}, {10, 5, 4}, {11, 5, 5}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 5, 1834}, {4, 5, 1835}, {5, 5, 1836}, {6, 5, 1837}, {7, 5, 1838}, {8, 5, 1839}, {9, 5, 1840}, {10, 5, 1841}, {11, 5, 1842}, {12, 5, 1843}, {13, 5, 1844}, {14, 5, 1845},
+	{3, 5, 1846}, {4, 5, 1847}, {5, 5, 1848}, {6, 5, 1849}, {7, 5, 1850}, {8, 5, 1851}, {9, 5, 15}, {10, 5, 16}, {11, 5, 17}, {12, 5, 21}, {13, 5, 22}, {14, 5, 23},
+	{3, 1, 1852}, {3, 5, 1852}, {4, 1, 1853}, {4, 5, 1853}, {5, 1, 1854}, {5, 5, 1854}, {6, 1, 1855}, {6, 5, 1855}, {7, 1, 1856}, {7, 5, 1856}, {8, 1, 1857}, {8, 5, 1857}, {9, 1, 1858}, {9, 5, 1858}, {10, 1, 1859}, {10, 5, 1859}, {11, 1, 1860}, {11, 5, 1860}, {12, 1, 1861}, {12, 5, 1861}, {13, 1, 1862}, {13, 5, 1862}, {14, 1, 1863}, {14, 5, 1863},
+	{3, 1, 1864}, {3, 5, 1864}, {4, 1, 1865}, {4, 5, 1865}, {5, 1, 1866}, {5, 5, 1866}, {6, 1, 1867}, {6, 5, 1867}, {7, 1, 1868}, {7, 5, 1868}, {8, 1, 1869}, {8, 5, 1869}, {9, 1, 1870}, {9, 5, 1870}, {10, 1, 1871}, {10, 5, 1871}, {11, 1, 1872}, {11, 5, 1872}, {12, 1, 1873}, {12, 5, 1873}, {13, 1, 1874}, {13, 5, 1874}, {14, 1, 1875}, {14, 5, 1875},
+	{3, 1, 1876}, {3, 5, 1876}, {4, 1, 1877}, {4, 5, 1877}, {5, 1, 1878}, {5, 5, 1878}, {6, 1, 1879}, {6, 5, 1879}, {7, 1, 1880}, {7, 5, 1880}, {8, 1, 1881}, {8, 5, 1881}, {9, 1, 1882}, {9, 5, 1882}, {10, 1, 1883}, {10, 5, 1883}, {11, 1, 1884}, {11, 5, 1884}, {12, 1, 1885}, {12, 5, 1885}, {13, 1, 1886}, {13, 5, 1886}, {14, 1, 1887}, {14, 5, 1887},
+	{3, 1, 698}, {3, 5, 698}, {4, 1, 699}, {4, 5, 699}, {5, 1, 700}, {5, 5, 700}, {6, 5, 15}, {7, 5, 16}, {8, 5, 17}, {9, 1, 1888}, {9, 5, 1888}, {10, 1, 1889}, {10, 5, 1889}, {11, 1, 1890}, {11, 5, 1890}, {12, 5, 21}, {13, 5, 22}, {14, 5, 23},
+	{3, 5, 1059}, {4, 5, 1060}, {5, 5, 1061}, {6, 5, 661}, {7, 5, 662}, {8, 5, 663}, {9, 5, 1891}, {10, 5, 1892}, {11, 5, 1893}, {12, 5, 1894}, {13, 5, 1895}, {14, 5, 1896},
+	{3, 5, 805}, {4, 5, 806}, {5, 5, 807}, {6, 5, 1897}, {7, 5, 1898}, {8, 5, 1899}, {9, 5, 1900}, {10, 5, 1901}, {11, 5, 1902}, {12, 5, 1903}, {13, 5, 1904}, {14, 5, 1905},
+	{3, 5, 3}, {4, 5, 4}, {5, 5, 5}, {6, 5, 1906}, {7, 5, 1907}, {8, 5, 1908}, {9, 5, 1909}, {10, 5, 1910}, {11, 5, 1911}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 5, 805}, {4, 5, 806}, {5, 5, 807}, {6, 5, 205}, {7, 5, 206}, {8, 5, 207}, {9, 5, 1912}, {10, 5, 1913}, {11, 5, 1914}, {12, 5, 1915}, {13, 5, 1916}, {14, 5, 1917},
+	{3, 5, 15}, {4, 5, 16}, {5, 5, 17}, {6, 5, 1918}, {7, 5, 1919}, {8, 5, 1920}, {9, 5, 1921}, {10, 5, 1922}, {11, 5, 1923}, {12, 5, 21}, {13, 5, 22}, {14, 5, 23},
+	{3, 5, 1059}, {4, 5, 1060}, {5, 5, 1061}, {6, 5, 1924}, {7, 5, 1925}, {8, 5, 1926}, {9, 5, 1927}, {10, 5, 1928}, {11, 5, 1929}, {12, 5, 1930}, {13, 5, 1931}, {14, 5, 1932},
+	{3, 1, 805}, {3, 5, 805}, {4, 1, 806}, {4, 5, 806}, {5, 1, 807}, {5, 5, 807}, {6, 1, 1933}, {6, 5, 1934}, {7, 1, 1935}, {7, 5, 1936}, {8, 1, 1937}, {8, 5, 1938}, {9, 1, 1939}, {9, 5, 1940}, {10, 1, 1941}, {10, 5, 1942}, {11, 1, 1943}, {11, 5, 1944}, {12, 1, 1945}, {12, 5, 1946}, {13, 1, 1947}, {13, 5, 1948}, {14, 1, 1949}, {14, 5, 1950},
+	{3, 5, 1670}, {4, 5, 1671}, {5, 5, 1672}, {6, 5, 1951}, {7, 5, 1952}, {8, 5, 1953}, {9, 5, 1954}, {10, 5, 1955}, {11, 5, 1956}, {12, 5, 1957}, {13, 5, 1958}, {14, 5, 1959},
+	{3, 1, 1960}, {3, 5, 1960}, {4, 1, 1961}, {4, 5, 1961}, {5, 1, 1962}, {5, 5, 1962}, {6, 1, 253}, {6, 5, 253}, {7, 1, 254}, {7, 5, 254}, {8, 1, 255}, {8, 5, 255}, {9, 1, 256}, {9, 5, 256}, {10, 1, 257}, {10, 5, 257}, {11, 1, 258}, {11, 5, 258}, {12, 1, 259}, {12, 5, 259}, {13, 1, 260}, {13, 5, 260}, {14, 1, 261}, {14, 5, 261},
+	{3, 1, 1963}, {3, 5, 1963}, {4, 1, 1964}, {4, 5, 1964}, {5, 1, 1965}, {5, 5, 1965}, {6, 1, 265}, {6, 5, 265}, {7, 1, 266}, {7, 5, 266}, {8, 1, 267}, {8, 5, 267}, {9, 1, 268}, {9, 5, 268}, {10, 1, 269}, {10, 5, 269}, {11, 1, 270}, {11, 5, 270}, {12, 1, 271}, {12, 5, 271}, {13, 1, 272}, {13, 5, 272}, {14, 1, 273}, {14, 5, 273},
+	{3, 1, 1966}, {3, 5, 1966}, {4, 1, 1967}, {4, 5, 1967}, {5, 1, 1968}, {5, 5, 1968}, {6, 1, 277}, {6, 5, 277}, {7, 1, 278}, {7, 5, 278}, {8, 1, 279}, {8, 5, 279}, {9, 1, 280}, {9, 5, 280}, {10, 1, 281}, {10, 5, 281}, {11, 1, 282}, {11, 5, 282}, {12, 1, 283}, {12, 5, 283}, {13, 1, 284}, {13, 5, 284}, {14, 1, 285}, {14, 5, 285},
+	{3, 1, 1969}, {3, 5, 1969}, {4, 1, 1970}, {4, 5, 1970}, {5, 1, 1971}, {5, 5, 1971}, {6, 1, 1972}, {6, 5, 1972}, {7, 1, 1973}, {7, 5, 1973}, {8, 1, 1974}, {8, 5, 1974}, {9, 1, 1975}, {9, 5, 1975}, {10, 1, 1976}, {10, 5, 1976}, {11, 1, 1977}, {11, 5, 1977}, {12, 1, 1978}, {12, 5, 1978}, {13, 1, 1979}, {13, 5, 1979}, {14, 1, 1980}, {14, 5, 1980},
+	{3, 1, 1981}, {3, 5, 1981}, {4, 1, 1982}, {4, 5, 1982}, {5, 1, 1983}, {5, 5, 1983}, {6, 1, 1984}, {6, 5, 1984}, {7, 1, 1985}, {7, 5, 1985}, {8, 1, 1986}, {8, 5, 1986}, {9, 1, 1987}, {9, 5, 1987}, {10, 1, 1988}, {10, 5, 1988}, {11, 1, 1989}, {11, 5, 1989}, {12, 1, 1990}, {12, 5, 1990}, {13, 1, 1991}, {13, 5, 1991}, {14, 1, 1992}, {14, 5, 1992},
+	{3, 1, 1993}, {3, 5, 1993}, {4, 1, 1994}, {4, 5, 1994}, {5, 1, 1995}, {5, 5, 1995}, {6, 1, 1996}, {6, 5, 1996}, {7, 1, 1997}, {7, 5, 1997}, {8, 1, 1998}, {8, 5, 1998}, {9, 1, 1999}, {9, 5, 1999}, {10, 1, 2000}, {10, 5, 2000}, {11, 1, 2001}, {11, 5, 2001}, {12, 1, 2002}, {12, 5, 2002}, {13, 1, 2003}, {13, 5, 2003}, {14, 1, 2004}, {14, 5, 2004},
+	{3, 5, 2005}, {4, 5, 2006}, {5, 5, 2007}, {6, 5, 2008}, {7, 5, 2009}, {8, 5, 2010}, {9, 5, 2011}, {10, 5, 2012}, {11, 5, 2013}, {12, 5, 2014}, {13, 5, 2015}, {14, 5, 2016},
+	{3, 5, 2017}, {4, 5, 2018}, {5, 5, 2019}, {6, 5, 2020}, {7, 5, 2021}, {8, 5, 2022}, {9, 5, 2023}, {10, 5, 2024}, {11, 5, 2025}, {12, 5, 2026}, {13, 5, 2027}, {14, 5, 2028},
+	{3, 5, 2029}, {4, 5, 2030}, {5, 5, 2031}, {6, 5, 2032}, {7, 5, 2033}, {8, 5, 2034}, {9, 5, 2035}, {10, 5, 2036}, {11, 5, 2037}, {12, 5, 2038}, {13, 5, 2039}, {14, 5, 2040},
+	{3, 1, 2041}, {3, 5, 2041}, {4, 1, 2042}, {4, 5, 2042}, {5, 1, 2043}, {5, 5, 2043}, {6, 1, 2044}, {6, 5, 2044}, {7, 1, 2045}, {7, 5, 2045}, {8, 1, 2046}, {8, 5, 2046}, {9, 1, 2047}, {9, 5, 2047}, {10, 1, 2048}, {10, 5, 2048}, {11, 1, 2049}, {11, 5, 2049}, {12, 1, 2050}, {12, 5, 2050}, {13, 1, 2051}, {13, 5, 2051}, {14, 1, 2052}, {14, 5, 2052},
+	{3, 1, 2053}, {3, 5, 2053}, {4, 1, 2054}, {4, 5, 2054}, {5, 1, 2055}, {5, 5, 2055}, {6, 1, 2056}, {6, 5, 2056}, {7, 1, 2057}, {7, 5, 2057}, {8, 1, 2058}, {8, 5, 2058}, {9, 1, 2059}, {9, 5, 2059}, {10, 1, 2060}, {10, 5, 2060}, {11, 1, 2061}, {11, 5, 2061}, {12, 1, 2062}, {12, 5, 2062}, {13, 1, 2063}, {13, 5, 2063}, {14, 1, 2064}, {14, 5, 2064},
+	{3, 1, 2065}, {3, 5, 2065}, {4, 1, 2066}, {4, 5, 2066}, {5, 1, 2067}, {5, 5, 2067}, {6, 1, 2068}, {6, 5, 2068}, {7, 1, 2069}, {7, 5, 2069}, {8, 1, 2070}, {8, 5, 2070}, {9, 1, 2071}, {9, 5, 2071}, {10, 1, 2072}, {10, 5, 2072}, {11, 1, 2073}, {11, 5, 2073}, {12, 1, 2074}, {12, 5, 2074}, {13, 1, 2075}, {13, 5, 2075}, {14, 1, 2076}, {14, 5, 2076},
+	{3, 5, 2077}, {4, 5, 2078}, {5, 5, 2079}, {6, 5, 2080}, {7, 5, 2081}, {8, 5, 2082}, {9, 5, 2083}, {10, 5, 2084}, {11, 5, 2085}, {12, 5, 2086}, {13, 5, 2087}, {14, 5, 2088},
+	{3, 5, 2089}, {4, 5, 2090}, {5, 5, 2091}, {6, 5, 2092}, {7, 5, 2093}, {8, 5, 2094}, {9, 5, 2095}, {10, 5, 2096}, {11, 5, 2097}, {12, 5, 2098}, {13, 5, 2099}, {14, 5, 2100},
+	{3, 1, 2101}, {3, 5, 2101}, {4, 1, 2102}, {4, 5, 2102}, {5, 1, 2103}, {5, 5, 2103}, {6, 1, 2104}, {6, 5, 2104}, {7, 1, 2105}, {7, 5, 2105}, {8, 1, 2106}, {8, 5, 2106}, {9, 1, 2107}, {9, 5, 2107}, {10, 1, 2108}, {10, 5, 2108}, {11, 1, 2109}, {11, 5, 2109}, {12, 1, 2110}, {12, 5, 2110}, {13, 1, 2111}, {13, 5, 2111}, {14, 1, 2112}, {14, 5, 2112},
+	{3, 1, 2101}, {3, 5, 2113}, {4, 1, 2102}, {4, 5, 2114}, {5, 1, 2103}, {5, 5, 1543}, {6, 1, 2104}, {6, 5, 1544}, {7, 1, 2105}, {7, 5, 2115}, {8, 1, 2106}, {8, 5, 2116}, {9, 1, 2107}, {9, 5, 2117}, {10, 1, 2108}, {10, 5, 2118}, {11, 1, 2109}, {11, 5, 2119}, {12, 1, 2110}, {12, 5, 2120}, {13, 1, 2111}, {13, 5, 2121}, {14, 1, 2112}, {14, 5, 2122},
+	{3, 1, 2123}, {3, 5, 2123}, {4, 1, 2124}, {4, 5, 2124}, {5, 1, 2125}, {5, 5, 2125}, {6, 1, 2126}, {6, 5, 2126}, {7, 1, 2127}, {7, 5, 2127}, {8, 1, 2128}, {8, 5, 2128}, {9, 1, 2129}, {9, 5, 2129}, {10, 1, 2130}, {10, 5, 2130}, {11, 1, 2131}, {11, 5, 2131}, {12, 1, 2132}, {12, 5, 2132}, {13, 1, 2133}, {13, 5, 2133}, {14, 1, 2134}, {14, 5, 2134},
+	{3, 5, 2135}, {4, 5, 2136}, {5, 5, 2137}, {6, 5, 2138}, {7, 5, 2139}, {8, 5, 2140}, {9, 5, 2141}, {10, 5, 2142}, {11, 5, 2143}, {12, 5, 2144}, {13, 5, 2145}, {14, 5, 2146},
+	{3, 5, 2147}, {4, 5, 2148}, {5, 5, 2149}, {6, 5, 2150}, {7, 5, 2151}, {8, 5, 2152}, {9, 5, 2153}, {10, 5, 2154}, {11, 5, 2155}, {12, 5, 2156}, {13, 5, 2157}, {14, 5, 2158},
+	{3, 5, 2159}, {4, 5, 2160}, {5, 5, 2161}, {6, 5, 2162}, {7, 5, 2163}, {8, 5, 2164}, {9, 5, 2165}, {10, 5, 2166}, {11, 5, 2167}, {12, 5, 2168}, {13, 5, 2169}, {14, 5, 2170},
+	{3, 0, 2171}, {3, 1, 2171}, {3, 5, 2171}, {4, 0, 2172}, {4, 1, 2172}, {4, 5, 2172}, {5, 0, 2173}, {5, 1, 2173}, {5, 5, 2173}, {6, 0, 2174}, {6, 1, 2174}, {6, 5, 2174}, {7, 0, 2175}, {7, 1, 2175}, {7, 5, 2175}, {8, 0, 2176}, {8, 1, 2176}, {8, 5, 2176}, {9, 0, 1595}, {9, 1, 1595}, {9, 5, 1595}, {10, 0, 1596}, {10, 1, 1596}, {10, 5, 1596}, {11, 0, 1597}, {11, 1, 1597}, {11, 5, 1597}, {12, 0, 2177}, {12, 1, 2177}, {12, 5, 2177}, {13, 0, 2178}, {13, 1, 2178}, {13, 5, 2178}, {14, 0, 2179}, {14, 1, 2179}, {14, 5, 2179},
+	{3, 0, 2180}, {3, 1, 2180}, {3, 5, 2180}, {4, 0, 2181}, {4, 1, 2181}, {4, 5, 2181}, {5, 0, 2182}, {5, 1, 2182}, {5, 5, 2182}, {6, 0, 2183}, {6, 1, 866}, {6, 5, 2183}, {7, 0, 2184}, {7, 1, 2184}, {7, 5, 868}, {8, 0, 2185}, {8, 1, 2185}, {8, 5, 869}, {9, 0, 2186}, {9, 1, 870}, {9, 5, 2187}, {10, 0, 2188}, {10, 1, 2188}, {10, 5, 872}, {11, 0, 2189}, {11, 1, 1430}, {11, 5, 873}, {12, 0, 2190}, {12, 1, 2190}, {12, 5, 2190}, {13, 0, 2191}, {13, 1, 2192}, {13, 5, 876}, {14, 0, 2193}, {14, 1, 2194}, {14, 5, 877},
+	{3, 1, 286}, {3, 5, 286}, {4, 1, 287}, {4, 5, 287}, {5, 1, 288}, {5, 5, 288}, {6, 1, 2195}, {6, 5, 2195}, {7, 1, 2196}, {7, 5, 2196}, {8, 1, 2197}, {8, 5, 2197}, {9, 1, 2198}, {9, 5, 2198}, {10, 1, 2199}, {10, 5, 2199}, {11, 1, 2200}, {11, 5, 2200}, {12, 1, 2201}, {12, 5, 2201}, {13, 1, 2202}, {13, 5, 2202}, {14, 1, 2203}, {14, 5, 2203},
+	{3, 1, 2204}, {3, 5, 2204}, {4, 1, 2205}, {4, 5, 2205}, {5, 1, 2206}, {5, 5, 2206}, {6, 1, 232}, {6, 5, 232}, {7, 1, 233}, {7, 5, 233}, {8, 1, 234}, {8, 5, 234}, {9, 1, 1840}, {9, 5, 1840}, {10, 1, 1841}, {10, 5, 1841}, {11, 1, 1842}, {11, 5, 1842}, {12, 1, 238}, {12, 5, 238}, {13, 1, 239}, {13, 5, 239}, {14, 1, 240}, {14, 5, 240},
+	{3, 1, 2207}, {3, 5, 2207}, {4, 1, 2208}, {4, 5, 2208}, {5, 1, 2209}, {5, 5, 2209}, {6, 1, 2210}, {6, 5, 2210}, {7, 1, 2211}, {7, 5, 2211}, {8, 1, 2212}, {8, 5, 2212}, {9, 1, 2213}, {9, 5, 2213}, {10, 1, 2214}, {10, 5, 2214}, {11, 1, 2215}, {11, 5, 2215}, {12, 1, 2216}, {12, 5, 2216}, {13, 1, 2217}, {13, 5, 2217}, {14, 1, 2218}, {14, 5, 2218},
+	{3, 5, 2219}, {4, 5, 2220}, {5, 5, 2221}, {6, 5, 1924}, {7, 5, 1925}, {8, 5, 1926}, {9, 5, 1927}, {10, 5, 1928}, {11, 5, 1929}, {12, 5, 1930}, {13, 5, 1931}, {14, 5, 1932},
+	{3, 5, 2222}, {4, 5, 2223}, {5, 5, 2224}, {6, 5, 745}, {7, 5, 746}, {8, 5, 747}, {9, 5, 748}, {10, 5, 749}, {11, 5, 750}, {12, 5, 751}, {13, 5, 752}, {14, 5, 753},
+	{3, 5, 2225}, {4, 5, 2226}, {5, 5, 2227}, {6, 5, 2228}, {7, 5, 2229}, {8, 5, 2230}, {9, 5, 2231}, {10, 5, 2232}, {11, 5, 2233}, {12, 5, 2234}, {13, 5, 2235}, {14, 5, 2236},
+	{3, 1, 2237}, {3, 5, 2237}, {4, 1, 2238}, {4, 5, 2238}, {5, 1, 2239}, {5, 5, 2239}, {6, 1, 253}, {6, 5, 253}, {7, 1, 254}, {7, 5, 254}, {8, 1, 255}, {8, 5, 255}, {9, 1, 2240}, {9, 5, 2240}, {10, 1, 2241}, {10, 5, 2241}, {11, 1, 2242}, {11, 5, 2242}, {12, 1, 259}, {12, 5, 259}, {13, 1, 260}, {13, 5, 260}, {14, 1, 261}, {14, 5, 261},
+	{3, 1, 2243}, {3, 5, 2243}, {4, 1, 2244}, {4, 5, 2244}, {5, 1, 2245}, {5, 5, 2245}, {6, 1, 265}, {6, 5, 265}, {7, 1, 266}, {7, 5, 266}, {8, 1, 267}, {8, 5, 267}, {9, 1, 268}, {9, 5, 268}, {10, 1, 269}, {10, 5, 269}, {11, 1, 270}, {11, 5, 270}, {12, 1, 271}, {12, 5, 271}, {13, 1, 272}, {13, 5, 272}, {14, 1, 273}, {14, 5, 273},
+	{3, 1, 2246}, {3, 5, 2246}, {4, 1, 2247}, {4, 5, 2247}, {5, 1, 2248}, {5, 5, 2248}, {6, 1, 277}, {6, 5, 277}, {7, 1, 278}, {7, 5, 278}, {8, 1, 279}, {8, 5, 279}, {9, 1, 2249}, {9, 5, 2249}, {10, 1, 2250}, {10, 5, 2250}, {11, 1, 2251}, {11, 5, 2251}, {12, 1, 283}, {12, 5, 283}, {13, 1, 284}, {13, 5, 284}, {14, 1, 285}, {14, 5, 285},
+	{3, 1, 2252}, {3, 5, 2252}, {4, 1, 2253}, {4, 5, 2253}, {5, 1, 2254}, {5, 5, 2254}, {6, 1, 854}, {6, 5, 854}, {7, 1, 855}, {7, 5, 855}, {8, 1, 856}, {8, 5, 856}, {9, 1, 857}, {9, 5, 857}, {10, 1, 858}, {10, 5, 858}, {11, 1, 859}, {11, 5, 859}, {12, 1, 860}, {12, 5, 860}, {13, 1, 861}, {13, 5, 861}, {14, 1, 862}, {14, 5, 862},
+	{3, 1, 2255}, {3, 5, 2255}, {4, 1, 2256}, {4, 5, 2256}, {5, 1, 2257}, {5, 5, 2257}, {6, 1, 2258}, {6, 5, 2259}, {7, 1, 2260}, {7, 5, 2260}, {8, 1, 2261}, {8, 5, 2261}, {9, 1, 2262}, {9, 5, 871}, {10, 1, 872}, {10, 5, 872}, {11, 1, 873}, {11, 5, 873}, {12, 1, 2263}, {12, 5, 2264}, {13, 1, 2265}, {13, 5, 2265}, {14, 1, 2266}, {14, 5, 2266},
+	{3, 1, 985}, {3, 5, 985}, {4, 1, 986}, {4, 5, 986}, {5, 1, 987}, {5, 5, 987}, {6, 1, 1764}, {6, 5, 1764}, {7, 1, 1765}, {7, 5, 1765}, {8, 1, 1766}, {8, 5, 1766}, {9, 1, 2267}, {9, 5, 2267}, {10, 1, 2268}, {10, 5, 2268}, {11, 1, 2269}, {11, 5, 2269}, {12, 1, 1770}, {12, 5, 1770}, {13, 1, 1771}, {13, 5, 1771}, {14, 1, 1772}, {14, 5, 1772},
+	{3, 1, 2270}, {3, 5, 2271}, {4, 1, 2272}, {4, 5, 2272}, {5, 1, 2273}, {5, 5, 2273}, {6, 1, 2274}, {6, 5, 2275}, {7, 1, 2276}, {7, 5, 2276}, {8, 1, 2277}, {8, 5, 2277}, {9, 1, 531}, {9, 5, 2278}, {10, 1, 2279}, {10, 5, 2279}, {11, 1, 2280}, {11, 5, 2280}, {12, 1, 2281}, {12, 5, 2282}, {13, 1, 2283}, {13, 5, 2283}, {14, 1, 2284}, {14, 5, 2284},
+	{3, 1, 2285}, {3, 5, 2285}, {4, 1, 2286}, {4, 5, 2286}, {5, 1, 2287}, {5, 5, 2287}, {6, 1, 1787}, {6, 5, 1787}, {7, 1, 1788}, {7, 5, 1788}, {8, 1, 1789}, {8, 5, 1789}, {9, 1, 2288}, {9, 5, 2288}, {10, 1, 2289}, {10, 5, 2289}, {11, 1, 2290}, {11, 5, 2290}, {12, 1, 1793}, {12, 5, 1793}, {13, 1, 1794}, {13, 5, 1794}, {14, 1, 1795}, {14, 5, 1795},
+	{3, 5, 2291}, {4, 5, 2292}, {5, 5, 2293}, {6, 5, 2294}, {7, 5, 2295}, {8, 5, 2296}, {9, 5, 2297}, {10, 5, 2298}, {11, 5, 2299}, {12, 5, 2300}, {13, 5, 2301}, {14, 5, 2302},
+	{3, 5, 2303}, {4, 5, 2304}, {5, 5, 2305}, {6, 5, 2306}, {7, 5, 2307}, {8, 5, 2308}, {9, 5, 2309}, {10, 5, 2310}, {11, 5, 2311}, {12, 5, 2312}, {13, 5, 2313}, {14, 5, 2314},
+	{3, 5, 2315}, {4, 5, 2316}, {5, 5, 2317}, {6, 5, 2318}, {7, 5, 2319}, {8, 5, 2320}, {9, 5, 2321}, {10, 5, 2322}, {11, 5, 2323}, {12, 5, 2324}, {13, 5, 2325}, {14, 5, 2326},
+	{3, 5, 2327}, {4, 5, 2328}, {5, 5, 2329}, {6, 5, 2330}, {7, 5, 2331}, {8, 5, 2332}, {9, 5, 2333}, {10, 5, 2334}, {11, 5, 2335}, {12, 5, 2336}, {13, 5, 2337}, {14, 5, 2338},
+	{3, 5, 2327}, {4, 5, 2328}, {5, 5, 2329}, {6, 5, 2330}, {7, 5, 2331}, {8, 5, 2332}, {9, 5, 2339}, {10, 5, 2340}, {11, 5, 2341}, {12, 5, 2342}, {13, 5, 2343}, {14, 5, 2344},
+	{3, 5, 2345}, {4, 5, 2346}, {5, 5, 2347}, {6, 5, 2348}, {7, 5, 2349}, {8, 5, 2350}, {9, 5, 2351}, {10, 5, 2352}, {11, 5, 2353}, {12, 5, 2354}, {13, 5, 2355}, {14, 5, 2356},
+	{3, 1, 2357}, {3, 3, 2357}, {3, 4, 2357}, {3, 5, 2357}, {4, 1, 2358}, {4, 3, 2358}, {4, 4, 2358}, {4, 5, 2358}, {5, 1, 2359}, {5, 3, 2359}, {5, 4, 2359}, {5, 5, 2359}, {6, 1, 1342}, {6, 3, 1342}, {6, 4, 1342}, {6, 5, 1342}, {7, 1, 1343}, {7, 3, 1343}, {7, 4, 1343}, {7, 5, 1343}, {8, 1, 1344}, {8, 3, 1344}, {8, 4, 1344}, {8, 5, 1344}, {9, 1, 594}, {9, 3, 594}, {9, 4, 594}, {9, 5, 594}, {10, 1, 595}, {10, 3, 595}, {10, 4, 595}, {10, 5, 595}, {11, 1, 596}, {11, 3, 596}, {11, 4, 596}, {11, 5, 596}, {12, 1, 2360}, {12, 3, 2360}, {12, 4, 2360}, {12, 5, 2360}, {13, 1, 2361}, {13, 3, 2361}, {13, 4, 2361}, {13, 5, 2361}, {14, 1, 2362}, {14, 3, 2362}, {14, 4, 2362}, {14, 5, 2362},
+	{3, 1, 2363}, {3, 3, 2364}, {3, 4, 2365}, {3, 5, 2366}, {4, 1, 2367}, {4, 3, 2368}, {4, 4, 2369}, {4, 5, 2370}, {5, 1, 2371}, {5, 3, 2372}, {5, 4, 2373}, {5, 5, 2374}, {6, 1, 2375}, {6, 3, 2376}, {6, 4, 2377}, {6, 5, 2378}, {7, 1, 2379}, {7, 3, 2380}, {7, 4, 2381}, {7, 5, 2382}, {8, 1, 2383}, {8, 3, 2384}, {8, 4, 2385}, {8, 5, 2386}, {9, 1, 2387}, {9, 3, 2388}, {9, 4, 2389}, {9, 5, 2390}, {10, 1, 2391}, {10, 3, 2392}, {10, 4, 2393}, {10, 5, 2394}, {11, 1, 2395}, {11, 3, 2396}, {11, 4, 2397}, {11, 5, 2398}, {12, 1, 2399}, {12, 3, 2400}, {12, 4, 2401}, {12, 5, 2402}, {13, 1, 2403}, {13, 3, 2404}, {13, 4, 2405}, {13, 5, 2406}, {14, 1, 2407}, {14, 3, 2408}, {14, 4, 2409}, {14, 5, 2410},
+	{3, 1, 2411}, {3, 3, 2411}, {3, 4, 2411}, {3, 5, 2411}, {4, 1, 2412}, {4, 3, 2412}, {4, 4, 2412}, {4, 5, 2412}, {5, 1, 2413}, {5, 3, 2413}, {5, 4, 2413}, {5, 5, 2413}, {6, 1, 2414}, {6, 3, 2414}, {6, 4, 2414}, {6, 5, 2414}, {7, 1, 2415}, {7, 3, 2415}, {7, 4, 2415}, {7, 5, 2415}, {8, 1, 2416}, {8, 3, 2416}, {8, 4, 2416}, {8, 5, 2416}, {9, 1, 627}, {9, 3, 627}, {9, 4, 627}, {9, 5, 627}, {10, 1, 628}, {10, 3, 628}, {10, 4, 628}, {10, 5, 628}, {11, 1, 629}, {11, 3, 629}, {11, 4, 629}, {11, 5, 629}, {12, 1, 2417}, {12, 3, 2417}, {12, 4, 2417}, {12, 5, 2417}, {13, 1, 2418}, {13, 3, 2418}, {13, 4, 2418}, {13, 5, 2418}, {14, 1, 2419}, {14, 3, 2419}, {14, 4, 2419}, {14, 5, 2419},
+	{3, 0, 2357}, {3, 1, 2357}, {3, 5, 2357}, {4, 0, 2358}, {4, 1, 2358}, {4, 5, 2358}, {5, 0, 2359}, {5, 1, 2359}, {5, 5, 2359}, {6, 0, 1221}, {6, 1, 1221}, {6, 5, 1221}, {7, 0, 1222}, {7, 1, 1222}, {7, 5, 1222}, {8, 0, 1223}, {8, 1, 1223}, {8, 5, 1223}, {9, 0, 2420}, {9, 1, 2420}, {9, 5, 2420}, {10, 0, 2421}, {10, 1, 2421}, {10, 5, 2421}, {11, 0, 2422}, {11, 1, 2422}, {11, 5, 2422}, {12, 0, 2423}, {12, 1, 2423}, {12, 5, 2423}, {13, 0, 2424}, {13, 1, 2424}, {13, 5, 2424}, {14, 0, 2425}, {14, 1, 2425}, {14, 5, 2425},
+	{3, 0, 2426}, {3, 1, 2427}, {3, 5, 2428}, {4, 0, 2429}, {4, 1, 2430}, {4, 5, 2429}, {5, 0, 2431}, {5, 1, 2432}, {5, 5, 2431}, {6, 0, 2433}, {6, 1, 2434}, {6, 5, 2435}, {7, 0, 2436}, {7, 1, 2437}, {7, 5, 2436}, {8, 0, 2438}, {8, 1, 2439}, {8, 5, 2438}, {9, 0, 2440}, {9, 1, 2441}, {9, 5, 1234}, {10, 0, 2442}, {10, 1, 2443}, {10, 5, 2442}, {11, 0, 2444}, {11, 1, 2445}, {11, 5, 2444}, {12, 0, 2446}, {12, 1, 2447}, {12, 5, 2448}, {13, 0, 2449}, {13, 1, 2450}, {13, 5, 2449}, {14, 0, 2451}, {14, 1, 2452}, {14, 5, 2451},
+	{3, 0, 2411}, {3, 1, 2411}, {3, 5, 2411}, {4, 0, 2412}, {4, 1, 2412}, {4, 5, 2412}, {5, 0, 2413}, {5, 1, 2413}, {5, 5, 2413}, {6, 0, 1245}, {6, 1, 1245}, {6, 5, 1245}, {7, 0, 1246}, {7, 1, 1246}, {7, 5, 1246}, {8, 0, 1247}, {8, 1, 1247}, {8, 5, 1247}, {9, 0, 2453}, {9, 1, 2453}, {9, 5, 2453}, {10, 0, 2454}, {10, 1, 2454}, {10, 5, 2454}, {11, 0, 2455}, {11, 1, 2455}, {11, 5, 2455}, {12, 0, 2456}, {12, 1, 2456}, {12, 5, 2456}, {13, 0, 2457}, {13, 1, 2457}, {13, 5, 2457}, {14, 0, 2458}, {14, 1, 2458}, {14, 5, 2458},
+	{3, 5, 12}, {4, 5, 13}, {5, 5, 14}, {6, 5, 15}, {7, 5, 16}, {8, 5, 17}, {9, 5, 2459}, {10, 5, 79}, {11, 5, 2460}, {12, 5, 21}, {13, 5, 22}, {14, 5, 23},
+	{3, 1, 2461}, {3, 5, 2461}, {4, 1, 2462}, {4, 5, 2462}, {5, 1, 2463}, {5, 5, 2463}, {6, 1, 2464}, {6, 5, 2464}, {7, 1, 2465}, {7, 5, 2465}, {8, 1, 2466}, {8, 5, 2466}, {9, 1, 2467}, {9, 5, 2467}, {10, 1, 2468}, {10, 5, 2468}, {11, 1, 2469}, {11, 5, 2470}, {12, 1, 2471}, {12, 5, 2471}, {13, 1, 2472}, {13, 5, 2472}, {14, 1, 2473}, {14, 5, 2473},
+	{3, 1, 2474}, {3, 5, 2475}, {4, 1, 2476}, {4, 5, 2477}, {5, 1, 2478}, {5, 5, 2479}, {6, 1, 365}, {6, 5, 2480}, {7, 1, 2481}, {7, 5, 2482}, {8, 1, 2483}, {8, 5, 2484}, {9, 1, 2485}, {9, 5, 2486}, {10, 1, 2487}, {10, 5, 2488}, {11, 1, 2489}, {11, 5, 2490}, {12, 1, 2491}, {12, 5, 2492}, {13, 1, 2493}, {13, 5, 2494}, {14, 1, 2495}, {14, 5, 2496},
+	{3, 1, 2497}, {3, 5, 2497}, {4, 1, 2498}, {4, 5, 2498}, {5, 1, 2499}, {5, 5, 2499}, {6, 1, 2500}, {6, 5, 2500}, {7, 1, 2501}, {7, 5, 2501}, {8, 1, 2502}, {8, 5, 2502}, {9, 1, 2503}, {9, 5, 2503}, {10, 1, 2504}, {10, 5, 2504}, {11, 1, 2505}, {11, 5, 2505}, {12, 1, 2506}, {12, 5, 2506}, {13, 1, 2507}, {13, 5, 2507}, {14, 1, 2508}, {14, 5, 2508},
+	{3, 1, 2509}, {3, 5, 2509}, {4, 1, 2510}, {4, 5, 2510}, {5, 1, 2511}, {5, 5, 2511}, {6, 1, 2512}, {6, 5, 2512}, {7, 1, 2513}, {7, 5, 2513}, {8, 1, 2514}, {8, 5, 2514}, {9, 1, 2515}, {9, 5, 2515}, {10, 1, 2516}, {10, 5, 2516}, {11, 1, 2517}, {11, 5, 2517}, {12, 1, 2518}, {12, 5, 2518}, {13, 1, 2519}, {13, 5, 2519}, {14, 1, 2520}, {14, 5, 2520},
+	{3, 1, 2521}, {3, 5, 2521}, {4, 1, 2522}, {4, 5, 2522}, {5, 1, 2523}, {5, 5, 2523}, {6, 1, 2524}, {6, 5, 2524}, {7, 1, 2525}, {7, 5, 2525}, {8, 1, 2526}, {8, 5, 2526}, {9, 1, 2527}, {9, 5, 2527}, {10, 1, 2528}, {10, 5, 2528}, {11, 1, 2529}, {11, 5, 2529}, {12, 1, 2530}, {12, 5, 2530}, {13, 1, 2531}, {13, 5, 2531}, {14, 1, 2532}, {14, 5, 2532},
+	{3, 1, 2533}, {3, 5, 2533}, {4, 1, 2534}, {4, 5, 2534}, {5, 1, 2535}, {5, 5, 2535}, {6, 1, 2536}, {6, 5, 2536}, {7, 1, 2537}, {7, 5, 2537}, {8, 1, 2538}, {8, 5, 2538}, {9, 1, 2539}, {9, 5, 2539}, {10, 1, 2540}, {10, 5, 2540}, {11, 1, 2541}, {11, 5, 2541}, {12, 1, 2542}, {12, 5, 2542}, {13, 1, 2543}, {13, 5, 2543}, {14, 1, 2544}, {14, 5, 2544},
+	{3, 1, 2545}, {3, 5, 2545}, {4, 1, 2546}, {4, 5, 2546}, {5, 1, 2547}, {5, 5, 2547}, {6, 1, 2548}, {6, 5, 2548}, {7, 1, 2549}, {7, 5, 2549}, {8, 1, 2550}, {8, 5, 2550}, {9, 1, 2551}, {9, 5, 2551}, {10, 1, 2552}, {10, 5, 2552}, {11, 1, 2553}, {11, 5, 2553}, {12, 1, 2554}, {12, 5, 2554}, {13, 1, 2555}, {13, 5, 2555}, {14, 1, 2556}, {14, 5, 2557},
+	{3, 1, 2558}, {3, 5, 2558}, {4, 1, 2559}, {4, 5, 2559}, {5, 1, 1531}, {5, 5, 1531}, {6, 1, 1532}, {6, 5, 1532}, {7, 1, 2560}, {7, 5, 2560}, {8, 1, 2561}, {8, 5, 2561}, {9, 1, 2562}, {9, 5, 2562}, {10, 1, 2563}, {10, 5, 2563}, {11, 1, 2564}, {11, 5, 2564}, {12, 1, 2565}, {12, 5, 2565}, {13, 1, 2566}, {13, 5, 2566}, {14, 1, 2567}, {14, 5, 2567},
+	{3, 1, 2113}, {3, 5, 2113}, {4, 1, 2114}, {4, 5, 2114}, {5, 1, 1543}, {5, 5, 1543}, {6, 1, 1544}, {6, 5, 1544}, {7, 1, 2115}, {7, 5, 2115}, {8, 1, 2116}, {8, 5, 2116}, {9, 1, 2117}, {9, 5, 2117}, {10, 1, 2118}, {10, 5, 2118}, {11, 1, 2568}, {11, 5, 2568}, {12, 1, 2569}, {12, 5, 2569}, {13, 1, 2570}, {13, 5, 2570}, {14, 1, 2571}, {14, 5, 2571},
+	{3, 1, 2572}, {3, 5, 2572}, {4, 1, 2573}, {4, 5, 2573}, {5, 1, 1555}, {5, 5, 1555}, {6, 1, 1556}, {6, 5, 1556}, {7, 1, 2574}, {7, 5, 2574}, {8, 1, 2575}, {8, 5, 2575}, {9, 1, 2576}, {9, 5, 2576}, {10, 1, 2577}, {10, 5, 2577}, {11, 1, 2578}, {11, 5, 2578}, {12, 1, 2579}, {12, 5, 2579}, {13, 1, 2580}, {13, 5, 2580}, {14, 1, 2581}, {14, 5, 2581},
+	{3, 5, 0}, {4, 5, 1}, {5, 5, 2}, {6, 5, 2582}, {7, 5, 2583}, {8, 5, 2584}, {9, 5, 713}, {10, 5, 714}, {11, 5, 715}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 5, 1688}, {4, 5, 1689}, {5, 5, 1690}, {6, 5, 1691}, {7, 5, 1692}, {8, 5, 1693}, {9, 5, 540}, {10, 5, 543}, {11, 5, 546}, {12, 5, 2585}, {13, 5, 2586}, {14, 5, 2587},
+	{3, 5, 72}, {4, 5, 73}, {5, 5, 74}, {6, 5, 2588}, {7, 5, 2589}, {8, 5, 2590}, {9, 5, 728}, {10, 5, 80}, {11, 5, 729}, {12, 5, 82}, {13, 5, 83}, {14, 5, 84},
+	{3, 5, 2591}, {4, 5, 2592}, {5, 5, 2593}, {6, 5, 2594}, {7, 5, 2595}, {8, 5, 2596}, {9, 5, 2597}, {10, 5, 2598}, {11, 5, 2599}, {12, 5, 2600}, {13, 5, 2601}, {14, 5, 2602},
+	{3, 5, 2603}, {4, 5, 2604}, {5, 5, 2605}, {6, 5, 2606}, {7, 5, 2607}, {8, 5, 2608}, {9, 5, 2609}, {10, 5, 2610}, {11, 5, 2611}, {12, 5, 2612}, {13, 5, 2613}, {14, 5, 2614},
+	{3, 5, 2615}, {4, 5, 2616}, {5, 5, 2617}, {6, 5, 2618}, {7, 5, 2619}, {8, 5, 2620}, {9, 5, 2621}, {10, 5, 2622}, {11, 5, 2623}, {12, 5, 2624}, {13, 5, 2625}, {14, 5, 2626},
+	{3, 1, 2627}, {3, 5, 2627}, {4, 1, 2628}, {4, 5, 2628}, {5, 1, 1531}, {5, 5, 1531}, {6, 1, 1532}, {6, 5, 1532}, {7, 1, 2629}, {7, 5, 2629}, {8, 1, 2630}, {8, 5, 2630}, {9, 1, 2631}, {9, 5, 2631}, {10, 1, 2632}, {10, 5, 2632}, {11, 1, 2633}, {11, 5, 2633}, {12, 1, 2634}, {12, 5, 2634}, {13, 1, 2635}, {13, 5, 2635}, {14, 1, 2636}, {14, 5, 2636},
+	{3, 1, 2113}, {3, 5, 2113}, {4, 1, 2114}, {4, 5, 2114}, {5, 1, 1543}, {5, 5, 1543}, {6, 1, 2637}, {6, 5, 2637}, {7, 1, 2638}, {7, 5, 2638}, {8, 1, 2639}, {8, 5, 2639}, {9, 1, 1547}, {9, 5, 1547}, {10, 1, 1548}, {10, 5, 1548}, {11, 1, 2640}, {11, 5, 2640}, {12, 1, 1550}, {12, 5, 1550}, {13, 1, 2641}, {13, 5, 2641}, {14, 1, 2642}, {14, 5, 2642},
+	{3, 1, 2643}, {3, 5, 2643}, {4, 1, 2644}, {4, 5, 2644}, {5, 1, 2645}, {5, 5, 2645}, {6, 1, 2646}, {6, 5, 2646}, {7, 1, 2647}, {7, 5, 2647}, {8, 1, 2648}, {8, 5, 2648}, {9, 1, 2649}, {9, 5, 2649}, {10, 1, 2650}, {10, 5, 2650}, {11, 1, 2651}, {11, 5, 2651}, {12, 1, 2652}, {12, 5, 2652}, {13, 1, 2653}, {13, 5, 2653}, {14, 1, 2654}, {14, 5, 2654},
+	{3, 1, 2655}, {3, 5, 2655}, {4, 1, 2656}, {4, 5, 2656}, {5, 1, 2657}, {5, 5, 2657}, {6, 1, 39}, {6, 5, 39}, {7, 1, 40}, {7, 5, 40}, {8, 1, 41}, {8, 5, 41}, {9, 1, 42}, {9, 5, 42}, {10, 1, 43}, {10, 5, 43}, {11, 1, 44}, {11, 5, 44}, {12, 1, 45}, {12, 5, 45}, {13, 1, 46}, {13, 5, 46}, {14, 1, 47}, {14, 5, 47},
+	{3, 5, 12}, {4, 5, 13}, {5, 5, 14}, {6, 1, 2658}, {6, 5, 2658}, {7, 1, 2659}, {7, 5, 2659}, {8, 1, 2660}, {8, 5, 2660}, {9, 1, 2661}, {9, 5, 2661}, {10, 1, 2662}, {10, 5, 2662}, {11, 1, 2663}, {11, 5, 2663}, {12, 1, 2664}, {12, 5, 2664}, {13, 1, 2665}, {13, 5, 2665}, {14, 1, 2666}, {14, 5, 2666},
+	{3, 1, 510}, {3, 5, 510}, {4, 1, 511}, {4, 5, 511}, {5, 1, 512}, {5, 5, 512}, {6, 1, 2667}, {6, 5, 2667}, {7, 1, 2668}, {7, 5, 2668}, {8, 1, 2669}, {8, 5, 2669}, {9, 1, 899}, {9, 5, 899}, {10, 1, 900}, {10, 5, 900}, {11, 1, 901}, {11, 5, 901}, {12, 1, 2670}, {12, 5, 2670}, {13, 1, 2671}, {13, 5, 2671}, {14, 1, 2672}, {14, 5, 2672},
+	{3, 1, 2673}, {3, 5, 2673}, {4, 1, 2674}, {4, 5, 2674}, {5, 1, 2675}, {5, 5, 2675}, {6, 1, 745}, {6, 5, 2676}, {7, 1, 2677}, {7, 5, 2677}, {8, 1, 2678}, {8, 5, 2678}, {9, 1, 835}, {9, 5, 2679}, {10, 1, 2680}, {10, 5, 2680}, {11, 1, 2681}, {11, 5, 2681}, {12, 1, 748}, {12, 5, 2682}, {13, 1, 2683}, {13, 5, 2683}, {14, 1, 2684}, {14, 5, 2684},
+	{3, 1, 549}, {3, 5, 549}, {4, 1, 550}, {4, 5, 550}, {5, 1, 551}, {5, 5, 551}, {6, 1, 2685}, {6, 5, 2685}, {7, 1, 2686}, {7, 5, 2686}, {8, 1, 2687}, {8, 5, 2687}, {9, 1, 918}, {9, 5, 918}, {10, 1, 919}, {10, 5, 919}, {11, 1, 920}, {11, 5, 920}, {12, 1, 2688}, {12, 5, 2688}, {13, 1, 2689}, {13, 5, 2689}, {14, 1, 2690}, {14, 5, 2690},
+	{3, 1, 2673}, {3, 5, 2673}, {4, 1, 2674}, {4, 5, 2674}, {5, 1, 2675}, {5, 5, 2675}, {6, 1, 745}, {6, 5, 832}, {7, 1, 833}, {7, 5, 833}, {8, 1, 834}, {8, 5, 834}, {9, 1, 835}, {9, 5, 836}, {10, 1, 837}, {10, 5, 837}, {11, 1, 838}, {11, 5, 838}, {12, 1, 748}, {12, 5, 839}, {13, 1, 840}, {13, 5, 840}, {14, 1, 841}, {14, 5, 841},
+	{3, 1, 2691}, {3, 5, 2692}, {4, 1, 2693}, {4, 5, 2693}, {5, 1, 2694}, {5, 5, 2694}, {6, 1, 2695}, {6, 5, 2695}, {7, 1, 2696}, {7, 5, 2696}, {8, 1, 2697}, {8, 5, 2697}, {9, 1, 2698}, {9, 5, 2698}, {10, 1, 2699}, {10, 5, 2699}, {11, 1, 2700}, {11, 5, 2700}, {12, 1, 2701}, {12, 5, 2701}, {13, 1, 2702}, {13, 5, 2702}, {14, 1, 2703}, {14, 5, 2703},
+	{3, 1, 72}, {3, 5, 72}, {4, 1, 73}, {4, 5, 73}, {5, 1, 74}, {5, 5, 74}, {6, 1, 75}, {6, 5, 75}, {7, 1, 76}, {7, 5, 76}, {8, 1, 77}, {8, 5, 77}, {9, 1, 78}, {9, 5, 78}, {10, 1, 1721}, {10, 5, 1721}, {11, 1, 81}, {11, 5, 81}, {12, 1, 82}, {12, 5, 82}, {13, 1, 83}, {13, 5, 83}, {14, 1, 84}, {14, 5, 84},
+	{3, 1, 2704}, {3, 5, 2704}, {4, 1, 2705}, {4, 5, 2705}, {5, 1, 2706}, {5, 5, 2706}, {6, 1, 2707}, {6, 5, 2707}, {7, 1, 2708}, {7, 5, 2708}, {8, 1, 2709}, {8, 5, 2709}, {9, 1, 2710}, {9, 5, 2710}, {10, 1, 2711}, {10, 5, 2711}, {11, 1, 2712}, {11, 5, 2712}, {12, 1, 2713}, {12, 5, 2713}, {13, 1, 2714}, {13, 5, 2714}, {14, 1, 2715}, {14, 5, 2715},
+	{3, 1, 2716}, {3, 5, 2716}, {4, 1, 2717}, {4, 5, 2717}, {5, 1, 2718}, {5, 5, 2718}, {6, 1, 2719}, {6, 5, 2719}, {7, 1, 2720}, {7, 5, 2720}, {8, 1, 2721}, {8, 5, 2721}, {9, 1, 2722}, {9, 5, 2722}, {10, 1, 2723}, {10, 5, 2723}, {11, 1, 2724}, {11, 5, 2724}, {12, 1, 2725}, {12, 5, 2725}, {13, 1, 2726}, {13, 5, 2726}, {14, 1, 2727}, {14, 5, 2727},
+	{3, 1, 2728}, {3, 5, 2728}, {4, 1, 2729}, {4, 5, 2729}, {5, 1, 2730}, {5, 5, 2730}, {6, 1, 2731}, {6, 5, 2731}, {7, 1, 2732}, {7, 5, 2732}, {8, 1, 2733}, {8, 5, 2733}, {9, 1, 2734}, {9, 5, 2734}, {10, 1, 2735}, {10, 5, 2735}, {11, 1, 2736}, {11, 5, 2736}, {12, 1, 2737}, {12, 5, 2737}, {13, 1, 2738}, {13, 5, 2738}, {14, 1, 2739}, {14, 5, 2739},
+	{3, 1, 2740}, {3, 5, 2740}, {4, 1, 2741}, {4, 5, 2741}, {5, 1, 2742}, {5, 5, 2742}, {6, 1, 2743}, {6, 5, 2743}, {7, 1, 2744}, {7, 5, 2744}, {8, 1, 2745}, {8, 5, 2745}, {9, 1, 2746}, {9, 5, 2746}, {10, 1, 2747}, {10, 5, 2747}, {11, 1, 2748}, {11, 5, 2748}, {12, 1, 2749}, {12, 5, 2749}, {13, 1, 2750}, {13, 5, 2750}, {14, 1, 2751}, {14, 5, 2751},
+	{3, 1, 2752}, {3, 5, 2752}, {4, 1, 2753}, {4, 5, 2753}, {5, 1, 2754}, {5, 5, 2754}, {6, 1, 2755}, {6, 5, 2755}, {7, 1, 2756}, {7, 5, 2756}, {8, 1, 2757}, {8, 5, 2757}, {9, 1, 2758}, {9, 5, 2758}, {10, 1, 2759}, {10, 5, 2759}, {11, 1, 2760}, {11, 5, 2760}, {12, 1, 2761}, {12, 5, 2761}, {13, 1, 2762}, {13, 5, 2762}, {14, 1, 2763}, {14, 5, 2763},
+	{3, 1, 2764}, {3, 5, 2764}, {4, 1, 2765}, {4, 5, 2765}, {5, 1, 2766}, {5, 5, 2766}, {6, 1, 2767}, {6, 5, 2767}, {7, 1, 2768}, {7, 5, 2768}, {8, 1, 2769}, {8, 5, 2769}, {9, 1, 2770}, {9, 5, 2770}, {10, 1, 2771}, {10, 5, 2771}, {11, 1, 2772}, {11, 5, 2772}, {12, 1, 2773}, {12, 5, 2773}, {13, 1, 2774}, {13, 5, 2774}, {14, 1, 2775}, {14, 5, 2775},
+	{3, 1, 2776}, {3, 5, 2776}, {4, 1, 2777}, {4, 5, 2777}, {5, 1, 2778}, {5, 5, 2778}, {6, 1, 2779}, {6, 5, 2779}, {7, 1, 2780}, {7, 5, 2780}, {8, 1, 2781}, {8, 5, 2781}, {9, 1, 2782}, {9, 5, 2782}, {10, 1, 2783}, {10, 5, 2783}, {11, 1, 2784}, {11, 5, 2784}, {12, 1, 2785}, {12, 5, 2785}, {13, 1, 2786}, {13, 5, 2786}, {14, 1, 2787}, {14, 5, 2787},
+	{3, 1, 896}, {3, 3, 896}, {3, 4, 896}, {3, 5, 896}, {4, 1, 897}, {4, 3, 897}, {4, 4, 897}, {4, 5, 897}, {5, 1, 898}, {5, 3, 898}, {5, 4, 898}, {5, 5, 898}, {6, 1, 220}, {6, 3, 220}, {6, 4, 220}, {6, 5, 220}, {7, 1, 221}, {7, 3, 221}, {7, 4, 221}, {7, 5, 221}, {8, 1, 222}, {8, 3, 222}, {8, 4, 222}, {8, 5, 222}, {9, 1, 1109}, {9, 3, 1109}, {9, 4, 1109}, {9, 5, 1109}, {10, 1, 1110}, {10, 3, 1110}, {10, 4, 1110}, {10, 5, 1110}, {11, 1, 1111}, {11, 3, 1111}, {11, 4, 1111}, {11, 5, 1111}, {12, 1, 1652}, {12, 3, 1652}, {12, 4, 1652}, {12, 5, 1652}, {13, 1, 1653}, {13, 3, 1653}, {13, 4, 1653}, {13, 5, 1653}, {14, 1, 1654}, {14, 3, 1654}, {14, 4, 1654}, {14, 5, 1654},
+	{3, 1, 2788}, {3, 3, 2789}, {3, 4, 2790}, {3, 5, 2791}, {4, 1, 2792}, {4, 3, 2793}, {4, 4, 2794}, {4, 5, 2795}, {5, 1, 2796}, {5, 3, 2797}, {5, 4, 2798}, {5, 5, 2799}, {6, 1, 522}, {6, 3, 766}, {6, 4, 2800}, {6, 5, 606}, {7, 1, 525}, {7, 3, 2801}, {7, 4, 2802}, {7, 5, 607}, {8, 1, 528}, {8, 3, 2803}, {8, 4, 2804}, {8, 5, 608}, {9, 1, 531}, {9, 3, 774}, {9, 4, 2805}, {9, 5, 773}, {10, 1, 534}, {10, 3, 775}, {10, 4, 2806}, {10, 5, 2807}, {11, 1, 537}, {11, 3, 776}, {11, 4, 2808}, {11, 5, 2809}, {12, 1, 540}, {12, 3, 777}, {12, 4, 2810}, {12, 5, 618}, {13, 1, 543}, {13, 3, 2811}, {13, 4, 2812}, {13, 5, 619}, {14, 1, 546}, {14, 3, 2813}, {14, 4, 2814}, {14, 5, 620},
+	{3, 1, 915}, {3, 3, 915}, {3, 4, 915}, {3, 5, 915}, {4, 1, 916}, {4, 3, 916}, {4, 4, 916}, {4, 5, 916}, {5, 1, 917}, {5, 3, 917}, {5, 4, 917}, {5, 5, 917}, {6, 1, 241}, {6, 3, 241}, {6, 4, 241}, {6, 5, 241}, {7, 1, 242}, {7, 3, 242}, {7, 4, 242}, {7, 5, 242}, {8, 1, 243}, {8, 3, 243}, {8, 4, 243}, {8, 5, 243}, {9, 1, 1129}, {9, 3, 1129}, {9, 4, 1129}, {9, 5, 1129}, {10, 1, 1130}, {10, 3, 1130}, {10, 4, 1130}, {10, 5, 1130}, {11, 1, 1131}, {11, 3, 1131}, {11, 4, 1131}, {11, 5, 1131}, {12, 1, 2815}, {12, 3, 2815}, {12, 4, 2815}, {12, 5, 2815}, {13, 1, 2816}, {13, 3, 2816}, {13, 4, 2816}, {13, 5, 2816}, {14, 1, 2817}, {14, 3, 2817}, {14, 4, 2817}, {14, 5, 2817},
+	{3, 1, 2818}, {3, 5, 2818}, {4, 1, 2819}, {4, 5, 2819}, {5, 1, 2820}, {5, 5, 2820}, {6, 1, 2821}, {6, 5, 2821}, {7, 1, 2822}, {7, 5, 2822}, {8, 1, 2823}, {8, 5, 5}, {9, 1, 713}, {9, 5, 713}, {10, 1, 714}, {10, 5, 714}, {11, 1, 8}, {11, 5, 715}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 1, 2824}, {3, 5, 2824}, {4, 1, 2825}, {4, 5, 2825}, {5, 1, 2826}, {5, 5, 2826}, {6, 1, 2827}, {6, 5, 2827}, {7, 1, 2828}, {7, 5, 2828}, {8, 1, 2829}, {8, 5, 2829}, {9, 1, 2830}, {9, 5, 2830}, {10, 1, 2831}, {10, 5, 2831}, {11, 1, 2832}, {11, 5, 2832}, {12, 1, 2833}, {12, 5, 2833}, {13, 1, 2834}, {13, 5, 2834}, {14, 1, 2835}, {14, 5, 2835},
+	{3, 5, 12}, {4, 5, 13}, {5, 5, 14}, {6, 5, 15}, {7, 5, 16}, {8, 5, 17}, {9, 1, 2459}, {9, 5, 2459}, {10, 1, 79}, {10, 5, 79}, {11, 1, 20}, {11, 5, 2460}, {12, 5, 21}, {13, 5, 22}, {14, 5, 23},
+	{3, 1, 1059}, {3, 5, 1059}, {4, 1, 1060}, {4, 5, 1060}, {5, 1, 1061}, {5, 5, 1061}, {6, 1, 1924}, {6, 5, 1924}, {7, 1, 1925}, {7, 5, 1925}, {8, 1, 1926}, {8, 5, 1926}, {9, 1, 1927}, {9, 5, 1927}, {10, 1, 1928}, {10, 5, 1928}, {11, 1, 1929}, {11, 5, 1929}, {12, 1, 1930}, {12, 5, 1930}, {13, 1, 1931}, {13, 5, 1931}, {14, 1, 1932}, {14, 5, 1932},
+	{3, 1, 805}, {3, 5, 805}, {4, 1, 806}, {4, 5, 806}, {5, 1, 807}, {5, 5, 807}, {6, 1, 1933}, {6, 5, 2836}, {7, 1, 1935}, {7, 5, 2837}, {8, 1, 1937}, {8, 5, 2838}, {9, 1, 1939}, {9, 5, 2839}, {10, 1, 1941}, {10, 5, 2840}, {11, 1, 1943}, {11, 5, 2841}, {12, 1, 1945}, {12, 5, 2842}, {13, 1, 1947}, {13, 5, 2843}, {14, 1, 1949}, {14, 5, 2844},
+	{3, 1, 1670}, {3, 5, 1670}, {4, 1, 1671}, {4, 5, 1671}, {5, 1, 1672}, {5, 5, 1672}, {6, 1, 1951}, {6, 5, 1951}, {7, 1, 1952}, {7, 5, 1952}, {8, 1, 1953}, {8, 5, 1953}, {9, 1, 1954}, {9, 5, 1954}, {10, 1, 1955}, {10, 5, 1955}, {11, 1, 1956}, {11, 5, 1956}, {12, 1, 1957}, {12, 5, 1957}, {13, 1, 1958}, {13, 5, 1958}, {14, 1, 1959}, {14, 5, 1959},
+	{3, 1, 1059}, {3, 5, 1059}, {4, 1, 1060}, {4, 5, 1060}, {5, 1, 1061}, {5, 5, 1061}, {6, 1, 661}, {6, 5, 661}, {7, 1, 662}, {7, 5, 662}, {8, 1, 663}, {8, 5, 663}, {9, 1, 2845}, {9, 5, 2845}, {10, 1, 2846}, {10, 5, 2846}, {11, 1, 2847}, {11, 5, 2847}, {12, 1, 1894}, {12, 5, 1894}, {13, 1, 1895}, {13, 5, 1895}, {14, 1, 1896}, {14, 5, 1896},
+	{3, 1, 805}, {3, 5, 805}, {4, 1, 806}, {4, 5, 806}, {5, 1, 807}, {5, 5, 807}, {6, 1, 1933}, {6, 5, 2836}, {7, 1, 2837}, {7, 5, 2837}, {8, 1, 2838}, {8, 5, 2838}, {9, 1, 2848}, {9, 5, 2848}, {10, 1, 2849}, {10, 5, 2849}, {11, 1, 2850}, {11, 5, 2850}, {12, 1, 2851}, {12, 5, 2852}, {13, 1, 2853}, {13, 5, 2853}, {14, 1, 2854}, {14, 5, 2854},
+	{3, 1, 1071}, {3, 5, 1071}, {4, 1, 1072}, {4, 5, 1072}, {5, 1, 1073}, {5, 5, 1073}, {6, 1, 689}, {6, 5, 689}, {7, 1, 690}, {7, 5, 690}, {8, 1, 691}, {8, 5, 691}, {9, 1, 2855}, {9, 5, 2855}, {10, 1, 2856}, {10, 5, 2856}, {11, 1, 2857}, {11, 5, 2857}, {12, 1, 2858}, {12, 5, 2858}, {13, 1, 2859}, {13, 5, 2859}, {14, 1, 2860}, {14, 5, 2860},
+	{3, 5, 3}, {4, 5, 4}, {5, 5, 5}, {6, 5, 1906}, {7, 5, 1907}, {8, 5, 1908}, {9, 5, 6}, {10, 5, 7}, {11, 5, 8}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 5, 805}, {4, 5, 806}, {5, 5, 807}, {6, 5, 204}, {7, 5, 206}, {8, 5, 2861}, {9, 5, 1912}, {10, 5, 1913}, {11, 5, 1914}, {12, 5, 2862}, {13, 5, 1916}, {14, 5, 1917},
+	{3, 5, 75}, {4, 5, 76}, {5, 5, 77}, {6, 5, 2863}, {7, 5, 2864}, {8, 5, 2865}, {9, 5, 2866}, {10, 5, 2867}, {11, 5, 2868}, {12, 5, 82}, {13, 5, 83}, {14, 5, 84},
+	{3, 1, 633}, {3, 5, 633}, {4, 1, 633}, {4, 5, 633}, {5, 1, 633}, {5, 5, 633}, {6, 1, 2869}, {6, 5, 2869}, {7, 1, 2870}, {7, 5, 2870}, {8, 1, 2871}, {8, 5, 2871}, {9, 1, 823}, {9, 5, 823}, {10, 1, 824}, {10, 5, 824}, {11, 1, 825}, {11, 5, 825}, {12, 1, 2872}, {12, 5, 2872}, {13, 1, 2873}, {13, 5, 2873}, {14, 1, 2874}, {14, 5, 2875},
+	{3, 1, 633}, {3, 5, 633}, {4, 1, 633}, {4, 5, 633}, {5, 1, 633}, {5, 5, 633}, {6, 1, 2876}, {6, 5, 2877}, {7, 1, 2878}, {7, 5, 2878}, {8, 1, 2879}, {8, 5, 2879}, {9, 1, 2880}, {9, 5, 2881}, {10, 1, 2882}, {10, 5, 2882}, {11, 1, 2883}, {11, 5, 2883}, {12, 1, 2884}, {12, 5, 2885}, {13, 1, 2886}, {13, 5, 2886}, {14, 1, 2887}, {14, 5, 2887},
+	{3, 1, 633}, {3, 5, 633}, {4, 1, 633}, {4, 5, 633}, {5, 1, 633}, {5, 5, 633}, {6, 1, 2888}, {6, 5, 2888}, {7, 1, 2889}, {7, 5, 2889}, {8, 1, 2890}, {8, 5, 2890}, {9, 1, 2891}, {9, 5, 2891}, {10, 1, 2892}, {10, 5, 2892}, {11, 1, 2893}, {11, 5, 2893}, {12, 1, 2894}, {12, 5, 2894}, {13, 1, 2895}, {13, 5, 2895}, {14, 1, 2896}, {14, 5, 2897},
+	{3, 1, 1076}, {3, 3, 1076}, {3, 5, 1076}, {4, 1, 1102}, {4, 3, 1102}, {4, 5, 1102}, {5, 1, 1103}, {5, 3, 1103}, {5, 5, 1103}, {6, 1, 591}, {6, 3, 591}, {6, 5, 591}, {7, 1, 592}, {7, 3, 592}, {7, 5, 592}, {8, 1, 593}, {8, 3, 593}, {8, 5, 593}, {9, 1, 757}, {9, 3, 757}, {9, 5, 757}, {10, 1, 758}, {10, 3, 758}, {10, 5, 758}, {11, 1, 759}, {11, 3, 759}, {11, 5, 759}, {12, 1, 2898}, {12, 3, 2898}, {12, 5, 2898}, {13, 1, 2899}, {13, 3, 2899}, {13, 5, 2899}, {14, 1, 2900}, {14, 3, 2900}, {14, 5, 2900},
+	{3, 1, 2901}, {3, 3, 2902}, {3, 5, 2903}, {4, 1, 2904}, {4, 3, 2905}, {4, 5, 2906}, {5, 1, 2907}, {5, 3, 2908}, {5, 5, 2909}, {6, 1, 522}, {6, 3, 2910}, {6, 5, 2911}, {7, 1, 525}, {7, 3, 2912}, {7, 5, 2913}, {8, 1, 528}, {8, 3, 2914}, {8, 5, 2915}, {9, 1, 531}, {9, 3, 2916}, {9, 5, 2917}, {10, 1, 534}, {10, 3, 2918}, {10, 5, 2919}, {11, 1, 537}, {11, 3, 2920}, {11, 5, 2921}, {12, 1, 2585}, {12, 3, 2922}, {12, 5, 2923}, {13, 1, 2586}, {13, 3, 2924}, {13, 5, 2925}, {14, 1, 2587}, {14, 3, 2926}, {14, 5, 2927},
+	{3, 1, 2928}, {3, 3, 2928}, {3, 5, 2928}, {4, 1, 2929}, {4, 3, 2929}, {4, 5, 2929}, {5, 1, 2930}, {5, 3, 2930}, {5, 5, 2930}, {6, 1, 624}, {6, 3, 624}, {6, 5, 624}, {7, 1, 625}, {7, 3, 625}, {7, 5, 625}, {8, 1, 626}, {8, 3, 626}, {8, 5, 626}, {9, 1, 787}, {9, 3, 787}, {9, 5, 787}, {10, 1, 788}, {10, 3, 788}, {10, 5, 788}, {11, 1, 789}, {11, 3, 789}, {11, 5, 789}, {12, 1, 2931}, {12, 3, 2931}, {12, 5, 2931}, {13, 1, 2932}, {13, 3, 2932}, {13, 5, 2932}, {14, 1, 2933}, {14, 3, 2933}, {14, 5, 2933},
+	{3, 1, 301}, {3, 3, 2934}, {3, 4, 303}, {3, 5, 2934}, {4, 1, 304}, {4, 3, 2935}, {4, 4, 306}, {4, 5, 2935}, {5, 1, 307}, {5, 3, 2936}, {5, 4, 309}, {5, 5, 2936}, {6, 1, 265}, {6, 3, 2937}, {6, 4, 2938}, {6, 5, 2937}, {7, 1, 266}, {7, 3, 2939}, {7, 4, 2940}, {7, 5, 2939}, {8, 1, 267}, {8, 3, 2941}, {8, 4, 2942}, {8, 5, 2941}, {9, 1, 268}, {9, 3, 2943}, {9, 4, 2944}, {9, 5, 2943}, {10, 1, 269}, {10, 3, 2945}, {10, 4, 2946}, {10, 5, 2945}, {11, 1, 270}, {11, 3, 2947}, {11, 4, 2948}, {11, 5, 2947}, {12, 1, 271}, {12, 3, 2949}, {12, 4, 2950}, {12, 5, 2949}, {13, 1, 272}, {13, 3, 2951}, {13, 4, 2952}, {13, 5, 2951}, {14, 1, 273}, {14, 3, 2953}, {14, 4, 2954}, {14, 5, 2953},
+	{3, 5, 2955}, {4, 5, 2956}, {5, 5, 2957}, {6, 5, 2958}, {7, 5, 2959}, {8, 5, 2960}, {9, 5, 256}, {10, 5, 257}, {11, 5, 258}, {12, 5, 259}, {13, 5, 260}, {14, 5, 261},
+	{3, 5, 2961}, {4, 5, 2962}, {5, 5, 2963}, {6, 5, 2964}, {7, 5, 2965}, {8, 5, 2966}, {9, 5, 268}, {10, 5, 269}, {11, 5, 270}, {12, 5, 271}, {13, 5, 272}, {14, 5, 273},
+	{3, 5, 2967}, {4, 5, 2968}, {5, 5, 2969}, {6, 5, 2970}, {7, 5, 2971}, {8, 5, 2972}, {9, 5, 280}, {10, 5, 281}, {11, 5, 282}, {12, 5, 283}, {13, 5, 284}, {14, 5, 285},
+	{3, 1, 2973}, {3, 2, 2974}, {3, 5, 2974}, {4, 5, 13}, {5, 1, 2975}, {5, 2, 2975}, {5, 5, 2975}, {6, 5, 15}, {7, 5, 16}, {8, 5, 17}, {9, 5, 18}, {10, 5, 19}, {11, 5, 20}, {12, 5, 21}, {13, 5, 22}, {14, 5, 23},
+	{3, 1, 2976}, {3, 5, 2976}, {4, 1, 2977}, {4, 5, 2977}, {5, 1, 2978}, {5, 5, 2978}, {6, 1, 1764}, {6, 5, 1764}, {7, 1, 1765}, {7, 5, 1765}, {8, 1, 1766}, {8, 5, 1766}, {9, 1, 1595}, {9, 5, 1595}, {10, 1, 1596}, {10, 5, 1596}, {11, 1, 1597}, {11, 5, 1597}, {12, 1, 1770}, {12, 5, 1770}, {13, 1, 1771}, {13, 5, 1771}, {14, 1, 1772}, {14, 5, 1772},
+	{3, 1, 2979}, {3, 5, 2979}, {4, 1, 2980}, {4, 5, 2980}, {5, 1, 2981}, {5, 5, 2981}, {6, 1, 2982}, {6, 5, 1658}, {7, 1, 1659}, {7, 5, 1659}, {8, 1, 1660}, {8, 5, 1660}, {9, 1, 2983}, {9, 5, 1662}, {10, 1, 1664}, {10, 5, 1664}, {11, 1, 1666}, {11, 5, 1666}, {12, 1, 2984}, {12, 5, 2984}, {13, 1, 2985}, {13, 5, 2985}, {14, 1, 2986}, {14, 5, 2986},
+	{3, 1, 2987}, {3, 5, 2987}, {4, 1, 2988}, {4, 5, 2988}, {5, 1, 2989}, {5, 5, 2989}, {6, 1, 1787}, {6, 5, 1787}, {7, 1, 1788}, {7, 5, 1788}, {8, 1, 1789}, {8, 5, 1789}, {9, 1, 1613}, {9, 5, 1613}, {10, 1, 1614}, {10, 5, 1614}, {11, 1, 1615}, {11, 5, 1615}, {12, 1, 1793}, {12, 5, 1793}, {13, 1, 1794}, {13, 5, 1794}, {14, 1, 1795}, {14, 5, 1795},
+	{3, 1, 2990}, {3, 5, 1773}, {4, 1, 1774}, {4, 5, 1774}, {5, 1, 1775}, {5, 5, 1775}, {6, 1, 2991}, {6, 5, 2992}, {7, 1, 2993}, {7, 5, 2993}, {8, 1, 2994}, {8, 5, 2994}, {9, 1, 2995}, {9, 5, 1780}, {10, 1, 1781}, {10, 5, 1781}, {11, 1, 1782}, {11, 5, 1782}, {12, 1, 2996}, {12, 5, 2997}, {13, 1, 2998}, {13, 5, 2998}, {14, 1, 2999}, {14, 5, 2999},
+	{3, 1, 1145}, {3, 5, 1145}, {4, 1, 1146}, {4, 5, 1146}, {5, 1, 1147}, {5, 5, 1147}, {6, 1, 3000}, {6, 5, 3000}, {7, 1, 3001}, {7, 5, 3001}, {8, 1, 3002}, {8, 5, 3002}, {9, 1, 3003}, {9, 5, 3003}, {10, 1, 3004}, {10, 5, 3004}, {11, 1, 3005}, {11, 5, 3005}, {12, 1, 3006}, {12, 5, 3006}, {13, 1, 3007}, {13, 5, 3007}, {14, 1, 3008}, {14, 5, 3008},
+	{3, 1, 3009}, {3, 5, 3009}, {4, 1, 3010}, {4, 5, 1158}, {5, 1, 1159}, {5, 5, 1159}, {6, 1, 3011}, {6, 5, 3011}, {7, 1, 3012}, {7, 5, 3012}, {8, 1, 3013}, {8, 5, 3013}, {9, 1, 3014}, {9, 5, 3014}, {10, 1, 3015}, {10, 5, 3015}, {11, 1, 3016}, {11, 5, 3016}, {12, 1, 3017}, {12, 5, 3017}, {13, 1, 3018}, {13, 5, 3018}, {14, 1, 3019}, {14, 5, 3019},
+	{3, 1, 3020}, {3, 5, 3020}, {4, 1, 3021}, {4, 5, 3021}, {5, 1, 3022}, {5, 5, 3022}, {6, 1, 3023}, {6, 5, 3023}, {7, 1, 3024}, {7, 5, 3024}, {8, 1, 3025}, {8, 5, 3025}, {9, 1, 3026}, {9, 5, 3026}, {10, 1, 3027}, {10, 5, 3027}, {11, 1, 3028}, {11, 5, 3028}, {12, 1, 3029}, {12, 5, 3029}, {13, 1, 3030}, {13, 5, 3030}, {14, 1, 3031}, {14, 5, 3031},
+	{3, 1, 3032}, {3, 2, 3032}, {3, 5, 3032}, {4, 1, 3033}, {4, 2, 3033}, {4, 5, 3033}, {5, 1, 3034}, {5, 2, 3034}, {5, 5, 3034}, {6, 1, 3035}, {6, 2, 3035}, {6, 5, 3035}, {7, 1, 3036}, {7, 2, 3036}, {7, 5, 3036}, {8, 1, 3037}, {8, 2, 3037}, {8, 5, 3037}, {9, 1, 3038}, {9, 2, 3038}, {9, 5, 3038}, {10, 1, 3039}, {10, 2, 3039}, {10, 5, 3039}, {11, 1, 3040}, {11, 2, 3040}, {11, 5, 3040}, {12, 1, 1728}, {12, 2, 1728}, {12, 5, 1728}, {13, 1, 1729}, {13, 2, 1729}, {13, 5, 1729}, {14, 1, 1730}, {14, 2, 1730}, {14, 5, 1730},
+	{3, 1, 3041}, {3, 2, 3042}, {3, 5, 3042}, {4, 1, 3043}, {4, 2, 3044}, {4, 5, 3044}, {5, 1, 3045}, {5, 2, 3046}, {5, 5, 3046}, {6, 1, 3047}, {6, 2, 3048}, {6, 5, 3048}, {7, 1, 3049}, {7, 2, 3050}, {7, 5, 3050}, {8, 1, 3051}, {8, 2, 3052}, {8, 5, 3052}, {9, 1, 1234}, {9, 2, 1119}, {9, 5, 1119}, {10, 1, 2442}, {10, 2, 1120}, {10, 5, 1120}, {11, 1, 2444}, {11, 2, 1121}, {11, 5, 1121}, {12, 1, 3053}, {12, 2, 3054}, {12, 5, 3054}, {13, 1, 3055}, {13, 2, 3056}, {13, 5, 3056}, {14, 1, 3057}, {14, 2, 3058}, {14, 5, 3058},
+	{3, 1, 3041}, {3, 2, 3059}, {3, 5, 3042}, {4, 1, 3044}, {4, 2, 3060}, {4, 5, 3044}, {5, 1, 3046}, {5, 2, 3061}, {5, 5, 3046}, {6, 1, 3047}, {6, 2, 3062}, {6, 5, 3048}, {7, 1, 3050}, {7, 2, 3063}, {7, 5, 3050}, {8, 1, 3052}, {8, 2, 3064}, {8, 5, 3052}, {9, 1, 3065}, {9, 2, 3066}, {9, 5, 3066}, {10, 1, 3067}, {10, 2, 3068}, {10, 5, 3067}, {11, 1, 3069}, {11, 2, 3070}, {11, 5, 3069}, {12, 1, 3071}, {12, 2, 3072}, {12, 5, 3073}, {13, 1, 3074}, {13, 2, 3075}, {13, 5, 3074}, {14, 1, 3076}, {14, 2, 3077}, {14, 5, 3076},
+	{3, 5, 3078}, {4, 5, 3079}, {5, 5, 3080}, {6, 5, 3081}, {7, 5, 3082}, {8, 5, 3083}, {9, 5, 3084}, {10, 5, 3085}, {11, 5, 3086}, {12, 5, 3087}, {13, 5, 3088}, {14, 5, 3089},
+	{3, 1, 3090}, {3, 5, 3090}, {4, 1, 3091}, {4, 5, 3091}, {5, 1, 3092}, {5, 5, 3092}, {6, 1, 3093}, {6, 5, 3093}, {7, 1, 3094}, {7, 5, 3094}, {8, 1, 3095}, {8, 5, 3095}, {9, 1, 3096}, {9, 5, 3096}, {10, 1, 3097}, {10, 5, 3097}, {11, 1, 3098}, {11, 5, 3098}, {12, 1, 3099}, {12, 5, 3099}, {13, 1, 3100}, {13, 5, 3100}, {14, 1, 3101}, {14, 5, 3101},
+	{3, 1, 3102}, {3, 5, 3102}, {4, 1, 3103}, {4, 5, 3103}, {5, 1, 3104}, {5, 5, 3104}, {6, 1, 3105}, {6, 5, 3105}, {7, 1, 3106}, {7, 5, 3106}, {8, 1, 3107}, {8, 5, 3107}, {9, 1, 3108}, {9, 5, 3108}, {10, 1, 3109}, {10, 5, 3109}, {11, 1, 3110}, {11, 5, 3110}, {12, 1, 3111}, {12, 5, 3111}, {13, 1, 3112}, {13, 5, 3112}, {14, 1, 3113}, {14, 5, 3113},
+	{3, 1, 3114}, {3, 5, 3114}, {4, 1, 3115}, {4, 5, 3115}, {5, 1, 3116}, {5, 5, 3116}, {6, 1, 3117}, {6, 5, 3117}, {7, 1, 3118}, {7, 5, 3118}, {8, 1, 3119}, {8, 5, 3119}, {9, 1, 3120}, {9, 5, 3120}, {10, 1, 3121}, {10, 5, 3121}, {11, 1, 3122}, {11, 5, 3122}, {12, 1, 3123}, {12, 5, 3123}, {13, 1, 3124}, {13, 5, 3124}, {14, 1, 3125}, {14, 5, 3125},
+	{3, 1, 760}, {3, 3, 761}, {3, 4, 3126}, {3, 5, 760}, {4, 1, 762}, {4, 3, 762}, {4, 4, 3127}, {4, 5, 762}, {5, 1, 764}, {5, 3, 764}, {5, 4, 3128}, {5, 5, 764}, {6, 1, 3129}, {6, 3, 3130}, {6, 4, 3131}, {6, 5, 3132}, {7, 1, 3133}, {7, 3, 3133}, {7, 4, 3134}, {7, 5, 3133}, {8, 1, 3135}, {8, 3, 3135}, {8, 4, 3136}, {8, 5, 3135}, {9, 1, 773}, {9, 3, 774}, {9, 4, 774}, {9, 5, 3137}, {10, 1, 3138}, {10, 3, 3138}, {10, 4, 775}, {10, 5, 3138}, {11, 1, 3139}, {11, 3, 3139}, {11, 4, 776}, {11, 5, 3139}, {12, 1, 3140}, {12, 3, 3141}, {12, 4, 3142}, {12, 5, 3143}, {13, 1, 3144}, {13, 3, 3144}, {13, 4, 3145}, {13, 5, 3144}, {14, 1, 3146}, {14, 3, 3146}, {14, 4, 3147}, {14, 5, 3146},
+	{3, 1, 754}, {3, 2, 754}, {3, 3, 754}, {3, 5, 754}, {4, 1, 755}, {4, 2, 755}, {4, 3, 755}, {4, 5, 755}, {5, 1, 756}, {5, 2, 756}, {5, 3, 756}, {5, 5, 756}, {6, 1, 820}, {6, 2, 820}, {6, 3, 820}, {6, 5, 820}, {7, 1, 821}, {7, 2, 821}, {7, 3, 821}, {7, 5, 821}, {8, 1, 822}, {8, 2, 822}, {8, 3, 822}, {8, 5, 822}, {9, 1, 899}, {9, 2, 899}, {9, 3, 899}, {9, 5, 899}, {10, 1, 900}, {10, 2, 900}, {10, 3, 900}, {10, 5, 900}, {11, 1, 901}, {11, 2, 901}, {11, 3, 901}, {11, 5, 901}, {12, 1, 597}, {12, 2, 597}, {12, 3, 597}, {12, 5, 597}, {13, 1, 598}, {13, 2, 598}, {13, 3, 598}, {13, 5, 598}, {14, 1, 599}, {14, 2, 599}, {14, 3, 599}, {14, 5, 599},
+	{3, 1, 3148}, {3, 2, 3148}, {3, 3, 3148}, {3, 5, 3148}, {4, 1, 3149}, {4, 2, 3149}, {4, 3, 3149}, {4, 5, 3149}, {5, 1, 3150}, {5, 2, 3150}, {5, 3, 3150}, {5, 5, 3150}, {6, 1, 3151}, {6, 2, 3152}, {6, 3, 3153}, {6, 5, 3154}, {7, 1, 3155}, {7, 2, 3156}, {7, 3, 3156}, {7, 5, 3157}, {8, 1, 3158}, {8, 2, 3159}, {8, 3, 3160}, {8, 5, 3161}, {9, 1, 609}, {9, 2, 611}, {9, 3, 610}, {9, 5, 3162}, {10, 1, 612}, {10, 2, 614}, {10, 3, 613}, {10, 5, 3163}, {11, 1, 615}, {11, 2, 617}, {11, 3, 616}, {11, 5, 3164}, {12, 1, 3165}, {12, 2, 3166}, {12, 3, 3167}, {12, 5, 3168}, {13, 1, 3169}, {13, 2, 3170}, {13, 3, 3171}, {13, 5, 3172}, {14, 1, 3173}, {14, 2, 3174}, {14, 3, 3175}, {14, 5, 3176},
+	{3, 1, 784}, {3, 2, 784}, {3, 3, 784}, {3, 5, 784}, {4, 1, 785}, {4, 2, 785}, {4, 3, 785}, {4, 5, 785}, {5, 1, 786}, {5, 2, 786}, {5, 3, 786}, {5, 5, 786}, {6, 1, 845}, {6, 2, 845}, {6, 3, 845}, {6, 5, 845}, {7, 1, 846}, {7, 2, 846}, {7, 3, 846}, {7, 5, 846}, {8, 1, 847}, {8, 2, 847}, {8, 3, 847}, {8, 5, 847}, {9, 1, 918}, {9, 2, 918}, {9, 3, 918}, {9, 5, 918}, {10, 1, 919}, {10, 2, 919}, {10, 3, 919}, {10, 5, 919}, {11, 1, 920}, {11, 2, 920}, {11, 3, 920}, {11, 5, 920}, {12, 1, 630}, {12, 2, 630}, {12, 3, 630}, {12, 5, 630}, {13, 1, 631}, {13, 2, 631}, {13, 3, 631}, {13, 5, 631}, {14, 1, 632}, {14, 2, 632}, {14, 3, 632}, {14, 5, 632},
+	{3, 1, 3177}, {3, 2, 3177}, {3, 5, 3177}, {4, 1, 3178}, {4, 2, 3178}, {4, 5, 3178}, {5, 1, 3179}, {5, 2, 3179}, {5, 5, 3179}, {6, 1, 3180}, {6, 2, 3180}, {6, 5, 3180}, {7, 1, 3181}, {7, 2, 3181}, {7, 5, 3181}, {8, 1, 3182}, {8, 2, 3182}, {8, 5, 3182}, {9, 1, 42}, {9, 2, 42}, {9, 5, 42}, {10, 1, 43}, {10, 2, 43}, {10, 5, 43}, {11, 1, 44}, {11, 2, 44}, {11, 5, 44}, {12, 1, 3183}, {12, 2, 3183}, {12, 5, 3183}, {13, 1, 3184}, {13, 2, 3184}, {13, 5, 3184}, {14, 1, 3185}, {14, 2, 3185}, {14, 5, 3185},
+	{3, 1, 3186}, {3, 5, 3187}, {4, 1, 3188}, {4, 5, 3188}, {5, 1, 3189}, {5, 5, 3189}, {6, 1, 3190}, {6, 5, 3190}, {7, 1, 3191}, {7, 5, 3191}, {8, 1, 3192}, {8, 5, 3192}, {9, 1, 3193}, {9, 5, 3193}, {10, 1, 3194}, {10, 5, 3194}, {11, 1, 3195}, {11, 5, 3195}, {12, 1, 3196}, {12, 5, 3196}, {13, 1, 3197}, {13, 5, 3197}, {14, 1, 3198}, {14, 5, 3198},
+	{3, 1, 3199}, {3, 5, 3199}, {4, 1, 3200}, {4, 5, 3200}, {5, 1, 3201}, {5, 5, 3201}, {6, 1, 220}, {6, 5, 220}, {7, 1, 221}, {7, 5, 221}, {8, 1, 222}, {8, 5, 222}, {9, 1, 1109}, {9, 5, 1109}, {10, 1, 1110}, {10, 5, 1110}, {11, 1, 1111}, {11, 5, 1111}, {12, 1, 1652}, {12, 5, 1652}, {13, 1, 1653}, {13, 5, 1653}, {14, 1, 1654}, {14, 5, 1654},
+	{3, 1, 3202}, {3, 5, 3202}, {4, 1, 3203}, {4, 5, 3203}, {5, 1, 3204}, {5, 5, 3204}, {6, 1, 522}, {6, 5, 522}, {7, 1, 525}, {7, 5, 525}, {8, 1, 528}, {8, 5, 528}, {9, 1, 531}, {9, 5, 531}, {10, 1, 534}, {10, 5, 534}, {11, 1, 537}, {11, 5, 537}, {12, 1, 540}, {12, 5, 540}, {13, 1, 543}, {13, 5, 543}, {14, 1, 546}, {14, 5, 546},
+	{3, 1, 3205}, {3, 5, 3205}, {4, 1, 3206}, {4, 5, 3206}, {5, 1, 3207}, {5, 5, 3207}, {6, 1, 241}, {6, 5, 241}, {7, 1, 242}, {7, 5, 242}, {8, 1, 243}, {8, 5, 243}, {9, 1, 1129}, {9, 5, 1129}, {10, 1, 1130}, {10, 5, 1130}, {11, 1, 1131}, {11, 5, 1131}, {12, 1, 2815}, {12, 5, 2815}, {13, 1, 2816}, {13, 5, 2816}, {14, 1, 2817}, {14, 5, 2817},
+	{3, 1, 3208}, {3, 3, 3208}, {3, 5, 3208}, {4, 1, 3209}, {4, 3, 3209}, {4, 5, 3209}, {5, 1, 3210}, {5, 3, 3210}, {5, 5, 3210}, {6, 1, 2464}, {6, 3, 2464}, {6, 5, 2464}, {7, 1, 2465}, {7, 3, 2465}, {7, 5, 2465}, {8, 1, 3211}, {8, 3, 3211}, {8, 5, 3211}, {9, 1, 355}, {9, 3, 355}, {9, 5, 355}, {10, 1, 356}, {10, 3, 356}, {10, 5, 356}, {11, 1, 357}, {11, 3, 357}, {11, 5, 357}, {12, 1, 2471}, {12, 3, 2471}, {12, 5, 2471}, {13, 1, 2472}, {13, 3, 2472}, {13, 5, 2472}, {14, 1, 2473}, {14, 3, 2473}, {14, 5, 2473},
+	{3, 1, 3212}, {3, 3, 3213}, {3, 5, 3212}, {4, 1, 3214}, {4, 3, 3215}, {4, 5, 3214}, {5, 1, 3216}, {5, 3, 3217}, {5, 5, 3216}, {6, 1, 365}, {6, 3, 366}, {6, 5, 366}, {7, 1, 2481}, {7, 3, 367}, {7, 5, 367}, {8, 1, 2483}, {8, 3, 368}, {8, 5, 368}, {9, 1, 2485}, {9, 3, 3218}, {9, 5, 2486}, {10, 1, 2487}, {10, 3, 3219}, {10, 5, 2488}, {11, 1, 2489}, {11, 3, 3220}, {11, 5, 2490}, {12, 1, 2491}, {12, 3, 3221}, {12, 5, 3221}, {13, 1, 2493}, {13, 3, 3222}, {13, 5, 3222}, {14, 1, 2495}, {14, 3, 3223}, {14, 5, 3223},
+	{3, 1, 3224}, {3, 3, 3224}, {3, 5, 3224}, {4, 1, 3225}, {4, 3, 3225}, {4, 5, 3225}, {5, 1, 3226}, {5, 3, 3226}, {5, 5, 3226}, {6, 1, 2500}, {6, 3, 2500}, {6, 5, 2500}, {7, 1, 2501}, {7, 3, 2501}, {7, 5, 2501}, {8, 1, 2502}, {8, 3, 2502}, {8, 5, 2502}, {9, 1, 383}, {9, 3, 383}, {9, 5, 383}, {10, 1, 384}, {10, 3, 384}, {10, 5, 384}, {11, 1, 385}, {11, 3, 385}, {11, 5, 385}, {12, 1, 2506}, {12, 3, 2506}, {12, 5, 2506}, {13, 1, 2507}, {13, 3, 2507}, {13, 5, 2507}, {14, 1, 2508}, {14, 3, 2508}, {14, 5, 2508},
+	{3, 1, 3227}, {3, 5, 3227}, {4, 1, 3228}, {4, 5, 3228}, {5, 1, 3229}, {5, 5, 3229}, {6, 1, 3035}, {6, 5, 3035}, {7, 1, 3036}, {7, 5, 3036}, {8, 1, 3037}, {8, 5, 3037}, {9, 1, 3038}, {9, 5, 3038}, {10, 1, 3039}, {10, 5, 3039}, {11, 1, 3040}, {11, 5, 3040}, {12, 1, 1728}, {12, 5, 1728}, {13, 1, 1729}, {13, 5, 1729}, {14, 1, 1730}, {14, 5, 1730},
+	{3, 1, 2673}, {3, 5, 2673}, {4, 1, 2674}, {4, 5, 2674}, {5, 1, 2675}, {5, 5, 2675}, {6, 1, 1115}, {6, 5, 3230}, {7, 1, 3231}, {7, 5, 3232}, {8, 1, 3233}, {8, 5, 3233}, {9, 1, 42}, {9, 5, 3234}, {10, 1, 3235}, {10, 5, 3235}, {11, 1, 3236}, {11, 5, 3236}, {12, 1, 3237}, {12, 5, 3238}, {13, 1, 3239}, {13, 5, 3239}, {14, 1, 3240}, {14, 5, 3240},
+	{3, 1, 3241}, {3, 5, 3241}, {4, 1, 3242}, {4, 5, 3242}, {5, 1, 3243}, {5, 5, 3243}, {6, 1, 3244}, {6, 5, 3244}, {7, 1, 3245}, {7, 5, 3245}, {8, 1, 3246}, {8, 5, 3246}, {9, 1, 3247}, {9, 5, 3247}, {10, 1, 3248}, {10, 5, 3248}, {11, 1, 3249}, {11, 5, 3249}, {12, 1, 1761}, {12, 5, 1761}, {13, 1, 1762}, {13, 5, 1762}, {14, 1, 1763}, {14, 5, 1763},
+	{3, 1, 3250}, {3, 5, 3250}, {4, 1, 3251}, {4, 5, 3251}, {5, 1, 3252}, {5, 5, 3252}, {6, 1, 3}, {6, 5, 3}, {7, 1, 3253}, {7, 5, 4}, {8, 1, 3254}, {8, 5, 5}, {9, 1, 3255}, {9, 5, 3255}, {10, 1, 3256}, {10, 5, 3256}, {11, 1, 3257}, {11, 5, 3257}, {12, 1, 3258}, {12, 5, 9}, {13, 1, 3259}, {13, 5, 10}, {14, 1, 3260}, {14, 5, 11},
+	{3, 1, 3261}, {3, 5, 3261}, {4, 1, 3262}, {4, 5, 3262}, {5, 1, 3263}, {5, 5, 3263}, {6, 1, 3264}, {6, 5, 3264}, {7, 1, 3265}, {7, 5, 3265}, {8, 1, 3266}, {8, 5, 3266}, {9, 1, 3267}, {9, 5, 3267}, {10, 1, 3268}, {10, 5, 3268}, {11, 1, 3269}, {11, 5, 3269}, {12, 1, 3270}, {12, 5, 3270}, {13, 1, 3271}, {13, 5, 3271}, {14, 1, 3272}, {14, 5, 3272},
+	{3, 1, 3273}, {3, 5, 3273}, {4, 1, 3274}, {4, 5, 3274}, {5, 1, 3275}, {5, 5, 3275}, {6, 1, 3276}, {6, 5, 15}, {7, 1, 3277}, {7, 5, 16}, {8, 1, 3278}, {8, 5, 17}, {9, 1, 3279}, {9, 5, 3279}, {10, 1, 3280}, {10, 5, 3280}, {11, 1, 3281}, {11, 5, 3281}, {12, 1, 3282}, {12, 5, 21}, {13, 1, 3283}, {13, 5, 22}, {14, 1, 3284}, {14, 5, 23},
+	{3, 1, 3285}, {3, 5, 3285}, {4, 1, 3286}, {4, 5, 3286}, {5, 1, 3287}, {5, 5, 3287}, {6, 1, 3288}, {6, 5, 3288}, {7, 1, 3289}, {7, 5, 3289}, {8, 1, 3290}, {8, 5, 3290}, {9, 1, 3291}, {9, 5, 3291}, {10, 1, 3292}, {10, 5, 3292}, {11, 1, 3293}, {11, 5, 3293}, {12, 1, 3294}, {12, 5, 3294}, {13, 1, 3295}, {13, 5, 3295}, {14, 1, 3296}, {14, 5, 3296},
+	{3, 1, 3261}, {3, 5, 3261}, {4, 1, 3262}, {4, 5, 3297}, {5, 1, 3298}, {5, 5, 3298}, {6, 1, 3299}, {6, 5, 3299}, {7, 1, 3300}, {7, 5, 3300}, {8, 1, 3301}, {8, 5, 3301}, {9, 1, 3302}, {9, 5, 3302}, {10, 1, 3303}, {10, 5, 3303}, {11, 1, 3304}, {11, 5, 3304}, {12, 1, 3305}, {12, 5, 3305}, {13, 1, 3306}, {13, 5, 3306}, {14, 1, 3307}, {14, 5, 3307},
+	{3, 1, 3308}, {3, 5, 3308}, {4, 1, 3309}, {4, 5, 3309}, {5, 1, 3310}, {5, 5, 3310}, {6, 1, 3311}, {6, 5, 3311}, {7, 1, 3312}, {7, 5, 3312}, {8, 1, 3313}, {8, 5, 3313}, {9, 1, 3314}, {9, 5, 3314}, {10, 1, 3315}, {10, 5, 3315}, {11, 1, 3316}, {11, 5, 3316}, {12, 1, 3317}, {12, 5, 3317}, {13, 1, 3318}, {13, 5, 3318}, {14, 1, 3319}, {14, 5, 3319},
+	{3, 1, 3320}, {3, 5, 3320}, {4, 1, 3321}, {4, 5, 3321}, {5, 1, 3322}, {5, 5, 3322}, {6, 1, 3323}, {6, 5, 3323}, {7, 1, 3324}, {7, 5, 3324}, {8, 1, 3325}, {8, 5, 3325}, {9, 1, 3326}, {9, 5, 3326}, {10, 1, 3327}, {10, 5, 3327}, {11, 1, 3328}, {11, 5, 3328}, {12, 1, 3329}, {12, 5, 3329}, {13, 1, 3330}, {13, 5, 3330}, {14, 1, 3331}, {14, 5, 3331},
+	{3, 1, 3332}, {3, 5, 3332}, {4, 1, 3333}, {4, 5, 3333}, {5, 1, 3334}, {5, 5, 3334}, {6, 1, 3335}, {6, 5, 3335}, {7, 1, 3336}, {7, 5, 3336}, {8, 1, 3337}, {8, 5, 3337}, {9, 1, 3338}, {9, 5, 3338}, {10, 1, 3339}, {10, 5, 3339}, {11, 1, 3340}, {11, 5, 3340}, {12, 1, 3341}, {12, 5, 3341}, {13, 1, 3342}, {13, 5, 3342}, {14, 1, 3343}, {14, 5, 3343},
+	{3, 1, 3344}, {3, 5, 3345}, {4, 1, 3346}, {4, 5, 3346}, {5, 1, 3347}, {5, 5, 3347}, {6, 1, 3348}, {6, 5, 3349}, {7, 1, 3350}, {7, 5, 3350}, {8, 1, 3351}, {8, 5, 3351}, {9, 1, 3352}, {9, 5, 3353}, {10, 1, 3354}, {10, 5, 3354}, {11, 1, 3355}, {11, 5, 3355}, {12, 1, 3356}, {12, 5, 3357}, {13, 1, 3358}, {13, 5, 3358}, {14, 1, 3359}, {14, 5, 3359},
+	{3, 1, 3360}, {3, 5, 3360}, {4, 1, 3361}, {4, 5, 3361}, {5, 1, 3362}, {5, 5, 3362}, {6, 1, 3363}, {6, 5, 3363}, {7, 1, 3364}, {7, 5, 3364}, {8, 1, 3365}, {8, 5, 3365}, {9, 1, 3366}, {9, 5, 3366}, {10, 1, 3367}, {10, 5, 3367}, {11, 1, 3368}, {11, 5, 3368}, {12, 1, 3369}, {12, 5, 3369}, {13, 1, 3370}, {13, 5, 3370}, {14, 1, 3371}, {14, 5, 3371},
+	{3, 5, 3372}, {4, 5, 3373}, {5, 5, 3374}, {6, 5, 352}, {7, 5, 353}, {8, 5, 354}, {9, 5, 355}, {10, 5, 356}, {11, 5, 357}, {12, 5, 358}, {13, 5, 359}, {14, 5, 360},
+	{3, 5, 3375}, {4, 5, 3376}, {5, 5, 3377}, {6, 5, 265}, {7, 5, 266}, {8, 5, 267}, {9, 5, 268}, {10, 5, 269}, {11, 5, 270}, {12, 5, 271}, {13, 5, 272}, {14, 5, 273},
+	{3, 5, 3378}, {4, 5, 3379}, {5, 5, 3380}, {6, 5, 380}, {7, 5, 381}, {8, 5, 382}, {9, 5, 383}, {10, 5, 384}, {11, 5, 385}, {12, 5, 386}, {13, 5, 387}, {14, 5, 388},
+	{3, 5, 3381}, {4, 5, 3382}, {5, 5, 3383}, {6, 5, 3384}, {7, 5, 3385}, {8, 5, 3386}, {9, 5, 3387}, {10, 5, 3388}, {11, 5, 3389}, {12, 5, 3390}, {13, 5, 3391}, {14, 5, 3392},
+	{3, 1, 3393}, {3, 5, 3393}, {4, 1, 3394}, {4, 5, 3394}, {5, 1, 3395}, {5, 5, 3395}, {6, 1, 88}, {6, 5, 88}, {7, 1, 89}, {7, 5, 89}, {8, 1, 90}, {8, 5, 90}, {9, 1, 91}, {9, 5, 91}, {10, 1, 92}, {10, 5, 92}, {11, 1, 93}, {11, 5, 93}, {12, 1, 94}, {12, 5, 94}, {13, 1, 95}, {13, 5, 95}, {14, 1, 96}, {14, 5, 96},
+	{3, 1, 3396}, {3, 5, 3396}, {4, 1, 3397}, {4, 5, 3397}, {5, 1, 3398}, {5, 5, 3398}, {6, 1, 3399}, {6, 5, 3399}, {7, 1, 3400}, {7, 5, 3400}, {8, 1, 3401}, {8, 5, 3401}, {9, 1, 3402}, {9, 5, 3402}, {10, 1, 3403}, {10, 5, 3403}, {11, 1, 3404}, {11, 5, 3404}, {12, 1, 3405}, {12, 5, 3405}, {13, 1, 3406}, {13, 5, 3406}, {14, 1, 3407}, {14, 5, 3407},
+	{3, 1, 3408}, {3, 5, 3408}, {4, 1, 3409}, {4, 5, 3409}, {5, 1, 3410}, {5, 5, 3410}, {6, 1, 112}, {6, 5, 112}, {7, 1, 113}, {7, 5, 113}, {8, 1, 114}, {8, 5, 114}, {9, 1, 115}, {9, 5, 115}, {10, 1, 116}, {10, 5, 116}, {11, 1, 117}, {11, 5, 117}, {12, 1, 118}, {12, 5, 118}, {13, 1, 119}, {13, 5, 119}, {14, 1, 120}, {14, 5, 120},
+	{3, 1, 3411}, {3, 5, 3411}, {4, 1, 3412}, {4, 5, 3412}, {5, 1, 3413}, {5, 5, 3413}, {6, 1, 220}, {6, 5, 220}, {7, 1, 221}, {7, 5, 221}, {8, 1, 222}, {8, 5, 222}, {9, 1, 223}, {9, 5, 223}, {10, 1, 224}, {10, 5, 224}, {11, 1, 225}, {11, 5, 225}, {12, 1, 226}, {12, 5, 226}, {13, 1, 227}, {13, 5, 227}, {14, 1, 228}, {14, 5, 228},
+	{3, 1, 3414}, {3, 5, 3414}, {4, 1, 3415}, {4, 5, 3415}, {5, 1, 3416}, {5, 5, 3416}, {6, 1, 745}, {6, 5, 745}, {7, 1, 746}, {7, 5, 746}, {8, 1, 747}, {8, 5, 747}, {9, 1, 835}, {9, 5, 835}, {10, 1, 1317}, {10, 5, 1317}, {11, 1, 1319}, {11, 5, 1319}, {12, 1, 751}, {12, 5, 751}, {13, 1, 752}, {13, 5, 752}, {14, 1, 753}, {14, 5, 753},
+	{3, 1, 3417}, {3, 5, 3417}, {4, 1, 3418}, {4, 5, 3418}, {5, 1, 3419}, {5, 5, 3419}, {6, 1, 241}, {6, 5, 241}, {7, 1, 242}, {7, 5, 242}, {8, 1, 243}, {8, 5, 243}, {9, 1, 244}, {9, 5, 244}, {10, 1, 245}, {10, 5, 245}, {11, 1, 246}, {11, 5, 246}, {12, 1, 247}, {12, 5, 247}, {13, 1, 248}, {13, 5, 248}, {14, 1, 249}, {14, 5, 249},
+	{3, 5, 3420}, {4, 5, 985}, {5, 5, 510}, {6, 5, 3}, {7, 5, 4}, {8, 5, 5}, {9, 5, 3421}, {10, 5, 3422}, {11, 5, 3423}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 5, 3424}, {4, 5, 3425}, {5, 5, 3426}, {6, 5, 606}, {7, 5, 607}, {8, 5, 608}, {9, 5, 3427}, {10, 5, 3428}, {11, 5, 3429}, {12, 5, 3430}, {13, 5, 3431}, {14, 5, 3432},
+	{3, 5, 3433}, {4, 5, 3434}, {5, 5, 3435}, {6, 5, 15}, {7, 5, 16}, {8, 5, 17}, {9, 5, 3436}, {10, 5, 3437}, {11, 5, 3438}, {12, 5, 21}, {13, 5, 22}, {14, 5, 23},
+	{3, 1, 667}, {3, 5, 667}, {4, 1, 668}, {4, 5, 668}, {5, 1, 669}, {5, 5, 669}, {6, 1, 3439}, {6, 5, 3439}, {7, 1, 3440}, {7, 5, 3440}, {8, 1, 3441}, {8, 5, 3441}, {9, 1, 3442}, {9, 5, 3442}, {10, 1, 3443}, {10, 5, 3443}, {11, 1, 3444}, {11, 5, 3444}, {12, 1, 3445}, {12, 5, 3445}, {13, 1, 3446}, {13, 5, 3446}, {14, 1, 3447}, {14, 5, 3447},
+	{3, 1, 3448}, {3, 5, 3448}, {4, 1, 3449}, {4, 5, 3449}, {5, 1, 3450}, {5, 5, 3450}, {6, 1, 232}, {6, 5, 232}, {7, 1, 233}, {7, 5, 233}, {8, 1, 234}, {8, 5, 234}, {9, 1, 1840}, {9, 5, 1840}, {10, 1, 1841}, {10, 5, 1841}, {11, 1, 1842}, {11, 5, 1842}, {12, 1, 238}, {12, 5, 238}, {13, 1, 239}, {13, 5, 239}, {14, 1, 240}, {14, 5, 240},
+	{3, 1, 1084}, {3, 5, 1084}, {4, 1, 1085}, {4, 5, 1085}, {5, 1, 1086}, {5, 5, 1086}, {6, 1, 3451}, {6, 5, 3451}, {7, 1, 3452}, {7, 5, 3452}, {8, 1, 3453}, {8, 5, 3453}, {9, 1, 3454}, {9, 5, 3454}, {10, 1, 3455}, {10, 5, 3455}, {11, 1, 3456}, {11, 5, 3456}, {12, 1, 3457}, {12, 5, 3457}, {13, 1, 3458}, {13, 5, 3458}, {14, 1, 3459}, {14, 5, 3459},
+	{3, 5, 250}, {4, 5, 251}, {5, 5, 252}, {6, 5, 253}, {7, 5, 254}, {8, 5, 255}, {9, 5, 256}, {10, 5, 257}, {11, 5, 3460}, {12, 5, 259}, {13, 5, 260}, {14, 5, 261},
+	{3, 5, 274}, {4, 5, 275}, {5, 5, 276}, {6, 5, 277}, {7, 5, 278}, {8, 5, 279}, {9, 5, 280}, {10, 5, 281}, {11, 5, 3461}, {12, 5, 283}, {13, 5, 284}, {14, 5, 285},
+	{3, 1, 3462}, {3, 5, 3462}, {4, 1, 3463}, {4, 5, 3463}, {5, 1, 3464}, {5, 5, 3464}, {6, 1, 3465}, {6, 5, 3465}, {7, 1, 3466}, {7, 5, 3466}, {8, 1, 3467}, {8, 5, 3467}, {9, 1, 3468}, {9, 5, 3468}, {10, 1, 3469}, {10, 5, 3469}, {11, 1, 3470}, {11, 5, 3470}, {12, 5, 9}, {13, 5, 10}, {14, 5, 11},
+	{3, 1, 1981}, {3, 5, 1981}, {4, 1, 1982}, {4, 5, 1982}, {5, 1, 1983}, {5, 5, 1983}, {6, 1, 3471}, {6, 5, 3471}, {7, 1, 3472}, {7, 5, 3472}, {8, 1, 3473}, {8, 5, 3473}, {9, 1, 3474}, {9, 5, 3474}, {10, 1, 3475}, {10, 5, 3475}, {11, 1, 3476}, {11, 5, 3476}, {12, 1, 3477}, {12, 5, 3477}, {13, 1, 3478}, {13, 5, 3478}, {14, 1, 3479}, {14, 5, 3479},
+	{3, 1, 3480}, {3, 3, 3480}, {3, 4, 3480}, {3, 5, 3480}, {4, 1, 3481}, {4, 3, 3481}, {4, 4, 3481}, {4, 5, 3481}, {5, 1, 3482}, {5, 3, 3482}, {5, 4, 3482}, {5, 5, 3482}, {6, 1, 253}, {6, 3, 253}, {6, 4, 253}, {6, 5, 253}, {7, 1, 254}, {7, 3, 254}, {7, 4, 254}, {7, 5, 254}, {8, 1, 255}, {8, 3, 255}, {8, 4, 255}, {8, 5, 255}, {9, 1, 256}, {9, 3, 256}, {9, 4, 256}, {9, 5, 256}, {10, 1, 257}, {10, 3, 257}, {10, 4, 257}, {10, 5, 257}, {11, 1, 258}, {11, 3, 258}, {11, 4, 258}, {11, 5, 258}, {12, 1, 259}, {12, 3, 259}, {12, 4, 259}, {12, 5, 259}, {13, 1, 260}, {13, 3, 260}, {13, 4, 260}, {13, 5, 260}, {14, 1, 261}, {14, 3, 261}, {14, 4, 261}, {14, 5, 261},
+	{3, 1, 3483}, {3, 3, 3484}, {3, 4, 3485}, {3, 5, 3484}, {4, 1, 3486}, {4, 3, 3487}, {4, 4, 3488}, {4, 5, 3487}, {5, 1, 3489}, {5, 3, 3490}, {5, 4, 3491}, {5, 5, 3490}, {6, 1, 3492}, {6, 3, 3493}, {6, 4, 3494}, {6, 5, 3495}, {7, 1, 3496}, {7, 3, 3497}, {7, 4, 3498}, {7, 5, 3499}, {8, 1, 3500}, {8, 3, 3501}, {8, 4, 3502}, {8, 5, 3503}, {9, 1, 322}, {9, 3, 3504}, {9, 4, 3505}, {9, 5, 325}, {10, 1, 326}, {10, 3, 3506}, {10, 4, 3507}, {10, 5, 329}, {11, 1, 330}, {11, 3, 3508}, {11, 4, 3509}, {11, 5, 333}, {12, 1, 3510}, {12, 3, 3511}, {12, 4, 3512}, {12, 5, 3513}, {13, 1, 3514}, {13, 3, 3515}, {13, 4, 3516}, {13, 5, 3517}, {14, 1, 3518}, {14, 3, 3519}, {14, 4, 3520}, {14, 5, 3521},
+	{3, 1, 3522}, {3, 3, 3522}, {3, 4, 3522}, {3, 5, 3522}, {4, 1, 3523}, {4, 3, 3523}, {4, 4, 3523}, {4, 5, 3523}, {5, 1, 3524}, {5, 3, 3524}, {5, 4, 3524}, {5, 5, 3524}, {6, 1, 277}, {6, 3, 277}, {6, 4, 277}, {6, 5, 277}, {7, 1, 278}, {7, 3, 278}, {7, 4, 278}, {7, 5, 278}, {8, 1, 279}, {8, 3, 279}, {8, 4, 279}, {8, 5, 279}, {9, 1, 280}, {9, 3, 280}, {9, 4, 280}, {9, 5, 280}, {10, 1, 281}, {10, 3, 281}, {10, 4, 281}, {10, 5, 281}, {11, 1, 282}, {11, 3, 282}, {11, 4, 282}, {11, 5, 282}, {12, 1, 283}, {12, 3, 283}, {12, 4, 283}, {12, 5, 283}, {13, 1, 284}, {13, 3, 284}, {13, 4, 284}, {13, 5, 284}, {14, 1, 285}, {14, 3, 285}, {14, 4, 285}, {14, 5, 285},
+	{3, 1, 3525}, {3, 5, 3525}, {4, 1, 3526}, {4, 5, 3526}, {5, 1, 3527}, {5, 5, 3527}, {6, 1, 3528}, {6, 5, 3528}, {7, 1, 3529}, {7, 5, 3529}, {8, 1, 3530}, {8, 5, 3530}, {9, 1, 3531}, {9, 5, 3531}, {10, 1, 3532}, {10, 5, 3532}, {11, 1, 3533}, {11, 5, 3533}, {12, 1, 3534}, {12, 5, 3534}, {13, 1, 3535}, {13, 5, 3535}, {14, 1, 3536}, {14, 5, 3536},
+	{3, 1, 3537}, {3, 5, 3537}, {4, 1, 3538}, {4, 5, 3538}, {5, 1, 3539}, {5, 5, 3539}, {6, 1, 3540}, {6, 5, 3540}, {7, 1, 3541}, {7, 5, 3541}, {8, 1, 3542}, {8, 5, 3542}, {9, 1, 3543}, {9, 5, 3543}, {10, 1, 3544}, {10, 5, 3544}, {11, 1, 3545}, {11, 5, 3545}, {12, 1, 3546}, {12, 5, 3546}, {13, 1, 3547}, {13, 5, 3547}, {14, 1, 3548}, {14, 5, 3548},
+	{3, 1, 3549}, {3, 5, 3549}, {4, 1, 3550}, {4, 5, 3550}, {5, 1, 3551}, {5, 5, 3551}, {6, 1, 3552}, {6, 5, 3552}, {7, 1, 3553}, {7, 5, 3553}, {8, 1, 3554}, {8, 5, 3554}, {9, 1, 3555}, {9, 5, 3555}, {10, 1, 3556}, {10, 5, 3556}, {11, 1, 3557}, {11, 5, 3557}, {12, 1, 3558}, {12, 5, 3558}, {13, 1, 3559}, {13, 5, 3559}, {14, 1, 3560}, {14, 5, 3560},
+	{3, 1, 3561}, {3, 5, 3561}, {4, 1, 3562}, {4, 5, 3562}, {5, 1, 3563}, {5, 5, 3563}, {6, 1, 220}, {6, 5, 220}, {7, 1, 221}, {7, 5, 221}, {8, 1, 222}, {8, 5, 222}, {9, 1, 223}, {9, 5, 223}, {10, 1, 224}, {10, 5, 224}, {11, 1, 225}, {11, 5, 225}, {12, 1, 226}, {12, 5, 226}, {13, 1, 227}, {13, 5, 227}, {14, 1, 228}, {14, 5, 228},
+	{3, 1, 3564}, {3, 5, 3564}, {4, 1, 3565}, {4, 5, 3565}, {5, 1, 3566}, {5, 5, 3566}, {6, 1, 745}, {6, 5, 745}, {7, 1, 746}, {7, 5, 746}, {8, 1, 747}, {8, 5, 747}, {9, 1, 835}, {9, 5, 835}, {10, 1, 1317}, {10, 5, 1317}, {11, 1, 1319}, {11, 5, 1319}, {12, 1, 751}, {12, 5, 751}, {13, 1, 752}, {13, 5, 752}, {14, 1, 753}, {14, 5, 753},
+	{3, 1, 3567}, {3, 5, 3567}, {4, 1, 3568}, {4, 5, 3568}, {5, 1, 3569}, {5, 5, 3569}, {6, 1, 241}, {6, 5, 241}, {7, 1, 242}, {7, 5, 242}, {8, 1, 243}, {8, 5, 243}, {9, 1, 244}, {9, 5, 244}, {10, 1, 245}, {10, 5, 245}, {11, 1, 246}, {11, 5, 246}, {12, 1, 247}, {12, 5, 247}, {13, 1, 248}, {13, 5, 248}, {14, 1, 249}, {14, 5, 249},
+	{3, 1, 3570}, {3, 5, 3570}, {4, 1, 3571}, {4, 5, 3571}, {5, 1, 3572}, {5, 5, 3572}, {6, 1, 3573}, {6, 5, 3573}, {7, 1, 3574}, {7, 5, 3574}, {8, 1, 3575}, {8, 5, 3575}, {9, 1, 3576}, {9, 5, 3576}, {10, 1, 3577}, {10, 5, 3577}, {11, 1, 3460}, {11, 5, 3460}, {12, 1, 3578}, {12, 5, 3578}, {13, 1, 3579}, {13, 5, 3579}, {14, 1, 3580}, {14, 5, 3580},
+	{3, 1, 3581}, {3, 5, 3581}, {4, 1, 3582}, {4, 5, 3582}, {5, 1, 3583}, {5, 5, 3583}, {6, 1, 265}, {6, 5, 265}, {7, 1, 266}, {7, 5, 266}, {8, 1, 267}, {8, 5, 267}, {9, 1, 268}, {9, 5, 268}, {10, 1, 269}, {10, 5, 269}, {11, 1, 270}, {11, 5, 270}, {12, 1, 373}, {12, 5, 373}, {13, 1, 3584}, {13, 5, 3584}, {14, 1, 3585}, {14, 5, 3585},
+	{3, 1, 3586}, {3, 5, 3586}, {4, 1, 3587}, {4, 5, 3587}, {5, 1, 3588}, {5, 5, 3588}, {6, 1, 3589}, {6, 5, 3589}, {7, 1, 3590}, {7, 5, 3590}, {8, 1, 3591}, {8, 5, 3591}, {9, 1, 3592}, {9, 5, 3592}, {10, 1, 3593}, {10, 5, 3593}, {11, 1, 3461}, {11, 5, 3461}, {12, 1, 3594}, {12, 5, 3594}, {13, 1, 3595}, {13, 5, 3595}, {14, 1, 3596}, {14, 5, 3596},
+	{3, 1, 633}, {3, 5, 3597}, {4, 1, 3598}, {4, 5, 3598}, {5, 1, 3599}, {5, 5, 3599}, {6, 1, 220}, {6, 5, 220}, {7, 1, 221}, {7, 5, 221}, {8, 1, 222}, {8, 5, 222}, {9, 1, 1109}, {9, 5, 1109}, {10, 1, 1110}, {10, 5, 1110}, {11, 1, 1111}, {11, 5, 1111}, {12, 1, 1652}, {12, 5, 1652}, {13, 1, 1653}, {13, 5, 1653}, {14, 1, 1654}, {14, 5, 1654},
+	{3, 1, 2270}, {3, 5, 1773}, {4, 1, 1774}, {4, 5, 1774}, {5, 1, 1775}, {5, 5, 1775}, {6, 1, 522}, {6, 5, 1777}, {7, 1, 1778}, {7, 5, 1778}, {8, 1, 1779}, {8, 5, 1779}, {9, 1, 1039}, {9, 5, 1780}, {10, 1, 1781}, {10, 5, 1781}, {11, 1, 1782}, {11, 5, 1782}, {12, 1, 540}, {12, 5, 3600}, {13, 1, 3601}, {13, 5, 3601}, {14, 1, 3602}, {14, 5, 3602},
+	{3, 1, 633}, {3, 5, 3603}, {4, 1, 3604}, {4, 5, 3604}, {5, 1, 3605}, {5, 5, 3605}, {6, 1, 3606}, {6, 5, 3606}, {7, 1, 3607}, {7, 5, 3607}, {8, 1, 3608}, {8, 5, 3608}, {9, 1, 3609}, {9, 5, 3609}, {10, 1, 3610}, {10, 5, 3610}, {11, 1, 3611}, {11, 5, 3611}, {12, 1, 3612}, {12, 5, 3612}, {13, 1, 3613}, {13, 5, 3613}, {14, 1, 3614}, {14, 5, 3614},
+	{3, 5, 3615}, {4, 5, 3616}, {5, 5, 3617}, {6, 5, 3618}, {7, 5, 3619}, {8, 5, 3620}, {9, 5, 1333}, {10, 5, 1334}, {11, 5, 1335}, {12, 5, 3621}, {13, 5, 3622}, {14, 5, 3623},
+	{3, 5, 3624}, {4, 5, 3625}, {5, 5, 3626}, {6, 5, 3627}, {7, 5, 3628}, {8, 5, 3629}, {9, 5, 3630}, {10, 5, 3631}, {11, 5, 3632}, {12, 5, 3633}, {13, 5, 3634}, {14, 5, 3635},
+	{3, 5, 3636}, {4, 5, 3637}, {5, 5, 3638}, {6, 5, 3639}, {7, 5, 3640}, {8, 5, 3641}, {9, 5, 1339}, {10, 5, 1340}, {11, 5, 1341}, {12, 5, 3642}, {13, 5, 3643}, {14, 5, 3644},
+	{3, 5, 742}, {4, 5, 743}, {5, 5, 744}, {6, 5, 3}, {7, 5, 3645}, {8, 5, 3646}, {9, 5, 713}, {10, 5, 714}, {11, 5, 3647},
+	{3, 5, 2627}, {4, 5, 2628}, {5, 5, 3648}, {6, 5, 3649}, {7, 5, 1533}, {8, 5, 1534}, {9, 5, 1535}, {10, 5, 1536}, {11, 5, 1537}, {12, 5, 1538}, {13, 5, 1539}, {14, 5, 1540},
+	{3, 5, 2113}, {4, 5, 2114}, {5, 5, 3650}, {6, 5, 3651}, {7, 5, 1545}, {8, 5, 1546}, {9, 5, 1547}, {10, 5, 1548}, {11, 5, 1549}, {12, 5, 1550}, {13, 5, 1551}, {14, 5, 1552},
+	{3, 5, 3652}, {4, 5, 3653}, {5, 5, 3654}, {6, 5, 3655}, {7, 5, 1557}, {8, 5, 1558}, {9, 5, 1559}, {10, 5, 1560}, {11, 5, 1561}, {12, 5, 1562}, {13, 5, 1563}, {14, 5, 1564},
+	{3, 5, 3656}, {4, 5, 3657}, {5, 5, 3658}, {6, 5, 3659}, {7, 5, 3660}, {8, 5, 3661}, {9, 5, 3662}, {10, 5, 3663}, {11, 5, 3664}, {12, 5, 3665}, {13, 5, 3666}, {14, 5, 3667},
+	{3, 5, 3668}, {4, 5, 3669}, {5, 5, 3670}, {6, 5, 3671}, {7, 5, 3672}, {8, 5, 3673}, {9, 5, 3674}, {10, 5, 3675}, {11, 5, 3676}, {12, 5, 3677}, {13, 5, 3678}, {14, 5, 3679},
+	{3, 5, 3680}, {4, 5, 3681}, {5, 5, 3682}, {6, 5, 1924}, {7, 5, 1925}, {8, 5, 1926}, {9, 5, 1927}, {10, 5, 1928}, {11, 5, 1929}, {12, 5, 3683}, {13, 5, 3684}, {14, 5, 3685},
+	{3, 1, 3686}, {3, 5, 3686}, {4, 1, 3687}, {4, 5, 3687}, {5, 1, 3688}, {5, 5, 3688}, {6, 1, 3689}, {6, 5, 3690}, {7, 1, 3691}, {7, 5, 3692}, {8, 1, 3693}, {8, 5, 3694}, {9, 1, 3695}, {9, 5, 3696}, {10, 1, 3697}, {10, 5, 3698}, {11, 1, 3699}, {11, 5, 3700}, {12, 1, 3701}, {12, 5, 3702}, {13, 1, 3703}, {13, 5, 3704}, {14, 1, 3705}, {14, 5, 3706},
+	{3, 5, 3707}, {4, 5, 3708}, {5, 5, 3709}, {6, 5, 1951}, {7, 5, 1952}, {8, 5, 1953}, {9, 5, 1954}, {10, 5, 1955}, {11, 5, 1956}, {12, 5, 3710}, {13, 5, 3711}, {14, 5, 3712},
+	{3, 1, 3686}, {3, 5, 3686}, {4, 1, 3687}, {4, 5, 3687}, {5, 1, 3688}, {5, 5, 3688}, {6, 1, 204}, {6, 5, 3713}, {7, 1, 3714}, {7, 5, 3715}, {8, 1, 2861}, {8, 5, 3716}, {9, 1, 1067}, {9, 5, 3717}, {10, 1, 3718}, {10, 5, 3719}, {11, 1, 3720}, {11, 5, 3721}, {12, 1, 3722}, {12, 5, 3723}, {13, 1, 3724}, {13, 5, 3725}, {14, 1, 3726}, {14, 5, 3727},
+	{3, 5, 3728}, {4, 5, 3729}, {5, 5, 3730}, {6, 5, 3731}, {7, 5, 3732}, {8, 5, 1800}, {9, 5, 1801}, {10, 5, 1802}, {11, 5, 1803}, {12, 5, 1804}, {13, 5, 1805}, {14, 5, 1806},
+	{3, 5, 3733}, {4, 5, 3734}, {5, 5, 3735}, {6, 5, 3736}, {7, 5, 3737}, {8, 5, 1816}, {9, 5, 1817}, {10, 5, 1818}, {11, 5, 1819}, {12, 5, 1820}, {13, 5, 1821}, {14, 5, 1822},
+	{3, 5, 3728}, {4, 5, 1796}, {5, 5, 1797}, {6, 5, 1798}, {7, 5, 1799}, {8, 5, 3738}, {9, 5, 3739}, {10, 5, 3740}, {11, 5, 3741}, {12, 5, 1804}, {13, 5, 1805}, {14, 5, 1806},
+	{3, 5, 3733}, {4, 5, 1812}, {5, 5, 1813}, {6, 5, 1814}, {7, 5, 1815}, {8, 5, 3742}, {9, 5, 3743}, {10, 5, 3744}, {11, 5, 3745}, {12, 5, 1820}, {13, 5, 1821}, {14, 5, 1822},
+	{3, 5, 633}, {4, 5, 1796}, {5, 5, 1797}, {6, 5, 1798}, {7, 5, 1799}, {8, 5, 3738}, {9, 5, 3739}, {10, 5, 3740}, {11, 5, 3741}, {12, 5, 3746}, {13, 5, 3747}, {14, 5, 3748},
+	{3, 5, 633}, {4, 5, 1812}, {5, 5, 1813}, {6, 5, 1814}, {7, 5, 1815}, {8, 5, 3742}, {9, 5, 3743}, {10, 5, 3744}, {11, 5, 3745}, {12, 5, 3749}, {13, 5, 3750}, {14, 5, 3751},
+	{3, 5, 633}, {4, 5, 3729}, {5, 5, 3730}, {6, 5, 3731}, {7, 5, 3732}, {8, 5, 1800}, {9, 5, 1801}, {10, 5, 1802}, {11, 5, 1803}, {12, 5, 1804}, {13, 5, 1805}, {14, 5, 1806},
+	{3, 5, 633}, {4, 5, 3734}, {5, 5, 3735}, {6, 5, 3736}, {7, 5, 3737}, {8, 5, 1816}, {9, 5, 1817}, {10, 5, 1818}, {11, 5, 1819}, {12, 5, 1820}, {13, 5, 1821}, {14, 5, 1822},
+	{3, 1, 3752}, {3, 5, 3752}, {4, 1, 3753}, {4, 5, 3753}, {5, 1, 3754}, {5, 5, 3754}, {6, 1, 3755}, {6, 5, 3755}, {7, 1, 3756}, {7, 5, 3756}, {8, 1, 3757}, {8, 5, 3757}, {9, 1, 3758}, {9, 5, 3758}, {10, 1, 3759}, {10, 5, 3759}, {11, 1, 3760}, {11, 5, 3760}, {12, 1, 3761}, {12, 5, 3761}, {13, 1, 3762}, {13, 5, 3762}, {14, 1, 3763}, {14, 5, 3763},
+}
+
+var compactSets = [...]uint16{
+	0, 12, 24, 48, 72, 96, 120, 144, 168, 192, 216, 288, 360, 432, 456, 480,
+	504, 516, 540, 561, 585, 609, 621, 633, 645, 663, 678, 696, 744, 792, 840, 864,
+	888, 912, 948, 984, 1020, 1044, 1068, 1092, 1116, 1176, 1236, 1260, 1284, 1308, 1344, 1380,
+	1416, 1452, 1488, 1524, 1548, 1572, 1596, 1608, 1632, 1656, 1680, 1695, 1719, 1743, 1767, 1779,
+	1791, 1803, 1851, 1899, 1947, 1983, 2019, 2055, 2082, 2154, 2226, 2250, 2274, 2298, 2322, 2346,
+	2370, 2394, 2442, 2490, 2538, 2550, 2574, 2598, 2622, 2646, 2670, 2694, 2718, 2742, 2766, 2790,
+	2814, 2829, 2853, 2877, 2901, 2925, 2949, 2973, 2997, 3021, 3045, 3069, 3093, 3117, 3141, 3165,
+	3189, 3213, 3237, 3261, 3285, 3309, 3333, 3357, 3381, 3405, 3429, 3453, 3477, 3501, 3525, 3549,
+	3573, 3597, 3621, 3646, 3670, 3694, 3719, 3743, 3764, 3788, 3824, 3884, 3944, 3965, 4013, 4061,
+	4085, 4109, 4133, 4157, 4181, 4205, 4229, 4253, 4271, 4295, 4319, 4355, 4403, 4439, 4463, 4487,
+	4511, 4547, 4583, 4619, 4667, 4691, 4715, 4739, 4763, 4787, 4811, 4835, 4859, 4883, 4895, 4907,
+	4919, 4931, 4943, 4967, 4991, 5015, 5036, 5060, 5084, 5101, 5118, 5130, 5142, 5154, 5178, 5202,
+	5226, 5244, 5256, 5268, 5280, 5292, 5304, 5316, 5340, 5352, 5376, 5400, 5424, 5448, 5472, 5496,
+	5508, 5520, 5532, 5556, 5580, 5604, 5616, 5628, 5652, 5676, 5700, 5712, 5724, 5736, 5772, 5808,
+	5832, 5856, 5880, 5892, 5904, 5916, 5940, 5964, 5988, 6012, 6036, 6060, 6084, 6108, 6120, 6132,
+	6144, 6156, 6168, 6180, 6228, 6276, 6324, 6360, 6396, 6432, 6444, 6468, 6492, 6516, 6540, 6564,
+	6588, 6612, 6636, 6660, 6684, 6696, 6708, 6720, 6732, 6744, 6756, 6780, 6804, 6828, 6852, 6873,
+	6897, 6921, 6945, 6969, 6993, 7017, 7041, 7065, 7089, 7113, 7137, 7161, 7185, 7233, 7281, 7329,
+	7350, 7374, 7389, 7413, 7437, 7461, 7485, 7509, 7533, 7545, 7557, 7569, 7593, 7617, 7641, 7677,
+	7713, 7749, 7797, 7809, 7821, 7833, 7849, 7873, 7897, 7921, 7945, 7969, 7993, 8017, 8053, 8089,
+	8125, 8137, 8161, 8185, 8209, 8257, 8305, 8353, 8401, 8437, 8461, 8485, 8509, 8533, 8569, 8605,
+	8641, 8665, 8689, 8713, 8737, 8761, 8785, 8809, 8833, 8857, 8881, 8905, 8929, 8953, 8965, 8977,
+	8989, 9001, 9025, 9049, 9073, 9097, 9121, 9145, 9157, 9169, 9181, 9205, 9229, 9253, 9265, 9277,
+	9298, 9322, 9370, 9418, 9466, 9490, 9514, 9538, 9562, 9586, 9610, 9634, 9658, 9682, 9706, 9730,
+	9754, 9766, 9778, 9790, 9799, 9811, 9823, 9835, 9847, 9859, 9871, 9895, 9907, 9931, 9943, 9955,
+	9967, 9979, 9991, 10003, 10015, 10027, 10051,
 }

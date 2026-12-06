@@ -40,8 +40,10 @@
 // New rules can change the numbers of the following functions,
 // so a small change of the rules can change much of plural_gen.go.
 //
-// A function tests the conditions of zero, one, two, few and many in this order.
-// It returns the first category whose condition holds, or other if none holds.
+// A function tests the conditions of few, many, one, two and zero in alphabetical
+// order, as ICU does, and returns the first category that holds, or other.
+// Only a number with a negative exponent, such as 1.2E-3 in fr, can match two:
+// many and one.
 // The doc comment of the function shows the conditions.
 // A condition that doesn't fit in 90 columns breaks before each or.
 // A part that still doesn't fit breaks before each and.

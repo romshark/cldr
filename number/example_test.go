@@ -60,6 +60,28 @@ func ExampleCurrency() {
 	// en-IN "-₹12,34,567.89"
 }
 
+func ExampleSkeleton() {
+	en := locale.MustParse("en")
+	for _, s := range []string{
+		"compact-short", "compact-long", "currency/EUR sign-accounting",
+		"currency/EUR unit-width-iso-code", "scientific/+ee .00", "percent .0", "%x100",
+		"precision-increment/0.05",
+	} {
+		f, _ := number.Skeleton(en, s)
+		x, _ := f.Format(-1234.567)
+		fmt.Printf("%-32s %q\n", s, x)
+	}
+	// Output:
+	// compact-short                    "-1.2K"
+	// compact-long                     "-1.2 thousand"
+	// currency/EUR sign-accounting     "(€1,234.57)"
+	// currency/EUR unit-width-iso-code "-EUR\u00a01,234.57"
+	// scientific/+ee .00               "-1.23E03"
+	// percent .0                       "-1,234.6%"
+	// %x100                            "-123,456.7%"
+	// precision-increment/0.05         "-1,234.55"
+}
+
 func ExampleFormat_WithFractionDigits() {
 	f := number.Decimal(locale.MustParse("en")).WithFractionDigits(2, 2)
 	for _, x := range []float64{1.5, 1.005, 1.015, 1234.5678} {

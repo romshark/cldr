@@ -1,0 +1,1244 @@
+package number
+
+import (
+	"errors"
+	"fmt"
+	"slices"
+	"strings"
+	"sync"
+	"unicode/utf8"
+
+	"github.com/romshark/cldr/currency"
+	"github.com/romshark/cldr/internal/numskel"
+	"github.com/romshark/cldr/locale"
+	"github.com/romshark/cldr/plural"
+)
+
+// ErrUnit is wrapped by the errors of [Skeleton] for skeletons that name a unit.
+var ErrUnit = errors.New("names a unit")
+
+var errUnsupported = errors.New("unsupported")
+
+// Skeleton returns the format of the locale that tag identifies by the
+// [number skeleton] s, as ICU's NumberFormatter formats it:
+//
+//	en := locale.MustParse("en")
+//	f, _ := number.Skeleton(en, "compact-short")
+//	s, _ := f.Format(1234567) // 1.2M
+//	f, _ = number.Skeleton(en, "currency/EUR sign-accounting")
+//	s, _ = f.Format(-5) // (€5.00)
+//
+// For a skeleton that names its unit, Skeleton returns the format of the numbers
+// alone, with an error that wraps [ErrUnit], and leaves the unit to
+// [github.com/romshark/cldr/unit.Skeleton]. Units of measure name theirs, and so do
+// currencies with unit-width-full-name, and percent and permille with
+// unit-width-full-name or in compact notation.
+//
+// Skeleton doesn't support usage, rounding-mode-unnecessary, or currencies that
+// [currency.Parse] rejects. [Format.WithFractionDigits] and [Format.WithGrouping]
+// don't change its formats.
+//
+// [number skeleton]: https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html
+func Skeleton(tag locale.Tag, s string) (Format, error) {
+	sk, err := numskel.Parse(s)
+	if err == nil {
+		var f Format
+		if f, err = newSkeleton(tag, &sk); err == nil || errors.Is(err, ErrUnit) {
+			return f, wrapSkeleton(s, err)
+		}
+	}
+	return Format{}, wrapSkeleton(s, err)
+}
+
+func wrapSkeleton(s string, err error) error {
+	if err == nil {
+		return nil
+	}
+	return fmt.Errorf("number: skeleton %q: %w", s, err)
+}
+
+// skeletonFunc is [skeletonFormat.append]. A func, unlike a pointer, keeps the code
+// and types of skeletons out of programs that don't call [Skeleton].
+type skeletonFunc func(f Format, dst []byte, neg bool, d decimal, special string) (
+	[]byte, plural.Operands)
+
+// skeletonFormat holds the settings of a skeleton that [format] lacks.
+type skeletonFormat struct {
+	notation numskel.Notation
+	// compactPatterns indexes compactAffixes by power of 10 and plural form.
+	compactPatterns [maxMagnitude][numPluralForms]int16
+	compactAffixes  []affixes
+	multipliers     [maxMagnitude]int8
+	largest         int
+	cardinal        func(plural.Operands) string
+	minExponent     int
+	exponentSign    numskel.SignDisplay
+
+	precision numskel.Precision
+	mode      numskel.RoundingMode
+	// minInt and maxInt bound the integer digits, maxInt unless -1.
+	minInt, maxInt int
+	// scale is the power of 10 that multiplies numbers, and multiplier
+	// the number that then multiplies them, if not nil.
+	scale      int
+	multiplier *quantity
+	primary    int
+	secondary  int
+	minGroup   int
+	sign       numskel.SignDisplay
+	alwaysDot  bool
+	affixes    affixes
+	plus       string
+	minus      string
+	exp        string
+}
+
+// maxMagnitude bounds the powers of 10 of compact patterns, as in ICU.
+const maxMagnitude = 20
+
+// The plural forms of compact patterns: the plural categories, then explicit 0 and 1.
+const (
+	pluralOther    = 5
+	pluralZero     = 6
+	pluralOne      = 7
+	numPluralForms = 8
+)
+
+// Compact patterns that aren't in compactAffixes.
+const (
+	noPattern       = -1 // None, as for a plural form that takes the pattern of other.
+	fallbackPattern = -2 // The pattern 0, which writes the number without compacting it.
+)
+
+// The sign types of affixes, as PatternSignType.
+const (
+	signPos = iota
+	signNeg
+	signPosSign
+)
+
+// affixes holds the prefixes and suffixes of a pattern by sign type,
+// which hold ¤ for the currency symbol. noBody tells whether the affixes
+// replace the number, as the compact pattern mille in fr does.
+type affixes struct {
+	prefix, suffix [3]string
+	noBody         bool
+}
+
+// newSkeleton is [Skeleton] for the parsed skeleton sk.
+func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
+	var i int
+	var zero rune
+	if sk.NumberingSystem != "" {
+		name, z, ok := numberingSystemNamed(sk.NumberingSystem)
+		if !ok || z == 0 {
+			return Format{}, numskel.ErrSyntax
+		}
+		i, zero = lookupSystem(tag, name, z)
+	} else {
+		i, zero = lookup(tag)
+	}
+	data := skeletons[skeletonsByID[i]]
+	if zero != 0 {
+		data.zero = zero
+	}
+	syms := &skeletonSymbols[data.symbols]
+
+	if sk.Usage != "" {
+		return Format{}, fmt.Errorf("%w: usage", errUnsupported)
+	}
+	if sk.RoundingMode == numskel.Unnecessary {
+		return Format{}, fmt.Errorf("%w: rounding-mode-unnecessary", errUnsupported)
+	}
+	compact := sk.Notation == numskel.CompactShort || sk.Notation == numskel.CompactLong
+	isCurrency := sk.Unit == numskel.Currency
+	isPercent := sk.Unit == numskel.Percent || sk.Unit == numskel.Permille
+	fullName := sk.UnitWidth == numskel.WidthFullName
+	// As in ICU, a percent or permille with full names or in compact notation
+	// is a unit of measure, with the decimal pattern.
+	isUnit := sk.Unit == numskel.MeasureUnit || isPercent && (fullName || compact)
+	var code currency.Code
+	if isCurrency {
+		var err error
+		if code, err = currency.Parse(strings.ToUpper(sk.Currency)); err != nil {
+			return Format{}, fmt.Errorf("%w: currency %s", errUnsupported, sk.Currency)
+		}
+	}
+
+	x := &skeletonFormat{
+		notation: sk.Notation, minExponent: sk.MinExponentDigits,
+		exponentSign: sk.ExponentSign, precision: sk.Precision, mode: sk.RoundingMode,
+		minInt: sk.MinInt, maxInt: sk.MaxInt,
+		sign: sk.SignDisplay, alwaysDot: sk.DecimalAlways,
+		plus: syms.plus, minus: syms.minus, exp: syms.exponential,
+	}
+	ff := &format{
+		decimal: syms.decimal, group: syms.group, nan: syms.nan, infinity: syms.infinity,
+		zero: data.zero, currency: isCurrency, minInt: 1, x: x.append,
+	}
+
+	var pattern string
+	if isCurrency {
+		ff.decimal, ff.group = syms.currencyDecimal, syms.currencyGroup
+		for _, c := range currencyPatterns[data.currencies] {
+			if c.code == code.String() {
+				pattern = skeletonPatterns[c.pattern]
+				ff.decimal, ff.group = c.decimal, c.group
+			}
+		}
+	}
+	if pattern == "" {
+		style := 0
+		switch {
+		case isUnit:
+		case isPercent:
+			style = 1
+		case !isCurrency || fullName:
+		case sk.SignDisplay.Accounting():
+			style = 3
+		default:
+			style = 2
+		}
+		pattern = skeletonPatterns[data.patterns[style]]
+	}
+	raw := parsePattern(pattern)
+	x.affixes = raw.affixes(syms, sk.Unit == numskel.Permille)
+	if fullName && isCurrency {
+		// A unit pattern places the name of the currency instead.
+		x.affixes = dropCurrency(x.affixes)
+	}
+
+	switch sk.Grouping {
+	case numskel.GroupDefault, numskel.GroupAuto, numskel.GroupMin2, numskel.GroupOnAligned:
+		x.primary, x.secondary = raw.primary, raw.secondary
+		x.minGroup = int(data.minGrouping)
+		if sk.Grouping == numskel.GroupMin2 ||
+			sk.Grouping == numskel.GroupDefault && compact {
+			x.minGroup = max(2, x.minGroup)
+		}
+		if sk.Grouping == numskel.GroupOnAligned {
+			x.minGroup = 1
+			if x.primary == 0 {
+				x.primary, x.secondary = 3, 3
+			}
+		}
+	case numskel.GroupThousands:
+		x.primary, x.secondary, x.minGroup = 3, 3, 1
+	}
+
+	if sk.Scale != "" {
+		m := parseQuantity(sk.Scale)
+		if m.n > precisionDigits {
+			return Format{}, fmt.Errorf("%w: scale %s", errUnsupported, sk.Scale)
+		}
+		if m.n == 1 && m.digits[0] == '1' && !m.neg {
+			x.scale = m.point - 1
+		} else {
+			x.multiplier = &m
+		}
+	}
+
+	switch p := &x.precision; p.Type {
+	case numskel.DefaultPrecision:
+		switch {
+		case compact:
+			*p = numskel.Precision{
+				Type: numskel.FractionSignificant, MinSig: 1, MaxSig: 2,
+				Relaxed: true, Retain: true,
+			}
+		case isCurrency:
+			p.Type = numskel.CurrencyStandard
+		default:
+			*p = numskel.Precision{Type: numskel.Fraction, MaxFrac: 6}
+		}
+	}
+	switch p := &x.precision; p.Type {
+	case numskel.CurrencyStandard, numskel.CurrencyCash:
+		// Without a currency, ICU takes XXX, which has 2 digits.
+		digits, increment := 2, 0
+		if isCurrency {
+			digits = code.Digits()
+			if p.Type == numskel.CurrencyCash {
+				digits, increment = code.CashRounding()
+			}
+		}
+		hide := p.HideIfWhole
+		*p = numskel.Precision{Type: numskel.Fraction, MinFrac: digits, MaxFrac: digits}
+		if increment > 1 {
+			// ICU takes the increment as a double, without trailing zeros:
+			// 0.50 shows 1 fraction digit.
+			for increment%10 == 0 {
+				increment /= 10
+				digits--
+			}
+			*p = numskel.Precision{
+				Type: numskel.Increment, IncrementMantissa: uint64(increment),
+				IncrementMagnitude: -digits,
+			}
+		}
+		p.HideIfWhole = hide
+	}
+
+	if compact {
+		style := 0
+		switch {
+		case isCurrency && !fullName:
+			style = 2
+		case sk.Notation == numskel.CompactLong:
+			style = 1
+		}
+		x.setCompact(int(data.compact[style]), syms)
+		x.cardinal, _ = plural.LocaleFuncs(tag)
+	}
+
+	f := Format{f: ff, layout: ff.layout}
+	if isCurrency {
+		switch sk.UnitWidth {
+		case numskel.WidthNarrow:
+			f.symbol = code.NarrowSymbol(tag)
+		case numskel.WidthISOCode:
+			f.symbol = code.String()
+		case numskel.WidthFormal:
+			f.symbol = code.FormalSymbol(tag)
+		case numskel.WidthVariant:
+			f.symbol = code.VariantSymbol(tag)
+		case numskel.WidthHidden:
+		default:
+			f.symbol = code.Symbol(tag)
+		}
+	}
+	if isUnit || isCurrency && fullName {
+		return f, ErrUnit
+	}
+	return f, nil
+}
+
+func dropCurrency(a affixes) affixes {
+	for i := range 3 {
+		a.prefix[i] = strings.ReplaceAll(a.prefix[i], "¤", "")
+		a.suffix[i] = strings.ReplaceAll(a.suffix[i], "¤", "")
+	}
+	return a
+}
+
+// setCompact takes the compact patterns of x from [compactSets].
+func (x *skeletonFormat) setCompact(set int, syms *symbols) {
+	for i := range x.compactPatterns {
+		for j := range x.compactPatterns[i] {
+			x.compactPatterns[i][j] = noPattern
+		}
+	}
+	entries := compactEntries[compactSets[set]:compactSets[set+1]]
+	// The patterns of the set, each once, in the order of compactAffixes.
+	keys := make([]uint16, 0, 64)
+	for _, e := range entries {
+		if compactPatterns[e.pattern].String() != "0" && !slices.Contains(keys, e.pattern) {
+			keys = append(keys, e.pattern)
+		}
+	}
+	x.compactAffixes = make([]affixes, len(keys))
+	for i, k := range keys {
+		raw := parsePattern(compactPatterns[k].String())
+		x.compactAffixes[i] = raw.affixes(syms, false)
+	}
+	for _, e := range entries {
+		p := compactPatterns[e.pattern].String()
+		mag := int(e.magnitude)
+		x.largest = max(x.largest, mag)
+		if p == "0" {
+			x.compactPatterns[mag][e.plural] = fallbackPattern
+			continue
+		}
+		x.compactPatterns[mag][e.plural] = int16(slices.Index(keys, e.pattern))
+		if zeros := countZeros(p); zeros > 0 && x.multipliers[mag] == 0 {
+			x.multipliers[mag] = int8(zeros - mag - 1)
+		}
+	}
+}
+
+// countZeros counts the first run of zeros in p, as ICU does.
+func countZeros(p string) int {
+	n := 0
+	for i := 0; i < len(p); i++ {
+		if p[i] == '0' {
+			n++
+		} else if n > 0 {
+			break
+		}
+	}
+	return n
+}
+
+// rawPattern holds the affixes of a number pattern as written,
+// and its grouping sizes.
+type rawPattern struct {
+	pos, neg                [2]string // The prefix and suffix.
+	hasNeg, noBody          bool
+	posHasPlus, negHasMinus bool
+	primary, secondary      int
+}
+
+// parsePattern parses the pattern p, which gennumber has checked.
+func parsePattern(p string) rawPattern {
+	var r rawPattern
+	positive, negative, hasNeg := cutUnquoted(p, ';')
+	var number string
+	r.pos[0], number, r.pos[1] = splitPattern(positive)
+	r.noBody = number == ""
+	r.posHasPlus = hasToken(r.pos[0], '+') || hasToken(r.pos[1], '+')
+	if hasNeg && negative != "" {
+		r.hasNeg = true
+		r.neg[0], _, r.neg[1] = splitPattern(negative)
+		r.negHasMinus = hasToken(r.neg[0], '-') || hasToken(r.neg[1], '-')
+	}
+	integer, _, _ := strings.Cut(number, ".")
+	if i := strings.LastIndexByte(integer, ','); i >= 0 {
+		r.primary, r.secondary = len(integer)-i-1, len(integer)-i-1
+		if j := strings.LastIndexByte(integer[:i], ','); j >= 0 {
+			r.secondary = i - j - 1
+		}
+	}
+	return r
+}
+
+// cutUnquoted is [strings.Cut] for the first c outside quotes.
+func cutUnquoted(s string, c byte) (before, after string, found bool) {
+	quoted := false
+	for i := 0; i < len(s); i++ {
+		switch s[i] {
+		case '\'':
+			quoted = !quoted
+		case c:
+			if !quoted {
+				return s[:i], s[i+1:], true
+			}
+		}
+	}
+	return s, "", false
+}
+
+func splitPattern(p string) (prefix, number, suffix string) {
+	start, end := -1, -1
+	quoted := false
+	for i := 0; i < len(p); i++ {
+		c := p[i]
+		switch {
+		case c == '\'':
+			quoted = !quoted
+		case quoted:
+		case c == '#' || '0' <= c && c <= '9' || c == ',' || c == '.' || c == '@':
+			if start < 0 {
+				start = i
+			}
+			end = i + 1
+		}
+	}
+	if start < 0 {
+		return p, "", ""
+	}
+	return p[:start], p[start:end], p[end:]
+}
+
+// hasToken reports whether c occurs unquoted in the affix a.
+func hasToken(a string, c byte) bool {
+	quoted := false
+	for i := 0; i < len(a); i++ {
+		switch {
+		case a[i] == '\'':
+			quoted = !quoted
+		case !quoted && a[i] == c:
+			return true
+		}
+	}
+	return false
+}
+
+// affixes returns the affixes of r for each sign type, as
+// patternInfoToStringBuilder builds them.
+func (r *rawPattern) affixes(s *symbols, perMille bool) affixes {
+	a := affixes{noBody: r.noBody}
+	for t := range 3 {
+		plusReplaces := t == signPosSign && !r.posHasPlus
+		useNeg := r.hasNeg && (t == signNeg || r.negHasMinus && plusReplaces)
+		raw := r.pos
+		if useNeg {
+			raw = r.neg
+		}
+		prefix := raw[0]
+		if !useNeg && (t == signNeg || plusReplaces) {
+			prefix = "-" + prefix
+		}
+		a.prefix[t] = unescape(prefix, s, plusReplaces, perMille)
+		a.suffix[t] = unescape(raw[1], s, plusReplaces, perMille)
+	}
+	return a
+}
+
+// unescape replaces the special characters of the affix a, except ¤, with the
+// symbols s, as AffixUtils::unescape. As in ICU, + replaces - if plusReplaces,
+// and ‰ replaces % if perMille, even quoted.
+func unescape(a string, s *symbols, plusReplaces, perMille bool) string {
+	switch {
+	case a == "-" && plusReplaces:
+		return s.plus
+	case a == "-":
+		return s.minus
+	case !strings.ContainsAny(a, "'-+%‰¤"):
+		return a
+	}
+	var b strings.Builder
+	quoted := false
+	for i := 0; i < len(a); {
+		r, size := utf8.DecodeRuneInString(a[i:])
+		i += size
+		switch {
+		case r == '\'' && i < len(a) && a[i] == '\'':
+			b.WriteByte('\'')
+			i++
+		case r == '\'':
+			quoted = !quoted
+		case r == '-' && plusReplaces && quoted:
+			b.WriteByte('+')
+		case r == '%' && perMille && quoted:
+			b.WriteString("‰")
+		case quoted:
+			b.WriteRune(r)
+		case r == '-' && plusReplaces, r == '+':
+			b.WriteString(s.plus)
+		case r == '-':
+			b.WriteString(s.minus)
+		case r == '%' && !perMille:
+			b.WriteString(s.percent)
+		case r == '%', r == '‰':
+			b.WriteString(s.perMille)
+		case r == '¤':
+			for i < len(a) && strings.HasPrefix(a[i:], "¤") {
+				i += len("¤")
+			}
+			b.WriteString("¤")
+		default:
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
+}
+
+// signType returns the sign type of a number, as resolveSignDisplay.
+func signType(display numskel.SignDisplay, neg, zero bool) int {
+	switch display {
+	case numskel.SignAuto, numskel.SignAccounting:
+		if neg {
+			return signNeg
+		}
+	case numskel.SignAlways, numskel.SignAccountingAlways:
+		if neg {
+			return signNeg
+		}
+		return signPosSign
+	case numskel.SignExceptZero, numskel.SignAccountingExceptZero:
+		switch {
+		case zero:
+		case neg:
+			return signNeg
+		default:
+			return signPosSign
+		}
+	case numskel.SignNegative, numskel.SignAccountingNegative:
+		if neg && !zero {
+			return signNeg
+		}
+	}
+	return signPos
+}
+
+var skeletonBuffers = sync.Pool{New: func() any { return new([]byte) }}
+
+// appendTo calls fn with a pooled buffer, since passing dst through a func value
+// would move it to the heap.
+func (fn skeletonFunc) appendTo(
+	f Format, dst []byte, neg bool, d decimal, special string,
+) ([]byte, plural.Operands) {
+	b := skeletonBuffers.Get().(*[]byte)
+	var o plural.Operands
+	*b, o = fn(f, (*b)[:0], neg, d, special)
+	dst = append(dst, *b...)
+	skeletonBuffers.Put(b)
+	return dst, o
+}
+
+// append is [Format.append] for a skeleton. It writes special, the symbol of NaN
+// or infinity, instead of d if not empty.
+func (x *skeletonFormat) append(
+	f Format, dst []byte, neg bool, d decimal, special string,
+) ([]byte, plural.Operands) {
+	var q quantity
+	q.neg = neg
+	a := &x.affixes
+	if special == "" {
+		q.set(&d)
+		q.shift(x.scale)
+		if x.multiplier != nil {
+			q.multiply(x.multiplier)
+		}
+		switch x.notation {
+		case numskel.CompactShort, numskel.CompactLong:
+			mag, mult := 0, 0
+			if q.n == 0 {
+				x.round(&q)
+			} else {
+				mult = x.chooseMultiplier(&q, x.compactMultiplier)
+				if q.n > 0 {
+					mag = q.point - 1
+				}
+				mag -= mult
+			}
+			if i := x.compactPattern(mag, &q); i >= 0 {
+				a = &x.compactAffixes[i]
+			}
+			q.exponent = -mult
+		case numskel.Scientific, numskel.Engineering:
+			if q.n == 0 {
+				x.round(&q)
+			} else {
+				q.exponent = -x.chooseMultiplier(&q, x.scientificMultiplier)
+			}
+		default:
+			x.round(&q)
+		}
+	}
+	t := signType(x.sign, q.neg, q.n == 0 && special == "" || special == f.f.nan)
+
+	if special == "" {
+		q.minInt = max(q.minInt, x.minInt)
+		if x.maxInt >= 0 {
+			q.truncate(x.maxInt)
+		}
+	}
+	width := max(q.point, q.minInt)
+	if q.n == 0 {
+		width = q.minInt
+	}
+	v := max(q.n-q.point, q.minFrac, 0)
+	dot := v > 0 || x.alwaysDot
+	firstDigit := special == "" && !a.noBody && (width > 0 || !dot)
+	lastDigit := special == "" && !a.noBody && (v > 0 || !dot ||
+		x.notation == numskel.Scientific || x.notation == numskel.Engineering)
+
+	dst = f.appendAffix(dst, a.prefix[t], true, firstDigit)
+	switch {
+	case special != "":
+		dst = append(dst, special...)
+		return f.appendAffix(dst, a.suffix[t], false, false), plural.Operands{}
+	case !a.noBody:
+		dst = x.appendDigits(f.f, dst, &q, width, v, dot)
+	}
+	dst = f.appendAffix(dst, a.suffix[t], false, lastDigit)
+	return dst, q.operands(v)
+}
+
+// appendDigits appends q with width integer digits, v fraction digits, a decimal
+// separator if dot, and its exponent in scientific notation.
+func (x *skeletonFormat) appendDigits(
+	ff *format, dst []byte, q *quantity, width, v int, dot bool,
+) []byte {
+	// next counts down the digits before the next separator, if any.
+	next := -1
+	if x.primary > 0 && width >= x.primary+x.minGroup {
+		if next = (width - x.primary) % x.secondary; next == 0 {
+			next = x.secondary
+		}
+	}
+	start := len(dst)
+	for i := range width {
+		dst = appendDigit(dst, ff.zero, q.digit(q.point-width+i))
+		if next--; next == 0 && i < width-1 {
+			dst = appendString(dst, ff.group)
+			if next = x.secondary; width-1-i == x.primary {
+				next = x.primary
+			}
+		}
+	}
+	if dot {
+		dst = appendString(dst, ff.decimal)
+	}
+	for j := range v {
+		dst = appendDigit(dst, ff.zero, q.digit(q.point+j))
+	}
+	if len(dst) == start {
+		dst = appendDigit(dst, ff.zero, '0')
+	}
+	if x.notation == numskel.Scientific || x.notation == numskel.Engineering {
+		dst = append(dst, x.exp...)
+		e := q.exponent
+		switch {
+		case e < 0 && x.exponentSign != numskel.SignNever:
+			dst = append(dst, x.minus...)
+		case e >= 0 && x.exponentSign == numskel.SignAlways:
+			dst = append(dst, x.plus...)
+		}
+		e = max(e, -e)
+		var buf [20]byte
+		i := len(buf)
+		for j := 0; j < x.minExponent || e > 0; j++ {
+			i--
+			buf[i] = byte('0' + e%10)
+			e /= 10
+		}
+		for _, c := range buf[i:] {
+			dst = appendDigit(dst, ff.zero, c)
+		}
+	}
+	return dst
+}
+
+// round rounds q by the precision of x, as RoundingImpl::apply.
+func (x *skeletonFormat) round(q *quantity) {
+	const unlimited = -1 << 30
+	p := &x.precision
+	minFrac := 0
+	switch p.Type {
+	case numskel.Fraction:
+		if p.MaxFrac >= 0 {
+			q.round(-p.MaxFrac, x.mode)
+		}
+		minFrac = p.MinFrac
+	case numskel.Significant:
+		if p.MaxSig >= 0 {
+			q.round(q.magnitude()-p.MaxSig+1, x.mode)
+		}
+		minFrac = max(0, -(q.magnitude() - p.MinSig + 1))
+		if q.n == 0 && p.MinSig > 0 {
+			q.minInt = max(q.minInt, 1)
+		}
+	case numskel.FractionSignificant:
+		mag1, mag2 := unlimited, unlimited
+		if p.MaxFrac >= 0 {
+			mag1 = -p.MaxFrac
+		}
+		if p.MaxSig >= 0 {
+			mag2 = q.magnitude() - p.MaxSig + 1
+		}
+		mag := max(mag1, mag2)
+		if p.Relaxed {
+			mag = min(mag1, mag2)
+		}
+		if q.n > 0 {
+			upper := q.magnitude()
+			q.round(mag, x.mode)
+			if q.n > 0 && q.magnitude() != upper && mag1 == mag2 {
+				mag2++
+			}
+		}
+		display1, display2 := -unlimited, q.magnitude()-p.MinSig+1
+		if p.MinFrac > 0 {
+			display1 = -p.MinFrac
+		}
+		var display int
+		switch {
+		case p.Retain:
+			display = min(display1, display2)
+		case p.Relaxed == (mag2 <= mag1):
+			display = display2
+		default:
+			display = display1
+		}
+		minFrac = max(0, -display)
+	case numskel.Increment:
+		q.roundIncrement(p.IncrementMantissa, p.IncrementMagnitude, x.mode)
+		minFrac = max(0, -p.IncrementMagnitude)
+	}
+	if !p.HideIfWhole || q.n > q.point {
+		q.minFrac = minFrac
+	}
+}
+
+// chooseMultiplier multiplies q by the power of 10 that multiplier returns for its
+// magnitude and rounds it, as chooseMultiplierAndApply. It returns the power.
+func (x *skeletonFormat) chooseMultiplier(q *quantity, multiplier func(int) int) int {
+	mag := q.point - 1
+	m := multiplier(mag)
+	q.shift(m)
+	x.round(q)
+	if q.n == 0 || q.point-1 == mag+m {
+		return m
+	}
+	// Rounding carried q to the next power of 10, as 999.9 to 1000.
+	m2 := multiplier(mag + 1)
+	if m2 == m {
+		return m
+	}
+	q.shift(m2 - m)
+	x.round(q)
+	return m2
+}
+
+// compactMultiplier returns the power of 10 that multiplies a number of the
+// magnitude in compact notation, as CompactData::getMultiplier.
+func (x *skeletonFormat) compactMultiplier(mag int) int {
+	if mag < 0 {
+		return 0
+	}
+	return int(x.multipliers[min(mag, x.largest)])
+}
+
+// scientificMultiplier returns the power of 10 that multiplies a number of the
+// magnitude in scientific notation, as ScientificHandler::getMultiplier.
+func (x *skeletonFormat) scientificMultiplier(mag int) int {
+	shown := 1
+	if x.notation == numskel.Engineering {
+		shown = (mag%3+3)%3 + 1
+	}
+	return shown - mag - 1
+}
+
+// compactPattern returns the index in compactAffixes of the pattern of q, whose
+// magnitude without compact notation is mag, or a negative number for none,
+// as CompactData::getPattern.
+func (x *skeletonFormat) compactPattern(mag int, q *quantity) int {
+	if mag < 0 {
+		return noPattern
+	}
+	mag = min(mag, x.largest)
+	patterns := &x.compactPatterns[mag]
+	if q.n <= q.point {
+		// Explicit 0 and 1 match integers by their last 18 digits, as in ICU.
+		switch i := q.int64(); {
+		case i == 0 && patterns[pluralZero] != noPattern:
+			return int(patterns[pluralZero])
+		case i == 1 && patterns[pluralOne] != noPattern:
+			return int(patterns[pluralOne])
+		}
+	}
+	form := pluralOther
+	if x.cardinal != nil {
+		switch x.cardinal(q.operands(max(q.n-q.point, q.minFrac, 0))) {
+		case plural.Zero:
+			form = 0
+		case plural.One:
+			form = 1
+		case plural.Two:
+			form = 2
+		case plural.Few:
+			form = 3
+		case plural.Many:
+			form = 4
+		}
+	}
+	i := patterns[form]
+	if i == noPattern {
+		i = patterns[pluralOther]
+	}
+	return int(i)
+}
+
+// precisionDigits is the precision of the products and quotients of ICU's DecNum.
+const precisionDigits = 34
+
+// quantity is the number that a skeleton format writes, as DecimalQuantity:
+// 0.d₁d₂…dₙ × 10^point × 10^exponent, whose digits are ASCII without leading or
+// trailing zeros, negative if neg. The number 0 has no digits and point 0.
+type quantity struct {
+	// Room for the products before they round.
+	digits   [2*precisionDigits + 20]byte
+	n, point int
+	neg      bool
+	exponent int
+	// minInt and minFrac pad the integer and fraction digits with zeros.
+	minInt, minFrac int
+}
+
+func (q *quantity) set(d *decimal) {
+	q.n = copy(q.digits[:], d.digits[:d.n])
+	q.point = d.point
+}
+
+// parseQuantity parses the decimal number s, such as -1.5E3, which numskel has
+// checked.
+func parseQuantity(s string) quantity {
+	var q quantity
+	s = strings.ToUpper(s)
+	if s[0] == '+' || s[0] == '-' {
+		q.neg = s[0] == '-'
+		s = s[1:]
+	}
+	mantissa, exponent, _ := strings.Cut(s, "E")
+	integer, fraction, _ := strings.Cut(mantissa, ".")
+	digits := strings.TrimLeft(integer+fraction, "0")
+	q.point = len(digits) - len(fraction)
+	e := 0
+	if exponent != "" {
+		sign := 1
+		if exponent[0] == '+' || exponent[0] == '-' {
+			if exponent[0] == '-' {
+				sign = -1
+			}
+			exponent = exponent[1:]
+		}
+		for i := 0; i < len(exponent) && e < 1<<20; i++ {
+			e = e*10 + int(exponent[i]-'0')
+		}
+		e *= sign
+	}
+	q.point += e
+	if len(digits) > len(q.digits) {
+		// More digits than a scale may have, which the caller rejects.
+		q.n = len(digits)
+		return q
+	}
+	q.n = copy(q.digits[:], digits)
+	q.trim()
+	return q
+}
+
+// digit returns the digit i of q, or '0' outside its digits.
+func (q *quantity) digit(i int) byte {
+	if i < 0 || i >= q.n {
+		return '0'
+	}
+	return q.digits[i]
+}
+
+// magnitude returns the power of 10 of the first digit of q, or 0 for 0.
+func (q *quantity) magnitude() int {
+	if q.n == 0 {
+		return 0
+	}
+	return q.point - 1
+}
+
+// shift multiplies q by 10^k.
+func (q *quantity) shift(k int) {
+	if q.n > 0 {
+		q.point += k
+	}
+}
+
+func (q *quantity) trim() {
+	for q.n > 0 && q.digits[q.n-1] == '0' {
+		q.n--
+	}
+	if q.n == 0 {
+		q.point = 0
+	}
+}
+
+// The sections of the dropped digits of a rounding, as roundingutils::Section.
+const (
+	sectionLower = iota
+	sectionMidpoint
+	sectionUpper
+)
+
+// roundDown reports whether a number rounds toward 0 by the mode,
+// as getRoundingDirection.
+func roundDown(mode numskel.RoundingMode, even, neg bool, section int) bool {
+	switch mode {
+	case numskel.Up:
+		return false
+	case numskel.Down:
+		return true
+	case numskel.Ceiling:
+		return neg
+	case numskel.Floor:
+		return !neg
+	}
+	if section != sectionMidpoint {
+		return section == sectionLower
+	}
+	switch mode {
+	case numskel.HalfUp:
+		return false
+	case numskel.HalfDown:
+		return true
+	case numskel.HalfOdd:
+		return !even
+	case numskel.HalfCeiling:
+		return neg
+	case numskel.HalfFloor:
+		return !neg
+	}
+	return even
+}
+
+// round rounds q to a multiple of 10^mag by the mode, as roundToMagnitude.
+func (q *quantity) round(mag int, mode numskel.RoundingMode) {
+	keep := q.point - mag
+	if q.n == 0 || keep >= q.n {
+		return
+	}
+	section := sectionLower
+	if keep >= 0 {
+		switch c := q.digits[keep]; {
+		case c > '5' || c == '5' && keep+1 < q.n:
+			section = sectionUpper
+		case c == '5':
+			section = sectionMidpoint
+		}
+	}
+	even := keep <= 0 || q.digits[keep-1]&1 == 0
+	down := roundDown(mode, even, q.neg, section)
+	if keep <= 0 {
+		q.n, q.point = 0, mag
+	} else {
+		q.n = keep
+	}
+	if !down {
+		q.increment(mag)
+	}
+	q.trim()
+}
+
+// increment adds 10^mag to q, whose last digit has at least that magnitude.
+func (q *quantity) increment(mag int) {
+	if q.n == 0 {
+		q.digits[0], q.n, q.point = '1', 1, mag+1
+		return
+	}
+	for q.point-q.n > mag {
+		q.digits[q.n] = '0'
+		q.n++
+	}
+	i := q.n - 1
+	for i >= 0 && q.digits[i] == '9' {
+		q.digits[i] = '0'
+		i--
+	}
+	if i >= 0 {
+		q.digits[i]++
+		return
+	}
+	copy(q.digits[1:q.n+1], q.digits[:q.n])
+	q.digits[0] = '1'
+	q.n++
+	q.point++
+}
+
+// roundIncrement rounds q to a multiple of m × 10^k by the mode, as ICU does:
+// by dividing, rounding to an integer and multiplying, each to 34 digits.
+func (q *quantity) roundIncrement(m uint64, k int, mode numskel.RoundingMode) {
+	if m == 1 {
+		q.round(k, mode)
+		return
+	}
+	q.shift(-k)
+	q.divide(m)
+	q.round(0, mode)
+	q.multiplyUint(m)
+	q.shift(k)
+}
+
+// divide divides q by m, rounding half to even to 34 digits as decNumber does.
+func (q *quantity) divide(m uint64) {
+	if q.n == 0 {
+		return
+	}
+	var out [precisionDigits + 1]byte
+	n, first, j := 0, 0, 0
+	var r uint64
+	for ; ; j++ {
+		r = r*10 + uint64(q.digit(j)-'0')
+		d := r / m
+		r -= d * m
+		if n == 0 && d == 0 {
+			continue
+		}
+		if n == 0 {
+			first = j
+		}
+		out[n] = byte('0' + d)
+		n++
+		if n == len(out) || j >= q.n-1 && r == 0 {
+			break
+		}
+	}
+	point := q.point - first
+	if n == len(out) {
+		// Round half to even with the dropped digit and what follows it:
+		// a remainder, or the last digit of q, which isn't 0.
+		n--
+		c, sticky := out[n], r != 0 || j < q.n-1
+		up := c > '5' || c == '5' && (sticky || out[n-1]&1 == 1)
+		copy(q.digits[:], out[:n])
+		q.n, q.point = n, point
+		if up {
+			q.increment(point - n)
+		}
+	} else {
+		q.n = copy(q.digits[:], out[:n])
+		q.point = point
+	}
+	q.trim()
+}
+
+// multiplyUint multiplies q by m, rounding half to even to 34 digits.
+func (q *quantity) multiplyUint(m uint64) {
+	if q.n == 0 {
+		return
+	}
+	var out [len(q.digits)]byte
+	i := len(out)
+	var carry uint64
+	for j := q.n - 1; j >= 0; j-- {
+		carry += uint64(q.digits[j]-'0') * m
+		i--
+		out[i] = byte('0' + carry%10)
+		carry /= 10
+	}
+	for carry > 0 {
+		i--
+		out[i] = byte('0' + carry%10)
+		carry /= 10
+	}
+	q.point += len(out) - i - q.n
+	q.n = copy(q.digits[:], out[i:])
+	q.trim()
+	q.roundDigits()
+}
+
+// multiply multiplies q by m, as Scale::applyTo: a product of more than 34 digits,
+// which decNumber rounds, leaves q as it is.
+func (q *quantity) multiply(m *quantity) {
+	// As in ICU, zero keeps its sign.
+	if q.n == 0 {
+		return
+	}
+	if m.n == 0 {
+		q.neg = q.neg != m.neg
+		q.n, q.point = 0, 0
+		return
+	}
+	q.trim()
+	var prod [len(q.digits) + precisionDigits]int
+	for i := q.n - 1; i >= 0; i-- {
+		for j := m.n - 1; j >= 0; j-- {
+			prod[i+j+1] += int(q.digits[i]-'0') * int(m.digits[j]-'0')
+		}
+	}
+	n := q.n + m.n
+	for i := n - 1; i > 0; i-- {
+		prod[i-1] += prod[i] / 10
+		prod[i] %= 10
+	}
+	start := 0
+	if prod[0] == 0 {
+		start = 1
+	}
+	if n-start > precisionDigits {
+		return
+	}
+	q.neg = q.neg != m.neg
+	q.point += m.point - start
+	q.n = n - start
+	for i := range q.n {
+		q.digits[i] = byte('0' + prod[start+i])
+	}
+	q.trim()
+}
+
+func (q *quantity) roundDigits() {
+	if q.n > precisionDigits {
+		q.round(q.point-precisionDigits, numskel.HalfEven)
+	}
+}
+
+// truncate removes the integer digits of q from the power of 10 maxInt up,
+// as applyMaxInteger.
+func (q *quantity) truncate(maxInt int) {
+	if q.n == 0 || q.point <= maxInt {
+		return
+	}
+	drop := q.point - maxInt
+	if drop >= q.n {
+		q.n, q.point = 0, 0
+		return
+	}
+	copy(q.digits[:], q.digits[drop:q.n])
+	q.n -= drop
+	q.point = maxInt
+	for q.n > 0 && q.digits[0] == '0' {
+		copy(q.digits[:], q.digits[1:q.n])
+		q.n--
+		q.point--
+	}
+	q.trim()
+}
+
+// int64 returns the integer q, with its last 18 integer digits, as toLong(true).
+func (q *quantity) int64() int64 {
+	var i int64
+	for j := max(q.point-18, 0); j < q.point; j++ {
+		i = i*10 + int64(q.digit(j)-'0')
+	}
+	if q.neg {
+		return -i
+	}
+	return i
+}
+
+// operands returns the operands of q × 10^exponent with v fraction digits
+// before the exponent applies.
+func (q *quantity) operands(v int) plural.Operands {
+	o := plural.Operands{C: q.exponent}
+	point := q.point + q.exponent
+	for j := max(point-18, 0); j < point; j++ {
+		o.I = o.I*10 + uint64(q.digit(j)-'0')
+	}
+	if point > 18 {
+		o.I += pow18
+	}
+	o.V = max(v-q.exponent, 0)
+	for j := range o.V {
+		if o.F > pow18 {
+			break
+		}
+		o.F = o.F*10 + uint64(q.digit(point+j)-'0')
+	}
+	o.T = o.F
+	for o.T > 0 && o.T%10 == 0 {
+		o.T /= 10
+	}
+	return o
+}
+
+// skeletonData is the data of a locale in a numbering system that only skeletons
+// use.
+type skeletonData struct {
+	symbols     uint16    // In [skeletonSymbols].
+	patterns    [4]uint16 // Decimal, percent, currency and accounting, in [skeletonPatterns].
+	compact     [3]uint16 // Short, long and currency, in [compactSets].
+	currencies  uint16    // In [currencyPatterns].
+	minGrouping uint8
+	zero        rune
+}
+
+type symbols struct {
+	decimal, group, currencyDecimal, currencyGroup string
+	percent, perMille, plus, minus, exponential    string
+	infinity, nan                                  string
+}
+
+// currencyPattern overrides the pattern, an index in [skeletonPatterns], and the
+// separators of a locale for the currency code.
+type currencyPattern struct {
+	code           string
+	pattern        uint16
+	decimal, group string
+}
+
+// compactEntry is the index in [compactPatterns] of the compact pattern of a power
+// of 10 and a plural form. The entries of a set in [compactSets] run from its
+// start to that of the next.
+type compactEntry struct {
+	magnitude, plural uint8
+	pattern           uint16
+}
+
+// text is the offset of a string in [compactText], with its length
+// in the low textLengthBits bits.
+type text uint32
+
+const textLengthBits = 8
+
+func (t text) String() string {
+	return compactText[t>>textLengthBits : t>>textLengthBits+t&(1<<textLengthBits-1)]
+}

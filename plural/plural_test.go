@@ -173,6 +173,14 @@ func TestLocaleFuncs(t *testing.T) {
 	// arb is Standard Arabic, which CLDR replaces by its macrolanguage ar.
 	f(t, "arb", "0", plural.Zero, plural.Other)
 	f(t, "swh", "1", plural.One, plural.Other)
+
+	// As in ICU, a negative exponent, as of 1.2345E-2, is many in Spanish,
+	// and in French, though i = 0 is one there: ICU tests many first.
+	o := plural.Operands{V: 6, F: 12345, T: 12345, C: -2}
+	for _, id := range [...]string{"es", "fr"} {
+		cardinal, _ := plural.LocaleFuncs(locale.MustParse(id))
+		test.RequireEqual(t, plural.Many, cardinal(o), id)
+	}
 }
 
 // TestParseOperands ensures that ParseOperands returns the operands of TR35's examples.

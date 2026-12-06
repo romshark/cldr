@@ -156,7 +156,7 @@ func TestCompile(t *testing.T) {
 	f(t, "t != 0 and i = 0,1", "o.T != 0 && (o.I == 0 || o.I == 1)")
 	f(t, "i = 0 or n = 1", "o.I == 0 ||\no.F == 0 && o.I == 1")
 	f(t, "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
-		"o.C == 0 && o.I != 0 && o.I%1000000 == 0 && o.V == 0 ||\no.C > 5")
+		"o.C == 0 && o.I != 0 && o.I%1000000 == 0 && o.V == 0 ||\n(o.C < 0 || o.C > 5)")
 	f(t, "c = 5", "o.C == 5")
 }
 

@@ -16,13 +16,13 @@
 //     with their status, such as deprecated, as [string ranges].
 //     cldr-json lacks it.
 //   - currencyData.json, from cldr-core/supplemental of [cldr-json],
-//     holds the fraction digits of the currencies. Gencurrency ignores
-//     those for cash, which package currency doesn't support.
+//     holds the fraction digits of the currencies, and their cash rounding.
 //   - currencies.json holds the English names of the currencies and,
-//     for each locale, the symbols and narrow symbols that differ from those
-//     of its parent by truncation, such as en for en-IN. An empty narrow
-//     symbol means none. It is extracted from the folder cldr-numbers-full/main
-//     of cldr-json, where each locale has all of its symbols, inherited or not.
+//     for each locale, the symbols and narrow, formal and variant symbols
+//     that differ from those of its parent by truncation, such as en for en-IN.
+//     An empty symbol other than the first means none. It is extracted from
+//     the folder cldr-numbers-full/main of cldr-json, where each locale has all
+//     of its symbols, inherited or not.
 //
 // # Output
 //
@@ -31,11 +31,16 @@
 //   - a variable for each currency in use, such as USD, and XXX.
 //   - codes, the codes of every status, XXX first, and digits,
 //     their fraction digits.
+//   - cashRoundings, the cash rounding of the currencies whose rounding in cash
+//     differs.
 //   - symbolNames, the text of the symbols, each once.
 //   - rootSymbols and rootNarrowSymbols, the symbols of the root locale by code.
 //   - symbols and narrowSymbols, the symbols of the other locales that differ
 //     from those they inherit through [Tag.Parent], such as en-001 for en-IN.
 //     A symbol is the offset and length of its text in symbolNames.
+//   - formalSymbols and variantSymbols, the few formal and variant symbols
+//     that differ from those inherited, with the index of their locale
+//     in locales, or root.
 //   - locales, which holds the range of each locale in symbols and
 //     narrowSymbols, and the index of its nearest parent there.
 //   - localeIDs, a table of the tags of the locales, in the canonical form
@@ -43,9 +48,10 @@
 //     tags take one lookup, localeIDs also holds the likely region of each locale
 //     without one, such as en-US for en.
 //
-// Gencurrency fails on invalid or inconsistent data, on rounding increments,
-// which package currency doesn't support, and on a locale without the narrow
-// symbol of its parent, which package currency can't express.
+// Gencurrency fails on invalid or inconsistent data, on rounding increments
+// other than for cash, which package currency doesn't support, and on a locale
+// without the narrow, formal or variant symbol of its parent, which package
+// currency can't express.
 //
 // # Tests
 //
@@ -63,8 +69,11 @@
 //	cd cldr-numbers-full/main
 //	jq -n --indent 4 '[inputs.main | to_entries[]] | from_entries
 //	  | map_values(.numbers.currencies) as $all
-//	  | def symbols($l): $all[$l] | with_entries(.key as $c | .value
-//	      |= {symbol: (.symbol // $c), narrow: (.["symbol-alt-narrow"] // "")});
+//	  | def none($c): {symbol: $c, narrow: "", formal: "", variant: ""};
+//	    def symbols($l): $all[$l] | with_entries(.key as $c | .value
+//	      |= {symbol: (.symbol // $c), narrow: (.["symbol-alt-narrow"] // ""),
+//	        formal: (.["symbol-alt-formal"] // ""),
+//	        variant: (.["symbol-alt-variant"] // "")});
 //	    def parent: (if test("-") then sub("-[^-]*$"; "") else "und" end)
 //	      | if $all[.] then . else parent end;
 //	  {
@@ -72,8 +81,8 @@
 //	    symbols: ($all | keys | map(. as $l | symbols($l) as $s
 //	      | (if $l == "und" then {} else symbols($l | parent) end) as $p
 //	      | {key: $l, value: ([$s, $p] | add | keys | map(. as $c
-//	        | {key: $c, value: ($s[$c] // {symbol: $c, narrow: ""} | with_entries(
-//	          select(.value != ($p[$c] // {symbol: $c, narrow: ""})[.key])))})
+//	        | {key: $c, value: ($s[$c] // none($c) | with_entries(
+//	          select(.value != ($p[$c] // none($c))[.key])))})
 //	        | from_entries | with_entries(select(.value != {})))})
 //	      | from_entries)
 //	  }' */currencies.json > currencies.json

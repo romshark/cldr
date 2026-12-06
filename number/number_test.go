@@ -29,6 +29,7 @@ func TestDecimal(t *testing.T) {
 	f(t, "en", 0.0015, "0.002")
 	f(t, "en", math.Copysign(0, -1), "-0")
 	f(t, "en", math.NaN(), "NaN")
+	f(t, "en", math.Copysign(math.NaN(), -1), "-NaN")
 	f(t, "en", math.Inf(1), "∞")
 	f(t, "en", math.Inf(-1), "-∞")
 	f(t, "en", 1e21, "1,000,000,000,000,000,000,000")
@@ -53,8 +54,52 @@ func TestDecimal(t *testing.T) {
 	f(t, "und", 1234.5, "1,234.5")
 	f(t, "de-CH-u-co-phonebk", 1234.5, "1'234.5")
 	f(t, "de-CH-1901", 1234.5, "1'234.5")
-	// Decimal ignores the keyword nu. ICU writes ١٬٢٣٤.
-	f(t, "en-u-nu-arab", 1234, "1,234")
+	f(t, "en-u-nu-arab", 1234, "١٬٢٣٤")
+}
+
+// TestNumberingSystem ensures that [Decimal], [Percent] and [Currency] take
+// the numbering system of the keyword nu as ICU does: with the symbols
+// of the locale in that system, or else of the root locale, or else in latn.
+func TestNumberingSystem(t *testing.T) {
+	f := func(t *testing.T, tag string, x float64, expect string) {
+		t.Helper()
+		s, _ := Decimal(locale.MustParse(tag)).FormatFloat(x)
+		test.RequireEqual(t, expect, s, "%s %v", tag, x)
+	}
+
+	f(t, "en-u-nu-arab", -1234.5, "\u061c-١٬٢٣٤٫٥")
+	f(t, "de-u-nu-arab", -1234.5, "\u061c-١٬٢٣٤٫٥")
+	f(t, "en-u-nu-arabext", -1234.5, "\u200e-\u200e۱٬۲۳۴٫۵")
+	f(t, "ur-IN-u-nu-arabext", -1234.5, "\u200e-\u200e۱٬۲۳۴٫۵")
+	f(t, "en-u-nu-thai", -1234.5, "-๑,๒๓๔.๕")
+	f(t, "de-u-nu-thai", -1234.5, "-๑.๒๓๔,๕")
+	f(t, "en-u-nu-mymr", 1234.5, "၁,၂၃၄.၅")
+	f(t, "my-u-nu-latn", 1234.5, "1,234.5")
+	f(t, "ar-EG-u-nu-latn", -1234.5, "\u200e-1,234.5")
+	f(t, "fa-u-nu-latn", -1234.5, "\u200e\u22121,234.5")
+	f(t, "en-u-nu-arab", math.NaN(), "NaN")
+	// hanidec has the digit 〇, outside the run 一 to 九.
+	f(t, "zh-u-nu-hanidec", 1203.5, "一,二〇三.五")
+	// Algorithmic numbering systems take latn.
+	f(t, "en-u-nu-roman", 12, "12")
+	f(t, "ja-u-nu-traditio", 12, "12")
+	f(t, "ta-u-nu-traditio", 1234.5, "1,234.5")
+	// The keywords native, traditio and finance fall back to default.
+	f(t, "ar-u-nu-native", -1234.5, "\u061c-١٬٢٣٤٫٥")
+	f(t, "hi-u-nu-native", 1234.5, "१,२३४.५")
+	f(t, "en-u-nu-native", 1234.5, "1,234.5")
+	f(t, "ar-EG-u-nu-default", 1234.5, "١٬٢٣٤٫٥")
+	f(t, "ar-u-nu-finance", 1234.5, "1,234.5")
+	// ICU fails on an unknown numbering system.
+	f(t, "en-u-nu-xyz", 1234.5, "1,234.5")
+
+	s, _ := Percent(locale.MustParse("en-u-nu-arab")).FormatFloat(-0.125)
+	test.RequireEqual(t, "\u061c-١٢٪\u061c", s)
+	s, _ = Currency(locale.MustParse("en-u-nu-arab"), currency.USD).FormatFloat(-1234.5)
+	test.RequireEqual(t, "\u061c-١٬٢٣٤٫٥٠\u00a0$", s)
+	// The digits of hanidec take no currency spacing.
+	s, _ = Currency(locale.MustParse("en-AU-u-nu-hanidec"), currency.EUR).FormatFloat(-1234.5)
+	test.RequireEqual(t, "-EUR一,二三四.五〇", s)
 }
 
 // TestPercent ensures that [Percent] formats numbers multiplied by 100 as ICU does.
@@ -151,16 +196,16 @@ func TestCurrency(t *testing.T) {
 // of [Format.WithSymbol] from a digit next to it, unless the character
 // of the symbol next to the digit is a symbol or a separator.
 func TestWithSymbol(t *testing.T) {
-	prefix := newFormat(&format{
+	prefix := formatOf(&format{
 		posPrefix: "¤", negPrefix: "-¤", decimal: ".", nan: "NaN", zero: '0',
 		currency: true, minInt: 1,
 	})
-	suffix := newFormat(&format{
+	suffix := formatOf(&format{
 		posSuffix: "¤", negPrefix: "-", negSuffix: "¤",
 		decimal: ".", nan: "NaN", zero: '0', currency: true, minInt: 1,
 	})
 	// fraction has no integer digits next to the prefix.
-	fraction := newFormat(&format{
+	fraction := formatOf(&format{
 		posPrefix: "¤", negPrefix: "-¤", decimal: ".", zero: '0',
 		currency: true, layout: newLayout(2, 2, 0, 0, 0),
 	})
@@ -193,6 +238,8 @@ func TestWithSymbol(t *testing.T) {
 	f(t, Percent(en), "CAD", 0.05, "5%")
 	f(t, Format{}, "CAD", 5, "5")
 }
+
+func formatOf(f *format) Format { return Format{f: f, layout: f.layout} }
 
 // TestASCIISymbols ensures that asciiSymbols has the ASCII symbols and separators.
 func TestASCIISymbols(t *testing.T) {
@@ -404,24 +451,28 @@ func TestOperands(t *testing.T) {
 }
 
 // TestAllocs ensures that [Decimal], [Percent], [Currency] and the Append methods
-// of [Format] don't allocate if dst has room.
+// of [Format] don't allocate if dst has room, with the keyword nu or not.
 func TestAllocs(t *testing.T) {
-	tag := locale.MustParse("ar-EG")
-	var buf [64]byte
-	allocs := testing.AllocsPerRun(100, func() {
-		f := Decimal(tag)
-		_, _ = f.AppendFloat(buf[:0], -1234567.891)
-		_, _ = f.AppendInt(buf[:0], math.MinInt64)
-		_, _ = f.AppendUint(buf[:0], math.MaxUint64)
-		_, _ = Percent(tag).AppendFloat(buf[:0], 0.25)
-		_, _ = Currency(tag, currency.EGP).AppendFloat(buf[:0], -1234.5)
-		_, _ = f.Append(buf[:0], float32(-1234.5))
-		_, _ = f.Append(buf[:0], int8(-128))
-	})
-	test.RequireEqual(t, 0.0, allocs)
+	// th has no data of thai, whose digits replace those of latn.
+	for _, s := range [...]string{"ar-EG", "en-u-nu-arab", "th-u-nu-thai"} {
+		tag := locale.MustParse(s)
+		var buf [128]byte
+		allocs := testing.AllocsPerRun(100, func() {
+			f := Decimal(tag)
+			_, _ = f.AppendFloat(buf[:0], -1234567.891)
+			_, _ = f.AppendInt(buf[:0], math.MinInt64)
+			_, _ = f.AppendUint(buf[:0], math.MaxUint64)
+			_, _ = Percent(tag).AppendFloat(buf[:0], 0.25)
+			_, _ = Currency(tag, currency.EGP).AppendFloat(buf[:0], -1234.5)
+			_, _ = f.Append(buf[:0], float32(-1234.5))
+			_, _ = f.Append(buf[:0], int8(-128))
+		})
+		test.RequireEqual(t, 0.0, allocs, s)
+	}
 	// The string allocates.
+	tag := locale.MustParse("ar-EG")
 	var s string
-	allocs = testing.AllocsPerRun(100, func() { s, _ = Decimal(tag).FormatFloat(1234.5) })
+	allocs := testing.AllocsPerRun(100, func() { s, _ = Decimal(tag).FormatFloat(1234.5) })
 	test.RequireEqual(t, 1.0, allocs)
 	test.RequireEqual(t, "١٬٢٣٤٫٥", s)
 	allocs = testing.AllocsPerRun(100, func() { s, _ = Decimal(tag).Format(1234) })

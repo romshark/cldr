@@ -40,6 +40,19 @@ func (t symbolText) String() string {
 // and the index in [locales] of its nearest parent with symbols, or [root].
 type localeSymbols struct{ start, end, narrowStart, narrowEnd, parent uint16 }
 
+// altSymbol is a formal or variant symbol of the currency at index code
+// in the locale at index locale in [locales], or [root].
+type altSymbol struct {
+	locale, code uint16
+	text         symbolText
+}
+
+// cashRounding holds the cash rounding of the currency at index code.
+type cashRounding struct {
+	code              uint16
+	digits, increment uint8
+}
+
 // root stands for the root locale in [locales] and [localesByID].
 // [rootSymbols] and [rootNarrowSymbols] hold its symbols by code.
 const root = 1<<16 - 1
@@ -107,6 +120,21 @@ func (c Code) AppendText(b []byte) ([]byte, error) {
 // such as 2 for USD and 0 for JPY.
 func (c Code) Digits() int { return int(digits[c.index] - '0') }
 
+// CashRounding returns how amounts of c in cash round: to digits fraction digits
+// and to multiples of increment in units of the last digit, 0 for none.
+// For most currencies it returns [Code.Digits] and 0:
+//
+//	currency.CHF.CashRounding() // 2, 5: to multiples of 0.05
+//	currency.SEK.CashRounding() // 0, 0
+func (c Code) CashRounding() (digits, increment int) {
+	for _, r := range cashRoundings {
+		if r.code == c.index {
+			return int(r.digits), int(r.increment)
+		}
+	}
+	return c.Digits(), 0
+}
+
 // Symbol returns the symbol of c in the locale of tag, or the code if it has none:
 //
 //	currency.USD.Symbol(locale.MustParse("en"))    // $
@@ -129,6 +157,39 @@ func (c Code) NarrowSymbol(tag locale.Tag) string {
 		return s
 	}
 	return c.Symbol(tag)
+}
+
+// FormalSymbol returns the formal symbol of c in the locale of tag,
+// or [Code.Symbol] if it has none:
+//
+//	currency.TWD.Symbol(locale.MustParse("zh-Hant"))       // $
+//	currency.TWD.FormalSymbol(locale.MustParse("zh-Hant")) // NT$
+func (c Code) FormalSymbol(tag locale.Tag) string {
+	return c.findAlt(tag, formalSymbols[:])
+}
+
+// VariantSymbol returns the variant symbol of c in the locale of tag,
+// or [Code.Symbol] if it has none:
+//
+//	currency.TRY.VariantSymbol(locale.MustParse("en")) // TL
+//	currency.TRY.VariantSymbol(locale.MustParse("fr")) // LT
+func (c Code) VariantSymbol(tag locale.Tag) string {
+	return c.findAlt(tag, variantSymbols[:])
+}
+
+// findAlt returns the symbol of c in list of the locale of tag or its nearest
+// parent with one, or [Code.Symbol].
+func (c Code) findAlt(tag locale.Tag, list []altSymbol) string {
+	for i := lookup(tag); ; i = locales[i].parent {
+		for _, s := range list {
+			if s.locale == i && s.code == c.index {
+				return s.text.String()
+			}
+		}
+		if i == root {
+			return c.Symbol(tag)
+		}
+	}
 }
 
 // find returns the symbol or narrow symbol of c in the locale of tag

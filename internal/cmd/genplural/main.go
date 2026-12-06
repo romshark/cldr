@@ -71,6 +71,11 @@ var categories = [...]struct{ name, identifier string }{
 	{"many", "Many"},
 }
 
+// icuOrder lists the indexes of categories in alphabetical order, in which ICU tests
+// their rules. A number with a negative exponent, such as 1.2E-3 in fr, can match
+// both many and one, and ICU picks many.
+var icuOrder = [...]int{3, 4, 1, 2, 0}
+
 // ruleSet holds the conditions of the plural categories in the order of [categories],
 // with "" for a category the rules lack. Other is the category of the remaining numbers.
 type ruleSet [len(categories)]string
@@ -263,7 +268,8 @@ func writeFunc(writef func(format string, args ...any), name string, s ruleSet) 
 		}
 	}
 	writef("func %s(o Operands) string {\n", name)
-	for i, c := range categories {
+	for _, i := range icuOrder {
+		c := categories[i]
 		if s[i] == "" {
 			continue
 		}
@@ -486,8 +492,8 @@ func rangeList(x, list string) (in, notIn string, err error) {
 		switch {
 		case a > b:
 			return "", "", fmt.Errorf("%w: %q", errRange, item)
-		case a == 0:
-			// Operands are never negative.
+		case a == 0 && !strings.HasPrefix(x, "o.C"):
+			// The operands but the exponent are never negative.
 			ins[i] = x + " <= " + high
 			notIns[i] = x + " > " + high
 		default:

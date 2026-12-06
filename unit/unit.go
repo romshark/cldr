@@ -3,6 +3,7 @@ package unit
 import (
 	"errors"
 	"fmt"
+	"math"
 	"math/bits"
 	"slices"
 	"strings"
@@ -75,6 +76,9 @@ type Format struct {
 	// per is the denominator's per unit pattern, such as {0}/s, or else
 	// the locale's compound pattern, such as {0}/{1}, with {1} from perName.
 	per, perName text
+	// plain, for a skeleton in compact notation, is its format without it, whose
+	// operands select the pattern, as in ICU.
+	plain *number.Format
 }
 
 // text is the offset of a string in [texts], with its length
@@ -242,7 +246,12 @@ func (f Format) Name() string {
 func (f Format) Append[T number.Value](dst []byte, x T) ([]byte, plural.Operands) {
 	var buf [64]byte
 	num, o := f.num.Append(buf[:0], x)
-	return f.append(dst, num, o), o
+	po := o
+	if f.plain != nil {
+		var buf [64]byte
+		_, po = f.plain.Append(buf[:0], x)
+	}
+	return f.append(dst, num, po, special(float64(x))), o
 }
 
 // AppendFloat is like [Format.FormatFloat],
@@ -250,7 +259,12 @@ func (f Format) Append[T number.Value](dst []byte, x T) ([]byte, plural.Operands
 func (f Format) AppendFloat(dst []byte, x float64) ([]byte, plural.Operands) {
 	var buf [64]byte
 	num, o := f.num.AppendFloat(buf[:0], x)
-	return f.append(dst, num, o), o
+	po := o
+	if f.plain != nil {
+		var buf [64]byte
+		_, po = f.plain.AppendFloat(buf[:0], x)
+	}
+	return f.append(dst, num, po, special(x)), o
 }
 
 // AppendInt is like [Format.FormatInt],
@@ -258,7 +272,12 @@ func (f Format) AppendFloat(dst []byte, x float64) ([]byte, plural.Operands) {
 func (f Format) AppendInt(dst []byte, x int64) ([]byte, plural.Operands) {
 	var buf [64]byte
 	num, o := f.num.AppendInt(buf[:0], x)
-	return f.append(dst, num, o), o
+	po := o
+	if f.plain != nil {
+		var buf [64]byte
+		_, po = f.plain.AppendInt(buf[:0], x)
+	}
+	return f.append(dst, num, po, false), o
 }
 
 // AppendUint is like [Format.FormatUint],
@@ -266,7 +285,12 @@ func (f Format) AppendInt(dst []byte, x int64) ([]byte, plural.Operands) {
 func (f Format) AppendUint(dst []byte, x uint64) ([]byte, plural.Operands) {
 	var buf [64]byte
 	num, o := f.num.AppendUint(buf[:0], x)
-	return f.append(dst, num, o), o
+	po := o
+	if f.plain != nil {
+		var buf [64]byte
+		_, po = f.plain.AppendUint(buf[:0], x)
+	}
+	return f.append(dst, num, po, false), o
 }
 
 // Format returns x in format f and the [plural.Operands] of x as written.
@@ -310,8 +334,11 @@ func (f Format) FormatUint(x uint64) (string, plural.Operands) {
 	return string(b), o
 }
 
-func (f Format) append(dst, num []byte, o plural.Operands) []byte {
-	p := f.pattern(o)
+func special(x float64) bool { return math.IsNaN(x) || math.IsInf(x, 0) }
+
+// append appends num in the pattern for o, or for NaN and the infinities if special.
+func (f Format) append(dst, num []byte, o plural.Operands, special bool) []byte {
+	p := f.pattern(o, special)
 	if f.per == 0 {
 		return appendArg(dst, p, num)
 	}
@@ -319,12 +346,13 @@ func (f Format) append(dst, num []byte, o plural.Operands) []byte {
 }
 
 // pattern returns the pattern of the plural category of o, or else that of other.
-func (f Format) pattern(o plural.Operands) string {
+// As in ICU, NaN and the infinities, if special, take other.
+func (f Format) pattern(o plural.Operands, special bool) string {
 	if f.patterns[otherField-zeroField] == 0 {
 		return "{0}" // No unit.
 	}
 	i := otherField - zeroField
-	if f.cardinal != nil {
+	if f.cardinal != nil && !special {
 		switch f.cardinal(o) {
 		case plural.Zero:
 			i = 0

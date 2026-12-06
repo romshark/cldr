@@ -13,6 +13,7 @@ import (
 // n of N, which is I plus F divided by 10 to the power of V.
 // A compact decimal exponent C shifts the decimal point of N to the right
 // before the other operands are taken, so 1.2c6 has I 1200000 and C 6.
+// In scientific notation, C is the exponent, negative for 1.2E-3.
 // A non-negative integer x has the operands Operands{I: x}.
 // [ParseOperands] returns the operands of a source number with fraction digits.
 //

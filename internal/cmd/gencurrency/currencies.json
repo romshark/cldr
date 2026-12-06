@@ -330,6 +330,9 @@
             "RON": {
                 "narrow": "leu"
             },
+            "RUB": {
+                "variant": "₽"
+            },
             "THB": {
                 "symbol": "฿"
             },
@@ -636,6 +639,9 @@
             "PLN": {
                 "narrow": "PLN"
             },
+            "RUB": {
+                "variant": "₽"
+            },
             "SEK": {
                 "narrow": "SEK"
             },
@@ -676,6 +682,9 @@
             }
         },
         "az-Cyrl": {
+            "AZN": {
+                "variant": "ман."
+            },
             "BYN": {
                 "narrow": ""
             },
@@ -1843,7 +1852,8 @@
                 "symbol": "ति.एन.दि"
             },
             "TRY": {
-                "symbol": "ति.आर.वाई"
+                "symbol": "ति.आर.वाई",
+                "variant": "ति.एल"
             },
             "TTD": {
                 "symbol": "ति.ति.डि"
@@ -3717,6 +3727,9 @@
             "PKR": {
                 "narrow": "₨"
             },
+            "TRY": {
+                "variant": "TRY"
+            },
             "TWD": {
                 "symbol": "TWD"
             },
@@ -4602,6 +4615,9 @@
             "PHP": {
                 "symbol": "PHP"
             },
+            "RUB": {
+                "variant": "₽"
+            },
             "THB": {
                 "symbol": "฿"
             },
@@ -5216,6 +5232,9 @@
             "TOP": {
                 "narrow": "$T"
             },
+            "TRY": {
+                "variant": "LT"
+            },
             "TTD": {
                 "symbol": "$TT"
             },
@@ -5338,6 +5357,9 @@
             },
             "SRD": {
                 "symbol": "SRD"
+            },
+            "TRY": {
+                "variant": "TL"
             },
             "TTD": {
                 "symbol": "TTD"
@@ -5647,6 +5669,9 @@
             "PHP": {
                 "symbol": "PHP"
             },
+            "RUB": {
+                "variant": "₽"
+            },
             "THB": {
                 "symbol": "฿"
             },
@@ -5660,6 +5685,9 @@
         "hi": {
             "BYN": {
                 "narrow": "р."
+            },
+            "GEL": {
+                "variant": "ლ"
             },
             "PHP": {
                 "symbol": "PHP"
@@ -5680,6 +5708,9 @@
         "hi-Latn": {
             "BYN": {
                 "narrow": ""
+            },
+            "GEL": {
+                "variant": ""
             },
             "PHP": {
                 "symbol": "₱"
@@ -5850,7 +5881,8 @@
         },
         "hy": {
             "AMD": {
-                "symbol": "֏"
+                "symbol": "֏",
+                "variant": "դր."
             },
             "BYN": {
                 "narrow": "р."
@@ -6042,6 +6074,9 @@
             },
             "RON": {
                 "narrow": "レイ"
+            },
+            "SAR": {
+                "variant": "SR"
             },
             "USD": {
                 "symbol": "$"
@@ -6562,6 +6597,9 @@
             "BYN": {
                 "narrow": "р."
             },
+            "GEL": {
+                "variant": "ລາຣີ"
+            },
             "LAK": {
                 "symbol": "₭"
             },
@@ -6645,7 +6683,8 @@
                 "narrow": "Gs"
             },
             "RUB": {
-                "narrow": "rb"
+                "narrow": "rb",
+                "variant": "₽"
             },
             "TWD": {
                 "symbol": "TWD"
@@ -6833,6 +6872,9 @@
             "PHP": {
                 "symbol": "PHP"
             },
+            "RUB": {
+                "variant": "₽"
+            },
             "SEK": {
                 "narrow": "кр"
             },
@@ -6853,6 +6895,9 @@
         },
         "mni-Beng": {},
         "mr": {
+            "GEL": {
+                "variant": "[₾]"
+            },
             "PHP": {
                 "symbol": "PHP"
             },
@@ -7040,7 +7085,8 @@
             },
             "NPR": {
                 "symbol": "नेरू",
-                "narrow": "रू"
+                "narrow": "रू",
+                "variant": "Rs"
             },
             "PHP": {
                 "symbol": "PHP"
@@ -7062,6 +7108,9 @@
             },
             "FJD": {
                 "symbol": "FJ$"
+            },
+            "GEL": {
+                "variant": "ლ"
             },
             "PHP": {
                 "symbol": "PHP"
@@ -7699,7 +7748,8 @@
                 "symbol": "ߕߏߔ"
             },
             "TRY": {
-                "symbol": "ߕߎߟ"
+                "symbol": "ߕߎߟ",
+                "variant": "ߟߕ"
             },
             "TTD": {
                 "symbol": "ߕߕߘ"
@@ -8257,7 +8307,8 @@
                 "narrow": "NT$"
             },
             "UAH": {
-                "symbol": "₴"
+                "symbol": "₴",
+                "variant": "грн."
             },
             "USD": {
                 "symbol": "$"
@@ -8406,6 +8457,9 @@
             "PHP": {
                 "symbol": "PHP"
             },
+            "RUB": {
+                "variant": "₽"
+            },
             "THB": {
                 "symbol": "฿"
             },
@@ -8455,6 +8509,9 @@
             },
             "PHP": {
                 "symbol": "PHP"
+            },
+            "RUB": {
+                "variant": "₽"
             },
             "RUR": {
                 "narrow": "р."
@@ -8800,7 +8857,8 @@
                 "narrow": "TOP"
             },
             "TRY": {
-                "narrow": "TRY"
+                "narrow": "TRY",
+                "variant": "TRY"
             },
             "TTD": {
                 "narrow": "TTD"
@@ -9139,6 +9197,9 @@
             "PHP": {
                 "symbol": "PHP"
             },
+            "RUB": {
+                "variant": "₽"
+            },
             "THB": {
                 "symbol": "฿"
             },
@@ -9317,7 +9378,8 @@
                 "symbol": "TWD"
             },
             "UAH": {
-                "symbol": "₴"
+                "symbol": "₴",
+                "variant": "грн"
             },
             "UAK": {
                 "symbol": "крб."
@@ -9333,6 +9395,9 @@
             }
         },
         "und": {
+            "AED": {
+                "variant": "⃃"
+            },
             "AFN": {
                 "narrow": "؋"
             },
@@ -9542,6 +9607,9 @@
             "MUR": {
                 "narrow": "Rs"
             },
+            "MVR": {
+                "variant": "⃂"
+            },
             "MXN": {
                 "symbol": "MX$",
                 "narrow": "$"
@@ -9568,6 +9636,9 @@
                 "symbol": "NZ$",
                 "narrow": "$"
             },
+            "OMR": {
+                "variant": "⃄"
+            },
             "PHP": {
                 "symbol": "₱",
                 "narrow": "₱"
@@ -9589,6 +9660,9 @@
             },
             "RWF": {
                 "narrow": "RF"
+            },
+            "SAR": {
+                "variant": "⃁"
             },
             "SBD": {
                 "narrow": "$"
@@ -9621,7 +9695,8 @@
                 "narrow": "T$"
             },
             "TRY": {
-                "narrow": "₺"
+                "narrow": "₺",
+                "variant": "TL"
             },
             "TTD": {
                 "narrow": "$"
@@ -10079,7 +10154,8 @@
             },
             "TWD": {
                 "symbol": "$",
-                "narrow": "$"
+                "narrow": "$",
+                "formal": "NT$"
             }
         },
         "zh-Hant-HK": {

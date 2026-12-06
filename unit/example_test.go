@@ -90,3 +90,22 @@ func ExampleFormat_WithFractionDigits() {
 	// 1.04 days | 1.0 days
 	// 2.5 days | 2.5 days
 }
+
+func ExampleSkeleton() {
+	en := locale.MustParse("en")
+	for _, s := range []string{
+		"measure-unit/length-meter unit-width-full-name",
+		"unit/kilometer-per-hour compact-short",
+		"measure-unit/digital-gigabyte per-measure-unit/duration-second unit-width-narrow",
+		"percent unit-width-full-name .0",
+	} {
+		f, _ := unit.Skeleton(en, s)
+		x, _ := f.Format(12345.678)
+		fmt.Println(x)
+	}
+	// Output:
+	// 12,345.678 meters
+	// 12K km/h
+	// 12,345.678GB/s
+	// 12,345.7 percent
+}

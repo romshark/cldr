@@ -41,10 +41,12 @@ type ModelCurrencyData struct {
 }
 
 // ModelFraction holds the fraction digits of a currency and its rounding increment
-// in units of the last digit, 0 for none.
+// in units of the last digit, 0 for none, and those for cash, empty if the same.
 type ModelFraction struct {
-	Digits   string `json:"_digits"`
-	Rounding string `json:"_rounding"`
+	Digits       string `json:"_digits"`
+	Rounding     string `json:"_rounding"`
+	CashDigits   string `json:"_cashDigits,omitempty"`
+	CashRounding string `json:"_cashRounding,omitempty"`
 }
 
 // ModelCurrencies holds the English names of the currencies, and the symbols
@@ -54,18 +56,20 @@ type ModelCurrencies struct {
 	Symbols map[string]map[string]ModelSymbols `json:"symbols"`
 }
 
-// ModelSymbols holds the symbol and the narrow symbol of a currency,
-// each nil if inherited. An empty narrow symbol means none.
+// ModelSymbols holds the symbol and the narrow, formal and variant symbols
+// of a currency, each nil if inherited. An empty symbol other than Symbol
+// means none.
 type ModelSymbols struct {
-	Symbol *string `json:"symbol"`
-	Narrow *string `json:"narrow"`
+	Symbol  *string `json:"symbol"`
+	Narrow  *string `json:"narrow"`
+	Formal  *string `json:"formal"`
+	Variant *string `json:"variant"`
 }
 
-// resolvedSymbols holds the symbol and the narrow symbol of a currency
-// in a locale, inherited or not. An empty narrow symbol means none.
-type resolvedSymbols struct {
-	symbol, narrow string
-}
+// resolvedSymbols holds the symbols of a currency in a locale,
+// inherited or not, in the order of [ModelSymbols]. An empty symbol other
+// than the first means none.
+type resolvedSymbols [4]string
 
 func main() {
 	fOut := flag.String("out", "currency_gen.go", "Output Go file path")
@@ -103,12 +107,22 @@ type code struct {
 	code   string
 	inUse  bool // Whether its status is regular.
 	digits int
+	// The fraction digits and the rounding increment, 0 for none, for cash.
+	cashDigits, cashIncrement int
 }
 
 // localeSymbols holds the symbols of a locale that differ from those it inherits.
 type localeSymbols struct {
-	symbols, narrow []symbol
+	symbols, narrow, formal, variant []symbol
 }
+
+// list returns the list of the symbols of kind i, in the order of [ModelSymbols].
+func (s *localeSymbols) list(i int) *[]symbol {
+	return [...]*[]symbol{&s.symbols, &s.narrow, &s.formal, &s.variant}[i]
+}
+
+// symbolKinds names the symbols of each kind, in the order of [ModelSymbols].
+var symbolKinds = [...]string{"", "narrow", "formal", "variant"}
 
 // symbol is the symbol of the currency at index code.
 type symbol struct {
@@ -153,6 +167,14 @@ func write(
 	}
 	writef(")\n\n")
 
+	writef("var cashRoundings = [...]cashRounding{\n")
+	for i, c := range codes {
+		if c.cashDigits != c.digits || c.cashIncrement != 0 {
+			writef("{%d, %d, %d}, // %s\n", i, c.cashDigits, c.cashIncrement, c.code)
+		}
+	}
+	writef("}\n\n")
+
 	writef("const codes = \"")
 	for _, c := range codes {
 		writef("%s", c.code)
@@ -168,7 +190,9 @@ func write(
 	var locales []string
 	index := make(map[string]int)
 	for _, k := range slices.Sorted(maps.Keys(symbols)) {
-		if s := symbols[k]; k != "und" && (s.symbols != nil || s.narrow != nil) {
+		s := symbols[k]
+		if k != "und" && (s.symbols != nil || s.narrow != nil ||
+			s.formal != nil || s.variant != nil) {
 			index[k] = len(locales)
 			locales = append(locales, k)
 		}
@@ -227,6 +251,25 @@ func write(
 	}
 	writeSymbols("symbols", func(s localeSymbols) []symbol { return s.symbols })
 	writeSymbols("narrowSymbols", func(s localeSymbols) []symbol { return s.narrow })
+
+	// The formal and variant symbols are few, so they list their locales,
+	// root last.
+	writeAlt := func(name string, list func(localeSymbols) []symbol) {
+		writeTable("var %s = [...]altSymbol{\n", name)
+		for i, k := range append(locales, "und") {
+			id := strconv.Itoa(i)
+			if k == "und" {
+				id = "root"
+			}
+			for _, s := range list(symbols[k]) {
+				writeTable("{%s, %d, symbolText%s}, // %s %q\n",
+					id, s.code, text(s.symbol), k, s.symbol)
+			}
+		}
+		writeTable("}\n\n")
+	}
+	writeAlt("formalSymbols", func(s localeSymbols) []symbol { return s.formal })
+	writeAlt("variantSymbols", func(s localeSymbols) []symbol { return s.variant })
 	writef("const symbolNames = %q\n\n", names.String())
 	writef("%s", tables.String())
 
@@ -322,8 +365,8 @@ func buildCodes(v *gen.ModelValidity) ([]code, error) {
 
 var errUnsupported = errors.New("unsupported")
 
-// setDigits sets the fraction digits of codes from fractions, which lists
-// those that differ from the entry DEFAULT.
+// setDigits sets the fraction digits of codes, and those for cash,
+// from fractions, which lists those that differ from the entry DEFAULT.
 func setDigits(codes []code, fractions map[string]ModelFraction) error {
 	def, ok := fractions["DEFAULT"]
 	if !ok {
@@ -347,11 +390,28 @@ func setDigits(codes []code, fractions map[string]ModelFraction) error {
 		if !ok {
 			f = def
 		}
+		c := &codes[i]
 		d, err := strconv.Atoi(f.Digits)
 		if err != nil || d < 0 || d > 9 {
-			return fmt.Errorf("invalid digits %q of %s", f.Digits, codes[i].code)
+			return fmt.Errorf("invalid digits %q of %s", f.Digits, c.code)
 		}
-		codes[i].digits = d
+		c.digits = d
+		c.cashDigits = d
+		if f.CashDigits != "" {
+			d, err := strconv.Atoi(f.CashDigits)
+			if err != nil || d < 0 || d > 9 {
+				return fmt.Errorf("invalid cash digits %q of %s", f.CashDigits, c.code)
+			}
+			c.cashDigits = d
+		}
+		if f.CashRounding != "" {
+			// An increment of 1 would round to the digits, as none does.
+			n, err := strconv.Atoi(f.CashRounding)
+			if err != nil || n < 0 || n == 1 || n > 255 {
+				return fmt.Errorf("invalid cash rounding %q of %s", f.CashRounding, c.code)
+			}
+			c.cashIncrement = n
+		}
 	}
 	return nil
 }
@@ -395,7 +455,7 @@ func buildSymbols(
 		tag := locale.MustParse(k)
 		inherited := make([]resolvedSymbols, len(codes))
 		for i, c := range codes {
-			inherited[i].symbol = c.code
+			inherited[i][0] = c.code
 		}
 		var parent string
 		if tag != locale.Root {
@@ -408,16 +468,15 @@ func buildSymbols(
 		}
 		var s localeSymbols
 		for i, r := range resolved[l] {
-			if r.symbol != inherited[i].symbol {
-				s.symbols = append(s.symbols, symbol{i, r.symbol})
-			}
-			switch r.narrow {
-			case inherited[i].narrow:
-			case "":
-				return nil, fmt.Errorf("%s: no narrow symbol of %s, which %s has",
-					l, codes[i].code, parent)
-			default:
-				s.narrow = append(s.narrow, symbol{i, r.narrow})
+			for j, v := range r {
+				switch {
+				case v == inherited[i][j]:
+				case v == "" && j > 0:
+					return nil, fmt.Errorf("%s: no %s symbol of %s, which %s has",
+						l, symbolKinds[j], codes[i].code, parent)
+				default:
+					*s.list(j) = append(*s.list(j), symbol{i, v})
+				}
 			}
 		}
 		byTag[k] = s
@@ -439,18 +498,17 @@ func resolve(
 		r := make([]resolvedSymbols, len(codes))
 		if l == "und" {
 			for i, c := range codes {
-				r[i].symbol = c.code
+				r[i][0] = c.code
 			}
 		} else {
 			copy(r, symbolsOf(truncate(l, own)))
 		}
 		for i, c := range codes {
 			s := own[l][c.code]
-			if s.Symbol != nil {
-				r[i].symbol = *s.Symbol
-			}
-			if s.Narrow != nil {
-				r[i].narrow = *s.Narrow
+			for j, v := range [...]*string{s.Symbol, s.Narrow, s.Formal, s.Variant} {
+				if v != nil {
+					r[i][j] = *v
+				}
 			}
 		}
 		resolved[l] = r

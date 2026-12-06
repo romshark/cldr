@@ -1,0 +1,1289 @@
+{
+    "ar": {
+        "arabext": {
+            "symbols": {
+                "nan": "ليس\u00a0رقمًا"
+            }
+        }
+    },
+    "ast": {
+        "arab": {
+            "symbols": {
+                "minusSign": "\u200f-",
+                "percentSign": "٪",
+                "plusSign": "\u200f+"
+            }
+        }
+    },
+    "az": {
+        "arab": {
+            "symbols": {
+                "group": ",",
+                "minusSign": "-",
+                "percentSign": "٪",
+                "plusSign": "+"
+            }
+        },
+        "arabext": {
+            "symbols": {
+                "decimal": ",",
+                "minusSign": "-",
+                "percentSign": "~",
+                "plusSign": "+"
+            }
+        }
+    },
+    "ba": {
+        "adlm": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "ahom": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "arabext": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "bali": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "beng": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "bhks": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "brah": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "cakm": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "cham": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "deva": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "diak": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "fullwide": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "gara": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "gong": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "gonm": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "gujr": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "gukh": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "guru": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "hanidec": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "hmng": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "hmnp": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "java": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "kali": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "kawi": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "khmr": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "knda": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "krai": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "lana": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "lanatham": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "laoo": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "lepc": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "limb": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mathbold": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mathdbl": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mathmono": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mathsanb": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mathsans": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mlym": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "modi": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mong": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mroo": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mtei": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mymr": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mymrepka": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mymrpao": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mymrshan": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "mymrtlng": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "nagm": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "newa": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "nkoo": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "olck": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "onao": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "orya": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "osma": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "outlined": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "rohg": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "saur": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "segment": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "shrd": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "sind": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "sinh": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "sora": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "sund": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "sunu": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "takr": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "talu": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "tamldec": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "telu": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "thai": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "tibt": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "tirh": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "tnsa": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "vaii": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "wara": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        },
+        "wcho": {
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)"
+        }
+    },
+    "br": {
+        "arab": {
+            "percentFormat": "#,##0\u00a0%"
+        }
+    },
+    "bs": {
+        "adlm": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "arabext": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "bali": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "beng": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "brah": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "cakm": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "cham": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "deva": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "fullwide": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "gong": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "gonm": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "gujr": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "guru": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "hanidec": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "java": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "kali": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "khmr": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "knda": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "lana": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "lanatham": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "laoo": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "lepc": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "limb": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "mlym": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "mong": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "mtei": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "mymr": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "mymrshan": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "nkoo": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "olck": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "orya": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "osma": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "rohg": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "saur": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "shrd": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "sora": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "sund": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "takr": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "talu": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "tamldec": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "telu": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "thai": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "tibt": {
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "vaii": {
+            "percentFormat": "#,##0\u00a0%"
+        }
+    },
+    "ckb": {
+        "arabext": {
+            "currencyFormat": "#,##0.00\u00a0¤",
+            "percentFormat": "#,##0\u00a0%"
+        }
+    },
+    "cv": {
+        "arab": {
+            "symbols": {
+                "nan": "хисеп\u00a0мар"
+            },
+            "accountingFormat": "#,##0.00\u00a0¤;(#,##0.00\u00a0¤)",
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "arabext": {
+            "symbols": {
+                "nan": "хисеп\u00a0мар"
+            }
+        }
+    },
+    "eu": {
+        "arab": {
+            "symbols": {
+                "minusSign": "-",
+                "plusSign": "+"
+            }
+        }
+    },
+    "fa": {
+        "arab": {
+            "symbols": {
+                "exponential": "E",
+                "nan": "ناعدد",
+                "percentSign": "٪"
+            },
+            "currencyFormat": "\u200e¤#,##0.00"
+        }
+    },
+    "fr": {
+        "arab": {
+            "symbols": {
+                "plusSign": "\u200f+"
+            }
+        }
+    },
+    "gd": {
+        "arab": {
+            "symbols": {
+                "percentSign": "٪"
+            }
+        },
+        "arabext": {
+            "symbols": {
+                "minusSign": "-"
+            }
+        }
+    },
+    "ha": {
+        "arab": {
+            "symbols": {
+                "decimal": ".",
+                "exponential": "^",
+                "group": ",",
+                "minusSign": "-",
+                "perMille": "‰",
+                "percentSign": "%",
+                "plusSign": "+"
+            }
+        },
+        "arabext": {
+            "symbols": {
+                "decimal": ".",
+                "exponential": "^",
+                "minusSign": "-",
+                "perMille": "‰",
+                "percentSign": "%",
+                "plusSign": "+"
+            }
+        }
+    },
+    "ig": {
+        "arab": {
+            "symbols": {
+                "minusSign": "\u200f-",
+                "percentSign": "٪\u200f",
+                "plusSign": "\u200f+"
+            },
+            "currencyFormat": "¤#,##0.00",
+            "percentFormat": "#,##0\u00a0%"
+        }
+    },
+    "ko": {
+        "arab": {
+            "symbols": {
+                "minusSign": "\u200f-",
+                "plusSign": "\u200f+"
+            }
+        }
+    },
+    "ks-Deva": {
+        "arab": {
+            "symbols": {
+                "minusSign": "-",
+                "percentSign": "%",
+                "plusSign": "+"
+            }
+        },
+        "arabext": {
+            "symbols": {
+                "minusSign": "-",
+                "plusSign": "+"
+            },
+            "currencyFormat": "¤#,##0.00"
+        }
+    },
+    "mn": {
+        "mong": {
+            "symbols": {
+                "decimal": ",",
+                "group": "\u00a0"
+            }
+        }
+    },
+    "ms": {
+        "arabext": {
+            "symbols": {
+                "decimal": "."
+            }
+        }
+    },
+    "nl": {
+        "arab": {
+            "percentFormat": "#,##0\u00a0%"
+        }
+    },
+    "no": {
+        "arab": {
+            "symbols": {
+                "group": "\u00a0",
+                "minusSign": "\u061c−"
+            },
+            "currencyFormat": "¤\u00a0#,##0.00",
+            "percentFormat": "#,##0\u00a0%"
+        },
+        "arabext": {
+            "symbols": {
+                "decimal": ",",
+                "group": "\u00a0",
+                "minusSign": "\u200e−\u200e"
+            },
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "bali": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "beng": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "brah": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "cakm": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "cham": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "deva": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "fullwide": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "gujr": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "guru": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "hanidec": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "java": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "kali": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "khmr": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "knda": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "lana": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "lanatham": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "laoo": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "lepc": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "limb": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "mlym": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "mong": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "mtei": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "mymr": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "mymrshan": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "nkoo": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "olck": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "orya": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "osma": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "saur": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "shrd": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "sora": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "sund": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "takr": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "talu": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "tamldec": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "telu": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "thai": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "tibt": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        },
+        "vaii": {
+            "accountingFormat": "¤\u00a0#,##0.00",
+            "currencyFormat": "¤\u00a0#,##0.00"
+        }
+    },
+    "oc-ES": {
+        "adlm": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "arabext": {
+            "accountingFormat": "#,##0.00¤"
+        },
+        "bali": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "beng": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "brah": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "cakm": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "cham": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "deva": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "fullwide": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "gong": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "gonm": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "gujr": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "guru": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "hanidec": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "hmnp": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            }
+        },
+        "java": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "kali": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "khmr": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "knda": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "lana": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "lanatham": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "laoo": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "lepc": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "limb": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "mlym": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "mong": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "mtei": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "mymr": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "mymrshan": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "nkoo": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "olck": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "orya": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "osma": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "rohg": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "saur": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "shrd": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "sora": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "sund": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "takr": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "talu": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "tamldec": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "telu": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "thai": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "tibt": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        },
+        "vaii": {
+            "symbols": {
+                "decimal": ".",
+                "group": ","
+            },
+            "accountingFormat": "#,##0.00¤"
+        }
+    },
+    "pa": {
+        "arab": {
+            "symbols": {
+                "decimal": ".",
+                "exponential": "E",
+                "group": ",",
+                "minusSign": "-",
+                "perMille": "‰",
+                "percentSign": "%",
+                "plusSign": "+"
+            },
+            "currencyFormat": "¤#,##,##0.00"
+        },
+        "arabext": {
+            "symbols": {
+                "group": ",",
+                "minusSign": "-",
+                "plusSign": "+"
+            }
+        }
+    },
+    "ps": {
+        "arab": {
+            "symbols": {
+                "exponential": "^"
+            }
+        }
+    },
+    "sd": {
+        "arabext": {
+            "symbols": {
+                "decimal": ".",
+                "group": "،"
+            }
+        },
+        "deva": {
+            "symbols": {
+                "group": "،"
+            }
+        }
+    },
+    "sd-Deva": {
+        "arab": {
+            "symbols": {
+                "minusSign": "-",
+                "percentSign": "%",
+                "plusSign": "+"
+            }
+        },
+        "arabext": {
+            "symbols": {
+                "decimal": ".",
+                "minusSign": "-",
+                "plusSign": "+"
+            },
+            "percentFormat": "0%"
+        },
+        "deva": {
+            "percentFormat": "0%"
+        }
+    },
+    "so": {
+        "arab": {
+            "symbols": {
+                "exponential": "E"
+            }
+        },
+        "arabext": {
+            "symbols": {
+                "exponential": "E"
+            }
+        },
+        "bali": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "cham": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "gong": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "kali": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "knda": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "lana": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "lanatham": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "lepc": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "limb": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "mong": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "mymr": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "mymrshan": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "sund": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "takr": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "talu": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "tamldec": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "telu": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "thai": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "tibt": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        },
+        "vaii": {
+            "symbols": {
+                "nan": "NaN"
+            }
+        }
+    },
+    "sv": {
+        "arab": {
+            "symbols": {
+                "exponential": "×۱۰^",
+                "group": "\u00a0",
+                "minusSign": "\u061c−",
+                "perMille": "؉\u200f"
+            }
+        },
+        "arabext": {
+            "symbols": {
+                "decimal": ",",
+                "group": "\u00a0",
+                "minusSign": "\u200e−\u200e"
+            }
+        }
+    },
+    "tk": {
+        "arabext": {
+            "symbols": {
+                "nan": "San\u00a0däl"
+            }
+        }
+    },
+    "to": {
+        "arab": {
+            "symbols": {
+                "minusSign": "\u200f-",
+                "plusSign": "\u200f+"
+            }
+        }
+    },
+    "ur": {
+        "arab": {
+            "symbols": {
+                "decimal": "،",
+                "exponential": "E",
+                "group": ",",
+                "percentSign": "٪",
+                "plusSign": "+"
+            }
+        }
+    },
+    "uz": {
+        "arab": {
+            "symbols": {
+                "exponential": "^"
+            }
+        },
+        "arabext": {
+            "symbols": {
+                "minusSign": "-",
+                "nan": "son\u00a0emas",
+                "plusSign": "+"
+            }
+        }
+    },
+    "uz-Cyrl": {
+        "arab": {
+            "symbols": {
+                "minusSign": "-",
+                "nan": "ҳақиқий\u00a0сон\u00a0эмас",
+                "plusSign": "+"
+            }
+        },
+        "arabext": {
+            "symbols": {
+                "minusSign": "-",
+                "nan": "ҳақиқий\u00a0сон\u00a0эмас",
+                "plusSign": "+"
+            }
+        }
+    },
+    "zh": {
+        "arab": {
+            "currencyFormat": "¤#,##0.00"
+        }
+    },
+    "zh-Hant": {
+        "arab": {
+            "symbols": {
+                "minusSign": "-",
+                "nan": "非數值"
+            }
+        },
+        "arabext": {
+            "symbols": {
+                "nan": "非數值",
+                "plusSign": "+\u200e"
+            }
+        }
+    }
+}

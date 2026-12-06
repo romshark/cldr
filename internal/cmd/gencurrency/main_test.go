@@ -56,7 +56,7 @@ func TestGenerateErrData(t *testing.T) {
 }
 
 // TestWrite ensures that [write] declares the codes in use and writes the tables
-// of codes, digits and symbols.
+// of codes, digits, cash roundings and symbols.
 func TestWrite(t *testing.T) {
 	validity := gen.ModelValidity{IDs: []gen.ModelID{
 		{Type: "currency", IDStatus: "regular", Codes: "EUR JPY"},
@@ -66,19 +66,22 @@ func TestWrite(t *testing.T) {
 	var data ModelCurrencyData
 	data.Supplemental.Version.CLDRVersion = "49"
 	data.Supplemental.CurrencyData.Fractions = map[string]ModelFraction{
-		"DEFAULT": {"2", "0"}, "JPY": {"0", "0"},
+		"DEFAULT": {Digits: "2", Rounding: "0"},
+		"EUR":     {Digits: "2", Rounding: "0", CashRounding: "5"},
+		"JPY":     {Digits: "0", Rounding: "0"},
 	}
 	currencies := ModelCurrencies{
 		Names: map[string]string{
 			"EUR": "Euro", "JPY": "Japanese Yen", "XXX": "Unknown Currency",
 		},
 		Symbols: map[string]map[string]ModelSymbols{
-			"und": {"EUR": {Symbol: new("€")}},
+			"und": {"EUR": {Symbol: new("€"), Variant: new("EU")}},
 			"en":  {},
 			// The parent of en-AU is en-001.
 			"en-001": {"JPY": {Symbol: new("JP¥")}},
 			"en-AU":  {"JPY": {Symbol: new("AU¥")}},
-			"ja":     {"JPY": {Symbol: new("¥"), Narrow: new("¥")}},
+			"ja":     {"JPY": {Symbol: new("¥"), Narrow: new("¥"), Formal: new("円")}},
+			"ko":     {"JPY": {Variant: new("엔")}},
 		},
 	}
 	var b bytes.Buffer
@@ -91,8 +94,9 @@ func TestWrite(t *testing.T) {
 		"XXX = Code{0} // Unknown Currency\n",
 		`const codes = "XXXDEMEURJPY"`,
 		`const digits = "2220"`,
+		"var cashRoundings = [...]cashRounding{\n{2, 2, 5}, // EUR\n}",
 		// Offsets in symbolNames and lengths. ¥ is inside JP¥.
-		`const symbolNames = "€JP¥AU¥"`,
+		`const symbolNames = "€JP¥AU¥円엔EU"`,
 		"var rootSymbols = [len(codes) / 3]symbolText{\n2: {0, 3}, // \"€\"\n}",
 		"var rootNarrowSymbols = [len(codes) / 3]symbolText{\n}",
 		"var symbols = [...]symbol{\n" +
@@ -100,10 +104,16 @@ func TestWrite(t *testing.T) {
 			"{3, symbolText{7, 4}}, // \"AU¥\"\n" +
 			"{3, symbolText{5, 2}}, // \"¥\"\n}",
 		"var narrowSymbols = [...]symbol{\n{3, symbolText{5, 2}}, // \"¥\"\n}",
+		"var formalSymbols = [...]altSymbol{\n" +
+			"{2, 3, symbolText{11, 3}}, // ja \"円\"\n}",
+		"var variantSymbols = [...]altSymbol{\n" +
+			"{3, 3, symbolText{14, 3}}, // ko \"엔\"\n" +
+			"{root, 2, symbolText{17, 2}}, // und \"EU\"\n}",
 		`var locales = [...]localeSymbols{
 {0, 1, 0, 0, root}, // en-001
 {1, 2, 0, 0, 0}, // en-AU
 {2, 3, 0, 1, root}, // ja
+{3, 3, 1, 1, root}, // ko
 }`,
 		"import \"github.com/romshark/cldr/internal/phash\"\n",
 		"var localeIDs = phash.Table{\n",
@@ -115,6 +125,7 @@ func TestWrite(t *testing.T) {
 		"root, // en-US\n",
 		"2, // ja\n",
 		"2, // ja-JP\n",
+		"3, // ko\n",
 		"root, // und\n",
 	} {
 		test.RequireTrue(t, strings.Contains(out, s), "%q", s)
@@ -137,7 +148,7 @@ func TestWriteErr(t *testing.T) {
 		err := write(new(bytes.Buffer), "currency", &validity, &data, &currencies)
 		test.RequireErrContains(t, err, expect)
 	}
-	fractions := map[string]ModelFraction{"DEFAULT": {"2", "0"}}
+	fractions := map[string]ModelFraction{"DEFAULT": {Digits: "2", Rounding: "0"}}
 
 	f(t, "EUR", fractions, nil, "no currency code XXX")
 	f(t, "XXX", nil, nil, "no default fractions")
@@ -188,31 +199,48 @@ func TestBuildCodesErr(t *testing.T) {
 func TestSetDigits(t *testing.T) {
 	codes := []code{{code: "XXX"}, {code: "JPY"}, {code: "USD"}}
 	test.RequireNoErr(t, setDigits(codes, map[string]ModelFraction{
-		"DEFAULT": {"2", "0"}, "JPY": {"0", "0"}, "XXX": {"9", "0"},
+		"DEFAULT": {Digits: "2", Rounding: "0"},
+		"JPY":     {Digits: "0", Rounding: "0"},
+		"XXX":     {Digits: "9", Rounding: "0", CashDigits: "1"},
+		"USD":     {Digits: "2", Rounding: "0", CashRounding: "5"},
 	}))
 	test.RequireDeepEqual(t, []code{
-		{code: "XXX", digits: 9}, {code: "JPY"}, {code: "USD", digits: 2},
+		{code: "XXX", digits: 9, cashDigits: 1},
+		{code: "JPY"},
+		{code: "USD", digits: 2, cashDigits: 2, cashIncrement: 5},
 	}, codes)
 }
 
 // TestSetDigitsErr ensures that [setDigits] fails without the entry DEFAULT,
-// on unknown codes, rounding increments and invalid digits.
+// on unknown codes, rounding increments other than for cash, and invalid digits
+// or cash rounding.
 func TestSetDigitsErr(t *testing.T) {
 	f := func(t *testing.T, fractions map[string]ModelFraction, expect string) {
 		t.Helper()
 		err := setDigits([]code{{code: "XXX"}, {code: "JPY"}}, fractions)
 		test.RequireErrContains(t, err, expect)
 	}
-	def := ModelFraction{"2", "0"}
+	def := ModelFraction{Digits: "2", Rounding: "0"}
 
-	f(t, map[string]ModelFraction{"JPY": {"0", "0"}}, "no default fractions")
+	f(t, map[string]ModelFraction{"JPY": {Digits: "0", Rounding: "0"}}, "no default fractions")
 	f(t, map[string]ModelFraction{"DEFAULT": def, "USD": def},
 		`fractions of unknown currency "USD"`)
-	f(t, map[string]ModelFraction{"DEFAULT": def, "JPY": {"0", "5"}},
+	f(t, map[string]ModelFraction{"DEFAULT": def, "JPY": {Digits: "0", Rounding: "5"}},
 		`unsupported: rounding increment "5" of JPY`)
 	for _, digits := range [...]string{"", "x", "-1", "10"} {
-		f(t, map[string]ModelFraction{"DEFAULT": def, "JPY": {digits, "0"}},
+		f(t, map[string]ModelFraction{"DEFAULT": def, "JPY": {Digits: digits, Rounding: "0"}},
 			`invalid digits "`+digits+`" of JPY`)
+		// Empty cash digits are the digits.
+		if digits != "" {
+			f(t, map[string]ModelFraction{
+				"DEFAULT": def, "JPY": {Digits: "0", Rounding: "0", CashDigits: digits},
+			}, `invalid cash digits "`+digits+`" of JPY`)
+		}
+	}
+	for _, increment := range [...]string{"x", "-1", "1", "256"} {
+		f(t, map[string]ModelFraction{
+			"DEFAULT": def, "JPY": {Digits: "0", Rounding: "0", CashRounding: increment},
+		}, `invalid cash rounding "`+increment+`" of JPY`)
 	}
 }
 
@@ -222,19 +250,22 @@ var codes = []code{{code: "XXX"}, {code: "EUR"}, {code: "USD"}}
 // differing from those it inherits through its parent locale, by tag.
 func TestBuildSymbols(t *testing.T) {
 	actual, err := buildSymbols(codes, map[string]map[string]ModelSymbols{
-		"und":    {"EUR": {Symbol: new("€"), Narrow: new("€")}},
+		"und":    {"EUR": {Symbol: new("€"), Narrow: new("€"), Variant: new("EU")}},
 		"en":     {"USD": {Symbol: new("$"), Narrow: new("$")}},
 		"en-001": {"USD": {Symbol: new("US$")}},
 		// The parent of en-IN is en-001, so en-IN lists the $ it has from en.
 		"en-IN": {"EUR": {Symbol: new("EUR")}},
-		"de":    {},
+		"de":    {"USD": {Formal: new("US-$")}},
 		// iw is he.
 		"iw": {"USD": {Symbol: new("$")}},
 	})
 	test.RequireNoErr(t, err)
 	test.RequireDeepEqual(t, map[string]localeSymbols{
-		"und":    {symbols: []symbol{{1, "€"}}, narrow: []symbol{{1, "€"}}},
-		"de":     {},
+		"und": {
+			symbols: []symbol{{1, "€"}}, narrow: []symbol{{1, "€"}},
+			variant: []symbol{{1, "EU"}},
+		},
+		"de":     {formal: []symbol{{2, "US-$"}}},
 		"en":     {symbols: []symbol{{2, "$"}}, narrow: []symbol{{2, "$"}}},
 		"en-001": {symbols: []symbol{{2, "US$"}}},
 		"en-IN":  {symbols: []symbol{{1, "EUR"}, {2, "$"}}},
@@ -243,7 +274,8 @@ func TestBuildSymbols(t *testing.T) {
 }
 
 // TestBuildSymbolsErr ensures that [buildSymbols] fails on the symbols of
-// an unknown code or locale, and on a locale without the narrow symbol of its parent.
+// an unknown code or locale, and on a locale without the narrow, formal or variant
+// symbol of its parent.
 func TestBuildSymbolsErr(t *testing.T) {
 	f := func(t *testing.T, symbols map[string]map[string]ModelSymbols, expect string) {
 		t.Helper()
@@ -265,4 +297,12 @@ func TestBuildSymbolsErr(t *testing.T) {
 		"en":     {"USD": {Narrow: new("$")}},
 		"en-001": {"USD": {Narrow: new("")}},
 	}, "en-001: no narrow symbol of USD, which en has")
+	f(t, map[string]map[string]ModelSymbols{
+		"und": {"USD": {Formal: new("US$")}},
+		"en":  {"USD": {Formal: new("")}},
+	}, "en: no formal symbol of USD, which und has")
+	f(t, map[string]map[string]ModelSymbols{
+		"und": {"USD": {Variant: new("US$")}},
+		"en":  {"USD": {Variant: new("")}},
+	}, "en: no variant symbol of USD, which und has")
 }

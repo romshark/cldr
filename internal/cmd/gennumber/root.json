@@ -1,0 +1,30 @@
+{
+    "arab": {
+        "symbols": {
+            "decimal": "٫",
+            "group": "٬",
+            "percentSign": "٪؜",
+            "perMille": "؉",
+            "plusSign": "؜+",
+            "minusSign": "؜-",
+            "exponential": "اس",
+            "infinity": "∞",
+            "nan": "NaN"
+        },
+        "percentFormat": "#,##0%",
+        "currencyFormat": "#,##0.00\u00a0¤"
+    },
+    "arabext": {
+        "symbols": {
+            "decimal": "٫",
+            "group": "٬",
+            "percentSign": "٪",
+            "perMille": "؉",
+            "plusSign": "‎+‎",
+            "minusSign": "‎-‎",
+            "exponential": "×۱۰^",
+            "infinity": "∞",
+            "nan": "NaN"
+        }
+    }
+}

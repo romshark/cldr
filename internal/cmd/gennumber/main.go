@@ -4,11 +4,13 @@ import (
 	"bytes"
 	"cmp"
 	"embed"
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
 	"io/fs"
 	"maps"
+	"reflect"
 	"slices"
 	"strconv"
 	"strings"
@@ -19,12 +21,12 @@ import (
 	"github.com/romshark/cldr/locale"
 )
 
-// cldrFS holds numbers.json, which the package doc tells how to extract,
-// and the file of CLDR:
+// cldrFS holds the files that the package doc describes. numberingSystems.json
+// is this file of CLDR:
 //
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/numberingSystems.json
 //
-//go:embed numbers.json numberingSystems.json
+//go:embed numbers.json numberingSystems.json root.json icu.json
 var cldrFS embed.FS
 
 // ModelVersion omits _unicodeVersion, which cldr-json doesn't keep current.
@@ -44,19 +46,32 @@ type ModelNumberingSystem struct {
 	Type   string `json:"_type"`
 }
 
-// ModelNumbers holds the number data of a locale in its default numbering system.
-type ModelNumbers struct {
-	NumberingSystem       string       `json:"numberingSystem"`
-	MinimumGroupingDigits string       `json:"minimumGroupingDigits"`
-	Symbols               ModelSymbols `json:"symbols"`
-	DecimalFormat         string       `json:"decimalFormat"`
-	PercentFormat         string       `json:"percentFormat"`
-	CurrencyFormat        string       `json:"currencyFormat"`
-	// CurrencySpacing is nil if it is that of the root locale.
-	CurrencySpacing *ModelCurrencySpacing `json:"currencySpacing"`
+// ModelLocale holds the number data of a locale.
+type ModelLocale struct {
+	MinimumGroupingDigits  string `json:"minimumGroupingDigits"`
+	DefaultNumberingSystem string `json:"defaultNumberingSystem"`
+	// OtherNumberingSystems maps native, traditional and finance
+	// to numbering systems.
+	OtherNumberingSystems map[string]string      `json:"otherNumberingSystems"`
+	Systems               map[string]ModelSystem `json:"systems"`
 	// Currencies holds the pattern or separators of the currencies that have
 	// their own, such as EUR in en-150, by code.
 	Currencies map[string]ModelCurrencyFormat `json:"currencies"`
+}
+
+// ModelSystem holds the number data of a locale in a numbering system.
+// The data it lacks is that of the numbering system latn.
+type ModelSystem struct {
+	Symbols          map[string]string     `json:"symbols"`
+	DecimalFormat    string                `json:"decimalFormat"`
+	PercentFormat    string                `json:"percentFormat"`
+	CurrencyFormat   string                `json:"currencyFormat"`
+	AccountingFormat string                `json:"accountingFormat"`
+	CurrencySpacing  *ModelCurrencySpacing `json:"currencySpacing"`
+	// The compact patterns by key, such as 1000-count-one.
+	CompactShort    map[string]string `json:"compactShort"`
+	CompactLong     map[string]string `json:"compactLong"`
+	CompactCurrency map[string]string `json:"compactCurrency"`
 }
 
 // ModelCurrencyFormat holds the pattern and separators of a currency,
@@ -67,16 +82,14 @@ type ModelCurrencyFormat struct {
 	Group   string `json:"group"`
 }
 
+// ModelSymbols holds the symbols of a locale in a numbering system.
 type ModelSymbols struct {
-	Decimal     string `json:"decimal"`
-	Group       string `json:"group"`
-	PercentSign string `json:"percentSign"`
-	MinusSign   string `json:"minusSign"`
-	Infinity    string `json:"infinity"`
-	NaN         string `json:"nan"`
-	// CurrencyDecimal and CurrencyGroup are empty if they are Decimal and Group.
-	CurrencyDecimal string `json:"currencyDecimal"`
-	CurrencyGroup   string `json:"currencyGroup"`
+	Decimal, Group                 string
+	CurrencyDecimal, CurrencyGroup string
+	PercentSign, PerMille          string
+	PlusSign, MinusSign            string
+	Exponential                    string
+	Infinity, NaN                  string
 }
 
 // ModelCurrencySpacing holds the spacing of a currency symbol before
@@ -115,15 +128,120 @@ func generate(path, pkgName string, fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
-	numbers, err := gen.ReadJSON[map[string]ModelNumbers](fsys, "numbers.json")
+	own, err := gen.ReadJSON[map[string]map[string]any](fsys, "numbers.json")
+	if err != nil {
+		return err
+	}
+	root, err := gen.ReadJSON[map[string]any](fsys, "root.json")
+	if err != nil {
+		return err
+	}
+	icu, err := gen.ReadJSON[map[string]map[string]any](fsys, "icu.json")
+	if err != nil {
+		return err
+	}
+	locales, err := resolve(own, root, icu)
 	if err != nil {
 		return err
 	}
 	var buffer bytes.Buffer
-	if err := write(&buffer, pkgName, &systems, numbers); err != nil {
+	if err := write(&buffer, pkgName, &systems, locales); err != nil {
 		return err
 	}
 	return gen.WriteSource(path, buffer.Bytes())
+}
+
+// resolve returns the data of each locale of own, which holds only what differs
+// from its parent, with what it inherits. root adds numbering systems to the root
+// locale und, and icu adds them to its locales.
+func resolve(
+	own map[string]map[string]any, root map[string]any, icu map[string]map[string]any,
+) (map[string]ModelLocale, error) {
+	if _, ok := own["und"]; !ok {
+		return nil, errors.New("no numbers of the root locale und")
+	}
+	own = maps.Clone(own)
+	for k, systems := range icu {
+		own[k] = merge(own[k], map[string]any{"systems": systems})
+	}
+	tags, err := tagsOf(own)
+	if err != nil {
+		return nil, err
+	}
+	full := make(map[string]map[string]any, len(own))
+	var fullOf func(k string) map[string]any
+	fullOf = func(k string) map[string]any {
+		if m, ok := full[k]; ok {
+			return m
+		}
+		var m map[string]any
+		if k == "und" {
+			m = merge(map[string]any{"systems": root}, own[k])
+		} else {
+			m = merge(fullOf(parents(k, tags)[1]), own[k])
+		}
+		full[k] = m
+		return m
+	}
+	locales := make(map[string]ModelLocale, len(own))
+	for k := range own {
+		data, err := json.Marshal(fullOf(k))
+		if err != nil {
+			return nil, err
+		}
+		var l ModelLocale
+		if err := json.Unmarshal(data, &l); err != nil {
+			return nil, fmt.Errorf("%s: %w", k, err)
+		}
+		locales[k] = l
+	}
+	return locales, nil
+}
+
+// merge returns the JSON object child with what it lacks of parent.
+func merge(parent, child map[string]any) map[string]any {
+	m := make(map[string]any, len(parent)+len(child))
+	maps.Copy(m, parent)
+	for k, v := range child {
+		p, ok1 := m[k].(map[string]any)
+		c, ok2 := v.(map[string]any)
+		if ok1 && ok2 {
+			v = merge(p, c)
+		}
+		m[k] = v
+	}
+	return m
+}
+
+// tagsOf maps the canonical tags of the keys of locales to the keys.
+func tagsOf[V any](locales map[string]V) (map[string]string, error) {
+	tags := make(map[string]string, len(locales))
+	for _, k := range slices.Sorted(maps.Keys(locales)) {
+		tag, err := locale.Parse(k)
+		if err != nil {
+			return nil, err
+		}
+		if _, ok := tags[tag.String()]; ok {
+			return nil, fmt.Errorf("locales %q and %q have the same tag", tag, k)
+		}
+		tags[tag.String()] = k
+	}
+	return tags, nil
+}
+
+// parents returns k and the keys in tags of its parents, up to und.
+func parents(k string, tags map[string]string) []string {
+	keys := []string{k}
+	for tag := locale.MustParse(k); tag != locale.Root; {
+		tag = tag.Parent()
+		if p, ok := tags[tag.String()]; ok {
+			keys = append(keys, p)
+		}
+	}
+	if keys[len(keys)-1] != "und" {
+		keys = append(keys, "und")
+	}
+	return keys
 }
 
 // format is a number format of a locale, as package number holds it.
@@ -146,263 +264,405 @@ type format struct {
 // and of its currencyFormats.
 type formatIDs struct{ decimal, percent, currency, currencies int }
 
-// currencyFormat is the index of the format of the currency with the code.
+// currencyFormat is the format of the currency with the code.
 type currencyFormat struct {
 	code   string
-	format int
+	format format
+}
+
+// keywords are the values of the keyword nu that name the numbering systems
+// of a locale, as CLDR calls them in otherNumberingSystems. Each falls back
+// to the next, and default stands for the default numbering system.
+var keywords = map[string][]string{
+	"native":   {"native", "default"},
+	"traditio": {"traditional", "native", "default"},
+	"finance":  {"finance", "default"},
+}
+
+// numbers is the data of a locale in a numbering system, as package number
+// finds it from its key in [localeIDs].
+type numbers struct {
+	decimal, percent, currency format
+	// currencies holds the formats of the currencies with their own,
+	// other than currency, sorted by code.
+	currencies []currencyFormat
+	skeleton   skeleton
+}
+
+// skeleton is the data of a locale in a numbering system that only
+// skeletons use.
+type skeleton struct {
+	symbols ModelSymbols
+	// The patterns of the decimal, percent, currency and accounting formats.
+	patterns [4]string
+	// The compact patterns of the short, long and currency formats.
+	compact     [3][]compactEntry
+	currencies  []currencyPattern
+	minGrouping int
+	zero        rune
+}
+
+// currencyPattern is the pattern and separators of the currency with the code.
+type currencyPattern struct {
+	code, pattern, decimal, group string
+}
+
+// compactEntry is a compact pattern of a power of 10 and a plural form.
+type compactEntry struct {
+	magnitude, plural int
+	pattern           string
+}
+
+// generator computes the data of the keys of [localeIDs].
+type generator struct {
+	systems *ModelNumberingSystems
+	locales map[string]ModelLocale
+	// tags maps the tags of the locales to their keys in locales.
+	tags map[string]string
+	// keys maps the keys of localeIDs to their data.
+	keys map[string]*numbers
 }
 
 func write(
 	b *bytes.Buffer, pkgName string,
-	systems *ModelNumberingSystems, numbers map[string]ModelNumbers,
+	systems *ModelNumberingSystems, locales map[string]ModelLocale,
 ) error {
-	und, ok := numbers["und"]
+	und, ok := locales["und"]
 	if !ok {
 		return errors.New("no numbers of the root locale und")
 	}
-	if s := und.CurrencySpacing; s == nil || s.BeforeCurrency != spacing ||
+	if s := und.Systems["latn"].CurrencySpacing; s == nil || s.BeforeCurrency != spacing ||
 		s.AfterCurrency != spacing {
 		return errors.New("unsupported currencySpacing of und")
 	}
-	// formats lists the formats of the locales without duplicates.
-	var formats []format
-	index := map[format]int{}
-	id := func(f format) int {
-		i, ok := index[f]
-		if !ok {
-			i = len(formats)
-			index[f] = i
-			formats = append(formats, f)
-		}
-		return i
-	}
-	// tags maps the tags of the locales to their keys in numbers.
-	tags := make(map[string]string, len(numbers))
-	for _, k := range slices.Sorted(maps.Keys(numbers)) {
-		tag, err := locale.Parse(k)
-		if err != nil {
-			return err
-		}
-		if _, ok := tags[tag.String()]; ok {
-			return fmt.Errorf("locales %q and %q have the same tag", tag, k)
-		}
-		if k != "und" && numbers[k].CurrencySpacing != nil {
-			return fmt.Errorf("%s: currencySpacing differs from und", k)
-		}
-		tags[tag.String()] = k
-	}
-	// currencyFormats lists the lists of currency formats of the locales,
-	// without duplicates.
-	currencyFormats := [][]currencyFormat{nil}
-	ids := make(map[string]formatIDs, len(numbers))
-	for _, t := range slices.Sorted(maps.Keys(tags)) {
-		k := tags[t]
-		decimal, percent, currency, err := formatsOf(numbers[k], systems)
-		if err != nil {
-			return fmt.Errorf("%s: %w", k, err)
-		}
-		cf, err := currencyFormatsOf(k, numbers, tags, systems, id)
-		if err != nil {
-			return fmt.Errorf("%s: %w", k, err)
-		}
-		cf = slices.DeleteFunc(cf, func(c currencyFormat) bool {
-			return c.format == id(currency)
-		})
-		i := slices.IndexFunc(currencyFormats, func(f []currencyFormat) bool {
-			return slices.Equal(f, cf)
-		})
-		if i < 0 {
-			i = len(currencyFormats)
-			currencyFormats = append(currencyFormats, cf)
-		}
-		ids[t] = formatIDs{id(decimal), id(percent), id(currency), i}
-	}
-	// Package number looks up a tag and then its parents. The tags with the likely
-	// region of a locale, such as en-US for en, are common but aren't in the data:
-	// registering them with the formats they inherit saves the lookups of their parents.
-	likely := make(map[string]formatIDs)
-	for k := range ids {
-		if tag, ok := likelyRegion(locale.MustParse(k)); ok {
-			if _, ok := ids[tag.String()]; !ok {
-				likely[tag.String()] = inherited(tag, ids)
-			}
-		}
-	}
-	maps.Copy(ids, likely)
-
-	writef := func(format string, args ...any) { fmt.Fprintf(b, format, args...) }
-
-	writef("// Code generated by github.com/romshark/cldr/internal/cmd/gennumber. " +
-		"DO NOT EDIT.\n")
-	writef("// CLDR Version: %s\n\n", systems.Supplemental.Version.CLDRVersion)
-	writef("package %s\n\n", pkgName)
-	writef("import \"github.com/romshark/cldr/internal/phash\"\n\n")
-
-	writef("var formats = [...]format{\n")
-	for _, f := range formats {
-		writef("{\n")
-		writef("posPrefix: %q, posSuffix: %q, negPrefix: %q, negSuffix: %q,\n",
-			f.posPrefix, f.posSuffix, f.negPrefix, f.negSuffix)
-		writef("decimal: %q, group: %q, nan: %q, infinity: %q, zero: %+q,\n",
-			f.decimal, f.group, f.nan, f.infinity, f.zero)
-		if f.currency {
-			writef("currency: true,\n")
-		}
-		writef("minInt: %d, scale: %d,\n", f.minInt, f.scale)
-		// The layout of package number holds a byte each from the lowest.
-		sizes := []int{f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping}
-		layout := 0
-		for i, n := range sizes {
-			if n < 0 || n > 0xff {
-				return fmt.Errorf("format sizes %v out of range", sizes)
-			}
-			layout |= n << (8 * i)
-		}
-		writef("layout: %#x, // %d, %d, %d, %d, %d\n", layout,
-			f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping)
-		writef("},\n")
-	}
-	writef("}\n\n")
-
-	writef("var currencyFormats = [...][]currencyFormat{\n")
-	for _, list := range currencyFormats {
-		writef("{")
-		for _, c := range list {
-			writef("{%q, %d},", c.code, c.format)
-		}
-		writef("},\n")
-	}
-	writef("}\n\n")
-
-	table, err := phash.New(slices.Collect(maps.Keys(ids)))
+	tags, err := tagsOf(locales)
 	if err != nil {
 		return err
 	}
-	writef("var localeIDs = %#v\n\n", table)
-	writef("var formatsByID = [...]formatIDs{\n")
-	for j := range table.Len() {
-		i := ids[table.Key(j)]
-		writef("{%d, %d, %d, %d}, // %s\n",
-			i.decimal, i.percent, i.currency, i.currencies, table.Key(j))
+	for _, t := range slices.Sorted(maps.Keys(tags)) {
+		k := tags[t]
+		for _, ns := range slices.Sorted(maps.Keys(locales[k].Systems)) {
+			s := locales[k].Systems[ns].CurrencySpacing
+			if s != nil && (s.BeforeCurrency != spacing || s.AfterCurrency != spacing) {
+				return fmt.Errorf("%s: currencySpacing of %s differs from und", k, ns)
+			}
+		}
 	}
-	writef("}\n")
+	g := &generator{
+		systems: systems, locales: locales, tags: tags,
+		keys: make(map[string]*numbers),
+	}
+	if err := g.register(); err != nil {
+		return err
+	}
+	return g.write(b, pkgName)
+}
+
+// register sets the keys of g: the tags of the locales, those with the likely
+// region of a locale, and those with the keyword nu whose data the parents
+// of the tag in keys don't have.
+func (g *generator) register() error {
+	for t, k := range g.tags {
+		n, err := g.numbersOf(k, "")
+		if err != nil {
+			return fmt.Errorf("%s: %w", k, err)
+		}
+		g.keys[t] = n
+	}
+	// Package number looks up a tag and then its parents. The tags with the likely
+	// region of a locale, such as en-US for en, are common but aren't in the data:
+	// registering them with the data they inherit saves the lookups of their parents.
+	for t := range g.tags {
+		if tag, ok := gen.LikelyRegion(locale.MustParse(t)); ok {
+			if _, ok := g.tags[tag.String()]; !ok {
+				g.keys[tag.String()] = g.keys[g.nearest(tag)]
+			}
+		}
+	}
+	// The parents of a tag come before it, so that the keys with nu
+	// that a tag registers are known to the tags that inherit them.
+	tags := slices.Collect(maps.Keys(g.keys))
+	slices.SortFunc(tags, func(a, b string) int {
+		return cmp.Or(cmp.Compare(depth(a), depth(b)), cmp.Compare(a, b))
+	})
+	for _, t := range tags {
+		k := g.nearest(locale.MustParse(t))
+		systems := slices.Collect(maps.Keys(g.locales[k].Systems))
+		systems = append(systems, slices.Collect(maps.Keys(keywords))...)
+		slices.Sort(systems)
+		for _, ns := range systems {
+			system, ok := g.locales[k].Systems[ns]
+			if ok && k != "und" && ns != "latn" &&
+				reflect.DeepEqual(system, g.locales["und"].Systems[ns]) {
+				// The locale has the data of the root locale in ns, such as arab.
+				// ICU takes only the symbols of root there, but taking all of its
+				// data saves the keys of most locales.
+				continue
+			}
+			n, err := g.numbersOf(k, ns)
+			if err != nil {
+				return fmt.Errorf("%s-u-nu-%s: %w", t, ns, err)
+			}
+			found, err := g.find(t, ns)
+			if err != nil {
+				return fmt.Errorf("%s-u-nu-%s: %w", t, ns, err)
+			}
+			if !reflect.DeepEqual(n, found) {
+				g.keys[t+"-u-nu-"+ns] = n
+			}
+		}
+	}
+	// Package number sets the digits of keys with a numbering system, so these can
+	// have the digits of latn and share formats, as ba-u-nu-thai and ba-u-nu-tibt
+	// do. A key with the data of a key without one, such as gu-u-nu-gujr with that
+	// of gu-u-nu-native, keeps its digits to share that instead.
+	withDigits := make(map[string]bool)
+	for t, n := range g.keys {
+		if !isSystemKey(t) {
+			withDigits[fmt.Sprint(*n)] = true
+		}
+	}
+	for t, n := range g.keys {
+		if isSystemKey(t) && !withDigits[fmt.Sprint(*n)] {
+			g.keys[t] = n.withZero('0')
+		}
+	}
 	return nil
 }
 
-// likelyRegion returns tag with the region that [locale.Tag.Maximize] adds,
-// such as en-US for en and zh-Hant-TW for zh-Hant. It reports false for the root
-// locale, a tag with subtags other than a language and a script,
-// or a tag without a likely region.
-func likelyRegion(tag locale.Tag) (locale.Tag, bool) {
-	base := tag.Language()
-	if s := tag.Script(); s != "" {
-		base += "-" + s
-	}
-	r := tag.Maximize().Region()
-	if tag == locale.Root || r == "" || locale.MustParse(base) != tag {
-		return locale.Tag{}, false
-	}
-	return locale.MustParse(base + "-" + r), true
+// isSystemKey reports whether the key t has -u-nu- with a numbering system,
+// not a keyword such as native.
+func isSystemKey(t string) bool {
+	_, ns, ok := strings.Cut(t, "-u-nu-")
+	_, isKeyword := keywords[ns]
+	return ok && !isKeyword
 }
 
-// inherited returns the formats of the nearest parent of tag in ids.
-func inherited(tag locale.Tag, ids map[string]formatIDs) formatIDs {
+// depth returns the number of parents of the tag t.
+func depth(t string) int {
+	n := 0
+	for tag := locale.MustParse(t); tag != locale.Root; tag = tag.Parent() {
+		n++
+	}
+	return n
+}
+
+// nearestKey returns tag, or its nearest parent, in the keys of g.
+func (g *generator) nearestKey(tag locale.Tag) string {
 	for {
+		if _, ok := g.keys[tag.String()]; ok {
+			return tag.String()
+		}
 		tag = tag.Parent()
-		if f, ok := ids[tag.String()]; ok {
-			return f
+	}
+}
+
+// nearest returns the key of tag in the locales, or that of its nearest parent.
+func (g *generator) nearest(tag locale.Tag) string {
+	for {
+		if k, ok := g.tags[tag.String()]; ok {
+			return k
+		}
+		tag = tag.Parent()
+	}
+}
+
+// find returns the data that package number finds for the tag t with
+// the keyword nu set to ns. For a numbering system, it takes the data of the key
+// t-u-nu-ns, or of t if ns names its numbering system, or else those of the parents
+// of t, and with no data there, the data in latn with the digits of ns.
+// For a keyword such as native, it takes the data of the key t-u-nu-ns,
+// or else those of the parents of t, and with no data there, that of t.
+func (g *generator) find(t, ns string) (*numbers, error) {
+	if ns == "" {
+		return g.keys[g.nearestKey(locale.MustParse(t))], nil
+	}
+	_, isKeyword := keywords[ns]
+	zero, err := zeroDigit(ns, g.systems)
+	if !isKeyword && err != nil {
+		return nil, err
+	}
+	for tag := locale.MustParse(t); ; tag = tag.Parent() {
+		if n, ok := g.keys[tag.String()+"-u-nu-"+ns]; ok {
+			if !isKeyword {
+				n = n.withZero(zero)
+			}
+			return n, nil
+		}
+		if n, ok := g.keys[tag.String()]; ok && !isKeyword && n.decimal.zero == zero {
+			return n, nil
+		}
+		if tag == locale.Root {
+			break
 		}
 	}
+	if isKeyword {
+		return g.find(t, "")
+	}
+	n, err := g.find(t, "latn")
+	if err != nil {
+		return nil, err
+	}
+	return n.withZero(zero), nil
 }
 
-// formatsOf returns the decimal, percent and currency formats of n.
-func formatsOf(
-	n ModelNumbers, systems *ModelNumberingSystems,
-) (decimal, percent, currency format, err error) {
-	s := n.Symbols
-	decimal, err = formatOf(n, systems, "decimal", n.DecimalFormat, s.Decimal, s.Group)
-	if err != nil {
-		return format{}, format{}, format{}, err
+// withZero returns n with the digits that start at zero.
+func (n *numbers) withZero(zero rune) *numbers {
+	m := *n
+	m.decimal.zero, m.percent.zero, m.currency.zero = zero, zero, zero
+	m.currencies = slices.Clone(n.currencies)
+	for i := range m.currencies {
+		m.currencies[i].format.zero = zero
 	}
-	percent, err = formatOf(n, systems, "percent", n.PercentFormat, s.Decimal, s.Group)
-	if err != nil {
-		return format{}, format{}, format{}, err
-	}
-	currency, err = formatOf(n, systems, "currency", n.CurrencyFormat,
-		cmp.Or(s.CurrencyDecimal, s.Decimal), cmp.Or(s.CurrencyGroup, s.Group))
-	if err != nil {
-		return format{}, format{}, format{}, err
-	}
-	return decimal, percent, currency, nil
+	m.skeleton.zero = zero
+	return &m
 }
 
-// formatOf returns the format of n with the pattern of the kind name,
-// such as decimal, and the separators decimal and group.
-func formatOf(
-	n ModelNumbers, systems *ModelNumberingSystems, name, pattern, decimal, group string,
-) (format, error) {
-	zero, err := zeroDigit(n.NumberingSystem, systems)
-	if err != nil {
-		return format{}, err
+// numberingSystem returns the numbering system of the locale k that ns,
+// a value of the keyword nu, names: the default one if ns is empty, and latn
+// for an algorithmic one, such as roman.
+func (g *generator) numberingSystem(k, ns string) string {
+	l := g.locales[k]
+	if ns == "" {
+		ns = l.DefaultNumberingSystem
 	}
-	minGrouping, err := strconv.Atoi(n.MinimumGroupingDigits)
-	if err != nil || minGrouping < 1 {
-		return format{}, fmt.Errorf(
-			"invalid minimumGroupingDigits %q", n.MinimumGroupingDigits)
-	}
-	f := format{
-		decimal: decimal, group: group, nan: n.Symbols.NaN, infinity: n.Symbols.Infinity,
-		zero: zero, currency: name == "currency", minGrouping: minGrouping,
-	}
-	if err := compile(&f, pattern, n.Symbols); err != nil {
-		return format{}, fmt.Errorf("%s format %q: %w", name, pattern, err)
-	}
-	return f, nil
-}
-
-// currencyFormatsOf returns the formats of the currencies that have their own
-// in the locale k, sorted by code, with the indexes that id returns.
-// As in ICU, a currency takes its pattern and separators from the locale that
-// sets them, k or a parent, and those that locale doesn't set from its currency format.
-// The other symbols come from k.
-func currencyFormatsOf(
-	k string, numbers map[string]ModelNumbers, tags map[string]string,
-	systems *ModelNumberingSystems, id func(format) int,
-) ([]currencyFormat, error) {
-	var formats []currencyFormat
-	for _, code := range slices.Sorted(maps.Keys(numbers[k].Currencies)) {
-		// own is the locale that sets the format of the currency.
-		own := k
-		for own != "und" {
-			p := locale.MustParse(own).Parent()
-			for tags[p.String()] == "" {
-				p = p.Parent()
+	if fallbacks, ok := keywords[ns]; ok {
+		for _, f := range fallbacks {
+			if ns = l.OtherNumberingSystems[f]; f == "default" {
+				ns = l.DefaultNumberingSystem
 			}
-			parent := tags[p.String()]
-			if numbers[parent].Currencies[code] != numbers[own].Currencies[code] {
+			if ns != "" {
 				break
 			}
-			own = parent
 		}
-		n, c := numbers[own], numbers[own].Currencies[code]
-		f, err := formatOf(numbers[k], systems, "currency",
-			cmp.Or(c.Pattern, n.CurrencyFormat),
-			cmp.Or(c.Decimal, n.Symbols.CurrencyDecimal, n.Symbols.Decimal),
-			cmp.Or(c.Group, n.Symbols.CurrencyGroup, n.Symbols.Group))
-		if err != nil {
-			return nil, fmt.Errorf("%s: %w", code, err)
-		}
-		formats = append(formats, currencyFormat{code, id(f)})
 	}
-	return formats, nil
+	if g.systems.Supplemental.NumberingSystems[ns].Type == "algorithmic" {
+		ns = "latn"
+	}
+	return ns
 }
 
-// zeroDigit returns the digit zero of the numbering system name,
-// whose digits must be 10 consecutive code points.
+// numbersOf returns the data of the locale k in the numbering system that ns,
+// a value of the keyword nu, names. As in ICU, a numbering system takes
+// the symbols and patterns it lacks from latn.
+func (g *generator) numbersOf(k, ns string) (*numbers, error) {
+	ns = g.numberingSystem(k, ns)
+	l := g.locales[k]
+	system, latn := l.Systems[ns], l.Systems["latn"]
+	symbol := func(name string) string {
+		return cmp.Or(system.Symbols[name], latn.Symbols[name])
+	}
+	s := ModelSymbols{
+		Decimal: symbol("decimal"), Group: symbol("group"),
+		CurrencyDecimal: symbol("currencyDecimal"), CurrencyGroup: symbol("currencyGroup"),
+		PercentSign: symbol("percentSign"), PerMille: symbol("perMille"),
+		PlusSign: symbol("plusSign"), MinusSign: symbol("minusSign"),
+		Exponential: symbol("exponential"),
+		Infinity:    symbol("infinity"), NaN: symbol("nan"),
+	}
+	s.CurrencyDecimal = cmp.Or(s.CurrencyDecimal, s.Decimal)
+	s.CurrencyGroup = cmp.Or(s.CurrencyGroup, s.Group)
+	zero, err := zeroDigit(ns, g.systems)
+	if err != nil {
+		return nil, err
+	}
+	minGrouping, err := strconv.Atoi(l.MinimumGroupingDigits)
+	if err != nil || minGrouping < 1 {
+		return nil, fmt.Errorf("invalid minimumGroupingDigits %q", l.MinimumGroupingDigits)
+	}
+	n := &numbers{skeleton: skeleton{symbols: s, minGrouping: minGrouping, zero: zero}}
+	sk := &n.skeleton
+	sk.patterns = [4]string{
+		cmp.Or(system.DecimalFormat, latn.DecimalFormat),
+		cmp.Or(system.PercentFormat, latn.PercentFormat),
+		cmp.Or(system.CurrencyFormat, latn.CurrencyFormat),
+		cmp.Or(system.AccountingFormat, latn.AccountingFormat),
+	}
+	if ns == "arab" && system.AccountingFormat == "" {
+		// In root, the accounting format of arab aliases its currency format.
+		sk.patterns[3] = sk.patterns[2]
+	}
+	base := format{nan: s.NaN, infinity: s.Infinity, zero: zero, minGrouping: minGrouping}
+	compiled := [4]*format{&n.decimal, &n.percent, &n.currency, new(format)}
+	for i, name := range [...]string{"decimal", "percent", "currency", "accounting"} {
+		f := base
+		f.decimal, f.group = s.Decimal, s.Group
+		if f.currency = i >= 2; f.currency {
+			f.decimal, f.group = s.CurrencyDecimal, s.CurrencyGroup
+		}
+		if err := compile(&f, sk.patterns[i], s); err != nil {
+			return nil, fmt.Errorf("%s format %q: %w", name, sk.patterns[i], err)
+		}
+		*compiled[i] = f
+	}
+
+	// As in ICU, a currency takes its pattern and separators from the locale that
+	// sets them, k or a parent, and those that locale doesn't set from its currency
+	// format in latn. The other symbols and the digits come from k.
+	for _, code := range slices.Sorted(maps.Keys(l.Currencies)) {
+		keys := parents(k, g.tags)
+		own := k
+		for _, p := range keys[1:] {
+			if g.locales[p].Currencies[code] != l.Currencies[code] {
+				break
+			}
+			own = p
+		}
+		o, c := g.locales[own].Systems["latn"], l.Currencies[code]
+		p := currencyPattern{
+			code:    code,
+			pattern: cmp.Or(c.Pattern, o.CurrencyFormat),
+			decimal: cmp.Or(c.Decimal, o.Symbols["currencyDecimal"], o.Symbols["decimal"]),
+			group:   cmp.Or(c.Group, o.Symbols["currencyGroup"], o.Symbols["group"]),
+		}
+		sk.currencies = append(sk.currencies, p)
+		f := base
+		f.decimal, f.group, f.currency = p.decimal, p.group, true
+		if err := compile(&f, p.pattern, s); err != nil {
+			return nil, fmt.Errorf("%s: currency format %q: %w", code, p.pattern, err)
+		}
+		if f != n.currency {
+			n.currencies = append(n.currencies, currencyFormat{code, f})
+		}
+	}
+
+	compacts := [3]func(ModelSystem) map[string]string{
+		func(s ModelSystem) map[string]string { return s.CompactShort },
+		func(s ModelSystem) map[string]string { return s.CompactLong },
+		func(s ModelSystem) map[string]string { return s.CompactCurrency },
+	}
+	for i, get := range compacts {
+		// As in ICU, the long patterns fall back to the short ones.
+		patterns := orMap(get(system), get(latn))
+		if len(patterns) == 0 && i == 1 {
+			patterns = orMap(system.CompactShort, latn.CompactShort)
+		}
+		entries, err := compactEntries(patterns, i == 2)
+		if err != nil {
+			return nil, err
+		}
+		sk.compact[i] = entries
+	}
+	return n, nil
+}
+
+// orMap is [cmp.Or] for maps.
+func orMap(m, fallback map[string]string) map[string]string {
+	if len(m) == 0 {
+		return fallback
+	}
+	return m
+}
+
+// zeroDigit returns the digit zero of the numbering system name, whose digits
+// must be 10 consecutive code points or those of hanidec, which package number knows.
 func zeroDigit(name string, systems *ModelNumberingSystems) (rune, error) {
 	system, ok := systems.Supplemental.NumberingSystems[name]
 	if !ok || system.Type != "numeric" {
 		return 0, fmt.Errorf("no numeric numbering system %q", name)
+	}
+	if system.Digits == hanidec {
+		return '〇', nil
 	}
 	zero, _ := utf8.DecodeRuneInString(system.Digits)
 	i := 0
@@ -419,8 +679,100 @@ func zeroDigit(name string, systems *ModelNumberingSystems) (rune, error) {
 	return zero, nil
 }
 
+const hanidec = "〇一二三四五六七八九"
+
+// pluralForms are the plural forms of compact patterns, in the order of package
+// number.
+var pluralForms = [...]string{"zero", "one", "two", "few", "many", "other", "0", "1"}
+
+// maxMagnitude bounds the powers of 10 of compact patterns, as in ICU.
+const maxMagnitude = 20
+
+// compactEntries returns the entries of the compact patterns, keyed
+// as 1000-count-one, sorted by power of 10 and plural form. The patterns
+// of currency formats hold ¤.
+func compactEntries(patterns map[string]string, currency bool) ([]compactEntry, error) {
+	var entries []compactEntry
+	for key, p := range patterns {
+		power, count, ok := strings.Cut(key, "-count-")
+		plural := slices.Index(pluralForms[:], count)
+		if !ok || plural < 0 || strings.Trim(power, "0") != "1" || power[0] != '1' {
+			return nil, fmt.Errorf("invalid compact pattern key %q", key)
+		}
+		if len(power) > maxMagnitude {
+			continue
+		}
+		if err := checkCompact(p, currency); err != nil {
+			return nil, fmt.Errorf("compact pattern %q: %w", p, err)
+		}
+		entries = append(entries, compactEntry{len(power) - 1, plural, p})
+	}
+	slices.SortFunc(entries, func(a, b compactEntry) int {
+		return cmp.Or(cmp.Compare(a.magnitude, b.magnitude), cmp.Compare(a.plural, b.plural))
+	})
+	// As in ICU, the patterns of a power of 10 must agree on the number of zeros.
+	for i := 1; i < len(entries); i++ {
+		a, b := entries[i-1], entries[i]
+		za, zb := countZeros(a.pattern), countZeros(b.pattern)
+		if a.magnitude == b.magnitude && za > 0 && zb > 0 && za != zb {
+			return nil, fmt.Errorf("compact patterns %q and %q differ in zeros",
+				a.pattern, b.pattern)
+		}
+	}
+	return entries, nil
+}
+
+// countZeros counts the first run of zeros in p, as ICU does.
+func countZeros(p string) int {
+	start := strings.IndexByte(p, '0')
+	if start < 0 {
+		return 0
+	}
+	return len(p[start:]) - len(strings.TrimLeft(p[start:], "0"))
+}
+
+// checkCompact returns an error if package number can't read the compact
+// pattern p: one of digits 0, which a currency pattern surrounds with affixes
+// that hold one ¤, and a negative subpattern that sets the affixes.
+// The affixes may hold minus and plus signs and quoted text.
+func checkCompact(p string, currency bool) error {
+	if p == "0" {
+		// The pattern of the format without compact notation.
+		return nil
+	}
+	positive, negative, hasNegative := strings.Cut(p, ";")
+	subpatterns := []string{positive}
+	if hasNegative {
+		subpatterns = append(subpatterns, negative)
+	}
+	for _, sub := range subpatterns {
+		prefix, number, suffix, err := split(sub)
+		if errors.Is(err, errNoNumber) {
+			// The affixes replace the number, as with mille, 1000 in fr.
+			prefix, number, suffix, err = sub, "", "", nil
+		}
+		if err != nil {
+			return err
+		}
+		if strings.Trim(number, "0") != "" {
+			return fmt.Errorf("%w: number %q", errPattern, number)
+		}
+		var signs int
+		for _, a := range [...]string{prefix, suffix} {
+			if _, err := affix(a, ModelSymbols{}, new(int), currency, &signs, true); err != nil {
+				return err
+			}
+		}
+		if currency && signs != 1 {
+			return fmt.Errorf("%w: %d currency signs", errPattern, signs)
+		}
+	}
+	return nil
+}
+
 var (
 	errPattern     = errors.New("invalid pattern")
+	errNoNumber    = fmt.Errorf("%w: no number", errPattern)
 	errUnsupported = errors.New("unsupported pattern character")
 )
 
@@ -437,10 +789,10 @@ func compile(f *format, pattern string, s ModelSymbols) error {
 		return err
 	}
 	var signs int
-	if f.posPrefix, err = affix(prefix, s, &f.scale, f.currency, &signs); err != nil {
+	if f.posPrefix, err = affix(prefix, s, &f.scale, f.currency, &signs, false); err != nil {
 		return err
 	}
-	if f.posSuffix, err = affix(suffix, s, &f.scale, f.currency, &signs); err != nil {
+	if f.posSuffix, err = affix(suffix, s, &f.scale, f.currency, &signs, false); err != nil {
 		return err
 	}
 	if f.currency && signs != 1 {
@@ -453,10 +805,10 @@ func compile(f *format, pattern string, s ModelSymbols) error {
 			return err
 		}
 		var scale, signs int
-		if f.negPrefix, err = affix(prefix, s, &scale, f.currency, &signs); err != nil {
+		if f.negPrefix, err = affix(prefix, s, &scale, f.currency, &signs, false); err != nil {
 			return err
 		}
-		if f.negSuffix, err = affix(suffix, s, &scale, f.currency, &signs); err != nil {
+		if f.negSuffix, err = affix(suffix, s, &scale, f.currency, &signs, false); err != nil {
 			return err
 		}
 		if f.currency && signs != 1 {
@@ -515,7 +867,8 @@ func split(p string) (prefix, number, suffix string, err error) {
 				start = i
 			}
 			end = i + 1
-		case strings.IndexByte("@E*", c) >= 0:
+		case c == '@' || c == '*' || c == 'E' && i == end:
+			// E is an exponent right after the number, and a letter elsewhere.
 			return "", "", "", fmt.Errorf("%w: %q", errUnsupported, c)
 		}
 	}
@@ -523,7 +876,7 @@ func split(p string) (prefix, number, suffix string, err error) {
 		return "", "", "", fmt.Errorf("%w: unterminated quote", errPattern)
 	}
 	if start < 0 {
-		return "", "", "", fmt.Errorf("%w: no number", errPattern)
+		return "", "", "", errNoNumber
 	}
 	if strings.ContainsAny(p[start:end], "123456789") {
 		return "", "", "", fmt.Errorf("%w: rounding increment", errUnsupported)
@@ -533,9 +886,9 @@ func split(p string) (prefix, number, suffix string, err error) {
 
 // affix returns the affix a with its special characters replaced by the symbols s,
 // and its quotes removed. A percent sign sets scale to 2. A currency sign stays
-// if currency, and adds 1 to signs.
+// if currency, and adds 1 to signs. A plus sign is an error unless plus.
 func affix(
-	a string, s ModelSymbols, scale *int, currency bool, signs *int,
+	a string, s ModelSymbols, scale *int, currency bool, signs *int, plus bool,
 ) (string, error) {
 	var b strings.Builder
 	quoted := false
@@ -558,6 +911,8 @@ func affix(
 			*scale = 2
 		case r == '-':
 			b.WriteString(s.MinusSign)
+		case r == '+' && plus:
+			b.WriteString(s.PlusSign)
 		case r == '¤' && currency:
 			b.WriteRune(r)
 			*signs++
@@ -568,4 +923,101 @@ func affix(
 		}
 	}
 	return b.String(), nil
+}
+
+// write writes the Go source of the keys of g to b.
+func (g *generator) write(b *bytes.Buffer, pkgName string) error {
+	t := newTables()
+	ids := make(map[string]formatIDs, len(g.keys))
+	skeletons := make(map[string]int, len(g.keys))
+	for _, k := range slices.Sorted(maps.Keys(g.keys)) {
+		n := g.keys[k]
+		ids[k] = formatIDs{
+			t.format(n.decimal), t.format(n.percent), t.format(n.currency),
+			t.currencies(n.currencies),
+		}
+		s, err := t.skeleton(&n.skeleton)
+		if err != nil {
+			return fmt.Errorf("%s: %w", k, err)
+		}
+		skeletons[k] = s
+	}
+
+	writef := func(format string, args ...any) { fmt.Fprintf(b, format, args...) }
+
+	writef("// Code generated by github.com/romshark/cldr/internal/cmd/gennumber. " +
+		"DO NOT EDIT.\n")
+	writef("// CLDR Version: %s\n\n", g.systems.Supplemental.Version.CLDRVersion)
+	writef("package %s\n\n", pkgName)
+	writef("import \"github.com/romshark/cldr/internal/phash\"\n\n")
+
+	writef("var formats = [...]format{\n")
+	for _, f := range t.formats {
+		writef("{\n")
+		writef("posPrefix: %q, posSuffix: %q, negPrefix: %q, negSuffix: %q,\n",
+			f.posPrefix, f.posSuffix, f.negPrefix, f.negSuffix)
+		writef("decimal: %q, group: %q, nan: %q, infinity: %q, zero: %+q,\n",
+			f.decimal, f.group, f.nan, f.infinity, f.zero)
+		if f.currency {
+			writef("currency: true,\n")
+		}
+		writef("minInt: %d, scale: %d,\n", f.minInt, f.scale)
+		// The layout of package number holds a byte each from the lowest.
+		sizes := []int{f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping}
+		layout := 0
+		for i, n := range sizes {
+			if n < 0 || n > 0xff {
+				return fmt.Errorf("format sizes %v out of range", sizes)
+			}
+			layout |= n << (8 * i)
+		}
+		writef("layout: %#x, // %d, %d, %d, %d, %d\n", layout,
+			f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping)
+		writef("},\n")
+	}
+	writef("}\n\n")
+
+	writef("var currencyFormats = [...][]currencyFormat{\n")
+	for _, list := range t.currencyLists {
+		writef("{")
+		for _, c := range list {
+			writef("{%q, %d},", c.code, c.format)
+		}
+		writef("},\n")
+	}
+	writef("}\n\n")
+
+	table, err := phash.New(slices.Collect(maps.Keys(ids)))
+	if err != nil {
+		return err
+	}
+	writef("var localeIDs = %#v\n\n", table)
+	writef("var formatsByID = [...]formatIDs{\n")
+	for j := range table.Len() {
+		i := ids[table.Key(j)]
+		writef("{%d, %d, %d, %d}, // %s\n",
+			i.decimal, i.percent, i.currency, i.currencies, table.Key(j))
+	}
+	writef("}\n\n")
+
+	writef("var numberingSystems = [...]numberingSystem{\n")
+	systems := g.systems.Supplemental.NumberingSystems
+	for _, name := range slices.Sorted(maps.Keys(systems)) {
+		zero := '0'
+		if systems[name].Type == "numeric" {
+			if zero, err = zeroDigit(name, g.systems); err != nil {
+				return err
+			}
+		}
+		writef("{%q, %+q},\n", name, zero)
+	}
+	writef("}\n\n")
+
+	writef("// The tables below are those of skeletons only.\n\n")
+	writef("var skeletonsByID = [...]uint16{\n")
+	for j := range table.Len() {
+		writef("%d, // %s\n", skeletons[table.Key(j)], table.Key(j))
+	}
+	writef("}\n\n")
+	return t.writeSkeletons(writef)
 }

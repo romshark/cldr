@@ -1,6 +1,7 @@
 package number
 
 import (
+	"bytes"
 	"math"
 	"math/bits"
 	"strconv"
@@ -24,7 +25,8 @@ type Format struct {
 	symbol string // The currency symbol, which stands for ¤.
 }
 
-// layout packs the sizes that [newLayout] takes, a byte each from the lowest.
+// layout packs the sizes that [newLayout] takes, a byte each from the lowest,
+// and from bit zeroShift a digit 0 that overrides that of the format.
 // As one word, it passes a [Format] in fewer registers.
 type layout uint64
 
@@ -38,23 +40,31 @@ func (l layout) maxFrac() int     { return int(uint8(l >> 8)) }
 func (l layout) primary() int     { return int(uint8(l >> 16)) }
 func (l layout) secondary() int   { return int(uint8(l >> 24)) }
 func (l layout) minGrouping() int { return int(uint8(l >> 32)) }
+func (l layout) zero() rune       { return rune(l >> zeroShift) }
 
-const fracBits layout = 0xffff
+const (
+	fracBits  layout = 0xffff
+	zeroShift        = 40
+	zeroBits  layout = 1<<64 - 1<<zeroShift
+)
 
 // format is a decimal, percent or currency format of a locale, compiled from its pattern
 // with the symbols and digits of the locale. [localeIDs] holds the locales of CLDR,
-// and common tags such as en-US, and [formatsByID] the indexes of their formats
-// in [formats].
+// common tags such as en-US, and tags with the keyword nu whose data their parents
+// lack, such as hi-u-nu-native. [formatsByID] holds the indexes of their formats
+// in [formats], and [skeletonsByID] those of their data for skeletons in [skeletons].
 type format struct {
 	posPrefix, posSuffix string // The affixes of positive numbers and 0.
 	negPrefix, negSuffix string // The affixes of negative numbers, with the minus sign.
 	decimal, group       string // The separators.
 	nan, infinity        string
-	zero                 rune  // The digit 0, which the digits 1 to 9 follow.
-	currency             bool  // Whether the affixes hold ¤ for the currency symbol.
-	minInt               uint8 // The least number of integer digits.
-	scale                uint8 // The power of 10 that multiplies numbers, 2 for percent.
-	layout               layout
+	// The digit 0, which the digits 1 to 9 follow, or 〇 for those of hanidec.
+	zero     rune
+	currency bool  // Whether the affixes hold ¤ for the currency symbol.
+	minInt   uint8 // The least number of integer digits.
+	scale    uint8 // The power of 10 that multiplies numbers, 2 for percent.
+	layout   layout
+	x        skeletonFunc // What writes the numbers by a skeleton, if any.
 }
 
 // formatIDs are the indexes of the formats of a locale in [formats],
@@ -73,13 +83,19 @@ var root = Decimal(locale.Root)
 // Decimal returns the decimal format of the locale that tag identifies:
 //
 //	s, _ := number.Decimal(locale.MustParse("de")).Format(1234.5678) // 1.234,568
-func Decimal(tag locale.Tag) Format { return newFormat(&formats[lookup(tag).decimal]) }
+func Decimal(tag locale.Tag) Format {
+	i, zero := lookup(tag)
+	return newFormat(formatsByID[i].decimal, zero)
+}
 
 // Percent returns the percent format of the locale that tag identifies,
 // which multiplies numbers by 100:
 //
 //	s, _ := number.Percent(locale.MustParse("tr")).Format(0.25) // %25
-func Percent(tag locale.Tag) Format { return newFormat(&formats[lookup(tag).percent]) }
+func Percent(tag locale.Tag) Format {
+	i, zero := lookup(tag)
+	return newFormat(formatsByID[i].percent, zero)
+}
 
 // Currency returns the currency format of the locale that tag identifies
 // for amounts of c, with the symbol and the fraction digits of c:
@@ -87,7 +103,8 @@ func Percent(tag locale.Tag) Format { return newFormat(&formats[lookup(tag).perc
 //	de := locale.MustParse("de")
 //	s, _ := number.Currency(de, currency.EUR).Format(1234.5) // 1.234,50 €
 func Currency(tag locale.Tag, c currency.Code) Format {
-	ids := lookup(tag)
+	j, zero := lookup(tag)
+	ids := formatsByID[j]
 	i, code := ids.currency, c.String()
 	for _, f := range currencyFormats[ids.currencies] {
 		if f.code == code {
@@ -96,32 +113,188 @@ func Currency(tag locale.Tag, c currency.Code) Format {
 		}
 	}
 	d := uint8(c.Digits())
-	f := newFormat(&formats[i])
+	f := newFormat(i, zero)
 	f.layout = f.layout&^fracBits | newLayout(d, d, 0, 0, 0)
 	return f.WithSymbol(c.Symbol(tag))
 }
 
-func newFormat(f *format) Format { return Format{f: f, layout: f.layout} }
+// newFormat returns the format [formats][i], with the digits that start at zero
+// unless 0.
+func newFormat(i uint16, zero rune) Format {
+	f := &formats[i]
+	return Format{f: f, layout: f.layout | layout(zero)<<zeroShift}
+}
 
-// lookup returns the formats of tag, or of its nearest parent in [localeIDs].
-func lookup(tag locale.Tag) formatIDs {
-	for {
-		// The key stays on the stack unless it outgrows buf.
-		var buf [64]byte
-		key, _ := tag.AppendText(buf[:0])
-		// The extensions and private use subtags start with a subtag of one character.
-		for i := 0; i+2 < len(key); i++ {
-			if key[i] == '-' && key[i+2] == '-' {
-				key = key[:i]
-				break
-			}
+// lookup returns the index in [localeIDs] of the data of tag in the numbering
+// system of its keyword nu, or in the default one if nu is missing or unknown.
+// It also returns the digit 0 of the system if the data has other digits, or else 0.
+func lookup(tag locale.Tag) (int, rune) {
+	// The key stays on the stack unless it outgrows buf.
+	var buf [64]byte
+	key, _ := tag.AppendText(buf[:0])
+	base := withoutExtensions(key)
+	if len(base) < len(key) {
+		nu := keyword(key[len(base):], "nu")
+		if name, zero, ok := numberingSystemNamed(string(nu)); ok {
+			return lookupSystem(tag, name, zero)
 		}
-		if i, ok := phash.Find(&localeIDs, key); ok {
-			return formatsByID[i]
+	}
+	// A fast path for the default numbering system, with the key at hand.
+	if i, ok := phash.Find(&localeIDs, base); ok {
+		return i, 0
+	}
+	i, _ := find(tag.Parent(), "", 0)
+	return i, 0
+}
+
+// lookupSystem is lookup for the numbering system name, whose digit 0 is zero,
+// or for the keyword name, such as native, if zero is 0. A numbering system that
+// tag and its parents lack takes the data of latn. A keyword that they lack
+// stands for the default numbering system.
+func lookupSystem(tag locale.Tag, name string, zero rune) (int, rune) {
+	if i, ok := find(tag, name, zero); ok {
+		// The data of a key with -u-nu- may have the digits of latn.
+		return i, zero
+	}
+	if zero == 0 {
+		i, _ := find(tag, "", 0)
+		return i, 0
+	}
+	i, _ := find(tag, "latn", '0')
+	return i, zero
+}
+
+// find returns the index in [localeIDs] of tag or its nearest parent with data in
+// the numbering system name, whose digit 0 is zero, or for the keyword name if
+// zero is 0. That is the data of its key with -u-nu-name or, for a numbering
+// system, its own data if in that system. An empty name stands for the default
+// numbering system. find reports whether it finds any.
+func find(tag locale.Tag, name string, zero rune) (int, bool) {
+	var buf [64]byte
+	for {
+		key, _ := tag.AppendText(buf[:0])
+		key = withoutExtensions(key)
+		if name != "" {
+			n := len(key)
+			if i, ok := phash.Find(&localeIDs, append(append(key, "-u-nu-"...), name...)); ok {
+				return i, true
+			}
+			key = key[:n]
+		}
+		i, ok := phash.Find(&localeIDs, key)
+		if ok && (name == "" || zero != 0 && formats[formatsByID[i].decimal].zero == zero) {
+			return i, true
+		}
+		if tag == locale.Root {
+			return 0, false
 		}
 		tag = tag.Parent()
 	}
 }
+
+// withoutExtensions returns the tag key without its extensions and private use
+// subtags, which start with a subtag of one character.
+func withoutExtensions(key []byte) []byte {
+	for i := 0; i+2 < len(key); i++ {
+		if key[i] == '-' && key[i+2] == '-' {
+			return key[:i]
+		}
+	}
+	return key
+}
+
+// keyword returns the value of the keyword k in the extension u of the canonical
+// tag key, or of its extensions alone, or nil.
+func keyword(key []byte, k string) []byte {
+	// The extension u starts with the singleton u, and the private use
+	// subtags, which come last, with x.
+	i := 0
+	for {
+		j := bytes.IndexByte(key[i:], '-')
+		if j < 0 || key[i+j+1] == 'x' && i+j+2 < len(key) && key[i+j+2] == '-' {
+			return nil
+		}
+		i += j + 1
+		if key[i] == 'u' && i+1 < len(key) && key[i+1] == '-' {
+			break
+		}
+	}
+	found := false
+	for rest := key[i+2:]; len(rest) > 0; {
+		subtag := rest
+		if j := bytes.IndexByte(rest, '-'); j >= 0 {
+			subtag, rest = rest[:j], rest[j+1:]
+		} else {
+			rest = nil
+		}
+		switch {
+		case len(subtag) == 1:
+			return nil
+		case found && len(subtag) > 2:
+			return subtag
+		case found:
+			return nil
+		case len(subtag) == 2 && string(subtag) == k:
+			found = true
+		}
+	}
+	return nil
+}
+
+// numberingSystemNamed returns the numbering system name, or latn for an
+// algorithmic one, such as roman, with its digit 0, or the keyword name,
+// such as native, with 0. It reports false for an unknown name.
+func numberingSystemNamed(name string) (string, rune, bool) {
+	if name == "" {
+		return "", 0, false
+	}
+	// name doesn't escape, so that the bytes of a tag convert to it on the stack.
+	for _, k := range [...]string{"native", "traditio", "finance"} {
+		if name == k {
+			return k, 0, true
+		}
+	}
+	i, j := 0, len(numberingSystems)
+	for i < j {
+		if h := int(uint(i+j) >> 1); numberingSystems[h].name < name {
+			i = h + 1
+		} else {
+			j = h
+		}
+	}
+	if i == len(numberingSystems) || numberingSystems[i].name != name {
+		return "", 0, false
+	}
+	s := numberingSystems[i]
+	if s.zero == '0' {
+		return "latn", '0', true
+	}
+	return s.name, s.zero, true
+}
+
+// numberingSystem is a numbering system of CLDR with its digit 0, or '0' for an
+// algorithmic one, such as roman, whose numbers formats write in latn.
+type numberingSystem struct {
+	name string
+	zero rune
+}
+
+// appendDigit appends the ASCII digit c in the digits that start at zero.
+func appendDigit(dst []byte, zero rune, c byte) []byte {
+	if zero == '〇' {
+		return appendHanidec(dst, c)
+	}
+	return utf8.AppendRune(dst, zero+rune(c-'0'))
+}
+
+// appendHanidec appends the ASCII digit c in the digits of hanidec, which aren't
+// consecutive, and each take 3 bytes.
+func appendHanidec(dst []byte, c byte) []byte {
+	i := 3 * int(c-'0')
+	return append(dst, hanidec[i:i+3]...)
+}
+
+const hanidec = "〇一二三四五六七八九"
 
 // maxFrac is the most fraction digits, so that the operand F fits in a uint64.
 const maxFrac = 18
@@ -161,7 +334,7 @@ func (f Format) WithGrouping(primary, secondary, minGrouping int) Format {
 		s = p
 	}
 	m := uint8(min(max(minGrouping, 1), math.MaxUint8))
-	f.layout = f.layout&fracBits | newLayout(0, 0, p, s, m)
+	f.layout = f.layout&(fracBits|zeroBits) | newLayout(0, 0, p, s, m)
 	return f
 }
 
@@ -218,15 +391,21 @@ func (f Format) appendFloat(
 		f = root
 	}
 	neg := math.Signbit(x)
+	var symbol string
 	switch {
 	case math.IsNaN(x):
-		return f.appendSymbol(dst, false, f.f.nan), plural.Operands{}
+		symbol = f.f.nan
 	case math.IsInf(x, 0):
-		return f.appendSymbol(dst, neg, f.f.infinity), plural.Operands{}
+		symbol = f.f.infinity
+	default:
+		var d decimal
+		d.setFloat(math.Abs(x), bitSize)
+		return f.append(dst, neg, &d)
 	}
-	var d decimal
-	d.setFloat(math.Abs(x), bitSize)
-	return f.append(dst, neg, &d)
+	if f.f.x != nil {
+		return f.f.x.appendTo(f, dst, neg, decimal{}, symbol)
+	}
+	return f.appendSymbol(dst, neg, symbol), plural.Operands{}
 }
 
 // AppendInt is like [Format.FormatInt],
@@ -327,6 +506,14 @@ var asciiSymbols = [2]uint64{
 	1<<('^'-64) | 1<<('`'-64) | 1<<('|'-64) | 1<<('~'-64),
 }
 
+// zero returns the digit 0 of f.
+func (f Format) zero() rune {
+	if z := f.layout.zero(); z != 0 {
+		return z
+	}
+	return f.f.zero
+}
+
 // appendAffix appends the prefix, if isPrefix, or suffix a with the currency symbol
 // of f for ¤. digit tells whether a digit is next to a.
 func (f Format) appendAffix(dst []byte, a string, isPrefix, digit bool) []byte {
@@ -341,6 +528,8 @@ func (f Format) appendAffix(dst []byte, a string, isPrefix, digit bool) []byte {
 
 // appendCurrencyAffix is [Format.appendAffix] for a currency format.
 func (f Format) appendCurrencyAffix(dst []byte, a string, isPrefix, digit bool) []byte {
+	// Currency spacing needs [:digit:], which the digits of hanidec aren't.
+	digit = digit && f.zero() != '〇'
 	// The affixes are too short for strings.Cut to find ¤ faster.
 	i := 0
 	for i < len(a)-1 && a[i:i+2] != "¤" {
@@ -393,6 +582,9 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 		f = root
 	}
 	ff := f.f
+	if ff.x != nil {
+		return ff.x.appendTo(f, dst, neg, *d, "")
+	}
 	if d.n > 0 {
 		d.point += int(ff.scale)
 	}
@@ -408,7 +600,8 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 	dst = f.appendAffix(dst, prefix, true, width > 0)
 
 	var o plural.Operands
-	ascii := ff.zero == '0'
+	zero := f.zero()
+	ascii := zero == '0'
 	// next counts down the digits before the next separator, if any.
 	next := -1
 	primary, secondary := f.layout.primary(), f.layout.secondary()
@@ -440,10 +633,13 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 			if j := i - (width - intDigits); j >= 0 && j < d.n {
 				c = d.digits[j]
 			}
-			if ascii {
+			switch {
+			case ascii:
 				dst = append(dst, c)
-			} else {
-				dst = utf8.AppendRune(dst, ff.zero+rune(c-'0'))
+			case zero != '〇':
+				dst = utf8.AppendRune(dst, zero+rune(c-'0'))
+			default:
+				dst = appendHanidec(dst, c)
 			}
 			if width-i <= 18 {
 				o.I = o.I*10 + uint64(c-'0')
@@ -482,10 +678,13 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 				if k := d.point + j; k >= 0 && k < d.n {
 					c = d.digits[k]
 				}
-				if ascii {
+				switch {
+				case ascii:
 					dst = append(dst, c)
-				} else {
-					dst = utf8.AppendRune(dst, ff.zero+rune(c-'0'))
+				case zero != '〇':
+					dst = utf8.AppendRune(dst, zero+rune(c-'0'))
+				default:
+					dst = appendHanidec(dst, c)
 				}
 				o.F = o.F*10 + uint64(c-'0')
 				if j < frac {
