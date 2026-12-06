@@ -7,8 +7,7 @@
 
 # cldr
 
-This Go module provides locale data generated from the
-[Unicode CLDR](https://cldr.unicode.org/), version 49 (October 22, 2026).
+This Go module provides locale data generated from the [Unicode CLDR](https://cldr.unicode.org/), version 49 (October 22, 2026).
 
 | Package | Provides |
 |:-|:-|
@@ -132,30 +131,21 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 
 \* Partial support:
 
-- x/text replaces some aliases, such as iw with he, but keeps others,
-  such as cmn-TW for zh-TW and en-SU for en-RU.
-- x/text guesses the missing language, script or region of a tag with
-  `Tag.Base`, `Tag.Script` and `Tag.Region`, but can't maximize or minimize a tag.
+- x/text replaces some aliases, such as iw with he, but keeps others, such as cmn-TW for zh-TW and en-SU for en-RU.
+- x/text guesses the missing language, script or region of a tag with `Tag.Base`, `Tag.Script` and `Tag.Region`, but can't maximize or minimize a tag.
 - x/text puts the currency symbol first in every locale, as in € 1.234,50 in German.
-- x/text writes numbers in the digits of nu, as in en-u-nu-arab, but ignores
-  native, as in hi-u-nu-native, and hanidec.
-- cldr fails on skeletons with fields it can't format, such as weeks, quarters,
-  the day period b and the zone fields Z, V, X and x.
-- go-playground names a time zone by its abbreviation in Go, so it writes
-  Eastern Standard Time for EST in New York, but CET in Berlin and UTC in every locale.
+- x/text writes numbers in the digits of nu, as in en-u-nu-arab, but ignores native, as in hi-u-nu-native, and hanidec.
+- cldr fails on skeletons with fields it can't format, such as weeks, quarters, the day period b and the zone fields Z, V, X and x.
+- go-playground names a time zone by its abbreviation in Go, so it writes Eastern Standard Time for EST in New York, but CET in Berlin and UTC in every locale.
 - cldr names UTC and writes other time zones as offsets from GMT, such as GMT+01:00.
 
 x/text uses the data of CLDR 32, go-playground of CLDR 36 and cldr of CLDR 49.
 
 ## Performance
 
-cldr aims for high performance and zero allocations. Convenient functions have
-non-allocating counterparts, such as `locale.ParseTag` for `locale.Parse`
-and `number.Format.Append` for `number.Format.Format`.
+`romshark/cldr` aims for high performance and zero allocations at little cost in binary size. Convenient functions have non-allocating counterparts, . Convenient functions have non-allocating counterparts, such as `locale.ParseTag` for `locale.Parse` and `number.Format.Append` for `number.Format.Format`.
 
-Compared with [x/text](https://pkg.go.dev/golang.org/x/text)
-and [go-playground/locales](https://github.com/go-playground/locales)
-on an Apple M4 Pro with Go 1.27.4:
+Compared with [x/text](https://pkg.go.dev/golang.org/x/text) and [go-playground/locales](https://github.com/go-playground/locales) on an Apple M4 Pro with Go 1.27.4:
 
 | Operation | x/text | go-playground | cldr |
 |:-|-:|-:|-:|
@@ -174,14 +164,13 @@ See [bench](bench/README.md) for more benchmarks and binary sizes.
 
 ## Updating CLDR
 
-The generators under [internal/cmd](internal/cmd) embed the CLDR data
-they generate code from. See
-[genlocale](internal/cmd/genlocale/doc.go) for updating the data of locale identifiers,
-[genplural](internal/cmd/genplural/doc.go) for the plural rules and ranges,
-[gennumber](internal/cmd/gennumber/doc.go) for the number formats,
-[gencurrency](internal/cmd/gencurrency/doc.go) for the currencies,
-[gendatetime](internal/cmd/gendatetime/doc.go) for the date and time formats,
-[gendisplay](internal/cmd/gendisplay/doc.go) for the locale names,
-[genunit](internal/cmd/genunit/doc.go) for the units,
-[genordinal](internal/cmd/genordinal/doc.go) for the ordinals and
-[gencollate](internal/cmd/gencollate/doc.go) for the collations.
+The generators under [internal/cmd](internal/cmd) embed the CLDR data they generate code from; see:
+- [genlocale](internal/cmd/genlocale/doc.go) for updating the data of locale identifiers,
+- [genplural](internal/cmd/genplural/doc.go) for the plural rules and ranges,
+- [gennumber](internal/cmd/gennumber/doc.go) for the number formats,
+- [gencurrency](internal/cmd/gencurrency/doc.go) for the currencies,
+- [gendatetime](internal/cmd/gendatetime/doc.go) for the date and time formats,
+- [gendisplay](internal/cmd/gendisplay/doc.go) for the locale names,
+- [genunit](internal/cmd/genunit/doc.go) for the units,
+- [genordinal](internal/cmd/genordinal/doc.go) for the ordinals and
+- [gencollate](internal/cmd/gencollate/doc.go) for the collations.
