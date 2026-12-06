@@ -17,8 +17,8 @@ import (
 
 //go:generate go run ../internal/cmd/gennumber
 
-// Format formats numbers in the decimal, percent, currency or accounting format
-// of a locale.
+// Format formats numbers in the decimal, scientific, percent, currency
+// or accounting format of a locale.
 // The zero value is the decimal format of [locale.Root].
 type Format struct {
 	f      *format
@@ -28,7 +28,8 @@ type Format struct {
 
 // layout packs the sizes that [newLayout] takes, a byte each from the lowest,
 // and from bit zeroShift a digit 0 that overrides that of the format.
-// As one word, it passes a [Format] in fewer registers.
+// As one word, it passes a [Format] in fewer registers. The most fraction digits
+// of a format by [Scientific] are [patternPrecision] until set.
 type layout uint64
 
 func newLayout(minFrac, maxFrac, primary, secondary, minGrouping uint8) layout {
@@ -49,13 +50,14 @@ const (
 	zeroBits  layout = 1<<64 - 1<<zeroShift
 )
 
-// format is a decimal, percent, currency or accounting format of a locale, compiled
-// from its pattern with the symbols and digits of the locale. [localeIDs] holds
-// the locales of CLDR, common tags such as en-US, and tags with the keyword nu whose
-// data their parents lack, such as hi-u-nu-native. [formatsByID] holds the indexes
-// of their formats in [formats], and [skeletonsByID] those of their data for
-// skeletons in [skeletons]. [accountingByID] holds 1 plus the indexes of their
-// accounting formats in [accountingFormats], or 0 where that is the currency format.
+// format is a decimal, scientific, percent, currency or accounting format of a
+// locale, compiled from its pattern with the symbols and digits of the locale.
+// [localeIDs] holds the locales of CLDR, common tags such as en-US, and tags with
+// the keyword nu whose data their parents lack, such as hi-u-nu-native.
+// [formatsByID] holds the indexes of their formats in [formats], and [skeletonsByID]
+// those of their data for skeletons and scientific formats in [skeletons].
+// [accountingByID] holds 1 plus the indexes of their accounting formats in
+// [accountingFormats], or 0 where that is the currency format.
 type format struct {
 	posPrefix, posSuffix string // The affixes of positive numbers and 0.
 	negPrefix, negSuffix string // The affixes of negative numbers, with the minus sign.
@@ -67,7 +69,7 @@ type format struct {
 	minInt   uint8 // The least number of integer digits.
 	scale    uint8 // The power of 10 that multiplies numbers, 2 for percent.
 	layout   layout
-	x        skeletonFunc // What writes the numbers by a skeleton, if any.
+	x        skeletonFunc // What writes numbers by a skeleton or [Scientific], if any.
 }
 
 // formatIDs are the indexes of the formats of a locale in [formats],
@@ -98,6 +100,30 @@ func Decimal(tag locale.Tag) Format {
 func Percent(tag locale.Tag) Format {
 	i, zero := lookup(tag)
 	return newFormat(formatsByID[i].percent, zero)
+}
+
+// Scientific returns the [scientific format] of the locale that tag identifies,
+// which writes numbers with all their digits and an exponent, as ICU does:
+//
+//	f := number.Scientific(locale.MustParse("en"))
+//	s, _ := f.Format(6.02214076e23)                         // 6.02214076E23
+//	s, _ = f.WithFractionDigits(2, 2).Format(6.02214076e23) // 6.02E23
+//
+// [Format.WithFractionDigits] sets the fraction digits before the exponent.
+// The locales whose pattern has no exponent, lo and si, write integers by default.
+// [Format.WithGrouping] doesn't change scientific formats.
+//
+// [scientific format]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Scientific_Notation
+func Scientific(tag locale.Tag) Format {
+	i, zero := lookup(tag)
+	j := skeletonsByID[i]
+	ff := scientificFormats[j].Load()
+	if ff == nil {
+		// Concurrent first calls make equal formats, so either may stay.
+		ff = newScientific(&skeletons[j])
+		scientificFormats[j].Store(ff)
+	}
+	return Format{f: ff, layout: ff.layout | layout(zero)<<zeroShift}
 }
 
 // Currency returns the currency format of the locale that tag identifies

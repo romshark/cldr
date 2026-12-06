@@ -418,6 +418,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "‏#,##0.00 ¤",
                 "accountingFormat": "‏#,##0.00 ¤",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -835,6 +836,7 @@
                 "percentFormat": "#,##,##0%",
                 "currencyFormat": "¤ #,##,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -1578,6 +1580,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -1640,6 +1643,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -1857,6 +1861,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "#,##,##0.00¤",
                 "accountingFormat": "#,##,##0.00¤;(#,##,##0.00¤)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -2055,6 +2060,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -2273,6 +2279,7 @@
                 "percentFormat": "#,##,##0%",
                 "currencyFormat": "¤ #,##,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -2835,6 +2842,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "#,##,##0.00¤",
                 "accountingFormat": "#,##,##0.00¤;(#,##,##0.00¤)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -3148,6 +3156,7 @@
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -3978,6 +3987,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -4255,6 +4265,7 @@
                 "percentFormat": "#,##,##0 %",
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -5684,6 +5695,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "‎¤#,##0.00",
                 "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -5886,6 +5898,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -7066,6 +7079,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##,##0.00;(¤#,##,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -7162,6 +7176,7 @@
                 "percentFormat": "#,##,##0%",
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00;(¤#,##,##0.00)",
+                "scientificFormat": "[#E0]",
                 "compactShort": {
                     "1000-count-one": "0 હજાર",
                     "1000-count-other": "0 હજાર",
@@ -7482,7 +7497,8 @@
     "hi-Latn": {
         "systems": {
             "latn": {
-                "accountingFormat": "¤#,##,##0.00"
+                "accountingFormat": "¤#,##,##0.00",
+                "scientificFormat": "[#E0]"
             }
         }
     },
@@ -7507,6 +7523,7 @@
                 "percentFormat": "#,##,##0%",
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
+                "scientificFormat": "[#E0]",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -7603,6 +7620,7 @@
                 "percentFormat": "#,##,##0%",
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
+                "scientificFormat": "[#E0]",
                 "compactShort": {
                     "1000-count-one": "0 हज़ार",
                     "1000-count-other": "0 हज़ार",
@@ -9232,6 +9250,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "#,##0.00¤",
                 "accountingFormat": "#,##0.00¤;(#,##0.00¤)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -9356,6 +9375,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -9653,6 +9673,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -9851,6 +9872,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -10132,6 +10154,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -10206,6 +10229,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -10275,6 +10299,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -10678,6 +10703,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00;¤-#,##0.00",
                 "accountingFormat": "¤#,##0.00;¤-#,##0.00",
+                "scientificFormat": "#",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -10741,6 +10767,7 @@
                 },
                 "currencyFormat": "¤#,##0.00;¤-#,##0.00",
                 "accountingFormat": "¤#,##0.00;¤-#,##0.00",
+                "scientificFormat": "#",
                 "compactShort": {
                     "1000-count-other": "0 ພັນ",
                     "10000-count-other": "00 ພັນ",
@@ -10808,6 +10835,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -11193,6 +11221,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "[#E0]",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -11233,6 +11262,9 @@
                     "10000000000000-count-other": "¤ 00T",
                     "100000000000000-count-other": "¤ 000T"
                 }
+            },
+            "latn": {
+                "scientificFormat": "[#E0]"
             }
         }
     },
@@ -11466,6 +11498,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -11653,6 +11686,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -11718,6 +11752,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "[#E0]",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -11813,6 +11848,7 @@
                 "decimalFormat": "#,##,##0.###",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "[#E0]",
                 "compactShort": {
                     "1000-count-one": "0 ह",
                     "1000-count-other": "0 ह",
@@ -12050,6 +12086,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -12129,6 +12166,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -12223,6 +12261,7 @@
                 "percentFormat": "#,##,##0%",
                 "currencyFormat": "¤ #,##,##0.00",
                 "accountingFormat": "¤ #,##,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -12641,6 +12680,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -12887,6 +12927,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -13013,6 +13054,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -13083,6 +13125,7 @@
                 "percentFormat": "#,##,##0%",
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "[#E0]",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -13178,6 +13221,7 @@
                 "decimalFormat": "#,##,##0.###",
                 "percentFormat": "#,##,##0%",
                 "currencyFormat": "¤#,##,##0.00",
+                "scientificFormat": "[#E0]",
                 "compactShort": {
                     "1000-count-one": "0 ਹਜ਼ਾਰ",
                     "1000-count-other": "0 ਹਜ਼ਾਰ",
@@ -13536,6 +13580,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -13935,6 +13980,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -14423,6 +14469,7 @@
                 "percentFormat": "#,##,##0%",
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "[#E0]",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -14467,7 +14514,8 @@
             "latn": {
                 "decimalFormat": "#,##,##0.###",
                 "percentFormat": "#,##,##0%",
-                "currencyFormat": "¤#,##,##0.00"
+                "currencyFormat": "¤#,##,##0.00",
+                "scientificFormat": "[#E0]"
             }
         }
     },
@@ -14563,6 +14611,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -14766,6 +14815,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -15125,6 +15175,7 @@
             "latn": {
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#",
                 "compactShort": {
                     "1000-count-one": "ද0",
                     "1000-count-other": "ද0",
@@ -16427,6 +16478,7 @@
                 "percentFormat": "#,##,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -16624,6 +16676,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -16837,6 +16890,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -17342,6 +17396,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -17656,6 +17711,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -17723,6 +17779,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -17925,6 +17982,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -18183,6 +18241,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -18251,6 +18310,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -18557,6 +18617,7 @@
                 "percentFormat": "#,##,##0%",
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -18882,6 +18943,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -19011,6 +19073,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -19245,6 +19308,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -19374,6 +19438,7 @@
                 "percentFormat": "#,##0%",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "scientificFormat": "#E0",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",

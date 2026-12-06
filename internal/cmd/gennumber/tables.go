@@ -38,7 +38,7 @@ type currencyFormatID struct {
 // skeletonID is a skeleton with the indexes of its parts in tables.
 type skeletonID struct {
 	symbols     int
-	patterns    [4]int
+	patterns    [5]int
 	compact     [3]int
 	currencies  int
 	minGrouping int
@@ -149,8 +149,10 @@ const textLengthBits = 8
 func (t *tables) writeSkeletons(writef func(string, ...any)) error {
 	writef("var skeletons = [...]skeletonData{\n")
 	for _, s := range t.skeletons {
-		writef("{%d, [4]uint16{%d, %d, %d, %d}, [3]uint16{%d, %d, %d}, %d, %d, %+q},\n",
-			s.symbols, s.patterns[0], s.patterns[1], s.patterns[2], s.patterns[3],
+		p := s.patterns
+		writef("{%d, [5]uint16{%d, %d, %d, %d, %d}, [3]uint16{%d, %d, %d}, "+
+			"%d, %d, %+q},\n",
+			s.symbols, p[0], p[1], p[2], p[3], p[4],
 			s.compact[0], s.compact[1], s.compact[2], s.currencies, s.minGrouping, s.zero)
 	}
 	writef("}\n\n")

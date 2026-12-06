@@ -42,6 +42,7 @@ static const char* const symbolKeys[] = {
 
 static const char* const patternKeys[] = {
     "decimalFormat", "percentFormat", "currencyFormat", "accountingFormat",
+    "scientificFormat",
 };
 
 // The compact patterns of numbers.json and their paths in ICU.

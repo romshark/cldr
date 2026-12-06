@@ -28,7 +28,7 @@ func TestNumberingSystems(t *testing.T) {
 	for s.Scan() {
 		line := s.Text()
 		if c, ok := strings.CutPrefix(line, "#\t"); ok {
-			// A case: a skeleton, or (none), and a number.
+			// A case: a skeleton, (none) or (scientific), and a number.
 			if skeleton, number, ok := strings.Cut(c, "\t"); ok {
 				x, err := strconv.ParseFloat(number, 64)
 				test.RequireNoErr(t, err)
@@ -49,6 +49,13 @@ func TestNumberingSystems(t *testing.T) {
 		}
 		tag := locale.MustParse(fields[0])
 		for i, c := range cases {
+			if c.skeleton == "(scientific)" {
+				test.RequireEqual(t,
+					fields[1+i],
+					str(Scientific(tag).FormatFloat(c.x)),
+					"%s scientific", tag)
+				continue
+			}
 			f, err := Skeleton(tag, c.skeleton)
 			test.RequireNoErr(t, err, "%s %q", tag, c.skeleton)
 			test.RequireEqual(t,

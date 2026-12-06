@@ -17,8 +17,9 @@
 //     holds the digits of the numbering systems.
 //   - numbers.json holds, for each locale, what differs from its parent locale:
 //     the minimum grouping digits, the numbering systems, and in each numbering
-//     system the symbols, the patterns of the decimal, percent, currency
-//     and accounting formats, the currency spacing and the compact patterns.
+//     system the symbols, the patterns of the decimal, percent, currency,
+//     accounting and scientific formats, the currency spacing and the compact
+//     patterns.
 //     It also holds the pattern and separators of the currencies that have
 //     their own, such as EUR in en-150. It is extracted from the folder
 //     cldr-numbers-full/main of cldr-json, where each locale has all of its
@@ -62,12 +63,15 @@
 // numbering systems.
 //
 // The tables after skeletonsByID hold the patterns and symbols that only
-// skeletons use, so that programs without them don't link them.
+// skeletons and number.Scientific use, so that programs without them don't link
+// them.
 //
 // Gennumber fails if the data has no root locale, if two locales have the same
 // tag, if the digits of a numbering system aren't 10 consecutive code points
 // or those of hanidec, or if the data uses what package number doesn't support:
-// significant digits, exponents, rounding increments, padding,
+// significant digits, exponents outside scientific formats, scientific formats
+// with more than one integer digit or with # and fraction digits,
+// rounding increments, padding,
 // the symbols plus and per mille, currency signs outside currency formats,
 // currency formats without one currency sign in each subpattern,
 // and currency spacing other than the default of the root locale.
@@ -112,6 +116,7 @@
 //	          percentFormat: $n["percentFormats-numberSystem-" + $ns].standard,
 //	          currencyFormat: $n["currencyFormats-numberSystem-" + $ns].standard,
 //	          accountingFormat: $n["currencyFormats-numberSystem-" + $ns].accounting,
+//	          scientificFormat: $n["scientificFormats-numberSystem-" + $ns].standard,
 //	          currencySpacing:
 //	            $n["currencyFormats-numberSystem-" + $ns].currencySpacing,
 //	          compactShort: $n["decimalFormats-numberSystem-" + $ns].short.decimalFormat

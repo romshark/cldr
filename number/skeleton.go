@@ -3,9 +3,11 @@ package number
 import (
 	"errors"
 	"fmt"
+	"math"
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"unicode/utf8"
 
 	"github.com/romshark/cldr/currency"
@@ -58,7 +60,8 @@ func wrapSkeleton(s string, err error) error {
 }
 
 // skeletonFunc is [skeletonFormat.append]. A func, unlike a pointer, keeps the code
-// and types of skeletons out of programs that don't call [Skeleton].
+// and types of skeletons out of programs that call neither [Skeleton] nor
+// [Scientific].
 type skeletonFunc func(f Format, dst []byte, neg bool, d decimal, special string) (
 	[]byte, plural.Operands)
 
@@ -75,7 +78,10 @@ type skeletonFormat struct {
 	exponentSign    numskel.SignDisplay
 
 	precision numskel.Precision
-	mode      numskel.RoundingMode
+	// layoutPrecision tells whether the fraction digits of [Format.WithFractionDigits]
+	// replace precision, as in formats by [Scientific].
+	layoutPrecision bool
+	mode            numskel.RoundingMode
 	// minInt and maxInt bound the integer digits, maxInt unless -1.
 	minInt, maxInt int
 	// scale is the power of 10 that multiplies numbers, and multiplier
@@ -319,6 +325,58 @@ func dropCurrency(a affixes) affixes {
 		a.suffix[i] = strings.ReplaceAll(a.suffix[i], "¤", "")
 	}
 	return a
+}
+
+// scientificFormats holds the formats of [Scientific] by index in [skeletons],
+// made on first use so that Scientific doesn't allocate.
+var scientificFormats [len(skeletons)]atomic.Pointer[format]
+
+// patternPrecision, as the most fraction digits of a format by [Scientific],
+// stands for the precision of its pattern until [Format.WithFractionDigits].
+const patternPrecision = math.MaxUint8
+
+// newScientific returns the scientific format of data, with the precision that
+// ICU's NumberPropertyMapper gives its pattern, which gennumber has checked.
+func newScientific(data *skeletonData) *format {
+	syms := &skeletonSymbols[data.symbols]
+	p := skeletonPatterns[data.patterns[4]]
+	raw := parsePattern(p)
+	// The number of [#E0] is #E0, since it ends at its last digit.
+	_, number, _ := splitPattern(p)
+	mantissa, exponent, hasExponent := strings.Cut(number, "E")
+	_, fraction, _ := strings.Cut(mantissa, ".")
+	minFrac := strings.Count(fraction, "0")
+	x := &skeletonFormat{
+		layoutPrecision: true, mode: numskel.HalfEven, minInt: 1, maxInt: -1,
+		primary: raw.primary, secondary: raw.secondary, minGroup: int(data.minGrouping),
+		affixes: raw.affixes(syms, false),
+		plus:    syms.plus, minus: syms.minus, exp: syms.exponential,
+	}
+	switch {
+	case !hasExponent:
+		// # of lo writes integers.
+		x.precision = numskel.Precision{
+			Type: numskel.Fraction, MinFrac: minFrac, MaxFrac: len(fraction),
+		}
+	case mantissa == "#":
+		x.precision = numskel.Precision{Type: numskel.Unlimited}
+	default:
+		x.precision = numskel.Precision{
+			Type: numskel.Significant, MinSig: 1 + minFrac, MaxSig: 1 + len(fraction),
+		}
+	}
+	if hasExponent {
+		x.notation = numskel.Scientific
+		if e, ok := strings.CutPrefix(exponent, "+"); ok {
+			x.exponentSign, exponent = numskel.SignAlways, e
+		}
+		x.minExponent = len(exponent)
+	}
+	return &format{
+		decimal: syms.decimal, group: syms.group, nan: syms.nan, infinity: syms.infinity,
+		zero: data.zero, minInt: 1, x: x.append,
+		layout: newLayout(0, patternPrecision, 0, 0, 0),
+	}
 }
 
 // setCompact takes the compact patterns of x from [compactSets].
@@ -575,6 +633,15 @@ func (x *skeletonFormat) append(
 	var q quantity
 	q.neg = neg
 	a := &x.affixes
+	p := &x.precision
+	if x.layoutPrecision {
+		if maxF := f.layout.maxFrac(); maxF != patternPrecision {
+			lp := numskel.Precision{
+				Type: numskel.Fraction, MinFrac: f.layout.minFrac(), MaxFrac: maxF,
+			}
+			p = &lp
+		}
+	}
 	if special == "" {
 		q.set(&d)
 		q.shift(x.scale)
@@ -585,9 +652,9 @@ func (x *skeletonFormat) append(
 		case numskel.CompactShort, numskel.CompactLong:
 			mag, mult := 0, 0
 			if q.n == 0 {
-				x.round(&q)
+				x.round(&q, p)
 			} else {
-				mult = x.chooseMultiplier(&q, x.compactMultiplier)
+				mult = x.chooseMultiplier(&q, p, x.compactMultiplier)
 				if q.n > 0 {
 					mag = q.point - 1
 				}
@@ -599,12 +666,12 @@ func (x *skeletonFormat) append(
 			q.exponent = -mult
 		case numskel.Scientific, numskel.Engineering:
 			if q.n == 0 {
-				x.round(&q)
+				x.round(&q, p)
 			} else {
-				q.exponent = -x.chooseMultiplier(&q, x.scientificMultiplier)
+				q.exponent = -x.chooseMultiplier(&q, p, x.scientificMultiplier)
 			}
 		default:
-			x.round(&q)
+			x.round(&q, p)
 		}
 	}
 	t := signType(x.sign, q.neg, q.n == 0 && special == "" || special == f.f.nan)
@@ -631,7 +698,7 @@ func (x *skeletonFormat) append(
 		dst = append(dst, special...)
 		return f.appendAffix(dst, a.suffix[t], false, false), plural.Operands{}
 	case !a.noBody:
-		dst = x.appendDigits(f.f, dst, &q, width, v, dot)
+		dst = x.appendDigits(f, dst, &q, width, v, dot)
 	}
 	dst = f.appendAffix(dst, a.suffix[t], false, lastDigit)
 	return dst, q.operands(v)
@@ -640,8 +707,9 @@ func (x *skeletonFormat) append(
 // appendDigits appends q with width integer digits, v fraction digits, a decimal
 // separator if dot, and its exponent in scientific notation.
 func (x *skeletonFormat) appendDigits(
-	ff *format, dst []byte, q *quantity, width, v int, dot bool,
+	f Format, dst []byte, q *quantity, width, v int, dot bool,
 ) []byte {
+	ff, zero := f.f, f.zero()
 	// next counts down the digits before the next separator, if any.
 	next := -1
 	if x.primary > 0 && width >= x.primary+x.minGroup {
@@ -651,7 +719,7 @@ func (x *skeletonFormat) appendDigits(
 	}
 	start := len(dst)
 	for i := range width {
-		dst = appendDigit(dst, ff.zero, q.digit(q.point-width+i))
+		dst = appendDigit(dst, zero, q.digit(q.point-width+i))
 		if next--; next == 0 && i < width-1 {
 			dst = appendString(dst, ff.group)
 			if next = x.secondary; width-1-i == x.primary {
@@ -663,10 +731,10 @@ func (x *skeletonFormat) appendDigits(
 		dst = appendString(dst, ff.decimal)
 	}
 	for j := range v {
-		dst = appendDigit(dst, ff.zero, q.digit(q.point+j))
+		dst = appendDigit(dst, zero, q.digit(q.point+j))
 	}
 	if len(dst) == start {
-		dst = appendDigit(dst, ff.zero, '0')
+		dst = appendDigit(dst, zero, '0')
 	}
 	if x.notation == numskel.Scientific || x.notation == numskel.Engineering {
 		dst = append(dst, x.exp...)
@@ -686,16 +754,15 @@ func (x *skeletonFormat) appendDigits(
 			e /= 10
 		}
 		for _, c := range buf[i:] {
-			dst = appendDigit(dst, ff.zero, c)
+			dst = appendDigit(dst, zero, c)
 		}
 	}
 	return dst
 }
 
-// round rounds q by the precision of x, as RoundingImpl::apply.
-func (x *skeletonFormat) round(q *quantity) {
+// round rounds q by the precision p, as RoundingImpl::apply.
+func (x *skeletonFormat) round(q *quantity, p *numskel.Precision) {
 	const unlimited = -1 << 30
-	p := &x.precision
 	minFrac := 0
 	switch p.Type {
 	case numskel.Fraction:
@@ -754,12 +821,14 @@ func (x *skeletonFormat) round(q *quantity) {
 }
 
 // chooseMultiplier multiplies q by the power of 10 that multiplier returns for its
-// magnitude and rounds it, as chooseMultiplierAndApply. It returns the power.
-func (x *skeletonFormat) chooseMultiplier(q *quantity, multiplier func(int) int) int {
+// magnitude and rounds it by p, as chooseMultiplierAndApply. It returns the power.
+func (x *skeletonFormat) chooseMultiplier(
+	q *quantity, p *numskel.Precision, multiplier func(int) int,
+) int {
 	mag := q.point - 1
 	m := multiplier(mag)
 	q.shift(m)
-	x.round(q)
+	x.round(q, p)
 	if q.n == 0 || q.point-1 == mag+m {
 		return m
 	}
@@ -769,7 +838,7 @@ func (x *skeletonFormat) chooseMultiplier(q *quantity, multiplier func(int) int)
 		return m
 	}
 	q.shift(m2 - m)
-	x.round(q)
+	x.round(q, p)
 	return m2
 }
 
@@ -1202,10 +1271,11 @@ func (q *quantity) operands(v int) plural.Operands {
 }
 
 // skeletonData is the data of a locale in a numbering system that only skeletons
-// use.
+// and [Scientific] use. Its patterns are those of the decimal, percent, currency,
+// accounting and scientific formats.
 type skeletonData struct {
 	symbols     uint16    // In [skeletonSymbols].
-	patterns    [4]uint16 // Decimal, percent, currency, accounting in [skeletonPatterns].
+	patterns    [5]uint16 // In [skeletonPatterns].
 	compact     [3]uint16 // Short, long and currency, in [compactSets].
 	currencies  uint16    // In [currencyPatterns].
 	minGrouping uint8

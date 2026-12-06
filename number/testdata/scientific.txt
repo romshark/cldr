@@ -1,0 +1,359 @@
+# The scientific formats of numbers in ICU 79.1, from CLDR 49.0:
+#
+#	/tmp/scientific > scientific.txt
+#
+# Each line holds a locale and the fraction digits, if set, as a skeleton
+# stem such as .0##, then the format and plural category of each of the
+# numbers 0 -0 1 -1 2.5 0.012345 -1234.5678 999.95 12345678.9 0.30000000000000004 5e-324 1e21 NaN -inf.
+# A locale leaves out the lines of its parent by truncation.
+ar-EG		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-EG	.	٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢أس٠	two	١أس؜-٢	other	؜-١أس٣	other	١أس٣	other	١أس٧	other	٣أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-EG	.##	٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣أس؜-٢	other	؜-١٫٢٣أس٣	many	١أس٣	other	١٫٢٣أس٧	other	٣أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-EG	.00	٠٫٠٠أس٠	zero	؜-٠٫٠٠أس٠	zero	١٫٠٠أس٠	one	؜-١٫٠٠أس٠	one	٢٫٥٠أس٠	other	١٫٢٣أس؜-٢	other	؜-١٫٢٣أس٣	many	١٫٠٠أس٣	other	١٫٢٣أس٧	other	٣٫٠٠أس؜-١	other	٥٫٠٠أس؜-٣٢٤	other	١٫٠٠أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-EG	.0##	٠٫٠أس٠	zero	؜-٠٫٠أس٠	zero	١٫٠أس٠	one	؜-١٫٠أس٠	one	٢٫٥أس٠	other	١٫٢٣٤أس؜-٢	other	؜-١٫٢٣٥أس٣	many	١٫٠أس٣	other	١٫٢٣٥أس٧	other	٣٫٠أس؜-١	other	٥٫٠أس؜-٣٢٤	other	١٫٠أس٢١	other	ليس رقمًا	other	؜-∞	other
+en		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en	.	0E0	other	-0E0	other	1E0	one	-1E0	one	2E0	other	1E-2	other	-1E3	other	1E3	other	1E7	other	3E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en	.##	0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.23E-2	other	-1.23E3	other	1E3	other	1.23E7	other	3E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en	.00	0.00E0	other	-0.00E0	other	1.00E0	other	-1.00E0	other	2.50E0	other	1.23E-2	other	-1.23E3	other	1.00E3	other	1.23E7	other	3.00E-1	other	5.00E-324	other	1.00E21	other	NaN	other	-∞	other
+en	.0##	0.0E0	other	-0.0E0	other	1.0E0	other	-1.0E0	other	2.5E0	other	1.234E-2	other	-1.235E3	other	1.0E3	other	1.235E7	other	3.0E-1	other	5.0E-324	other	1.0E21	other	NaN	other	-∞	other
+fa		۰×۱۰^۰	one	‎−۰×۱۰^۰	one	۱×۱۰^۰	one	‎−۱×۱۰^۰	one	۲٫۵×۱۰^۰	other	۱٫۲۳۴۵×۱۰^‎−۲	one	‎−۱٫۲۳۴۵۶۷۸×۱۰^۳	other	۹٫۹۹۹۵×۱۰^۲	other	۱٫۲۳۴۵۶۷۸۹×۱۰^۷	other	۳٫۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۴×۱۰^‎−۱	one	۵×۱۰^‎−۳۲۴	one	۱×۱۰^۲۱	one	ناعدد	other	‎−∞	other
+fa	.	۰×۱۰^۰	one	‎−۰×۱۰^۰	one	۱×۱۰^۰	one	‎−۱×۱۰^۰	one	۲×۱۰^۰	other	۱×۱۰^‎−۲	one	‎−۱×۱۰^۳	other	۱×۱۰^۳	other	۱×۱۰^۷	other	۳×۱۰^‎−۱	one	۵×۱۰^‎−۳۲۴	one	۱×۱۰^۲۱	one	ناعدد	other	‎−∞	other
+fa	.##	۰×۱۰^۰	one	‎−۰×۱۰^۰	one	۱×۱۰^۰	one	‎−۱×۱۰^۰	one	۲٫۵×۱۰^۰	other	۱٫۲۳×۱۰^‎−۲	one	‎−۱٫۲۳×۱۰^۳	other	۱×۱۰^۳	other	۱٫۲۳×۱۰^۷	other	۳×۱۰^‎−۱	one	۵×۱۰^‎−۳۲۴	one	۱×۱۰^۲۱	one	ناعدد	other	‎−∞	other
+fa	.00	۰٫۰۰×۱۰^۰	one	‎−۰٫۰۰×۱۰^۰	one	۱٫۰۰×۱۰^۰	one	‎−۱٫۰۰×۱۰^۰	one	۲٫۵۰×۱۰^۰	other	۱٫۲۳×۱۰^‎−۲	one	‎−۱٫۲۳×۱۰^۳	other	۱٫۰۰×۱۰^۳	other	۱٫۲۳×۱۰^۷	other	۳٫۰۰×۱۰^‎−۱	one	۵٫۰۰×۱۰^‎−۳۲۴	one	۱٫۰۰×۱۰^۲۱	one	ناعدد	other	‎−∞	other
+fa	.0##	۰٫۰×۱۰^۰	one	‎−۰٫۰×۱۰^۰	one	۱٫۰×۱۰^۰	one	‎−۱٫۰×۱۰^۰	one	۲٫۵×۱۰^۰	other	۱٫۲۳۴×۱۰^‎−۲	one	‎−۱٫۲۳۵×۱۰^۳	other	۱٫۰×۱۰^۳	other	۱٫۲۳۵×۱۰^۷	other	۳٫۰×۱۰^‎−۱	one	۵٫۰×۱۰^‎−۳۲۴	one	۱٫۰×۱۰^۲۱	one	ناعدد	other	‎−∞	other
+hi		[0E0]	one	-[0E0]	one	[1E0]	one	-[1E0]	one	[2.5E0]	other	[1.2345E-2]	one	-[1.2345678E3]	other	[9.9995E2]	other	[1.23456789E7]	other	[3.0000000000000004E-1]	one	[5E-324]	one	[1E21]	one	[NaN]	other	-[∞]	other
+hi	.	[0E0]	one	-[0E0]	one	[1E0]	one	-[1E0]	one	[2E0]	other	[1E-2]	one	-[1E3]	other	[1E3]	other	[1E7]	other	[3E-1]	one	[5E-324]	one	[1E21]	one	[NaN]	other	-[∞]	other
+hi	.##	[0E0]	one	-[0E0]	one	[1E0]	one	-[1E0]	one	[2.5E0]	other	[1.23E-2]	one	-[1.23E3]	other	[1E3]	other	[1.23E7]	other	[3E-1]	one	[5E-324]	one	[1E21]	one	[NaN]	other	-[∞]	other
+hi	.00	[0.00E0]	one	-[0.00E0]	one	[1.00E0]	one	-[1.00E0]	one	[2.50E0]	other	[1.23E-2]	one	-[1.23E3]	other	[1.00E3]	other	[1.23E7]	other	[3.00E-1]	one	[5.00E-324]	one	[1.00E21]	one	[NaN]	other	-[∞]	other
+hi	.0##	[0.0E0]	one	-[0.0E0]	one	[1.0E0]	one	-[1.0E0]	one	[2.5E0]	other	[1.234E-2]	one	-[1.235E3]	other	[1.0E3]	other	[1.235E7]	other	[3.0E-1]	one	[5.0E-324]	one	[1.0E21]	one	[NaN]	other	-[∞]	other
+lo		0	other	-0	other	1	other	-1	other	2	other	0	other	-1235	other	1000	other	12345679	other	0	other	0	other	1000000000000000000000	other	ບໍ່​ແມ່ນ​ໂຕ​ເລກ	other	-∞	other
+lo	.	0	other	-0	other	1	other	-1	other	2	other	0	other	-1235	other	1000	other	12345679	other	0	other	0	other	1000000000000000000000	other	ບໍ່​ແມ່ນ​ໂຕ​ເລກ	other	-∞	other
+lo	.##	0	other	-0	other	1	other	-1	other	2,5	other	0,01	other	-1234,57	other	999,95	other	12345678,9	other	0,3	other	0	other	1000000000000000000000	other	ບໍ່​ແມ່ນ​ໂຕ​ເລກ	other	-∞	other
+lo	.00	0,00	other	-0,00	other	1,00	other	-1,00	other	2,50	other	0,01	other	-1234,57	other	999,95	other	12345678,90	other	0,30	other	0,00	other	1000000000000000000000,00	other	ບໍ່​ແມ່ນ​ໂຕ​ເລກ	other	-∞	other
+lo	.0##	0,0	other	-0,0	other	1,0	other	-1,0	other	2,5	other	0,012	other	-1234,568	other	999,95	other	12345678,9	other	0,3	other	0,0	other	1000000000000000000000,0	other	ບໍ່​ແມ່ນ​ໂຕ​ເລກ	other	-∞	other
+sv		0×10^0	other	−0×10^0	other	1×10^0	one	−1×10^0	one	2,5×10^0	other	1,2345×10^−2	other	−1,2345678×10^3	other	9,9995×10^2	other	1,23456789×10^7	other	3,0000000000000004×10^−1	other	5×10^−324	other	1×10^21	other	NaN	other	−∞	other
+sv	.	0×10^0	other	−0×10^0	other	1×10^0	one	−1×10^0	one	2×10^0	other	1×10^−2	other	−1×10^3	other	1×10^3	other	1×10^7	other	3×10^−1	other	5×10^−324	other	1×10^21	other	NaN	other	−∞	other
+sv	.##	0×10^0	other	−0×10^0	other	1×10^0	one	−1×10^0	one	2,5×10^0	other	1,23×10^−2	other	−1,23×10^3	other	1×10^3	other	1,23×10^7	other	3×10^−1	other	5×10^−324	other	1×10^21	other	NaN	other	−∞	other
+sv	.00	0,00×10^0	other	−0,00×10^0	other	1,00×10^0	other	−1,00×10^0	other	2,50×10^0	other	1,23×10^−2	other	−1,23×10^3	other	1,00×10^3	other	1,23×10^7	other	3,00×10^−1	other	5,00×10^−324	other	1,00×10^21	other	NaN	other	−∞	other
+sv	.0##	0,0×10^0	other	−0,0×10^0	other	1,0×10^0	other	−1,0×10^0	other	2,5×10^0	other	1,234×10^−2	other	−1,235×10^3	other	1,0×10^3	other	1,235×10^7	other	3,0×10^−1	other	5,0×10^−324	other	1,0×10^21	other	NaN	other	−∞	other
+af		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+agq		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ak		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+am		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	one	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	one	5E-324	one	1E21	one	በቁጥር ሊገለጽ የማይችል	other	-∞	other
+ar		0E0	zero	‎-0E0	zero	1E0	one	‎-1E0	one	2.5E0	other	1.2345E‎-2	other	‎-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E‎-1	other	5E‎-324	other	1E21	other	ليس رقمًا	other	‎-∞	other
+ar-BH		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-DJ		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-DZ		0E0	zero	‎-0E0	zero	1E0	one	‎-1E0	one	2,5E0	other	1,2345E‎-2	other	‎-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E‎-1	other	5E‎-324	other	1E21	other	ليس رقمًا	other	‎-∞	other
+ar-ER		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-IL		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-IQ		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-JO		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-KM		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-KW		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-LB		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-LY		0E0	zero	‎-0E0	zero	1E0	one	‎-1E0	one	2,5E0	other	1,2345E‎-2	other	‎-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E‎-1	other	5E‎-324	other	1E21	other	ليس رقمًا	other	‎-∞	other
+ar-MA		0E0	zero	‎-0E0	zero	1E0	one	‎-1E0	one	2,5E0	other	1,2345E‎-2	other	‎-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E‎-1	other	5E‎-324	other	1E21	other	ليس رقمًا	other	‎-∞	other
+ar-MR		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-OM		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-PS		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-QA		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-SA		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-SD		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-SO		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-SS		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-SY		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-TD		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+ar-TN		0E0	zero	‎-0E0	zero	1E0	one	‎-1E0	one	2,5E0	other	1,2345E‎-2	other	‎-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E‎-1	other	5E‎-324	other	1E21	other	ليس رقمًا	other	‎-∞	other
+ar-YE		٠أس٠	zero	؜-٠أس٠	zero	١أس٠	one	؜-١أس٠	one	٢٫٥أس٠	other	١٫٢٣٤٥أس؜-٢	other	؜-١٫٢٣٤٥٦٧٨أس٣	other	٩٫٩٩٩٥أس٢	other	١٫٢٣٤٥٦٧٨٩أس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤أس؜-١	other	٥أس؜-٣٢٤	other	١أس٢١	other	ليس رقمًا	other	؜-∞	other
+as		০E০	one	-০E০	one	১E০	one	-১E০	one	২.৫E০	other	১.২৩৪৫E-২	one	-১.২৩৪৫৬৭৮E৩	other	৯.৯৯৯৫E২	other	১.২৩৪৫৬৭৮৯E৭	other	৩.০০০০০০০০০০০০০০০৪E-১	one	৫E-৩২৪	one	১E২১	one	NaN	other	-∞	other
+asa		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ast		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	ND	other	-∞	other
+az		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ba		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	һан түгел	other	-∞	other
+bas		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+be		0E0	many	-0E0	many	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	many	NaN	other	-∞	other
+bem		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+bez		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+bg		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+bgc		०E०	other	-०E०	other	१E०	other	-१E०	other	२.५E०	other	१.२३४५E-२	other	-१.२३४५६७८E३	other	९.९९९५E२	other	१.२३४५६७८९E७	other	३.०००००००००००००००४E-१	other	५E-३२४	other	१E२१	other	NaN	other	-∞	other
+bho		०E०	one	-०E०	one	१E०	one	-१E०	one	२.५E०	other	१.२३४५E-२	other	-१.२३४५६७८E३	other	९.९९९५E२	other	१.२३४५६७८९E७	other	३.०००००००००००००००४E-१	other	५E-३२४	other	१E२१	other	NaN	other	-∞	other
+blo		0E0	zero	-0E0	zero	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+bm		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+bn		০E০	one	-০E০	one	১E০	one	-১E০	one	২.৫E০	other	১.২৩৪৫E-২	one	-১.২৩৪৫৬৭৮E৩	other	৯.৯৯৯৫E২	other	১.২৩৪৫৬৭৮৯E৭	other	৩.০০০০০০০০০০০০০০০৪E-১	one	৫E-৩২৪	one	১E২১	one	NaN	other	-∞	other
+bn-IN		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	one	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	one	5E-324	one	1E21	one	NaN	other	-∞	other
+bo		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+br		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	many	NaN	other	-∞	other
+brx		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+bs		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	few	5E-324	other	1E21	other	NaN	other	-∞	other
+bua		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ca		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	many	-1,2345678E3	other	9,9995E2	other	1,23456789E7	many	3,0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+ccp		𑄶E𑄶	other	-𑄶E𑄶	other	𑄷E𑄶	other	-𑄷E𑄶	other	𑄸.𑄻E𑄶	other	𑄷.𑄸𑄹𑄺𑄻E-𑄸	other	-𑄷.𑄸𑄹𑄺𑄻𑄼𑄽𑄾E𑄹	other	𑄿.𑄿𑄿𑄿𑄻E𑄸	other	𑄷.𑄸𑄹𑄺𑄻𑄼𑄽𑄾𑄿E𑄽	other	𑄹.𑄶𑄶𑄶𑄶𑄶𑄶𑄶𑄶𑄶𑄶𑄶𑄶𑄶𑄶𑄶𑄺E-𑄷	other	𑄻E-��𑄹��	other	𑄷E�𑄸�	other	NaN	other	-∞	other
+ce		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	Терхьаш дац	other	-∞	other
+ceb		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	one	1.2345E-2	one	-1.2345678E3	one	9.9995E2	one	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	one	1E21	one	NaN	other	-∞	other
+cgg		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+chr		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ckb		٠اس٠	other	‏-٠اس٠	other	١اس٠	one	‏-١اس٠	one	٢٫٥اس٠	other	١٫٢٣٤٥اس‏-٢	other	‏-١٫٢٣٤٥٦٧٨اس٣	other	٩٫٩٩٩٥اس٢	other	١٫٢٣٤٥٦٧٨٩اس٧	other	٣٫٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤اس‏-١	other	٥اس‏-٣٢٤	other	١اس٢١	other	NaN	other	‏-∞	other
+cs		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	many	1,2345E-2	many	-1,2345678E3	many	9,9995E2	many	1,23456789E7	many	3,0000000000000004E-1	many	5E-324	many	1E21	other	NaN	other	-∞	other
+csw		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+cv		0E0	zero	-0E0	zero	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	хисеп мар	other	-∞	other
+cy		0E0	zero	-0E0	zero	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+da		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	one	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	one	5E-324	one	1E21	other	NaN	other	-∞	other
+dav		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+de		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+de-CH		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+de-LI		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+dje		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+doi		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	one	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	one	5E-324	one	1E21	one	NaN	other	-∞	other
+dsb		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	few	5E-324	other	1E21	other	NaN	other	-∞	other
+dua		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+dyo		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+dz		༠E༠	other	-༠E༠	other	༡E༠	other	-༡E༠	other	༢.༥E༠	other	༡.༢༣༤༥E-༢	other	-༡.༢༣༤༥༦༧༨E༣	other	༩.༩༩༩༥E༢	other	༡.༢༣༤༥༦༧༨༩E༧	other	༣.༠༠༠༠༠༠༠༠༠༠༠༠༠༠༠༤E-༡	other	༥E-༣༢༤	other	༡E༢༡	other	ཨང་མད	other	-གྲངས་མེད	other
+ebu		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ee		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	mnn	other	-∞	other
+el		0e0	other	-0e0	other	1e0	one	-1e0	one	2,5e0	other	1,2345e-2	other	-1,2345678e3	other	9,9995e2	other	1,23456789e7	other	3,0000000000000004e-1	other	5e-324	other	1e21	other	NaN	other	-∞	other
+en-AT		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-AU		0e0	other	-0e0	other	1e0	one	-1e0	one	2.5e0	other	1.2345e-2	other	-1.2345678e3	other	9.9995e2	other	1.23456789e7	other	3.0000000000000004e-1	other	5e-324	other	1e21	other	NaN	other	-∞	other
+en-BE		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-CZ		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-DE		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-DK		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-EE		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-ES		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-FI		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-FR		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-GE		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-HU		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-ID		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-IT		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-LT		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-LV		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-NL		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-NO		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-PL		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-PT		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-RO		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-SE		0×10^0	other	-0×10^0	other	1×10^0	one	-1×10^0	one	2,5×10^0	other	1,2345×10^-2	other	-1,2345678×10^3	other	9,9995×10^2	other	1,23456789×10^7	other	3,0000000000000004×10^-1	other	5×10^-324	other	1×10^21	other	NaN	other	-∞	other
+en-SI		0e0	other	-0e0	other	1e0	one	-1e0	one	2,5e0	other	1,2345e-2	other	-1,2345678e3	other	9,9995e2	other	1,23456789e7	other	3,0000000000000004e-1	other	5e-324	other	1e21	other	NaN	other	-∞	other
+en-SK		0e0	other	-0e0	other	1e0	one	-1e0	one	2,5e0	other	1,2345e-2	other	-1,2345678e3	other	9,9995e2	other	1,23456789e7	other	3,0000000000000004e-1	other	5e-324	other	1e21	other	NaN	other	-∞	other
+en-UA		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+en-US-u-va-posix		0.000000E+000	other	-0.000000E+000	other	1.000000E+000	other	-1.000000E+000	other	2.500000E+000	other	1.234500E-002	other	-1.234568E+003	other	9.999500E+002	other	1.234568E+007	other	3.000000E-001	other	5.000000E-324	other	1.000000E+021	other	NaN	other	-INF	other
+en-ZA		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+eo		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+es		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	many	-1,2345678E3	other	9,9995E2	other	1,23456789E7	many	3,0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-419		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-BR		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-BZ		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-CU		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-DO		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-GT		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-HN		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-MX		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-NI		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-PA		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-PE		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-PR		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-SV		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+es-US		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+et		0×10^0	other	−0×10^0	other	1×10^0	one	−1×10^0	one	2,5×10^0	other	1,2345×10^−2	other	−1,2345678×10^3	other	9,9995×10^2	other	1,23456789×10^7	other	3,0000000000000004×10^−1	other	5×10^−324	other	1×10^21	other	NaN	other	−∞	other
+eu		0E0	other	−0E0	other	1E0	one	−1E0	one	2,5E0	other	1,2345E−2	other	−1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E−1	other	5E−324	other	1E21	other	NaN	other	−∞	other
+ewo		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ff		0E0	one	-0E0	one	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	one	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	one	5E-324	one	1E21	one	NaN	other	-∞	other
+ff-Adlm		𞥐𞤉𞥐	one	-𞥐𞤉𞥐	one	𞥑𞤉𞥐	one	-𞥑𞤉𞥐	one	𞥒.𞥕𞤉𞥐	other	𞥑.𞥒𞥓𞥔𞥕𞤉-𞥒	one	-𞥑.𞥒𞥓𞥔𞥕𞥖𞥗𞥘𞤉𞥓	other	𞥙.𞥙𞥙𞥙𞥕𞤉𞥒	other	𞥑.𞥒𞥓𞥔𞥕𞥖𞥗𞥘𞥙𞤉𞥗	other	𞥓.𞥐𞥐𞥐𞥐𞥐𞥐𞥐𞥐𞥐𞥐𞥐𞥐𞥐𞥐𞥐𞥔𞤉-𞥑	one	𞥕𞤉-��𞥓��	one	𞥑𞤉�𞥒�	one	NaN	other	-∞	other
+fi		0E0	other	−0E0	other	1E0	one	−1E0	one	2,5E0	other	1,2345E−2	other	−1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E−1	other	5E−324	other	1E21	other	epäluku	other	−∞	other
+fil		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	one	1.2345E-2	one	-1.2345678E3	one	9.9995E2	one	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	one	1E21	one	NaN	other	-∞	other
+fo		0E0	other	−0E0	other	1E0	one	−1E0	one	2,5E0	other	1,2345E−2	other	−1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E−1	other	5E−324	other	1E21	other	NaN	other	−∞	other
+fr		0E0	one	-0E0	one	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	many	-1,2345678E3	other	9,9995E2	other	1,23456789E7	many	3,0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+fr-RW		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+fur		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+fy		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ga		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	Nuimh	other	-∞	other
+gaa		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+gd		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+gl		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	many	-1,2345678E3	other	9,9995E2	other	1,23456789E7	many	3,0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+gsw		0E0	other	−0E0	other	1E0	one	−1E0	one	2.5E0	other	1.2345E−2	other	−1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E−1	other	5E−324	other	1E21	other	NaN	other	−∞	other
+gu		[0E0]	one	-[0E0]	one	[1E0]	one	-[1E0]	one	[2.5E0]	other	[1.2345E-2]	one	-[1.2345678E3]	other	[9.9995E2]	other	[1.23456789E7]	other	[3.0000000000000004E-1]	one	[5E-324]	one	[1E21]	one	[NaN]	other	-[∞]	other
+guz		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+gv		0E0	few	-0E0	few	1E0	one	-1E0	one	2.5E0	many	1.2345E-2	many	-1.2345678E3	many	9.9995E2	many	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	few	NaN	other	-∞	other
+ha		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+haw		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+he		0E0	other	‎-0E0	other	1E0	one	‎-1E0	one	2.5E0	other	1.2345E‎-2	one	‎-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E‎-1	one	5E‎-324	one	1E21	other	NaN	other	‎-∞	other
+hr		0E0	other	−0E0	other	1E0	one	−1E0	one	2,5E0	other	1,2345E−2	other	−1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E−1	few	5E−324	other	1E21	other	NaN	other	−∞	other
+hsb		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	few	5E-324	other	1E21	other	NaN	other	-∞	other
+hu		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+hy		0E0	one	-0E0	one	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	one	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	one	5E-324	one	1E21	one	ՈչԹ	other	-∞	other
+ia		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+id		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ie		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ig		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ii		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+is		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+it		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	many	-1,2345678E3	other	9,9995E2	other	1,23456789E7	many	3,0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+it-CH		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	many	-1.2345678E3	other	9.9995E2	other	1.23456789E7	many	3.0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+ja		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+jgo		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+jmc		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+jv		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ka		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	არ არის რიცხვი	other	-∞	other
+kab		0E0	one	-0E0	one	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	one	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	one	5E-324	one	1E21	one	NaN	other	-∞	other
+kam		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+kde		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+kea		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+kgp		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+khq		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ki		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+kk		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	сан емес	other	-∞	other
+kk-Arab		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	سان ەمەس	other	-∞	other
+kkj		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+kl		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+kln		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+km		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+kn		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	one	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	one	5E-324	one	1E21	one	NaN	other	-∞	other
+ko		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+kok		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	one	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	one	5E-324	one	1E21	one	NaN	other	-∞	other
+ks		۰×۱۰^۰	other	‎-‎۰×۱۰^۰	other	۱×۱۰^۰	one	‎-‎۱×۱۰^۰	one	۲٫۵×۱۰^۰	other	۱٫۲۳۴۵×۱۰^‎-‎۲	other	‎-‎۱٫۲۳۴۵۶۷۸×۱۰^۳	other	۹٫۹۹۹۵×۱۰^۲	other	۱٫۲۳۴۵۶۷۸۹×۱۰^۷	other	۳٫۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۴×۱۰^‎-‎۱	other	۵×۱۰^‎-‎۳۲۴	other	۱×۱۰^۲۱	other	NaN	other	‎-‎∞	other
+ks-Deva		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ksb		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ksf		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ksh		0×10^0	zero	−0×10^0	zero	1×10^0	one	−1×10^0	one	2,5×10^0	other	1,2345×10^−2	other	−1,2345678×10^3	other	9,9995×10^2	other	1,23456789×10^7	other	3,0000000000000004×10^−1	other	5×10^−324	other	1×10^21	other	NaN	other	−∞	other
+ku		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+kw		0E0	zero	-0E0	zero	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+kxv		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ky		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	сан эмес	other	-∞	other
+lag		0E0	zero	-0E0	zero	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	one	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	one	5E-324	one	1E21	one	NaN	other	-∞	other
+lb		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+lg		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+lij		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+lkt		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+lmo		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ln		0E0	one	-0E0	one	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+lrc		۰×۱۰^۰	other	‎-‎۰×۱۰^۰	other	۱×۱۰^۰	other	‎-‎۱×۱۰^۰	other	۲٫۵×۱۰^۰	other	۱٫۲۳۴۵×۱۰^‎-‎۲	other	‎-‎۱٫۲۳۴۵۶۷۸×۱۰^۳	other	۹٫۹۹۹۵×۱۰^۲	other	۱٫۲۳۴۵۶۷۸۹×۱۰^۷	other	۳٫۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۴×۱۰^‎-‎۱	other	۵×۱۰^‎-‎۳۲۴	other	۱×۱۰^۲۱	other	NaN	other	‎-‎∞	other
+lt		0×10^0	other	−0×10^0	other	1×10^0	one	−1×10^0	one	2,5×10^0	many	1,2345×10^−2	many	−1,2345678×10^3	many	9,9995×10^2	many	1,23456789×10^7	many	3,0000000000000004×10^−1	many	5×10^−324	many	1×10^21	other	NaN	other	−∞	other
+lu		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+luo		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+luy		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+lv		0E0	zero	-0E0	zero	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	zero	NS	other	-∞	other
+mai		[0E0]	other	-[0E0]	other	[1E0]	other	-[1E0]	other	[2.5E0]	other	[1.2345E-2]	other	-[1.2345678E3]	other	[9.9995E2]	other	[1.23456789E7]	other	[3.0000000000000004E-1]	other	[5E-324]	other	[1E21]	other	[NaN]	other	-[∞]	other
+mas		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+mer		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+mfe		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+mg		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+mgh		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+mgo		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+mi		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+mk		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ml		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+mn		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+mni		০E০	other	-০E০	other	১E০	other	-১E০	other	২.৫E০	other	১.২৩৪৫E-২	other	-১.২৩৪৫৬৭৮E৩	other	৯.৯৯৯৫E২	other	১.২৩৪৫৬৭৮৯E৭	other	৩.০০০০০০০০০০০০০০০৪E-১	other	৫E-৩২৪	other	১E২১	other	NaN	other	-∞	other
+mr		[०E०]	other	-[०E०]	other	[१E०]	one	-[१E०]	one	[२.५E०]	other	[१.२३४५E-२]	other	-[१.२३४५६७८E३]	other	[९.९९९५E२]	other	[१.२३४५६७८९E७]	other	[३.०००००००००००००००४E-१]	other	[५E-३२४]	other	[१E२१]	other	[NaN]	other	-[∞]	other
+ms		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ms-BN		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ms-ID		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+mt		0E0	few	-0E0	few	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+mua		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+my		၀E၀	other	-၀E၀	other	၁E၀	other	-၁E၀	other	၂.၅E၀	other	၁.၂၃၄၅E-၂	other	-၁.၂၃၄၅၆၇၈E၃	other	၉.၉၉၉၅E၂	other	၁.၂၃၄၅၆၇၈၉E၇	other	၃.၀၀၀၀၀၀၀၀၀၀၀၀၀၀၀၄E-၁	other	၅E-၃၂၄	other	၁E၂၁	other	ဂဏန်းမဟုတ်သော	other	-∞	other
+mzn		۰×۱۰^۰	other	‎-‎۰×۱۰^۰	other	۱×۱۰^۰	other	‎-‎۱×۱۰^۰	other	۲٫۵×۱۰^۰	other	۱٫۲۳۴۵×۱۰^‎-‎۲	other	‎-‎۱٫۲۳۴۵۶۷۸×۱۰^۳	other	۹٫۹۹۹۵×۱۰^۲	other	۱٫۲۳۴۵۶۷۸۹×۱۰^۷	other	۳٫۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۴×۱۰^‎-‎۱	other	۵×۱۰^‎-‎۳۲۴	other	۱×۱۰^۲۱	other	NaN	other	‎-‎∞	other
+naq		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+nb		0E0	other	−0E0	other	1E0	one	−1E0	one	2,5E0	other	1,2345E−2	other	−1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E−1	other	5E−324	other	1E21	other	NaN	other	−∞	other
+nd		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+nds		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ne		०E०	other	-०E०	other	१E०	one	-१E०	one	२.५E०	other	१.२३४५E-२	other	-१.२३४५६७८E३	other	९.९९९५E२	other	१.२३४५६७८९E७	other	३.०००००००००००००००४E-१	other	५E-३२४	other	१E२१	other	NaN	other	-∞	other
+nl		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+nmg		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+nn		0E0	other	−0E0	other	1E0	one	−1E0	one	2,5E0	other	1,2345E−2	other	−1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E−1	other	5E−324	other	1E21	other	NaN	other	−∞	other
+nnh		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+no		0E0	other	−0E0	other	1E0	one	−1E0	one	2,5E0	other	1,2345E−2	other	−1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E−1	other	5E−324	other	1E21	other	NaN	other	−∞	other
+nqo		߀E߀	other	-߀E߀	other	߁E߀	other	-߁E߀	other	߂.߅E߀	other	߁.߂߃߄߅E-߂	other	-߁.߂߃߄߅߆߇߈E߃	other	߉.߉߉߉߅E߂	other	߁.߂߃߄߅߆߇߈߉E߇	other	߃.߀߀߀߀߀߀߀߀߀߀߀߀߀߀߀߄E-߁	other	߅E-߃߂߄	other	߁E߂߁	other	NaN	other	-∞	other
+nso		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+nus		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+nyn		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+oc		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+om		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+or		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+os		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	НН	other	-∞	other
+pa		[0E0]	one	-[0E0]	one	[1E0]	one	-[1E0]	one	[2.5E0]	other	[1.2345E-2]	other	-[1.2345678E3]	other	[9.9995E2]	other	[1.23456789E7]	other	[3.0000000000000004E-1]	other	[5E-324]	other	[1E21]	other	[NaN]	other	-[∞]	other
+pa-Arab		۰×۱۰^۰	one	‎-‎۰×۱۰^۰	one	۱×۱۰^۰	one	‎-‎۱×۱۰^۰	one	۲٫۵×۱۰^۰	other	۱٫۲۳۴۵×۱۰^‎-‎۲	other	‎-‎۱٫۲۳۴۵۶۷۸×۱۰^۳	other	۹٫۹۹۹۵×۱۰^۲	other	۱٫۲۳۴۵۶۷۸۹×۱۰^۷	other	۳٫۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۴×۱۰^‎-‎۱	other	۵×۱۰^‎-‎۳۲۴	other	۱×۱۰^۲۱	other	NaN	other	‎-‎∞	other
+pcm		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	one	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	one	5E-324	one	1E21	one	NaN	other	-∞	other
+pl		0E0	many	-0E0	many	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	many	NaN	other	-∞	other
+pms		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+prg		0E0	zero	-0E0	zero	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	zero	NaN	other	-∞	other
+ps		۰×۱۰^۰	other	‎-‎۰×۱۰^۰	other	۱×۱۰^۰	one	‎-‎۱×۱۰^۰	one	۲٫۵×۱۰^۰	other	۱٫۲۳۴۵×۱۰^‎-‎۲	other	‎-‎۱٫۲۳۴۵۶۷۸×۱۰^۳	other	۹٫۹۹۹۵×۱۰^۲	other	۱٫۲۳۴۵۶۷۸۹×۱۰^۷	other	۳٫۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۴×۱۰^‎-‎۱	other	۵×۱۰^‎-‎۳۲۴	other	۱×۱۰^۲۱	other	NaN	other	‎-‎∞	other
+pt		0E0	one	-0E0	one	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	many	-1,2345678E3	other	9,9995E2	other	1,23456789E7	many	3,0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+pt-PT		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	many	-1,2345678E3	other	9,9995E2	other	1,23456789E7	many	3,0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+qu		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+qu-BO		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+raj		०E०	other	-०E०	other	१E०	other	-१E०	other	२.५E०	other	१.२३४५E-२	other	-१.२३४५६७८E३	other	९.९९९५E२	other	१.२३४५६७८९E७	other	३.०००००००००००००००४E-१	other	५E-३२४	other	१E२१	other	NaN	other	-∞	other
+rm		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+rn		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ro		0E0	few	-0E0	few	1E0	one	-1E0	one	2,5E0	few	1,2345E-2	few	-1,2345678E3	few	9,9995E2	few	1,23456789E7	few	3,0000000000000004E-1	few	5E-324	few	1E21	other	NaN	other	-∞	other
+rof		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ru		0E0	many	-0E0	many	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	many	не число	other	-∞	other
+rw		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+rwk		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+sa		[०E०]	other	-[०E०]	other	[१E०]	other	-[१E०]	other	[२.५E०]	other	[१.२३४५E-२]	other	-[१.२३४५६७८E३]	other	[९.९९९५E२]	other	[१.२३४५६७८९E७]	other	[३.०००००००००००००००४E-१]	other	[५E-३२४]	other	[१E२१]	other	[NaN]	other	-[∞]	other
+sah		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	чыыһыла буотах	other	-∞	other
+saq		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+sat		᱐E᱐	other	-᱐E᱐	other	᱑E᱐	one	-᱑E᱐	one	᱒.᱕E᱐	other	᱑.᱒᱓᱔᱕E-᱒	other	-᱑.᱒᱓᱔᱕᱖᱗᱘E᱓	other	᱙.᱙᱙᱙᱕E᱒	other	᱑.᱒᱓᱔᱕᱖᱗᱘᱙E᱗	other	᱓.᱐᱐᱐᱐᱐᱐᱐᱐᱐᱐᱐᱐᱐᱐᱐᱔E-᱑	other	᱕E-᱓᱒᱔	other	᱑E᱒᱑	other	NaN	other	-∞	other
+sbp		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+sc		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+scn		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	many	-1,2345678E3	other	9,9995E2	other	1,23456789E7	many	3,0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+sd		٠اس٠	other	؜-٠اس٠	other	١اس٠	one	؜-١اس٠	one	٢.٥اس٠	other	١.٢٣٤٥اس؜-٢	other	؜-١.٢٣٤٥٦٧٨اس٣	other	٩.٩٩٩٥اس٢	other	١.٢٣٤٥٦٧٨٩اس٧	other	٣.٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤اس؜-١	other	٥اس؜-٣٢٤	other	١اس٢١	other	NaN	other	؜-∞	other
+sd-Deva		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+se		0·10^0	other	−0·10^0	other	1·10^0	one	−1·10^0	one	2,5·10^0	other	1,2345·10^−2	other	−1,2345678·10^3	other	9,9995·10^2	other	1,23456789·10^7	other	3,0000000000000004·10^−1	other	5·10^−324	other	1·10^21	other	NaN	other	−∞	other
+seh		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ses		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+sg		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+shi		0E0	one	-0E0	one	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	one	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	one	5E-324	one	1E21	one	NaN	other	-∞	other
+shn		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+si		0	one	-0	one	1	one	-1	one	2	other	0	one	-1235	other	1000	other	12345679	other	0	one	0	one	1000000000000000000000	other	NaN	other	-∞	other
+sk		0e0	other	-0e0	other	1e0	one	-1e0	one	2,5e0	many	1,2345e-2	many	-1,2345678e3	many	9,9995e2	many	1,23456789e7	many	3,0000000000000004e-1	many	5e-324	many	1e21	other	NaN	other	-∞	other
+sl		0e0	other	−0e0	other	1e0	one	−1e0	one	2,5e0	few	1,2345e−2	few	−1,2345678e3	few	9,9995e2	few	1,23456789e7	few	3,0000000000000004e−1	few	5e−324	few	1e21	other	NaN	other	−∞	other
+smn		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	epiloho	other	-∞	other
+sn		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+so		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	MaL	other	-∞	other
+sq		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+sr		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	few	5E-324	other	1E21	other	NaN	other	-∞	other
+st		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+su		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+sw		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+sw-CD		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+syr		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	ܠܝܬ ܡܢܝܢܐ	other	-∞	other
+szl		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ta		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+te		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+teo		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+tg		0E0	one	-0E0	one	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	one	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	one	5E-324	one	1E21	one	NaN	other	-∞	other
+th		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ti		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+tk		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	san däl	other	-∞	other
+tn		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+to		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	TF	other	-∞	other
+tok		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+tr		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+tt		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+twq		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+tyv		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+tzm		0E0	one	-0E0	one	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ug		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+uk		0Е0	many	-0Е0	many	1Е0	one	-1Е0	one	2,5Е0	other	1,2345Е-2	other	-1,2345678Е3	other	9,9995Е2	other	1,23456789Е7	other	3,0000000000000004Е-1	other	5Е-324	other	1Е21	many	NaN	other	-∞	other
+und		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+ur		0E0	other	‎-0E0	other	1E0	one	‎-1E0	one	2.5E0	other	1.2345E‎-2	other	‎-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E‎-1	other	5E‎-324	other	1E21	other	NaN	other	‎-∞	other
+ur-IN		۰×۱۰^۰	other	‎-‎۰×۱۰^۰	other	۱×۱۰^۰	one	‎-‎۱×۱۰^۰	one	۲٫۵×۱۰^۰	other	۱٫۲۳۴۵×۱۰^‎-‎۲	other	‎-‎۱٫۲۳۴۵۶۷۸×۱۰^۳	other	۹٫۹۹۹۵×۱۰^۲	other	۱٫۲۳۴۵۶۷۸۹×۱۰^۷	other	۳٫۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۴×۱۰^‎-‎۱	other	۵×۱۰^‎-‎۳۲۴	other	۱×۱۰^۲۱	other	NaN	other	‎-‎∞	other
+uz		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	son emas	other	-∞	other
+uz-Arab		۰×۱۰^۰	other	‎-‎۰×۱۰^۰	other	۱×۱۰^۰	one	‎-‎۱×۱۰^۰	one	۲٫۵×۱۰^۰	other	۱٫۲۳۴۵×۱۰^‎-‎۲	other	‎-‎۱٫۲۳۴۵۶۷۸×۱۰^۳	other	۹٫۹۹۹۵×۱۰^۲	other	۱٫۲۳۴۵۶۷۸۹×۱۰^۷	other	۳٫۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۴×۱۰^‎-‎۱	other	۵×۱۰^‎-‎۳۲۴	other	۱×۱۰^۲۱	other	NaN	other	‎-‎∞	other
+uz-Cyrl		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	ҳақиқий сон эмас	other	-∞	other
+vec		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	many	-1,2345678E3	other	9,9995E2	other	1,23456789E7	many	3,0000000000000004E-1	many	5E-324	many	1E21	many	NaN	other	-∞	other
+vi		0E0	one	-0E0	one	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	one	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	one	5E-324	one	1E21	one	NaN	other	-∞	other
+vmw		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+vun		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+wae		0E0	other	-0E0	other	1E0	one	-1E0	one	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+wo		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+xh		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+xog		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+yav		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+yi		0E0	other	-0E0	other	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+yrl		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+yue		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	非數值	other	-∞	other
+yue-Hans		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	非数值	other	-∞	other
+zgh		0E0	other	-0E0	other	1E0	other	-1E0	other	2,5E0	other	1,2345E-2	other	-1,2345678E3	other	9,9995E2	other	1,23456789E7	other	3,0000000000000004E-1	other	5E-324	other	1E21	other	NaN	other	-∞	other
+zh-Hant		0E0	other	-0E0	other	1E0	other	-1E0	other	2.5E0	other	1.2345E-2	other	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	other	5E-324	other	1E21	other	非數值	other	-∞	other
+zu		0E0	one	-0E0	one	1E0	one	-1E0	one	2.5E0	other	1.2345E-2	one	-1.2345678E3	other	9.9995E2	other	1.23456789E7	other	3.0000000000000004E-1	one	5E-324	one	1E21	one	NaN	other	-∞	other

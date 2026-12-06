@@ -5,8 +5,10 @@
 //		-licui18n -licuuc -licudata -o /tmp/systems systems.cpp
 //	/tmp/systems > systems.txt
 
+#include <unicode/decimfmt.h>
 #include <unicode/locid.h>
 #include <unicode/numberformatter.h>
+#include <unicode/numfmt.h>
 #include <unicode/numsys.h>
 #include <unicode/strenum.h>
 #include <unicode/ulocdata.h>
@@ -21,7 +23,8 @@
 using namespace icu;
 using namespace icu::number;
 
-// The skeletons and numbers that show every symbol and pattern.
+// The skeletons and numbers that show every symbol and pattern, with (scientific)
+// for the scientific format of the locale.
 static const struct {
     const char* skeleton;
     const char* number;
@@ -32,6 +35,7 @@ static const struct {
     {"permille", "-1234.5"},
     {"sign-always", "1234.5"},
     {"scientific", "-1234.5"},
+    {"(scientific)", "-0.012345"},
     {"currency/EUR", "-1234567.5"},
     {"currency/EUR sign-accounting", "-1234567.5"},
     {"compact-short", "-1234567"},
@@ -52,6 +56,17 @@ static void check(UErrorCode status, const std::string& what) {
     }
 }
 
+// scientific returns the formatter of the scientific format of the locale.
+static LocalizedNumberFormatter scientific(const Locale& loc) {
+    UErrorCode status = U_ZERO_ERROR;
+    LocalPointer<NumberFormat> f(NumberFormat::createInstance(loc, UNUM_SCIENTIFIC, status));
+    check(status, loc.getName());
+    const LocalizedNumberFormatter* n =
+        static_cast<DecimalFormat*>(f.getAlias())->toNumberFormatter(status);
+    check(status, loc.getName());
+    return *n;
+}
+
 // formats returns the formats of the cases for the tag, each after a tab.
 static std::string formats(const std::string& tag) {
     UErrorCode status = U_ZERO_ERROR;
@@ -60,7 +75,9 @@ static std::string formats(const std::string& tag) {
     for (const auto& c : cases) {
         UParseError parseError;
         LocalizedNumberFormatter f =
-            NumberFormatter::forSkeleton(c.skeleton, parseError, status).locale(loc);
+            std::string(c.skeleton) == "(scientific)"
+                ? scientific(loc)
+                : NumberFormatter::forSkeleton(c.skeleton, parseError, status).locale(loc);
         line += "\t" + utf8(f.formatDouble(std::stod(c.number), status).toTempString(status));
     }
     check(status, tag);

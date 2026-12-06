@@ -548,6 +548,7 @@ func TestAllocs(t *testing.T) {
 			_, _ = Percent(tag).AppendFloat(buf[:0], 0.25)
 			_, _ = Currency(tag, currency.EGP).AppendFloat(buf[:0], -1234.5)
 			_, _ = Accounting(tag, currency.EGP).AppendFloat(buf[:0], -1234.5)
+			_, _ = Scientific(tag).AppendFloat(buf[:0], -1234.5)
 			_, _ = f.Append(buf[:0], float32(-1234.5))
 			_, _ = f.Append(buf[:0], int8(-128))
 		})

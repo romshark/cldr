@@ -154,6 +154,47 @@ func TestCheckCompact(t *testing.T) {
 	f(t, "'0", false, "unterminated quote")
 }
 
+// TestCheckScientific ensures that [checkScientific] accepts the scientific
+// patterns that package number reads.
+func TestCheckScientific(t *testing.T) {
+	f := func(t *testing.T, pattern, expect string) {
+		t.Helper()
+		err := checkScientific(pattern)
+		if expect == "" {
+			test.RequireNoErr(t, err, "%q", pattern)
+		} else {
+			test.RequireErrContains(t, err, expect, "%q", pattern)
+		}
+	}
+
+	f(t, "#E0", "")
+	f(t, "[#E0]", "")
+	// lo and si have no exponent.
+	f(t, "#", "")
+	f(t, "0.000000E+000", "")
+	f(t, "0.00##E0", "")
+	f(t, "-0E0", "")
+	// E is a letter in quotes and before the number.
+	f(t, "'E'#E0", "")
+	f(t, "E0", "")
+	f(t, "", "no number")
+	f(t, "#E", `exponent "E"`)
+	f(t, "#E+", `exponent "E+"`)
+	f(t, "#E0;-#E0", `unsupported pattern character: ';'`)
+	f(t, "##0.##E0", `number "##0.##"`)
+	f(t, "00E0", `number "00"`)
+	f(t, "#.##E0", `number "#.##"`)
+	f(t, "0.E0", `number "0."`)
+	f(t, "0.#0E0", `number "0.#0"`)
+	f(t, "#,##0E0", `number "#,##0"`)
+	f(t, "#E0 x5", `number split by " x"`)
+	f(t, "@@E0", `unsupported pattern character: '@'`)
+	f(t, "#E0%", `unsupported pattern character: '%'`)
+	f(t, "¤#E0", `unsupported pattern character: '¤'`)
+	f(t, "+#E0", `unsupported pattern character: '+'`)
+	f(t, "'#E0", "unterminated quote")
+}
+
 // TestCompactEntries ensures that [compactEntries] sorts the compact patterns
 // by power of 10 and plural form, and skips those of powers of 10 of 20 digits
 // or more, as ICU does.
@@ -240,6 +281,7 @@ func system(pattern string) ModelSystem {
 		Symbols:       latnSymbols,
 		DecimalFormat: pattern, PercentFormat: "#,##0%",
 		CurrencyFormat: "#,##0.00 ¤", AccountingFormat: "#,##0.00 ¤",
+		ScientificFormat: "#E0",
 	}
 }
 
@@ -369,6 +411,7 @@ func TestNumbersOf(t *testing.T) {
 	ar.OtherNumberingSystems = map[string]string{"native": "arab", "traditional": "roman"}
 	ar = with(ar, "latn", func(s *ModelSystem) {
 		s.AccountingFormat = "¤#,##0.00;(¤#,##0.00)"
+		s.ScientificFormat = "[#E0]"
 		s.CompactShort = map[string]string{"1000-count-other": "0K"}
 	})
 	ar = with(ar, "arab", func(s *ModelSystem) {
@@ -393,6 +436,7 @@ func TestNumbersOf(t *testing.T) {
 		PercentSign: "٪", MinusSign: "\u2212", Infinity: "∞", NaN: "NaN",
 	}, n.skeleton.symbols)
 	test.RequireEqual(t, "\u2212", n.decimal.negPrefix)
+	test.RequireEqual(t, "[#E0]", n.skeleton.patterns[4])
 	test.RequireDeepEqual(t, [3][]compactEntry{
 		{{3, 5, "0K"}}, {{3, 5, "0K"}}, nil,
 	}, n.skeleton.compact)
@@ -663,6 +707,9 @@ func TestWriteErr(t *testing.T) {
 	f(t, map[string]ModelLocale{"und": with(und, "latn", func(s *ModelSystem) {
 		s.AccountingFormat = "0"
 	})}, `und: accounting format "0"`)
+	f(t, map[string]ModelLocale{"und": with(und, "latn", func(s *ModelSystem) {
+		s.ScientificFormat = "##0.##E0"
+	})}, `und: scientific format "##0.##E0": invalid pattern: number "##0.##"`)
 	f(t, map[string]ModelLocale{"und": with(und, "latn", func(s *ModelSystem) {
 		s.CompactShort = map[string]string{"1000": "0K"}
 	})}, `und: invalid compact pattern key "1000"`)

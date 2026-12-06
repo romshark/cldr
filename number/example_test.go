@@ -2,8 +2,10 @@ package number_test
 
 import (
 	"fmt"
+	"math"
 
 	"github.com/romshark/cldr/currency"
+	"github.com/romshark/cldr/display"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
 	"github.com/romshark/cldr/plural"
@@ -36,6 +38,28 @@ func ExamplePercent() {
 	// en 26% -1,234,567%
 	// tr %26 -%1.234.567
 	// en-IN 26% -12,34,567%
+}
+
+func ExampleScientific() {
+	const (
+		avogadro = 6.02214076e23    // Particles per mole.
+		electron = -1.602176634e-19 // Charge in coulombs.
+	)
+	english := display.In(locale.MustParse("en"))
+	for _, s := range []string{"en", "de", "hi", "fa", "ar-EG"} {
+		tag := locale.MustParse(s)
+		f := number.Scientific(tag)
+		x, _ := f.Format(avogadro)
+		y, _ := f.WithFractionDigits(0, 4).Format(math.Pi)
+		z, _ := f.WithFractionDigits(2, 2).Format(electron)
+		fmt.Printf("%s (%s) %q %q %q\n", tag, english.Name(tag), x, y, z)
+	}
+	// Output:
+	// en (English) "6.02214076E23" "3.1416E0" "-1.60E-19"
+	// de (German) "6,02214076E23" "3,1416E0" "-1,60E-19"
+	// hi (Hindi) "[6.02214076E23]" "[3.1416E0]" "-[1.60E-19]"
+	// fa (Persian) "۶٫۰۲۲۱۴۰۷۶×۱۰^۲۳" "۳٫۱۴۱۶×۱۰^۰" "\u200e−۱٫۶۰×۱۰^\u200e−۱۹"
+	// ar-EG (Arabic (Egypt)) "٦٫٠٢٢١٤٠٧٦أس٢٣" "٣٫١٤١٦أس٠" "\u061c-١٫٦٠أس\u061c-١٩"
 }
 
 func ExampleCurrency() {

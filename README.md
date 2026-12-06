@@ -16,7 +16,7 @@ This Go module provides locale data generated from the [Unicode CLDR](https://cl
 | [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, and those that [skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) such as yMMMd select as ICU does, with UTC by name and other time zones as [offsets from GMT](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology). |
 | [display](https://pkg.go.dev/github.com/romshark/cldr/display) | Locale names, such as Swiss High German for de-CH in English and Schweizer Hochdeutsch in German, following the [locale display name algorithm](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm). |
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, and [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers. |
-| [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, percent, currency and accounting [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
+| [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, scientific, percent, currency and accounting [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
 | [ordinal](https://pkg.go.dev/github.com/romshark/cldr/ordinal) | Integers as ordinals in digits by the [rule-based number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) of locales, such as 1st and 1er, also in their genders and cases. |
 | [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules) and [plural ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges): the plural categories of a locale and the category of a number or of a range, such as 1–3. |
 | [unit](https://pkg.go.dev/github.com/romshark/cldr/unit) | Amounts in the [units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) of locales, such as 5 km/h and 5 Kilometer pro Stunde, in their long, short and narrow forms. |
@@ -63,6 +63,9 @@ fmt.Println(s) // 1.234.567,891
 
 s, _ = number.Percent(locale.MustParse("tr")).Format(0.25)
 fmt.Println(s) // %25
+
+s, _ = number.Scientific(locale.MustParse("en")).Format(6.02214076e23)
+fmt.Println(s) // 6.02214076E23
 
 s, _ = number.Currency(locale.MustParse("de"), currency.EUR).Format(1234.5)
 fmt.Println(s) // 1.234,50 €
@@ -115,7 +118,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules) | ✅ | ✅ | ✅ |
 | [Plural ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges) | ❌ | ✅ | ✅ |
 | [Decimal and percent formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) | ✅ | ✅ | ✅ |
-| [Scientific notation](https://www.unicode.org/reports/tr35/tr35-numbers.html#Scientific_Notation) | ✅ | ❌ | ❌ |
+| [Scientific notation](https://www.unicode.org/reports/tr35/tr35-numbers.html#Scientific_Notation) | ✅ | ❌ | ✅ |
 | [Currency formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Currency_Formats) | partial* | ✅ | ✅ |
 | [Accounting currency formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Currency_Formats) | ❌ | ✅ | ✅ |
 | [Numbering systems](https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems) of the keyword nu | partial* | ❌ | ✅ |

@@ -5469,11 +5469,11 @@ var accountingByID = [...]uint8{
 // The tables below are those of skeletons only.
 
 var skeletonsByID = [...]uint16{
-	259, // qu-PE
+	261, // qu-PE
 	60,  // cy
-	231, // nn-u-nu-gujr
+	233, // nn-u-nu-gujr
 	174, // kn-u-nu-traditio
-	285, // sk
+	287, // sk
 	73,  // el
 	44,  // bs-u-nu-lanatham
 	29,  // raj-u-nu-native
@@ -5481,37 +5481,37 @@ var skeletonsByID = [...]uint16{
 	30,  // bho-IN
 	25,  // kde
 	62,  // de
-	239, // oc-ES-u-nu-rohg
-	347, // yue
+	241, // oc-ES-u-nu-rohg
+	349, // yue
 	49,  // ce-RU
 	124, // fr-CA
 	191, // ky-KG
 	30,  // bho
 	89,  // en-PL
 	24,  // be-BY
-	257, // pt-CV
+	259, // pt-CV
 	93,  // en-SK
 	25,  // nd
-	231, // nn-u-nu-mtei
-	231, // nn-u-nu-lana
-	344, // yo-BJ
-	241, // om-ET
+	233, // nn-u-nu-mtei
+	233, // nn-u-nu-lana
+	346, // yo-BJ
+	243, // om-ET
 	10,  // as-IN
 	20,  // ba-u-nu-bhks
-	235, // no-u-nu-limb
-	236, // nqo-GN
-	347, // yue-HK
+	237, // no-u-nu-limb
+	238, // nqo-GN
+	349, // yue-HK
 	131, // rw
 	20,  // ba-u-nu-mymrshan
 	31,  // bho-u-nu-latn
-	239, // oc-ES-u-nu-nkoo
+	241, // oc-ES-u-nu-nkoo
 	26,  // lg
-	346, // yrl-VE
+	348, // yrl-VE
 	13,  // ast
 	198, // uz-Arab-AF
 	44,  // bs-u-nu-talu
 	26,  // rwk
-	214, // ms
+	216, // ms
 	44,  // bs-u-nu-khmr
 	193, // lij-IT
 	23,  // bua-RU
@@ -5519,41 +5519,41 @@ var skeletonsByID = [...]uint16{
 	20,  // ba-u-nu-mathsans
 	187, // kxv-Orya
 	20,  // ba-u-nu-sund
-	248, // pa-u-nu-arabext
-	291, // so-u-nu-mong
-	239, // oc-ES-u-nu-sora
+	250, // pa-u-nu-arabext
+	293, // so-u-nu-mong
+	241, // oc-ES-u-nu-sora
 	143, // ha-u-nu-arabext
 	184, // ksh
-	325, // ur-PK
-	298, // sv-u-nu-arabext
-	231, // nn-u-nu-khmr
+	327, // ur-PK
+	300, // sv-u-nu-arabext
+	233, // nn-u-nu-khmr
 	25,  // saq-KE
-	235, // no-u-nu-guru
+	237, // no-u-nu-guru
 	55,  // cop
 	189, // kxv-Orya-u-nu-traditio
-	231, // nn-u-nu-takr
-	235, // no-u-nu-sora
+	233, // nn-u-nu-takr
+	237, // no-u-nu-sora
 	25,  // nus-SS
-	261, // quc-GT
-	239, // oc-ES-u-nu-vaii
+	263, // quc-GT
+	241, // oc-ES-u-nu-vaii
 	189, // kxv-Orya-u-nu-native
 	44,  // bs-u-nu-guru
 	173, // kn-IN
 	20,  // ba-u-nu-mymrepka
 	6,   // ar-EG
-	204, // nso
-	291, // so-u-nu-lanatham
+	206, // nso
+	293, // so-u-nu-lanatham
 	29,  // ks-Deva-IN
 	123, // fr-FR
 	33,  // bn-BD
-	339, // xh
+	341, // xh
 	88,  // en-NL
 	131, // mgh
 	27,  // bg
-	310, // th
-	238, // oc
+	312, // th
+	240, // oc
 	131, // nnh
-	231, // nn-u-nu-nkoo
+	233, // nn-u-nu-nkoo
 	44,  // bs-u-nu-bali
 	185, // ku
 	31,  // cgg-UG
@@ -5562,46 +5562,46 @@ var skeletonsByID = [...]uint16{
 	96,  // es
 	6,   // ar-MR
 	25,  // nd-ZW
-	228, // nn
+	230, // nn
 	65,  // de-LI
 	186, // kxv
 	181, // sd-Deva-u-nu-arab
-	239, // oc-ES-u-nu-mlym
+	241, // oc-ES-u-nu-mlym
 	20,  // ba-u-nu-deva
 	25,  // teo-UG
 	20,  // ba-u-nu-bali
 	106, // es-MX
 	139, // gu
 	50,  // ceb
-	309, // tg-TJ
+	311, // tg-TJ
 	5,   // ar
 	193, // lij
 	163, // kab
 	158, // it
-	239, // oc-ES-u-nu-beng
+	241, // oc-ES-u-nu-beng
 	78,  // en-ES
 	56,  // cs
 	66,  // de-LU
 	44,  // bs-u-nu-vaii
-	291, // so-u-nu-knda
-	239, // oc-ES-u-nu-laoo
+	293, // so-u-nu-knda
+	241, // oc-ES-u-nu-laoo
 	44,  // bs-u-nu-cham
 	16,  // pms
 	181, // ks-Deva-u-nu-arab
-	342, // yav
-	308, // te-u-nu-traditio
+	344, // yav
+	310, // te-u-nu-traditio
 	173, // kn
 	44,  // bs-u-nu-sund
 	69,  // ewo-CM
 	105, // es-GT
 	169, // kk-Arab
 	6,   // ar-SD
-	244, // os-GE
+	246, // os-GE
 	7,   // ar-TN
 	20,  // ba-u-nu-hanidec
-	250, // pcm
-	277, // sd-u-nu-arabext
-	231, // nn-u-nu-laoo
+	252, // pcm
+	279, // sd-u-nu-arabext
+	233, // nn-u-nu-laoo
 	41,  // brx-u-nu-traditio
 	1,   // af
 	117, // fa-u-nu-latn
@@ -5612,72 +5612,72 @@ var skeletonsByID = [...]uint16{
 	20,  // ba-u-nu-mymr
 	144, // he
 	69,  // prg
-	317, // tok
+	319, // tok
 	32,  // blo
-	343, // yo-NG
+	345, // yo-NG
 	20,  // ba-u-nu-fullwide
-	256, // pt-AO
-	291, // so-u-nu-mymrshan
+	258, // pt-AO
+	293, // so-u-nu-mymrshan
 	27,  // bg-BG
-	204, // nso-ZA
+	206, // nso-ZA
 	20,  // ba-u-nu-gara
 	25,  // saq
 	177, // kok
-	235, // no-u-nu-orya
-	321, // ug
+	237, // no-u-nu-orya
+	323, // ug
 	2,   // shi-Latn
-	235, // no-u-nu-tibt
-	231, // nn-u-nu-knda
+	237, // no-u-nu-tibt
+	233, // nn-u-nu-knda
 	31,  // vun-TZ
 	160, // ja-JP
-	235, // no-u-nu-beng
+	237, // no-u-nu-beng
 	182, // ks-Deva-u-nu-arabext
 	62,  // de-DE
 	20,  // ba-u-nu-sinh
-	331, // uz-Cyrl-u-nu-arab
-	264, // ro
-	291, // so-u-nu-gong
+	333, // uz-Cyrl-u-nu-arab
+	266, // ro
+	293, // so-u-nu-gong
 	166, // kek
 	159, // it-CH
 	151, // hy-AM
 	142, // ha-u-nu-arab
 	111, // eu-ES
-	239, // oc-ES-u-nu-takr
-	220, // mua
+	241, // oc-ES-u-nu-takr
+	222, // mua
 	6,   // ar-SS
 	128, // fr-LU
 	69,  // dyo
 	114, // fa-AF
-	291, // so-u-nu-mymr
+	293, // so-u-nu-mymr
 	20,  // ba-u-nu-knda
 	31,  // bho-u-nu-native
 	16,  // vmw-MZ
 	135, // gd-u-nu-arab
-	255, // pt
+	257, // pt
 	31,  // bho-u-nu-traditio
 	20,  // ba-u-nu-sunu
 	51,  // chr-US
 	25,  // kde-TZ
-	252, // ps-AF
+	254, // ps-AF
 	200, // lu
 	29,  // sd-Deva
 	20,  // ba-u-nu-lepc
-	280, // se
+	282, // se
 	68,  // dsb
 	31,  // jmc-TZ
 	202, // lv
 	81,  // en-DK
-	211, // mni-IN
+	213, // mni-IN
 	29,  // ks-Deva
 	139, // gu-IN
 	20,  // ba-u-nu-tamldec
 	157, // is-IS
-	239, // oc-ES-u-nu-adlm
+	241, // oc-ES-u-nu-adlm
 	25,  // dav-KE
 	40,  // brx
 	138, // gsw
 	131, // nnh-CM
-	294, // sr-Latn-RS
+	296, // sr-Latn-RS
 	82,  // en-NO
 	23,  // dua-CM
 	25,  // mer-KE
@@ -5688,298 +5688,298 @@ var skeletonsByID = [...]uint16{
 	145, // hi-IN
 	168, // kk-KZ
 	70,  // dz
-	242, // or
+	244, // or
 	67,  // ses
-	220, // mua-CM
-	235, // no-u-nu-brah
-	235, // no-u-nu-laoo
+	222, // mua-CM
+	237, // no-u-nu-brah
+	237, // no-u-nu-laoo
 	44,  // bs-u-nu-mymrshan
-	318, // tr-TR
+	320, // tr-TR
 	74,  // en-US
-	207, // ml
-	245, // pa
-	326, // ur-u-nu-traditio
+	209, // ml
+	247, // pa
+	328, // ur-u-nu-traditio
 	175, // ko
 	145, // hi
-	239, // oc-ES-u-nu-gong
-	291, // so-u-nu-sund
-	272, // sc-IT
+	241, // oc-ES-u-nu-gong
+	293, // so-u-nu-sund
+	274, // sc-IT
 	111, // eu
 	48,  // ccp-u-nu-latn
 	25,  // ebu-KE
-	343, // yo
+	345, // yo
 	25,  // sn-ZW
 	72,  // ee
-	313, // tk
+	315, // tk
 	25,  // sn
 	80,  // en-EE
-	239, // oc-ES-u-nu-lanatham
+	241, // oc-ES-u-nu-lanatham
 	20,  // ba-u-nu-segment
 	8,   // ar-SA-u-nu-latn
-	305, // ta-SG-u-nu-tamldec
+	307, // ta-SG-u-nu-tamldec
 	20,  // ba-u-nu-orya
-	212, // mr
-	302, // syr-IQ
-	263, // rn-BI
+	214, // mr
+	304, // syr-IQ
+	265, // rn-BI
 	154, // ie-EE
-	339, // xh-ZA
-	235, // no-u-nu-saur
+	341, // xh-ZA
+	237, // no-u-nu-saur
 	20,  // ba-u-nu-modi
-	338, // wo-SN
+	340, // wo-SN
 	20,  // ba-u-nu-outlined
 	20,  // ba-u-nu-guru
 	20,  // ba-u-nu-takr
 	8,   // ar-SO-u-nu-latn
 	16,  // pms-IT
-	265, // ru
+	267, // ru
 	80,  // en-HU
 	126, // fr-CH
 	4,   // am
 	69,  // ewo
-	232, // no-NO
+	234, // no-NO
 	69,  // ff-SN
 	44,  // bs-u-nu-java
 	133, // ga
-	203, // mfe
+	205, // mfe
 	75,  // en-150
-	235, // no-u-nu-gujr
+	237, // no-u-nu-gujr
 	40,  // brx-IN
 	121, // fil
-	316, // to-u-nu-arab
+	318, // to-u-nu-arab
 	20,  // ba-u-nu-rohg
 	180, // ks
-	247, // pa-u-nu-arab
+	249, // pa-u-nu-arab
 	20,  // ba-u-nu-lana
-	235, // no-u-nu-cakm
+	237, // no-u-nu-cakm
 	2,   // shi-Latn-MA
-	231, // nn-u-nu-shrd
-	348, // yue-Hans
-	218, // ms-ID-u-nu-arabext
-	232, // no
+	233, // nn-u-nu-shrd
+	350, // yue-Hans
+	220, // ms-ID-u-nu-arabext
+	234, // no
 	155, // ig
-	239, // oc-ES-u-nu-thai
+	241, // oc-ES-u-nu-thai
 	37,  // bo-u-nu-native
 	46,  // ca-ES
 	20,  // ba-u-nu-telu
 	58,  // cv-u-nu-arab
-	345, // yrl-BR
+	347, // yrl-BR
 	183, // ks-u-nu-latn
-	231, // nn-u-nu-sora
+	233, // nn-u-nu-sora
 	35,  // bn-IN-u-nu-traditio
 	80,  // en-LT
 	158, // it-IT
 	20,  // ba-u-nu-tibt
 	25,  // kln
-	231, // nn-u-nu-tibt
+	233, // nn-u-nu-tibt
 	51,  // chr
 	31,  // mt-MT
-	306, // ta-u-nu-tamldec
+	308, // ta-u-nu-tamldec
 	127, // fr-CH-u-nu-arab
 	20,  // ba-u-nu-mymrpao
-	318, // tr
+	320, // tr
 	25,  // dav
 	153, // id-ID
-	221, // my-MM
-	28,  // mai-u-nu-traditio
-	280, // se-NO
-	363, // zu
+	223, // my-MM
+	204, // mai-u-nu-traditio
+	282, // se-NO
+	365, // zu
 	144, // he-IL
-	231, // nn-u-nu-limb
-	235, // no-u-nu-mlym
-	235, // no-u-nu-mymr
+	233, // nn-u-nu-limb
+	237, // no-u-nu-mlym
+	237, // no-u-nu-mymr
 	25,  // ki
-	291, // so-u-nu-vaii
+	293, // so-u-nu-vaii
 	69,  // dyo-SN
-	239, // oc-ES-u-nu-sund
-	235, // no-u-nu-lepc
-	271, // sat-u-nu-native
+	241, // oc-ES-u-nu-sund
+	237, // no-u-nu-lepc
+	273, // sat-u-nu-native
 	25,  // vai-LR
-	296, // sv
+	298, // sv
 	44,  // bs-u-nu-olck
 	34,  // bn-IN
-	206, // mk-MK
+	208, // mk-MK
 	150, // hu
-	226, // nl-NL
+	228, // nl-NL
 	47,  // ccp-BD
-	283, // shn
+	285, // shn
 	25,  // bm
 	169, // kk-Arab-CN
 	44,  // bs-u-nu-mong
 	7,   // ar-LB-u-nu-latn
 	11,  // as-u-nu-latn
-	214, // ms-MY
+	216, // ms-MY
 	31,  // mt
 	13,  // ast-ES
 	195, // lmo-IT
-	360, // zh-Hant-u-nu-native
+	362, // zh-Hant-u-nu-native
 	164, // kbd-RU
 	107, // es-PE
-	238, // oc-FR
+	240, // oc-FR
 	201, // luy-KE
 	131, // fur
-	28,  // mai-u-nu-native
-	231, // nn-u-nu-deva
+	204, // mai-u-nu-native
+	233, // nn-u-nu-deva
 	200, // lu-CD
-	239, // oc-ES-u-nu-fullwide
+	241, // oc-ES-u-nu-fullwide
 	187, // kxv-Deva-IN
 	31,  // rof-TZ
 	44,  // bs-u-nu-gujr
 	12,  // xog-UG
-	291, // so-u-nu-lepc
+	293, // so-u-nu-lepc
 	20,  // ba-u-nu-wcho
-	231, // nn-u-nu-brah
+	233, // nn-u-nu-brah
 	6,   // ar-JO
-	231, // nn-u-nu-telu
+	233, // nn-u-nu-telu
 	122, // fo
 	178, // kok-Latn-IN
-	303, // ta
+	305, // ta
 	31,  // naq
 	24,  // be
-	288, // so
-	305, // ta-SG-u-nu-native
+	290, // so
+	307, // ta-SG-u-nu-native
 	53,  // ckb-u-nu-arabext
 	25,  // guz-KE
-	204, // mg-MG
+	206, // mg-MG
 	44,  // bs-u-nu-knda
 	154, // ie
 	16,  // ln
 	195, // lmo
-	276, // sd-Deva-u-nu-deva
-	273, // scn-IT
+	278, // sd-Deva-u-nu-deva
+	275, // scn-IT
 	195, // wae-CH
 	31,  // doi
-	239, // oc-ES-u-nu-tamldec
+	241, // oc-ES-u-nu-tamldec
 	17,  // az-u-nu-arab
-	235, // no-u-nu-hanidec
+	237, // no-u-nu-hanidec
 	52,  // ckb
-	308, // te-u-nu-telu
+	310, // te-u-nu-telu
 	20,  // ba-u-nu-nkoo
 	6,   // ar-PS
 	187, // kxv-Deva
-	269, // sah
+	271, // sah
 	29,  // yi
 	202, // lv-LV
 	167, // kgp-BR
-	221, // my
+	223, // my
 	125, // fr-CA-u-nu-arab
 	42,  // bs
-	306, // ta-u-nu-native
+	308, // ta-u-nu-native
 	136, // gd-u-nu-arabext
 	23,  // dua
 	31,  // tn-ZA
-	291, // so-u-nu-talu
+	293, // so-u-nu-talu
 	20,  // ba-u-nu-mathdbl
 	6,   // ar-LB
-	231, // nn-u-nu-beng
-	231, // nn-u-nu-mlym
+	233, // nn-u-nu-beng
+	233, // nn-u-nu-mlym
 	20,  // ba-u-nu-hmng
 	85,  // en-ID
 	44,  // bs-u-nu-shrd
 	69,  // nmg
-	231, // nn-u-nu-java
+	233, // nn-u-nu-java
 	20,  // ba-u-nu-tirh
 	161, // jv
 	26,  // lg-UG
-	288, // so-SO
+	290, // so-SO
 	29,  // raj-u-nu-traditio
 	153, // id
 	31,  // gv
 	100, // es-VE
 	80,  // en-UA
-	356, // zh-Hant-HK-u-nu-arabext
+	358, // zh-Hant-HK-u-nu-arabext
 	31,  // jmc
 	29,  // yi-UA
-	291, // so-u-nu-tibt
+	293, // so-u-nu-tibt
 	19,  // ba-RU
 	44,  // bs-u-nu-rohg
 	44,  // bs-u-nu-cakm
 	15,  // az
 	197, // lo-u-nu-native
-	322, // ug-u-nu-traditio
+	324, // ug-u-nu-traditio
 	69,  // ksf
 	190, // kxv-Telu-u-nu-native
-	314, // tk-u-nu-arabext
-	351, // zgh-MA
-	319, // tt
-	312, // ti
-	235, // no-u-nu-mtei
-	238, // oc-ES
-	239, // oc-ES-u-nu-hanidec
+	316, // tk-u-nu-arabext
+	353, // zgh-MA
+	321, // tt
+	314, // ti
+	237, // no-u-nu-mtei
+	240, // oc-ES
+	241, // oc-ES-u-nu-hanidec
 	165, // kea-CV
-	287, // smn-FI
+	289, // smn-FI
 	20,  // ba-u-nu-thai
 	2,   // shi
 	131, // fur-IT
 	2,   // shi-MA
-	244, // os
+	246, // os
 	97,  // es-419
 	72,  // ee-GH
 	29,  // bo
 	31,  // rof
 	94,  // en-ZA
 	140, // gu-u-nu-gujr
-	292, // sq
-	340, // xnr
-	273, // scn
+	294, // sq
+	342, // xnr
+	275, // scn
 	146, // hi-Latn-IN
 	20,  // ba-u-nu-krai
-	353, // zh-Hant
+	355, // zh-Hant
 	46,  // ca
-	284, // si
+	286, // si
 	164, // kbd
 	37,  // bo-u-nu-tibt
-	321, // ug-CN
+	323, // ug-CN
 	83,  // en-GE
 	26,  // luo-KE
 	137, // gl
 	41,  // brx-u-nu-native
 	6,   // ar-IL
 	200, // seh
-	208, // ml-u-nu-native
+	210, // ml-u-nu-native
 	44,  // bs-u-nu-thai
 	152, // ia-001
 	120, // fi-FI
-	239, // oc-ES-u-nu-osma
-	226, // nl
+	241, // oc-ES-u-nu-osma
+	228, // nl
 	6,   // ar-QA
 	20,  // ba-u-nu-talu
-	335, // vai-Latn-u-nu-native
+	337, // vai-Latn-u-nu-native
 	6,   // ar-IQ
-	335, // vai-u-nu-native
-	359, // zh-Hant-u-nu-arabext
+	337, // vai-u-nu-native
+	361, // zh-Hant-u-nu-arabext
 	70,  // dz-BT
 	44,  // bs-u-nu-kali
-	295, // su-ID
-	299, // sw-TZ
+	297, // su-ID
+	301, // sw-TZ
 	31,  // nyn-UG
 	6,   // ar-SY
 	123, // fr
-	355, // zh-Hant-HK-u-nu-arab
+	357, // zh-Hant-HK-u-nu-arab
 	44,  // bs-u-nu-saur
 	137, // gl-ES
 	20,  // ba-u-nu-diak
 	67,  // twq-NE
 	131, // mgh-MZ
-	235, // no-u-nu-bali
+	237, // no-u-nu-bali
 	44,  // bs-u-nu-tibt
 	198, // lrc-IR
-	251, // pl
-	320, // tyv-RU
+	253, // pl
+	322, // tyv-RU
 	160, // ja
-	231, // nn-u-nu-cakm
+	233, // nn-u-nu-cakm
 	175, // ko-KR
 	44,  // bs-u-nu-laoo
 	22,  // bal-Latn
 	20,  // ba-u-nu-nagm
-	329, // uz-Arab-u-nu-latn
+	331, // uz-Arab-u-nu-latn
 	109, // es-US
 	38,  // br-FR
 	2,   // agq
 	190, // kxv-Telu-u-nu-traditio
-	235, // no-u-nu-mymrshan
+	237, // no-u-nu-mymrshan
 	95,  // eo
-	319, // tt-RU
-	239, // oc-ES-u-nu-hmnp
+	321, // tt-RU
+	241, // oc-ES-u-nu-hmnp
 	118, // ff-Adlm
 	188, // kxv-Deva-u-nu-traditio
 	178, // kok-Latn
@@ -5987,36 +5987,36 @@ var skeletonsByID = [...]uint16{
 	20,  // ba-u-nu-saur
 	43,  // bs-Cyrl-BA
 	26,  // sbp-TZ
-	326, // ur-u-nu-arabext
+	328, // ur-u-nu-arabext
 	21,  // ba-u-nu-arabext
-	341, // xnr-u-nu-traditio
-	212, // mr-IN
-	352, // zh
+	343, // xnr-u-nu-traditio
+	214, // mr-IN
+	354, // zh
 	31,  // naq-NA
 	69,  // ff
-	300, // sw-CD
-	230, // nn-u-nu-arabext
+	302, // sw-CD
+	232, // nn-u-nu-arabext
 	25,  // mas-KE
 	110, // et-EE
 	0,   // ady-RU
 	37,  // bo-u-nu-traditio
-	216, // ms-BN-u-nu-arabext
+	218, // ms-BN-u-nu-arabext
 	4,   // am-ET
 	16,  // az-Cyrl-AZ
-	227, // nl-u-nu-arab
+	229, // nl-u-nu-arab
 	16,  // az-Cyrl
 	67,  // dje
-	223, // nds-DE
-	242, // or-IN
+	225, // nds-DE
+	244, // or-IN
 	76,  // en-AT
-	291, // so-u-nu-limb
+	293, // so-u-nu-limb
 	44,  // bs-u-nu-osma
 	179, // kok-u-nu-traditio
 	185, // ku-TR
-	231, // nn-u-nu-tamldec
+	233, // nn-u-nu-tamldec
 	12,  // asa-TZ
 	197, // lo-u-nu-traditio
-	281, // se-FI
+	283, // se-FI
 	44,  // bs-u-nu-mymr
 	18,  // az-u-nu-arabext
 	6,   // ar-u-nu-native
@@ -6024,67 +6024,67 @@ var skeletonsByID = [...]uint16{
 	44,  // bs-u-nu-mtei
 	170, // kl
 	26,  // rwk-TZ
-	213, // mr-u-nu-latn
+	215, // mr-u-nu-latn
 	171, // km
-	303, // ta-IN
-	304, // ta-MY
-	235, // no-u-nu-fullwide
+	305, // ta-IN
+	306, // ta-MY
+	237, // no-u-nu-fullwide
 	20,  // ba-u-nu-lanatham
 	187, // kxv-Telu-IN
 	44,  // bs-u-nu-nkoo
 	20,  // ba-u-nu-onao
 	73,  // el-GR
 	31,  // tn
-	235, // no-u-nu-thai
-	29,  // mai-IN
+	237, // no-u-nu-thai
+	203, // mai-IN
 	86,  // en-IN
-	231, // nn-u-nu-olck
+	233, // nn-u-nu-olck
 	118, // ff-Adlm-GN
 	20,  // ba-u-nu-vaii
 	20,  // ba-u-nu-brah
-	261, // quc
+	263, // quc
 	198, // mzn-IR
-	327, // ur-u-nu-arab
+	329, // ur-u-nu-arab
 	192, // lb
-	231, // nn-u-nu-kali
-	239, // oc-ES-u-nu-knda
-	336, // vec-IT
+	233, // nn-u-nu-kali
+	241, // oc-ES-u-nu-knda
+	338, // vec-IT
 	26,  // bez-TZ
-	332, // uz-Cyrl-u-nu-arabext
-	305, // ta-MY-u-nu-native
+	334, // uz-Cyrl-u-nu-arabext
+	307, // ta-MY-u-nu-native
 	83,  // en-FR
-	239, // oc-ES-u-nu-saur
+	241, // oc-ES-u-nu-saur
 	129, // fr-RW
 	184, // ksh-DE
-	235, // no-u-nu-lana
+	237, // no-u-nu-lana
 	92,  // en-SI
-	253, // ps-u-nu-arab
+	255, // ps-u-nu-arab
 	150, // hu-HU
-	330, // uz-Cyrl-UZ
-	231, // nn-u-nu-hanidec
+	332, // uz-Cyrl-UZ
+	233, // nn-u-nu-hanidec
 	25,  // haw-US
 	71,  // dz-u-nu-latn
 	82,  // en-FI
 	165, // kea
-	291, // so-u-nu-cham
+	293, // so-u-nu-cham
 	25,  // nus
-	357, // zh-Hant-HK-u-nu-native
+	359, // zh-Hant-HK-u-nu-native
 	20,  // ba-u-nu-cham
 	44,  // bs-u-nu-hanidec
 	20,  // ba-u-nu-gujr
 	131, // kkj-CM
-	275, // sd-Deva-u-nu-arabext
+	277, // sd-Deva-u-nu-arabext
 	29,  // bgc-u-nu-native
 	186, // kxv-IN
 	38,  // br
 	49,  // ce
-	294, // sr-Latn
+	296, // sr-Latn
 	138, // gsw-CH
-	293, // sr-RS
+	295, // sr-RS
 	7,   // ar-LY
-	254, // ps-u-nu-latn
+	256, // ps-u-nu-latn
 	20,  // ba-u-nu-ahom
-	235, // no-u-nu-mong
+	237, // no-u-nu-mong
 	47,  // ccp
 	98,  // es-AR
 	26,  // ksb-TZ
@@ -6092,270 +6092,270 @@ var skeletonsByID = [...]uint16{
 	29,  // bgc-u-nu-traditio
 	35,  // bn-IN-u-nu-native
 	25,  // teo
-	338, // wo
-	296, // sv-SE
-	239, // oc-ES-u-nu-gujr
-	258, // pt-PT
-	361, // zh-u-nu-arab
-	337, // vi-VN
-	323, // uk-UA
-	231, // nn-u-nu-thai
+	340, // wo
+	298, // sv-SE
+	241, // oc-ES-u-nu-gujr
+	260, // pt-PT
+	363, // zh-u-nu-arab
+	339, // vi-VN
+	325, // uk-UA
+	233, // nn-u-nu-thai
 	98,  // es-UY
 	78,  // en-IT
-	219, // ms-u-nu-arabext
-	293, // sr
+	221, // ms-u-nu-arabext
+	295, // sr
 	20,  // ba-u-nu-gonm
 	194, // lld
-	223, // nds
+	225, // nds
 	131, // jgo
-	249, // pa-u-nu-traditio
+	251, // pa-u-nu-traditio
 	6,   // ar-SA
 	44,  // bs-u-nu-adlm
 	157, // is
-	243, // or-u-nu-traditio
+	245, // or-u-nu-traditio
 	199, // lt
 	29,  // bo-CN
-	239, // oc-ES-u-nu-mtei
-	308, // te-u-nu-native
+	241, // oc-ES-u-nu-mtei
+	310, // te-u-nu-native
 	20,  // ba-u-nu-osma
-	231, // nn-u-nu-cham
+	233, // nn-u-nu-cham
 	26,  // ksb
 	25,  // vai-Latn
 	199, // lt-LT
-	235, // no-u-nu-shrd
-	243, // or-u-nu-native
-	291, // so-u-nu-thai
+	237, // no-u-nu-shrd
+	245, // or-u-nu-native
+	293, // so-u-nu-thai
 	95,  // eo-001
 	81,  // en-DE
-	304, // ta-SG
+	306, // ta-SG
 	28,  // bgc
-	287, // smn
+	289, // smn
 	69,  // tzm-MA
 	119, // ff-Adlm-u-nu-latn
 	29,  // und
-	239, // oc-ES-u-nu-kali
+	241, // oc-ES-u-nu-kali
 	2,   // agq-CM
 	0,   // ady
 	67,  // twq
 	69,  // szl-PL
-	235, // no-u-nu-deva
-	217, // ms-ID
+	237, // no-u-nu-deva
+	219, // ms-ID
 	25,  // mer
-	295, // su
+	297, // su
 	67,  // dje-NE
 	20,  // ba-u-nu-mathbold
 	7,   // ar-MA
-	283, // shn-MM
-	239, // oc-ES-u-nu-talu
+	285, // shn-MM
+	241, // oc-ES-u-nu-talu
 	79,  // en-CH
 	87,  // en-MV
 	3,   // ak-GH
 	156, // ig-u-nu-arab
-	353, // zh-Hant-TW
+	355, // zh-Hant-TW
 	67,  // ses-ML
-	340, // xnr-IN
-	235, // no-u-nu-cham
+	342, // xnr-IN
+	237, // no-u-nu-cham
 	128, // fr-MA
-	349, // yue-Hans-u-nu-native
-	239, // oc-ES-u-nu-brah
-	235, // no-u-nu-nkoo
+	351, // yue-Hans-u-nu-native
+	241, // oc-ES-u-nu-brah
+	237, // no-u-nu-nkoo
 	161, // jv-ID
 	31,  // doi-IN
-	346, // yrl-CO
+	348, // yrl-CO
 	44,  // bs-u-nu-deva
-	289, // so-u-nu-arab
+	291, // so-u-nu-arab
 	80,  // en-LV
 	90,  // en-PT
-	285, // sk-SK
-	266, // ru-UA
+	287, // sk-SK
+	268, // ru-UA
 	187, // kxv-Orya-IN
 	89,  // en-RO
 	12,  // xog
 	147, // hi-u-nu-native
 	131, // kkj
 	25,  // ebu
-	235, // no-u-nu-olck
-	228, // nn-NO
-	336, // vec
-	354, // zh-Hant-HK
-	292, // sq-AL
+	237, // no-u-nu-olck
+	230, // nn-NO
+	338, // vec
+	356, // zh-Hant-HK
+	294, // sq-AL
 	35,  // bn-IN-u-nu-beng
-	209, // mn
-	315, // to-TO
+	211, // mn
+	317, // to-TO
 	194, // lld-IT
-	350, // yue-u-nu-native
-	205, // mi-NZ
-	310, // th-TH
+	352, // yue-u-nu-native
+	207, // mi-NZ
+	312, // th-TH
 	20,  // ba-u-nu-limb
 	15,  // az-AZ
-	326, // ur-IN
-	352, // zh-CN
+	328, // ur-IN
+	354, // zh-CN
 	25,  // kln-KE
 	108, // es-PY
-	305, // ta-MY-u-nu-tamldec
-	249, // pa-u-nu-native
-	235, // no-u-nu-telu
-	263, // rn
+	307, // ta-MY-u-nu-tamldec
+	251, // pa-u-nu-native
+	237, // no-u-nu-telu
+	265, // rn
 	6,   // ar-ER
-	337, // vi
+	339, // vi
 	196, // lo
 	20,  // ba-u-nu-tnsa
-	236, // nqo
+	238, // nqo
 	102, // es-CR
-	255, // pt-BR
+	257, // pt-BR
 	180, // ks-IN
 	61,  // da-DK
 	20,  // ba-u-nu-cakm
 	44,  // bs-u-nu-limb
 	67,  // khq-ML
 	6,   // ar-KM
-	351, // zgh
-	207, // ml-IN
-	363, // zu-ZA
+	353, // zgh
+	209, // ml-IN
+	365, // zu-ZA
 	198, // uz-Arab
-	239, // oc-ES-u-nu-deva
+	241, // oc-ES-u-nu-deva
 	6,   // ar-BH
-	335, // vai-Latn-u-nu-traditio
-	333, // uz-u-nu-arab
-	224, // ne
-	225, // ne-u-nu-latn
-	210, // mn-u-nu-mong
+	337, // vai-Latn-u-nu-traditio
+	335, // uz-u-nu-arab
+	226, // ne
+	227, // ne-u-nu-latn
+	212, // mn-u-nu-mong
 	141, // ha-NG
-	235, // no-u-nu-osma
+	237, // no-u-nu-osma
 	25,  // vai
-	291, // so-u-nu-lana
+	293, // so-u-nu-lana
 	197, // lo-u-nu-laoo
-	235, // no-u-nu-talu
+	237, // no-u-nu-talu
 	20,  // ba-u-nu-laoo
 	140, // gu-u-nu-traditio
-	262, // rm
-	231, // nn-u-nu-fullwide
-	231, // nn-u-nu-saur
-	312, // ti-ET
+	264, // rm
+	233, // nn-u-nu-fullwide
+	233, // nn-u-nu-saur
+	314, // ti-ET
 	179, // kok-u-nu-deva
-	250, // pcm-NG
-	251, // pl-PL
+	252, // pcm-NG
+	253, // pl-PL
 	3,   // ak
-	315, // to
-	278, // sd-u-nu-deva
-	342, // yav-CM
+	317, // to
+	280, // sd-u-nu-deva
+	344, // yav-CM
 	33,  // bn
 	20,  // ba-u-nu-mathsanb
-	341, // xnr-u-nu-native
+	343, // xnr-u-nu-native
 	29,  // mni-u-nu-native
 	54,  // ckb-u-nu-latn
 	162, // ka
-	239, // oc-ES-u-nu-mong
+	241, // oc-ES-u-nu-mong
 	140, // gu-u-nu-native
 	6,   // ar-OM
 	148, // hr-HR
 	20,  // ba-u-nu-java
 	172, // km-u-nu-native
 	198, // mzn
-	320, // tyv
+	322, // tyv
 	121, // fil-PH
 	25,  // bem
-	231, // nn-u-nu-lanatham
-	268, // sa-u-nu-latn
+	233, // nn-u-nu-lanatham
+	270, // sa-u-nu-latn
 	134, // gd
-	224, // ne-NP
+	226, // ne-NP
 	31,  // cgg
-	328, // uz
+	330, // uz
 	29,  // sd-Deva-IN
-	240, // oc-ES-u-nu-arabext
-	270, // sat
+	242, // oc-ES-u-nu-arabext
+	272, // sat
 	20,  // ba-u-nu-mroo
 	57,  // cv-RU
 	44,  // bs-u-nu-fullwide
-	274, // sd
+	276, // sd
 	166, // kek-GT
-	279, // sd-u-nu-latn
+	281, // sd-u-nu-latn
 	170, // kl-GL
 	55,  // cop-EG
-	231, // nn-u-nu-mymr
+	233, // nn-u-nu-mymr
 	77,  // en-AU
-	235, // no-u-nu-sund
+	237, // no-u-nu-sund
 	6,   // ar-DJ
-	297, // sv-u-nu-arab
-	239, // oc-ES-u-nu-mymr
-	269, // sah-RU
-	324, // und-u-nu-arab
-	302, // syr
+	299, // sv-u-nu-arab
+	241, // oc-ES-u-nu-mymr
+	271, // sah-RU
+	326, // und-u-nu-arab
+	304, // syr
 	176, // ko-u-nu-arab
-	299, // sw
+	301, // sw
 	44,  // bs-u-nu-gonm
 	6,   // ar-YE
-	239, // oc-ES-u-nu-cakm
+	241, // oc-ES-u-nu-cakm
 	20,  // ba-u-nu-beng
 	64,  // de-CH
 	141, // ha
 	61,  // da
-	309, // tg
-	286, // sl
-	235, // no-u-nu-vaii
-	328, // uz-UZ
-	317, // tok-001
+	311, // tg
+	288, // sl
+	237, // no-u-nu-vaii
+	330, // uz-UZ
+	319, // tok-001
 	91,  // en-SE
-	246, // pa-Arab-u-nu-latn
+	248, // pa-Arab-u-nu-latn
 	113, // fa
-	291, // so-u-nu-tamldec
+	293, // so-u-nu-tamldec
 	31,  // kw
-	231, // nn-u-nu-talu
+	233, // nn-u-nu-talu
 	112, // eu-u-nu-arab
 	59,  // cv-u-nu-arabext
 	30,  // doi-u-nu-traditio
-	235, // no-u-nu-tamldec
+	237, // no-u-nu-tamldec
 	26,  // luo
 	60,  // cy-GB
 	148, // hr
 	172, // km-u-nu-khmr
 	1,   // af-ZA
-	307, // te-IN
-	291, // so-u-nu-takr
+	309, // te-IN
+	293, // so-u-nu-takr
 	20,  // ba-u-nu-kawi
 	174, // kn-u-nu-native
 	25,  // bem-ZM
 	69,  // szl
 	26,  // bez
-	235, // no-u-nu-lanatham
-	313, // tk-TM
+	237, // no-u-nu-lanatham
+	315, // tk-TM
 	134, // gd-GB
-	239, // oc-ES-u-nu-shrd
+	241, // oc-ES-u-nu-shrd
 	69,  // ksf-CM
-	231, // nn-u-nu-vaii
+	233, // nn-u-nu-vaii
 	7,   // ar-DZ
 	31,  // nyn
 	20,  // ba-u-nu-sind
-	239, // oc-ES-u-nu-telu
+	241, // oc-ES-u-nu-telu
 	25,  // bm-ML
-	262, // rm-CH
+	264, // rm-CH
 	101, // es-CO
 	19,  // ba
-	330, // uz-Cyrl
+	332, // uz-Cyrl
 	68,  // dsb-DE
-	235, // no-u-nu-knda
-	291, // so-u-nu-kali
+	237, // no-u-nu-knda
+	293, // so-u-nu-kali
 	52,  // ckb-IQ
-	301, // sw-KE
+	303, // sw-KE
 	187, // kxv-Telu
-	362, // zh-u-nu-native
+	364, // zh-u-nu-native
 	163, // kab-DZ
-	229, // nn-u-nu-arab
+	231, // nn-u-nu-arab
 	57,  // cv
 	200, // seh-MZ
 	20,  // ba-u-nu-mong
 	25,  // vai-Latn-LR
 	74,  // en
-	274, // sd-PK
-	272, // sc
+	276, // sd-PK
+	274, // sc
 	20,  // ba-u-nu-khmr
-	245, // pa-IN
-	239, // oc-ES-u-nu-limb
-	205, // mi
-	239, // oc-ES-u-nu-orya
-	311, // th-u-nu-traditio
-	231, // nn-u-nu-sund
-	231, // nn-u-nu-mong
+	247, // pa-IN
+	241, // oc-ES-u-nu-limb
+	207, // mi
+	241, // oc-ES-u-nu-orya
+	313, // th-u-nu-traditio
+	233, // nn-u-nu-sund
+	233, // nn-u-nu-mong
 	31,  // st
 	69,  // tzm
 	44,  // bs-u-nu-telu
@@ -6364,84 +6364,84 @@ var skeletonsByID = [...]uint16{
 	192, // lb-LU
 	198, // lrc
 	6,   // ar-SO
-	348, // yue-Hans-CN
+	350, // yue-Hans-CN
 	25,  // guz
-	291, // so-u-nu-telu
+	293, // so-u-nu-telu
 	45,  // bs-u-nu-arabext
-	286, // sl-SI
+	288, // sl-SI
 	151, // hy
-	239, // oc-ES-u-nu-mymrshan
+	241, // oc-ES-u-nu-mymrshan
 	20,  // ba-u-nu-wara
 	44,  // bs-u-nu-orya
 	20,  // ba-u-nu-hmnp
-	239, // oc-ES-u-nu-guru
+	241, // oc-ES-u-nu-guru
 	20,  // ba-u-nu-sora
 	20,  // ba-u-nu-shrd
-	239, // oc-ES-u-nu-gonm
-	231, // nn-u-nu-guru
+	241, // oc-ES-u-nu-gonm
+	233, // nn-u-nu-guru
 	196, // lo-LA
 	14,  // ast-u-nu-arab
 	23,  // bas
-	307, // te
-	239, // oc-ES-u-nu-khmr
+	309, // te
+	241, // oc-ES-u-nu-khmr
 	29,  // mni-u-nu-traditio
 	67,  // khq
-	264, // ro-RO
+	266, // ro-RO
 	198, // pa-Arab
 	162, // ka-GE
 	25,  // mas
-	203, // mfe-MU
+	205, // mfe-MU
 	100, // es-CL
 	198, // und-u-nu-arabext
 	149, // hsb
-	239, // oc-ES-u-nu-java
-	311, // th-u-nu-native
-	235, // no-u-nu-java
-	322, // ug-u-nu-arabext
+	241, // oc-ES-u-nu-java
+	313, // th-u-nu-native
+	237, // no-u-nu-java
+	324, // ug-u-nu-arabext
 	23,  // bas-CM
 	201, // luy
 	39,  // br-u-nu-arab
-	322, // ug-u-nu-native
-	259, // qu
-	29,  // mai
-	231, // nn-u-nu-osma
-	323, // uk
-	291, // so-u-nu-bali
-	235, // no-u-nu-takr
-	209, // mn-MN
+	324, // ug-u-nu-native
+	261, // qu
+	203, // mai
+	233, // nn-u-nu-osma
+	325, // uk
+	293, // so-u-nu-bali
+	237, // no-u-nu-takr
+	211, // mn-MN
 	191, // ky
 	28,  // raj
-	215, // ms-BN
-	234, // no-u-nu-arabext
+	217, // ms-BN
+	236, // no-u-nu-arabext
 	20,  // ba-u-nu-mathmono
 	155, // ig-NG
 	122, // fo-FO
-	252, // ps
-	231, // nn-u-nu-lepc
+	254, // ps
+	233, // nn-u-nu-lepc
 	96,  // es-ES
 	56,  // cs-CZ
 	133, // ga-IE
 	84,  // en-GB
-	231, // nn-u-nu-orya
-	208, // ml-u-nu-traditio
+	233, // nn-u-nu-orya
+	210, // ml-u-nu-traditio
 	26,  // sbp
 	147, // hi-u-nu-traditio
 	168, // kk
 	132, // fy
 	36,  // bn-u-nu-latn
 	195, // wae
-	282, // sg
-	325, // ur
+	284, // sg
+	327, // ur
 	63,  // de-AT
 	25,  // haw
 	30,  // doi-u-nu-native
-	270, // sat-IN
-	326, // ur-u-nu-native
+	272, // sat-IN
+	328, // ur-u-nu-native
 	103, // es-DO
 	179, // kok-u-nu-native
-	241, // om
-	335, // vai-u-nu-traditio
-	239, // oc-ES-u-nu-cham
+	243, // om
+	337, // vai-u-nu-traditio
+	241, // oc-ES-u-nu-cham
 	44,  // bs-u-nu-gong
 	31,  // st-ZA
 	110, // et
@@ -6453,440 +6453,442 @@ var skeletonsByID = [...]uint16{
 	7,   // ar-MR-u-nu-latn
 	20,  // ba-u-nu-adlm
 	120, // fi
-	239, // oc-ES-u-nu-olck
+	241, // oc-ES-u-nu-olck
 	12,  // asa
 	44,  // bs-u-nu-mlym
 	6,   // ar-u-nu-arab
-	284, // si-LK
+	286, // si-LK
 	80,  // en-CZ
-	235, // no-u-nu-kali
-	267, // sa-IN
-	334, // uz-u-nu-arabext
+	237, // no-u-nu-kali
+	269, // sa-IN
+	336, // uz-u-nu-arabext
 	131, // jgo-CM
-	260, // qu-BO
+	262, // qu-BO
 	20,  // ba-u-nu-newa
-	271, // sat-u-nu-traditio
-	222, // my-u-nu-latn
+	273, // sat-u-nu-traditio
+	224, // my-u-nu-latn
 	130, // fr-u-nu-arab
-	345, // yrl
-	233, // no-u-nu-arab
-	265, // ru-RU
-	239, // oc-ES-u-nu-lepc
-	282, // sg-CF
-	358, // zh-Hant-u-nu-arab
+	347, // yrl
+	235, // no-u-nu-arab
+	267, // ru-RU
+	241, // oc-ES-u-nu-lepc
+	284, // sg-CF
+	360, // zh-Hant-u-nu-arab
 	113, // fa-IR
 	42,  // bs-BA
 	25,  // kam-KE
-	239, // oc-ES-u-nu-tibt
+	241, // oc-ES-u-nu-tibt
 	20,  // ba-u-nu-kali
 	100, // es-EC
-	204, // mg
+	206, // mg
 	50,  // ceb-PH
 	6,   // ar-u-nu-traditio
 	31,  // vun
-	231, // nn-u-nu-mymrshan
+	233, // nn-u-nu-mymrshan
 	20,  // ba-u-nu-gong
 	25,  // ki-KE
 	28,  // raj-IN
-	239, // oc-ES-u-nu-bali
+	241, // oc-ES-u-nu-bali
 	171, // km-KH
 	20,  // ba-u-nu-olck
 	9,   // ar-u-nu-arabext
 	6,   // ar-KW
-	211, // mni
-	239, // oc-ES-u-nu-lana
+	213, // mni
+	241, // oc-ES-u-nu-lana
 	44,  // bs-u-nu-takr
 	198, // pa-Arab-PK
 	172, // km-u-nu-traditio
-	231, // nn-u-nu-bali
+	233, // nn-u-nu-bali
 	25,  // kam
 	132, // fy-NL
 	146, // hi-Latn
 	131, // rw-RW
 	16,  // ln-CD
-	206, // mk
+	208, // mk
 	44,  // bs-u-nu-sora
 	149, // hsb-DE
 	20,  // ba-u-nu-mlym
-	237, // nqo-u-nu-latn
+	239, // nqo-u-nu-latn
 	20,  // ba-u-nu-mtei
 	20,  // ba-u-nu-gukh
-	267, // sa
-	290, // so-u-nu-arabext
-	235, // no-u-nu-khmr
+	269, // sa
+	292, // so-u-nu-arabext
+	237, // no-u-nu-khmr
 	31,  // gv-IM
 	10,  // as
-	271, // sat-u-nu-latn
+	273, // sat-u-nu-latn
 	99,  // es-BO
 	44,  // bs-u-nu-tamldec
 	167, // kgp
 }
 
 var skeletons = [...]skeletonData{
-	{0, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{1, [4]uint16{0, 1, 3, 4}, [3]uint16{2, 3, 4}, 0, 1, '0'},
-	{1, [4]uint16{0, 1, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 5, 6}, 0, 1, '0'},
-	{3, [4]uint16{0, 1, 3, 4}, [3]uint16{7, 8, 9}, 0, 1, '0'},
-	{4, [4]uint16{0, 1, 6, 7}, [3]uint16{10, 11, 12}, 0, 1, '0'},
-	{5, [4]uint16{0, 1, 8, 8}, [3]uint16{10, 11, 12}, 0, 1, '\u0660'},
-	{6, [4]uint16{0, 1, 6, 7}, [3]uint16{10, 11, 12}, 0, 1, '0'},
-	{7, [4]uint16{0, 1, 6, 7}, [3]uint16{10, 11, 12}, 0, 1, '0'},
-	{8, [4]uint16{0, 1, 6, 7}, [3]uint16{10, 11, 12}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 11, 4}, [3]uint16{13, 14, 15}, 0, 1, '\u09e6'},
-	{2, [4]uint16{9, 10, 11, 4}, [3]uint16{13, 14, 15}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{9, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 16, 17}, 0, 1, '0'},
-	{10, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 16, 17}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{18, 19, 20}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{12, [4]uint16{0, 1, 12, 12}, [3]uint16{18, 19, 20}, 0, 1, '0'},
-	{13, [4]uint16{0, 1, 12, 12}, [3]uint16{18, 19, 20}, 0, 1, '0'},
-	{14, [4]uint16{0, 1, 12, 12}, [3]uint16{21, 22, 23}, 0, 1, '0'},
-	{14, [4]uint16{0, 1, 12, 13}, [3]uint16{21, 22, 23}, 0, 1, '0'},
-	{15, [4]uint16{0, 1, 12, 13}, [3]uint16{21, 22, 23}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{24, 25, 26}, 0, 1, '0'},
-	{1, [4]uint16{0, 14, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{1, [4]uint16{0, 14, 12, 12}, [3]uint16{27, 28, 29}, 0, 2, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{30, 31, 32}, 0, 2, '0'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
-	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{16, [4]uint16{0, 15, 16, 16}, [3]uint16{33, 34, 35}, 0, 1, '0'},
-	{2, [4]uint16{9, 1, 17, 18}, [3]uint16{36, 37, 38}, 0, 1, '\u09e6'},
-	{2, [4]uint16{9, 10, 19, 20}, [3]uint16{36, 37, 38}, 0, 1, '0'},
-	{2, [4]uint16{9, 1, 19, 20}, [3]uint16{36, 37, 38}, 0, 1, '\u09e6'},
-	{2, [4]uint16{9, 10, 17, 18}, [3]uint16{36, 37, 38}, 0, 1, '0'},
-	{17, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '\u0f20'},
-	{1, [4]uint16{0, 14, 12, 13}, [3]uint16{39, 40, 41}, 0, 1, '0'},
-	{18, [4]uint16{0, 14, 12, 12}, [3]uint16{39, 40, 41}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 11, 4}, [3]uint16{42, 43, 44}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 11, 4}, [3]uint16{42, 43, 44}, 0, 1, '\u0966'},
-	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{45, 46, 47}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{48, 49, 50}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{45, 46, 47}, 0, 1, '0'},
-	{15, [4]uint16{0, 14, 12, 12}, [3]uint16{45, 46, 47}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 13}, [3]uint16{51, 52, 53}, 1, 1, '0'},
-	{2, [4]uint16{9, 1, 17, 18}, [3]uint16{0, 0, 54}, 0, 1, '\U00011136'},
-	{2, [4]uint16{9, 10, 17, 18}, [3]uint16{0, 0, 54}, 0, 1, '0'},
-	{19, [4]uint16{0, 14, 12, 12}, [3]uint16{55, 56, 57}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 59, 60}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 61, 60}, 0, 1, '0'},
-	{10, [4]uint16{0, 14, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '\u0660'},
-	{15, [4]uint16{0, 14, 12, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{20, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{62, 63, 64}, 0, 1, '0'},
-	{1, [4]uint16{0, 14, 12, 12}, [3]uint16{65, 66, 67}, 0, 1, '0'},
-	{21, [4]uint16{0, 14, 12, 13}, [3]uint16{68, 69, 70}, 0, 1, '0'},
-	{22, [4]uint16{0, 14, 12, 13}, [3]uint16{68, 69, 70}, 0, 1, '0'},
-	{23, [4]uint16{0, 14, 12, 13}, [3]uint16{68, 69, 70}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{71, 72, 73}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{74, 75, 76}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{77, 78, 79}, 0, 1, '0'},
-	{24, [4]uint16{0, 14, 2, 2}, [3]uint16{77, 78, 79}, 0, 1, '0'},
-	{25, [4]uint16{0, 1, 21, 21}, [3]uint16{77, 78, 80}, 0, 1, '0'},
-	{25, [4]uint16{0, 1, 2, 2}, [3]uint16{77, 78, 79}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{77, 78, 79}, 2, 1, '0'},
-	{26, [4]uint16{0, 1, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{81, 82, 83}, 0, 1, '0'},
-	{1, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{27, [4]uint16{9, 22, 19, 19}, [3]uint16{0, 84, 1}, 0, 1, '\u0f20'},
-	{2, [4]uint16{9, 22, 19, 19}, [3]uint16{0, 84, 1}, 0, 1, '0'},
-	{28, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 85, 60}, 0, 3, '0'},
-	{29, [4]uint16{0, 1, 12, 12}, [3]uint16{86, 87, 88}, 3, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{89, 90, 60}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{11, [4]uint16{0, 14, 2, 2}, [3]uint16{89, 90, 60}, 5, 1, '0'},
-	{30, [4]uint16{0, 1, 3, 4}, [3]uint16{89, 90, 60}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{25, [4]uint16{0, 1, 21, 21}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{1, [4]uint16{0, 1, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{1, [4]uint16{0, 14, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{16, [4]uint16{0, 1, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{91, 90, 92}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 3, 4}, [3]uint16{89, 90, 60}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 19, 4}, [3]uint16{93, 94, 95}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{89, 90, 60}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 16, 23}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{11, [4]uint16{0, 1, 12, 13}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{31, [4]uint16{0, 14, 12, 12}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{29, [4]uint16{0, 1, 12, 13}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{32, [4]uint16{0, 1, 12, 13}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{1, [4]uint16{0, 1, 3, 4}, [3]uint16{89, 90, 60}, 0, 1, '0'},
-	{16, [4]uint16{0, 1, 24, 25}, [3]uint16{96, 97, 98}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{99, 100, 101}, 0, 2, '0'},
-	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 2, 23}, [3]uint16{102, 100, 103}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 3, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 26, 26}, [3]uint16{102, 100, 103}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{102, 100, 103}, 0, 1, '0'},
-	{1, [4]uint16{0, 1, 3, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{102, 100, 103}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 3, 3}, [3]uint16{99, 100, 101}, 0, 2, '0'},
-	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{102, 100, 104}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{105, 100, 106}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{102, 100, 107}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 16, 16}, [3]uint16{102, 100, 103}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{108, 100, 109}, 0, 1, '0'},
-	{33, [4]uint16{0, 1, 12, 13}, [3]uint16{110, 111, 112}, 6, 2, '0'},
-	{34, [4]uint16{0, 27, 12, 13}, [3]uint16{113, 114, 115}, 1, 1, '0'},
-	{35, [4]uint16{0, 1, 12, 12}, [3]uint16{113, 114, 115}, 1, 1, '0'},
-	{36, [4]uint16{0, 1, 28, 13}, [3]uint16{116, 117, 118}, 0, 1, '\u06f0'},
-	{36, [4]uint16{0, 1, 2, 29}, [3]uint16{116, 117, 118}, 0, 1, '\u06f0'},
-	{37, [4]uint16{0, 1, 2, 29}, [3]uint16{116, 117, 118}, 0, 1, '0'},
-	{38, [4]uint16{0, 1, 28, 28}, [3]uint16{116, 117, 118}, 0, 1, '0'},
-	{37, [4]uint16{0, 1, 30, 13}, [3]uint16{116, 117, 118}, 0, 1, '0'},
-	{39, [4]uint16{0, 1, 2, 2}, [3]uint16{119, 120, 121}, 0, 1, '\U0001e950'},
-	{40, [4]uint16{0, 1, 2, 2}, [3]uint16{119, 120, 121}, 0, 1, '0'},
-	{41, [4]uint16{0, 14, 12, 12}, [3]uint16{122, 123, 124}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 125, 60}, 0, 1, '0'},
-	{34, [4]uint16{0, 14, 12, 13}, [3]uint16{126, 127, 128}, 0, 1, '0'},
-	{16, [4]uint16{0, 14, 12, 13}, [3]uint16{129, 130, 131}, 0, 1, '0'},
-	{1, [4]uint16{0, 14, 12, 13}, [3]uint16{132, 133, 134}, 0, 1, '0'},
-	{42, [4]uint16{0, 1, 12, 12}, [3]uint16{132, 133, 134}, 0, 1, '0'},
-	{43, [4]uint16{0, 1, 12, 13}, [3]uint16{129, 130, 131}, 0, 1, '0'},
-	{44, [4]uint16{0, 1, 12, 12}, [3]uint16{129, 130, 131}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 13}, [3]uint16{129, 130, 131}, 0, 1, '0'},
-	{2, [4]uint16{0, 14, 12, 13}, [3]uint16{129, 130, 131}, 0, 1, '0'},
-	{42, [4]uint16{0, 1, 12, 12}, [3]uint16{129, 130, 131}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 31, 23}, [3]uint16{135, 136, 1}, 0, 1, '0'},
-	{45, [4]uint16{0, 1, 3, 4}, [3]uint16{137, 138, 139}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{140, 141, 142}, 0, 1, '0'},
-	{46, [4]uint16{0, 1, 12, 12}, [3]uint16{140, 141, 142}, 0, 1, '0'},
-	{47, [4]uint16{0, 1, 3, 4}, [3]uint16{140, 141, 142}, 0, 1, '0'},
-	{1, [4]uint16{0, 14, 12, 13}, [3]uint16{113, 143, 144}, 7, 1, '0'},
-	{48, [4]uint16{0, 14, 12, 12}, [3]uint16{145, 146, 147}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 19, 20}, [3]uint16{148, 149, 150}, 0, 1, '0'},
-	{2, [4]uint16{9, 1, 3, 20}, [3]uint16{148, 149, 150}, 0, 1, '\u0ae6'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{151, 152, 153}, 0, 1, '0'},
-	{49, [4]uint16{0, 1, 12, 12}, [3]uint16{151, 152, 153}, 0, 1, '0'},
-	{50, [4]uint16{0, 1, 2, 2}, [3]uint16{151, 152, 153}, 0, 1, '0'},
-	{51, [4]uint16{0, 1, 32, 32}, [3]uint16{154, 155, 156}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 19, 19}, [3]uint16{157, 158, 159}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 19, 19}, [3]uint16{93, 94, 95}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 19, 19}, [3]uint16{157, 158, 159}, 0, 1, '\u0966'},
-	{34, [4]uint16{0, 14, 12, 12}, [3]uint16{160, 161, 162}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{81, 163, 83}, 0, 1, '0'},
-	{1, [4]uint16{0, 1, 12, 12}, [3]uint16{164, 165, 166}, 0, 2, '0'},
-	{52, [4]uint16{0, 1, 12, 12}, [3]uint16{167, 168, 169}, 0, 2, '0'},
-	{11, [4]uint16{0, 1, 2, 23}, [3]uint16{170, 171, 172}, 0, 2, '0'},
-	{11, [4]uint16{0, 1, 3, 3}, [3]uint16{173, 174, 175}, 0, 1, '0'},
-	{1, [4]uint16{0, 1, 16, 16}, [3]uint16{0, 0, 1}, 0, 2, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 176, 177}, 0, 1, '0'},
-	{53, [4]uint16{0, 14, 3, 3}, [3]uint16{0, 176, 177}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{178, 179, 180}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{181, 182, 183}, 8, 2, '0'},
-	{25, [4]uint16{0, 1, 21, 21}, [3]uint16{181, 182, 183}, 8, 2, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{184, 184, 185}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{186, 187, 188}, 0, 1, '0'},
-	{54, [4]uint16{0, 1, 12, 12}, [3]uint16{189, 190, 191}, 0, 2, '0'},
-	{1, [4]uint16{0, 1, 5, 5}, [3]uint16{0, 0, 192}, 0, 1, '0'},
-	{55, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{193, 194, 1}, 9, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{195, 196, 197}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{198, 199, 200}, 0, 1, '0'},
-	{56, [4]uint16{0, 1, 12, 12}, [3]uint16{201, 202, 203}, 0, 1, '0'},
-	{57, [4]uint16{0, 1, 5, 33}, [3]uint16{204, 205, 206}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 26, 26}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 5, 33}, [3]uint16{207, 208, 209}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 5, 33}, [3]uint16{207, 208, 209}, 0, 1, '\u17e0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{210, 211, 212}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{210, 211, 212}, 0, 1, '\u0ce6'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{213, 213, 214}, 0, 1, '0'},
-	{58, [4]uint16{0, 1, 12, 12}, [3]uint16{213, 213, 214}, 0, 1, '0'},
-	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{215, 216, 217}, 0, 1, '0'},
-	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{218, 219, 220}, 0, 1, '0'},
-	{59, [4]uint16{9, 1, 19, 19}, [3]uint16{215, 216, 217}, 0, 1, '\u0966'},
-	{15, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u06f0'},
-	{60, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{61, [4]uint16{0, 1, 3, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{62, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{33, [4]uint16{0, 14, 12, 12}, [3]uint16{221, 222, 1}, 0, 1, '0'},
-	{11, [4]uint16{0, 34, 12, 13}, [3]uint16{223, 224, 225}, 0, 1, '0'},
-	{2, [4]uint16{9, 1, 19, 4}, [3]uint16{226, 227, 228}, 0, 1, '0'},
-	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
-	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{0, 0, 1}, 0, 1, '\u0b66'},
-	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{0, 0, 1}, 0, 1, '\u0c66'},
-	{63, [4]uint16{0, 1, 12, 12}, [3]uint16{229, 230, 231}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{232, 233, 1}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 12, 13}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{234, 235, 236}, 0, 1, '0'},
-	{64, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{65, [4]uint16{0, 1, 26, 26}, [3]uint16{237, 238, 239}, 0, 1, '0'},
-	{65, [4]uint16{0, 1, 26, 26}, [3]uint16{240, 241, 242}, 0, 1, '\u0ed0'},
-	{15, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '\u06f0'},
-	{33, [4]uint16{0, 14, 12, 12}, [3]uint16{243, 244, 245}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 35, 35}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{66, [4]uint16{0, 1, 12, 12}, [3]uint16{246, 247, 248}, 0, 2, '0'},
-	{26, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 249}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{250, 251, 252}, 0, 1, '0'},
-	{2, [4]uint16{9, 1, 3, 4}, [3]uint16{58, 253, 60}, 0, 1, '0'},
-	{2, [4]uint16{9, 1, 3, 4}, [3]uint16{58, 253, 60}, 0, 1, '\u0d66'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{254, 255, 256}, 0, 1, '0'},
-	{1, [4]uint16{0, 1, 2, 2}, [3]uint16{254, 255, 256}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '\u09e6'},
-	{2, [4]uint16{9, 1, 3, 4}, [3]uint16{257, 258, 259}, 0, 1, '\u0966'},
-	{2, [4]uint16{9, 1, 3, 4}, [3]uint16{257, 258, 259}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{260, 261, 262}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 2, 4}, [3]uint16{260, 261, 262}, 0, 1, '0'},
-	{67, [4]uint16{0, 1, 2, 4}, [3]uint16{260, 261, 262}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 3, 3}, [3]uint16{260, 261, 262}, 0, 1, '0'},
-	{67, [4]uint16{0, 1, 3, 3}, [3]uint16{260, 261, 262}, 0, 1, '0'},
-	{67, [4]uint16{0, 1, 3, 4}, [3]uint16{260, 261, 262}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{68, [4]uint16{0, 1, 12, 2}, [3]uint16{263, 264, 265}, 0, 1, '\u1040'},
-	{68, [4]uint16{0, 1, 12, 2}, [3]uint16{263, 264, 265}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 11, 11}, [3]uint16{266, 267, 268}, 0, 1, '\u0966'},
-	{2, [4]uint16{9, 1, 11, 11}, [3]uint16{266, 267, 268}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 16, 23}, [3]uint16{135, 269, 270}, 0, 1, '0'},
-	{18, [4]uint16{0, 14, 12, 12}, [3]uint16{135, 269, 270}, 0, 1, '0'},
-	{69, [4]uint16{0, 14, 12, 23}, [3]uint16{271, 272, 273}, 0, 1, '0'},
-	{70, [4]uint16{0, 14, 2, 2}, [3]uint16{271, 272, 273}, 0, 1, '0'},
-	{71, [4]uint16{0, 14, 2, 2}, [3]uint16{271, 272, 273}, 0, 1, '0'},
-	{69, [4]uint16{0, 14, 2, 2}, [3]uint16{271, 272, 273}, 0, 1, '0'},
-	{69, [4]uint16{0, 14, 12, 23}, [3]uint16{271, 274, 273}, 0, 1, '0'},
-	{70, [4]uint16{0, 14, 2, 2}, [3]uint16{271, 274, 273}, 0, 1, '0'},
-	{71, [4]uint16{0, 14, 2, 2}, [3]uint16{271, 274, 273}, 0, 1, '0'},
-	{69, [4]uint16{0, 14, 2, 2}, [3]uint16{271, 274, 273}, 0, 1, '0'},
-	{62, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '\u07c0'},
-	{62, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{1, [4]uint16{0, 36, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 36, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{15, [4]uint16{0, 36, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 275, 276}, 0, 1, '0'},
-	{2, [4]uint16{9, 1, 3, 4}, [3]uint16{277, 278, 279}, 0, 1, '0'},
-	{2, [4]uint16{9, 1, 3, 4}, [3]uint16{277, 278, 279}, 0, 1, '\u0b66'},
-	{72, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 19, 2}, [3]uint16{280, 281, 282}, 0, 1, '0'},
-	{51, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{9, 1, 19, 19}, [3]uint16{280, 281, 282}, 0, 1, '0'},
-	{73, [4]uint16{9, 10, 19, 2}, [3]uint16{280, 281, 282}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 19, 2}, [3]uint16{280, 281, 282}, 0, 1, '\u0a66'},
-	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{58, 283, 60}, 0, 1, '0'},
-	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{284, 285, 286}, 0, 2, '0'},
-	{15, [4]uint16{0, 1, 2, 4}, [3]uint16{287, 288, 289}, 0, 1, '\u06f0'},
-	{74, [4]uint16{0, 1, 12, 12}, [3]uint16{287, 288, 289}, 0, 1, '0'},
-	{75, [4]uint16{0, 1, 2, 4}, [3]uint16{287, 288, 289}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{290, 291, 292}, 0, 1, '0'},
-	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{293, 294, 295}, 10, 1, '0'},
-	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{293, 294, 295}, 11, 2, '0'},
-	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{293, 294, 295}, 10, 2, '0'},
-	{2, [4]uint16{0, 14, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{296, 297, 298}, 0, 1, '0'},
-	{16, [4]uint16{0, 1, 3, 4}, [3]uint16{299, 300, 301}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{11, [4]uint16{0, 14, 12, 13}, [3]uint16{302, 303, 304}, 0, 1, '0'},
-	{76, [4]uint16{0, 14, 12, 12}, [3]uint16{27, 305, 29}, 0, 1, '0'},
-	{76, [4]uint16{0, 14, 12, 12}, [3]uint16{27, 305, 29}, 0, 2, '0'},
-	{2, [4]uint16{9, 10, 19, 2}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
-	{2, [4]uint16{9, 10, 19, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{77, [4]uint16{0, 1, 12, 12}, [3]uint16{306, 307, 308}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 309}, 0, 1, '\u1c50'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 309}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 12, 13}, [3]uint16{310, 311, 312}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 313, 1}, 0, 1, '0'},
-	{78, [4]uint16{0, 1, 12, 12}, [3]uint16{314, 315, 316}, 0, 1, '\u0660'},
-	{79, [4]uint16{0, 37, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 37, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{80, [4]uint16{0, 1, 2, 4}, [3]uint16{314, 315, 316}, 0, 1, '0'},
-	{62, [4]uint16{0, 1, 2, 4}, [3]uint16{314, 315, 316}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 4}, [3]uint16{314, 315, 316}, 0, 1, '0'},
-	{81, [4]uint16{0, 14, 12, 12}, [3]uint16{317, 318, 1}, 0, 1, '0'},
-	{81, [4]uint16{0, 14, 12, 12}, [3]uint16{317, 319, 1}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 26, 26}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 320, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{321, 322, 323}, 0, 1, '0'},
-	{32, [4]uint16{0, 14, 12, 13}, [3]uint16{65, 324, 67}, 0, 1, '0'},
-	{82, [4]uint16{0, 14, 12, 13}, [3]uint16{325, 326, 327}, 0, 2, '0'},
-	{83, [4]uint16{0, 14, 12, 12}, [3]uint16{0, 328, 1}, 0, 1, '0'},
-	{84, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 329, 60}, 0, 1, '0'},
-	{85, [4]uint16{0, 1, 12, 12}, [3]uint16{58, 329, 60}, 0, 1, '0'},
-	{86, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 329, 60}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 329, 60}, 0, 1, '0'},
-	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{330, 331, 332}, 0, 2, '0'},
-	{11, [4]uint16{0, 1, 12, 13}, [3]uint16{333, 334, 335}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 12, 13}, [3]uint16{45, 46, 47}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{33, [4]uint16{0, 14, 12, 12}, [3]uint16{336, 337, 338}, 0, 1, '0'},
-	{87, [4]uint16{0, 1, 12, 12}, [3]uint16{336, 337, 338}, 0, 1, '0'},
-	{71, [4]uint16{0, 14, 12, 12}, [3]uint16{336, 337, 338}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{339, 340, 341}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{339, 340, 341}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 2}, [3]uint16{342, 343, 344}, 0, 1, '0'},
-	{88, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 2, 4}, [3]uint16{89, 345, 60}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 2, 4}, [3]uint16{89, 345, 60}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{89, 345, 60}, 0, 1, '\u0be6'},
-	{2, [4]uint16{9, 10, 3, 4}, [3]uint16{89, 345, 60}, 0, 1, '\u0be6'},
-	{2, [4]uint16{9, 1, 19, 4}, [3]uint16{346, 347, 348}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 19, 4}, [3]uint16{346, 347, 348}, 0, 1, '\u0c66'},
-	{1, [4]uint16{0, 1, 12, 12}, [3]uint16{349, 350, 351}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{62, 352, 64}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{62, 352, 64}, 0, 1, '\u0e50'},
-	{2, [4]uint16{0, 1, 3, 3}, [3]uint16{353, 354, 355}, 0, 1, '0'},
-	{89, [4]uint16{0, 14, 12, 12}, [3]uint16{356, 357, 358}, 0, 1, '0'},
-	{90, [4]uint16{0, 14, 12, 12}, [3]uint16{356, 357, 358}, 0, 1, '0'},
-	{91, [4]uint16{0, 1, 2, 2}, [3]uint16{359, 360, 361}, 0, 1, '0'},
-	{58, [4]uint16{0, 1, 12, 12}, [3]uint16{359, 360, 361}, 0, 1, '0'},
-	{1, [4]uint16{38, 1, 39, 39}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{11, [4]uint16{0, 34, 3, 4}, [3]uint16{362, 363, 364}, 12, 1, '0'},
-	{1, [4]uint16{0, 14, 12, 12}, [3]uint16{365, 22, 366}, 0, 1, '0'},
-	{26, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{367, 368, 1}, 0, 1, '0'},
-	{15, [4]uint16{0, 1, 3, 4}, [3]uint16{367, 368, 1}, 0, 1, '\u06f0'},
-	{92, [4]uint16{0, 1, 12, 12}, [3]uint16{369, 370, 371}, 0, 1, '0'},
-	{18, [4]uint16{0, 1, 12, 12}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{93, [4]uint16{0, 1, 3, 4}, [3]uint16{372, 373, 374}, 0, 1, '0'},
-	{15, [4]uint16{0, 1, 3, 4}, [3]uint16{372, 373, 374}, 0, 1, '\u06f0'},
-	{94, [4]uint16{0, 1, 12, 12}, [3]uint16{372, 373, 374}, 0, 1, '0'},
-	{95, [4]uint16{0, 1, 12, 33}, [3]uint16{375, 376, 377}, 0, 1, '0'},
-	{75, [4]uint16{0, 1, 2, 2}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{96, [4]uint16{0, 1, 12, 12}, [3]uint16{378, 379, 380}, 0, 1, '0'},
-	{97, [4]uint16{0, 1, 12, 12}, [3]uint16{378, 379, 380}, 0, 1, '0'},
-	{98, [4]uint16{0, 1, 12, 12}, [3]uint16{378, 379, 380}, 0, 1, '0'},
-	{74, [4]uint16{0, 1, 12, 12}, [3]uint16{375, 376, 377}, 0, 1, '0'},
-	{99, [4]uint16{0, 1, 12, 33}, [3]uint16{375, 376, 377}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 0, 1}, 0, 1, '\ua620'},
-	{16, [4]uint16{0, 1, 24, 24}, [3]uint16{381, 382, 383}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 12, 12}, [3]uint16{384, 385, 386}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{62, 387, 249}, 0, 1, '0'},
-	{26, [4]uint16{0, 1, 3, 3}, [3]uint16{0, 0, 60}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 19, 19}, [3]uint16{388, 389, 390}, 0, 1, '0'},
-	{2, [4]uint16{9, 10, 19, 19}, [3]uint16{388, 389, 390}, 0, 1, '\u0966'},
-	{1, [4]uint16{0, 1, 12, 13}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 391, 177}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{0, 392, 177}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{393, 394, 395}, 0, 1, '0'},
-	{11, [4]uint16{0, 1, 2, 2}, [3]uint16{393, 396, 395}, 0, 1, '0'},
-	{100, [4]uint16{0, 1, 3, 4}, [3]uint16{397, 397, 398}, 0, 1, '0'},
-	{101, [4]uint16{0, 1, 3, 4}, [3]uint16{399, 399, 400}, 0, 1, '0'},
-	{101, [4]uint16{0, 1, 3, 4}, [3]uint16{399, 399, 400}, 0, 1, '\u3007'},
-	{100, [4]uint16{0, 1, 3, 4}, [3]uint16{397, 397, 398}, 0, 1, '\u3007'},
-	{1, [4]uint16{0, 14, 5, 5}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{401, 401, 402}, 0, 1, '0'},
-	{100, [4]uint16{0, 1, 3, 4}, [3]uint16{403, 403, 404}, 0, 1, '0'},
-	{100, [4]uint16{0, 1, 3, 4}, [3]uint16{62, 62, 64}, 0, 1, '0'},
-	{102, [4]uint16{0, 1, 12, 12}, [3]uint16{62, 62, 64}, 0, 1, '0'},
-	{103, [4]uint16{0, 1, 3, 4}, [3]uint16{62, 62, 64}, 0, 1, '0'},
-	{100, [4]uint16{0, 1, 3, 4}, [3]uint16{62, 62, 64}, 0, 1, '\u3007'},
-	{102, [4]uint16{0, 1, 12, 12}, [3]uint16{403, 403, 404}, 0, 1, '0'},
-	{103, [4]uint16{0, 1, 3, 4}, [3]uint16{403, 403, 404}, 0, 1, '0'},
-	{100, [4]uint16{0, 1, 3, 4}, [3]uint16{403, 403, 404}, 0, 1, '\u3007'},
-	{18, [4]uint16{0, 1, 3, 3}, [3]uint16{401, 401, 402}, 0, 1, '0'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{401, 401, 402}, 0, 1, '\u3007'},
-	{2, [4]uint16{0, 1, 3, 4}, [3]uint16{58, 405, 60}, 0, 1, '0'},
+	{0, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{1, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{2, 3, 4}, 0, 1, '0'},
+	{1, [5]uint16{0, 1, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{0, 5, 6}, 0, 1, '0'},
+	{3, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{7, 8, 9}, 0, 1, '0'},
+	{4, [5]uint16{0, 1, 7, 8, 3}, [3]uint16{10, 11, 12}, 0, 1, '0'},
+	{5, [5]uint16{0, 1, 9, 9, 3}, [3]uint16{10, 11, 12}, 0, 1, '\u0660'},
+	{6, [5]uint16{0, 1, 7, 8, 3}, [3]uint16{10, 11, 12}, 0, 1, '0'},
+	{7, [5]uint16{0, 1, 7, 8, 3}, [3]uint16{10, 11, 12}, 0, 1, '0'},
+	{8, [5]uint16{0, 1, 7, 8, 3}, [3]uint16{10, 11, 12}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 12, 5, 3}, [3]uint16{13, 14, 15}, 0, 1, '\u09e6'},
+	{2, [5]uint16{10, 11, 12, 5, 3}, [3]uint16{13, 14, 15}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{9, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 16, 17}, 0, 1, '0'},
+	{10, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 16, 17}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{18, 19, 20}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{12, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{18, 19, 20}, 0, 1, '0'},
+	{13, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{18, 19, 20}, 0, 1, '0'},
+	{14, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{21, 22, 23}, 0, 1, '0'},
+	{14, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{21, 22, 23}, 0, 1, '0'},
+	{15, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{21, 22, 23}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{24, 25, 26}, 0, 1, '0'},
+	{1, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{1, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{27, 28, 29}, 0, 2, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{1, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{30, 31, 32}, 0, 2, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
+	{2, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{16, [5]uint16{0, 16, 17, 17, 3}, [3]uint16{33, 34, 35}, 0, 1, '0'},
+	{2, [5]uint16{10, 1, 18, 19, 3}, [3]uint16{36, 37, 38}, 0, 1, '\u09e6'},
+	{2, [5]uint16{10, 11, 20, 21, 3}, [3]uint16{36, 37, 38}, 0, 1, '0'},
+	{2, [5]uint16{10, 1, 20, 21, 3}, [3]uint16{36, 37, 38}, 0, 1, '\u09e6'},
+	{2, [5]uint16{10, 11, 18, 19, 3}, [3]uint16{36, 37, 38}, 0, 1, '0'},
+	{17, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u0f20'},
+	{1, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{39, 40, 41}, 0, 1, '0'},
+	{18, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{39, 40, 41}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 12, 5, 3}, [3]uint16{42, 43, 44}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 12, 5, 3}, [3]uint16{42, 43, 44}, 0, 1, '\u0966'},
+	{11, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{45, 46, 47}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{48, 49, 50}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{45, 46, 47}, 0, 1, '0'},
+	{15, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{45, 46, 47}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{51, 52, 53}, 1, 1, '0'},
+	{2, [5]uint16{10, 1, 18, 19, 3}, [3]uint16{0, 0, 54}, 0, 1, '\U00011136'},
+	{2, [5]uint16{10, 11, 18, 19, 3}, [3]uint16{0, 0, 54}, 0, 1, '0'},
+	{19, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{55, 56, 57}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 59, 60}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 61, 60}, 0, 1, '0'},
+	{10, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u0660'},
+	{15, [5]uint16{0, 15, 13, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{20, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{62, 63, 64}, 0, 1, '0'},
+	{1, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{65, 66, 67}, 0, 1, '0'},
+	{21, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{68, 69, 70}, 0, 1, '0'},
+	{22, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{68, 69, 70}, 0, 1, '0'},
+	{23, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{68, 69, 70}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{71, 72, 73}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{74, 75, 76}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{77, 78, 79}, 0, 1, '0'},
+	{24, [5]uint16{0, 15, 2, 2, 3}, [3]uint16{77, 78, 79}, 0, 1, '0'},
+	{25, [5]uint16{0, 1, 22, 22, 3}, [3]uint16{77, 78, 80}, 0, 1, '0'},
+	{25, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{77, 78, 79}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{77, 78, 79}, 2, 1, '0'},
+	{26, [5]uint16{0, 1, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{81, 82, 83}, 0, 1, '0'},
+	{1, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{27, [5]uint16{10, 23, 20, 20, 3}, [3]uint16{0, 84, 1}, 0, 1, '\u0f20'},
+	{2, [5]uint16{10, 23, 20, 20, 3}, [3]uint16{0, 84, 1}, 0, 1, '0'},
+	{28, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 85, 60}, 0, 3, '0'},
+	{29, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{86, 87, 88}, 3, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{89, 90, 60}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{11, [5]uint16{0, 15, 2, 2, 3}, [3]uint16{89, 90, 60}, 5, 1, '0'},
+	{30, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{89, 90, 60}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{25, [5]uint16{0, 1, 22, 22, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{1, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{1, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{16, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{91, 90, 92}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{89, 90, 60}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 20, 5, 3}, [3]uint16{93, 94, 95}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{89, 90, 60}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 17, 24, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{11, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{1, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{31, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{29, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{32, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{1, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{89, 90, 60}, 0, 1, '0'},
+	{16, [5]uint16{0, 1, 25, 26, 3}, [3]uint16{96, 97, 98}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{99, 100, 101}, 0, 2, '0'},
+	{2, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 2, 24, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 27, 27, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{1, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 4, 4, 3}, [3]uint16{99, 100, 101}, 0, 2, '0'},
+	{2, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{102, 100, 104}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{105, 100, 106}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{102, 100, 107}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 17, 17, 3}, [3]uint16{102, 100, 103}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{108, 100, 109}, 0, 1, '0'},
+	{33, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{110, 111, 112}, 6, 2, '0'},
+	{34, [5]uint16{0, 28, 13, 14, 3}, [3]uint16{113, 114, 115}, 1, 1, '0'},
+	{35, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{113, 114, 115}, 1, 1, '0'},
+	{36, [5]uint16{0, 1, 29, 14, 3}, [3]uint16{116, 117, 118}, 0, 1, '\u06f0'},
+	{36, [5]uint16{0, 1, 2, 30, 3}, [3]uint16{116, 117, 118}, 0, 1, '\u06f0'},
+	{37, [5]uint16{0, 1, 2, 30, 3}, [3]uint16{116, 117, 118}, 0, 1, '0'},
+	{38, [5]uint16{0, 1, 29, 29, 3}, [3]uint16{116, 117, 118}, 0, 1, '0'},
+	{37, [5]uint16{0, 1, 31, 14, 3}, [3]uint16{116, 117, 118}, 0, 1, '0'},
+	{39, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{119, 120, 121}, 0, 1, '\U0001e950'},
+	{40, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{119, 120, 121}, 0, 1, '0'},
+	{41, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{122, 123, 124}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 125, 60}, 0, 1, '0'},
+	{34, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{126, 127, 128}, 0, 1, '0'},
+	{16, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{129, 130, 131}, 0, 1, '0'},
+	{1, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{132, 133, 134}, 0, 1, '0'},
+	{42, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{132, 133, 134}, 0, 1, '0'},
+	{43, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{129, 130, 131}, 0, 1, '0'},
+	{44, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{129, 130, 131}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{129, 130, 131}, 0, 1, '0'},
+	{2, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{129, 130, 131}, 0, 1, '0'},
+	{42, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{129, 130, 131}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 32, 24, 3}, [3]uint16{135, 136, 1}, 0, 1, '0'},
+	{45, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{137, 138, 139}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{140, 141, 142}, 0, 1, '0'},
+	{46, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{140, 141, 142}, 0, 1, '0'},
+	{47, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{140, 141, 142}, 0, 1, '0'},
+	{1, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{113, 143, 144}, 7, 1, '0'},
+	{48, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{145, 146, 147}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 20, 21, 33}, [3]uint16{148, 149, 150}, 0, 1, '0'},
+	{2, [5]uint16{10, 1, 4, 21, 3}, [3]uint16{148, 149, 150}, 0, 1, '\u0ae6'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{151, 152, 153}, 0, 1, '0'},
+	{49, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{151, 152, 153}, 0, 1, '0'},
+	{50, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{151, 152, 153}, 0, 1, '0'},
+	{51, [5]uint16{0, 1, 34, 34, 3}, [3]uint16{154, 155, 156}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 20, 20, 33}, [3]uint16{157, 158, 159}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 20, 20, 33}, [3]uint16{93, 94, 95}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 20, 20, 33}, [3]uint16{157, 158, 159}, 0, 1, '\u0966'},
+	{34, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{160, 161, 162}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{81, 163, 83}, 0, 1, '0'},
+	{1, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{164, 165, 166}, 0, 2, '0'},
+	{52, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{167, 168, 169}, 0, 2, '0'},
+	{11, [5]uint16{0, 1, 2, 24, 3}, [3]uint16{170, 171, 172}, 0, 2, '0'},
+	{11, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{173, 174, 175}, 0, 1, '0'},
+	{1, [5]uint16{0, 1, 17, 17, 3}, [3]uint16{0, 0, 1}, 0, 2, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{0, 176, 177}, 0, 1, '0'},
+	{53, [5]uint16{0, 15, 4, 4, 3}, [3]uint16{0, 176, 177}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{178, 179, 180}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{181, 182, 183}, 8, 2, '0'},
+	{25, [5]uint16{0, 1, 22, 22, 3}, [3]uint16{181, 182, 183}, 8, 2, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{184, 184, 185}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{186, 187, 188}, 0, 1, '0'},
+	{54, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{189, 190, 191}, 0, 2, '0'},
+	{1, [5]uint16{0, 1, 6, 6, 3}, [3]uint16{0, 0, 192}, 0, 1, '0'},
+	{55, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{1, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{193, 194, 1}, 9, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{195, 196, 197}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{198, 199, 200}, 0, 1, '0'},
+	{56, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{201, 202, 203}, 0, 1, '0'},
+	{57, [5]uint16{0, 1, 6, 35, 3}, [3]uint16{204, 205, 206}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 27, 27, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 6, 35, 3}, [3]uint16{207, 208, 209}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 6, 35, 3}, [3]uint16{207, 208, 209}, 0, 1, '\u17e0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{210, 211, 212}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{210, 211, 212}, 0, 1, '\u0ce6'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{213, 213, 214}, 0, 1, '0'},
+	{58, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{213, 213, 214}, 0, 1, '0'},
+	{2, [5]uint16{10, 1, 20, 20, 3}, [3]uint16{215, 216, 217}, 0, 1, '0'},
+	{2, [5]uint16{10, 1, 20, 20, 3}, [3]uint16{218, 219, 220}, 0, 1, '0'},
+	{59, [5]uint16{10, 1, 20, 20, 3}, [3]uint16{215, 216, 217}, 0, 1, '\u0966'},
+	{15, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u06f0'},
+	{60, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{61, [5]uint16{0, 1, 4, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{62, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{33, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{221, 222, 1}, 0, 1, '0'},
+	{11, [5]uint16{0, 36, 13, 14, 3}, [3]uint16{223, 224, 225}, 0, 1, '0'},
+	{2, [5]uint16{10, 1, 20, 5, 3}, [3]uint16{226, 227, 228}, 0, 1, '0'},
+	{2, [5]uint16{10, 1, 20, 20, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{10, 1, 20, 20, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
+	{2, [5]uint16{10, 1, 20, 20, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u0b66'},
+	{2, [5]uint16{10, 1, 20, 20, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u0c66'},
+	{63, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{229, 230, 231}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{232, 233, 1}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{234, 235, 236}, 0, 1, '0'},
+	{64, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{65, [5]uint16{0, 1, 27, 27, 37}, [3]uint16{237, 238, 239}, 0, 1, '0'},
+	{65, [5]uint16{0, 1, 27, 27, 37}, [3]uint16{240, 241, 242}, 0, 1, '\u0ed0'},
+	{15, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u06f0'},
+	{33, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{243, 244, 245}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 38, 38, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{66, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{246, 247, 248}, 0, 2, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 33}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 33}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
+	{26, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 4, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 249}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{250, 251, 252}, 0, 1, '0'},
+	{2, [5]uint16{10, 1, 4, 5, 3}, [3]uint16{58, 253, 60}, 0, 1, '0'},
+	{2, [5]uint16{10, 1, 4, 5, 3}, [3]uint16{58, 253, 60}, 0, 1, '\u0d66'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{254, 255, 256}, 0, 1, '0'},
+	{1, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{254, 255, 256}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u09e6'},
+	{2, [5]uint16{10, 1, 4, 5, 33}, [3]uint16{257, 258, 259}, 0, 1, '\u0966'},
+	{2, [5]uint16{10, 1, 4, 5, 33}, [3]uint16{257, 258, 259}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{260, 261, 262}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 2, 5, 3}, [3]uint16{260, 261, 262}, 0, 1, '0'},
+	{67, [5]uint16{0, 1, 2, 5, 3}, [3]uint16{260, 261, 262}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{260, 261, 262}, 0, 1, '0'},
+	{67, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{260, 261, 262}, 0, 1, '0'},
+	{67, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{260, 261, 262}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{68, [5]uint16{0, 1, 13, 2, 3}, [3]uint16{263, 264, 265}, 0, 1, '\u1040'},
+	{68, [5]uint16{0, 1, 13, 2, 3}, [3]uint16{263, 264, 265}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 12, 12, 3}, [3]uint16{266, 267, 268}, 0, 1, '\u0966'},
+	{2, [5]uint16{10, 1, 12, 12, 3}, [3]uint16{266, 267, 268}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 17, 24, 3}, [3]uint16{135, 269, 270}, 0, 1, '0'},
+	{18, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{135, 269, 270}, 0, 1, '0'},
+	{69, [5]uint16{0, 15, 13, 24, 3}, [3]uint16{271, 272, 273}, 0, 1, '0'},
+	{70, [5]uint16{0, 15, 2, 2, 3}, [3]uint16{271, 272, 273}, 0, 1, '0'},
+	{71, [5]uint16{0, 15, 2, 2, 3}, [3]uint16{271, 272, 273}, 0, 1, '0'},
+	{69, [5]uint16{0, 15, 2, 2, 3}, [3]uint16{271, 272, 273}, 0, 1, '0'},
+	{69, [5]uint16{0, 15, 13, 24, 3}, [3]uint16{271, 274, 273}, 0, 1, '0'},
+	{70, [5]uint16{0, 15, 2, 2, 3}, [3]uint16{271, 274, 273}, 0, 1, '0'},
+	{71, [5]uint16{0, 15, 2, 2, 3}, [3]uint16{271, 274, 273}, 0, 1, '0'},
+	{69, [5]uint16{0, 15, 2, 2, 3}, [3]uint16{271, 274, 273}, 0, 1, '0'},
+	{62, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u07c0'},
+	{62, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{1, [5]uint16{0, 39, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 39, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{15, [5]uint16{0, 39, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 275, 276}, 0, 1, '0'},
+	{2, [5]uint16{10, 1, 4, 5, 3}, [3]uint16{277, 278, 279}, 0, 1, '0'},
+	{2, [5]uint16{10, 1, 4, 5, 3}, [3]uint16{277, 278, 279}, 0, 1, '\u0b66'},
+	{72, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 20, 2, 33}, [3]uint16{280, 281, 282}, 0, 1, '0'},
+	{51, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{10, 1, 20, 20, 33}, [3]uint16{280, 281, 282}, 0, 1, '0'},
+	{73, [5]uint16{10, 11, 20, 2, 33}, [3]uint16{280, 281, 282}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 20, 2, 33}, [3]uint16{280, 281, 282}, 0, 1, '\u0a66'},
+	{2, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{58, 283, 60}, 0, 1, '0'},
+	{1, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{284, 285, 286}, 0, 2, '0'},
+	{15, [5]uint16{0, 1, 2, 5, 3}, [3]uint16{287, 288, 289}, 0, 1, '\u06f0'},
+	{74, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{287, 288, 289}, 0, 1, '0'},
+	{75, [5]uint16{0, 1, 2, 5, 3}, [3]uint16{287, 288, 289}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{290, 291, 292}, 0, 1, '0'},
+	{1, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{293, 294, 295}, 10, 1, '0'},
+	{1, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{293, 294, 295}, 11, 2, '0'},
+	{1, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{293, 294, 295}, 10, 2, '0'},
+	{2, [5]uint16{0, 15, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{296, 297, 298}, 0, 1, '0'},
+	{16, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{299, 300, 301}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{11, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{302, 303, 304}, 0, 1, '0'},
+	{76, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{27, 305, 29}, 0, 1, '0'},
+	{76, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{27, 305, 29}, 0, 2, '0'},
+	{2, [5]uint16{10, 11, 20, 2, 33}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
+	{2, [5]uint16{10, 11, 20, 2, 33}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{77, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{306, 307, 308}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 309}, 0, 1, '\u1c50'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 309}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{310, 311, 312}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 313, 1}, 0, 1, '0'},
+	{78, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{314, 315, 316}, 0, 1, '\u0660'},
+	{79, [5]uint16{0, 40, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 40, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{80, [5]uint16{0, 1, 2, 5, 3}, [3]uint16{314, 315, 316}, 0, 1, '0'},
+	{62, [5]uint16{0, 1, 2, 5, 3}, [3]uint16{314, 315, 316}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 5, 3}, [3]uint16{314, 315, 316}, 0, 1, '0'},
+	{81, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{317, 318, 1}, 0, 1, '0'},
+	{81, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{317, 319, 1}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 27, 27, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 320, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 37}, [3]uint16{321, 322, 323}, 0, 1, '0'},
+	{32, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{65, 324, 67}, 0, 1, '0'},
+	{82, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{325, 326, 327}, 0, 2, '0'},
+	{83, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{0, 328, 1}, 0, 1, '0'},
+	{84, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 329, 60}, 0, 1, '0'},
+	{85, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{58, 329, 60}, 0, 1, '0'},
+	{86, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 329, 60}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 329, 60}, 0, 1, '0'},
+	{1, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{330, 331, 332}, 0, 2, '0'},
+	{11, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{333, 334, 335}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{45, 46, 47}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{33, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{336, 337, 338}, 0, 1, '0'},
+	{87, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{336, 337, 338}, 0, 1, '0'},
+	{71, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{336, 337, 338}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{339, 340, 341}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{339, 340, 341}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{342, 343, 344}, 0, 1, '0'},
+	{88, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 2, 5, 3}, [3]uint16{89, 345, 60}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 2, 5, 3}, [3]uint16{89, 345, 60}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{89, 345, 60}, 0, 1, '\u0be6'},
+	{2, [5]uint16{10, 11, 4, 5, 3}, [3]uint16{89, 345, 60}, 0, 1, '\u0be6'},
+	{2, [5]uint16{10, 1, 20, 5, 3}, [3]uint16{346, 347, 348}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 20, 5, 3}, [3]uint16{346, 347, 348}, 0, 1, '\u0c66'},
+	{1, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{349, 350, 351}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{62, 352, 64}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{62, 352, 64}, 0, 1, '\u0e50'},
+	{2, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{353, 354, 355}, 0, 1, '0'},
+	{89, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{356, 357, 358}, 0, 1, '0'},
+	{90, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{356, 357, 358}, 0, 1, '0'},
+	{91, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{359, 360, 361}, 0, 1, '0'},
+	{58, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{359, 360, 361}, 0, 1, '0'},
+	{1, [5]uint16{41, 1, 42, 42, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{11, [5]uint16{0, 36, 4, 5, 3}, [3]uint16{362, 363, 364}, 12, 1, '0'},
+	{1, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{365, 22, 366}, 0, 1, '0'},
+	{26, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{367, 368, 1}, 0, 1, '0'},
+	{15, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{367, 368, 1}, 0, 1, '\u06f0'},
+	{92, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{369, 370, 371}, 0, 1, '0'},
+	{18, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{93, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{372, 373, 374}, 0, 1, '0'},
+	{15, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{372, 373, 374}, 0, 1, '\u06f0'},
+	{94, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{372, 373, 374}, 0, 1, '0'},
+	{95, [5]uint16{0, 1, 13, 35, 3}, [3]uint16{375, 376, 377}, 0, 1, '0'},
+	{75, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{96, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{378, 379, 380}, 0, 1, '0'},
+	{97, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{378, 379, 380}, 0, 1, '0'},
+	{98, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{378, 379, 380}, 0, 1, '0'},
+	{74, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{375, 376, 377}, 0, 1, '0'},
+	{99, [5]uint16{0, 1, 13, 35, 3}, [3]uint16{375, 376, 377}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{0, 0, 1}, 0, 1, '\ua620'},
+	{16, [5]uint16{0, 1, 25, 25, 3}, [3]uint16{381, 382, 383}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{384, 385, 386}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{62, 387, 249}, 0, 1, '0'},
+	{26, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 0, 60}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 20, 20, 3}, [3]uint16{388, 389, 390}, 0, 1, '0'},
+	{2, [5]uint16{10, 11, 20, 20, 3}, [3]uint16{388, 389, 390}, 0, 1, '\u0966'},
+	{1, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{0, 391, 177}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{0, 392, 177}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{393, 394, 395}, 0, 1, '0'},
+	{11, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{393, 396, 395}, 0, 1, '0'},
+	{100, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{397, 397, 398}, 0, 1, '0'},
+	{101, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{399, 399, 400}, 0, 1, '0'},
+	{101, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{399, 399, 400}, 0, 1, '\u3007'},
+	{100, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{397, 397, 398}, 0, 1, '\u3007'},
+	{1, [5]uint16{0, 15, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{401, 401, 402}, 0, 1, '0'},
+	{100, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{403, 403, 404}, 0, 1, '0'},
+	{100, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{62, 62, 64}, 0, 1, '0'},
+	{102, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{62, 62, 64}, 0, 1, '0'},
+	{103, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{62, 62, 64}, 0, 1, '0'},
+	{100, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{62, 62, 64}, 0, 1, '\u3007'},
+	{102, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{403, 403, 404}, 0, 1, '0'},
+	{103, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{403, 403, 404}, 0, 1, '0'},
+	{100, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{403, 403, 404}, 0, 1, '\u3007'},
+	{18, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{401, 401, 402}, 0, 1, '0'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{401, 401, 402}, 0, 1, '\u3007'},
+	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 405, 60}, 0, 1, '0'},
 }
 
 var skeletonSymbols = [...]symbols{
@@ -7416,6 +7418,7 @@ var skeletonPatterns = [...]string{
 	"#,##0.###",
 	"#,##0%",
 	"¤\u00a0#,##0.00",
+	"#E0",
 	"¤#,##0.00",
 	"¤#,##0.00;(¤#,##0.00)",
 	"#,##0.00¤",
@@ -7445,9 +7448,11 @@ var skeletonPatterns = [...]string{
 	"¤\u00a0#,##0.00;\u200e(¤\u00a0#,##0.00)",
 	"\u200e¤\u00a0#,##0.00",
 	"¤\u00a0#,##0.00;¤\u00a0#,##0.00-",
+	"[#E0]",
 	"\u200f#,##0.00\u00a0\u200f¤;\u200f-#,##0.00\u00a0\u200f¤",
 	"#,##0.00¤;(#,##0.00¤)",
 	"%#,##0",
+	"#",
 	"¤#,##0.00;¤-\u00a0#,##0.00",
 	"#,##0\u202f%",
 	"0%",
@@ -7458,17 +7463,17 @@ var skeletonPatterns = [...]string{
 var currencyPatterns = [...][]currencyPattern{
 	{},
 	{{"ESP", 2, ",", "."}},
-	{{"LUF", 12, ".", ","}},
-	{{"GRD", 12, ",", "."}},
-	{{"EUR", 3, ".", ","}},
+	{{"LUF", 13, ".", ","}},
+	{{"GRD", 13, ",", "."}},
+	{{"EUR", 4, ".", ","}},
 	{{"EUR", 2, ",", "."}},
-	{{"EEK", 12, ".", "\u00a0"}},
-	{{"ESP", 12, ",", "\u202f"}},
+	{{"EEK", 13, ".", "\u00a0"}},
+	{{"ESP", 13, ",", "\u202f"}},
 	{{"ITL", 2, ",", "."}},
-	{{"CVE", 12, "$", "\u00a0"}},
-	{{"PTE", 12, "$", ","}},
-	{{"CVE", 12, "$", "\u00a0"}, {"PTE", 12, "$", ","}},
-	{{"TRY", 3, ",", "."}},
+	{{"CVE", 13, "$", "\u00a0"}},
+	{{"PTE", 13, "$", ","}},
+	{{"CVE", 13, "$", "\u00a0"}, {"PTE", 13, "$", ","}},
+	{{"TRY", 4, ",", "."}},
 }
 
 const compactText = "" +

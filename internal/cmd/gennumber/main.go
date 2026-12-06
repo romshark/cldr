@@ -67,6 +67,7 @@ type ModelSystem struct {
 	PercentFormat    string                `json:"percentFormat"`
 	CurrencyFormat   string                `json:"currencyFormat"`
 	AccountingFormat string                `json:"accountingFormat"`
+	ScientificFormat string                `json:"scientificFormat"`
 	CurrencySpacing  *ModelCurrencySpacing `json:"currencySpacing"`
 	// The compact patterns by key, such as 1000-count-one.
 	CompactShort    map[string]string `json:"compactShort"`
@@ -293,8 +294,9 @@ type numbers struct {
 // skeletons use.
 type skeleton struct {
 	symbols ModelSymbols
-	// The patterns of the decimal, percent, currency and accounting formats.
-	patterns [4]string
+	// The patterns of the decimal, percent, currency, accounting
+	// and scientific formats.
+	patterns [5]string
 	// The compact patterns of the short, long and currency formats.
 	compact     [3][]compactEntry
 	currencies  []currencyPattern
@@ -575,15 +577,19 @@ func (g *generator) numbersOf(k, ns string) (*numbers, error) {
 	}
 	n := &numbers{skeleton: skeleton{symbols: s, minGrouping: minGrouping, zero: zero}}
 	sk := &n.skeleton
-	sk.patterns = [4]string{
+	sk.patterns = [5]string{
 		cmp.Or(system.DecimalFormat, latn.DecimalFormat),
 		cmp.Or(system.PercentFormat, latn.PercentFormat),
 		cmp.Or(system.CurrencyFormat, latn.CurrencyFormat),
 		cmp.Or(system.AccountingFormat, latn.AccountingFormat),
+		cmp.Or(system.ScientificFormat, latn.ScientificFormat),
 	}
 	if ns == "arab" && system.AccountingFormat == "" {
 		// In root, the accounting format of arab aliases its currency format.
 		sk.patterns[3] = sk.patterns[2]
+	}
+	if err := checkScientific(sk.patterns[4]); err != nil {
+		return nil, fmt.Errorf("scientific format %q: %w", sk.patterns[4], err)
 	}
 	base := format{nan: s.NaN, infinity: s.Infinity, zero: zero, minGrouping: minGrouping}
 	compiled := [4]*format{&n.decimal, &n.percent, &n.currency, &n.accounting}
@@ -776,6 +782,65 @@ func checkCompact(p string, currency bool) error {
 		}
 	}
 	return nil
+}
+
+// checkScientific returns an error if package number can't read the scientific
+// pattern p: a number of # alone or of 0 with fraction digits, which an exponent
+// such as E0 or E+00 may follow, and affixes without signs other than minus.
+// Package number writes one integer digit, as ICU does for these patterns.
+func checkScientific(p string) error {
+	if strings.Contains(p, ";") {
+		return fmt.Errorf("%w: %q", errUnsupported, ';')
+	}
+	p, exponent := cutExponent(p)
+	if digits := strings.TrimPrefix(exponent, "E"); exponent != "" &&
+		strings.TrimPrefix(digits, "+") == "" {
+		return fmt.Errorf("%w: exponent %q", errPattern, exponent)
+	}
+	prefix, number, suffix, err := split(p)
+	if err != nil {
+		return err
+	}
+	integer, fraction, hasFraction := strings.Cut(number, ".")
+	zeros := strings.Repeat("0", strings.Count(fraction, "0"))
+	ok := !hasFraction && (integer == "#" || integer == "0") ||
+		integer == "0" && fraction != "" && strings.TrimRight(fraction, "#") == zeros
+	if !ok {
+		return fmt.Errorf("%w: number %q", errPattern, number)
+	}
+	var scale, signs int
+	for _, a := range [...]string{prefix, suffix} {
+		if _, err := affix(a, ModelSymbols{}, &scale, false, &signs, false); err != nil {
+			return err
+		}
+	}
+	if scale != 0 {
+		return fmt.Errorf("%w: %q", errUnsupported, '%')
+	}
+	return nil
+}
+
+// cutExponent returns the subpattern p without the exponent right after
+// its number, such as E+00, and the exponent.
+func cutExponent(p string) (rest, exponent string) {
+	quoted := false
+	for i := 0; i < len(p); i++ {
+		switch c := p[i]; {
+		case c == '\'':
+			quoted = !quoted
+		case !quoted && c == 'E' && i > 0 &&
+			strings.IndexByte("#.0123456789", p[i-1]) >= 0:
+			j := i + 1
+			if j < len(p) && p[j] == '+' {
+				j++
+			}
+			for j < len(p) && p[j] == '0' {
+				j++
+			}
+			return p[:i] + p[j:], p[i:j]
+		}
+	}
+	return p, ""
 }
 
 var (
