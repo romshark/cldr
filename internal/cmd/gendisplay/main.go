@@ -7,13 +7,11 @@ import (
 	"errors"
 	"flag"
 	"fmt"
-	"index/suffixarray"
 	"io/fs"
 	"maps"
 	"math/bits"
 	"slices"
 	"strings"
-	"unicode/utf8"
 
 	"github.com/romshark/cldr/internal/gen"
 	"github.com/romshark/cldr/internal/phash"
@@ -137,53 +135,19 @@ func write(b *bytes.Buffer, pkgName string, data *ModelNames) error {
 	writef("import \"github.com/romshark/cldr/internal/phash\"\n\n")
 
 	// Many locales share names, such as those of countries, and many names
-	// are inside others, such as German in Swiss High German. So names holds
-	// each name once, and only those that aren't inside others, overlapping
-	// where the end of one is the start of another.
-	var distinct []string
-	seen := make(map[string]bool)
+	// are inside others, such as German in Swiss High German.
+	var all []string
 	for _, l := range locales {
-		for _, s := range l.names {
-			if !seen[s] && s != "" {
-				seen[s] = true
-				distinct = append(distinct, s)
-			}
-		}
+		all = append(all, l.names...)
 	}
-	inside, err := insideOthers(distinct)
+	names, offsets, err := gen.Pack(all)
 	if err != nil {
 		return err
 	}
-	var outer []string
-	for _, s := range distinct {
-		if !inside[s] {
-			outer = append(outer, s)
-		}
-	}
-	all, starts := overlap(outer)
-	if len(all) > 1<<entryOffsetBits {
+	if len(names) > 1<<entryOffsetBits {
 		return errors.New("names too long for the offsets of entries")
 	}
-	offsets := make(map[string]int, len(distinct))
-	for i, s := range outer {
-		offsets[s] = starts[i]
-	}
-	allIndex := suffixarray.New([]byte(all))
-	for s := range inside {
-		offsets[s] = slices.Min(allIndex.Lookup([]byte(s), -1))
-	}
-	writef("const names = \"\"")
-	for rest := all; rest != ""; {
-		// Lines of about 2 KB, which end between characters. gofmt takes time
-		// quadratic in the number of lines.
-		n := min(2048, len(rest))
-		for n < len(rest) && !utf8.RuneStart(rest[n]) {
-			n++
-		}
-		writef(" +\n%q", rest[:n])
-		rest = rest[n:]
-	}
-	writef("\n\n")
+	writef("const names = %s\n\n", gen.LongString(names))
 
 	writef("var entries = [...]uint32{\n")
 	for _, l := range locales {
@@ -323,106 +287,6 @@ func sortByKey(l *localeNames, keys map[string]int) {
 		codes[i], names[i] = l.codes[j], l.names[j]
 	}
 	l.codes, l.names = codes, names
-}
-
-// insideOthers returns the set of names that are inside others. names holds
-// each name once, so a name that occurs twice in all of them is inside another.
-func insideOthers(names []string) (map[string]bool, error) {
-	var all bytes.Buffer
-	for _, s := range names {
-		if strings.IndexByte(s, 0) >= 0 {
-			return nil, fmt.Errorf("name %q holds NUL", s)
-		}
-		all.WriteString(s)
-		all.WriteByte(0) // So that no name spans two.
-	}
-	index := suffixarray.New(all.Bytes())
-	inside := make(map[string]bool)
-	for _, s := range names {
-		if len(index.Lookup([]byte(s), 2)) > 1 {
-			inside[s] = true
-		}
-	}
-	return inside, nil
-}
-
-// overlap returns a string that holds names, none of which is inside another,
-// and where each starts in it. Like the greedy algorithm for the shortest common
-// superstring, it overlaps the end of a name with the start of another,
-// the longest overlaps first.
-func overlap(names []string) (string, []int) {
-	if len(names) == 0 {
-		return "", nil
-	}
-	next, prev := make([]int, len(names)), make([]int, len(names))
-	// shared holds the length of the overlap of each name with the one before it.
-	shared := make([]int, len(names))
-	// first leads from each name to the first of the names that it follows,
-	// as in a union-find, so that no names follow one another in a cycle.
-	first := make([]int, len(names))
-	for i := range names {
-		next[i], prev[i], first[i] = -1, -1, i
-	}
-	find := func(i int) int {
-		for first[i] != i {
-			first[i] = first[first[i]]
-			i = first[i]
-		}
-		return i
-	}
-	byLength := make([]int, len(names))
-	for i := range byLength {
-		byLength[i] = i
-	}
-	slices.SortStableFunc(byLength, func(i, j int) int {
-		return cmp.Compare(len(names[j]), len(names[i]))
-	})
-	for k := len(names[byLength[0]]) - 1; k > 0; k-- {
-		// The names longer than k, which no name follows yet, by their last k bytes.
-		ends := make(map[string][]int)
-		for _, i := range byLength {
-			if len(names[i]) <= k {
-				break
-			}
-			if next[i] < 0 {
-				end := names[i][len(names[i])-k:]
-				ends[end] = append(ends[end], i)
-			}
-		}
-		for _, j := range byLength {
-			if len(names[j]) <= k {
-				break
-			}
-			if prev[j] >= 0 {
-				continue
-			}
-			start := names[j][:k]
-			c := ends[start]
-			for len(c) > 0 && next[c[0]] >= 0 {
-				c = c[1:]
-			}
-			ends[start] = c
-			for _, i := range c {
-				if next[i] < 0 && find(i) != find(j) {
-					next[i], prev[j], shared[j] = j, i, k
-					first[find(j)] = find(i)
-					break
-				}
-			}
-		}
-	}
-	var all strings.Builder
-	starts := make([]int, len(names))
-	for i := range names {
-		if prev[i] >= 0 {
-			continue
-		}
-		for j := i; j >= 0; j = next[j] {
-			starts[j] = all.Len() - shared[j]
-			all.WriteString(names[j][shared[j]:])
-		}
-	}
-	return all.String(), starts
 }
 
 // build returns the locales of own, the root locale first, with the names

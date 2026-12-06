@@ -108,25 +108,6 @@ func TestWrite(t *testing.T) {
 	test.RequireFalse(t, strings.Contains(out, "// en-AU-"))
 }
 
-// TestOverlap ensures that overlap overlaps the ends and starts of names,
-// the longest overlaps first, and not in a cycle.
-func TestOverlap(t *testing.T) {
-	f := func(t *testing.T, names []string, expect string) {
-		t.Helper()
-		all, starts := overlap(names)
-		test.RequireEqual(t, expect, all)
-		for i, s := range names {
-			test.RequireEqual(t, s, all[starts[i]:starts[i]+len(s)])
-		}
-	}
-	f(t, nil, "")
-	f(t, []string{"Swiss High German", "Germany"}, "Swiss High Germany")
-	f(t, []string{"cde", "abc", "bcd", "xyz"}, "abcdexyz")
-	f(t, []string{"abcd", "cdxy", "bcdz"}, "abcdzcdxy")
-	// ab follows ba, so ba can't follow ab.
-	f(t, []string{"ab", "ba"}, "bab")
-}
-
 // TestWriteErr ensures that [write] fails on invalid data and on data
 // that package display doesn't support.
 func TestWriteErr(t *testing.T) {

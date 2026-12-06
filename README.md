@@ -18,8 +18,7 @@ This Go module provides locale data generated from the
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, and [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers. |
 | [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, percent and currency [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
 | [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules): the plural categories of a locale and the category of a number. |
-
-The module has no dependencies.
+| [unit](https://pkg.go.dev/github.com/romshark/cldr/unit) | Amounts in the [units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) of locales, such as 5 km/h and 5 Kilometer pro Stunde, in their long, short and narrow forms. |
 
 ```go
 tag, err := locale.Parse("iw_IL")
@@ -72,6 +71,11 @@ t := time.Date(2026, time.December, 5, 15, 4, 5, 0, time.FixedZone("", 3600))
 fmt.Println(datetime.Date(de, datetime.Full).Format(t)) // Samstag, 5. Dezember 2026
 fmt.Println(datetime.Time(de, datetime.Full).Format(t)) // 15:04:05 GMT+01:00
 
+s, _ = unit.Short(de, unit.KilometerPerHour).Format(120)
+fmt.Println(s) // 120 km/h
+s, _ = unit.Long(de, unit.Day).Format(2.5)
+fmt.Println(s) // 2,5 Tage
+
 en := display.In(locale.MustParse("en"))
 fmt.Println(en.Name(locale.MustParse("fr-BE")))      // French (Belgium)
 fmt.Println(display.Self(locale.MustParse("de-CH"))) // Schweizer Hochdeutsch
@@ -109,5 +113,6 @@ they generate code from. See
 [genplural](internal/cmd/genplural/doc.go) for the plural rules,
 [gennumber](internal/cmd/gennumber/doc.go) for the number formats,
 [gencurrency](internal/cmd/gencurrency/doc.go) for the currencies,
-[gendatetime](internal/cmd/gendatetime/doc.go) for the date and time formats and
-[gendisplay](internal/cmd/gendisplay/doc.go) for the locale names.
+[gendatetime](internal/cmd/gendatetime/doc.go) for the date and time formats,
+[gendisplay](internal/cmd/gendisplay/doc.go) for the locale names and
+[genunit](internal/cmd/genunit/doc.go) for the units.
