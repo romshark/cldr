@@ -2,8 +2,8 @@ package number
 
 import (
 	"math"
+	"math/bits"
 	"strconv"
-	"strings"
 	"unicode"
 	"unicode/utf8"
 	"unsafe"
@@ -265,37 +265,73 @@ const currencySpace = "\u00a0"
 // spaced reports whether currencySpace separates the currency symbol s
 // from a digit before it, or after it if digitAfter.
 func spaced(s string, digitAfter bool) bool {
+	if s == "" {
+		return false
+	}
+	c := s[0]
+	if digitAfter {
+		c = s[len(s)-1]
+	}
+	if c < utf8.RuneSelf {
+		return asciiSymbols[c>>6]>>(c&63)&1 == 0
+	}
 	r, _ := utf8.DecodeRuneInString(s)
 	if digitAfter {
 		r, _ = utf8.DecodeLastRuneInString(s)
 	}
-	return s != "" && !unicode.In(r, unicode.S, unicode.Z)
+	return !unicode.In(r, unicode.S, unicode.Z)
+}
+
+// asciiSymbols has the bit c&63 of word c>>6 for each ASCII character c
+// that is a symbol or a separator, as $ or the space, to tell them faster.
+var asciiSymbols = [2]uint64{
+	1<<' ' | 1<<'$' | 1<<'+' | 1<<'<' | 1<<'=' | 1<<'>',
+	1<<('^'-64) | 1<<('`'-64) | 1<<('|'-64) | 1<<('~'-64),
 }
 
 // appendAffix appends the prefix, if isPrefix, or suffix a with the currency symbol
 // of f for ¤. digit tells whether a digit is next to a.
 func (f Format) appendAffix(dst []byte, a string, isPrefix, digit bool) []byte {
-	if !f.f.currency || a == "" {
-		return append(dst, a...)
+	switch {
+	case a == "":
+		return dst
+	case !f.f.currency:
+		return appendString(dst, a)
 	}
 	return f.appendCurrencyAffix(dst, a, isPrefix, digit)
 }
 
 // appendCurrencyAffix is [Format.appendAffix] for a currency format.
 func (f Format) appendCurrencyAffix(dst []byte, a string, isPrefix, digit bool) []byte {
-	before, after, ok := strings.Cut(a, "¤")
-	if !ok {
+	// The affixes are too short for strings.Cut to find ¤ faster.
+	i := 0
+	for i < len(a)-1 && a[i:i+2] != "¤" {
+		i++
+	}
+	if i == len(a)-1 {
 		return append(dst, a...)
 	}
-	dst = append(dst, before...)
-	if digit && !isPrefix && before == "" && spaced(f.symbol, false) {
+	if i > 0 {
+		dst = appendShort(dst, a[:i])
+	} else if digit && !isPrefix && spaced(f.symbol, false) {
 		dst = append(dst, currencySpace...)
 	}
-	dst = append(dst, f.symbol...)
-	if digit && isPrefix && after == "" && spaced(f.symbol, true) {
+	dst = appendString(dst, f.symbol)
+	if after := a[i+2:]; after != "" {
+		return appendShort(dst, after)
+	}
+	if digit && isPrefix && spaced(f.symbol, true) {
 		dst = append(dst, currencySpace...)
 	}
-	return append(dst, after...)
+	return dst
+}
+
+// appendShort is append(dst, s...), faster for the few bytes around ¤ in an affix.
+func appendShort(dst []byte, s string) []byte {
+	for i := range len(s) {
+		dst = append(dst, s[i])
+	}
+	return dst
 }
 
 // appendString is append(dst, s...), faster if s has one byte,
@@ -322,7 +358,9 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 	if d.n > 0 {
 		d.point += int(ff.scale)
 	}
-	d.round(int(f.maxFrac))
+	if d.point+int(f.maxFrac) < d.n {
+		d.round(int(f.maxFrac))
+	}
 	intDigits := max(d.point, 0)
 	width := max(intDigits, int(ff.minInt))
 	prefix, suffix := ff.posPrefix, ff.posSuffix
@@ -341,48 +379,80 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 			next = secondary
 		}
 	}
-	for i := range width {
-		c := byte('0')
-		if j := i - (width - intDigits); j >= 0 && j < d.n {
-			c = d.digits[j]
-		}
-		if ascii {
+	if ascii && width == intDigits && width <= 18 {
+		// The common case, faster: the digits of d and then zeros, if any.
+		for i := range width {
+			c := byte('0')
+			if i < d.n {
+				c = d.digits[i]
+			}
 			dst = append(dst, c)
-		} else {
-			dst = utf8.AppendRune(dst, ff.zero+rune(c-'0'))
-		}
-		if width-i <= 18 {
 			o.I = o.I*10 + uint64(c-'0')
-		}
-		if next--; next == 0 && i < width-1 {
-			dst = appendString(dst, ff.group)
-			// The last group has the primary size.
-			if next = secondary; width-1-i == primary {
-				next = primary
+			if next--; next == 0 && i < width-1 {
+				dst = appendString(dst, ff.group)
+				// The last group has the primary size.
+				if next = secondary; width-1-i == primary {
+					next = primary
+				}
 			}
 		}
-	}
-	if intDigits > 18 {
-		o.I += pow18
-	}
-
-	frac := max(d.n-d.point, 0)
-	v := max(frac, int(f.minFrac))
-	if v > 0 {
-		dst = appendString(dst, ff.decimal)
-		for j := range v {
+	} else {
+		for i := range width {
 			c := byte('0')
-			if k := d.point + j; k >= 0 && k < d.n {
-				c = d.digits[k]
+			if j := i - (width - intDigits); j >= 0 && j < d.n {
+				c = d.digits[j]
 			}
 			if ascii {
 				dst = append(dst, c)
 			} else {
 				dst = utf8.AppendRune(dst, ff.zero+rune(c-'0'))
 			}
-			o.F = o.F*10 + uint64(c-'0')
-			if j < frac {
+			if width-i <= 18 {
+				o.I = o.I*10 + uint64(c-'0')
+			}
+			if next--; next == 0 && i < width-1 {
+				dst = appendString(dst, ff.group)
+				// The last group has the primary size.
+				if next = secondary; width-1-i == primary {
+					next = primary
+				}
+			}
+		}
+		if intDigits > 18 {
+			o.I += pow18
+		}
+	}
+
+	frac := max(d.n-d.point, 0)
+	v := max(frac, int(f.minFrac))
+	if v > 0 {
+		dst = appendString(dst, ff.decimal)
+		if ascii && d.point >= 0 {
+			// The common case, faster: the digits of d and then zeros, if any.
+			for _, c := range d.digits[min(d.point, d.n):d.n] {
+				dst = append(dst, c)
 				o.T = o.T*10 + uint64(c-'0')
+			}
+			o.F = o.T
+			for range v - frac {
+				dst = append(dst, '0')
+				o.F *= 10
+			}
+		} else {
+			for j := range v {
+				c := byte('0')
+				if k := d.point + j; k >= 0 && k < d.n {
+					c = d.digits[k]
+				}
+				if ascii {
+					dst = append(dst, c)
+				} else {
+					dst = utf8.AppendRune(dst, ff.zero+rune(c-'0'))
+				}
+				o.F = o.F*10 + uint64(c-'0')
+				if j < frac {
+					o.T = o.T*10 + uint64(c-'0')
+				}
 			}
 		}
 		o.V = v
@@ -402,9 +472,39 @@ type decimal struct {
 
 // setUint sets d to u.
 func (d *decimal) setUint(u uint64) {
-	d.n = len(strconv.AppendUint(d.digits[:0], u, 10))
-	d.point = d.n
+	// The digits of u, which has at least l of them, write from the end, two at a time.
+	l := bits.Len64(u) * 1233 >> 12
+	if l < len(pow10u) && u >= pow10u[l] {
+		l++
+	}
+	l = max(l, 1)
+	i := l
+	for u >= 100 {
+		q := u / 100
+		r := 2 * (u - q*100)
+		i -= 2
+		d.digits[i], d.digits[i+1] = digitPairs[r], digitPairs[r+1]
+		u = q
+	}
+	if u >= 10 {
+		d.digits[0], d.digits[1] = digitPairs[2*u], digitPairs[2*u+1]
+	} else {
+		d.digits[0] = byte('0' + u)
+	}
+	d.n, d.point = l, l
 	d.trim()
+}
+
+// digitPairs holds the 2 digits of each number from 0 to 99.
+const digitPairs = "00010203040506070809101112131415161718192021222324" +
+	"25262728293031323334353637383940414243444546474849" +
+	"50515253545556575859606162636465666768697071727374" +
+	"75767778798081828384858687888990919293949596979899"
+
+// pow10u holds the powers of 10 that a uint64 holds.
+var pow10u = [...]uint64{
+	1, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15,
+	1e16, 1e17, 1e18, 1e19,
 }
 
 // pow10 holds powers of 10, which float64 represents exactly.
@@ -417,9 +517,9 @@ func (d *decimal) setFloat(x float64, bitSize int) {
 	// are further apart than the floats near n/10ᵏ. So if n/10ᵏ parses as x, no other
 	// decimal of at most k fraction digits does, and n/10ᵏ is the shortest.
 	// This finds the decimals of at most 7 fraction digits without strconv.
-	limit := float64(1 << 52)
+	limit, tolerance := float64(1<<52), 0x1p-50
 	if bitSize == 32 {
-		limit = 1 << 23
+		limit, tolerance = 1<<23, 0x1p-22
 	}
 	for k, p := range pow10 {
 		y := x * p
@@ -428,6 +528,11 @@ func (d *decimal) setFloat(x float64, bitSize int) {
 		}
 		// x×10ᵏ can miss n by a rounding error, as 1.1×10 is 11.000000000000002.
 		n := uint64(y + 0.5)
+		// If n/10ᵏ parses as x, y is within about y×2⁻⁵² of n (y×2⁻²⁴ for float32),
+		// so only then does the division need to tell.
+		if math.Abs(y-float64(n)) > y*tolerance {
+			continue
+		}
 		z := float64(n) / p
 		if bitSize == 32 {
 			// n/10ᵏ is too far from the midpoints of float32 values

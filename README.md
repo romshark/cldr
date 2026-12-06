@@ -89,8 +89,8 @@ on an Apple M4 Pro with Go 1.27.4:
 | Parse `en-US` | 151 ns, 3 allocs | | 54 ns, 0 allocs |
 | Parse an Accept-Language header of 5 languages | 964 ns, 23 allocs | | 208 ns, 0 allocs |
 | Cardinal plural category of 11 in Arabic | 9.2 ns, 0 allocs | 3.1 ns, 0 allocs | 1.8 ns, 0 allocs |
-| Format 1234567.891 in German with 2 fraction digits | 260 ns, 12 allocs | 42 ns, 2 allocs | 46 ns, 1 alloc |
-| Format 1234567.891 euros in German | 412 ns, 13 allocs | 44 ns, 2 allocs | 53 ns, 1 alloc |
+| Format 1234567.891 in German with 2 fraction digits | 260 ns, 12 allocs | 42 ns, 2 allocs | 41 ns, 1 alloc |
+| Format 1234567.891 euros in German | 412 ns, 13 allocs | 44 ns, 2 allocs | 45 ns, 1 alloc |
 | Format a date in the full date format of German | | 36 ns, 1 alloc | 39 ns, 1 alloc |
 | Format a time in the full time format of German | | 37 ns, 1 alloc | 31 ns, 1 alloc |
 | Name `fr-BE` in English | 155 ns, 3 allocs | | 56 ns, 1 alloc |

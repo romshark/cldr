@@ -5,6 +5,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"unicode"
 	"unsafe"
 
 	"github.com/romshark/cldr/currency"
@@ -176,6 +177,7 @@ func TestWithSymbol(t *testing.T) {
 	f(t, prefix, "$US", 5, "$US\u00a05")
 	f(t, prefix, "US$", 5, "US$5")
 	f(t, prefix, "X\u00a0", 5, "X\u00a05")
+	f(t, prefix, "X ", 5, "X 5")
 	f(t, prefix, "", 5, "5")
 	f(t, prefix, "CAD", math.NaN(), "CADNaN")
 	f(t, suffix, "CAD", 5, "5\u00a0CAD")
@@ -190,6 +192,16 @@ func TestWithSymbol(t *testing.T) {
 	f(t, Decimal(en), "CAD", 5, "5")
 	f(t, Percent(en), "CAD", 0.05, "5%")
 	f(t, Format{}, "CAD", 5, "5")
+}
+
+// TestASCIISymbols ensures that asciiSymbols has the ASCII symbols and separators.
+func TestASCIISymbols(t *testing.T) {
+	for c := range rune(0x80) {
+		test.RequireEqual(t,
+			unicode.In(c, unicode.S, unicode.Z),
+			asciiSymbols[c>>6]>>(c&63)&1 == 1,
+			"%q", c)
+	}
 }
 
 // TestWithFractionDigits ensures that [Format.WithFractionDigits] sets the fraction
@@ -227,6 +239,25 @@ func TestFormatInt(t *testing.T) {
 	test.RequireEqual(t, "0", str(en.FormatUint(0)))
 	test.RequireEqual(t, "5.00", str(en.WithFractionDigits(2, 2).FormatInt(5)))
 	test.RequireEqual(t, "-1,200%", str(Percent(locale.MustParse("en")).FormatInt(-12)))
+}
+
+// TestSetUint ensures that setUint sets the digits of numbers of each length.
+func TestSetUint(t *testing.T) {
+	var us []uint64
+	for _, p := range pow10u {
+		us = append(us, p-1, p, p+1)
+	}
+	us = append(us, math.MaxUint64)
+	for _, u := range us {
+		var d decimal
+		d.setUint(u)
+		s := strconv.FormatUint(u, 10)
+		if u == 0 {
+			s = ""
+		}
+		test.RequireEqual(t, strings.TrimRight(s, "0"), string(d.digits[:d.n]), "%d", u)
+		test.RequireEqual(t, len(s), d.point, "%d", u)
+	}
 }
 
 // str returns s.

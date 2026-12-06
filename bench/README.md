@@ -22,11 +22,11 @@ can't do it. See [bench_test.go](bench_test.go) for how to run them.
 | Cardinal plural category of 22 in Russian | 7.0 ns, 0 allocs | 1.8 ns, 0 allocs | 1.8 ns, 0 allocs |
 | Cardinal plural category of 25 in Polish | 9.2 ns, 0 allocs | 1.8 ns, 0 allocs | 1.7 ns, 0 allocs |
 | Cardinal plural category of 11 in Arabic | 8.9 ns, 0 allocs | 3.0 ns, 0 allocs | 1.8 ns, 0 allocs |
-| Format 1234567.891 in English with 2 fraction digits | 261 ns, 12 allocs | 42 ns, 2 allocs | 45 ns, 1 alloc |
-| Format 1234567.891 in German with 2 fraction digits | 259 ns, 12 allocs | 42 ns, 2 allocs | 45 ns, 1 alloc |
-| Format 1234567.891 in Indian English with 2 fraction digits | 264 ns, 12 allocs | 45 ns, 2 allocs | 45 ns, 1 alloc |
-| Format 1234567.891 US dollars in English | 412 ns, 13 allocs | 44 ns, 2 allocs | 56 ns, 1 alloc |
-| Format 1234567.891 euros in German | 416 ns, 13 allocs | 45 ns, 2 allocs | 52 ns, 1 alloc |
+| Format 1234567.891 in English with 2 fraction digits | 261 ns, 12 allocs | 42 ns, 2 allocs | 41 ns, 1 alloc |
+| Format 1234567.891 in German with 2 fraction digits | 259 ns, 12 allocs | 42 ns, 2 allocs | 41 ns, 1 alloc |
+| Format 1234567.891 in Indian English with 2 fraction digits | 264 ns, 12 allocs | 45 ns, 2 allocs | 41 ns, 1 alloc |
+| Format 1234567.891 US dollars in English | 412 ns, 13 allocs | 44 ns, 2 allocs | 44 ns, 1 alloc |
+| Format 1234567.891 euros in German | 416 ns, 13 allocs | 45 ns, 2 allocs | 45 ns, 1 alloc |
 | Format a date in the full date format of German | | 36 ns, 1 alloc | 39 ns, 1 alloc |
 | Format a date in the short date format of German | | 46 ns, 2 allocs | 26 ns, 1 alloc |
 | Format a time in the full time format of German | | 44 ns, 1 alloc | 34 ns, 1 alloc |
@@ -54,7 +54,7 @@ that can:
 
 | Program | x/text | go-playground | cldr |
 |:-|-:|-:|-:|
-| Format numbers, percentages and euros, and select plural categories | 3.07 MB | 2.97 MB | 2.97 MB |
+| Format numbers, percentages and euros, and select plural categories | 3.07 MB | 2.97 MB | 2.99 MB |
 | Format dates and times in their 4 lengths | | 3.15 MB | 2.98 MB |
 | Name locales | 5.10 MB | | 5.12 MB |
 | Match Accept-Language headers | 2.77 MB | | 2.83 MB |
