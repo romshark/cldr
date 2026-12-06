@@ -9,7 +9,7 @@ import (
 
 // TestPatternMap ensures that [patternMap] orders patterns by base skeleton
 // as ICU does, preferring the available formats of a locale to those
-// of its parents and to its other patterns.
+// of its parents and to its date and time formats, which it leaves out without std.
 func TestPatternMap(t *testing.T) {
 	und := root()
 	und.TimeFormats = formats("h:mm:ss a zzzz", "h:mm:ss a z", "h:mm:ss a", "hh:mm:ss a")
@@ -26,7 +26,7 @@ func TestPatternMap(t *testing.T) {
 	}
 	resolved := map[string]ModelDates{"und": und, "en": en, "en-001": en001}
 	tags := map[string]string{"und": "und", "en": "en", "en-001": "en-001"}
-	entries, err := patternMap("en-001", resolved, tags)
+	entries, err := patternMap("en-001", resolved, tags, true)
 	test.RequireNoErr(t, err)
 	test.RequireDeepEqual(t, []mapEntry{
 		{"D", "D", false},
@@ -59,10 +59,70 @@ func TestPatternMap(t *testing.T) {
 		{"yyMd", "M/d/yy", false},
 	}, entries)
 
+	entries, err = patternMap("en-001", resolved, tags, false)
+	test.RequireNoErr(t, err)
+	test.RequireDeepEqual(t, []mapEntry{
+		{"D", "D", false},
+		{"E", "E", false},
+		{"Ed", "E d", true},
+		{"F", "F", false},
+		{"G", "G", false},
+		{"H", "H", false},
+		{"Hm", "HH:mm", true},
+		{"M", "M", false},
+		{"MMMd", "d MMM", true},
+		{"Q", "Q", false},
+		{"S", "S", false},
+		{"W", "W", false},
+		{"a", "a", false},
+		{"d", "d", false},
+		{"m", "m", false},
+		{"s", "s", false},
+		{"v", "v", false},
+		{"w", "w", false},
+		{"y", "y", false},
+		{"yMMMd", "d MMM y", true},
+	}, entries)
+
 	_, err = patternMap("und", map[string]ModelDates{
 		"und": {TimeFormats: formats("'at'", "", "", ""), DateFormats: und.DateFormats},
-	}, map[string]string{"und": "und"})
+	}, map[string]string{"und": "und"}, true)
 	test.RequireErrContains(t, err, `invalid pattern: pattern "'at'" without fields`)
+}
+
+// TestHourCycleTimes ensures that [hourCycleTimes] builds the time formats
+// of each hour cycle from the available formats of a locale, as ICU does.
+func TestHourCycleTimes(t *testing.T) {
+	und := root()
+	und.AvailableFormats = map[string]string{
+		"hm": "h:mm a", "Hm": "HH:mm", "hms": "h:mm:ss a", "Hms": "HH:mm:ss",
+	}
+	und.AppendItems = map[string]string{"Timezone": "{0} {1}"}
+	ja := ModelDates{AvailableFormats: map[string]string{"Hm": "H:mm", "hm": "aK:mm"}}
+	resolved := resolve(map[string]ModelDates{"und": und, "ja": ja},
+		map[string]string{"und": "und", "ja": "ja"})
+	tags := map[string]string{"und": "und", "ja": "ja"}
+	f := func(t *testing.T, k string, expect [4][4]string) {
+		t.Helper()
+		actual, err := hourCycleTimes(k, resolved, tags)
+		test.RequireNoErr(t, err)
+		test.RequireEqual(t, expect, actual, "%s", k)
+	}
+
+	// These come from the available formats of und, not its time formats.
+	f(t, "und", [4][4]string{
+		{"K:mm:ss a zzzz", "K:mm:ss a z", "K:mm:ss a", "K:mm a"},
+		{"h:mm:ss a zzzz", "h:mm:ss a z", "h:mm:ss a", "h:mm a"},
+		{"HH:mm:ss zzzz", "HH:mm:ss z", "HH:mm:ss", "HH:mm"},
+		{"kk:mm:ss zzzz", "kk:mm:ss z", "kk:mm:ss", "kk:mm"},
+	})
+	// ja inherits hms and Hms, but has its own hm and Hm.
+	f(t, "ja", [4][4]string{
+		{"K:mm:ss a zzzz", "K:mm:ss a z", "K:mm:ss a", "aK:mm"},
+		{"h:mm:ss a zzzz", "h:mm:ss a z", "h:mm:ss a", "ah:mm"},
+		{"HH:mm:ss zzzz", "HH:mm:ss z", "HH:mm:ss", "H:mm"},
+		{"kk:mm:ss zzzz", "kk:mm:ss z", "kk:mm:ss", "k:mm"},
+	})
 }
 
 // TestPtnMapAdd ensures that [ptnMap.add] adds and replaces patterns

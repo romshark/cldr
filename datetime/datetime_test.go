@@ -219,6 +219,15 @@ func TestTime(t *testing.T) {
 	f(t, "sr-Cyrl-ME", Full, utc, "15:04:05 Координисано универзално време")
 	// Times are written in their location.
 	f(t, "de", Medium, at(15, 4, 3600).UTC(), "14:04:05")
+	// The keyword hc sets the hour cycle, and the patterns come from skeletons.
+	f(t, "en-u-hc-h23", Short, at(15, 4, 0), "15:04")
+	f(t, "en-u-hc-h23", Short, at(0, 5, 0), "00:05")
+	f(t, "en-u-hc-h24", Short, at(0, 5, 0), "24:05")
+	f(t, "en-u-hc-h11", Short, at(0, 5, 0), "0:05\u202fAM")
+	f(t, "de-u-hc-h12", Short, at(15, 4, 0), "3:04\u202fPM")
+	f(t, "ja-u-hc-h11", Short, at(15, 4, 0), "午後3:04")
+	f(t, "ja-u-hc-h23", Full, at(15, 4, 3600), "15:04:05 GMT+01:00")
+	f(t, "en-u-hc-h25", Short, at(15, 4, 0), "3:04\u202fPM")
 }
 
 // TestFlexibleDayPeriods ensures that [Time] writes the flexible day period

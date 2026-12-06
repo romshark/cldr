@@ -1,7 +1,7 @@
 // Package skeleton parses the fields of date and time [patterns] and [skeletons],
-// such as yMMMd, as the DateTimePatternGenerator of ICU 79 does, for package
-// datetime and gendatetime. Names in comments, such as getCanonicalIndex,
-// are those of ICU.
+// such as yMMMd, and picks the pattern of a locale for a skeleton, as
+// the DateTimePatternGenerator of ICU 79 does, for package datetime and gendatetime.
+// Names in comments, such as getCanonicalIndex, are those of ICU.
 //
 // [patterns]: https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Field_Symbol_Table
 // [skeletons]: https://www.unicode.org/reports/tr35/tr35-dates.html#Matching_Skeletons

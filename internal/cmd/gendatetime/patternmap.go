@@ -102,9 +102,10 @@ const canonicalItems = "GyQMwWEDFdaHmsSv"
 // patternMap returns the pattern map that ICU builds for the locale k, in the order
 // that ICU tries the entries. ICU adds the canonical items, the time and date
 // formats of k, and then the available formats of k and its parents, each
-// locale's by key, keeping the first pattern of a key.
+// locale's by key, keeping the first pattern of a key. Without std, patternMap
+// leaves out the time and date formats, as createInstanceNoStdPat does.
 func patternMap(
-	k string, resolved map[string]ModelDates, tags map[string]string,
+	k string, resolved map[string]ModelDates, tags map[string]string, std bool,
 ) ([]mapEntry, error) {
 	d := resolved[k]
 	var m ptnMap
@@ -114,6 +115,9 @@ func patternMap(
 		}
 	}
 	for _, formats := range [...]map[string]ModelPattern{d.TimeFormats, d.DateFormats} {
+		if !std {
+			break
+		}
 		for _, length := range lengths {
 			if err := m.add(formats[length].Value, "", false); err != nil {
 				return nil, err
@@ -171,3 +175,66 @@ func parents(k string, tags map[string]string) []string {
 	}
 	return keys
 }
+
+// timeSkeletons holds the skeletons that SimpleDateFormat matches for the time
+// formats with the keyword hc, by length.
+var timeSkeletons = [...]string{"jmmsszzzz", "jmmssz", "jmmss", "jmm"}
+
+// hourCycles holds the hour fields of the hour cycles h11, h12, h23 and h24.
+const hourCycles = "KhHk"
+
+// hourCycleTimes returns the time formats of the locale k for [timeSkeletons],
+// by hour cycle and length. ICU leaves the time and date formats of k out of
+// the pattern map for them.
+func hourCycleTimes(
+	k string, resolved map[string]ModelDates, tags map[string]string,
+) ([4][4]string, error) {
+	entries, err := patternMap(k, resolved, tags, false)
+	if err != nil {
+		return [4][4]string{}, err
+	}
+	d := resolved[k]
+	m := &mapLocale{
+		entries:  entries,
+		parsed:   make([]skeleton.Skeleton, len(entries)),
+		dateTime: d.DateTimeFormats,
+		decimal:  decimal(&d, d.NumberingSystems["default"]),
+	}
+	m.items, m.names = fieldItems(&d)
+	for i, e := range entries {
+		m.parsed[i] = skeleton.Parse(e.skeleton)
+	}
+	var times [4][4]string
+	for c := range hourCycles {
+		for i, s := range timeSkeletons {
+			g := skeleton.Generator{Locale: m}
+			times[c][i] = g.BestPattern(s, hourCycles[c])
+		}
+	}
+	return times, nil
+}
+
+// mapLocale is the pattern map of a locale, for [skeleton.Generator].
+type mapLocale struct {
+	entries      []mapEntry
+	parsed       []skeleton.Skeleton
+	dateTime     map[string]string
+	items, names []string
+	decimal      string
+}
+
+func (m *mapLocale) Skeleton(i int) *skeleton.Skeleton {
+	if i < len(m.parsed) {
+		return &m.parsed[i]
+	}
+	return nil
+}
+
+func (m *mapLocale) Pattern(i int) (string, bool) {
+	return m.entries[i].pattern, m.entries[i].specified
+}
+
+func (m *mapLocale) DateTime(length int) string { return m.dateTime[lengths[length]] }
+func (m *mapLocale) AppendItem(f int) string    { return m.items[f] }
+func (m *mapLocale) FieldName(f int) string     { return m.names[f] }
+func (m *mapLocale) Decimal() string            { return m.decimal }

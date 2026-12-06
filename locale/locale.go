@@ -72,6 +72,54 @@ func (t Tag) Variants() []string {
 	return strings.Split(t.id.variants, "-")
 }
 
+// Keyword returns the value of the [keyword] key in the u extension of t,
+// such as h23 for hc in en-u-hc-h23, or "" if t lacks the keyword.
+// The value of a keyword without one is true, as in en-u-kn.
+//
+// [keyword]: https://www.unicode.org/reports/tr35/#Key_And_Type_Definitions_
+func (t Tag) Keyword(key string) string {
+	// Inlining saves most tags, which lack extensions, a call.
+	if t.extensions == "" {
+		return ""
+	}
+	return keyword(t.extensions, key)
+}
+
+func keyword(extensions, key string) string {
+	inU := false
+	for s := extensions; s != ""; {
+		var subtag string
+		subtag, s, _ = strings.Cut(s, "-")
+		switch {
+		case len(subtag) == 1:
+			// Extensions start with a subtag of one character,
+			// and the private use subtags come last.
+			if inU || subtag == "x" {
+				return ""
+			}
+			inU = subtag == "u"
+		case inU && len(subtag) == 2 && subtag == key:
+			// The value ends before the next key or extension.
+			for i := 0; i < len(s); {
+				n := strings.IndexByte(s[i:], '-')
+				if n < 0 {
+					n = len(s) - i
+				}
+				if n <= 2 {
+					s = s[:max(i-1, 0)]
+					break
+				}
+				i += n + 1
+			}
+			if s == "" {
+				return "true"
+			}
+			return s
+		}
+	}
+	return ""
+}
+
 // appendText appends id to b, with und as the language if it has none.
 func (id languageID) appendText(b []byte) []byte {
 	if id.language == "" {

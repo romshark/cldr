@@ -65,14 +65,14 @@ func root() ModelDates {
 		"Sunday Monday Tuesday Wednesday Thursday Friday Saturday",
 		"S M T W T F S", "Su Mo Tu We Th Fr Sa")
 	return ModelDates{
-		Digits:      "0123456789",
-		Decimal:     ".",
-		Months:      ModelContexts{Format: months, StandAlone: months},
-		Days:        ModelContexts{Format: days, StandAlone: days},
-		DayPeriods:  widths([]string{"am", "pm"}, "AM PM", "AM PM", "a p", ""),
-		Eras:        widths([]string{"0", "1"}, "BC AD", "BC AD", "B A", ""),
-		DateFormats: formats("EEEE, MMMM d, y", "MMMM d, y", "MMM d, y", "M/d/yy"),
-		TimeFormats: formats("h:mm:ss a zzzz", "h:mm:ss a z", "h:mm:ss a", "h:mm a"),
+		NumberingSystems: map[string]string{"default": "latn", "native": "latn"},
+		Decimals:         map[string]string{"latn": "."},
+		Months:           ModelContexts{Format: months, StandAlone: months},
+		Days:             ModelContexts{Format: days, StandAlone: days},
+		DayPeriods:       widths([]string{"am", "pm"}, "AM PM", "AM PM", "a p", ""),
+		Eras:             widths([]string{"0", "1"}, "BC AD", "BC AD", "B A", ""),
+		DateFormats:      formats("EEEE, MMMM d, y", "MMMM d, y", "MMM d, y", "M/d/yy"),
+		TimeFormats:      formats("h:mm:ss a zzzz", "h:mm:ss a z", "h:mm:ss a", "h:mm a"),
 		DateTimeFormats: map[string]string{
 			"full": "{1} 'at' {0}", "long": "{1} 'at' {0}",
 			"medium": "{1}, {0}", "short": "{1}, {0}",
@@ -121,6 +121,30 @@ func newTimeData(keys ...string) *ModelTimeData {
 	return &d
 }
 
+// newSystems returns the numbering systems of pairs of a name and its digits,
+// which are empty for algorithmic ones.
+func newSystems(systems ...string) *ModelNumberingSystems {
+	var m ModelNumberingSystems
+	all := &m.Supplemental.NumberingSystems
+	*all = make(map[string]struct {
+		Digits string `json:"_digits"`
+		Type   string `json:"_type"`
+	})
+	for i := 0; i < len(systems); i += 2 {
+		s := (*all)[systems[i]]
+		s.Digits, s.Type = systems[i+1], "numeric"
+		if s.Digits == "" {
+			s.Type = "algorithmic"
+		}
+		(*all)[systems[i]] = s
+	}
+	return &m
+}
+
+// systems holds a few numbering systems.
+var systems = newSystems("latn", "0123456789", "arab", "٠١٢٣٤٥٦٧٨٩",
+	"arabext", "۰۱۲۳۴۵۶۷۸۹", "hanidec", hanidec, "roman", "")
+
 // timeData holds the hours of a few regions.
 var timeData = newTimeData("US", "h", "GB", "H", "CA", "h", "fr-CA", "H")
 
@@ -129,7 +153,7 @@ var timeData = newTimeData("US", "h", "GB", "H", "CA", "h", "fr-CA", "H")
 // and patterns of the date and time formats first.
 func TestWrite(t *testing.T) {
 	var b bytes.Buffer
-	test.RequireNoErr(t, write(&b, "datetime", periods, timeData, map[string]ModelDates{
+	test.RequireNoErr(t, write(&b, "datetime", periods, timeData, systems, map[string]ModelDates{
 		"und": root(),
 		// en inherits everything, and en-GB has a pattern and a name of its own.
 		"en": {},
@@ -173,10 +197,11 @@ func TestWrite(t *testing.T) {
 		s, _, _ = strings.Cut(s, "\n\n")
 		return strings.Count(s, " // ")
 	}
-	// The formats of und and the medium date format of en-GB, then the canonical
-	// items and the available formats of und but MMM d, y, a format of und.
-	test.RequireEqual(t, 8+1, lists("patterns"))
-	test.RequireEqual(t, 16+1, lists("skeletonPatterns"))
+	// The date and time formats of und, 6 other time formats for hour cycles and
+	// the medium date format of en-GB, then the canonical items and the available
+	// formats of und but MMM d, y and HH:mm, which come before.
+	test.RequireEqual(t, 8+6+1, lists("patterns"))
+	test.RequireEqual(t, 16, lists("skeletonPatterns"))
 	test.RequireEqual(t, 2, strings.Count(out, "prefix: \"GMT"))
 	// After the empty name 0 come the names that the formats of und use,
 	// the abbreviated months of en-GB and the UTC names of sr-Latn, then those
@@ -193,7 +218,9 @@ func TestWrite(t *testing.T) {
 		"var skeletonNameOffsets = [...]uint16{\n0,\n1,",
 		"const firstSkeletonName = 50\n",
 		"var patternWraps = [...]uint16{}",
-		"const firstSkeletonPattern = 10\n",
+		"const firstSkeletonPattern = 16\n",
+		"var hourCycleTimes = [...][4][4]uint16{\n" +
+			"{{9, 9, 9, 9}, {10, 10, 10, 10}, {11, 11, 11, 12}, {13, 13, 13, 14}},\n}",
 		"dateTime: 89, ",
 		"utc: 34, ",
 		"utc: 48, ",
@@ -213,7 +240,7 @@ func TestWrite(t *testing.T) {
 func TestWriteErr(t *testing.T) {
 	f := func(t *testing.T, data map[string]ModelDates, expect string) {
 		t.Helper()
-		err := write(new(bytes.Buffer), "datetime", periods, timeData, data)
+		err := write(new(bytes.Buffer), "datetime", periods, timeData, systems, data)
 		test.RequireErrContains(t, err, expect)
 	}
 
@@ -223,8 +250,12 @@ func TestWriteErr(t *testing.T) {
 	// iw parses as he.
 	f(t, map[string]ModelDates{"und": root(), "he": {}, "iw": {}},
 		`locales "he" and "iw" have the same tag`)
-	f(t, map[string]ModelDates{"und": root(), "en": {Digits: "012345678"}},
-		`en: digits "012345678" aren't 10 consecutive code points`)
+	f(t, map[string]ModelDates{"und": root(), "en": {
+		NumberingSystems: map[string]string{"default": "thai"},
+	}}, `en: unknown numbering system "thai"`)
+	f(t, map[string]ModelDates{"und": root(), "en": {
+		Decimals: map[string]string{"thai": "."},
+	}}, "decimal separator of unknown numbering system thai")
 
 	bad := root()
 	delete(bad.TimeFormats, "long")
@@ -247,8 +278,8 @@ func TestWriteErr(t *testing.T) {
 	delete(bad.DateTimeFormats, "medium")
 	f(t, map[string]ModelDates{"und": bad}, "und: no date-time formats medium")
 	bad = root()
-	bad.Decimal = ""
-	f(t, map[string]ModelDates{"und": bad}, "und: no decimal symbol")
+	bad.Decimals = map[string]string{"arab": "٫"}
+	f(t, map[string]ModelDates{"und": bad}, "no decimal separators of latn")
 
 	bad = root()
 	bad.DateFormats["short"] = ModelPattern{Value: "d/M/yy", Numbers: "hebr"}
@@ -276,9 +307,14 @@ func TestWriteErr(t *testing.T) {
 	bad.HourFormat = "+HH:mm"
 	f(t, map[string]ModelDates{"und": bad}, `und: invalid hourFormat "+HH:mm"`)
 
-	err := write(new(bytes.Buffer), "datetime", periods, newTimeData("US", "k"),
+	err := write(new(bytes.Buffer), "datetime", periods, newTimeData("US", "k"), systems,
 		map[string]ModelDates{"und": root()})
 	test.RequireErrContains(t, err, `unsupported: preferred hours "k" of US`)
+	err = write(new(bytes.Buffer), "datetime", periods, timeData,
+		newSystems("latn", "0123456789", "arab", "٠١٢٣٤٥٦٧٨"),
+		map[string]ModelDates{"und": root()})
+	test.RequireErrContains(t, err,
+		`numbering system arab: digits "٠١٢٣٤٥٦٧٨" aren't 10 consecutive code points`)
 }
 
 // TestHour12Regions ensures that [hour12Regions] returns the regions that prefer
@@ -318,7 +354,10 @@ func TestResolve(t *testing.T) {
 		"en-AU":      {HourFormat: "+HH.mm;-HH.mm"},
 		"en-Latn-GB": {GMTFormat: "UTC{0}"},
 		// The parent of sr-Latn is und.
-		"sr":      {Digits: "٠١٢٣٤٥٦٧٨٩", UTC: []string{"", "UTC"}},
+		"sr": {
+			NumberingSystems: map[string]string{"default": "arab"},
+			UTC:              []string{"", "UTC"},
+		},
 		"sr-Latn": {},
 	}, map[string]string{
 		"und": "und", "en": "en", "en-001": "en-001", "en-AU": "en-AU",
@@ -336,8 +375,9 @@ func TestResolve(t *testing.T) {
 	test.RequireEqual(t, "UTC{0}", gb.GMTFormat)
 	test.RequireEqual(t, "Jan.", gb.Months.Format.Wide["1"])
 	test.RequireEqual(t, und.DateFormats["short"], gb.DateFormats["short"])
-	test.RequireEqual(t, "٠١٢٣٤٥٦٧٨٩", resolved["sr"].Digits)
-	test.RequireEqual(t, und.Digits, resolved["sr-Latn"].Digits)
+	test.RequireEqual(t, "arab", resolved["sr"].NumberingSystems["default"])
+	test.RequireEqual(t, "latn", resolved["sr"].NumberingSystems["native"])
+	test.RequireEqual(t, "latn", resolved["sr-Latn"].NumberingSystems["default"])
 	// UTC names are inherited as a pair.
 	test.RequireDeepEqual(t, und.UTC, au.UTC)
 	test.RequireDeepEqual(t, []string{"", "UTC"}, resolved["sr"].UTC)
@@ -550,6 +590,7 @@ func TestGenerateErrData(t *testing.T) {
 	file := func(s string) *fstest.MapFile { return &fstest.MapFile{Data: []byte(s)} }
 	periods := file("{}")
 	timeData := file(`{"supplemental": {"timeData": {"US": {"_preferred": "h"}}}}`)
+	systems := file(`{"supplemental": {"numberingSystems": {}}}`)
 
 	f(t, fstest.MapFS{}, "open dayPeriods.json")
 	f(t, fstest.MapFS{"dayPeriods.json": file("{")}, "dayPeriods.json: unexpected end")
@@ -557,11 +598,21 @@ func TestGenerateErrData(t *testing.T) {
 	f(t, fstest.MapFS{"dayPeriods.json": periods, "timeData.json": file("{")},
 		"timeData.json: unexpected end")
 	f(t, fstest.MapFS{"dayPeriods.json": periods, "timeData.json": timeData},
-		"open dates.json")
+		"open numberingSystems.json")
 	f(t, fstest.MapFS{
-		"dayPeriods.json": periods, "timeData.json": timeData, "dates.json": file("{"),
+		"dayPeriods.json": periods, "timeData.json": timeData,
+		"numberingSystems.json": file("{"),
+	}, "numberingSystems.json: unexpected end")
+	f(t, fstest.MapFS{
+		"dayPeriods.json": periods, "timeData.json": timeData,
+		"numberingSystems.json": systems,
+	}, "open dates.json")
+	f(t, fstest.MapFS{
+		"dayPeriods.json": periods, "timeData.json": timeData,
+		"numberingSystems.json": systems, "dates.json": file("{"),
 	}, "dates.json: unexpected end")
 	f(t, fstest.MapFS{
-		"dayPeriods.json": periods, "timeData.json": timeData, "dates.json": file("{}"),
+		"dayPeriods.json": periods, "timeData.json": timeData,
+		"numberingSystems.json": systems, "dates.json": file("{}"),
 	}, "no dates of the root locale und")
 }

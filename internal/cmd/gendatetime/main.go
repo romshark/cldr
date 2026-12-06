@@ -25,9 +25,10 @@ import (
 // and the files of CLDR:
 //
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/dayPeriods.json
+// https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/numberingSystems.json
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/timeData.json
 //
-//go:embed dates.json dayPeriods.json timeData.json
+//go:embed dates.json dayPeriods.json numberingSystems.json timeData.json
 var cldrFS embed.FS
 
 // ModelVersion omits _unicodeVersion, which cldr-json doesn't keep current.
@@ -64,15 +65,27 @@ type ModelTimeData struct {
 	} `json:"supplemental"`
 }
 
+// ModelNumberingSystems holds the [numbering systems] of CLDR.
+//
+// [numbering systems]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems
+type ModelNumberingSystems struct {
+	Supplemental struct {
+		// NumberingSystems maps numbering systems to their digits, such as
+		// ٠١٢٣٤٥٦٧٨٩ for arab. Algorithmic ones, such as roman, have none.
+		NumberingSystems map[string]struct {
+			Digits string `json:"_digits"`
+			Type   string `json:"_type"`
+		} `json:"numberingSystems"`
+	} `json:"supplemental"`
+}
+
 // ModelDates holds the data of a locale that differs from its [parent locale],
-// such as de for de-CH. That of the root locale und is complete. Digits
-// and Decimal come from the [default numbering system], and the patterns
+// such as de for de-CH. That of the root locale und is complete. The patterns
 // are [date and time formats], [date-time formats], [available formats]
 // and [append items]. Fields holds the names of [calendar fields],
 // and HourFormat and GMTFormat make up the [localized GMT format].
 //
 // [parent locale]: https://www.unicode.org/reports/tr35/#Parent_Locales
-// [default numbering system]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Default_Numbering_System
 // [date and time formats]: https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns
 // [date-time formats]: https://www.unicode.org/reports/tr35/tr35-dates.html#dateTimeFormat
 // [available formats]: https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems
@@ -80,10 +93,11 @@ type ModelTimeData struct {
 // [calendar fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Fields
 // [localized GMT format]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology
 type ModelDates struct {
-	// Digits are the digits of the default numbering system,
-	// such as ٠١٢٣٤٥٦٧٨٩ (Arabic-Indic digits).
-	Digits  string `json:"digits"`
-	Decimal string `json:"decimal"`
+	// NumberingSystems maps default, native, traditional and finance
+	// to numbering systems, such as arab.
+	NumberingSystems map[string]string `json:"numberingSystems"`
+	// Decimals maps numbering systems to their decimal separators.
+	Decimals map[string]string `json:"decimals"`
 	// Months holds the names of the months under 1 to 12.
 	Months ModelContexts `json:"months"`
 	// Days holds the names of the weekdays under sun to sat.
@@ -168,12 +182,16 @@ func generate(path, pkgName string, fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
+	systems, err := gen.ReadJSON[ModelNumberingSystems](fsys, "numberingSystems.json")
+	if err != nil {
+		return err
+	}
 	dates, err := gen.ReadJSON[map[string]ModelDates](fsys, "dates.json")
 	if err != nil {
 		return err
 	}
 	var buffer bytes.Buffer
-	if err := write(&buffer, pkgName, &periods, &timeData, dates); err != nil {
+	if err := write(&buffer, pkgName, &periods, &timeData, &systems, dates); err != nil {
 		return err
 	}
 	return gen.WriteSource(path, buffer.Bytes())
@@ -190,6 +208,7 @@ const (
 // localeData mirrors the localeData of package datetime.
 type localeData struct {
 	date, time         [4]int
+	hourCycles         int // Index in tables.hourCycles.
 	entries            int
 	months             [2][3]int // Format and stand-alone, by width.
 	weekdays           [2][4]int
@@ -199,11 +218,12 @@ type localeData struct {
 	dateTime           int
 	appendItems        int
 	fieldNames         int
-	decimal            int
 	monthNumerals      int
 	zone               int
 	utc                int
 	zero               rune
+	systems            [4]int // Indexes in numberingSystems.
+	decimals           int    // By numberingSystems.symbols.
 }
 
 // names returns the index of the names that appendField of package datetime
@@ -245,6 +265,21 @@ type zone struct {
 
 type offsetFormat struct{ prefix, sep, suffix string }
 
+// numberingSystem mirrors the numberingSystem of package datetime.
+type numberingSystem struct {
+	name    string
+	zero    rune
+	decimal int // Index in localeData.decimals.
+}
+
+// numberingSystems holds the numbering systems of CLDR, sorted by name.
+// symbols lists those with decimal separators in some locale.
+type numberingSystems struct {
+	list    []numberingSystem
+	index   map[string]int
+	symbols []string
+}
+
 // entry mirrors the entry of package datetime.
 type entry struct {
 	skeleton, pattern int
@@ -257,8 +292,10 @@ type tables struct {
 	skeletons       set[string]
 	entries         set[entry]
 	entryLists      nameTable // Of entries, as decimal strings.
-	zones           set[zone]
-	locales         set[localeData]
+	// The time formats by hour cycle and length, as indexes of patterns.
+	hourCycles set[[4][4]int]
+	zones      set[zone]
+	locales    set[localeData]
 }
 
 // set lists items once each, in the order added.
@@ -309,11 +346,32 @@ func (t *nameTable) add(list ...string) int {
 }
 
 func write(
-	b *bytes.Buffer, pkgName string,
-	periods *ModelDayPeriods, timeData *ModelTimeData, dates map[string]ModelDates,
+	b *bytes.Buffer, pkgName string, periods *ModelDayPeriods, timeData *ModelTimeData,
+	systemData *ModelNumberingSystems, dates map[string]ModelDates,
 ) error {
 	if _, ok := dates["und"]; !ok {
 		return errors.New("no dates of the root locale und")
+	}
+	dates = maps.Clone(dates)
+	for k, decimals := range icuDecimals {
+		d, ok := dates[k]
+		if !ok {
+			continue
+		}
+		d.Decimals = maps.Clone(d.Decimals)
+		if d.Decimals == nil {
+			d.Decimals = make(map[string]string)
+		}
+		for s, decimal := range decimals {
+			if _, ok := d.Decimals[s]; !ok {
+				d.Decimals[s] = decimal
+			}
+		}
+		dates[k] = d
+	}
+	systems, err := newNumberingSystems(systemData, dates)
+	if err != nil {
+		return err
 	}
 	// tags maps the tags of the locales to their keys in dates.
 	tags := make(map[string]string, len(dates))
@@ -336,14 +394,14 @@ func write(
 	// The patterns and names of the date and time formats come first,
 	// so that programs without skeletons can leave out the others.
 	for _, tag := range sorted {
-		if _, err := build(tags[tag], resolved, tags, ruleSets, &t, true); err != nil {
+		if _, err := build(tags[tag], resolved, tags, ruleSets, systems, &t, true); err != nil {
 			return fmt.Errorf("%s: %w", tags[tag], err)
 		}
 	}
 	t.names.standard, t.patterns.standard = len(t.names.lists), len(t.patterns.lists)
 	ids := make(map[string]int, len(tags))
 	for _, tag := range sorted {
-		l, err := build(tags[tag], resolved, tags, ruleSets, &t, false)
+		l, err := build(tags[tag], resolved, tags, ruleSets, systems, &t, false)
 		if err != nil {
 			return fmt.Errorf("%s: %w", tags[tag], err)
 		}
@@ -351,9 +409,10 @@ func write(
 	}
 	if t.names.n > 1<<16 || t.patterns.n > 1<<16 || len(t.skeletons.items) > 1<<16 ||
 		len(t.entries.items) > 1<<16 || t.entryLists.n > 1<<16 ||
-		len(t.zones.items) > 1<<16 || len(t.locales.items) > 1<<16 {
+		len(t.hourCycles.items) > 1<<16 || len(t.zones.items) > 1<<16 ||
+		len(t.locales.items) > 1<<16 {
 		return errors.New(
-			"too many names, patterns, entries, zones or locales for uint16")
+			"too many names, patterns, entries, hour cycles, zones or locales for uint16")
 	}
 	hour12, err := hour12Regions(timeData)
 	if err != nil {
@@ -409,6 +468,20 @@ func write(
 	}
 	writef("}\n\n")
 
+	writef("var numberingSystems = [...]numberingSystem{\n")
+	for _, s := range systems.list {
+		writef("{%q, %+q, %d},\n", s.name, s.zero, s.decimal)
+	}
+	writef("}\n\n")
+
+	writef("var hourCycleTimes = [...][4][4]uint16{\n")
+	for _, c := range t.hourCycles.items {
+		writef("{{%d, %d, %d, %d}, {%d, %d, %d, %d}, {%d, %d, %d, %d}, {%d, %d, %d, %d}},\n",
+			c[0][0], c[0][1], c[0][2], c[0][3], c[1][0], c[1][1], c[1][2], c[1][3],
+			c[2][0], c[2][1], c[2][2], c[2][3], c[3][0], c[3][1], c[3][2], c[3][3])
+	}
+	writef("}\n\n")
+
 	writef("var zones = [...]zone{\n")
 	for _, z := range t.zones.items {
 		writef("{prefix: %q, suffix: %q,\n", z.prefix, z.suffix)
@@ -445,11 +518,12 @@ func write(
 			name  string
 			index int
 		}{
+			{"hourCycles", l.hourCycles},
 			{"entries", l.entries},
 			{"dateTime", l.dateTime},
 			{"appendItems", l.appendItems},
 			{"fieldNames", l.fieldNames},
-			{"decimal", l.decimal},
+			{"decimals", l.decimals},
 			{"monthNumerals", l.monthNumerals},
 			{"utc", l.utc},
 		} {
@@ -457,7 +531,8 @@ func write(
 				writef("%s: %d, ", f.name, f.index)
 			}
 		}
-		writef("\nzone: %d, zero: %+q,\n},\n", l.zone, l.zero)
+		writef("\nzone: %d, zero: %+q, systems: [4]uint8{%d, %d, %d, %d},\n},\n",
+			l.zone, l.zero, l.systems[0], l.systems[1], l.systems[2], l.systems[3])
 	}
 	writef("}\n\n")
 
@@ -621,8 +696,8 @@ func resolve(own map[string]ModelDates, tags map[string]string) map[string]Model
 
 // inherit sets the data that d lacks to that of its parent p.
 func (d *ModelDates) inherit(p ModelDates) {
-	d.Digits = cmp.Or(d.Digits, p.Digits)
-	d.Decimal = cmp.Or(d.Decimal, p.Decimal)
+	inherit(&d.NumberingSystems, p.NumberingSystems)
+	inherit(&d.Decimals, p.Decimals)
 	d.Months.inherit(p.Months)
 	d.Days.inherit(p.Days)
 	d.DayPeriods.inherit(p.DayPeriods)
@@ -726,14 +801,16 @@ var (
 // of the date and time formats and the names that they use.
 func build(
 	k string, resolved map[string]ModelDates, tags map[string]string,
-	ruleSets map[string]map[string]ModelDayPeriodRule, t *tables, standard bool,
+	ruleSets map[string]map[string]ModelDayPeriodRule, systems *numberingSystems,
+	t *tables, standard bool,
 ) (localeData, error) {
 	d := resolved[k]
-	zero, err := zeroDigit(d.Digits)
-	if err != nil {
+	var l localeData
+	var err error
+	if l.systems, err = systems.of(&d); err != nil {
 		return localeData{}, err
 	}
-	l := localeData{zero: zero}
+	l.zero = systems.list[l.systems[0]].zero
 	// used holds the lists of names that the date and time formats use.
 	used := make(map[*int]bool)
 	// romanMonths stays nil if no pattern has numeric months.
@@ -773,6 +850,27 @@ func build(
 			kind.patterns[i] = t.patterns.add(p.Value)
 		}
 	}
+	times, err := hourCycleTimes(k, resolved, tags)
+	if err != nil {
+		return localeData{}, err
+	}
+	var cycles [4][4]int
+	for c, patterns := range times {
+		for i, p := range patterns {
+			fields, err := checkPattern(p)
+			if err != nil {
+				return localeData{}, fmt.Errorf("%s time format %q of hour field %c: %w",
+					lengths[i], p, hourCycles[c], err)
+			}
+			for _, f := range fields {
+				if list := l.names(f); list != nil {
+					used[list] = true
+				}
+			}
+			cycles[c][i] = t.patterns.add(p)
+		}
+	}
+	l.hourCycles = t.hourCycles.add(cycles)
 	if romanMonths != nil && *romanMonths {
 		l.monthNumerals = t.names.add(romanLower...)
 	}
@@ -782,6 +880,10 @@ func build(
 		}
 	}
 
+	decimals := make(map[string]string, len(systems.symbols))
+	for _, s := range systems.symbols {
+		decimals[s] = decimal(&d, s)
+	}
 	months, days := monthKeys(), weekdays[:]
 	ampm, eras := []string{"am", "pm"}, []string{"0", "1"}
 	for _, list := range [...]struct {
@@ -811,7 +913,7 @@ func build(
 		{"eras", d.Eras.Wide, eras, &l.eras[wide]},
 		{"eras", d.Eras.Narrow, eras, &l.eras[narrow]},
 		{"date-time formats", d.DateTimeFormats, lengths[:], &l.dateTime},
-		{"decimal", map[string]string{"": d.Decimal}, []string{""}, &l.decimal},
+		{"decimal separators", decimals, systems.symbols, &l.decimals},
 	} {
 		names := make([]string, len(list.keys))
 		for i, key := range list.keys {
@@ -823,12 +925,7 @@ func build(
 		add(list.index, names...)
 	}
 
-	items := make([]string, len(appendKeys))
-	fieldNames := make([]string, len(fieldKeys))
-	for i := range items {
-		items[i] = cmp.Or(d.AppendItems[appendKeys[i]], "{0} ├{2}: {1}┤")
-		fieldNames[i] = cmp.Or(d.Fields[fieldKeys[i]], "F"+strconv.Itoa(i))
-	}
+	items, fieldNames := fieldItems(&d)
 	add(&l.appendItems, items...)
 	add(&l.fieldNames, fieldNames...)
 
@@ -852,7 +949,7 @@ func build(
 		return l, nil
 	}
 
-	entries, err := patternMap(k, resolved, tags)
+	entries, err := patternMap(k, resolved, tags, true)
 	if err != nil {
 		return localeData{}, err
 	}
@@ -874,6 +971,17 @@ func build(
 	return l, nil
 }
 
+// fieldItems returns the append items and field names of d, by field.
+func fieldItems(d *ModelDates) (items, names []string) {
+	items = make([]string, len(appendKeys))
+	names = make([]string, len(fieldKeys))
+	for i := range items {
+		items[i] = cmp.Or(d.AppendItems[appendKeys[i]], "{0} ├{2}: {1}┤")
+		names[i] = cmp.Or(d.Fields[fieldKeys[i]], "F"+strconv.Itoa(i))
+	}
+	return items, names
+}
+
 // monthKeys returns the keys of the months, 1 to 12.
 func monthKeys() []string {
 	keys := make([]string, 12)
@@ -883,9 +991,80 @@ func monthKeys() []string {
 	return keys
 }
 
-// zeroDigit returns the zero of digits, which must be 10 consecutive code points.
+// icuDecimals holds the decimal separators, by locale and numbering system,
+// that ICU has from the CLDR XML and cldr-json lacks. It leaves out oc-ES,
+// for which ICU 79 has "." in 44 numbering systems besides latn.
+var icuDecimals = map[string]map[string]string{
+	"und":     {"arab": "٫", "arabext": "٫"},
+	"az":      {"arabext": ","},
+	"ha":      {"arab": ".", "arabext": "."},
+	"mn":      {"mong": ","},
+	"ms":      {"arabext": "."},
+	"no":      {"arabext": ","},
+	"pa":      {"arab": "."},
+	"sd":      {"arabext": "."},
+	"sd-Deva": {"arabext": "."},
+	"sv":      {"arabext": ","},
+	"ur":      {"arab": "،"},
+}
+
+// hanidec holds the digits of hanidec, the only numbering system whose digits
+// aren't consecutive code points. Package datetime knows them by their 0.
+const hanidec = "〇一二三四五六七八九"
+
+// newNumberingSystems returns the numbering systems of data. Algorithmic ones,
+// such as roman, get the digits of latn.
+func newNumberingSystems(
+	data *ModelNumberingSystems, dates map[string]ModelDates,
+) (*numberingSystems, error) {
+	symbols := make(map[string]bool)
+	for _, d := range dates {
+		for s := range d.Decimals {
+			symbols[s] = true
+		}
+	}
+	if !symbols["latn"] {
+		return nil, errors.New("no decimal separators of latn")
+	}
+	systems := &numberingSystems{
+		index:   make(map[string]int),
+		symbols: slices.Sorted(maps.Keys(symbols)),
+	}
+	all := data.Supplemental.NumberingSystems
+	for _, name := range slices.Sorted(maps.Keys(all)) {
+		s := numberingSystem{name: name, zero: '0'}
+		if all[name].Type == "numeric" {
+			var err error
+			if s.zero, err = zeroDigit(all[name].Digits); err != nil {
+				return nil, fmt.Errorf("numbering system %s: %w", name, err)
+			}
+		}
+		i, ok := slices.BinarySearch(systems.symbols, name)
+		if !ok {
+			i, _ = slices.BinarySearch(systems.symbols, "latn")
+		}
+		s.decimal = i
+		systems.index[name] = len(systems.list)
+		systems.list = append(systems.list, s)
+	}
+	for s := range symbols {
+		if _, ok := systems.index[s]; !ok {
+			return nil, fmt.Errorf("decimal separator of unknown numbering system %s", s)
+		}
+	}
+	if len(systems.list) > 1<<8 || len(systems.symbols) > 1<<8 {
+		return nil, errors.New("too many numbering systems for uint8")
+	}
+	return systems, nil
+}
+
+// zeroDigit returns the zero of digits, which must be 10 consecutive code points
+// or [hanidec].
 func zeroDigit(digits string) (rune, error) {
 	zero, _ := utf8.DecodeRuneInString(digits)
+	if digits == hanidec {
+		return zero, nil
+	}
 	i := 0
 	for _, r := range digits {
 		if r != zero+rune(i) {
@@ -898,6 +1077,32 @@ func zeroDigit(digits string) (rune, error) {
 		return 0, fmt.Errorf("digits %q aren't 10 consecutive code points", digits)
 	}
 	return zero, nil
+}
+
+// decimal returns the decimal separator of d in the numbering system s.
+// As in ICU, numbering systems without one use that of latn.
+func decimal(d *ModelDates, s string) string {
+	return cmp.Or(d.Decimals[s], d.Decimals["latn"])
+}
+
+// of returns the indexes of the default, native, traditional and finance numbering
+// systems of d. As in ICU, traditional falls back to native, and native and finance
+// to default.
+func (systems *numberingSystems) of(d *ModelDates) ([4]int, error) {
+	names := d.NumberingSystems
+	def := names["default"]
+	native := cmp.Or(names["native"], def)
+	var indexes [4]int
+	for i, name := range [...]string{
+		def, native, cmp.Or(names["traditional"], native), cmp.Or(names["finance"], def),
+	} {
+		j, ok := systems.index[name]
+		if !ok {
+			return indexes, fmt.Errorf("unknown numbering system %q", name)
+		}
+		indexes[i] = j
+	}
+	return indexes, nil
 }
 
 // numbers reports whether the numbering systems s of a pattern put its numeric

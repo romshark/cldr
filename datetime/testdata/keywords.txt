@@ -1,0 +1,2153 @@
+# The formats of tags with the keywords hc and nu in ICU 79.1, from CLDR 49.0:
+#
+#	/tmp/keywords > keywords.txt
+#
+# Lines of kind time hold a tag with hc and its 4 time formats,
+# from full to short. A tag leaves out lines equal to its parent's
+# by truncation.
+#
+# Lines of kind skeleton hold a tag, a skeleton, its pattern, and the times
+# 2026-12-05T15:04:05.678-03:30 and 2027-01-04T00:08:07.009+01:00 in it.
+#
+# Lines of kind digits hold a tag with nu and the first of those times
+# in its short date and full time formats and in the skeleton HmsSSS.
+# Algorithmic numbering systems, such as roman, have none. With latn,
+# native, traditio and finance, a tag leaves out lines equal to its
+# parent's by truncation. Other numbering systems have lines in en,
+# in some locales for arab and arabext, and where a decimal separator
+# differs from the parent's.
+time	und-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	af-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	agq-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ak-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	am-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	a K:mm:ss	a K:mm
+time	as-u-hc-h11	a K:mm:ss zzzz	a K:mm:ss z	a K:mm:ss	a K:mm
+time	asa-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ast-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	az-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	az-Cyrl-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ba-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	bas-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	be-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	bem-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	bez-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	bg-u-hc-h11	K:mm:ss 'ч'. a zzzz	K:mm:ss 'ч'. a z	K:mm:ss 'ч'. a	K:mm 'ч'. a
+time	blo-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	br-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ca-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ceb-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	cgg-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	cs-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	cv-u-hc-h11	a K:mm:ss (zzzz)	a K:mm:ss (z)	a K:mm:ss	a K:mm
+time	cy-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	da-u-hc-h11	K.mm.ss a zzzz	K.mm.ss a z	K.mm.ss a	K.mm a
+time	dav-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	de-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	dje-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	dsb-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	dua-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	dyo-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ebu-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ee-u-hc-h11	a 'ga' K:mm:ss 'le' zzzz	a 'ga' K:mm:ss 'le' z	a 'ga' K:mm:ss	a 'ga' K:mm
+time	el-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	en-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	en-DK-u-hc-h11	K.mm.ss a zzzz	K.mm.ss a z	K.mm.ss a	K.mm a
+time	en-FI-u-hc-h11	K.mm.ss a zzzz	K.mm.ss a z	K.mm.ss a	K.mm a
+time	en-ID-u-hc-h11	K.mm.ss. a zzzz	K.mm.ss. a z	K.mm.ss a	K.mm a
+time	eo-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	es-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	es-AR-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	KK:mm:ss	K:mm a
+time	et-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	eu-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ewo-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	fi-u-hc-h11	K.mm.ss a zzzz	K.mm.ss a z	K.mm.ss a	K.mm a
+time	fil-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	fo-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	fr-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	fr-CA-u-hc-h11	K 'h' mm 'min' ss 's' a zzzz	K 'h' mm 'min' ss 's' a z	K 'h' mm 'min' ss 's' a	K 'h' mm a
+time	fr-CM-u-hc-h11	K:mm:ss zzzz	K:mm:ss z	K:mm:ss	K:mm
+time	fy-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ga-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	gd-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mma
+time	gl-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	guz-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ha-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	haw-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	hi-Latn-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	hr-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	KK:mm:ss a	KK:mm a
+time	hsb-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	hu-u-hc-h11	a K:mm:ss zzzz	a K:mm:ss z	a K:mm:ss	a K:mm
+time	ia-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	id-u-hc-h11	K.mm.ss. a zzzz	K.mm.ss. a z	K.mm.ss a	K.mm a
+time	ii-u-hc-h11	zzzz aK:mm:ss	z aK:mm:ss	aK:mm:ss	aK:mm
+time	is-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	it-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ja-u-hc-h11	aK:mm:ss zzzz	aK:mm:ss z	aK:mm:ss	aK:mm
+time	jmc-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	jv-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	kam-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	kde-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	kea-u-hc-h11	K:mm:ss a (zzzz)	K:mm:ss a (z)	K:mm:ss a	K:mm a
+time	kgp-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ki-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	kk-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	kk-Arab-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	kln-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ko-u-hc-h11	a K:mm:ss zzzz	a K:mm:ss z	a K:mm:ss	a K:mm
+time	kok-u-hc-h11	a K:mm:ss zzzz	a K:mm:ss z	a K:mm:ss	a K:mm
+time	ks-Deva-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ksb-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ksf-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ksh-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ku-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ky-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	lag-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	lb-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	lg-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	lij-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ln-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	lt-u-hc-h11	KK:mm:ss a; zzzz	KK:mm:ss a; z	KK:mm:ss a	KK:mm a
+time	lu-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	luo-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	luy-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	lv-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	mas-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	mer-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	mg-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	mgh-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	mi-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	mk-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ml-u-hc-h11	zzzz K:mm:ss a	z K:mm:ss a	K:mm:ss a	K:mm a
+time	mn-u-hc-h11	K:mm:ss a (zzzz)	K:mm:ss a (z)	K:mm:ss a	K:mm a
+time	ms-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ms-ID-u-hc-h11	K.mm.ss. a zzzz	K.mm.ss. a z	K.mm.ss a	K.mm a
+time	mt-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	mua-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	my-u-hc-h11	zzzz a K:mm:ss	z a K:mm:ss	a K:mm:ss	a K:mm
+time	naq-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	nb-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	nd-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	nds-u-hc-h11	'Klock' K.mm:ss a zzzz	'Klock' K.mm:ss a z	'Klock' K.mm:ss a	'Kl'. K.mm a
+time	nmg-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	nn-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	no-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	nso-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	nus-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	nyn-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	oc-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K'h'mm:ss a	K'h'mm a
+time	om-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	os-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	pcm-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	pl-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	pms-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	prg-u-hc-h11	K:mm:ss a; zzzz	K:mm:ss a; z	K:mm:ss a	K:mm a
+time	pt-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	qu-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	rm-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	rn-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ro-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	rof-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	ru-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	rwk-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	sah-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	saq-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	sbp-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	scn-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	se-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	si-u-hc-h11	zzzz a K:mm:ss	z a K:mm:ss	a K:mm:ss	a K:mm
+time	sk-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	sl-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	smn-u-hc-h11	K.mm.ss a zzzz	K.mm.ss a z	K.mm.ss a	K.mm a
+time	sn-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	so-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	sq-u-hc-h11	K:mm:ss a, zzzz	K:mm:ss a, z	K:mm:ss a	K:mm a
+time	sr-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	st-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	su-u-hc-h11	K.mm.ss a zzzz	K.mm.ss a z	K.mm.ss a	K.mm a
+time	sv-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	sv-FI-u-hc-h11	K.mm.ss a zzzz	K.mm.ss a z	K.mm.ss a	K.mm a
+time	sw-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	teo-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	tg-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	tk-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	tn-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	to-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	tok-u-hc-h11	#K:mm:ss a 'lon' zzzz	#K:mm:ss a 'lon' z	#K:mm:ss a	#K:mm a
+time	tr-u-hc-h11	a K:mm:ss zzzz	a K:mm:ss z	a K:mm:ss	a K:mm
+time	tt-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	twq-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	tzm-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	uk-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	uz-u-hc-h11	K:mm:ss a (zzzz)	K:mm:ss a (z)	K:mm:ss a	K:mm a
+time	uz-Arab-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	vai-Latn-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	vec-u-hc-h11	K:mm:ss a (zzzz)	K:mm:ss a (z)	K:mm:ss a	K:mm a
+time	vi-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	vun-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	wae-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	wo-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	xh-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	xog-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	yav-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	yo-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	yrl-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	yue-u-hc-h11	aK:mm:ss [zzzz]	aK:mm:ss [z]	aK:mm:ss	aK:mm
+time	za-u-hc-h11	zzzz a K:mm:ss	z a K:mm:ss	a K:mm:ss	a K:mm
+time	zh-u-hc-h11	zzzzaK:mm:ss	zaK:mm:ss	aK:mm:ss	aK:mm
+time	zh-Hant-u-hc-h11	aK:mm:ss [zzzz]	aK:mm:ss [z]	aK:mm:ss	aK:mm
+time	zu-u-hc-h11	K:mm:ss a zzzz	K:mm:ss a z	K:mm:ss a	K:mm a
+time	und-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	af-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	agq-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ak-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	am-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	a h:mm:ss	a h:mm
+time	as-u-hc-h12	a h:mm:ss zzzz	a h:mm:ss z	a h:mm:ss	a h:mm
+time	asa-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ast-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	az-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	az-Cyrl-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ba-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	bas-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	be-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	bem-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	bez-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	bg-u-hc-h12	h:mm:ss 'ч'. a zzzz	h:mm:ss 'ч'. a z	h:mm:ss 'ч'. a	h:mm 'ч'. a
+time	blo-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	br-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ca-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ceb-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	cgg-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	cs-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	cv-u-hc-h12	a h:mm:ss (zzzz)	a h:mm:ss (z)	a h:mm:ss	a h:mm
+time	cy-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	da-u-hc-h12	h.mm.ss a zzzz	h.mm.ss a z	h.mm.ss a	h.mm a
+time	dav-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	de-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	dje-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	dsb-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	dua-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	dyo-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ebu-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ee-u-hc-h12	a 'ga' h:mm:ss 'le' zzzz	a 'ga' h:mm:ss 'le' z	a 'ga' h:mm:ss	a 'ga' h:mm
+time	el-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	en-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	en-DK-u-hc-h12	h.mm.ss a zzzz	h.mm.ss a z	h.mm.ss a	h.mm a
+time	en-FI-u-hc-h12	h.mm.ss a zzzz	h.mm.ss a z	h.mm.ss a	h.mm a
+time	en-ID-u-hc-h12	h.mm.ss. a zzzz	h.mm.ss. a z	h.mm.ss a	h.mm a
+time	eo-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	es-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	es-AR-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	hh:mm:ss	h:mm a
+time	et-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	eu-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ewo-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	fi-u-hc-h12	h.mm.ss a zzzz	h.mm.ss a z	h.mm.ss a	h.mm a
+time	fil-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	fo-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	fr-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	fr-CA-u-hc-h12	h 'h' mm 'min' ss 's' a zzzz	h 'h' mm 'min' ss 's' a z	h 'h' mm 'min' ss 's' a	h 'h' mm a
+time	fr-CM-u-hc-h12	h:mm:ss zzzz	h:mm:ss z	h:mm:ss	h:mm
+time	fy-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ga-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	gd-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mma
+time	gl-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	guz-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ha-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	haw-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	hi-Latn-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	hr-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	hh:mm:ss a	hh:mm a
+time	hsb-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	hu-u-hc-h12	a h:mm:ss zzzz	a h:mm:ss z	a h:mm:ss	a h:mm
+time	ia-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	id-u-hc-h12	h.mm.ss. a zzzz	h.mm.ss. a z	h.mm.ss a	h.mm a
+time	ii-u-hc-h12	zzzz ah:mm:ss	z ah:mm:ss	ah:mm:ss	ah:mm
+time	is-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	it-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ja-u-hc-h12	ah:mm:ss zzzz	ah:mm:ss z	ah:mm:ss	ah:mm
+time	jmc-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	jv-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	kam-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	kde-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	kea-u-hc-h12	h:mm:ss a (zzzz)	h:mm:ss a (z)	h:mm:ss a	h:mm a
+time	kgp-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ki-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	kk-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	kk-Arab-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	kln-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ko-u-hc-h12	a h:mm:ss zzzz	a h:mm:ss z	a h:mm:ss	a h:mm
+time	kok-u-hc-h12	a h:mm:ss zzzz	a h:mm:ss z	a h:mm:ss	a h:mm
+time	ks-Deva-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ksb-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ksf-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ksh-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ku-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ky-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	lag-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	lb-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	lg-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	lij-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ln-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	lt-u-hc-h12	hh:mm:ss a; zzzz	hh:mm:ss a; z	hh:mm:ss a	hh:mm a
+time	lu-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	luo-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	luy-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	lv-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	mas-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	mer-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	mg-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	mgh-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	mi-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	mk-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ml-u-hc-h12	zzzz h:mm:ss a	z h:mm:ss a	h:mm:ss a	h:mm a
+time	mn-u-hc-h12	h:mm:ss a (zzzz)	h:mm:ss a (z)	h:mm:ss a	h:mm a
+time	ms-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ms-ID-u-hc-h12	h.mm.ss. a zzzz	h.mm.ss. a z	h.mm.ss a	h.mm a
+time	mt-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	mua-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	my-u-hc-h12	zzzz a h:mm:ss	z a h:mm:ss	a h:mm:ss	a h:mm
+time	naq-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	nb-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	nd-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	nds-u-hc-h12	'Klock' h.mm:ss a zzzz	'Klock' h.mm:ss a z	'Klock' h.mm:ss a	'Kl'. h.mm a
+time	nmg-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	nn-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	no-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	nso-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	nus-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	nyn-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	oc-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h'h'mm:ss a	h'h'mm a
+time	om-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	os-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	pcm-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	pl-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	pms-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	prg-u-hc-h12	h:mm:ss a; zzzz	h:mm:ss a; z	h:mm:ss a	h:mm a
+time	pt-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	qu-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	rm-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	rn-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ro-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	rof-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	ru-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	rwk-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	sah-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	saq-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	sbp-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	scn-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	se-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	si-u-hc-h12	zzzz a h:mm:ss	z a h:mm:ss	a h:mm:ss	a h:mm
+time	sk-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	sl-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	smn-u-hc-h12	h.mm.ss a zzzz	h.mm.ss a z	h.mm.ss a	h.mm a
+time	sn-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	so-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	sq-u-hc-h12	h:mm:ss a, zzzz	h:mm:ss a, z	h:mm:ss a	h:mm a
+time	sr-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	st-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	su-u-hc-h12	h.mm.ss a zzzz	h.mm.ss a z	h.mm.ss a	h.mm a
+time	sv-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	sv-FI-u-hc-h12	h.mm.ss a zzzz	h.mm.ss a z	h.mm.ss a	h.mm a
+time	sw-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	teo-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	tg-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	tk-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	tn-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	to-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	tok-u-hc-h12	#h:mm:ss a 'lon' zzzz	#h:mm:ss a 'lon' z	#h:mm:ss a	#h:mm a
+time	tr-u-hc-h12	a h:mm:ss zzzz	a h:mm:ss z	a h:mm:ss	a h:mm
+time	tt-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	twq-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	tzm-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	uk-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	uz-u-hc-h12	h:mm:ss a (zzzz)	h:mm:ss a (z)	h:mm:ss a	h:mm a
+time	uz-Arab-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	vai-Latn-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	vec-u-hc-h12	h:mm:ss a (zzzz)	h:mm:ss a (z)	h:mm:ss a	h:mm a
+time	vi-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	vun-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	wae-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	wo-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	xh-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	xog-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	yav-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	yo-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	yrl-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	yue-u-hc-h12	ah:mm:ss [zzzz]	ah:mm:ss [z]	ah:mm:ss	ah:mm
+time	za-u-hc-h12	zzzz a h:mm:ss	z a h:mm:ss	a h:mm:ss	a h:mm
+time	zh-u-hc-h12	zzzzah:mm:ss	zah:mm:ss	ah:mm:ss	ah:mm
+time	zh-Hant-u-hc-h12	ah:mm:ss [zzzz]	ah:mm:ss [z]	ah:mm:ss	ah:mm
+time	zu-u-hc-h12	h:mm:ss a zzzz	h:mm:ss a z	h:mm:ss a	h:mm a
+time	und-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	bg-u-hc-h23	HH:mm:ss 'ч'. zzzz	HH:mm:ss 'ч'. z	HH:mm:ss 'ч'.	HH:mm 'ч'.
+time	ca-u-hc-h23	H:mm:ss zzzz	H:mm:ss z	H:mm:ss	H:mm
+time	cs-u-hc-h23	H:mm:ss zzzz	H:mm:ss z	H:mm:ss	H:mm
+time	cv-u-hc-h23	HH:mm:ss (zzzz)	HH:mm:ss (z)	HH:mm:ss	HH:mm
+time	da-u-hc-h23	HH.mm.ss zzzz	HH.mm.ss z	HH.mm.ss	HH.mm
+time	dsb-u-hc-h23	H:mm:ss zzzz	H:mm:ss z	H:mm:ss	'zeg'. H:mm
+time	ee-u-hc-h23	'ga' HH:mm:ss 'le' zzzz	'ga' HH:mm:ss 'le' z	HH:mm:ss	HH:mm
+time	el-u-hc-h23	HH:mm:ss (zzzz)	HH:mm:ss (zzzz)	HH:mm:ss	HH:mm
+time	en-DK-u-hc-h23	HH.mm.ss zzzz	HH.mm.ss z	HH.mm.ss	HH.mm
+time	en-FI-u-hc-h23	H.mm.ss zzzz	H.mm.ss z	H.mm.ss	H.mm
+time	en-ID-u-hc-h23	HH.mm.ss zzzz	HH.mm.ss z	HH.mm.ss	HH.mm
+time	en-IL-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	H:mm:ss	H:mm
+time	en-JP-u-hc-h23	H:mm:ss zzzz	H:mm:ss z	H:mm:ss	H:mm
+time	es-u-hc-h23	H:mm:ss zzzz	H:mm:ss z	H:mm:ss	H:mm
+time	es-419-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-AR-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-BO-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-BR-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-BZ-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-CL-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-CO-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	H:mm:ss	H:mm
+time	es-CR-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-CU-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-DO-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-EC-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-GT-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-HN-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-MX-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-NI-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-PA-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-PE-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-PR-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-PY-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-SV-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-US-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-UY-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	es-VE-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	fa-u-hc-h23	H:mm:ss zzzz	H:mm:ss z	H:mm:ss	H:mm
+time	fa-AF-u-hc-h23	H:mm:ss zzzz	H:mm:ss z	HH:mm:ss	HH:mm
+time	fi-u-hc-h23	H.mm.ss zzzz	H.mm.ss z	H.mm.ss	H.mm
+time	fr-CA-u-hc-h23	HH 'h' mm 'min' ss 's' zzzz	HH 'h' mm 'min' ss 's' z	HH 'h' mm 'min' ss 's'	HH 'h' mm
+time	fur-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	H:mm
+time	gl-u-hc-h23	HH:mm:ss, zzzz	HH:mm:ss, z	HH:mm:ss	HH:mm
+time	he-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	H:mm:ss	H:mm
+time	hsb-u-hc-h23	H:mm:ss zzzz	H:mm:ss z	H:mm:ss	H:mm 'hodź'.
+time	hu-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	H:mm:ss	H:mm
+time	hy-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	H:mm:ss	H:mm
+time	id-u-hc-h23	HH.mm.ss zzzz	HH.mm.ss z	HH.mm.ss	HH.mm
+time	ii-u-hc-h23	zzzz HH:mm:ss	z HH:mm:ss	HH:mm:ss	HH:mm
+time	is-u-hc-h23	zzzz – HH:mm:ss	z – HH:mm:ss	HH:mm:ss	HH:mm
+time	ja-u-hc-h23	H:mm:ss zzzz	H:mm:ss z	H:mm:ss	H:mm
+time	kea-u-hc-h23	HH:mm:ss (zzzz)	HH:mm:ss (z)	HH:mm:ss	HH:mm
+time	ki-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	ksh-u-hc-h23	H:mm:ss a zzzz	H:mm:ss a z	H:mm:ss	H:mm
+time	lt-u-hc-h23	HH:mm:ss; zzzz	HH:mm:ss; z	HH:mm:ss	HH:mm
+time	ml-u-hc-h23	zzzz HH:mm:ss	z HH:mm:ss	HH:mm:ss	HH:mm
+time	mn-u-hc-h23	HH:mm:ss (zzzz)	HH:mm:ss (z)	HH:mm:ss	HH:mm
+time	mr-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	H:mm:ss	H:mm
+time	ms-ID-u-hc-h23	HH.mm.ss zzzz	HH.mm.ss z	HH.mm.ss	HH.mm
+time	my-u-hc-h23	zzzz HH:mm:ss	z HH:mm:ss	HH:mm:ss	HH:mm
+time	nds-u-hc-h23	'Klock' H.mm:ss zzzz	'Klock' H.mm:ss z	'Klock' H.mm:ss	'Kl'. H.mm
+time	oc-u-hc-h23	HH'h'mm ss 'seg'. zzzz	HH'h'mm ss 'seg'. z	HH'h'mm ss 'seg'.	HH'h'mm
+time	prg-u-hc-h23	HH:mm:ss; zzzz	HH:mm:ss; z	HH:mm:ss	HH:mm
+time	si-u-hc-h23	zzzz HH:mm:ss	z HH:mm:ss	HH:mm:ss	HH:mm
+time	sk-u-hc-h23	H:mm:ss zzzz	H:mm:ss z	H:mm:ss	H:mm
+time	smn-u-hc-h23	H.mm.ss zzzz	H.mm.ss z	H.mm.ss	H.mm
+time	sq-u-hc-h23	HH:mm:ss, zzzz	HH:mm:ss, z	HH:mm:ss	HH:mm
+time	su-u-hc-h23	HH.mm.ss zzzz	HH.mm.ss z	HH.mm.ss	HH.mm
+time	sv-FI-u-hc-h23	HH.mm.ss zzzz	HH.mm.ss z	HH.mm.ss	HH.mm
+time	th-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm น.
+time	tok-u-hc-h23	#HH:mm:ss 'lon' zzzz	#HH:mm:ss 'lon' z	#HH:mm:ss	#HH:mm
+time	uz-u-hc-h23	HH:mm:ss (zzzz)	HH:mm:ss (z)	HH:mm:ss	HH:mm
+time	uz-Arab-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	HH:mm
+time	vec-u-hc-h23	HH:mm:ss (zzzz)	HH:mm:ss (z)	HH:mm:ss	HH:mm
+time	vi-u-hc-h23	HH:mm:ss zzzz	HH:mm:ss z	HH:mm:ss	H:mm
+time	yue-u-hc-h23	HH:mm:ss [zzzz]	HH:mm:ss [z]	HH:mm:ss	HH:mm
+time	za-u-hc-h23	zzzz HH:mm:ss	z HH:mm:ss	HH:mm:ss	HH:mm
+time	zh-u-hc-h23	zzzzHH:mm:ss	zHH:mm:ss	HH:mm:ss	HH:mm
+time	zh-Hant-u-hc-h23	HH:mm:ss [zzzz]	HH:mm:ss [z]	HH:mm:ss	HH:mm
+time	und-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	bg-u-hc-h24	kk:mm:ss 'ч'. zzzz	kk:mm:ss 'ч'. z	kk:mm:ss 'ч'.	kk:mm 'ч'.
+time	ca-u-hc-h24	k:mm:ss zzzz	k:mm:ss z	k:mm:ss	k:mm
+time	cs-u-hc-h24	k:mm:ss zzzz	k:mm:ss z	k:mm:ss	k:mm
+time	cv-u-hc-h24	kk:mm:ss (zzzz)	kk:mm:ss (z)	kk:mm:ss	kk:mm
+time	da-u-hc-h24	kk.mm.ss zzzz	kk.mm.ss z	kk.mm.ss	kk.mm
+time	dsb-u-hc-h24	k:mm:ss zzzz	k:mm:ss z	k:mm:ss	'zeg'. k:mm
+time	ee-u-hc-h24	'ga' kk:mm:ss 'le' zzzz	'ga' kk:mm:ss 'le' z	kk:mm:ss	kk:mm
+time	el-u-hc-h24	kk:mm:ss (zzzz)	kk:mm:ss (zzzz)	kk:mm:ss	kk:mm
+time	en-DK-u-hc-h24	kk.mm.ss zzzz	kk.mm.ss z	kk.mm.ss	kk.mm
+time	en-FI-u-hc-h24	k.mm.ss zzzz	k.mm.ss z	k.mm.ss	k.mm
+time	en-ID-u-hc-h24	kk.mm.ss zzzz	kk.mm.ss z	kk.mm.ss	kk.mm
+time	en-IL-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	k:mm:ss	k:mm
+time	en-JP-u-hc-h24	k:mm:ss zzzz	k:mm:ss z	k:mm:ss	k:mm
+time	es-u-hc-h24	k:mm:ss zzzz	k:mm:ss z	k:mm:ss	k:mm
+time	es-419-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-AR-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-BO-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-BR-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-BZ-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-CL-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-CO-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	k:mm:ss	k:mm
+time	es-CR-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-CU-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-DO-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-EC-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-GT-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-HN-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-MX-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-NI-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-PA-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-PE-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-PR-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-PY-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-SV-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-US-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-UY-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	es-VE-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	fa-u-hc-h24	k:mm:ss zzzz	k:mm:ss z	k:mm:ss	k:mm
+time	fa-AF-u-hc-h24	k:mm:ss zzzz	k:mm:ss z	kk:mm:ss	kk:mm
+time	fi-u-hc-h24	k.mm.ss zzzz	k.mm.ss z	k.mm.ss	k.mm
+time	fr-CA-u-hc-h24	kk 'h' mm 'min' ss 's' zzzz	kk 'h' mm 'min' ss 's' z	kk 'h' mm 'min' ss 's'	kk 'h' mm
+time	fur-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	k:mm
+time	gl-u-hc-h24	kk:mm:ss, zzzz	kk:mm:ss, z	kk:mm:ss	kk:mm
+time	he-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	k:mm:ss	k:mm
+time	hsb-u-hc-h24	k:mm:ss zzzz	k:mm:ss z	k:mm:ss	k:mm 'hodź'.
+time	hu-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	k:mm:ss	k:mm
+time	hy-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	k:mm:ss	k:mm
+time	id-u-hc-h24	kk.mm.ss zzzz	kk.mm.ss z	kk.mm.ss	kk.mm
+time	ii-u-hc-h24	zzzz kk:mm:ss	z kk:mm:ss	kk:mm:ss	kk:mm
+time	is-u-hc-h24	zzzz – kk:mm:ss	z – kk:mm:ss	kk:mm:ss	kk:mm
+time	ja-u-hc-h24	k:mm:ss zzzz	k:mm:ss z	k:mm:ss	k:mm
+time	kea-u-hc-h24	kk:mm:ss (zzzz)	kk:mm:ss (z)	kk:mm:ss	kk:mm
+time	ki-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	ksh-u-hc-h24	k:mm:ss a zzzz	k:mm:ss a z	k:mm:ss	k:mm
+time	lt-u-hc-h24	kk:mm:ss; zzzz	kk:mm:ss; z	kk:mm:ss	kk:mm
+time	ml-u-hc-h24	zzzz kk:mm:ss	z kk:mm:ss	kk:mm:ss	kk:mm
+time	mn-u-hc-h24	kk:mm:ss (zzzz)	kk:mm:ss (z)	kk:mm:ss	kk:mm
+time	mr-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	k:mm:ss	k:mm
+time	ms-ID-u-hc-h24	kk.mm.ss zzzz	kk.mm.ss z	kk.mm.ss	kk.mm
+time	my-u-hc-h24	zzzz kk:mm:ss	z kk:mm:ss	kk:mm:ss	kk:mm
+time	nds-u-hc-h24	'Klock' k.mm:ss zzzz	'Klock' k.mm:ss z	'Klock' k.mm:ss	'Kl'. k.mm
+time	oc-u-hc-h24	kk'h'mm ss 'seg'. zzzz	kk'h'mm ss 'seg'. z	kk'h'mm ss 'seg'.	kk'h'mm
+time	prg-u-hc-h24	kk:mm:ss; zzzz	kk:mm:ss; z	kk:mm:ss	kk:mm
+time	si-u-hc-h24	zzzz kk:mm:ss	z kk:mm:ss	kk:mm:ss	kk:mm
+time	sk-u-hc-h24	k:mm:ss zzzz	k:mm:ss z	k:mm:ss	k:mm
+time	smn-u-hc-h24	k.mm.ss zzzz	k.mm.ss z	k.mm.ss	k.mm
+time	sq-u-hc-h24	kk:mm:ss, zzzz	kk:mm:ss, z	kk:mm:ss	kk:mm
+time	su-u-hc-h24	kk.mm.ss zzzz	kk.mm.ss z	kk.mm.ss	kk.mm
+time	sv-FI-u-hc-h24	kk.mm.ss zzzz	kk.mm.ss z	kk.mm.ss	kk.mm
+time	th-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm น.
+time	tok-u-hc-h24	#kk:mm:ss 'lon' zzzz	#kk:mm:ss 'lon' z	#kk:mm:ss	#kk:mm
+time	uz-u-hc-h24	kk:mm:ss (zzzz)	kk:mm:ss (z)	kk:mm:ss	kk:mm
+time	uz-Arab-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	kk:mm
+time	vec-u-hc-h24	kk:mm:ss (zzzz)	kk:mm:ss (z)	kk:mm:ss	kk:mm
+time	vi-u-hc-h24	kk:mm:ss zzzz	kk:mm:ss z	kk:mm:ss	k:mm
+time	yue-u-hc-h24	kk:mm:ss [zzzz]	kk:mm:ss [z]	kk:mm:ss	kk:mm
+time	za-u-hc-h24	zzzz kk:mm:ss	z kk:mm:ss	kk:mm:ss	kk:mm
+time	zh-u-hc-h24	zzzzkk:mm:ss	zkk:mm:ss	kk:mm:ss	kk:mm
+time	zh-Hant-u-hc-h24	kk:mm:ss [zzzz]	kk:mm:ss [z]	kk:mm:ss	kk:mm
+skeleton	und-u-hc-h11	j	K a	3 PM	0 AM
+skeleton	und-u-hc-h11	jj	K a	3 PM	0 AM
+skeleton	und-u-hc-h11	jm	K:mm a	3:04 PM	0:08 AM
+skeleton	und-u-hc-h11	jms	K:mm:ss a	3:04:05 PM	0:08:07 AM
+skeleton	und-u-hc-h11	jjjm	K:mm aaaa	3:04 PM	0:08 AM
+skeleton	und-u-hc-h11	J	KK	03	00
+skeleton	und-u-hc-h11	Jm	KK:mm	03:04	00:08
+skeleton	und-u-hc-h11	h	K a	3 PM	0 AM
+skeleton	und-u-hc-h11	hm	K:mm a	3:04 PM	0:08 AM
+skeleton	und-u-hc-h11	H	HH	15	00
+skeleton	und-u-hc-h11	Hm	HH:mm	15:04	00:08
+skeleton	und-u-hc-h11	K	K a	3 PM	0 AM
+skeleton	und-u-hc-h11	Km	K:mm a	3:04 PM	0:08 AM
+skeleton	und-u-hc-h11	k	HH	15	00
+skeleton	und-u-hc-h11	km	HH:mm	15:04	00:08
+skeleton	und-u-hc-h11	Bhm	K:mm B	3:04 PM	0:08 AM
+skeleton	und-u-hc-h11	Ehm	EEE K:mm a	Sat 3:04 PM	Mon 0:08 AM
+skeleton	und-u-hc-h11	EHm	EEE HH:mm	Sat 15:04	Mon 00:08
+skeleton	und-u-hc-h11	jmv	K:mm a v	3:04 PM GMT-3:30	0:08 AM GMT+1
+skeleton	und-u-hc-h11	jmz	K:mm a z	3:04 PM GMT-3:30	0:08 AM GMT+1
+skeleton	und-u-hc-h11	hmsSSS	K:mm:ss.SSS a	3:04:05.678 PM	0:08:07.009 AM
+skeleton	und-u-hc-h11	yMMMdjm	y MMM d K:mm a	2026 M12 5 3:04 PM	2027 M01 4 0:08 AM
+skeleton	und-u-hc-h11	yMMMMEEEEdjmz	y MMMM d, EEEE K:mm a z	2026 M12 5, Sat 3:04 PM GMT-3:30	2027 M01 4, Mon 0:08 AM GMT+1
+skeleton	ar-u-hc-h11	j	K a	3 م	0 ص
+skeleton	ar-u-hc-h11	jj	K a	3 م	0 ص
+skeleton	ar-u-hc-h11	jm	K:mm a	3:04 م	0:08 ص
+skeleton	ar-u-hc-h11	jms	K:mm:ss a	3:04:05 م	0:08:07 ص
+skeleton	ar-u-hc-h11	jjjm	K:mm aaaa	3:04 م	0:08 ص
+skeleton	ar-u-hc-h11	J	KK	03	00
+skeleton	ar-u-hc-h11	Jm	KK:mm	03:04	00:08
+skeleton	ar-u-hc-h11	h	K a	3 م	0 ص
+skeleton	ar-u-hc-h11	hm	K:mm a	3:04 م	0:08 ص
+skeleton	ar-u-hc-h11	H	HH	15	00
+skeleton	ar-u-hc-h11	Hm	HH:mm	15:04	00:08
+skeleton	ar-u-hc-h11	K	K a	3 م	0 ص
+skeleton	ar-u-hc-h11	Km	K:mm a	3:04 م	0:08 ص
+skeleton	ar-u-hc-h11	k	HH	15	00
+skeleton	ar-u-hc-h11	km	HH:mm	15:04	00:08
+skeleton	ar-u-hc-h11	Bhm	K:mm B	3:04 بعد الظهر	0:08 في المساء
+skeleton	ar-u-hc-h11	Ehm	EEE K:mm a	السبت 3:04 م	الاثنين 0:08 ص
+skeleton	ar-u-hc-h11	EHm	EEE HH:mm	السبت 15:04	الاثنين 00:08
+skeleton	ar-u-hc-h11	jmv	K:mm a v	3:04 م غرينتش-3:30	0:08 ص غرينتش+1
+skeleton	ar-u-hc-h11	jmz	K:mm a z	3:04 م غرينتش-3:30	0:08 ص غرينتش+1
+skeleton	ar-u-hc-h11	hmsSSS	K:mm:ss.SSS a	3:04:05.678 م	0:08:07.009 ص
+skeleton	ar-u-hc-h11	yMMMdjm	d MMM y، K:mm a	5 ديسمبر 2026، 3:04 م	4 يناير 2027، 0:08 ص
+skeleton	ar-u-hc-h11	yMMMMEEEEdjmz	EEEE، d MMMM y في K:mm a z	السبت، 5 ديسمبر 2026 في 3:04 م غرينتش-3:30	الاثنين، 4 يناير 2027 في 0:08 ص غرينتش+1
+skeleton	bg-u-hc-h11	j	K 'ч'. a	3 ч. pm	0 ч. am
+skeleton	bg-u-hc-h11	jj	K 'ч'. a	3 ч. pm	0 ч. am
+skeleton	bg-u-hc-h11	jm	K:mm 'ч'. a	3:04 ч. pm	0:08 ч. am
+skeleton	bg-u-hc-h11	jms	K:mm:ss 'ч'. a	3:04:05 ч. pm	0:08:07 ч. am
+skeleton	bg-u-hc-h11	jjjm	K:mm 'ч'. aaaa	3:04 ч. pm	0:08 ч. am
+skeleton	bg-u-hc-h11	J	KK 'ч'.	03 ч.	00 ч.
+skeleton	bg-u-hc-h11	Jm	KK:mm 'ч'.	03:04 ч.	00:08 ч.
+skeleton	bg-u-hc-h11	h	K 'ч'. a	3 ч. pm	0 ч. am
+skeleton	bg-u-hc-h11	hm	K:mm 'ч'. a	3:04 ч. pm	0:08 ч. am
+skeleton	bg-u-hc-h11	H	HH 'ч'.	15 ч.	00 ч.
+skeleton	bg-u-hc-h11	Hm	HH:mm 'ч'.	15:04 ч.	00:08 ч.
+skeleton	bg-u-hc-h11	K	K 'ч'. a	3 ч. pm	0 ч. am
+skeleton	bg-u-hc-h11	Km	K:mm 'ч'. a	3:04 ч. pm	0:08 ч. am
+skeleton	bg-u-hc-h11	k	HH 'ч'.	15 ч.	00 ч.
+skeleton	bg-u-hc-h11	km	HH:mm 'ч'.	15:04 ч.	00:08 ч.
+skeleton	bg-u-hc-h11	Bhm	K:mm 'ч'. B	3:04 ч. следобед	0:08 ч. през нощта
+skeleton	bg-u-hc-h11	Ehm	EEE, K:mm 'ч'. a	сб, 3:04 ч. pm	пн, 0:08 ч. am
+skeleton	bg-u-hc-h11	EHm	EEE, HH:mm 'ч'.	сб, 15:04 ч.	пн, 00:08 ч.
+skeleton	bg-u-hc-h11	jmv	K:mm 'ч'. a v	3:04 ч. pm Гринуич-3:30	0:08 ч. am Гринуич+1
+skeleton	bg-u-hc-h11	jmz	K:mm 'ч'. a z	3:04 ч. pm Гринуич-3:30	0:08 ч. am Гринуич+1
+skeleton	bg-u-hc-h11	hmsSSS	K:mm:ss,SSS 'ч'. a	3:04:05,678 ч. pm	0:08:07,009 ч. am
+skeleton	bg-u-hc-h11	yMMMdjm	d.MM.y 'г'., K:mm 'ч'. a 'ч'.	5.12.2026 г., 3:04 ч. pm ч.	4.01.2027 г., 0:08 ч. am ч.
+skeleton	bg-u-hc-h11	yMMMMEEEEdjmz	EEEE, d MMMM y 'г'. 'в' K:mm 'ч'. a z	събота, 5 декември 2026 г. в 3:04 ч. pm Гринуич-3:30	понеделник, 4 януари 2027 г. в 0:08 ч. am Гринуич+1
+skeleton	de-u-hc-h11	j	K a	3 PM	0 AM
+skeleton	de-u-hc-h11	jj	K a	3 PM	0 AM
+skeleton	de-u-hc-h11	jm	K:mm a	3:04 PM	0:08 AM
+skeleton	de-u-hc-h11	jms	K:mm:ss a	3:04:05 PM	0:08:07 AM
+skeleton	de-u-hc-h11	jjjm	K:mm aaaa	3:04 PM	0:08 AM
+skeleton	de-u-hc-h11	J	KK 'Uhr'	03 Uhr	00 Uhr
+skeleton	de-u-hc-h11	Jm	KK:mm	03:04	00:08
+skeleton	de-u-hc-h11	h	K a	3 PM	0 AM
+skeleton	de-u-hc-h11	hm	K:mm a	3:04 PM	0:08 AM
+skeleton	de-u-hc-h11	H	HH 'Uhr'	15 Uhr	00 Uhr
+skeleton	de-u-hc-h11	Hm	HH:mm	15:04	00:08
+skeleton	de-u-hc-h11	K	K a	3 PM	0 AM
+skeleton	de-u-hc-h11	Km	K:mm a	3:04 PM	0:08 AM
+skeleton	de-u-hc-h11	k	HH 'Uhr'	15 Uhr	00 Uhr
+skeleton	de-u-hc-h11	km	HH:mm	15:04	00:08
+skeleton	de-u-hc-h11	Bhm	K:mm B	3:04 nachm.	0:08 nachts
+skeleton	de-u-hc-h11	Ehm	EEE K:mm a	Sa. 3:04 PM	Mo. 0:08 AM
+skeleton	de-u-hc-h11	EHm	EEE, HH:mm	Sa., 15:04	Mo., 00:08
+skeleton	de-u-hc-h11	jmv	K:mm a v	3:04 PM GMT-3:30	0:08 AM GMT+1
+skeleton	de-u-hc-h11	jmz	K:mm a z	3:04 PM GMT-3:30	0:08 AM GMT+1
+skeleton	de-u-hc-h11	hmsSSS	K:mm:ss,SSS a	3:04:05,678 PM	0:08:07,009 AM
+skeleton	de-u-hc-h11	yMMMdjm	d. MMM y, K:mm a	5. Dez. 2026, 3:04 PM	4. Jan. 2027, 0:08 AM
+skeleton	de-u-hc-h11	yMMMMEEEEdjmz	EEEE, d. MMMM y 'um' K:mm a z	Samstag, 5. Dezember 2026 um 3:04 PM GMT-3:30	Montag, 4. Januar 2027 um 0:08 AM GMT+1
+skeleton	en-u-hc-h11	j	K a	3 PM	0 AM
+skeleton	en-u-hc-h11	jj	K a	3 PM	0 AM
+skeleton	en-u-hc-h11	jm	K:mm a	3:04 PM	0:08 AM
+skeleton	en-u-hc-h11	jms	K:mm:ss a	3:04:05 PM	0:08:07 AM
+skeleton	en-u-hc-h11	jjjm	K:mm aaaa	3:04 PM	0:08 AM
+skeleton	en-u-hc-h11	J	KK	03	00
+skeleton	en-u-hc-h11	Jm	KK:mm	03:04	00:08
+skeleton	en-u-hc-h11	h	K a	3 PM	0 AM
+skeleton	en-u-hc-h11	hm	K:mm a	3:04 PM	0:08 AM
+skeleton	en-u-hc-h11	H	HH	15	00
+skeleton	en-u-hc-h11	Hm	HH:mm	15:04	00:08
+skeleton	en-u-hc-h11	K	K a	3 PM	0 AM
+skeleton	en-u-hc-h11	Km	K:mm a	3:04 PM	0:08 AM
+skeleton	en-u-hc-h11	k	HH	15	00
+skeleton	en-u-hc-h11	km	HH:mm	15:04	00:08
+skeleton	en-u-hc-h11	Bhm	K:mm B	3:04 in the afternoon	0:08 in the morning
+skeleton	en-u-hc-h11	Ehm	EEE K:mm a	Sat 3:04 PM	Mon 0:08 AM
+skeleton	en-u-hc-h11	EHm	EEE HH:mm	Sat 15:04	Mon 00:08
+skeleton	en-u-hc-h11	jmv	K:mm a v	3:04 PM GMT-3:30	0:08 AM GMT+1
+skeleton	en-u-hc-h11	jmz	K:mm a z	3:04 PM GMT-3:30	0:08 AM GMT+1
+skeleton	en-u-hc-h11	hmsSSS	K:mm:ss.SSS a	3:04:05.678 PM	0:08:07.009 AM
+skeleton	en-u-hc-h11	yMMMdjm	MMM d, y, K:mm a	Dec 5, 2026, 3:04 PM	Jan 4, 2027, 0:08 AM
+skeleton	en-u-hc-h11	yMMMMEEEEdjmz	EEEE, MMMM d, y 'at' K:mm a z	Saturday, December 5, 2026 at 3:04 PM GMT-3:30	Monday, January 4, 2027 at 0:08 AM GMT+1
+skeleton	en-GB-u-hc-h11	j	K a	3 pm	0 am
+skeleton	en-GB-u-hc-h11	jj	K a	3 pm	0 am
+skeleton	en-GB-u-hc-h11	jm	K:mm a	3:04 pm	0:08 am
+skeleton	en-GB-u-hc-h11	jms	K:mm:ss a	3:04:05 pm	0:08:07 am
+skeleton	en-GB-u-hc-h11	jjjm	K:mm aaaa	3:04 pm	0:08 am
+skeleton	en-GB-u-hc-h11	J	KK	03	00
+skeleton	en-GB-u-hc-h11	Jm	KK:mm	03:04	00:08
+skeleton	en-GB-u-hc-h11	h	K a	3 pm	0 am
+skeleton	en-GB-u-hc-h11	hm	K:mm a	3:04 pm	0:08 am
+skeleton	en-GB-u-hc-h11	H	HH	15	00
+skeleton	en-GB-u-hc-h11	Hm	HH:mm	15:04	00:08
+skeleton	en-GB-u-hc-h11	K	K a	3 pm	0 am
+skeleton	en-GB-u-hc-h11	Km	K:mm a	3:04 pm	0:08 am
+skeleton	en-GB-u-hc-h11	k	HH	15	00
+skeleton	en-GB-u-hc-h11	km	HH:mm	15:04	00:08
+skeleton	en-GB-u-hc-h11	Bhm	K:mm B	3:04 in the afternoon	0:08 in the morning
+skeleton	en-GB-u-hc-h11	Ehm	EEE K:mm a	Sat 3:04 pm	Mon 0:08 am
+skeleton	en-GB-u-hc-h11	EHm	EEE HH:mm	Sat 15:04	Mon 00:08
+skeleton	en-GB-u-hc-h11	jmv	K:mm a v	3:04 pm GMT-3:30	0:08 am GMT+1
+skeleton	en-GB-u-hc-h11	jmz	K:mm a z	3:04 pm GMT-3:30	0:08 am GMT+1
+skeleton	en-GB-u-hc-h11	hmsSSS	K:mm:ss.SSS a	3:04:05.678 pm	0:08:07.009 am
+skeleton	en-GB-u-hc-h11	yMMMdjm	d MMM y, K:mm a	5 Dec 2026, 3:04 pm	4 Jan 2027, 0:08 am
+skeleton	en-GB-u-hc-h11	yMMMMEEEEdjmz	EEEE, d MMMM y 'at' K:mm a z	Saturday, 5 December 2026 at 3:04 pm GMT-3:30	Monday, 4 January 2027 at 0:08 am GMT+1
+skeleton	es-419-u-hc-h11	j	K a	3 p.m.	0 a.m.
+skeleton	es-419-u-hc-h11	jj	K a	3 p.m.	0 a.m.
+skeleton	es-419-u-hc-h11	jm	K:mm a	3:04 p.m.	0:08 a.m.
+skeleton	es-419-u-hc-h11	jms	K:mm:ss a	3:04:05 p.m.	0:08:07 a.m.
+skeleton	es-419-u-hc-h11	jjjm	K:mm aaaa	3:04 p.m.	0:08 a.m.
+skeleton	es-419-u-hc-h11	J	KK	03	00
+skeleton	es-419-u-hc-h11	Jm	KK:mm	03:04	00:08
+skeleton	es-419-u-hc-h11	h	K a	3 p.m.	0 a.m.
+skeleton	es-419-u-hc-h11	hm	K:mm a	3:04 p.m.	0:08 a.m.
+skeleton	es-419-u-hc-h11	H	HH	15	00
+skeleton	es-419-u-hc-h11	Hm	HH:mm	15:04	00:08
+skeleton	es-419-u-hc-h11	K	K a	3 p.m.	0 a.m.
+skeleton	es-419-u-hc-h11	Km	K:mm a	3:04 p.m.	0:08 a.m.
+skeleton	es-419-u-hc-h11	k	HH	15	00
+skeleton	es-419-u-hc-h11	km	HH:mm	15:04	00:08
+skeleton	es-419-u-hc-h11	Bhm	K:mm B	3:04 de la tarde	0:08 de la madrugada
+skeleton	es-419-u-hc-h11	Ehm	EEE, K:mm a	sáb, 3:04 p.m.	lun, 0:08 a.m.
+skeleton	es-419-u-hc-h11	EHm	EEE, HH:mm	sáb, 15:04	lun, 00:08
+skeleton	es-419-u-hc-h11	jmv	K:mm a v	3:04 p.m. GMT-3:30	0:08 a.m. GMT+1
+skeleton	es-419-u-hc-h11	jmz	K:mm a z	3:04 p.m. GMT-3:30	0:08 a.m. GMT+1
+skeleton	es-419-u-hc-h11	hmsSSS	K:mm:ss.SSS a	3:04:05.678 p.m.	0:08:07.009 a.m.
+skeleton	es-419-u-hc-h11	yMMMdjm	d MMM y, K:mm a	5 dic 2026, 3:04 p.m.	4 ene 2027, 0:08 a.m.
+skeleton	es-419-u-hc-h11	yMMMMEEEEdjmz	EEEE, d 'de' MMMM 'de' y, K:mm a z	sábado, 5 de diciembre de 2026, 3:04 p.m. GMT-3:30	lunes, 4 de enero de 2027, 0:08 a.m. GMT+1
+skeleton	fr-u-hc-h11	j	K a	3 PM	0 AM
+skeleton	fr-u-hc-h11	jj	K a	3 PM	0 AM
+skeleton	fr-u-hc-h11	jm	K:mm a	3:04 PM	0:08 AM
+skeleton	fr-u-hc-h11	jms	K:mm:ss a	3:04:05 PM	0:08:07 AM
+skeleton	fr-u-hc-h11	jjjm	K:mm aaaa	3:04 PM	0:08 AM
+skeleton	fr-u-hc-h11	J	KK	03	00
+skeleton	fr-u-hc-h11	Jm	KK:mm	03:04	00:08
+skeleton	fr-u-hc-h11	h	K a	3 PM	0 AM
+skeleton	fr-u-hc-h11	hm	K:mm a	3:04 PM	0:08 AM
+skeleton	fr-u-hc-h11	H	HH	15	00
+skeleton	fr-u-hc-h11	Hm	HH:mm	15:04	00:08
+skeleton	fr-u-hc-h11	K	K a	3 PM	0 AM
+skeleton	fr-u-hc-h11	Km	K:mm a	3:04 PM	0:08 AM
+skeleton	fr-u-hc-h11	k	HH	15	00
+skeleton	fr-u-hc-h11	km	HH:mm	15:04	00:08
+skeleton	fr-u-hc-h11	Bhm	K:mm B	3:04 après-midi	0:08 matin
+skeleton	fr-u-hc-h11	Ehm	EEE K:mm a	sam. 3:04 PM	lun. 0:08 AM
+skeleton	fr-u-hc-h11	EHm	EEE HH:mm	sam. 15:04	lun. 00:08
+skeleton	fr-u-hc-h11	jmv	K:mm a v	3:04 PM UTC−3:30	0:08 AM UTC+1
+skeleton	fr-u-hc-h11	jmz	K:mm a z	3:04 PM UTC−3:30	0:08 AM UTC+1
+skeleton	fr-u-hc-h11	hmsSSS	K:mm:ss,SSS a	3:04:05,678 PM	0:08:07,009 AM
+skeleton	fr-u-hc-h11	yMMMdjm	d MMM y, K:mm a	5 déc. 2026, 3:04 PM	4 janv. 2027, 0:08 AM
+skeleton	fr-u-hc-h11	yMMMMEEEEdjmz	EEEE d MMMM y 'à' K:mm a z	samedi 5 décembre 2026 à 3:04 PM UTC−3:30	lundi 4 janvier 2027 à 0:08 AM UTC+1
+skeleton	fr-CA-u-hc-h11	j	K 'h' a	3 h p.m.	0 h a.m.
+skeleton	fr-CA-u-hc-h11	jj	K 'h' a	3 h p.m.	0 h a.m.
+skeleton	fr-CA-u-hc-h11	jm	K 'h' mm a	3 h 04 p.m.	0 h 08 a.m.
+skeleton	fr-CA-u-hc-h11	jms	K 'h' mm 'min' ss 's' a	3 h 04 min 05 s p.m.	0 h 08 min 07 s a.m.
+skeleton	fr-CA-u-hc-h11	jjjm	K 'h' mm aaaa	3 h 04 p.m.	0 h 08 a.m.
+skeleton	fr-CA-u-hc-h11	J	KK	03	00
+skeleton	fr-CA-u-hc-h11	Jm	KK 'h' mm	03 h 04	00 h 08
+skeleton	fr-CA-u-hc-h11	h	K 'h' a	3 h p.m.	0 h a.m.
+skeleton	fr-CA-u-hc-h11	hm	K 'h' mm a	3 h 04 p.m.	0 h 08 a.m.
+skeleton	fr-CA-u-hc-h11	H	HH	15	00
+skeleton	fr-CA-u-hc-h11	Hm	HH 'h' mm	15 h 04	00 h 08
+skeleton	fr-CA-u-hc-h11	K	K 'h' a	3 h p.m.	0 h a.m.
+skeleton	fr-CA-u-hc-h11	Km	K 'h' mm a	3 h 04 p.m.	0 h 08 a.m.
+skeleton	fr-CA-u-hc-h11	k	HH	15	00
+skeleton	fr-CA-u-hc-h11	km	HH 'h' mm	15 h 04	00 h 08
+skeleton	fr-CA-u-hc-h11	Bhm	K 'h' mm B	3 h 04 après-midi	0 h 08 du mat.
+skeleton	fr-CA-u-hc-h11	Ehm	EEE K 'h' mm a	sam. 3 h 04 p.m.	lun. 0 h 08 a.m.
+skeleton	fr-CA-u-hc-h11	EHm	EEE HH 'h' mm	sam. 15 h 04	lun. 00 h 08
+skeleton	fr-CA-u-hc-h11	jmv	K 'h' mm a v	3 h 04 p.m. UTC−3:30	0 h 08 a.m. UTC+1
+skeleton	fr-CA-u-hc-h11	jmz	K 'h' mm a z	3 h 04 p.m. UTC−3:30	0 h 08 a.m. UTC+1
+skeleton	fr-CA-u-hc-h11	hmsSSS	K 'h' mm 'min' ss,SSS 's' a	3 h 04 min 05,678 s p.m.	0 h 08 min 07,009 s a.m.
+skeleton	fr-CA-u-hc-h11	yMMMdjm	d MMM y, K 'h' mm a	5 déc. 2026, 3 h 04 p.m.	4 janv. 2027, 0 h 08 a.m.
+skeleton	fr-CA-u-hc-h11	yMMMMEEEEdjmz	EEEE d MMMM y 'à' K 'h' mm a z	samedi 5 décembre 2026 à 3 h 04 p.m. UTC−3:30	lundi 4 janvier 2027 à 0 h 08 a.m. UTC+1
+skeleton	hi-u-hc-h11	j	K a	3 pm	0 am
+skeleton	hi-u-hc-h11	jj	K a	3 pm	0 am
+skeleton	hi-u-hc-h11	jm	K:mm a	3:04 pm	0:08 am
+skeleton	hi-u-hc-h11	jms	K:mm:ss a	3:04:05 pm	0:08:07 am
+skeleton	hi-u-hc-h11	jjjm	K:mm aaaa	3:04 pm	0:08 am
+skeleton	hi-u-hc-h11	J	KK	03	00
+skeleton	hi-u-hc-h11	Jm	KK:mm	03:04	00:08
+skeleton	hi-u-hc-h11	h	K a	3 pm	0 am
+skeleton	hi-u-hc-h11	hm	K:mm a	3:04 pm	0:08 am
+skeleton	hi-u-hc-h11	H	HH	15	00
+skeleton	hi-u-hc-h11	Hm	HH:mm	15:04	00:08
+skeleton	hi-u-hc-h11	K	K a	3 pm	0 am
+skeleton	hi-u-hc-h11	Km	K:mm a	3:04 pm	0:08 am
+skeleton	hi-u-hc-h11	k	HH	15	00
+skeleton	hi-u-hc-h11	km	HH:mm	15:04	00:08
+skeleton	hi-u-hc-h11	Bhm	B K:mm	दोपहर 3:04	रात 0:08
+skeleton	hi-u-hc-h11	Ehm	EEE K:mm a	शनि 3:04 pm	सोम 0:08 am
+skeleton	hi-u-hc-h11	EHm	EEE HH:mm	शनि 15:04	सोम 00:08
+skeleton	hi-u-hc-h11	jmv	K:mm a v	3:04 pm GMT-3:30	0:08 am GMT+1
+skeleton	hi-u-hc-h11	jmz	K:mm a z	3:04 pm GMT-3:30	0:08 am GMT+1
+skeleton	hi-u-hc-h11	hmsSSS	K:mm:ss.SSS a	3:04:05.678 pm	0:08:07.009 am
+skeleton	hi-u-hc-h11	yMMMdjm	d MMM y, K:mm a	5 दिस॰ 2026, 3:04 pm	4 जन॰ 2027, 0:08 am
+skeleton	hi-u-hc-h11	yMMMMEEEEdjmz	EEEE, d MMMM y को K:mm a z बजे	शनिवार, 5 दिसंबर 2026 को 3:04 pm GMT-3:30 बजे	सोमवार, 4 जनवरी 2027 को 0:08 am GMT+1 बजे
+skeleton	ja-u-hc-h11	j	aK時	午後3時	午前0時
+skeleton	ja-u-hc-h11	jj	aK時	午後3時	午前0時
+skeleton	ja-u-hc-h11	jm	aK:mm	午後3:04	午前0:08
+skeleton	ja-u-hc-h11	jms	aK:mm:ss	午後3:04:05	午前0:08:07
+skeleton	ja-u-hc-h11	jjjm	aaaaK:mm	午後3:04	午前0:08
+skeleton	ja-u-hc-h11	J	K時	3時	0時
+skeleton	ja-u-hc-h11	Jm	K:mm	3:04	0:08
+skeleton	ja-u-hc-h11	h	aK時	午後3時	午前0時
+skeleton	ja-u-hc-h11	hm	aK:mm	午後3:04	午前0:08
+skeleton	ja-u-hc-h11	H	H時	15時	0時
+skeleton	ja-u-hc-h11	Hm	H:mm	15:04	0:08
+skeleton	ja-u-hc-h11	K	aK時	午後3時	午前0時
+skeleton	ja-u-hc-h11	Km	aK:mm	午後3:04	午前0:08
+skeleton	ja-u-hc-h11	k	H時	15時	0時
+skeleton	ja-u-hc-h11	km	H:mm	15:04	0:08
+skeleton	ja-u-hc-h11	Bhm	BK:mm	昼3:04	夜中0:08
+skeleton	ja-u-hc-h11	Ehm	aK:mm (EEE)	午後3:04 (土)	午前0:08 (月)
+skeleton	ja-u-hc-h11	EHm	H:mm (EEE)	15:04 (土)	0:08 (月)
+skeleton	ja-u-hc-h11	jmv	aK:mm v	午後3:04 GMT-3:30	午前0:08 GMT+1
+skeleton	ja-u-hc-h11	jmz	aK:mm z	午後3:04 GMT-3:30	午前0:08 GMT+1
+skeleton	ja-u-hc-h11	hmsSSS	aK:mm:ss.SSS	午後3:04:05.678	午前0:08:07.009
+skeleton	ja-u-hc-h11	yMMMdjm	y年M月d日 aK:mm	2026年12月5日 午後3:04	2027年1月4日 午前0:08
+skeleton	ja-u-hc-h11	yMMMMEEEEdjmz	y年M月d日EEEE aK:mm z	2026年12月5日土曜日 午後3:04 GMT-3:30	2027年1月4日月曜日 午前0:08 GMT+1
+skeleton	ko-u-hc-h11	j	a K시	오후 3시	오전 0시
+skeleton	ko-u-hc-h11	jj	a K시	오후 3시	오전 0시
+skeleton	ko-u-hc-h11	jm	a K:mm	오후 3:04	오전 0:08
+skeleton	ko-u-hc-h11	jms	a K:mm:ss	오후 3:04:05	오전 0:08:07
+skeleton	ko-u-hc-h11	jjjm	aaaa K:mm	오후 3:04	오전 0:08
+skeleton	ko-u-hc-h11	J	K시	3시	0시
+skeleton	ko-u-hc-h11	Jm	KK:mm	03:04	00:08
+skeleton	ko-u-hc-h11	h	a K시	오후 3시	오전 0시
+skeleton	ko-u-hc-h11	hm	a K:mm	오후 3:04	오전 0:08
+skeleton	ko-u-hc-h11	H	H시	15시	0시
+skeleton	ko-u-hc-h11	Hm	HH:mm	15:04	00:08
+skeleton	ko-u-hc-h11	K	a K시	오후 3시	오전 0시
+skeleton	ko-u-hc-h11	Km	a K:mm	오후 3:04	오전 0:08
+skeleton	ko-u-hc-h11	k	H시	15시	0시
+skeleton	ko-u-hc-h11	km	HH:mm	15:04	00:08
+skeleton	ko-u-hc-h11	Bhm	B K:mm	오후 3:04	밤 0:08
+skeleton	ko-u-hc-h11	Ehm	(EEE) a K:mm	(토) 오후 3:04	(월) 오전 0:08
+skeleton	ko-u-hc-h11	EHm	(EEE) HH:mm	(토) 15:04	(월) 00:08
+skeleton	ko-u-hc-h11	jmv	a K:mm v	오후 3:04 GMT-3:30	오전 0:08 GMT+1
+skeleton	ko-u-hc-h11	jmz	a K:mm z	오후 3:04 GMT-3:30	오전 0:08 GMT+1
+skeleton	ko-u-hc-h11	hmsSSS	a K:mm:ss.SSS	오후 3:04:05.678	오전 0:08:07.009
+skeleton	ko-u-hc-h11	yMMMdjm	y년 MMM d일 a K:mm	2026년 12월 5일 오후 3:04	2027년 1월 4일 오전 0:08
+skeleton	ko-u-hc-h11	yMMMMEEEEdjmz	y년 MMMM d일 EEEE a K:mm z	2026년 12월 5일 토요일 오후 3:04 GMT-3:30	2027년 1월 4일 월요일 오전 0:08 GMT+1
+skeleton	ta-u-hc-h11	j	K a	3 PM	0 AM
+skeleton	ta-u-hc-h11	jj	K a	3 PM	0 AM
+skeleton	ta-u-hc-h11	jm	K:mm a	3:04 PM	0:08 AM
+skeleton	ta-u-hc-h11	jms	K:mm:ss a	3:04:05 PM	0:08:07 AM
+skeleton	ta-u-hc-h11	jjjm	K:mm aaaa	3:04 PM	0:08 AM
+skeleton	ta-u-hc-h11	J	KK	03	00
+skeleton	ta-u-hc-h11	Jm	KK:mm	03:04	00:08
+skeleton	ta-u-hc-h11	h	K a	3 PM	0 AM
+skeleton	ta-u-hc-h11	hm	K:mm a	3:04 PM	0:08 AM
+skeleton	ta-u-hc-h11	H	HH	15	00
+skeleton	ta-u-hc-h11	Hm	HH:mm	15:04	00:08
+skeleton	ta-u-hc-h11	K	K a	3 PM	0 AM
+skeleton	ta-u-hc-h11	Km	K:mm a	3:04 PM	0:08 AM
+skeleton	ta-u-hc-h11	k	HH	15	00
+skeleton	ta-u-hc-h11	km	HH:mm	15:04	00:08
+skeleton	ta-u-hc-h11	Bhm	B K:mm	பிற்பகல் 3:04	இரவு 0:08
+skeleton	ta-u-hc-h11	Ehm	EEE K:mm a	சனி 3:04 PM	திங். 0:08 AM
+skeleton	ta-u-hc-h11	EHm	EEE HH:mm	சனி 15:04	திங். 00:08
+skeleton	ta-u-hc-h11	jmv	K:mm a v	3:04 PM GMT-3:30	0:08 AM GMT+1
+skeleton	ta-u-hc-h11	jmz	K:mm a z	3:04 PM GMT-3:30	0:08 AM GMT+1
+skeleton	ta-u-hc-h11	hmsSSS	K:mm:ss.SSS a	3:04:05.678 PM	0:08:07.009 AM
+skeleton	ta-u-hc-h11	yMMMdjm	d MMM, y, K:mm a	5 டிச., 2026, 3:04 PM	4 ஜன., 2027, 0:08 AM
+skeleton	ta-u-hc-h11	yMMMMEEEEdjmz	EEEE, d MMMM, y அன்று K:mm a z	சனி, 5 டிசம்பர், 2026 அன்று 3:04 PM GMT-3:30	திங்கள், 4 ஜனவரி, 2027 அன்று 0:08 AM GMT+1
+skeleton	zh-u-hc-h11	j	aK时	下午3时	上午0时
+skeleton	zh-u-hc-h11	jj	aK时	下午3时	上午0时
+skeleton	zh-u-hc-h11	jm	aK:mm	下午3:04	上午0:08
+skeleton	zh-u-hc-h11	jms	aK:mm:ss	下午3:04:05	上午0:08:07
+skeleton	zh-u-hc-h11	jjjm	aaaaK:mm	下午3:04	上午0:08
+skeleton	zh-u-hc-h11	J	K时	3时	0时
+skeleton	zh-u-hc-h11	Jm	KK:mm	03:04	00:08
+skeleton	zh-u-hc-h11	h	aK时	下午3时	上午0时
+skeleton	zh-u-hc-h11	hm	aK:mm	下午3:04	上午0:08
+skeleton	zh-u-hc-h11	H	H时	15时	0时
+skeleton	zh-u-hc-h11	Hm	HH:mm	15:04	00:08
+skeleton	zh-u-hc-h11	K	aK时	下午3时	上午0时
+skeleton	zh-u-hc-h11	Km	aK:mm	下午3:04	上午0:08
+skeleton	zh-u-hc-h11	k	H时	15时	0时
+skeleton	zh-u-hc-h11	km	HH:mm	15:04	00:08
+skeleton	zh-u-hc-h11	Bhm	BK:mm	下午3:04	凌晨0:08
+skeleton	zh-u-hc-h11	Ehm	EEEaK:mm	周六下午3:04	周一上午0:08
+skeleton	zh-u-hc-h11	EHm	EEEHH:mm	周六15:04	周一00:08
+skeleton	zh-u-hc-h11	jmv	vaK:mm	GMT-3:30下午3:04	GMT+1上午0:08
+skeleton	zh-u-hc-h11	jmz	zaK:mm	GMT-3:30下午3:04	GMT+1上午0:08
+skeleton	zh-u-hc-h11	hmsSSS	aK:mm:ss.SSS	下午3:04:05.678	上午0:08:07.009
+skeleton	zh-u-hc-h11	yMMMdjm	y年M月d日 aK:mm	2026年12月5日 下午3:04	2027年1月4日 上午0:08
+skeleton	zh-u-hc-h11	yMMMMEEEEdjmz	y年M月d日EEEE zaK:mm	2026年12月5日星期六 GMT-3:30下午3:04	2027年1月4日星期一 GMT+1上午0:08
+skeleton	zh-Hant-u-hc-h11	j	aK時	下午3時	上午0時
+skeleton	zh-Hant-u-hc-h11	jj	aK時	下午3時	上午0時
+skeleton	zh-Hant-u-hc-h11	jm	aK:mm	下午3:04	上午0:08
+skeleton	zh-Hant-u-hc-h11	jms	aK:mm:ss	下午3:04:05	上午0:08:07
+skeleton	zh-Hant-u-hc-h11	jjjm	aaaaK:mm	下午3:04	上午0:08
+skeleton	zh-Hant-u-hc-h11	J	K時	3時	0時
+skeleton	zh-Hant-u-hc-h11	Jm	KK:mm	03:04	00:08
+skeleton	zh-Hant-u-hc-h11	h	aK時	下午3時	上午0時
+skeleton	zh-Hant-u-hc-h11	hm	aK:mm	下午3:04	上午0:08
+skeleton	zh-Hant-u-hc-h11	H	H時	15時	0時
+skeleton	zh-Hant-u-hc-h11	Hm	HH:mm	15:04	00:08
+skeleton	zh-Hant-u-hc-h11	K	aK時	下午3時	上午0時
+skeleton	zh-Hant-u-hc-h11	Km	aK:mm	下午3:04	上午0:08
+skeleton	zh-Hant-u-hc-h11	k	H時	15時	0時
+skeleton	zh-Hant-u-hc-h11	km	HH:mm	15:04	00:08
+skeleton	zh-Hant-u-hc-h11	Bhm	BK:mm	下午3:04	凌晨0:08
+skeleton	zh-Hant-u-hc-h11	Ehm	EEEaK:mm	週六下午3:04	週一上午0:08
+skeleton	zh-Hant-u-hc-h11	EHm	EEE HH:mm	週六 15:04	週一 00:08
+skeleton	zh-Hant-u-hc-h11	jmv	aK:mm [v]	下午3:04 [GMT-3:30]	上午0:08 [GMT+1]
+skeleton	zh-Hant-u-hc-h11	jmz	aK:mm [z]	下午3:04 [GMT-3:30]	上午0:08 [GMT+1]
+skeleton	zh-Hant-u-hc-h11	hmsSSS	aK:mm:ss.SSS	下午3:04:05.678	上午0:08:07.009
+skeleton	zh-Hant-u-hc-h11	yMMMdjm	y年M月d日 aK:mm	2026年12月5日 下午3:04	2027年1月4日 上午0:08
+skeleton	zh-Hant-u-hc-h11	yMMMMEEEEdjmz	y年M月d日 EEEE aK:mm [z]	2026年12月5日 星期六 下午3:04 [GMT-3:30]	2027年1月4日 星期一 上午0:08 [GMT+1]
+skeleton	und-u-hc-h12	j	h a	3 PM	12 AM
+skeleton	und-u-hc-h12	jj	h a	3 PM	12 AM
+skeleton	und-u-hc-h12	jm	h:mm a	3:04 PM	12:08 AM
+skeleton	und-u-hc-h12	jms	h:mm:ss a	3:04:05 PM	12:08:07 AM
+skeleton	und-u-hc-h12	jjjm	h:mm aaaa	3:04 PM	12:08 AM
+skeleton	und-u-hc-h12	J	hh	03	12
+skeleton	und-u-hc-h12	Jm	hh:mm	03:04	12:08
+skeleton	und-u-hc-h12	h	h a	3 PM	12 AM
+skeleton	und-u-hc-h12	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	und-u-hc-h12	H	HH	15	00
+skeleton	und-u-hc-h12	Hm	HH:mm	15:04	00:08
+skeleton	und-u-hc-h12	K	h a	3 PM	12 AM
+skeleton	und-u-hc-h12	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	und-u-hc-h12	k	HH	15	00
+skeleton	und-u-hc-h12	km	HH:mm	15:04	00:08
+skeleton	und-u-hc-h12	Bhm	h:mm B	3:04 PM	12:08 AM
+skeleton	und-u-hc-h12	Ehm	EEE h:mm a	Sat 3:04 PM	Mon 12:08 AM
+skeleton	und-u-hc-h12	EHm	EEE HH:mm	Sat 15:04	Mon 00:08
+skeleton	und-u-hc-h12	jmv	h:mm a v	3:04 PM GMT-3:30	12:08 AM GMT+1
+skeleton	und-u-hc-h12	jmz	h:mm a z	3:04 PM GMT-3:30	12:08 AM GMT+1
+skeleton	und-u-hc-h12	hmsSSS	h:mm:ss.SSS a	3:04:05.678 PM	12:08:07.009 AM
+skeleton	und-u-hc-h12	yMMMdjm	y MMM d h:mm a	2026 M12 5 3:04 PM	2027 M01 4 12:08 AM
+skeleton	und-u-hc-h12	yMMMMEEEEdjmz	y MMMM d, EEEE h:mm a z	2026 M12 5, Sat 3:04 PM GMT-3:30	2027 M01 4, Mon 12:08 AM GMT+1
+skeleton	ar-u-hc-h12	j	h a	3 م	12 ص
+skeleton	ar-u-hc-h12	jj	h a	3 م	12 ص
+skeleton	ar-u-hc-h12	jm	h:mm a	3:04 م	12:08 ص
+skeleton	ar-u-hc-h12	jms	h:mm:ss a	3:04:05 م	12:08:07 ص
+skeleton	ar-u-hc-h12	jjjm	h:mm aaaa	3:04 م	12:08 ص
+skeleton	ar-u-hc-h12	J	hh	03	12
+skeleton	ar-u-hc-h12	Jm	hh:mm	03:04	12:08
+skeleton	ar-u-hc-h12	h	h a	3 م	12 ص
+skeleton	ar-u-hc-h12	hm	h:mm a	3:04 م	12:08 ص
+skeleton	ar-u-hc-h12	H	HH	15	00
+skeleton	ar-u-hc-h12	Hm	HH:mm	15:04	00:08
+skeleton	ar-u-hc-h12	K	h a	3 م	12 ص
+skeleton	ar-u-hc-h12	Km	h:mm a	3:04 م	12:08 ص
+skeleton	ar-u-hc-h12	k	HH	15	00
+skeleton	ar-u-hc-h12	km	HH:mm	15:04	00:08
+skeleton	ar-u-hc-h12	Bhm	h:mm B	3:04 بعد الظهر	12:08 في المساء
+skeleton	ar-u-hc-h12	Ehm	EEE h:mm a	السبت 3:04 م	الاثنين 12:08 ص
+skeleton	ar-u-hc-h12	EHm	EEE HH:mm	السبت 15:04	الاثنين 00:08
+skeleton	ar-u-hc-h12	jmv	h:mm a v	3:04 م غرينتش-3:30	12:08 ص غرينتش+1
+skeleton	ar-u-hc-h12	jmz	h:mm a z	3:04 م غرينتش-3:30	12:08 ص غرينتش+1
+skeleton	ar-u-hc-h12	hmsSSS	h:mm:ss.SSS a	3:04:05.678 م	12:08:07.009 ص
+skeleton	ar-u-hc-h12	yMMMdjm	d MMM y، h:mm a	5 ديسمبر 2026، 3:04 م	4 يناير 2027، 12:08 ص
+skeleton	ar-u-hc-h12	yMMMMEEEEdjmz	EEEE، d MMMM y في h:mm a z	السبت، 5 ديسمبر 2026 في 3:04 م غرينتش-3:30	الاثنين، 4 يناير 2027 في 12:08 ص غرينتش+1
+skeleton	bg-u-hc-h12	j	h 'ч'. a	3 ч. pm	12 ч. am
+skeleton	bg-u-hc-h12	jj	h 'ч'. a	3 ч. pm	12 ч. am
+skeleton	bg-u-hc-h12	jm	h:mm 'ч'. a	3:04 ч. pm	12:08 ч. am
+skeleton	bg-u-hc-h12	jms	h:mm:ss 'ч'. a	3:04:05 ч. pm	12:08:07 ч. am
+skeleton	bg-u-hc-h12	jjjm	h:mm 'ч'. aaaa	3:04 ч. pm	12:08 ч. am
+skeleton	bg-u-hc-h12	J	hh 'ч'.	03 ч.	12 ч.
+skeleton	bg-u-hc-h12	Jm	hh:mm 'ч'.	03:04 ч.	12:08 ч.
+skeleton	bg-u-hc-h12	h	h 'ч'. a	3 ч. pm	12 ч. am
+skeleton	bg-u-hc-h12	hm	h:mm 'ч'. a	3:04 ч. pm	12:08 ч. am
+skeleton	bg-u-hc-h12	H	HH 'ч'.	15 ч.	00 ч.
+skeleton	bg-u-hc-h12	Hm	HH:mm 'ч'.	15:04 ч.	00:08 ч.
+skeleton	bg-u-hc-h12	K	h 'ч'. a	3 ч. pm	12 ч. am
+skeleton	bg-u-hc-h12	Km	h:mm 'ч'. a	3:04 ч. pm	12:08 ч. am
+skeleton	bg-u-hc-h12	k	HH 'ч'.	15 ч.	00 ч.
+skeleton	bg-u-hc-h12	km	HH:mm 'ч'.	15:04 ч.	00:08 ч.
+skeleton	bg-u-hc-h12	Bhm	h:mm 'ч'. B	3:04 ч. следобед	12:08 ч. през нощта
+skeleton	bg-u-hc-h12	Ehm	EEE, h:mm 'ч'. a	сб, 3:04 ч. pm	пн, 12:08 ч. am
+skeleton	bg-u-hc-h12	EHm	EEE, HH:mm 'ч'.	сб, 15:04 ч.	пн, 00:08 ч.
+skeleton	bg-u-hc-h12	jmv	h:mm 'ч'. a v	3:04 ч. pm Гринуич-3:30	12:08 ч. am Гринуич+1
+skeleton	bg-u-hc-h12	jmz	h:mm 'ч'. a z	3:04 ч. pm Гринуич-3:30	12:08 ч. am Гринуич+1
+skeleton	bg-u-hc-h12	hmsSSS	h:mm:ss,SSS 'ч'. a	3:04:05,678 ч. pm	12:08:07,009 ч. am
+skeleton	bg-u-hc-h12	yMMMdjm	d.MM.y 'г'., h:mm 'ч'. a 'ч'.	5.12.2026 г., 3:04 ч. pm ч.	4.01.2027 г., 12:08 ч. am ч.
+skeleton	bg-u-hc-h12	yMMMMEEEEdjmz	EEEE, d MMMM y 'г'. 'в' h:mm 'ч'. a z	събота, 5 декември 2026 г. в 3:04 ч. pm Гринуич-3:30	понеделник, 4 януари 2027 г. в 12:08 ч. am Гринуич+1
+skeleton	de-u-hc-h12	j	h a	3 PM	12 AM
+skeleton	de-u-hc-h12	jj	h a	3 PM	12 AM
+skeleton	de-u-hc-h12	jm	h:mm a	3:04 PM	12:08 AM
+skeleton	de-u-hc-h12	jms	h:mm:ss a	3:04:05 PM	12:08:07 AM
+skeleton	de-u-hc-h12	jjjm	h:mm aaaa	3:04 PM	12:08 AM
+skeleton	de-u-hc-h12	J	hh 'Uhr'	03 Uhr	12 Uhr
+skeleton	de-u-hc-h12	Jm	hh:mm	03:04	12:08
+skeleton	de-u-hc-h12	h	h a	3 PM	12 AM
+skeleton	de-u-hc-h12	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	de-u-hc-h12	H	HH 'Uhr'	15 Uhr	00 Uhr
+skeleton	de-u-hc-h12	Hm	HH:mm	15:04	00:08
+skeleton	de-u-hc-h12	K	h a	3 PM	12 AM
+skeleton	de-u-hc-h12	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	de-u-hc-h12	k	HH 'Uhr'	15 Uhr	00 Uhr
+skeleton	de-u-hc-h12	km	HH:mm	15:04	00:08
+skeleton	de-u-hc-h12	Bhm	h:mm B	3:04 nachm.	12:08 nachts
+skeleton	de-u-hc-h12	Ehm	EEE h:mm a	Sa. 3:04 PM	Mo. 12:08 AM
+skeleton	de-u-hc-h12	EHm	EEE, HH:mm	Sa., 15:04	Mo., 00:08
+skeleton	de-u-hc-h12	jmv	h:mm a v	3:04 PM GMT-3:30	12:08 AM GMT+1
+skeleton	de-u-hc-h12	jmz	h:mm a z	3:04 PM GMT-3:30	12:08 AM GMT+1
+skeleton	de-u-hc-h12	hmsSSS	h:mm:ss,SSS a	3:04:05,678 PM	12:08:07,009 AM
+skeleton	de-u-hc-h12	yMMMdjm	d. MMM y, h:mm a	5. Dez. 2026, 3:04 PM	4. Jan. 2027, 12:08 AM
+skeleton	de-u-hc-h12	yMMMMEEEEdjmz	EEEE, d. MMMM y 'um' h:mm a z	Samstag, 5. Dezember 2026 um 3:04 PM GMT-3:30	Montag, 4. Januar 2027 um 12:08 AM GMT+1
+skeleton	en-u-hc-h12	j	h a	3 PM	12 AM
+skeleton	en-u-hc-h12	jj	h a	3 PM	12 AM
+skeleton	en-u-hc-h12	jm	h:mm a	3:04 PM	12:08 AM
+skeleton	en-u-hc-h12	jms	h:mm:ss a	3:04:05 PM	12:08:07 AM
+skeleton	en-u-hc-h12	jjjm	h:mm aaaa	3:04 PM	12:08 AM
+skeleton	en-u-hc-h12	J	hh	03	12
+skeleton	en-u-hc-h12	Jm	hh:mm	03:04	12:08
+skeleton	en-u-hc-h12	h	h a	3 PM	12 AM
+skeleton	en-u-hc-h12	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	en-u-hc-h12	H	HH	15	00
+skeleton	en-u-hc-h12	Hm	HH:mm	15:04	00:08
+skeleton	en-u-hc-h12	K	h a	3 PM	12 AM
+skeleton	en-u-hc-h12	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	en-u-hc-h12	k	HH	15	00
+skeleton	en-u-hc-h12	km	HH:mm	15:04	00:08
+skeleton	en-u-hc-h12	Bhm	h:mm B	3:04 in the afternoon	12:08 in the morning
+skeleton	en-u-hc-h12	Ehm	EEE h:mm a	Sat 3:04 PM	Mon 12:08 AM
+skeleton	en-u-hc-h12	EHm	EEE HH:mm	Sat 15:04	Mon 00:08
+skeleton	en-u-hc-h12	jmv	h:mm a v	3:04 PM GMT-3:30	12:08 AM GMT+1
+skeleton	en-u-hc-h12	jmz	h:mm a z	3:04 PM GMT-3:30	12:08 AM GMT+1
+skeleton	en-u-hc-h12	hmsSSS	h:mm:ss.SSS a	3:04:05.678 PM	12:08:07.009 AM
+skeleton	en-u-hc-h12	yMMMdjm	MMM d, y, h:mm a	Dec 5, 2026, 3:04 PM	Jan 4, 2027, 12:08 AM
+skeleton	en-u-hc-h12	yMMMMEEEEdjmz	EEEE, MMMM d, y 'at' h:mm a z	Saturday, December 5, 2026 at 3:04 PM GMT-3:30	Monday, January 4, 2027 at 12:08 AM GMT+1
+skeleton	en-GB-u-hc-h12	j	h a	3 pm	12 am
+skeleton	en-GB-u-hc-h12	jj	h a	3 pm	12 am
+skeleton	en-GB-u-hc-h12	jm	h:mm a	3:04 pm	12:08 am
+skeleton	en-GB-u-hc-h12	jms	h:mm:ss a	3:04:05 pm	12:08:07 am
+skeleton	en-GB-u-hc-h12	jjjm	h:mm aaaa	3:04 pm	12:08 am
+skeleton	en-GB-u-hc-h12	J	hh	03	12
+skeleton	en-GB-u-hc-h12	Jm	hh:mm	03:04	12:08
+skeleton	en-GB-u-hc-h12	h	h a	3 pm	12 am
+skeleton	en-GB-u-hc-h12	hm	h:mm a	3:04 pm	12:08 am
+skeleton	en-GB-u-hc-h12	H	HH	15	00
+skeleton	en-GB-u-hc-h12	Hm	HH:mm	15:04	00:08
+skeleton	en-GB-u-hc-h12	K	h a	3 pm	12 am
+skeleton	en-GB-u-hc-h12	Km	h:mm a	3:04 pm	12:08 am
+skeleton	en-GB-u-hc-h12	k	HH	15	00
+skeleton	en-GB-u-hc-h12	km	HH:mm	15:04	00:08
+skeleton	en-GB-u-hc-h12	Bhm	h:mm B	3:04 in the afternoon	12:08 in the morning
+skeleton	en-GB-u-hc-h12	Ehm	EEE h:mm a	Sat 3:04 pm	Mon 12:08 am
+skeleton	en-GB-u-hc-h12	EHm	EEE HH:mm	Sat 15:04	Mon 00:08
+skeleton	en-GB-u-hc-h12	jmv	h:mm a v	3:04 pm GMT-3:30	12:08 am GMT+1
+skeleton	en-GB-u-hc-h12	jmz	h:mm a z	3:04 pm GMT-3:30	12:08 am GMT+1
+skeleton	en-GB-u-hc-h12	hmsSSS	h:mm:ss.SSS a	3:04:05.678 pm	12:08:07.009 am
+skeleton	en-GB-u-hc-h12	yMMMdjm	d MMM y, h:mm a	5 Dec 2026, 3:04 pm	4 Jan 2027, 12:08 am
+skeleton	en-GB-u-hc-h12	yMMMMEEEEdjmz	EEEE, d MMMM y 'at' h:mm a z	Saturday, 5 December 2026 at 3:04 pm GMT-3:30	Monday, 4 January 2027 at 12:08 am GMT+1
+skeleton	es-419-u-hc-h12	j	h a	3 p.m.	12 a.m.
+skeleton	es-419-u-hc-h12	jj	h a	3 p.m.	12 a.m.
+skeleton	es-419-u-hc-h12	jm	h:mm a	3:04 p.m.	12:08 a.m.
+skeleton	es-419-u-hc-h12	jms	h:mm:ss a	3:04:05 p.m.	12:08:07 a.m.
+skeleton	es-419-u-hc-h12	jjjm	h:mm aaaa	3:04 p.m.	12:08 a.m.
+skeleton	es-419-u-hc-h12	J	hh	03	12
+skeleton	es-419-u-hc-h12	Jm	hh:mm	03:04	12:08
+skeleton	es-419-u-hc-h12	h	h a	3 p.m.	12 a.m.
+skeleton	es-419-u-hc-h12	hm	h:mm a	3:04 p.m.	12:08 a.m.
+skeleton	es-419-u-hc-h12	H	HH	15	00
+skeleton	es-419-u-hc-h12	Hm	HH:mm	15:04	00:08
+skeleton	es-419-u-hc-h12	K	h a	3 p.m.	12 a.m.
+skeleton	es-419-u-hc-h12	Km	h:mm a	3:04 p.m.	12:08 a.m.
+skeleton	es-419-u-hc-h12	k	HH	15	00
+skeleton	es-419-u-hc-h12	km	HH:mm	15:04	00:08
+skeleton	es-419-u-hc-h12	Bhm	h:mm B	3:04 de la tarde	12:08 de la madrugada
+skeleton	es-419-u-hc-h12	Ehm	EEE, h:mm a	sáb, 3:04 p.m.	lun, 12:08 a.m.
+skeleton	es-419-u-hc-h12	EHm	EEE, HH:mm	sáb, 15:04	lun, 00:08
+skeleton	es-419-u-hc-h12	jmv	h:mm a v	3:04 p.m. GMT-3:30	12:08 a.m. GMT+1
+skeleton	es-419-u-hc-h12	jmz	h:mm a z	3:04 p.m. GMT-3:30	12:08 a.m. GMT+1
+skeleton	es-419-u-hc-h12	hmsSSS	h:mm:ss.SSS a	3:04:05.678 p.m.	12:08:07.009 a.m.
+skeleton	es-419-u-hc-h12	yMMMdjm	d MMM y, h:mm a	5 dic 2026, 3:04 p.m.	4 ene 2027, 12:08 a.m.
+skeleton	es-419-u-hc-h12	yMMMMEEEEdjmz	EEEE, d 'de' MMMM 'de' y, h:mm a z	sábado, 5 de diciembre de 2026, 3:04 p.m. GMT-3:30	lunes, 4 de enero de 2027, 12:08 a.m. GMT+1
+skeleton	fr-u-hc-h12	j	h a	3 PM	12 AM
+skeleton	fr-u-hc-h12	jj	h a	3 PM	12 AM
+skeleton	fr-u-hc-h12	jm	h:mm a	3:04 PM	12:08 AM
+skeleton	fr-u-hc-h12	jms	h:mm:ss a	3:04:05 PM	12:08:07 AM
+skeleton	fr-u-hc-h12	jjjm	h:mm aaaa	3:04 PM	12:08 AM
+skeleton	fr-u-hc-h12	J	hh	03	12
+skeleton	fr-u-hc-h12	Jm	hh:mm	03:04	12:08
+skeleton	fr-u-hc-h12	h	h a	3 PM	12 AM
+skeleton	fr-u-hc-h12	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	fr-u-hc-h12	H	HH	15	00
+skeleton	fr-u-hc-h12	Hm	HH:mm	15:04	00:08
+skeleton	fr-u-hc-h12	K	h a	3 PM	12 AM
+skeleton	fr-u-hc-h12	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	fr-u-hc-h12	k	HH	15	00
+skeleton	fr-u-hc-h12	km	HH:mm	15:04	00:08
+skeleton	fr-u-hc-h12	Bhm	h:mm B	3:04 après-midi	12:08 matin
+skeleton	fr-u-hc-h12	Ehm	EEE h:mm a	sam. 3:04 PM	lun. 12:08 AM
+skeleton	fr-u-hc-h12	EHm	EEE HH:mm	sam. 15:04	lun. 00:08
+skeleton	fr-u-hc-h12	jmv	h:mm a v	3:04 PM UTC−3:30	12:08 AM UTC+1
+skeleton	fr-u-hc-h12	jmz	h:mm a z	3:04 PM UTC−3:30	12:08 AM UTC+1
+skeleton	fr-u-hc-h12	hmsSSS	h:mm:ss,SSS a	3:04:05,678 PM	12:08:07,009 AM
+skeleton	fr-u-hc-h12	yMMMdjm	d MMM y, h:mm a	5 déc. 2026, 3:04 PM	4 janv. 2027, 12:08 AM
+skeleton	fr-u-hc-h12	yMMMMEEEEdjmz	EEEE d MMMM y 'à' h:mm a z	samedi 5 décembre 2026 à 3:04 PM UTC−3:30	lundi 4 janvier 2027 à 12:08 AM UTC+1
+skeleton	fr-CA-u-hc-h12	j	h 'h' a	3 h p.m.	12 h a.m.
+skeleton	fr-CA-u-hc-h12	jj	h 'h' a	3 h p.m.	12 h a.m.
+skeleton	fr-CA-u-hc-h12	jm	h 'h' mm a	3 h 04 p.m.	12 h 08 a.m.
+skeleton	fr-CA-u-hc-h12	jms	h 'h' mm 'min' ss 's' a	3 h 04 min 05 s p.m.	12 h 08 min 07 s a.m.
+skeleton	fr-CA-u-hc-h12	jjjm	h 'h' mm aaaa	3 h 04 p.m.	12 h 08 a.m.
+skeleton	fr-CA-u-hc-h12	J	hh	03	12
+skeleton	fr-CA-u-hc-h12	Jm	hh 'h' mm	03 h 04	12 h 08
+skeleton	fr-CA-u-hc-h12	h	h 'h' a	3 h p.m.	12 h a.m.
+skeleton	fr-CA-u-hc-h12	hm	h 'h' mm a	3 h 04 p.m.	12 h 08 a.m.
+skeleton	fr-CA-u-hc-h12	H	HH	15	00
+skeleton	fr-CA-u-hc-h12	Hm	HH 'h' mm	15 h 04	00 h 08
+skeleton	fr-CA-u-hc-h12	K	h 'h' a	3 h p.m.	12 h a.m.
+skeleton	fr-CA-u-hc-h12	Km	h 'h' mm a	3 h 04 p.m.	12 h 08 a.m.
+skeleton	fr-CA-u-hc-h12	k	HH	15	00
+skeleton	fr-CA-u-hc-h12	km	HH 'h' mm	15 h 04	00 h 08
+skeleton	fr-CA-u-hc-h12	Bhm	h 'h' mm B	3 h 04 après-midi	12 h 08 du mat.
+skeleton	fr-CA-u-hc-h12	Ehm	EEE h 'h' mm a	sam. 3 h 04 p.m.	lun. 12 h 08 a.m.
+skeleton	fr-CA-u-hc-h12	EHm	EEE HH 'h' mm	sam. 15 h 04	lun. 00 h 08
+skeleton	fr-CA-u-hc-h12	jmv	h 'h' mm a v	3 h 04 p.m. UTC−3:30	12 h 08 a.m. UTC+1
+skeleton	fr-CA-u-hc-h12	jmz	h 'h' mm a z	3 h 04 p.m. UTC−3:30	12 h 08 a.m. UTC+1
+skeleton	fr-CA-u-hc-h12	hmsSSS	h 'h' mm 'min' ss,SSS 's' a	3 h 04 min 05,678 s p.m.	12 h 08 min 07,009 s a.m.
+skeleton	fr-CA-u-hc-h12	yMMMdjm	d MMM y, h 'h' mm a	5 déc. 2026, 3 h 04 p.m.	4 janv. 2027, 12 h 08 a.m.
+skeleton	fr-CA-u-hc-h12	yMMMMEEEEdjmz	EEEE d MMMM y 'à' h 'h' mm a z	samedi 5 décembre 2026 à 3 h 04 p.m. UTC−3:30	lundi 4 janvier 2027 à 12 h 08 a.m. UTC+1
+skeleton	hi-u-hc-h12	j	h a	3 pm	12 am
+skeleton	hi-u-hc-h12	jj	h a	3 pm	12 am
+skeleton	hi-u-hc-h12	jm	h:mm a	3:04 pm	12:08 am
+skeleton	hi-u-hc-h12	jms	h:mm:ss a	3:04:05 pm	12:08:07 am
+skeleton	hi-u-hc-h12	jjjm	h:mm aaaa	3:04 pm	12:08 am
+skeleton	hi-u-hc-h12	J	hh	03	12
+skeleton	hi-u-hc-h12	Jm	hh:mm	03:04	12:08
+skeleton	hi-u-hc-h12	h	h a	3 pm	12 am
+skeleton	hi-u-hc-h12	hm	h:mm a	3:04 pm	12:08 am
+skeleton	hi-u-hc-h12	H	HH	15	00
+skeleton	hi-u-hc-h12	Hm	HH:mm	15:04	00:08
+skeleton	hi-u-hc-h12	K	h a	3 pm	12 am
+skeleton	hi-u-hc-h12	Km	h:mm a	3:04 pm	12:08 am
+skeleton	hi-u-hc-h12	k	HH	15	00
+skeleton	hi-u-hc-h12	km	HH:mm	15:04	00:08
+skeleton	hi-u-hc-h12	Bhm	B h:mm	दोपहर 3:04	रात 12:08
+skeleton	hi-u-hc-h12	Ehm	EEE h:mm a	शनि 3:04 pm	सोम 12:08 am
+skeleton	hi-u-hc-h12	EHm	EEE HH:mm	शनि 15:04	सोम 00:08
+skeleton	hi-u-hc-h12	jmv	h:mm a v	3:04 pm GMT-3:30	12:08 am GMT+1
+skeleton	hi-u-hc-h12	jmz	h:mm a z	3:04 pm GMT-3:30	12:08 am GMT+1
+skeleton	hi-u-hc-h12	hmsSSS	h:mm:ss.SSS a	3:04:05.678 pm	12:08:07.009 am
+skeleton	hi-u-hc-h12	yMMMdjm	d MMM y, h:mm a	5 दिस॰ 2026, 3:04 pm	4 जन॰ 2027, 12:08 am
+skeleton	hi-u-hc-h12	yMMMMEEEEdjmz	EEEE, d MMMM y को h:mm a z बजे	शनिवार, 5 दिसंबर 2026 को 3:04 pm GMT-3:30 बजे	सोमवार, 4 जनवरी 2027 को 12:08 am GMT+1 बजे
+skeleton	ja-u-hc-h12	j	ah時	午後3時	午前12時
+skeleton	ja-u-hc-h12	jj	ah時	午後3時	午前12時
+skeleton	ja-u-hc-h12	jm	ah:mm	午後3:04	午前12:08
+skeleton	ja-u-hc-h12	jms	ah:mm:ss	午後3:04:05	午前12:08:07
+skeleton	ja-u-hc-h12	jjjm	aaaah:mm	午後3:04	午前12:08
+skeleton	ja-u-hc-h12	J	h時	3時	12時
+skeleton	ja-u-hc-h12	Jm	h:mm	3:04	12:08
+skeleton	ja-u-hc-h12	h	ah時	午後3時	午前12時
+skeleton	ja-u-hc-h12	hm	ah:mm	午後3:04	午前12:08
+skeleton	ja-u-hc-h12	H	H時	15時	0時
+skeleton	ja-u-hc-h12	Hm	H:mm	15:04	0:08
+skeleton	ja-u-hc-h12	K	ah時	午後3時	午前12時
+skeleton	ja-u-hc-h12	Km	ah:mm	午後3:04	午前12:08
+skeleton	ja-u-hc-h12	k	H時	15時	0時
+skeleton	ja-u-hc-h12	km	H:mm	15:04	0:08
+skeleton	ja-u-hc-h12	Bhm	Bh:mm	昼3:04	夜中12:08
+skeleton	ja-u-hc-h12	Ehm	ah:mm (EEE)	午後3:04 (土)	午前12:08 (月)
+skeleton	ja-u-hc-h12	EHm	H:mm (EEE)	15:04 (土)	0:08 (月)
+skeleton	ja-u-hc-h12	jmv	ah:mm v	午後3:04 GMT-3:30	午前12:08 GMT+1
+skeleton	ja-u-hc-h12	jmz	ah:mm z	午後3:04 GMT-3:30	午前12:08 GMT+1
+skeleton	ja-u-hc-h12	hmsSSS	ah:mm:ss.SSS	午後3:04:05.678	午前12:08:07.009
+skeleton	ja-u-hc-h12	yMMMdjm	y年M月d日 ah:mm	2026年12月5日 午後3:04	2027年1月4日 午前12:08
+skeleton	ja-u-hc-h12	yMMMMEEEEdjmz	y年M月d日EEEE ah:mm z	2026年12月5日土曜日 午後3:04 GMT-3:30	2027年1月4日月曜日 午前12:08 GMT+1
+skeleton	ko-u-hc-h12	j	a h시	오후 3시	오전 12시
+skeleton	ko-u-hc-h12	jj	a h시	오후 3시	오전 12시
+skeleton	ko-u-hc-h12	jm	a h:mm	오후 3:04	오전 12:08
+skeleton	ko-u-hc-h12	jms	a h:mm:ss	오후 3:04:05	오전 12:08:07
+skeleton	ko-u-hc-h12	jjjm	aaaa h:mm	오후 3:04	오전 12:08
+skeleton	ko-u-hc-h12	J	h시	3시	12시
+skeleton	ko-u-hc-h12	Jm	hh:mm	03:04	12:08
+skeleton	ko-u-hc-h12	h	a h시	오후 3시	오전 12시
+skeleton	ko-u-hc-h12	hm	a h:mm	오후 3:04	오전 12:08
+skeleton	ko-u-hc-h12	H	H시	15시	0시
+skeleton	ko-u-hc-h12	Hm	HH:mm	15:04	00:08
+skeleton	ko-u-hc-h12	K	a h시	오후 3시	오전 12시
+skeleton	ko-u-hc-h12	Km	a h:mm	오후 3:04	오전 12:08
+skeleton	ko-u-hc-h12	k	H시	15시	0시
+skeleton	ko-u-hc-h12	km	HH:mm	15:04	00:08
+skeleton	ko-u-hc-h12	Bhm	B h:mm	오후 3:04	밤 12:08
+skeleton	ko-u-hc-h12	Ehm	(EEE) a h:mm	(토) 오후 3:04	(월) 오전 12:08
+skeleton	ko-u-hc-h12	EHm	(EEE) HH:mm	(토) 15:04	(월) 00:08
+skeleton	ko-u-hc-h12	jmv	a h:mm v	오후 3:04 GMT-3:30	오전 12:08 GMT+1
+skeleton	ko-u-hc-h12	jmz	a h:mm z	오후 3:04 GMT-3:30	오전 12:08 GMT+1
+skeleton	ko-u-hc-h12	hmsSSS	a h:mm:ss.SSS	오후 3:04:05.678	오전 12:08:07.009
+skeleton	ko-u-hc-h12	yMMMdjm	y년 MMM d일 a h:mm	2026년 12월 5일 오후 3:04	2027년 1월 4일 오전 12:08
+skeleton	ko-u-hc-h12	yMMMMEEEEdjmz	y년 MMMM d일 EEEE a h:mm z	2026년 12월 5일 토요일 오후 3:04 GMT-3:30	2027년 1월 4일 월요일 오전 12:08 GMT+1
+skeleton	ta-u-hc-h12	j	h a	3 PM	12 AM
+skeleton	ta-u-hc-h12	jj	h a	3 PM	12 AM
+skeleton	ta-u-hc-h12	jm	h:mm a	3:04 PM	12:08 AM
+skeleton	ta-u-hc-h12	jms	h:mm:ss a	3:04:05 PM	12:08:07 AM
+skeleton	ta-u-hc-h12	jjjm	h:mm aaaa	3:04 PM	12:08 AM
+skeleton	ta-u-hc-h12	J	hh	03	12
+skeleton	ta-u-hc-h12	Jm	hh:mm	03:04	12:08
+skeleton	ta-u-hc-h12	h	h a	3 PM	12 AM
+skeleton	ta-u-hc-h12	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	ta-u-hc-h12	H	HH	15	00
+skeleton	ta-u-hc-h12	Hm	HH:mm	15:04	00:08
+skeleton	ta-u-hc-h12	K	h a	3 PM	12 AM
+skeleton	ta-u-hc-h12	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	ta-u-hc-h12	k	HH	15	00
+skeleton	ta-u-hc-h12	km	HH:mm	15:04	00:08
+skeleton	ta-u-hc-h12	Bhm	B h:mm	பிற்பகல் 3:04	இரவு 12:08
+skeleton	ta-u-hc-h12	Ehm	EEE h:mm a	சனி 3:04 PM	திங். 12:08 AM
+skeleton	ta-u-hc-h12	EHm	EEE HH:mm	சனி 15:04	திங். 00:08
+skeleton	ta-u-hc-h12	jmv	h:mm a v	3:04 PM GMT-3:30	12:08 AM GMT+1
+skeleton	ta-u-hc-h12	jmz	h:mm a z	3:04 PM GMT-3:30	12:08 AM GMT+1
+skeleton	ta-u-hc-h12	hmsSSS	h:mm:ss.SSS a	3:04:05.678 PM	12:08:07.009 AM
+skeleton	ta-u-hc-h12	yMMMdjm	d MMM, y, h:mm a	5 டிச., 2026, 3:04 PM	4 ஜன., 2027, 12:08 AM
+skeleton	ta-u-hc-h12	yMMMMEEEEdjmz	EEEE, d MMMM, y அன்று h:mm a z	சனி, 5 டிசம்பர், 2026 அன்று 3:04 PM GMT-3:30	திங்கள், 4 ஜனவரி, 2027 அன்று 12:08 AM GMT+1
+skeleton	zh-u-hc-h12	j	ah时	下午3时	上午12时
+skeleton	zh-u-hc-h12	jj	ah时	下午3时	上午12时
+skeleton	zh-u-hc-h12	jm	ah:mm	下午3:04	上午12:08
+skeleton	zh-u-hc-h12	jms	ah:mm:ss	下午3:04:05	上午12:08:07
+skeleton	zh-u-hc-h12	jjjm	aaaah:mm	下午3:04	上午12:08
+skeleton	zh-u-hc-h12	J	h时	3时	12时
+skeleton	zh-u-hc-h12	Jm	hh:mm	03:04	12:08
+skeleton	zh-u-hc-h12	h	ah时	下午3时	上午12时
+skeleton	zh-u-hc-h12	hm	ah:mm	下午3:04	上午12:08
+skeleton	zh-u-hc-h12	H	H时	15时	0时
+skeleton	zh-u-hc-h12	Hm	HH:mm	15:04	00:08
+skeleton	zh-u-hc-h12	K	ah时	下午3时	上午12时
+skeleton	zh-u-hc-h12	Km	ah:mm	下午3:04	上午12:08
+skeleton	zh-u-hc-h12	k	H时	15时	0时
+skeleton	zh-u-hc-h12	km	HH:mm	15:04	00:08
+skeleton	zh-u-hc-h12	Bhm	Bh:mm	下午3:04	凌晨12:08
+skeleton	zh-u-hc-h12	Ehm	EEEah:mm	周六下午3:04	周一上午12:08
+skeleton	zh-u-hc-h12	EHm	EEEHH:mm	周六15:04	周一00:08
+skeleton	zh-u-hc-h12	jmv	vah:mm	GMT-3:30下午3:04	GMT+1上午12:08
+skeleton	zh-u-hc-h12	jmz	zah:mm	GMT-3:30下午3:04	GMT+1上午12:08
+skeleton	zh-u-hc-h12	hmsSSS	ah:mm:ss.SSS	下午3:04:05.678	上午12:08:07.009
+skeleton	zh-u-hc-h12	yMMMdjm	y年M月d日 ah:mm	2026年12月5日 下午3:04	2027年1月4日 上午12:08
+skeleton	zh-u-hc-h12	yMMMMEEEEdjmz	y年M月d日EEEE zah:mm	2026年12月5日星期六 GMT-3:30下午3:04	2027年1月4日星期一 GMT+1上午12:08
+skeleton	zh-Hant-u-hc-h12	j	ah時	下午3時	上午12時
+skeleton	zh-Hant-u-hc-h12	jj	ah時	下午3時	上午12時
+skeleton	zh-Hant-u-hc-h12	jm	ah:mm	下午3:04	上午12:08
+skeleton	zh-Hant-u-hc-h12	jms	ah:mm:ss	下午3:04:05	上午12:08:07
+skeleton	zh-Hant-u-hc-h12	jjjm	aaaah:mm	下午3:04	上午12:08
+skeleton	zh-Hant-u-hc-h12	J	h時	3時	12時
+skeleton	zh-Hant-u-hc-h12	Jm	hh:mm	03:04	12:08
+skeleton	zh-Hant-u-hc-h12	h	ah時	下午3時	上午12時
+skeleton	zh-Hant-u-hc-h12	hm	ah:mm	下午3:04	上午12:08
+skeleton	zh-Hant-u-hc-h12	H	H時	15時	0時
+skeleton	zh-Hant-u-hc-h12	Hm	HH:mm	15:04	00:08
+skeleton	zh-Hant-u-hc-h12	K	ah時	下午3時	上午12時
+skeleton	zh-Hant-u-hc-h12	Km	ah:mm	下午3:04	上午12:08
+skeleton	zh-Hant-u-hc-h12	k	H時	15時	0時
+skeleton	zh-Hant-u-hc-h12	km	HH:mm	15:04	00:08
+skeleton	zh-Hant-u-hc-h12	Bhm	Bh:mm	下午3:04	凌晨12:08
+skeleton	zh-Hant-u-hc-h12	Ehm	EEEah:mm	週六下午3:04	週一上午12:08
+skeleton	zh-Hant-u-hc-h12	EHm	EEE HH:mm	週六 15:04	週一 00:08
+skeleton	zh-Hant-u-hc-h12	jmv	ah:mm [v]	下午3:04 [GMT-3:30]	上午12:08 [GMT+1]
+skeleton	zh-Hant-u-hc-h12	jmz	ah:mm [z]	下午3:04 [GMT-3:30]	上午12:08 [GMT+1]
+skeleton	zh-Hant-u-hc-h12	hmsSSS	ah:mm:ss.SSS	下午3:04:05.678	上午12:08:07.009
+skeleton	zh-Hant-u-hc-h12	yMMMdjm	y年M月d日 ah:mm	2026年12月5日 下午3:04	2027年1月4日 上午12:08
+skeleton	zh-Hant-u-hc-h12	yMMMMEEEEdjmz	y年M月d日 EEEE ah:mm [z]	2026年12月5日 星期六 下午3:04 [GMT-3:30]	2027年1月4日 星期一 上午12:08 [GMT+1]
+skeleton	und-u-hc-h23	j	HH	15	00
+skeleton	und-u-hc-h23	jj	HH	15	00
+skeleton	und-u-hc-h23	jm	HH:mm	15:04	00:08
+skeleton	und-u-hc-h23	jms	HH:mm:ss	15:04:05	00:08:07
+skeleton	und-u-hc-h23	jjjm	HH:mm	15:04	00:08
+skeleton	und-u-hc-h23	J	HH	15	00
+skeleton	und-u-hc-h23	Jm	HH:mm	15:04	00:08
+skeleton	und-u-hc-h23	h	h a	3 PM	12 AM
+skeleton	und-u-hc-h23	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	und-u-hc-h23	H	HH	15	00
+skeleton	und-u-hc-h23	Hm	HH:mm	15:04	00:08
+skeleton	und-u-hc-h23	K	h a	3 PM	12 AM
+skeleton	und-u-hc-h23	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	und-u-hc-h23	k	HH	15	00
+skeleton	und-u-hc-h23	km	HH:mm	15:04	00:08
+skeleton	und-u-hc-h23	Bhm	h:mm B	3:04 PM	12:08 AM
+skeleton	und-u-hc-h23	Ehm	EEE h:mm a	Sat 3:04 PM	Mon 12:08 AM
+skeleton	und-u-hc-h23	EHm	EEE HH:mm	Sat 15:04	Mon 00:08
+skeleton	und-u-hc-h23	jmv	HH:mm v	15:04 GMT-3:30	00:08 GMT+1
+skeleton	und-u-hc-h23	jmz	HH:mm z	15:04 GMT-3:30	00:08 GMT+1
+skeleton	und-u-hc-h23	hmsSSS	h:mm:ss.SSS a	3:04:05.678 PM	12:08:07.009 AM
+skeleton	und-u-hc-h23	yMMMdjm	y MMM d HH:mm	2026 M12 5 15:04	2027 M01 4 00:08
+skeleton	und-u-hc-h23	yMMMMEEEEdjmz	y MMMM d, EEEE HH:mm z	2026 M12 5, Sat 15:04 GMT-3:30	2027 M01 4, Mon 00:08 GMT+1
+skeleton	ar-u-hc-h23	j	HH	15	00
+skeleton	ar-u-hc-h23	jj	HH	15	00
+skeleton	ar-u-hc-h23	jm	HH:mm	15:04	00:08
+skeleton	ar-u-hc-h23	jms	HH:mm:ss	15:04:05	00:08:07
+skeleton	ar-u-hc-h23	jjjm	HH:mm	15:04	00:08
+skeleton	ar-u-hc-h23	J	HH	15	00
+skeleton	ar-u-hc-h23	Jm	HH:mm	15:04	00:08
+skeleton	ar-u-hc-h23	h	h a	3 م	12 ص
+skeleton	ar-u-hc-h23	hm	h:mm a	3:04 م	12:08 ص
+skeleton	ar-u-hc-h23	H	HH	15	00
+skeleton	ar-u-hc-h23	Hm	HH:mm	15:04	00:08
+skeleton	ar-u-hc-h23	K	h a	3 م	12 ص
+skeleton	ar-u-hc-h23	Km	h:mm a	3:04 م	12:08 ص
+skeleton	ar-u-hc-h23	k	HH	15	00
+skeleton	ar-u-hc-h23	km	HH:mm	15:04	00:08
+skeleton	ar-u-hc-h23	Bhm	h:mm B	3:04 بعد الظهر	12:08 في المساء
+skeleton	ar-u-hc-h23	Ehm	EEE h:mm a	السبت 3:04 م	الاثنين 12:08 ص
+skeleton	ar-u-hc-h23	EHm	EEE HH:mm	السبت 15:04	الاثنين 00:08
+skeleton	ar-u-hc-h23	jmv	HH:mm v	15:04 غرينتش-3:30	00:08 غرينتش+1
+skeleton	ar-u-hc-h23	jmz	HH:mm z	15:04 غرينتش-3:30	00:08 غرينتش+1
+skeleton	ar-u-hc-h23	hmsSSS	h:mm:ss.SSS a	3:04:05.678 م	12:08:07.009 ص
+skeleton	ar-u-hc-h23	yMMMdjm	d MMM y، HH:mm	5 ديسمبر 2026، 15:04	4 يناير 2027، 00:08
+skeleton	ar-u-hc-h23	yMMMMEEEEdjmz	EEEE، d MMMM y في HH:mm z	السبت، 5 ديسمبر 2026 في 15:04 غرينتش-3:30	الاثنين، 4 يناير 2027 في 00:08 غرينتش+1
+skeleton	bg-u-hc-h23	j	HH 'ч'.	15 ч.	00 ч.
+skeleton	bg-u-hc-h23	jj	HH 'ч'.	15 ч.	00 ч.
+skeleton	bg-u-hc-h23	jm	HH:mm 'ч'.	15:04 ч.	00:08 ч.
+skeleton	bg-u-hc-h23	jms	HH:mm:ss 'ч'.	15:04:05 ч.	00:08:07 ч.
+skeleton	bg-u-hc-h23	jjjm	HH:mm 'ч'.	15:04 ч.	00:08 ч.
+skeleton	bg-u-hc-h23	J	HH 'ч'.	15 ч.	00 ч.
+skeleton	bg-u-hc-h23	Jm	HH:mm 'ч'.	15:04 ч.	00:08 ч.
+skeleton	bg-u-hc-h23	h	h 'ч'. a	3 ч. pm	12 ч. am
+skeleton	bg-u-hc-h23	hm	h:mm 'ч'. a	3:04 ч. pm	12:08 ч. am
+skeleton	bg-u-hc-h23	H	HH 'ч'.	15 ч.	00 ч.
+skeleton	bg-u-hc-h23	Hm	HH:mm 'ч'.	15:04 ч.	00:08 ч.
+skeleton	bg-u-hc-h23	K	h 'ч'. a	3 ч. pm	12 ч. am
+skeleton	bg-u-hc-h23	Km	h:mm 'ч'. a	3:04 ч. pm	12:08 ч. am
+skeleton	bg-u-hc-h23	k	HH 'ч'.	15 ч.	00 ч.
+skeleton	bg-u-hc-h23	km	HH:mm 'ч'.	15:04 ч.	00:08 ч.
+skeleton	bg-u-hc-h23	Bhm	h:mm 'ч'. B	3:04 ч. следобед	12:08 ч. през нощта
+skeleton	bg-u-hc-h23	Ehm	EEE, h:mm 'ч'. a	сб, 3:04 ч. pm	пн, 12:08 ч. am
+skeleton	bg-u-hc-h23	EHm	EEE, HH:mm 'ч'.	сб, 15:04 ч.	пн, 00:08 ч.
+skeleton	bg-u-hc-h23	jmv	HH:mm 'ч'. v	15:04 ч. Гринуич-3:30	00:08 ч. Гринуич+1
+skeleton	bg-u-hc-h23	jmz	HH:mm 'ч'. z	15:04 ч. Гринуич-3:30	00:08 ч. Гринуич+1
+skeleton	bg-u-hc-h23	hmsSSS	h:mm:ss,SSS 'ч'. a	3:04:05,678 ч. pm	12:08:07,009 ч. am
+skeleton	bg-u-hc-h23	yMMMdjm	d.MM.y 'г'., HH:mm 'ч'. 'ч'.	5.12.2026 г., 15:04 ч. ч.	4.01.2027 г., 00:08 ч. ч.
+skeleton	bg-u-hc-h23	yMMMMEEEEdjmz	EEEE, d MMMM y 'г'. 'в' HH:mm 'ч'. z	събота, 5 декември 2026 г. в 15:04 ч. Гринуич-3:30	понеделник, 4 януари 2027 г. в 00:08 ч. Гринуич+1
+skeleton	de-u-hc-h23	j	HH 'Uhr'	15 Uhr	00 Uhr
+skeleton	de-u-hc-h23	jj	HH 'Uhr'	15 Uhr	00 Uhr
+skeleton	de-u-hc-h23	jm	HH:mm	15:04	00:08
+skeleton	de-u-hc-h23	jms	HH:mm:ss	15:04:05	00:08:07
+skeleton	de-u-hc-h23	jjjm	HH:mm	15:04	00:08
+skeleton	de-u-hc-h23	J	HH 'Uhr'	15 Uhr	00 Uhr
+skeleton	de-u-hc-h23	Jm	HH:mm	15:04	00:08
+skeleton	de-u-hc-h23	h	h a	3 PM	12 AM
+skeleton	de-u-hc-h23	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	de-u-hc-h23	H	HH 'Uhr'	15 Uhr	00 Uhr
+skeleton	de-u-hc-h23	Hm	HH:mm	15:04	00:08
+skeleton	de-u-hc-h23	K	h a	3 PM	12 AM
+skeleton	de-u-hc-h23	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	de-u-hc-h23	k	HH 'Uhr'	15 Uhr	00 Uhr
+skeleton	de-u-hc-h23	km	HH:mm	15:04	00:08
+skeleton	de-u-hc-h23	Bhm	h:mm B	3:04 nachm.	12:08 nachts
+skeleton	de-u-hc-h23	Ehm	EEE h:mm a	Sa. 3:04 PM	Mo. 12:08 AM
+skeleton	de-u-hc-h23	EHm	EEE, HH:mm	Sa., 15:04	Mo., 00:08
+skeleton	de-u-hc-h23	jmv	HH:mm v	15:04 GMT-3:30	00:08 GMT+1
+skeleton	de-u-hc-h23	jmz	HH:mm z	15:04 GMT-3:30	00:08 GMT+1
+skeleton	de-u-hc-h23	hmsSSS	h:mm:ss,SSS a	3:04:05,678 PM	12:08:07,009 AM
+skeleton	de-u-hc-h23	yMMMdjm	d. MMM y, HH:mm	5. Dez. 2026, 15:04	4. Jan. 2027, 00:08
+skeleton	de-u-hc-h23	yMMMMEEEEdjmz	EEEE, d. MMMM y 'um' HH:mm z	Samstag, 5. Dezember 2026 um 15:04 GMT-3:30	Montag, 4. Januar 2027 um 00:08 GMT+1
+skeleton	en-u-hc-h23	j	HH	15	00
+skeleton	en-u-hc-h23	jj	HH	15	00
+skeleton	en-u-hc-h23	jm	HH:mm	15:04	00:08
+skeleton	en-u-hc-h23	jms	HH:mm:ss	15:04:05	00:08:07
+skeleton	en-u-hc-h23	jjjm	HH:mm	15:04	00:08
+skeleton	en-u-hc-h23	J	HH	15	00
+skeleton	en-u-hc-h23	Jm	HH:mm	15:04	00:08
+skeleton	en-u-hc-h23	h	h a	3 PM	12 AM
+skeleton	en-u-hc-h23	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	en-u-hc-h23	H	HH	15	00
+skeleton	en-u-hc-h23	Hm	HH:mm	15:04	00:08
+skeleton	en-u-hc-h23	K	h a	3 PM	12 AM
+skeleton	en-u-hc-h23	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	en-u-hc-h23	k	HH	15	00
+skeleton	en-u-hc-h23	km	HH:mm	15:04	00:08
+skeleton	en-u-hc-h23	Bhm	h:mm B	3:04 in the afternoon	12:08 in the morning
+skeleton	en-u-hc-h23	Ehm	EEE h:mm a	Sat 3:04 PM	Mon 12:08 AM
+skeleton	en-u-hc-h23	EHm	EEE HH:mm	Sat 15:04	Mon 00:08
+skeleton	en-u-hc-h23	jmv	HH:mm v	15:04 GMT-3:30	00:08 GMT+1
+skeleton	en-u-hc-h23	jmz	HH:mm z	15:04 GMT-3:30	00:08 GMT+1
+skeleton	en-u-hc-h23	hmsSSS	h:mm:ss.SSS a	3:04:05.678 PM	12:08:07.009 AM
+skeleton	en-u-hc-h23	yMMMdjm	MMM d, y, HH:mm	Dec 5, 2026, 15:04	Jan 4, 2027, 00:08
+skeleton	en-u-hc-h23	yMMMMEEEEdjmz	EEEE, MMMM d, y 'at' HH:mm z	Saturday, December 5, 2026 at 15:04 GMT-3:30	Monday, January 4, 2027 at 00:08 GMT+1
+skeleton	en-GB-u-hc-h23	j	HH	15	00
+skeleton	en-GB-u-hc-h23	jj	HH	15	00
+skeleton	en-GB-u-hc-h23	jm	HH:mm	15:04	00:08
+skeleton	en-GB-u-hc-h23	jms	HH:mm:ss	15:04:05	00:08:07
+skeleton	en-GB-u-hc-h23	jjjm	HH:mm	15:04	00:08
+skeleton	en-GB-u-hc-h23	J	HH	15	00
+skeleton	en-GB-u-hc-h23	Jm	HH:mm	15:04	00:08
+skeleton	en-GB-u-hc-h23	h	h a	3 pm	12 am
+skeleton	en-GB-u-hc-h23	hm	h:mm a	3:04 pm	12:08 am
+skeleton	en-GB-u-hc-h23	H	HH	15	00
+skeleton	en-GB-u-hc-h23	Hm	HH:mm	15:04	00:08
+skeleton	en-GB-u-hc-h23	K	h a	3 pm	12 am
+skeleton	en-GB-u-hc-h23	Km	h:mm a	3:04 pm	12:08 am
+skeleton	en-GB-u-hc-h23	k	HH	15	00
+skeleton	en-GB-u-hc-h23	km	HH:mm	15:04	00:08
+skeleton	en-GB-u-hc-h23	Bhm	h:mm B	3:04 in the afternoon	12:08 in the morning
+skeleton	en-GB-u-hc-h23	Ehm	EEE h:mm a	Sat 3:04 pm	Mon 12:08 am
+skeleton	en-GB-u-hc-h23	EHm	EEE HH:mm	Sat 15:04	Mon 00:08
+skeleton	en-GB-u-hc-h23	jmv	HH:mm v	15:04 GMT-3:30	00:08 GMT+1
+skeleton	en-GB-u-hc-h23	jmz	HH:mm z	15:04 GMT-3:30	00:08 GMT+1
+skeleton	en-GB-u-hc-h23	hmsSSS	h:mm:ss.SSS a	3:04:05.678 pm	12:08:07.009 am
+skeleton	en-GB-u-hc-h23	yMMMdjm	d MMM y, HH:mm	5 Dec 2026, 15:04	4 Jan 2027, 00:08
+skeleton	en-GB-u-hc-h23	yMMMMEEEEdjmz	EEEE, d MMMM y 'at' HH:mm z	Saturday, 5 December 2026 at 15:04 GMT-3:30	Monday, 4 January 2027 at 00:08 GMT+1
+skeleton	es-419-u-hc-h23	j	HH	15	00
+skeleton	es-419-u-hc-h23	jj	HH	15	00
+skeleton	es-419-u-hc-h23	jm	HH:mm	15:04	00:08
+skeleton	es-419-u-hc-h23	jms	HH:mm:ss	15:04:05	00:08:07
+skeleton	es-419-u-hc-h23	jjjm	HH:mm	15:04	00:08
+skeleton	es-419-u-hc-h23	J	HH	15	00
+skeleton	es-419-u-hc-h23	Jm	HH:mm	15:04	00:08
+skeleton	es-419-u-hc-h23	h	h a	3 p.m.	12 a.m.
+skeleton	es-419-u-hc-h23	hm	h:mm a	3:04 p.m.	12:08 a.m.
+skeleton	es-419-u-hc-h23	H	HH	15	00
+skeleton	es-419-u-hc-h23	Hm	HH:mm	15:04	00:08
+skeleton	es-419-u-hc-h23	K	h a	3 p.m.	12 a.m.
+skeleton	es-419-u-hc-h23	Km	h:mm a	3:04 p.m.	12:08 a.m.
+skeleton	es-419-u-hc-h23	k	HH	15	00
+skeleton	es-419-u-hc-h23	km	HH:mm	15:04	00:08
+skeleton	es-419-u-hc-h23	Bhm	h:mm B	3:04 de la tarde	12:08 de la madrugada
+skeleton	es-419-u-hc-h23	Ehm	EEE, h:mm a	sáb, 3:04 p.m.	lun, 12:08 a.m.
+skeleton	es-419-u-hc-h23	EHm	EEE, HH:mm	sáb, 15:04	lun, 00:08
+skeleton	es-419-u-hc-h23	jmv	HH:mm v	15:04 GMT-3:30	00:08 GMT+1
+skeleton	es-419-u-hc-h23	jmz	HH:mm z	15:04 GMT-3:30	00:08 GMT+1
+skeleton	es-419-u-hc-h23	hmsSSS	h:mm:ss.SSS a	3:04:05.678 p.m.	12:08:07.009 a.m.
+skeleton	es-419-u-hc-h23	yMMMdjm	d MMM y, HH:mm	5 dic 2026, 15:04	4 ene 2027, 00:08
+skeleton	es-419-u-hc-h23	yMMMMEEEEdjmz	EEEE, d 'de' MMMM 'de' y, HH:mm z	sábado, 5 de diciembre de 2026, 15:04 GMT-3:30	lunes, 4 de enero de 2027, 00:08 GMT+1
+skeleton	fr-u-hc-h23	j	HH	15	00
+skeleton	fr-u-hc-h23	jj	HH	15	00
+skeleton	fr-u-hc-h23	jm	HH:mm	15:04	00:08
+skeleton	fr-u-hc-h23	jms	HH:mm:ss	15:04:05	00:08:07
+skeleton	fr-u-hc-h23	jjjm	HH:mm	15:04	00:08
+skeleton	fr-u-hc-h23	J	HH	15	00
+skeleton	fr-u-hc-h23	Jm	HH:mm	15:04	00:08
+skeleton	fr-u-hc-h23	h	h a	3 PM	12 AM
+skeleton	fr-u-hc-h23	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	fr-u-hc-h23	H	HH	15	00
+skeleton	fr-u-hc-h23	Hm	HH:mm	15:04	00:08
+skeleton	fr-u-hc-h23	K	h a	3 PM	12 AM
+skeleton	fr-u-hc-h23	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	fr-u-hc-h23	k	HH	15	00
+skeleton	fr-u-hc-h23	km	HH:mm	15:04	00:08
+skeleton	fr-u-hc-h23	Bhm	h:mm B	3:04 après-midi	12:08 matin
+skeleton	fr-u-hc-h23	Ehm	EEE h:mm a	sam. 3:04 PM	lun. 12:08 AM
+skeleton	fr-u-hc-h23	EHm	EEE HH:mm	sam. 15:04	lun. 00:08
+skeleton	fr-u-hc-h23	jmv	HH:mm v	15:04 UTC−3:30	00:08 UTC+1
+skeleton	fr-u-hc-h23	jmz	HH:mm z	15:04 UTC−3:30	00:08 UTC+1
+skeleton	fr-u-hc-h23	hmsSSS	h:mm:ss,SSS a	3:04:05,678 PM	12:08:07,009 AM
+skeleton	fr-u-hc-h23	yMMMdjm	d MMM y, HH:mm	5 déc. 2026, 15:04	4 janv. 2027, 00:08
+skeleton	fr-u-hc-h23	yMMMMEEEEdjmz	EEEE d MMMM y 'à' HH:mm z	samedi 5 décembre 2026 à 15:04 UTC−3:30	lundi 4 janvier 2027 à 00:08 UTC+1
+skeleton	fr-CA-u-hc-h23	j	HH	15	00
+skeleton	fr-CA-u-hc-h23	jj	HH	15	00
+skeleton	fr-CA-u-hc-h23	jm	HH 'h' mm	15 h 04	00 h 08
+skeleton	fr-CA-u-hc-h23	jms	HH 'h' mm 'min' ss 's'	15 h 04 min 05 s	00 h 08 min 07 s
+skeleton	fr-CA-u-hc-h23	jjjm	HH 'h' mm	15 h 04	00 h 08
+skeleton	fr-CA-u-hc-h23	J	HH	15	00
+skeleton	fr-CA-u-hc-h23	Jm	HH 'h' mm	15 h 04	00 h 08
+skeleton	fr-CA-u-hc-h23	h	h 'h' a	3 h p.m.	12 h a.m.
+skeleton	fr-CA-u-hc-h23	hm	h 'h' mm a	3 h 04 p.m.	12 h 08 a.m.
+skeleton	fr-CA-u-hc-h23	H	HH	15	00
+skeleton	fr-CA-u-hc-h23	Hm	HH 'h' mm	15 h 04	00 h 08
+skeleton	fr-CA-u-hc-h23	K	h 'h' a	3 h p.m.	12 h a.m.
+skeleton	fr-CA-u-hc-h23	Km	h 'h' mm a	3 h 04 p.m.	12 h 08 a.m.
+skeleton	fr-CA-u-hc-h23	k	HH	15	00
+skeleton	fr-CA-u-hc-h23	km	HH 'h' mm	15 h 04	00 h 08
+skeleton	fr-CA-u-hc-h23	Bhm	h 'h' mm B	3 h 04 après-midi	12 h 08 du mat.
+skeleton	fr-CA-u-hc-h23	Ehm	EEE h 'h' mm a	sam. 3 h 04 p.m.	lun. 12 h 08 a.m.
+skeleton	fr-CA-u-hc-h23	EHm	EEE HH 'h' mm	sam. 15 h 04	lun. 00 h 08
+skeleton	fr-CA-u-hc-h23	jmv	HH 'h' mm v	15 h 04 UTC−3:30	00 h 08 UTC+1
+skeleton	fr-CA-u-hc-h23	jmz	HH 'h' mm z	15 h 04 UTC−3:30	00 h 08 UTC+1
+skeleton	fr-CA-u-hc-h23	hmsSSS	h 'h' mm 'min' ss,SSS 's' a	3 h 04 min 05,678 s p.m.	12 h 08 min 07,009 s a.m.
+skeleton	fr-CA-u-hc-h23	yMMMdjm	d MMM y, HH 'h' mm	5 déc. 2026, 15 h 04	4 janv. 2027, 00 h 08
+skeleton	fr-CA-u-hc-h23	yMMMMEEEEdjmz	EEEE d MMMM y 'à' HH 'h' mm z	samedi 5 décembre 2026 à 15 h 04 UTC−3:30	lundi 4 janvier 2027 à 00 h 08 UTC+1
+skeleton	hi-u-hc-h23	j	HH	15	00
+skeleton	hi-u-hc-h23	jj	HH	15	00
+skeleton	hi-u-hc-h23	jm	HH:mm	15:04	00:08
+skeleton	hi-u-hc-h23	jms	HH:mm:ss	15:04:05	00:08:07
+skeleton	hi-u-hc-h23	jjjm	HH:mm	15:04	00:08
+skeleton	hi-u-hc-h23	J	HH	15	00
+skeleton	hi-u-hc-h23	Jm	HH:mm	15:04	00:08
+skeleton	hi-u-hc-h23	h	h a	3 pm	12 am
+skeleton	hi-u-hc-h23	hm	h:mm a	3:04 pm	12:08 am
+skeleton	hi-u-hc-h23	H	HH	15	00
+skeleton	hi-u-hc-h23	Hm	HH:mm	15:04	00:08
+skeleton	hi-u-hc-h23	K	h a	3 pm	12 am
+skeleton	hi-u-hc-h23	Km	h:mm a	3:04 pm	12:08 am
+skeleton	hi-u-hc-h23	k	HH	15	00
+skeleton	hi-u-hc-h23	km	HH:mm	15:04	00:08
+skeleton	hi-u-hc-h23	Bhm	B h:mm	दोपहर 3:04	रात 12:08
+skeleton	hi-u-hc-h23	Ehm	EEE h:mm a	शनि 3:04 pm	सोम 12:08 am
+skeleton	hi-u-hc-h23	EHm	EEE HH:mm	शनि 15:04	सोम 00:08
+skeleton	hi-u-hc-h23	jmv	HH:mm v	15:04 GMT-3:30	00:08 GMT+1
+skeleton	hi-u-hc-h23	jmz	HH:mm z	15:04 GMT-3:30	00:08 GMT+1
+skeleton	hi-u-hc-h23	hmsSSS	h:mm:ss.SSS a	3:04:05.678 pm	12:08:07.009 am
+skeleton	hi-u-hc-h23	yMMMdjm	d MMM y, HH:mm	5 दिस॰ 2026, 15:04	4 जन॰ 2027, 00:08
+skeleton	hi-u-hc-h23	yMMMMEEEEdjmz	EEEE, d MMMM y को HH:mm z बजे	शनिवार, 5 दिसंबर 2026 को 15:04 GMT-3:30 बजे	सोमवार, 4 जनवरी 2027 को 00:08 GMT+1 बजे
+skeleton	ja-u-hc-h23	j	H時	15時	0時
+skeleton	ja-u-hc-h23	jj	H時	15時	0時
+skeleton	ja-u-hc-h23	jm	H:mm	15:04	0:08
+skeleton	ja-u-hc-h23	jms	H:mm:ss	15:04:05	0:08:07
+skeleton	ja-u-hc-h23	jjjm	H:mm	15:04	0:08
+skeleton	ja-u-hc-h23	J	H時	15時	0時
+skeleton	ja-u-hc-h23	Jm	H:mm	15:04	0:08
+skeleton	ja-u-hc-h23	h	aK時	午後3時	午前0時
+skeleton	ja-u-hc-h23	hm	aK:mm	午後3:04	午前0:08
+skeleton	ja-u-hc-h23	H	H時	15時	0時
+skeleton	ja-u-hc-h23	Hm	H:mm	15:04	0:08
+skeleton	ja-u-hc-h23	K	aK時	午後3時	午前0時
+skeleton	ja-u-hc-h23	Km	aK:mm	午後3:04	午前0:08
+skeleton	ja-u-hc-h23	k	H時	15時	0時
+skeleton	ja-u-hc-h23	km	H:mm	15:04	0:08
+skeleton	ja-u-hc-h23	Bhm	BK:mm	昼3:04	夜中0:08
+skeleton	ja-u-hc-h23	Ehm	aK:mm (EEE)	午後3:04 (土)	午前0:08 (月)
+skeleton	ja-u-hc-h23	EHm	H:mm (EEE)	15:04 (土)	0:08 (月)
+skeleton	ja-u-hc-h23	jmv	H:mm v	15:04 GMT-3:30	0:08 GMT+1
+skeleton	ja-u-hc-h23	jmz	H:mm z	15:04 GMT-3:30	0:08 GMT+1
+skeleton	ja-u-hc-h23	hmsSSS	aK:mm:ss.SSS	午後3:04:05.678	午前0:08:07.009
+skeleton	ja-u-hc-h23	yMMMdjm	y年M月d日 H:mm	2026年12月5日 15:04	2027年1月4日 0:08
+skeleton	ja-u-hc-h23	yMMMMEEEEdjmz	y年M月d日EEEE H:mm z	2026年12月5日土曜日 15:04 GMT-3:30	2027年1月4日月曜日 0:08 GMT+1
+skeleton	ko-u-hc-h23	j	H시	15시	0시
+skeleton	ko-u-hc-h23	jj	H시	15시	0시
+skeleton	ko-u-hc-h23	jm	HH:mm	15:04	00:08
+skeleton	ko-u-hc-h23	jms	HH:mm:ss	15:04:05	00:08:07
+skeleton	ko-u-hc-h23	jjjm	HH:mm	15:04	00:08
+skeleton	ko-u-hc-h23	J	H시	15시	0시
+skeleton	ko-u-hc-h23	Jm	HH:mm	15:04	00:08
+skeleton	ko-u-hc-h23	h	a h시	오후 3시	오전 12시
+skeleton	ko-u-hc-h23	hm	a h:mm	오후 3:04	오전 12:08
+skeleton	ko-u-hc-h23	H	H시	15시	0시
+skeleton	ko-u-hc-h23	Hm	HH:mm	15:04	00:08
+skeleton	ko-u-hc-h23	K	a h시	오후 3시	오전 12시
+skeleton	ko-u-hc-h23	Km	a h:mm	오후 3:04	오전 12:08
+skeleton	ko-u-hc-h23	k	H시	15시	0시
+skeleton	ko-u-hc-h23	km	HH:mm	15:04	00:08
+skeleton	ko-u-hc-h23	Bhm	B h:mm	오후 3:04	밤 12:08
+skeleton	ko-u-hc-h23	Ehm	(EEE) a h:mm	(토) 오후 3:04	(월) 오전 12:08
+skeleton	ko-u-hc-h23	EHm	(EEE) HH:mm	(토) 15:04	(월) 00:08
+skeleton	ko-u-hc-h23	jmv	HH:mm v	15:04 GMT-3:30	00:08 GMT+1
+skeleton	ko-u-hc-h23	jmz	HH:mm z	15:04 GMT-3:30	00:08 GMT+1
+skeleton	ko-u-hc-h23	hmsSSS	a h:mm:ss.SSS	오후 3:04:05.678	오전 12:08:07.009
+skeleton	ko-u-hc-h23	yMMMdjm	y년 MMM d일 HH:mm	2026년 12월 5일 15:04	2027년 1월 4일 00:08
+skeleton	ko-u-hc-h23	yMMMMEEEEdjmz	y년 MMMM d일 EEEE HH:mm z	2026년 12월 5일 토요일 15:04 GMT-3:30	2027년 1월 4일 월요일 00:08 GMT+1
+skeleton	ta-u-hc-h23	j	HH	15	00
+skeleton	ta-u-hc-h23	jj	HH	15	00
+skeleton	ta-u-hc-h23	jm	HH:mm	15:04	00:08
+skeleton	ta-u-hc-h23	jms	HH:mm:ss	15:04:05	00:08:07
+skeleton	ta-u-hc-h23	jjjm	HH:mm	15:04	00:08
+skeleton	ta-u-hc-h23	J	HH	15	00
+skeleton	ta-u-hc-h23	Jm	HH:mm	15:04	00:08
+skeleton	ta-u-hc-h23	h	h a	3 PM	12 AM
+skeleton	ta-u-hc-h23	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	ta-u-hc-h23	H	HH	15	00
+skeleton	ta-u-hc-h23	Hm	HH:mm	15:04	00:08
+skeleton	ta-u-hc-h23	K	h a	3 PM	12 AM
+skeleton	ta-u-hc-h23	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	ta-u-hc-h23	k	HH	15	00
+skeleton	ta-u-hc-h23	km	HH:mm	15:04	00:08
+skeleton	ta-u-hc-h23	Bhm	B h:mm	பிற்பகல் 3:04	இரவு 12:08
+skeleton	ta-u-hc-h23	Ehm	EEE h:mm a	சனி 3:04 PM	திங். 12:08 AM
+skeleton	ta-u-hc-h23	EHm	EEE HH:mm	சனி 15:04	திங். 00:08
+skeleton	ta-u-hc-h23	jmv	HH:mm v	15:04 GMT-3:30	00:08 GMT+1
+skeleton	ta-u-hc-h23	jmz	HH:mm z	15:04 GMT-3:30	00:08 GMT+1
+skeleton	ta-u-hc-h23	hmsSSS	h:mm:ss.SSS a	3:04:05.678 PM	12:08:07.009 AM
+skeleton	ta-u-hc-h23	yMMMdjm	d MMM, y, HH:mm	5 டிச., 2026, 15:04	4 ஜன., 2027, 00:08
+skeleton	ta-u-hc-h23	yMMMMEEEEdjmz	EEEE, d MMMM, y அன்று HH:mm z	சனி, 5 டிசம்பர், 2026 அன்று 15:04 GMT-3:30	திங்கள், 4 ஜனவரி, 2027 அன்று 00:08 GMT+1
+skeleton	zh-u-hc-h23	j	H时	15时	0时
+skeleton	zh-u-hc-h23	jj	H时	15时	0时
+skeleton	zh-u-hc-h23	jm	HH:mm	15:04	00:08
+skeleton	zh-u-hc-h23	jms	HH:mm:ss	15:04:05	00:08:07
+skeleton	zh-u-hc-h23	jjjm	HH:mm	15:04	00:08
+skeleton	zh-u-hc-h23	J	H时	15时	0时
+skeleton	zh-u-hc-h23	Jm	HH:mm	15:04	00:08
+skeleton	zh-u-hc-h23	h	ah时	下午3时	上午12时
+skeleton	zh-u-hc-h23	hm	ah:mm	下午3:04	上午12:08
+skeleton	zh-u-hc-h23	H	H时	15时	0时
+skeleton	zh-u-hc-h23	Hm	HH:mm	15:04	00:08
+skeleton	zh-u-hc-h23	K	ah时	下午3时	上午12时
+skeleton	zh-u-hc-h23	Km	ah:mm	下午3:04	上午12:08
+skeleton	zh-u-hc-h23	k	H时	15时	0时
+skeleton	zh-u-hc-h23	km	HH:mm	15:04	00:08
+skeleton	zh-u-hc-h23	Bhm	Bh:mm	下午3:04	凌晨12:08
+skeleton	zh-u-hc-h23	Ehm	EEEah:mm	周六下午3:04	周一上午12:08
+skeleton	zh-u-hc-h23	EHm	EEEHH:mm	周六15:04	周一00:08
+skeleton	zh-u-hc-h23	jmv	v HH:mm	GMT-3:30 15:04	GMT+1 00:08
+skeleton	zh-u-hc-h23	jmz	z HH:mm	GMT-3:30 15:04	GMT+1 00:08
+skeleton	zh-u-hc-h23	hmsSSS	ah:mm:ss.SSS	下午3:04:05.678	上午12:08:07.009
+skeleton	zh-u-hc-h23	yMMMdjm	y年M月d日 HH:mm	2026年12月5日 15:04	2027年1月4日 00:08
+skeleton	zh-u-hc-h23	yMMMMEEEEdjmz	y年M月d日EEEE z HH:mm	2026年12月5日星期六 GMT-3:30 15:04	2027年1月4日星期一 GMT+1 00:08
+skeleton	zh-Hant-u-hc-h23	j	H時	15時	0時
+skeleton	zh-Hant-u-hc-h23	jj	H時	15時	0時
+skeleton	zh-Hant-u-hc-h23	jm	HH:mm	15:04	00:08
+skeleton	zh-Hant-u-hc-h23	jms	HH:mm:ss	15:04:05	00:08:07
+skeleton	zh-Hant-u-hc-h23	jjjm	HH:mm	15:04	00:08
+skeleton	zh-Hant-u-hc-h23	J	H時	15時	0時
+skeleton	zh-Hant-u-hc-h23	Jm	HH:mm	15:04	00:08
+skeleton	zh-Hant-u-hc-h23	h	ah時	下午3時	上午12時
+skeleton	zh-Hant-u-hc-h23	hm	ah:mm	下午3:04	上午12:08
+skeleton	zh-Hant-u-hc-h23	H	H時	15時	0時
+skeleton	zh-Hant-u-hc-h23	Hm	HH:mm	15:04	00:08
+skeleton	zh-Hant-u-hc-h23	K	ah時	下午3時	上午12時
+skeleton	zh-Hant-u-hc-h23	Km	ah:mm	下午3:04	上午12:08
+skeleton	zh-Hant-u-hc-h23	k	H時	15時	0時
+skeleton	zh-Hant-u-hc-h23	km	HH:mm	15:04	00:08
+skeleton	zh-Hant-u-hc-h23	Bhm	Bh:mm	下午3:04	凌晨12:08
+skeleton	zh-Hant-u-hc-h23	Ehm	EEEah:mm	週六下午3:04	週一上午12:08
+skeleton	zh-Hant-u-hc-h23	EHm	EEE HH:mm	週六 15:04	週一 00:08
+skeleton	zh-Hant-u-hc-h23	jmv	HH:mm [v]	15:04 [GMT-3:30]	00:08 [GMT+1]
+skeleton	zh-Hant-u-hc-h23	jmz	HH:mm [z]	15:04 [GMT-3:30]	00:08 [GMT+1]
+skeleton	zh-Hant-u-hc-h23	hmsSSS	ah:mm:ss.SSS	下午3:04:05.678	上午12:08:07.009
+skeleton	zh-Hant-u-hc-h23	yMMMdjm	y年M月d日 HH:mm	2026年12月5日 15:04	2027年1月4日 00:08
+skeleton	zh-Hant-u-hc-h23	yMMMMEEEEdjmz	y年M月d日 EEEE HH:mm [z]	2026年12月5日 星期六 15:04 [GMT-3:30]	2027年1月4日 星期一 00:08 [GMT+1]
+skeleton	und-u-hc-h24	j	kk	15	24
+skeleton	und-u-hc-h24	jj	kk	15	24
+skeleton	und-u-hc-h24	jm	kk:mm	15:04	24:08
+skeleton	und-u-hc-h24	jms	kk:mm:ss	15:04:05	24:08:07
+skeleton	und-u-hc-h24	jjjm	kk:mm	15:04	24:08
+skeleton	und-u-hc-h24	J	kk	15	24
+skeleton	und-u-hc-h24	Jm	kk:mm	15:04	24:08
+skeleton	und-u-hc-h24	h	h a	3 PM	12 AM
+skeleton	und-u-hc-h24	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	und-u-hc-h24	H	kk	15	24
+skeleton	und-u-hc-h24	Hm	kk:mm	15:04	24:08
+skeleton	und-u-hc-h24	K	h a	3 PM	12 AM
+skeleton	und-u-hc-h24	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	und-u-hc-h24	k	kk	15	24
+skeleton	und-u-hc-h24	km	kk:mm	15:04	24:08
+skeleton	und-u-hc-h24	Bhm	h:mm B	3:04 PM	12:08 AM
+skeleton	und-u-hc-h24	Ehm	EEE h:mm a	Sat 3:04 PM	Mon 12:08 AM
+skeleton	und-u-hc-h24	EHm	EEE kk:mm	Sat 15:04	Mon 24:08
+skeleton	und-u-hc-h24	jmv	kk:mm v	15:04 GMT-3:30	24:08 GMT+1
+skeleton	und-u-hc-h24	jmz	kk:mm z	15:04 GMT-3:30	24:08 GMT+1
+skeleton	und-u-hc-h24	hmsSSS	h:mm:ss.SSS a	3:04:05.678 PM	12:08:07.009 AM
+skeleton	und-u-hc-h24	yMMMdjm	y MMM d kk:mm	2026 M12 5 15:04	2027 M01 4 24:08
+skeleton	und-u-hc-h24	yMMMMEEEEdjmz	y MMMM d, EEEE kk:mm z	2026 M12 5, Sat 15:04 GMT-3:30	2027 M01 4, Mon 24:08 GMT+1
+skeleton	ar-u-hc-h24	j	kk	15	24
+skeleton	ar-u-hc-h24	jj	kk	15	24
+skeleton	ar-u-hc-h24	jm	kk:mm	15:04	24:08
+skeleton	ar-u-hc-h24	jms	kk:mm:ss	15:04:05	24:08:07
+skeleton	ar-u-hc-h24	jjjm	kk:mm	15:04	24:08
+skeleton	ar-u-hc-h24	J	kk	15	24
+skeleton	ar-u-hc-h24	Jm	kk:mm	15:04	24:08
+skeleton	ar-u-hc-h24	h	h a	3 م	12 ص
+skeleton	ar-u-hc-h24	hm	h:mm a	3:04 م	12:08 ص
+skeleton	ar-u-hc-h24	H	kk	15	24
+skeleton	ar-u-hc-h24	Hm	kk:mm	15:04	24:08
+skeleton	ar-u-hc-h24	K	h a	3 م	12 ص
+skeleton	ar-u-hc-h24	Km	h:mm a	3:04 م	12:08 ص
+skeleton	ar-u-hc-h24	k	kk	15	24
+skeleton	ar-u-hc-h24	km	kk:mm	15:04	24:08
+skeleton	ar-u-hc-h24	Bhm	h:mm B	3:04 بعد الظهر	12:08 في المساء
+skeleton	ar-u-hc-h24	Ehm	EEE h:mm a	السبت 3:04 م	الاثنين 12:08 ص
+skeleton	ar-u-hc-h24	EHm	EEE kk:mm	السبت 15:04	الاثنين 24:08
+skeleton	ar-u-hc-h24	jmv	kk:mm v	15:04 غرينتش-3:30	24:08 غرينتش+1
+skeleton	ar-u-hc-h24	jmz	kk:mm z	15:04 غرينتش-3:30	24:08 غرينتش+1
+skeleton	ar-u-hc-h24	hmsSSS	h:mm:ss.SSS a	3:04:05.678 م	12:08:07.009 ص
+skeleton	ar-u-hc-h24	yMMMdjm	d MMM y، kk:mm	5 ديسمبر 2026، 15:04	4 يناير 2027، 24:08
+skeleton	ar-u-hc-h24	yMMMMEEEEdjmz	EEEE، d MMMM y في kk:mm z	السبت، 5 ديسمبر 2026 في 15:04 غرينتش-3:30	الاثنين، 4 يناير 2027 في 24:08 غرينتش+1
+skeleton	bg-u-hc-h24	j	kk 'ч'.	15 ч.	24 ч.
+skeleton	bg-u-hc-h24	jj	kk 'ч'.	15 ч.	24 ч.
+skeleton	bg-u-hc-h24	jm	kk:mm 'ч'.	15:04 ч.	24:08 ч.
+skeleton	bg-u-hc-h24	jms	kk:mm:ss 'ч'.	15:04:05 ч.	24:08:07 ч.
+skeleton	bg-u-hc-h24	jjjm	kk:mm 'ч'.	15:04 ч.	24:08 ч.
+skeleton	bg-u-hc-h24	J	kk 'ч'.	15 ч.	24 ч.
+skeleton	bg-u-hc-h24	Jm	kk:mm 'ч'.	15:04 ч.	24:08 ч.
+skeleton	bg-u-hc-h24	h	h 'ч'. a	3 ч. pm	12 ч. am
+skeleton	bg-u-hc-h24	hm	h:mm 'ч'. a	3:04 ч. pm	12:08 ч. am
+skeleton	bg-u-hc-h24	H	kk 'ч'.	15 ч.	24 ч.
+skeleton	bg-u-hc-h24	Hm	kk:mm 'ч'.	15:04 ч.	24:08 ч.
+skeleton	bg-u-hc-h24	K	h 'ч'. a	3 ч. pm	12 ч. am
+skeleton	bg-u-hc-h24	Km	h:mm 'ч'. a	3:04 ч. pm	12:08 ч. am
+skeleton	bg-u-hc-h24	k	kk 'ч'.	15 ч.	24 ч.
+skeleton	bg-u-hc-h24	km	kk:mm 'ч'.	15:04 ч.	24:08 ч.
+skeleton	bg-u-hc-h24	Bhm	h:mm 'ч'. B	3:04 ч. следобед	12:08 ч. през нощта
+skeleton	bg-u-hc-h24	Ehm	EEE, h:mm 'ч'. a	сб, 3:04 ч. pm	пн, 12:08 ч. am
+skeleton	bg-u-hc-h24	EHm	EEE, kk:mm 'ч'.	сб, 15:04 ч.	пн, 24:08 ч.
+skeleton	bg-u-hc-h24	jmv	kk:mm 'ч'. v	15:04 ч. Гринуич-3:30	24:08 ч. Гринуич+1
+skeleton	bg-u-hc-h24	jmz	kk:mm 'ч'. z	15:04 ч. Гринуич-3:30	24:08 ч. Гринуич+1
+skeleton	bg-u-hc-h24	hmsSSS	h:mm:ss,SSS 'ч'. a	3:04:05,678 ч. pm	12:08:07,009 ч. am
+skeleton	bg-u-hc-h24	yMMMdjm	d.MM.y 'г'., kk:mm 'ч'. 'ч'.	5.12.2026 г., 15:04 ч. ч.	4.01.2027 г., 24:08 ч. ч.
+skeleton	bg-u-hc-h24	yMMMMEEEEdjmz	EEEE, d MMMM y 'г'. 'в' kk:mm 'ч'. z	събота, 5 декември 2026 г. в 15:04 ч. Гринуич-3:30	понеделник, 4 януари 2027 г. в 24:08 ч. Гринуич+1
+skeleton	de-u-hc-h24	j	kk 'Uhr'	15 Uhr	24 Uhr
+skeleton	de-u-hc-h24	jj	kk 'Uhr'	15 Uhr	24 Uhr
+skeleton	de-u-hc-h24	jm	kk:mm	15:04	24:08
+skeleton	de-u-hc-h24	jms	kk:mm:ss	15:04:05	24:08:07
+skeleton	de-u-hc-h24	jjjm	kk:mm	15:04	24:08
+skeleton	de-u-hc-h24	J	kk 'Uhr'	15 Uhr	24 Uhr
+skeleton	de-u-hc-h24	Jm	kk:mm	15:04	24:08
+skeleton	de-u-hc-h24	h	h a	3 PM	12 AM
+skeleton	de-u-hc-h24	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	de-u-hc-h24	H	kk 'Uhr'	15 Uhr	24 Uhr
+skeleton	de-u-hc-h24	Hm	kk:mm	15:04	24:08
+skeleton	de-u-hc-h24	K	h a	3 PM	12 AM
+skeleton	de-u-hc-h24	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	de-u-hc-h24	k	kk 'Uhr'	15 Uhr	24 Uhr
+skeleton	de-u-hc-h24	km	kk:mm	15:04	24:08
+skeleton	de-u-hc-h24	Bhm	h:mm B	3:04 nachm.	12:08 nachts
+skeleton	de-u-hc-h24	Ehm	EEE h:mm a	Sa. 3:04 PM	Mo. 12:08 AM
+skeleton	de-u-hc-h24	EHm	EEE, kk:mm	Sa., 15:04	Mo., 24:08
+skeleton	de-u-hc-h24	jmv	kk:mm v	15:04 GMT-3:30	24:08 GMT+1
+skeleton	de-u-hc-h24	jmz	kk:mm z	15:04 GMT-3:30	24:08 GMT+1
+skeleton	de-u-hc-h24	hmsSSS	h:mm:ss,SSS a	3:04:05,678 PM	12:08:07,009 AM
+skeleton	de-u-hc-h24	yMMMdjm	d. MMM y, kk:mm	5. Dez. 2026, 15:04	4. Jan. 2027, 24:08
+skeleton	de-u-hc-h24	yMMMMEEEEdjmz	EEEE, d. MMMM y 'um' kk:mm z	Samstag, 5. Dezember 2026 um 15:04 GMT-3:30	Montag, 4. Januar 2027 um 24:08 GMT+1
+skeleton	en-u-hc-h24	j	kk	15	24
+skeleton	en-u-hc-h24	jj	kk	15	24
+skeleton	en-u-hc-h24	jm	kk:mm	15:04	24:08
+skeleton	en-u-hc-h24	jms	kk:mm:ss	15:04:05	24:08:07
+skeleton	en-u-hc-h24	jjjm	kk:mm	15:04	24:08
+skeleton	en-u-hc-h24	J	kk	15	24
+skeleton	en-u-hc-h24	Jm	kk:mm	15:04	24:08
+skeleton	en-u-hc-h24	h	h a	3 PM	12 AM
+skeleton	en-u-hc-h24	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	en-u-hc-h24	H	kk	15	24
+skeleton	en-u-hc-h24	Hm	kk:mm	15:04	24:08
+skeleton	en-u-hc-h24	K	h a	3 PM	12 AM
+skeleton	en-u-hc-h24	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	en-u-hc-h24	k	kk	15	24
+skeleton	en-u-hc-h24	km	kk:mm	15:04	24:08
+skeleton	en-u-hc-h24	Bhm	h:mm B	3:04 in the afternoon	12:08 in the morning
+skeleton	en-u-hc-h24	Ehm	EEE h:mm a	Sat 3:04 PM	Mon 12:08 AM
+skeleton	en-u-hc-h24	EHm	EEE kk:mm	Sat 15:04	Mon 24:08
+skeleton	en-u-hc-h24	jmv	kk:mm v	15:04 GMT-3:30	24:08 GMT+1
+skeleton	en-u-hc-h24	jmz	kk:mm z	15:04 GMT-3:30	24:08 GMT+1
+skeleton	en-u-hc-h24	hmsSSS	h:mm:ss.SSS a	3:04:05.678 PM	12:08:07.009 AM
+skeleton	en-u-hc-h24	yMMMdjm	MMM d, y, kk:mm	Dec 5, 2026, 15:04	Jan 4, 2027, 24:08
+skeleton	en-u-hc-h24	yMMMMEEEEdjmz	EEEE, MMMM d, y 'at' kk:mm z	Saturday, December 5, 2026 at 15:04 GMT-3:30	Monday, January 4, 2027 at 24:08 GMT+1
+skeleton	en-GB-u-hc-h24	j	kk	15	24
+skeleton	en-GB-u-hc-h24	jj	kk	15	24
+skeleton	en-GB-u-hc-h24	jm	kk:mm	15:04	24:08
+skeleton	en-GB-u-hc-h24	jms	kk:mm:ss	15:04:05	24:08:07
+skeleton	en-GB-u-hc-h24	jjjm	kk:mm	15:04	24:08
+skeleton	en-GB-u-hc-h24	J	kk	15	24
+skeleton	en-GB-u-hc-h24	Jm	kk:mm	15:04	24:08
+skeleton	en-GB-u-hc-h24	h	h a	3 pm	12 am
+skeleton	en-GB-u-hc-h24	hm	h:mm a	3:04 pm	12:08 am
+skeleton	en-GB-u-hc-h24	H	kk	15	24
+skeleton	en-GB-u-hc-h24	Hm	kk:mm	15:04	24:08
+skeleton	en-GB-u-hc-h24	K	h a	3 pm	12 am
+skeleton	en-GB-u-hc-h24	Km	h:mm a	3:04 pm	12:08 am
+skeleton	en-GB-u-hc-h24	k	kk	15	24
+skeleton	en-GB-u-hc-h24	km	kk:mm	15:04	24:08
+skeleton	en-GB-u-hc-h24	Bhm	h:mm B	3:04 in the afternoon	12:08 in the morning
+skeleton	en-GB-u-hc-h24	Ehm	EEE h:mm a	Sat 3:04 pm	Mon 12:08 am
+skeleton	en-GB-u-hc-h24	EHm	EEE kk:mm	Sat 15:04	Mon 24:08
+skeleton	en-GB-u-hc-h24	jmv	kk:mm v	15:04 GMT-3:30	24:08 GMT+1
+skeleton	en-GB-u-hc-h24	jmz	kk:mm z	15:04 GMT-3:30	24:08 GMT+1
+skeleton	en-GB-u-hc-h24	hmsSSS	h:mm:ss.SSS a	3:04:05.678 pm	12:08:07.009 am
+skeleton	en-GB-u-hc-h24	yMMMdjm	d MMM y, kk:mm	5 Dec 2026, 15:04	4 Jan 2027, 24:08
+skeleton	en-GB-u-hc-h24	yMMMMEEEEdjmz	EEEE, d MMMM y 'at' kk:mm z	Saturday, 5 December 2026 at 15:04 GMT-3:30	Monday, 4 January 2027 at 24:08 GMT+1
+skeleton	es-419-u-hc-h24	j	kk	15	24
+skeleton	es-419-u-hc-h24	jj	kk	15	24
+skeleton	es-419-u-hc-h24	jm	kk:mm	15:04	24:08
+skeleton	es-419-u-hc-h24	jms	kk:mm:ss	15:04:05	24:08:07
+skeleton	es-419-u-hc-h24	jjjm	kk:mm	15:04	24:08
+skeleton	es-419-u-hc-h24	J	kk	15	24
+skeleton	es-419-u-hc-h24	Jm	kk:mm	15:04	24:08
+skeleton	es-419-u-hc-h24	h	h a	3 p.m.	12 a.m.
+skeleton	es-419-u-hc-h24	hm	h:mm a	3:04 p.m.	12:08 a.m.
+skeleton	es-419-u-hc-h24	H	kk	15	24
+skeleton	es-419-u-hc-h24	Hm	kk:mm	15:04	24:08
+skeleton	es-419-u-hc-h24	K	h a	3 p.m.	12 a.m.
+skeleton	es-419-u-hc-h24	Km	h:mm a	3:04 p.m.	12:08 a.m.
+skeleton	es-419-u-hc-h24	k	kk	15	24
+skeleton	es-419-u-hc-h24	km	kk:mm	15:04	24:08
+skeleton	es-419-u-hc-h24	Bhm	h:mm B	3:04 de la tarde	12:08 de la madrugada
+skeleton	es-419-u-hc-h24	Ehm	EEE, h:mm a	sáb, 3:04 p.m.	lun, 12:08 a.m.
+skeleton	es-419-u-hc-h24	EHm	EEE, kk:mm	sáb, 15:04	lun, 24:08
+skeleton	es-419-u-hc-h24	jmv	kk:mm v	15:04 GMT-3:30	24:08 GMT+1
+skeleton	es-419-u-hc-h24	jmz	kk:mm z	15:04 GMT-3:30	24:08 GMT+1
+skeleton	es-419-u-hc-h24	hmsSSS	h:mm:ss.SSS a	3:04:05.678 p.m.	12:08:07.009 a.m.
+skeleton	es-419-u-hc-h24	yMMMdjm	d MMM y, kk:mm	5 dic 2026, 15:04	4 ene 2027, 24:08
+skeleton	es-419-u-hc-h24	yMMMMEEEEdjmz	EEEE, d 'de' MMMM 'de' y, kk:mm z	sábado, 5 de diciembre de 2026, 15:04 GMT-3:30	lunes, 4 de enero de 2027, 24:08 GMT+1
+skeleton	fr-u-hc-h24	j	kk	15	24
+skeleton	fr-u-hc-h24	jj	kk	15	24
+skeleton	fr-u-hc-h24	jm	kk:mm	15:04	24:08
+skeleton	fr-u-hc-h24	jms	kk:mm:ss	15:04:05	24:08:07
+skeleton	fr-u-hc-h24	jjjm	kk:mm	15:04	24:08
+skeleton	fr-u-hc-h24	J	kk	15	24
+skeleton	fr-u-hc-h24	Jm	kk:mm	15:04	24:08
+skeleton	fr-u-hc-h24	h	h a	3 PM	12 AM
+skeleton	fr-u-hc-h24	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	fr-u-hc-h24	H	kk	15	24
+skeleton	fr-u-hc-h24	Hm	kk:mm	15:04	24:08
+skeleton	fr-u-hc-h24	K	h a	3 PM	12 AM
+skeleton	fr-u-hc-h24	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	fr-u-hc-h24	k	kk	15	24
+skeleton	fr-u-hc-h24	km	kk:mm	15:04	24:08
+skeleton	fr-u-hc-h24	Bhm	h:mm B	3:04 après-midi	12:08 matin
+skeleton	fr-u-hc-h24	Ehm	EEE h:mm a	sam. 3:04 PM	lun. 12:08 AM
+skeleton	fr-u-hc-h24	EHm	EEE kk:mm	sam. 15:04	lun. 24:08
+skeleton	fr-u-hc-h24	jmv	kk:mm v	15:04 UTC−3:30	24:08 UTC+1
+skeleton	fr-u-hc-h24	jmz	kk:mm z	15:04 UTC−3:30	24:08 UTC+1
+skeleton	fr-u-hc-h24	hmsSSS	h:mm:ss,SSS a	3:04:05,678 PM	12:08:07,009 AM
+skeleton	fr-u-hc-h24	yMMMdjm	d MMM y, kk:mm	5 déc. 2026, 15:04	4 janv. 2027, 24:08
+skeleton	fr-u-hc-h24	yMMMMEEEEdjmz	EEEE d MMMM y 'à' kk:mm z	samedi 5 décembre 2026 à 15:04 UTC−3:30	lundi 4 janvier 2027 à 24:08 UTC+1
+skeleton	fr-CA-u-hc-h24	j	kk	15	24
+skeleton	fr-CA-u-hc-h24	jj	kk	15	24
+skeleton	fr-CA-u-hc-h24	jm	kk 'h' mm	15 h 04	24 h 08
+skeleton	fr-CA-u-hc-h24	jms	kk 'h' mm 'min' ss 's'	15 h 04 min 05 s	24 h 08 min 07 s
+skeleton	fr-CA-u-hc-h24	jjjm	kk 'h' mm	15 h 04	24 h 08
+skeleton	fr-CA-u-hc-h24	J	kk	15	24
+skeleton	fr-CA-u-hc-h24	Jm	kk 'h' mm	15 h 04	24 h 08
+skeleton	fr-CA-u-hc-h24	h	h 'h' a	3 h p.m.	12 h a.m.
+skeleton	fr-CA-u-hc-h24	hm	h 'h' mm a	3 h 04 p.m.	12 h 08 a.m.
+skeleton	fr-CA-u-hc-h24	H	kk	15	24
+skeleton	fr-CA-u-hc-h24	Hm	kk 'h' mm	15 h 04	24 h 08
+skeleton	fr-CA-u-hc-h24	K	h 'h' a	3 h p.m.	12 h a.m.
+skeleton	fr-CA-u-hc-h24	Km	h 'h' mm a	3 h 04 p.m.	12 h 08 a.m.
+skeleton	fr-CA-u-hc-h24	k	kk	15	24
+skeleton	fr-CA-u-hc-h24	km	kk 'h' mm	15 h 04	24 h 08
+skeleton	fr-CA-u-hc-h24	Bhm	h 'h' mm B	3 h 04 après-midi	12 h 08 du mat.
+skeleton	fr-CA-u-hc-h24	Ehm	EEE h 'h' mm a	sam. 3 h 04 p.m.	lun. 12 h 08 a.m.
+skeleton	fr-CA-u-hc-h24	EHm	EEE kk 'h' mm	sam. 15 h 04	lun. 24 h 08
+skeleton	fr-CA-u-hc-h24	jmv	kk 'h' mm v	15 h 04 UTC−3:30	24 h 08 UTC+1
+skeleton	fr-CA-u-hc-h24	jmz	kk 'h' mm z	15 h 04 UTC−3:30	24 h 08 UTC+1
+skeleton	fr-CA-u-hc-h24	hmsSSS	h 'h' mm 'min' ss,SSS 's' a	3 h 04 min 05,678 s p.m.	12 h 08 min 07,009 s a.m.
+skeleton	fr-CA-u-hc-h24	yMMMdjm	d MMM y, kk 'h' mm	5 déc. 2026, 15 h 04	4 janv. 2027, 24 h 08
+skeleton	fr-CA-u-hc-h24	yMMMMEEEEdjmz	EEEE d MMMM y 'à' kk 'h' mm z	samedi 5 décembre 2026 à 15 h 04 UTC−3:30	lundi 4 janvier 2027 à 24 h 08 UTC+1
+skeleton	hi-u-hc-h24	j	kk	15	24
+skeleton	hi-u-hc-h24	jj	kk	15	24
+skeleton	hi-u-hc-h24	jm	kk:mm	15:04	24:08
+skeleton	hi-u-hc-h24	jms	kk:mm:ss	15:04:05	24:08:07
+skeleton	hi-u-hc-h24	jjjm	kk:mm	15:04	24:08
+skeleton	hi-u-hc-h24	J	kk	15	24
+skeleton	hi-u-hc-h24	Jm	kk:mm	15:04	24:08
+skeleton	hi-u-hc-h24	h	h a	3 pm	12 am
+skeleton	hi-u-hc-h24	hm	h:mm a	3:04 pm	12:08 am
+skeleton	hi-u-hc-h24	H	kk	15	24
+skeleton	hi-u-hc-h24	Hm	kk:mm	15:04	24:08
+skeleton	hi-u-hc-h24	K	h a	3 pm	12 am
+skeleton	hi-u-hc-h24	Km	h:mm a	3:04 pm	12:08 am
+skeleton	hi-u-hc-h24	k	kk	15	24
+skeleton	hi-u-hc-h24	km	kk:mm	15:04	24:08
+skeleton	hi-u-hc-h24	Bhm	B h:mm	दोपहर 3:04	रात 12:08
+skeleton	hi-u-hc-h24	Ehm	EEE h:mm a	शनि 3:04 pm	सोम 12:08 am
+skeleton	hi-u-hc-h24	EHm	EEE kk:mm	शनि 15:04	सोम 24:08
+skeleton	hi-u-hc-h24	jmv	kk:mm v	15:04 GMT-3:30	24:08 GMT+1
+skeleton	hi-u-hc-h24	jmz	kk:mm z	15:04 GMT-3:30	24:08 GMT+1
+skeleton	hi-u-hc-h24	hmsSSS	h:mm:ss.SSS a	3:04:05.678 pm	12:08:07.009 am
+skeleton	hi-u-hc-h24	yMMMdjm	d MMM y, kk:mm	5 दिस॰ 2026, 15:04	4 जन॰ 2027, 24:08
+skeleton	hi-u-hc-h24	yMMMMEEEEdjmz	EEEE, d MMMM y को kk:mm z बजे	शनिवार, 5 दिसंबर 2026 को 15:04 GMT-3:30 बजे	सोमवार, 4 जनवरी 2027 को 24:08 GMT+1 बजे
+skeleton	ja-u-hc-h24	j	k時	15時	24時
+skeleton	ja-u-hc-h24	jj	k時	15時	24時
+skeleton	ja-u-hc-h24	jm	k:mm	15:04	24:08
+skeleton	ja-u-hc-h24	jms	k:mm:ss	15:04:05	24:08:07
+skeleton	ja-u-hc-h24	jjjm	k:mm	15:04	24:08
+skeleton	ja-u-hc-h24	J	k時	15時	24時
+skeleton	ja-u-hc-h24	Jm	k:mm	15:04	24:08
+skeleton	ja-u-hc-h24	h	aK時	午後3時	午前0時
+skeleton	ja-u-hc-h24	hm	aK:mm	午後3:04	午前0:08
+skeleton	ja-u-hc-h24	H	k時	15時	24時
+skeleton	ja-u-hc-h24	Hm	k:mm	15:04	24:08
+skeleton	ja-u-hc-h24	K	aK時	午後3時	午前0時
+skeleton	ja-u-hc-h24	Km	aK:mm	午後3:04	午前0:08
+skeleton	ja-u-hc-h24	k	k時	15時	24時
+skeleton	ja-u-hc-h24	km	k:mm	15:04	24:08
+skeleton	ja-u-hc-h24	Bhm	BK:mm	昼3:04	夜中0:08
+skeleton	ja-u-hc-h24	Ehm	aK:mm (EEE)	午後3:04 (土)	午前0:08 (月)
+skeleton	ja-u-hc-h24	EHm	k:mm (EEE)	15:04 (土)	24:08 (月)
+skeleton	ja-u-hc-h24	jmv	k:mm v	15:04 GMT-3:30	24:08 GMT+1
+skeleton	ja-u-hc-h24	jmz	k:mm z	15:04 GMT-3:30	24:08 GMT+1
+skeleton	ja-u-hc-h24	hmsSSS	aK:mm:ss.SSS	午後3:04:05.678	午前0:08:07.009
+skeleton	ja-u-hc-h24	yMMMdjm	y年M月d日 k:mm	2026年12月5日 15:04	2027年1月4日 24:08
+skeleton	ja-u-hc-h24	yMMMMEEEEdjmz	y年M月d日EEEE k:mm z	2026年12月5日土曜日 15:04 GMT-3:30	2027年1月4日月曜日 24:08 GMT+1
+skeleton	ko-u-hc-h24	j	k시	15시	24시
+skeleton	ko-u-hc-h24	jj	k시	15시	24시
+skeleton	ko-u-hc-h24	jm	kk:mm	15:04	24:08
+skeleton	ko-u-hc-h24	jms	kk:mm:ss	15:04:05	24:08:07
+skeleton	ko-u-hc-h24	jjjm	kk:mm	15:04	24:08
+skeleton	ko-u-hc-h24	J	k시	15시	24시
+skeleton	ko-u-hc-h24	Jm	kk:mm	15:04	24:08
+skeleton	ko-u-hc-h24	h	a h시	오후 3시	오전 12시
+skeleton	ko-u-hc-h24	hm	a h:mm	오후 3:04	오전 12:08
+skeleton	ko-u-hc-h24	H	k시	15시	24시
+skeleton	ko-u-hc-h24	Hm	kk:mm	15:04	24:08
+skeleton	ko-u-hc-h24	K	a h시	오후 3시	오전 12시
+skeleton	ko-u-hc-h24	Km	a h:mm	오후 3:04	오전 12:08
+skeleton	ko-u-hc-h24	k	k시	15시	24시
+skeleton	ko-u-hc-h24	km	kk:mm	15:04	24:08
+skeleton	ko-u-hc-h24	Bhm	B h:mm	오후 3:04	밤 12:08
+skeleton	ko-u-hc-h24	Ehm	(EEE) a h:mm	(토) 오후 3:04	(월) 오전 12:08
+skeleton	ko-u-hc-h24	EHm	(EEE) kk:mm	(토) 15:04	(월) 24:08
+skeleton	ko-u-hc-h24	jmv	kk:mm v	15:04 GMT-3:30	24:08 GMT+1
+skeleton	ko-u-hc-h24	jmz	kk:mm z	15:04 GMT-3:30	24:08 GMT+1
+skeleton	ko-u-hc-h24	hmsSSS	a h:mm:ss.SSS	오후 3:04:05.678	오전 12:08:07.009
+skeleton	ko-u-hc-h24	yMMMdjm	y년 MMM d일 kk:mm	2026년 12월 5일 15:04	2027년 1월 4일 24:08
+skeleton	ko-u-hc-h24	yMMMMEEEEdjmz	y년 MMMM d일 EEEE kk:mm z	2026년 12월 5일 토요일 15:04 GMT-3:30	2027년 1월 4일 월요일 24:08 GMT+1
+skeleton	ta-u-hc-h24	j	kk	15	24
+skeleton	ta-u-hc-h24	jj	kk	15	24
+skeleton	ta-u-hc-h24	jm	kk:mm	15:04	24:08
+skeleton	ta-u-hc-h24	jms	kk:mm:ss	15:04:05	24:08:07
+skeleton	ta-u-hc-h24	jjjm	kk:mm	15:04	24:08
+skeleton	ta-u-hc-h24	J	kk	15	24
+skeleton	ta-u-hc-h24	Jm	kk:mm	15:04	24:08
+skeleton	ta-u-hc-h24	h	h a	3 PM	12 AM
+skeleton	ta-u-hc-h24	hm	h:mm a	3:04 PM	12:08 AM
+skeleton	ta-u-hc-h24	H	kk	15	24
+skeleton	ta-u-hc-h24	Hm	kk:mm	15:04	24:08
+skeleton	ta-u-hc-h24	K	h a	3 PM	12 AM
+skeleton	ta-u-hc-h24	Km	h:mm a	3:04 PM	12:08 AM
+skeleton	ta-u-hc-h24	k	kk	15	24
+skeleton	ta-u-hc-h24	km	kk:mm	15:04	24:08
+skeleton	ta-u-hc-h24	Bhm	B h:mm	பிற்பகல் 3:04	இரவு 12:08
+skeleton	ta-u-hc-h24	Ehm	EEE h:mm a	சனி 3:04 PM	திங். 12:08 AM
+skeleton	ta-u-hc-h24	EHm	EEE kk:mm	சனி 15:04	திங். 24:08
+skeleton	ta-u-hc-h24	jmv	kk:mm v	15:04 GMT-3:30	24:08 GMT+1
+skeleton	ta-u-hc-h24	jmz	kk:mm z	15:04 GMT-3:30	24:08 GMT+1
+skeleton	ta-u-hc-h24	hmsSSS	h:mm:ss.SSS a	3:04:05.678 PM	12:08:07.009 AM
+skeleton	ta-u-hc-h24	yMMMdjm	d MMM, y, kk:mm	5 டிச., 2026, 15:04	4 ஜன., 2027, 24:08
+skeleton	ta-u-hc-h24	yMMMMEEEEdjmz	EEEE, d MMMM, y அன்று kk:mm z	சனி, 5 டிசம்பர், 2026 அன்று 15:04 GMT-3:30	திங்கள், 4 ஜனவரி, 2027 அன்று 24:08 GMT+1
+skeleton	zh-u-hc-h24	j	k时	15时	24时
+skeleton	zh-u-hc-h24	jj	k时	15时	24时
+skeleton	zh-u-hc-h24	jm	kk:mm	15:04	24:08
+skeleton	zh-u-hc-h24	jms	kk:mm:ss	15:04:05	24:08:07
+skeleton	zh-u-hc-h24	jjjm	kk:mm	15:04	24:08
+skeleton	zh-u-hc-h24	J	k时	15时	24时
+skeleton	zh-u-hc-h24	Jm	kk:mm	15:04	24:08
+skeleton	zh-u-hc-h24	h	ah时	下午3时	上午12时
+skeleton	zh-u-hc-h24	hm	ah:mm	下午3:04	上午12:08
+skeleton	zh-u-hc-h24	H	k时	15时	24时
+skeleton	zh-u-hc-h24	Hm	kk:mm	15:04	24:08
+skeleton	zh-u-hc-h24	K	ah时	下午3时	上午12时
+skeleton	zh-u-hc-h24	Km	ah:mm	下午3:04	上午12:08
+skeleton	zh-u-hc-h24	k	k时	15时	24时
+skeleton	zh-u-hc-h24	km	kk:mm	15:04	24:08
+skeleton	zh-u-hc-h24	Bhm	Bh:mm	下午3:04	凌晨12:08
+skeleton	zh-u-hc-h24	Ehm	EEEah:mm	周六下午3:04	周一上午12:08
+skeleton	zh-u-hc-h24	EHm	EEEkk:mm	周六15:04	周一24:08
+skeleton	zh-u-hc-h24	jmv	v kk:mm	GMT-3:30 15:04	GMT+1 24:08
+skeleton	zh-u-hc-h24	jmz	z kk:mm	GMT-3:30 15:04	GMT+1 24:08
+skeleton	zh-u-hc-h24	hmsSSS	ah:mm:ss.SSS	下午3:04:05.678	上午12:08:07.009
+skeleton	zh-u-hc-h24	yMMMdjm	y年M月d日 kk:mm	2026年12月5日 15:04	2027年1月4日 24:08
+skeleton	zh-u-hc-h24	yMMMMEEEEdjmz	y年M月d日EEEE z kk:mm	2026年12月5日星期六 GMT-3:30 15:04	2027年1月4日星期一 GMT+1 24:08
+skeleton	zh-Hant-u-hc-h24	j	k時	15時	24時
+skeleton	zh-Hant-u-hc-h24	jj	k時	15時	24時
+skeleton	zh-Hant-u-hc-h24	jm	kk:mm	15:04	24:08
+skeleton	zh-Hant-u-hc-h24	jms	kk:mm:ss	15:04:05	24:08:07
+skeleton	zh-Hant-u-hc-h24	jjjm	kk:mm	15:04	24:08
+skeleton	zh-Hant-u-hc-h24	J	k時	15時	24時
+skeleton	zh-Hant-u-hc-h24	Jm	kk:mm	15:04	24:08
+skeleton	zh-Hant-u-hc-h24	h	ah時	下午3時	上午12時
+skeleton	zh-Hant-u-hc-h24	hm	ah:mm	下午3:04	上午12:08
+skeleton	zh-Hant-u-hc-h24	H	k時	15時	24時
+skeleton	zh-Hant-u-hc-h24	Hm	kk:mm	15:04	24:08
+skeleton	zh-Hant-u-hc-h24	K	ah時	下午3時	上午12時
+skeleton	zh-Hant-u-hc-h24	Km	ah:mm	下午3:04	上午12:08
+skeleton	zh-Hant-u-hc-h24	k	k時	15時	24時
+skeleton	zh-Hant-u-hc-h24	km	kk:mm	15:04	24:08
+skeleton	zh-Hant-u-hc-h24	Bhm	Bh:mm	下午3:04	凌晨12:08
+skeleton	zh-Hant-u-hc-h24	Ehm	EEEah:mm	週六下午3:04	週一上午12:08
+skeleton	zh-Hant-u-hc-h24	EHm	EEE kk:mm	週六 15:04	週一 24:08
+skeleton	zh-Hant-u-hc-h24	jmv	kk:mm [v]	15:04 [GMT-3:30]	24:08 [GMT+1]
+skeleton	zh-Hant-u-hc-h24	jmz	kk:mm [z]	15:04 [GMT-3:30]	24:08 [GMT+1]
+skeleton	zh-Hant-u-hc-h24	hmsSSS	ah:mm:ss.SSS	下午3:04:05.678	上午12:08:07.009
+skeleton	zh-Hant-u-hc-h24	yMMMdjm	y年M月d日 kk:mm	2026年12月5日 15:04	2027年1月4日 24:08
+skeleton	zh-Hant-u-hc-h24	yMMMMEEEEdjmz	y年M月d日 EEEE kk:mm [z]	2026年12月5日 星期六 15:04 [GMT-3:30]	2027年1月4日 星期一 24:08 [GMT+1]
+digits	ar-IL-u-nu-latn	5‏/12‏/2026	15:04:05 غرينتش-03:30	15:04:05.678
+digits	ar-KM-u-nu-latn	5‏/12‏/2026	15:04:05 غرينتش-03:30	15:04:05.678
+digits	ar-LB-u-nu-latn	5‏/12‏/2026	3:04:05 م غرينتش-03:30	15:04:05,678
+digits	ar-MR-u-nu-latn	5‏/12‏/2026	3:04:05 م غرينتش-03:30	15:04:05,678
+digits	as-u-nu-latn	5-12-2026	অপৰাহ্ন 3.04.05 GMT-03:30	15:04:05.678
+digits	bgc-u-nu-latn	2026-12-05	3:04:05 PM GMT-03:30	15:04:05.678
+digits	bho-u-nu-latn	2026-12-05	3:04:05 PM GMT-03:30	15:04:05.678
+digits	bn-u-nu-latn	5/12/26	3:04:05 PM GMT -03:30	15:04:05.678
+digits	ccp-u-nu-latn	5/12/26	3:04:05 PM GMT -03:30	15:04:05.678
+digits	ckb-u-nu-latn	2026-12-05	3:04:05 د.ن گرینیچ -03:30	15:04:05.678
+digits	ckb-IR-u-nu-latn	2026-12-05	15:04:05 گرینیچ -03:30	15:04:05.678
+digits	dz-u-nu-latn	2026-12-05	ཆུ་ཚོད་ 3 སྐར་མ་ 04:05 ཕྱི་ཆ་ ཇི་ཨེམ་ཏི་-03:30	15:04:05.678
+digits	fa-u-nu-latn	2026/12/5	15:04:05 (‎−03:30 گرینویچ)	15:04:05.678
+digits	ff-Adlm-u-nu-latn	5-12-2026	15:04:05 𞤑𞤖𞤘-03:30	15:04:05.678
+digits	ff-Adlm-GH-u-nu-latn	5-12-2026	3:04:05 𞤇𞤎 𞤑𞤖𞤘-03:30	15:04:05.678
+digits	ff-Adlm-GM-u-nu-latn	5-12-2026	3:04:05 𞤇𞤎 𞤑𞤖𞤘-03:30	15:04:05.678
+digits	ff-Adlm-LR-u-nu-latn	5-12-2026	3:04:05 𞤇𞤎 𞤑𞤖𞤘-03:30	15:04:05.678
+digits	ff-Adlm-MR-u-nu-latn	5-12-2026	3:04:05 𞤇𞤎 𞤑𞤖𞤘-03:30	15:04:05.678
+digits	ff-Adlm-SL-u-nu-latn	5-12-2026	3:04:05 𞤇𞤎 𞤑𞤖𞤘-03:30	15:04:05.678
+digits	ks-u-nu-latn	12/5/26	3:04:05 PM GMT-03:30	15:04:05.678
+digits	lrc-IQ-u-nu-latn	2026-12-05	3:04:05 PM GMT-03:30	15:04:05.678
+digits	mni-u-nu-latn	5/12/26	3:04:05 PM জি এম টি -03:30	15:04:05.678
+digits	mr-u-nu-latn	5/12/26	3:04:05 PM [GMT]-03:30	15:04:05.678
+digits	my-u-nu-latn	5/12/26	GMT-03:30 15:04:05	15:04:05.678
+digits	ne-u-nu-latn	26/12/5	15:04:05 GMT-03:30	15:04:05.678
+digits	ne-IN-u-nu-latn	26/12/5	3:04:05 अपराह्न GMT-03:30	15:04:05.678
+digits	nqo-u-nu-latn	2026-12-05	15:04:05 ߜ߭ߕߖ-03:30	15:04:05.678
+digits	pa-Arab-u-nu-latn	05/12/2026	3:04:05 PM GMT-03:30	15:04:05.678
+digits	ps-u-nu-latn	2026/12/5	15:04:05 (GMT-03:30)	15:04:05,678
+digits	ps-PK-u-nu-latn	2026/12/5	3:04:05 غ.و. GMT-03:30	15:04:05,678
+digits	raj-u-nu-latn	2026-12-05	3:04:05 PM GMT-03:30	15:04:05.678
+digits	sa-u-nu-latn	5/12/26	3:04:05 PM जी.एम.टी. -03:30	15:04:05.678
+digits	sat-u-nu-latn	5/12/26	3:04:05 PM ᱡᱤᱮᱢᱴᱤ-03:30	15:04:05.678
+digits	sd-u-nu-latn	2026-12-05	3:04:05 شام GMT-03:30	15:04:05.678
+digits	ur-IN-u-nu-latn	5/12/26	3:04:05 PM GMT-03:30	15:04:05.678
+digits	uz-Arab-u-nu-latn	2026-12-05	15:04:05 GMT-03:30	15:04:05,678
+digits	ar-u-nu-native	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م غرينتش-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	ar-MA-u-nu-native	٥‏/١٢‏/٢٠٢٦	١٥:٠٤:٠٥ غرينتش-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	bgc-u-nu-native	2026-12-05	3:04:05 PM GMT-03:30	15:04:05.678
+digits	bho-u-nu-native	2026-12-05	3:04:05 PM GMT-03:30	15:04:05.678
+digits	bo-u-nu-native	༢༠༢༦-༡༢-༠༥	༡༥:༠༤:༠༥ GMT-༠༣:༣༠	༡༥:༠༤:༠༥.༦༧༨
+digits	bo-IN-u-nu-native	༢༠༢༦-༡༢-༠༥	༣:༠༤:༠༥ ཕྱི་དྲོ་ GMT-༠༣:༣༠	༡༥:༠༤:༠༥.༦༧༨
+digits	brx-u-nu-native	०५-१२-२०२६	बेलासे ३:०४:०५ जि.एम.ति -०३:३०	१५:०४:०५.६७८
+digits	doi-u-nu-native	५/१२/२६	३:०४:०५ स’ञ GMT-०३:३०	१५:०४:०५.६७८
+digits	gu-u-nu-native	૫/૧૨/૨૬	૦૩:૦૪:૦૫ PM GMT-૦૩:૩૦	૧૫:૦૪:૦૫.૬૭૮
+digits	hi-u-nu-native	५/१२/२६	३:०४:०५ pm GMT-०३:३०	१५:०४:०५.६७८
+digits	km-u-nu-native	៥/១២/២៦	៣:០៤:០៥ PM ម៉ោង​សកល -០៣:៣០	១៥:០៤:០៥,៦៧៨
+digits	kn-u-nu-native	೫/೧೨/೨೬	೦೩:೦೪:೦೫ PM GMT-೦೩:೩೦	೧೫:೦೪:೦೫.೬೭೮
+digits	kok-u-nu-native	५-१२-२६	३:०४:०५ PM GMT-०३:३०	१५:०४:०५.६७८
+digits	kxv-Deva-u-nu-native	५/१२/२६	३:०४:०५ पी एम GMT-०३:३०	१५:०४:०५.६७८
+digits	kxv-Orya-u-nu-native	୫/୧୨/୨୬	୩:୦୪:୦୫ ପି ଏମ GMT-୦୩:୩୦	୧୫:୦୪:୦୫.୬୭୮
+digits	kxv-Telu-u-nu-native	౫/౧౨/౨౬	౩:౦౪:౦౫ పి ఎమ్ GMT-౦౩:౩౦	౧౫:౦౪:౦౫.౬౭౮
+digits	lo-u-nu-native	໕/໑໒/໒໐໒໖	໑໕ ໂມງ ໔ ນາທີ ໐໕ ວິນາທີ GMT-໐໓:໓໐	໑໕:໐໔:໐໕,໖໗໘
+digits	mai-u-nu-native	५/१२/२६	३:०४:०५ सांझ जीएमटी-०३:३०	१५:०४:०५.६७८
+digits	ml-u-nu-native	൫/൧൨/൨൬	GMT-൦൩:൩൦ ൩:൦൪:൦൫ PM	൧൫:൦൪:൦൫.൬൭൮
+digits	mni-u-nu-native	5/12/26	3:04:05 PM জি এম টি -03:30	15:04:05.678
+digits	or-u-nu-native	୧୨/୫/୨୬	୩:୦୪:୦୫ PM GMT-୦୩:୩୦	୧୫:୦୪:୦୫.୬୭୮
+digits	pa-u-nu-native	੫/੧੨/੨੬	੩:੦੪:੦੫ PM GMT-੦੩:੩੦	੧੫:੦੪:੦੫.੬੭੮
+digits	raj-u-nu-native	2026-12-05	3:04:05 PM GMT-03:30	15:04:05.678
+digits	sat-u-nu-native	5/12/26	3:04:05 PM ᱡᱤᱮᱢᱴᱤ-03:30	15:04:05.678
+digits	ta-u-nu-native	௫/௧௨/௨௬	௩:௦௪:௦௫ PM GMT-௦௩:௩௦	௧௫:௦௪:௦௫.௬௭௮
+digits	ta-LK-u-nu-native	௫/௧௨/௨௬	௧௫:௦௪:௦௫ GMT-௦௩:௩௦	௧௫:௦௪:௦௫.௬௭௮
+digits	te-u-nu-native	౫/౧౨/౨౬	౩:౦౪:౦౫ PM GMT-౦౩:౩౦	౧౫:౦౪:౦౫.౬౭౮
+digits	th-u-nu-native	๕/๑๒/๒๖	๑๕ นาฬิกา ๐๔ นาที ๐๕ วินาที GMT-๐๓:๓๐	๑๕:๐๔:๐๕.๖๗๘
+digits	ug-u-nu-native	۲۰۲۶-۱۲-۰۵	۱۵:۰۴:۰۵ GMT-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	ur-u-nu-native	۵/۱۲/۲۶	۳:۰۴:۰۵ PM GMT -۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	vai-u-nu-native	꘠꘥/꘡꘢/꘢꘠꘢꘦	꘣:꘠꘤:꘠꘥ PM GMT-꘠꘣:꘣꘠	꘡꘥:꘠꘤:꘠꘥.꘦꘧꘨
+digits	vai-Latn-u-nu-native	꘠꘥/꘡꘢/꘢꘠꘢꘦	꘣:꘠꘤:꘠꘥ PM GMT-꘠꘣:꘣꘠	꘡꘥:꘠꘤:꘠꘥.꘦꘧꘨
+digits	xnr-u-nu-native	५/१२/२६	३:०४:०५ दपेहरा/संजा ग्री॰ मै॰ टै॰-०३:३०	१५:०४:०५.६७८
+digits	yue-u-nu-native	二〇二六/一二/五	下晝三:〇四:〇五 [GMT-〇三:三〇]	一五:〇四:〇五.六七八
+digits	yue-Hans-u-nu-native	二〇二六/一二/五	一五:〇四:〇五 [GMT-〇三:三〇]	一五:〇四:〇五.六七八
+digits	yue-Hant-CN-u-nu-native	二〇二六/一二/五	一五:〇四:〇五 [GMT-〇三:三〇]	一五:〇四:〇五.六七八
+digits	zh-u-nu-native	二〇二六/一二/五	GMT-〇三:三〇 一五:〇四:〇五	一五:〇四:〇五.六七八
+digits	zh-Hans-HK-u-nu-native	五/一二/二六	GMT-〇三:三〇 下午三:〇四:〇五	一五:〇四:〇五.六七八
+digits	zh-Hans-MO-u-nu-native	五/一二/二六	GMT-〇三:三〇 下午三:〇四:〇五	一五:〇四:〇五.六七八
+digits	zh-Hans-MY-u-nu-native	二〇二六/一二/五	GMT-〇三:三〇 下午三:〇四:〇五	一五:〇四:〇五.六七八
+digits	zh-Hans-SG-u-nu-native	〇五/一二/二六	GMT-〇三:三〇 下午三:〇四:〇五	一五:〇四:〇五.六七八
+digits	zh-Hant-u-nu-native	二〇二六/一二/五	下午三:〇四:〇五 [GMT-〇三:三〇]	一五:〇四:〇五.六七八
+digits	zh-Hant-HK-u-nu-native	五/一二/二〇二六	下午三:〇四:〇五 [GMT-〇三:三〇]	一五:〇四:〇五.六七八
+digits	zh-Hant-MO-u-nu-native	五/一二/二〇二六	下午三:〇四:〇五 [GMT-〇三:三〇]	一五:〇四:〇五.六七八
+digits	zh-Hant-MY-u-nu-native	二〇二六/一二/五	GMT-〇三:三〇 下午三:〇四:〇五	一五:〇四:〇五.六七八
+digits	ar-u-nu-traditio	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م غرينتش-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	ar-MA-u-nu-traditio	٥‏/١٢‏/٢٠٢٦	١٥:٠٤:٠٥ غرينتش-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	bgc-u-nu-traditio	2026-12-05	3:04:05 PM GMT-03:30	15:04:05.678
+digits	bho-u-nu-traditio	2026-12-05	3:04:05 PM GMT-03:30	15:04:05.678
+digits	bo-u-nu-traditio	༢༠༢༦-༡༢-༠༥	༡༥:༠༤:༠༥ GMT-༠༣:༣༠	༡༥:༠༤:༠༥.༦༧༨
+digits	bo-IN-u-nu-traditio	༢༠༢༦-༡༢-༠༥	༣:༠༤:༠༥ ཕྱི་དྲོ་ GMT-༠༣:༣༠	༡༥:༠༤:༠༥.༦༧༨
+digits	brx-u-nu-traditio	०५-१२-२०२६	बेलासे ३:०४:०५ जि.एम.ति -०३:३०	१५:०४:०५.६७८
+digits	doi-u-nu-traditio	५/१२/२६	३:०४:०५ स’ञ GMT-०३:३०	१५:०४:०५.६७८
+digits	gu-u-nu-traditio	૫/૧૨/૨૬	૦૩:૦૪:૦૫ PM GMT-૦૩:૩૦	૧૫:૦૪:૦૫.૬૭૮
+digits	hi-u-nu-traditio	५/१२/२६	३:०४:०५ pm GMT-०३:३०	१५:०४:०५.६७८
+digits	km-u-nu-traditio	៥/១២/២៦	៣:០៤:០៥ PM ម៉ោង​សកល -០៣:៣០	១៥:០៤:០៥,៦៧៨
+digits	kn-u-nu-traditio	೫/೧೨/೨೬	೦೩:೦೪:೦೫ PM GMT-೦೩:೩೦	೧೫:೦೪:೦೫.೬೭೮
+digits	kok-u-nu-traditio	५-१२-२६	३:०४:०५ PM GMT-०३:३०	१५:०४:०५.६७८
+digits	kxv-Deva-u-nu-traditio	५/१२/२६	३:०४:०५ पी एम GMT-०३:३०	१५:०४:०५.६७८
+digits	kxv-Orya-u-nu-traditio	୫/୧୨/୨୬	୩:୦୪:୦୫ ପି ଏମ GMT-୦୩:୩୦	୧୫:୦୪:୦୫.୬୭୮
+digits	kxv-Telu-u-nu-traditio	౫/౧౨/౨౬	౩:౦౪:౦౫ పి ఎమ్ GMT-౦౩:౩౦	౧౫:౦౪:౦౫.౬౭౮
+digits	lo-u-nu-traditio	໕/໑໒/໒໐໒໖	໑໕ ໂມງ ໔ ນາທີ ໐໕ ວິນາທີ GMT-໐໓:໓໐	໑໕:໐໔:໐໕,໖໗໘
+digits	mai-u-nu-traditio	५/१२/२६	३:०४:०५ सांझ जीएमटी-०३:३०	१५:०४:०५.६७८
+digits	ml-u-nu-traditio	൫/൧൨/൨൬	GMT-൦൩:൩൦ ൩:൦൪:൦൫ PM	൧൫:൦൪:൦൫.൬൭൮
+digits	mni-u-nu-traditio	5/12/26	3:04:05 PM জি এম টি -03:30	15:04:05.678
+digits	or-u-nu-traditio	୧୨/୫/୨୬	୩:୦୪:୦୫ PM GMT-୦୩:୩୦	୧୫:୦୪:୦୫.୬୭୮
+digits	pa-u-nu-traditio	੫/੧੨/੨੬	੩:੦੪:੦੫ PM GMT-੦੩:੩੦	੧੫:੦੪:੦੫.੬੭੮
+digits	raj-u-nu-traditio	2026-12-05	3:04:05 PM GMT-03:30	15:04:05.678
+digits	sat-u-nu-traditio	5/12/26	3:04:05 PM ᱡᱤᱮᱢᱴᱤ-03:30	15:04:05.678
+digits	te-u-nu-traditio	౫/౧౨/౨౬	౩:౦౪:౦౫ PM GMT-౦౩:౩౦	౧౫:౦౪:౦౫.౬౭౮
+digits	th-u-nu-traditio	๕/๑๒/๒๖	๑๕ นาฬิกา ๐๔ นาที ๐๕ วินาที GMT-๐๓:๓๐	๑๕:๐๔:๐๕.๖๗๘
+digits	ug-u-nu-traditio	۲۰۲۶-۱۲-۰۵	۱۵:۰۴:۰۵ GMT-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	ur-u-nu-traditio	۵/۱۲/۲۶	۳:۰۴:۰۵ PM GMT -۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	vai-u-nu-traditio	꘠꘥/꘡꘢/꘢꘠꘢꘦	꘣:꘠꘤:꘠꘥ PM GMT-꘠꘣:꘣꘠	꘡꘥:꘠꘤:꘠꘥.꘦꘧꘨
+digits	vai-Latn-u-nu-traditio	꘠꘥/꘡꘢/꘢꘠꘢꘦	꘣:꘠꘤:꘠꘥ PM GMT-꘠꘣:꘣꘠	꘡꘥:꘠꘤:꘠꘥.꘦꘧꘨
+digits	xnr-u-nu-traditio	५/१२/२६	३:०४:०५ दपेहरा/संजा ग्री॰ मै॰ टै॰-०३:३०	१५:०४:०५.६७८
+digits	en-u-nu-adlm	𞥑𞥒/𞥕/𞥒𞥖	𞥓:𞥐𞥔:𞥐𞥕 PM GMT-𞥐𞥓:𞥓𞥐	𞥑𞥕:𞥐𞥔:𞥐𞥕.𞥖𞥗𞥘
+digits	en-u-nu-ahom	𑜱𑜲/𑜵/𑜲𑜶	𑜳:𑜰𑜴:𑜰𑜵 PM GMT-𑜰𑜳:𑜳𑜰	𑜱𑜵:𑜰𑜴:𑜰𑜵.𑜶𑜷𑜸
+digits	und-u-nu-arab	٢٠٢٦-١٢-٠٥	١٥:٠٤:٠٥ GMT-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	ar-u-nu-arab	٥‏/١٢‏/٢٠٢٦	٣:٠٤:٠٥ م غرينتش-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	bg-u-nu-arab	٥.١٢.٢٦ г.	١٥:٠٤:٠٥ ч. Гринуич-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨ ч.
+digits	de-u-nu-arab	٠٥.١٢.٢٦	١٥:٠٤:٠٥ GMT-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	en-u-nu-arab	١٢/٥/٢٦	٣:٠٤:٠٥ PM GMT-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	en-GB-u-nu-arab	٠٥/١٢/٢٠٢٦	١٥:٠٤:٠٥ GMT-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	es-419-u-nu-arab	٥/١٢/٢٦	٣:٠٤:٠٥ p.m. GMT-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	fr-u-nu-arab	٠٥/١٢/٢٠٢٦	١٥:٠٤:٠٥ UTC−٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	fr-CA-u-nu-arab	٢٠٢٦-١٢-٠٥	١٥ h ٠٤ min ٠٥ s UTC−٠٣:٣٠	١٥ h ٠٤ min ٠٥٫٦٧٨ s
+digits	ha-u-nu-arab	٥/١٢/٢٦	١٥:٠٤:٠٥ GMT-٠٣:٣٠	١٥:٠٤:٠٥.٦٧٨
+digits	hi-u-nu-arab	٥/١٢/٢٦	٣:٠٤:٠٥ pm GMT-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	ja-u-nu-arab	٢٠٢٦/١٢/٠٥	١٥時٠٤分٠٥秒 GMT-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	ko-u-nu-arab	٢٦. ١٢. ٥.	오후 ٣시 ٤분 ٥초 GMT-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	pa-u-nu-arab	٥/١٢/٢٦	٣:٠٤:٠٥ PM GMT-٠٣:٣٠	١٥:٠٤:٠٥.٦٧٨
+digits	pa-Arab-u-nu-arab	٠٥/١٢/٢٠٢٦	٣:٠٤:٠٥ PM GMT-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	sd-u-nu-arab	٢٠٢٦-١٢-٠٥	٣:٠٤:٠٥ شام GMT-٠٣:٣٠	١٥:٠٤:٠٥.٦٧٨
+digits	sd-Deva-u-nu-arab	١٢/٥/٢٦	٣:٠٤:٠٥ PM जीएमटी-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	ta-u-nu-arab	٥/١٢/٢٦	٣:٠٤:٠٥ PM GMT-٠٣:٣٠	١٥:٠٤:٠٥٫٦٧٨
+digits	ur-u-nu-arab	٥/١٢/٢٦	٣:٠٤:٠٥ PM GMT -٠٣:٣٠	١٥:٠٤:٠٥،٦٧٨
+digits	zh-u-nu-arab	٢٠٢٦/١٢/٥	GMT-٠٣:٣٠ ١٥:٠٤:٠٥	١٥:٠٤:٠٥٫٦٧٨
+digits	zh-Hant-u-nu-arab	٢٠٢٦/١٢/٥	下午٣:٠٤:٠٥ [GMT-٠٣:٣٠]	١٥:٠٤:٠٥٫٦٧٨
+digits	und-u-nu-arabext	۲۰۲۶-۱۲-۰۵	۱۵:۰۴:۰۵ GMT-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	ar-u-nu-arabext	۵‏/۱۲‏/۲۰۲۶	۳:۰۴:۰۵ م غرينتش-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	az-u-nu-arabext	۰۵.۱۲.۲۶	۱۵:۰۴:۰۵ GMT-۰۳:۳۰	۱۵:۰۴:۰۵,۶۷۸
+digits	az-Cyrl-u-nu-arabext	۰۵.۱۲.۲۶	۱۵:۰۴:۰۵ GMT-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	bg-u-nu-arabext	۵.۱۲.۲۶ г.	۱۵:۰۴:۰۵ ч. Гринуич-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸ ч.
+digits	de-u-nu-arabext	۰۵.۱۲.۲۶	۱۵:۰۴:۰۵ GMT-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	en-u-nu-arabext	۱۲/۵/۲۶	۳:۰۴:۰۵ PM GMT-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	en-GB-u-nu-arabext	۰۵/۱۲/۲۰۲۶	۱۵:۰۴:۰۵ GMT-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	es-419-u-nu-arabext	۵/۱۲/۲۶	۳:۰۴:۰۵ p.m. GMT-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	fr-u-nu-arabext	۰۵/۱۲/۲۰۲۶	۱۵:۰۴:۰۵ UTC−۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	fr-CA-u-nu-arabext	۲۰۲۶-۱۲-۰۵	۱۵ h ۰۴ min ۰۵ s UTC−۰۳:۳۰	۱۵ h ۰۴ min ۰۵٫۶۷۸ s
+digits	ha-u-nu-arabext	۵/۱۲/۲۶	۱۵:۰۴:۰۵ GMT-۰۳:۳۰	۱۵:۰۴:۰۵.۶۷۸
+digits	hi-u-nu-arabext	۵/۱۲/۲۶	۳:۰۴:۰۵ pm GMT-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	ja-u-nu-arabext	۲۰۲۶/۱۲/۰۵	۱۵時۰۴分۰۵秒 GMT-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	ko-u-nu-arabext	۲۶. ۱۲. ۵.	오후 ۳시 ۴분 ۵초 GMT-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	ms-u-nu-arabext	۵/۱۲/۲۶	۳:۰۴:۰۵ PTG GMT-۰۳:۳۰	۱۵:۰۴:۰۵.۶۷۸
+digits	nb-u-nu-arabext	۰۵.۱۲.۲۰۲۶	۱۵:۰۴:۰۵ GMT-۰۳:۳۰	۱۵:۰۴:۰۵,۶۷۸
+digits	nn-u-nu-arabext	۰۵.۱۲.۲۰۲۶	۱۵:۰۴:۰۵ GMT-۰۳:۳۰	۱۵:۰۴:۰۵,۶۷۸
+digits	no-u-nu-arabext	۰۵.۱۲.۲۰۲۶	۱۵:۰۴:۰۵ GMT-۰۳:۳۰	۱۵:۰۴:۰۵,۶۷۸
+digits	sd-u-nu-arabext	۲۰۲۶-۱۲-۰۵	۳:۰۴:۰۵ شام GMT-۰۳:۳۰	۱۵:۰۴:۰۵.۶۷۸
+digits	sv-u-nu-arabext	۲۰۲۶-۱۲-۰۵	۱۵:۰۴:۰۵ GMT−۰۳:۳۰	۱۵:۰۴:۰۵,۶۷۸
+digits	ta-u-nu-arabext	۵/۱۲/۲۶	۳:۰۴:۰۵ PM GMT-۰۳:۳۰	۱۵:۰۴:۰۵٫۶۷۸
+digits	zh-u-nu-arabext	۲۰۲۶/۱۲/۵	GMT-۰۳:۳۰ ۱۵:۰۴:۰۵	۱۵:۰۴:۰۵٫۶۷۸
+digits	zh-Hant-u-nu-arabext	۲۰۲۶/۱۲/۵	下午۳:۰۴:۰۵ [GMT-۰۳:۳۰]	۱۵:۰۴:۰۵٫۶۷۸
+digits	en-u-nu-bali	᭑᭒/᭕/᭒᭖	᭓:᭐᭔:᭐᭕ PM GMT-᭐᭓:᭓᭐	᭑᭕:᭐᭔:᭐᭕.᭖᭗᭘
+digits	en-u-nu-beng	১২/৫/২৬	৩:০৪:০৫ PM GMT-০৩:৩০	১৫:০৪:০৫.৬৭৮
+digits	en-u-nu-bhks	𑱑𑱒/𑱕/𑱒𑱖	𑱓:𑱐𑱔:𑱐𑱕 PM GMT-𑱐𑱓:𑱓𑱐	𑱑𑱕:𑱐𑱔:𑱐𑱕.𑱖𑱗𑱘
+digits	en-u-nu-brah	𑁧𑁨/𑁫/𑁨𑁬	𑁩:𑁦𑁪:𑁦𑁫 PM GMT-𑁦𑁩:𑁩𑁦	𑁧𑁫:𑁦𑁪:𑁦𑁫.𑁬𑁭𑁮
+digits	en-u-nu-cakm	𑄷𑄸/𑄻/𑄸𑄼	𑄹:𑄶𑄺:𑄶𑄻 PM GMT-𑄶𑄹:𑄹𑄶	𑄷𑄻:𑄶𑄺:𑄶𑄻.𑄼𑄽𑄾
+digits	en-u-nu-cham	꩑꩒/꩕/꩒꩖	꩓:꩐꩔:꩐꩕ PM GMT-꩐꩓:꩓꩐	꩑꩕:꩐꩔:꩐꩕.꩖꩗꩘
+digits	en-u-nu-deva	१२/५/२६	३:०४:०५ PM GMT-०३:३०	१५:०४:०५.६७८
+digits	en-u-nu-diak	𑥑𑥒/𑥕/𑥒𑥖	𑥓:𑥐𑥔:𑥐𑥕 PM GMT-𑥐𑥓:𑥓𑥐	𑥑𑥕:𑥐𑥔:𑥐𑥕.𑥖𑥗𑥘
+digits	en-u-nu-fullwide	１２/５/２６	３:０４:０５ PM GMT-０３:３０	１５:０４:０５.６７８
+digits	en-u-nu-gara	𐵁𐵂/𐵅/𐵂𐵆	𐵃:𐵀𐵄:𐵀𐵅 PM GMT-𐵀𐵃:𐵃𐵀	𐵁𐵅:𐵀𐵄:𐵀𐵅.𐵆𐵇𐵈
+digits	en-u-nu-gong	𑶡𑶢/𑶥/𑶢𑶦	𑶣:𑶠𑶤:𑶠𑶥 PM GMT-𑶠𑶣:𑶣𑶠	𑶡𑶥:𑶠𑶤:𑶠𑶥.𑶦𑶧𑶨
+digits	en-u-nu-gonm	𑵑𑵒/𑵕/𑵒𑵖	𑵓:𑵐𑵔:𑵐𑵕 PM GMT-𑵐𑵓:𑵓𑵐	𑵑𑵕:𑵐𑵔:𑵐𑵕.𑵖𑵗𑵘
+digits	en-u-nu-gujr	૧૨/૫/૨૬	૩:૦૪:૦૫ PM GMT-૦૩:૩૦	૧૫:૦૪:૦૫.૬૭૮
+digits	en-u-nu-gukh	𖄱𖄲/𖄵/𖄲𖄶	𖄳:𖄰𖄴:𖄰𖄵 PM GMT-𖄰𖄳:𖄳𖄰	𖄱𖄵:𖄰𖄴:𖄰𖄵.𖄶𖄷𖄸
+digits	en-u-nu-guru	੧੨/੫/੨੬	੩:੦੪:੦੫ PM GMT-੦੩:੩੦	੧੫:੦੪:੦੫.੬੭੮
+digits	en-u-nu-hanidec	一二/五/二六	三:〇四:〇五 PM GMT-〇三:三〇	一五:〇四:〇五.六七八
+digits	en-u-nu-hmng	𖭑𖭒/𖭕/𖭒𖭖	𖭓:𖭐𖭔:𖭐𖭕 PM GMT-𖭐𖭓:𖭓𖭐	𖭑𖭕:𖭐𖭔:𖭐𖭕.𖭖𖭗𖭘
+digits	en-u-nu-hmnp	𞅁𞅂/𞅅/𞅂𞅆	𞅃:𞅀𞅄:𞅀𞅅 PM GMT-𞅀𞅃:𞅃𞅀	𞅁𞅅:𞅀𞅄:𞅀𞅅.𞅆𞅇𞅈
+digits	en-u-nu-java	꧑꧒/꧕/꧒꧖	꧓:꧐꧔:꧐꧕ PM GMT-꧐꧓:꧓꧐	꧑꧕:꧐꧔:꧐꧕.꧖꧗꧘
+digits	en-u-nu-kali	꤁꤂/꤅/꤂꤆	꤃:꤀꤄:꤀꤅ PM GMT-꤀꤃:꤃꤀	꤁꤅:꤀꤄:꤀꤅.꤆꤇꤈
+digits	en-u-nu-kawi	𑽑𑽒/𑽕/𑽒𑽖	𑽓:𑽐𑽔:𑽐𑽕 PM GMT-𑽐𑽓:𑽓𑽐	𑽑𑽕:𑽐𑽔:𑽐𑽕.𑽖𑽗𑽘
+digits	en-u-nu-khmr	១២/៥/២៦	៣:០៤:០៥ PM GMT-០៣:៣០	១៥:០៤:០៥.៦៧៨
+digits	km-u-nu-khmr	៥/១២/២៦	៣:០៤:០៥ PM ម៉ោង​សកល -០៣:៣០	១៥:០៤:០៥,៦៧៨
+digits	en-u-nu-knda	೧೨/೫/೨೬	೩:೦೪:೦೫ PM GMT-೦೩:೩೦	೧೫:೦೪:೦೫.೬೭೮
+digits	en-u-nu-krai	𖵱𖵲/𖵵/𖵲𖵶	𖵳:𖵰𖵴:𖵰𖵵 PM GMT-𖵰𖵳:𖵳𖵰	𖵱𖵵:𖵰𖵴:𖵰𖵵.𖵶𖵷𖵸
+digits	en-u-nu-lana	᪁᪂/᪅/᪂᪆	᪃:᪀᪄:᪀᪅ PM GMT-᪀᪃:᪃᪀	᪁᪅:᪀᪄:᪀᪅.᪆᪇᪈
+digits	en-u-nu-lanatham	᪑᪒/᪕/᪒᪖	᪓:᪐᪔:᪐᪕ PM GMT-᪐᪓:᪓᪐	᪑᪕:᪐᪔:᪐᪕.᪖᪗᪘
+digits	en-u-nu-laoo	໑໒/໕/໒໖	໓:໐໔:໐໕ PM GMT-໐໓:໓໐	໑໕:໐໔:໐໕.໖໗໘
+digits	en-u-nu-latn	12/5/26	3:04:05 PM GMT-03:30	15:04:05.678
+digits	en-u-nu-lepc	᱁᱂/᱅/᱂᱆	᱃:᱀᱄:᱀᱅ PM GMT-᱀᱃:᱃᱀	᱁᱅:᱀᱄:᱀᱅.᱆᱇᱈
+digits	en-u-nu-limb	᥇᥈/᥋/᥈᥌	᥉:᥆᥊:᥆᥋ PM GMT-᥆᥉:᥉᥆	᥇᥋:᥆᥊:᥆᥋.᥌᥍᥎
+digits	en-u-nu-mathbold	𝟏𝟐/𝟓/𝟐𝟔	𝟑:𝟎𝟒:𝟎𝟓 PM GMT-𝟎𝟑:𝟑𝟎	𝟏𝟓:𝟎𝟒:𝟎𝟓.𝟔𝟕𝟖
+digits	en-u-nu-mathdbl	𝟙𝟚/𝟝/𝟚𝟞	𝟛:𝟘𝟜:𝟘𝟝 PM GMT-𝟘𝟛:𝟛𝟘	𝟙𝟝:𝟘𝟜:𝟘𝟝.𝟞𝟟𝟠
+digits	en-u-nu-mathmono	𝟷𝟸/𝟻/𝟸𝟼	𝟹:𝟶𝟺:𝟶𝟻 PM GMT-𝟶𝟹:𝟹𝟶	𝟷𝟻:𝟶𝟺:𝟶𝟻.𝟼𝟽𝟾
+digits	en-u-nu-mathsanb	𝟭𝟮/𝟱/𝟮𝟲	𝟯:𝟬𝟰:𝟬𝟱 PM GMT-𝟬𝟯:𝟯𝟬	𝟭𝟱:𝟬𝟰:𝟬𝟱.𝟲𝟳𝟴
+digits	en-u-nu-mathsans	𝟣𝟤/𝟧/𝟤𝟨	𝟥:𝟢𝟦:𝟢𝟧 PM GMT-𝟢𝟥:𝟥𝟢	𝟣𝟧:𝟢𝟦:𝟢𝟧.𝟨𝟩𝟪
+digits	en-u-nu-mlym	൧൨/൫/൨൬	൩:൦൪:൦൫ PM GMT-൦൩:൩൦	൧൫:൦൪:൦൫.൬൭൮
+digits	en-u-nu-modi	𑙑𑙒/𑙕/𑙒𑙖	𑙓:𑙐𑙔:𑙐𑙕 PM GMT-𑙐𑙓:𑙓𑙐	𑙑𑙕:𑙐𑙔:𑙐𑙕.𑙖𑙗𑙘
+digits	en-u-nu-mong	᠑᠒/᠕/᠒᠖	᠓:᠐᠔:᠐᠕ PM GMT-᠐᠓:᠓᠐	᠑᠕:᠐᠔:᠐᠕.᠖᠗᠘
+digits	mn-u-nu-mong	᠒᠐᠒᠖.᠑᠒.᠐᠕	᠑᠕:᠐᠔:᠐᠕ (GMT-᠐᠓:᠓᠐)	᠑᠕:᠐᠔:᠐᠕,᠖᠗᠘
+digits	en-u-nu-mroo	𖩡𖩢/𖩥/𖩢𖩦	𖩣:𖩠𖩤:𖩠𖩥 PM GMT-𖩠𖩣:𖩣𖩠	𖩡𖩥:𖩠𖩤:𖩠𖩥.𖩦𖩧𖩨
+digits	en-u-nu-mtei	꯱꯲/꯵/꯲꯶	꯳:꯰꯴:꯰꯵ PM GMT-꯰꯳:꯳꯰	꯱꯵:꯰꯴:꯰꯵.꯶꯷꯸
+digits	en-u-nu-mymr	၁၂/၅/၂၆	၃:၀၄:၀၅ PM GMT-၀၃:၃၀	၁၅:၀၄:၀၅.၆၇၈
+digits	en-u-nu-mymrepka	𑛛𑛜/𑛟/𑛜𑛠	𑛝:𑛚𑛞:𑛚𑛟 PM GMT-𑛚𑛝:𑛝𑛚	𑛛𑛟:𑛚𑛞:𑛚𑛟.𑛠𑛡𑛢
+digits	en-u-nu-mymrpao	𑛑𑛒/𑛕/𑛒𑛖	𑛓:𑛐𑛔:𑛐𑛕 PM GMT-𑛐𑛓:𑛓𑛐	𑛑𑛕:𑛐𑛔:𑛐𑛕.𑛖𑛗𑛘
+digits	en-u-nu-mymrshan	႑႒/႕/႒႖	႓:႐႔:႐႕ PM GMT-႐႓:႓႐	႑႕:႐႔:႐႕.႖႗႘
+digits	en-u-nu-mymrtlng	꧱꧲/꧵/꧲꧶	꧳:꧰꧴:꧰꧵ PM GMT-꧰꧳:꧳꧰	꧱꧵:꧰꧴:꧰꧵.꧶꧷꧸
+digits	en-u-nu-nagm	𞓱𞓲/𞓵/𞓲𞓶	𞓳:𞓰𞓴:𞓰𞓵 PM GMT-𞓰𞓳:𞓳𞓰	𞓱𞓵:𞓰𞓴:𞓰𞓵.𞓶𞓷𞓸
+digits	en-u-nu-newa	𑑑𑑒/𑑕/𑑒𑑖	𑑓:𑑐𑑔:𑑐𑑕 PM GMT-𑑐𑑓:𑑓𑑐	𑑑𑑕:𑑐𑑔:𑑐𑑕.𑑖𑑗𑑘
+digits	en-u-nu-nkoo	߁߂/߅/߂߆	߃:߀߄:߀߅ PM GMT-߀߃:߃߀	߁߅:߀߄:߀߅.߆߇߈
+digits	en-u-nu-olck	᱑᱒/᱕/᱒᱖	᱓:᱐᱔:᱐᱕ PM GMT-᱐᱓:᱓᱐	᱑᱕:᱐᱔:᱐᱕.᱖᱗᱘
+digits	en-u-nu-onao	𞗲𞗳/𞗶/𞗳𞗷	𞗴:𞗱𞗵:𞗱𞗶 PM GMT-𞗱𞗴:𞗴𞗱	𞗲𞗶:𞗱𞗵:𞗱𞗶.𞗷𞗸𞗹
+digits	en-u-nu-orya	୧୨/୫/୨୬	୩:୦୪:୦୫ PM GMT-୦୩:୩୦	୧୫:୦୪:୦୫.୬୭୮
+digits	en-u-nu-osma	𐒡𐒢/𐒥/𐒢𐒦	𐒣:𐒠𐒤:𐒠𐒥 PM GMT-𐒠𐒣:𐒣𐒠	𐒡𐒥:𐒠𐒤:𐒠𐒥.𐒦𐒧𐒨
+digits	en-u-nu-outlined	𜳱𜳲/𜳵/𜳲𜳶	𜳳:𜳰𜳴:𜳰𜳵 PM GMT-𜳰𜳳:𜳳𜳰	𜳱𜳵:𜳰𜳴:𜳰𜳵.𜳶𜳷𜳸
+digits	en-u-nu-rohg	𐴱𐴲/𐴵/𐴲𐴶	𐴳:𐴰𐴴:𐴰𐴵 PM GMT-𐴰𐴳:𐴳𐴰	𐴱𐴵:𐴰𐴴:𐴰𐴵.𐴶𐴷𐴸
+digits	en-u-nu-saur	꣑꣒/꣕/꣒꣖	꣓:꣐꣔:꣐꣕ PM GMT-꣐꣓:꣓꣐	꣑꣕:꣐꣔:꣐꣕.꣖꣗꣘
+digits	en-u-nu-segment	🯱🯲/🯵/🯲🯶	🯳:🯰🯴:🯰🯵 PM GMT-🯰🯳:🯳🯰	🯱🯵:🯰🯴:🯰🯵.🯶🯷🯸
+digits	en-u-nu-shrd	𑇑𑇒/𑇕/𑇒𑇖	𑇓:𑇐𑇔:𑇐𑇕 PM GMT-𑇐𑇓:𑇓𑇐	𑇑𑇕:𑇐𑇔:𑇐𑇕.𑇖𑇗𑇘
+digits	en-u-nu-sind	𑋱𑋲/𑋵/𑋲𑋶	𑋳:𑋰𑋴:𑋰𑋵 PM GMT-𑋰𑋳:𑋳𑋰	𑋱𑋵:𑋰𑋴:𑋰𑋵.𑋶𑋷𑋸
+digits	en-u-nu-sinh	෧෨/෫/෨෬	෩:෦෪:෦෫ PM GMT-෦෩:෩෦	෧෫:෦෪:෦෫.෬෭෮
+digits	en-u-nu-sora	𑃱𑃲/𑃵/𑃲𑃶	𑃳:𑃰𑃴:𑃰𑃵 PM GMT-𑃰𑃳:𑃳𑃰	𑃱𑃵:𑃰𑃴:𑃰𑃵.𑃶𑃷𑃸
+digits	en-u-nu-sund	᮱᮲/᮵/᮲᮶	᮳:᮰᮴:᮰᮵ PM GMT-᮰᮳:᮳᮰	᮱᮵:᮰᮴:᮰᮵.᮶᮷᮸
+digits	en-u-nu-sunu	𑯱𑯲/𑯵/𑯲𑯶	𑯳:𑯰𑯴:𑯰𑯵 PM GMT-𑯰𑯳:𑯳𑯰	𑯱𑯵:𑯰𑯴:𑯰𑯵.𑯶𑯷𑯸
+digits	en-u-nu-takr	𑛁𑛂/𑛅/𑛂𑛆	𑛃:𑛀𑛄:𑛀𑛅 PM GMT-𑛀𑛃:𑛃𑛀	𑛁𑛅:𑛀𑛄:𑛀𑛅.𑛆𑛇𑛈
+digits	en-u-nu-talu	᧑᧒/᧕/᧒᧖	᧓:᧐᧔:᧐᧕ PM GMT-᧐᧓:᧓᧐	᧑᧕:᧐᧔:᧐᧕.᧖᧗᧘
+digits	en-u-nu-tamldec	௧௨/௫/௨௬	௩:௦௪:௦௫ PM GMT-௦௩:௩௦	௧௫:௦௪:௦௫.௬௭௮
+digits	en-u-nu-telu	౧౨/౫/౨౬	౩:౦౪:౦౫ PM GMT-౦౩:౩౦	౧౫:౦౪:౦౫.౬౭౮
+digits	en-u-nu-thai	๑๒/๕/๒๖	๓:๐๔:๐๕ PM GMT-๐๓:๓๐	๑๕:๐๔:๐๕.๖๗๘
+digits	en-u-nu-tibt	༡༢/༥/༢༦	༣:༠༤:༠༥ PM GMT-༠༣:༣༠	༡༥:༠༤:༠༥.༦༧༨
+digits	en-u-nu-tirh	𑓑𑓒/𑓕/𑓒𑓖	𑓓:𑓐𑓔:𑓐𑓕 PM GMT-𑓐𑓓:𑓓𑓐	𑓑𑓕:𑓐𑓔:𑓐𑓕.𑓖𑓗𑓘
+digits	en-u-nu-tnsa	𖫁𖫂/𖫅/𖫂𖫆	𖫃:𖫀𖫄:𖫀𖫅 PM GMT-𖫀𖫃:𖫃𖫀	𖫁𖫅:𖫀𖫄:𖫀𖫅.𖫆𖫇𖫈
+digits	en-u-nu-tols	𑷡𑷢/𑷥/𑷢𑷦	𑷣:𑷠𑷤:𑷠𑷥 PM GMT-𑷠𑷣:𑷣𑷠	𑷡𑷥:𑷠𑷤:𑷠𑷥.𑷦𑷧𑷨
+digits	en-u-nu-vaii	꘡꘢/꘥/꘢꘦	꘣:꘠꘤:꘠꘥ PM GMT-꘠꘣:꘣꘠	꘡꘥:꘠꘤:꘠꘥.꘦꘧꘨
+digits	en-u-nu-wara	𑣡𑣢/𑣥/𑣢𑣦	𑣣:𑣠𑣤:𑣠𑣥 PM GMT-𑣠𑣣:𑣣𑣠	𑣡𑣥:𑣠𑣤:𑣠𑣥.𑣦𑣧𑣨
+digits	en-u-nu-wcho	𞋱𞋲/𞋵/𞋲𞋶	𞋳:𞋰𞋴:𞋰𞋵 PM GMT-𞋰𞋳:𞋳𞋰	𞋱𞋵:𞋰𞋴:𞋰𞋵.𞋶𞋷𞋸

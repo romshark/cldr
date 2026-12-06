@@ -17,13 +17,19 @@
 //   - timeData.json, from cldr-core/supplemental, holds the [time data], the hours
 //     that regions prefer, such as h for 3:04 PM in the US, and the languages
 //     that prefer other hours than their region, such as fr-CA.
+//   - numberingSystems.json, from cldr-core/supplemental, holds the digits
+//     of the [numbering systems], such as arab.
 //   - dates.json holds, for each locale, the Gregorian [date and time formats],
 //     [available formats], [date-time formats] and [append items], the [names]
 //     of months, weekdays, day periods and eras, the names of [calendar fields],
-//     the digits and decimal separator of the [default numbering system],
-//     the [localized GMT format], and the UTC names. A locale holds only what
-//     differs from its [parent locale], such as de for de-CH. As in ICU,
-//     the available formats with plural forms, such as yw, have empty patterns.
+//     the [default numbering system] and those of the keyword [nu], such as native,
+//     the decimal separators of numbering systems, the [localized GMT format],
+//     and the UTC names. A locale holds only what differs from its
+//     [parent locale], such as de for de-CH. As in ICU, the available formats
+//     with plural forms, such as yw, have empty patterns.
+//
+// Gendatetime adds the decimal separators that ICU has from the CLDR XML
+// and cldr-json lacks, such as ، for arab in ur.
 //
 // # Output
 //
@@ -38,8 +44,14 @@
 //   - skeletons, entries and entryLists, the pattern maps of the
 //     DateTimePatternGenerator of ICU, which [matches skeletons]. Each list holds
 //     the entries of a locale in the order that ICU tries them.
+//   - hourCycleTimes, the time formats for each value of the keyword [hc],
+//     such as HH:mm for h23 in en, which ICU picks by skeleton.
+//   - numberingSystems, the numbering systems by name, with their digit 0 and
+//     the index of their decimal separator in those of a locale. Algorithmic ones,
+//     such as roman, have the digits of latn.
 //   - zones, the localized GMT formats.
-//   - locales, the indexes of the patterns, names, entries and zone of each locale.
+//   - locales, the indexes of the patterns, names, entries, hour cycles, decimal
+//     separators, numbering systems and zone of each locale.
 //   - localeIDs, a table of the tags of the locales, in the canonical form
 //     of package locale, and localesByID, their indexes in locales. So that common
 //     tags take one lookup, localeIDs also holds the likely region of each locale
@@ -53,7 +65,8 @@
 //   - fields of the date and time formats that it doesn't support, such as w.
 //     Available formats may have them, and Skeleton of package datetime
 //     fails on those.
-//   - [numbering systems] other than romanlow for months.
+//   - [numbering systems] other than romanlow for months, and those whose digits
+//     aren't consecutive, other than hanidec.
 //   - day periods that start between hours or last an instant, other than noon
 //     at 12:00. As in ICU, midnight is ignored.
 //   - hours other than h and H that regions prefer.
@@ -64,8 +77,9 @@
 //
 // # Updating CLDR
 //
-// Replace dayPeriods.json and timeData.json with those of a newer release
-// of cldr-json, indented with 4 spaces so that their diffs show only the changes:
+// Replace dayPeriods.json, timeData.json and numberingSystems.json with those
+// of a newer release of cldr-json, indented with 4 spaces so that their diffs
+// show only the changes:
 //
 //	jq --indent 4 . dayPeriods.json
 //
@@ -73,17 +87,18 @@
 // cldr-dates-full and cldr-numbers-full:
 //
 //	jq -n --indent 4 \
-//	  --slurpfile ns cldr-core/supplemental/numberingSystems.json \
 //	  --slurpfile pl cldr-core/supplemental/parentLocales.json \
 //	  --slurpfile ls cldr-core/supplemental/likelySubtags.json '
 //	  reduce (inputs.main | map_values(if .dates.timeZoneNames then
 //	    .dates.timeZoneNames |= {hourFormat, gmtFormat, utc: .zone.Etc.UTC}
 //	    else . end)) as $m ({}; . * $m)
 //	  | map_values(.dates.calendars.gregorian as $g
-//	    | def names: with_entries(select(.key | test("-alt-") | not));
-//	      .numbers.defaultNumberingSystem as $nu | {
-//	      digits: $ns[0].supplemental.numberingSystems[$nu]._digits,
-//	      decimal: .numbers["symbols-numberSystem-" + $nu].decimal,
+//	    | def names: with_entries(select(.key | test("-alt-") | not)); {
+//	      numberingSystems: .numbers
+//	        | ({default: .defaultNumberingSystem} + .otherNumberingSystems),
+//	      decimals: .numbers | with_entries(.key as $k
+//	        | select($k | startswith("symbols-numberSystem-"))
+//	        | {key: $k | ltrimstr("symbols-numberSystem-"), value: .value.decimal}),
 //	      months: $g.months | {format, standAlone: .["stand-alone"]}
 //	        | map_values(map_values(names)),
 //	      days: $g.days | {format, standAlone: .["stand-alone"]}
@@ -134,8 +149,9 @@
 //
 // Then run go generate ./datetime. Update the CLDR version in README.md
 // and datetime/doc.go. With a Node.js whose ICU has the same CLDR release,
-// and with that ICU4C, regenerate the test data as formats.js
-// and skeletons.cpp in datetime/testdata tell.
+// and with that ICU4C, regenerate the test data as formats.js, skeletons.cpp
+// and keywords.cpp in datetime/testdata tell. Where TestNumberingSystems fails
+// on decimal separators, update icuDecimals.
 //
 // [date data]: https://www.unicode.org/reports/tr35/tr35-dates.html
 // [cldr-json]: https://github.com/unicode-org/cldr-json
@@ -152,4 +168,6 @@
 // [parent locale]: https://www.unicode.org/reports/tr35/#Parent_Locales
 // [matches skeletons]: https://www.unicode.org/reports/tr35/tr35-dates.html#Matching_Skeletons
 // [numbering systems]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems
+// [nu]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems
+// [hc]: https://www.unicode.org/reports/tr35/#UnicodeHourCycleIdentifier
 package main

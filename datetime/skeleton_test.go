@@ -182,31 +182,12 @@ func TestHourLetter(t *testing.T) {
 	f(t, "zh-Hant", 'h')
 	f(t, "es-419", 'h')
 	f(t, "es-ES", 'H')
-	// Package datetime ignores the keyword hc.
-	f(t, "en-u-hc-h23", 'h')
-}
-
-// TestFormat ensures that [format] puts its arguments in a pattern
-// as SimpleFormatter does.
-func TestFormat(t *testing.T) {
-	f := func(t *testing.T, pattern, expect string) {
-		t.Helper()
-		test.RequireEqual(t, expect, format(pattern, "a", "b", "'c'"), "%q", pattern)
-	}
-
-	f(t, "", "")
-	f(t, "{1} {0}", "b a")
-	f(t, "{0} ├{2}: {1}┤", "a ├'c': b┤")
-	f(t, "{1} 'at' {0}", "b 'at' a")
-	f(t, "{1} 'à' {0}", "b 'à' a")
-	// Two apostrophes stand for one, and one before a brace quotes.
-	f(t, "it''s {0}", "it's a")
-	f(t, "'{0}' {0}", "{0} a")
-	f(t, "'{0}''s' {0}", "{0}'s a")
-	f(t, "'}' {0}", "} a")
-	f(t, "{3} {0", "{3} {0")
-	f(t, "{", "{")
-	f(t, "'", "'")
+	// The keyword hc overrides the region, and invalid values are ignored.
+	f(t, "en-u-hc-h23", 'H')
+	f(t, "en-GB-u-hc-h12", 'h')
+	f(t, "ja-u-hc-h11", 'K')
+	f(t, "en-u-hc-h24", 'k')
+	f(t, "en-GB-u-hc-h25", 'H')
 }
 
 // TestSkeletonAllocs ensures that the formats of [Skeleton] don't allocate

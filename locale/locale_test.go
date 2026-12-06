@@ -355,6 +355,42 @@ func TestTag(t *testing.T) {
 	test.RequireFalse(t, MustParse("en") == MustParse("en-Latn-US"))
 }
 
+// TestKeyword ensures that [Tag.Keyword] returns the values of keywords
+// of the u extension only.
+func TestKeyword(t *testing.T) {
+	f := func(t *testing.T, tag, key, expect string) {
+		t.Helper()
+		test.RequireEqual(t, expect, MustParse(tag).Keyword(key), "%s %s", tag, key)
+	}
+
+	f(t, "en-u-hc-h23", "hc", "h23")
+	f(t, "en-u-ca-buddhist-hc-h23-nu-thai", "hc", "h23")
+	f(t, "en-u-ca-buddhist-hc-h23-nu-thai", "nu", "thai")
+	f(t, "en-u-ca-islamic-umalqura-nu-arab", "ca", "islamic-umalqura")
+	f(t, "en-u-ca-islamic-umalqura-x-foo", "ca", "islamic-umalqura")
+	f(t, "de-u-bar-foo-co-phonebk", "co", "phonebk")
+	f(t, "en-u-kn-true", "kn", "true")
+	f(t, "en-u-kn-nu-latn", "kn", "true")
+	f(t, "en-t-ja-u-nu-latn-z-zz", "nu", "latn")
+	f(t, "en", "hc", "")
+	f(t, "en-u-nu-latn", "hc", "")
+	// Attributes, values and the subtags of other extensions aren't keys.
+	f(t, "en-u-bar-foo-co-phonebk", "bar", "")
+	f(t, "en-u-ca-gregory-nu-latn", "gregory", "")
+	f(t, "en-t-ja-m0-names", "m0", "")
+	f(t, "en-a-hc-h23", "hc", "")
+	f(t, "en-x-u-hc-h23", "hc", "")
+}
+
+// TestKeywordAllocs ensures that [Tag.Keyword] doesn't allocate.
+func TestKeywordAllocs(t *testing.T) {
+	tag := MustParse("en-t-ja-u-ca-buddhist-hc-h23-nu-thai-x-foo")
+	var value string
+	allocs := testing.AllocsPerRun(100, func() { value = tag.Keyword("nu") })
+	test.RequireEqual(t, 0.0, allocs)
+	test.RequireEqual(t, "thai", value)
+}
+
 // TestRoot ensures that Root is und and the zero Tag.
 func TestRoot(t *testing.T) {
 	test.RequireEqual(t, "und", Root.String())

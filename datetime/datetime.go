@@ -1,6 +1,8 @@
 package datetime
 
 import (
+	"slices"
+	"strings"
 	"time"
 	"unicode/utf8"
 
@@ -41,6 +43,7 @@ type Format struct {
 // [calendar fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Fields
 type localeData struct {
 	date, time         [4]uint16    // For [pattern], by [Length].
+	hourCycles         uint16       // Index in [hourCycleTimes].
 	entries            uint16       // Index in [entryLists].
 	months             [2][3]uint16 // Format and stand-alone.
 	weekdays           [2][4]uint16 // Likewise, from Sunday as [time.Weekday] counts.
@@ -50,11 +53,24 @@ type localeData struct {
 	dateTime           uint16       // By [Length].
 	appendItems        uint16       // By field.
 	fieldNames         uint16       // By field.
-	decimal            uint16       // For fractions of seconds.
+	decimals           uint16       // Decimal separators, by numberingSystem.decimal.
 	monthNumerals      uint16       // Roman numerals for numeric months, as in haw.
 	zone               uint16       // Index in [zones].
 	utc                uint16       // The long and short UTC names, each empty if none.
-	zero               rune         // The digit 0 of the locale, then 1 to 9 in Unicode.
+	zero               rune         // Digit 0, then 1 to 9 in Unicode, or 〇 of [hanidec].
+	// The default, native, traditional and finance numbering systems,
+	// as indexes in [numberingSystems].
+	systems [4]uint8
+}
+
+// numberingSystem is a [numbering system]. Algorithmic ones, such as roman,
+// have the digits of latn.
+//
+// [numbering system]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems
+type numberingSystem struct {
+	name    string
+	zero    rune
+	decimal uint16 // Offset in localeData.decimals.
 }
 
 // Widths of names, which index the arrays of localeData.
@@ -91,7 +107,7 @@ var root = Date(locale.Root, Full)
 //	datetime.Date(de, datetime.Short).Format(t) // 05.12.26
 func Date(tag locale.Tag, length Length) Format {
 	l := &locales[lookup(tag)]
-	return Format{pattern(l.date[length]), l}
+	return Format{pattern(l.date[length]), l.withDigits(l.numberingSystem(tag.Keyword("nu")))}
 }
 
 // Time returns the time format of the locale that tag identifies:
@@ -100,9 +116,16 @@ func Date(tag locale.Tag, length Length) Format {
 //	en := locale.MustParse("en")
 //	datetime.Time(en, datetime.Full).Format(t)  // 3:04:05 PM GMT-08:00
 //	datetime.Time(en, datetime.Short).Format(t) // 3:04 PM
+//
+// As in ICU, with the keyword hc, Time returns the format that [Skeleton] picks
+// for the fields, such as HH:mm for en-u-hc-h23.
 func Time(tag locale.Tag, length Length) Format {
 	l := &locales[lookup(tag)]
-	return Format{pattern(l.time[length]), l}
+	p := l.time[length]
+	if c := hourCycle(tag.Keyword("hc")); c >= 0 {
+		p = hourCycleTimes[l.hourCycles][c][length]
+	}
+	return Format{pattern(p), l.withDigits(l.numberingSystem(tag.Keyword("nu")))}
 }
 
 // lookup returns the index of tag in [locales], or of its nearest parent.
@@ -123,6 +146,63 @@ func lookup(tag locale.Tag) uint16 {
 		}
 		tag = tag.Parent()
 	}
+}
+
+// numberingSystem returns the index in [numberingSystems] of the numbering system
+// that the value nu of the keyword nu selects in l, or else of the default one of l.
+func (l *localeData) numberingSystem(nu string) uint8 {
+	if nu == "" {
+		return l.systems[0]
+	}
+	return l.keywordSystem(nu)
+}
+
+// keywordSystem is [localeData.numberingSystem] for nu other than "".
+func (l *localeData) keywordSystem(nu string) uint8 {
+	switch nu {
+	case "native":
+		return l.systems[1]
+	case "traditio":
+		return l.systems[2]
+	case "finance":
+		return l.systems[3]
+	default:
+		i, ok := slices.BinarySearchFunc(numberingSystems[:], nu,
+			func(s numberingSystem, name string) int { return strings.Compare(s.name, name) })
+		if ok {
+			return uint8(i)
+		}
+	}
+	return l.systems[0]
+}
+
+// withDigits returns l, or a copy of l with the digits of the numbering system s.
+func (l *localeData) withDigits(s uint8) *localeData {
+	if zero := numberingSystems[s].zero; zero != l.zero {
+		c := *l
+		c.zero = zero
+		return &c
+	}
+	return l
+}
+
+// hourCycleLetters holds the hour fields of the hour cycles h11, h12, h23 and h24.
+const hourCycleLetters = "KhHk"
+
+// hourCycle returns the index in [hourCycleLetters] of the value hc of the keyword hc,
+// or -1 if it isn't valid.
+func hourCycle(hc string) int {
+	switch hc {
+	case "h11":
+		return 0
+	case "h12":
+		return 1
+	case "h23":
+		return 2
+	case "h24":
+		return 3
+	}
+	return -1
 }
 
 // Format returns t in format f.
@@ -412,11 +492,27 @@ func (l *localeData) appendInt(dst []byte, n, width int) []byte {
 	if l.zero == '0' {
 		return append(dst, buf[i:]...)
 	}
-	for _, c := range buf[i:] {
+	return l.appendDigits(dst, buf[i:])
+}
+
+// appendDigits appends the ASCII digits ascii in the digits of l.
+func (l *localeData) appendDigits(dst, ascii []byte) []byte {
+	if l.zero == '〇' {
+		// The digits of hanidec aren't consecutive, and each takes 3 bytes.
+		for _, c := range ascii {
+			i := 3 * int(c-'0')
+			dst = append(dst, hanidec[i:i+3]...)
+		}
+		return dst
+	}
+	for _, c := range ascii {
 		dst = utf8.AppendRune(dst, l.zero+rune(c-'0'))
 	}
 	return dst
 }
+
+// hanidec holds the digits of the numbering system hanidec.
+const hanidec = "〇一二三四五六七八九"
 
 // appendGMT appends the short or long localized GMT format of an offset
 // in seconds east of GMT, such as GMT-8 or GMT-08:00. As in ICU, the short format

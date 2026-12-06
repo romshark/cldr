@@ -11,11 +11,15 @@
 //	f, _ := datetime.Skeleton(de, "yMMMdjm")
 //	f.Format(t) // 5. Dez. 2026, 15:04
 //
-// Formats use the Gregorian calendar and the digits of the [default numbering system]
-// of a locale, such as Arabic-Indic digits in ar-EG. They ignore the keywords
-// [ca], [hc], [nu] and [rg] of a tag, and the [calendars that regions prefer],
-// such as Buddhist in Thailand. [Fractions of seconds] keep their digits past
-// milliseconds, where ICU writes zeros.
+// Formats use the digits of the [default numbering system] of a locale, such as
+// Arabic-Indic digits in ar-EG, or those of the keyword [nu] of a tag, such as Latin
+// digits in ar-EG-u-nu-latn. With algorithmic numbering systems, such as roman,
+// they write Latin digits. The keyword [hc] sets the hour cycle, such as 15:04
+// in en-u-hc-h23.
+//
+// Formats use the Gregorian calendar. They ignore the keywords [ca] and [rg]
+// of a tag, and the [calendars that regions prefer], such as Buddhist in Thailand.
+// [Fractions of seconds] keep their digits past milliseconds, where ICU writes zeros.
 //
 // The [zone fields] z and zzzz, as in the full and long time formats, write UTC
 // by name, such as Coordinated Universal Time in English, if the zone abbreviation

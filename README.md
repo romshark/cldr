@@ -107,8 +107,10 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Scientific notation](https://www.unicode.org/reports/tr35/tr35-numbers.html#Scientific_Notation) | ✅ | ❌ | ❌ |
 | [Currency formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Currency_Formats) | partial* | ✅ | ✅ |
 | [Accounting currency formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Currency_Formats) | ❌ | ✅ | ❌ |
+| [Numbering systems](https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems) of the keyword nu | partial* | ❌ | ✅ |
 | [Date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#dateFormats) | ❌ | ✅ | ✅ |
 | [Flexible day periods](https://www.unicode.org/reports/tr35/tr35-dates.html#Day_Period_Rule_Sets) | ❌ | ❌ | ✅ |
+| [Hour cycles](https://www.unicode.org/reports/tr35/#UnicodeHourCycleIdentifier) of the keyword hc | ❌ | ❌ | ✅ |
 | [Skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) | ❌ | ❌ | partial* |
 | [Time zone names](https://www.unicode.org/reports/tr35/tr35-dates.html#Using_Time_Zone_Names) | ❌ | partial* | partial* |
 | [Locale display names](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm) | ✅ | ❌ | ✅ |
@@ -123,6 +125,8 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 - x/text guesses the missing language, script or region of a tag with
   `Tag.Base`, `Tag.Script` and `Tag.Region`, but can't maximize or minimize a tag.
 - x/text puts the currency symbol first in every locale, as in € 1.234,50 in German.
+- x/text writes numbers in the digits of nu, as in en-u-nu-arab, but ignores
+  native, as in hi-u-nu-native, and hanidec.
 - cldr fails on skeletons with fields it can't format, such as weeks, quarters,
   the day period b and the zone fields Z, V, X and x.
 - go-playground names a time zone by its abbreviation in Go, so it writes
