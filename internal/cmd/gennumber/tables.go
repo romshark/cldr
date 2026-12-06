@@ -15,6 +15,9 @@ type tables struct {
 	formatIndex   map[format]int
 	currencyLists [][]currencyFormatID
 
+	accountingFormats []format
+	accountingIndex   map[format]int
+
 	skeletons        []skeletonID
 	skeletonIndex    map[skeletonID]int
 	symbols          []ModelSymbols
@@ -52,7 +55,8 @@ type currencyPatternID struct {
 func newTables() *tables {
 	return &tables{
 		formatIndex: make(map[format]int), currencyLists: [][]currencyFormatID{nil},
-		skeletonIndex: make(map[skeletonID]int), symbolIndex: make(map[ModelSymbols]int),
+		accountingIndex: make(map[format]int),
+		skeletonIndex:   make(map[skeletonID]int), symbolIndex: make(map[ModelSymbols]int),
 		patternIndex: make(map[string]int), currencyPatterns: [][]currencyPatternID{nil},
 	}
 }
@@ -72,6 +76,15 @@ func index[V comparable](list *[]V, index map[V]int, v V) int {
 func (t *tables) format(f format) int { return index(&t.formats, t.formatIndex, f) }
 
 func (t *tables) pattern(p string) int { return index(&t.patterns, t.patternIndex, p) }
+
+// accounting returns 0 if the accounting format of n is its currency format,
+// or else 1 plus its index in accountingFormats.
+func (t *tables) accounting(n *numbers) int {
+	if n.accounting == n.currency {
+		return 0
+	}
+	return index(&t.accountingFormats, t.accountingIndex, n.accounting) + 1
+}
 
 // currencies returns the index of formats in currencyLists.
 func (t *tables) currencies(formats []currencyFormat) int {

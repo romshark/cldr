@@ -2612,6 +2612,7 @@ var currencyFormats = [...][]currencyFormat{
 	{{"PTE", 300}},
 	{{"CVE", 301}, {"PTE", 302}},
 	{{"PTE", 302}},
+	{{"TRY", 120}},
 }
 
 var localeIDs = phash.Table{
@@ -2995,7 +2996,7 @@ var formatsByID = [...]formatIDs{
 	{228, 229, 277, 0}, // no-u-nu-brah
 	{228, 229, 277, 0}, // no-u-nu-laoo
 	{39, 83, 41, 0},    // bs-u-nu-mymrshan
-	{39, 231, 120, 0},  // tr-TR
+	{39, 231, 120, 12}, // tr-TR
 	{7, 8, 9, 0},       // en-US
 	{29, 8, 9, 0},      // ml
 	{29, 30, 71, 0},    // pa
@@ -3077,7 +3078,7 @@ var formatsByID = [...]formatIDs{
 	{343, 344, 342, 0}, // ta-u-nu-tamldec
 	{77, 161, 165, 0},  // fr-CH-u-nu-arab
 	{48, 49, 50, 0},    // ba-u-nu-mymrpao
-	{39, 231, 120, 0},  // tr
+	{39, 231, 120, 12}, // tr
 	{7, 8, 9, 0},       // dav
 	{39, 40, 120, 0},   // id-ID
 	{265, 266, 267, 0}, // my-MM
@@ -3921,6 +3922,1548 @@ var numberingSystems = [...]numberingSystem{
 	{"vaii", '\ua620'},
 	{"wara", '\U000118e0'},
 	{"wcho", '\U0001e2f0'},
+}
+
+// Only Accounting uses accountingFormats and accountingByID.
+
+var accountingFormats = [...]format{
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "በቁጥር\u00a0ሊገለጽ\u00a0የማይችል", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "\u061c", posSuffix: "¤", negPrefix: "(\u061c", negSuffix: "¤)",
+		decimal: ".", group: ",", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "\u061c", posSuffix: "¤", negPrefix: "(\u061c", negSuffix: "¤)",
+		decimal: ",", group: ".", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "\u061c", posSuffix: "¤", negPrefix: "(\u061c", negSuffix: "¤)",
+		decimal: "٫", group: "٬", nan: "ليس\u00a0رقمًا", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "(", negSuffix: "\u00a0¤)",
+		decimal: ",", group: "\u00a0", nan: "һан\u00a0түгел", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "(", negSuffix: "\u00a0¤)",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "(", negSuffix: "\u00a0¤)",
+		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
+	},
+	{
+		posPrefix: "", posSuffix: "¤", negPrefix: "(", negSuffix: "¤)",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u09e6',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "¤", negPrefix: "(", negSuffix: "¤)",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "(", negSuffix: "\u00a0¤)",
+		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "(", negSuffix: "\u00a0¤)",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "¤", negPrefix: "(", negSuffix: "¤)",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\U00011136',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u200e-\u200e¤\u00a0", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "(", negSuffix: "\u00a0¤)",
+		decimal: ",", group: "\u00a0", nan: "хисеп\u00a0мар", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "(", negSuffix: "\u00a0¤)",
+		decimal: "٫", group: "٬", nan: "хисеп\u00a0мар", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "mnn", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x303030202, // 2, 2, 3, 3, 3
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "(¤\u00a0", negSuffix: ")",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u202f¤", negPrefix: "(", negSuffix: "\u202f¤)",
+		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "(", negSuffix: "\u00a0¤)",
+		decimal: "٫", group: "٬", nan: "ناعدد", infinity: "∞", zero: '\u06f0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u200e(¤\u00a0", negSuffix: ")",
+		decimal: "٫", group: "٬", nan: "ناعدد", infinity: "∞", zero: '\u06f0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u200e(¤\u00a0", negSuffix: ")",
+		decimal: ".", group: ",", nan: "ناعدد", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "(", negSuffix: "\u00a0¤)",
+		decimal: ".", group: ",", nan: "ناعدد", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "(", negSuffix: "\u00a0¤)",
+		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "(", negSuffix: "\u00a0¤)",
+		decimal: ".", group: "'", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "(", negSuffix: "\u00a0¤)",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "Nuimh", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0ae6',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x102030202, // 2, 2, 3, 2, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "(¤\u00a0", negSuffix: ")",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
+	},
+	{
+		posPrefix: "", posSuffix: "¤", negPrefix: "(", negSuffix: "¤)",
+		decimal: ".", group: "\u00a0", nan: "سان\u00a0ەمەس", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "¤", negPrefix: "(", negSuffix: "¤)",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "¤", negPrefix: "(", negSuffix: "¤)",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '\u17e0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0ce6',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "-¤", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0d66',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: ".", group: ",", nan: "ဂဏန်းမဟုတ်သော", infinity: "∞", zero: '\u1040',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: ".", group: ",", nan: "ဂဏန်းမဟုတ်သော", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "(¤\u00a0", negSuffix: ")",
+		decimal: ",", group: "\u00a0", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0b66',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: "٫", group: ",", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0a66',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ",", group: "\u202f", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "-¤\u00a0", negSuffix: "",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0966',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: "،", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "(", negSuffix: "\u00a0¤)",
+		decimal: ",", group: ".", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x203030202, // 2, 2, 3, 3, 2
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "MaL", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0be6',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0c66',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u0e50',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "¤", negPrefix: "(", negSuffix: "¤)",
+		decimal: ",", group: "\u00a0", nan: "son\u00a0emas", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "¤", negPrefix: "(", negSuffix: "¤)",
+		decimal: "٫", group: "٬", nan: "son\u00a0emas", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\ua620',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "非數值", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "非数值", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "非数值", infinity: "∞", zero: '\u3007',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "非數值", infinity: "∞", zero: '\u3007',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: "٫", group: "٬", nan: "非數值", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "¤", posSuffix: "", negPrefix: "(¤", negSuffix: ")",
+		decimal: ".", group: ",", nan: "NaN", infinity: "∞", zero: '\u3007',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+}
+
+var accountingByID = [...]uint8{
+	0,  // qu-PE
+	2,  // cy
+	0,  // nn-u-nu-gujr
+	40, // kn-u-nu-traditio
+	15, // sk
+	0,  // el
+	0,  // bs-u-nu-lanatham
+	0,  // raj-u-nu-native
+	0,  // ar-TD
+	0,  // bho-IN
+	2,  // kde
+	0,  // de
+	0,  // oc-ES-u-nu-rohg
+	64, // yue
+	0,  // ce-RU
+	15, // fr-CA
+	0,  // ky-KG
+	0,  // bho
+	17, // en-PL
+	0,  // be-BY
+	10, // pt-CV
+	15, // en-SK
+	2,  // nd
+	0,  // nn-u-nu-mtei
+	0,  // nn-u-nu-lana
+	2,  // yo-BJ
+	0,  // om-ET
+	7,  // as-IN
+	8,  // ba-u-nu-bhks
+	0,  // no-u-nu-limb
+	0,  // nqo-GN
+	64, // yue-HK
+	0,  // rw
+	8,  // ba-u-nu-mymrshan
+	0,  // bho-u-nu-latn
+	0,  // oc-ES-u-nu-nkoo
+	0,  // lg
+	0,  // yrl-VE
+	0,  // ast
+	0,  // uz-Arab-AF
+	0,  // bs-u-nu-talu
+	0,  // rwk
+	2,  // ms
+	0,  // bs-u-nu-khmr
+	17, // lij-IT
+	0,  // bua-RU
+	0,  // vmw
+	8,  // ba-u-nu-mathsans
+	0,  // kxv-Orya
+	8,  // ba-u-nu-sund
+	50, // pa-u-nu-arabext
+	2,  // so-u-nu-mong
+	0,  // oc-ES-u-nu-sora
+	0,  // ha-u-nu-arabext
+	0,  // ksh
+	2,  // ur-PK
+	0,  // sv-u-nu-arabext
+	0,  // nn-u-nu-khmr
+	2,  // saq-KE
+	0,  // no-u-nu-guru
+	2,  // cop
+	0,  // kxv-Orya-u-nu-traditio
+	0,  // nn-u-nu-takr
+	0,  // no-u-nu-sora
+	2,  // nus-SS
+	0,  // quc-GT
+	0,  // oc-ES-u-nu-vaii
+	0,  // kxv-Orya-u-nu-native
+	0,  // bs-u-nu-guru
+	2,  // kn-IN
+	8,  // ba-u-nu-mymrepka
+	0,  // ar-EG
+	42, // nso
+	2,  // so-u-nu-lanatham
+	0,  // ks-Deva-IN
+	30, // fr-FR
+	11, // bn-BD
+	0,  // xh
+	24, // en-NL
+	0,  // mgh
+	10, // bg
+	2,  // th
+	0,  // oc
+	0,  // nnh
+	0,  // nn-u-nu-nkoo
+	0,  // bs-u-nu-bali
+	17, // ku
+	0,  // cgg-UG
+	0,  // fa-u-nu-arab
+	0,  // kok-IN
+	0,  // es
+	0,  // ar-MR
+	2,  // nd-ZW
+	47, // nn
+	0,  // de-LI
+	2,  // kxv
+	0,  // sd-Deva-u-nu-arab
+	0,  // oc-ES-u-nu-mlym
+	8,  // ba-u-nu-deva
+	2,  // teo-UG
+	8,  // ba-u-nu-bali
+	0,  // es-MX
+	12, // gu
+	2,  // ceb
+	0,  // tg-TJ
+	4,  // ar
+	17, // lij
+	0,  // kab
+	0,  // it
+	0,  // oc-ES-u-nu-beng
+	0,  // en-ES
+	0,  // cs
+	0,  // de-LU
+	0,  // bs-u-nu-vaii
+	2,  // so-u-nu-knda
+	0,  // oc-ES-u-nu-laoo
+	0,  // bs-u-nu-cham
+	0,  // pms
+	0,  // ks-Deva-u-nu-arab
+	15, // yav
+	59, // te-u-nu-traditio
+	2,  // kn
+	0,  // bs-u-nu-sund
+	0,  // ewo-CM
+	0,  // es-GT
+	37, // kk-Arab
+	0,  // ar-SD
+	0,  // os-GE
+	5,  // ar-TN
+	8,  // ba-u-nu-hanidec
+	0,  // pcm
+	55, // sd-u-nu-arabext
+	0,  // nn-u-nu-laoo
+	16, // brx-u-nu-traditio
+	1,  // af
+	29, // fa-u-nu-latn
+	0,  // blo-BJ
+	0,  // prg-PL
+	0,  // kw-GB
+	0,  // bal-Latn-PK
+	8,  // ba-u-nu-mymr
+	0,  // he
+	0,  // prg
+	0,  // tok
+	0,  // blo
+	2,  // yo-NG
+	8,  // ba-u-nu-fullwide
+	15, // pt-AO
+	2,  // so-u-nu-mymrshan
+	10, // bg-BG
+	42, // nso-ZA
+	8,  // ba-u-nu-gara
+	2,  // saq
+	0,  // kok
+	0,  // no-u-nu-orya
+	2,  // ug
+	0,  // shi-Latn
+	0,  // no-u-nu-tibt
+	0,  // nn-u-nu-knda
+	0,  // vun-TZ
+	2,  // ja-JP
+	0,  // no-u-nu-beng
+	41, // ks-Deva-u-nu-arabext
+	0,  // de-DE
+	8,  // ba-u-nu-sinh
+	0,  // uz-Cyrl-u-nu-arab
+	17, // ro
+	2,  // so-u-nu-gong
+	0,  // kek
+	0,  // it-CH
+	0,  // hy-AM
+	0,  // ha-u-nu-arab
+	17, // eu-ES
+	0,  // oc-ES-u-nu-takr
+	23, // mua
+	0,  // ar-SS
+	17, // fr-LU
+	0,  // dyo
+	27, // fa-AF
+	2,  // so-u-nu-mymr
+	8,  // ba-u-nu-knda
+	0,  // bho-u-nu-native
+	0,  // vmw-MZ
+	0,  // gd-u-nu-arab
+	0,  // pt
+	0,  // bho-u-nu-traditio
+	8,  // ba-u-nu-sunu
+	2,  // chr-US
+	2,  // kde-TZ
+	52, // ps-AF
+	0,  // lu
+	0,  // sd-Deva
+	8,  // ba-u-nu-lepc
+	0,  // se
+	0,  // dsb
+	0,  // jmc-TZ
+	0,  // lv
+	0,  // en-DK
+	0,  // mni-IN
+	0,  // ks-Deva
+	12, // gu-IN
+	8,  // ba-u-nu-tamldec
+	0,  // is-IS
+	0,  // oc-ES-u-nu-adlm
+	2,  // dav-KE
+	2,  // brx
+	0,  // gsw
+	0,  // nnh-CM
+	17, // sr-Latn-RS
+	0,  // en-NO
+	0,  // dua-CM
+	2,  // mer-KE
+	0,  // bs-u-nu-beng
+	0,  // bs-u-nu-lepc
+	0,  // bs-u-nu-lana
+	0,  // nmg-CM
+	0,  // hi-IN
+	0,  // kk-KZ
+	0,  // dz
+	2,  // or
+	0,  // ses
+	23, // mua-CM
+	0,  // no-u-nu-brah
+	0,  // no-u-nu-laoo
+	0,  // bs-u-nu-mymrshan
+	23, // tr-TR
+	2,  // en-US
+	2,  // ml
+	49, // pa
+	52, // ur-u-nu-traditio
+	2,  // ko
+	0,  // hi
+	0,  // oc-ES-u-nu-gong
+	2,  // so-u-nu-sund
+	17, // sc-IT
+	17, // eu
+	14, // ccp-u-nu-latn
+	2,  // ebu-KE
+	2,  // yo
+	2,  // sn-ZW
+	22, // ee
+	0,  // tk
+	2,  // sn
+	0,  // en-EE
+	0,  // oc-ES-u-nu-lanatham
+	8,  // ba-u-nu-segment
+	4,  // ar-SA-u-nu-latn
+	58, // ta-SG-u-nu-tamldec
+	8,  // ba-u-nu-orya
+	16, // mr
+	0,  // syr-IQ
+	0,  // rn-BI
+	0,  // ie-EE
+	0,  // xh-ZA
+	0,  // no-u-nu-saur
+	8,  // ba-u-nu-modi
+	0,  // wo-SN
+	8,  // ba-u-nu-outlined
+	8,  // ba-u-nu-guru
+	8,  // ba-u-nu-takr
+	4,  // ar-SO-u-nu-latn
+	0,  // pms-IT
+	0,  // ru
+	0,  // en-HU
+	31, // fr-CH
+	3,  // am
+	0,  // ewo
+	47, // no-NO
+	0,  // ff-SN
+	0,  // bs-u-nu-java
+	33, // ga
+	0,  // mfe
+	0,  // en-150
+	0,  // no-u-nu-gujr
+	2,  // brx-IN
+	2,  // fil
+	0,  // to-u-nu-arab
+	8,  // ba-u-nu-rohg
+	0,  // ks
+	0,  // pa-u-nu-arab
+	8,  // ba-u-nu-lana
+	0,  // no-u-nu-cakm
+	0,  // shi-Latn-MA
+	0,  // nn-u-nu-shrd
+	65, // yue-Hans
+	0,  // ms-ID-u-nu-arabext
+	47, // no
+	2,  // ig
+	0,  // oc-ES-u-nu-thai
+	0,  // bo-u-nu-native
+	17, // ca-ES
+	8,  // ba-u-nu-telu
+	21, // cv-u-nu-arab
+	0,  // yrl-BR
+	0,  // ks-u-nu-latn
+	0,  // nn-u-nu-sora
+	13, // bn-IN-u-nu-traditio
+	0,  // en-LT
+	0,  // it-IT
+	8,  // ba-u-nu-tibt
+	2,  // kln
+	0,  // nn-u-nu-tibt
+	2,  // chr
+	0,  // mt-MT
+	58, // ta-u-nu-tamldec
+	0,  // fr-CH-u-nu-arab
+	8,  // ba-u-nu-mymrpao
+	23, // tr
+	2,  // dav
+	0,  // id-ID
+	45, // my-MM
+	0,  // mai-u-nu-traditio
+	0,  // se-NO
+	2,  // zu
+	0,  // he-IL
+	0,  // nn-u-nu-limb
+	0,  // no-u-nu-mlym
+	0,  // no-u-nu-mymr
+	2,  // ki
+	2,  // so-u-nu-vaii
+	0,  // dyo-SN
+	0,  // oc-ES-u-nu-sund
+	0,  // no-u-nu-lepc
+	0,  // sat-u-nu-native
+	2,  // vai-LR
+	0,  // sv
+	0,  // bs-u-nu-olck
+	12, // bn-IN
+	0,  // mk-MK
+	0,  // hu
+	24, // nl-NL
+	18, // ccp-BD
+	0,  // shn
+	2,  // bm
+	37, // kk-Arab-CN
+	0,  // bs-u-nu-mong
+	5,  // ar-LB-u-nu-latn
+	2,  // as-u-nu-latn
+	2,  // ms-MY
+	0,  // mt
+	0,  // ast-ES
+	0,  // lmo-IT
+	67, // zh-Hant-u-nu-native
+	0,  // kbd-RU
+	0,  // es-PE
+	0,  // oc-FR
+	0,  // luy-KE
+	0,  // fur
+	0,  // mai-u-nu-native
+	0,  // nn-u-nu-deva
+	0,  // lu-CD
+	0,  // oc-ES-u-nu-fullwide
+	0,  // kxv-Deva-IN
+	0,  // rof-TZ
+	0,  // bs-u-nu-gujr
+	0,  // xog-UG
+	2,  // so-u-nu-lepc
+	8,  // ba-u-nu-wcho
+	0,  // nn-u-nu-brah
+	0,  // ar-JO
+	0,  // nn-u-nu-telu
+	17, // fo
+	0,  // kok-Latn-IN
+	2,  // ta
+	0,  // naq
+	0,  // be
+	57, // so
+	58, // ta-SG-u-nu-native
+	19, // ckb-u-nu-arabext
+	2,  // guz-KE
+	42, // mg-MG
+	0,  // bs-u-nu-knda
+	0,  // ie
+	0,  // ln
+	0,  // lmo
+	0,  // sd-Deva-u-nu-deva
+	0,  // scn-IT
+	0,  // wae-CH
+	0,  // doi
+	0,  // oc-ES-u-nu-tamldec
+	0,  // az-u-nu-arab
+	0,  // no-u-nu-hanidec
+	0,  // ckb
+	59, // te-u-nu-telu
+	8,  // ba-u-nu-nkoo
+	0,  // ar-PS
+	0,  // kxv-Deva
+	0,  // sah
+	0,  // yi
+	0,  // lv-LV
+	0,  // kgp-BR
+	45, // my
+	0,  // fr-CA-u-nu-arab
+	0,  // bs
+	58, // ta-u-nu-native
+	34, // gd-u-nu-arabext
+	0,  // dua
+	0,  // tn-ZA
+	2,  // so-u-nu-talu
+	8,  // ba-u-nu-mathdbl
+	0,  // ar-LB
+	0,  // nn-u-nu-beng
+	0,  // nn-u-nu-mlym
+	8,  // ba-u-nu-hmng
+	23, // en-ID
+	0,  // bs-u-nu-shrd
+	0,  // nmg
+	0,  // nn-u-nu-java
+	8,  // ba-u-nu-tirh
+	0,  // jv
+	0,  // lg-UG
+	57, // so-SO
+	0,  // raj-u-nu-traditio
+	0,  // id
+	0,  // gv
+	0,  // es-VE
+	0,  // en-UA
+	68, // zh-Hant-HK-u-nu-arabext
+	0,  // jmc
+	0,  // yi-UA
+	2,  // so-u-nu-tibt
+	0,  // ba-RU
+	0,  // bs-u-nu-rohg
+	0,  // bs-u-nu-cakm
+	0,  // az
+	0,  // lo-u-nu-native
+	52, // ug-u-nu-traditio
+	0,  // ksf
+	0,  // kxv-Telu-u-nu-native
+	0,  // tk-u-nu-arabext
+	0,  // zgh-MA
+	0,  // tt
+	0,  // ti
+	0,  // no-u-nu-mtei
+	0,  // oc-ES
+	0,  // oc-ES-u-nu-hanidec
+	15, // kea-CV
+	0,  // smn-FI
+	8,  // ba-u-nu-thai
+	0,  // shi
+	0,  // fur-IT
+	0,  // shi-MA
+	0,  // os
+	0,  // es-419
+	22, // ee-GH
+	0,  // bo
+	0,  // rof
+	1,  // en-ZA
+	35, // gu-u-nu-gujr
+	10, // sq
+	0,  // xnr
+	0,  // scn
+	0,  // hi-Latn-IN
+	8,  // ba-u-nu-krai
+	64, // zh-Hant
+	17, // ca
+	2,  // si
+	0,  // kbd
+	0,  // bo-u-nu-tibt
+	2,  // ug-CN
+	0,  // en-GE
+	0,  // luo-KE
+	15, // gl
+	16, // brx-u-nu-native
+	0,  // ar-IL
+	0,  // seh
+	43, // ml-u-nu-native
+	0,  // bs-u-nu-thai
+	36, // ia-001
+	0,  // fi-FI
+	0,  // oc-ES-u-nu-osma
+	24, // nl
+	0,  // ar-QA
+	8,  // ba-u-nu-talu
+	63, // vai-Latn-u-nu-native
+	0,  // ar-IQ
+	63, // vai-u-nu-native
+	68, // zh-Hant-u-nu-arabext
+	0,  // dz-BT
+	0,  // bs-u-nu-kali
+	0,  // su-ID
+	0,  // sw-TZ
+	0,  // nyn-UG
+	0,  // ar-SY
+	30, // fr
+	0,  // zh-Hant-HK-u-nu-arab
+	0,  // bs-u-nu-saur
+	15, // gl-ES
+	8,  // ba-u-nu-diak
+	0,  // twq-NE
+	0,  // mgh-MZ
+	0,  // no-u-nu-bali
+	0,  // bs-u-nu-tibt
+	0,  // lrc-IR
+	10, // pl
+	0,  // tyv-RU
+	2,  // ja
+	0,  // nn-u-nu-cakm
+	2,  // ko-KR
+	0,  // bs-u-nu-laoo
+	0,  // bal-Latn
+	8,  // ba-u-nu-nagm
+	0,  // uz-Arab-u-nu-latn
+	0,  // es-US
+	15, // br-FR
+	0,  // agq
+	0,  // kxv-Telu-u-nu-traditio
+	0,  // no-u-nu-mymrshan
+	25, // eo
+	0,  // tt-RU
+	0,  // oc-ES-u-nu-hmnp
+	0,  // ff-Adlm
+	0,  // kxv-Deva-u-nu-traditio
+	0,  // kok-Latn
+	0,  // kxv-Deva-u-nu-native
+	8,  // ba-u-nu-saur
+	0,  // bs-Cyrl-BA
+	0,  // sbp-TZ
+	52, // ur-u-nu-arabext
+	9,  // ba-u-nu-arabext
+	0,  // xnr-u-nu-traditio
+	16, // mr-IN
+	2,  // zh
+	0,  // naq-NA
+	0,  // ff
+	0,  // sw-CD
+	0,  // nn-u-nu-arabext
+	2,  // mas-KE
+	10, // et-EE
+	0,  // ady-RU
+	0,  // bo-u-nu-traditio
+	44, // ms-BN-u-nu-arabext
+	3,  // am-ET
+	0,  // az-Cyrl-AZ
+	0,  // nl-u-nu-arab
+	0,  // az-Cyrl
+	0,  // dje
+	0,  // nds-DE
+	2,  // or-IN
+	0,  // en-AT
+	2,  // so-u-nu-limb
+	0,  // bs-u-nu-osma
+	0,  // kok-u-nu-traditio
+	17, // ku-TR
+	0,  // nn-u-nu-tamldec
+	0,  // asa-TZ
+	0,  // lo-u-nu-traditio
+	0,  // se-FI
+	0,  // bs-u-nu-mymr
+	0,  // az-u-nu-arabext
+	0,  // ar-u-nu-native
+	36, // ia
+	0,  // bs-u-nu-mtei
+	0,  // kl
+	0,  // rwk-TZ
+	2,  // mr-u-nu-latn
+	38, // km
+	2,  // ta-IN
+	2,  // ta-MY
+	0,  // no-u-nu-fullwide
+	8,  // ba-u-nu-lanatham
+	0,  // kxv-Telu-IN
+	0,  // bs-u-nu-nkoo
+	8,  // ba-u-nu-onao
+	0,  // el-GR
+	0,  // tn
+	0,  // no-u-nu-thai
+	0,  // mai-IN
+	2,  // en-IN
+	0,  // nn-u-nu-olck
+	0,  // ff-Adlm-GN
+	8,  // ba-u-nu-vaii
+	8,  // ba-u-nu-brah
+	0,  // quc
+	0,  // mzn-IR
+	0,  // ur-u-nu-arab
+	0,  // lb
+	0,  // nn-u-nu-kali
+	0,  // oc-ES-u-nu-knda
+	0,  // vec-IT
+	0,  // bez-TZ
+	0,  // uz-Cyrl-u-nu-arabext
+	58, // ta-MY-u-nu-native
+	0,  // en-FR
+	0,  // oc-ES-u-nu-saur
+	32, // fr-RW
+	0,  // ksh-DE
+	0,  // no-u-nu-lana
+	17, // en-SI
+	0,  // ps-u-nu-arab
+	0,  // hu-HU
+	0,  // uz-Cyrl-UZ
+	0,  // nn-u-nu-hanidec
+	2,  // haw-US
+	0,  // dz-u-nu-latn
+	0,  // en-FI
+	15, // kea
+	2,  // so-u-nu-cham
+	2,  // nus
+	67, // zh-Hant-HK-u-nu-native
+	8,  // ba-u-nu-cham
+	0,  // bs-u-nu-hanidec
+	8,  // ba-u-nu-gujr
+	0,  // kkj-CM
+	0,  // sd-Deva-u-nu-arabext
+	0,  // bgc-u-nu-native
+	2,  // kxv-IN
+	15, // br
+	0,  // ce
+	17, // sr-Latn
+	0,  // gsw-CH
+	17, // sr-RS
+	5,  // ar-LY
+	23, // ps-u-nu-latn
+	8,  // ba-u-nu-ahom
+	0,  // no-u-nu-mong
+	18, // ccp
+	24, // es-AR
+	0,  // ksb-TZ
+	0,  // bs-Cyrl
+	0,  // bgc-u-nu-traditio
+	13, // bn-IN-u-nu-native
+	2,  // teo
+	0,  // wo
+	0,  // sv-SE
+	0,  // oc-ES-u-nu-gujr
+	10, // pt-PT
+	0,  // zh-u-nu-arab
+	0,  // vi-VN
+	0,  // uk-UA
+	0,  // nn-u-nu-thai
+	24, // es-UY
+	0,  // en-IT
+	44, // ms-u-nu-arabext
+	17, // sr
+	8,  // ba-u-nu-gonm
+	0,  // lld
+	0,  // nds
+	0,  // jgo
+	51, // pa-u-nu-traditio
+	0,  // ar-SA
+	0,  // bs-u-nu-adlm
+	0,  // is
+	48, // or-u-nu-traditio
+	0,  // lt
+	0,  // bo-CN
+	0,  // oc-ES-u-nu-mtei
+	59, // te-u-nu-native
+	8,  // ba-u-nu-osma
+	0,  // nn-u-nu-cham
+	0,  // ksb
+	2,  // vai-Latn
+	0,  // lt-LT
+	0,  // no-u-nu-shrd
+	48, // or-u-nu-native
+	2,  // so-u-nu-thai
+	25, // eo-001
+	0,  // en-DE
+	2,  // ta-SG
+	0,  // bgc
+	0,  // smn
+	0,  // tzm-MA
+	0,  // ff-Adlm-u-nu-latn
+	0,  // und
+	0,  // oc-ES-u-nu-kali
+	0,  // agq-CM
+	0,  // ady
+	0,  // twq
+	0,  // szl-PL
+	0,  // no-u-nu-deva
+	0,  // ms-ID
+	2,  // mer
+	0,  // su
+	0,  // dje-NE
+	8,  // ba-u-nu-mathbold
+	5,  // ar-MA
+	0,  // shn-MM
+	0,  // oc-ES-u-nu-talu
+	0,  // en-CH
+	0,  // en-MV
+	2,  // ak-GH
+	0,  // ig-u-nu-arab
+	64, // zh-Hant-TW
+	0,  // ses-ML
+	0,  // xnr-IN
+	0,  // no-u-nu-cham
+	17, // fr-MA
+	66, // yue-Hans-u-nu-native
+	0,  // oc-ES-u-nu-brah
+	0,  // no-u-nu-nkoo
+	0,  // jv-ID
+	0,  // doi-IN
+	0,  // yrl-CO
+	0,  // bs-u-nu-deva
+	0,  // so-u-nu-arab
+	0,  // en-LV
+	15, // en-PT
+	15, // sk-SK
+	0,  // ru-UA
+	0,  // kxv-Orya-IN
+	17, // en-RO
+	0,  // xog
+	0,  // hi-u-nu-native
+	0,  // kkj
+	2,  // ebu
+	0,  // no-u-nu-olck
+	47, // nn-NO
+	0,  // vec
+	64, // zh-Hant-HK
+	10, // sq-AL
+	13, // bn-IN-u-nu-beng
+	0,  // mn
+	0,  // to-TO
+	0,  // lld-IT
+	67, // yue-u-nu-native
+	0,  // mi-NZ
+	2,  // th-TH
+	8,  // ba-u-nu-limb
+	0,  // az-AZ
+	52, // ur-IN
+	2,  // zh-CN
+	2,  // kln-KE
+	0,  // es-PY
+	58, // ta-MY-u-nu-tamldec
+	51, // pa-u-nu-native
+	0,  // no-u-nu-telu
+	0,  // rn
+	0,  // ar-ER
+	0,  // vi
+	0,  // lo
+	8,  // ba-u-nu-tnsa
+	0,  // nqo
+	0,  // es-CR
+	0,  // pt-BR
+	0,  // ks-IN
+	0,  // da-DK
+	8,  // ba-u-nu-cakm
+	0,  // bs-u-nu-limb
+	0,  // khq-ML
+	0,  // ar-KM
+	0,  // zgh
+	2,  // ml-IN
+	2,  // zu-ZA
+	0,  // uz-Arab
+	0,  // oc-ES-u-nu-deva
+	0,  // ar-BH
+	63, // vai-Latn-u-nu-traditio
+	0,  // uz-u-nu-arab
+	0,  // ne
+	0,  // ne-u-nu-latn
+	0,  // mn-u-nu-mong
+	0,  // ha-NG
+	0,  // no-u-nu-osma
+	2,  // vai
+	2,  // so-u-nu-lana
+	0,  // lo-u-nu-laoo
+	0,  // no-u-nu-talu
+	8,  // ba-u-nu-laoo
+	35, // gu-u-nu-traditio
+	53, // rm
+	0,  // nn-u-nu-fullwide
+	0,  // nn-u-nu-saur
+	0,  // ti-ET
+	0,  // kok-u-nu-deva
+	0,  // pcm-NG
+	10, // pl-PL
+	2,  // ak
+	0,  // to
+	55, // sd-u-nu-deva
+	15, // yav-CM
+	11, // bn
+	8,  // ba-u-nu-mathsanb
+	0,  // xnr-u-nu-native
+	0,  // mni-u-nu-native
+	0,  // ckb-u-nu-latn
+	0,  // ka
+	0,  // oc-ES-u-nu-mong
+	35, // gu-u-nu-native
+	0,  // ar-OM
+	0,  // hr-HR
+	8,  // ba-u-nu-java
+	39, // km-u-nu-native
+	0,  // mzn
+	0,  // tyv
+	2,  // fil-PH
+	2,  // bem
+	0,  // nn-u-nu-lanatham
+	49, // sa-u-nu-latn
+	2,  // gd
+	0,  // ne-NP
+	0,  // cgg
+	61, // uz
+	0,  // sd-Deva-IN
+	0,  // oc-ES-u-nu-arabext
+	0,  // sat
+	8,  // ba-u-nu-mroo
+	20, // cv-RU
+	0,  // bs-u-nu-fullwide
+	0,  // sd
+	0,  // kek-GT
+	2,  // sd-u-nu-latn
+	0,  // kl-GL
+	2,  // cop-EG
+	0,  // nn-u-nu-mymr
+	2,  // en-AU
+	0,  // no-u-nu-sund
+	0,  // ar-DJ
+	0,  // sv-u-nu-arab
+	0,  // oc-ES-u-nu-mymr
+	0,  // sah-RU
+	0,  // und-u-nu-arab
+	0,  // syr
+	0,  // ko-u-nu-arab
+	0,  // sw
+	0,  // bs-u-nu-gonm
+	0,  // ar-YE
+	0,  // oc-ES-u-nu-cakm
+	8,  // ba-u-nu-beng
+	0,  // de-CH
+	0,  // ha
+	0,  // da
+	0,  // tg
+	56, // sl
+	0,  // no-u-nu-vaii
+	61, // uz-UZ
+	0,  // tok-001
+	0,  // en-SE
+	0,  // pa-Arab-u-nu-latn
+	26, // fa
+	2,  // so-u-nu-tamldec
+	0,  // kw
+	0,  // nn-u-nu-talu
+	0,  // eu-u-nu-arab
+	21, // cv-u-nu-arabext
+	0,  // doi-u-nu-traditio
+	0,  // no-u-nu-tamldec
+	0,  // luo
+	2,  // cy-GB
+	0,  // hr
+	39, // km-u-nu-khmr
+	1,  // af-ZA
+	2,  // te-IN
+	2,  // so-u-nu-takr
+	8,  // ba-u-nu-kawi
+	40, // kn-u-nu-native
+	2,  // bem-ZM
+	0,  // szl
+	0,  // bez
+	0,  // no-u-nu-lanatham
+	0,  // tk-TM
+	2,  // gd-GB
+	0,  // oc-ES-u-nu-shrd
+	0,  // ksf-CM
+	0,  // nn-u-nu-vaii
+	5,  // ar-DZ
+	0,  // nyn
+	8,  // ba-u-nu-sind
+	0,  // oc-ES-u-nu-telu
+	2,  // bm-ML
+	53, // rm-CH
+	0,  // es-CO
+	0,  // ba
+	0,  // uz-Cyrl
+	0,  // dsb-DE
+	0,  // no-u-nu-knda
+	2,  // so-u-nu-kali
+	0,  // ckb-IQ
+	0,  // sw-KE
+	0,  // kxv-Telu
+	69, // zh-u-nu-native
+	0,  // kab-DZ
+	0,  // nn-u-nu-arab
+	20, // cv
+	0,  // seh-MZ
+	8,  // ba-u-nu-mong
+	2,  // vai-Latn-LR
+	2,  // en
+	0,  // sd-PK
+	17, // sc
+	8,  // ba-u-nu-khmr
+	49, // pa-IN
+	0,  // oc-ES-u-nu-limb
+	0,  // mi
+	0,  // oc-ES-u-nu-orya
+	60, // th-u-nu-traditio
+	0,  // nn-u-nu-sund
+	0,  // nn-u-nu-mong
+	0,  // st
+	0,  // tzm
+	0,  // bs-u-nu-telu
+	0,  // es-GQ
+	0,  // bgc-IN
+	0,  // lb-LU
+	0,  // lrc
+	0,  // ar-SO
+	65, // yue-Hans-CN
+	2,  // guz
+	2,  // so-u-nu-telu
+	0,  // bs-u-nu-arabext
+	56, // sl-SI
+	0,  // hy
+	0,  // oc-ES-u-nu-mymrshan
+	8,  // ba-u-nu-wara
+	0,  // bs-u-nu-orya
+	8,  // ba-u-nu-hmnp
+	0,  // oc-ES-u-nu-guru
+	8,  // ba-u-nu-sora
+	8,  // ba-u-nu-shrd
+	0,  // oc-ES-u-nu-gonm
+	0,  // nn-u-nu-guru
+	0,  // lo-LA
+	0,  // ast-u-nu-arab
+	0,  // bas
+	2,  // te
+	0,  // oc-ES-u-nu-khmr
+	0,  // mni-u-nu-traditio
+	0,  // khq
+	17, // ro-RO
+	0,  // pa-Arab
+	0,  // ka-GE
+	2,  // mas
+	0,  // mfe-MU
+	0,  // es-CL
+	0,  // und-u-nu-arabext
+	0,  // hsb
+	0,  // oc-ES-u-nu-java
+	60, // th-u-nu-native
+	0,  // no-u-nu-java
+	52, // ug-u-nu-arabext
+	0,  // bas-CM
+	0,  // luy
+	0,  // br-u-nu-arab
+	52, // ug-u-nu-native
+	0,  // qu
+	0,  // mai
+	0,  // nn-u-nu-osma
+	0,  // uk
+	2,  // so-u-nu-bali
+	0,  // no-u-nu-takr
+	0,  // mn-MN
+	0,  // ky
+	0,  // raj
+	23, // ms-BN
+	0,  // no-u-nu-arabext
+	8,  // ba-u-nu-mathmono
+	2,  // ig-NG
+	17, // fo-FO
+	52, // ps
+	0,  // nn-u-nu-lepc
+	0,  // es-ES
+	0,  // cs-CZ
+	33, // ga-IE
+	2,  // en-GB
+	0,  // nn-u-nu-orya
+	43, // ml-u-nu-traditio
+	0,  // sbp
+	0,  // hi-u-nu-traditio
+	0,  // kk
+	24, // fy
+	14, // bn-u-nu-latn
+	0,  // wae
+	0,  // sg
+	2,  // ur
+	0,  // de-AT
+	2,  // haw
+	0,  // doi-u-nu-native
+	0,  // sat-IN
+	52, // ur-u-nu-native
+	2,  // es-DO
+	0,  // kok-u-nu-native
+	0,  // om
+	63, // vai-u-nu-traditio
+	0,  // oc-ES-u-nu-cham
+	0,  // bs-u-nu-gong
+	0,  // st-ZA
+	10, // et
+	0,  // bua
+	0,  // bs-u-nu-brah
+	0,  // en-BE
+	28, // fa-AF-u-nu-latn
+	8,  // ba-u-nu-mymrtlng
+	5,  // ar-MR-u-nu-latn
+	8,  // ba-u-nu-adlm
+	0,  // fi
+	0,  // oc-ES-u-nu-olck
+	0,  // asa
+	0,  // bs-u-nu-mlym
+	0,  // ar-u-nu-arab
+	2,  // si-LK
+	0,  // en-CZ
+	0,  // no-u-nu-kali
+	54, // sa-IN
+	62, // uz-u-nu-arabext
+	0,  // jgo-CM
+	0,  // qu-BO
+	8,  // ba-u-nu-newa
+	0,  // sat-u-nu-traditio
+	46, // my-u-nu-latn
+	0,  // fr-u-nu-arab
+	0,  // yrl
+	0,  // no-u-nu-arab
+	0,  // ru-RU
+	0,  // oc-ES-u-nu-lepc
+	0,  // sg-CF
+	0,  // zh-Hant-u-nu-arab
+	26, // fa-IR
+	0,  // bs-BA
+	2,  // kam-KE
+	0,  // oc-ES-u-nu-tibt
+	8,  // ba-u-nu-kali
+	0,  // es-EC
+	42, // mg
+	2,  // ceb-PH
+	0,  // ar-u-nu-traditio
+	0,  // vun
+	0,  // nn-u-nu-mymrshan
+	8,  // ba-u-nu-gong
+	2,  // ki-KE
+	0,  // raj-IN
+	0,  // oc-ES-u-nu-bali
+	38, // km-KH
+	8,  // ba-u-nu-olck
+	6,  // ar-u-nu-arabext
+	0,  // ar-KW
+	0,  // mni
+	0,  // oc-ES-u-nu-lana
+	0,  // bs-u-nu-takr
+	0,  // pa-Arab-PK
+	39, // km-u-nu-traditio
+	0,  // nn-u-nu-bali
+	2,  // kam
+	24, // fy-NL
+	0,  // hi-Latn
+	0,  // rw-RW
+	0,  // ln-CD
+	0,  // mk
+	0,  // bs-u-nu-sora
+	0,  // hsb-DE
+	8,  // ba-u-nu-mlym
+	0,  // nqo-u-nu-latn
+	8,  // ba-u-nu-mtei
+	8,  // ba-u-nu-gukh
+	54, // sa
+	34, // so-u-nu-arabext
+	0,  // no-u-nu-khmr
+	0,  // gv-IM
+	7,  // as
+	0,  // sat-u-nu-latn
+	0,  // es-BO
+	0,  // bs-u-nu-tamldec
+	0,  // kgp
 }
 
 // The tables below are those of skeletons only.

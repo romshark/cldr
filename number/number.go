@@ -17,7 +17,8 @@ import (
 
 //go:generate go run ../internal/cmd/gennumber
 
-// Format formats numbers in the decimal, percent or currency format of a locale.
+// Format formats numbers in the decimal, percent, currency or accounting format
+// of a locale.
 // The zero value is the decimal format of [locale.Root].
 type Format struct {
 	f      *format
@@ -48,11 +49,13 @@ const (
 	zeroBits  layout = 1<<64 - 1<<zeroShift
 )
 
-// format is a decimal, percent or currency format of a locale, compiled from its pattern
-// with the symbols and digits of the locale. [localeIDs] holds the locales of CLDR,
-// common tags such as en-US, and tags with the keyword nu whose data their parents
-// lack, such as hi-u-nu-native. [formatsByID] holds the indexes of their formats
-// in [formats], and [skeletonsByID] those of their data for skeletons in [skeletons].
+// format is a decimal, percent, currency or accounting format of a locale, compiled
+// from its pattern with the symbols and digits of the locale. [localeIDs] holds
+// the locales of CLDR, common tags such as en-US, and tags with the keyword nu whose
+// data their parents lack, such as hi-u-nu-native. [formatsByID] holds the indexes
+// of their formats in [formats], and [skeletonsByID] those of their data for
+// skeletons in [skeletons]. [accountingByID] holds 1 plus the indexes of their
+// accounting formats in [accountingFormats], or 0 where that is the currency format.
 type format struct {
 	posPrefix, posSuffix string // The affixes of positive numbers and 0.
 	negPrefix, negSuffix string // The affixes of negative numbers, with the minus sign.
@@ -103,23 +106,51 @@ func Percent(tag locale.Tag) Format {
 //	de := locale.MustParse("de")
 //	s, _ := number.Currency(de, currency.EUR).Format(1234.5) // 1.234,50 €
 func Currency(tag locale.Tag, c currency.Code) Format {
-	j, zero := lookup(tag)
-	ids := formatsByID[j]
-	i, code := ids.currency, c.String()
-	for _, f := range currencyFormats[ids.currencies] {
-		if f.code == code {
-			i = f.format
-			break
-		}
-	}
+	i, zero := lookup(tag)
+	ids := formatsByID[i]
+	ff := ownFormat(ids.currencies, c, &formats[ids.currency])
 	d := uint8(c.Digits())
-	f := newFormat(i, zero)
-	f.layout = f.layout&^fracBits | newLayout(d, d, 0, 0, 0)
+	l := ff.layout&^fracBits | newLayout(d, d, 0, 0, 0) | layout(zero)<<zeroShift
+	f := Format{f: ff, layout: l}
 	return f.WithSymbol(c.Symbol(tag))
 }
 
-// newFormat returns the format [formats][i], with the digits that start at zero
-// unless 0.
+// Accounting is like [Currency] but returns the [accounting format],
+// which puts negative amounts in parentheses in many locales:
+//
+//	en := locale.MustParse("en")
+//	s, _ := number.Accounting(en, currency.USD).Format(-5) // ($5.00)
+//
+// A currency with a pattern of its own in the locale keeps it, as in ICU's
+// NumberFormatter, so TRY in tr gives -₺5,00.
+//
+// [accounting format]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Currency_Formats
+func Accounting(tag locale.Tag, c currency.Code) Format {
+	i, zero := lookup(tag)
+	ids := formatsByID[i]
+	ff := &formats[ids.currency]
+	if a := accountingByID[i]; a > 0 {
+		ff = &accountingFormats[a-1]
+	}
+	ff = ownFormat(ids.currencies, c, ff)
+	d := uint8(c.Digits())
+	l := ff.layout&^fracBits | newLayout(d, d, 0, 0, 0) | layout(zero)<<zeroShift
+	f := Format{f: ff, layout: l}
+	return f.WithSymbol(c.Symbol(tag))
+}
+
+// ownFormat returns the format of c in [currencyFormats][list], or f if c has none.
+func ownFormat(list uint16, c currency.Code, f *format) *format {
+	code := c.String()
+	for _, cf := range currencyFormats[list] {
+		if cf.code == code {
+			return &formats[cf.format]
+		}
+	}
+	return f
+}
+
+// newFormat returns the format [formats][i], with the digits that start at zero unless 0.
 func newFormat(i uint16, zero rune) Format {
 	f := &formats[i]
 	return Format{f: f, layout: f.layout | layout(zero)<<zeroShift}
@@ -149,8 +180,8 @@ func lookup(tag locale.Tag) (int, rune) {
 
 // lookupSystem is lookup for the numbering system name, whose digit 0 is zero,
 // or for the keyword name, such as native, if zero is 0. A numbering system that
-// tag and its parents lack takes the data of latn. A keyword that they lack
-// stands for the default numbering system.
+// tag and its parents lack takes the data of latn.
+// A keyword that they lack stands for the default numbering system.
 func lookupSystem(tag locale.Tag, name string, zero rune) (int, rune) {
 	if i, ok := find(tag, name, zero); ok {
 		// The data of a key with -u-nu- may have the digits of latn.
@@ -164,11 +195,11 @@ func lookupSystem(tag locale.Tag, name string, zero rune) (int, rune) {
 	return i, zero
 }
 
-// find returns the index in [localeIDs] of tag or its nearest parent with data in
-// the numbering system name, whose digit 0 is zero, or for the keyword name if
-// zero is 0. That is the data of its key with -u-nu-name or, for a numbering
-// system, its own data if in that system. An empty name stands for the default
-// numbering system. find reports whether it finds any.
+// find returns the index in [localeIDs] of tag or its nearest parent with data in the
+// numbering system name, whose digit 0 is zero, or for the keyword name if zero is 0.
+// That is the data of its key with -u-nu-name or, for a numbering system,
+// its own data if in that system. An empty name stands for the default numbering system.
+// find reports whether it finds any.
 func find(tag locale.Tag, name string, zero rune) (int, bool) {
 	var buf [64]byte
 	for {
@@ -287,8 +318,8 @@ func appendDigit(dst []byte, zero rune, c byte) []byte {
 	return utf8.AppendRune(dst, zero+rune(c-'0'))
 }
 
-// appendHanidec appends the ASCII digit c in the digits of hanidec, which aren't
-// consecutive, and each take 3 bytes.
+// appendHanidec appends the ASCII digit c in the digits of hanidec,
+// which aren't consecutive, and each take 3 bytes.
 func appendHanidec(dst []byte, c byte) []byte {
 	i := 3 * int(c-'0')
 	return append(dst, hanidec[i:i+3]...)

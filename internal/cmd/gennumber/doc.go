@@ -33,7 +33,9 @@
 // Gennumber compiles the patterns of the decimal, percent and currency formats
 // with the symbols of their locale into formats, which number_gen.go lists once
 // however many locales share them. Currency formats keep the currency sign ¤,
-// which package number replaces.
+// which package number replaces. The accounting formats that differ from the
+// currency format go to accountingFormats and accountingByID, which programs
+// without number.Accounting don't link.
 //
 // Gennumber registers each locale under its tag in the canonical form of package
 // locale, with the indexes of its formats in formatsByID. Package number finds
@@ -44,6 +46,8 @@
 // As in ICU, a numbering system takes the symbols and patterns it lacks
 // from latn, and a currency takes its pattern and separators from the locale
 // that sets them: EUR in en-BE has the separators of en-150, not those of en-BE.
+// A currency keeps its format unless it equals both the currency and the accounting
+// format of the locale, since number.Accounting takes it too.
 //
 // For the keyword nu, package number looks up the tag with -u-nu- and the
 // numbering system, such as ar-u-nu-latn, then the tag itself if that is its

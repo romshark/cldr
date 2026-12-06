@@ -60,6 +60,26 @@ func ExampleCurrency() {
 	// en-IN "-₹12,34,567.89"
 }
 
+func ExampleAccounting() {
+	for _, c := range []struct {
+		tag  string
+		code currency.Code
+	}{
+		{"en", currency.USD},
+		{"nl", currency.EUR},
+		{"ja", currency.JPY},
+		{"de", currency.EUR},
+	} {
+		s, _ := number.Accounting(locale.MustParse(c.tag), c.code).Format(-1234567.891)
+		fmt.Printf("%s %q\n", c.tag, s)
+	}
+	// Output:
+	// en "($1,234,567.89)"
+	// nl "(€\u00a01.234.567,89)"
+	// ja "(￥1,234,568)"
+	// de "-1.234.567,89\u00a0€"
+}
+
 func ExampleSkeleton() {
 	en := locale.MustParse("en")
 	for _, s := range []string{

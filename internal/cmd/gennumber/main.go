@@ -282,9 +282,9 @@ var keywords = map[string][]string{
 // numbers is the data of a locale in a numbering system, as package number
 // finds it from its key in [localeIDs].
 type numbers struct {
-	decimal, percent, currency format
-	// currencies holds the formats of the currencies with their own,
-	// other than currency, sorted by code.
+	decimal, percent, currency, accounting format
+	// currencies holds the formats of the currencies with their own, sorted by code,
+	// except those equal to both currency and accounting.
 	currencies []currencyFormat
 	skeleton   skeleton
 }
@@ -509,7 +509,8 @@ func (g *generator) find(t, ns string) (*numbers, error) {
 // withZero returns n with the digits that start at zero.
 func (n *numbers) withZero(zero rune) *numbers {
 	m := *n
-	m.decimal.zero, m.percent.zero, m.currency.zero = zero, zero, zero
+	m.decimal.zero, m.percent.zero = zero, zero
+	m.currency.zero, m.accounting.zero = zero, zero
 	m.currencies = slices.Clone(n.currencies)
 	for i := range m.currencies {
 		m.currencies[i].format.zero = zero
@@ -583,7 +584,7 @@ func (g *generator) numbersOf(k, ns string) (*numbers, error) {
 		sk.patterns[3] = sk.patterns[2]
 	}
 	base := format{nan: s.NaN, infinity: s.Infinity, zero: zero, minGrouping: minGrouping}
-	compiled := [4]*format{&n.decimal, &n.percent, &n.currency, new(format)}
+	compiled := [4]*format{&n.decimal, &n.percent, &n.currency, &n.accounting}
 	for i, name := range [...]string{"decimal", "percent", "currency", "accounting"} {
 		f := base
 		f.decimal, f.group = s.Decimal, s.Group
@@ -621,7 +622,9 @@ func (g *generator) numbersOf(k, ns string) (*numbers, error) {
 		if err := compile(&f, p.pattern, s); err != nil {
 			return nil, fmt.Errorf("%s: currency format %q: %w", code, p.pattern, err)
 		}
-		if f != n.currency {
+		// number.Accounting takes it too, so TRY in tr keeps the currency format
+		// of tr there, which has no parentheses.
+		if f != n.currency || f != n.accounting {
 			n.currencies = append(n.currencies, currencyFormat{code, f})
 		}
 	}
@@ -929,6 +932,7 @@ func affix(
 func (g *generator) write(b *bytes.Buffer, pkgName string) error {
 	t := newTables()
 	ids := make(map[string]formatIDs, len(g.keys))
+	accounting := make(map[string]int, len(g.keys))
 	skeletons := make(map[string]int, len(g.keys))
 	for _, k := range slices.Sorted(maps.Keys(g.keys)) {
 		n := g.keys[k]
@@ -936,6 +940,7 @@ func (g *generator) write(b *bytes.Buffer, pkgName string) error {
 			t.format(n.decimal), t.format(n.percent), t.format(n.currency),
 			t.currencies(n.currencies),
 		}
+		accounting[k] = t.accounting(n)
 		s, err := t.skeleton(&n.skeleton)
 		if err != nil {
 			return fmt.Errorf("%s: %w", k, err)
@@ -951,31 +956,9 @@ func (g *generator) write(b *bytes.Buffer, pkgName string) error {
 	writef("package %s\n\n", pkgName)
 	writef("import \"github.com/romshark/cldr/internal/phash\"\n\n")
 
-	writef("var formats = [...]format{\n")
-	for _, f := range t.formats {
-		writef("{\n")
-		writef("posPrefix: %q, posSuffix: %q, negPrefix: %q, negSuffix: %q,\n",
-			f.posPrefix, f.posSuffix, f.negPrefix, f.negSuffix)
-		writef("decimal: %q, group: %q, nan: %q, infinity: %q, zero: %+q,\n",
-			f.decimal, f.group, f.nan, f.infinity, f.zero)
-		if f.currency {
-			writef("currency: true,\n")
-		}
-		writef("minInt: %d, scale: %d,\n", f.minInt, f.scale)
-		// The layout of package number holds a byte each from the lowest.
-		sizes := []int{f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping}
-		layout := 0
-		for i, n := range sizes {
-			if n < 0 || n > 0xff {
-				return fmt.Errorf("format sizes %v out of range", sizes)
-			}
-			layout |= n << (8 * i)
-		}
-		writef("layout: %#x, // %d, %d, %d, %d, %d\n", layout,
-			f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping)
-		writef("},\n")
+	if err := writeFormats(writef, "formats", t.formats); err != nil {
+		return err
 	}
-	writef("}\n\n")
 
 	writef("var currencyFormats = [...][]currencyFormat{\n")
 	for _, list := range t.currencyLists {
@@ -1013,6 +996,16 @@ func (g *generator) write(b *bytes.Buffer, pkgName string) error {
 	}
 	writef("}\n\n")
 
+	writef("// Only Accounting uses accountingFormats and accountingByID.\n\n")
+	if err := writeFormats(writef, "accountingFormats", t.accountingFormats); err != nil {
+		return err
+	}
+	writef("var accountingByID = [...]uint8{\n")
+	for j := range table.Len() {
+		writef("%d, // %s\n", accounting[table.Key(j)], table.Key(j))
+	}
+	writef("}\n\n")
+
 	writef("// The tables below are those of skeletons only.\n\n")
 	writef("var skeletonsByID = [...]uint16{\n")
 	for j := range table.Len() {
@@ -1020,4 +1013,34 @@ func (g *generator) write(b *bytes.Buffer, pkgName string) error {
 	}
 	writef("}\n\n")
 	return t.writeSkeletons(writef)
+}
+
+// writeFormats writes formats as the table name.
+func writeFormats(writef func(string, ...any), name string, formats []format) error {
+	writef("var %s = [...]format{\n", name)
+	for _, f := range formats {
+		writef("{\n")
+		writef("posPrefix: %q, posSuffix: %q, negPrefix: %q, negSuffix: %q,\n",
+			f.posPrefix, f.posSuffix, f.negPrefix, f.negSuffix)
+		writef("decimal: %q, group: %q, nan: %q, infinity: %q, zero: %+q,\n",
+			f.decimal, f.group, f.nan, f.infinity, f.zero)
+		if f.currency {
+			writef("currency: true,\n")
+		}
+		writef("minInt: %d, scale: %d,\n", f.minInt, f.scale)
+		// The layout of package number holds a byte each from the lowest.
+		sizes := []int{f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping}
+		layout := 0
+		for i, n := range sizes {
+			if n < 0 || n > 0xff {
+				return fmt.Errorf("format sizes %v out of range", sizes)
+			}
+			layout |= n << (8 * i)
+		}
+		writef("layout: %#x, // %d, %d, %d, %d, %d\n", layout,
+			f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping)
+		writef("},\n")
+	}
+	writef("}\n\n")
+	return nil
 }

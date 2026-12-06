@@ -63,6 +63,8 @@ func TestNumberingSystems(t *testing.T) {
 				g = Percent(tag)
 			case "currency/EUR":
 				g = Currency(tag, currency.EUR)
+			case "currency/EUR sign-accounting":
+				g = Accounting(tag, currency.EUR)
 			default:
 				continue
 			}

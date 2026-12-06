@@ -1,4 +1,4 @@
-// Package number formats numbers in the decimal, percent and currency
+// Package number formats numbers in the decimal, percent, currency and accounting
 // [number formats] of locales, with their symbols, digits and grouping:
 //
 //	de := locale.MustParse("de")

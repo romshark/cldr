@@ -2,6 +2,7 @@ package number
 
 import (
 	"math"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -190,6 +191,87 @@ func TestCurrency(t *testing.T) {
 		"\u200f\u200e-1,234,567.89\u00a0\u200f₪",
 		"\u200f\u200e-1,234,567.89\u00a0\u200f₪",
 		"\u200f\u200e-1,234,567.89\u00a0\u200fILS")
+}
+
+// TestAccounting ensures that [Accounting] formats amounts as ICU's NumberFormatter does.
+func TestAccounting(t *testing.T) {
+	f := func(t *testing.T, tag, code string, x float64, expect string) {
+		t.Helper()
+		s, _ := Accounting(locale.MustParse(tag), currency.MustParse(code)).FormatFloat(x)
+		test.RequireEqual(t, expect, s, "%s %s %v", tag, code, x)
+	}
+
+	f(t, "en", "USD", -1234.5, "($1,234.50)")
+	f(t, "en", "USD", 1234.5, "$1,234.50")
+	// -0, and amounts that round to 0, stay negative.
+	f(t, "en", "USD", math.Copysign(0, -1), "($0.00)")
+	f(t, "en", "USD", -0.001, "($0.00)")
+	f(t, "en", "USD", math.NaN(), "$NaN")
+	f(t, "en", "USD", math.Inf(-1), "($∞)")
+	f(t, "ja", "JPY", -1234.5, "(￥1,234)")
+	f(t, "nl", "EUR", -1234.5, "(€\u00a01.234,50)")
+	f(t, "fr", "EUR", -1234.5, "(1\u202f234,50\u00a0€)")
+	f(t, "fr-CH", "CHF", -1234.5, "(1'234.50\u00a0CHF)")
+	f(t, "tr", "EUR", -1234.5, "(€1.234,50)")
+	f(t, "fa-AF", "AFN", -1234.5, "\u200e(؋\u00a0۱٬۲۳۴)")
+	f(t, "ar", "EGP", -1234.5, "(\u061c1,234.50\u00a0ج.م.\u200f)")
+	f(t, "he", "ILS", -1234.5, "\u200f\u200e-1,234.50\u00a0\u200f₪")
+	f(t, "bn", "BDT", -1234567.5, "(১২,৩৪,৫৬৭.৫০৳)")
+	// Locales without parentheses. es-MX inherits the format of es-419.
+	f(t, "de", "EUR", -1234.5, "-1.234,50\u00a0€")
+	f(t, "de-CH", "CHF", -1234.5, "CHF-1'234.50")
+	f(t, "es-419", "MXN", -1234.5, "-MXN\u00a01,234.50")
+	f(t, "es-MX", "MXN", -1234.5, "-$1,234.50")
+	// en-IN groups by thousands here, unlike in its currency format.
+	f(t, "en-IN", "INR", -1234567.891, "(₹1,234,567.89)")
+	// ar has parentheses in latn only.
+	f(t, "ar-EG", "EGP", -1234.5, "\u061c-\u200f١٬٢٣٤٫٥٠\u00a0ج.م.\u200f")
+	f(t, "ar-EG-u-nu-latn", "EGP", -1234.5, "(\u061c1,234.50\u00a0ج.م.\u200f)")
+	// Currencies with a pattern of their own keep it, such as EUR in en-150.
+	f(t, "tr", "TRY", -1234.5, "-₺1.234,50")
+	f(t, "en-150", "EUR", -1234.5, "-€1,234.50")
+	f(t, "en-150", "USD", -1234.5, "-1,234.50\u00a0US$")
+	f(t, "pt-PT", "PTE", -1234.5, "-1234$50\u00a0\u200b")
+
+	en, nl := locale.MustParse("en"), locale.MustParse("nl")
+	narrow := currency.CAD.NarrowSymbol(en)
+	g := func(t *testing.T, f Format, expect string) {
+		t.Helper()
+		test.RequireEqual(t, expect, str(f.FormatFloat(-1234.5)))
+	}
+	g(t, Accounting(en, currency.USD).WithSymbol("USD"), "(USD\u00a01,234.50)")
+	g(t, Accounting(en, currency.CAD).WithSymbol(narrow), "($1,234.50)")
+	g(t, Accounting(nl, currency.EUR).WithSymbol("EUR"), "(EUR\u00a01.234,50)")
+}
+
+// TestAccountingSkeleton ensures that [Accounting] matches [Skeleton] in every locale.
+func TestAccountingSkeleton(t *testing.T) {
+	codes := []string{"EUR", "USD", "JPY", "BHD"}
+	for _, list := range currencyFormats {
+		for _, f := range list {
+			if !slices.Contains(codes, f.code) {
+				codes = append(codes, f.code)
+			}
+		}
+	}
+	xs := []float64{
+		0, math.Copysign(0, -1), 1, -1, -1234.5678, 12345678.9, 0.001, -0.001,
+		math.NaN(), math.Inf(-1),
+	}
+	for i := range localeIDs.Len() {
+		tag := locale.MustParse(localeIDs.Key(i))
+		for _, code := range codes {
+			sk, err := Skeleton(tag, "currency/"+code+" sign-accounting")
+			test.RequireNoErr(t, err, "%s %s", tag, code)
+			f := Accounting(tag, currency.MustParse(code))
+			for _, x := range xs {
+				test.RequireEqual(t,
+					str(sk.FormatFloat(x)),
+					str(f.FormatFloat(x)),
+					"%s %s %v", tag, code, x)
+			}
+		}
+	}
 }
 
 // TestWithSymbol ensures that a no-break space separates the symbol
@@ -450,8 +532,8 @@ func TestOperands(t *testing.T) {
 	test.RequireEqual(t, plural.Other, cardinal(o))
 }
 
-// TestAllocs ensures that [Decimal], [Percent], [Currency] and the Append methods
-// of [Format] don't allocate if dst has room, with the keyword nu or not.
+// TestAllocs ensures that [Decimal], [Percent], [Currency], [Accounting] and the Append
+// methods of [Format] don't allocate if dst has room, with the keyword nu or not.
 func TestAllocs(t *testing.T) {
 	// th has no data of thai, whose digits replace those of latn.
 	for _, s := range [...]string{"ar-EG", "en-u-nu-arab", "th-u-nu-thai"} {
@@ -464,6 +546,7 @@ func TestAllocs(t *testing.T) {
 			_, _ = f.AppendUint(buf[:0], math.MaxUint64)
 			_, _ = Percent(tag).AppendFloat(buf[:0], 0.25)
 			_, _ = Currency(tag, currency.EGP).AppendFloat(buf[:0], -1234.5)
+			_, _ = Accounting(tag, currency.EGP).AppendFloat(buf[:0], -1234.5)
 			_, _ = f.Append(buf[:0], float32(-1234.5))
 			_, _ = f.Append(buf[:0], int8(-128))
 		})

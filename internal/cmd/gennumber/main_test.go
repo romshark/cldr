@@ -363,6 +363,7 @@ func TestNumbersOf(t *testing.T) {
 	ar.DefaultNumberingSystem = "arab"
 	ar.OtherNumberingSystems = map[string]string{"native": "arab", "traditional": "roman"}
 	ar = with(ar, "latn", func(s *ModelSystem) {
+		s.AccountingFormat = "¤#,##0.00;(¤#,##0.00)"
 		s.CompactShort = map[string]string{"1000-count-other": "0K"}
 	})
 	ar = with(ar, "arab", func(s *ModelSystem) {
@@ -389,9 +390,13 @@ func TestNumbersOf(t *testing.T) {
 	test.RequireDeepEqual(t, [3][]compactEntry{
 		{{3, 5, "0K"}}, {{3, 5, "0K"}}, nil,
 	}, n.skeleton.compact)
-	f(t, "arab", '٠', "٫", "#,##0 %")
+	// In arab, the accounting format of root aliases its currency format.
+	n = f(t, "arab", '٠', "٫", "#,##0 %")
+	test.RequireEqual(t, n.currency, n.accounting)
 	f(t, "native", '٠', "٫", "#,##0 %")
-	f(t, "latn", '0', ",", "#,##0%")
+	n = f(t, "latn", '0', ",", "#,##0%")
+	test.RequireEqual(t, "(¤", n.accounting.negPrefix)
+	test.RequireEqual(t, ")", n.accounting.negSuffix)
 	// traditio names roman, which is algorithmic.
 	f(t, "traditio", '0', ",", "#,##0%")
 	// ar has no finance numbering system.
@@ -439,12 +444,21 @@ func TestNumbersOfCurrencies(t *testing.T) {
 	f(t, "en-BE", "·", ".")
 	f(t, "en-DE", ":", "g")
 
-	// A currency with the currency format of the locale has no format of its own.
+	// A currency with the currency and accounting format of the locale has none.
 	en150.Currencies["EUR"] = ModelCurrencyFormat{Pattern: "#,##0.00 ¤"}
 	n, err := g.numbersOf("en-150", "")
 	test.RequireNoErr(t, err)
 	test.RequireEqual(t, 0, len(n.currencies))
 	test.RequireEqual(t, 1, len(n.skeleton.currencies))
+
+	// It has one if the accounting format differs, as TRY in tr does.
+	g.locales["en-150"] = with(en150, "latn", func(s *ModelSystem) {
+		s.AccountingFormat = "#,##0.00 ¤;(#,##0.00 ¤)"
+	})
+	n, err = g.numbersOf("en-150", "")
+	test.RequireNoErr(t, err)
+	test.RequireEqual(t, 1, len(n.currencies))
+	test.RequireEqual(t, n.currency, n.currencies[0].format)
 }
 
 // TestFind ensures that [generator.find] finds the data of a tag with
@@ -489,8 +503,9 @@ func TestWithZero(t *testing.T) {
 	m := n.withZero('٠')
 	test.RequireDeepEqual(t, &numbers{
 		decimal: format{zero: '٠'}, percent: format{zero: '٠'},
-		currency: format{zero: '٠'}, currencies: []currencyFormat{{"EUR", format{zero: '٠'}}},
-		skeleton: skeleton{zero: '٠'},
+		currency: format{zero: '٠'}, accounting: format{zero: '٠'},
+		currencies: []currencyFormat{{"EUR", format{zero: '٠'}}},
+		skeleton:   skeleton{zero: '٠'},
 	}, m)
 	test.RequireEqual(t, '0', n.currencies[0].format.zero)
 }
@@ -503,6 +518,9 @@ func TestWrite(t *testing.T) {
 	eur := map[string]ModelCurrencyFormat{"EUR": {Pattern: "¤ #,##0.00"}}
 	en, enUS := localeOf("#,##0.###"), localeOf("0.###")
 	en.Currencies, enUS.Currencies = eur, eur
+	en = with(en, "latn", func(s *ModelSystem) {
+		s.AccountingFormat = "¤#,##0.00;(¤#,##0.00)"
+	})
 	// The format of USD is the currency format of es.
 	es := localeOf("0.###")
 	es.Currencies = map[string]ModelCurrencyFormat{"USD": {Decimal: ","}}
@@ -563,6 +581,13 @@ func TestWrite(t *testing.T) {
 	test.RequireTrue(t, strings.HasSuffix(ids("en"), " 1},"), ids("en"))
 	test.RequireTrue(t, strings.HasSuffix(ids("en-US"), " 1},"), ids("en-US"))
 	test.RequireTrue(t, strings.HasSuffix(ids("es"), " 0},"), ids("es"))
+	// en-US is a locale of its own, without the accounting format of en.
+	_, accounting, _ := strings.Cut(out, "var accountingFormats = [...]format{\n")
+	accounting, _, _ = strings.Cut(accounting, "}\n\n")
+	test.RequireEqual(t, 1, strings.Count(accounting, "{\n"), accounting)
+	test.RequireTrue(t, strings.Contains(accounting, `negPrefix: "(¤"`), accounting)
+	test.RequireTrue(t, strings.Contains(out, "\n1, // en\n"))
+	test.RequireTrue(t, strings.Contains(out, "\n0, // en-US\n"))
 	for _, s := range [...]string{
 		"var numberingSystems = [...]numberingSystem{\n" +
 			"{\"arab\", '\\u0660'},\n{\"hanidec\", '\\u3007'},\n" +
