@@ -14,9 +14,9 @@ can't do it. See [bench_test.go](bench_test.go) for how to run them.
 | Parse `zh-Hant-TW` | 183 ns, 3 allocs | | 108 ns, 0 allocs |
 | Parse `en-us` | 161 ns, 3 allocs | | 66 ns, 0 allocs |
 | Parse `en_US` | 157 ns, 3 allocs | | 54 ns, 0 allocs |
-| Parse an Accept-Language header of 1 language | 162 ns, 6 allocs | | 65 ns, 1 alloc |
-| Parse an Accept-Language header of 2 languages | 373 ns, 10 allocs | | 129 ns, 1 alloc |
-| Parse an Accept-Language header of 5 languages | 987 ns, 23 allocs | | 280 ns, 1 alloc |
+| Parse an Accept-Language header of 1 language | 149 ns, 6 allocs | | 37 ns, 0 allocs |
+| Parse an Accept-Language header of 2 languages | 380 ns, 10 allocs | | 82 ns, 0 allocs |
+| Parse an Accept-Language header of 5 languages | 964 ns, 23 allocs | | 208 ns, 0 allocs |
 | Cardinal plural category of 1 in English | 4.2 ns, 0 allocs | 1.7 ns, 0 allocs | 1.8 ns, 0 allocs |
 | Cardinal plural category of 0 in French | 3.5 ns, 0 allocs | 1.7 ns, 0 allocs | 1.7 ns, 0 allocs |
 | Cardinal plural category of 22 in Russian | 7.0 ns, 0 allocs | 1.8 ns, 0 allocs | 1.8 ns, 0 allocs |
@@ -41,6 +41,8 @@ can't do it. See [bench_test.go](bench_test.go) for how to run them.
 | Name `de` in itself | 62 ns, 0 allocs | | 24 ns, 0 allocs |
 | Name `de-CH` in itself | 112 ns, 0 allocs | | 41 ns, 0 allocs |
 
+The formats are looked up before the timing: `number.Currency` takes another 26 ns
+to look up the format and symbol, and `datetime.Date` and `datetime.Time` 10 ns.
 x/text puts the currency symbol first in every locale, as in € 1.234.567,89.
 In UTC, go-playground writes 15:04:05 UTC in every locale, where cldr writes
 15:04:05 Koordinierte Weltzeit in German.

@@ -279,7 +279,7 @@ func BenchmarkParse(b *testing.B) {
 	}
 }
 
-// BenchmarkParseAcceptLanguage compares [locale.ParseAcceptLanguage]
+// BenchmarkParseAcceptLanguage compares [locale.AppendAcceptLanguage]
 // with [language.ParseAcceptLanguage].
 func BenchmarkParseAcceptLanguage(b *testing.B) {
 	for _, header := range headers {
@@ -291,8 +291,9 @@ func BenchmarkParseAcceptLanguage(b *testing.B) {
 				}
 			})
 			b.Run("lib=cldr", func(b *testing.B) {
+				tags := make([]locale.Tag, 0, entries)
 				for b.Loop() {
-					_ = locale.ParseAcceptLanguage(header)
+					tags = locale.AppendAcceptLanguage(tags[:0], header)
 				}
 			})
 		})
