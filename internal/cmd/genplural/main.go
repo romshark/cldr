@@ -21,8 +21,9 @@ import (
 //
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/plurals.json
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/ordinals.json
+// https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/pluralRanges.json
 //
-//go:embed plurals.json ordinals.json
+//go:embed plurals.json ordinals.json pluralRanges.json
 var cldrFS embed.FS
 
 // ModelVersion omits _unicodeVersion, which cldr-json doesn't keep current:
@@ -60,10 +61,23 @@ type ModelCardinal struct {
 	Supplemental ModelCardinalSupplemental `json:"supplemental"`
 }
 
-// categories are the plural categories other than "other",
-// in the order of [ruleSet]. Package plural names the constant of a category
-// and the field of Categories that marks it by the identifier.
-var categories = [...]struct{ name, identifier string }{
+// ModelRangesSupplemental holds the plural ranges of each locale,
+// such as "pluralRange-start-one-end-other": "other".
+type ModelRangesSupplemental struct {
+	Version ModelVersion                 `json:"version"`
+	Plurals map[string]map[string]string `json:"plurals"`
+}
+
+type ModelRanges struct {
+	Supplemental ModelRangesSupplemental `json:"supplemental"`
+}
+
+// category is a plural category. Its identifier names its constant in package plural
+// and the field of Categories that marks it.
+type category struct{ name, identifier string }
+
+// categories are the plural categories other than "other", in the order of [ruleSet].
+var categories = [...]category{
 	{"zero", "Zero"},
 	{"one", "One"},
 	{"two", "Two"},
@@ -94,6 +108,43 @@ func condition(rule string) string {
 	return strings.TrimSpace(condition)
 }
 
+// rangeCategories are [categories] followed by other.
+var rangeCategories = append(categories[:], category{"other", "Other"})
+
+// rangeIndex returns the index of the category name in [rangeCategories], or -1.
+func rangeIndex(name string) int {
+	return slices.IndexFunc(rangeCategories, func(c category) bool {
+		return c.name == name
+	})
+}
+
+// rangeSet[i][j] is the category of a range from category i to category j
+// of [rangeCategories], or "" if it is j, the default of TR35.
+type rangeSet [len(categories) + 1][len(categories) + 1]string
+
+// parseRanges parses the plural ranges of a locale with the cardinal rules s,
+// which must have each category that the ranges use.
+func parseRanges(ranges map[string]string, s ruleSet) (rangeSet, error) {
+	var r rangeSet
+	has := func(i int) bool { return i == len(categories) || s[i] != "" }
+	for k, v := range ranges {
+		pair, hasStart := strings.CutPrefix(k, "pluralRange-start-")
+		start, end, hasEnd := strings.Cut(pair, "-end-")
+		i, j, c := rangeIndex(start), rangeIndex(end), rangeIndex(v)
+		if !hasStart || !hasEnd || i < 0 || j < 0 || c < 0 {
+			return rangeSet{}, fmt.Errorf("invalid plural range %q: %q", k, v)
+		}
+		if !has(i) || !has(j) || !has(c) {
+			return rangeSet{}, fmt.Errorf(
+				"plural range %q: %q with a category the cardinal rules lack", k, v)
+		}
+		if c != j {
+			r[i][j] = v
+		}
+	}
+	return r, nil
+}
+
 func main() {
 	fOut := flag.String("out", "plural_gen.go", "Output Go file path")
 	fPkgName := flag.String("pkgname", "plural", "Output Go package name")
@@ -114,16 +165,21 @@ func generate(path, pkgName string, fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
+	ranges, err := gen.ReadJSON[ModelRanges](fsys, "pluralRanges.json")
+	if err != nil {
+		return err
+	}
 
 	var buffer bytes.Buffer
-	if err := write(&buffer, pkgName, &cardinals, &ordinals); err != nil {
+	if err := write(&buffer, pkgName, &cardinals, &ordinals, &ranges); err != nil {
 		return err
 	}
 	return gen.WriteSource(path, buffer.Bytes())
 }
 
 func write(
-	b *bytes.Buffer, pkgName string, cardinals *ModelCardinal, ordinals *ModelOrdinal,
+	b *bytes.Buffer, pkgName string,
+	cardinals *ModelCardinal, ordinals *ModelOrdinal, ranges *ModelRanges,
 ) error {
 	cardinalRules := cardinals.Supplemental.PluralsTypeCardinal
 	ordinalRules := ordinals.Supplemental.PluralsTypeOrdinal
@@ -134,6 +190,18 @@ func write(
 		if _, ok := cardinalRules[k]; !ok {
 			return fmt.Errorf("ordinal rules of %q without cardinal rules", k)
 		}
+	}
+	rangeSets := make(map[string]rangeSet)
+	for k, r := range ranges.Supplemental.Plurals {
+		rules, ok := cardinalRules[k]
+		if !ok {
+			return fmt.Errorf("plural ranges of %q without cardinal rules", k)
+		}
+		s, err := parseRanges(r, rules.ruleSet())
+		if err != nil {
+			return fmt.Errorf("%s: %w", k, err)
+		}
+		rangeSets[k] = s
 	}
 	// Package plural looks up the canonical tag of a locale.
 	// An alias, such as mo, sh or tl, parses as another tag: ro, sr-Latn or fil.
@@ -153,11 +221,22 @@ func write(
 			aliases = append(aliases, k)
 		}
 	}
+	// A locale without plural ranges uses those of its nearest parent, as for rules.
+	hasRanges := make(map[string]bool)
+	for k := range rangeSets {
+		hasRanges[k] = isLocale[k]
+	}
+	localeRanges := func(l string) rangeSet {
+		return rangeSets[resolve(locale.MustParse(l), hasRanges)]
+	}
 	for _, k := range aliases {
 		l := resolve(locale.MustParse(k), isLocale)
 		if cardinalRules[k].ruleSet() != cardinalRules[l].ruleSet() ||
 			ordinalRules[k].ruleSet() != ordinalRules[l].ruleSet() {
 			return fmt.Errorf("alias %q with rules other than those of %q", k, l)
+		}
+		if s, ok := rangeSets[k]; ok && s != localeRanges(l) {
+			return fmt.Errorf("alias %q with plural ranges other than those of %q", k, l)
 		}
 	}
 
@@ -170,18 +249,9 @@ func write(
 	writef("package %s\n\n", pkgName)
 	writef("import \"github.com/romshark/cldr/internal/phash\"\n\n")
 
-	// Locales share the functions of equal rule sets.
-	funcIndexes := map[ruleSet]int{}
-	var funcRuleSets []ruleSet
-	funcIndex := func(s ruleSet) int {
-		i, ok := funcIndexes[s]
-		if !ok {
-			i = len(funcRuleSets)
-			funcIndexes[s] = i
-			funcRuleSets = append(funcRuleSets, s)
-		}
-		return i
-	}
+	// Locales share the functions of equal rule sets and range sets.
+	var funcs indexer[ruleSet]
+	var rangeFuncs indexer[rangeSet]
 
 	// Tables, unlike a call for each locale, take little code.
 	ids, err := phash.New(locales)
@@ -195,27 +265,59 @@ func write(
 	for i := range ids.Len() {
 		cardinal := cardinalRules[ids.Key(i)].ruleSet()
 		ordinal := ordinalRules[ids.Key(i)].ruleSet()
-		writef("{%s,\n%s,\n%d, %d}, // %s\n",
+		writef("{%s,\n%s,\n%d, %d, %d}, // %s\n",
 			categoriesLiteral(cardinal), categoriesLiteral(ordinal),
-			funcIndex(cardinal), funcIndex(ordinal), ids.Key(i))
+			funcs.index(cardinal), funcs.index(ordinal),
+			rangeFuncs.index(localeRanges(ids.Key(i))), ids.Key(i))
 	}
 	writef("}\n\n")
-	if len(funcRuleSets) > 1<<8 {
+	if len(funcs.values) > 1<<8 {
 		return errors.New("too many rule sets")
+	}
+	if len(rangeFuncs.values) > 1<<8 {
+		return errors.New("too many range sets")
 	}
 
 	writef("var selects = [...]func(Operands) string{\n")
-	for i := range funcRuleSets {
+	for i := range funcs.values {
 		writef("select%d,\n", i)
+	}
+	writef("}\n\n")
+	writef("var selectRanges = [...]func(start, end string) string{\n")
+	for i := range rangeFuncs.values {
+		writef("selectRange%d,\n", i)
 	}
 	writef("}\n")
 
-	for i, s := range funcRuleSets {
+	for i, s := range funcs.values {
 		if err := writeFunc(writef, "select"+strconv.Itoa(i), s); err != nil {
 			return err
 		}
 	}
+	for i, s := range rangeFuncs.values {
+		writeRangeFunc(writef, "selectRange"+strconv.Itoa(i), s)
+	}
 	return nil
+}
+
+// indexer numbers distinct values in the order in which index first gets them.
+type indexer[T comparable] struct {
+	indexes map[T]int
+	values  []T
+}
+
+// index returns the number of v.
+func (x *indexer[T]) index(v T) int {
+	i, ok := x.indexes[v]
+	if !ok {
+		if x.indexes == nil {
+			x.indexes = make(map[T]int)
+		}
+		i = len(x.values)
+		x.indexes[v] = i
+		x.values = append(x.values, v)
+	}
+	return i
 }
 
 // resolve returns the locale whose rules package plural uses for tag:
@@ -281,6 +383,29 @@ func writeFunc(writef func(format string, args ...any), name string, s ruleSet) 
 	}
 	writef("return Other\n}\n")
 	return nil
+}
+
+// writeRangeFunc writes the function name, which selects the plural category
+// of a range by s.
+func writeRangeFunc(writef func(format string, args ...any), name string, s rangeSet) {
+	if s == (rangeSet{}) {
+		writef("\n// %s selects end.\n", name)
+	} else {
+		writef("\n// %s selects end except for the ranges:\n//\n", name)
+	}
+	var code strings.Builder
+	for i, start := range rangeCategories {
+		for j, end := range rangeCategories {
+			if s[i][j] == "" {
+				continue
+			}
+			result := rangeCategories[rangeIndex(s[i][j])]
+			writef("//\t%s–%s: %s\n", start.name, end.name, result.name)
+			fmt.Fprintf(&code, "if start == %s && end == %s {\nreturn %s\n}\n",
+				start.identifier, end.identifier, result.identifier)
+		}
+	}
+	writef("func %s(start, end string) string {\n%sreturn end\n}\n", name, code.String())
 }
 
 // maxCommentWidth is the most columns that a line of a rule comment takes,

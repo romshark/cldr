@@ -49,667 +49,667 @@ const und = 208
 var ruleEntries = [...]localeRules{
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // sd
+		0, 1, 0}, // sd
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // vun
+		0, 1, 1}, // vun
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 1}, // fi
+		2, 1, 2}, // fi
 	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
-		3, 1}, // he
+		3, 1, 3}, // he
 	{Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
 		Categories{One: true, Many: true, Other: true},
-		4, 5}, // kw
+		4, 5, 1}, // kw
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // syr
+		0, 1, 1}, // syr
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // wae
+		0, 1, 1}, // wae
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 1}, // yi
+		2, 1, 1}, // yi
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // jmc
+		0, 1, 1}, // jmc
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // km
+		1, 1, 1}, // km
 	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
-		6, 1}, // sat
+		6, 1, 1}, // sat
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 1}, // ia
+		2, 1, 2}, // ia
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // vo
+		0, 1, 1}, // vo
 	{Categories{One: true, Many: true, Other: true},
 		Categories{Other: true},
-		7, 1}, // gl
+		7, 1, 1}, // gl
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // my
+		1, 1, 1}, // my
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // uz
+		0, 1, 1}, // uz
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // nn
+		0, 1, 1}, // nn
 	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Other: true},
-		0, 8}, // mr
+		0, 8, 1}, // mr
 	{Categories{One: true, Many: true, Other: true},
 		Categories{One: true, Other: true},
-		9, 10}, // es
+		9, 10, 2}, // es
 	{Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
 		Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
-		11, 12}, // cy
+		11, 12, 1}, // cy
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // eo
+		0, 1, 1}, // eo
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ug
+		0, 1, 1}, // ug
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		13, 1}, // kab
+		13, 1, 1}, // kab
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // ii
+		1, 1, 1}, // ii
 	{Categories{One: true, Two: true, Few: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Other: true},
-		14, 15}, // gd
+		14, 15, 1}, // gd
 	{Categories{One: true, Few: true, Many: true, Other: true},
 		Categories{Few: true, Other: true},
-		16, 17}, // uk
+		16, 17, 1}, // uk
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ckb
+		0, 1, 1}, // ckb
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // nyn
+		0, 1, 1}, // nyn
 	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Other: true},
-		18, 8}, // kok-Latn
+		18, 8, 1}, // kok-Latn
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // om
+		0, 1, 1}, // om
 	{Categories{One: true, Two: true, Few: true, Other: true},
 		Categories{Other: true},
-		19, 1}, // dsb
+		19, 1, 1}, // dsb
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ss
+		0, 1, 1}, // ss
 	{Categories{One: true, Few: true, Other: true},
 		Categories{Other: true},
-		20, 1}, // hr
+		20, 1, 1}, // hr
 	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
-		6, 1}, // se
+		6, 1, 1}, // se
 	{Categories{One: true, Few: true, Other: true},
 		Categories{One: true, Other: true},
-		21, 0}, // ro
+		21, 0, 4}, // ro
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // bem
+		0, 1, 1}, // bem
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // el
+		0, 1, 1}, // el
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ks
+		0, 1, 1}, // ks
 	{Categories{One: true, Two: true, Few: true, Other: true},
 		Categories{Other: true},
-		22, 1}, // sl
+		22, 1, 5}, // sl
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // nnh
+		0, 1, 1}, // nnh
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		23, 1}, // bho
+		23, 1, 1}, // bho
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // jgo
+		0, 1, 1}, // jgo
 	{Categories{Zero: true, One: true, Other: true},
 		Categories{Other: true},
-		24, 1}, // prg
+		24, 1, 1}, // prg
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		25, 1}, // si
+		25, 1, 2}, // si
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		23, 1}, // nso
+		23, 1, 1}, // nso
 	{Categories{One: true, Few: true, Many: true, Other: true},
 		Categories{Other: true},
-		16, 1}, // ru
+		16, 1, 1}, // ru
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // ses
+		1, 1, 1}, // ses
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // kcg
+		0, 1, 1}, // kcg
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // dv
+		0, 1, 1}, // dv
 	{Categories{One: true, Other: true},
 		Categories{Many: true, Other: true},
-		2, 26}, // lij
+		2, 26, 1}, // lij
 	{Categories{One: true, Many: true, Other: true},
 		Categories{Many: true, Other: true},
-		7, 26}, // scn
+		7, 26, 1}, // scn
 	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Other: true},
-		0, 27}, // bg
+		0, 27, 2}, // bg
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // jv
+		1, 1, 1}, // jv
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // nd
+		0, 1, 1}, // nd
 	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
-		6, 1}, // iu
+		6, 1, 1}, // iu
 	{Categories{One: true, Many: true, Other: true},
 		Categories{Many: true, Other: true},
-		7, 28}, // it
+		7, 28, 1}, // it
 	{Categories{One: true, Two: true, Few: true, Many: true, Other: true},
 		Categories{One: true, Other: true},
-		29, 0}, // ga
+		29, 0, 1}, // ga
 	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
-		6, 1}, // sms
+		6, 1, 1}, // sms
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // te
+		0, 1, 1}, // te
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // mn
+		0, 1, 1}, // mn
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // brx
+		0, 1, 1}, // brx
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // kea
+		1, 1, 1}, // kea
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // gsw
+		0, 1, 1}, // gsw
 	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Other: true},
-		18, 8}, // kok
+		18, 8, 1}, // kok
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // tr
+		0, 1, 1}, // tr
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // jbo
+		1, 1, 1}, // jbo
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 1}, // et
+		2, 1, 2}, // et
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ku
+		0, 1, 1}, // ku
 	{Categories{One: true, Other: true},
 		Categories{Few: true, Other: true},
-		0, 30}, // af
+		0, 30, 2}, // af
 	{Categories{One: true, Other: true},
 		Categories{Few: true, Other: true},
-		0, 31}, // tk
+		0, 31, 1}, // tk
 	{Categories{Other: true},
 		Categories{One: true, Other: true},
-		1, 0}, // ms
+		1, 0, 1}, // ms
 	{Categories{One: true, Two: true, Few: true, Many: true, Other: true},
 		Categories{Other: true},
-		32, 1}, // mt
+		32, 1, 1}, // mt
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		23, 1}, // ak
+		23, 1, 0}, // ak
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // teo
+		0, 1, 1}, // teo
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // mas
+		0, 1, 1}, // mas
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 1}, // io
+		2, 1, 2}, // io
 	{Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
 		Categories{Other: true},
-		33, 1}, // ar
+		33, 1, 6}, // ar
 	{Categories{One: true, Many: true, Other: true},
 		Categories{Other: true},
-		7, 1}, // pt-PT
+		7, 1, 1}, // pt-PT
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // dz
+		1, 1, 1}, // dz
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // nb
+		0, 1, 2}, // nb
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // cgg
+		0, 1, 1}, // cgg
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		18, 1}, // am
+		18, 1, 1}, // am
 	{Categories{One: true, Few: true, Other: true},
 		Categories{Other: true},
-		20, 1}, // bs
+		20, 1, 1}, // bs
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ml
+		0, 1, 1}, // ml
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // seh
+		0, 1, 1}, // seh
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // yo
+		1, 1, 1}, // yo
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // no
+		0, 1, 2}, // no
 	{Categories{One: true, Two: true, Few: true, Many: true, Other: true},
 		Categories{Other: true},
-		34, 1}, // sgs
+		34, 1, 1}, // sgs
 	{Categories{One: true, Other: true},
 		Categories{Many: true, Other: true},
-		2, 28}, // sc
+		2, 28, 1}, // sc
 	{Categories{One: true, Other: true},
 		Categories{One: true, Other: true},
-		18, 0}, // vi
+		18, 0, 2}, // vi
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 1}, // sw
+		2, 1, 1}, // sw
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 1}, // nl
+		2, 1, 1}, // nl
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		23, 1}, // wa
+		23, 1, 1}, // wa
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // lg
+		0, 1, 1}, // lg
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		18, 1}, // kn
+		18, 1, 1}, // kn
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		23, 1}, // pa
+		23, 1, 1}, // pa
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		35, 1}, // is
+		35, 1, 1}, // is
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ve
+		0, 1, 1}, // ve
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // bez
+		0, 1, 1}, // bez
 	{Categories{One: true, Two: true, Few: true, Many: true, Other: true},
 		Categories{Other: true},
-		36, 1}, // gv
+		36, 1, 1}, // gv
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		37, 1}, // ceb
+		37, 1, 1}, // ceb
 	{Categories{Zero: true, One: true, Other: true},
 		Categories{Zero: true, One: true, Few: true, Other: true},
-		38, 39}, // blo
+		38, 39, 1}, // blo
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		23, 1}, // guw
+		23, 1, 1}, // guw
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // sg
+		1, 1, 1}, // sg
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // ko
+		1, 1, 1}, // ko
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		18, 1}, // doi
+		18, 1, 1}, // doi
 	{Categories{Zero: true, One: true, Other: true},
 		Categories{Other: true},
-		24, 1}, // lv
+		24, 1, 7}, // lv
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // tpi
+		1, 1, 1}, // tpi
 	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
-		6, 1}, // naq
+		6, 1, 1}, // naq
 	{Categories{Zero: true, One: true, Other: true},
 		Categories{Other: true},
-		40, 1}, // lag
+		40, 1, 1}, // lag
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // an
+		0, 1, 2}, // an
 	{Categories{One: true, Other: true},
 		Categories{One: true, Other: true},
-		0, 0}, // bal
+		0, 0, 1}, // bal
 	{Categories{One: true, Few: true, Many: true, Other: true},
 		Categories{Other: true},
-		41, 1}, // sk
+		41, 1, 1}, // sk
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		18, 1}, // zu
+		18, 1, 1}, // zu
 	{Categories{One: true, Few: true, Other: true},
 		Categories{Other: true},
-		20, 1}, // sr
+		20, 1, 1}, // sr
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		23, 1}, // ln
+		23, 1, 1}, // ln
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // saq
+		0, 1, 1}, // saq
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // xog
-	{Categories{One: true, Other: true},
-		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
-		18, 42}, // bn
-	{Categories{Other: true},
-		Categories{Other: true},
-		1, 1}, // lkt
-	{Categories{One: true, Other: true},
-		Categories{Other: true},
-		0, 1}, // rm
+		0, 1, 1}, // xog
 	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
-		18, 43}, // gu
+		18, 42, 1}, // bn
+	{Categories{Other: true},
+		Categories{Other: true},
+		1, 1, 1}, // lkt
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // pap
+		0, 1, 1}, // rm
+	{Categories{One: true, Other: true},
+		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
+		18, 43, 1}, // gu
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		18, 1}, // pcm
+		0, 1, 1}, // pap
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // asa
+		18, 1, 2}, // pcm
+	{Categories{One: true, Other: true},
+		Categories{Other: true},
+		0, 1, 1}, // asa
 	{Categories{One: true, Many: true, Other: true},
 		Categories{Many: true, Other: true},
-		7, 28}, // lld
+		7, 28, 1}, // lld
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // rwk
+		0, 1, 1}, // rwk
 	{Categories{One: true, Many: true, Other: true},
 		Categories{Many: true, Other: true},
-		7, 28}, // vec
+		7, 28, 1}, // vec
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // zh
+		1, 1, 1}, // zh
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ny
+		0, 1, 1}, // ny
 	{Categories{One: true, Other: true},
 		Categories{One: true, Other: true},
-		13, 0}, // hy
+		13, 0, 1}, // hy
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // kde
+		1, 1, 1}, // kde
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // tn
+		0, 1, 1}, // tn
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ts
+		0, 1, 1}, // ts
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		23, 1}, // csw
+		23, 1, 1}, // csw
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		44, 1}, // da
+		44, 1, 1}, // da
 	{Categories{One: true, Other: true},
 		Categories{One: true, Other: true},
-		0, 45}, // hu
+		0, 45, 1}, // hu
 	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
-		6, 1}, // smj
+		6, 1, 1}, // smj
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // wo
+		1, 1, 1}, // wo
 	{Categories{One: true, Other: true},
 		Categories{One: true, Other: true},
-		2, 46}, // sv
+		2, 46, 2}, // sv
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // to
+		1, 1, 1}, // to
 	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
-		6, 1}, // sma
+		6, 1, 1}, // sma
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // kkj
+		0, 1, 1}, // kkj
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // os
+		0, 1, 1}, // os
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ps
+		0, 1, 1}, // ps
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 1}, // ast
+		2, 1, 1}, // ast
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ta
+		0, 1, 1}, // ta
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // sdh
+		0, 1, 1}, // sdh
 	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Many: true, Other: true},
-		47, 48}, // mk
+		47, 48, 8}, // mk
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // sah
+		1, 1, 1}, // sah
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // sn
+		0, 1, 1}, // sn
 	{Categories{One: true, Other: true},
 		Categories{One: true, Other: true},
-		37, 0}, // fil
+		37, 0, 1}, // fil
 	{Categories{One: true, Other: true},
 		Categories{Many: true, Other: true},
-		0, 49}, // kk
+		0, 49, 1}, // kk
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // nqo
+		1, 1, 1}, // nqo
 	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
-		6, 1}, // smi
+		6, 1, 1}, // smi
 	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
-		0, 50}, // or
+		0, 50, 0}, // or
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ee
+		0, 1, 1}, // ee
 	{Categories{One: true, Few: true, Many: true, Other: true},
 		Categories{Few: true, Other: true},
-		51, 52}, // be
+		51, 52, 1}, // be
 	{Categories{One: true, Many: true, Other: true},
 		Categories{Other: true},
-		53, 1}, // pt
+		53, 1, 1}, // pt
 	{Categories{Zero: true, One: true, Other: true},
 		Categories{Other: true},
-		38, 1}, // ksh
+		38, 1, 1}, // ksh
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // bo
+		1, 1, 1}, // bo
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // hnj
+		1, 1, 1}, // hnj
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // lb
+		0, 1, 1}, // lb
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ssy
+		0, 1, 1}, // ssy
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ksb
+		0, 1, 1}, // ksb
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ha
+		0, 1, 1}, // ha
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // rof
+		0, 1, 1}, // rof
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // kl
+		0, 1, 1}, // kl
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // so
+		0, 1, 1}, // so
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		18, 1}, // fa
+		18, 1, 0}, // fa
 	{Categories{Other: true},
 		Categories{One: true, Other: true},
-		1, 0}, // lo
+		1, 0, 1}, // lo
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // mgo
+		0, 1, 1}, // mgo
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // nr
+		0, 1, 1}, // nr
 	{Categories{One: true, Few: true, Many: true, Other: true},
 		Categories{Other: true},
-		54, 1}, // pl
+		54, 1, 1}, // pl
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		55, 1}, // tzm
+		55, 1, 1}, // tzm
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 1}, // de
+		2, 1, 1}, // de
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // haw
+		0, 1, 1}, // haw
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 1}, // ie
+		2, 1, 1}, // ie
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // id
+		1, 1, 1}, // id
 	{Categories{One: true, Many: true, Other: true},
 		Categories{One: true, Other: true},
-		53, 0}, // fr
+		53, 0, 1}, // fr
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // fo
+		0, 1, 1}, // fo
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // ja
+		1, 1, 1}, // ja
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // xh
+		0, 1, 1}, // xh
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // chr
+		0, 1, 1}, // chr
 	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Other: true},
-		2, 56}, // en
+		2, 56, 2}, // en
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // bm
+		1, 1, 1}, // bm
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ce
+		0, 1, 1}, // ce
 	{Categories{One: true, Few: true, Other: true},
 		Categories{Other: true},
-		57, 1}, // shi
+		57, 1, 1}, // shi
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		18, 1}, // tg
+		18, 1, 0}, // tg
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 1}, // ur
+		2, 1, 2}, // ur
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // kaj
+		0, 1, 1}, // kaj
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // th
+		1, 1, 1}, // th
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // tig
+		0, 1, 1}, // tig
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		23, 1}, // mg
+		23, 1, 1}, // mg
 	{Categories{One: true, Few: true, Many: true, Other: true},
 		Categories{Other: true},
-		41, 1}, // cs
+		41, 1, 1}, // cs
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // yue
+		1, 1, 1}, // yue
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		13, 1}, // ff
+		13, 1, 1}, // ff
 	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
-		18, 42}, // as
+		18, 42, 1}, // as
 	{Categories{Zero: true, One: true, Two: true, Few: true, Many: true, Other: true},
 		Categories{Other: true},
-		33, 1}, // ars
+		33, 1, 1}, // ars
 	{Categories{One: true, Other: true},
 		Categories{One: true, Many: true, Other: true},
-		0, 58}, // sq
+		0, 58, 1}, // sq
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // eu
+		0, 1, 2}, // eu
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		2, 1}, // fy
+		2, 1, 1}, // fy
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // osa
+		1, 1, 1}, // osa
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		23, 1}, // ti
+		23, 1, 1}, // ti
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // su
+		1, 1, 1}, // su
 	{Categories{One: true, Many: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Other: true},
-		7, 59}, // ca
+		7, 59, 2}, // ca
 	{Categories{One: true, Two: true, Other: true},
 		Categories{Other: true},
-		6, 1}, // smn
+		6, 1, 1}, // smn
 	{Categories{Zero: true, One: true, Other: true},
 		Categories{Other: true},
-		38, 1}, // cv
+		38, 1, 1}, // cv
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // und
+		1, 1, 1}, // und
 	{Categories{One: true, Few: true, Many: true, Other: true},
 		Categories{Other: true},
-		60, 1}, // lt
+		60, 1, 1}, // lt
 	{Categories{Other: true},
 		Categories{Other: true},
-		1, 1}, // ig
+		1, 1, 1}, // ig
 	{Categories{One: true, Other: true},
 		Categories{One: true, Many: true, Other: true},
-		0, 61}, // ka
+		0, 61, 9}, // ka
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // nah
+		0, 1, 1}, // nah
 	{Categories{One: true, Other: true},
 		Categories{One: true, Few: true, Many: true, Other: true},
-		0, 62}, // az
+		0, 62, 1}, // az
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // ky
+		0, 1, 1}, // ky
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // fur
+		0, 1, 1}, // fur
 	{Categories{One: true, Other: true},
 		Categories{One: true, Two: true, Few: true, Many: true, Other: true},
-		18, 43}, // hi
+		18, 43, 1}, // hi
 	{Categories{One: true, Two: true, Few: true, Other: true},
 		Categories{Other: true},
-		19, 1}, // hsb
+		19, 1, 1}, // hsb
 	{Categories{One: true, Other: true},
 		Categories{Other: true},
-		0, 1}, // st
+		0, 1, 1}, // st
 	{Categories{One: true, Two: true, Few: true, Many: true, Other: true},
 		Categories{Other: true},
-		63, 1}, // br
+		63, 1, 1}, // br
 	{Categories{One: true, Other: true},
 		Categories{One: true, Other: true},
-		0, 64}, // ne
+		0, 64, 1}, // ne
 }
 
 var selects = [...]func(Operands) string{
@@ -778,6 +778,19 @@ var selects = [...]func(Operands) string{
 	select62,
 	select63,
 	select64,
+}
+
+var selectRanges = [...]func(start, end string) string{
+	selectRange0,
+	selectRange1,
+	selectRange2,
+	selectRange3,
+	selectRange4,
+	selectRange5,
+	selectRange6,
+	selectRange7,
+	selectRange8,
+	selectRange9,
 }
 
 // select0 selects by the rules:
@@ -1818,4 +1831,151 @@ func select64(o Operands) string {
 		return One
 	}
 	return Other
+}
+
+// selectRange0 selects end except for the ranges:
+//
+//	one–one: other
+func selectRange0(start, end string) string {
+	if start == One && end == One {
+		return Other
+	}
+	return end
+}
+
+// selectRange1 selects end.
+func selectRange1(start, end string) string {
+	return end
+}
+
+// selectRange2 selects end except for the ranges:
+//
+//	other–one: other
+func selectRange2(start, end string) string {
+	if start == Other && end == One {
+		return Other
+	}
+	return end
+}
+
+// selectRange3 selects end except for the ranges:
+//
+//	one–two: other
+//	other–one: other
+//	other–two: other
+func selectRange3(start, end string) string {
+	if start == One && end == Two {
+		return Other
+	}
+	if start == Other && end == One {
+		return Other
+	}
+	if start == Other && end == Two {
+		return Other
+	}
+	return end
+}
+
+// selectRange4 selects end except for the ranges:
+//
+//	few–one: few
+func selectRange4(start, end string) string {
+	if start == Few && end == One {
+		return Few
+	}
+	return end
+}
+
+// selectRange5 selects end except for the ranges:
+//
+//	one–one: few
+//	two–one: few
+//	few–one: few
+//	other–one: few
+func selectRange5(start, end string) string {
+	if start == One && end == One {
+		return Few
+	}
+	if start == Two && end == One {
+		return Few
+	}
+	if start == Few && end == One {
+		return Few
+	}
+	if start == Other && end == One {
+		return Few
+	}
+	return end
+}
+
+// selectRange6 selects end except for the ranges:
+//
+//	zero–one: zero
+//	zero–two: zero
+//	one–two: other
+//	other–one: other
+//	other–two: other
+func selectRange6(start, end string) string {
+	if start == Zero && end == One {
+		return Zero
+	}
+	if start == Zero && end == Two {
+		return Zero
+	}
+	if start == One && end == Two {
+		return Other
+	}
+	if start == Other && end == One {
+		return Other
+	}
+	if start == Other && end == Two {
+		return Other
+	}
+	return end
+}
+
+// selectRange7 selects end except for the ranges:
+//
+//	zero–zero: other
+//	one–zero: other
+//	other–zero: other
+func selectRange7(start, end string) string {
+	if start == Zero && end == Zero {
+		return Other
+	}
+	if start == One && end == Zero {
+		return Other
+	}
+	if start == Other && end == Zero {
+		return Other
+	}
+	return end
+}
+
+// selectRange8 selects end except for the ranges:
+//
+//	one–one: other
+//	other–one: other
+func selectRange8(start, end string) string {
+	if start == One && end == One {
+		return Other
+	}
+	if start == Other && end == One {
+		return Other
+	}
+	return end
+}
+
+// selectRange9 selects end except for the ranges:
+//
+//	one–other: one
+//	other–one: other
+func selectRange9(start, end string) string {
+	if start == One && end == Other {
+		return One
+	}
+	if start == Other && end == One {
+		return Other
+	}
+	return end
 }

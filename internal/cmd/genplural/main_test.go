@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -80,6 +81,27 @@ func TestSamples(t *testing.T) {
 	for id, rules := range ordinals.Supplemental.PluralsTypeOrdinal {
 		_, ordinal := plural.LocaleFuncs(locale.MustParse(id))
 		check(t, id, ordinal, rules)
+	}
+}
+
+// TestRanges ensures that the generated functions select the plural ranges of CLDR.
+func TestRanges(t *testing.T) {
+	ranges, err := gen.ReadJSON[ModelRanges](cldrFS, "pluralRanges.json")
+	test.RequireNoErr(t, err)
+	for id, r := range ranges.Supplemental.Plurals {
+		selectRange := plural.LocaleRangeFunc(locale.MustParse(id))
+		for _, start := range rangeCategories {
+			for _, end := range rangeCategories {
+				expect, ok := r["pluralRange-start-"+start.name+"-end-"+end.name]
+				if !ok {
+					expect = end.name
+				}
+				test.RequireEqual(t,
+					expect,
+					selectRange(start.name, end.name),
+					"%s: %s–%s", id, start.name, end.name)
+			}
+		}
 	}
 }
 
@@ -246,8 +268,13 @@ func TestWriteAlias(t *testing.T) {
 		"ro": {One: "n = 1 @integer 1"},
 		"mo": {One: "n = 1 @integer 1"},
 	}
+	var ranges ModelRanges
+	ranges.Supplemental.Plurals = map[string]map[string]string{
+		"ro": {"pluralRange-start-other-end-one": "other"},
+		"mo": {"pluralRange-start-other-end-one": "other"},
+	}
 	var b bytes.Buffer
-	test.RequireNoErr(t, write(&b, "plural", &cardinals, &ordinals))
+	test.RequireNoErr(t, write(&b, "plural", &cardinals, &ordinals, &ranges))
 	for _, s := range []string{"und", "ro", "sr"} {
 		test.RequireTrue(t, strings.Contains(b.String(), "}, // "+s+"\n"), s)
 	}
@@ -264,13 +291,17 @@ func TestWriteErrIllFormed(t *testing.T) {
 		// A language subtag has at least 2 letters.
 		"e": {},
 	}
-	err := write(new(bytes.Buffer), "plural", &cardinals, &ModelOrdinal{})
+	err := write(new(bytes.Buffer), "plural", &cardinals, &ModelOrdinal{}, &ModelRanges{})
 	test.RequireErr(t, err)
 }
 
-// TestWriteErrAlias ensures that write fails if an alias has other rules than its locale.
+// TestWriteErrAlias ensures that write fails if an alias has other rules
+// or plural ranges than its locale.
 func TestWriteErrAlias(t *testing.T) {
-	f := func(t *testing.T, alias, locale string, cardinal, ordinal ModelPluralRules) {
+	f := func(
+		t *testing.T, alias, locale string,
+		cardinal, ordinal ModelPluralRules, ranges map[string]string, expect string,
+	) {
 		t.Helper()
 		var cardinals ModelCardinal
 		cardinals.Supplemental.PluralsTypeCardinal = map[string]ModelPluralRules{
@@ -283,37 +314,98 @@ func TestWriteErrAlias(t *testing.T) {
 			locale: {One: "n = 1 @integer 1"},
 			alias:  ordinal,
 		}
-		err := write(new(bytes.Buffer), "plural", &cardinals, &ordinals)
-		test.RequireErr(t, err, "%s", alias)
+		var r ModelRanges
+		r.Supplemental.Plurals = map[string]map[string]string{
+			locale: {"pluralRange-start-other-end-one": "other"},
+		}
+		if ranges != nil {
+			r.Supplemental.Plurals[alias] = ranges
+		}
+		err := write(new(bytes.Buffer), "plural", &cardinals, &ordinals, &r)
+		test.RequireErrContains(t, err, expect, "%s", alias)
 	}
 
 	same := ModelPluralRules{One: "n = 1 @integer 1"}
 	other := ModelPluralRules{One: "n = 2 @integer 2"}
 	// tl parses as fil.
-	f(t, "tl", "fil", other, same)
-	f(t, "tl", "fil", same, other)
+	f(t, "tl", "fil", other, same, nil, "with rules other")
+	f(t, "tl", "fil", same, other, nil, "with rules other")
+	f(t, "tl", "fil", same, same, map[string]string{}, "with plural ranges other")
 	// sh parses as sr-Latn, which falls back to sr.
-	f(t, "sh", "sr", other, same)
-	f(t, "sh", "sr", same, ModelPluralRules{})
+	f(t, "sh", "sr", other, same, nil, "with rules other")
+	f(t, "sh", "sr", same, ModelPluralRules{}, nil, "with rules other")
+	f(t, "sh", "sr", same, same, map[string]string{
+		"pluralRange-start-one-end-other": "one",
+	}, "with plural ranges other")
 }
 
-// TestWriteErr ensures that write fails on incomplete rules and malformed conditions.
+// TestWriteErr ensures that write fails on incomplete rules, malformed conditions
+// and invalid plural ranges.
 func TestWriteErr(t *testing.T) {
 	type rules = map[string]ModelPluralRules
-	f := func(t *testing.T, cardinal, ordinal rules, expect string) {
+	type ranges = map[string]map[string]string
+	f := func(t *testing.T, cardinal, ordinal rules, r ranges, expect string) {
 		t.Helper()
 		var cardinals ModelCardinal
 		cardinals.Supplemental.PluralsTypeCardinal = cardinal
 		var ordinals ModelOrdinal
 		ordinals.Supplemental.PluralsTypeOrdinal = ordinal
-		err := write(new(bytes.Buffer), "plural", &cardinals, &ordinals)
+		var rangesModel ModelRanges
+		rangesModel.Supplemental.Plurals = r
+		err := write(new(bytes.Buffer), "plural", &cardinals, &ordinals, &rangesModel)
 		test.RequireErrContains(t, err, expect)
 	}
 
 	und := ModelPluralRules{Other: "@integer 0~15"}
-	f(t, rules{"en": und}, nil, "no rules of the root locale und")
-	f(t, rules{"und": und}, rules{"en": und}, `ordinal rules of "en" without cardinal`)
-	f(t, rules{"und": {One: "n = @integer 1"}}, nil, `compiling "n ="`)
+	f(t, rules{"en": und}, nil, nil, "no rules of the root locale und")
+	f(t, rules{"und": und}, rules{"en": und}, nil,
+		`ordinal rules of "en" without cardinal`)
+	f(t, rules{"und": {One: "n = @integer 1"}}, nil, nil, `compiling "n ="`)
+
+	f(t, rules{"und": und}, nil, ranges{"en": {}},
+		`plural ranges of "en" without cardinal`)
+	for _, r := range []map[string]string{
+		{"pluralRange-start-other-end-other": "lots"},
+		{"pluralRange-start-lots-end-other": "other"},
+		{"pluralRange-start-other-end-lots": "other"},
+		{"pluralRange-start-other-other": "other"},
+		{"range-start-other-end-other": "other"},
+	} {
+		f(t, rules{"und": und}, nil, ranges{"und": r}, "und: invalid plural range")
+	}
+	// The root locale has only the category other.
+	for _, r := range []map[string]string{
+		{"pluralRange-start-other-end-other": "one"},
+		{"pluralRange-start-one-end-other": "other"},
+		{"pluralRange-start-other-end-one": "other"},
+	} {
+		f(t, rules{"und": und}, nil, ranges{"und": r},
+			"a category the cardinal rules lack")
+	}
+}
+
+// TestWriteRanges ensures that a locale without plural ranges uses those of its parent.
+func TestWriteRanges(t *testing.T) {
+	var cardinals ModelCardinal
+	cardinals.Supplemental.PluralsTypeCardinal = map[string]ModelPluralRules{
+		"und":   {Other: "@integer 0~15"},
+		"pt":    {One: "i = 0..1 @integer 0, 1"},
+		"pt-PT": {One: "i = 1 and v = 0 @integer 1"},
+	}
+	var ranges ModelRanges
+	ranges.Supplemental.Plurals = map[string]map[string]string{
+		"pt": {"pluralRange-start-one-end-one": "other"},
+	}
+	var b bytes.Buffer
+	test.RequireNoErr(t, write(&b, "plural", &cardinals, &ModelOrdinal{}, &ranges))
+	// An entry of ruleEntries ends with the index of its range function.
+	rangeFunc := func(id string) string {
+		m := regexp.MustCompile(`(\d+)}, // ` + id + "\n").FindStringSubmatch(b.String())
+		test.RequireTrue(t, m != nil, id)
+		return m[1]
+	}
+	test.RequireEqual(t, rangeFunc("pt"), rangeFunc("pt-PT"))
+	test.RequireTrue(t, rangeFunc("und") != rangeFunc("pt"))
 }
 
 // TestResolve ensures that resolve removes subtags until it finds a locale with rules.
@@ -345,5 +437,15 @@ func TestGenerateErrData(t *testing.T) {
 	f(t, fstest.MapFS{"ordinals.json": file("{}"), "plurals.json": file("{")},
 		"plurals.json: unexpected end")
 	f(t, fstest.MapFS{"ordinals.json": file("{}"), "plurals.json": file("{}")},
-		"no rules of the root locale und")
+		"open pluralRanges.json")
+	f(t, fstest.MapFS{
+		"ordinals.json":     file("{}"),
+		"plurals.json":      file("{}"),
+		"pluralRanges.json": file("{"),
+	}, "pluralRanges.json: unexpected end")
+	f(t, fstest.MapFS{
+		"ordinals.json":     file("{}"),
+		"plurals.json":      file("{}"),
+		"pluralRanges.json": file("{}"),
+	}, "no rules of the root locale und")
 }

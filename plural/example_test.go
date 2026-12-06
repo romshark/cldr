@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/romshark/cldr/locale"
+	"github.com/romshark/cldr/number"
 	"github.com/romshark/cldr/plural"
 )
 
@@ -36,6 +37,31 @@ func ExampleLocaleFuncs_ordinal() {
 	// 4th
 	// 11th
 	// 21st
+}
+
+func ExampleLocaleRangeFunc() {
+	// A range that ends in 1 takes the plural in English, the singular in German.
+	hours := map[string]map[string]string{
+		"en": {plural.One: "hour", plural.Other: "hours"},
+		"de": {plural.One: "Stunde", plural.Other: "Stunden"},
+	}
+	for _, id := range []string{"en", "de"} {
+		tag := locale.MustParse(id)
+		cardinal, _ := plural.LocaleFuncs(tag)
+		selectRange := plural.LocaleRangeFunc(tag)
+		f := number.Decimal(tag)
+		for _, r := range [][2]float64{{0.5, 1}, {1, 2}} {
+			start, startOperands := f.Format(r[0])
+			end, endOperands := f.Format(r[1])
+			category := selectRange(cardinal(startOperands), cardinal(endOperands))
+			fmt.Printf("%s-%s %s\n", start, end, hours[id][category])
+		}
+	}
+	// Output:
+	// 0.5-1 hours
+	// 1-2 hours
+	// 0,5-1 Stunde
+	// 1-2 Stunden
 }
 
 func ExampleLocaleCategories() {

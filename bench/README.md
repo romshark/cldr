@@ -31,6 +31,10 @@ or size. See [bench_test.go](bench_test.go) for how to run them.
 | Ordinal plural category of 11 in Italian | 3.7 ns (+106%), 0 allocs | 1.7 ns (-6%), 0 allocs | 1.8 ns, 0 allocs |
 | Ordinal plural category of 22 in English | 6.1 ns (+239%), 0 allocs | 7.0 ns (+289%), 0 allocs | 1.8 ns, 0 allocs |
 | Ordinal plural category of 3 in Welsh | 7.2 ns (+324%), 0 allocs | 1.7 ns (±0%), 0 allocs | 1.7 ns, 0 allocs |
+| Plural category of the range 0–1 in English | | 1.6 ns (-34%), 0 allocs | 2.5 ns, 0 allocs |
+| Plural category of the range 0–1 in French | | 1.7 ns (-42%), 0 allocs | 2.9 ns, 0 allocs |
+| Plural category of the range 2–5 in Russian | | 4.0 ns (+51%), 0 allocs | 2.7 ns, 0 allocs |
+| Plural category of the range 0–1 in Arabic | | 6.4 ns (+83%), 0 allocs | 3.5 ns, 0 allocs |
 | Format 1234567.891 in English with 2 fraction digits | 261 ns (+537%), 12 allocs | 42 ns (+2%), 2 allocs | 41 ns, 1 alloc |
 | Format 1234567.891 in German with 2 fraction digits | 259 ns (+532%), 12 allocs | 42 ns (+2%), 2 allocs | 41 ns, 1 alloc |
 | Format 1234567.891 in Indian English with 2 fraction digits | 264 ns (+544%), 12 allocs | 45 ns (+10%), 2 allocs | 41 ns, 1 alloc |
@@ -65,6 +69,8 @@ The formats are looked up and the matchers and collators built before the timing
 `datetime.Date` and `datetime.Time` 10 ns, `locale.NewMatcher` 19 µs for the
 20 locales, as long as x/text, and `collate.New` 120 ns, where x/text takes 620 ns
 and 2 allocs.
+The times of ranges include selecting the categories of the start and end,
+which go-playground skips in English, where every range is other.
 x/text puts the currency symbol first in every locale, as in € 1.234.567,89.
 In UTC, go-playground writes 15:04:05 UTC in every locale, where cldr writes
 15:04:05 Koordinierte Weltzeit in German.

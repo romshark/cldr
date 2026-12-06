@@ -183,6 +183,63 @@ func TestLocaleFuncs(t *testing.T) {
 	}
 }
 
+// TestLocaleRangeFunc ensures that the range function of a locale selects
+// the category of a range.
+func TestLocaleRangeFunc(t *testing.T) {
+	f := func(t *testing.T, id, start, end, expect string) {
+		t.Helper()
+		selectRange := plural.LocaleRangeFunc(locale.MustParse(id))
+		test.RequireEqual(t, expect, selectRange(start, end), "%s: %s–%s", id, start, end)
+	}
+
+	// 0–1 is other in English, although 1 is one.
+	f(t, "en", plural.Other, plural.One, plural.Other)
+	f(t, "en", plural.One, plural.Other, plural.Other)
+	// 0–1 is one in French, as are 0 and 1.
+	f(t, "fr", plural.One, plural.One, plural.One)
+	// CLDR lists no one–many in French, as of 1–1000000, so the end decides.
+	f(t, "fr", plural.One, plural.Many, plural.Many)
+	f(t, "ru", plural.One, plural.Few, plural.Few)
+	f(t, "ru", plural.Few, plural.One, plural.One)
+	f(t, "ar", plural.Zero, plural.One, plural.Zero)
+	f(t, "ar", plural.Few, plural.Many, plural.Many)
+	f(t, "ka", plural.One, plural.Other, plural.One)
+	f(t, "lv", plural.One, plural.Zero, plural.Other)
+	f(t, "sl", plural.One, plural.One, plural.Few)
+
+	// Locales fall back as for their rules.
+	f(t, "en-US", plural.Other, plural.One, plural.Other)
+	f(t, "ro-MD-u-nu-latn", plural.Few, plural.One, plural.Few)
+	f(t, "mo", plural.Few, plural.One, plural.Few)
+	// Breton and the root locale have no plural ranges, so the end decides.
+	f(t, "br", plural.One, plural.Two, plural.Two)
+	f(t, "br", plural.Few, plural.One, plural.One)
+	f(t, "und", plural.Other, plural.Other, plural.Other)
+	f(t, "la", plural.Other, plural.Other, plural.Other)
+}
+
+// TestLocaleRangeFuncCategories ensures that the range function of each locale
+// selects one of its cardinal categories.
+func TestLocaleRangeFuncCategories(t *testing.T) {
+	all := [...]string{
+		plural.Zero, plural.One, plural.Two, plural.Few, plural.Many, plural.Other,
+	}
+	for _, tag := range plural.Locales() {
+		cardinal, _ := plural.LocaleCategories(tag)
+		selectRange := plural.LocaleRangeFunc(tag)
+		for _, start := range all {
+			for _, end := range all {
+				if !marks(cardinal, start) || !marks(cardinal, end) {
+					continue
+				}
+				c := selectRange(start, end)
+				test.RequireTrue(t, marks(cardinal, c),
+					"%s: %s–%s: %s", tag, start, end, c)
+			}
+		}
+	}
+}
+
 // TestParseOperands ensures that ParseOperands returns the operands of TR35's examples.
 func TestParseOperands(t *testing.T) {
 	f := func(t *testing.T, number string, expect plural.Operands) {
@@ -361,11 +418,13 @@ var benchmarkTags = [...]string{
 	"en", "pt-PT", "fr-HT", "zh-Hans-CN", "en-US-u-nu-latn", "pt-PT-ao1990",
 }
 
-// TestLocaleFuncsAllocs ensures that LocaleFuncs doesn't allocate.
+// TestLocaleFuncsAllocs ensures that LocaleFuncs and LocaleRangeFunc don't allocate.
 func TestLocaleFuncsAllocs(t *testing.T) {
 	for _, s := range benchmarkTags {
 		tag := locale.MustParse(s)
 		allocs := testing.AllocsPerRun(100, func() { _, _ = plural.LocaleFuncs(tag) })
+		test.RequireEqual(t, 0.0, allocs, "%s", s)
+		allocs = testing.AllocsPerRun(100, func() { _ = plural.LocaleRangeFunc(tag) })
 		test.RequireEqual(t, 0.0, allocs, "%s", s)
 	}
 }
@@ -410,6 +469,24 @@ func BenchmarkCardinal(b *testing.B) {
 			for b.Loop() {
 				for _, o := range operands {
 					_ = cardinal(o)
+				}
+			}
+		})
+	}
+}
+
+// BenchmarkRange measures the range functions of locales for the 4 ranges
+// of one and other.
+func BenchmarkRange(b *testing.B) {
+	categories := [...]string{plural.One, plural.Other}
+	for _, s := range [...]string{"ja", "en", "sl", "ar"} {
+		selectRange := plural.LocaleRangeFunc(locale.MustParse(s))
+		b.Run(s, func(b *testing.B) {
+			for b.Loop() {
+				for _, start := range categories {
+					for _, end := range categories {
+						_ = selectRange(start, end)
+					}
 				}
 			}
 		})

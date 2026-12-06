@@ -25,11 +25,13 @@ type Categories struct{ Zero, One, Two, Few, Many, Other bool }
 
 // localeRules holds the cardinal and ordinal plural rules of a locale:
 // the categories they use and the indexes in [selects] of the functions
-// that select one. [ruleEntries] holds those of each canonical tag
-// of [ruleIDs], such as pt-PT, at its index.
+// that select one, and the index in [selectRanges] of its range function.
+// [ruleEntries] holds those of each canonical tag of [ruleIDs], such as pt-PT,
+// at its index.
 type localeRules struct {
 	cardinal, ordinal         Categories
 	cardinalFunc, ordinalFunc uint8
+	rangeFunc                 uint8
 }
 
 // LocaleCategories returns the categories of the cardinal and ordinal rules
@@ -56,6 +58,23 @@ func LocaleCategories(tag locale.Tag) (cardinal, ordinal Categories) {
 func LocaleFuncs(tag locale.Tag) (cardinal, ordinal func(Operands) string) {
 	r := lookup(tag)
 	return selects[r.cardinalFunc], selects[r.ordinalFunc]
+}
+
+// LocaleRangeFunc returns the function that selects the plural category of a range,
+// such as 1–3, by the cardinal categories of its start and end in the locale
+// that tag identifies. In English, 0–1 is other, although 1 is one:
+//
+//	selectRange := plural.LocaleRangeFunc(locale.MustParse("en"))
+//	selectRange(plural.Other, plural.One) // "other"
+//
+// The [plural ranges] of CLDR assume that the start is less than the end
+// and that neither is negative. Where they have no data, as in Breton,
+// the function returns end, as TR35 specifies, where ICU returns [Other].
+// LocaleRangeFunc finds the ranges of the locale as [LocaleCategories] finds its rules.
+//
+// [plural ranges]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges
+func LocaleRangeFunc(tag locale.Tag) func(start, end string) string {
+	return selectRanges[lookup(tag).rangeFunc]
 }
 
 // Locales returns the locales with rules of their own, sorted by their tags,

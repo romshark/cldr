@@ -107,6 +107,19 @@ var ordinals = [...]struct {
 	{"cy", 3, cy.New()},
 }
 
+// ranges are integer ranges with locales, from English, where every range is other,
+// to Arabic, where 0–1 is zero.
+var ranges = [...]struct {
+	locale     string
+	start, end uint64
+	translator locales.Translator
+}{
+	{"en", 0, 1, en.New()},
+	{"fr", 0, 1, fr.New()},
+	{"ru", 2, 5, ru.New()},
+	{"ar", 0, 1, ar.New()},
+}
+
 // forms are the categories of the forms of [xplural.Rules.MatchPlural].
 var forms = [...]string{
 	xplural.Other: plural.Other,
@@ -260,6 +273,23 @@ func TestOrdinal(t *testing.T) {
 			expect,
 			strings.ToLower(rule.String()),
 			"%s %d", c.locale, c.n)
+	}
+}
+
+// TestRange ensures that [plural.LocaleRangeFunc]
+// and [locales.Translator.RangePluralRule] select the same categories.
+func TestRange(t *testing.T) {
+	for _, c := range ranges {
+		tag := locale.MustParse(c.locale)
+		cardinal, _ := plural.LocaleFuncs(tag)
+		expect := plural.LocaleRangeFunc(tag)(
+			cardinal(plural.Operands{I: c.start}),
+			cardinal(plural.Operands{I: c.end}))
+		rule := c.translator.RangePluralRule(float64(c.start), 0, float64(c.end), 0)
+		test.RequireEqual(t,
+			expect,
+			strings.ToLower(rule.String()),
+			"%s %d–%d", c.locale, c.start, c.end)
 	}
 }
 
@@ -460,6 +490,33 @@ func BenchmarkOrdinal(b *testing.B) {
 				_, ordinal := plural.LocaleFuncs(locale.MustParse(c.locale))
 				for b.Loop() {
 					_ = ordinal(plural.Operands{I: c.n})
+				}
+			})
+		})
+	}
+}
+
+// BenchmarkRange compares [plural.LocaleRangeFunc], including the cardinal categories
+// of the start and end, with [locales.Translator.RangePluralRule].
+func BenchmarkRange(b *testing.B) {
+	for _, c := range ranges {
+		name := "locale=" + c.locale + "/range=" +
+			strconv.FormatUint(c.start, 10) + "-" + strconv.FormatUint(c.end, 10)
+		b.Run(name, func(b *testing.B) {
+			b.Run("lib=go-playground", func(b *testing.B) {
+				start, end := float64(c.start), float64(c.end)
+				for b.Loop() {
+					_ = c.translator.RangePluralRule(start, 0, end, 0)
+				}
+			})
+			b.Run("lib=cldr", func(b *testing.B) {
+				tag := locale.MustParse(c.locale)
+				cardinal, _ := plural.LocaleFuncs(tag)
+				selectRange := plural.LocaleRangeFunc(tag)
+				for b.Loop() {
+					_ = selectRange(
+						cardinal(plural.Operands{I: c.start}),
+						cardinal(plural.Operands{I: c.end}))
 				}
 			})
 		})

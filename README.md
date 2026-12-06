@@ -19,7 +19,7 @@ This Go module provides locale data generated from the
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, and [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers. |
 | [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, percent and currency [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
 | [ordinal](https://pkg.go.dev/github.com/romshark/cldr/ordinal) | Integers as ordinals in digits by the [rule-based number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) of locales, such as 1st and 1er, also in their genders and cases. |
-| [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules): the plural categories of a locale and the category of a number. |
+| [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules) and [plural ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges): the plural categories of a locale and the category of a number or of a range, such as 1–3. |
 | [unit](https://pkg.go.dev/github.com/romshark/cldr/unit) | Amounts in the [units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) of locales, such as 5 km/h and 5 Kilometer pro Stunde, in their long, short and narrow forms. |
 
 ```go
@@ -54,6 +54,10 @@ fmt.Println(ordinal(plural.Operands{I: 2}))  // two
 
 o, _ := plural.ParseOperands("1.0")
 fmt.Println(cardinal(o)) // other
+
+// 0–1 is other, although 1 is one.
+selectRange := plural.LocaleRangeFunc(locale.MustParse("en"))
+fmt.Println(selectRange(plural.Other, plural.One)) // other
 
 s, _ := number.Decimal(locale.MustParse("de")).Format(1234567.891)
 fmt.Println(s) // 1.234.567,891
@@ -107,7 +111,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Text direction](https://www.unicode.org/reports/tr35/tr35-general.html#Layout_Elements) | ❌ | ❌ | ✅ |
 | [Language matching](https://www.unicode.org/reports/tr35/#LanguageMatching) | ✅ | ❌ | ✅ |
 | [Plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules) | ✅ | ✅ | ✅ |
-| [Plural ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges) | ❌ | ✅ | ❌ |
+| [Plural ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges) | ❌ | ✅ | ✅ |
 | [Decimal and percent formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) | ✅ | ✅ | ✅ |
 | [Scientific notation](https://www.unicode.org/reports/tr35/tr35-numbers.html#Scientific_Notation) | ✅ | ❌ | ❌ |
 | [Currency formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Currency_Formats) | partial* | ✅ | ✅ |
@@ -170,7 +174,7 @@ See [bench](bench/README.md) for more benchmarks and binary sizes.
 The generators under [internal/cmd](internal/cmd) embed the CLDR data
 they generate code from. See
 [genlocale](internal/cmd/genlocale/doc.go) for updating the data of locale identifiers,
-[genplural](internal/cmd/genplural/doc.go) for the plural rules,
+[genplural](internal/cmd/genplural/doc.go) for the plural rules and ranges,
 [gennumber](internal/cmd/gennumber/doc.go) for the number formats,
 [gencurrency](internal/cmd/gencurrency/doc.go) for the currencies,
 [gendatetime](internal/cmd/gendatetime/doc.go) for the date and time formats,
