@@ -1,4 +1,4 @@
-// Package display names locales in the languages of CLDR:
+// Package display names locales in the languages of [CLDR 49]:
 //
 //	en := display.In(locale.MustParse("en"))
 //	en.Name(locale.MustParse("de"))         // German
@@ -10,8 +10,6 @@
 // to capitalize them.
 //
 // The names take about 2.4 MB in a binary.
-//
-// Based on [CLDR 49].
 //
 // [locale display name algorithm]: https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm
 // [CLDR 49]: https://www.unicode.org/cldr/charts/49/by_type/locale_display_names.languages__a-d_.html

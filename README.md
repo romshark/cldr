@@ -15,7 +15,7 @@ This Go module provides locale data generated from the
 | [currency](https://pkg.go.dev/github.com/romshark/cldr/currency) | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency codes, with their fraction digits and their symbols in locales. |
 | [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, with UTC by name and other time zones as offsets from GMT. |
 | [display](https://pkg.go.dev/github.com/romshark/cldr/display) | Locale names, such as Swiss High German for de-CH in English and Schweizer Hochdeutsch in German, following the [locale display name algorithm](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm). |
-| [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales) and [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags), and [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers. |
+| [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, and [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers. |
 | [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, percent and currency [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
 | [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules): the plural categories of a locale and the category of a number. |
 
@@ -38,6 +38,9 @@ for t := locale.MustParse("en-IN"); t != locale.Root; t = t.Parent() {
 
 fmt.Println(locale.MustParse("zh-TW").Maximize())      // zh-Hant-TW
 fmt.Println(locale.MustParse("zh-Hant-TW").Minimize()) // zh-TW
+
+// The likely script, Arab for pa-PK, decides the direction.
+fmt.Println(locale.MustParse("pa-PK").Direction()) // rtl
 
 m := locale.NewMatcher(locale.MustParse("en"), locale.MustParse("es-419"))
 i, _, conf := m.Match(locale.ParseAcceptLanguage("es-AR, en;q=0.8")...)

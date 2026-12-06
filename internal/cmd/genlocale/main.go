@@ -26,11 +26,13 @@ import (
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/parentLocales.json
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/languageMatching.json
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/territoryContainment.json
+// https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/scriptMetadata.json
 // https://github.com/unicode-org/cldr-json/tree/main/cldr-json/cldr-bcp47/bcp47
 // https://github.com/unicode-org/cldr/tree/main/common/validity
 //
 //go:embed aliases.json likelySubtags.json parentLocales.json
-//go:embed languageMatching.json territoryContainment.json bcp47/*.json validity/*.xml
+//go:embed languageMatching.json territoryContainment.json scriptMetadata.json
+//go:embed bcp47/*.json validity/*.xml
 var cldrFS embed.FS
 
 // ModelVersion omits _unicodeVersion, which cldr-json doesn't keep current:
@@ -88,6 +90,18 @@ type ModelParentLocalesData struct {
 		// ParentLocale maps rules to parents, such as nonlikelyScript to root.
 		ParentLocale map[string]string `json:"parentLocale"`
 	} `json:"_localeRules"`
+}
+
+// ModelScriptMetadata maps scripts, such as Latn, to their metadata.
+// It has no version.
+type ModelScriptMetadata struct {
+	ScriptMetadata map[string]ModelScript `json:"scriptMetadata"`
+}
+
+// ModelScript holds the metadata of a script that genlocale uses.
+type ModelScript struct {
+	// RTL is YES for a script written from right to left, NO or UNKNOWN.
+	RTL string `json:"rtl"`
 }
 
 // ModelBCP47 holds a file of cldr-bcp47, which maps the singleton of an extension,
@@ -148,6 +162,7 @@ type data struct {
 	parents     ModelParentLocales
 	matching    ModelLanguageMatching
 	containment ModelTerritoryContainment
+	scripts     ModelScriptMetadata
 	bcp47       []ModelBCP47
 	validity    []gen.ModelValidity
 }
@@ -174,6 +189,10 @@ func read(fsys fs.FS) (*data, error) {
 	}
 	d.containment, err = gen.ReadJSON[ModelTerritoryContainment](
 		fsys, "territoryContainment.json")
+	if err != nil {
+		return nil, err
+	}
+	d.scripts, err = gen.ReadJSON[ModelScriptMetadata](fsys, "scriptMetadata.json")
 	if err != nil {
 		return nil, err
 	}
@@ -251,6 +270,8 @@ type tables struct {
 	parentLocales []parentLocale
 	// matching holds the tables of the language matching.
 	matching *matchTables
+	// rightToLeft holds the scripts written from right to left, sorted.
+	rightToLeft []string
 }
 
 func build(d *data) (*tables, error) {
@@ -293,6 +314,11 @@ func build(d *data) (*tables, error) {
 	}
 	t.matching, err = buildMatching(
 		&d.matching.Supplemental.LanguageMatching.Written, containment)
+	if err != nil {
+		return nil, err
+	}
+	t.rightToLeft, err = buildRightToLeft(
+		d.scripts.ScriptMetadata, t.codes.regularScripts)
 	if err != nil {
 		return nil, err
 	}
@@ -958,6 +984,8 @@ type validCodes struct {
 	// languages, scripts, regions and variants hold the codes of every status,
 	// which TR35 counts as valid subtags of a Unicode language identifier.
 	languages, scripts, regions, variants []string
+	// regularScripts holds the scripts with the status regular.
+	regularScripts []string
 	// subdivisions holds the regular subdivisions, unknownSubdivisions those
 	// with the status unknown, such as uszzzz, and otherSubdivisions those
 	// with another status, such as deprecated. TR35 counts the regular and unknown
@@ -1031,6 +1059,9 @@ func buildValidity(files []gen.ModelValidity) (*validCodes, error) {
 					}
 					seen[id.Type+"-"+c] = true
 					*codes = append(*codes, c)
+					if id.Type == "script" && id.IDStatus == "regular" {
+						v.regularScripts = append(v.regularScripts, c)
+					}
 				}
 			}
 		}
@@ -1041,12 +1072,68 @@ func buildValidity(files []gen.ModelValidity) (*validCodes, error) {
 		}
 	}
 	for _, codes := range [...][]string{
-		v.languages, v.scripts, v.regions, v.variants,
+		v.languages, v.scripts, v.regions, v.variants, v.regularScripts,
 		v.subdivisions, v.unknownSubdivisions, v.otherSubdivisions,
 	} {
 		slices.Sort(codes)
 	}
 	return v, nil
+}
+
+// scriptVariants maps the regular scripts that scriptMetadata.json lacks to scripts
+// written in the same direction, such as Aran (Arabic in Nastaliq style) to Arab.
+// ICU 79 counts Aran and the Syriac variants Syre, Syrj and Syrn as left-to-right.
+var scriptVariants = map[string]string{
+	"Aran": "Arab", "Cyrs": "Cyrl", "Hntl": "Hant", "Hrkt": "Kana", "Latf": "Latn",
+	"Latg": "Latn", "Syre": "Syrc", "Syrj": "Syrc", "Syrn": "Syrc",
+}
+
+// buildRightToLeft returns the scripts that metadata marks as right-to-left
+// and their variants in scriptVariants, sorted. regular holds the regular scripts
+// in lowercase. It fails on an ill-formed script, a direction other than YES, NO
+// and UNKNOWN, and a regular script that neither metadata nor scriptVariants holds.
+func buildRightToLeft(
+	metadata map[string]ModelScript, regular []string,
+) ([]string, error) {
+	rtl := func(script string) (bool, error) {
+		m, ok := metadata[script]
+		switch {
+		case !ok:
+			return false, fmt.Errorf("script %s without metadata", script)
+		case len(script) != 4 || !isAlpha(strings.ToLower(script)):
+			return false, fmt.Errorf("ill-formed script %q", script)
+		case m.RTL == "YES":
+			return true, nil
+		case m.RTL == "NO", m.RTL == "UNKNOWN":
+			return false, nil
+		}
+		return false, fmt.Errorf("script %s with rtl %q", script, m.RTL)
+	}
+	var scripts []string
+	for _, s := range slices.Sorted(maps.Keys(metadata)) {
+		ok, err := rtl(s)
+		if err != nil {
+			return nil, err
+		}
+		if ok {
+			scripts = append(scripts, s)
+		}
+	}
+	for _, s := range regular {
+		s = strings.ToUpper(s[:1]) + s[1:]
+		if _, ok := metadata[s]; ok {
+			continue
+		}
+		ok, err := rtl(cmp.Or(scriptVariants[s], s))
+		if err != nil {
+			return nil, err
+		}
+		if ok {
+			scripts = append(scripts, s)
+		}
+	}
+	slices.Sort(scripts)
+	return scripts, nil
 }
 
 // keyValues holds the values of a key of the u or t extension.
@@ -1401,5 +1488,8 @@ func write(b *bytes.Buffer, pkgName string, t *tables) {
 	writef("}\n")
 
 	writeLikely(b, t.likely)
+	writeCodes("rightToLeftScripts",
+		"// rightToLeftScripts holds the scripts written from right to left.",
+		t.rightToLeft, 1)
 	writeMatching(b, t.matching)
 }

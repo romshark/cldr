@@ -1,4 +1,4 @@
-// Package locale implements the [Unicode locale identifiers] of CLDR,
+// Package locale implements the [Unicode locale identifiers] of [CLDR 49],
 // such as en-US, sr-Latn or de-u-co-phonebk.
 //
 // [Parse] reads a [BCP 47] language tag, such as zh-cmn-TW,
@@ -34,13 +34,15 @@
 //
 //	locale.MustParse("en-IN").Parent() // en-001
 //
+// [Tag.Direction] returns the direction in which a locale is written:
+//
+//	locale.MustParse("he").Direction() // RightToLeft
+//
 // A [Matcher] finds the supported locale that best matches desired ones,
 // such as those of an HTTP header that [ParseAcceptLanguage] parses:
 //
 //	m := locale.NewMatcher(locale.MustParse("en"), locale.MustParse("es-419"))
 //	m.Match(locale.ParseAcceptLanguage("es-AR, en;q=0.8")...) // 1 (es-419), 0, High
-//
-// Based on [CLDR 49].
 //
 // [Unicode locale identifiers]: https://www.unicode.org/reports/tr35/#Unicode_locale_identifier
 // [BCP 47]: https://www.rfc-editor.org/info/bcp47

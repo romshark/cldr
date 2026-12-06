@@ -1,6 +1,6 @@
 // Genlocale generates the tables that package locale uses to canonicalize
 // Unicode locale identifiers according to [Annex C] of TR35, to validate them,
-// to add their likely subtags and to match them.
+// to add their likely subtags, to match them and to tell their text direction.
 //
 // Package locale runs it with go generate:
 //
@@ -20,6 +20,8 @@
 //   - languageMatching.json, from the same folder, holds the language matching.
 //   - territoryContainment.json, from the same folder, holds the regions
 //     that macroregions, such as 419, contain.
+//   - scriptMetadata.json, from cldr-core, holds the direction of scripts.
+//     It has no CLDR version to check.
 //   - bcp47/*.json, from cldr-bcp47/bcp47, hold the keys of the u and t extensions
 //     and their values, with the aliases of the values.
 //
@@ -89,6 +91,14 @@
 //     and VI, in one partition. A macroregion, such as 419, spans several.
 //   - paradigmLocales holds the paradigm locales, which win ties.
 //
+// And the table of [Tag.Direction]:
+//
+//   - rightToLeftScripts holds the scripts that scriptMetadata.json marks
+//     as right-to-left. A regular script that the file lacks, such as Aran
+//     (Arabic in Nastaliq style), takes the direction of the script it varies,
+//     Arab, so Aran and the Syriac variants Syre, Syrj and Syrn are right-to-left.
+//     ICU 79 counts them as left-to-right.
+//
 // Genlocale fails on data that package locale can't handle: data that Annex C
 // doesn't specify, such as a language alias with more than one replacement;
 // a key with a preferred key or an alias that is a well-formed key, because
@@ -96,8 +106,9 @@
 // or idStatus that TR35 doesn't define; a parent locale rule other than
 // nonlikelyScript; parents in a cycle; likely subtags without a script or region;
 // regions in a cycle or outside 001; matching rules out of the order that TR35
-// expects, misplaced wildcards and macroregions in rules; and an ill-formed code,
-// type name or variable. A failure keeps the old locale_gen.go.
+// expects, misplaced wildcards and macroregions in rules; a regular script
+// without a direction; and an ill-formed code, type name or variable.
+// A failure keeps the old locale_gen.go.
 //
 // # Tests
 //
@@ -133,5 +144,6 @@
 // [Tag.Parent]: https://pkg.go.dev/github.com/romshark/cldr/locale#Tag.Parent
 // [Tag.Maximize]: https://pkg.go.dev/github.com/romshark/cldr/locale#Tag.Maximize
 // [Matcher]: https://pkg.go.dev/github.com/romshark/cldr/locale#Matcher
+// [Tag.Direction]: https://pkg.go.dev/github.com/romshark/cldr/locale#Tag.Direction
 // [ICU]: https://github.com/unicode-org/icu
 package main

@@ -63,6 +63,17 @@ func ExampleTag_Parent() {
 	// es
 }
 
+func ExampleTag_Direction() {
+	for _, s := range []string{"en", "ar", "pa", "pa-PK"} {
+		fmt.Printf("<p lang=%q dir=%q>\n", s, locale.MustParse(s).Direction())
+	}
+	// Output:
+	// <p lang="en" dir="ltr">
+	// <p lang="ar" dir="rtl">
+	// <p lang="pa" dir="ltr">
+	// <p lang="pa-PK" dir="rtl">
+}
+
 func ExampleParseAcceptLanguage() {
 	fmt.Println(locale.ParseAcceptLanguage("fr;q=0.9, fr-CH, en;q=0.8, *;q=0.5, de;q=0"))
 	// Output:

@@ -35,6 +35,7 @@ func TestGenerateErrData(t *testing.T) {
 	file := func(s string) *fstest.MapFile { return &fstest.MapFile{Data: []byte(s)} }
 	const version = `{"supplemental": {"version": {"_cldrVersion": "49"}}}`
 	const version48 = `{"supplemental": {"version": {"_cldrVersion": "48"}}}`
+	const scripts = `{"scriptMetadata": {"Latn": {"rtl": "NO"}}}`
 	f := func(t *testing.T, name, data, expect string) {
 		t.Helper()
 		fsys := fstest.MapFS{
@@ -43,6 +44,7 @@ func TestGenerateErrData(t *testing.T) {
 			"parentLocales.json":        file(minimalParentLocales),
 			"languageMatching.json":     file(minimalLanguageMatching),
 			"territoryContainment.json": file(version),
+			"scriptMetadata.json":       file(scripts),
 			"bcp47/calendar.json":       file("{}"),
 			"validity/language.xml":     file(minimalValidity),
 		}
@@ -81,6 +83,9 @@ func TestGenerateErrData(t *testing.T) {
 	f(t, "territoryContainment.json", "{", "territoryContainment.json: unexpected end")
 	f(t, "territoryContainment.json", version48,
 		"aliases.json of CLDR 49, territoryContainment.json of CLDR 48")
+	f(t, "scriptMetadata.json", "", "open scriptMetadata.json")
+	f(t, "scriptMetadata.json", "{", "scriptMetadata.json: unexpected end")
+	f(t, "scriptMetadata.json", "{}", "script Latn without metadata")
 	f(t, "bcp47/calendar.json", "{", "bcp47/calendar.json: unexpected end")
 	f(t, "bcp47/a.json/b", "{}", "bcp47/a.json")
 	f(t, "validity/language.xml", "<", "validity/language.xml: XML syntax error")
@@ -125,6 +130,7 @@ func TestBuildErr(t *testing.T) {
 		likely, parents map[string]string
 		matches         []ModelLanguageMatch
 		containment     map[string]ModelGroup
+		scripts         map[string]ModelScript
 		bcp47, validity string
 	}
 	f := func(t *testing.T, in input, expect string) {
@@ -134,6 +140,7 @@ func TestBuildErr(t *testing.T) {
 			bcp47:    []ModelBCP47{bcp47(t, cmp.Or(in.bcp47, "{}"))},
 			validity: []gen.ModelValidity{v},
 		}
+		d.scripts.ScriptMetadata = in.scripts
 		d.aliases.Supplemental.Metadata.Alias = in.aliases
 		d.likely.Supplemental.LikelySubtags = in.likely
 		d.parents.Supplemental.ParentLocales = parentLocalesData(in.parents)
@@ -166,6 +173,8 @@ func TestBuildErr(t *testing.T) {
 		"territory containment of 001 in a cycle")
 	f(t, input{matches: defaultMatches[:2]},
 		"language matches without the default rule *_*_*")
+	f(t, input{scripts: map[string]ModelScript{"Latn": {RTL: "maybe"}}},
+		`script Latn with rtl "maybe"`)
 }
 
 // TestParseLanguageID ensures that parseLanguageID accepts only well-formed identifiers.
@@ -591,6 +600,7 @@ func TestBuildValidity(t *testing.T) {
 		scripts:             []string{"adlm", "latf", "latg", "qaaq"},
 		regions:             []string{"001", "002", "eu", "su"},
 		variants:            []string{"1994", "fonipa"},
+		regularScripts:      []string{"adlm", "latf", "latg"},
 		subdivisions:        []string{"usca", "ustx"},
 		unknownSubdivisions: []string{"uszzzz"},
 		otherSubdivisions:   []string{"cz110", "cz111"},
@@ -628,6 +638,37 @@ func TestBuildValidityErr(t *testing.T) {
 </idValidity></supplementalData>`)
 	_, err := buildValidity([]gen.ModelValidity{v})
 	test.RequireErr(t, err)
+}
+
+// TestBuildRightToLeft ensures that buildRightToLeft keeps the right-to-left scripts
+// and their variants.
+func TestBuildRightToLeft(t *testing.T) {
+	scripts, err := buildRightToLeft(map[string]ModelScript{
+		"Arab": {RTL: "YES"},
+		"Latn": {RTL: "NO"},
+		"Syrc": {RTL: "YES"},
+		"Zzzz": {RTL: "UNKNOWN"},
+	}, []string{"arab", "aran", "latf", "latn", "syre"})
+	test.RequireNoErr(t, err)
+	test.RequireDeepEqual(t, []string{"Arab", "Aran", "Syrc", "Syre"}, scripts)
+}
+
+// TestBuildRightToLeftErr ensures that buildRightToLeft fails on unknown
+// or ill-formed data and on regular scripts without metadata.
+func TestBuildRightToLeftErr(t *testing.T) {
+	f := func(
+		t *testing.T, metadata map[string]ModelScript, regular []string, expect string,
+	) {
+		t.Helper()
+		_, err := buildRightToLeft(metadata, regular)
+		test.RequireErrContains(t, err, expect)
+	}
+	f(t, map[string]ModelScript{"Arab": {RTL: "yes"}}, nil, `script Arab with rtl "yes"`)
+	f(t, map[string]ModelScript{"Ara": {RTL: "YES"}}, nil, `ill-formed script "Ara"`)
+	f(t, map[string]ModelScript{"Ara1": {RTL: "YES"}}, nil, `ill-formed script "Ara1"`)
+	f(t, nil, []string{"adlm"}, "script Adlm without metadata")
+	// The script of a variant lacks metadata.
+	f(t, nil, []string{"aran"}, "script Arab without metadata")
 }
 
 // TestBuildKeys ensures that buildKeys reads the value types and type names.

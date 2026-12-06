@@ -10047,6 +10047,12 @@ var likelySubtags = table{keyWidth: 10, width: 20, records: "" +
 	"zh     US zh HantUS zh     VN zh HantVN zh Bopo   zh BopoTW zh Hanb   zh HanbTW " +
 	"zh Hant   zh HantTW "}
 
+// rightToLeftScripts holds the scripts written from right to left.
+var rightToLeftScripts = codeSet{width: 4, upper: 1, codes: "" +
+	"AdlmArabAranArmiAvstChrsCprtElymGaraHatrHebrHungKharLydiMandManiMendMercMeroNarb" +
+	"NbatNkooOrkhOugrPalmPhliPhlpPhnxPrtiRohgSamrSarbSidtSogdSogoSyrcSyreSyrjSyrnThaa" +
+	"Yezi"}
+
 // The distances of the default matching rules *, *_* and *_*_*.
 const (
 	defaultLanguageDistance = 80
