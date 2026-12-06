@@ -21,6 +21,7 @@ import (
 	"github.com/go-playground/locales/ja"
 	"github.com/go-playground/locales/pl"
 	"github.com/go-playground/locales/ru"
+	xcollate "golang.org/x/text/collate"
 	xcurrency "golang.org/x/text/currency"
 	xplural "golang.org/x/text/feature/plural"
 	"golang.org/x/text/language"
@@ -29,6 +30,7 @@ import (
 	xnumber "golang.org/x/text/number"
 
 	"github.com/romshark/cldr/bench/size"
+	"github.com/romshark/cldr/collate"
 	"github.com/romshark/cldr/currency"
 	"github.com/romshark/cldr/datetime"
 	"github.com/romshark/cldr/display"
@@ -172,6 +174,16 @@ var names = [...]string{"de", "de-CH", "fr-BE"}
 // only the language, such as français for fr-BE.
 var selfNames = [...]string{"de", "de-CH"}
 
+// comparisons are strings that x/text and cldr order alike in locales: by case,
+// by accents, by script, and by their last letters after a long common prefix.
+var comparisons = [...]struct{ locale, a, b string }{
+	{"en", "apple", "Apple"},
+	{"de", "Müller", "Mueller"},
+	{"ja", "がっこう", "カタカナ"},
+	{"zh", "中文", "漢字"},
+	{"en", "The quick brown fox jumps", "The quick brown fox jumped"},
+}
+
 // instant is the time that the date and time tests and benchmarks write.
 var instant = time.Date(2026, time.December, 5, 15, 4, 5, 0, time.UTC)
 
@@ -306,6 +318,17 @@ func TestName(t *testing.T) {
 			xdisplay.Self.Name(language.MustParse(s)),
 			display.Self(locale.MustParse(s)),
 			s)
+	}
+}
+
+// TestCompare ensures that [collate.Collator.Compare] and
+// [xcollate.Collator.CompareString] order the comparisons alike.
+func TestCompare(t *testing.T) {
+	for _, c := range comparisons {
+		x := xcollate.New(language.MustParse(c.locale))
+		l := collate.New(locale.MustParse(c.locale))
+		test.RequireEqual(t, x.CompareString(c.a, c.b), l.Compare(c.a, c.b),
+			"%s: %q, %q", c.locale, c.a, c.b)
 	}
 }
 
@@ -559,6 +582,53 @@ func BenchmarkSelf(b *testing.B) {
 	}
 }
 
+// BenchmarkCompare compares [collate.Collator.Compare]
+// with [xcollate.Collator.CompareString].
+func BenchmarkCompare(b *testing.B) {
+	var result int
+	for _, c := range comparisons {
+		b.Run("locale="+c.locale+"/a="+c.a, func(b *testing.B) {
+			b.Run("lib=x-text", func(b *testing.B) {
+				x := xcollate.New(language.MustParse(c.locale))
+				for b.Loop() {
+					result = x.CompareString(c.a, c.b)
+				}
+			})
+			b.Run("lib=cldr", func(b *testing.B) {
+				l := collate.New(locale.MustParse(c.locale))
+				for b.Loop() {
+					result = l.Compare(c.a, c.b)
+				}
+			})
+		})
+	}
+	_ = result
+}
+
+// BenchmarkKey compares [collate.Collator.Key]
+// with [xcollate.Collator.KeyFromString].
+func BenchmarkKey(b *testing.B) {
+	var key []byte
+	for _, c := range comparisons {
+		b.Run("locale="+c.locale+"/s="+c.a, func(b *testing.B) {
+			b.Run("lib=x-text", func(b *testing.B) {
+				x := xcollate.New(language.MustParse(c.locale))
+				var buf xcollate.Buffer
+				for b.Loop() {
+					buf.Reset()
+					key = x.KeyFromString(&buf, c.a)
+				}
+			})
+			b.Run("lib=cldr", func(b *testing.B) {
+				l := collate.New(locale.MustParse(c.locale))
+				for b.Loop() {
+					key = l.Key(key[:0], c.a)
+				}
+			})
+		})
+	}
+}
+
 // sizeTasks are the folders of package size, with the libraries that have
 // a program there and the input that binarySize passes after each locale, if any.
 // go-playground can't name or match locales, and x/text has no date formats.
@@ -570,6 +640,7 @@ var sizeTasks = [...]struct {
 	{"numbers", []string{"x-text", "go-playground", "cldr"}, "1234567.891"},
 	{"dates", []string{"go-playground", "cldr"}, "2026-12-05T15:04:05Z"},
 	{"names", []string{"x-text", "cldr"}, "fr-BE"},
+	{"sort", []string{"x-text", "cldr"}, "zebra Müller Mueller Muller Zürich"},
 	// The programs of match take the locale as the header.
 	{"match", []string{"x-text", "cldr"}, ""},
 }

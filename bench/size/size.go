@@ -7,6 +7,7 @@
 //   - dates writes a time in the full, long, medium and short date and time formats.
 //   - names writes the name of a tag.
 //   - match finds the locale that best matches an Accept-Language header.
+//   - sort writes words in the collation order of a locale.
 //
 // For example:
 //
@@ -14,6 +15,7 @@
 //	go run ./size/dates/go-playground de 2026-12-05T15:04:05Z
 //	go run ./size/names/x-text de fr-BE
 //	go run ./size/match/cldr "de-CH, en;q=0.8"
+//	go run ./size/sort/x-text de "zebra Müller Mueller"
 package size
 
 // Locales are 20 common locales.

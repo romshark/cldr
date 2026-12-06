@@ -12,6 +12,7 @@ This Go module provides locale data generated from the
 
 | Package | Provides |
 |:-|:-|
+| [collate](https://pkg.go.dev/github.com/romshark/cldr/collate) | Comparison and sort keys of strings in the [collation order](https://www.unicode.org/reports/tr35/tr35-collation.html) of locales, as ICU sorts them, with their collation types, such as the phonebook order of German, and settings, such as numeric order. |
 | [currency](https://pkg.go.dev/github.com/romshark/cldr/currency) | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency codes, with their fraction digits and their symbols in locales. |
 | [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, and those that [skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) such as yMMMd select as ICU does, with UTC by name and other time zones as [offsets from GMT](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology). |
 | [display](https://pkg.go.dev/github.com/romshark/cldr/display) | Locale names, such as Swiss High German for de-CH in English and Schweizer Hochdeutsch in German, following the [locale display name algorithm](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm). |
@@ -85,6 +86,10 @@ fmt.Println(s) // 2,5 Tage
 en := display.In(locale.MustParse("en"))
 fmt.Println(en.Name(locale.MustParse("fr-BE")))      // French (Belgium)
 fmt.Println(display.Self(locale.MustParse("de-CH"))) // Schweizer Hochdeutsch
+
+words := []string{"ångström", "zebra", "apple"}
+slices.SortFunc(words, collate.New(locale.MustParse("sv")).Compare)
+fmt.Println(words) // [apple zebra ångström]
 ```
 
 ## Features
@@ -116,7 +121,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Locale display names](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm) | ✅ | ❌ | ✅ |
 | [Units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) | ❌ | ❌ | ✅ |
 | [Ordinals in digits](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) | ❌ | ❌ | ✅ |
-| [Collation](https://www.unicode.org/reports/tr35/tr35-collation.html) | ✅ | ❌ | ❌ |
+| [Collation](https://www.unicode.org/reports/tr35/tr35-collation.html) | ✅ | ❌ | ✅ |
 
 \* Partial support:
 
@@ -156,6 +161,7 @@ on an Apple M4 Pro with Go 1.27.4:
 | Format a time in the full time format of German | | 37 ns, 1 alloc | 31 ns, 1 alloc |
 | Name `fr-BE` in English | 155 ns, 3 allocs | | 56 ns, 1 alloc |
 | Name `de-CH` in itself | 112 ns, 0 allocs | | 41 ns, 0 allocs |
+| Compare `Müller` and `Mueller` in German | 109 ns, 1 alloc | | 52 ns, 0 allocs |
 
 See [bench](bench/README.md) for more benchmarks and binary sizes.
 
@@ -169,5 +175,6 @@ they generate code from. See
 [gencurrency](internal/cmd/gencurrency/doc.go) for the currencies,
 [gendatetime](internal/cmd/gendatetime/doc.go) for the date and time formats,
 [gendisplay](internal/cmd/gendisplay/doc.go) for the locale names,
-[genunit](internal/cmd/genunit/doc.go) for the units and
-[genordinal](internal/cmd/genordinal/doc.go) for the ordinals.
+[genunit](internal/cmd/genunit/doc.go) for the units,
+[genordinal](internal/cmd/genordinal/doc.go) for the ordinals and
+[gencollate](internal/cmd/gencollate/doc.go) for the collations.

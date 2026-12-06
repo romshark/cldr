@@ -49,11 +49,22 @@ or size. See [bench_test.go](bench_test.go) for how to run them.
 | Name `fr-BE` in English | 155 ns (+177%), 3 allocs | | 56 ns, 1 alloc |
 | Name `de` in itself | 62 ns (+158%), 0 allocs | | 24 ns, 0 allocs |
 | Name `de-CH` in itself | 112 ns (+173%), 0 allocs | | 41 ns, 0 allocs |
+| Compare `apple` and `Apple` in English | 221 ns (+179%), 2 allocs | | 79 ns, 0 allocs |
+| Compare `Müller` and `Mueller` in German | 109 ns (+108%), 1 alloc | | 52 ns, 0 allocs |
+| Compare `がっこう` and `カタカナ` in Japanese | 288 ns (+480%), 4 allocs | | 50 ns, 0 allocs |
+| Compare `中文` and `漢字` in Chinese | 20 ns (-20%), 0 allocs | | 25 ns, 0 allocs |
+| Compare `The quick brown fox jumps` and `…jumped` in English | 393 ns (+795%), 0 allocs | | 44 ns, 0 allocs |
+| Sort key of `apple` in English | 135 ns (+63%), 1 alloc | | 83 ns, 0 allocs |
+| Sort key of `Müller` in German | 201 ns (+92%), 2 allocs | | 105 ns, 0 allocs |
+| Sort key of `がっこう` in Japanese | 299 ns (+222%), 4 allocs | | 93 ns, 0 allocs |
+| Sort key of `中文` in Chinese | 36 ns (-30%), 0 allocs | | 51 ns, 0 allocs |
+| Sort key of `The quick brown fox jumps` in English | 346 ns (+16%), 0 allocs | | 299 ns, 0 allocs |
 
-The formats are looked up and the matchers built before the timing: `number.Currency`
-takes another 26 ns to look up the format and symbol, `datetime.Date` and
-`datetime.Time` 10 ns, and `locale.NewMatcher` 19 µs for the 20 locales,
-as long as x/text.
+The formats are looked up and the matchers and collators built before the timing:
+`number.Currency` takes another 26 ns to look up the format and symbol,
+`datetime.Date` and `datetime.Time` 10 ns, `locale.NewMatcher` 19 µs for the
+20 locales, as long as x/text, and `collate.New` 120 ns, where x/text takes 620 ns
+and 2 allocs.
 x/text puts the currency symbol first in every locale, as in € 1.234.567,89.
 In UTC, go-playground writes 15:04:05 UTC in every locale, where cldr writes
 15:04:05 Koordinierte Weltzeit in German.
@@ -69,6 +80,7 @@ that can:
 | Format dates and times in their 4 lengths | | 3.15 MB (+5%) | 2.99 MB |
 | Name locales | 5.10 MB (±0%) | | 5.12 MB |
 | Match Accept-Language headers | 2.77 MB (-2%) | | 2.83 MB |
+| Sort words | 4.27 MB (-12%) | | 4.85 MB |
 
 Go's runtime and fmt take about 2.4 MB of each. go-playground links only the 20
 locales, which need a package each. x/text has 261 locales from CLDR 32,
