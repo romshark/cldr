@@ -92,7 +92,7 @@ fmt.Println(display.Self(locale.MustParse("de-CH"))) // Schweizer Hochdeutsch
 Compared with [x/text](https://pkg.go.dev/golang.org/x/text)
 and [go-playground/locales](https://github.com/go-playground/locales):
 
-| Feature | x/text | go-playground | cldr |
+| Feature | x/text | go-playground | romshark/cldr |
 |:-|:-:|:-:|:-:|
 | [Parse language tags](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier) | ✅ | ❌ | ✅ |
 | [Replace aliases](https://www.unicode.org/reports/tr35/#LocaleId_Canonicalization) | partial* | ❌ | ✅ |
