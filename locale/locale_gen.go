@@ -2655,7 +2655,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x44e, 0x3683},  // abn-Latn-NG
 	{0x44f, 0x3683},  // abo-Latn-NG
 	{0x450, 0x3690},  // abp-Latn-PH
-	{0x451, 0x149b},  // abq-Cyrl-RU
+	{0x451, 0x949b},  // abq-Cyrl-RU
 	{0x452, 0x3640},  // abr-Latn-GH
 	{0x453, 0x3650},  // abs-Latn-ID
 	{0x454, 0x368f},  // abt-Latn-PG
@@ -2954,7 +2954,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x634, 0x3697},  // aqt-Latn-PY
 	{0x63a, 0x3616},  // aqz-Latn-BR
 	{0x640, 0x232},   // ar-Arab-EG
-	{0x643, 0x356},   // arc-Armi-IR
+	{0x643, 0x8356},  // arc-Armi-IR
 	{0x644, 0x3609},  // ard-Latn-AU
 	{0x645, 0x3609},  // are-Latn-AU
 	{0x648, 0x3626},  // arh-Latn-CO
@@ -3097,7 +3097,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x734, 0x3690},  // ayt-Latn-PH
 	{0x735, 0x3683},  // ayu-Latn-NG
 	{0x73a, 0x3650},  // ayz-Latn-ID
-	{0x740, 0x360a},  // az-Latn-AZ
+	{0x740, 0xb60a},  // az-Latn-AZ
 	{0x742, 0x256},   // azb-Arab-IR
 	{0x744, 0x367c},  // azd-Latn-MX
 	{0x747, 0x367c},  // azg-Latn-MX
@@ -3118,7 +3118,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x82c, 0x291},   // bal-Arab-PK
 	{0x82e, 0x3650},  // ban-Latn-ID
 	{0x82f, 0x3626},  // bao-Latn-CO
-	{0x830, 0x1587},  // bap-Deva-NP
+	{0x830, 0x9587},  // bap-Deva-NP
 	{0x832, 0x3608},  // bar-Latn-AT
 	{0x833, 0x3624},  // bas-Latn-CM
 	{0x835, 0x3683},  // bau-Latn-NG
@@ -3973,7 +3973,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0xe95, 0x367c},  // ctu-Latn-MX
 	{0xe99, 0x6854},  // cty-Taml-IN
 	{0xe9a, 0x367c},  // ctz-Latn-MX
-	{0xea0, 0x149b},  // cu-Cyrl-RU
+	{0xea0, 0x949b},  // cu-Cyrl-RU
 	{0xea1, 0x36c5},  // cua-Latn-VN
 	{0xea2, 0x3626},  // cub-Latn-CO
 	{0xea3, 0x367c},  // cuc-Latn-MX
@@ -4338,7 +4338,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x15b7, 0x3650}, // emw-Latn-ID
 	{0x15b8, 0x363a}, // emx-Latn-FR
 	{0x15ba, 0x3624}, // emz-Latn-CM
-	{0x15c0, 0x36bf}, // en-Latn-US
+	{0x15c0, 0xb6bf}, // en-Latn-US
 	{0x15c1, 0x368f}, // ena-Latn-PG
 	{0x15c2, 0x365d}, // enb-Latn-KE
 	{0x15c3, 0x36c5}, // enc-Latn-VN
@@ -4419,7 +4419,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x183a, 0x256},  // faz-Arab-IR
 	{0x184c, 0x3690}, // fbl-Latn-PH
 	{0x18b2, 0x36a9}, // fer-Latn-SS
-	{0x18c0, 0x36a6}, // ff-Latn-SN
+	{0x18c0, 0xb6a6}, // ff-Latn-SN
 	{0x18c9, 0x368f}, // ffi-Latn-PG
 	{0x18cd, 0x3673}, // ffm-Latn-ML
 	{0x18f2, 0x36af}, // fgr-Latn-TD
@@ -4800,7 +4800,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x1f41, 0x36a0}, // gza-Latn-SD
 	{0x1f49, 0x256},  // gzi-Arab-IR
 	{0x1f4e, 0x3650}, // gzn-Latn-ID
-	{0x2020, 0x3683}, // ha-Latn-NG
+	{0x2020, 0xb683}, // ha-Latn-NG
 	{0x2021, 0x36bf}, // haa-Latn-US
 	{0x2023, 0x256},  // hac-Arab-IR
 	{0x2024, 0x3650}, // had-Latn-ID
@@ -4809,7 +4809,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x2028, 0x368f}, // hah-Latn-PG
 	{0x2029, 0x361c}, // hai-Latn-CA
 	{0x202a, 0x3654}, // haj-Latn-IN
-	{0x202b, 0x2225}, // hak-Hans-CN
+	{0x202b, 0xa225}, // hak-Hans-CN
 	{0x202c, 0x36c5}, // hal-Latn-VN
 	{0x202d, 0x368f}, // ham-Latn-PG
 	{0x202e, 0x36bc}, // han-Latn-TZ
@@ -4890,7 +4890,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x21c7, 0x3606}, // hng-Latn-AO
 	{0x21c8, 0x3619}, // hnh-Latn-BW
 	{0x21c9, 0x3625}, // hni-Latn-CN
-	{0x21ca, 0x26bf}, // hnj-Hmnp-US
+	{0x21ca, 0xa6bf}, // hnj-Hmnp-US
 	{0x21cd, 0x2225}, // hnm-Hans-CN
 	{0x21ce, 0x3690}, // hnn-Latn-PH
 	{0x21cf, 0x291},  // hno-Arab-PK
@@ -5484,7 +5484,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x2d58, 0x368f}, // kjx-Latn-PG
 	{0x2d59, 0x368f}, // kjy-Latn-PG
 	{0x2d5a, 0x6f18}, // kjz-Tibt-BT
-	{0x2d60, 0x1464}, // kk-Cyrl-KZ
+	{0x2d60, 0x9464}, // kk-Cyrl-KZ
 	{0x2d61, 0x3683}, // kka-Latn-NG
 	{0x2d62, 0x3650}, // kkb-Latn-ID
 	{0x2d63, 0x368f}, // kkc-Latn-PG
@@ -5731,7 +5731,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x2e98, 0x3616}, // ktx-Latn-BR
 	{0x2e99, 0x361d}, // kty-Latn-CD
 	{0x2e9a, 0x367f}, // ktz-Latn-NA
-	{0x2ea0, 0x36b8}, // ku-Latn-TR
+	{0x2ea0, 0xb6b8}, // ku-Latn-TR
 	{0x2ea2, 0x3683}, // kub-Latn-NG
 	{0x2ea3, 0x3650}, // kuc-Latn-ID
 	{0x2ea4, 0x368f}, // kud-Latn-PG
@@ -5826,7 +5826,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x2f18, 0x361f}, // kxx-Latn-CG
 	{0x2f19, 0x36c5}, // kxy-Latn-VN
 	{0x2f1a, 0x368f}, // kxz-Latn-PG
-	{0x2f20, 0x145e}, // ky-Cyrl-KG
+	{0x2f20, 0x945e}, // ky-Cyrl-KG
 	{0x2f21, 0x36bc}, // kya-Latn-TZ
 	{0x2f22, 0x3690}, // kyb-Latn-PH
 	{0x2f23, 0x368f}, // kyc-Latn-PG
@@ -5996,7 +5996,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x3123, 0x3625}, // lic-Latn-CN
 	{0x3124, 0x368f}, // lid-Latn-PG
 	{0x3125, 0x361d}, // lie-Latn-CD
-	{0x3126, 0x1587}, // lif-Deva-NP
+	{0x3126, 0x9587}, // lif-Deva-NP
 	{0x3127, 0x3640}, // lig-Latn-GH
 	{0x3128, 0x368f}, // lih-Latn-PG
 	{0x312a, 0x3658}, // lij-Latn-IT
@@ -6195,7 +6195,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x3348, 0x2325}, // lzh-Hant-CN
 	{0x334c, 0x36c6}, // lzl-Latn-VU
 	{0x334e, 0x3674}, // lzn-Latn-MM
-	{0x335a, 0x36b8}, // lzz-Latn-TR
+	{0x335a, 0xb6b8}, // lzz-Latn-TR
 	{0x3421, 0x367c}, // maa-Latn-MX
 	{0x3422, 0x367c}, // mab-Latn-MX
 	{0x3424, 0x3650}, // mad-Latn-ID
@@ -6206,7 +6206,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x342a, 0x367c}, // maj-Latn-MX
 	{0x342b, 0x3650}, // mak-Latn-ID
 	{0x342d, 0x3647}, // mam-Latn-GT
-	{0x342e, 0x3642}, // man-Latn-GM
+	{0x342e, 0xb642}, // man-Latn-GM
 	{0x3431, 0x367c}, // maq-Latn-MX
 	{0x3433, 0x365d}, // mas-Latn-KE
 	{0x3434, 0x367c}, // mat-Latn-MX
@@ -6310,7 +6310,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x34b5, 0x368f}, // meu-Latn-PG
 	{0x34b6, 0x3669}, // mev-Latn-LR
 	{0x34b7, 0x3683}, // mew-Latn-NG
-	{0x34b9, 0x22f},  // mey-Arab-DZ
+	{0x34b9, 0x822f}, // mey-Arab-DZ
 	{0x34ba, 0x36bf}, // mez-Latn-US
 	{0x34c1, 0x2b1},  // mfa-Arab-TH
 	{0x34c2, 0x3650}, // mfb-Latn-ID
@@ -6500,7 +6500,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x35b8, 0x368f}, // mmx-Latn-PG
 	{0x35b9, 0x36af}, // mmy-Latn-TD
 	{0x35ba, 0x361d}, // mmz-Latn-CD
-	{0x35c0, 0x1475}, // mn-Cyrl-MN
+	{0x35c0, 0x9475}, // mn-Cyrl-MN
 	{0x35c1, 0x368f}, // mna-Latn-PG
 	{0x35c2, 0x3650}, // mnb-Latn-ID
 	{0x35c3, 0x4425}, // mnc-Mong-CN
@@ -6621,7 +6621,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x3658, 0x3650}, // mrx-Latn-ID
 	{0x3659, 0x3690}, // mry-Latn-PH
 	{0x365a, 0x3650}, // mrz-Latn-ID
-	{0x3660, 0x367d}, // ms-Latn-MY
+	{0x3660, 0xb67d}, // ms-Latn-MY
 	{0x3662, 0x3690}, // msb-Latn-PH
 	{0x3663, 0x3643}, // msc-Latn-GN
 	{0x3665, 0x36af}, // mse-Latn-TD
@@ -6813,7 +6813,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x382b, 0x368f}, // nak-Latn-PG
 	{0x382c, 0x368f}, // nal-Latn-PG
 	{0x382d, 0x3609}, // nam-Latn-AU
-	{0x382e, 0x2225}, // nan-Hans-CN
+	{0x382e, 0xa225}, // nan-Hans-CN
 	{0x382f, 0x1587}, // nao-Deva-NP
 	{0x3830, 0x3658}, // nap-Latn-IT
 	{0x3831, 0x367f}, // naq-Latn-NA
@@ -7436,7 +7436,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x3f2d, 0x3616}, // oym-Latn-BR
 	{0x3f39, 0x368f}, // oyy-Latn-PG
 	{0x3f4d, 0x3624}, // ozm-Latn-CM
-	{0x4020, 0x1f54}, // pa-Guru-IN
+	{0x4020, 0x9f54}, // pa-Guru-IN
 	{0x4022, 0x3616}, // pab-Latn-BR
 	{0x4023, 0x36c5}, // pac-Latn-VN
 	{0x4024, 0x3616}, // pad-Latn-BR
@@ -7446,7 +7446,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x4028, 0x3616}, // pah-Latn-BR
 	{0x4029, 0x3683}, // pai-Latn-NG
 	{0x402b, 0x3616}, // pak-Latn-BR
-	{0x402c, 0x5256}, // pal-Phli-IR
+	{0x402c, 0xd256}, // pal-Phli-IR
 	{0x402d, 0x3690}, // pam-Latn-PH
 	{0x402f, 0x36bf}, // pao-Latn-US
 	{0x4030, 0x362a}, // pap-Latn-CW
@@ -7540,7 +7540,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x4115, 0x6eb1}, // phu-Thai-TH
 	{0x4116, 0x202},  // phv-Arab-AF
 	{0x4117, 0x1587}, // phw-Deva-NP
-	{0x4120, 0x363c}, // pi-Latn-GB
+	{0x4120, 0xb63c}, // pi-Latn-GB
 	{0x4121, 0x367c}, // pia-Latn-MX
 	{0x4122, 0x368d}, // pib-Latn-PE
 	{0x4123, 0x363b}, // pic-Latn-GA
@@ -7629,7 +7629,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x41d1, 0x360f}, // pnq-Latn-BF
 	{0x41d2, 0x368f}, // pnr-Latn-PG
 	{0x41d3, 0x3650}, // pns-Latn-ID
-	{0x41d4, 0x1d46}, // pnt-Grek-GR
+	{0x41d4, 0x9d46}, // pnt-Grek-GR
 	{0x41d6, 0x3609}, // pnv-Latn-AU
 	{0x41d7, 0x3609}, // pnw-Latn-AU
 	{0x41d8, 0x3365}, // pnx-Laoo-LA
@@ -8007,7 +8007,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x4c76, 0x3683}, // scv-Latn-NG
 	{0x4c77, 0x3683}, // scw-Latn-NG
 	{0x4c78, 0x1d58}, // scx-Grek-IT
-	{0x4c80, 0x291},  // sd-Arab-PK
+	{0x4c80, 0x8291}, // sd-Arab-PK
 	{0x4c81, 0x3650}, // sda-Latn-ID
 	{0x4c82, 0x255},  // sdb-Arab-IQ
 	{0x4c83, 0x3658}, // sdc-Latn-IT
@@ -8261,7 +8261,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x4e31, 0x3365}, // sqq-Laoo-LA
 	{0x4e34, 0x2ca},  // sqt-Arab-YE
 	{0x4e35, 0x361c}, // squ-Latn-CA
-	{0x4e40, 0x149a}, // sr-Cyrl-RS
+	{0x4e40, 0x949a}, // sr-Cyrl-RS
 	{0x4e41, 0x368f}, // sra-Latn-PG
 	{0x4e42, 0x6154}, // srb-Sora-IN
 	{0x4e45, 0x3650}, // sre-Latn-ID
@@ -8325,7 +8325,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x4e92, 0x361c}, // str-Latn-CA
 	{0x4e93, 0x202},  // sts-Arab-AF
 	{0x4e94, 0x36c5}, // stt-Latn-VN
-	{0x4e95, 0x3274}, // stu-Lana-MM
+	{0x4e95, 0xb274}, // stu-Lana-MM
 	{0x4e96, 0x1835}, // stv-Ethi-ET
 	{0x4e97, 0x3638}, // stw-Latn-FM
 	{0x4e99, 0x149b}, // sty-Cyrl-RU
@@ -8521,7 +8521,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x50cf, 0x3650}, // tfo-Latn-ID
 	{0x50d2, 0x368c}, // tfr-Latn-PA
 	{0x50d4, 0x3650}, // tft-Latn-ID
-	{0x50e0, 0x14b2}, // tg-Cyrl-TJ
+	{0x50e0, 0x94b2}, // tg-Cyrl-TJ
 	{0x50e1, 0x365d}, // tga-Latn-KE
 	{0x50e2, 0x367d}, // tgb-Latn-MY
 	{0x50e3, 0x368f}, // tgc-Latn-PG
@@ -8904,7 +8904,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x5495, 0x36a0}, // udu-Latn-SD
 	{0x54b3, 0x3650}, // ues-Latn-ID
 	{0x54c9, 0x368f}, // ufi-Latn-PG
-	{0x54e0, 0x225},  // ug-Arab-CN
+	{0x54e0, 0x8225}, // ug-Arab-CN
 	{0x54e1, 0x72ad}, // uga-Ugar-SY
 	{0x54e2, 0x3609}, // ugb-Latn-AU
 	{0x54e5, 0x369e}, // uge-Latn-SB
@@ -8957,7 +8957,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x55cb, 0x3616}, // unk-Latn-BR
 	{0x55cd, 0x36bf}, // unm-Latn-US
 	{0x55ce, 0x3609}, // unn-Latn-AU
-	{0x55d2, 0x954},  // unr-Beng-IN
+	{0x55d2, 0x8954}, // unr-Beng-IN
 	{0x55d5, 0x368f}, // unu-Latn-PG
 	{0x55d8, 0x954},  // unx-Beng-IN
 	{0x55da, 0x3650}, // unz-Latn-ID
@@ -9006,7 +9006,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x56cc, 0x368f}, // uvl-Latn-PG
 	{0x56e1, 0x3609}, // uwa-Latn-AU
 	{0x5721, 0x3683}, // uya-Latn-NG
-	{0x5740, 0x36c0}, // uz-Latn-UZ
+	{0x5740, 0xb6c0}, // uz-Latn-UZ
 	{0x5753, 0x202},  // uzs-Arab-AF
 	{0x5821, 0x6854}, // vaa-Taml-IN
 	{0x5825, 0x361e}, // vae-Latn-CF
@@ -9693,7 +9693,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x66a2, 0x3609}, // yub-Latn-AU
 	{0x66a3, 0x36bf}, // yuc-Latn-US
 	{0x66a4, 0x2452}, // yud-Hebr-IL
-	{0x66a5, 0x234b}, // yue-Hant-HK
+	{0x66a5, 0xa34b}, // yue-Hant-HK
 	{0x66a6, 0x36bf}, // yuf-Latn-US
 	{0x66a7, 0x149b}, // yug-Cyrl-RU
 	{0x66a9, 0x3626}, // yui-Latn-CO
@@ -9770,7 +9770,7 @@ var likelyLanguages = [...]likelyLanguage{
 	{0x68ed, 0x2125}, // zgm-Hani-CN
 	{0x68ee, 0x2125}, // zgn-Hani-CN
 	{0x68f2, 0x368f}, // zgr-Latn-PG
-	{0x6900, 0x2225}, // zh-Hans-CN
+	{0x6900, 0xa225}, // zh-Hans-CN
 	{0x6904, 0x2125}, // zhd-Hani-CN
 	{0x6909, 0x3683}, // zhi-Latn-NG
 	{0x690e, 0x3625}, // zhn-Latn-CN

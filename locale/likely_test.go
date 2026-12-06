@@ -150,6 +150,8 @@ func TestLikelyTables(t *testing.T) {
 		test.RequireEqual(t, tag, again)
 	}
 	w := likelySubtags.keyWidth - 4 - 3
+	// more holds the languages that likelyLanguages marks as in likelySubtags.
+	more := make(map[string]bool)
 	for _, l := range likelyLanguages {
 		// Unpack the 3 slots of 5 bits that packSlots fills.
 		var b []byte
@@ -164,7 +166,11 @@ func TestLikelyTables(t *testing.T) {
 		test.RequireTrue(t, ok, "%s", language)
 		test.RequireEqual(t, language, id.language)
 		check(t, id)
+		if l.subtags>>15 != 0 {
+			more[language] = true
+		}
 	}
+	seen := make(map[string]bool)
 	for i := 0; i < len(likelySubtags.records); i += likelySubtags.width {
 		r := likelySubtags.records[i : i+likelySubtags.width]
 		key := languageID{
@@ -175,7 +181,12 @@ func TestLikelyTables(t *testing.T) {
 		id, ok := likely(key)
 		test.RequireTrue(t, ok, "%s", Tag{id: key})
 		check(t, id)
+		if key.language != "" {
+			test.RequireTrue(t, more[key.language], "%s", Tag{id: key})
+			seen[key.language] = true
+		}
 	}
+	test.RequireEqual(t, len(more), len(seen))
 }
 
 // TestMaximizeAllocs ensures that Maximize doesn't allocate.

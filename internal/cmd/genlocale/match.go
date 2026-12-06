@@ -409,18 +409,30 @@ func writeLikely(b *bytes.Buffer, likely []likelySubtags) {
 	}
 	var languages []languageID
 	var others []string
+	// more holds the languages of others.
+	more := make(map[string]bool)
 	for _, l := range likely {
 		if l.from.language != "" && l.from.size() == 1 {
 			languages = append(languages, l.to)
 		} else {
 			others = append(others, record(l.from)+record(l.to))
+			if l.from.language != "" {
+				more[l.from.language] = true
+			}
+		}
+	}
+	for language := range more {
+		if !slices.ContainsFunc(languages,
+			func(id languageID) bool { return id.language == language }) {
+			panic(fmt.Sprintf("likely subtags of %q only with a script or region",
+				language))
 		}
 	}
 	slices.SortFunc(languages, func(a, b languageID) int {
 		return strings.Compare(a.language, b.language)
 	})
 	slices.Sort(others)
-	writeLikelyLanguages(b, languages)
+	writeLikelyLanguages(b, languages, more)
 	writeTable(b, "likelySubtags",
 		"// likelySubtags holds the other likely subtags, such as zh-Hant-TW\n"+
 			"// for und-TW, as records of two identifiers padded with spaces.",
@@ -428,16 +440,16 @@ func writeLikely(b *bytes.Buffer, likely []likelySubtags) {
 }
 
 // writeLikelyLanguages writes the likely subtags of languages, sorted by language,
-// as likelyLanguage values of package locale.
-func writeLikelyLanguages(b *bytes.Buffer, languages []languageID) {
-	index := func(field func(languageID) string) ([]string, map[string]int) {
+// as likelyLanguage values of package locale, marking those of more.
+func writeLikelyLanguages(b *bytes.Buffer, languages []languageID, more map[string]bool) {
+	index := func(field func(languageID) string, bits int) ([]string, map[string]int) {
 		var codes []string
 		for _, id := range languages {
 			codes = append(codes, field(id))
 		}
 		slices.Sort(codes)
 		codes = slices.Compact(codes)
-		if len(codes) > 1<<8 {
+		if len(codes) > 1<<bits {
 			panic("too many likely scripts or regions")
 		}
 		indexes := make(map[string]int, len(codes))
@@ -446,8 +458,9 @@ func writeLikelyLanguages(b *bytes.Buffer, languages []languageID) {
 		}
 		return codes, indexes
 	}
-	scripts, scriptIndexes := index(func(id languageID) string { return id.script })
-	regions, regionIndexes := index(func(id languageID) string { return id.region })
+	// The scripts leave a bit for more.
+	scripts, scriptIndexes := index(func(id languageID) string { return id.script }, 7)
+	regions, regionIndexes := index(func(id languageID) string { return id.region }, 8)
 	padded := make([]string, len(regions))
 	for i, r := range regions {
 		padded[i] = fmt.Sprintf("%-3s", r)
@@ -461,8 +474,11 @@ func writeLikelyLanguages(b *bytes.Buffer, languages []languageID) {
 		"such as en-Latn-US\n// for en, sorted by language.\n")
 	fmt.Fprintf(b, "var likelyLanguages = [...]likelyLanguage{\n")
 	for _, id := range languages {
-		fmt.Fprintf(b, "{%#x, %#x}, // %s\n", packLanguage(id.language),
-			scriptIndexes[id.script]<<8|regionIndexes[id.region], id)
+		subtags := scriptIndexes[id.script]<<8 | regionIndexes[id.region]
+		if more[id.language] {
+			subtags |= 1 << 15
+		}
+		fmt.Fprintf(b, "{%#x, %#x}, // %s\n", packLanguage(id.language), subtags, id)
 	}
 	fmt.Fprintf(b, "}\n")
 }

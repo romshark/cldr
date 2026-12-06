@@ -12,10 +12,12 @@ import (
 	"github.com/go-playground/locales"
 	"github.com/go-playground/locales/ar"
 	gpcurrency "github.com/go-playground/locales/currency"
+	"github.com/go-playground/locales/cy"
 	"github.com/go-playground/locales/de"
 	"github.com/go-playground/locales/en"
 	"github.com/go-playground/locales/en_IN"
 	"github.com/go-playground/locales/fr"
+	"github.com/go-playground/locales/it"
 	"github.com/go-playground/locales/ja"
 	"github.com/go-playground/locales/pl"
 	"github.com/go-playground/locales/ru"
@@ -66,6 +68,16 @@ var headers = [...]string{
 	"de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7,fr;q=0.6",
 }
 
+// desired are preferred locales, as in Accept-Language headers, that
+// [locale.Matcher] and [language.Matcher] match alike to [size.Locales].
+var desired = [...][]string{
+	{"de"},
+	{"de-CH"},
+	{"es-419", "es"},
+	// No supported locale is close to Swedish.
+	{"sv-SE", "sv", "en-US", "en"},
+}
+
 // numbers are integers with locales, from English with two cardinal categories
 // to Arabic with six.
 var numbers = [...]struct {
@@ -78,6 +90,29 @@ var numbers = [...]struct {
 	{"ru", 22, ru.New()},
 	{"pl", 25, pl.New()},
 	{"ar", 11, ar.New()},
+}
+
+// ordinals are integers with locales, from French with two ordinal categories
+// to Welsh with six.
+var ordinals = [...]struct {
+	locale     string
+	n          uint64
+	translator locales.Translator
+}{
+	{"fr", 1, fr.New()},
+	{"it", 11, it.New()},
+	{"en", 22, en.New()},
+	{"cy", 3, cy.New()},
+}
+
+// forms are the categories of the forms of [xplural.Rules.MatchPlural].
+var forms = [...]string{
+	xplural.Other: plural.Other,
+	xplural.Zero:  plural.Zero,
+	xplural.One:   plural.One,
+	xplural.Two:   plural.Two,
+	xplural.Few:   plural.Few,
+	xplural.Many:  plural.Many,
 }
 
 // decimals are locales whose decimal formats all three libraries agree on.
@@ -169,17 +204,22 @@ func TestParseAcceptLanguage(t *testing.T) {
 	}
 }
 
+// TestMatch ensures that [locale.Matcher.Match] and [language.Matcher.Match]
+// pick the same locale. Their confidence can differ: for es-419, es, cldr reports
+// High for es-419, as ICU does, and x/text Exact for es.
+func TestMatch(t *testing.T) {
+	m := locale.NewMatcher(parse(size.Locales[:], locale.MustParse)...)
+	xm := language.NewMatcher(parse(size.Locales[:], language.MustParse))
+	for _, d := range desired {
+		i, _, _ := m.Match(parse(d, locale.MustParse)...)
+		_, xi, _ := xm.Match(parse(d, language.MustParse)...)
+		test.RequireEqual(t, size.Locales[xi], size.Locales[i], "%q", d)
+	}
+}
+
 // TestCardinal ensures that [plural.LocaleFuncs], [xplural.Rules.MatchPlural]
 // and [locales.Translator.CardinalPluralRule] select the same categories.
 func TestCardinal(t *testing.T) {
-	forms := [...]string{
-		xplural.Other: plural.Other,
-		xplural.Zero:  plural.Zero,
-		xplural.One:   plural.One,
-		xplural.Two:   plural.Two,
-		xplural.Few:   plural.Few,
-		xplural.Many:  plural.Many,
-	}
 	for _, c := range numbers {
 		cardinal, _ := plural.LocaleFuncs(locale.MustParse(c.locale))
 		expect := cardinal(plural.Operands{I: c.n})
@@ -187,6 +227,23 @@ func TestCardinal(t *testing.T) {
 		form := xplural.Cardinal.MatchPlural(tag, int(c.n), 0, 0, 0, 0)
 		test.RequireEqual(t, expect, forms[form], "%s %d", c.locale, c.n)
 		rule := c.translator.CardinalPluralRule(float64(c.n), 0)
+		test.RequireEqual(t,
+			expect,
+			strings.ToLower(rule.String()),
+			"%s %d", c.locale, c.n)
+	}
+}
+
+// TestOrdinal ensures that [plural.LocaleFuncs], [xplural.Rules.MatchPlural]
+// and [locales.Translator.OrdinalPluralRule] select the same categories.
+func TestOrdinal(t *testing.T) {
+	for _, c := range ordinals {
+		_, ordinal := plural.LocaleFuncs(locale.MustParse(c.locale))
+		expect := ordinal(plural.Operands{I: c.n})
+		tag := language.MustParse(c.locale)
+		form := xplural.Ordinal.MatchPlural(tag, int(c.n), 0, 0, 0, 0)
+		test.RequireEqual(t, expect, forms[form], "%s %d", c.locale, c.n)
+		rule := c.translator.OrdinalPluralRule(float64(c.n), 0)
 		test.RequireEqual(t,
 			expect,
 			strings.ToLower(rule.String()),
@@ -261,6 +318,15 @@ func join[T interface{ String() string }](tags []T) string {
 	return strings.Join(s, " ")
 }
 
+// parse returns the tags that mustParse parses from s.
+func parse[T any](s []string, mustParse func(string) T) []T {
+	tags := make([]T, len(s))
+	for i, s := range s {
+		tags[i] = mustParse(s)
+	}
+	return tags
+}
+
 // BenchmarkParse compares [locale.Parse] with [language.Parse].
 func BenchmarkParse(b *testing.B) {
 	for _, s := range tags {
@@ -300,6 +366,29 @@ func BenchmarkParseAcceptLanguage(b *testing.B) {
 	}
 }
 
+// BenchmarkMatch compares [locale.Matcher.Match] with [language.Matcher.Match]
+// in [size.Locales].
+func BenchmarkMatch(b *testing.B) {
+	for _, d := range desired {
+		b.Run("desired="+strings.Join(d, ","), func(b *testing.B) {
+			b.Run("lib=x-text", func(b *testing.B) {
+				m := language.NewMatcher(parse(size.Locales[:], language.MustParse))
+				tags := parse(d, language.MustParse)
+				for b.Loop() {
+					_, _, _ = m.Match(tags...)
+				}
+			})
+			b.Run("lib=cldr", func(b *testing.B) {
+				m := locale.NewMatcher(parse(size.Locales[:], locale.MustParse)...)
+				tags := parse(d, locale.MustParse)
+				for b.Loop() {
+					_, _, _ = m.Match(tags...)
+				}
+			})
+		})
+	}
+}
+
 // BenchmarkCardinal compares the cardinal functions of [plural.LocaleFuncs]
 // with [xplural.Rules.MatchPlural] and [locales.Translator.CardinalPluralRule].
 func BenchmarkCardinal(b *testing.B) {
@@ -321,6 +410,33 @@ func BenchmarkCardinal(b *testing.B) {
 				cardinal, _ := plural.LocaleFuncs(locale.MustParse(c.locale))
 				for b.Loop() {
 					_ = cardinal(plural.Operands{I: c.n})
+				}
+			})
+		})
+	}
+}
+
+// BenchmarkOrdinal compares the ordinal functions of [plural.LocaleFuncs]
+// with [xplural.Rules.MatchPlural] and [locales.Translator.OrdinalPluralRule].
+func BenchmarkOrdinal(b *testing.B) {
+	for _, c := range ordinals {
+		name := "locale=" + c.locale + "/n=" + strconv.FormatUint(c.n, 10)
+		b.Run(name, func(b *testing.B) {
+			b.Run("lib=x-text", func(b *testing.B) {
+				tag := language.MustParse(c.locale)
+				for b.Loop() {
+					_ = xplural.Ordinal.MatchPlural(tag, int(c.n), 0, 0, 0, 0)
+				}
+			})
+			b.Run("lib=go-playground", func(b *testing.B) {
+				for b.Loop() {
+					_ = c.translator.OrdinalPluralRule(float64(c.n), 0)
+				}
+			})
+			b.Run("lib=cldr", func(b *testing.B) {
+				_, ordinal := plural.LocaleFuncs(locale.MustParse(c.locale))
+				for b.Loop() {
+					_ = ordinal(plural.Operands{I: c.n})
 				}
 			})
 		})

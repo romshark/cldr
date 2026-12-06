@@ -77,7 +77,9 @@
 //     packed into integers, and the scripts and regions in likelyScripts and
 //     likelyRegions. likelySubtags holds the others, as sorted records
 //     of fixed width. Genlocale drops those of deprecated languages, such as iw,
-//     which Parse replaces.
+//     which Parse replaces. likelyLanguages marks the languages that likelySubtags
+//     has with a script or region, such as zh for zh-TW, so that [Tag.Maximize]
+//     looks up the others once.
 //
 // And the tables of [Matcher]:
 //

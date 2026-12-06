@@ -20,8 +20,20 @@ type Matcher struct {
 	supported []supportedLocale
 	// indexes holds the index of each of supported in the arguments of NewMatcher.
 	indexes []int
+	// candidates maps desired languages to the supported locales that can match
+	// them, in order: those of the language and of rules for it. The others are
+	// at the default language distance, beyond the threshold.
+	candidates map[string][]candidate
 	// demotion lowers the threshold after each desired locale.
 	demotion int
+}
+
+// candidate is a supported locale that can match a desired language.
+type candidate struct {
+	// index is the index of the locale in Matcher.supported.
+	index int
+	// distance is the distance between the languages.
+	distance int
 }
 
 // NewMatcher returns a Matcher for the supported locales,
@@ -42,10 +54,10 @@ func newMatcher(def Tag, supported []Tag) *Matcher {
 		indexes:   make([]int, 0, len(supported)),
 	}
 	en := maximized{language: "en", script: "Latn", region: "US", explicit: explicitAll}
-	enGB := supportedLocale{maximized: en}
+	enGB := en
 	enGB.region = "GB"
-	enGB.partitions = regionPartitionsOf(enGB.region)
-	m.demotion = distance(&desiredLocale{maximized: en}, &enGB, maxDistance)
+	supportedGB := newSupportedLocale(enGB)
+	m.demotion = distance(&desiredLocale{maximized: en}, &supportedGB, 0, maxDistance)
 	paradigms := make([]maximized, len(paradigmLocales))
 	for i, id := range paradigmLocales {
 		paradigms[i] = maximizeForMatch(Tag{id: id})
@@ -69,12 +81,28 @@ func newMatcher(def Tag, supported []Tag) *Matcher {
 		for i := range all {
 			if order[i] == o && !seen[all[i]] {
 				seen[all[i]] = true
-				m.supported = append(m.supported, supportedLocale{
-					maximized:  all[i],
-					partitions: regionPartitionsOf(all[i].region),
-				})
+				m.supported = append(m.supported, newSupportedLocale(all[i]))
 				m.indexes = append(m.indexes, i)
 			}
+		}
+	}
+	m.candidates = make(map[string][]candidate)
+	for j := range m.supported {
+		l := m.supported[j].language
+		m.candidates[l] = append(m.candidates[l], candidate{index: j})
+	}
+	for _, r := range languageRules {
+		for _, s := range m.candidates[r.supported] {
+			if m.supported[s.index].language != r.supported {
+				continue
+			}
+			// Insert in order.
+			c := m.candidates[r.desired]
+			c = append(c, candidate{s.index, r.distance})
+			for i := len(c) - 1; i > 0 && c[i-1].index > c[i].index; i-- {
+				c[i-1], c[i] = c[i], c[i-1]
+			}
+			m.candidates[r.desired] = c
 		}
 	}
 	return m
@@ -98,23 +126,33 @@ func (m *Matcher) match(desired []Tag) (index, matched int, conf Confidence) {
 	best, matched, bestDist := -1, -1, 0
 	threshold := defaultScriptDistance << microBits
 	for i, t := range desired {
-		d := desiredLocale{maximized: maximizeForMatch(t)}
+		var d desiredLocale
+		language := t.id.language
+		if language == "" {
+			d.maximized = maximizeForMatch(t)
+			language = d.language
+		}
+		candidates := m.candidates[language]
+		if len(candidates) > 0 && t.id.language != "" {
+			// Maximizing keeps the language, so skip it when nothing can match.
+			d.maximized = maximizeForMatch(t)
+		}
 		found := false
-		for j := range m.supported {
-			s := &m.supported[j]
-			dist := distance(&d, s, threshold)
+		for _, c := range candidates {
+			s := &m.supported[c.index]
+			dist := distance(&d, s, c.distance, threshold)
 			switch {
 			case dist == 0:
 				// An exact match.
-				return m.indexes[j], i, Exact
+				return m.indexes[c.index], i, Exact
 			case dist < threshold:
-				best, matched, threshold, found = j, i, dist, true
+				best, matched, threshold, found = c.index, i, dist, true
 				bestDist = dist
 			case dist == threshold && found && dist >= 1<<microBits &&
 				s.moreLikelyThan(&m.supported[best].maximized):
 				// Like ICU, break ties within one desired locale,
 				// but not those of a micro distance.
-				best = j
+				best = c.index
 			}
 		}
 		// A later desired locale must match better by more than the demotion.
@@ -283,6 +321,10 @@ func (m *maximized) moreLikelyThan(o *maximized) bool {
 // which tells apart locales that maximize alike by their explicit subtags.
 const microBits = 3
 
+// The threshold of Match, the default script distance, rejects the default
+// language distance, so Match.candidates can leave out such locales.
+const _ = uint(defaultLanguageDistance - defaultScriptDistance)
+
 // maxDistance exceeds any distance.
 const maxDistance = (defaultLanguageDistance + defaultScriptDistance +
 	defaultRegionDistance + 1) << microBits
@@ -290,10 +332,6 @@ const maxDistance = (defaultLanguageDistance + defaultScriptDistance +
 // desiredLocale is a desired locale as distance compares it.
 type desiredLocale struct {
 	maximized
-	// languageRules holds the language rules for the desired language,
-	// once looked is true.
-	languageRules []languageRule
-	looked        bool
 	// partitions holds the region partitions, or 0 until looked up.
 	partitions uint64
 }
@@ -303,11 +341,32 @@ type supportedLocale struct {
 	maximized
 	// partitions holds the region partitions.
 	partitions uint64
+	// rules holds regionRules from the first to the last that can match the locale.
+	rules []regionRule
 }
 
-// distance returns the shifted distance from desired to supported.
-// It stops early once the distance exceeds limit.
-func distance(desired *desiredLocale, supported *supportedLocale, limit int) int {
+// newSupportedLocale returns m as distance compares it.
+func newSupportedLocale(m maximized) supportedLocale {
+	s := supportedLocale{maximized: m, partitions: regionPartitionsOf(m.region)}
+	first, end := len(regionRules), 0
+	for i := range regionRules {
+		r := &regionRules[i]
+		if r.supported.matches(&m, s.partitions) ||
+			!r.oneway && r.desired.matches(&m, s.partitions) {
+			first, end = min(first, i), i+1
+		}
+	}
+	if first < end {
+		s.rules = regionRules[first:end]
+	}
+	return s
+}
+
+// distance returns the shifted distance from desired to supported, given the
+// distance between their languages. It stops early once the distance exceeds limit.
+func distance(
+	desired *desiredLocale, supported *supportedLocale, languageDist, limit int,
+) int {
 	d, s := &desired.maximized, &supported.maximized
 	var dist int
 	if d.pseudo != 0 || s.pseudo != 0 {
@@ -322,9 +381,7 @@ func distance(desired *desiredLocale, supported *supportedLocale, limit int) int
 			dist += defaultRegionDistance
 		}
 	} else {
-		if d.language != s.language {
-			dist = desired.languageDistance(s.language)
-		}
+		dist = languageDist
 		if dist<<microBits <= limit && d.script != s.script {
 			dist += scriptDistance(d, s)
 		}
@@ -336,26 +393,6 @@ func distance(desired *desiredLocale, supported *supportedLocale, limit int) int
 		return int(d.explicit ^ s.explicit)
 	}
 	return dist << microBits
-}
-
-// languageDistance returns the distance from the language of d to supported,
-// which differs. It looks up the rules for d once, since a language has few.
-func (d *desiredLocale) languageDistance(supported string) int {
-	if !d.looked {
-		l := languageRules
-		i := sort.Search(len(l), func(i int) bool { return l[i].desired >= d.language })
-		j := i
-		for j < len(l) && l[j].desired == d.language {
-			j++
-		}
-		d.languageRules, d.looked = l[i:j], true
-	}
-	for _, r := range d.languageRules {
-		if r.supported == supported {
-			return r.distance
-		}
-	}
-	return defaultLanguageDistance
 }
 
 // scriptDistance returns the distance from desired to supported,
@@ -381,14 +418,17 @@ func scriptDistance(desired, supported *maximized) int {
 // differ, and stops early once it exceeds limit. Like ICU, it takes the largest
 // distance between the partitions of the regions. A macroregion has several.
 func regionDistance(desired *desiredLocale, supported *supportedLocale, limit int) int {
+	if len(supported.rules) == 0 {
+		return defaultRegionDistance
+	}
 	if desired.partitions == 0 {
 		desired.partitions = regionPartitionsOf(desired.region)
 	}
 	dist := 0
 	for d := desired.partitions; d != 0; d &= d - 1 {
 		for s := supported.partitions; s != 0; s &= s - 1 {
-			dist = max(dist, regionRuleDistance(&desired.maximized, &supported.maximized,
-				d&-d, s&-s))
+			dist = max(dist, regionRuleDistance(supported.rules,
+				&desired.maximized, &supported.maximized, d&-d, s&-s))
 			if dist > limit {
 				return dist
 			}
@@ -397,11 +437,13 @@ func regionDistance(desired *desiredLocale, supported *supportedLocale, limit in
 	return dist
 }
 
-// regionRuleDistance returns the distance of the first region rule that matches
+// regionRuleDistance returns the distance of the first of rules that matches
 // desired and supported with regions in the partitions d and s.
-func regionRuleDistance(desired, supported *maximized, d, s uint64) int {
-	for i := range regionRules {
-		r := &regionRules[i]
+func regionRuleDistance(
+	rules []regionRule, desired, supported *maximized, d, s uint64,
+) int {
+	for i := range rules {
+		r := &rules[i]
 		if r.desired.matches(desired, d) && r.supported.matches(supported, s) ||
 			!r.oneway && r.desired.matches(supported, s) &&
 				r.supported.matches(desired, d) {

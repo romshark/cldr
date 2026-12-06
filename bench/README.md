@@ -17,11 +17,19 @@ can't do it. See [bench_test.go](bench_test.go) for how to run them.
 | Parse an Accept-Language header of 1 language | 149 ns, 6 allocs | | 37 ns, 0 allocs |
 | Parse an Accept-Language header of 2 languages | 380 ns, 10 allocs | | 82 ns, 0 allocs |
 | Parse an Accept-Language header of 5 languages | 964 ns, 23 allocs | | 208 ns, 0 allocs |
+| Match `de` to 20 locales | 56 ns, 0 allocs | | 36 ns, 0 allocs |
+| Match `de-CH` to 20 locales | 179 ns, 4 allocs | | 38 ns, 0 allocs |
+| Match `es-419, es` to 20 locales | 103 ns, 0 allocs | | 77 ns, 0 allocs |
+| Match `sv-SE, sv, en-US, en` to 20 locales | 209 ns, 4 allocs | | 90 ns, 0 allocs |
 | Cardinal plural category of 1 in English | 4.2 ns, 0 allocs | 1.7 ns, 0 allocs | 1.8 ns, 0 allocs |
 | Cardinal plural category of 0 in French | 3.5 ns, 0 allocs | 1.7 ns, 0 allocs | 1.7 ns, 0 allocs |
 | Cardinal plural category of 22 in Russian | 7.0 ns, 0 allocs | 1.8 ns, 0 allocs | 1.8 ns, 0 allocs |
 | Cardinal plural category of 25 in Polish | 9.2 ns, 0 allocs | 1.8 ns, 0 allocs | 1.7 ns, 0 allocs |
 | Cardinal plural category of 11 in Arabic | 8.9 ns, 0 allocs | 3.0 ns, 0 allocs | 1.8 ns, 0 allocs |
+| Ordinal plural category of 1 in French | 3.5 ns, 0 allocs | 1.7 ns, 0 allocs | 1.8 ns, 0 allocs |
+| Ordinal plural category of 11 in Italian | 3.7 ns, 0 allocs | 1.7 ns, 0 allocs | 1.8 ns, 0 allocs |
+| Ordinal plural category of 22 in English | 6.1 ns, 0 allocs | 7.0 ns, 0 allocs | 1.8 ns, 0 allocs |
+| Ordinal plural category of 3 in Welsh | 7.2 ns, 0 allocs | 1.7 ns, 0 allocs | 1.7 ns, 0 allocs |
 | Format 1234567.891 in English with 2 fraction digits | 261 ns, 12 allocs | 42 ns, 2 allocs | 41 ns, 1 alloc |
 | Format 1234567.891 in German with 2 fraction digits | 259 ns, 12 allocs | 42 ns, 2 allocs | 41 ns, 1 alloc |
 | Format 1234567.891 in Indian English with 2 fraction digits | 264 ns, 12 allocs | 45 ns, 2 allocs | 41 ns, 1 alloc |
@@ -41,8 +49,10 @@ can't do it. See [bench_test.go](bench_test.go) for how to run them.
 | Name `de` in itself | 62 ns, 0 allocs | | 24 ns, 0 allocs |
 | Name `de-CH` in itself | 112 ns, 0 allocs | | 41 ns, 0 allocs |
 
-The formats are looked up before the timing: `number.Currency` takes another 26 ns
-to look up the format and symbol, and `datetime.Date` and `datetime.Time` 10 ns.
+The formats are looked up and the matchers built before the timing: `number.Currency`
+takes another 26 ns to look up the format and symbol, `datetime.Date` and
+`datetime.Time` 10 ns, and `locale.NewMatcher` 19 µs for the 20 locales,
+as long as x/text.
 x/text puts the currency symbol first in every locale, as in € 1.234.567,89.
 In UTC, go-playground writes 15:04:05 UTC in every locale, where cldr writes
 15:04:05 Koordinierte Weltzeit in German.

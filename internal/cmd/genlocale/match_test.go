@@ -283,6 +283,10 @@ func TestWriteLikely(t *testing.T) {
 			to:   languageID{language: "en", script: "Latn", region: "US"},
 		},
 		{
+			from: languageID{language: "zh"},
+			to:   languageID{language: "zh", script: "Hans", region: "CN"},
+		},
+		{
 			from: languageID{language: "zh", region: "TW"},
 			to:   languageID{language: "zh", script: "Hant", region: "TW"},
 		},
@@ -293,15 +297,16 @@ func TestWriteLikely(t *testing.T) {
 	})
 	expect := `
 // likelyScripts holds the scripts of likelyLanguages.
-const likelyScripts = "Latn"
+const likelyScripts = "HansLatn"
 
 // likelyRegions holds the regions of likelyLanguages, padded with spaces.
-const likelyRegions = "US "
+const likelyRegions = "CN US "
 
 // likelyLanguages holds the likely subtags of languages, such as en-Latn-US
 // for en, sorted by language.
 var likelyLanguages = [...]likelyLanguage{
-{0x15c0, 0x0}, // en-Latn-US
+{0x15c0, 0x101}, // en-Latn-US
+{0x6900, 0x8000}, // zh-Hans-CN
 }
 
 // likelySubtags holds the other likely subtags, such as zh-Hant-TW

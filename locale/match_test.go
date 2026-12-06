@@ -2,6 +2,7 @@ package locale
 
 import (
 	"bufio"
+	"math/rand/v2"
 	"os"
 	"strings"
 	"testing"
@@ -234,6 +235,125 @@ func TestMatchConformance(t *testing.T) {
 	if cases < 400 {
 		t.Fatalf("only %d test cases", cases)
 	}
+}
+
+// TestMatchCandidates ensures that match, which compares a desired locale only
+// with its candidates and their region rules, matches as comparing all would.
+func TestMatchCandidates(t *testing.T) {
+	// The supported locales are mostly those that rules match, so that they are
+	// close to desired ones.
+	var supportedPool, desiredPool []string
+	for _, r := range languageRules {
+		supportedPool = append(supportedPool, r.supported)
+		desiredPool = append(desiredPool, r.desired)
+	}
+	more := []string{
+		"en-GB", "en-AU", "en-IN", "en-CA", "en-150", "en-001", "es-419", "es-MX",
+		"es-ES", "es-AR", "pt-BR", "pt-PT", "pt-AO", "zh-Hant", "zh-TW", "zh-HK",
+		"zh-MO", "zh-Hans", "zh-Latn", "ar-EG", "ar-MA", "ar-SA", "ar-001", "sr-Latn",
+		"sr-Cyrl", "sr-ME", "de-AT", "de-CH", "fr-CA", "en-XA", "en-XB",
+		"en-US-psaccent", "und", "und-x-abc", "und-TW", "qaa", "qaa-GB",
+	}
+	supportedPool = append(supportedPool, more...)
+	desiredPool = append(desiredPool, more...)
+	r := rand.New(rand.NewPCG(1, 2))
+	pick := func(pool []string, n int) []Tag {
+		tags := make([]Tag, n)
+		for i := range tags {
+			tags[i] = MustParse(pool[r.IntN(len(pool))])
+		}
+		return tags
+	}
+	for range 5000 {
+		m := NewMatcher(pick(supportedPool, 1+r.IntN(12))...)
+		desired := pick(desiredPool, 1+r.IntN(3))
+		index, matched, conf := m.match(desired)
+		expectIndex, expectMatched, expectConf := m.matchAll(desired)
+		test.RequireEqual(t, expectIndex, index, "%v", desired)
+		test.RequireEqual(t, expectMatched, matched, "%v", desired)
+		test.RequireEqual(t, expectConf, conf, "%v", desired)
+	}
+}
+
+// TestSupportedLocaleRules ensures that the region rules that newSupportedLocale
+// keeps give the distances of all of them, for the languages and scripts of rules
+// in all regions.
+func TestSupportedLocaleRules(t *testing.T) {
+	// Then locales of different languages are at the default distance.
+	for _, r := range regionRules {
+		test.RequireEqual(t, r.desired.language, r.supported.language)
+	}
+	// AA is unknown.
+	regions := []string{"AA"}
+	for _, p := range regionPartitions {
+		regions = append(regions, p.region)
+	}
+	var locales []maximized
+	for _, language := range []string{"ar", "en", "es", "pt", "zh", "de"} {
+		for _, script := range []string{"Latn", "Hant"} {
+			for _, region := range regions {
+				locales = append(locales,
+					maximized{language: language, script: script, region: region})
+			}
+		}
+	}
+	for _, s := range locales {
+		kept := newSupportedLocale(s)
+		all := kept
+		all.rules = regionRules
+		for _, d := range locales {
+			if d.language != s.language {
+				continue
+			}
+			desired := desiredLocale{maximized: d}
+			expect := regionDistance(&desired, &all, maxDistance)
+			if dist := regionDistance(&desired, &kept, maxDistance); dist != expect {
+				t.Fatalf("%v, %v: distance %d, expected %d", d, s, dist, expect)
+			}
+		}
+	}
+}
+
+// matchAll is match comparing each desired locale with all supported locales
+// and all region rules.
+func (m *Matcher) matchAll(desired []Tag) (index, matched int, conf Confidence) {
+	best, matched, bestDist := -1, -1, 0
+	threshold := defaultScriptDistance << microBits
+	for i, t := range desired {
+		d := desiredLocale{maximized: maximizeForMatch(t)}
+		found := false
+		for j := range m.supported {
+			s := m.supported[j]
+			s.rules = regionRules
+			languageDist := 0
+			if d.language != s.language {
+				languageDist = defaultLanguageDistance
+				for _, r := range languageRules {
+					if r.desired == d.language && r.supported == s.language {
+						languageDist = r.distance
+					}
+				}
+			}
+			dist := distance(&d, &s, languageDist, threshold)
+			switch {
+			case dist == 0:
+				return m.indexes[j], i, Exact
+			case dist < threshold:
+				best, matched, threshold, found = j, i, dist, true
+				bestDist = dist
+			case dist == threshold && found && dist >= 1<<microBits &&
+				s.moreLikelyThan(&m.supported[best].maximized):
+				best = j
+			}
+		}
+		if threshold -= m.demotion; threshold <= 0 {
+			break
+		}
+	}
+	if best < 0 {
+		return -1, -1, No
+	}
+	return m.indexes[best], matched, confidence(bestDist)
 }
 
 // testSupported holds the supported locales of TestMatchAllocs and BenchmarkMatch.

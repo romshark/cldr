@@ -33,10 +33,26 @@ func maximize(id languageID) (languageID, bool) {
 	if id.language != "" && id.script != "" && id.region != "" {
 		return id, true
 	}
-	// Look up language_script_region, language_script, language_region and language.
+	if id.language != "" {
+		// Look up language_script or language_region, since id has at most one
+		// of them, and then language. likelySubtags has few such keys.
+		m, more, ok := likelyOfLanguage(id.language)
+		if more && (id.script != "" || id.region != "") {
+			key := languageID{language: id.language, script: id.script, region: id.region}
+			if l, found := likely(key); found {
+				m, ok = l, true
+			}
+		}
+		if ok {
+			id.script = cmp.Or(id.script, m.script)
+			id.region = cmp.Or(id.region, m.region)
+		}
+		return id, ok
+	}
+	// Look up und_script_region, und_script, und_region and und.
 	// A key that lacks an empty subtag equals an earlier one.
 	for i := range 4 {
-		key := languageID{language: id.language}
+		var key languageID
 		if i < 2 {
 			key.script = id.script
 		} else if id.script == "" {
@@ -48,7 +64,7 @@ func maximize(id languageID) (languageID, bool) {
 			continue
 		}
 		if m, ok := likely(key); ok {
-			id.language = cmp.Or(id.language, m.language)
+			id.language = m.language
 			id.script = cmp.Or(id.script, m.script)
 			id.region = cmp.Or(id.region, m.region)
 			return id, true
@@ -105,7 +121,8 @@ func likely(id languageID) (languageID, bool) {
 		return languageID{}, false
 	}
 	if id.language != "" && id.script == "" && id.region == "" {
-		return likelyOfLanguage(id.language)
+		id, _, ok := likelyOfLanguage(id.language)
+		return id, ok
 	}
 	var buf [32]byte
 	key := appendPadded(buf[:0], id.language, width)
@@ -124,14 +141,17 @@ func likely(id languageID) (languageID, bool) {
 
 // likelyLanguage holds the likely script and region of a language, such as Latn
 // and US for en. The language is packed by [packSlots], and subtags is
-// script<<8 | region, indexes of the 4-byte scripts of [likelyScripts]
-// and the 3-byte regions of [likelyRegions].
+// more<<15 | script<<8 | region. more marks the languages that [likelySubtags]
+// has with a script or region, such as zh for zh-TW. script and region are
+// indexes of the 4-byte scripts of [likelyScripts] and the 3-byte regions
+// of [likelyRegions].
 type likelyLanguage struct{ language, subtags uint16 }
 
-// likelyOfLanguage looks up language in [likelyLanguages].
-func likelyOfLanguage(language string) (languageID, bool) {
+// likelyOfLanguage looks up language in [likelyLanguages], and reports whether
+// [likelySubtags] has it too.
+func likelyOfLanguage(language string) (id languageID, more, ok bool) {
 	if len(language) > 3 {
-		return languageID{}, false
+		return languageID{}, false, false
 	}
 	k := uint16(packSlots(0, language, 3))
 	lo, hi := 0, len(likelyLanguages)
@@ -144,14 +164,15 @@ func likelyOfLanguage(language string) (languageID, bool) {
 		}
 	}
 	if lo == len(likelyLanguages) || likelyLanguages[lo].language != k {
-		return languageID{}, false
+		return languageID{}, false, false
 	}
-	s, r := int(likelyLanguages[lo].subtags>>8), int(likelyLanguages[lo].subtags&0xff)
+	subtags := likelyLanguages[lo].subtags
+	s, r := int(subtags>>8&0x7f), int(subtags&0xff)
 	return languageID{
 		language: language,
 		script:   likelyScripts[4*s : 4*s+4],
 		region:   strings.TrimRight(likelyRegions[3*r:3*r+3], " "),
-	}, true
+	}, subtags>>15 != 0, true
 }
 
 // appendPadded appends s to b, padded with spaces to width bytes.
