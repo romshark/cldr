@@ -107,7 +107,10 @@ var root = Date(locale.Root, Full)
 //	datetime.Date(de, datetime.Short).Format(t) // 05.12.26
 func Date(tag locale.Tag, length Length) Format {
 	l := &locales[lookup(tag)]
-	return Format{pattern(l.date[length]), l.withDigits(l.numberingSystem(tag.Keyword("nu")))}
+	return Format{
+		pattern(l.date[length]),
+		l.withDigits(l.numberingSystem(tag.Keyword("nu"))),
+	}
 }
 
 // Time returns the time format of the locale that tag identifies:
@@ -168,7 +171,9 @@ func (l *localeData) keywordSystem(nu string) uint8 {
 		return l.systems[3]
 	default:
 		i, ok := slices.BinarySearchFunc(numberingSystems[:], nu,
-			func(s numberingSystem, name string) int { return strings.Compare(s.name, name) })
+			func(s numberingSystem, name string) int {
+				return strings.Compare(s.name, name)
+			})
 		if ok {
 			return uint8(i)
 		}

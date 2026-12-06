@@ -153,7 +153,7 @@ var timeData = newTimeData("US", "h", "GB", "H", "CA", "h", "fr-CA", "H")
 // and patterns of the date and time formats first.
 func TestWrite(t *testing.T) {
 	var b bytes.Buffer
-	test.RequireNoErr(t, write(&b, "datetime", periods, timeData, systems, map[string]ModelDates{
+	dates := map[string]ModelDates{
 		"und": root(),
 		// en inherits everything, and en-GB has a pattern and a name of its own.
 		"en": {},
@@ -165,7 +165,8 @@ func TestWrite(t *testing.T) {
 		},
 		"de-CH":   {GMTFormat: "GMT {0}"},
 		"sr-Latn": {UTC: []string{"", "UTC"}},
-	}))
+	}
+	test.RequireNoErr(t, write(&b, "datetime", periods, timeData, systems, dates))
 	out := b.String()
 	// id returns the locale index of tag in localesByID, or "" if out lacks tag.
 	_, byID, _ := strings.Cut(out, "var localesByID = [...]uint16{\n")

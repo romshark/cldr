@@ -285,12 +285,15 @@ func TestResolve(t *testing.T) {
 			"symbols": map[string]any{"group": "'"},
 		}}},
 		"en-IN": {"minimumGroupingDigits": "2"},
-	}, map[string]any{"arab": map[string]any{"symbols": map[string]any{"decimal": "\u066b"}}},
-		map[string]map[string]any{
-			"en-001": {"arab": map[string]any{"symbols": map[string]any{"group": "\u066c"}}},
-			// A locale that numbers.json lacks.
-			"en-AU": {"thai": map[string]any{"decimalFormat": "0"}},
-		})
+	}, map[string]any{"arab": map[string]any{
+		"symbols": map[string]any{"decimal": "\u066b"},
+	}}, map[string]map[string]any{
+		"en-001": {"arab": map[string]any{
+			"symbols": map[string]any{"group": "\u066c"},
+		}},
+		// A locale that numbers.json lacks.
+		"en-AU": {"thai": map[string]any{"decimalFormat": "0"}},
+	})
 	test.RequireNoErr(t, err)
 
 	latn := func(group string) ModelSystem {
@@ -300,7 +303,9 @@ func TestResolve(t *testing.T) {
 		}
 	}
 	arab := ModelSystem{Symbols: map[string]string{"decimal": "\u066b"}}
-	arab001 := ModelSystem{Symbols: map[string]string{"decimal": "\u066b", "group": "\u066c"}}
+	arab001 := ModelSystem{
+		Symbols: map[string]string{"decimal": "\u066b", "group": "\u066c"},
+	}
 	test.RequireDeepEqual(t, map[string]ModelLocale{
 		"und": {
 			MinimumGroupingDigits: "1", DefaultNumberingSystem: "latn",
@@ -383,7 +388,8 @@ func TestNumbersOf(t *testing.T) {
 
 	n := f(t, "", '\u0660', "\u066b", "#,##0 %")
 	test.RequireDeepEqual(t, ModelSymbols{
-		Decimal: "\u066b", Group: "\u066c", CurrencyDecimal: "\u066b", CurrencyGroup: "\u066c",
+		Decimal: "\u066b", Group: "\u066c",
+		CurrencyDecimal: "\u066b", CurrencyGroup: "\u066c",
 		PercentSign: "٪", MinusSign: "\u2212", Infinity: "∞", NaN: "NaN",
 	}, n.skeleton.symbols)
 	test.RequireEqual(t, "\u2212", n.decimal.negPrefix)

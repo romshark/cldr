@@ -96,7 +96,8 @@ func ExampleSkeleton() {
 	for _, s := range []string{
 		"measure-unit/length-meter unit-width-full-name",
 		"unit/kilometer-per-hour compact-short",
-		"measure-unit/digital-gigabyte per-measure-unit/duration-second unit-width-narrow",
+		"measure-unit/digital-gigabyte per-measure-unit/duration-second " +
+			"unit-width-narrow",
 		"percent unit-width-full-name .0",
 	} {
 		f, _ := unit.Skeleton(en, s)

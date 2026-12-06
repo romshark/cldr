@@ -21,7 +21,8 @@ func TestSkeletons(t *testing.T) {
 	defer func() { _ = file.Close() }()
 	var numbers []float64
 	for _, s := range [...]string{
-		"0", "1", "2", "3", "5", "11", "1.5", "-1234.5678", "1200000", "1e21", "NaN", "-inf",
+		"0", "1", "2", "3", "5", "11", "1.5", "-1234.5678", "1200000", "1e21",
+		"NaN", "-inf",
 	} {
 		x, err := strconv.ParseFloat(s, 64)
 		test.RequireNoErr(t, err)
@@ -80,21 +81,30 @@ func TestSkeleton(t *testing.T) {
 		{"en", "measure-unit/length-meter unit-width-iso-code", 5, "5 meters"},
 		{"en", "measure-unit/length-meter unit-width-hidden", 5, "5 meters"},
 		{"en", "measure-unit/length-meter per-measure-unit/duration-second", 5, "5 m/s"},
-		{"en", "measure-unit/digital-gigabyte per-measure-unit/duration-second unit-width-full-name",
-			5, "5 gigabytes per second"},
+		{
+			"en",
+			"measure-unit/digital-gigabyte per-measure-unit/duration-second " +
+				"unit-width-full-name",
+			5, "5 gigabytes per second",
+		},
 		{"en", "unit/liter-per-megabyte", 5, "5 L/MB"},
 		{"ko", "unit/liter-per-megabyte unit-width-full-name", 5, "메가바이트당 5리터"},
 		{"en", "unit/square-meter", 5, "5 m²"},
 		{"en", "unit/kilometer-per-hour compact-short", 12345, "12K km/h"},
-		{"en", "unit/kilometer-per-hour compact-long unit-width-full-name", 12345,
-			"12 thousand kilometers per hour"},
+		{
+			"en", "unit/kilometer-per-hour compact-long unit-width-full-name", 12345,
+			"12 thousand kilometers per hour",
+		},
 		{"en", "measure-unit/duration-day unit-width-full-name", -1, "-1 day"},
 		{"en", "measure-unit/duration-day unit-width-full-name sign-always", 1, "+1 day"},
 		{"en", "measure-unit/duration-day unit-width-full-name .0", 1, "1.0 days"},
 		{"en", "measure-unit/duration-year-person unit-width-full-name", 2, "2 years"},
 		{"en", "measure-unit/length-meter scientific", 12345, "1.2345E4 m"},
-		{"en", "measure-unit/length-meter unit-width-full-name numbering-system/arab", 5,
-			"٥ meters"},
+		{
+			"en",
+			"measure-unit/length-meter unit-width-full-name numbering-system/arab",
+			5, "٥ meters",
+		},
 		{"en", "percent compact-short", 1234, "1.2K%"},
 		{"en", "percent unit-width-full-name", 1, "1 percent"},
 		{"en", "permille unit-width-narrow compact-short", 1234, "1.2K‰"},
@@ -102,20 +112,34 @@ func TestSkeleton(t *testing.T) {
 		{"ar", "measure-unit/duration-day unit-width-full-name", 2, "يومان"},
 		{"ar", "measure-unit/duration-day unit-width-full-name", 3, "3 أيام"},
 		// The exponent of compact notation selects the plural category many.
-		{"fr", "measure-unit/duration-day unit-width-full-name compact-long", 1200000,
-			"1,2 million\u00a0jours"},
-		{"ru", "measure-unit/duration-day unit-width-full-name compact-short", 1234,
-			"1,2\u00a0тыс. дня"},
-		{"ru", "measure-unit/duration-day unit-width-full-name compact-short", 1200,
-			"1,2\u00a0тыс. дней"},
+		{
+			"fr", "measure-unit/duration-day unit-width-full-name compact-long", 1200000,
+			"1,2 million\u00a0jours",
+		},
+		{
+			"ru", "measure-unit/duration-day unit-width-full-name compact-short", 1234,
+			"1,2\u00a0тыс. дня",
+		},
+		{
+			"ru", "measure-unit/duration-day unit-width-full-name compact-short", 1200,
+			"1,2\u00a0тыс. дней",
+		},
 		{"fr", "permille compact-long", -1234567, "-1,2 million\u202f‰"},
 		{"fr", "measure-unit/duration-day unit-width-full-name", 1.5, "1,5\u00a0jour"},
 		// NaN and the infinities take the plural category other.
-		{"fr", "measure-unit/duration-day unit-width-full-name", math.NaN(), "NaN\u00a0jours"},
-		{"fr", "measure-unit/duration-day unit-width-full-name", math.Inf(-1), "-∞\u00a0jours"},
+		{
+			"fr", "measure-unit/duration-day unit-width-full-name", math.NaN(),
+			"NaN\u00a0jours",
+		},
+		{
+			"fr", "measure-unit/duration-day unit-width-full-name", math.Inf(-1),
+			"-∞\u00a0jours",
+		},
 		// Numbers longer than the buffers of Format.
-		{"en", "measure-unit/duration-day compact-long", 1e300,
-			"1" + strings.Repeat(",000", 96) + " trillion days"},
+		{
+			"en", "measure-unit/duration-day compact-long", 1e300,
+			"1" + strings.Repeat(",000", 96) + " trillion days",
+		},
 		// Skeletons without units take the formats of number.Skeleton.
 		{"en", "compact-short", 1234, "1.2K"},
 		{"en", "base-unit", 5, "5"},
@@ -124,7 +148,10 @@ func TestSkeleton(t *testing.T) {
 	} {
 		f, err := Skeleton(locale.MustParse(c.tag), c.skeleton)
 		test.RequireNoErr(t, err, "%s %q", c.tag, c.skeleton)
-		test.RequireEqual(t, c.expect, str(f.FormatFloat(c.x)), "%s %q %v", c.tag, c.skeleton, c.x)
+		test.RequireEqual(t,
+			c.expect,
+			str(f.FormatFloat(c.x)),
+			"%s %q %v", c.tag, c.skeleton, c.x)
 	}
 }
 

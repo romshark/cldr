@@ -74,7 +74,10 @@ func TestSkeletons(t *testing.T) {
 			}
 			if x == math.Trunc(x) && math.Abs(x) < 1<<53 && !(x == 0 && math.Signbit(x)) {
 				s, o2 := f.FormatInt(int64(x))
-				test.RequireEqual(t, fields[2+2*i], s, "%s %q %d", tag, fields[1], int64(x))
+				test.RequireEqual(t,
+					fields[2+2*i],
+					s,
+					"%s %q %d", tag, fields[1], int64(x))
 				test.RequireEqual(t, o, o2, "%s %q %d", tag, fields[1], int64(x))
 			}
 		}
@@ -107,7 +110,9 @@ func TestSkeleton(t *testing.T) {
 	cad, err := Skeleton(en, "currency/CAD")
 	test.RequireNoErr(t, err)
 	test.RequireEqual(t, "CA$5.00", str(cad.FormatFloat(5)))
-	test.RequireEqual(t, "$5.00", str(cad.WithSymbol(currency.CAD.NarrowSymbol(en)).Format(5)))
+	test.RequireEqual(t,
+		"$5.00",
+		str(cad.WithSymbol(currency.CAD.NarrowSymbol(en)).Format(5)))
 	fraction, err := Skeleton(en, ".00")
 	test.RequireNoErr(t, err)
 	test.RequireEqual(t, "1.50", str(fraction.WithFractionDigits(0, 0).Format(1.5)))
@@ -152,8 +157,10 @@ func TestSkeletonArithmetic(t *testing.T) {
 		{"scale/1.23456789012345678901234567891", 12345678.9, "12,345,678.9"},
 		{"scale/1.23456789012345678901234567891", 0.1, "0.123457"},
 		{"scale/2.000000000000000000000000000000002 precision-unlimited", 5, "5"},
-		{"scale/1.000000000000000000000000000000001 precision-unlimited", 30,
-			"30.00000000000000000000000000000003"},
+		{
+			"scale/1.000000000000000000000000000000001 precision-unlimited", 30,
+			"30.00000000000000000000000000000003",
+		},
 		{"integer-width/##", 1203.5, "3.5"},
 		{"integer-width/##", 100, "0"},
 		// Rounding up to a larger magnitude keeps the fraction digits
@@ -201,19 +208,28 @@ func TestSkeletonUnit(t *testing.T) {
 		x             float64
 		expect        string
 	}{
-		{"en", "measure-unit/length-meter", 1234.5, "1,234.5"},            // 1,234.5 m
-		{"de", "unit/meter-per-second .0", 1234.56, "1.234,6"},            // 1.234,6 m/s
-		{"en", "currency/EUR unit-width-full-name", -1234.5, "-1,234.50"}, // -1,234.50 euros
-		{"en", "percent compact-short", 1234, "1.2K"},                     // 1.2K%
-		{"en", "percent unit-width-full-name", 1234.5, "1,234.5"},         // 1,234.5 percent
-		{"fr", "permille compact-long", -1234567, "-1,2 million"},         // -1,2 million ‰
+		// 1,234.5 m
+		{"en", "measure-unit/length-meter", 1234.5, "1,234.5"},
+		// 1.234,6 m/s
+		{"de", "unit/meter-per-second .0", 1234.56, "1.234,6"},
+		// -1,234.50 euros
+		{"en", "currency/EUR unit-width-full-name", -1234.5, "-1,234.50"},
+		// 1.2K%
+		{"en", "percent compact-short", 1234, "1.2K"},
+		// 1,234.5 percent
+		{"en", "percent unit-width-full-name", 1234.5, "1,234.5"},
+		// -1,2 million ‰
+		{"fr", "permille compact-long", -1234567, "-1,2 million"},
 	} {
 		f, err := Skeleton(locale.MustParse(c.tag), c.skeleton)
 		test.RequireErrIs(t, ErrUnit, err, "%s %q", c.tag, c.skeleton)
 		test.RequireEqual(t,
 			`number: skeleton "`+c.skeleton+`": names a unit`,
 			err.Error())
-		test.RequireEqual(t, c.expect, str(f.FormatFloat(c.x)), "%s %q", c.tag, c.skeleton)
+		test.RequireEqual(t,
+			c.expect,
+			str(f.FormatFloat(c.x)),
+			"%s %q", c.tag, c.skeleton)
 	}
 }
 

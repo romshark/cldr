@@ -408,7 +408,8 @@ func setDigits(codes []code, fractions map[string]ModelFraction) error {
 			// An increment of 1 would round to the digits, as none does.
 			n, err := strconv.Atoi(f.CashRounding)
 			if err != nil || n < 0 || n == 1 || n > 255 {
-				return fmt.Errorf("invalid cash rounding %q of %s", f.CashRounding, c.code)
+				return fmt.Errorf("invalid cash rounding %q of %s",
+					f.CashRounding, c.code)
 			}
 			c.cashIncrement = n
 		}

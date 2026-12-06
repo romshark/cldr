@@ -207,13 +207,15 @@ func find(tag locale.Tag, name string, zero rune) (int, bool) {
 		key = withoutExtensions(key)
 		if name != "" {
 			n := len(key)
-			if i, ok := phash.Find(&localeIDs, append(append(key, "-u-nu-"...), name...)); ok {
+			key = append(append(key, "-u-nu-"...), name...)
+			if i, ok := phash.Find(&localeIDs, key); ok {
 				return i, true
 			}
 			key = key[:n]
 		}
 		i, ok := phash.Find(&localeIDs, key)
-		if ok && (name == "" || zero != 0 && formats[formatsByID[i].decimal].zero == zero) {
+		if ok && (name == "" ||
+			zero != 0 && formats[formatsByID[i].decimal].zero == zero) {
 			return i, true
 		}
 		if tag == locale.Root {

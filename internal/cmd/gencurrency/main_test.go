@@ -222,14 +222,16 @@ func TestSetDigitsErr(t *testing.T) {
 	}
 	def := ModelFraction{Digits: "2", Rounding: "0"}
 
-	f(t, map[string]ModelFraction{"JPY": {Digits: "0", Rounding: "0"}}, "no default fractions")
+	f(t, map[string]ModelFraction{"JPY": {Digits: "0", Rounding: "0"}},
+		"no default fractions")
 	f(t, map[string]ModelFraction{"DEFAULT": def, "USD": def},
 		`fractions of unknown currency "USD"`)
 	f(t, map[string]ModelFraction{"DEFAULT": def, "JPY": {Digits: "0", Rounding: "5"}},
 		`unsupported: rounding increment "5" of JPY`)
 	for _, digits := range [...]string{"", "x", "-1", "10"} {
-		f(t, map[string]ModelFraction{"DEFAULT": def, "JPY": {Digits: digits, Rounding: "0"}},
-			`invalid digits "`+digits+`" of JPY`)
+		f(t, map[string]ModelFraction{
+			"DEFAULT": def, "JPY": {Digits: digits, Rounding: "0"},
+		}, `invalid digits "`+digits+`" of JPY`)
 		// Empty cash digits are the digits.
 		if digits != "" {
 			f(t, map[string]ModelFraction{

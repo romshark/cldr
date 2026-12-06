@@ -106,13 +106,14 @@
 //	        | def compact: (. // {}) | with_entries(select(.key | test("-alt-") | not));
 //	          {key: $ns, value: {
 //	          symbols: $n["symbols-numberSystem-" + $ns]
-//	            | {decimal, group, percentSign, perMille, plusSign, minusSign, exponential,
-//	              infinity, nan, currencyDecimal, currencyGroup},
+//	            | {decimal, group, percentSign, perMille, plusSign, minusSign,
+//	              exponential, infinity, nan, currencyDecimal, currencyGroup},
 //	          decimalFormat: $n["decimalFormats-numberSystem-" + $ns].standard,
 //	          percentFormat: $n["percentFormats-numberSystem-" + $ns].standard,
 //	          currencyFormat: $n["currencyFormats-numberSystem-" + $ns].standard,
 //	          accountingFormat: $n["currencyFormats-numberSystem-" + $ns].accounting,
-//	          currencySpacing: $n["currencyFormats-numberSystem-" + $ns].currencySpacing,
+//	          currencySpacing:
+//	            $n["currencyFormats-numberSystem-" + $ns].currencySpacing,
 //	          compactShort: $n["decimalFormats-numberSystem-" + $ns].short.decimalFormat
 //	            | compact,
 //	          compactLong: $n["decimalFormats-numberSystem-" + $ns].long.decimalFormat

@@ -394,7 +394,8 @@ func write(
 	// The patterns and names of the date and time formats come first,
 	// so that programs without skeletons can leave out the others.
 	for _, tag := range sorted {
-		if _, err := build(tags[tag], resolved, tags, ruleSets, systems, &t, true); err != nil {
+		_, err := build(tags[tag], resolved, tags, ruleSets, systems, &t, true)
+		if err != nil {
 			return fmt.Errorf("%s: %w", tags[tag], err)
 		}
 	}
@@ -476,7 +477,8 @@ func write(
 
 	writef("var hourCycleTimes = [...][4][4]uint16{\n")
 	for _, c := range t.hourCycles.items {
-		writef("{{%d, %d, %d, %d}, {%d, %d, %d, %d}, {%d, %d, %d, %d}, {%d, %d, %d, %d}},\n",
+		writef("{{%d, %d, %d, %d}, {%d, %d, %d, %d}, "+
+			"{%d, %d, %d, %d}, {%d, %d, %d, %d}},\n",
 			c[0][0], c[0][1], c[0][2], c[0][3], c[1][0], c[1][1], c[1][2], c[1][3],
 			c[2][0], c[2][1], c[2][2], c[2][3], c[3][0], c[3][1], c[3][2], c[3][3])
 	}

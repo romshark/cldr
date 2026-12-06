@@ -331,8 +331,8 @@ func write(
 	if !ok {
 		return errors.New("no numbers of the root locale und")
 	}
-	if s := und.Systems["latn"].CurrencySpacing; s == nil || s.BeforeCurrency != spacing ||
-		s.AfterCurrency != spacing {
+	if s := und.Systems["latn"].CurrencySpacing; s == nil ||
+		s.BeforeCurrency != spacing || s.AfterCurrency != spacing {
 		return errors.New("unsupported currencySpacing of und")
 	}
 	tags, err := tagsOf(locales)
@@ -555,8 +555,9 @@ func (g *generator) numbersOf(k, ns string) (*numbers, error) {
 	}
 	s := ModelSymbols{
 		Decimal: symbol("decimal"), Group: symbol("group"),
-		CurrencyDecimal: symbol("currencyDecimal"), CurrencyGroup: symbol("currencyGroup"),
-		PercentSign: symbol("percentSign"), PerMille: symbol("perMille"),
+		CurrencyDecimal: symbol("currencyDecimal"),
+		CurrencyGroup:   symbol("currencyGroup"),
+		PercentSign:     symbol("percentSign"), PerMille: symbol("perMille"),
 		PlusSign: symbol("plusSign"), MinusSign: symbol("minusSign"),
 		Exponential: symbol("exponential"),
 		Infinity:    symbol("infinity"), NaN: symbol("nan"),
@@ -569,7 +570,8 @@ func (g *generator) numbersOf(k, ns string) (*numbers, error) {
 	}
 	minGrouping, err := strconv.Atoi(l.MinimumGroupingDigits)
 	if err != nil || minGrouping < 1 {
-		return nil, fmt.Errorf("invalid minimumGroupingDigits %q", l.MinimumGroupingDigits)
+		return nil, fmt.Errorf("invalid minimumGroupingDigits %q",
+			l.MinimumGroupingDigits)
 	}
 	n := &numbers{skeleton: skeleton{symbols: s, minGrouping: minGrouping, zero: zero}}
 	sk := &n.skeleton
@@ -613,8 +615,9 @@ func (g *generator) numbersOf(k, ns string) (*numbers, error) {
 		p := currencyPattern{
 			code:    code,
 			pattern: cmp.Or(c.Pattern, o.CurrencyFormat),
-			decimal: cmp.Or(c.Decimal, o.Symbols["currencyDecimal"], o.Symbols["decimal"]),
-			group:   cmp.Or(c.Group, o.Symbols["currencyGroup"], o.Symbols["group"]),
+			decimal: cmp.Or(c.Decimal,
+				o.Symbols["currencyDecimal"], o.Symbols["decimal"]),
+			group: cmp.Or(c.Group, o.Symbols["currencyGroup"], o.Symbols["group"]),
 		}
 		sk.currencies = append(sk.currencies, p)
 		f := base
@@ -711,7 +714,8 @@ func compactEntries(patterns map[string]string, currency bool) ([]compactEntry, 
 		entries = append(entries, compactEntry{len(power) - 1, plural, p})
 	}
 	slices.SortFunc(entries, func(a, b compactEntry) int {
-		return cmp.Or(cmp.Compare(a.magnitude, b.magnitude), cmp.Compare(a.plural, b.plural))
+		return cmp.Or(cmp.Compare(a.magnitude, b.magnitude),
+			cmp.Compare(a.plural, b.plural))
 	})
 	// As in ICU, the patterns of a power of 10 must agree on the number of zeros.
 	for i := 1; i < len(entries); i++ {
@@ -762,7 +766,8 @@ func checkCompact(p string, currency bool) error {
 		}
 		var signs int
 		for _, a := range [...]string{prefix, suffix} {
-			if _, err := affix(a, ModelSymbols{}, new(int), currency, &signs, true); err != nil {
+			_, err := affix(a, ModelSymbols{}, new(int), currency, &signs, true)
+			if err != nil {
 				return err
 			}
 		}
@@ -792,10 +797,12 @@ func compile(f *format, pattern string, s ModelSymbols) error {
 		return err
 	}
 	var signs int
-	if f.posPrefix, err = affix(prefix, s, &f.scale, f.currency, &signs, false); err != nil {
+	f.posPrefix, err = affix(prefix, s, &f.scale, f.currency, &signs, false)
+	if err != nil {
 		return err
 	}
-	if f.posSuffix, err = affix(suffix, s, &f.scale, f.currency, &signs, false); err != nil {
+	f.posSuffix, err = affix(suffix, s, &f.scale, f.currency, &signs, false)
+	if err != nil {
 		return err
 	}
 	if f.currency && signs != 1 {
@@ -808,10 +815,12 @@ func compile(f *format, pattern string, s ModelSymbols) error {
 			return err
 		}
 		var scale, signs int
-		if f.negPrefix, err = affix(prefix, s, &scale, f.currency, &signs, false); err != nil {
+		f.negPrefix, err = affix(prefix, s, &scale, f.currency, &signs, false)
+		if err != nil {
 			return err
 		}
-		if f.negSuffix, err = affix(suffix, s, &scale, f.currency, &signs, false); err != nil {
+		f.negSuffix, err = affix(suffix, s, &scale, f.currency, &signs, false)
+		if err != nil {
 			return err
 		}
 		if f.currency && signs != 1 {
@@ -941,11 +950,7 @@ func (g *generator) write(b *bytes.Buffer, pkgName string) error {
 			t.currencies(n.currencies),
 		}
 		accounting[k] = t.accounting(n)
-		s, err := t.skeleton(&n.skeleton)
-		if err != nil {
-			return fmt.Errorf("%s: %w", k, err)
-		}
-		skeletons[k] = s
+		skeletons[k] = t.skeleton(&n.skeleton)
 	}
 
 	writef := func(format string, args ...any) { fmt.Fprintf(b, format, args...) }

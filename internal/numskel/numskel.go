@@ -229,11 +229,13 @@ var stems = map[string]stem{
 	"sign-accounting":             {kind: signStem, value: uint8(SignAccounting)},
 	"sign-accounting-always":      {kind: signStem, value: uint8(SignAccountingAlways)},
 	"sign-except-zero":            {kind: signStem, value: uint8(SignExceptZero)},
-	"sign-accounting-except-zero": {kind: signStem, value: uint8(SignAccountingExceptZero)},
-	"sign-negative":               {kind: signStem, value: uint8(SignNegative)},
-	"sign-accounting-negative":    {kind: signStem, value: uint8(SignAccountingNegative)},
-	"decimal-auto":                {kind: decimalStem},
-	"decimal-always":              {kind: decimalStem, value: 1},
+	"sign-accounting-except-zero": {
+		kind: signStem, value: uint8(SignAccountingExceptZero),
+	},
+	"sign-negative":            {kind: signStem, value: uint8(SignNegative)},
+	"sign-accounting-negative": {kind: signStem, value: uint8(SignAccountingNegative)},
+	"decimal-auto":             {kind: decimalStem},
+	"decimal-always":           {kind: decimalStem, value: 1},
 
 	"precision-increment": {kind: incrementStem},
 	"measure-unit":        {kind: measureUnitStem},
@@ -382,7 +384,8 @@ func Fields(s string) []string {
 // isWhiteSpace reports whether r is Pattern_White_Space.
 func isWhiteSpace(r rune) bool {
 	switch r {
-	case '\t', '\n', '\v', '\f', '\r', ' ', '\u0085', '\u200e', '\u200f', '\u2028', '\u2029':
+	case '\t', '\n', '\v', '\f', '\r', ' ',
+		'\u0085', '\u200e', '\u200f', '\u2028', '\u2029':
 		return true
 	}
 	return false

@@ -209,7 +209,8 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 	}
 
 	switch sk.Grouping {
-	case numskel.GroupDefault, numskel.GroupAuto, numskel.GroupMin2, numskel.GroupOnAligned:
+	case numskel.GroupDefault, numskel.GroupAuto,
+		numskel.GroupMin2, numskel.GroupOnAligned:
 		x.primary, x.secondary = raw.primary, raw.secondary
 		x.minGroup = int(data.minGrouping)
 		if sk.Grouping == numskel.GroupMin2 ||
@@ -238,8 +239,7 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 		}
 	}
 
-	switch p := &x.precision; p.Type {
-	case numskel.DefaultPrecision:
+	if p := &x.precision; p.Type == numskel.DefaultPrecision {
 		switch {
 		case compact:
 			*p = numskel.Precision{
@@ -332,7 +332,8 @@ func (x *skeletonFormat) setCompact(set int, syms *symbols) {
 	// The patterns of the set, each once, in the order of compactAffixes.
 	keys := make([]uint16, 0, 64)
 	for _, e := range entries {
-		if compactPatterns[e.pattern].String() != "0" && !slices.Contains(keys, e.pattern) {
+		if compactPatterns[e.pattern].String() != "0" &&
+			!slices.Contains(keys, e.pattern) {
 			keys = append(keys, e.pattern)
 		}
 	}
@@ -1204,7 +1205,7 @@ func (q *quantity) operands(v int) plural.Operands {
 // use.
 type skeletonData struct {
 	symbols     uint16    // In [skeletonSymbols].
-	patterns    [4]uint16 // Decimal, percent, currency and accounting, in [skeletonPatterns].
+	patterns    [4]uint16 // Decimal, percent, currency, accounting in [skeletonPatterns].
 	compact     [3]uint16 // Short, long and currency, in [compactSets].
 	currencies  uint16    // In [currencyPatterns].
 	minGrouping uint8

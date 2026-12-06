@@ -99,7 +99,8 @@ func TestNumberingSystem(t *testing.T) {
 	s, _ = Currency(locale.MustParse("en-u-nu-arab"), currency.USD).FormatFloat(-1234.5)
 	test.RequireEqual(t, "\u061c-١٬٢٣٤٫٥٠\u00a0$", s)
 	// The digits of hanidec take no currency spacing.
-	s, _ = Currency(locale.MustParse("en-AU-u-nu-hanidec"), currency.EUR).FormatFloat(-1234.5)
+	hanidec := Currency(locale.MustParse("en-AU-u-nu-hanidec"), currency.EUR)
+	s, _ = hanidec.FormatFloat(-1234.5)
 	test.RequireEqual(t, "-EUR一,二三四.五〇", s)
 }
 
@@ -555,7 +556,9 @@ func TestAllocs(t *testing.T) {
 	// The string allocates.
 	tag := locale.MustParse("ar-EG")
 	var s string
-	allocs := testing.AllocsPerRun(100, func() { s, _ = Decimal(tag).FormatFloat(1234.5) })
+	allocs := testing.AllocsPerRun(100, func() {
+		s, _ = Decimal(tag).FormatFloat(1234.5)
+	})
 	test.RequireEqual(t, 1.0, allocs)
 	test.RequireEqual(t, "١٬٢٣٤٫٥", s)
 	allocs = testing.AllocsPerRun(100, func() { s, _ = Decimal(tag).Format(1234) })

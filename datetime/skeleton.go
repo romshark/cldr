@@ -196,7 +196,16 @@ func (m patternMap) Pattern(i int) (string, bool) {
 	return pattern(e.pattern), e.specified
 }
 
-func (m patternMap) DateTime(length int) string { return name(m.l.dateTime + uint16(length)) }
-func (m patternMap) AppendItem(f int) string    { return name(m.l.appendItems + uint16(f)) }
-func (m patternMap) FieldName(f int) string     { return name(m.l.fieldNames + uint16(f)) }
-func (m patternMap) Decimal() string            { return m.decimal }
+func (m patternMap) DateTime(length int) string {
+	return name(m.l.dateTime + uint16(length))
+}
+
+func (m patternMap) AppendItem(f int) string {
+	return name(m.l.appendItems + uint16(f))
+}
+
+func (m patternMap) FieldName(f int) string {
+	return name(m.l.fieldNames + uint16(f))
+}
+
+func (m patternMap) Decimal() string { return m.decimal }

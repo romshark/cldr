@@ -54,10 +54,13 @@ type currencyPatternID struct {
 
 func newTables() *tables {
 	return &tables{
-		formatIndex: make(map[format]int), currencyLists: [][]currencyFormatID{nil},
-		accountingIndex: make(map[format]int),
-		skeletonIndex:   make(map[skeletonID]int), symbolIndex: make(map[ModelSymbols]int),
-		patternIndex: make(map[string]int), currencyPatterns: [][]currencyPatternID{nil},
+		formatIndex:      make(map[format]int),
+		currencyLists:    [][]currencyFormatID{nil},
+		accountingIndex:  make(map[format]int),
+		skeletonIndex:    make(map[skeletonID]int),
+		symbolIndex:      make(map[ModelSymbols]int),
+		patternIndex:     make(map[string]int),
+		currencyPatterns: [][]currencyPatternID{nil},
 	}
 }
 
@@ -107,7 +110,7 @@ func find[V comparable](list *[][]V, v []V) int {
 
 // skeleton returns the index of s in skeletons, and adds s and its parts if t
 // lacks them.
-func (t *tables) skeleton(s *skeleton) (int, error) {
+func (t *tables) skeleton(s *skeleton) int {
 	id := skeletonID{
 		symbols:     index(&t.symbols, t.symbolIndex, s.symbols),
 		minGrouping: s.minGrouping,
@@ -131,10 +134,11 @@ func (t *tables) skeleton(s *skeleton) (int, error) {
 	}
 	var list []currencyPatternID
 	for _, c := range s.currencies {
-		list = append(list, currencyPatternID{c.code, t.pattern(c.pattern), c.decimal, c.group})
+		list = append(list,
+			currencyPatternID{c.code, t.pattern(c.pattern), c.decimal, c.group})
 	}
 	id.currencies = find(&t.currencyPatterns, list)
-	return index(&t.skeletons, t.skeletonIndex, id), nil
+	return index(&t.skeletons, t.skeletonIndex, id)
 }
 
 // textLengthBits is the number of low bits of a text of package number
@@ -207,7 +211,8 @@ func (t *tables) writeSkeletons(writef func(string, ...any)) error {
 		starts = append(starts, n)
 		var line strings.Builder
 		for _, e := range set {
-			fmt.Fprintf(&line, "{%d, %d, %d},", e.magnitude, e.plural, patternIndex[e.pattern])
+			fmt.Fprintf(&line, "{%d, %d, %d},",
+				e.magnitude, e.plural, patternIndex[e.pattern])
 		}
 		n += len(set)
 		writef("%s\n", line.String())

@@ -16,18 +16,24 @@ func TestParse(t *testing.T) {
 	}{
 		{"", func(*Skeleton) {}},
 		{"notation-simple", func(sk *Skeleton) { sk.MinExponentDigits = 1 }},
-		{"compact-short", func(sk *Skeleton) { sk.Notation, sk.MinExponentDigits = CompactShort, 1 }},
+		{"compact-short", func(sk *Skeleton) {
+			sk.Notation, sk.MinExponentDigits = CompactShort, 1
+		}},
 		{"K", func(sk *Skeleton) { sk.Notation, sk.MinExponentDigits = CompactShort, 1 }},
 		{"KK", func(sk *Skeleton) { sk.Notation, sk.MinExponentDigits = CompactLong, 1 }},
 		{"scientific/+ee/sign-always", func(sk *Skeleton) {
 			sk.Notation, sk.MinExponentDigits, sk.ExponentSign = Scientific, 2, SignAlways
 		}},
-		{"engineering/*e", func(sk *Skeleton) { sk.Notation, sk.MinExponentDigits = Engineering, 1 }},
+		{"engineering/*e", func(sk *Skeleton) {
+			sk.Notation, sk.MinExponentDigits = Engineering, 1
+		}},
 		{"E+?0", func(sk *Skeleton) {
-			sk.Notation, sk.MinExponentDigits, sk.ExponentSign = Scientific, 1, SignExceptZero
+			sk.Notation, sk.MinExponentDigits = Scientific, 1
+			sk.ExponentSign = SignExceptZero
 		}},
 		{"EE+!000", func(sk *Skeleton) {
-			sk.Notation, sk.MinExponentDigits, sk.ExponentSign = Engineering, 3, SignAlways
+			sk.Notation, sk.MinExponentDigits = Engineering, 3
+			sk.ExponentSign = SignAlways
 		}},
 
 		{"base-unit", func(sk *Skeleton) { sk.Unit = BaseUnit }},
@@ -41,9 +47,13 @@ func TestParse(t *testing.T) {
 		{"measure-unit/concentr-permille", func(sk *Skeleton) {
 			sk.Unit, sk.MeasureUnit = Permille, "concentr-permille"
 		}},
-		{"measure-unit/length-meter per-measure-unit/duration-second", func(sk *Skeleton) {
-			sk.Unit, sk.MeasureUnit, sk.PerUnit = MeasureUnit, "length-meter", "duration-second"
-		}},
+		{
+			"measure-unit/length-meter per-measure-unit/duration-second",
+			func(sk *Skeleton) {
+				sk.Unit, sk.MeasureUnit = MeasureUnit, "length-meter"
+				sk.PerUnit = "duration-second"
+			},
+		},
 		{"measure-unit/concentr-percent", func(sk *Skeleton) {
 			sk.Unit, sk.MeasureUnit = Percent, "concentr-percent"
 		}},
@@ -77,7 +87,9 @@ func TestParse(t *testing.T) {
 			sk.Precision = Precision{Type: Significant, MinSig: 1, MaxSig: -1}
 		}},
 		{"@@/w", func(sk *Skeleton) {
-			sk.Precision = Precision{Type: Significant, MinSig: 2, MaxSig: 2, HideIfWhole: true}
+			sk.Precision = Precision{
+				Type: Significant, MinSig: 2, MaxSig: 2, HideIfWhole: true,
+			}
 		}},
 		{".00/@@@*", func(sk *Skeleton) {
 			sk.Precision = Precision{
@@ -109,11 +121,14 @@ func TestParse(t *testing.T) {
 			}
 		}},
 		{"precision-integer/@##", func(sk *Skeleton) {
-			sk.Precision = Precision{Type: FractionSignificant, MinSig: 1, MaxSig: 3, Retain: true}
+			sk.Precision = Precision{
+				Type: FractionSignificant, MinSig: 1, MaxSig: 3, Retain: true,
+			}
 		}},
 		{"precision-increment/0.5/w", func(sk *Skeleton) {
 			sk.Precision = Precision{
-				Type: Increment, IncrementMantissa: 5, IncrementMagnitude: -1, HideIfWhole: true,
+				Type: Increment, IncrementMantissa: 5, IncrementMagnitude: -1,
+				HideIfWhole: true,
 			}
 		}},
 
@@ -150,7 +165,9 @@ func TestParse(t *testing.T) {
 			sk.RoundingMode = Up
 		}},
 	} {
-		expect := Skeleton{MinInt: 1, MaxInt: -1, Grouping: GroupDefault, RoundingMode: HalfEven}
+		expect := Skeleton{
+			MinInt: 1, MaxInt: -1, Grouping: GroupDefault, RoundingMode: HalfEven,
+		}
 		c.set(&expect)
 		actual, err := Parse(c.s)
 		test.RequireNoErr(t, err, "%q", c.s)
@@ -186,10 +203,11 @@ func TestParseIncrement(t *testing.T) {
 	} {
 		sk, err := Parse("precision-increment/" + c.s)
 		test.RequireNoErr(t, err, "%q", c.s)
-		test.RequireEqual(t,
-			Precision{Type: Increment, IncrementMantissa: c.mantissa, IncrementMagnitude: c.magnitude},
-			sk.Precision,
-			"%q", c.s)
+		expect := Precision{
+			Type:              Increment,
+			IncrementMantissa: c.mantissa, IncrementMagnitude: c.magnitude,
+		}
+		test.RequireEqual(t, expect, sk.Precision, "%q", c.s)
 	}
 }
 
@@ -197,10 +215,10 @@ func TestParseIncrement(t *testing.T) {
 // with ErrRange for the numbers that ICU then fails to format.
 func TestParseErr(t *testing.T) {
 	for _, s := range [...]string{
-		"compact-short compact-long", "compact-short/x", "compact-short/", "/compact-short",
-		"compact-short //", "KKK", "notation", "Compact-short",
-		"scientific/", "scientific//+ee", "scientific/x", "scientific/*ex", "E", "EE", "E+",
-		"E+!", "E+-0", "E0x",
+		"compact-short compact-long", "compact-short/x", "compact-short/",
+		"/compact-short", "compact-short //", "KKK", "notation", "Compact-short",
+		"scientific/", "scientific//+ee", "scientific/x", "scientific/*ex", "E", "EE",
+		"E+", "E+!", "E+-0", "E0x",
 		// Options that a stem sets twice.
 		".00 @@", "@@ .00", "@@ precision-integer", "compact-short E0",
 		"integer-width-trunc 000", "000 integer-width-trunc", "scale/2 %x100",
@@ -230,7 +248,8 @@ func TestParseErr(t *testing.T) {
 		"precision-increment/0", "precision-increment/0.0", "scientific/+",
 		"." + zeros, "." + zeros[1:] + "#", strings.Repeat("@", maxDigits+1),
 		".0/" + strings.Repeat("@", maxDigits+1) + "*",
-		".0/@" + strings.Repeat("#", maxDigits) + "r", ".0/@" + strings.Repeat("#", maxDigits),
+		".0/@" + strings.Repeat("#", maxDigits) + "r",
+		".0/@" + strings.Repeat("#", maxDigits),
 		"E" + zeros, zeros, "precision-increment/5.5E-5",
 		"integer-width/*" + zeros, "scientific/*" + strings.Repeat("e", maxDigits+1),
 		// ICU formats 0 by these increments.
