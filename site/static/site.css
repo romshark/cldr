@@ -105,7 +105,7 @@ p code, li code, .sub code, .note code { background: color-mix(in srgb, var(--in
 .ledger-controls .when neo-textinput { min-width: calc(20ch + 64px); }
 .sheet { margin-top: 18px; background: var(--panel); border: 1px solid var(--ink); }
 table { width: 100%; border-collapse: collapse; }
-.ledger table thead th { text-align: start; vertical-align: bottom; padding: 12px 16px 10px; border-bottom: 2px solid var(--ink); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.ledger table thead th { text-align: start; vertical-align: bottom; padding: 12px 16px 10px; border-bottom: 1px solid var(--ink); font-size: 15px; font-weight: 700; white-space: nowrap; }
 .ledger table thead th code { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--mute); }
 .ledger table thead th:last-child, .ledger td:last-child { text-align: end; }
 .ledger tbody th, .ledger td { padding: 10px 16px; border-bottom: 1px solid var(--rule); vertical-align: baseline; font-size: 18px; }
