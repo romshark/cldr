@@ -51,6 +51,9 @@ var localeSuggestions = []string{
 	"zh-Hant-TW", "zu",
 }
 
+// nameInPresets are the languages that the Names parts offer to name in.
+var nameInPresets = []string{"en", "de", "ja", "ar", "ru", "hi", "zh-Hant", "sw"}
+
 type suggestion struct {
 	Tag, Name, Dir string
 }
@@ -197,6 +200,8 @@ func integerOpts(value string, nonNegative bool) neo.TextInputOpts {
 		Inputmode:        neo.Set(neo.TextInputInputmodeNumeric),
 		Value:            neo.Set(value),
 		Stepper:          neo.Set(true),
+		IncrementIcon:    neo.Set("plus"),
+		DecrementIcon:    neo.Set("minus"),
 		Scrub:            neo.Set(neo.TextInputScrubHorizontal),
 		ScrubSensitivity: neo.Set(0.1),
 	}

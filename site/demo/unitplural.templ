@@ -1,0 +1,29 @@
+package demo
+
+templ unitPluralResult(v unitPluralView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if len(v.Rows) > 0 {
+		@call("f := unit.Long(locale.MustParse("+quote(v.Tag)+"), unit.MustParse("+quote(v.Unit)+"))", "")
+		<div class="scroll">
+			<table class="rows agreement">
+				<tbody>
+					for _, r := range v.Rows {
+						<tr>
+							<th scope="row"><code>{ r.Call }</code></th>
+							<td class="res">
+								@localized(v.Tag, v.Dir, r.Out)
+							</td>
+							<td>
+								if r.Cat != "" {
+									@category(r.Cat)
+								}
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+}

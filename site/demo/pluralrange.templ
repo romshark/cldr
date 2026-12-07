@@ -1,0 +1,22 @@
+package demo
+
+templ pluralRangeResult(v pluralRangeView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if v.Range != "" {
+		@Code(
+			CodeLine{Code: "selectRange := plural.LocaleRangeFunc(locale.MustParse(" + quote(v.Tag) + "))"},
+			CodeLine{Code: "selectRange(" + quote(v.FromCat) + ", " + quote(v.ToCat) + ")", Result: v.Range},
+		)
+		<p class="verdict">
+			<span class="big">{ v.From + "–" + v.To }</span>
+			<span>is</span>
+			@category(v.Range)
+			<span>as a range of</span>
+			@category(v.FromCat)
+			<span>and</span>
+			@category(v.ToCat)
+		</p>
+	}
+}

@@ -36,25 +36,5 @@ templ unitResult(v unitView) {
 				</tbody>
 			</table>
 		</div>
-		<h3 class="subhead">The long name agrees with the amount</h3>
-		<div class="scroll">
-			<table class="rows agreement">
-				<tbody>
-					for _, r := range v.Agreement {
-						<tr>
-							<th scope="row"><code>{ r.Call }</code></th>
-							<td class="res">
-								@localized(v.Tag, v.Dir, r.Out)
-							</td>
-							<td>
-								if r.Cat != "" {
-									@category(r.Cat)
-								}
-							</td>
-						</tr>
-					}
-				</tbody>
-			</table>
-		</div>
 	}
 }

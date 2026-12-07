@@ -1,0 +1,71 @@
+package demo
+
+templ regionLabel(name, code string) {
+	if name != "" {
+		{ name }
+	}
+	<code>{ code }</code>
+}
+
+templ currencyResult(v currencyView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if v.Tag != "" {
+		@Code(v.Lines...)
+		if !v.OK {
+			<p class="big muted">No currency</p>
+			<p class="sub">
+				{ "No legal tender in " }
+				@regionLabel(v.Name, v.Region)
+				{ "at " + v.Time + " UTC" }
+			</p>
+		} else if v.Keyword {
+			<p class="big"><code>{ v.Code }</code></p>
+			<p class="sub">From the keyword cu</p>
+		} else {
+			<p class="big"><code>{ v.Code }</code></p>
+			<p class="sub">
+				{ "The legal tender of " }
+				@regionLabel(v.Name, v.Region)
+				{ "at " + v.Time + " UTC" }
+			</p>
+		}
+		if len(v.Uses) > 0 {
+			<h3 class="subhead"><code>{ "currency.Uses(" + quote(v.Region) + ")" }</code></h3>
+			<div class="scroll">
+				<table class="rows stack uses">
+					<thead>
+						<tr>
+							<th scope="col">Code</th>
+							<th scope="col">{ "Symbol in " + v.Tag }</th>
+							<th scope="col">From</th>
+							<th scope="col">Until</th>
+						</tr>
+					</thead>
+					<tbody>
+						for _, u := range v.Uses {
+							<tr class={ templ.KV("mine", u.Current) }>
+								<th scope="row">
+									<code>{ u.Code }</code>
+									if !u.Tender {
+										<span class="muted">not legal tender</span>
+									}
+								</th>
+								<td data-l={ "Symbol in " + v.Tag }>
+									if u.Symbol == u.Code {
+										<span class="muted">none</span>
+									} else {
+										@localized(v.Tag, v.Dir, u.Symbol)
+									}
+								</td>
+								<td data-l="From" class="nw">{ u.From }</td>
+								<td data-l="Until" class="nw">{ u.To }</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		}
+	}
+}

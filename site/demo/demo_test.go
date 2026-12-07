@@ -6,7 +6,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/romshark/cldr/currency"
 	"github.com/romshark/cldr/internal/test"
+	"github.com/romshark/cldr/locale"
+	"github.com/romshark/cldr/plural"
+	"github.com/romshark/cldr/unit"
 )
 
 // TestDefaults ensures that every demo renders its default state without errors.
@@ -38,15 +42,59 @@ func TestRenderJSON(t *testing.T) {
 			"plural", `{"locale":"fr","number":"1.2","c":"6"}`,
 			`cardinal(o)<span class="ret"> // many`,
 		},
+		{"pluralgrid", `{"locale":"cy"}`, `<span class="cat k-zero">zero</span>`},
+		{
+			"pluralgrid", `{"locale":"en","kind":"ordinal"}`,
+			`title="other">13</span>`,
+		},
+		{
+			"pluralrange", `{"locale":"ka","from":"1","to":"5"}`,
+			`<span class="ret"> // one</span>`,
+		},
+		{"pluralrange", `{"from":"x"}`, `class="err"`},
 		{"number", `{"locale":"de","value":"1234.5","skeleton":""}`, "1.234,5"},
 		{"number", `{"locale":"en","nu":"thai","value":"7"}`, "en-u-nu-thai"},
-		{"datetime", `{"locale":"de","skeleton":"yQQQ"}`, "unsupported field Q"},
+		{
+			"datetime", `{"locale":"de","time":"2026-12-05T15:04:05"}`,
+			"Samstag, 5. Dezember 2026",
+		},
+		{"dateskeleton", `{"locale":"de","skeleton":"yQQQ"}`, "unsupported field Q"},
 		{
 			"unit", `{"locale":"en","unit":"gigabyte-per-second","amount":"2"}`,
 			"2 gigabytes per second",
 		},
+		{"unitplural", `{}`, "часы"},
 		{"ordinal", `{"locale":"en","number":"22"}`, "22nd"},
 		{"display", `{"in":"en","tags":"de-CH"}`, "Swiss High German"},
+		{"codes", `{"in":"en","codes":"Hans"}`, "Simplified Han"},
+		{"codes", `{"in":"en","codes":"BU"}`, "Myanmar (Burma)"},
+		{"region", `{"region":"MX","in":"en"}`, "Latin America"},
+		{"region", `{"region":"su"}`, "<code>RU</code>"},
+		{"region", `{"region":"Europe"}`, `isn&#39;t a region`},
+		{
+			"currency", `{"locale":"de","time":"1995-06-01T12:00"}`,
+			`currency.ForLocale(tag, t)<span class="ret"> // DEM, true`,
+		},
+		{
+			"currency", `{"locale":"hr","time":"2022-12-31T23:00"}`,
+			`currency.ForLocale(tag, t)<span class="ret"> // EUR, true`,
+		},
+		{"currency", `{"locale":"es-419"}`, "No currency"},
+		{"prefer", `{}`, "5 ft, 11 in"},
+		{
+			"prefer",
+			`{"amount":"20","unit":"celsius","usage":"weather","locales":"en-PR"}`,
+			"68°F",
+		},
+		{
+			"system", `{"locales":"en-PR"}`,
+			`unit.TemperatureSystemOf(tag)<span class="ret"> // ussystem`,
+		},
+		{
+			"convert", `{"amount":"100","unit":"celsius"}`,
+			`unit.Convert(100, u, to)<span class="ret"> // 212, nil`,
+		},
+		{"convert", `{"unit":"pixel"}`, "No suggested unit converts"},
 		{
 			"collate", `{"locale":"sv","words":"ö, z"}`,
 			`<li><b>1</b>z</li><li><b>2</b>ö</li>`,
@@ -57,6 +105,50 @@ func TestRenderJSON(t *testing.T) {
 		test.RequireNoErr(t, RenderJSON(&b, tc.id, tc.state), tc.id, tc.state)
 		test.RequireTrue(t, strings.Contains(b.String(), tc.contains),
 			tc.id, tc.state, b.String())
+	}
+}
+
+// TestPluralRangePresets ensures that the range of each of PluralRangePresets
+// takes another category than its end.
+func TestPluralRangePresets(t *testing.T) {
+	for _, p := range PluralRangePresets {
+		tag := locale.MustParse(p[0])
+		cardinal, _ := plural.LocaleFuncs(tag)
+		from, err := plural.ParseOperands(p[1])
+		test.RequireNoErr(t, err, p)
+		to, err := plural.ParseOperands(p[2])
+		test.RequireNoErr(t, err, p)
+		end := cardinal(to)
+		test.RequireTrue(t,
+			plural.LocaleRangeFunc(tag)(cardinal(from), end) != end,
+			p)
+	}
+}
+
+// TestPluralAmounts ensures that pluralAmounts take every cardinal category
+// of each of UnitPluralLocales.
+func TestPluralAmounts(t *testing.T) {
+	for _, l := range UnitPluralLocales {
+		tag := locale.MustParse(l)
+		cardinal, _ := plural.LocaleFuncs(tag)
+		taken := map[string]bool{}
+		for _, a := range pluralAmounts {
+			o, err := plural.ParseOperands(a)
+			test.RequireNoErr(t, err, a)
+			taken[cardinal(o)] = true
+		}
+		cats, _ := plural.LocaleCategories(tag)
+		for _, c := range categories(cats) {
+			test.RequireTrue(t, taken[c], l, c)
+		}
+	}
+}
+
+// TestUnits ensures that unit.Parse accepts every suggested unit.
+func TestUnits(t *testing.T) {
+	for _, id := range Units {
+		_, err := unit.Parse(id)
+		test.RequireNoErr(t, err, id)
 	}
 }
 
@@ -86,6 +178,50 @@ func TestRenderJSONErr(t *testing.T) {
 	var b strings.Builder
 	test.RequireErrContains(t, RenderJSON(&b, "nope", `{}`), `unknown demo "nope"`)
 	test.RequireErrContains(t, RenderJSON(&b, "tag", `{`), "decoding state")
+}
+
+// TestRegionPath ensures that regionPath descends from 001 to the container
+// of a region.
+func TestRegionPath(t *testing.T) {
+	for _, tc := range []struct {
+		code   string
+		expect []string
+	}{
+		{"DE", []string{"001", "150", "155"}},
+		{"AQ", []string{"001", "009", "QO"}},
+		{"419", []string{"001", "019"}},
+		{"EU", []string{"001"}},
+		{"001", nil},
+		{"ZZ", nil},
+	} {
+		test.RequireDeepEqual(t, tc.expect, regionPath(tc.code), tc.code)
+	}
+}
+
+// TestCurrencyRegion ensures that currencyRegion finds the region whose
+// currency currency.ForLocale returns.
+func TestCurrencyRegion(t *testing.T) {
+	now := time.Date(2026, 12, 7, 0, 0, 0, 0, time.UTC)
+	for _, tc := range []struct {
+		tag, expect string
+	}{
+		{"de-CH", "CH"},
+		{"en", "US"},
+		{"en-GB-u-rg-uszzzz", "US"},
+		{"en-GB-u-rg-zzzzzz", "GB"},
+		{"en-GB-u-rg-euzzzz", "GB"},
+		{"en-u-rg-aqzzzz", "AQ"},
+		{"fr-u-sd-caqc", "CA"},
+		{"es-419", "419"},
+	} {
+		tag := locale.MustParse(tc.tag)
+		r := currencyRegion(tag)
+		test.RequireEqual(t, tc.expect, r, tc.tag)
+		c, ok := currency.ForLocale(tag, now)
+		d, dok := currency.ForRegion(r, now)
+		test.RequireEqual(t, c, d, tc.tag)
+		test.RequireEqual(t, ok, dok, tc.tag)
+	}
 }
 
 // TestWithKeyword ensures that withKeyword adds keywords before private use subtags.

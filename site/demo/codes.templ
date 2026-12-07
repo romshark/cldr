@@ -1,0 +1,28 @@
+package demo
+
+templ codesResult(v codesView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	@Code(CodeLine{Code: "namer := display.In(locale.MustParse(" + quote(v.In) + "))"})
+	if len(v.Rows) > 0 {
+		<div class="scroll">
+			<table class="rows kv">
+				<tbody>
+					for _, r := range v.Rows {
+						<tr>
+							<th scope="row"><code>{ r.Call }</code></th>
+							<td>
+								if r.Name == "" {
+									<span class="muted">none</span>
+								} else {
+									@localized(v.In, v.InDir, r.Name)
+								}
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+}

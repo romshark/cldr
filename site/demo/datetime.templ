@@ -5,19 +5,7 @@ templ dateResult(v dateView) {
 		@errLine(e)
 	}
 	if len(v.Rows) > 0 {
-		if v.SkeletonErr != "" {
-			@call("f, err := datetime.Skeleton(tag, "+quote(v.Skeleton)+")", v.SkeletonErr)
-			<p class="big muted">Unsupported skeleton</p>
-			@errLine(v.SkeletonErr)
-		} else {
-			@Code(
-				CodeLine{Code: "f, _ := datetime.Skeleton(locale.MustParse(" + quote(v.Tag) + "), " + quote(v.Skeleton) + ")"},
-				CodeLine{Code: "f.Format(t)", Result: v.Result},
-			)
-			<p class="big">
-				@localized(v.Tag, v.Dir, v.Result)
-			</p>
-		}
+		@call("tag := locale.MustParse("+quote(v.Tag)+")", "")
 		<div class="scroll">
 			<table class="rows lengths stack">
 				<thead>

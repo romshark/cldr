@@ -120,7 +120,7 @@ func generate(dir string, withWASM bool) error {
 	if err := os.MkdirAll(filepath.Join(dir, "icons"), 0o755); err != nil {
 		return err
 	}
-	for _, name := range []string{"chevrons-up-down", "chevron-down"} {
+	for _, name := range []string{"chevrons-up-down", "plus", "minus"} {
 		icon := "icons/" + name + ".svg"
 		src := filepath.Join(mdir, "internal/site/static", icon)
 		if err := copyFile(filepath.Join(dir, icon), src); err != nil {

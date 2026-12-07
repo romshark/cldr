@@ -21,20 +21,24 @@ var unitDemo = Demo{
 	render: renderUnit,
 }
 
-// Units are suggestions. The field takes anything [unit.Parse] does,
-// such as gigabyte-per-second.
+// Units are suggestions. The fields take anything [unit.Parse] does,
+// such as gigabyte-per-second. The Conversion demo converts to those
+// of the same quantity.
 var Units = []string{
-	"kilometer-per-hour", "mile-per-hour", "meter-per-second", "knot",
+	"kilometer-per-hour", "mile-per-hour", "meter-per-second", "knot", "beaufort",
 	"celsius", "fahrenheit", "kelvin",
-	"meter", "kilometer", "centimeter", "foot", "inch", "mile", "light-year",
+	"meter", "kilometer", "centimeter", "millimeter", "foot", "inch", "yard", "mile",
+	"light-year",
 	"kilogram", "gram", "pound", "ounce", "stone",
-	"liter", "milliliter", "cup", "gallon", "pint-metric",
+	"liter", "milliliter", "cup", "fluid-ounce", "quart", "gallon", "pint-metric",
 	"second", "minute", "hour", "day", "week", "month", "year", "night",
 	"byte", "kilobyte", "megabyte", "gigabyte", "terabyte", "gigabyte-per-second",
-	"kilowatt-hour", "watt", "horsepower", "kilocalorie",
-	"liter-per-100-kilometer", "mile-per-gallon",
-	"square-meter", "hectare", "acre",
-	"degree", "percent", "permille", "pixel", "decibel",
+	"kilowatt-hour", "kilojoule", "watt", "kilowatt", "horsepower", "kilocalorie",
+	"liter-per-100-kilometer", "mile-per-gallon", "mile-per-gallon-imperial",
+	"square-meter", "square-foot", "hectare", "acre",
+	"hectopascal", "millibar", "inch-ofhg", "millimeter-ofhg",
+	"millimole-per-liter", "milligram-per-deciliter",
+	"degree", "percent", "permille", "pixel",
 }
 
 // UnitOptions are skeleton stems that the Units demo adds to its unit.
@@ -42,9 +46,6 @@ var UnitOptions = []string{
 	"compact-short", "compact-long", "unit-width-full-name", "unit-width-narrow",
 	"precision-integer", ".0", "sign-always",
 }
-
-// agreementAmounts show unit names changing with the plural category.
-var agreementAmounts = []string{"1", "2", "5", "21", "1.5", "1000000"}
 
 type unitRow struct {
 	Call, Out, Cat, Err string
@@ -54,7 +55,6 @@ type unitView struct {
 	Tag, Dir, Unit, Amount string
 	Errs                   []string
 	Rows                   []unitRow
-	Agreement              []unitRow
 	Skeleton               string
 }
 
@@ -97,15 +97,6 @@ func renderUnit(s State) templ.Component {
 		v.Rows = append(v.Rows, unitRow{Call: call, Err: err.Error()})
 	} else {
 		v.Rows = append(v.Rows, row(call, f, x))
-	}
-
-	long := unit.Long(tag, u)
-	v.Agreement = append(v.Agreement, unitRow{
-		Call: "Name()", Out: long.Name(),
-	})
-	for _, a := range agreementAmounts {
-		x, _ := parseNumber(a)
-		v.Agreement = append(v.Agreement, row(a, long, x))
 	}
 	return unitResult(v)
 }

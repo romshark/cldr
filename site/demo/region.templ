@@ -1,0 +1,86 @@
+package demo
+
+templ regionPick(r regionLink, in, dir string) {
+	<button type="button" class="pick" data-preset={ r.preset() }>
+		<code>{ r.Code }</code>
+		if r.Name != "" {
+			@localized(in, dir, r.Name)
+		}
+	</button>
+}
+
+templ regionResult(v regionView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if v.Code != "" {
+		@Code(v.Lines...)
+		<p class="big">
+			@localized(v.In, v.InDir, v.Name)
+		</p>
+		if v.Replaced {
+			<p class="sub">
+				Like <code>locale.Parse</code>, they replace the deprecated
+				<code>{ v.Input }</code> with <code>{ v.Code }</code>.
+			</p>
+		}
+		if len(v.Path) > 0 {
+			<p class="sub trail">
+				<span>In</span>
+				for i, r := range v.Path {
+					if i > 0 {
+						<span aria-hidden="true">›</span>
+					}
+					@regionPick(r, v.In, v.InDir)
+				}
+			</p>
+		}
+		if len(v.Groupings) > 0 {
+			<p class="sub trail">
+				<span>Also in</span>
+				for _, r := range v.Groupings {
+					@regionPick(r, v.In, v.InDir)
+				}
+			</p>
+		}
+		if v.Nested {
+			<div class="scroll">
+				<table class="rows regions">
+					<thead>
+						<tr>
+							<th scope="col">Subregion</th>
+							<th scope="col">Its subregions</th>
+						</tr>
+					</thead>
+					<tbody>
+						for _, s := range v.Subregions {
+							<tr>
+								<th scope="row">
+									@regionPick(s.regionLink, v.In, v.InDir)
+								</th>
+								<td>
+									<ul class="picks">
+										for _, r := range s.Subregions {
+											<li>
+												@regionPick(r, v.In, v.InDir)
+											</li>
+										}
+									</ul>
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		} else if len(v.Subregions) > 0 {
+			<h3 class="subhead">Subregions</h3>
+			<ul class="picks">
+				for _, r := range v.Subregions {
+					<li>
+						@regionPick(r.regionLink, v.In, v.InDir)
+					</li>
+				}
+			</ul>
+		}
+	}
+}

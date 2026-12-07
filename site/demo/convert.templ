@@ -1,0 +1,32 @@
+package demo
+
+templ convertResult(v convertView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if v.Unit != "" {
+		@Code(v.Lines...)
+		if len(v.Conversions) > 0 {
+			<div class="scroll">
+				<table class="rows conversions">
+					<thead>
+						<tr>
+							<th scope="col">to</th>
+							<th scope="col"><code>{ "unit.Convert(" + v.Amount + ", u, to)" }</code></th>
+						</tr>
+					</thead>
+					<tbody>
+						for _, c := range v.Conversions {
+							<tr>
+								<th scope="row"><code>{ c.Unit }</code></th>
+								<td>{ c.Value }</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		} else {
+			<p class="note">{ "No suggested unit converts from " + v.Unit + "." }</p>
+		}
+	}
+}

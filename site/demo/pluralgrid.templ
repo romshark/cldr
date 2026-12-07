@@ -1,0 +1,21 @@
+package demo
+
+templ pluralGridResult(v pluralGridView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	@call(v.call(), "")
+	<ul class="legend">
+		for _, l := range v.Legend {
+			<li>
+				@category(l.Cat)
+				<span class="n">{ l.Count }</span>
+			</li>
+		}
+	</ul>
+	<div class="grid" role="list">
+		for _, c := range v.Grid {
+			<span role="listitem" class={ "k-" + c.Cat } title={ c.Cat }>{ c.N }</span>
+		}
+	</div>
+}

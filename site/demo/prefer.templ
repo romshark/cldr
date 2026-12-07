@@ -1,0 +1,36 @@
+package demo
+
+templ preferResult(v preferView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if len(v.Lines) > 0 {
+		@Code(v.Lines...)
+	}
+	if len(v.Rows) > 0 {
+		<div class="scroll">
+			<table class="rows stack">
+				<thead>
+					<tr>
+						<th scope="col">Locale</th>
+						<th scope="col">Preferred</th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, r := range v.Rows {
+						<tr>
+							<th scope="row"><code>{ r.Tag }</code></th>
+							if r.Err != "" {
+								<td class="err">{ r.Err }</td>
+							} else {
+								<td data-l="Preferred" class="res nw">
+									@localized(r.Tag, r.Dir, r.Out)
+								</td>
+							}
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+}

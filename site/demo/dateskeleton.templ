@@ -1,0 +1,20 @@
+package demo
+
+templ dateSkeletonResult(v dateSkeletonView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if v.Err != "" {
+		@call("f, err := datetime.Skeleton(tag, "+quote(v.Skeleton)+")", v.Err)
+		<p class="big muted">Unsupported skeleton</p>
+		@errLine(v.Err)
+	} else if v.Result != "" {
+		@Code(
+			CodeLine{Code: "f, _ := datetime.Skeleton(locale.MustParse(" + quote(v.Tag) + "), " + quote(v.Skeleton) + ")"},
+			CodeLine{Code: "f.Format(t)", Result: v.Result},
+		)
+		<p class="big">
+			@localized(v.Tag, v.Dir, v.Result)
+		</p>
+	}
+}
