@@ -189,7 +189,7 @@ templ Page(d Data) {
 			<title>cldr for Go</title>
 			<meta
 				name="description"
-				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, units and their conversion, ordinals, names and collation, demonstrated live."
+				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, units and their conversion, ordinals, names, quotation marks and collation, demonstrated live."
 			/>
 			<link
 				rel="icon"
@@ -254,6 +254,7 @@ templ Page(d Data) {
 						<a href="#conversion">Conversion</a>
 						<a href="#ordinals">Ordinals</a>
 						<a href="#names">Names</a>
+						<a href="#quotes">Quotes</a>
 						<a href="#collation">Collation</a>
 						<a href="#performance">Performance</a>
 					</nav>
@@ -275,6 +276,7 @@ templ Page(d Data) {
 				@convertSection()
 				@ordinalSection()
 				@displaySection()
+				@quoteSection()
 				@collateSection()
 				@performance()
 			</main>
@@ -846,6 +848,28 @@ templ codesPart() {
 				@presetButton(preset("in", l), l)
 			}
 		}
+	}
+}
+
+templ quoteSection() {
+	{{ s := defaults("quote") }}
+	@section(sectionInfo{ID: "quotes", Demo: "quote", Title: "Quotations take the marks of the locale", Pkg: "quote"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					<code>quote.MarksOf</code> returns the quotation marks of a locale.
+					<code>Marks.Alternate</code> swaps in those for quotations within
+					quotations, such as ‚…‘ inside „…“ in German.
+				</p>
+				@field("Text") {
+					@textInput("text", s["text"], "CLDR")
+				}
+				@field("Locales") {
+					@textInput("locales", s["locales"], "Tags, separated by commas")
+				}
+			}
+			@out("quote")
+		</div>
 	}
 }
 

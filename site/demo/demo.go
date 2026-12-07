@@ -59,6 +59,7 @@ var demos = []Demo{
 	ordinalDemo,
 	displayDemo,
 	codesDemo,
+	quoteDemo,
 	collateDemo,
 }
 

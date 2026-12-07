@@ -1,0 +1,37 @@
+package demo
+
+templ quoteResult(v quoteView) {
+	if len(v.Lines) > 0 {
+		@Code(v.Lines...)
+	}
+	if len(v.Rows) > 0 {
+		<div class="scroll">
+			<table class="rows stack quotes">
+				<thead>
+					<tr>
+						<th scope="col">Locale</th>
+						<th scope="col">Quotation</th>
+						<th scope="col">Within a quotation</th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, r := range v.Rows {
+						<tr>
+							<th scope="row"><code>{ r.Tag }</code></th>
+							if r.Err != "" {
+								<td colspan="2" class="err">{ r.Err }</td>
+							} else {
+								<td data-l="Quotation">
+									@localized(r.Tag, r.Dir, r.Quoted)
+								</td>
+								<td data-l="Within a quotation">
+									@localized(r.Tag, r.Dir, r.Alt)
+								</td>
+							}
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+}

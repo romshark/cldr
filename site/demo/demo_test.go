@@ -96,6 +96,14 @@ func TestRenderJSON(t *testing.T) {
 		},
 		{"convert", `{"unit":"pixel"}`, "No suggested unit converts"},
 		{
+			"quote", `{"locales":"de"}`,
+			"m.Alternate().Quote(&#34;CLDR&#34;)<span class=\"ret\"> // " +
+				"‚CLDR‘", // ‚CLDR‘
+		},
+		{"quote", `{"locales":"ja","text":"Unicode"}`, ">「Unicode」<"},
+		{"quote", `{"locales":"ja","text":"Unicode"}`, ">『Unicode』<"},
+		{"quote", `{"locales":"en--US"}`, `class="err"`},
+		{
 			"collate", `{"locale":"sv","words":"ö, z"}`,
 			`<li><b>1</b>z</li><li><b>2</b>ö</li>`,
 		},
