@@ -12,7 +12,9 @@
 	];
 	let render = null;
 
+	// The status shows only while the playgrounds load or once they fail.
 	const setStatus = (state, text) => {
+		status.hidden = false;
 		status.dataset.s = state;
 		status.textContent = text;
 	};
@@ -161,8 +163,7 @@
 			go.run(instance).then(() => setStatus("error", "Playgrounds stopped. Reload the page."));
 			await ready;
 			render = globalThis.cldrRender;
-			setStatus("live", "Playgrounds live");
-			status.title = `${mb(bytes.byteLength)} MB of WebAssembly, built from github.com/romshark/cldr`;
+			status.hidden = true;
 			for (const s of sections) schedule(s);
 		} catch (err) {
 			console.error(err);
