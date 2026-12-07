@@ -399,7 +399,7 @@ templ ledger() {
 
 templ tagSection() {
 	{{ s := defaults("tag") }}
-	@section(sectionInfo{ID: "tags", Demo: "tag", Title: "Tags parse to their canonical form", Pkg: "locale"}) {
+	@section(sectionInfo{ID: "tags", Demo: "tag", Title: "Tag Parsing", Pkg: "locale"}) {
 		<div class="demo-body">
 			@controls() {
 				<p>
@@ -423,7 +423,7 @@ templ tagSection() {
 
 templ matchSection() {
 	{{ s := defaults("match") }}
-	@section(sectionInfo{ID: "matching", Demo: "match", Title: "Accept-Language picks the closest supported locale", Pkg: "locale"}) {
+	@section(sectionInfo{ID: "matching", Demo: "match", Title: "Accept-Language & Matching", Pkg: "locale"}) {
 		<div class="demo-body">
 			@controls() {
 				<p>
@@ -450,7 +450,7 @@ templ matchSection() {
 
 templ regionSection() {
 	{{ s := defaults("region") }}
-	@section(sectionInfo{ID: "regions", Demo: "region", Title: "Regions nest from the World down to countries", Pkg: "locale"}) {
+	@section(sectionInfo{ID: "regions", Demo: "region", Title: "Regions & Subregions", Pkg: "locale"}) {
 		<div class="demo-body">
 			@controls() {
 				<p>
@@ -480,7 +480,7 @@ templ regionSection() {
 }
 
 templ pluralSection() {
-	@section(sectionInfo{ID: "plurals", Title: "Each language sorts numbers into its own plural categories", Pkg: "plural"}) {
+	@section(sectionInfo{ID: "plurals", Title: "Plural Rules", Pkg: "plural"}) {
 		@pluralPart()
 		@pluralGridPart()
 		@pluralRangePart()
@@ -572,7 +572,7 @@ templ pluralRangePart() {
 
 templ numberSection() {
 	{{ s := defaults("number") }}
-	@section(sectionInfo{ID: "numbers", Demo: "number", Title: "Numbers take the symbols, digits and grouping of the locale", Pkg: "number"}) {
+	@section(sectionInfo{ID: "numbers", Demo: "number", Title: "Number Formatting", Pkg: "number"}) {
 		<div class="demo-body">
 			@controls() {
 				<p>
@@ -614,7 +614,7 @@ templ numberSection() {
 
 templ currencySection() {
 	{{ s := defaults("currency") }}
-	@section(sectionInfo{ID: "currencies", Demo: "currency", Title: "Regions change their currencies over time", Pkg: "currency"}) {
+	@section(sectionInfo{ID: "currencies", Demo: "currency", Title: "Currencies by Region", Pkg: "currency"}) {
 		<div class="demo-body">
 			@controls() {
 				<p>
@@ -646,7 +646,7 @@ templ currencySection() {
 }
 
 templ dateSection() {
-	@section(sectionInfo{ID: "dates", Title: "Dates and times in 4 lengths, or by skeleton", Pkg: "datetime"}) {
+	@section(sectionInfo{ID: "dates", Title: "Dates & Times", Pkg: "datetime"}) {
 		@datePart()
 		@dateSkeletonPart()
 	}
@@ -715,7 +715,7 @@ templ dateSkeletonPart() {
 }
 
 templ unitSection() {
-	@section(sectionInfo{ID: "units", Title: "Units agree with their amounts", Pkg: "unit"}) {
+	@section(sectionInfo{ID: "units", Title: "Units & Amounts", Pkg: "unit"}) {
 		@unitPart()
 		@unitPluralPart()
 	}
@@ -723,7 +723,7 @@ templ unitSection() {
 
 templ unitPart() {
 	{{ s := defaults("unit") }}
-	@part("units-widths", "unit", "Widths and skeletons") {
+	@part("units-widths", "unit", "Widths & Skeletons") {
 		<p>
 			The long, short and narrow names of the units of CLDR, also of compound units
 			such as gigabyte-per-second, in the plural form the amount takes.
@@ -754,7 +754,7 @@ templ unitPart() {
 
 templ unitPluralPart() {
 	{{ s := defaults("unitplural") }}
-	@part("units-plurals", "unitplural", "Plural forms") {
+	@part("units-plurals", "unitplural", "Plural Forms") {
 		<p>
 			Long names take the plural form of each amount, such as
 			<span lang="ru">1 час</span>, <span lang="ru">2 часа</span> and
@@ -777,7 +777,7 @@ templ unitPluralPart() {
 }
 
 templ convertSection() {
-	@section(sectionInfo{ID: "conversion", Title: "Amounts convert to the units each locale prefers", Pkg: "unit"}) {
+	@section(sectionInfo{ID: "conversion", Title: "Unit Conversion", Pkg: "unit"}) {
 		@preferPart()
 		@systemPart()
 		@convertPart()
@@ -786,7 +786,7 @@ templ convertSection() {
 
 templ preferPart() {
 	{{ s := defaults("prefer") }}
-	@part("conversion-preferences", "prefer", "Preferred units") {
+	@part("conversion-preferences", "prefer", "Preferred Units") {
 		<p>
 			With a usage, <code>unit.Skeleton</code> converts amounts to the units that the
 			locale prefers for it, such as feet and inches for heights in en-US.
@@ -816,7 +816,7 @@ templ preferPart() {
 
 templ systemPart() {
 	{{ s := defaults("system") }}
-	@part("conversion-systems", "system", "Measurement systems and paper sizes") {
+	@part("conversion-systems", "system", "Systems & Paper Sizes") {
 		<p>
 			<code>unit.SystemOf</code>, <code>unit.TemperatureSystemOf</code> and
 			<code>unit.PaperSizeOf</code> return the measurement systems and paper size of
@@ -831,7 +831,7 @@ templ systemPart() {
 
 templ convertPart() {
 	{{ s := defaults("convert") }}
-	@part("conversion-units", "convert", "Conversion between units") {
+	@part("conversion-units", "convert", "Unit to Unit") {
 		<p>
 			<code>unit.Convert</code> converts amounts between the units of a quantity,
 			also between reciprocal ones, such as liter-per-100-kilometer and
@@ -856,7 +856,7 @@ templ convertPart() {
 
 templ ordinalSection() {
 	{{ s := defaults("ordinal") }}
-	@section(sectionInfo{ID: "ordinals", Demo: "ordinal", Title: "Ordinals in digits, by gender and case", Pkg: "ordinal"}) {
+	@section(sectionInfo{ID: "ordinals", Demo: "ordinal", Title: "Ordinals", Pkg: "ordinal"}) {
 		<div class="demo-body">
 			@controls() {
 				<p>
@@ -882,7 +882,7 @@ templ ordinalSection() {
 }
 
 templ displaySection() {
-	@section(sectionInfo{ID: "names", Title: "Locales, regions and scripts are named in any language", Pkg: "display"}) {
+	@section(sectionInfo{ID: "names", Title: "Display Names", Pkg: "display"}) {
 		@displayPart()
 		@codesPart()
 	}
@@ -912,7 +912,7 @@ templ displayPart() {
 
 templ codesPart() {
 	{{ s := defaults("codes") }}
-	@part("names-regions", "codes", "Regions and scripts") {
+	@part("names-regions", "codes", "Regions & Scripts") {
 		<p>
 			The <code>Region</code> and <code>Script</code> methods of a namer name codes
 			on their own, such as Simplified Han for Hans, which locale names shorten to
@@ -939,7 +939,7 @@ templ codesPart() {
 
 templ quoteSection() {
 	{{ s := defaults("quote") }}
-	@section(sectionInfo{ID: "quotes", Demo: "quote", Title: "Quotations take the marks of the locale", Pkg: "quote"}) {
+	@section(sectionInfo{ID: "quotes", Demo: "quote", Title: "Quotation Marks", Pkg: "quote"}) {
 		<div class="demo-body">
 			@controls() {
 				<p>
@@ -961,7 +961,7 @@ templ quoteSection() {
 
 templ collateSection() {
 	{{ s := defaults("collate") }}
-	@section(sectionInfo{ID: "collation", Demo: "collate", Title: "Words sort as readers of the locale expect", Pkg: "collate"}) {
+	@section(sectionInfo{ID: "collation", Demo: "collate", Title: "Collation", Pkg: "collate"}) {
 		<div class="demo-body">
 			@controls() {
 				<p>
@@ -993,7 +993,7 @@ templ performance() {
 	<section id="performance" class="demo perf" aria-labelledby="performance-h">
 		<div class="wrap">
 			<header class="demo-head">
-				@heading("performance", "High Performance at a low footprint")
+				@heading("performance", "Performance")
 				<a class="doc" href="https://github.com/romshark/cldr/blob/main/bench/README.md">All benchmarks</a>
 			</header>
 			<div class="demo-body">
