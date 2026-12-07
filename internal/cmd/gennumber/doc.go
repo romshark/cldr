@@ -18,8 +18,8 @@
 //   - numbers.json holds, for each locale, what differs from its parent locale:
 //     the minimum grouping digits, the numbering systems, and in each numbering
 //     system the symbols, the patterns of the decimal, percent, currency,
-//     accounting and scientific formats, the currency spacing and the compact
-//     patterns.
+//     accounting and scientific formats, the range pattern, the currency spacing
+//     and the compact patterns.
 //     It also holds the pattern and separators of the currencies that have
 //     their own, such as EUR in en-150. It is extracted from the folder
 //     cldr-numbers-full/main of cldr-json, where each locale has all of its
@@ -64,7 +64,8 @@
 //
 // The tables after skeletonsByID hold the patterns and symbols that only
 // skeletons and number.Scientific use, so that programs without them don't link
-// them.
+// them. Likewise, only ranges use rangeData, which holds the range patterns,
+// approximately signs and minus signs, and rangesByID, the index in it of each tag.
 //
 // Gennumber fails if the data has no root locale, if two locales have the same
 // tag, if the digits of a numbering system aren't 10 consecutive code points
@@ -74,13 +75,16 @@
 // rounding increments, padding,
 // the symbols plus and per mille, currency signs outside currency formats,
 // currency formats without one currency sign in each subpattern,
-// and currency spacing other than the default of the root locale.
+// currency spacing other than the default of the root locale,
+// range patterns other than {0}, text and {1}, more than 64 entries of rangeData,
+// or affixes whose minus sign doesn't show package number where the approximately
+// sign goes.
 //
 // # Tests
 //
 // TestGenerate fails if number_gen.go differs from the output of gennumber.
 // TestNumberingSystems of package number compares the formats of tags with nu
-// to those of ICU.
+// to those of ICU, and TestRanges the ranges.
 //
 // # Updating CLDR
 //
@@ -111,12 +115,14 @@
 //	          {key: $ns, value: {
 //	          symbols: $n["symbols-numberSystem-" + $ns]
 //	            | {decimal, group, percentSign, perMille, plusSign, minusSign,
-//	              exponential, infinity, nan, currencyDecimal, currencyGroup},
+//	              approximatelySign, exponential, infinity, nan, currencyDecimal,
+//	              currencyGroup},
 //	          decimalFormat: $n["decimalFormats-numberSystem-" + $ns].standard,
 //	          percentFormat: $n["percentFormats-numberSystem-" + $ns].standard,
 //	          currencyFormat: $n["currencyFormats-numberSystem-" + $ns].standard,
 //	          accountingFormat: $n["currencyFormats-numberSystem-" + $ns].accounting,
 //	          scientificFormat: $n["scientificFormats-numberSystem-" + $ns].standard,
+//	          rangePattern: $n["miscPatterns-numberSystem-" + $ns].range,
 //	          currencySpacing:
 //	            $n["currencyFormats-numberSystem-" + $ns].currencySpacing,
 //	          compactShort: $n["decimalFormats-numberSystem-" + $ns].short.decimalFormat
@@ -167,8 +173,8 @@
 //	  | del(..|select(. == {}))
 //
 // With ICU of the same CLDR release, check root.json against its root locale,
-// and rewrite icu.json with icu.cpp and number/testdata/systems.txt with
-// number/testdata/systems.cpp. Then run go generate ./number and update
+// rewrite icu.json with icu.cpp, and rewrite systems.txt and ranges.txt in
+// number/testdata with their .cpp files. Then run go generate ./number and update
 // the CLDR version in README.md and number/doc.go.
 //
 // [number data]: https://www.unicode.org/reports/tr35/tr35-numbers.html

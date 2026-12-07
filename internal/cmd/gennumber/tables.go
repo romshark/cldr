@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/romshark/cldr/internal/gen"
+	"github.com/romshark/cldr/internal/phash"
 )
 
 // tables lists the formats and skeleton data of the keys without duplicates,
@@ -27,6 +28,9 @@ type tables struct {
 	currencyPatterns [][]currencyPatternID
 	compactSets      [][]compactEntry
 	compactStrings   []string
+
+	ranges     []ranges
+	rangeIndex map[ranges]int
 }
 
 // currencyFormatID is the index of the format of the currency with the code.
@@ -61,6 +65,7 @@ func newTables() *tables {
 		symbolIndex:      make(map[ModelSymbols]int),
 		patternIndex:     make(map[string]int),
 		currencyPatterns: [][]currencyPatternID{nil},
+		rangeIndex:       make(map[ranges]int),
 	}
 }
 
@@ -79,6 +84,8 @@ func index[V comparable](list *[]V, index map[V]int, v V) int {
 func (t *tables) format(f format) int { return index(&t.formats, t.formatIndex, f) }
 
 func (t *tables) pattern(p string) int { return index(&t.patterns, t.patternIndex, p) }
+
+func (t *tables) rangesOf(r ranges) int { return index(&t.ranges, t.rangeIndex, r) }
 
 // accounting returns 0 if the accounting format of n is its currency format,
 // or else 1 plus its index in accountingFormats.
@@ -141,6 +148,29 @@ func (t *tables) skeleton(s *skeleton) int {
 	return index(&t.skeletons, t.skeletonIndex, id)
 }
 
+// writeRanges writes rangeData, and rangesByID with the index in it that byKey
+// gives each key of table.
+func (t *tables) writeRanges(
+	writef func(string, ...any), table *phash.Table, byKey map[string]int,
+) error {
+	// Package number keeps the index in rangeData in 6 bits.
+	if len(t.ranges) > 1<<6 {
+		return fmt.Errorf("%d data of ranges out of range", len(t.ranges))
+	}
+	writef("// Only ranges use rangesByID and rangeData.\n\n")
+	writef("var rangesByID = [...]uint8{\n")
+	for j := range table.Len() {
+		writef("%d, // %s\n", byKey[table.Key(j)], table.Key(j))
+	}
+	writef("}\n\n")
+	writef("var rangeData = [...]ranges{\n")
+	for _, r := range t.ranges {
+		writef("{%q, %q, %q},\n", r.pattern, r.approx, r.minus)
+	}
+	writef("}\n")
+	return nil
+}
+
 // textLengthBits is the number of low bits of a text of package number
 // that hold its length.
 const textLengthBits = 8
@@ -162,8 +192,8 @@ func (t *tables) writeSkeletons(writef func(string, ...any)) error {
 		writef("{\n")
 		writef("decimal: %q, group: %q, currencyDecimal: %q, currencyGroup: %q,\n",
 			s.Decimal, s.Group, s.CurrencyDecimal, s.CurrencyGroup)
-		writef("percent: %q, perMille: %q, plus: %q, minus: %q,\n",
-			s.PercentSign, s.PerMille, s.PlusSign, s.MinusSign)
+		writef("percent: %q, perMille: %q, plus: %q, minus: %q, approx: %q,\n",
+			s.PercentSign, s.PerMille, s.PlusSign, s.MinusSign, s.ApproximatelySign)
 		writef("exponential: %q, infinity: %q, nan: %q,\n",
 			s.Exponential, s.Infinity, s.NaN)
 		writef("},\n")

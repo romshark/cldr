@@ -154,6 +154,7 @@ func newCurrencyFormat(tag locale.Tag, code string) Format {
 	c := new(currencyFormat)
 	f := Format{currency: c}
 	f.cardinal, _ = plural.LocaleFuncs(tag)
+	f.selectRange = plural.LocaleRangeFunc(tag)
 	l := lookup(tag)
 	patterns := &currencyPatterns[currencyPatternsOf[l]]
 	for i, p := range patterns {

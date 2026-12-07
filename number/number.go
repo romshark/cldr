@@ -26,8 +26,9 @@ type Format struct {
 	symbol string // The currency symbol, which stands for ¤.
 }
 
-// layout packs the sizes that [newLayout] takes, a byte each from the lowest,
-// and from bit zeroShift a digit 0 that overrides that of the format.
+// layout packs the sizes that [newLayout] takes, a byte each from the lowest;
+// from bit rangeShift, the index of the locale in [rangeData]; the bit noAffixes;
+// and from bit zeroShift, a digit 0 that overrides that of the format.
 // As one word, it passes a [Format] in fewer registers. The most fraction digits
 // of a format by [Scientific] are [patternPrecision] until set.
 type layout uint64
@@ -42,13 +43,27 @@ func (l layout) maxFrac() int     { return int(uint8(l >> 8)) }
 func (l layout) primary() int     { return int(uint8(l >> 16)) }
 func (l layout) secondary() int   { return int(uint8(l >> 24)) }
 func (l layout) minGrouping() int { return int(uint8(l >> 32)) }
+func (l layout) ranges() int      { return int((l & rangeBits) >> rangeShift) }
 func (l layout) zero() rune       { return rune(l >> zeroShift) }
 
+// Gennumber checks that rangeData has at most 1<<6 entries
+// and that every digit 0 is below 1<<17.
 const (
-	fracBits  layout = 0xffff
-	zeroShift        = 40
+	fracBits   layout = 0xffff
+	rangeShift        = 40
+	rangeBits  layout = 1<<46 - 1<<rangeShift
+	// noAffixes makes [Format.append] leave out the affixes,
+	// which ranges write themselves.
+	noAffixes layout = 1 << 46
+	zeroShift        = 47
 	zeroBits  layout = 1<<64 - 1<<zeroShift
 )
+
+// localeLayout returns the layout bits of the locale at index i in [localeIDs]:
+// its index in [rangeData] and, unless 0, the digit 0 zero.
+func localeLayout(i int, zero rune) layout {
+	return layout(rangesByID[i])<<rangeShift | layout(zero)<<zeroShift
+}
 
 // format is a decimal, scientific, percent, currency or accounting format of a
 // locale, compiled from its pattern with the symbols and digits of the locale.
@@ -90,7 +105,7 @@ var root = Decimal(locale.Root)
 //	s, _ := number.Decimal(locale.MustParse("de")).Format(1234.5678) // 1.234,568
 func Decimal(tag locale.Tag) Format {
 	i, zero := lookup(tag)
-	return newFormat(formatsByID[i].decimal, zero)
+	return newFormat(formatsByID[i].decimal, localeLayout(i, zero))
 }
 
 // Percent returns the percent format of the locale that tag identifies,
@@ -99,7 +114,7 @@ func Decimal(tag locale.Tag) Format {
 //	s, _ := number.Percent(locale.MustParse("tr")).Format(0.25) // %25
 func Percent(tag locale.Tag) Format {
 	i, zero := lookup(tag)
-	return newFormat(formatsByID[i].percent, zero)
+	return newFormat(formatsByID[i].percent, localeLayout(i, zero))
 }
 
 // Scientific returns the [scientific format] of the locale that tag identifies,
@@ -123,7 +138,7 @@ func Scientific(tag locale.Tag) Format {
 		ff = newScientific(&skeletons[j])
 		scientificFormats[j].Store(ff)
 	}
-	return Format{f: ff, layout: ff.layout | layout(zero)<<zeroShift}
+	return Format{f: ff, layout: ff.layout | localeLayout(i, zero)}
 }
 
 // Currency returns the currency format of the locale that tag identifies
@@ -136,7 +151,7 @@ func Currency(tag locale.Tag, c currency.Code) Format {
 	ids := formatsByID[i]
 	ff := ownFormat(ids.currencies, c, &formats[ids.currency])
 	d := uint8(c.Digits())
-	l := ff.layout&^fracBits | newLayout(d, d, 0, 0, 0) | layout(zero)<<zeroShift
+	l := ff.layout&^fracBits | newLayout(d, d, 0, 0, 0) | localeLayout(i, zero)
 	f := Format{f: ff, layout: l}
 	return f.WithSymbol(c.Symbol(tag))
 }
@@ -160,7 +175,7 @@ func Accounting(tag locale.Tag, c currency.Code) Format {
 	}
 	ff = ownFormat(ids.currencies, c, ff)
 	d := uint8(c.Digits())
-	l := ff.layout&^fracBits | newLayout(d, d, 0, 0, 0) | layout(zero)<<zeroShift
+	l := ff.layout&^fracBits | newLayout(d, d, 0, 0, 0) | localeLayout(i, zero)
 	f := Format{f: ff, layout: l}
 	return f.WithSymbol(c.Symbol(tag))
 }
@@ -176,10 +191,10 @@ func ownFormat(list uint16, c currency.Code, f *format) *format {
 	return f
 }
 
-// newFormat returns the format [formats][i], with the digits that start at zero unless 0.
-func newFormat(i uint16, zero rune) Format {
+// newFormat returns the format [formats][i] with the bits l of [localeLayout].
+func newFormat(i uint16, l layout) Format {
 	f := &formats[i]
-	return Format{f: f, layout: f.layout | layout(zero)<<zeroShift}
+	return Format{f: f, layout: f.layout | l}
 }
 
 // lookup returns the index in [localeIDs] of the data of tag in the numbering
@@ -393,7 +408,7 @@ func (f Format) WithGrouping(primary, secondary, minGrouping int) Format {
 		s = p
 	}
 	m := uint8(min(max(minGrouping, 1), math.MaxUint8))
-	f.layout = f.layout&(fracBits|zeroBits) | newLayout(0, 0, p, s, m)
+	f.layout = f.layout&(fracBits|rangeBits|zeroBits) | newLayout(0, 0, p, s, m)
 	return f
 }
 
@@ -462,7 +477,7 @@ func (f Format) appendFloat(
 		return f.append(dst, neg, &d)
 	}
 	if f.f.x != nil {
-		return f.f.x.appendTo(f, dst, neg, decimal{}, symbol)
+		return f.f.x.appendTo(f, dst, neg, decimal{}, symbol, nil)
 	}
 	return f.appendSymbol(dst, neg, symbol), plural.Operands{}
 }
@@ -642,7 +657,7 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 	}
 	ff := f.f
 	if ff.x != nil {
-		return ff.x.appendTo(f, dst, neg, *d, "")
+		return ff.x.appendTo(f, dst, neg, *d, "", nil)
 	}
 	if d.n > 0 {
 		d.point += int(ff.scale)
@@ -655,6 +670,9 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 	prefix, suffix := ff.posPrefix, ff.posSuffix
 	if neg {
 		prefix, suffix = ff.negPrefix, ff.negSuffix
+	}
+	if f.layout&noAffixes != 0 {
+		prefix, suffix = "", ""
 	}
 	dst = f.appendAffix(dst, prefix, true, width > 0)
 

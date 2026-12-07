@@ -111,8 +111,9 @@
 //
 // TestGenerate fails if unit_gen.go is outdated. Package unit tests the formats
 // of unit preferences against those of ICU in testdata/usage.txt, the
-// measurement systems and paper sizes in testdata/systems.txt, and the cases
-// and genders of units in testdata/cases.txt and testdata/genders.txt.
+// measurement systems and paper sizes in testdata/systems.txt, the cases
+// and genders of units in testdata/cases.txt and testdata/genders.txt,
+// and ranges in testdata/ranges.txt.
 //
 // # Updating CLDR
 //
@@ -204,8 +205,8 @@
 //	node units.js > units.txt
 //
 // and, with the ICU4C of the same CLDR release, as the .cpp files of
-// unit/testdata tell, skeletons.txt, usage.txt, systems.txt, cases.txt
-// and genders.txt.
+// unit/testdata tell, skeletons.txt, usage.txt, systems.txt, cases.txt,
+// genders.txt and ranges.txt.
 //
 // [units]: https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements
 // [derivations]: https://www.unicode.org/reports/tr35/tr35-general.html#Grammatical_Derivations

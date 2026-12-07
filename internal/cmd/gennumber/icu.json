@@ -456,6 +456,11 @@
             }
         }
     },
+    "gl": {
+        "deva": {
+            "rangePattern": "{0}-{1}"
+        }
+    },
     "ha": {
         "arab": {
             "symbols": {
@@ -715,94 +720,111 @@
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
+        },
+        "arab": {
+            "rangePattern": "{0}-{1}"
         },
         "arabext": {
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "bali": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "beng": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "brah": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "cakm": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "cham": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "deva": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "fullwide": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "gong": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "gonm": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "gujr": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "guru": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "hanidec": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "hmnp": {
             "symbols": {
@@ -815,210 +837,240 @@
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "kali": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "khmr": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "knda": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "lana": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "lanatham": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "laoo": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "lepc": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "limb": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "mlym": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "mong": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "mtei": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "mymr": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "mymrshan": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "nkoo": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "olck": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "orya": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "osma": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "rohg": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "saur": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "shrd": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "sora": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "sund": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "takr": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "talu": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "tamldec": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "telu": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "thai": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "tibt": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         },
         "vaii": {
             "symbols": {
                 "decimal": ".",
                 "group": ","
             },
-            "accountingFormat": "#,##0.00¤"
+            "accountingFormat": "#,##0.00¤",
+            "rangePattern": "{0}-{1}"
         }
     },
     "pa": {
@@ -1240,6 +1292,7 @@
     "uz": {
         "arab": {
             "symbols": {
+                "approximatelySign": "≈",
                 "exponential": "^"
             }
         },

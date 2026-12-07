@@ -299,6 +299,14 @@ func isLetter(c byte) bool { return 'a' <= c|0x20 && c|0x20 <= 'z' }
 // of the last unit.
 func (u *usageFormat) append(dst []byte, x float64) ([]byte, plural.Operands) {
 	c, first, last := u.split(u, x)
+	return u.appendCandidate(dst, c, first, last)
+}
+
+// appendCandidate appends an amount in the unit of c, given in its first and last
+// units as [split] returns it.
+func (u *usageFormat) appendCandidate(
+	dst []byte, c *candidate, first, last float64,
+) ([]byte, plural.Operands) {
 	if !c.mixed {
 		return c.last.appendFloat(dst, last)
 	}
@@ -306,6 +314,35 @@ func (u *usageFormat) append(dst []byte, x float64) ([]byte, plural.Operands) {
 	a, _ := c.first.appendFloat(buf[:0], first)
 	b, o := c.last.appendFloat(buf2[:0], last)
 	return appendList(dst, u.list.String(), a, b), o
+}
+
+// appendRange appends the range from x1 to x2, with the unit once if the locale
+// prefers the same unit for both, and otherwise both amounts in full, as ICU does.
+func (u *usageFormat) appendRange(
+	dst []byte, x1, x2 float64,
+) ([]byte, plural.Operands, plural.Operands) {
+	c1, first1, last1 := u.split(u, x1)
+	c2, first2, last2 := u.split(u, x2)
+	switch {
+	case c1 == c2 && !c1.mixed:
+		return appendRange(c1.last, dst, last1, last2)
+	case !c1.mixed && !c2.mixed && c1.last.unit == c2.last.unit:
+		// Preferences for one unit can round differently: US roads round to 1 ft
+		// below 10 ft and to 10 ft below 100 ft, as in 7–20 ft. Each amount rounds
+		// by its own preference. The format for the smaller amounts, whose precision
+		// is finer as TestPrecisions checks, then writes both unchanged.
+		f := c1.last
+		if c2.limit < c1.limit {
+			f = c2.last
+		}
+		return appendRange(f, dst, round(c1.last, last1), round(c2.last, last2))
+	}
+	var buf1, buf2 [64]byte
+	a, o1 := u.appendCandidate(buf1[:0], c1, first1, last1)
+	b, o2 := u.appendCandidate(buf2[:0], c2, first2, last2)
+	dst = append(dst, a...)
+	dst = appendInfix(dst, c1.last.num.RangePattern())
+	return append(dst, b...), o1, o2
 }
 
 // epsilon is the difference between 1 and the next float64, DBL_EPSILON in C.
@@ -336,9 +373,7 @@ func split(u *usageFormat, x float64) (c *candidate, first, last float64) {
 	// The rest rounds as c.last formats it, which can carry to the first unit,
 	// as 11.99 inches to 1 foot.
 	if !math.IsNaN(rest) && !math.IsInf(rest, 0) {
-		var buf [64]byte
-		_, o := c.last.num.AppendFloat(buf[:0], rest)
-		rounded := float64(o.I) + float64(o.F)/math.Pow10(o.V)
+		rounded := round(c.last, rest)
 		if carry := math.Floor(c.next.inverse(rounded) * (1 + epsilon)); carry > 0 {
 			rest = rounded - c.next.convert(carry)
 			n += carry
@@ -348,6 +383,17 @@ func split(u *usageFormat, x float64) (c *candidate, first, last float64) {
 		n = -n
 	}
 	return c, n, math.Abs(rest)
+}
+
+// round returns x as format f rounds it.
+func round(f Format, x float64) float64 {
+	// From 2⁶⁴, the integer digits overflow the operands.
+	if math.IsNaN(x) || math.IsInf(x, 0) || math.Abs(x) >= 1<<64 {
+		return x
+	}
+	var buf [64]byte
+	_, o := f.num.AppendFloat(buf[:0], x)
+	return math.Copysign(float64(o.I)+float64(o.F)/math.Pow10(o.V), x)
 }
 
 // appendList appends the list pattern p of two items with a and b.

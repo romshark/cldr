@@ -191,3 +191,21 @@ func ExampleFormat_WithSymbol() {
 	// "$5.00"
 	// "CAD\u00a05.00"
 }
+
+func ExampleFormat_FormatRange() {
+	for _, tag := range []string{"en", "de", "fr", "ru"} {
+		l := locale.MustParse(tag)
+		cardinal, _ := plural.LocaleFuncs(l)
+		selectRange := plural.LocaleRangeFunc(l)
+		s, start, end := number.Decimal(l).FormatRange(1, 3)
+		c := selectRange(cardinal(start), cardinal(end))
+		eur, _, _ := number.Currency(l, currency.EUR).FormatRange(3, 5)
+		approx, _, _ := number.Decimal(l).FormatRange(5, 5)
+		fmt.Printf("%s %s (%s) | %q | %s\n", tag, s, c, eur, approx)
+	}
+	// Output:
+	// en 1–3 (other) | "€3.00 – €5.00" | ~5
+	// de 1–3 (other) | "3,00–5,00\u00a0€" | ≈5
+	// fr 1–3 (other) | "3,00–5,00\u00a0€" | ≃5
+	// ru 1–3 (few) | "3,00–5,00\u00a0€" | ≈5
+}

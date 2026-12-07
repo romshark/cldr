@@ -71,8 +71,10 @@ func (u Unit) String() string {
 type Format struct {
 	num      number.Format
 	cardinal func(plural.Operands) string
-	patterns [6]text // By plural category, from zero to other.
-	name     text
+	// selectRange selects the plural category of ranges, as cardinal does of numbers.
+	selectRange func(start, end string) string
+	patterns    [6]text // By plural category, from zero to other.
+	name        text
 	// per is the denominator's per unit pattern, such as {0}/s, or else
 	// the locale's compound pattern, such as {0}/{1}, with {1} from perName.
 	per, perName text
@@ -152,6 +154,7 @@ func Narrow(tag locale.Tag, u Unit) Format { return newFormat(tag, u, narrow) }
 func newFormat(tag locale.Tag, u Unit, width int) Format {
 	f := Format{num: number.Decimal(tag)}
 	f.cardinal, _ = plural.LocaleFuncs(tag)
+	f.selectRange = plural.LocaleRangeFunc(tag)
 	if u.u == 0 {
 		return f
 	}
@@ -402,33 +405,53 @@ func special(x float64) bool { return math.IsNaN(x) || math.IsInf(x, 0) }
 
 // append appends num in the pattern for o, or for NaN and the infinities if special.
 func (f Format) append(dst, num []byte, o plural.Operands, special bool) []byte {
-	p := f.pattern(o, special)
+	return f.appendPattern(dst, f.pattern(o, special), num)
+}
+
+// appendPattern appends num in the pattern p, and in the per unit pattern of f if any.
+func (f Format) appendPattern(dst []byte, p string, num []byte) []byte {
 	if f.per == 0 {
 		return appendArg(dst, p, num)
 	}
 	return appendPer(dst, f.per.String(), f.perName.String(), p, num)
 }
 
-// pattern returns the pattern of the plural category of o, or else that of other.
-// As in ICU, NaN and the infinities, if special, take other.
+// unitless reports whether f formats numbers without a unit.
+func (f Format) unitless() bool {
+	return f.currency == nil && f.patterns[otherField-zeroField] == 0
+}
+
+// pattern returns the pattern of the plural category of o.
 func (f Format) pattern(o plural.Operands, special bool) string {
-	if f.currency == nil && f.patterns[otherField-zeroField] == 0 {
-		return "{0}" // No unit.
+	if f.unitless() {
+		return "{0}"
 	}
+	return f.patternOf(f.category(o, special))
+}
+
+// category returns the plural category of o. As in ICU, NaN and the infinities,
+// if special, take other.
+func (f Format) category(o plural.Operands, special bool) string {
+	if f.cardinal == nil || special {
+		return plural.Other
+	}
+	return f.cardinal(o)
+}
+
+// patternOf returns the pattern of the plural category c, or else that of other.
+func (f Format) patternOf(c string) string {
 	i := otherField - zeroField
-	if f.cardinal != nil && !special {
-		switch f.cardinal(o) {
-		case plural.Zero:
-			i = 0
-		case plural.One:
-			i = 1
-		case plural.Two:
-			i = 2
-		case plural.Few:
-			i = 3
-		case plural.Many:
-			i = 4
-		}
+	switch c {
+	case plural.Zero:
+		i = 0
+	case plural.One:
+		i = 1
+	case plural.Two:
+		i = 2
+	case plural.Few:
+		i = 3
+	case plural.Many:
+		i = 4
 	}
 	if f.currency != nil {
 		return f.currency.patterns[i]

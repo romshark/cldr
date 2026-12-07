@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"fmt"
 	"maps"
 	"os"
 	"path/filepath"
@@ -29,7 +30,7 @@ func TestGenerate(t *testing.T) {
 // symbols differ from the pattern characters they replace.
 var symbols = ModelSymbols{
 	Decimal: ",", Group: ".", PercentSign: "٪", MinusSign: "\u2212",
-	Infinity: "∞", NaN: "NaN",
+	ApproximatelySign: "≈", Infinity: "∞", NaN: "NaN",
 }
 
 // TestCompile ensures that [compile] reads the affixes, digits, grouping and scale
@@ -106,6 +107,10 @@ func TestCompileErr(t *testing.T) {
 	f(t, "0;0+", `unsupported pattern character: '+'`)
 	f(t, "+0;0", `unsupported pattern character: '+'`)
 	f(t, "0+;0", `unsupported pattern character: '+'`)
+
+	// ICU ignores a quoted minus sign,
+	// but package number would place the approximately sign by it.
+	f(t, "0;'\u2212'0", "minus sign \"\u2212\" doesn't locate the approximately sign")
 
 	// Each subpattern of a currency format has one currency sign.
 	for pattern, expect := range map[string]string{
@@ -250,6 +255,14 @@ func TestZeroDigit(t *testing.T) {
 	}
 	_, err := zeroDigit("short", &short)
 	test.RequireErrContains(t, err, "aren't consecutive")
+	// Package number keeps the digit zero in 17 bits.
+	short.Supplemental.NumberingSystems["high"] = ModelNumberingSystem{
+		Digits: "\U00020000\U00020001\U00020002\U00020003\U00020004" +
+			"\U00020005\U00020006\U00020007\U00020008\U00020009",
+		Type: "numeric",
+	}
+	_, err = zeroDigit("high", &short)
+	test.RequireErrContains(t, err, `digit zero of "high" out of range: U+20000`)
 	for _, name := range [...]string{"roman", "none"} {
 		_, err = zeroDigit(name, systems)
 		test.RequireErrContains(t, err, "no numeric numbering system", name)
@@ -272,7 +285,7 @@ var systems = func() *ModelNumberingSystems {
 // latnSymbols are symbols that differ from the pattern characters they replace.
 var latnSymbols = map[string]string{
 	"decimal": ",", "group": ".", "percentSign": "٪", "minusSign": "\u2212",
-	"infinity": "∞", "nan": "NaN",
+	"approximatelySign": "≈", "infinity": "∞", "nan": "NaN",
 }
 
 // system returns the data of a numbering system with the decimal format pattern.
@@ -281,7 +294,7 @@ func system(pattern string) ModelSystem {
 		Symbols:       latnSymbols,
 		DecimalFormat: pattern, PercentFormat: "#,##0%",
 		CurrencyFormat: "#,##0.00 ¤", AccountingFormat: "#,##0.00 ¤",
-		ScientificFormat: "#E0",
+		ScientificFormat: "#E0", RangePattern: "{0}–{1}",
 	}
 }
 
@@ -417,6 +430,7 @@ func TestNumbersOf(t *testing.T) {
 	ar = with(ar, "arab", func(s *ModelSystem) {
 		s.Symbols = map[string]string{"decimal": "\u066b", "group": "\u066c"}
 		s.PercentFormat = "#,##0 %"
+		s.RangePattern = "{0} – {1}"
 	})
 	g := newGenerator(t, map[string]ModelLocale{"und": root("0.###"), "ar": ar})
 	f := func(t *testing.T, ns string, zero rune, decimal, percent string) *numbers {
@@ -433,8 +447,10 @@ func TestNumbersOf(t *testing.T) {
 	test.RequireDeepEqual(t, ModelSymbols{
 		Decimal: "\u066b", Group: "\u066c",
 		CurrencyDecimal: "\u066b", CurrencyGroup: "\u066c",
-		PercentSign: "٪", MinusSign: "\u2212", Infinity: "∞", NaN: "NaN",
+		PercentSign: "٪", MinusSign: "\u2212", ApproximatelySign: "≈",
+		Infinity: "∞", NaN: "NaN",
 	}, n.skeleton.symbols)
+	test.RequireEqual(t, ranges{"{0} – {1}", "≈", "\u2212"}, n.ranges)
 	test.RequireEqual(t, "\u2212", n.decimal.negPrefix)
 	test.RequireEqual(t, "[#E0]", n.skeleton.patterns[4])
 	test.RequireDeepEqual(t, [3][]compactEntry{
@@ -445,6 +461,7 @@ func TestNumbersOf(t *testing.T) {
 	test.RequireEqual(t, n.currency, n.accounting)
 	f(t, "native", '\u0660', "\u066b", "#,##0 %")
 	n = f(t, "latn", '0', ",", "#,##0%")
+	test.RequireEqual(t, ranges{"{0}–{1}", "≈", "\u2212"}, n.ranges)
 	test.RequireEqual(t, "(¤", n.accounting.negPrefix)
 	test.RequireEqual(t, ")", n.accounting.negSuffix)
 	// traditio names roman, which is algorithmic.
@@ -652,6 +669,8 @@ func TestWrite(t *testing.T) {
 		`{{"USD", 2, ",", "."},},`,
 		"const compactText = ",
 		"var compactSets = [...]uint16{",
+		"var rangesByID = [...]uint8{\n",
+		"var rangeData = [...]ranges{\n{\"{0}–{1}\", \"≈\", \"\u2212\"},\n}",
 	} {
 		test.RequireTrue(t, strings.Contains(out, s), "%q", s)
 	}
@@ -713,6 +732,21 @@ func TestWriteErr(t *testing.T) {
 	f(t, map[string]ModelLocale{"und": with(und, "latn", func(s *ModelSystem) {
 		s.CompactShort = map[string]string{"1000": "0K"}
 	})}, `und: invalid compact pattern key "1000"`)
+	for _, p := range [...]string{"", "{0}{1}", "{1}–{0}", "{0}–{1} ", "{0}'–'{1}"} {
+		f(t, map[string]ModelLocale{"und": with(und, "latn", func(s *ModelSystem) {
+			s.RangePattern = p
+		})}, fmt.Sprintf("und: invalid pattern: range pattern %q", p))
+	}
+	// Package number keeps the index in rangeData in 6 bits.
+	locales := map[string]ModelLocale{"und": und}
+	for i := range 1 << 6 {
+		// The private use languages qaa to qtz.
+		k := fmt.Sprintf("q%c%c", 'a'+i/26, 'a'+i%26)
+		locales[k] = with(en, "latn", func(s *ModelSystem) {
+			s.RangePattern = fmt.Sprintf("{0}%d{1}", i)
+		})
+	}
+	f(t, locales, "65 data of ranges out of range")
 	// The layout of package number holds sizes up to 255.
 	f(t, map[string]ModelLocale{"und": with(und, "latn", func(s *ModelSystem) {
 		s.DecimalFormat = "0." + strings.Repeat("#", 256)

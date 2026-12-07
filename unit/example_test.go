@@ -234,3 +234,24 @@ func ExampleSystemOf() {
 	//   - temperature: ussystem
 	//   - paper: A4
 }
+
+func ExampleFormat_FormatRange() {
+	for _, tag := range []string{"en", "de", "ru"} {
+		f := unit.Long(locale.MustParse(tag), unit.Day)
+		a, _, _ := f.FormatRange(1, 3)
+		b, _, _ := f.FormatRange(2, 5)
+		c, _, _ := f.FormatRange(1, 1)
+		fmt.Println(tag, a, "|", b, "|", c)
+	}
+	road, _ := unit.Skeleton(locale.MustParse("en-US"), "unit/meter usage/road")
+	for _, r := range [][2]float64{{2, 5}, {100, 5000}} {
+		s, _, _ := road.FormatRange(r[0], r[1])
+		fmt.Println(s)
+	}
+	// Output:
+	// en 1–3 days | 2–5 days | ~1 day
+	// de 1–3 Tage | 2–5 Tage | ≈1 Tag
+	// ru 1–3 дня | 2–5 дней | ≈1 день
+	// 7–20 ft
+	// 350 ft – 3.1 mi
+}

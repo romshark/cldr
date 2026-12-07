@@ -186,6 +186,32 @@ func TestUsageErr(t *testing.T) {
 		err.Error())
 }
 
+// TestPrecisions ensures that of the preferences for a unit, those for smaller
+// amounts round more finely, as usageFormat.appendRange assumes.
+func TestPrecisions(t *testing.T) {
+	// "" is precision-integer/@@*, the finest, which keeps 2 digits, as in 0.62.
+	increments := map[string]int{
+		"": 0, "precision-increment/1": 1, "precision-increment/10": 10,
+		"precision-increment/50": 50,
+	}
+	for _, p := range precisions {
+		if _, ok := increments[p]; !ok {
+			t.Fatalf("precision %q", p)
+		}
+	}
+	for _, l := range preferenceLists {
+		prefs := preferences[l.first : int(l.first)+int(l.n)]
+		for i, p := range prefs {
+			for _, q := range prefs[i+1:] {
+				coarse, fine := precisions[p.precision], precisions[q.precision]
+				if p.units == q.units && increments[fine] > increments[coarse] {
+					t.Errorf("%v: %q after %q", p.units, fine, coarse)
+				}
+			}
+		}
+	}
+}
+
 // TestUsageAllocs ensures that appending by formats of unit preferences
 // doesn't allocate if dst has room.
 func TestUsageAllocs(t *testing.T) {

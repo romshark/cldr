@@ -179,23 +179,28 @@ func TestSkeletonArithmetic(t *testing.T) {
 // TestUnescape ensures that unescape replaces the special characters of affixes
 // with their symbols and keeps those in quotes, as ICU does.
 func TestUnescape(t *testing.T) {
-	s := &symbols{percent: "P", perMille: "M", plus: "+", minus: "-"}
+	s := &symbols{percent: "P", perMille: "M", plus: "p", minus: "m", approx: "a"}
 	for _, c := range [...]struct {
-		a, expect              string
-		plusReplaces, perMille bool
+		a, minus, expect string
+		perMille         bool
 	}{
-		{"", "", false, false},
-		{"-+%‰¤x", "-+PM¤x", false, false},
-		{"-%", "+M", true, true},
-		{"'-+%‰¤'", "-+%‰¤", false, false},
-		{"'-%'", "+‰", true, true},
-		{"'it''s'''", "it's'", false, false},
-		{"¤¤¤ ", "¤ ", false, false},
+		{"", "-", "", false},
+		{"-", "-", "m", false},
+		{"-", "+", "p", false},
+		{"-+~%‰¤x", "-", "mpaPM¤x", false},
+		{"-%", "+", "pM", true},
+		{"-x", "~-", "amx", false},
+		{"-x", "~+", "apx", false},
+		{"'-+~%‰¤'", "-", "-+~%‰¤", false},
+		{"'-%'", "+", "+‰", true},
+		{"'-'", "~-", "~-", false},
+		{"'it''s'''", "-", "it's'", false},
+		{"¤¤¤ ", "-", "¤ ", false},
 	} {
 		test.RequireEqual(t,
 			c.expect,
-			unescape(c.a, s, c.plusReplaces, c.perMille),
-			"%q %v %v", c.a, c.plusReplaces, c.perMille)
+			unescape(c.a, s, c.minus, c.perMille),
+			"%q %q %v", c.a, c.minus, c.perMille)
 	}
 }
 

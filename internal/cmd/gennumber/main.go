@@ -68,6 +68,7 @@ type ModelSystem struct {
 	CurrencyFormat   string                `json:"currencyFormat"`
 	AccountingFormat string                `json:"accountingFormat"`
 	ScientificFormat string                `json:"scientificFormat"`
+	RangePattern     string                `json:"rangePattern"` // Such as {0}–{1}.
 	CurrencySpacing  *ModelCurrencySpacing `json:"currencySpacing"`
 	// The compact patterns by key, such as 1000-count-one.
 	CompactShort    map[string]string `json:"compactShort"`
@@ -89,6 +90,7 @@ type ModelSymbols struct {
 	CurrencyDecimal, CurrencyGroup string
 	PercentSign, PerMille          string
 	PlusSign, MinusSign            string
+	ApproximatelySign              string
 	Exponential                    string
 	Infinity, NaN                  string
 }
@@ -288,7 +290,12 @@ type numbers struct {
 	// except those equal to both currency and accounting.
 	currencies []currencyFormat
 	skeleton   skeleton
+	ranges     ranges
 }
+
+// ranges is the range data of a locale in a numbering system, as package number
+// keeps it.
+type ranges struct{ pattern, approx, minus string }
 
 // skeleton is the data of a locale in a numbering system that only
 // skeletons use.
@@ -561,8 +568,9 @@ func (g *generator) numbersOf(k, ns string) (*numbers, error) {
 		CurrencyGroup:   symbol("currencyGroup"),
 		PercentSign:     symbol("percentSign"), PerMille: symbol("perMille"),
 		PlusSign: symbol("plusSign"), MinusSign: symbol("minusSign"),
-		Exponential: symbol("exponential"),
-		Infinity:    symbol("infinity"), NaN: symbol("nan"),
+		ApproximatelySign: symbol("approximatelySign"),
+		Exponential:       symbol("exponential"),
+		Infinity:          symbol("infinity"), NaN: symbol("nan"),
 	}
 	s.CurrencyDecimal = cmp.Or(s.CurrencyDecimal, s.Decimal)
 	s.CurrencyGroup = cmp.Or(s.CurrencyGroup, s.Group)
@@ -575,7 +583,14 @@ func (g *generator) numbersOf(k, ns string) (*numbers, error) {
 		return nil, fmt.Errorf("invalid minimumGroupingDigits %q",
 			l.MinimumGroupingDigits)
 	}
-	n := &numbers{skeleton: skeleton{symbols: s, minGrouping: minGrouping, zero: zero}}
+	rangePattern := cmp.Or(system.RangePattern, latn.RangePattern)
+	if err := checkRangePattern(rangePattern); err != nil {
+		return nil, err
+	}
+	n := &numbers{
+		skeleton: skeleton{symbols: s, minGrouping: minGrouping, zero: zero},
+		ranges:   ranges{rangePattern, s.ApproximatelySign, s.MinusSign},
+	}
 	sk := &n.skeleton
 	sk.patterns = [5]string{
 		cmp.Or(system.DecimalFormat, latn.DecimalFormat),
@@ -658,6 +673,17 @@ func (g *generator) numbersOf(k, ns string) (*numbers, error) {
 	return n, nil
 }
 
+// checkRangePattern returns an error unless the range pattern p is {0}, text and {1},
+// the only form that package number supports.
+func checkRangePattern(p string) error {
+	infix, ok1 := strings.CutPrefix(p, "{0}")
+	infix, ok2 := strings.CutSuffix(infix, "{1}")
+	if !ok1 || !ok2 || infix == "" || strings.ContainsAny(infix, "{}'") {
+		return fmt.Errorf("%w: range pattern %q", errPattern, p)
+	}
+	return nil
+}
+
 // orMap is [cmp.Or] for maps.
 func orMap(m, fallback map[string]string) map[string]string {
 	if len(m) == 0 {
@@ -668,6 +694,7 @@ func orMap(m, fallback map[string]string) map[string]string {
 
 // zeroDigit returns the digit zero of the numbering system name, whose digits
 // must be 10 consecutive code points or those of hanidec, which package number knows.
+// Package number keeps the digit zero in 17 bits.
 func zeroDigit(name string, systems *ModelNumberingSystems) (rune, error) {
 	system, ok := systems.Supplemental.NumberingSystems[name]
 	if !ok || system.Type != "numeric" {
@@ -687,6 +714,9 @@ func zeroDigit(name string, systems *ModelNumberingSystems) (rune, error) {
 	}
 	if i != 10 {
 		return 0, fmt.Errorf("digits of %q aren't consecutive: %q", name, system.Digits)
+	}
+	if zero >= 1<<17 {
+		return 0, fmt.Errorf("digit zero of %q out of range: %U", name, zero)
 	}
 	return zero, nil
 }
@@ -861,6 +891,8 @@ func compile(f *format, pattern string, s ModelSymbols) error {
 	if err != nil {
 		return err
 	}
+	// The affixes of the positive and negative subpatterns as written.
+	raw := [4]string{prefix, suffix}
 	var signs int
 	f.posPrefix, err = affix(prefix, s, &f.scale, f.currency, &signs, false)
 	if err != nil {
@@ -879,6 +911,7 @@ func compile(f *format, pattern string, s ModelSymbols) error {
 		if err != nil {
 			return err
 		}
+		raw[2], raw[3] = prefix, suffix
 		var scale, signs int
 		f.negPrefix, err = affix(prefix, s, &scale, f.currency, &signs, false)
 		if err != nil {
@@ -894,6 +927,14 @@ func compile(f *format, pattern string, s ModelSymbols) error {
 	} else {
 		f.negPrefix = s.MinusSign + f.posPrefix
 		f.negSuffix = f.posSuffix
+	}
+	approx, err := approxAffixes(raw, hasNegative, s, f.currency)
+	if err != nil {
+		return err
+	}
+	if derivedApprox(f, s.ApproximatelySign, s.MinusSign) != approx {
+		return fmt.Errorf("minus sign %q doesn't locate the approximately sign in %q",
+			s.MinusSign, pattern)
 	}
 
 	integer, fraction, _ := strings.Cut(number, ".")
@@ -922,6 +963,74 @@ func compile(f *format, pattern string, s ModelSymbols) error {
 		}
 	}
 	return nil
+}
+
+// approxAffixes returns the affixes of positive and negative numbers with the
+// approximately sign, as ICU's PatternStringUtils::patternInfoToStringBuilder builds
+// them from raw, the affixes of the subpatterns as written. Where the negative
+// subpattern has a minus sign, the approximately sign replaces it for positive
+// numbers and precedes it for negative ones. Otherwise it comes first, except for
+// negative numbers with a subpattern of their own.
+func approxAffixes(
+	raw [4]string, hasNegative bool, s ModelSymbols, currency bool,
+) ([4]string, error) {
+	pos, neg := s, s
+	pos.MinusSign = s.ApproximatelySign
+	neg.MinusSign = s.ApproximatelySign + s.MinusSign
+	posRaw, posSign := raw[:2], pos.MinusSign
+	if hasNegative && (hasMinus(raw[2]) || hasMinus(raw[3])) {
+		posRaw, posSign = raw[2:], ""
+	}
+	negRaw, negSign := raw[:2], neg.MinusSign
+	if hasNegative {
+		negRaw, negSign = raw[2:], ""
+	}
+	var out [4]string
+	var scale, signs int
+	for i, a := range [...]string{posRaw[0], posRaw[1], negRaw[0], negRaw[1]} {
+		syms, sign := pos, posSign
+		if i >= 2 {
+			syms, sign = neg, negSign
+		}
+		v, err := affix(a, syms, &scale, currency, &signs, false)
+		if err != nil {
+			return out, err
+		}
+		if i%2 == 0 {
+			v = sign + v
+		}
+		out[i] = v
+	}
+	return out, nil
+}
+
+// derivedApprox returns the affixes of f with the approximately sign a as package
+// number derives them from the minus sign m, in Format.approxAffixes.
+func derivedApprox(f *format, a, m string) [4]string {
+	neg := [2]string{f.negPrefix, f.negSuffix}
+	for i, s := range neg {
+		if j := strings.Index(s, m); j >= 0 {
+			pos := neg
+			pos[i] = s[:j] + a + s[j+len(m):]
+			neg[i] = s[:j] + a + s[j:]
+			return [4]string{pos[0], pos[1], neg[0], neg[1]}
+		}
+	}
+	return [4]string{a + f.posPrefix, f.posSuffix, f.negPrefix, f.negSuffix}
+}
+
+// hasMinus reports whether the affix a, as written, has a minus sign outside quotes.
+func hasMinus(a string) bool {
+	quoted := false
+	for i := 0; i < len(a); i++ {
+		switch {
+		case a[i] == '\'':
+			quoted = !quoted
+		case !quoted && a[i] == '-':
+			return true
+		}
+	}
+	return false
 }
 
 // split returns the prefix, number and suffix of the subpattern p.
@@ -1008,6 +1117,7 @@ func (g *generator) write(b *bytes.Buffer, pkgName string) error {
 	ids := make(map[string]formatIDs, len(g.keys))
 	accounting := make(map[string]int, len(g.keys))
 	skeletons := make(map[string]int, len(g.keys))
+	ranges := make(map[string]int, len(g.keys))
 	for _, k := range slices.Sorted(maps.Keys(g.keys)) {
 		n := g.keys[k]
 		ids[k] = formatIDs{
@@ -1016,6 +1126,7 @@ func (g *generator) write(b *bytes.Buffer, pkgName string) error {
 		}
 		accounting[k] = t.accounting(n)
 		skeletons[k] = t.skeleton(&n.skeleton)
+		ranges[k] = t.rangesOf(n.ranges)
 	}
 
 	writef := func(format string, args ...any) { fmt.Fprintf(b, format, args...) }
@@ -1082,7 +1193,11 @@ func (g *generator) write(b *bytes.Buffer, pkgName string) error {
 		writef("%d, // %s\n", skeletons[table.Key(j)], table.Key(j))
 	}
 	writef("}\n\n")
-	return t.writeSkeletons(writef)
+	if err := t.writeSkeletons(writef); err != nil {
+		return err
+	}
+	writef("\n")
+	return t.writeRanges(writef, &table, ranges)
 }
 
 // writeFormats writes formats as the table name.

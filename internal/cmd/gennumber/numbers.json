@@ -5,6 +5,7 @@
                 "symbols": {
                     "decimal": ",",
                     "group": " ",
+                    "approximatelySign": "≈",
                     "nan": "пчъагъэп"
                 }
             }
@@ -410,6 +411,7 @@
                     "perMille": "؉",
                     "plusSign": "؜+",
                     "minusSign": "؜-",
+                    "approximatelySign": "~",
                     "exponential": "أس",
                     "infinity": "∞",
                     "nan": "ليس رقمًا"
@@ -419,6 +421,7 @@
                 "currencyFormat": "‏#,##0.00 ¤",
                 "accountingFormat": "‏#,##0.00 ¤",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -828,6 +831,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -837,6 +841,7 @@
                 "currencyFormat": "¤ #,##,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -1296,7 +1301,8 @@
             "latn": {
                 "symbols": {
                     "decimal": ",",
-                    "group": " "
+                    "group": " ",
+                    "approximatelySign": "≈"
                 },
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
@@ -1480,6 +1486,7 @@
                 },
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
+                "rangePattern": "{0} – {1}",
                 "compactShort": {
                     "1000-count-one": "0 хил'.'",
                     "1000-count-other": "0 хил'.'",
@@ -1572,6 +1579,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -1581,6 +1589,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -1635,6 +1644,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -1644,6 +1654,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -1853,6 +1864,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -1862,6 +1874,7 @@
                 "currencyFormat": "#,##,##0.00¤",
                 "accountingFormat": "#,##,##0.00¤;(#,##,##0.00¤)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -2052,6 +2065,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "ཨང་མེན་"
@@ -2061,6 +2075,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -2271,6 +2286,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -2280,6 +2296,7 @@
                 "currencyFormat": "¤ #,##,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -2588,10 +2605,12 @@
             "latn": {
                 "symbols": {
                     "decimal": ",",
-                    "group": "."
+                    "group": ".",
+                    "approximatelySign": "≈"
                 },
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
+                "rangePattern": "{0} – {1}",
                 "compactShort": {
                     "1000-count-one": "0 hilj'.'",
                     "1000-count-few": "0 hilj'.'",
@@ -2732,6 +2751,7 @@
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-one": "0 k",
                     "1000-count-other": "0 k",
@@ -2834,6 +2854,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -2843,6 +2864,7 @@
                 "currencyFormat": "#,##,##0.00¤",
                 "accountingFormat": "#,##,##0.00¤;(#,##,##0.00¤)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -3148,6 +3170,7 @@
                     "perMille": "؉",
                     "plusSign": "‏+",
                     "minusSign": "‏-",
+                    "approximatelySign": "~",
                     "exponential": "اس",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -3157,6 +3180,7 @@
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -3709,6 +3733,7 @@
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-one": "0 t",
                     "1000-count-other": "0 t",
@@ -3869,7 +3894,8 @@
             "latn": {
                 "symbols": {
                     "decimal": ",",
-                    "group": "."
+                    "group": ".",
+                    "approximatelySign": "≈"
                 },
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
@@ -3979,6 +4005,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -3988,6 +4015,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -4040,7 +4068,8 @@
             "latn": {
                 "symbols": {
                     "decimal": ",",
-                    "group": "."
+                    "group": ".",
+                    "approximatelySign": "≈"
                 },
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
@@ -4257,6 +4286,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "གྲངས་མེད",
                     "nan": "ཨང་མད"
@@ -4266,6 +4296,7 @@
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -5033,7 +5064,8 @@
             "latn": {
                 "symbols": {
                     "decimal": ",",
-                    "group": " "
+                    "group": " ",
+                    "approximatelySign": "≈"
                 },
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
@@ -5370,6 +5402,7 @@
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-one": "0 mil",
                     "1000-count-other": "0 mil",
@@ -5459,10 +5492,12 @@
                     "decimal": ",",
                     "group": " ",
                     "minusSign": "−",
+                    "approximatelySign": "≈",
                     "exponential": "×10^"
                 },
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
+                "rangePattern": "{0}‒{1}",
                 "compactShort": {
                     "1000-count-one": "0 tuh",
                     "1000-count-other": "0 tuh",
@@ -5561,6 +5596,7 @@
                 "percentFormat": "% #,##0",
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-one": "0",
                     "1000-count-other": "0",
@@ -5687,6 +5723,7 @@
                     "perMille": "؉",
                     "plusSign": "‎+",
                     "minusSign": "‎−",
+                    "approximatelySign": "~",
                     "exponential": "×۱۰^",
                     "infinity": "∞",
                     "nan": "ناعدد"
@@ -5696,6 +5733,7 @@
                 "currencyFormat": "‎¤#,##0.00",
                 "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -5890,6 +5928,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "𞤉",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -5899,6 +5938,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -6185,6 +6225,7 @@
             "latn": {
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000000000-count-one": "0B",
                     "1000000000-count-other": "0B",
@@ -6344,7 +6385,8 @@
         "systems": {
             "latn": {
                 "symbols": {
-                    "group": " "
+                    "group": " ",
+                    "approximatelySign": "≈"
                 },
                 "compactShort": {
                     "1000000000-count-one": "0 G",
@@ -6425,7 +6467,8 @@
             "latn": {
                 "symbols": {
                     "decimal": ",",
-                    "group": " "
+                    "group": " ",
+                    "approximatelySign": "≃"
                 },
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
@@ -6531,6 +6574,7 @@
                 },
                 "currencyFormat": "¤ #,##0.00;¤ #,##0.00-",
                 "accountingFormat": "¤ #,##0.00;(¤ #,##0.00)",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000000-count-one": "0 mln'.'",
                     "1000000-count-other": "0 mln'.'",
@@ -6879,6 +6923,7 @@
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-one": "0",
                     "1000-count-other": "0",
@@ -7071,6 +7116,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -7080,6 +7126,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##,##0.00;(¤#,##,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}-{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -7177,6 +7224,7 @@
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00;(¤#,##,##0.00)",
                 "scientificFormat": "[#E0]",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-one": "0 હજાર",
                     "1000-count-other": "0 હજાર",
@@ -7515,6 +7563,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -7524,6 +7573,7 @@
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
                 "scientificFormat": "[#E0]",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -7713,6 +7763,7 @@
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
+                "rangePattern": "{0} – {1}",
                 "compactShort": {
                     "1000-count-one": "0 tis'.'",
                     "1000-count-few": "0 tis'.'",
@@ -7835,7 +7886,8 @@
             "latn": {
                 "symbols": {
                     "decimal": ",",
-                    "group": "."
+                    "group": ".",
+                    "approximatelySign": "≈"
                 },
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
@@ -8484,6 +8536,7 @@
                 },
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000000-count-one": "0 Mln",
                     "1000000-count-other": "0 Mln",
@@ -8573,8 +8626,12 @@
         },
         "systems": {
             "latn": {
+                "symbols": {
+                    "approximatelySign": "約"
+                },
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "rangePattern": "{0}～{1}",
                 "compactShort": {
                     "1000-count-other": "0",
                     "10000-count-other": "0万",
@@ -8660,6 +8717,7 @@
                     "decimal": ",",
                     "group": "."
                 },
+                "rangePattern": "{0} – {1}",
                 "compactShort": {
                     "1000-count-other": "0È",
                     "10000-count-other": "00È",
@@ -8709,10 +8767,12 @@
                 "symbols": {
                     "decimal": ",",
                     "group": " ",
+                    "approximatelySign": "≈",
                     "nan": "არ არის რიცხვი"
                 },
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-one": "0 ათ'.'",
                     "1000-count-other": "0 ათ'.'",
@@ -8834,6 +8894,7 @@
                 "symbols": {
                     "decimal": ",",
                     "group": " ",
+                    "approximatelySign": "≈",
                     "nan": "бжыгъэкъым"
                 }
             }
@@ -8856,6 +8917,7 @@
                 },
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
+                "rangePattern": "{0} – {1}",
                 "compactShort": {
                     "1000-count-other": "0 mil",
                     "10000-count-other": "00 mil",
@@ -9242,6 +9304,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -9251,6 +9314,7 @@
                 "currencyFormat": "#,##0.00¤",
                 "accountingFormat": "#,##0.00¤;(#,##0.00¤)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -9367,6 +9431,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -9376,6 +9441,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -9556,6 +9622,7 @@
             "latn": {
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "rangePattern": "{0}~{1}",
                 "compactShort": {
                     "1000-count-other": "0천",
                     "10000-count-other": "0만",
@@ -9665,6 +9732,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "0/0"
@@ -9674,6 +9742,7 @@
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -9864,6 +9933,7 @@
                     "perMille": "؉",
                     "plusSign": "‎+‎",
                     "minusSign": "‎-‎",
+                    "approximatelySign": "~",
                     "exponential": "×۱۰^",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -9873,6 +9943,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -10146,6 +10217,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -10155,6 +10227,7 @@
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -10221,6 +10294,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -10230,6 +10304,7 @@
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -10291,6 +10366,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -10300,6 +10376,7 @@
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -10566,7 +10643,8 @@
                     "group": "."
                 },
                 "currencyFormat": "#,##0.00 ¤",
-                "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)"
+                "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
+                "rangePattern": "{0}-{1}"
             }
         }
     },
@@ -10695,6 +10773,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "ບໍ່​ແມ່ນ​ໂຕ​ເລກ"
@@ -10704,6 +10783,7 @@
                 "currencyFormat": "¤#,##0.00;¤-#,##0.00",
                 "accountingFormat": "¤#,##0.00;¤-#,##0.00",
                 "scientificFormat": "#",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -10827,6 +10907,7 @@
                     "perMille": "؉",
                     "plusSign": "‎+‎",
                     "minusSign": "‎-‎",
+                    "approximatelySign": "~",
                     "exponential": "×۱۰^",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -10836,6 +10917,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -10886,6 +10968,7 @@
                     "decimal": ",",
                     "group": " ",
                     "minusSign": "−",
+                    "approximatelySign": "∼",
                     "exponential": "×10^"
                 },
                 "percentFormat": "#,##0 %",
@@ -11213,6 +11296,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -11222,6 +11306,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "[#E0]",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -11326,11 +11411,13 @@
             "latn": {
                 "symbols": {
                     "decimal": ",",
-                    "group": "."
+                    "group": ".",
+                    "approximatelySign": "≈"
                 },
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
+                "rangePattern": "{0} – {1}",
                 "compactShort": {
                     "1000-count-one": "0 илј'.'",
                     "1000-count-other": "0 илј'.'",
@@ -11421,6 +11508,7 @@
                 "decimalFormat": "#,##,##0.###",
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000000000-count-one": "0B",
                     "1000000000-count-other": "0B",
@@ -11490,6 +11578,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -11499,6 +11588,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}-{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -11678,6 +11768,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -11687,6 +11778,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -11744,6 +11836,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -11753,6 +11846,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "[#E0]",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -12027,6 +12121,7 @@
                     "nan": "ဂဏန်းမဟုတ်သော"
                 },
                 "currencyFormat": "#,##0.00 ¤",
+                "rangePattern": "{0} - {1}",
                 "compactShort": {
                     "1000-count-other": "0 ထောင်",
                     "10000-count-other": "0 သောင်း",
@@ -12078,6 +12173,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "ဂဏန်းမဟုတ်သော"
@@ -12087,6 +12183,7 @@
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0} - {1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -12158,6 +12255,7 @@
                     "perMille": "؉",
                     "plusSign": "‎+‎",
                     "minusSign": "‎-‎",
+                    "approximatelySign": "~",
                     "exponential": "×۱۰^",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -12167,6 +12265,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -12253,6 +12352,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -12262,6 +12362,7 @@
                 "currencyFormat": "¤ #,##,##0.00",
                 "accountingFormat": "¤ #,##,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -12447,6 +12548,7 @@
                 },
                 "currencyFormat": "¤ #,##0.00;¤ -#,##0.00",
                 "accountingFormat": "¤ #,##0.00;(¤ #,##0.00)",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000000-count-one": "0 mln'.'",
                     "1000000-count-other": "0 mln'.'",
@@ -12531,6 +12633,9 @@
     "nn": {
         "systems": {
             "latn": {
+                "symbols": {
+                    "approximatelySign": "≈"
+                },
                 "compactLong": {
                     "1000000-count-other": "0 millionar",
                     "10000000-count-one": "00 millionar",
@@ -12567,7 +12672,8 @@
                 "symbols": {
                     "decimal": ",",
                     "group": " ",
-                    "minusSign": "−"
+                    "minusSign": "−",
+                    "approximatelySign": "ca."
                 },
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
@@ -12672,6 +12778,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -12681,6 +12788,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -12744,6 +12852,13 @@
             "latn": {
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00"
+            }
+        }
+    },
+    "oc-ES": {
+        "systems": {
+            "latn": {
+                "rangePattern": "{0}-{1}"
             }
         }
     },
@@ -12919,6 +13034,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -12928,6 +13044,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -13046,6 +13163,7 @@
                     "perMille": "؉",
                     "plusSign": "‎+‎",
                     "minusSign": "‎-‎",
+                    "approximatelySign": "~",
                     "exponential": "×۱۰^",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -13055,6 +13173,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -13117,6 +13236,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -13126,6 +13246,7 @@
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "[#E0]",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -13572,6 +13693,7 @@
                     "perMille": "؉",
                     "plusSign": "‎+‎",
                     "minusSign": "‎-‎",
+                    "approximatelySign": "~",
                     "exponential": "×۱۰^",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -13581,6 +13703,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -13743,6 +13866,7 @@
                 },
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
+                "rangePattern": "{0} - {1}",
                 "compactShort": {
                     "1000000-count-one": "0 M",
                     "1000000-count-other": "0 M",
@@ -13972,6 +14096,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -13981,6 +14106,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -14029,7 +14155,8 @@
             "latn": {
                 "symbols": {
                     "decimal": ",",
-                    "group": " "
+                    "group": " ",
+                    "approximatelySign": "≈"
                 },
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
@@ -14137,6 +14264,7 @@
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
+                "rangePattern": "{0} - {1}",
                 "compactShort": {
                     "1000-count-one": "0 K",
                     "1000-count-few": "0 K",
@@ -14271,6 +14399,7 @@
                 "symbols": {
                     "decimal": ",",
                     "group": " ",
+                    "approximatelySign": "≈",
                     "nan": "не число"
                 },
                 "percentFormat": "#,##0 %",
@@ -14461,6 +14590,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -14470,6 +14600,7 @@
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "[#E0]",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -14603,6 +14734,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -14612,6 +14744,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -14807,6 +14940,7 @@
                     "perMille": "؉",
                     "plusSign": "؜+",
                     "minusSign": "؜-",
+                    "approximatelySign": "~",
                     "exponential": "اس",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -14816,6 +14950,7 @@
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -15268,6 +15403,7 @@
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
+                "rangePattern": "{0} – {1}",
                 "compactShort": {
                     "1000-count-one": "0 tis'.'",
                     "1000-count-few": "0 tis'.'",
@@ -15724,10 +15860,12 @@
             "latn": {
                 "symbols": {
                     "decimal": ",",
-                    "group": " "
+                    "group": " ",
+                    "approximatelySign": "≈"
                 },
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤;(#,##0.00 ¤)",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-one": "0 mijë",
                     "1000-count-other": "0 mijë",
@@ -16470,6 +16608,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -16479,6 +16618,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -16668,6 +16808,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -16677,6 +16818,7 @@
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -16840,6 +16982,7 @@
             "latn": {
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000000000-count-other": "0B",
                     "10000000000-count-other": "00B",
@@ -16882,6 +17025,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -16891,6 +17035,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}-{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -17144,6 +17289,7 @@
                     "group": " ",
                     "nan": "TF"
                 },
+                "rangePattern": "{0}—{1}",
                 "compactShort": {
                     "1000-count-other": "0a",
                     "10000-count-other": "0m",
@@ -17296,6 +17442,7 @@
                 "percentFormat": "#,##0 %",
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-other": "0 мең",
                     "10000-count-other": "00 мең",
@@ -17388,6 +17535,7 @@
                     "perMille": "؉",
                     "plusSign": "‎+‎",
                     "minusSign": "‎-‎",
+                    "approximatelySign": "~",
                     "exponential": "×۱۰^",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -17397,6 +17545,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -17703,6 +17852,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -17712,6 +17862,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -17771,6 +17922,7 @@
                     "perMille": "؉",
                     "plusSign": "‎+‎",
                     "minusSign": "‎-‎",
+                    "approximatelySign": "~",
                     "exponential": "×۱۰^",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -17780,6 +17932,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -17974,6 +18127,7 @@
                     "perMille": "؉",
                     "plusSign": "‎+‎",
                     "minusSign": "‎-‎",
+                    "approximatelySign": "~",
                     "exponential": "×۱۰^",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -17983,6 +18137,7 @@
                 "currencyFormat": "¤ #,##0.00",
                 "accountingFormat": "¤ #,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -18233,6 +18388,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -18242,6 +18398,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -18302,6 +18459,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -18311,6 +18469,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -18363,6 +18522,7 @@
                 },
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-one": "0",
                     "1000-count-other": "0 mila",
@@ -18453,6 +18613,7 @@
                 },
                 "currencyFormat": "#,##0.00 ¤",
                 "accountingFormat": "#,##0.00 ¤",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-other": "0 N",
                     "10000-count-other": "00 N",
@@ -18533,7 +18694,8 @@
             "latn": {
                 "symbols": {
                     "decimal": ",",
-                    "group": "."
+                    "group": ".",
+                    "approximatelySign": "-"
                 },
                 "compactShort": {
                     "1000000000-count-other": "0B",
@@ -18609,6 +18771,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -18618,6 +18781,7 @@
                 "currencyFormat": "¤#,##,##0.00",
                 "accountingFormat": "¤#,##,##0.00",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}–{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -18751,6 +18915,9 @@
     "yo-BJ": {
         "systems": {
             "latn": {
+                "symbols": {
+                    "approximatelySign": "dáàshì"
+                },
                 "compactLong": {
                     "1000-count-other": "0 ɛgbɛ̀rún",
                     "10000-count-other": "00 ɛgbɛ̀rún",
@@ -18771,6 +18938,9 @@
     "yo": {
         "systems": {
             "latn": {
+                "symbols": {
+                    "approximatelySign": "dáàṣì"
+                },
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "compactLong": {
@@ -18935,6 +19105,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "非数值"
@@ -18944,6 +19115,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}-{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -19005,6 +19177,7 @@
                 },
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-other": "0千",
                     "10000-count-other": "0万",
@@ -19065,6 +19238,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "非數值"
@@ -19074,6 +19248,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}-{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -19135,6 +19310,7 @@
                 },
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-other": "0千",
                     "10000-count-other": "0萬",
@@ -19300,6 +19476,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "非數值"
@@ -19309,6 +19486,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}-{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -19370,6 +19548,7 @@
                 },
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-other": "0",
                     "10000-count-other": "0萬",
@@ -19430,6 +19609,7 @@
                     "perMille": "‰",
                     "plusSign": "+",
                     "minusSign": "-",
+                    "approximatelySign": "~",
                     "exponential": "E",
                     "infinity": "∞",
                     "nan": "NaN"
@@ -19439,6 +19619,7 @@
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
                 "scientificFormat": "#E0",
+                "rangePattern": "{0}-{1}",
                 "currencySpacing": {
                     "beforeCurrency": {
                         "currencyMatch": "[[:^S:]&[:^Z:]]",
@@ -19497,6 +19678,7 @@
             "latn": {
                 "currencyFormat": "¤#,##0.00",
                 "accountingFormat": "¤#,##0.00;(¤#,##0.00)",
+                "rangePattern": "{0}-{1}",
                 "compactShort": {
                     "1000-count-other": "0",
                     "10000-count-other": "0万",

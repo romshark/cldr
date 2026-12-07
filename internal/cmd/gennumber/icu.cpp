@@ -37,7 +37,7 @@ struct System {
 
 static const char* const symbolKeys[] = {
     "decimal", "group", "currencyDecimal", "currencyGroup", "percentSign", "perMille",
-    "plusSign", "minusSign", "exponential", "infinity", "nan",
+    "plusSign", "minusSign", "approximatelySign", "exponential", "infinity", "nan",
 };
 
 static const char* const patternKeys[] = {
@@ -108,6 +108,9 @@ static System own(UResourceBundle* r, const std::string& ns) {
     }
     for (const char* k : patternKeys) {
         if (std::string v = get(r, base + "patterns/" + k); !v.empty()) s.patterns[k] = v;
+    }
+    if (std::string v = get(r, base + "miscPatterns/range"); !v.empty()) {
+        s.patterns["rangePattern"] = v;
     }
     for (const auto& c : compactKeys) {
         UResourceBundle* powers = at(r, base + c.path);

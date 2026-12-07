@@ -1,0 +1,594 @@
+# The ranges of numbers in units by skeletons in ICU 79.1, from CLDR 49.0:
+#
+#	/tmp/ranges > ranges.txt
+#
+# Each line holds a locale and a skeleton, then the format of each range: 0~1 1~2 1~3 2~5 3~11 1~1 -5~-3 -1~1 1.5~2.5 4.9999999~5.0000001 1000~2000000 NaN~NaN -inf~inf.
+# A locale leaves out the lines of its parent by truncation.
+und	measure-unit/duration-day	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+und	measure-unit/duration-day unit-width-narrow	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+und	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+und	measure-unit/duration-day unit-width-full-name compact-long	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1K – 2M d	~NaN d	-∞ – ∞ d
+und	measure-unit/duration-day unit-width-full-name .0	0.0–1.0 d	1.0–2.0 d	1.0–3.0 d	2.0–5.0 d	3.0–11.0 d	~1.0 d	-5.0 – -3.0 d	-1.0 – 1.0 d	1.5–2.5 d	~5.0 d	1,000.0–2,000,000.0 d	~NaN d	-∞ – ∞ d
+und	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 m/s	1–2 m/s	1–3 m/s	2–5 m/s	3–11 m/s	~1 m/s	-5 – -3 m/s	-1 – 1 m/s	1.5–2.5 m/s	~5 m/s	1,000–2,000,000 m/s	~NaN m/s	-∞ – ∞ m/s
+und	unit/kilometer-per-hour compact-short	0–1 km/h	1–2 km/h	1–3 km/h	2–5 km/h	3–11 km/h	~1 km/h	-5 – -3 km/h	-1 – 1 km/h	1.5–2.5 km/h	~5 km/h	1K – 2M km/h	~NaN km/h	-∞ – ∞ km/h
+und	measure-unit/temperature-celsius	0–1°C	1–2°C	1–3°C	2–5°C	3–11°C	~1°C	-5 – -3°C	-1 – 1°C	1.5–2.5°C	~5°C	1,000–2,000,000°C	~NaN°C	-∞ – ∞°C
+und	measure-unit/temperature-celsius unit-width-full-name scientific	0E0 – 1E0°C	1E0 – 2E0°C	1E0 – 3E0°C	2E0 – 5E0°C	3E0 – 1.1E1°C	~1E0°C	-5E0 – -3E0°C	-1E0 – 1E0°C	1.5E0 – 2.5E0°C	~5E0°C	1E3 – 2E6°C	~NaN°C	-∞ – ∞°C
+und	percent unit-width-full-name	0–1%	1–2%	1–3%	2–5%	3–11%	~1%	-5 – -3%	-1 – 1%	1.5–2.5%	~5%	1,000–2,000,000%	~NaN%	-∞ – ∞%
+und	currency/EUR unit-width-full-name	0.00–1.00 EUR	1.00–2.00 EUR	1.00–3.00 EUR	2.00–5.00 EUR	3.00–11.00 EUR	~1.00 EUR	-5.00 – -3.00 EUR	-1.00 – 1.00 EUR	1.50–2.50 EUR	~5.00 EUR	1,000.00–2,000,000.00 EUR	~NaN EUR	-∞ – ∞ EUR
+und	currency/JPY unit-width-full-name sign-accounting	0–1 JPY	1–2 JPY	1–3 JPY	2–5 JPY	3–11 JPY	~1 JPY	-5 – -3 JPY	-1 – 1 JPY	~2 JPY	~5 JPY	1,000–2,000,000 JPY	~NaN JPY	-∞ – ∞ JPY
+und	measure-unit/length-meter usage/road	0–3 ft	3–7 ft	3–10 ft	7–20 ft	10–40 ft	~3 ft	-20 – -10 ft	-3 – 3 ft	5–8 ft	~20 ft	0.62–1,243 mi	~NaN ft	-∞ – ∞ mi
+und	measure-unit/temperature-celsius usage/weather	32–34°F	34–36°F	34–37°F	36–41°F	37–52°F	~34°F	23–27°F	30–34°F	35–36°F	~41°F	1,832–3,600,032°F	~NaN°F	-∞ – ∞°F
+ar	measure-unit/duration-day	0–1 يوم	1–2 يوم	1–3 أيام	2–5 أيام	3–11 يومًا	يوم	‎-5–3 أيام	‎-1 – 1 يوم	1.5–2.5 يوم	~5 أيام	1,000–2,000,000 يوم	~ليس رقمًا يوم	‎-∞ – ∞ يوم
+ar	measure-unit/duration-day unit-width-narrow	0–1 ي	1–2 ي	1–3 ي	2–5 ي	3–11 ي	~1 ي	‎-5–3 ي	‎-1 – 1 ي	1.5–2.5 ي	~5 ي	1,000–2,000,000 ي	~ليس رقمًا ي	‎-∞ – ∞ ي
+ar	measure-unit/duration-day unit-width-full-name	0–1 يوم	1–2 يوم	1–3 أيام	2–5 أيام	3–11 يومًا	يوم	‎-5–3 أيام	‎-1 – 1 يوم	1.5–2.5 يوم	~5 أيام	1,000–2,000,000 يوم	~ليس رقمًا يوم	‎-∞ – ∞ يوم
+ar	measure-unit/duration-day unit-width-full-name compact-long	0–1 يوم	1–2 يوم	1–3 أيام	2–5 أيام	3–11 يومًا	يوم	‎-5–3 أيام	‎-1 – 1 يوم	1.5–2.5 يوم	~5 أيام	1 ألف – 2 مليون يوم	~ليس رقمًا يوم	‎-∞ – ∞ يوم
+ar	measure-unit/duration-day unit-width-full-name .0	0.0–1.0 يوم	1.0–2.0 يوم	1.0–3.0 أيام	2.0–5.0 أيام	3.0–11.0 يومًا	يوم	‎-5.0–3.0 أيام	‎-1.0 – 1.0 يوم	1.5–2.5 يوم	~5.0 أيام	1,000.0–2,000,000.0 يوم	~ليس رقمًا يوم	‎-∞ – ∞ يوم
+ar	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 متر في الثانية	1–2 متر في الثانية	1–3 متر في الثانية	2–5 متر في الثانية	3–11 متر في الثانية	~1 متر في الثانية	‎-5–3 متر في الثانية	‎-1 – 1 متر في الثانية	1.5–2.5 متر في الثانية	~5 متر في الثانية	1,000–2,000,000 متر في الثانية	~ليس رقمًا متر في الثانية	‎-∞ – ∞ متر في الثانية
+ar	unit/kilometer-per-hour compact-short	0–1 كم/س	1–2 كم/س	1–3 كم/س	2–5 كم/س	3–11 كم/س	~1 كم/س	‎-5–3 كم/س	‎-1 – 1 كم/س	1.5–2.5 كم/س	~5 كم/س	1 ألف – 2 مليون كم/س	~ليس رقمًا كم/س	‎-∞ – ∞ كم/س
+ar	measure-unit/temperature-celsius	0–1°م	1–2°م	1–3°م	2–5°م	3–11°م	~1°م	‎-5–3°م	‎-1 – 1°م	1.5–2.5°م	~5°م	1,000–2,000,000°م	~ليس رقمًا°م	‎-∞ – ∞°م
+ar	measure-unit/temperature-celsius unit-width-full-name scientific	0E0 – 1E0 درجة مئوية	1E0 – 2E0 درجة مئوية	1E0 – 3E0 درجة مئوية	2E0 – 5E0 درجة مئوية	3E0 – 1.1E1 درجة مئوية	~1E0 درجة مئوية	‎-5E0 – 3E0 درجة مئوية	‎-1E0 – 1E0 درجة مئوية	1.5E0 – 2.5E0 درجة مئوية	~5E0 درجة مئوية	1E3 – 2E6 درجة مئوية	~ليس رقمًا درجة مئوية	‎-∞ – ∞ درجة مئوية
+ar	percent unit-width-full-name	0–1٪	1–2 بالمائة	1–3٪	2–5٪	3–11٪	~1 بالمائة	‎-5–3٪	‎-1 – 1 بالمائة	1.5–2.5 بالمائة	~5٪	1,000–2,000,000 بالمائة	~ليس رقمًا بالمائة	‎-∞ – ∞ بالمائة
+ar	currency/EUR unit-width-full-name	0.00–1.00 يورو	1.00–2.00 يورو	1.00–3.00 يورو	2.00–5.00 يورو	3.00–11.00 يورو	~1.00 يورو	‎-5.00–3.00 يورو	‎-1.00 – 1.00 يورو	1.50–2.50 يورو	~5.00 يورو	1,000.00–2,000,000.00 يورو	~ليس رقمًا يورو	‎-∞ – ∞ يورو
+ar	currency/JPY unit-width-full-name sign-accounting	0–1 ين ياباني	1–2 ين ياباني	1–3 ين ياباني	2–5 ين ياباني	3–11 ين ياباني	~1 ين ياباني	‎-5–3 ين ياباني	‎-1 – 1 ين ياباني	~2 ين ياباني	~5 ين ياباني	1,000–2,000,000 ين ياباني	~ليس رقمًا ين ياباني	‎-∞ – ∞ ين ياباني
+ar	measure-unit/length-meter usage/road	0–1 متر	1–2 متر	1–3 أمتار	2–5 أمتار	3–10 أمتار	متر	‎-5–3 أمتار	‎-1 – 1 متر	متران	~5 أمتار	1–2,000 كم	~ليس رقمًا متر	‎-∞ – ∞ كم
+ar	measure-unit/temperature-celsius usage/weather	0–1°م	1–2°م	1–3°م	2–5°م	3–11°م	~1°م	‎-5–3°م	‎-1 – 1°م	1.5–2.5°م	~5°م	1,000–2,000,000°م	~ليس رقمًا°م	‎-∞ – ∞°م
+br	measure-unit/duration-day	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+br	measure-unit/duration-day unit-width-narrow	0–1d	1–2d	1–3d	2–5d	3–11d	~1d	-5 – -3d	-1 – 1d	1,5–2,5d	~5d	1 000–2 000 000d	~NaNd	-∞ – ∞d
+br	measure-unit/duration-day unit-width-full-name	0–1 deiz	1–2 deiz	1–3 deiz	2–5 deiz	3–11 deiz	~1 deiz	-5 – -3 deiz	-1 – 1 deiz	1,5–2,5 deiz	~5 deiz	1 000–2 000 000 deiz	~NaN deiz	-∞ – ∞ deiz
+br	measure-unit/duration-day unit-width-full-name compact-long	0–1 deiz	1–2 deiz	1–3 deiz	2–5 deiz	3–11 deiz	~1 deiz	-5 – -3 deiz	-1 – 1 deiz	1,5–2,5 deiz	~5 deiz	1 miliad – 2 v/milion deiz	~NaN deiz	-∞ – ∞ deiz
+br	measure-unit/duration-day unit-width-full-name .0	0,0–1,0 deiz	1,0–2,0 deiz	1,0–3,0 deiz	2,0–5,0 deiz	3,0–11,0 deiz	~1,0 deiz	-5,0 – -3,0 deiz	-1,0 – 1,0 deiz	1,5–2,5 deiz	~5,0 deiz	1 000,0–2 000 000,0 deiz	~NaN deiz	-∞ – ∞ deiz
+br	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 metr dre eilenn	1–2 metr dre eilenn	1–3 metr dre eilenn	2–5 metr dre eilenn	3–11 metr dre eilenn	~1 metr dre eilenn	-5 – -3 metr dre eilenn	-1 – 1 metr dre eilenn	1,5–2,5 metr dre eilenn	~5 metr dre eilenn	1 000–2 000 000 metr dre eilenn	~NaN metr dre eilenn	-∞ – ∞ metr dre eilenn
+br	unit/kilometer-per-hour compact-short	0–1 km/h	1–2 km/h	1–3 km/h	2–5 km/h	3–11 km/h	~1 km/h	-5 – -3 km/h	-1 – 1 km/h	1,5–2,5 km/h	~5 km/h	1k – 2M km/h	~NaN km/h	-∞ – ∞ km/h
+br	measure-unit/temperature-celsius	0–1°C	1–2°C	1–3°C	2–5°C	3–11°C	~1°C	-5 – -3°C	-1 – 1°C	1,5–2,5°C	~5°C	1 000–2 000 000°C	~NaN°C	-∞ – ∞°C
+br	measure-unit/temperature-celsius unit-width-full-name scientific	0E0 – 1E0 derez Celsius	1E0 – 2E0 derez Celsius	1E0 – 3E0 derez Celsius	2E0 – 5E0 derez Celsius	3E0 – 1,1E1 derez Celsius	~1E0 derez Celsius	-5E0 – -3E0 derez Celsius	-1E0 – 1E0 derez Celsius	1,5E0 – 2,5E0 derez Celsius	~5E0 derez Celsius	1E3 – 2E6 derez Celsius	~NaN derez Celsius	-∞ – ∞ derez Celsius
+br	percent unit-width-full-name	0–1 dre gant	1–2 dre gant	1–3 dre gant	2–5 dre gant	3–11 dre gant	~1 dre gant	-5 – -3 dre gant	-1 – 1 dre gant	1,5–2,5 dre gant	~5 dre gant	1 000–2 000 000 dre gant	~NaN dre gant	-∞ – ∞ dre gant
+br	currency/EUR unit-width-full-name	0,00–1,00 euro	1,00–2,00 euro	1,00–3,00 euro	2,00–5,00 euro	3,00–11,00 euro	~1,00 euro	-5,00 – -3,00 euro	-1,00 – 1,00 euro	1,50–2,50 euro	~5,00 euro	1 000,00–2 000 000,00 euro	~NaN euro	-∞ – ∞ euro
+br	currency/JPY unit-width-full-name sign-accounting	0–1 yen Japan	1–2 yen Japan	1–3 yen Japan	2–5 yen Japan	3–11 yen Japan	~1 yen Japan	-5 – -3 yen Japan	-1 – 1 yen Japan	~2 yen Japan	~5 yen Japan	1 000–2 000 000 yen Japan	~NaN yen Japan	-∞ – ∞ yen Japan
+br	measure-unit/length-meter usage/road	0–1 m	1–2 m	1–3 m	2–5 m	3–10 m	~1 m	-5 – -3 m	-1 – 1 m	~2 m	~5 m	1–2 000 km	~NaN m	-∞ – ∞ km
+br	measure-unit/temperature-celsius usage/weather	0–1°C	1–2°C	1–3°C	2–5°C	3–11°C	~1°C	-5 – -3°C	-1 – 1°C	1,5–2,5°C	~5°C	1 000–2 000 000°C	~NaN°C	-∞ – ∞°C
+cs	measure-unit/duration-day	0–1 den	1–2 dny	1–3 dny	2–5 dnů	3–11 dnů	~1 den	-5 – -3 dny	-1 – 1 dnů	1,5–2,5 dne	~5 dnů	1 000–2 000 000 dnů	~NaN dnů	-∞ – ∞ dnů
+cs	measure-unit/duration-day unit-width-narrow	0–1 d.	1–2 d.	1–3 d.	2–5 d.	3–11 d.	~1 d.	-5 – -3 d.	-1 – 1 d.	1,5–2,5 d.	~5 d.	1 000–2 000 000 d.	~NaN d.	-∞ – ∞ d.
+cs	measure-unit/duration-day unit-width-full-name	0–1 den	1–2 dny	1–3 dny	2–5 dnů	3–11 dnů	~1 den	-5 – -3 dny	-1 – 1 dnů	1,5–2,5 dne	~5 dnů	1 000–2 000 000 dnů	~NaN dnů	-∞ – ∞ dnů
+cs	measure-unit/duration-day unit-width-full-name compact-long	0–1 den	1–2 dny	1–3 dny	2–5 dnů	3–11 dnů	~1 den	-5 – -3 dny	-1 – 1 dnů	1,5–2,5 dne	~5 dnů	1 tisíc – 2 miliony dnů	~NaN dnů	-∞ – ∞ dnů
+cs	measure-unit/duration-day unit-width-full-name .0	0,0–1,0 dne	1,0–2,0 dne	1,0–3,0 dne	2,0–5,0 dne	3,0–11,0 dne	~1,0 dne	-5,0 – -3,0 dne	-1,0 – 1,0 dne	1,5–2,5 dne	~5,0 dne	1 000,0–2 000 000,0 dne	~NaN dnů	-∞ – ∞ dnů
+cs	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 metr za sekundu	1–2 metry za sekundu	1–3 metry za sekundu	2–5 metrů za sekundu	3–11 metrů za sekundu	~1 metr za sekundu	-5 – -3 metry za sekundu	-1 – 1 metrů za sekundu	1,5–2,5 metru za sekundu	~5 metrů za sekundu	1 000–2 000 000 metrů za sekundu	~NaN metrů za sekundu	-∞ – ∞ metrů za sekundu
+cs	unit/kilometer-per-hour compact-short	0–1 km/h	1–2 km/h	1–3 km/h	2–5 km/h	3–11 km/h	~1 km/h	-5 – -3 km/h	-1 – 1 km/h	1,5–2,5 km/h	~5 km/h	1 tis. – 2 mil. km/h	~NaN km/h	-∞ – ∞ km/h
+cs	measure-unit/temperature-celsius	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	~1 °C	-5 – -3 °C	-1 – 1 °C	1,5–2,5 °C	~5 °C	1 000–2 000 000 °C	~NaN °C	-∞ – ∞ °C
+cs	measure-unit/temperature-celsius unit-width-full-name scientific	0E0 – 1E0 stupeň Celsia	1E0 – 2E0 stupně Celsia	1E0 – 3E0 stupně Celsia	2E0 – 5E0 stupňů Celsia	3E0 – 1,1E1 stupňů Celsia	~1E0 stupeň Celsia	-5E0 – -3E0 stupně Celsia	-1E0 – 1E0 stupňů Celsia	1,5E0 – 2,5E0 stupně Celsia	~5E0 stupňů Celsia	1E3 – 2E6 stupňů Celsia	~NaN stupňů Celsia	-∞ – ∞ stupňů Celsia
+cs	percent unit-width-full-name	0–1 procento	1–2 procenta	1–3 procenta	2–5 procent	3–11 procent	~1 procento	-5 – -3 procenta	-1 – 1 procent	1,5–2,5 procenta	~5 procent	1 000–2 000 000 procent	~NaN procent	-∞ – ∞ procent
+cs	currency/EUR unit-width-full-name	0,00–1,00 eura	1,00–2,00 eura	1,00–3,00 eura	2,00–5,00 eura	3,00–11,00 eura	~1,00 eura	-5,00 – -3,00 eura	-1,00 – 1,00 eura	1,50–2,50 eura	~5,00 eura	1 000,00–2 000 000,00 eura	~NaN eur	-∞ – ∞ eur
+cs	currency/JPY unit-width-full-name sign-accounting	0–1 japonský jen	1–2 japonské jeny	1–3 japonské jeny	2–5 japonských jenů	3–11 japonských jenů	~1 japonský jen	-5 – -3 japonské jeny	-1 – 1 japonských jenů	~2 japonské jeny	~5 japonských jenů	1 000–2 000 000 japonských jenů	~NaN japonských jenů	-∞ – ∞ japonských jenů
+cs	measure-unit/length-meter usage/road	0–1 m	1–2 m	1–3 m	2–5 m	3–10 m	~1 m	-5 – -3 m	-1 – 1 m	~2 m	~5 m	1–2 000 km	~NaN m	-∞ – ∞ km
+cs	measure-unit/temperature-celsius usage/weather	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	~1 °C	-5 – -3 °C	-1 – 1 °C	1,5–2,5 °C	~5 °C	1 000–2 000 000 °C	~NaN °C	-∞ – ∞ °C
+de	measure-unit/duration-day	0–1 Tg.	1–2 Tg.	1–3 Tg.	2–5 Tg.	3–11 Tg.	≈1 Tg.	-5 – -3 Tg.	-1 – 1 Tg.	1,5–2,5 Tg.	≈5 Tg.	1.000–2.000.000 Tg.	≈NaN Tg.	-∞ – ∞ Tg.
+de	measure-unit/duration-day unit-width-narrow	0–1 T	1–2 T	1–3 T	2–5 T	3–11 T	≈1 T	-5 – -3 T	-1 – 1 T	1,5–2,5 T	≈5 T	1.000–2.000.000 T	≈NaN T	-∞ – ∞ T
+de	measure-unit/duration-day unit-width-full-name	0–1 Tag	1–2 Tage	1–3 Tage	2–5 Tage	3–11 Tage	≈1 Tag	-5 – -3 Tage	-1 – 1 Tage	1,5–2,5 Tage	≈5 Tage	1.000–2.000.000 Tage	≈NaN Tage	-∞ – ∞ Tage
+de	measure-unit/duration-day unit-width-full-name compact-long	0–1 Tag	1–2 Tage	1–3 Tage	2–5 Tage	3–11 Tage	≈1 Tag	-5 – -3 Tage	-1 – 1 Tage	1,5–2,5 Tage	≈5 Tage	1 Tausend – 2 Millionen Tage	≈NaN Tage	-∞ – ∞ Tage
+de	measure-unit/duration-day unit-width-full-name .0	0,0–1,0 Tage	1,0–2,0 Tage	1,0–3,0 Tage	2,0–5,0 Tage	3,0–11,0 Tage	≈1,0 Tage	-5,0 – -3,0 Tage	-1,0 – 1,0 Tage	1,5–2,5 Tage	≈5,0 Tage	1.000,0–2.000.000,0 Tage	≈NaN Tage	-∞ – ∞ Tage
+de	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 Meter pro Sekunde	1–2 Meter pro Sekunde	1–3 Meter pro Sekunde	2–5 Meter pro Sekunde	3–11 Meter pro Sekunde	≈1 Meter pro Sekunde	-5 – -3 Meter pro Sekunde	-1 – 1 Meter pro Sekunde	1,5–2,5 Meter pro Sekunde	≈5 Meter pro Sekunde	1.000–2.000.000 Meter pro Sekunde	≈NaN Meter pro Sekunde	-∞ – ∞ Meter pro Sekunde
+de	unit/kilometer-per-hour compact-short	0–1 km/h	1–2 km/h	1–3 km/h	2–5 km/h	3–11 km/h	≈1 km/h	-5 – -3 km/h	-1 – 1 km/h	1,5–2,5 km/h	≈5 km/h	1000–2 Mio. km/h	≈NaN km/h	-∞ – ∞ km/h
+de	measure-unit/temperature-celsius	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	≈1 °C	-5 – -3 °C	-1 – 1 °C	1,5–2,5 °C	≈5 °C	1.000–2.000.000 °C	≈NaN °C	-∞ – ∞ °C
+de	measure-unit/temperature-celsius unit-width-full-name scientific	0E0 – 1E0 Grad Celsius	1E0 – 2E0 Grad Celsius	1E0 – 3E0 Grad Celsius	2E0 – 5E0 Grad Celsius	3E0 – 1,1E1 Grad Celsius	≈1E0 Grad Celsius	-5E0 – -3E0 Grad Celsius	-1E0 – 1E0 Grad Celsius	1,5E0 – 2,5E0 Grad Celsius	≈5E0 Grad Celsius	1E3 – 2E6 Grad Celsius	≈NaN Grad Celsius	-∞ – ∞ Grad Celsius
+de	percent unit-width-full-name	0–1 Prozent	1–2 Prozent	1–3 Prozent	2–5 Prozent	3–11 Prozent	≈1 Prozent	-5 – -3 Prozent	-1 – 1 Prozent	1,5–2,5 Prozent	≈5 Prozent	1.000–2.000.000 Prozent	≈NaN Prozent	-∞ – ∞ Prozent
+de	currency/EUR unit-width-full-name	0,00–1,00 Euro	1,00–2,00 Euro	1,00–3,00 Euro	2,00–5,00 Euro	3,00–11,00 Euro	≈1,00 Euro	-5,00 – -3,00 Euro	-1,00 – 1,00 Euro	1,50–2,50 Euro	≈5,00 Euro	1.000,00–2.000.000,00 Euro	≈NaN Euro	-∞ – ∞ Euro
+de	currency/JPY unit-width-full-name sign-accounting	0–1 Japanischer Yen	1–2 Japanische Yen	1–3 Japanische Yen	2–5 Japanische Yen	3–11 Japanische Yen	≈1 Japanischer Yen	-5 – -3 Japanische Yen	-1 – 1 Japanische Yen	≈2 Japanische Yen	≈5 Japanische Yen	1.000–2.000.000 Japanische Yen	≈NaN Japanische Yen	-∞ – ∞ Japanische Yen
+de	measure-unit/length-meter usage/road	0–1 m	1–2 m	1–3 m	2–5 m	3–10 m	≈1 m	-5 – -3 m	-1 – 1 m	≈2 m	≈5 m	1–2.000 km	≈NaN m	-∞ – ∞ km
+de	measure-unit/temperature-celsius usage/weather	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	≈1 °C	-5 – -3 °C	-1 – 1 °C	1,5–2,5 °C	≈5 °C	1.000–2.000.000 °C	≈NaN °C	-∞ – ∞ °C
+en	measure-unit/duration-day	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1.5–2.5 days	~5 days	1,000–2,000,000 days	~NaN days	-∞ – ∞ days
+en	measure-unit/duration-day unit-width-narrow	0–1d	1–2d	1–3d	2–5d	3–11d	~1d	-5 – -3d	-1 – 1d	1.5–2.5d	~5d	1,000–2,000,000d	~NaNd	-∞ – ∞d
+en	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1.5–2.5 days	~5 days	1,000–2,000,000 days	~NaN days	-∞ – ∞ days
+en	measure-unit/duration-day unit-width-full-name compact-long	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1.5–2.5 days	~5 days	1 thousand – 2 million days	~NaN days	-∞ – ∞ days
+en	measure-unit/duration-day unit-width-full-name .0	0.0–1.0 days	1.0–2.0 days	1.0–3.0 days	2.0–5.0 days	3.0–11.0 days	~1.0 days	-5.0 – -3.0 days	-1.0 – 1.0 days	1.5–2.5 days	~5.0 days	1,000.0–2,000,000.0 days	~NaN days	-∞ – ∞ days
+en	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 meters per second	1–2 meters per second	1–3 meters per second	2–5 meters per second	3–11 meters per second	~1 meter per second	-5 – -3 meters per second	-1 – 1 meters per second	1.5–2.5 meters per second	~5 meters per second	1,000–2,000,000 meters per second	~NaN meters per second	-∞ – ∞ meters per second
+en	measure-unit/temperature-celsius unit-width-full-name scientific	0E0 – 1E0 degrees Celsius	1E0 – 2E0 degrees Celsius	1E0 – 3E0 degrees Celsius	2E0 – 5E0 degrees Celsius	3E0 – 1.1E1 degrees Celsius	~1E0 degree Celsius	-5E0 – -3E0 degrees Celsius	-1E0 – 1E0 degrees Celsius	1.5E0 – 2.5E0 degrees Celsius	~5E0 degrees Celsius	1E3 – 2E6 degrees Celsius	~NaN degrees Celsius	-∞ – ∞ degrees Celsius
+en	percent unit-width-full-name	0–1 percent	1–2 percent	1–3 percent	2–5 percent	3–11 percent	~1 percent	-5 – -3 percent	-1 – 1 percent	1.5–2.5 percent	~5 percent	1,000–2,000,000 percent	~NaN percent	-∞ – ∞ percent
+en	currency/EUR unit-width-full-name	0.00–1.00 euros	1.00–2.00 euros	1.00–3.00 euros	2.00–5.00 euros	3.00–11.00 euros	~1.00 euros	-5.00 – -3.00 euros	-1.00 – 1.00 euros	1.50–2.50 euros	~5.00 euros	1,000.00–2,000,000.00 euros	~NaN euros	-∞ – ∞ euros
+en	currency/JPY unit-width-full-name sign-accounting	0–1 Japanese yen	1–2 Japanese yen	1–3 Japanese yen	2–5 Japanese yen	3–11 Japanese yen	~1 Japanese yen	-5 – -3 Japanese yen	-1 – 1 Japanese yen	~2 Japanese yen	~5 Japanese yen	1,000–2,000,000 Japanese yen	~NaN Japanese yen	-∞ – ∞ Japanese yen
+en-GB	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 metres per second	1–2 metres per second	1–3 metres per second	2–5 metres per second	3–11 metres per second	~1 metre per second	-5 – -3 metres per second	-1 – 1 metres per second	1.5–2.5 metres per second	~5 metres per second	1,000–2,000,000 metres per second	~NaN metres per second	-∞ – ∞ metres per second
+en-GB	unit/kilometer-per-hour compact-short	0–1 km/h	1–2 km/h	1–3 km/h	2–5 km/h	3–11 km/h	~1 km/h	-5 – -3 km/h	-1 – 1 km/h	1.5–2.5 km/h	~5 km/h	1k – 2m km/h	~NaN km/h	-∞ – ∞ km/h
+en-GB	percent unit-width-full-name	0–1 per cent	1–2 per cent	1–3 per cent	2–5 per cent	3–11 per cent	~1 per cent	-5 – -3 per cent	-1 – 1 per cent	1.5–2.5 per cent	~5 per cent	1,000–2,000,000 per cent	~NaN per cent	-∞ – ∞ per cent
+en-GB	measure-unit/length-meter usage/road	0–1 yd	1–2 yd	1–3 yd	2–5 yd	3–10 yd	~1 yd	-5 – -3 yd	-1 – 1 yd	2–3 yd	~5 yd	0.62–1,243 mi	~NaN yd	-∞ – ∞ mi
+en-GB	measure-unit/temperature-celsius usage/weather	0–1°C	1–2°C	1–3°C	2–5°C	3–11°C	~1°C	-5 – -3°C	-1 – 1°C	1.5–2.5°C	~5°C	1,000–2,000,000°C	~NaN°C	-∞ – ∞°C
+fa	measure-unit/duration-day	۰–۱ روز	۱–۲ روز	۱–۳ روز	۲–۵ روز	۳–۱۱ روز	~۱ روز	‎−۵–۳ روز	‎−۱ – ۱ روز	۱٫۵–۲٫۵ روز	~۵ روز	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ روز	~ناعدد روز	‎−∞ – ∞ روز
+fa	measure-unit/duration-day unit-width-narrow	۰–۱ روز	۱–۲ روز	۱–۳ روز	۲–۵ روز	۳–۱۱ روز	~۱ روز	‎−۵–۳ روز	‎−۱ – ۱ روز	۱٫۵–۲٫۵ روز	~۵ روز	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ روز	~ناعدد روز	‎−∞ – ∞ روز
+fa	measure-unit/duration-day unit-width-full-name	۰–۱ روز	۱–۲ روز	۱–۳ روز	۲–۵ روز	۳–۱۱ روز	~۱ روز	‎−۵–۳ روز	‎−۱ – ۱ روز	۱٫۵–۲٫۵ روز	~۵ روز	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ روز	~ناعدد روز	‎−∞ – ∞ روز
+fa	measure-unit/duration-day unit-width-full-name compact-long	۰–۱ روز	۱–۲ روز	۱–۳ روز	۲–۵ روز	۳–۱۱ روز	~۱ روز	‎−۵–۳ روز	‎−۱ – ۱ روز	۱٫۵–۲٫۵ روز	~۵ روز	۱ هزار – ۲ میلیون روز	~ناعدد روز	‎−∞ – ∞ روز
+fa	measure-unit/duration-day unit-width-full-name .0	۰٫۰–۱٫۰ روز	۱٫۰–۲٫۰ روز	۱٫۰–۳٫۰ روز	۲٫۰–۵٫۰ روز	۳٫۰–۱۱٫۰ روز	~۱٫۰ روز	‎−۵٫۰–۳٫۰ روز	‎−۱٫۰ – ۱٫۰ روز	۱٫۵–۲٫۵ روز	~۵٫۰ روز	۱٬۰۰۰٫۰–۲٬۰۰۰٬۰۰۰٫۰ روز	~ناعدد روز	‎−∞ – ∞ روز
+fa	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	۰–۱ متر در ثانیه	۱–۲ متر در ثانیه	۱–۳ متر در ثانیه	۲–۵ متر در ثانیه	۳–۱۱ متر در ثانیه	~۱ متر در ثانیه	‎−۵–۳ متر در ثانیه	‎−۱ – ۱ متر در ثانیه	۱٫۵–۲٫۵ متر در ثانیه	~۵ متر در ثانیه	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ متر در ثانیه	~ناعدد متر در ثانیه	‎−∞ – ∞ متر در ثانیه
+fa	unit/kilometer-per-hour compact-short	۰–۱‎ km/h	۱–۲‎ km/h	۱–۳‎ km/h	۲–۵‎ km/h	۳–۱۱‎ km/h	~۱‎ km/h	‎−۵–۳‎ km/h	‎−۱ – ۱‎ km/h	۱٫۵–۲٫۵‎ km/h	~۵‎ km/h	۱ هزار – ۲ میلیون‎ km/h	~ناعدد‎ km/h	‎−∞ – ∞‎ km/h
+fa	measure-unit/temperature-celsius	۰–۱°C	۱–۲°C	۱–۳°C	۲–۵°C	۳–۱۱°C	~۱°C	‎−۵–۳°C	‎−۱ – ۱°C	۱٫۵–۲٫۵°C	~۵°C	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰°C	~ناعدد°C	‎−∞ – ∞°C
+fa	measure-unit/temperature-celsius unit-width-full-name scientific	۰×۱۰^۰ – ۱×۱۰^۰ درجهٔ سلسیوس	۱×۱۰^۰ – ۲×۱۰^۰ درجهٔ سلسیوس	۱×۱۰^۰ – ۳×۱۰^۰ درجهٔ سلسیوس	۲×۱۰^۰ – ۵×۱۰^۰ درجهٔ سلسیوس	۳×۱۰^۰ – ۱٫۱×۱۰^۱ درجهٔ سلسیوس	~۱×۱۰^۰ درجهٔ سلسیوس	‎−۵×۱۰^۰ – ۳×۱۰^۰ درجهٔ سلسیوس	‎−۱×۱۰^۰ – ۱×۱۰^۰ درجهٔ سلسیوس	۱٫۵×۱۰^۰ – ۲٫۵×۱۰^۰ درجهٔ سلسیوس	~۵×۱۰^۰ درجهٔ سلسیوس	۱×۱۰^۳ – ۲×۱۰^۶ درجهٔ سلسیوس	~ناعدد درجهٔ سلسیوس	‎−∞ – ∞ درجهٔ سلسیوس
+fa	percent unit-width-full-name	۰–۱ درصد	۱–۲ درصد	۱–۳ درصد	۲–۵ درصد	۳–۱۱ درصد	~۱ درصد	‎−۵–۳ درصد	‎−۱ – ۱ درصد	۱٫۵–۲٫۵ درصد	~۵ درصد	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ درصد	~ناعدد درصد	‎−∞ – ∞ درصد
+fa	currency/EUR unit-width-full-name	۰٫۰۰–۱٫۰۰ یورو	۱٫۰۰–۲٫۰۰ یورو	۱٫۰۰–۳٫۰۰ یورو	۲٫۰۰–۵٫۰۰ یورو	۳٫۰۰–۱۱٫۰۰ یورو	~۱٫۰۰ یورو	‎−۵٫۰۰–۳٫۰۰ یورو	‎−۱٫۰۰ – ۱٫۰۰ یورو	۱٫۵۰–۲٫۵۰ یورو	~۵٫۰۰ یورو	۱٬۰۰۰٫۰۰–۲٬۰۰۰٬۰۰۰٫۰۰ یورو	~ناعدد یورو	‎−∞ – ∞ یورو
+fa	currency/JPY unit-width-full-name sign-accounting	۰–۱ ین ژاپن	۱–۲ ین ژاپن	۱–۳ ین ژاپن	۲–۵ ین ژاپن	۳–۱۱ ین ژاپن	~۱ ین ژاپن	‎−۵–۳ ین ژاپن	‎−۱ – ۱ ین ژاپن	~۲ ین ژاپن	~۵ ین ژاپن	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ ین ژاپن	~ناعدد ین ژاپن	‎−∞ – ∞ ین ژاپن
+fa	measure-unit/length-meter usage/road	۰–۱متر	۱–۲متر	۱–۳متر	۲–۵متر	۳–۱۰متر	~۱متر	‎−۵–۳متر	‎−۱ – ۱متر	~۲متر	~۵متر	۱–۲٬۰۰۰ کیلومتر	~ناعددمتر	‎−∞ – ∞ کیلومتر
+fa	measure-unit/temperature-celsius usage/weather	۰–۱°C	۱–۲°C	۱–۳°C	۲–۵°C	۳–۱۱°C	~۱°C	‎−۵–۳°C	‎−۱ – ۱°C	۱٫۵–۲٫۵°C	~۵°C	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰°C	~ناعدد°C	‎−∞ – ∞°C
+fr	measure-unit/duration-day	0–1 j	1–2 j	1–3 j	2–5 j	3–11 j	≃1 j	-5 – -3 j	-1 – 1 j	1,5–2,5 j	≃5 j	1 000–2 000 000 j	≃NaN j	-∞ – ∞ j
+fr	measure-unit/duration-day unit-width-narrow	0–1j	1–2j	1–3j	2–5j	3–11j	≃1j	-5 – -3j	-1 – 1j	1,5–2,5j	≃5j	1 000–2 000 000j	≃NaNj	-∞ – ∞j
+fr	measure-unit/duration-day unit-width-full-name	0–1 jour	1–2 jours	1–3 jours	2–5 jours	3–11 jours	≃1 jour	-5 – -3 jours	-1 – 1 jour	1,5–2,5 jours	≃5 jours	1 000–2 000 000 jours	≃NaN jours	-∞ – ∞ jours
+fr	measure-unit/duration-day unit-width-full-name compact-long	0–1 jour	1–2 jours	1–3 jours	2–5 jours	3–11 jours	≃1 jour	-5 – -3 jours	-1 – 1 jour	1,5–2,5 jours	≃5 jours	mille – 2 millions jours	≃NaN jours	-∞ – ∞ jours
+fr	measure-unit/duration-day unit-width-full-name .0	0,0–1,0 jour	1,0–2,0 jours	1,0–3,0 jours	2,0–5,0 jours	3,0–11,0 jours	≃1,0 jour	-5,0 – -3,0 jours	-1,0 – 1,0 jour	1,5–2,5 jours	≃5,0 jours	1 000,0–2 000 000,0 jours	≃NaN jours	-∞ – ∞ jours
+fr	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 mètre par seconde	1–2 mètres par seconde	1–3 mètres par seconde	2–5 mètres par seconde	3–11 mètres par seconde	≃1 mètre par seconde	-5 – -3 mètres par seconde	-1 – 1 mètre par seconde	1,5–2,5 mètres par seconde	≃5 mètres par seconde	1 000–2 000 000 mètres par seconde	≃NaN mètres par seconde	-∞ – ∞ mètres par seconde
+fr	unit/kilometer-per-hour compact-short	0–1 km/h	1–2 km/h	1–3 km/h	2–5 km/h	3–11 km/h	≃1 km/h	-5 – -3 km/h	-1 – 1 km/h	1,5–2,5 km/h	≃5 km/h	1 k – 2 M km/h	≃NaN km/h	-∞ – ∞ km/h
+fr	measure-unit/temperature-celsius	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	≃1 °C	-5 – -3 °C	-1 – 1 °C	1,5–2,5 °C	≃5 °C	1 000–2 000 000 °C	≃NaN °C	-∞ – ∞ °C
+fr	measure-unit/temperature-celsius unit-width-full-name scientific	0E0 – 1E0 degré Celsius	1E0 – 2E0 degrés Celsius	1E0 – 3E0 degrés Celsius	2E0 – 5E0 degrés Celsius	3E0 – 1,1E1 degrés Celsius	≃1E0 degré Celsius	-5E0 – -3E0 degrés Celsius	-1E0 – 1E0 degré Celsius	1,5E0 – 2,5E0 degrés Celsius	≃5E0 degrés Celsius	1E3 – 2E6 degrés Celsius	≃NaN degrés Celsius	-∞ – ∞ degrés Celsius
+fr	percent unit-width-full-name	0–1 pour cent	1–2 pour cent	1–3 pour cent	2–5 pour cent	3–11 pour cent	≃1 pour cent	-5 – -3 pour cent	-1 – 1 pour cent	1,5–2,5 pour cent	≃5 pour cent	1 000–2 000 000 pour cent	≃NaN pour cent	-∞ – ∞ pour cent
+fr	currency/EUR unit-width-full-name	0,00–1,00 euro	1,00–2,00 euros	1,00–3,00 euros	2,00–5,00 euros	3,00–11,00 euros	≃1,00 euro	-5,00 – -3,00 euros	-1,00 – 1,00 euro	1,50–2,50 euros	≃5,00 euros	1 000,00–2 000 000,00 euros	≃NaN euros	-∞ – ∞ euros
+fr	currency/JPY unit-width-full-name sign-accounting	0–1 yen japonais	1–2 yens japonais	1–3 yens japonais	2–5 yens japonais	3–11 yens japonais	≃1 yen japonais	-5 – -3 yens japonais	-1 – 1 yen japonais	≃2 yens japonais	≃5 yens japonais	1 000–2 000 000 yens japonais	≃NaN yens japonais	-∞ – ∞ yens japonais
+fr	measure-unit/length-meter usage/road	0–1 m	1–2 m	1–3 m	2–5 m	3–10 m	≃1 m	-5 – -3 m	-1 – 1 m	≃2 m	≃5 m	1–2 000 km	≃NaN m	-∞ – ∞ km
+fr	measure-unit/temperature-celsius usage/weather	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	≃1 °C	-5 – -3 °C	-1 – 1 °C	1,5–2,5 °C	≃5 °C	1 000–2 000 000 °C	≃NaN °C	-∞ – ∞ °C
+he	measure-unit/duration-day	0–1 ימ׳	1–2 ימ׳	1–3 ימ׳	2–5 ימ׳	3–11 ימ׳	~1 יום	‎-5–3 ימ׳	‎-1 – 1 ימ׳	1.5–2.5 ימ׳	~5 ימ׳	1,000–2,000,000 ימ׳	~NaN ימ׳	‎-∞ – ∞ ימ׳
+he	measure-unit/duration-day unit-width-narrow	0–1 י׳	1–2 י׳	1–3 י׳	2–5 י׳	3–11 י׳	~1 י׳	‎-5–3 י׳	‎-1 – 1 י׳	1.5–2.5 י׳	~5 י׳	1,000–2,000,000 י׳	~NaN י׳	‎-∞ – ∞ י׳
+he	measure-unit/duration-day unit-width-full-name	0–1 ימים	1–2 ימים	1–3 ימים	2–5 ימים	3–11 ימים	~1 יום	‎-5–3 ימים	‎-1 – 1 ימים	1.5–2.5 ימים	~5 ימים	1,000–2,000,000 ימים	~NaN ימים	‎-∞ – ∞ ימים
+he	measure-unit/duration-day unit-width-full-name compact-long	0–1 ימים	1–2 ימים	1–3 ימים	2–5 ימים	3–11 ימים	~1 יום	‎-5–3 ימים	‎-1 – 1 ימים	1.5–2.5 ימים	~5 ימים	‏1 אלף – ‏2 מיליון ימים	~NaN ימים	‎-∞ – ∞ ימים
+he	measure-unit/duration-day unit-width-full-name .0	0.0–1.0 ימים	1.0–2.0 ימים	1.0–3.0 ימים	2.0–5.0 ימים	3.0–11.0 ימים	~1.0 ימים	‎-5.0–3.0 ימים	‎-1.0 – 1.0 ימים	1.5–2.5 ימים	~5.0 ימים	1,000.0–2,000,000.0 ימים	~NaN ימים	‎-∞ – ∞ ימים
+he	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 מטר לשנייה	1–2 מטר לשנייה	1–3 מטר לשנייה	2–5 מטר לשנייה	3–11 מטר לשנייה	~1 מטר לשנייה	‎-5–3 מטר לשנייה	‎-1 – 1 מטר לשנייה	1.5–2.5 מטר לשנייה	~5 מטר לשנייה	1,000–2,000,000 מטר לשנייה	~NaN מטר לשנייה	‎-∞ – ∞ מטר לשנייה
+he	unit/kilometer-per-hour compact-short	0–1 קמ״ש	1–2 קמ״ש	1–3 קמ״ש	2–5 קמ״ש	3–11 קמ״ש	~1 קמ״ש	‎-5–3 קמ״ש	‎-1 – 1 קמ״ש	1.5–2.5 קמ״ש	~5 קמ״ש	1K‏ – 2M‏ קמ״ש	~NaN קמ״ש	‎-∞ – ∞ קמ״ש
+he	measure-unit/temperature-celsius	0–1°C	1–2°C	1–3°C	2–5°C	3–11°C	~1°C	‎-5–3°C	‎-1 – 1°C	1.5–2.5°C	~5°C	1,000–2,000,000°C	~NaN°C	‎-∞ – ∞°C
+he	measure-unit/temperature-celsius unit-width-full-name scientific	0E0 – 1E0 מעלות צלזיוס	1E0 – 2E0 מעלות צלזיוס	1E0 – 3E0 מעלות צלזיוס	2E0 – 5E0 מעלות צלזיוס	3E0 – 1.1E1 מעלות צלזיוס	~1E0 מעלת צלזיוס	‎-5E0 – 3E0 מעלות צלזיוס	‎-1E0 – 1E0 מעלות צלזיוס	1.5E0 – 2.5E0 מעלות צלזיוס	~5E0 מעלות צלזיוס	1E3 – 2E6 מעלות צלזיוס	~NaN מעלות צלזיוס	‎-∞ – ∞ מעלות צלזיוס
+he	percent unit-width-full-name	0–1 אחוז	1–2 אחוז	1–3 אחוז	2–5 אחוז	3–11 אחוז	~1 אחוז	‎-5–3 אחוז	‎-1 – 1 אחוז	1.5–2.5 אחוז	~5 אחוז	1,000–2,000,000 אחוז	~NaN אחוז	‎-∞ – ∞ אחוז
+he	currency/EUR unit-width-full-name	0.00–1.00 אירו	1.00–2.00 אירו	1.00–3.00 אירו	2.00–5.00 אירו	3.00–11.00 אירו	~1.00 אירו	‎-5.00–3.00 אירו	‎-1.00 – 1.00 אירו	1.50–2.50 אירו	~5.00 אירו	1,000.00–2,000,000.00 אירו	~NaN אירו	‎-∞ – ∞ אירו
+he	currency/JPY unit-width-full-name sign-accounting	0–1 ין יפני	1–2 ין יפני	1–3 ין יפני	2–5 ין יפני	3–11 ין יפני	~1 ין יפני	‎-5–3 ין יפני	‎-1 – 1 ין יפני	~2 ין יפני	~5 ין יפני	1,000–2,000,000 ין יפני	~NaN ין יפני	‎-∞ – ∞ ין יפני
+he	measure-unit/length-meter usage/road	0–1 מ׳	1–2 מ׳	1–3 מ׳	2–5 מ׳	3–10 מ׳	~1 מ׳	‎-5–3 מ׳	‎-1 – 1 מ׳	~2 מ׳	~5 מ׳	1–2,000 ק״מ	~NaN מ׳	‎-∞ – ∞ ק״מ
+he	measure-unit/temperature-celsius usage/weather	0–1°C	1–2°C	1–3°C	2–5°C	3–11°C	~1°C	‎-5–3°C	‎-1 – 1°C	1.5–2.5°C	~5°C	1,000–2,000,000°C	~NaN°C	‎-∞ – ∞°C
+ja	measure-unit/duration-day	0～1 日	1～2 日	1～3 日	2～5 日	3～11 日	約1 日	-5 ～ -3 日	-1 ～ 1 日	1.5～2.5 日	約5 日	1,000～2,000,000 日	約NaN 日	-∞ ～ ∞ 日
+ja	measure-unit/duration-day unit-width-narrow	0～1d	1～2d	1～3d	2～5d	3～11d	約1d	-5 ～ -3d	-1 ～ 1d	1.5～2.5d	約5d	1,000～2,000,000d	約NaNd	-∞ ～ ∞d
+ja	measure-unit/duration-day unit-width-full-name	0～1 日	1～2 日	1～3 日	2～5 日	3～11 日	約1 日	-5 ～ -3 日	-1 ～ 1 日	1.5～2.5 日	約5 日	1,000～2,000,000 日	約NaN 日	-∞ ～ ∞ 日
+ja	measure-unit/duration-day unit-width-full-name compact-long	0～1 日	1～2 日	1～3 日	2～5 日	3～11 日	約1 日	-5 ～ -3 日	-1 ～ 1 日	1.5～2.5 日	約5 日	1000～200万 日	約NaN 日	-∞ ～ ∞ 日
+ja	measure-unit/duration-day unit-width-full-name .0	0.0～1.0 日	1.0～2.0 日	1.0～3.0 日	2.0～5.0 日	3.0～11.0 日	約1.0 日	-5.0 ～ -3.0 日	-1.0 ～ 1.0 日	1.5～2.5 日	約5.0 日	1,000.0～2,000,000.0 日	約NaN 日	-∞ ～ ∞ 日
+ja	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	秒速 0～1 メートル	秒速 1～2 メートル	秒速 1～3 メートル	秒速 2～5 メートル	秒速 3～11 メートル	秒速 約1 メートル	秒速 -5 ～ -3 メートル	秒速 -1 ～ 1 メートル	秒速 1.5～2.5 メートル	秒速 約5 メートル	秒速 1,000～2,000,000 メートル	秒速 約NaN メートル	秒速 -∞ ～ ∞ メートル
+ja	unit/kilometer-per-hour compact-short	0～1 km/h	1～2 km/h	1～3 km/h	2～5 km/h	3～11 km/h	約1 km/h	-5 ～ -3 km/h	-1 ～ 1 km/h	1.5～2.5 km/h	約5 km/h	1000～200万 km/h	約NaN km/h	-∞ ～ ∞ km/h
+ja	measure-unit/temperature-celsius	0～1°C	1～2°C	1～3°C	2～5°C	3～11°C	約1°C	-5 ～ -3°C	-1 ～ 1°C	1.5～2.5°C	約5°C	1,000～2,000,000°C	約NaN°C	-∞ ～ ∞°C
+ja	measure-unit/temperature-celsius unit-width-full-name scientific	摂氏 0E0 ～ 1E0 度	摂氏 1E0 ～ 2E0 度	摂氏 1E0 ～ 3E0 度	摂氏 2E0 ～ 5E0 度	摂氏 3E0 ～ 1.1E1 度	摂氏 約1E0 度	摂氏 -5E0 ～ -3E0 度	摂氏 -1E0 ～ 1E0 度	摂氏 1.5E0 ～ 2.5E0 度	摂氏 約5E0 度	摂氏 1E3 ～ 2E6 度	摂氏 約NaN 度	摂氏 -∞ ～ ∞ 度
+ja	percent unit-width-full-name	0～1 パーセント	1～2 パーセント	1～3 パーセント	2～5 パーセント	3～11 パーセント	約1 パーセント	-5 ～ -3 パーセント	-1 ～ 1 パーセント	1.5～2.5 パーセント	約5 パーセント	1,000～2,000,000 パーセント	約NaN パーセント	-∞ ～ ∞ パーセント
+ja	currency/EUR unit-width-full-name	0.00～1.00ユーロ	1.00～2.00ユーロ	1.00～3.00ユーロ	2.00～5.00ユーロ	3.00～11.00ユーロ	約1.00ユーロ	-5.00 ～ -3.00ユーロ	-1.00 ～ 1.00ユーロ	1.50～2.50ユーロ	約5.00ユーロ	1,000.00～2,000,000.00ユーロ	約NaNユーロ	-∞ ～ ∞ユーロ
+ja	currency/JPY unit-width-full-name sign-accounting	0～1円	1～2円	1～3円	2～5円	3～11円	約1円	-5 ～ -3円	-1 ～ 1円	約2円	約5円	1,000～2,000,000円	約NaN円	-∞ ～ ∞円
+ja	measure-unit/length-meter usage/road	0～1 m	1～2 m	1～3 m	2～5 m	3～10 m	約1 m	-5 ～ -3 m	-1 ～ 1 m	約2 m	約5 m	1～2,000 km	約NaN m	-∞ ～ ∞ km
+ja	measure-unit/temperature-celsius usage/weather	0～1°C	1～2°C	1～3°C	2～5°C	3～11°C	約1°C	-5 ～ -3°C	-1 ～ 1°C	1.5～2.5°C	約5°C	1,000～2,000,000°C	約NaN°C	-∞ ～ ∞°C
+lv	measure-unit/duration-day	0–1 d.	1–2 d.	1–3 d.	2–5 d.	3–11 d.	~1 d.	-5 – -3 d.	-1 – 1 d.	1,5–2,5 d.	~5 d.	1000–2 000 000 d.	~NS d.	-∞ – ∞ d.
+lv	measure-unit/duration-day unit-width-narrow	0–1 d.	1–2 d.	1–3 d.	2–5 d.	3–11 d.	~1 d.	-5 – -3 d.	-1 – 1 d.	1,5–2,5 d.	~5 d.	1000–2 000 000 d.	~NS d.	-∞ – ∞ d.
+lv	measure-unit/duration-day unit-width-full-name	0–1 diena	1–2 dienas	1–3 dienas	2–5 dienas	3–11 dienas	~1 diena	-5 – -3 dienas	-1 – 1 diena	1,5–2,5 dienas	~5 dienas	1000–2 000 000 dienas	~NS dienas	-∞ – ∞ dienas
+lv	measure-unit/duration-day unit-width-full-name compact-long	0–1 diena	1–2 dienas	1–3 dienas	2–5 dienas	3–11 dienas	~1 diena	-5 – -3 dienas	-1 – 1 diena	1,5–2,5 dienas	~5 dienas	1 tūkstotis – 2 miljoni dienas	~NS dienas	-∞ – ∞ dienas
+lv	measure-unit/duration-day unit-width-full-name .0	0,0–1,0 diena	1,0–2,0 dienas	1,0–3,0 dienas	2,0–5,0 dienas	3,0–11,0 dienas	~1,0 diena	-5,0 – -3,0 dienas	-1,0 – 1,0 diena	1,5–2,5 dienas	~5,0 dienas	1000,0–2 000 000,0 dienas	~NS dienas	-∞ – ∞ dienas
+lv	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 metrs sekundē	1–2 metri sekundē	1–3 metri sekundē	2–5 metri sekundē	3–11 metri sekundē	~1 metrs sekundē	-5 – -3 metri sekundē	-1 – 1 metrs sekundē	1,5–2,5 metri sekundē	~5 metri sekundē	1000–2 000 000 metri sekundē	~NS metri sekundē	-∞ – ∞ metri sekundē
+lv	unit/kilometer-per-hour compact-short	0–1 km/st.	1–2 km/st.	1–3 km/st.	2–5 km/st.	3–11 km/st.	~1 km/st.	-5 – -3 km/st.	-1 – 1 km/st.	1,5–2,5 km/st.	~5 km/st.	1 tūkst. – 2 milj. km/st.	~NS km/st.	-∞ – ∞ km/st.
+lv	measure-unit/temperature-celsius	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	~1 °C	-5 – -3 °C	-1 – 1 °C	1,5–2,5 °C	~5 °C	1000–2 000 000 °C	~NS °C	-∞ – ∞ °C
+lv	measure-unit/temperature-celsius unit-width-full-name scientific	0E0 – 1E0 Celsija grāds	1E0 – 2E0 Celsija grādi	1E0 – 3E0 Celsija grādi	2E0 – 5E0 Celsija grādi	3E0 – 1,1E1 Celsija grādi	~1E0 Celsija grāds	-5E0 – -3E0 Celsija grādi	-1E0 – 1E0 Celsija grāds	1,5E0 – 2,5E0 Celsija grādi	~5E0 Celsija grādi	1E3 – 2E6 Celsija grādi	~NS Celsija grādi	-∞ – ∞ Celsija grādi
+lv	percent unit-width-full-name	0–1 procents	1–2 procenti	1–3 procenti	2–5 procenti	3–11 procenti	~1 procents	-5 – -3 procenti	-1 – 1 procents	1,5–2,5 procenti	~5 procenti	1000–2 000 000 procenti	~NS procenti	-∞ – ∞ procenti
+lv	currency/EUR unit-width-full-name	0,00–1,00 eiro	1,00–2,00 eiro	1,00–3,00 eiro	2,00–5,00 eiro	3,00–11,00 eiro	~1,00 eiro	-5,00 – -3,00 eiro	-1,00 – 1,00 eiro	1,50–2,50 eiro	~5,00 eiro	1000,00–2 000 000,00 eiro	~NS eiro	-∞ – ∞ eiro
+lv	currency/JPY unit-width-full-name sign-accounting	0–1 Japānas jena	1–2 Japānas jenas	1–3 Japānas jenas	2–5 Japānas jenas	3–11 Japānas jenas	~1 Japānas jena	-5 – -3 Japānas jenas	-1 – 1 Japānas jena	~2 Japānas jenas	~5 Japānas jenas	1000–2 000 000 Japānas jenas	~NS Japānas jenas	-∞ – ∞ Japānas jenas
+lv	measure-unit/length-meter usage/road	0–1 m	1–2 m	1–3 m	2–5 m	3–10 m	~1 m	-5 – -3 m	-1 – 1 m	~2 m	~5 m	1–2000 km	~NS m	-∞ – ∞ km
+lv	measure-unit/temperature-celsius usage/weather	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	~1 °C	-5 – -3 °C	-1 – 1 °C	1,5–2,5 °C	~5 °C	1000–2 000 000 °C	~NS °C	-∞ – ∞ °C
+mk	measure-unit/duration-day	0 – 1 дена	1 – 2 дена	1 – 3 дена	2 – 5 дена	3 – 11 дена	≈1 ден	-5  –  -3 дена	-1  –  1 дена	1,5 – 2,5 дена	≈5 дена	1.000 – 2.000.000 дена	≈NaN дена	-∞  –  ∞ дена
+mk	measure-unit/duration-day unit-width-narrow	0 – 1 д.	1 – 2 д.	1 – 3 д.	2 – 5 д.	3 – 11 д.	≈1 д.	-5  –  -3 д.	-1  –  1 д.	1,5 – 2,5 д.	≈5 д.	1.000 – 2.000.000 д.	≈NaN д.	-∞  –  ∞ д.
+mk	measure-unit/duration-day unit-width-full-name	0 – 1 дена	1 – 2 дена	1 – 3 дена	2 – 5 дена	3 – 11 дена	≈1 ден	-5  –  -3 дена	-1  –  1 дена	1,5 – 2,5 дена	≈5 дена	1.000 – 2.000.000 дена	≈NaN дена	-∞  –  ∞ дена
+mk	measure-unit/duration-day unit-width-full-name compact-long	0 – 1 дена	1 – 2 дена	1 – 3 дена	2 – 5 дена	3 – 11 дена	≈1 ден	-5  –  -3 дена	-1  –  1 дена	1,5 – 2,5 дена	≈5 дена	1 илјада  –  2 милиони дена	≈NaN дена	-∞  –  ∞ дена
+mk	measure-unit/duration-day unit-width-full-name .0	0,0 – 1,0 дена	1,0 – 2,0 дена	1,0 – 3,0 дена	2,0 – 5,0 дена	3,0 – 11,0 дена	≈1,0 дена	-5,0  –  -3,0 дена	-1,0  –  1,0 дена	1,5 – 2,5 дена	≈5,0 дена	1.000,0 – 2.000.000,0 дена	≈NaN дена	-∞  –  ∞ дена
+mk	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0 – 1 метри во секунда	1 – 2 метри во секунда	1 – 3 метри во секунда	2 – 5 метри во секунда	3 – 11 метри во секунда	≈1 метар во секунда	-5  –  -3 метри во секунда	-1  –  1 метри во секунда	1,5 – 2,5 метри во секунда	≈5 метри во секунда	1.000 – 2.000.000 метри во секунда	≈NaN метри во секунда	-∞  –  ∞ метри во секунда
+mk	unit/kilometer-per-hour compact-short	0 – 1 km/h	1 – 2 km/h	1 – 3 km/h	2 – 5 km/h	3 – 11 km/h	≈1 km/h	-5  –  -3 km/h	-1  –  1 km/h	1,5 – 2,5 km/h	≈5 km/h	1 илј.  –  2 мил. km/h	≈NaN km/h	-∞  –  ∞ km/h
+mk	measure-unit/temperature-celsius	0 – 1 °C	1 – 2 °C	1 – 3 °C	2 – 5 °C	3 – 11 °C	≈1 °C	-5  –  -3 °C	-1  –  1 °C	1,5 – 2,5 °C	≈5 °C	1.000 – 2.000.000 °C	≈NaN °C	-∞  –  ∞ °C
+mk	measure-unit/temperature-celsius unit-width-full-name scientific	0E0  –  1E0 целзиусови степени	1E0  –  2E0 целзиусови степени	1E0  –  3E0 целзиусови степени	2E0  –  5E0 целзиусови степени	3E0  –  1,1E1 целзиусови степени	≈1E0 целзиусов степен	-5E0  –  -3E0 целзиусови степени	-1E0  –  1E0 целзиусови степени	1,5E0  –  2,5E0 целзиусови степени	≈5E0 целзиусови степени	1E3  –  2E6 целзиусови степени	≈NaN целзиусови степени	-∞  –  ∞ целзиусови степени
+mk	percent unit-width-full-name	0 – 1 проценти	1 – 2 проценти	1 – 3 проценти	2 – 5 проценти	3 – 11 проценти	≈1 процент	-5  –  -3 проценти	-1  –  1 проценти	1,5 – 2,5 проценти	≈5 проценти	1.000 – 2.000.000 проценти	≈NaN проценти	-∞  –  ∞ проценти
+mk	currency/EUR unit-width-full-name	0,00 – 1,00 евра	1,00 – 2,00 евра	1,00 – 3,00 евра	2,00 – 5,00 евра	3,00 – 11,00 евра	≈1,00 евра	-5,00  –  -3,00 евра	-1,00  –  1,00 евра	1,50 – 2,50 евра	≈5,00 евра	1.000,00 – 2.000.000,00 евра	≈NaN евра	-∞  –  ∞ евра
+mk	currency/JPY unit-width-full-name sign-accounting	0 – 1 Јапонски јени	1 – 2 Јапонски јени	1 – 3 Јапонски јени	2 – 5 Јапонски јени	3 – 11 Јапонски јени	≈1 Јапонски јен	-5  –  -3 Јапонски јени	-1  –  1 Јапонски јени	≈2 Јапонски јени	≈5 Јапонски јени	1.000 – 2.000.000 Јапонски јени	≈NaN Јапонски јени	-∞  –  ∞ Јапонски јени
+mk	measure-unit/length-meter usage/road	0 – 1 m	1 – 2 m	1 – 3 m	2 – 5 m	3 – 10 m	≈1 m	-5  –  -3 m	-1  –  1 m	≈2 m	≈5 m	1 – 2.000 km	≈NaN m	-∞  –  ∞ km
+mk	measure-unit/temperature-celsius usage/weather	0 – 1 °C	1 – 2 °C	1 – 3 °C	2 – 5 °C	3 – 11 °C	≈1 °C	-5  –  -3 °C	-1  –  1 °C	1,5 – 2,5 °C	≈5 °C	1.000 – 2.000.000 °C	≈NaN °C	-∞  –  ∞ °C
+nn	measure-unit/duration-day	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	≈1 d	−5 – −3 d	−1 – 1 d	1,5–2,5 d	≈5 d	1 000–2 000 000 d	≈NaN d	−∞ – ∞ d
+nn	measure-unit/duration-day unit-width-narrow	0–1d	1–2d	1–3d	2–5d	3–11d	≈1d	−5 – −3d	−1 – 1d	1,5–2,5d	≈5d	1 000–2 000 000d	≈NaNd	−∞ – ∞d
+nn	measure-unit/duration-day unit-width-full-name	0–1 døgn	1–2 døgn	1–3 døgn	2–5 døgn	3–11 døgn	≈1 døgn	−5 – −3 døgn	−1 – 1 døgn	1,5–2,5 døgn	≈5 døgn	1 000–2 000 000 døgn	≈NaN døgn	−∞ – ∞ døgn
+nn	measure-unit/duration-day unit-width-full-name compact-long	0–1 døgn	1–2 døgn	1–3 døgn	2–5 døgn	3–11 døgn	≈1 døgn	−5 – −3 døgn	−1 – 1 døgn	1,5–2,5 døgn	≈5 døgn	1 tusen – 2 millionar døgn	≈NaN døgn	−∞ – ∞ døgn
+nn	measure-unit/duration-day unit-width-full-name .0	0,0–1,0 døgn	1,0–2,0 døgn	1,0–3,0 døgn	2,0–5,0 døgn	3,0–11,0 døgn	≈1,0 døgn	−5,0 – −3,0 døgn	−1,0 – 1,0 døgn	1,5–2,5 døgn	≈5,0 døgn	1 000,0–2 000 000,0 døgn	≈NaN døgn	−∞ – ∞ døgn
+nn	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 meter per sekund	1–2 meter per sekund	1–3 meter per sekund	2–5 meter per sekund	3–11 meter per sekund	≈1 meter per sekund	−5 – −3 meter per sekund	−1 – 1 meter per sekund	1,5–2,5 meter per sekund	≈5 meter per sekund	1 000–2 000 000 meter per sekund	≈NaN meter per sekund	−∞ – ∞ meter per sekund
+nn	unit/kilometer-per-hour compact-short	0–1 km/t	1–2 km/t	1–3 km/t	2–5 km/t	3–11 km/t	≈1 km/t	−5 – −3 km/t	−1 – 1 km/t	1,5–2,5 km/t	≈5 km/t	1k – 2 mill. km/t	≈NaN km/t	−∞ – ∞ km/t
+nn	measure-unit/temperature-celsius	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	≈1 °C	−5 – −3 °C	−1 – 1 °C	1,5–2,5 °C	≈5 °C	1 000–2 000 000 °C	≈NaN °C	−∞ – ∞ °C
+nn	measure-unit/temperature-celsius unit-width-full-name scientific	0E0 – 1E0 grader celsius	1E0 – 2E0 grader celsius	1E0 – 3E0 grader celsius	2E0 – 5E0 grader celsius	3E0 – 1,1E1 grader celsius	≈1E0 grad celsius	−5E0 – −3E0 grader celsius	−1E0 – 1E0 grader celsius	1,5E0 – 2,5E0 grader celsius	≈5E0 grader celsius	1E3 – 2E6 grader celsius	≈NaN grader celsius	−∞ – ∞ grader celsius
+nn	percent unit-width-full-name	0–1 prosent	1–2 prosent	1–3 prosent	2–5 prosent	3–11 prosent	≈1 prosent	−5 – −3 prosent	−1 – 1 prosent	1,5–2,5 prosent	≈5 prosent	1 000–2 000 000 prosent	≈NaN prosent	−∞ – ∞ prosent
+nn	currency/EUR unit-width-full-name	0,00–1,00 euro	1,00–2,00 euro	1,00–3,00 euro	2,00–5,00 euro	3,00–11,00 euro	≈1,00 euro	−5,00 – −3,00 euro	−1,00 – 1,00 euro	1,50–2,50 euro	≈5,00 euro	1 000,00–2 000 000,00 euro	≈NaN euro	−∞ – ∞ euro
+nn	currency/JPY unit-width-full-name sign-accounting	0–1 japanske yen	1–2 japanske yen	1–3 japanske yen	2–5 japanske yen	3–11 japanske yen	≈1 japansk yen	−5 – −3 japanske yen	−1 – 1 japanske yen	≈2 japanske yen	≈5 japanske yen	1 000–2 000 000 japanske yen	≈NaN japanske yen	−∞ – ∞ japanske yen
+nn	measure-unit/length-meter usage/road	0–1 m	1–2 m	1–3 m	2–5 m	3–10 m	≈1 m	−5 – −3 m	−1 – 1 m	≈2 m	≈5 m	1–2 000 km	≈NaN m	−∞ – ∞ km
+nn	measure-unit/temperature-celsius usage/weather	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	≈1 °C	−5 – −3 °C	−1 – 1 °C	1,5–2,5 °C	≈5 °C	1 000–2 000 000 °C	≈NaN °C	−∞ – ∞ °C
+pl	measure-unit/duration-day	0–1 dzień	1–2 dni	1–3 dni	2–5 dni	3–11 dni	~1 dzień	-5 – -3 dni	-1 – 1 dnia	1,5–2,5 dnia	~5 dni	1000–2 000 000 dni	~NaN dnia	-∞ – ∞ dnia
+pl	measure-unit/duration-day unit-width-narrow	0–1 d.	1–2 d.	1–3 d.	2–5 d.	3–11 d.	~1 d.	-5 – -3 d.	-1 – 1 d.	1,5–2,5 d.	~5 d.	1000–2 000 000 d.	~NaN d.	-∞ – ∞ d.
+pl	measure-unit/duration-day unit-width-full-name	0–1 dzień	1–2 dni	1–3 dni	2–5 dni	3–11 dni	~1 dzień	-5 – -3 dni	-1 – 1 dnia	1,5–2,5 dnia	~5 dni	1000–2 000 000 dni	~NaN dnia	-∞ – ∞ dnia
+pl	measure-unit/duration-day unit-width-full-name compact-long	0–1 dzień	1–2 dni	1–3 dni	2–5 dni	3–11 dni	~1 dzień	-5 – -3 dni	-1 – 1 dnia	1,5–2,5 dnia	~5 dni	1 tysiąc – 2 miliony dni	~NaN dnia	-∞ – ∞ dnia
+pl	measure-unit/duration-day unit-width-full-name .0	0,0–1,0 dnia	1,0–2,0 dnia	1,0–3,0 dnia	2,0–5,0 dnia	3,0–11,0 dnia	~1,0 dnia	-5,0 – -3,0 dnia	-1,0 – 1,0 dnia	1,5–2,5 dnia	~5,0 dnia	1000,0–2 000 000,0 dnia	~NaN dnia	-∞ – ∞ dnia
+pl	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 metr na sekundę	1–2 metry na sekundę	1–3 metry na sekundę	2–5 metrów na sekundę	3–11 metrów na sekundę	~1 metr na sekundę	-5 – -3 metry na sekundę	-1 – 1 metra na sekundę	1,5–2,5 metra na sekundę	~5 metrów na sekundę	1000–2 000 000 metrów na sekundę	~NaN metra na sekundę	-∞ – ∞ metra na sekundę
+pl	unit/kilometer-per-hour compact-short	0–1 km/godz.	1–2 km/godz.	1–3 km/godz.	2–5 km/godz.	3–11 km/godz.	~1 km/godz.	-5 – -3 km/godz.	-1 – 1 km/godz.	1,5–2,5 km/godz.	~5 km/godz.	1 tys. – 2 mln km/godz.	~NaN km/godz.	-∞ – ∞ km/godz.
+pl	measure-unit/temperature-celsius	0–1 st. C	1–2 st. C	1–3 st. C	2–5 st. C	3–11 st. C	~1 st. C	-5 – -3 st. C	-1 – 1 st. C	1,5–2,5 st. C	~5 st. C	1000–2 000 000 st. C	~NaN st. C	-∞ – ∞ st. C
+pl	measure-unit/temperature-celsius unit-width-full-name scientific	0E0 – 1E0 stopień Celsjusza	1E0 – 2E0 stopnie Celsjusza	1E0 – 3E0 stopnie Celsjusza	2E0 – 5E0 stopni Celsjusza	3E0 – 1,1E1 stopni Celsjusza	~1E0 stopień Celsjusza	-5E0 – -3E0 stopnie Celsjusza	-1E0 – 1E0 stopnia Celsjusza	1,5E0 – 2,5E0 stopnia Celsjusza	~5E0 stopni Celsjusza	1E3 – 2E6 stopni Celsjusza	~NaN stopnia Celsjusza	-∞ – ∞ stopnia Celsjusza
+pl	percent unit-width-full-name	0–1 procent	1–2 procent	1–3 procent	2–5 procent	3–11 procent	~1 procent	-5 – -3 procent	-1 – 1 procent	1,5–2,5 procent	~5 procent	1000–2 000 000 procent	~NaN procent	-∞ – ∞ procent
+pl	currency/EUR unit-width-full-name	0,00–1,00 euro	1,00–2,00 euro	1,00–3,00 euro	2,00–5,00 euro	3,00–11,00 euro	~1,00 euro	-5,00 – -3,00 euro	-1,00 – 1,00 euro	1,50–2,50 euro	~5,00 euro	1000,00–2 000 000,00 euro	~NaN euro	-∞ – ∞ euro
+pl	currency/JPY unit-width-full-name sign-accounting	0–1 jen japoński	1–2 jeny japońskie	1–3 jeny japońskie	2–5 jenów japońskich	3–11 jenów japońskich	~1 jen japoński	-5 – -3 jeny japońskie	-1 – 1 jena japońskiego	~2 jeny japońskie	~5 jenów japońskich	1000–2 000 000 jenów japońskich	~NaN jena japońskiego	-∞ – ∞ jena japońskiego
+pl	measure-unit/length-meter usage/road	0–1 m	1–2 m	1–3 m	2–5 m	3–10 m	~1 m	-5 – -3 m	-1 – 1 m	~2 m	~5 m	1–2000 km	~NaN m	-∞ – ∞ km
+pl	measure-unit/temperature-celsius usage/weather	0–1 st. C	1–2 st. C	1–3 st. C	2–5 st. C	3–11 st. C	~1 st. C	-5 – -3 st. C	-1 – 1 st. C	1,5–2,5 st. C	~5 st. C	1000–2 000 000 st. C	~NaN st. C	-∞ – ∞ st. C
+pt-PT	measure-unit/duration-day	0 - 1 dias	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1000 - 2 000 000 dias	~NaN dias	-∞ - ∞ dias
+pt-PT	measure-unit/duration-day unit-width-narrow	0 - 1 dias	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1000 - 2 000 000 dias	~NaN dias	-∞ - ∞ dias
+pt-PT	measure-unit/duration-day unit-width-full-name	0 - 1 dias	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1000 - 2 000 000 dias	~NaN dias	-∞ - ∞ dias
+pt-PT	measure-unit/duration-day unit-width-full-name compact-long	0 - 1 dias	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1 mil - 2 milhões dias	~NaN dias	-∞ - ∞ dias
+pt-PT	measure-unit/duration-day unit-width-full-name .0	0,0 - 1,0 dias	1,0 - 2,0 dias	1,0 - 3,0 dias	2,0 - 5,0 dias	3,0 - 11,0 dias	~1,0 dias	-5,0 - -3,0 dias	-1,0 - 1,0 dias	1,5 - 2,5 dias	~5,0 dias	1000,0 - 2 000 000,0 dias	~NaN dias	-∞ - ∞ dias
+pt-PT	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0 - 1 metros por segundo	1 - 2 metros por segundo	1 - 3 metros por segundo	2 - 5 metros por segundo	3 - 11 metros por segundo	~1 metro por segundo	-5 - -3 metros por segundo	-1 - 1 metro por segundo	1,5 - 2,5 metros por segundo	~5 metros por segundo	1000 - 2 000 000 metros por segundo	~NaN metros por segundo	-∞ - ∞ metros por segundo
+pt-PT	unit/kilometer-per-hour compact-short	0 - 1 km/h	1 - 2 km/h	1 - 3 km/h	2 - 5 km/h	3 - 11 km/h	~1 km/h	-5 - -3 km/h	-1 - 1 km/h	1,5 - 2,5 km/h	~5 km/h	1 mil - 2 M km/h	~NaN km/h	-∞ - ∞ km/h
+pt-PT	measure-unit/temperature-celsius	0 - 1 °C	1 - 2 °C	1 - 3 °C	2 - 5 °C	3 - 11 °C	~1 °C	-5 - -3 °C	-1 - 1 °C	1,5 - 2,5 °C	~5 °C	1000 - 2 000 000 °C	~NaN °C	-∞ - ∞ °C
+pt-PT	measure-unit/temperature-celsius unit-width-full-name scientific	0E0 - 1E0 graus Celsius	1E0 - 2E0 graus Celsius	1E0 - 3E0 graus Celsius	2E0 - 5E0 graus Celsius	3E0 - 1,1E1 graus Celsius	~1E0 grau Celsius	-5E0 - -3E0 graus Celsius	-1E0 - 1E0 grau Celsius	1,5E0 - 2,5E0 graus Celsius	~5E0 graus Celsius	1E3 - 2E6 graus Celsius	~NaN graus Celsius	-∞ - ∞ graus Celsius
+pt-PT	percent unit-width-full-name	0 - 1 por cento	1 - 2 por cento	1 - 3 por cento	2 - 5 por cento	3 - 11 por cento	~1 por cento	-5 - -3 por cento	-1 - 1 por cento	1,5 - 2,5 por cento	~5 por cento	1000 - 2 000 000 por cento	~NaN por cento	-∞ - ∞ por cento
+pt-PT	currency/EUR unit-width-full-name	0,00 - 1,00 euros	1,00 - 2,00 euros	1,00 - 3,00 euros	2,00 - 5,00 euros	3,00 - 11,00 euros	~1,00 euros	-5,00 - -3,00 euros	-1,00 - 1,00 euros	1,50 - 2,50 euros	~5,00 euros	1000,00 - 2 000 000,00 euros	~NaN euros	-∞ - ∞ euros
+pt-PT	currency/JPY unit-width-full-name sign-accounting	0 - 1 ienes japoneses	1 - 2 ienes japoneses	1 - 3 ienes japoneses	2 - 5 ienes japoneses	3 - 11 ienes japoneses	~1 iene japonês	-5 - -3 ienes japoneses	-1 - 1 iene japonês	~2 ienes japoneses	~5 ienes japoneses	1000 - 2 000 000 ienes japoneses	~NaN ienes japoneses	-∞ - ∞ ienes japoneses
+pt-PT	measure-unit/length-meter usage/road	0 - 1 m	1 - 2 m	1 - 3 m	2 - 5 m	3 - 10 m	~1 m	-5 - -3 m	-1 - 1 m	~2 m	~5 m	1 - 2000 km	~NaN m	-∞ - ∞ km
+pt-PT	measure-unit/temperature-celsius usage/weather	0 - 1 °C	1 - 2 °C	1 - 3 °C	2 - 5 °C	3 - 11 °C	~1 °C	-5 - -3 °C	-1 - 1 °C	1,5 - 2,5 °C	~5 °C	1000 - 2 000 000 °C	~NaN °C	-∞ - ∞ °C
+ru	measure-unit/duration-day	0–1 дн.	1–2 дн.	1–3 дн.	2–5 дн.	3–11 дн.	≈1 дн.	-5 – -3 дн.	-1 – 1 дн.	1,5–2,5 дн.	≈5 дн.	1 000–2 000 000 дн.	≈не число дн.	-∞ – ∞ дн.
+ru	measure-unit/duration-day unit-width-narrow	0–1 д.	1–2 д.	1–3 д.	2–5 д.	3–11 д.	≈1 д.	-5 – -3 д.	-1 – 1 д.	1,5–2,5 д.	≈5 д.	1 000–2 000 000 д.	≈не число д.	-∞ – ∞ д.
+ru	measure-unit/duration-day unit-width-full-name	0–1 день	1–2 дня	1–3 дня	2–5 дней	3–11 дней	≈1 день	-5 – -3 дня	-1 – 1 день	1,5–2,5 дня	≈5 дней	1 000–2 000 000 дней	≈не число дня	-∞ – ∞ дня
+ru	measure-unit/duration-day unit-width-full-name compact-long	0–1 день	1–2 дня	1–3 дня	2–5 дней	3–11 дней	≈1 день	-5 – -3 дня	-1 – 1 день	1,5–2,5 дня	≈5 дней	1 тысяча – 2 миллиона дней	≈не число дня	-∞ – ∞ дня
+ru	measure-unit/duration-day unit-width-full-name .0	0,0–1,0 дня	1,0–2,0 дня	1,0–3,0 дня	2,0–5,0 дня	3,0–11,0 дня	≈1,0 дня	-5,0 – -3,0 дня	-1,0 – 1,0 дня	1,5–2,5 дня	≈5,0 дня	1 000,0–2 000 000,0 дня	≈не число дня	-∞ – ∞ дня
+ru	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 метр в секунду	1–2 метра в секунду	1–3 метра в секунду	2–5 метров в секунду	3–11 метров в секунду	≈1 метр в секунду	-5 – -3 метра в секунду	-1 – 1 метр в секунду	1,5–2,5 метра в секунду	≈5 метров в секунду	1 000–2 000 000 метров в секунду	≈не число метра в секунду	-∞ – ∞ метра в секунду
+ru	unit/kilometer-per-hour compact-short	0–1 км/ч	1–2 км/ч	1–3 км/ч	2–5 км/ч	3–11 км/ч	≈1 км/ч	-5 – -3 км/ч	-1 – 1 км/ч	1,5–2,5 км/ч	≈5 км/ч	1 тыс. – 2 млн км/ч	≈не число км/ч	-∞ – ∞ км/ч
+ru	measure-unit/temperature-celsius	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	≈1 °C	-5 – -3 °C	-1 – 1 °C	1,5–2,5 °C	≈5 °C	1 000–2 000 000 °C	≈не число °C	-∞ – ∞ °C
+ru	measure-unit/temperature-celsius unit-width-full-name scientific	0E0 – 1E0 градус Цельсия	1E0 – 2E0 градуса Цельсия	1E0 – 3E0 градуса Цельсия	2E0 – 5E0 градусов Цельсия	3E0 – 1,1E1 градусов Цельсия	≈1E0 градус Цельсия	-5E0 – -3E0 градуса Цельсия	-1E0 – 1E0 градус Цельсия	1,5E0 – 2,5E0 градуса Цельсия	≈5E0 градусов Цельсия	1E3 – 2E6 градусов Цельсия	≈не число градуса Цельсия	-∞ – ∞ градуса Цельсия
+ru	percent unit-width-full-name	0–1 процент	1–2 процента	1–3 процента	2–5 процентов	3–11 процентов	≈1 процент	-5 – -3 процента	-1 – 1 процент	1,5–2,5 процента	≈5 процентов	1 000–2 000 000 процентов	≈не число процента	-∞ – ∞ процента
+ru	currency/EUR unit-width-full-name	0,00–1,00 евро	1,00–2,00 евро	1,00–3,00 евро	2,00–5,00 евро	3,00–11,00 евро	≈1,00 евро	-5,00 – -3,00 евро	-1,00 – 1,00 евро	1,50–2,50 евро	≈5,00 евро	1 000,00–2 000 000,00 евро	≈не число евро	-∞ – ∞ евро
+ru	currency/JPY unit-width-full-name sign-accounting	0–1 японская иена	1–2 японские иены	1–3 японские иены	2–5 японских иен	3–11 японских иен	≈1 японская иена	-5 – -3 японские иены	-1 – 1 японская иена	≈2 японские иены	≈5 японских иен	1 000–2 000 000 японских иен	≈не число японской иены	-∞ – ∞ японской иены
+ru	measure-unit/length-meter usage/road	0–1 м	1–2 м	1–3 м	2–5 м	3–10 м	≈1 м	-5 – -3 м	-1 – 1 м	≈2 м	≈5 м	1–2 000 км	≈не число м	-∞ – ∞ км
+ru	measure-unit/temperature-celsius usage/weather	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	≈1 °C	-5 – -3 °C	-1 – 1 °C	1,5–2,5 °C	≈5 °C	1 000–2 000 000 °C	≈не число °C	-∞ – ∞ °C
+sl	measure-unit/duration-day	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	−5 – −3 d	−1 – 1 d	1,5–2,5 d	~5 d	1000–2.000.000 d	~NaN d	−∞ – ∞ d
+sl	measure-unit/duration-day unit-width-narrow	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	−5 – −3 d	−1 – 1 d	1,5–2,5 d	~5 d	1000–2.000.000 d	~NaN d	−∞ – ∞ d
+sl	measure-unit/duration-day unit-width-full-name	0–1 dni	1–2 dneva	1–3 dni	2–5 dni	3–11 dni	~1 dan	−5 – −3 dni	−1 – 1 dni	1,5–2,5 dni	~5 dni	1000–2.000.000 dni	~NaN dni	−∞ – ∞ dni
+sl	measure-unit/duration-day unit-width-full-name compact-long	0–1 dni	1–2 dneva	1–3 dni	2–5 dni	3–11 dni	~1 dan	−5 – −3 dni	−1 – 1 dni	1,5–2,5 dni	~5 dni	1 tisoč – 2 milijona dni	~NaN dni	−∞ – ∞ dni
+sl	measure-unit/duration-day unit-width-full-name .0	0,0–1,0 dni	1,0–2,0 dni	1,0–3,0 dni	2,0–5,0 dni	3,0–11,0 dni	~1,0 dni	−5,0 – −3,0 dni	−1,0 – 1,0 dni	1,5–2,5 dni	~5,0 dni	1000,0–2.000.000,0 dni	~NaN dni	−∞ – ∞ dni
+sl	measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name	0–1 metri na sekundo	1–2 metra na sekundo	1–3 metri na sekundo	2–5 metrov na sekundo	3–11 metrov na sekundo	~1 meter na sekundo	−5 – −3 metri na sekundo	−1 – 1 metri na sekundo	1,5–2,5 metri na sekundo	~5 metrov na sekundo	1000–2.000.000 metrov na sekundo	~NaN metrov na sekundo	−∞ – ∞ metrov na sekundo
+sl	unit/kilometer-per-hour compact-short	0–1 km/h	1–2 km/h	1–3 km/h	2–5 km/h	3–11 km/h	~1 km/h	−5 – −3 km/h	−1 – 1 km/h	1,5–2,5 km/h	~5 km/h	1 tis. – 2 mio. km/h	~NaN km/h	−∞ – ∞ km/h
+sl	measure-unit/temperature-celsius	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	~1 °C	−5 – −3 °C	−1 – 1 °C	1,5–2,5 °C	~5 °C	1000–2.000.000 °C	~NaN °C	−∞ – ∞ °C
+sl	measure-unit/temperature-celsius unit-width-full-name scientific	0e0 – 1e0 stopinje Celzija	1e0 – 2e0 stopinji Celzija	1e0 – 3e0 stopinje Celzija	2e0 – 5e0 stopinj Celzija	3e0 – 1,1e1 stopinj Celzija	~1e0 stopinja Celzija	−5e0 – −3e0 stopinje Celzija	−1e0 – 1e0 stopinje Celzija	1,5e0 – 2,5e0 stopinje Celzija	~5e0 stopinj Celzija	1e3 – 2e6 stopinj Celzija	~NaN stopinj Celzija	−∞ – ∞ stopinj Celzija
+sl	percent unit-width-full-name	0–1 odstotki	1–2 odstotka	1–3 odstotki	2–5 odstotkov	3–11 odstotkov	~1 odstotek	−5 – −3 odstotki	−1 – 1 odstotki	1,5–2,5 odstotki	~5 odstotkov	1000–2.000.000 odstotkov	~NaN odstotkov	−∞ – ∞ odstotkov
+sl	currency/EUR unit-width-full-name	0,00–1,00 evri	1,00–2,00 evri	1,00–3,00 evri	2,00–5,00 evri	3,00–11,00 evri	~1,00 evri	−5,00 – −3,00 evri	−1,00 – 1,00 evri	1,50–2,50 evri	~5,00 evri	1000,00–2.000.000,00 evri	~NaN evrov	−∞ – ∞ evrov
+sl	currency/JPY unit-width-full-name sign-accounting	0–1 japonski jeni	1–2 japonska jena	1–3 japonski jeni	2–5 japonskih jenov	3–11 japonskih jenov	~1 japonski jen	−5 – −3 japonski jeni	−1 – 1 japonski jeni	~2 japonska jena	~5 japonskih jenov	1000–2.000.000 japonskih jenov	~NaN japonskih jenov	−∞ – ∞ japonskih jenov
+sl	measure-unit/length-meter usage/road	0–1 m	1–2 m	1–3 m	2–5 m	3–10 m	~1 m	−5 – −3 m	−1 – 1 m	~2 m	~5 m	1–2000 km	~NaN m	−∞ – ∞ km
+sl	measure-unit/temperature-celsius usage/weather	0–1 °C	1–2 °C	1–3 °C	2–5 °C	3–11 °C	~1 °C	−5 – −3 °C	−1 – 1 °C	1,5–2,5 °C	~5 °C	1000–2.000.000 °C	~NaN °C	−∞ – ∞ °C
+af	measure-unit/duration-day unit-width-full-name	0–1 dae	1–2 dae	1–3 dae	2–5 dae	3–11 dae	~1 dag	-5 – -3 dae	-1 – 1 dae	1,5–2,5 dae	~5 dae	1 000–2 000 000 dae	~NaN dae	-∞ – ∞ dae
+agq	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+ak	measure-unit/duration-day unit-width-full-name	nna 0–1	nna 1–2	nna 1–3	nna 2–5	nna 3–11	da ~1	nna -5 – -3	nna -1 – 1	nna 1.5–2.5	nna ~5	nna 1,000–2,000,000	nna ~NaN	nna -∞ – ∞
+am	measure-unit/duration-day unit-width-full-name	0–1 ቀናት	1–2 ቀናት	1–3 ቀናት	2–5 ቀናት	3–11 ቀናት	~1 ቀናት	-5 – -3 ቀናት	-1 – 1 ቀናት	1.5–2.5 ቀናት	~5 ቀናት	1,000–2,000,000 ቀናት	~በቁጥር ሊገለጽ የማይችል ቀናት	-∞ – ∞ ቀናት
+ar-BH	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-DJ	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-DZ	measure-unit/duration-day unit-width-full-name	0–1 يوم	1–2 يوم	1–3 أيام	2–5 أيام	3–11 يومًا	يوم	‎-5–3 أيام	‎-1 – 1 يوم	1,5–2,5 يوم	~5 أيام	1.000–2.000.000 يوم	~ليس رقمًا يوم	‎-∞ – ∞ يوم
+ar-EG	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-ER	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-IL	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-IQ	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-JO	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-KM	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-KW	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-LB	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-LY	measure-unit/duration-day unit-width-full-name	0–1 يوم	1–2 يوم	1–3 أيام	2–5 أيام	3–11 يومًا	يوم	‎-5–3 أيام	‎-1 – 1 يوم	1,5–2,5 يوم	~5 أيام	1.000–2.000.000 يوم	~ليس رقمًا يوم	‎-∞ – ∞ يوم
+ar-MA	measure-unit/duration-day unit-width-full-name	0–1 يوم	1–2 يوم	1–3 أيام	2–5 أيام	3–11 يومًا	يوم	‎-5–3 أيام	‎-1 – 1 يوم	1,5–2,5 يوم	~5 أيام	1.000–2.000.000 يوم	~ليس رقمًا يوم	‎-∞ – ∞ يوم
+ar-MR	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-OM	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-PS	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-QA	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-SA	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-SD	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-SO	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-SS	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-SY	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-TD	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+ar-TN	measure-unit/duration-day unit-width-full-name	0–1 يوم	1–2 يوم	1–3 أيام	2–5 أيام	3–11 يومًا	يوم	‎-5–3 أيام	‎-1 – 1 يوم	1,5–2,5 يوم	~5 أيام	1.000–2.000.000 يوم	~ليس رقمًا يوم	‎-∞ – ∞ يوم
+ar-YE	measure-unit/duration-day unit-width-full-name	٠–١ يوم	١–٢ يوم	١–٣ أيام	٢–٥ أيام	٣–١١ يومًا	يوم	؜-٥–٣ أيام	؜-١ – ١ يوم	١٫٥–٢٫٥ يوم	~٥ أيام	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ يوم	~ليس رقمًا يوم	؜-∞ – ∞ يوم
+as	measure-unit/duration-day unit-width-full-name	০–১ দিন	১–২ দিন	১–৩ দিন	২–৫ দিন	৩–১১ দিন	~১ দিন	-৫ – -৩ দিন	-১ – ১ দিন	১.৫–২.৫ দিন	~৫ দিন	১,০০০–২০,০০,০০০ দিন	~NaN দিন	-∞ – ∞ দিন
+asa	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+ast	measure-unit/duration-day unit-width-full-name	0–1 díes	1–2 díes	1–3 díes	2–5 díes	3–11 díes	~1 día	-5 – -3 díes	-1 – 1 díes	1,5–2,5 díes	~5 díes	1.000–2.000.000 díes	~ND díes	-∞ – ∞ díes
+az	measure-unit/duration-day unit-width-full-name	0–1 gün	1–2 gün	1–3 gün	2–5 gün	3–11 gün	~1 gün	-5 – -3 gün	-1 – 1 gün	1,5–2,5 gün	~5 gün	1.000–2.000.000 gün	~NaN gün	-∞ – ∞ gün
+az-Cyrl	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+ba	measure-unit/duration-day unit-width-full-name	0–1 көн	1–2 көн	1–3 көн	2–5 көн	3–11 көн	~1 көн	-5 – -3 көн	-1 – 1 көн	1,5–2,5 көн	~5 көн	1 000–2 000 000 көн	~һан түгел көн	-∞ – ∞ көн
+bas	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+be	measure-unit/duration-day unit-width-full-name	0–1 суткі	1–2 сутак	1–3 сутак	2–5 сутак	3–11 сутак	≈1 суткі	-5 – -3 сутак	-1 – 1 суткі	1,5–2,5 сутак	≈5 сутак	1000–2 000 000 сутак	≈NaN сутак	-∞ – ∞ сутак
+bem	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+bez	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+bg	measure-unit/duration-day unit-width-full-name	0 – 1 дни	1 – 2 дни	1 – 3 дни	2 – 5 дни	3 – 11 дни	~1 ден	-5 – -3 дни	-1 – 1 дни	1,5 – 2,5 дни	~5 дни	1000 – 2 000 000 дни	~NaN дни	-∞ – ∞ дни
+bgc	measure-unit/duration-day unit-width-full-name	०–१ d	१–२ d	१–३ d	२–५ d	३–११ d	~१ d	-५ – -३ d	-१ – १ d	१.५–२.५ d	~५ d	१,०००–२,०००,००० d	~NaN d	-∞ – ∞ d
+bho	measure-unit/duration-day unit-width-full-name	०–१ d	१–२ d	१–३ d	२–५ d	३–११ d	~१ d	-५ – -३ d	-१ – १ d	१.५–२.५ d	~५ d	१,०००–२,०००,००० d	~NaN d	-∞ – ∞ d
+blo	measure-unit/duration-day unit-width-full-name	ɩshilé 0–1	ɩshilé 1–2	ɩshilé 1–3	ɩshilé 2–5	ɩshilé 3–11	ʊshilé ~1	ɩshilé -5 – -3	ɩshilé -1 – 1	ɩshilé 1,5–2,5	ɩshilé ~5	ɩshilé 1 000–2 000 000	ɩshilé ~NaN	ɩshilé -∞ – ∞
+bm	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+bn	measure-unit/duration-day unit-width-full-name	০–১ দিন	১–২ দিন	১–৩ দিন	২–৫ দিন	৩–১১ দিন	~১ দিন	-৫ – -৩ দিন	-১ – ১ দিন	১.৫–২.৫ দিন	~৫ দিন	১,০০০–২০,০০,০০০ দিন	~NaN দিন	-∞ – ∞ দিন
+bn-IN	measure-unit/duration-day unit-width-full-name	0–1 দিন	1–2 দিন	1–3 দিন	2–5 দিন	3–11 দিন	~1 দিন	-5 – -3 দিন	-1 – 1 দিন	1.5–2.5 দিন	~5 দিন	1,000–20,00,000 দিন	~NaN দিন	-∞ – ∞ দিন
+bo	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+brx	measure-unit/duration-day unit-width-full-name	0–1 सान	1–2 सान	1–3 सान	2–5 सान	3–11 सान	~1 सान	-5 – -3 सान	-1 – 1 सान	1.5–2.5 सान	~5 सान	1,000–20,00,000 सान	~NaN सान	-∞ – ∞ सान
+bs	measure-unit/duration-day unit-width-full-name	0 – 1 dan	1 – 2 dana	1 – 3 dana	2 – 5 dana	3 – 11 dana	≈1 dan	-5 – -3 dana	-1 – 1 dan	1,5 – 2,5 dana	≈5 dana	1.000 – 2.000.000 dana	≈NaN dana	-∞ – ∞ dana
+bs-Cyrl	measure-unit/duration-day unit-width-full-name	0–1 дан	1–2 дана	1–3 дана	2–5 дана	3–11 дана	~1 дан	-5 – -3 дана	-1 – 1 дан	1,5–2,5 дана	~5 дана	1.000–2.000.000 дана	~NaN дана	-∞ – ∞ дана
+bua	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+ca	measure-unit/duration-day unit-width-full-name	0-1 dies	1-2 dies	1-3 dies	2-5 dies	3-11 dies	~1 dia	-5 - -3 dies	-1 - 1 dies	1,5-2,5 dies	~5 dies	1.000-2.000.000 dies	~NaN dies	-∞ - ∞ dies
+ccp	measure-unit/duration-day unit-width-full-name	𑄶–𑄷 𑄘𑄨𑄚𑄴	𑄷–𑄸 𑄘𑄨𑄚𑄴	𑄷–𑄹 𑄘𑄨𑄚𑄴	𑄸–𑄻 𑄘𑄨𑄚𑄴	𑄹–𑄷𑄷 𑄘𑄨𑄚𑄴	~𑄷 𑄘𑄨𑄚𑄴	-𑄻 – -𑄹 𑄘𑄨𑄚𑄴	-𑄷 – 𑄷 𑄘𑄨𑄚𑄴	𑄷.𑄻–𑄸.𑄻 𑄘𑄨𑄚𑄴	~𑄻 𑄘𑄨𑄚𑄴	𑄷,𑄶𑄶𑄶–𑄸𑄶,𑄶𑄶,𑄶𑄶𑄶 𑄘𑄨𑄚𑄴	~NaN 𑄘𑄨𑄚𑄴	-∞ – ∞ 𑄘𑄨𑄚𑄴
+ce	measure-unit/duration-day unit-width-full-name	0–1 де	1–2 де	1–3 де	2–5 де	3–11 де	~1 де	-5 – -3 де	-1 – 1 де	1.5–2.5 де	~5 де	1,000–2,000,000 де	~Терхьаш дац де	-∞ – ∞ де
+ceb	measure-unit/duration-day unit-width-full-name	0–1 ka mga adlaw	1–2 ka mga adlaw	1–3 ka mga adlaw	2–5 ka mga adlaw	3–11 ka mga adlaw	~1 ka adlaw	-5 – -3 ka mga adlaw	-1 – 1 ka mga adlaw	1.5–2.5 ka mga adlaw	~5 ka adlaw	1,000–2,000,000 ka mga adlaw	~NaN ka mga adlaw	-∞ – ∞ ka mga adlaw
+cgg	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+chr	measure-unit/duration-day unit-width-full-name	0–1 ᎯᎸᏍᎩ ᏧᏒᎯᏓ	1–2 ᎯᎸᏍᎩ ᏧᏒᎯᏓ	1–3 ᎯᎸᏍᎩ ᏧᏒᎯᏓ	2–5 ᎯᎸᏍᎩ ᏧᏒᎯᏓ	3–11 ᎯᎸᏍᎩ ᏧᏒᎯᏓ	~1 ᎢᎦ	-5 – -3 ᎯᎸᏍᎩ ᏧᏒᎯᏓ	-1 – 1 ᎯᎸᏍᎩ ᏧᏒᎯᏓ	1.5–2.5 ᎯᎸᏍᎩ ᏧᏒᎯᏓ	~5 ᎯᎸᏍᎩ ᏧᏒᎯᏓ	1,000–2,000,000 ᎯᎸᏍᎩ ᏧᏒᎯᏓ	~NaN ᎯᎸᏍᎩ ᏧᏒᎯᏓ	-∞ – ∞ ᎯᎸᏍᎩ ᏧᏒᎯᏓ
+ckb	measure-unit/duration-day unit-width-full-name	٠–١ d	١–٢ d	١–٣ d	٢–٥ d	٣–١١ d	~١ d	‏-٥–٣ d	‏-١ – ١ d	١٫٥–٢٫٥ d	~٥ d	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ d	~NaN d	‏-∞ – ∞ d
+csw	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+cv	measure-unit/duration-day unit-width-full-name	0–1 кун	1–2 кун	1–3 кун	2–5 кун	3–11 кун	~1 кун	-5 – -3 кун	-1 – 1 кун	1,5–2,5 кун	~5 кун	1 000–2 000 000 кун	~хисеп мар кун	-∞ – ∞ кун
+cy	measure-unit/duration-day unit-width-full-name	0–1 diwrnod	1–2 ddiwrnod	1–3 diwrnod	2–5 diwrnod	3–11 diwrnod	~1 diwrnod	-5 – -3 diwrnod	-1 – 1 diwrnod	1.5–2.5 diwrnod	~5 diwrnod	1,000–2,000,000 diwrnod	~NaN diwrnod	-∞ – ∞ diwrnod
+da	measure-unit/duration-day unit-width-full-name	0-1 dag	1-2 dage	1-3 dage	2-5 dage	3-11 dage	~1 dag	-5 - -3 dage	-1 - 1 dag	1,5-2,5 dage	~5 dage	1.000-2.000.000 dage	~NaN dage	-∞ - ∞ dage
+dav	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+de-AT	measure-unit/duration-day unit-width-full-name	0–1 Tag	1–2 Tage	1–3 Tage	2–5 Tage	3–11 Tage	≈1 Tag	-5 – -3 Tage	-1 – 1 Tage	1,5–2,5 Tage	≈5 Tage	1 000–2 000 000 Tage	≈NaN Tage	-∞ – ∞ Tage
+de-CH	measure-unit/duration-day unit-width-full-name	0–1 Tag	1–2 Tage	1–3 Tage	2–5 Tage	3–11 Tage	≈1 Tag	-5 – -3 Tage	-1 – 1 Tage	1.5–2.5 Tage	≈5 Tage	1'000–2'000'000 Tage	≈NaN Tage	-∞ – ∞ Tage
+de-LI	measure-unit/duration-day unit-width-full-name	0–1 Tag	1–2 Tage	1–3 Tage	2–5 Tage	3–11 Tage	≈1 Tag	-5 – -3 Tage	-1 – 1 Tage	1.5–2.5 Tage	≈5 Tage	1'000–2'000'000 Tage	≈NaN Tage	-∞ – ∞ Tage
+dje	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+doi	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+dsb	measure-unit/duration-day unit-width-full-name	0–1 dnjow	1–2 dnjow	1–3 dnjow	2–5 dnjow	3–11 dnjow	≈1 źeń	-5 – -3 dnjow	-1 – 1 dnjow	1,5–2,5 dnjow	≈5 dnjow	1.000–2.000.000 dnjow	≈NaN dnjow	-∞ – ∞ dnjow
+dua	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+dyo	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+dz	measure-unit/duration-day unit-width-full-name	ཉིན་ཞག་ ༠–༡	ཉིན་ཞག་ ༡–༢	ཉིན་ཞག་ ༡–༣	ཉིན་ཞག་ ༢–༥	ཉིན་ཞག་ ༣–༡༡	ཉིན་ཞག་ ~༡	ཉིན་ཞག་ -༥ – -༣	ཉིན་ཞག་ -༡ – ༡	ཉིན་ཞག་ ༡.༥–༢.༥	ཉིན་ཞག་ ~༥	ཉིན་ཞག་ ༡,༠༠༠–༢༠,༠༠,༠༠༠	ཉིན་ཞག་ ~ཨང་མད	ཉིན་ཞག་ -གྲངས་མེད – གྲངས་མེད
+ebu	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+ee	measure-unit/duration-day unit-width-full-name	ŋkeke 0–1	ŋkeke 1–2	ŋkeke 1–3	ŋkeke 2–5	ŋkeke 3–11	ŋkeke ~1	ŋkeke -5 – -3	ŋkeke -1 – 1	ŋkeke 1.5–2.5	ŋkeke ~5	ŋkeke 1000–2,000,000	ŋkeke ~mnn	ŋkeke -∞ – ∞
+el	measure-unit/duration-day unit-width-full-name	0–1 ημέρα	1–2 ημέρες	1–3 ημέρες	2–5 ημέρες	3–11 ημέρες	~1 ημέρα	-5 – -3 ημέρες	-1 – 1 ημέρες	1,5–2,5 ημέρες	~5 ημέρες	1.000–2.000.000 ημέρες	~NaN ημέρες	-∞ – ∞ ημέρες
+en-AT	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1.000–2.000.000 days	~NaN days	-∞ – ∞ days
+en-BE	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1.000–2.000.000 days	~NaN days	-∞ – ∞ days
+en-CH	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1.5–2.5 days	~5 days	1'000–2'000'000 days	~NaN days	-∞ – ∞ days
+en-CZ	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+en-DE	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1.000–2.000.000 days	~NaN days	-∞ – ∞ days
+en-DK	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1.000–2.000.000 days	~NaN days	-∞ – ∞ days
+en-EE	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+en-ES	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1.000–2.000.000 days	~NaN days	-∞ – ∞ days
+en-FI	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+en-FR	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+en-GE	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+en-HU	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+en-ID	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1.000–2.000.000 days	~NaN days	-∞ – ∞ days
+en-IN	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1.5–2.5 days	~5 days	1,000–20,00,000 days	~NaN days	-∞ – ∞ days
+en-IT	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1.000–2.000.000 days	~NaN days	-∞ – ∞ days
+en-LT	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+en-LV	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+en-NL	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1.000–2.000.000 days	~NaN days	-∞ – ∞ days
+en-NO	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+en-PL	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1.000–2.000.000 days	~NaN days	-∞ – ∞ days
+en-PT	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+en-RO	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1.000–2.000.000 days	~NaN days	-∞ – ∞ days
+en-SE	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+en-SI	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1.000–2.000.000 days	~NaN days	-∞ – ∞ days
+en-SK	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+en-UA	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+en-US-u-va-posix	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1.5–2.5 days	~5 days	1000–2000000 days	~NaN days	-INF – INF days
+en-ZA	measure-unit/duration-day unit-width-full-name	0–1 days	1–2 days	1–3 days	2–5 days	3–11 days	~1 day	-5 – -3 days	-1 – 1 days	1,5–2,5 days	~5 days	1 000–2 000 000 days	~NaN days	-∞ – ∞ days
+eo	measure-unit/duration-day unit-width-full-name	0–1 tagoj	1–2 tagoj	1–3 tagoj	2–5 tagoj	3–11 tagoj	≈1 tago	-5 – -3 tagoj	-1 – 1 tagoj	1,5–2,5 tagoj	≈5 tagoj	1 000–2 000 000 tagoj	≈NaN tagoj	-∞ – ∞ tagoj
+es	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1,5-2,5 días	~5 días	1000-2.000.000 días	~NaN días	-∞ - ∞ días
+es-419	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-AR	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1,5-2,5 días	~5 días	1.000-2.000.000 días	~NaN días	-∞ - ∞ días
+es-BO	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1,5-2,5 días	~5 días	1.000-2.000.000 días	~NaN días	-∞ - ∞ días
+es-BR	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-BZ	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-CL	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1,5-2,5 días	~5 días	1.000-2.000.000 días	~NaN días	-∞ - ∞ días
+es-CO	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1,5-2,5 días	~5 días	1.000-2.000.000 días	~NaN días	-∞ - ∞ días
+es-CR	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1,5-2,5 días	~5 días	1 000-2 000 000 días	~NaN días	-∞ - ∞ días
+es-CU	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-DO	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-EC	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1,5-2,5 días	~5 días	1.000-2.000.000 días	~NaN días	-∞ - ∞ días
+es-GT	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-HN	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-MX	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-NI	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-PA	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-PE	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-PR	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-PY	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1,5-2,5 días	~5 días	1.000-2.000.000 días	~NaN días	-∞ - ∞ días
+es-SV	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-US	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1.5-2.5 días	~5 días	1,000-2,000,000 días	~NaN días	-∞ - ∞ días
+es-UY	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1,5-2,5 días	~5 días	1.000-2.000.000 días	~NaN días	-∞ - ∞ días
+es-VE	measure-unit/duration-day unit-width-full-name	0-1 días	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1,5-2,5 días	~5 días	1.000-2.000.000 días	~NaN días	-∞ - ∞ días
+et	measure-unit/duration-day unit-width-full-name	0‒1 ööpäeva	1‒2 ööpäeva	1‒3 ööpäeva	2‒5 ööpäeva	3‒11 ööpäeva	≈1 ööpäev	−5 ‒ −3 ööpäeva	−1 ‒ 1 ööpäeva	1,5‒2,5 ööpäeva	≈5 ööpäeva	1000‒2 000 000 ööpäeva	≈NaN ööpäeva	−∞ ‒ ∞ ööpäeva
+eu	measure-unit/duration-day unit-width-full-name	0-1 egun	1-2 egun	1-3 egun	2-5 egun	3-11 egun	~1 egun	−5 - −3 egun	−1 - 1 egun	1,5-2,5 egun	~5 egun	1.000-2.000.000 egun	~NaN egun	−∞ - ∞ egun
+ewo	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+ff	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+ff-Adlm	measure-unit/duration-day unit-width-full-name	𞥐–𞥑 𞤻𞤢𞤤𞥆𞤫	𞥑–𞥒 𞤻𞤢𞤤𞥆𞤫	𞥑–𞥓 𞤻𞤢𞤤𞥆𞤫	𞥒–𞥕 𞤻𞤢𞤤𞥆𞤫	𞥓–𞥑𞥑 𞤻𞤢𞤤𞥆𞤫	~𞥑 𞤻𞤢𞤤𞥆𞤢𞤤	-𞥕 – -𞥓 𞤻𞤢𞤤𞥆𞤫	-𞥑 – 𞥑 𞤻𞤢𞤤𞥆𞤫	𞥑.𞥕–𞥒.𞥕 𞤻𞤢𞤤𞥆𞤫	~𞥕 𞤻𞤢𞤤𞥆𞤫	𞥑⹁𞥐𞥐𞥐–𞥒⹁𞥐𞥐𞥐⹁𞥐𞥐𞥐 𞤻𞤢𞤤𞥆𞤫	~NaN 𞤻𞤢𞤤𞥆𞤫	-∞ – ∞ 𞤻𞤢𞤤𞥆𞤫
+fi	measure-unit/duration-day unit-width-full-name	0–1 päivää	1–2 päivää	1–3 päivää	2–5 päivää	3–11 päivää	~1 päivä	−5 – −3 päivää	−1 – 1 päivää	1,5–2,5 päivää	~5 päivää	1 000–2 000 000 päivää	~epäluku päivää	−∞ – ∞ päivää
+fil	measure-unit/duration-day unit-width-full-name	0-1 araw	1-2 araw	1-3 araw	2-5 araw	3-11 araw	~1 araw	-5 - -3 araw	-1 - 1 araw	1.5-2.5 araw	~5 araw	1,000-2,000,000 araw	~NaN na araw	-∞ - ∞ na araw
+fo	measure-unit/duration-day unit-width-full-name	0–1 dagar	1–2 dagar	1–3 dagar	2–5 dagar	3–11 dagar	~1 dagur	−5 – −3 dagar	−1 – 1 dagar	1,5–2,5 dagar	~5 dagar	1.000–2.000.000 dagar	~NaN dagar	−∞ – ∞ dagar
+fr-CA	measure-unit/duration-day unit-width-full-name	0–1 jour	1–2 jours	1–3 jours	2–5 jours	3–11 jours	≈1 jour	-5 – -3 jours	-1 – 1 jour	1,5–2,5 jours	≈5 jours	1 000–2 000 000 jours	≈NaN jours	-∞ – ∞ jours
+fr-CH	measure-unit/duration-day unit-width-full-name	0–1 jour	1–2 jours	1–3 jours	2–5 jours	3–11 jours	≃1 jour	-5 – -3 jours	-1 – 1 jour	1,5–2,5 jours	≃5 jours	1'000–2'000'000 jours	≃NaN jours	-∞ – ∞ jours
+fr-LU	measure-unit/duration-day unit-width-full-name	0–1 jour	1–2 jours	1–3 jours	2–5 jours	3–11 jours	≃1 jour	-5 – -3 jours	-1 – 1 jour	1,5–2,5 jours	≃5 jours	1.000–2.000.000 jours	≃NaN jours	-∞ – ∞ jours
+fr-MA	measure-unit/duration-day unit-width-full-name	0–1 jour	1–2 jours	1–3 jours	2–5 jours	3–11 jours	≃1 jour	-5 – -3 jours	-1 – 1 jour	1,5–2,5 jours	≃5 jours	1.000–2.000.000 jours	≃NaN jours	-∞ – ∞ jours
+fr-RW	measure-unit/duration-day unit-width-full-name	0–1 jour	1–2 jours	1–3 jours	2–5 jours	3–11 jours	≃1 jour	-5 – -3 jours	-1 – 1 jour	1.5–2.5 jours	≃5 jours	1,000–2,000,000 jours	≃NaN jours	-∞ – ∞ jours
+fur	measure-unit/duration-day unit-width-full-name	0–1 zornadis	1–2 zornadis	1–3 zornadis	2–5 zornadis	3–11 zornadis	~1 zornade	-5 – -3 zornadis	-1 – 1 zornadis	1,5–2,5 zornadis	~5 zornadis	1.000–2.000.000 zornadis	~NaN zornadis	-∞ – ∞ zornadis
+fy	measure-unit/duration-day unit-width-full-name	0-1 deien	1-2 deien	1-3 deien	2-5 deien	3-11 deien	~1 dei	-5 - -3 deien	-1 - 1 deien	1,5-2,5 deien	~5 deien	1.000-2.000.000 deien	~NaN deien	-∞ - ∞ deien
+ga	measure-unit/duration-day unit-width-full-name	0–1 lá	1–2 lá	1–3 lá	2–5 lá	3–11 lá	~1 lá	-5 – -3 lá	-1 – 1 lá	1.5–2.5 lá	~5 lá	1,000–2,000,000 lá	~Nuimh lá	-∞ – ∞ lá
+gaa	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+gd	measure-unit/duration-day unit-width-full-name	0–1 latha	1–2 latha	1–3 latha	2–5 latha	3–11 latha	~1 latha	-5 – -3 latha	-1 – 1 latha	1.5–2.5 latha	~5 làithean	1,000–2,000,000 latha	~NaN latha	-∞ – ∞ latha
+gl	measure-unit/duration-day unit-width-full-name	0-1 día	1-2 días	1-3 días	2-5 días	3-11 días	~1 día	-5 - -3 días	-1 - 1 días	1,5-2,5 días	~5 días	1 000-2 000 000 días	~NaN días	-∞ - ∞ días
+gsw	measure-unit/duration-day unit-width-full-name	0–1 Taag	1–2 Tääg	1–3 Tääg	2–5 Tääg	3–11 Tääg	~1 Taag	−5 – −3 Tääg	−1 – 1 Tääg	1.5–2.5 Tääg	~5 Tääg	1'000–2'000'000 Tääg	~NaN Tääg	−∞ – ∞ Tääg
+gu	measure-unit/duration-day unit-width-full-name	0-1 દિવસ	1-2 દિવસ	1-3 દિવસ	2-5 દિવસ	3-11 દિવસ	~1 દિવસ	-5 - -3 દિવસ	-1 - 1 દિવસ	1.5-2.5 દિવસ	~5 દિવસ	1,000-20,00,000 દિવસ	~NaN દિવસ	-∞ - ∞ દિવસ
+guz	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+gv	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+ha	measure-unit/duration-day unit-width-full-name	ranaku 0–1	ranaku 1–2	ranaku 1–3	ranaku 2–5	ranaku 3–11	rana ~1	ranaku -5 – -3	ranaku -1 – 1	ranaku 1.5–2.5	ranaku ~5	ranaku 1,000–2,000,000	ranaku ~NaN	ranaku -∞ – ∞
+haw	measure-unit/duration-day unit-width-full-name	0–1 lā	1–2 lā	1–3 lā	2–5 lā	3–11 lā	~1 lā	-5 – -3 lā	-1 – 1 lā	1.5–2.5 lā	~5 lā	1,000–2,000,000 lā	~NaN lā	-∞ – ∞ lā
+hi	measure-unit/duration-day unit-width-full-name	0–1 दिन	1–2 दिन	1–3 दिन	2–5 दिन	3–11 दिन	~1 दिन	-5 – -3 दिन	-1 – 1 दिन	1.5–2.5 दिन	~5 दिन	1,000–20,00,000 दिन	~NaN दिन	-∞ – ∞ दिन
+hi-Latn	measure-unit/duration-day unit-width-full-name	0–1 din	1–2 din	1–3 din	2–5 din	3–11 din	~1 din	-5 – -3 din	-1 – 1 din	1.5–2.5 din	~5 din	1,000–20,00,000 din	~NaN din	-∞ – ∞ din
+hr	measure-unit/duration-day unit-width-full-name	0 – 1 dan	1 – 2 dana	1 – 3 dana	2 – 5 dana	3 – 11 dana	~1 dan	−5 – −3 dana	−1 – 1 dan	1,5 – 2,5 dana	~5 dana	1.000 – 2.000.000 dana	~NaN dana	−∞ – ∞ dana
+hsb	measure-unit/duration-day unit-width-full-name	0–1 dnjow	1–2 dnjow	1–3 dnjow	2–5 dnjow	3–11 dnjow	≈1 dźeń	-5 – -3 dnjow	-1 – 1 dnjow	1,5–2,5 dnjow	≈5 dnjow	1.000–2.000.000 dnjow	≈NaN dnjow	-∞ – ∞ dnjow
+hu	measure-unit/duration-day unit-width-full-name	0–1 nap	1–2 nap	1–3 nap	2–5 nap	3–11 nap	~1 nap	-5 – -3 nap	-1 – 1 nap	1,5–2,5 nap	~5 nap	1000–2 000 000 nap	~NaN nap	-∞ – ∞ nap
+hy	measure-unit/duration-day unit-width-full-name	0–1 օր	1–2 օր	1–3 օր	2–5 օր	3–11 օր	~1 օր	-5 – -3 օր	-1 – 1 օր	1,5–2,5 օր	~5 օր	1000–2 000 000 օր	~ՈչԹ օր	-∞ – ∞ օր
+ia	measure-unit/duration-day unit-width-full-name	0–1 dies	1–2 dies	1–3 dies	2–5 dies	3–11 dies	~1 die	-5 – -3 dies	-1 – 1 dies	1,5–2,5 dies	~5 dies	1000–2.000.000 dies	~NaN dies	-∞ – ∞ dies
+id	measure-unit/duration-day unit-width-full-name	0–1 hari	1–2 hari	1–3 hari	2–5 hari	3–11 hari	~1 hari	-5 – -3 hari	-1 – 1 hari	1,5–2,5 hari	~5 hari	1.000–2.000.000 hari	~NaN hari	-∞ – ∞ hari
+ie	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1000–2 000 000 d	~NaN d	-∞ – ∞ d
+ig	measure-unit/duration-day unit-width-full-name	0–1 Ọtụtụ Ubochi	1–2 Ọtụtụ Ubochi	1–3 Ọtụtụ Ubochi	2–5 Ọtụtụ Ubochi	3–11 Ọtụtụ Ubochi	~1 Ọtụtụ Ubochi	-5 – -3 Ọtụtụ Ubochi	-1 – 1 Ọtụtụ Ubochi	1.5–2.5 Ọtụtụ Ubochi	~5 Ọtụtụ Ubochi	1,000–2,000,000 Ọtụtụ Ubochi	~NaN Ọtụtụ Ubochi	-∞ – ∞ Ọtụtụ Ubochi
+ii	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+is	measure-unit/duration-day unit-width-full-name	0–1 dagur	1–2 dagar	1–3 dagar	2–5 dagar	3–11 dagar	~1 dagur	-5 – -3 dagar	-1 – 1 dagur	1,5–2,5 dagar	~5 dagar	1.000–2.000.000 dagar	~NaN dagar	-∞ – ∞ dagar
+it	measure-unit/duration-day unit-width-full-name	0-1 giorno	1-2 giorni	1-3 giorni	2-5 giorni	3-11 giorni	~1 giorno	-5 - -3 giorni	-1 - 1 giorni	1,5-2,5 giorni	~5 giorni	1000-2.000.000 giorni	~NaN giorni	-∞ - ∞ giorni
+it-CH	measure-unit/duration-day unit-width-full-name	0-1 giorno	1-2 giorni	1-3 giorni	2-5 giorni	3-11 giorni	~1 giorno	-5 - -3 giorni	-1 - 1 giorni	1.5-2.5 giorni	~5 giorni	1000-2'000'000 giorni	~NaN giorni	-∞ - ∞ giorni
+jgo	measure-unit/duration-day unit-width-full-name	0–1 lɛ́Ꞌ	1–2 lɛ́Ꞌ	1–3 lɛ́Ꞌ	2–5 lɛ́Ꞌ	3–11 lɛ́Ꞌ	~1 lɛ́Ꞌ	-5 – -3 lɛ́Ꞌ	-1 – 1 lɛ́Ꞌ	1,5–2,5 lɛ́Ꞌ	~5 lɛ́Ꞌ	1.000–2.000.000 lɛ́Ꞌ	~NaN lɛ́Ꞌ	-∞ – ∞ lɛ́Ꞌ
+jmc	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+jv	measure-unit/duration-day unit-width-full-name	0 – 1 dina	1 – 2 dina	1 – 3 dina	2 – 5 dina	3 – 11 dina	~1 dina	-5 – -3 dina	-1 – 1 dina	1,5 – 2,5 dina	~5 dina	1.000 – 2.000.000 dina	~NaN dina	-∞ – ∞ dina
+ka	measure-unit/duration-day unit-width-full-name	0-1 დღე	1-2 დღე	1-3 დღე	2-5 დღე	3-11 დღე	≈1 დღე	-5 - -3 დღე	-1 - 1 დღე	1,5-2,5 დღე	≈5 დღე	1000-2 000 000 დღე	≈არ არის რიცხვი დღე	-∞ - ∞ დღე
+kab	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+kam	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+kde	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+kea	measure-unit/duration-day unit-width-full-name	0 – 1 dia	1 – 2 dia	1 – 3 dia	2 – 5 dia	3 – 11 dia	~1 dia	-5 – -3 dia	-1 – 1 dia	1,5 – 2,5 dia	~5 dia	1 000 – 2 000 000 dia	~NaN dia	-∞ – ∞ dia
+kgp	measure-unit/duration-day unit-width-full-name	kurã 0–1	kurã 1–2	kurã 1–3	kurã 2–5	kurã 3–11	kurã ~1	kurã -5 – -3	kurã -1 – 1	kurã 1,5–2,5	kurã ~5	kurã 1.000–2.000.000	kurã ~NaN	kurã -∞ – ∞
+khq	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+ki	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+kk	measure-unit/duration-day unit-width-full-name	0–1 күн	1–2 күн	1–3 күн	2–5 күн	3–11 күн	~1 күн	-5 – -3 күн	-1 – 1 күн	1,5–2,5 күн	~5 күн	1 000–2 000 000 күн	~сан емес күн	-∞ – ∞ күн
+kk-Arab	measure-unit/duration-day unit-width-full-name	0–1 كۇن	1–2 كۇن	1–3 كۇن	2–5 كۇن	3–11 كۇن	~1 كۇن	-5 – -3 كۇن	-1 – 1 كۇن	1.5–2.5 كۇن	~5 كۇن	1 000–2 000 000 كۇن	~سان ەمەس كۇن	-∞ – ∞ كۇن
+kkj	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+kl	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+kln	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+km	measure-unit/duration-day unit-width-full-name	0–1 ថ្ងៃ	1–2 ថ្ងៃ	1–3 ថ្ងៃ	2–5 ថ្ងៃ	3–11 ថ្ងៃ	~1 ថ្ងៃ	-5 – -3 ថ្ងៃ	-1 – 1 ថ្ងៃ	1.5–2.5 ថ្ងៃ	~5 ថ្ងៃ	1,000–2,000,000 ថ្ងៃ	~NaN ថ្ងៃ	-∞ – ∞ ថ្ងៃ
+kn	measure-unit/duration-day unit-width-full-name	0–1 ದಿನ	1–2 ದಿನಗಳು	1–3 ದಿನಗಳು	2–5 ದಿನಗಳು	3–11 ದಿನಗಳು	~1 ದಿನ	-5 – -3 ದಿನಗಳು	-1 – 1 ದಿನ	1.5–2.5 ದಿನಗಳು	~5 ದಿನಗಳು	1,000–2,000,000 ದಿನಗಳು	~NaN ದಿನಗಳು	-∞ – ∞ ದಿನಗಳು
+ko	measure-unit/duration-day unit-width-full-name	0~1일	1~2일	1~3일	2~5일	3~11일	~1일	-5 ~ -3일	-1 ~ 1일	1.5~2.5일	~5일	1,000~2,000,000일	~NaN일	-∞ ~ ∞일
+kok	measure-unit/duration-day unit-width-full-name	0–1 दीस	1–2 दीस	1–3 दीस	2–5 दीस	3–11 दीस	~1 दीस	-5 – -3 दीस	-1 – 1 दीस	1.5–2.5 दीस	~5 दीस	1,000–20,00,000 दीस	~NaN दीस	-∞ – ∞ दीस
+kok-Latn	measure-unit/duration-day unit-width-full-name	0–1 dis	1–2 dis	1–3 dis	2–5 dis	3–11 dis	~1 dis	-5 – -3 dis	-1 – 1 dis	1.5–2.5 dis	~5 dis	1,000–20,00,000 dis	~NaN dis	-∞ – ∞ dis
+ks	measure-unit/duration-day unit-width-full-name	۰–۱ دۄہ	۱–۲ دۄہ	۱–۳ دۄہ	۲–۵ دۄہ	۳–۱۱ دۄہ	~۱ دۄہ	‎-‎۵–۳ دۄہ	‎-‎۱ – ۱ دۄہ	۱٫۵–۲٫۵ دۄہ	~۵ دۄہ	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ دۄہ	~NaN دۄہ	‎-‎∞ – ∞ دۄہ
+ks-Deva	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+ksb	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+ksf	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+ksh	measure-unit/duration-day unit-width-full-name	0–1 Dääsch	1–2 Dääsch	1–3 Dääsch	2–5 Dääsch	3–11 Dääsch	~1 Dääsch	−5 – −3 Dääsch	−1 – 1 Dääsch	1,5–2,5 Dääsch	~5 Dääsch	1 000–2 000 000 Dääsch	~NaN Dääsch	−∞ – ∞ Dääsch
+ku	measure-unit/duration-day unit-width-full-name	0–1 roj	1–2 roj	1–3 roj	2–5 roj	3–11 roj	~1 roj	-5 – -3 roj	-1 – 1 roj	1,5–2,5 roj	~5 roj	1.000–2.000.000 roj	~NaN roj	-∞ – ∞ roj
+kw	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+kxv	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–20,00,000 d	~NaN d	-∞ – ∞ d
+ky	measure-unit/duration-day unit-width-full-name	0–1 күн	1–2 күн	1–3 күн	2–5 күн	3–11 күн	~1 күн	-5 – -3 күн	-1 – 1 күн	1,5–2,5 күн	~5 күн	1 000–2 000 000 күн	~сан эмес күн	-∞ – ∞ күн
+lag	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+lb	measure-unit/duration-day unit-width-full-name	0–1 Deeg	1–2 Deeg	1–3 Deeg	2–5 Deeg	3–11 Deeg	~1 Dag	-5 – -3 Deeg	-1 – 1 Deeg	1,5–2,5 Deeg	~5 Deeg	1.000–2.000.000 Deeg	~NaN Deeg	-∞ – ∞ Deeg
+lg	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+lij	measure-unit/duration-day unit-width-full-name	0-1 d	1-2 d	1-3 d	2-5 d	3-11 d	~1 d	-5 - -3 d	-1 - 1 d	1,5-2,5 d	~5 d	1.000-2.000.000 d	~NaN d	-∞ - ∞ d
+lkt	measure-unit/duration-day unit-width-full-name	0–1-čháŋ	1–2-čháŋ	1–3-čháŋ	2–5-čháŋ	3–11-čháŋ	~1-čháŋ	-5 – -3-čháŋ	-1 – 1-čháŋ	1.5–2.5-čháŋ	~5-čháŋ	1,000–2,000,000-čháŋ	~NaN-čháŋ	-∞ – ∞-čháŋ
+lmo	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1'000–2'000'000 d	~NaN d	-∞ – ∞ d
+ln	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+lo	measure-unit/duration-day unit-width-full-name	0–1 ມື້	1–2 ມື້	1–3 ມື້	2–5 ມື້	3–11 ມື້	~1 ມື້	-5 – -3 ມື້	-1 – 1 ມື້	1,5–2,5 ມື້	~5 ມື້	1.000–2.000.000 ມື້	~ບໍ່​ແມ່ນ​ໂຕ​ເລກ ມື້	-∞ – ∞ ມື້
+lrc	measure-unit/duration-day unit-width-full-name	۰–۱ d	۱–۲ d	۱–۳ d	۲–۵ d	۳–۱۱ d	~۱ d	‎-‎۵–۳ d	‎-‎۱ – ۱ d	۱٫۵–۲٫۵ d	~۵ d	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ d	~NaN d	‎-‎∞ – ∞ d
+lt	measure-unit/duration-day unit-width-full-name	0–1 diena	1–2 dienos	1–3 dienos	2–5 dienos	3–11 dienų	∼1 diena	−5 – −3 dienos	−1 – 1 diena	1,5–2,5 dienos	∼5 dienos	1 000–2 000 000 dienų	∼NaN dienų	−∞ – ∞ dienų
+lu	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+luo	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+luy	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+mai	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+mas	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+mer	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+mfe	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+mg	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+mgh	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+mgo	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+mi	measure-unit/duration-day unit-width-full-name	0–1 rā	1–2 rā	1–3 rā	2–5 rā	3–11 rā	~1 rā	-5 – -3 rā	-1 – 1 rā	1.5–2.5 rā	~5 rā	1,000–2,000,000 rā	~NaN rā	-∞ – ∞ rā
+ml	measure-unit/duration-day unit-width-full-name	0-1 ദിവസം	1-2 ദിവസം	1-3 ദിവസം	2-5 ദിവസം	3-11 ദിവസം	~1 ദിവസം	-5 - -3 ദിവസം	-1 - 1 ദിവസം	1.5-2.5 ദിവസം	~5 ദിവസം	1,000-20,00,000 ദിവസം	~NaN ദിവസം	-∞ - ∞ ദിവസം
+mn	measure-unit/duration-day unit-width-full-name	0–1 хоног	1–2 хоног	1–3 хоног	2–5 хоног	3–11 хоног	~1 хоног	-5 – -3 хоног	-1 – 1 хоног	1.5–2.5 хоног	~5 хоног	1,000–2,000,000 хоног	~NaN хоног	-∞ – ∞ хоног
+mni	measure-unit/duration-day unit-width-full-name	০–১ d	১–২ d	১–৩ d	২–৫ d	৩–১১ d	~১ d	-৫ – -৩ d	-১ – ১ d	১.৫–২.৫ d	~৫ d	১,০০০–২,০০০,০০০ d	~NaN d	-∞ – ∞ d
+mr	measure-unit/duration-day unit-width-full-name	०–१ दिवस	१–२ दिवस	१–३ दिवस	२–५ दिवस	३–११ दिवस	~१ दिवस	-५ – -३ दिवस	-१ – १ दिवस	१.५–२.५ दिवस	~५ दिवस	१,०००–२०,००,००० दिवस	~NaN दिवस	-∞ – ∞ दिवस
+ms	measure-unit/duration-day unit-width-full-name	0–1 hari	1–2 hari	1–3 hari	2–5 hari	3–11 hari	~1 hari	-5 – -3 hari	-1 – 1 hari	1.5–2.5 hari	~5 hari	1,000–2,000,000 hari	~NaN hari	-∞ – ∞ hari
+ms-BN	measure-unit/duration-day unit-width-full-name	0–1 hari	1–2 hari	1–3 hari	2–5 hari	3–11 hari	~1 hari	-5 – -3 hari	-1 – 1 hari	1,5–2,5 hari	~5 hari	1.000–2.000.000 hari	~NaN hari	-∞ – ∞ hari
+ms-ID	measure-unit/duration-day unit-width-full-name	0–1 hari	1–2 hari	1–3 hari	2–5 hari	3–11 hari	~1 hari	-5 – -3 hari	-1 – 1 hari	1,5–2,5 hari	~5 hari	1.000–2.000.000 hari	~NaN hari	-∞ – ∞ hari
+mt	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+mua	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+my	measure-unit/duration-day unit-width-full-name	၀ - ၁ ရက်	၁ - ၂ ရက်	၁ - ၃ ရက်	၂ - ၅ ရက်	၃ - ၁၁ ရက်	~၁ ရက်	-၅ - -၃ ရက်	-၁ - ၁ ရက်	၁.၅ - ၂.၅ ရက်	~၅ ရက်	၁,၀၀၀ - ၂,၀၀၀,၀၀၀ ရက်	~ဂဏန်းမဟုတ်သော ရက်	-∞ - ∞ ရက်
+mzn	measure-unit/duration-day unit-width-full-name	۰–۱ روز	۱–۲ روز	۱–۳ روز	۲–۵ روز	۳–۱۱ روز	~۱ روز	‎-‎۵–۳ روز	‎-‎۱ – ۱ روز	۱٫۵–۲٫۵ روز	~۵ روز	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ روز	~NaN روز	‎-‎∞ – ∞ روز
+naq	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+nb	measure-unit/duration-day unit-width-full-name	0–1 døgn	1–2 døgn	1–3 døgn	2–5 døgn	3–11 døgn	ca.1 døgn	−5 – −3 døgn	−1 – 1 døgn	1,5–2,5 døgn	ca.5 døgn	1 000–2 000 000 døgn	ca.NaN døgn	−∞ – ∞ døgn
+nd	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+nds	measure-unit/duration-day unit-width-full-name	0–1 Daag	1–2 Daag	1–3 Daag	2–5 Daag	3–11 Daag	~1 Daag	-5 – -3 Daag	-1 – 1 Daag	1,5–2,5 Daag	~5 Daag	1.000–2.000.000 Daag	~NaN Daag	-∞ – ∞ Daag
+ne	measure-unit/duration-day unit-width-full-name	०–१ दिन	१–२ दिन	१–३ दिन	२–५ दिन	३–११ दिन	~१ दिन	-५ – -३ दिन	-१ – १ दिन	१.५–२.५ दिन	~५ दिन	१,०००–२०,००,००० दिन	~NaN दिन	-∞ – ∞ दिन
+nl	measure-unit/duration-day unit-width-full-name	0-1 dag	1-2 dagen	1-3 dagen	2-5 dagen	3-11 dagen	~1 dag	-5 - -3 dagen	-1 - 1 dagen	1,5-2,5 dagen	~5 dagen	1.000-2.000.000 dagen	~NaN dagen	-∞ - ∞ dagen
+nmg	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+nnh	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+no	measure-unit/duration-day unit-width-full-name	0–1 døgn	1–2 døgn	1–3 døgn	2–5 døgn	3–11 døgn	ca.1 døgn	−5 – −3 døgn	−1 – 1 døgn	1,5–2,5 døgn	ca.5 døgn	1 000–2 000 000 døgn	ca.NaN døgn	−∞ – ∞ døgn
+nqo	measure-unit/duration-day unit-width-full-name	ߟߏ߲ ߜߍ ߀–߁	ߟߏ߲ ߜߍ ߁–߂	ߟߏ߲ ߜߍ ߁–߃	ߟߏ߲ ߜߍ ߂–߅	ߟߏ߲ ߜߍ ߃–߁߁	ߟߏ߲ ߜߍ ~߁	ߟߏ߲ ߜߍ -߅ – -߃	ߟߏ߲ ߜߍ -߁ – ߁	ߟߏ߲ ߜߍ ߁.߅–߂.߅	ߟߏ߲ ߜߍ ~߅	ߟߏ߲ ߜߍ ߁،߀߀߀–߂،߀߀߀،߀߀߀	ߟߏ߲ ߜߍ ~NaN	ߟߏ߲ ߜߍ -∞ – ∞
+nso	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+nus	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+nyn	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+oc	measure-unit/duration-day unit-width-full-name	0–1 jorns	1–2 jorns	1–3 jorns	2–5 jorns	3–11 jorns	~1 jorns	-5 – -3 jorns	-1 – 1 jorns	1,5–2,5 jorns	~5 jorns	1 000–2 000 000 jorns	~NaN jorns	-∞ – ∞ jorns
+oc-ES	measure-unit/duration-day unit-width-full-name	0-1 jorns	1-2 jorns	1-3 jorns	2-5 jorns	3-11 jorns	~1 jorns	-5 - -3 jorns	-1 - 1 jorns	1,5-2,5 jorns	~5 jorns	1 000-2 000 000 jorns	~NaN jorns	-∞ - ∞ jorns
+om	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+or	measure-unit/duration-day unit-width-full-name	0–1 ଦିନ	1–2 ଦିନ	1–3 ଦିନ	2–5 ଦିନ	3–11 ଦିନ	~1 ଦିନ	-5 – -3 ଦିନ	-1 – 1 ଦିନ	1.5–2.5 ଦିନ	~5 ଦିନ	1,000–20,00,000 ଦିନ	~NaN ଦିନ	-∞ – ∞ ଦିନ
+os	measure-unit/duration-day unit-width-full-name	0–1 боны	1–2 боны	1–3 боны	2–5 боны	3–11 боны	~1 бон	-5 – -3 боны	-1 – 1 боны	1,5–2,5 боны	~5 боны	1 000–2 000 000 боны	~НН боны	-∞ – ∞ боны
+pa	measure-unit/duration-day unit-width-full-name	0–1 ਦਿਨ	1–2 ਦਿਨ	1–3 ਦਿਨ	2–5 ਦਿਨ	3–11 ਦਿਨ	~1 ਦਿਨ	-5 – -3 ਦਿਨ	-1 – 1 ਦਿਨ	1.5–2.5 ਦਿਨ	~5 ਦਿਨ	1,000–20,00,000 ਦਿਨ	~NaN ਦਿਨ	-∞ – ∞ ਦਿਨ
+pa-Arab	measure-unit/duration-day unit-width-full-name	۰–۱ d	۱–۲ d	۱–۳ d	۲–۵ d	۳–۱۱ d	~۱ d	‎-‎۵–۳ d	‎-‎۱ – ۱ d	۱٫۵–۲٫۵ d	~۵ d	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ d	~NaN d	‎-‎∞ – ∞ d
+pcm	measure-unit/duration-day unit-width-full-name	0–1 Dè	1–2 Dè	1–3 Dè	2–5 Dè	3–11 Dè	~1 Dè	-5 – -3 Dè	-1 – 1 Dè	1.5–2.5 Dè	~5 Dè	1,000–2,000,000 Dè	~NaN Dè	-∞ – ∞ Dè
+pms	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+prg	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+ps	measure-unit/duration-day unit-width-full-name	۰–۱ ورځې	۱–۲ ورځې	۱–۳ ورځې	۲–۵ ورځې	۳–۱۱ ورځې	~۱ ورځ	‎-‎۵–۳ ورځې	‎-‎۱ – ۱ ورځ	۱٫۵–۲٫۵ ورځې	~۵ ورځې	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ ورځې	~NaN ورځې	‎-‎∞ – ∞ ورځې
+ps-PK	measure-unit/duration-day unit-width-full-name	۰–۱ ورځے	۱–۲ ورځے	۱–۳ ورځے	۲–۵ ورځے	۳–۱۱ ورځے	~۱ ورځ	‎-‎۵–۳ ورځے	‎-‎۱ – ۱ ورځ	۱٫۵–۲٫۵ ورځے	~۵ ورځے	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ ورځے	~NaN ورځے	‎-‎∞ – ∞ ورځے
+pt	measure-unit/duration-day unit-width-full-name	0–1 dia	1–2 dias	1–3 dias	2–5 dias	3–11 dias	~1 dia	-5 – -3 dias	-1 – 1 dia	1,5–2,5 dias	~5 dias	1.000–2.000.000 dias	~NaN dias	-∞ – ∞ dias
+pt-AO	measure-unit/duration-day unit-width-full-name	0 - 1 dia	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1 000 - 2 000 000 dias	~NaN dias	-∞ - ∞ dias
+pt-CH	measure-unit/duration-day unit-width-full-name	0 - 1 dia	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1000 - 2 000 000 dias	~NaN dias	-∞ - ∞ dias
+pt-CV	measure-unit/duration-day unit-width-full-name	0 - 1 dia	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1000 - 2 000 000 dias	~NaN dias	-∞ - ∞ dias
+pt-GQ	measure-unit/duration-day unit-width-full-name	0 - 1 dia	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1000 - 2 000 000 dias	~NaN dias	-∞ - ∞ dias
+pt-GW	measure-unit/duration-day unit-width-full-name	0 - 1 dia	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1000 - 2 000 000 dias	~NaN dias	-∞ - ∞ dias
+pt-LU	measure-unit/duration-day unit-width-full-name	0 - 1 dia	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1000 - 2 000 000 dias	~NaN dias	-∞ - ∞ dias
+pt-MO	measure-unit/duration-day unit-width-full-name	0 - 1 dia	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1000 - 2 000 000 dias	~NaN dias	-∞ - ∞ dias
+pt-MZ	measure-unit/duration-day unit-width-full-name	0 - 1 dia	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1000 - 2 000 000 dias	~NaN dias	-∞ - ∞ dias
+pt-ST	measure-unit/duration-day unit-width-full-name	0 - 1 dia	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1000 - 2 000 000 dias	~NaN dias	-∞ - ∞ dias
+pt-TL	measure-unit/duration-day unit-width-full-name	0 - 1 dia	1 - 2 dias	1 - 3 dias	2 - 5 dias	3 - 11 dias	~1 dia	-5 - -3 dias	-1 - 1 dia	1,5 - 2,5 dias	~5 dias	1000 - 2 000 000 dias	~NaN dias	-∞ - ∞ dias
+qu	measure-unit/duration-day unit-width-full-name	0–1 punchaw	1–2 punchaw	1–3 punchaw	2–5 punchaw	3–11 punchaw	~1 punchaw	-5 – -3 punchaw	-1 – 1 punchaw	1.5–2.5 punchaw	~5 punchaw	1,000–2,000,000 punchaw	~NaN punchaw	-∞ – ∞ punchaw
+qu-BO	measure-unit/duration-day unit-width-full-name	0–1 punchaw	1–2 punchaw	1–3 punchaw	2–5 punchaw	3–11 punchaw	~1 punchaw	-5 – -3 punchaw	-1 – 1 punchaw	1,5–2,5 punchaw	~5 punchaw	1.000–2.000.000 punchaw	~NaN punchaw	-∞ – ∞ punchaw
+raj	measure-unit/duration-day unit-width-full-name	०–१ d	१–२ d	१–३ d	२–५ d	३–११ d	~१ d	-५ – -३ d	-१ – १ d	१.५–२.५ d	~५ d	१,०००–२,०००,००० d	~NaN d	-∞ – ∞ d
+rm	measure-unit/duration-day unit-width-full-name	0–1 dis	1–2 dis	1–3 dis	2–5 dis	3–11 dis	≈1 di	-5 – -3 dis	-1 – 1 dis	1,5–2,5 dis	≈5 dis	1 000–2 000 000 dis	≈NaN dis	-∞ – ∞ dis
+rn	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+ro	measure-unit/duration-day unit-width-full-name	0 - 1 zile	1 - 2 zile	1 - 3 zile	2 - 5 zile	3 - 11 zile	~1 zi	-5 - -3 zile	-1 - 1 de zile	1,5 - 2,5 zile	~5 zile	1.000 - 2.000.000 de zile	~NaN de zile	-∞ - ∞ de zile
+rof	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+ru-UA	measure-unit/duration-day unit-width-full-name	0–1 день	1–2 дня	1–3 дня	2–5 дней	3–11 дней	≈1 день	-5 – -3 дня	-1 – 1 день	1,5–2,5 дня	≈5 дней	1000–2 000 000 дней	≈не число дня	-∞ – ∞ дня
+rw	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+rwk	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+sa	measure-unit/duration-day unit-width-full-name	०–१ d	१–२ d	१–३ d	२–५ d	३–११ d	~१ d	-५ – -३ d	-१ – १ d	१.५–२.५ d	~५ d	१,०००–२०,००,००० d	~NaN d	-∞ – ∞ d
+sah	measure-unit/duration-day unit-width-full-name	0–1 күн	1–2 күн	1–3 күн	2–5 күн	3–11 күн	~1 күн	-5 – -3 күн	-1 – 1 күн	1,5–2,5 күн	~5 күн	1 000–2 000 000 күн	~чыыһыла буотах күн	-∞ – ∞ күн
+saq	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+sat	measure-unit/duration-day unit-width-full-name	᱐–᱑ d	᱑–᱒ d	᱑–᱓ d	᱒–᱕ d	᱓–᱑᱑ d	~᱑ d	-᱕ – -᱓ d	-᱑ – ᱑ d	᱑.᱕–᱒.᱕ d	~᱕ d	᱑,᱐᱐᱐–᱒,᱐᱐᱐,᱐᱐᱐ d	~NaN d	-∞ – ∞ d
+sbp	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+sc	measure-unit/duration-day unit-width-full-name	0–1 die	1–2 dies	1–3 dies	2–5 dies	3–11 dies	~1 die	-5 – -3 dies	-1 – 1 dies	1,5–2,5 dies	~5 dies	1.000–2.000.000 dies	~NaN dies	-∞ – ∞ dies
+scn	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+sd	measure-unit/duration-day unit-width-full-name	٠–١ ڏينهن	١–٢ ڏينهن	١–٣ ڏينهن	٢–٥ ڏينهن	٣–١١ ڏينهن	~١ ڏينهن	؜-٥–٣ ڏينهن	؜-١ – ١ ڏينهن	١.٥–٢.٥ ڏينهن	~٥ ڏينهن	١٬٠٠٠–٢٬٠٠٠٬٠٠٠ ڏينهن	~NaN ڏينهن	؜-∞ – ∞ ڏينهن
+sd-Deva	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+se	measure-unit/duration-day unit-width-full-name	0–1 jándora	1–2 jándora	1–3 jándora	2–5 jándora	3–11 jándora	~1 jándor	−5 – −3 jándora	−1 – 1 jándora	1,5–2,5 jándora	~5 jándora	1 000–2 000 000 jándora	~NaN jándora	−∞ – ∞ jándora
+seh	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+ses	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+sg	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+shi	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+shn	measure-unit/duration-day unit-width-full-name	0–1 ဝၼ်း	1–2 ဝၼ်း	1–3 ဝၼ်း	2–5 ဝၼ်း	3–11 ဝၼ်း	~1 ဝၼ်း	-5 – -3 ဝၼ်း	-1 – 1 ဝၼ်း	1.5–2.5 ဝၼ်း	~5 ဝၼ်း	1,000–2,000,000 ဝၼ်း	~NaN ဝၼ်း	-∞ – ∞ ဝၼ်း
+si	measure-unit/duration-day unit-width-full-name	දින 0–1	දින 1–2	දින 1–3	දින 2–5	දින 3–11	දින ~1	දින -5 – -3	දින -1 – 1	දින 1.5–2.5	දින ~5	දින 1,000–2,000,000	දින ~NaN	දින -∞ – ∞
+sk	measure-unit/duration-day unit-width-full-name	0 – 1 deň	1 – 2 dni	1 – 3 dni	2 – 5 dní	3 – 11 dní	~1 deň	-5 – -3 dni	-1 – 1 dní	1,5 – 2,5 dňa	~5 dní	1 000 – 2 000 000 dní	~NaN dní	-∞ – ∞ dní
+smn	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~epiloho d	-∞ – ∞ d
+sn	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+so	measure-unit/duration-day unit-width-full-name	0–1 maalmood	1–2 maalmood	1–3 maalmood	2–5 maalmood	3–11 maalmood	~1 maalin	-5 – -3 maalmood	-1 – 1 maalmood	1.5–2.5 maalmood	~5 maalmood	1,000–2,000,000 maalmood	~MaL maalmood	-∞ – ∞ maalmood
+sq	measure-unit/duration-day unit-width-full-name	0-1 ditë	1-2 ditë	1-3 ditë	2-5 ditë	3-11 ditë	≈1 ditë	-5 - -3 ditë	-1 - 1 ditë	1,5-2,5 ditë	≈5 ditë	1000-2 000 000 ditë	≈NaN ditë	-∞ - ∞ ditë
+sr	measure-unit/duration-day unit-width-full-name	0–1 дан	1–2 дана	1–3 дана	2–5 дана	3–11 дана	~1 дан	-5 – -3 дана	-1 – 1 дан	1,5–2,5 дана	~5 дана	1.000–2.000.000 дана	~NaN дана	-∞ – ∞ дана
+sr-Cyrl-ME	measure-unit/duration-day unit-width-full-name	0–1 dan	1–2 dana	1–3 dana	2–5 dana	3–11 dana	~1 dan	-5 – -3 dana	-1 – 1 dan	1,5–2,5 dana	~5 dana	1.000–2.000.000 dana	~NaN dana	-∞ – ∞ dana
+sr-Latn	measure-unit/duration-day unit-width-full-name	0–1 dan	1–2 dana	1–3 dana	2–5 dana	3–11 dana	~1 dan	-5 – -3 dana	-1 – 1 dan	1,5–2,5 dana	~5 dana	1.000–2.000.000 dana	~NaN dana	-∞ – ∞ dana
+st	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+su	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+sv	measure-unit/duration-day unit-width-full-name	0–1 dygn	1–2 dygn	1–3 dygn	2–5 dygn	3–11 dygn	~1 dygn	−5 – −3 dygn	−1 – 1 dygn	1,5–2,5 dygn	~5 dygn	1 000–2 000 000 dygn	~NaN dygn	−∞ – ∞ dygn
+sw	measure-unit/duration-day unit-width-full-name	siku 0–1	siku 1–2	siku 1–3	siku 2–5	siku 3–11	siku ~1	siku -5 – -3	siku -1 – 1	siku 1.5–2.5	siku ~5	siku 1,000–2,000,000	siku ~NaN	siku -∞ – ∞
+sw-CD	measure-unit/duration-day unit-width-full-name	siku 0–1	siku 1–2	siku 1–3	siku 2–5	siku 3–11	siku ~1	siku -5 – -3	siku -1 – 1	siku 1,5–2,5	siku ~5	siku 1.000–2.000.000	siku ~NaN	siku -∞ – ∞
+syr	measure-unit/duration-day unit-width-full-name	0–1 ܝܘܡܢ̈ܐ	1–2 ܝܘܡܢ̈ܐ	1–3 ܝܘܡܢ̈ܐ	2–5 ܝܘܡܢ̈ܐ	3–11 ܝܘܡܢ̈ܐ	ܚܕ ܝܘܡܐ	-5 – -3 ܝܘܡܢ̈ܐ	-1 – 1 ܝܘܡܢ̈ܐ	1.5–2.5 ܝܘܡܢ̈ܐ	~5 ܝܘܡܢ̈ܐ	1,000–2,000,000 ܝܘܡܢ̈ܐ	~ܠܝܬ ܡܢܝܢܐ ܝܘܡܢ̈ܐ	-∞ – ∞ ܝܘܡܢ̈ܐ
+szl	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+ta	measure-unit/duration-day unit-width-full-name	0–1 நாள்	1–2 நாட்கள்	1–3 நாட்கள்	2–5 நாட்கள்	3–11 நாட்கள்	~1 நாள்	-5 – -3 நாட்கள்	-1 – 1 நாட்கள்	1.5–2.5 நாட்கள்	~5 நாட்கள்	1,000–20,00,000 நாட்கள்	~NaN நாட்கள்	-∞ – ∞ நாட்கள்
+ta-MY	measure-unit/duration-day unit-width-full-name	0–1 நாள்	1–2 நாட்கள்	1–3 நாட்கள்	2–5 நாட்கள்	3–11 நாட்கள்	~1 நாள்	-5 – -3 நாட்கள்	-1 – 1 நாட்கள்	1.5–2.5 நாட்கள்	~5 நாட்கள்	1,000–2,000,000 நாட்கள்	~NaN நாட்கள்	-∞ – ∞ நாட்கள்
+ta-SG	measure-unit/duration-day unit-width-full-name	0–1 நாள்	1–2 நாட்கள்	1–3 நாட்கள்	2–5 நாட்கள்	3–11 நாட்கள்	~1 நாள்	-5 – -3 நாட்கள்	-1 – 1 நாட்கள்	1.5–2.5 நாட்கள்	~5 நாட்கள்	1,000–2,000,000 நாட்கள்	~NaN நாட்கள்	-∞ – ∞ நாட்கள்
+te	measure-unit/duration-day unit-width-full-name	0–1 రోజు	1–2 రోజులు	1–3 రోజులు	2–5 రోజులు	3–11 రోజులు	~1 రోజు	-5 – -3 రోజులు	-1 – 1 రోజులు	1.5–2.5 రోజులు	~5 రోజులు	1,000–20,00,000 రోజులు	~NaN రోజులు	-∞ – ∞ రోజులు
+teo	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+tg	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+th	measure-unit/duration-day unit-width-full-name	0-1 วัน	1-2 วัน	1-3 วัน	2-5 วัน	3-11 วัน	~1 วัน	-5 - -3 วัน	-1 - 1 วัน	1.5-2.5 วัน	~5 วัน	1,000-2,000,000 วัน	~NaN วัน	-∞ - ∞ วัน
+ti	measure-unit/duration-day unit-width-full-name	0–1 መዓልታት	1–2 መዓልታት	1–3 መዓልታት	2–5 መዓልታት	3–11 መዓልታት	~1 መዓልቲ	-5 – -3 መዓልታት	-1 – 1 መዓልታት	1.5–2.5 መዓልታት	~5 መዓልታት	1,000–2,000,000 መዓልታት	~NaN መዓልታት	-∞ – ∞ መዓልታት
+tk	measure-unit/duration-day unit-width-full-name	0–1 gün	1–2 gün	1–3 gün	2–5 gün	3–11 gün	~1 gün	-5 – -3 gün	-1 – 1 gün	1,5–2,5 gün	~5 gün	1 000–2 000 000 gün	~san däl gün	-∞ – ∞ gün
+tn	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–2,000,000 d	~NaN d	-∞ – ∞ d
+to	measure-unit/duration-day unit-width-full-name	ʻaho ʻe 0—1	ʻaho ʻe 1—2	ʻaho ʻe 1—3	ʻaho ʻe 2—5	ʻaho ʻe 3—11	ʻaho ʻe ~1	ʻaho ʻe -5 — -3	ʻaho ʻe -1 — 1	ʻaho ʻe 1.5—2.5	ʻaho ʻe ~5	ʻaho ʻe 1 000—2 000 000	ʻaho ʻe ~TF	ʻaho ʻe -∞ — ∞
+tok	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	10 00–2 00 00 00 d	~NaN d	-∞ – ∞ d
+tr	measure-unit/duration-day unit-width-full-name	0–1 gün	1–2 gün	1–3 gün	2–5 gün	3–11 gün	~1 gün	-5 – -3 gün	-1 – 1 gün	1,5–2,5 gün	~5 gün	1.000–2.000.000 gün	~NaN gün	-∞ – ∞ gün
+tt	measure-unit/duration-day unit-width-full-name	0-1 d	1-2 d	1-3 d	2-5 d	3-11 d	~1 d	-5 - -3 d	-1 - 1 d	1,5-2,5 d	~5 d	1 000-2 000 000 d	~NaN d	-∞ - ∞ d
+twq	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+tyv	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+tzm	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+ug	measure-unit/duration-day unit-width-full-name	0–1 كۈن	1–2 كۈن	1–3 كۈن	2–5 كۈن	3–11 كۈن	~1 كۈن	-5 – -3 كۈن	-1 – 1 كۈن	1.5–2.5 كۈن	~5 كۈن	1,000–2,000,000 كۈن	~NaN كۈن	-∞ – ∞ كۈن
+uk	measure-unit/duration-day unit-width-full-name	0–1 день	1–2 дні	1–3 дні	2–5 днів	3–11 днів	~1 день	-5 – -3 дні	-1 – 1 день	1,5–2,5 дня	~5 днів	1 000–2 000 000 днів	~NaN дня	-∞ – ∞ дня
+ur	measure-unit/duration-day unit-width-full-name	0–1 دن	1–2 دن	1–3 دن	2–5 دن	3–11 دن	~1 دن	‎-5–3 دن	‎-1 – 1 دن	1.5–2.5 دن	~5 دن	1,000–2,000,000 دن	~NaN دن	‎-∞ – ∞ دن
+ur-IN	measure-unit/duration-day unit-width-full-name	۰–۱ دن	۱–۲ دن	۱–۳ دن	۲–۵ دن	۳–۱۱ دن	~۱ دن	‎-‎۵–۳ دن	‎-‎۱ – ۱ دن	۱٫۵–۲٫۵ دن	~۵ دن	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ دن	~NaN دن	‎-‎∞ – ∞ دن
+uz	measure-unit/duration-day unit-width-full-name	0–1 kun	1–2 kun	1–3 kun	2–5 kun	3–11 kun	~1 kun	-5 – -3 kun	-1 – 1 kun	1,5–2,5 kun	~5 kun	1 000–2 000 000 kun	~son emas kun	-∞ – ∞ kun
+uz-Arab	measure-unit/duration-day unit-width-full-name	۰–۱ d	۱–۲ d	۱–۳ d	۲–۵ d	۳–۱۱ d	~۱ d	‎-‎۵–۳ d	‎-‎۱ – ۱ d	۱٫۵–۲٫۵ d	~۵ d	۱٬۰۰۰–۲٬۰۰۰٬۰۰۰ d	~NaN d	‎-‎∞ – ∞ d
+uz-Cyrl	measure-unit/duration-day unit-width-full-name	0–1 кун	1–2 кун	1–3 кун	2–5 кун	3–11 кун	~1 кун	-5 – -3 кун	-1 – 1 кун	1,5–2,5 кун	~5 кун	1 000–2 000 000 кун	~ҳақиқий сон эмас кун	-∞ – ∞ кун
+vec	measure-unit/duration-day unit-width-full-name	0-1 dì	1-2 dì	1-3 dì	2-5 dì	3-11 dì	~1 dì	-5 - -3 dì	-1 - 1 dì	1,5-2,5 dì	~5 dì	1 000-2 000 000 dì	~NaN dì	-∞ - ∞ dì
+vi	measure-unit/duration-day unit-width-full-name	0-1 ngày	1-2 ngày	1-3 ngày	2-5 ngày	3-11 ngày	~1 ngày	-5 - -3 ngày	-1 - 1 ngày	1,5-2,5 ngày	~5 ngày	1.000-2.000.000 ngày	~NaN ngày	-∞ - ∞ ngày
+vmw	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1.000–2.000.000 d	~NaN d	-∞ – ∞ d
+wae	measure-unit/duration-day unit-width-full-name	0–1 täg	1–2 täg	1–3 täg	2–5 täg	3–11 täg	~1 täg	-5 – -3 täg	-1 – 1 täg	1,5–2,5 täg	~5 täg	1'000–2'000'000 täg	~NaN täg	-∞ – ∞ täg
+wo	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	-1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	-5 d	1.000–2.000.000 d	-NaN d	-∞ – ∞ d
+xh	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+xnr	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1.5–2.5 d	~5 d	1,000–20,00,000 d	~NaN d	-∞ – ∞ d
+yav	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+yo	measure-unit/duration-day unit-width-full-name	ọj 0–1	ọj 1–2	ọj 1–3	ọj 2–5	ọj 3–11	ọj dáàṣì1	ọj -5 – -3	ọj -1 – 1	ọj 1.5–2.5	ọj dáàṣì5	ọj 1,000–2,000,000	ọj dáàṣìNaN	ọj -∞ – ∞
+yo-BJ	measure-unit/duration-day unit-width-full-name	ɔj 0–1	ɔj 1–2	ɔj 1–3	ɔj 2–5	ɔj 3–11	ɔj dáàshì1	ɔj -5 – -3	ɔj -1 – 1	ɔj 1.5–2.5	ɔj dáàshì5	ɔj 1,000–2,000,000	ɔj dáàshìNaN	ɔj -∞ – ∞
+yrl	measure-unit/duration-day unit-width-full-name	0–1 ara-ita	1–2 ara-ita	1–3 ara-ita	2–5 ara-ita	3–11 ara-ita	~1 ara-ita	-5 – -3 ara-ita	-1 – 1 ara-ita	1,5–2,5 ara-ita	~5 ara-ita	1.000–2.000.000 ara-ita	~NaN ara-ita	-∞ – ∞ ara-ita
+yue	measure-unit/duration-day unit-width-full-name	0-1 天	1-2 天	1-3 天	2-5 天	3-11 天	~1 天	-5 - -3 天	-1 - 1 天	1.5-2.5 天	~5 天	1,000-2,000,000 天	~非數值 天	-∞ - ∞ 天
+yue-Hans	measure-unit/duration-day unit-width-full-name	0-1 天	1-2 天	1-3 天	2-5 天	3-11 天	~1 天	-5 - -3 天	-1 - 1 天	1.5-2.5 天	~5 天	1,000-2,000,000 天	~非数值 天	-∞ - ∞ 天
+zgh	measure-unit/duration-day unit-width-full-name	0–1 d	1–2 d	1–3 d	2–5 d	3–11 d	~1 d	-5 – -3 d	-1 – 1 d	1,5–2,5 d	~5 d	1 000–2 000 000 d	~NaN d	-∞ – ∞ d
+zh	measure-unit/duration-day unit-width-full-name	0-1天	1-2天	1-3天	2-5天	3-11天	~1天	-5 - -3天	-1 - 1天	1.5-2.5天	~5天	1,000-2,000,000天	~NaN天	-∞ - ∞天
+zh-Hant	measure-unit/duration-day unit-width-full-name	0-1 天	1-2 天	1-3 天	2-5 天	3-11 天	~1 天	-5 - -3 天	-1 - 1 天	1.5-2.5 天	~5 天	1,000-2,000,000 天	~非數值 天	-∞ - ∞ 天
+zh-Hant-HK	measure-unit/duration-day unit-width-full-name	0-1 日	1-2 日	1-3 日	2-5 日	3-11 日	~1 日	-5 - -3 日	-1 - 1 日	1.5-2.5 日	~5 日	1,000-2,000,000 日	~非數值 日	-∞ - ∞ 日
+zh-Hant-MO	measure-unit/duration-day unit-width-full-name	0-1 日	1-2 日	1-3 日	2-5 日	3-11 日	~1 日	-5 - -3 日	-1 - 1 日	1.5-2.5 日	~5 日	1,000-2,000,000 日	~非數值 日	-∞ - ∞ 日
+zu	measure-unit/duration-day unit-width-full-name	0–1 usuku	1–2 izinsuku	1–3 izinsuku	2–5 izinsuku	3–11 izinsuku	~1 usuku	-5 – -3 izinsuku	-1 – 1 usuku	1.5–2.5 izinsuku	~5 izinsuku	1,000–2,000,000 izinsuku	~NaN izinsuku	-∞ – ∞ izinsuku

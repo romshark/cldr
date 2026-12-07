@@ -10,7 +10,7 @@
 //
 // Numbers are written as by [number.Decimal]. [Skeleton] takes ICU number skeletons
 // instead, such as unit/meter unit-width-full-name, and writes numbers as
-// [number.Skeleton] does.
+// [number.Skeleton] does. [Format.FormatRange] writes ranges, such as 1–3 days.
 //
 // [Format.WithCase] puts long names in a grammatical case, and [Format.Gender]
 // returns the grammatical gender of a unit:

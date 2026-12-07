@@ -7,6 +7,7 @@
 //
 // [Skeleton] takes the format from an ICU [number skeleton] instead, such as
 // compact-short or currency/EUR sign-accounting.
+// [Format.FormatRange] writes ranges, such as 3–5 and €3.00 – €5.00.
 //
 // Formats use the numbering system of the keyword nu of a tag, such as Thai digits
 // in en-u-nu-thai, or else the default of the locale, such as Arabic-Indic digits
