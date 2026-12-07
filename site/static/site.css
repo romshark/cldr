@@ -73,7 +73,8 @@ p code, li code, .sub code, .note code { background: color-mix(in srgb, var(--in
 
 /* Title band */
 .top { background: var(--band); color: #ffffff; }
-.top .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 56px; align-items: end; padding-block: 44px 40px; }
+/* auto keeps the command on one line, down to 1000px, where the lede would get too narrow. */
+.top .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 56px; align-items: end; padding-block: 44px 40px; }
 .top h1 { display: flex; align-items: baseline; gap: 14px; margin: 0 0 18px; font-size: clamp(72px, 11vw, 132px); line-height: 0.82; letter-spacing: -0.05em; font-weight: 800; }
 .top h1 .version { font-size: 17px; font-weight: 500; letter-spacing: normal; text-decoration: none; }
 .top h1 .version:hover { text-decoration: underline; }
@@ -259,6 +260,7 @@ table.conversions td { font-variant-numeric: tabular-nums; }
 .foot p { margin: 0; max-width: 60ch; }
 
 @media (max-width: 1000px) {
+	.top .wrap { grid-template-columns: minmax(0, 1fr); }
 	.ledger-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
 	.ledger-controls .wide { grid-column: 1 / -1; }
 }
@@ -267,7 +269,6 @@ table.conversions td { font-variant-numeric: tabular-nums; }
 	.ledger-controls .when { grid-column: 1 / -1; }
 }
 @media (max-width: 900px) {
-	.top .wrap { grid-template-columns: minmax(0, 1fr); }
 	.demo-body { grid-template-columns: minmax(0, 1fr); }
 	.demo:not(.ledger) { padding-block: 44px; }
 }
