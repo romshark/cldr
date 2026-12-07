@@ -101,6 +101,18 @@ func zoneSuggestions() []zoneSuggestion {
 	return out
 }
 
+type regionSuggestion struct{ Code, Name string }
+
+// regionSuggestions names [demo.Regions] in English.
+func regionSuggestions() []regionSuggestion {
+	en := display.In(locale.MustParse("en"))
+	out := make([]regionSuggestion, len(demo.Regions))
+	for i, r := range demo.Regions {
+		out[i] = regionSuggestion{Code: r, Name: en.Region(r)}
+	}
+	return out
+}
+
 var currencies = []currency.Code{
 	currency.EUR, currency.USD, currency.JPY, currency.GBP, currency.CHF,
 	currency.INR, currency.CNY, currency.BRL, currency.RUB, currency.SAR,

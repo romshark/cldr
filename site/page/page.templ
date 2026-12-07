@@ -101,6 +101,16 @@ templ zoneInput(key, value string) {
 	})
 }
 
+templ regionInput(key, value string) {
+	@neo.TextInputAttrs(neo.TextInputOpts{
+		Value:       neo.Set(value),
+		List:        neo.Set("region-list"),
+		Placeholder: neo.Set("A code, such as DE or 150"),
+	}, templ.Attributes{
+		"data-k": key, "data-filter": "", "autocomplete": "off", "spellcheck": "false",
+	})
+}
+
 templ unitInput(key, value string) {
 	@neo.TextInputAttrs(neo.TextInputOpts{
 		Value:       neo.Set(value),
@@ -359,6 +369,14 @@ templ Page(d Data) {
 					}
 				}
 			}
+			@neo.DatalistAttrs(neo.DatalistOpts{ID: neo.Set("region-list")}, nil) {
+				for _, r := range regionSuggestions() {
+					@neo.Option(neo.OptionOpts{Value: neo.Set(r.Code), Label: neo.Set(r.Code)}) {
+						<code>{ r.Code }</code>
+						<span>{ r.Name }</span>
+					}
+				}
+			}
 			@neo.DatalistAttrs(neo.DatalistOpts{ID: neo.Set("unit-list")}, nil) {
 				for _, u := range demo.Units {
 					@neo.Option(neo.OptionOpts{Value: neo.Set(u)}) {
@@ -467,7 +485,7 @@ templ regionSection() {
 					as the EU and Latin America.
 				</p>
 				@field("Region") {
-					@textInput("region", s["region"], "A code, such as DE or 150")
+					@regionInput("region", s["region"])
 				}
 				@lookup() {
 					All @regionCodes()

@@ -2,6 +2,7 @@ package demo
 
 import (
 	"encoding/json"
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -26,6 +27,29 @@ var RegionPresets = []string{
 // groupings are the regions outside the tree that [locale.Subregions] spans
 // from 001.
 var groupings = []string{"003", "202", "419", "EU", "EZ", "UN"}
+
+// Regions are the regions that the Region field suggests: the tree from 001
+// and the groupings, sorted by code.
+var Regions = allRegions()
+
+func allRegions() []string {
+	seen := map[string]bool{}
+	var walk func(string)
+	walk = func(r string) {
+		if seen[r] {
+			return
+		}
+		seen[r] = true
+		for c := range locale.Subregions(r) {
+			walk(c)
+		}
+	}
+	walk("001")
+	for _, g := range groupings {
+		walk(g)
+	}
+	return slices.Sorted(maps.Keys(seen))
+}
 
 // regionLink is a button that sets the Region field to Code.
 type regionLink struct {

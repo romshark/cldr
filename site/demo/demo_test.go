@@ -2,6 +2,7 @@ package demo
 
 import (
 	"context"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -220,6 +221,22 @@ func TestRegionPath(t *testing.T) {
 		{"ZZ", nil},
 	} {
 		test.RequireDeepEqual(t, tc.expect, regionPath(tc.code), tc.code)
+	}
+}
+
+// TestRegions ensures that Regions is sorted, holds countries and groupings,
+// and that the region demo renders each of them without errors.
+func TestRegions(t *testing.T) {
+	test.RequireTrue(t, slices.IsSorted(Regions))
+	for _, r := range []string{"001", "150", "DE", "419", "EU"} {
+		test.RequireTrue(t, slices.Contains(Regions, r), r)
+	}
+	for _, r := range Regions {
+		var b strings.Builder
+		err := renderRegion(State{"region": r, "in": "en"}).
+			Render(context.Background(), &b)
+		test.RequireNoErr(t, err, r)
+		test.RequireFalse(t, strings.Contains(b.String(), `class="err"`), r)
 	}
 }
 

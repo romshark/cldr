@@ -96,8 +96,8 @@
 		for (const el of document.querySelectorAll('[data-k="zone"]')) setValue(el, zone);
 	}
 
-	// Locale, unit and zone fields share datalists, which a server would filter
-	// by the text typed.
+	// Locale, region, unit and zone fields share datalists, which a server
+	// would filter by the text typed.
 	const filter = (el) => {
 		const q = (el.query ?? valueOf(el)).trim().toLowerCase().replaceAll("_", "-");
 		// morpheus hides the options that are chips already.
