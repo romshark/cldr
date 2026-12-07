@@ -12,6 +12,31 @@ templ field(label string) {
 	</label>
 }
 
+// lookup links where to find the values that the field above takes. It sits
+// outside the label, which names the field.
+templ lookup() {
+	<p class="lookup">
+		{ children... }
+	</p>
+}
+
+templ unitLookup() {
+	@lookup() {
+		All <a href="https://www.unicode.org/cldr/charts/49/supplemental/unit_conversions.html">simple units</a>
+		and <a href="https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Identifiers">how to combine them</a>
+	}
+}
+
+templ numberSkeletonLookup() {
+	@lookup() {
+		The <a href="https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html">syntax of ICU number skeletons</a>
+	}
+}
+
+templ regionCodes() {
+	<a href="https://www.unicode.org/cldr/charts/49/supplemental/territory_containment_un_m_49.html">region codes</a>
+}
+
 templ textInput(key, value, placeholder string) {
 	@neo.TextInputAttrs(neo.TextInputOpts{
 		Value:       neo.Set(value),
@@ -55,7 +80,7 @@ templ localeInput(key, value string) {
 templ unitInput(key, value string) {
 	@neo.TextInputAttrs(neo.TextInputOpts{
 		Value:       neo.Set(value),
-		List:        neo.Set("units"),
+		List:        neo.Set("unit-list"),
 		Placeholder: neo.Set("kilometer-per-hour"),
 	}, templ.Attributes{
 		"data-k": key, "data-filter": "", "autocomplete": "off", "spellcheck": "false",
@@ -300,7 +325,7 @@ templ Page(d Data) {
 					}
 				}
 			}
-			@neo.DatalistAttrs(neo.DatalistOpts{ID: neo.Set("units")}, nil) {
+			@neo.DatalistAttrs(neo.DatalistOpts{ID: neo.Set("unit-list")}, nil) {
 				for _, u := range demo.Units {
 					@neo.Option(neo.OptionOpts{Value: neo.Set(u)}) {
 						{ u }
@@ -404,6 +429,9 @@ templ regionSection() {
 				</p>
 				@field("Region") {
 					@textInput("region", s["region"], "A code, such as DE or 150")
+				}
+				@lookup() {
+					All @regionCodes()
 				}
 				@field("Name in") {
 					@localeInput("in", s["in"])
@@ -540,6 +568,7 @@ templ numberSection() {
 				@field("Skeleton") {
 					@textInput("skeleton", s["skeleton"], "compact-short")
 				}
+				@numberSkeletonLookup()
 				@presets("Skeletons") {
 					for _, p := range demo.SkeletonPresets {
 						@presetButton(preset("skeleton", p), p)
@@ -640,6 +669,9 @@ templ dateSkeletonPart() {
 		@field("Skeleton") {
 			@textInput("skeleton", s["skeleton"], "yMMMd")
 		}
+		@lookup() {
+			All <a href="https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Field_Symbol_Table">date field symbols</a>
+		}
 		@presets("Skeletons") {
 			for _, p := range demo.DateSkeletonPresets {
 				@presetButton(preset("skeleton", p), p)
@@ -673,9 +705,11 @@ templ unitPart() {
 				@unitInput("unit", s["unit"])
 			}
 		</div>
+		@unitLookup()
 		@field("Skeleton options") {
 			@textInput("options", s["options"], "compact-short")
 		}
+		@numberSkeletonLookup()
 		@presets("Options") {
 			for _, p := range demo.UnitOptions {
 				@presetButton(preset("options", p), p)
@@ -699,6 +733,7 @@ templ unitPluralPart() {
 		@field("Unit") {
 			@unitInput("unit", s["unit"])
 		}
+		@unitLookup()
 		@presets("Locales") {
 			for _, l := range demo.UnitPluralLocales {
 				@presetButton(preset("locale", l), l)
@@ -730,6 +765,7 @@ templ preferPart() {
 				@unitInput("unit", s["unit"])
 			}
 		</div>
+		@unitLookup()
 		@field("Usage") {
 			@usageInput("usage", s["usage"])
 		}
@@ -775,6 +811,7 @@ templ convertPart() {
 				@unitInput("unit", s["unit"])
 			}
 		</div>
+		@unitLookup()
 		@presets("Try") {
 			for _, p := range demo.ConvertPresets {
 				@presetButton(preset("amount", p[0], "unit", p[1]), p[0]+" "+p[1])
@@ -853,6 +890,10 @@ templ codesPart() {
 		}
 		@field("Codes") {
 			@textInput("codes", s["codes"], "Regions and scripts, separated by commas")
+		}
+		@lookup() {
+			All @regionCodes()
+			and <a href="https://www.unicode.org/cldr/charts/49/by_type/locale_display_names.scripts.html">script codes</a>
 		}
 		@presets("Name in") {
 			for _, l := range nameInPresets {

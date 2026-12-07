@@ -152,6 +152,8 @@ neo-textinput[stepper]::part(decrement) { padding-inline-end: 0; }
 .presets-label { font-size: 14px; font-weight: 600; margin-inline-end: 4px; }
 .presets neo-button { font-family: var(--mono); font-size: 13px; border: 1px solid var(--rule); }
 .presets neo-button.prose { font-family: var(--sans); font-size: 14px; }
+/* Pulled up into the gap of .controls, toward the field it serves. */
+.controls > .lookup { margin-top: -10px; font-size: 14px; color: var(--mute); }
 
 /* Result sheets */
 .out { background: var(--panel); border: 1px solid var(--ink); }

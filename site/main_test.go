@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -41,6 +42,21 @@ func TestGenerate(t *testing.T) {
 	} {
 		_, err := os.Stat(filepath.Join(dir, f))
 		test.RequireNoErr(t, err, f)
+	}
+}
+
+// TestIDs ensures that no two elements of the page share an id, which would
+// hide a datalist from the fields that list it.
+func TestIDs(t *testing.T) {
+	dir := t.TempDir()
+	test.RequireNoErr(t, generate(dir, false))
+	b, err := os.ReadFile(filepath.Join(dir, "index.html"))
+	test.RequireNoErr(t, err)
+	id := regexp.MustCompile(`\sid="([^"]+)"`)
+	seen := map[string]bool{}
+	for _, m := range id.FindAllStringSubmatch(string(b), -1) {
+		test.RequireFalse(t, seen[m[1]], m[1])
+		seen[m[1]] = true
 	}
 }
 
