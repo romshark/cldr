@@ -16,11 +16,15 @@
 // name, the per unit pattern and the plural patterns of each unit, and the
 // compound pattern per, such as {0}/{1}. A locale holds only what differs from its
 // truncation parent, such as de for de-CH, with null for texts that it drops.
-// Grammatical cases and genders are left out, and so are the other compound
-// patterns, such as that of square units.
+// Long names also hold the gender of each unit and its plural patterns in
+// grammatical cases, such as dative-one. The other compound patterns, such as
+// that of square units, are left out.
 //
 // cldr-json drops the aliases of root.xml in CLDR, such as dot for pixel,
-// so genunit restores them from [aliases].
+// so genunit restores them from [aliases]. Since root.xml also aliases long and
+// narrow names to short ones, an alias takes the long and narrow texts that
+// a locale lacks from its short ones. ICU reads a unit -person, such as
+// year-person, as its target in the same width instead, gender and cases included.
 //
 // currencies.json holds, for each locale, the unit patterns of currencies by plural
 // category in the numbering system latn, such as {0} {1}, and the names of
@@ -36,6 +40,11 @@
 // conversions and preferences of units. It also embeds region.xml from
 // common/validity, whose regular regions the keywords rg and sd can select.
 //
+// grammaticalFeatures.xml, from common/supplemental of [CLDR], holds the
+// grammatical cases and genders of languages and their [derivations]. As ICU does,
+// genunit gives a unit without a gender the one that the derivations give it,
+// such as that of yard for square-yard, in locales where meter has one.
+//
 // measurementData.json, from cldr-core/supplemental of [cldr-json], holds the
 // measurement systems and paper sizes of regions, with the systems of temperatures
 // where they differ.
@@ -48,10 +57,17 @@
 //   - texts, the texts of all records packed by [gen.Pack].
 //   - fields, the offset and length of each text of each record.
 //   - records, each distinct record, the texts of a unit in a locale and width.
-//     It holds the index of its first field and a mask of the fields it has.
+//     It holds the index of its first field, the gender of the unit in long names
+//     and a mask of the fields it has.
 //   - entries, keys, bitmaps, ranks and locales, the records by which each locale
 //     differs from its [Tag.Parent], such as en-001 for en-IN. A locale with many
-//     records marks their keys in a bitmap instead of listing them.
+//     records marks their keys in a bitmap instead of listing them. A locale also
+//     holds the case of the denominator of a unit per another, such as accusative
+//     in de.
+//   - caseKeys, caseRecords and caseStarts, the records of the plural patterns of
+//     units in cases by which each locale differs from its [Tag.Parent], sorted by
+//     key. Their fields follow those of records. A record leaves out the patterns
+//     equal to those in the nominative, and the empty record drops an inherited one.
 //   - localeIDs and localesByID, the locales by tag. So that common tags take
 //     one lookup, they also hold likely regions, such as en-US for en.
 //   - currencyCodes, the codes of the currencies with names, and
@@ -87,13 +103,16 @@
 // on conversions and preferences that package unit can't handle, such as special
 // conversions other than beaufort, mixed units of more than two units, and
 // precisions other than precision-increment. It fails on unknown measurement
-// data too, such as categories other than temperature.
+// data too, such as categories other than temperature, and on cases, genders and
+// derivations that package unit lacks, such as a unit per another with the gender
+// of the second.
 //
 // # Tests
 //
 // TestGenerate fails if unit_gen.go is outdated. Package unit tests the formats
-// of unit preferences against those of ICU in testdata/usage.txt, and the
-// measurement systems and paper sizes in testdata/systems.txt.
+// of unit preferences against those of ICU in testdata/usage.txt, the
+// measurement systems and paper sizes in testdata/systems.txt, and the cases
+// and genders of units in testdata/cases.txt and testdata/genders.txt.
 //
 // # Updating CLDR
 //
@@ -105,9 +124,9 @@
 //	    | {long, short, narrow}
 //	    | map_values(with_entries(select(.key | test("^[a-z]+-|^per$")))
 //	      | map_values(with_entries(
-//	          select(.key | test("^(displayName|perUnitPattern|compoundUnitPattern)$")
-//	            or test("^unitPattern-count-[a-z]+$"))
-//	          | .key |= sub("^unitPattern-count-"; ""))))))
+//	          select(.key | test("^(displayName|perUnitPattern|compoundUnitPattern|gender)$")
+//	            or test("^(unitPattern|[a-z]+)-count-[a-z]+$"))
+//	          | .key |= (sub("^unitPattern-count-"; "") | sub("-count-"; "-")))))))
 //	    as $m ({}; . * $m)
 //	  | . as $all
 //	  | def parent: (if test("-") then sub("-[^-]*$"; "") else "und" end)
@@ -171,9 +190,9 @@
 //
 //	jq --indent 4 . measurementData.json
 //
-// From the same release of [CLDR], replace units.xml with that of
-// common/supplemental and region.xml with that of common/validity,
-// whose CLDR version genunit can't check.
+// From the same release of [CLDR], replace units.xml and grammaticalFeatures.xml
+// with those of common/supplemental and region.xml with that of common/validity,
+// whose CLDR versions genunit can't check.
 //
 // Then update [aliases] from root.xml and run go generate ./unit. A unit that
 // CLDR drops removes its variable, which breaks users. Update the CLDR version
@@ -183,11 +202,12 @@
 //	cd unit/testdata
 //	node units.js > units.txt
 //
-// and, with the ICU4C of the same CLDR release, as testdata/skeletons.cpp,
-// testdata/usage.cpp and testdata/systems.cpp tell, skeletons.txt, usage.txt
-// and systems.txt.
+// and, with the ICU4C of the same CLDR release, as the .cpp files of
+// unit/testdata tell, skeletons.txt, usage.txt, systems.txt, cases.txt
+// and genders.txt.
 //
 // [units]: https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements
+// [derivations]: https://www.unicode.org/reports/tr35/tr35-general.html#Grammatical_Derivations
 // [CLDR]: https://github.com/unicode-org/cldr
 // [cldr-json]: https://github.com/unicode-org/cldr-json
 // [Tag.Parent]: https://pkg.go.dev/github.com/romshark/cldr/locale#Tag.Parent

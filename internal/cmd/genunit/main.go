@@ -20,6 +20,7 @@ import (
 // cldrFS holds the data files of CLDR, which the package doc tells how to extract.
 //
 //go:embed units.json currencies.json lists.json units.xml region.xml measurementData.json
+//go:embed grammaticalFeatures.xml
 var cldrFS embed.FS
 
 // ModelVersion omits _unicodeVersion, which cldr-json doesn't keep current.
@@ -34,6 +35,7 @@ type ModelUnits struct {
 
 // ModelLocale maps width, unit and field, such as long, length-kilometer and one,
 // to the texts that differ from those of the truncation parent, such as de for de-CH.
+// Long names also have a gender and the patterns of cases, such as dative-one.
 // The pseudo-unit per holds the compound pattern. null removes an inherited text.
 type ModelLocale map[string]map[string]map[string]string
 
@@ -53,7 +55,23 @@ func generate(path, pkgName string, fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
-	t, err := build(data.Locales)
+	supplemental, err := gen.ReadXML[ModelSupplemental](fsys, "units.xml")
+	if err != nil {
+		return err
+	}
+	conv, err := newConversionData(&supplemental)
+	if err != nil {
+		return err
+	}
+	grammarData, err := gen.ReadXML[ModelGrammar](fsys, "grammaticalFeatures.xml")
+	if err != nil {
+		return err
+	}
+	g, err := newGrammar(&grammarData, conv)
+	if err != nil {
+		return err
+	}
+	t, err := build(data.Locales, g)
 	if err != nil {
 		return err
 	}
@@ -90,10 +108,6 @@ func generate(path, pkgName string, fsys fs.FS) error {
 	if err := buildLists(t, lists.Locales); err != nil {
 		return err
 	}
-	supplemental, err := gen.ReadXML[ModelSupplemental](fsys, "units.xml")
-	if err != nil {
-		return err
-	}
 	if err := buildConversions(t, &supplemental); err != nil {
 		return err
 	}
@@ -120,11 +134,14 @@ var fieldNames = [...]string{
 	"displayName", "perUnitPattern", "zero", "one", "two", "few", "many", "other",
 }
 
-// record holds the texts of a unit in a locale and width.
-type record [len(fieldNames)]string
+// record holds the texts of a unit in a locale and width by fieldNames,
+// and in long names the index of its gender in genders.
+type record struct {
+	texts  [len(fieldNames)]string
+	gender int
+}
 
 // aliases holds the unit aliases of root.xml in CLDR, which cldr-json drops.
-// A locale takes the fields that it lacks from the target, as in CLDR.
 var aliases = map[string]string{
 	"duration-day-person":         "duration-day",
 	"duration-month-person":       "duration-month",
@@ -144,6 +161,9 @@ type tables struct {
 	ids     phash.Table
 	records []record        // Each distinct record once.
 	locales []localeRecords // The root locale first.
+	// caseRecords holds the empty record, then each distinct record of the patterns
+	// of a unit in a case that differ from the nominative ones.
+	caseRecords []record
 
 	currencyCodes []string // The codes of the currencies with names, sorted.
 	// currencyPatterns holds each distinct set of the unit patterns of currencies
@@ -175,19 +195,26 @@ type tables struct {
 
 // localeRecords holds the records by which a locale differs from its
 // [locale.Tag.Parent]. The key of a record is width*(len(units)+1) + unit index,
-// where index 0 is the pseudo-unit per.
+// where index 0 is the pseudo-unit per, and that of a case record
+// case*(len(units)+1) + unit index.
 type localeRecords struct {
-	tag     string
-	parent  int // Index in the locales.
-	keys    []int
-	records []int // Indexes in the records.
+	tag         string
+	parent      int // Index in the locales.
+	keys        []int
+	records     []int // Indexes in the records.
+	caseKeys    []int
+	caseRecords []int // Indexes in the case records.
+	// perCase is the index in cases of the case of the denominator of a unit
+	// per another, such as accusative in de.
+	perCase int
 }
 
 var errUnsupported = errors.New("unsupported")
 
 // build returns the tables of own, which holds the units of each locale
-// that differ from those of its truncation parent.
-func build(own map[string]ModelLocale) (*tables, error) {
+// that differ from those of its truncation parent. g, if not nil, derives
+// missing genders and gives the case of denominators.
+func build(own map[string]ModelLocale, g *grammar) (*tables, error) {
 	resolved, err := resolve(own)
 	if err != nil {
 		return nil, err
@@ -225,6 +252,9 @@ func build(own map[string]ModelLocale) (*tables, error) {
 		t.units[i] = byID[t.ids.Key(i)]
 	}
 	units := append([]string{"per"}, t.units...)
+	if g != nil {
+		g.deriveGenders(resolved, t.units)
+	}
 
 	tags := make(map[string]string, len(own))
 	for _, k := range slices.Sorted(maps.Keys(own)) {
@@ -246,29 +276,37 @@ func build(own map[string]ModelLocale) (*tables, error) {
 		indexes[tag] = i
 	}
 
-	// keyed holds the record index of each key of each locale.
+	// keyed holds the record index of each key of each locale, and cased
+	// the case record index of each case key with one.
 	keyed := make([][]int, len(sorted))
+	cased := make([]map[int]int, len(sorted))
 	index := make(map[record]int)
+	caseIndex := map[record]int{{}: 0}
+	t.caseRecords = []record{{}}
 	for i, tag := range sorted {
 		k := tags[tag]
 		keyed[i] = make([]int, len(widths)*len(units))
+		cased[i] = make(map[int]int)
 		for wi, w := range widths {
 			for ui, u := range units {
 				fields, ok := resolved[k][w][u]
 				if !ok {
 					return nil, fmt.Errorf("%s: no %s unit %s", k, w, u)
 				}
-				r, err := recordOf(u, fields)
+				r, inflected, err := recordOf(u, fields)
 				if err != nil {
 					return nil, fmt.Errorf("%s: %s unit %s: %w", k, w, u, err)
 				}
-				j, ok := index[r]
-				if !ok {
-					j = len(t.records)
-					index[r] = j
-					t.records = append(t.records, r)
+				// As in ICU, only long names have genders and cases.
+				if w != "long" && (r.gender != 0 || len(inflected) != 0) {
+					return nil, fmt.Errorf("%s: %s unit %s: %w: gender or cases",
+						k, w, u, errUnsupported)
 				}
-				keyed[i][wi*len(units)+ui] = j
+				keyed[i][wi*len(units)+ui] = intern(index, &t.records, r)
+				for _, c := range slices.Sorted(maps.Keys(inflected)) {
+					j := intern(caseIndex, &t.caseRecords, inflected[c])
+					cased[i][c*len(units)+ui] = j
+				}
 			}
 		}
 		for w, units := range resolved[k] {
@@ -284,9 +322,13 @@ func build(own map[string]ModelLocale) (*tables, error) {
 	for i, tag := range sorted {
 		l := localeRecords{tag: tag}
 		var inherited []int
+		var inheritedCases map[int]int
 		if tag != "und" {
 			l.parent = nearest(locale.MustParse(tag).Parent(), indexes)
-			inherited = keyed[l.parent]
+			inherited, inheritedCases = keyed[l.parent], cased[l.parent]
+		}
+		if g != nil {
+			l.perCase = g.rulesOf(tag).perCase
 		}
 		for key, r := range keyed[i] {
 			if inherited == nil || inherited[key] != r {
@@ -294,52 +336,109 @@ func build(own map[string]ModelLocale) (*tables, error) {
 				l.records = append(l.records, r)
 			}
 		}
+		// The empty record overrides a case record of the parent that l lacks.
+		caseKeys := maps.Clone(cased[i])
+		maps.Copy(caseKeys, inheritedCases)
+		for _, key := range slices.Sorted(maps.Keys(caseKeys)) {
+			if r := cased[i][key]; r != inheritedCases[key] {
+				l.caseKeys = append(l.caseKeys, key)
+				l.caseRecords = append(l.caseRecords, r)
+			}
+		}
 		t.locales[i] = l
 	}
 	return t, nil
 }
 
-// recordOf returns the record of the fields of unit u if package unit can format it.
-func recordOf(u string, fields map[string]string) (record, error) {
+// intern returns the index of r in records, which index locates,
+// and adds it to both if new.
+func intern(index map[record]int, records *[]record, r record) int {
+	j, ok := index[r]
+	if !ok {
+		j = len(*records)
+		index[r] = j
+		*records = append(*records, r)
+	}
+	return j
+}
+
+// recordOf returns the record of the fields of unit u if package unit can format it,
+// and its patterns in other cases by their index in cases, without those equal to
+// the nominative ones.
+func recordOf(u string, fields map[string]string) (record, map[int]record, error) {
 	var r record
+	var inflected map[int]record
 	for f, text := range fields {
-		i := slices.Index(fieldNames[:], f)
-		if u == "per" {
+		c, category, inCase := strings.Cut(f, "-")
+		switch {
+		case u == "per":
 			// The pseudo-unit holds the compound pattern as its per unit pattern.
 			if f != "compoundUnitPattern" {
-				return r, fmt.Errorf("field %q", f)
+				return r, nil, fmt.Errorf("field %q", f)
 			}
-			i = 1
+			r.texts[1] = text
+		case f == "gender":
+			if r.gender = slices.Index(genders[:], text); r.gender <= 0 {
+				return r, nil, fmt.Errorf("%w: gender %q", errUnsupported, text)
+			}
+		case inCase:
+			ci, j := slices.Index(cases[:], c), slices.Index(categories[:], category)
+			if ci <= 0 || j < 0 {
+				return r, nil, fmt.Errorf("field %q", f)
+			}
+			if inflected == nil {
+				inflected = make(map[int]record)
+			}
+			cr := inflected[ci]
+			cr.texts[zeroField+j] = text
+			inflected[ci] = cr
+		default:
+			i := slices.Index(fieldNames[:], f)
+			if i < 0 {
+				return r, nil, fmt.Errorf("field %q", f)
+			}
+			r.texts[i] = text
 		}
-		if i < 0 {
-			return r, fmt.Errorf("field %q", f)
-		}
-		r[i] = text
 	}
-	for i, text := range r {
+	for i, text := range r.texts {
 		switch {
 		case u == "per":
 			if i == 1 && !isPattern(text, true, true) {
-				return r, fmt.Errorf("invalid compound pattern %q", text)
+				return r, nil, fmt.Errorf("invalid compound pattern %q", text)
 			}
 		case i == 0:
 			if strings.ContainsAny(text, "{}") {
-				return r, fmt.Errorf("%w: display name %q", errUnsupported, text)
+				return r, nil, fmt.Errorf("%w: display name %q", errUnsupported, text)
 			}
 		case i == 1:
 			if text != "" && !isPattern(text, true, false) {
-				return r, fmt.Errorf("invalid per unit pattern %q", text)
+				return r, nil, fmt.Errorf("invalid per unit pattern %q", text)
 			}
 		default:
 			if text != "" && !isPattern(text, false, false) {
-				return r, fmt.Errorf("invalid pattern %q", text)
+				return r, nil, fmt.Errorf("invalid pattern %q", text)
 			}
 		}
 	}
-	if u != "per" && r[len(r)-1] == "" {
-		return r, errors.New("no pattern other")
+	if u != "per" && r.texts[len(r.texts)-1] == "" {
+		return r, nil, errors.New("no pattern other")
 	}
-	return r, nil
+	for c, cr := range inflected {
+		for j, text := range cr.texts {
+			if text != "" && !isPattern(text, false, false) {
+				return r, nil, fmt.Errorf("invalid pattern %q in the %s", text, cases[c])
+			}
+			if text == r.texts[j] {
+				cr.texts[j] = ""
+			}
+		}
+		if cr == (record{}) {
+			delete(inflected, c)
+		} else {
+			inflected[c] = cr
+		}
+	}
+	return r, inflected, nil
 }
 
 // isPattern reports whether package unit can format s, with {0} if arg0
@@ -405,15 +504,38 @@ func resolve(own map[string]ModelLocale) (map[string]ModelLocale, error) {
 		unitsOf(l)
 	}
 	for _, l := range resolved {
-		for w, units := range l {
+		for _, units := range l {
 			for u, fields := range units {
 				maps.DeleteFunc(fields, func(_, text string) bool { return text == "" })
 				if len(fields) == 0 {
 					delete(units, u)
 				}
 			}
+		}
+		// root.xml aliases long and narrow names to short ones, so an alias takes
+		// the long and narrow texts that a locale lacks from its short ones, which
+		// come first. ICU reads a unit -person as its target in the same width
+		// instead, gender and cases included.
+		for _, w := range [...]string{"short", "long", "narrow"} {
+			units := l[w]
+			if units == nil {
+				units = make(map[string]map[string]string)
+				l[w] = units
+			}
 			for u, target := range aliases {
-				for f, text := range units[target] {
+				person := strings.HasSuffix(u, "-person")
+				from := units[target]
+				if person {
+					maps.DeleteFunc(units[u], func(f, _ string) bool {
+						return grammatical(f)
+					})
+				} else if w != "short" {
+					from = l["short"][u]
+				}
+				for f, text := range from {
+					if grammatical(f) && !person {
+						continue
+					}
 					if units[u] == nil {
 						units[u] = make(map[string]string)
 					}
@@ -429,6 +551,9 @@ func resolve(own map[string]ModelLocale) (map[string]ModelLocale, error) {
 	}
 	return resolved, nil
 }
+
+// grammatical reports whether the field f is a gender or a pattern in a case.
+func grammatical(f string) bool { return f == "gender" || strings.Contains(f, "-") }
 
 // merge returns a new locale with the units of l and those of parent that l lacks.
 func merge(parent, l ModelLocale) ModelLocale {
@@ -486,14 +611,15 @@ func write(b *bytes.Buffer, pkgName, cldrVersion string, t *tables) error {
 
 	// Many records share texts, and many texts are inside others,
 	// such as km in {0} km.
-	var all []string
-	for _, r := range t.records {
-		all = append(all, r[:]...)
+	all := slices.Concat(t.records, t.caseRecords)
+	var strs []string
+	for _, r := range all {
+		strs = append(strs, r.texts[:]...)
 	}
 	for _, p := range t.listPatterns {
-		all = append(all, p[:]...)
+		strs = append(strs, p[:]...)
 	}
-	texts, offsets, err := gen.Pack(all)
+	texts, offsets, err := gen.Pack(strs)
 	if err != nil {
 		return err
 	}
@@ -502,13 +628,14 @@ func write(b *bytes.Buffer, pkgName, cldrVersion string, t *tables) error {
 	}
 	writef("const texts = %s\n\n", gen.LongString(texts))
 
-	// A record is the index of its first field << 8 | a mask of its fields.
+	// A record is the index of its first field << 11 | its gender << 8 | a mask
+	// of its fields. The fields of the case records follow those of the others.
 	writef("var fields = [...]text{\n")
-	var firsts []int
+	words := make([]int, len(all))
 	n := 0
-	for _, r := range t.records {
-		firsts = append(firsts, n)
-		for _, s := range r {
+	for i, r := range all {
+		mask := 0
+		for j, s := range r.texts {
 			if s == "" {
 				continue
 			}
@@ -516,30 +643,31 @@ func write(b *bytes.Buffer, pkgName, cldrVersion string, t *tables) error {
 				return fmt.Errorf("text %q too long", s)
 			}
 			writef("%d,", offsets[s]<<textLengthBits|len(s))
-			n++
+			mask |= 1 << j
 		}
-		writef("\n")
+		if mask != 0 {
+			words[i] = n<<11 | r.gender<<8 | mask
+			n += bits.OnesCount(uint(mask))
+			writef("\n")
+		}
 	}
 	writef("}\n\n")
-	if n >= 1<<24 {
+	if n >= 1<<21 {
 		return errors.New("too many fields")
 	}
 	writef("var records = [...]uint32{")
-	for i, r := range t.records {
-		mask := 0
-		for j, s := range r {
-			if s != "" {
-				mask |= 1 << j
-			}
-		}
+	for i, w := range words[:len(t.records)] {
 		if i%8 == 0 {
 			writef("\n")
 		}
-		writef("%#x,", firsts[i]<<8|mask)
+		writef("%#x,", w)
 	}
 	writef("\n}\n\n")
 
 	writeLocales(writef, t)
+	if err := writeCases(writef, t, words[len(t.records):]); err != nil {
+		return err
+	}
 	if err := writeLocaleIDs(writef, t); err != nil {
 		return err
 	}
@@ -677,10 +805,60 @@ func writeLocales(writef func(string, ...any), t *tables) {
 			writef("{first: %d, keys: %d, n: %d, ", first, key, len(l.keys))
 			key += len(l.keys)
 		}
+		if l.perCase != 0 {
+			writef("perCase: %d, ", l.perCase)
+		}
 		writef("parent: %d}, // %s\n", l.parent, l.tag)
 		first += len(l.keys)
 	}
 	writef("}\n\n")
+}
+
+// writeCases writes the case keys and records of each locale in turn, with words
+// the words of the case records, and in caseStarts where those of each locale
+// start, then their end.
+func writeCases(writef func(string, ...any), t *tables, words []int) error {
+	writef("var caseKeys = [...]uint16{\n")
+	for _, l := range t.locales {
+		for _, k := range l.caseKeys {
+			if k >= 1<<16 {
+				return fmt.Errorf("case key %d too large", k)
+			}
+			writef("%d,", k)
+		}
+		if len(l.caseKeys) > 0 {
+			writef("\n")
+		}
+	}
+	writef("}\n\n")
+	writef("var caseRecords = [...]uint32{\n")
+	for _, l := range t.locales {
+		for _, r := range l.caseRecords {
+			if words[r] == 0 {
+				writef("0,")
+			} else {
+				writef("%#x,", words[r])
+			}
+		}
+		if len(l.caseRecords) > 0 {
+			writef("\n")
+		}
+	}
+	writef("}\n\n")
+	writef("var caseStarts = [...]uint16{")
+	n := 0
+	for i, l := range t.locales {
+		if i%16 == 0 {
+			writef("\n")
+		}
+		writef("%d,", n)
+		n += len(l.caseKeys)
+	}
+	writef("\n%d,\n}\n\n", n)
+	if n >= 1<<16 {
+		return errors.New("too many case records")
+	}
+	return nil
 }
 
 // writeLocaleIDs writes the table of the tags of the locales. So that common tags

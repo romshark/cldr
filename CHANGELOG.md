@@ -15,6 +15,12 @@ workflow publishes the section of a version as its GitHub release notes.
 - Add `locale.RegionContains`, which reports whether a region contains another, as Latin America (419) contains Mexico, and `locale.Subregions`, which iterates over the regions that a region contains directly, such as the countries of Western Europe (155).
 - Add `unit.SystemOf`, `unit.TemperatureSystemOf` and `unit.PaperSizeOf`, which return the measurement systems and paper size of a locale, such as the UK system and A4 for en-GB, and honor the keyword ms.
 - Add the package `quote`, whose `quote.MarksOf` returns the quotation marks of a locale, such as „ and “ in de, and ‚ and ‘ for quotations within quotations.
+- Add `unit.Format.WithCase`, which puts long unit names in a grammatical `unit.Case`, such as 5 Kilometern in the dative in de, and `unit.Format.Gender`, which returns the `unit.Gender` of a unit, such as feminine for hours in de, as ICU does. The data of `unit` grows from about 1.6 MB to 2 MB of a binary.
+
+### Fixed
+
+- Fix the long and narrow names of `unit.Dot`, `unit.DotPerCentimeter`, `unit.DotPerInch` and `unit.Foodcalorie` in locales that lack them, which now take their short names as in CLDR and ICU, such as 5 px in ak instead of 5 pixels.
+- Put the denominator of units per another in the accusative in de with `unit.Long` when it has no per unit pattern, as ICU does, such as 5 Liter pro metrische Pint instead of 5 Liter pro metrisches Pint.
 
 ## [0.1.0] - 2026-12-07
 

@@ -10,8 +10,13 @@
 //
 // Numbers are written as by [number.Decimal]. [Skeleton] takes ICU number skeletons
 // instead, such as unit/meter unit-width-full-name, and writes numbers as
-// [number.Skeleton] does. Names are always in the nominative case, as the package
-// has no grammatical cases or genders.
+// [number.Skeleton] does.
+//
+// [Format.WithCase] puts long names in a grammatical case, and [Format.Gender]
+// returns the grammatical gender of a unit:
+//
+//	s, _ = unit.Long(de, unit.Day).WithCase(unit.Dative).Format(5) // 5 Tagen
+//	g := unit.Long(de, unit.Day).Gender()                          // unit.Masculine
 //
 // [Convert] converts amounts between units, and [Skeleton] with a usage, such as
 // unit/meter usage/road, formats them in the units that the locale prefers,
@@ -29,7 +34,7 @@
 // Short and narrow percentages use the unit patterns of CLDR, such as 5٪ in ar.
 // ICU uses those of [number.Percent] instead, 5%.
 //
-// The data takes about 1.6 MB of a binary, and the names of currencies,
+// The data takes about 2 MB of a binary, and the names of currencies,
 // which only [Skeleton] uses, 1.4 MB more. Conversions and unit preferences
 // take about 70 KB.
 //

@@ -91,6 +91,31 @@ func ExampleFormat_WithFractionDigits() {
 	// 2.5 days | 2.5 days
 }
 
+func ExampleFormat_WithCase() {
+	de := locale.MustParse("de")
+	for _, u := range []unit.Unit{unit.Day, unit.Meter, unit.KilometerPerHour} {
+		f := unit.Long(de, u)
+		s, _ := f.Format(5)
+		t, _ := f.WithCase(unit.Dative).Format(5)
+		fmt.Println(s, "|", t)
+	}
+	// Output:
+	// 5 Tage | 5 Tagen
+	// 5 Meter | 5 Metern
+	// 5 Kilometer pro Stunde | 5 Kilometern pro Stunde
+}
+
+func ExampleFormat_Gender() {
+	for _, tag := range []string{"de", "fr", "ru"} {
+		l := locale.MustParse(tag)
+		fmt.Println(tag, unit.Long(l, unit.Hour).Gender(), unit.Long(l, unit.Meter).Gender())
+	}
+	// Output:
+	// de feminine masculine
+	// fr feminine masculine
+	// ru masculine masculine
+}
+
 func ExampleSkeleton() {
 	en := locale.MustParse("en")
 	for _, s := range []string{

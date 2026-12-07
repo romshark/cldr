@@ -100,7 +100,7 @@ func convertible(t *testing.T) *tables {
 	} {
 		names[u] = map[string]string{"other": "{0} x"}
 	}
-	tables, err := build(map[string]ModelLocale{"und": units(names)})
+	tables, err := build(map[string]ModelLocale{"und": units(names)}, nil)
 	test.RequireNoErr(t, err)
 	return tables
 }
@@ -283,7 +283,7 @@ func TestBuildConversionsErr(t *testing.T) {
 func TestBuildLists(t *testing.T) {
 	tables, err := build(map[string]ModelLocale{
 		"und": root(), "en": {}, "en-GB": {}, "fr": {}, "fr-CA": {},
-	})
+	}, nil)
 	test.RequireNoErr(t, err)
 	test.RequireNoErr(t, buildLists(tables, map[string]ModelList{
 		"und": {"long": "{0}, {1}", "short": "{0}, {1}", "narrow": "{0}, {1}"},

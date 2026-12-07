@@ -20,7 +20,7 @@ This Go module provides locale data generated from the [Unicode CLDR](https://cl
 | [ordinal](https://pkg.go.dev/github.com/romshark/cldr/ordinal) | Integers as ordinals in digits by the [rule-based number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) of locales, such as 1st and 1er, also in their genders and cases. |
 | [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules) and [plural ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges): the plural categories of a locale and the category of a number or of a range, such as 1–3. |
 | [quote](https://pkg.go.dev/github.com/romshark/cldr/quote) | The [quotation marks](https://www.unicode.org/reports/tr35/tr35-general.html#Delimiter_Elements) of locales, such as „ and “ in German, and ‚ and ‘ for quotations within quotations. |
-| [unit](https://pkg.go.dev/github.com/romshark/cldr/unit) | Amounts in the [units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) of locales, such as 5 km/h and 5 Kilometer pro Stunde, in their long, short and narrow forms, and in the units that locales prefer, such as 5 ft, 11 in for 1.8 m in en-US. Conversions between units, and the [measurement systems](https://www.unicode.org/reports/tr35/tr35-general.html#Measurement_System_Data) and paper sizes of locales, such as the UK system and A4 for en-GB. |
+| [unit](https://pkg.go.dev/github.com/romshark/cldr/unit) | Amounts in the [units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) of locales, such as 5 km/h and 5 Kilometer pro Stunde, in their long, short and narrow forms, in grammatical cases, such as 5 Kilometern in the dative, and in the units that locales prefer, such as 5 ft, 11 in for 1.8 m in en-US. The genders of units, conversions between units, and the [measurement systems](https://www.unicode.org/reports/tr35/tr35-general.html#Measurement_System_Data) and paper sizes of locales, such as the UK system and A4 for en-GB. |
 
 ```go
 tag, err := locale.Parse("iw_IL")
@@ -161,7 +161,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Unit conversion](https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Conversion) | ❌ | ❌ | ✅ |
 | [Unit preferences](https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Preferences) | ❌ | ❌ | ✅ |
 | [Measurement systems](https://www.unicode.org/reports/tr35/tr35-general.html#Measurement_System_Data) and paper sizes | ❌ | ❌ | ✅ |
-| [Grammatical case and gender](https://www.unicode.org/reports/tr35/tr35-general.html#Grammatical_Features) of units | ❌ | ❌ | ❌ |
+| [Grammatical case and gender](https://www.unicode.org/reports/tr35/tr35-general.html#Grammatical_Features) of units | ❌ | ❌ | ✅ |
 | [Ordinals in digits](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) | ❌ | ❌ | ✅ |
 | [Numbers in words](https://www.unicode.org/reports/tr35/tr35-numbers.html#SpelloutRules) | ❌ | ❌ | ❌ |
 | [Collation](https://www.unicode.org/reports/tr35/tr35-collation.html) | ✅ | ❌ | ✅ |

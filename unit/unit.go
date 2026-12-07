@@ -76,6 +76,11 @@ type Format struct {
 	// per is the denominator's per unit pattern, such as {0}/s, or else
 	// the locale's compound pattern, such as {0}/{1}, with {1} from perName.
 	per, perName text
+	// unit, width and locale, an index in [locales], locate the texts again
+	// for [Format.WithCase] and [Format.Gender].
+	unit   Unit
+	width  uint8
+	locale uint16
 	// plain, for a skeleton in compact notation, is its format without it, whose
 	// operands select the pattern, as in ICU.
 	plain *number.Format
@@ -122,6 +127,9 @@ type localeData struct {
 	n      uint16
 	parent uint16 // Index in [locales]. The root locale is at 0 and has every key.
 	dense  bool
+	// perCase is the case of the denominator of a unit per another,
+	// such as accusative in de.
+	perCase Case
 }
 
 // Long returns the format of u in the locale of tag with long unit names:
@@ -147,29 +155,55 @@ func newFormat(tag locale.Tag, u Unit, width int) Format {
 	if u.u == 0 {
 		return f
 	}
-	l := lookup(tag)
-	base := width * (ids.Len() + 1)
+	f.unit, f.width, f.locale = u, uint8(width), lookup(tag)
+	f.setTexts(Nominative)
+	return f
+}
+
+// setTexts sets the texts of f.unit, with long names in case c.
+func (f *Format) setTexts(c Case) {
+	l, u := f.locale, f.unit
+	base := int(f.width) * (ids.Len() + 1)
 	r := find(l, base+int(u.u))
 	f.name = field(r, nameField)
 	for i := range f.patterns {
 		f.patterns[i] = field(r, zeroField+i)
 	}
+	if f.width == long {
+		if cr := findCase(l, u.u, c); cr != 0 {
+			for i := range f.patterns {
+				if p := field(cr, zeroField+i); p != 0 {
+					f.patterns[i] = p
+				}
+			}
+		}
+	}
+	f.per, f.perName = 0, 0
 	if u.per == 0 {
-		return f
+		return
 	}
 	d := find(l, base+int(u.per))
 	if f.per = field(d, perField); f.per != 0 {
-		return f
+		return
 	}
-	f.perName = field(d, oneField)
-	if f.perName == 0 {
-		f.perName = field(d, otherField)
+	// As in ICU, the denominator is named by its pattern in one, or else in other,
+	// in the locale's perCase.
+	var dc uint32
+	if f.width == long {
+		dc = findCase(l, u.per, locales[l].perCase)
+	}
+	for _, i := range [...]int{oneField, otherField} {
+		if f.perName = field(dc, i); f.perName == 0 {
+			f.perName = field(d, i)
+		}
+		if f.perName != 0 {
+			break
+		}
 	}
 	// As in ICU, a denominator without a name drops out.
 	if !blank(f.perName.String()) {
 		f.per = field(find(l, base), perField)
 	}
-	return f
 }
 
 // find returns the record of key in locale l or its nearest parent with one.
@@ -196,13 +230,14 @@ func (l *localeData) find(key uint16) (uint32, bool) {
 }
 
 // field returns field i of record r, or 0 if r lacks it. A record holds the index
-// of its first field in [fields] << 8 | a mask of the fields it has.
+// of its first field in [fields] << 11 | its [Gender] << 8 | a mask of the fields
+// it has.
 func field(r uint32, i int) text {
 	mask := r & 0xff
 	if mask>>i&1 == 0 {
 		return 0
 	}
-	return fields[r>>8+uint32(bits.OnesCount32(mask&(1<<i-1)))]
+	return fields[r>>11+uint32(bits.OnesCount32(mask&(1<<i-1)))]
 }
 
 // lookup returns the index in [locales] of tag or its nearest parent there.

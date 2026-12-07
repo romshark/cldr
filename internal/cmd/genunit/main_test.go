@@ -70,7 +70,7 @@ func TestWrite(t *testing.T) {
 				"displayName": "metres", "one": "{0} metre", "other": "{0} metres",
 			},
 		}},
-	})
+	}, nil)
 	test.RequireNoErr(t, err)
 	test.RequireNoErr(t, buildCurrencies(tables, map[string]ModelCurrencyLocale{
 		"und": {Patterns: map[string]string{"other": "{0} {1}"}},
@@ -94,9 +94,9 @@ func TestWrite(t *testing.T) {
 			"\"{0}/{1}{0}/h{0} per {1}{0} meters{0} per hour{0} hours{0} metres\"\n",
 		// offset<<10 | length, such as 7 for {0}/{1} at 0 and 27649 for m at 27.
 		"var fields = [...]text{\n7,\n27649,23557,\n11265,7173,46085,\n12299,\n",
-		// first<<8 | mask, such as 0x181 for meter, whose name and other start
-		// at field 1.
-		"var records = [...]uint32{\n0x2,0x181,0x383,0x602,0x789,0xa8b,0xe89,\n}",
+		// first<<11 | gender<<8 | mask, such as 0x881 for meter, whose name and
+		// other start at field 1.
+		"var records = [...]uint32{\n0x2,0x881,0x1883,0x3002,0x3889,0x508b,0x7089,\n}",
 		// en-GB falls back to en, as en-001 is missing.
 		"var entries = [...]uint16{\n0,1,2,0,1,2,0,1,2,\n3,4,5,\n6,\n}",
 		"var keys = [...]uint16{\n0,1,2,\n1,\n}",
@@ -105,6 +105,9 @@ func TestWrite(t *testing.T) {
 		"{first: 0, keys: 0, dense: true, parent: 0}, // und\n",
 		"{first: 9, keys: 0, n: 3, parent: 0}, // en\n",
 		"{first: 12, keys: 3, n: 1, parent: 1}, // en-GB\n",
+		"var caseKeys = [...]uint16{\n}",
+		"var caseRecords = [...]uint32{\n}",
+		"var caseStarts = [...]uint16{\n0,0,0,\n0,\n}",
 		"var localesByID = [...]uint16{\n",
 		"1, // en-US\n",
 		"2, // en-GB\n",
@@ -131,7 +134,7 @@ func TestWriteErr(t *testing.T) {
 		t.Helper()
 		und := root()
 		und["long"]["length-meter"]["other"] = other
-		tables, err := build(map[string]ModelLocale{"und": und})
+		tables, err := build(map[string]ModelLocale{"und": und}, nil)
 		test.RequireNoErr(t, err)
 		test.RequireErrContains(t, write(new(bytes.Buffer), "unit", "49", tables), expect)
 	}
@@ -143,7 +146,7 @@ func TestWriteErr(t *testing.T) {
 func TestBuildErr(t *testing.T) {
 	f := func(t *testing.T, locales map[string]ModelLocale, expect string) {
 		t.Helper()
-		_, err := build(locales)
+		_, err := build(locales, nil)
 		test.RequireErrContains(t, err, expect)
 	}
 	// with returns the units of root and unit u.
@@ -203,7 +206,7 @@ func TestBuild(t *testing.T) {
 		"pa-Guru": {},
 		// bs names its own dots, with the patterns of pixels.
 		"bs": {"long": {"graphics-dot": {"displayName": "tačke"}}},
-	})
+	}, nil)
 	test.RequireNoErr(t, err)
 
 	test.RequireDeepEqual(t,
@@ -226,13 +229,13 @@ func TestBuild(t *testing.T) {
 	test.RequireEqual(t, 0, byTag["pa-Arab"].parent)
 	test.RequireDeepEqual(t, []int{key(0, "length-meter")}, byTag["pa-Arab"].keys)
 	test.RequireEqual(t,
-		record{"", "", "", "", "", "", "", "{0} م"},
+		record{texts: [len(fieldNames)]string{"", "", "", "", "", "", "", "{0} م"}},
 		tables.records[byTag["pa-Arab"].records[0]])
 	test.RequireEqual(t, "pa", tables.locales[byTag["pa-Guru"].parent].tag)
 	test.RequireEqual(t, 0, len(byTag["pa-Guru"].keys))
 	test.RequireDeepEqual(t, []int{key(0, "graphics-dot")}, byTag["bs"].keys)
 	test.RequireEqual(t,
-		record{"tačke", "", "", "", "", "", "", "{0} px"},
+		record{texts: [len(fieldNames)]string{"tačke", "", "", "", "", "", "", "{0} px"}},
 		tables.records[byTag["bs"].records[0]])
 	// The records of per, meter, hour and pixel, which dot shares,
 	// then those of pa, pa-Arab and bs.
@@ -241,28 +244,55 @@ func TestBuild(t *testing.T) {
 
 // TestRecordOf ensures that [recordOf] places fields and rejects invalid ones.
 func TestRecordOf(t *testing.T) {
-	r, err := recordOf("length-meter", map[string]string{
+	r, cased, err := recordOf("length-meter", map[string]string{
 		"displayName": "meters", "perUnitPattern": "{0} per meter",
 		"one": "{0} meter", "other": "{0} meters",
 	})
 	test.RequireNoErr(t, err)
 	test.RequireEqual(t,
-		record{"meters", "{0} per meter", "", "{0} meter", "", "", "", "{0} meters"},
+		record{texts: [len(fieldNames)]string{
+			"meters", "{0} per meter", "", "{0} meter", "", "", "", "{0} meters",
+		}},
 		r)
-	r, err = recordOf("per", map[string]string{"compoundUnitPattern": "{1}당 {0}"})
+	test.RequireEqual(t, 0, len(cased))
+	r, _, err = recordOf("per", map[string]string{"compoundUnitPattern": "{1}당 {0}"})
 	test.RequireNoErr(t, err)
-	test.RequireEqual(t, record{"", "{1}당 {0}"}, r)
+	test.RequireEqual(t, record{texts: [len(fieldNames)]string{"", "{1}당 {0}"}}, r)
 	// A pattern may lack the number, as يوم does in ar.
-	_, err = recordOf("duration-day", map[string]string{"one": "يوم", "other": "{0} يوم"})
+	_, _, err = recordOf("duration-day", map[string]string{"one": "يوم", "other": "{0} يوم"})
 	test.RequireNoErr(t, err)
+
+	// Case forms equal to the nominative are dropped, and so are cases left empty.
+	r, cased, err = recordOf("duration-day", map[string]string{
+		"gender": "masculine", "one": "{0} Tag", "other": "{0} Tage",
+		"dative-one": "{0} Tag", "dative-other": "{0} Tagen",
+		"accusative-one": "{0} Tag", "accusative-other": "{0} Tage",
+	})
+	test.RequireNoErr(t, err)
+	test.RequireEqual(t, slices.Index(genders[:], "masculine"), r.gender)
+	test.RequireDeepEqual(t,
+		map[int]record{slices.Index(cases[:], "dative"): {
+			texts: [len(fieldNames)]string{7: "{0} Tagen"},
+		}},
+		cased)
 
 	f := func(t *testing.T, u string, fields map[string]string, expect string) {
 		t.Helper()
-		_, err := recordOf(u, fields)
+		_, _, err := recordOf(u, fields)
 		test.RequireErrContains(t, err, expect)
 	}
-	f(t, "length-meter", map[string]string{"other": "{0} m", "gender": "masculine"},
-		`field "gender"`)
+	f(t, "length-meter", map[string]string{"other": "{0} m", "gender": "unknown"},
+		`unsupported: gender "unknown"`)
+	f(t, "length-meter", map[string]string{"other": "{0} m", "gender": ""},
+		`unsupported: gender ""`)
+	f(t, "length-meter", map[string]string{"other": "{0} m", "nominative-other": "{0} m"},
+		`field "nominative-other"`)
+	f(t, "length-meter", map[string]string{"other": "{0} m", "unknown-other": "{0} m"},
+		`field "unknown-other"`)
+	f(t, "length-meter", map[string]string{"other": "{0} m", "dative-plural": "{0} m"},
+		`field "dative-plural"`)
+	f(t, "length-meter", map[string]string{"other": "{0} m", "dative-other": "{0} {1}"},
+		`invalid pattern "{0} {1}" in the dative`)
 	f(t, "per", map[string]string{"displayName": "per"}, `field "displayName"`)
 	f(t, "per", map[string]string{}, `invalid compound pattern ""`)
 	f(t, "per", map[string]string{"compoundUnitPattern": "{0}/"},
@@ -324,11 +354,13 @@ func TestGoName(t *testing.T) {
 func TestResolve(t *testing.T) {
 	resolved, err := resolve(map[string]ModelLocale{
 		"und": {
-			"long": {"energy-kilocalorie": {"displayName": "kcal", "other": "{0} kcal"}},
+			"long": {"energy-kilocalorie": {
+				"displayName": "kilocalories", "other": "{0} kilocalories",
+			}},
+			"short": {"energy-kilocalorie": {"displayName": "kcal", "other": "{0} kcal"}},
 		},
 		"en": {
-			"long":  {"length-meter": {"displayName": "meters", "other": "{0} meters"}},
-			"short": {"energy-kilocalorie": {"displayName": "kcal", "other": "{0} kcal"}},
+			"long": {"length-meter": {"displayName": "meters", "other": "{0} meters"}},
 		},
 		// en-Latn-GB inherits from en, as en-Latn isn't there.
 		"en-Latn-GB": {
@@ -338,19 +370,52 @@ func TestResolve(t *testing.T) {
 			},
 			"short": {"energy-kilocalorie": {"displayName": "", "other": ""}},
 		},
+		"de": {
+			"long": {
+				"energy-kilocalorie": {
+					"gender": "feminine", "displayName": "Kilokalorien",
+					"other": "{0} Kilokalorien",
+				},
+				"duration-year": {
+					"gender": "neuter", "other": "{0} Jahre",
+					"dative-other": "{0} Jahren",
+				},
+				"duration-year-person": {
+					"gender": "masculine", "other": "{0} J.", "genitive-other": "{0} J.",
+				},
+			},
+			"short": {"energy-kilocalorie": {"other": "{0} kcal."}},
+		},
 	})
 	test.RequireNoErr(t, err)
+	// The long name of an alias takes the texts that it lacks from its short name,
+	// which en-Latn-GB removes, and not from the target.
 	test.RequireDeepEqual(t, ModelLocale{"long": {
-		"length-meter":       {"other": "{0} metres"},
-		"energy-kilocalorie": {"displayName": "kcal", "other": "{0} kcal"},
-		"energy-foodcalorie": {"displayName": "Cal", "other": "{0} kcal"},
+		"length-meter": {"other": "{0} metres"},
+		"energy-kilocalorie": {
+			"displayName": "kilocalories", "other": "{0} kilocalories",
+		},
+		"energy-foodcalorie": {"displayName": "Cal"},
 	}}, resolved["en-Latn-GB"])
 	test.RequireDeepEqual(t,
 		map[string]string{"displayName": "kcal", "other": "{0} kcal"},
 		resolved["und"]["long"]["energy-foodcalorie"])
 	test.RequireDeepEqual(t,
+		map[string]string{"displayName": "kcal", "other": "{0} kcal"},
+		resolved["und"]["narrow"]["energy-foodcalorie"])
+	test.RequireDeepEqual(t,
 		map[string]string{"displayName": "meters", "other": "{0} meters"},
 		resolved["en"]["long"]["length-meter"])
+	// Food calories take neither the long names of kilocalories nor their gender.
+	test.RequireDeepEqual(t,
+		map[string]string{"displayName": "kcal", "other": "{0} kcal."},
+		resolved["de"]["long"]["energy-foodcalorie"])
+	// A unit -person takes the gender and the cases of its target.
+	test.RequireDeepEqual(t,
+		map[string]string{
+			"gender": "neuter", "other": "{0} J.", "dative-other": "{0} Jahren",
+		},
+		resolved["de"]["long"]["duration-year-person"])
 }
 
 // TestGenerateErrData ensures that [generate] fails on a missing or malformed file.
@@ -364,52 +429,7 @@ func TestGenerateErrData(t *testing.T) {
 
 	f(t, fstest.MapFS{}, "open units.json")
 	f(t, fstest.MapFS{"units.json": file("{")}, "units.json: unexpected end")
-	f(t, fstest.MapFS{"units.json": file("{}")}, "no units of the root locale und")
-
-	data, err := json.Marshal(ModelUnits{
-		Version: ModelVersion{CLDRVersion: "49"},
-		Locales: map[string]ModelLocale{"und": root()},
-	})
-	test.RequireNoErr(t, err)
-	units := &fstest.MapFile{Data: data}
-	f(t, fstest.MapFS{"units.json": units}, "open measurementData.json")
-	version := func(v string) *fstest.MapFile {
-		return file(`{"supplemental": {"version": {"_cldrVersion": "` + v + `"}}}`)
-	}
-	f(t, fstest.MapFS{"units.json": units, "measurementData.json": version("48")},
-		"measurementData.json is of CLDR 48, units.json of 49")
-	f(t, fstest.MapFS{"units.json": units, "measurementData.json": version("49")},
-		"no measurementSystem of 001")
-
-	measurement := file(`{"supplemental": {"version": {"_cldrVersion": "49"},
-		"measurementData": {"measurementSystem": {"001": "metric"},
-			"paperSize": {"001": "A4"}}}}`)
-	f(t, fstest.MapFS{"units.json": units, "measurementData.json": measurement},
-		"open currencies.json")
-	f(t, fstest.MapFS{
-		"units.json":           units,
-		"measurementData.json": measurement,
-		"currencies.json":      file(`{"version": {"_cldrVersion": "48"}}`),
-	}, "currencies.json is of CLDR 48, units.json of 49")
-	f(t, fstest.MapFS{
-		"units.json":           units,
-		"measurementData.json": measurement,
-		"currencies.json":      file(`{"version": {"_cldrVersion": "49"}}`),
-	}, "no currencies of the root locale und")
-
-	fsys := fstest.MapFS{
-		"units.json":           units,
-		"measurementData.json": measurement,
-		"currencies.json": file(`{"version": {"_cldrVersion": "49"},
-			"locales": {"und": {"patterns": {"other": "{0} {1}"}}}}`),
-	}
-	f(t, fsys, "open lists.json")
-	fsys["lists.json"] = file(`{"version": {"_cldrVersion": "48"}}`)
-	f(t, fsys, "lists.json is of CLDR 48, units.json of 49")
-	fsys["lists.json"] = file(`{"version": {"_cldrVersion": "49"}}`)
-	f(t, fsys, "no list patterns of the root locale und")
-	fsys["lists.json"] = file(`{"version": {"_cldrVersion": "49"}, "locales": {"und": {
-		"long": "{0}, {1}", "short": "{0}, {1}", "narrow": "{0}, {1}"}}}`)
+	fsys := fstest.MapFS{"units.json": file("{}")}
 	f(t, fsys, "open units.xml")
 	fsys["units.xml"] = file("<")
 	f(t, fsys, "units.xml: ")
@@ -418,6 +438,50 @@ func TestGenerateErrData(t *testing.T) {
 		<convertUnit source="second" baseUnit="second"/>
 		<convertUnit source="hour" baseUnit="second" factor="3600"/>
 	</convertUnits></supplementalData>`)
+	f(t, fsys, "open grammaticalFeatures.xml")
+	fsys["grammaticalFeatures.xml"] = file("<")
+	f(t, fsys, "grammaticalFeatures.xml: ")
+	fsys["grammaticalFeatures.xml"] = file("<supplementalData/>")
+	f(t, fsys, "no derivations of root")
+	fsys["grammaticalFeatures.xml"] = file(`<supplementalData><grammaticalData>
+		<grammaticalDerivations locales="root">
+			<deriveCompound feature="gender" structure="per" value="0"/>
+		</grammaticalDerivations>
+	</grammaticalData></supplementalData>`)
+	f(t, fsys, "no units of the root locale und")
+
+	data, err := json.Marshal(ModelUnits{
+		Version: ModelVersion{CLDRVersion: "49"},
+		Locales: map[string]ModelLocale{"und": root()},
+	})
+	test.RequireNoErr(t, err)
+	fsys["units.json"] = &fstest.MapFile{Data: data}
+	f(t, fsys, "open measurementData.json")
+	version := func(v string) *fstest.MapFile {
+		return file(`{"supplemental": {"version": {"_cldrVersion": "` + v + `"}}}`)
+	}
+	fsys["measurementData.json"] = version("48")
+	f(t, fsys, "measurementData.json is of CLDR 48, units.json of 49")
+	fsys["measurementData.json"] = version("49")
+	f(t, fsys, "no measurementSystem of 001")
+	fsys["measurementData.json"] = file(`{"supplemental": {
+		"version": {"_cldrVersion": "49"},
+		"measurementData": {"measurementSystem": {"001": "metric"},
+			"paperSize": {"001": "A4"}}}}`)
+	f(t, fsys, "open currencies.json")
+	fsys["currencies.json"] = file(`{"version": {"_cldrVersion": "48"}}`)
+	f(t, fsys, "currencies.json is of CLDR 48, units.json of 49")
+	fsys["currencies.json"] = file(`{"version": {"_cldrVersion": "49"}}`)
+	f(t, fsys, "no currencies of the root locale und")
+	fsys["currencies.json"] = file(`{"version": {"_cldrVersion": "49"},
+		"locales": {"und": {"patterns": {"other": "{0} {1}"}}}}`)
+	f(t, fsys, "open lists.json")
+	fsys["lists.json"] = file(`{"version": {"_cldrVersion": "48"}}`)
+	f(t, fsys, "lists.json is of CLDR 48, units.json of 49")
+	fsys["lists.json"] = file(`{"version": {"_cldrVersion": "49"}}`)
+	f(t, fsys, "no list patterns of the root locale und")
+	fsys["lists.json"] = file(`{"version": {"_cldrVersion": "49"}, "locales": {"und": {
+		"long": "{0}, {1}", "short": "{0}, {1}", "narrow": "{0}, {1}"}}}`)
 	f(t, fsys, "no unit beaufort")
 }
 
@@ -426,7 +490,7 @@ func TestGenerateErrData(t *testing.T) {
 func TestBuildCurrencies(t *testing.T) {
 	tables, err := build(map[string]ModelLocale{
 		"und": root(), "en": {}, "en-AU": {}, "en-GB": {}, "fr": {}, "my": {},
-	})
+	}, nil)
 	test.RequireNoErr(t, err)
 	test.RequireNoErr(t, buildCurrencies(tables, map[string]ModelCurrencyLocale{
 		"und": {Patterns: map[string]string{"other": "{0} {1}"}},
@@ -474,7 +538,7 @@ func TestBuildCurrencies(t *testing.T) {
 func TestBuildCurrenciesErr(t *testing.T) {
 	f := func(t *testing.T, locales map[string]ModelCurrencyLocale, expect string) {
 		t.Helper()
-		tables, err := build(map[string]ModelLocale{"und": root(), "en": {}})
+		tables, err := build(map[string]ModelLocale{"und": root(), "en": {}}, nil)
 		test.RequireNoErr(t, err)
 		test.RequireErrContains(t, buildCurrencies(tables, locales), expect)
 	}

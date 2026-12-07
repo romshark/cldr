@@ -160,8 +160,10 @@ type compoundUnit struct {
 	offset  *big.Rat
 	special string
 	base    baseForm
-	// simples holds the simple units, such as meter and hour.
+	// simples holds the simple units without prefixes, such as meter and hour
+	// for kilometer-per-hour, and powers their powers, negative in the denominator.
 	simples []string
+	powers  []int
 }
 
 // newConversionData returns the conversion data of m.
@@ -321,6 +323,7 @@ func (c *conversionData) parse(id string) (*compoundUnit, error) {
 		u.base.add(s.base, sign*power)
 		plain = plain && prefix.Cmp(big.NewRat(1, 1)) == 0
 		u.simples = append(u.simples, name)
+		u.powers = append(u.powers, sign*power)
 		rest = strings.TrimPrefix(rest[n:], "-")
 	}
 	if len(u.simples) == 0 {

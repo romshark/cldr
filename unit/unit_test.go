@@ -95,6 +95,16 @@ func TestFormat(t *testing.T) {
 	f(t, Long(locale.Root, Foodcalorie), 5, "5 kcal")
 	f(t, Long(en, Foodcalorie), 5, "5 Calories")
 	f(t, Long(en, YearPerson), 5, "5 years")
+	// In root, long and narrow names alias short ones, so ak and ast, which lack
+	// long names of dots and food calories, take their short names, not the long
+	// names of pixels and kilocalories.
+	ak, ast := locale.MustParse("ak"), locale.MustParse("ast")
+	f(t, Long(ak, Pixel), 5, "5 pixels")
+	f(t, Long(ak, Dot), 5, "5 px")
+	f(t, Long(ast, Kilocalorie), 5, "5 quilocaloríes")
+	f(t, Long(ast, Foodcalorie), 5, "5 kcal")
+	f(t, Narrow(ast, Kilocalorie), 5, "5kcal")
+	f(t, Narrow(ast, Foodcalorie), 5, "5 kcal")
 	bsCyrl := locale.MustParse("bs-Cyrl")
 	f(t, Long(bsCyrl, DotPerCentimeter), 5, "5 ppcm")
 	test.RequireEqual(t, "тачке по центиметру", Long(bsCyrl, DotPerCentimeter).Name())

@@ -29,7 +29,10 @@ type ModelCurrencyLocale struct {
 
 // categories holds the plural categories, the fields of a record after the display
 // name and the per unit pattern.
-var categories = [6]string(fieldNames[2:])
+var categories = [6]string(fieldNames[zeroField:])
+
+// zeroField is the index in fieldNames of the first plural category.
+const zeroField = 2
 
 // other is the index of the plural category other in categories.
 const other = len(categories) - 1

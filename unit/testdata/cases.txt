@@ -1,0 +1,1470 @@
+# The long names of units in grammatical cases in ICU 79.1, from CLDR 49.0:
+#
+#	/tmp/cases > cases.txt
+#
+# Each line holds a locale, a case, a unit and its gender, or - for none,
+# then numbers with their formats. A locale leaves out the lines
+# of its parent by truncation.
+am	nominative	day	-	0	0 ቀናት	2	2 ቀናት
+am	nominative	hour	-	0	0 ሰዓት	2	2 ሰዓቶች
+am	nominative	kilometer	-	0	0 ኪሎሜትር	2	2 ኪሎሜትር
+am	nominative	kilometer-per-hour	-	0	0 ኪሎሜትር በሰዓት	2	2 ኪሎሜትር በሰዓት
+am	nominative	square-meter	-	0	0 ካሬ ሜትር	2	2 ካሬ ሜትር
+am	nominative	byte	-	0	0 ባይት	2	2 ባይት
+am	nominative	year-person	-	0	0 ዓመት	2	2 ዓመታት
+am	nominative	dot	-	0	0 ነቁጥ	2	2 ነቁጥ
+am	nominative	gigabyte-per-second	-	0	0 ጊባ/ሰከ	2	2 ጊባ/ሰከ
+am	nominative	liter-per-megabyte	-	0	0 ሊትር በሜጋባይት	2	2 ሊትር በሜጋባይት
+am	nominative	liter-per-pint-metric	-	0	0 ሊትር በmpt	2	2 ሊትር በmpt
+am	accusative	day	-	0	0 ቀናት	2	2 ቀናት
+am	accusative	hour	-	0	0 ሰዓት	2	2 ሰዓቶች
+am	accusative	kilometer	-	0	0 ኪሎሜትር	2	2 ኪሎሜትር
+am	accusative	kilometer-per-hour	-	0	0 ኪሎሜትር በሰዓት	2	2 ኪሎሜትር በሰዓት
+am	accusative	square-meter	-	0	0 ካሬ ሜትር	2	2 ካሬ ሜትር
+am	accusative	byte	-	0	0 ባይት	2	2 ባይት
+am	accusative	year-person	-	0	0 ዓመት	2	2 ዓመታት
+am	accusative	dot	-	0	0 ነቁጥ	2	2 ነቁጥ
+am	accusative	gigabyte-per-second	-	0	0 ጊባ/ሰከ	2	2 ጊባ/ሰከ
+am	accusative	liter-per-megabyte	-	0	0 ሊትር በሜጋባይት	2	2 ሊትር በሜጋባይት
+am	accusative	liter-per-pint-metric	-	0	0 ሊትር በmpt	2	2 ሊትር በmpt
+cs	nominative	day	inanimate	0	0 dnů	1	1 den	1.5	1,5 dne	2	2 dny
+cs	nominative	hour	feminine	0	0 hodin	1	1 hodina	1.5	1,5 hodiny	2	2 hodiny
+cs	nominative	kilometer	inanimate	0	0 kilometrů	1	1 kilometr	1.5	1,5 kilometru	2	2 kilometry
+cs	nominative	kilometer-per-hour	inanimate	0	0 kilometrů za hodinu	1	1 kilometr za hodinu	1.5	1,5 kilometru za hodinu	2	2 kilometry za hodinu
+cs	nominative	square-meter	inanimate	0	0 metrů čtverečních	1	1 metr čtvereční	1.5	1,5 metru čtverečního	2	2 metry čtvereční
+cs	nominative	byte	inanimate	0	0 bajtů	1	1 bajt	1.5	1,5 bajtu	2	2 bajty
+cs	nominative	year-person	inanimate	0	0 let	1	1 rok	1.5	1,5 roku	2	2 roky
+cs	nominative	dot	-	0	0 obrazových bodů	1	1 obrazový bod	1.5	1,5 obrazového bodu	2	2 obrazové body
+cs	nominative	gigabyte-per-second	inanimate	0	0 gigabajtů za sekundu	1	1 gigabajt za sekundu	1.5	1,5 gigabajtu za sekundu	2	2 gigabajty za sekundu
+cs	nominative	liter-per-megabyte	inanimate	0	0 litrů/megabajt	1	1 litr/megabajt	1.5	1,5 litru/megabajt	2	2 litry/megabajt
+cs	nominative	liter-per-pint-metric	inanimate	0	0 litrů/metrická pinta	1	1 litr/metrická pinta	1.5	1,5 litru/metrická pinta	2	2 litry/metrická pinta
+cs	accusative	day	inanimate	0	0 dnů	1	1 den	1.5	1,5 dne	2	2 dny
+cs	accusative	hour	feminine	0	0 hodin	1	1 hodinu	1.5	1,5 hodiny	2	2 hodiny
+cs	accusative	kilometer	inanimate	0	0 kilometrů	1	1 kilometr	1.5	1,5 kilometru	2	2 kilometry
+cs	accusative	kilometer-per-hour	inanimate	0	0 kilometrů za hodinu	1	1 kilometr za hodinu	1.5	1,5 kilometru za hodinu	2	2 kilometry za hodinu
+cs	accusative	square-meter	inanimate	0	0 metrů čtverečních	1	1 metr čtvereční	1.5	1,5 metru čtverečního	2	2 metry čtvereční
+cs	accusative	byte	inanimate	0	0 bajtů	1	1 bajt	1.5	1,5 bajtu	2	2 bajty
+cs	accusative	year-person	inanimate	0	0 let	1	1 rok	1.5	1,5 roku	2	2 roky
+cs	accusative	dot	-	0	0 obrazových bodů	1	1 obrazový bod	1.5	1,5 obrazového bodu	2	2 obrazové body
+cs	accusative	gigabyte-per-second	inanimate	0	0 gigabajtů za sekundu	1	1 gigabajt za sekundu	1.5	1,5 gigabajtu za sekundu	2	2 gigabajty za sekundu
+cs	accusative	liter-per-megabyte	inanimate	0	0 litrů/megabajt	1	1 litr/megabajt	1.5	1,5 litru/megabajt	2	2 litry/megabajt
+cs	accusative	liter-per-pint-metric	inanimate	0	0 litrů/metrická pinta	1	1 litr/metrická pinta	1.5	1,5 litru/metrická pinta	2	2 litry/metrická pinta
+cs	dative	day	inanimate	0	0 dnům	1	1 dni	1.5	1,5 dne	2	2 dnům
+cs	dative	hour	feminine	0	0 hodinám	1	1 hodině	1.5	1,5 hodiny	2	2 hodinám
+cs	dative	kilometer	inanimate	0	0 kilometrům	1	1 kilometru	1.5	1,5 kilometru	2	2 kilometrům
+cs	dative	kilometer-per-hour	inanimate	0	0 kilometrům za hodinu	1	1 kilometru za hodinu	1.5	1,5 kilometru za hodinu	2	2 kilometrům za hodinu
+cs	dative	square-meter	inanimate	0	0 metrům čtverečním	1	1 metru čtverečnímu	1.5	1,5 metru čtverečního	2	2 metrům čtverečním
+cs	dative	byte	inanimate	0	0 bajtům	1	1 bajtu	1.5	1,5 bajtu	2	2 bajtům
+cs	dative	year-person	inanimate	0	0 letům	1	1 roku	1.5	1,5 roku	2	2 letům
+cs	dative	dot	-	0	0 obrazových bodů	1	1 obrazový bod	1.5	1,5 obrazového bodu	2	2 obrazové body
+cs	dative	gigabyte-per-second	inanimate	0	0 gigabajtům za sekundu	1	1 gigabajtu za sekundu	1.5	1,5 gigabajtu za sekundu	2	2 gigabajtům za sekundu
+cs	dative	liter-per-megabyte	inanimate	0	0 litrům/megabajt	1	1 litru/megabajt	1.5	1,5 litru/megabajt	2	2 litrům/megabajt
+cs	dative	liter-per-pint-metric	inanimate	0	0 litrům/metrická pinta	1	1 litru/metrická pinta	1.5	1,5 litru/metrická pinta	2	2 litrům/metrická pinta
+cs	genitive	day	inanimate	0	0 dnů	1	1 dne	1.5	1,5 dne	2	2 dnů
+cs	genitive	hour	feminine	0	0 hodin	1	1 hodiny	1.5	1,5 hodiny	2	2 hodin
+cs	genitive	kilometer	inanimate	0	0 kilometrů	1	1 kilometru	1.5	1,5 kilometru	2	2 kilometrů
+cs	genitive	kilometer-per-hour	inanimate	0	0 kilometrů za hodinu	1	1 kilometru za hodinu	1.5	1,5 kilometru za hodinu	2	2 kilometrů za hodinu
+cs	genitive	square-meter	inanimate	0	0 metrů čtverečních	1	1 metru čtverečního	1.5	1,5 metru čtverečního	2	2 metrů čtverečních
+cs	genitive	byte	inanimate	0	0 bajtů	1	1 bajtu	1.5	1,5 bajtu	2	2 bajtů
+cs	genitive	year-person	inanimate	0	0 let	1	1 roku	1.5	1,5 roku	2	2 let
+cs	genitive	dot	-	0	0 obrazových bodů	1	1 obrazový bod	1.5	1,5 obrazového bodu	2	2 obrazové body
+cs	genitive	gigabyte-per-second	inanimate	0	0 gigabajtů za sekundu	1	1 gigabajtu za sekundu	1.5	1,5 gigabajtu za sekundu	2	2 gigabajtů za sekundu
+cs	genitive	liter-per-megabyte	inanimate	0	0 litrů/megabajt	1	1 litru/megabajt	1.5	1,5 litru/megabajt	2	2 litrů/megabajt
+cs	genitive	liter-per-pint-metric	inanimate	0	0 litrů/metrická pinta	1	1 litru/metrická pinta	1.5	1,5 litru/metrická pinta	2	2 litrů/metrická pinta
+cs	instrumental	day	inanimate	0	0 dny	1	1 dnem	1.5	1,5 dne	2	2 dny
+cs	instrumental	hour	feminine	0	0 hodinami	1	1 hodinou	1.5	1,5 hodiny	2	2 hodinami
+cs	instrumental	kilometer	inanimate	0	0 kilometry	1	1 kilometrem	1.5	1,5 kilometru	2	2 kilometry
+cs	instrumental	kilometer-per-hour	inanimate	0	0 kilometry za hodinu	1	1 kilometrem za hodinu	1.5	1,5 kilometru za hodinu	2	2 kilometry za hodinu
+cs	instrumental	square-meter	inanimate	0	0 metry čtverečními	1	1 metrem čtverečním	1.5	1,5 metru čtverečního	2	2 metry čtverečními
+cs	instrumental	byte	inanimate	0	0 bajty	1	1 bajtem	1.5	1,5 bajtu	2	2 bajty
+cs	instrumental	year-person	inanimate	0	0 lety	1	1 rokem	1.5	1,5 roku	2	2 lety
+cs	instrumental	dot	-	0	0 obrazových bodů	1	1 obrazový bod	1.5	1,5 obrazového bodu	2	2 obrazové body
+cs	instrumental	gigabyte-per-second	inanimate	0	0 gigabajty za sekundu	1	1 gigabajtem za sekundu	1.5	1,5 gigabajtu za sekundu	2	2 gigabajty za sekundu
+cs	instrumental	liter-per-megabyte	inanimate	0	0 litry/megabajt	1	1 litrem/megabajt	1.5	1,5 litru/megabajt	2	2 litry/megabajt
+cs	instrumental	liter-per-pint-metric	inanimate	0	0 litry/metrická pinta	1	1 litrem/metrická pinta	1.5	1,5 litru/metrická pinta	2	2 litry/metrická pinta
+cs	locative	day	inanimate	0	0 dnech	1	1 dnu	1.5	1,5 dne	2	2 dnech
+cs	locative	hour	feminine	0	0 hodinách	1	1 hodině	1.5	1,5 hodiny	2	2 hodinách
+cs	locative	kilometer	inanimate	0	0 kilometrech	1	1 kilometru	1.5	1,5 kilometru	2	2 kilometrech
+cs	locative	kilometer-per-hour	inanimate	0	0 kilometrech za hodinu	1	1 kilometru za hodinu	1.5	1,5 kilometru za hodinu	2	2 kilometrech za hodinu
+cs	locative	square-meter	inanimate	0	0 metrech čtverečních	1	1 metru čtverečním	1.5	1,5 metru čtverečního	2	2 metrech čtverečních
+cs	locative	byte	inanimate	0	0 bajtech	1	1 bajtu	1.5	1,5 bajtu	2	2 bajtech
+cs	locative	year-person	inanimate	0	0 letech	1	1 roce	1.5	1,5 roku	2	2 letech
+cs	locative	dot	-	0	0 obrazových bodů	1	1 obrazový bod	1.5	1,5 obrazového bodu	2	2 obrazové body
+cs	locative	gigabyte-per-second	inanimate	0	0 gigabajtech za sekundu	1	1 gigabajtu za sekundu	1.5	1,5 gigabajtu za sekundu	2	2 gigabajtech za sekundu
+cs	locative	liter-per-megabyte	inanimate	0	0 litrech/megabajt	1	1 litru/megabajt	1.5	1,5 litru/megabajt	2	2 litrech/megabajt
+cs	locative	liter-per-pint-metric	inanimate	0	0 litrech/metrická pinta	1	1 litru/metrická pinta	1.5	1,5 litru/metrická pinta	2	2 litrech/metrická pinta
+da	nominative	day	common	0	0 dage	1	1 dag
+da	nominative	hour	common	0	0 timer	1	1 time
+da	nominative	kilometer	common	0	0 kilometer	1	1 kilometer
+da	nominative	kilometer-per-hour	common	0	0 kilometer i timen	1	1 kilometer i timen
+da	nominative	square-meter	common	0	0 kvadratmeter	1	1 kvadratmeter
+da	nominative	byte	common	0	0 bytes	1	1 byte
+da	nominative	year-person	neuter	0	0 år	1	1 år
+da	nominative	dot	-	0	0 prikker	1	1 prik
+da	nominative	gigabyte-per-second	common	0	0 gigabytes pr. sekund	1	1 gigabyte pr. sekund
+da	nominative	liter-per-megabyte	common	0	0 liter pr. megabyte	1	1 liter pr. megabyte
+da	nominative	liter-per-pint-metric	common	0	0 liter pr. metrisk pint	1	1 liter pr. metrisk pint
+da	genitive	day	common	0	0 dages	1	1 dags
+da	genitive	hour	common	0	0 timers	1	1 times
+da	genitive	kilometer	common	0	0 kilometers	1	1 kilometers
+da	genitive	kilometer-per-hour	common	0	0 kilometer i timens	1	1 kilometer i timens
+da	genitive	square-meter	common	0	0 kvadratmeters	1	1 kvadratmeters
+da	genitive	byte	common	0	0 bytes‘	1	1 bytes
+da	genitive	year-person	neuter	0	0 års	1	1 års
+da	genitive	dot	-	0	0 prikker	1	1 prik
+da	genitive	gigabyte-per-second	common	0	0 gigabytes′ pr. sekund	1	1 gigabytes pr. sekund
+da	genitive	liter-per-megabyte	common	0	0 liters pr. megabyte	1	1 liters pr. megabyte
+da	genitive	liter-per-pint-metric	common	0	0 liters pr. metrisk pint	1	1 liters pr. metrisk pint
+de	nominative	day	masculine	0	0 Tage	1	1 Tag
+de	nominative	hour	feminine	0	0 Stunden	1	1 Stunde
+de	nominative	kilometer	masculine	0	0 Kilometer	1	1 Kilometer
+de	nominative	kilometer-per-hour	masculine	0	0 Kilometer pro Stunde	1	1 Kilometer pro Stunde
+de	nominative	square-meter	masculine	0	0 Quadratmeter	1	1 Quadratmeter
+de	nominative	byte	neuter	0	0 Byte	1	1 Byte
+de	nominative	year-person	neuter	0	0 Jahre	1	1 Jahr
+de	nominative	dot	-	0	0 Dots	1	1 Dot
+de	nominative	gigabyte-per-second	neuter	0	0 Gigabyte pro Sekunde	1	1 Gigabyte pro Sekunde
+de	nominative	liter-per-megabyte	masculine	0	0 Liter pro Megabyte	1	1 Liter pro Megabyte
+de	nominative	liter-per-pint-metric	masculine	0	0 Liter pro metrische Pint	1	1 Liter pro metrische Pint
+de	accusative	day	masculine	0	0 Tage	1	1 Tag
+de	accusative	hour	feminine	0	0 Stunden	1	1 Stunde
+de	accusative	kilometer	masculine	0	0 Kilometer	1	1 Kilometer
+de	accusative	kilometer-per-hour	masculine	0	0 Kilometer pro Stunde	1	1 Kilometer pro Stunde
+de	accusative	square-meter	masculine	0	0 Quadratmeter	1	1 Quadratmeter
+de	accusative	byte	neuter	0	0 Byte	1	1 Byte
+de	accusative	year-person	neuter	0	0 Jahre	1	1 Jahr
+de	accusative	dot	-	0	0 Dots	1	1 Dot
+de	accusative	gigabyte-per-second	neuter	0	0 Gigabyte pro Sekunde	1	1 Gigabyte pro Sekunde
+de	accusative	liter-per-megabyte	masculine	0	0 Liter pro Megabyte	1	1 Liter pro Megabyte
+de	accusative	liter-per-pint-metric	masculine	0	0 Liter pro metrische Pint	1	1 Liter pro metrische Pint
+de	dative	day	masculine	0	0 Tagen	1	1 Tag
+de	dative	hour	feminine	0	0 Stunden	1	1 Stunde
+de	dative	kilometer	masculine	0	0 Kilometern	1	1 Kilometer
+de	dative	kilometer-per-hour	masculine	0	0 Kilometern pro Stunde	1	1 Kilometer pro Stunde
+de	dative	square-meter	masculine	0	0 Quadratmetern	1	1 Quadratmeter
+de	dative	byte	neuter	0	0 Byte	1	1 Byte
+de	dative	year-person	neuter	0	0 Jahren	1	1 Jahr
+de	dative	dot	-	0	0 Dots	1	1 Dot
+de	dative	gigabyte-per-second	neuter	0	0 Gigabyte pro Sekunde	1	1 Gigabyte pro Sekunde
+de	dative	liter-per-megabyte	masculine	0	0 Litern pro Megabyte	1	1 Liter pro Megabyte
+de	dative	liter-per-pint-metric	masculine	0	0 Litern pro metrische Pint	1	1 Liter pro metrische Pint
+de	genitive	day	masculine	0	0 Tage	1	1 Tages
+de	genitive	hour	feminine	0	0 Stunden	1	1 Stunde
+de	genitive	kilometer	masculine	0	0 Kilometer	1	1 Kilometers
+de	genitive	kilometer-per-hour	masculine	0	0 Kilometer pro Stunde	1	1 Kilometers pro Stunde
+de	genitive	square-meter	masculine	0	0 Quadratmeter	1	1 Quadratmeters
+de	genitive	byte	neuter	0	0 Byte	1	1 Byte
+de	genitive	year-person	neuter	0	0 Jahre	1	1 Jahres
+de	genitive	dot	-	0	0 Dots	1	1 Dot
+de	genitive	gigabyte-per-second	neuter	0	0 Gigabyte pro Sekunde	1	1 Gigabyte pro Sekunde
+de	genitive	liter-per-megabyte	masculine	0	0 Liter pro Megabyte	1	1 Liters pro Megabyte
+de	genitive	liter-per-pint-metric	masculine	0	0 Liter pro metrische Pint	1	1 Liters pro metrische Pint
+de	vocative	day	masculine	0	0 Tage	1	1 Tag
+de	vocative	hour	feminine	0	0 Stunden	1	1 Stunde
+de	vocative	kilometer	masculine	0	0 Kilometer	1	1 Kilometer
+de	vocative	kilometer-per-hour	masculine	0	0 Kilometer pro Stunde	1	1 Kilometer pro Stunde
+de	vocative	square-meter	masculine	0	0 Quadratmeter	1	1 Quadratmeter
+de	vocative	byte	neuter	0	0 Byte	1	1 Byte
+de	vocative	year-person	neuter	0	0 Jahre	1	1 Jahr
+de	vocative	dot	-	0	0 Dots	1	1 Dot
+de	vocative	gigabyte-per-second	neuter	0	0 Gigabyte pro Sekunde	1	1 Gigabyte pro Sekunde
+de	vocative	liter-per-megabyte	masculine	0	0 Liter pro Megabyte	1	1 Liter pro Megabyte
+de	vocative	liter-per-pint-metric	masculine	0	0 Liter pro metrische Pint	1	1 Liter pro metrische Pint
+el	nominative	day	feminine	0	0 ημέρες	1	1 ημέρα
+el	nominative	hour	feminine	0	0 ώρες	1	1 ώρα
+el	nominative	kilometer	neuter	0	0 χιλιόμετρα	1	1 χιλιόμετρο
+el	nominative	kilometer-per-hour	neuter	0	0 χιλιόμετρα ανά ώρα	1	1 χιλιόμετρο ανά ώρα
+el	nominative	square-meter	neuter	0	0 τετραγωνικά μέτρα	1	1 τετραγωνικό μέτρο
+el	nominative	byte	neuter	0	0 byte	1	1 byte
+el	nominative	year-person	neuter	0	0 έτη	1	1 έτος
+el	nominative	dot	-	0	0 κουκκίδες	1	1 κουκκίδα
+el	nominative	gigabyte-per-second	neuter	0	0 gigabyte ανά δευτερόλεπτο	1	1 gigabyte ανά δευτερόλεπτο
+el	nominative	liter-per-megabyte	neuter	0	0 λίτρα ανά megabyte	1	1 λίτρο ανά megabyte
+el	nominative	liter-per-pint-metric	neuter	0	0 λίτρα ανά μετρική πίντα	1	1 λίτρο ανά μετρική πίντα
+el	accusative	day	feminine	0	0 ημέρες	1	1 ημέρα
+el	accusative	hour	feminine	0	0 ώρες	1	1 ώρα
+el	accusative	kilometer	neuter	0	0 χιλιόμετρα	1	1 χιλιόμετρο
+el	accusative	kilometer-per-hour	neuter	0	0 χιλιόμετρα ανά ώρα	1	1 χιλιόμετρο ανά ώρα
+el	accusative	square-meter	neuter	0	0 τετραγωνικά μέτρα	1	1 τετραγωνικό μέτρο
+el	accusative	byte	neuter	0	0 byte	1	1 byte
+el	accusative	year-person	neuter	0	0 έτη	1	1 έτος
+el	accusative	dot	-	0	0 κουκκίδες	1	1 κουκκίδα
+el	accusative	gigabyte-per-second	neuter	0	0 gigabyte ανά δευτερόλεπτο	1	1 gigabyte ανά δευτερόλεπτο
+el	accusative	liter-per-megabyte	neuter	0	0 λίτρα ανά megabyte	1	1 λίτρο ανά megabyte
+el	accusative	liter-per-pint-metric	neuter	0	0 λίτρα ανά μετρική πίντα	1	1 λίτρο ανά μετρική πίντα
+el	genitive	day	feminine	0	0 ημερών	1	1 ημέρας
+el	genitive	hour	feminine	0	0 ωρών	1	1 ώρας
+el	genitive	kilometer	neuter	0	0 χιλιομέτρων	1	χιλιομέτρου
+el	genitive	kilometer-per-hour	neuter	0	0 χιλιομέτρων ανά ώρα	1	1 χιλιόμετρου ανά ώρα
+el	genitive	square-meter	neuter	0	0 τετραγωνικών μέτρων	1	1 τετραγωνικού μέτρου
+el	genitive	byte	neuter	0	0 byte	1	1 byte
+el	genitive	year-person	neuter	0	0 ετών	1	1 έτους
+el	genitive	dot	-	0	0 κουκκίδες	1	1 κουκκίδα
+el	genitive	gigabyte-per-second	neuter	0	0 gigabyte ανά δευτερόλεπτο	1	1 gigabyte ανά δευτερόλεπτο
+el	genitive	liter-per-megabyte	neuter	0	0 λίτρων ανά megabyte	1	1 λίτρου ανά megabyte
+el	genitive	liter-per-pint-metric	neuter	0	0 λίτρων ανά μετρική πίντα	1	1 λίτρου ανά μετρική πίντα
+en	nominative	day	-	0	0 days	1	1 day
+en	nominative	hour	-	0	0 hours	1	1 hour
+en	nominative	kilometer	-	0	0 kilometers	1	1 kilometer
+en	nominative	kilometer-per-hour	-	0	0 kilometers per hour	1	1 kilometer per hour
+en	nominative	square-meter	-	0	0 square meters	1	1 square meter
+en	nominative	byte	-	0	0 bytes	1	1 byte
+en	nominative	year-person	-	0	0 years	1	1 year
+en	nominative	dot	-	0	0 dots	1	1 dot
+en	nominative	gigabyte-per-second	-	0	0 gigabytes per second	1	1 gigabyte per second
+en	nominative	liter-per-megabyte	-	0	0 liters per megabyte	1	1 liter per megabyte
+en	nominative	liter-per-pint-metric	-	0	0 liters per metric pint	1	1 liter per metric pint
+fi	nominative	day	-	0	0 päivää	1	1 päivä
+fi	nominative	hour	-	0	0 tuntia	1	1 tunti
+fi	nominative	kilometer	-	0	0 kilometriä	1	1 kilometri
+fi	nominative	kilometer-per-hour	-	0	0 kilometriä tunnissa	1	1 kilometri tunnissa
+fi	nominative	square-meter	-	0	0 neliömetriä	1	1 neliömetri
+fi	nominative	byte	-	0	0 tavua	1	1 tavu
+fi	nominative	year-person	-	0	0 vuotta	1	1 vuosi
+fi	nominative	dot	-	0	0 pistettä	1	1 piste
+fi	nominative	gigabyte-per-second	-	0	0 gigatavua / sekunti	1	1 gigatavu / sekunti
+fi	nominative	liter-per-megabyte	-	0	0 litraa/megatavu	1	1 litra/megatavu
+fi	nominative	liter-per-pint-metric	-	0	0 litraa/tuoppi	1	1 litra/tuoppi
+fi	elative	day	-	0	0 päivästä	1	1 päivästä
+fi	elative	hour	-	0	0 tunnista	1	1 tunnista
+fi	elative	kilometer	-	0	0 kilometristä	1	1 kilometristä
+fi	elative	kilometer-per-hour	-	0	0 kilometristä tunnissa	1	1 kilometristä tunnissa
+fi	elative	square-meter	-	0	0 neliömetristä	1	1 neliömetristä
+fi	elative	byte	-	0	0 tavusta	1	1 tavusta
+fi	elative	year-person	-	0	0 vuodesta	1	1 vuodesta
+fi	elative	dot	-	0	0 pistettä	1	1 piste
+fi	elative	gigabyte-per-second	-	0	0 gigatavusta / sekunti	1	1 gigatavusta / sekunti
+fi	elative	liter-per-megabyte	-	0	0 litrasta/megatavu	1	1 litrasta/megatavu
+fi	elative	liter-per-pint-metric	-	0	0 litrasta/tuoppi	1	1 litrasta/tuoppi
+fi	genitive	day	-	0	0 päivän	1	1 päivän
+fi	genitive	hour	-	0	0 tunnin	1	1 tunnin
+fi	genitive	kilometer	-	0	0 kilometrin	1	1 kilometrin
+fi	genitive	kilometer-per-hour	-	0	0 kilometrin tunnissa	1	1 kilometrin tunnissa
+fi	genitive	square-meter	-	0	0 neliömetrin	1	1 neliömetrin
+fi	genitive	byte	-	0	0 tavun	1	1 tavun
+fi	genitive	year-person	-	0	0 vuoden	1	1 vuoden
+fi	genitive	dot	-	0	0 pistettä	1	1 piste
+fi	genitive	gigabyte-per-second	-	0	0 gigatavun / sekunti	1	1 gigatavun / sekunti
+fi	genitive	liter-per-megabyte	-	0	0 litran/megatavu	1	1 litran/megatavu
+fi	genitive	liter-per-pint-metric	-	0	0 litran/tuoppi	1	1 litran/tuoppi
+fi	illative	day	-	0	0 päivään	1	1 päivään
+fi	illative	hour	-	0	0 tuntiin	1	1 tuntiin
+fi	illative	kilometer	-	0	0 kilometriin	1	1 kilometriin
+fi	illative	kilometer-per-hour	-	0	0 kilometriin tunnissa	1	1 kilometriin tunnissa
+fi	illative	square-meter	-	0	0 neliömetriin	1	1 neliömetriin
+fi	illative	byte	-	0	0 tavuun	1	1 tavuun
+fi	illative	year-person	-	0	0 vuoteen	1	1 vuoteen
+fi	illative	dot	-	0	0 pistettä	1	1 piste
+fi	illative	gigabyte-per-second	-	0	0 gigatavuun / sekunti	1	1 gigatavuun / sekunti
+fi	illative	liter-per-megabyte	-	0	0 litraan/megatavu	1	1 litraan/megatavu
+fi	illative	liter-per-pint-metric	-	0	0 litraan/tuoppi	1	1 litraan/tuoppi
+fi	partitive	day	-	0	0 päivää	1	1 päivää
+fi	partitive	hour	-	0	0 tuntia	1	1 tuntia
+fi	partitive	kilometer	-	0	0 kilometriä	1	1 kilometriä
+fi	partitive	kilometer-per-hour	-	0	0 kilometriä tunnissa	1	1 kilometriä tunnissa
+fi	partitive	square-meter	-	0	0 neliömetriä	1	1 neliömetriä
+fi	partitive	byte	-	0	0 tavua	1	1 tavua
+fi	partitive	year-person	-	0	0 vuoteen	1	1 vuotta
+fi	partitive	dot	-	0	0 pistettä	1	1 piste
+fi	partitive	gigabyte-per-second	-	0	0 gigatavua / sekunti	1	1 gigatavua / sekunti
+fi	partitive	liter-per-megabyte	-	0	0 litraa/megatavu	1	1 litraa/megatavu
+fi	partitive	liter-per-pint-metric	-	0	0 litraa/tuoppi	1	1 litraa/tuoppi
+fr	nominative	day	masculine	0	0 jour	2	2 jours	1000000	1 000 000 jours
+fr	nominative	hour	feminine	0	0 heure	2	2 heures	1000000	1 000 000 heures
+fr	nominative	kilometer	masculine	0	0 kilomètre	2	2 kilomètres	1000000	1 000 000 kilomètres
+fr	nominative	kilometer-per-hour	masculine	0	0 kilomètre par heure	2	2 kilomètres par heure	1000000	1 000 000 kilomètres par heure
+fr	nominative	square-meter	masculine	0	0 mètre carré	2	2 mètres carrés	1000000	1 000 000 mètres carrés
+fr	nominative	byte	masculine	0	0 octet	2	2 octets	1000000	1 000 000 octets
+fr	nominative	year-person	masculine	0	0 an	2	2 ans	1000000	1 000 000 ans
+fr	nominative	dot	-	0	0 point	2	2 points	1000000	1 000 000 points
+fr	nominative	gigabyte-per-second	masculine	0	0 gigaoctet par seconde	2	2 gigaoctets par seconde	1000000	1 000 000 gigaoctets par seconde
+fr	nominative	liter-per-megabyte	masculine	0	0 litre par mégaoctet	2	2 litres par mégaoctet	1000000	1 000 000 litres par mégaoctet
+fr	nominative	liter-per-pint-metric	masculine	0	0 litre par pinte métrique	2	2 litres par pinte métrique	1000000	1 000 000 litres par pinte métrique
+hi	nominative	day	masculine	0	0 दिन	2	2 दिन
+hi	nominative	hour	masculine	0	0 घंटा	2	2 घंटे
+hi	nominative	kilometer	masculine	0	0 किलोमीटर	2	2 किलोमीटर
+hi	nominative	kilometer-per-hour	masculine	0	0 किलोमीटर प्रति घंटा	2	2 किलोमीटर प्रति घंटा
+hi	nominative	square-meter	masculine	0	0 वर्ग मीटर	2	2 वर्ग मीटर
+hi	nominative	byte	masculine	0	0 बाइट	2	2 बाइट
+hi	nominative	year-person	masculine	0	0 वर्ष	2	2 वर्ष
+hi	nominative	dot	-	0	0 बिंदु	2	2 बिंदु
+hi	nominative	gigabyte-per-second	masculine	0	0 गीगाबाइट प्रति सेकंड	2	2 गीगाबाइट प्रति सेकंड
+hi	nominative	liter-per-megabyte	masculine	0	0 लीटर प्रति मेगाबाइट	2	2 लीटर प्रति मेगाबाइट
+hi	nominative	liter-per-pint-metric	masculine	0	0 लीटर प्रति मेट्रिक पाइंट	2	2 लीटर प्रति मेट्रिक पाइंट
+hi	oblique	day	masculine	0	0 दिन	2	2 दिनों
+hi	oblique	hour	masculine	0	0 घंटे	2	2 घंटों
+hi	oblique	kilometer	masculine	0	0 किलोमीटर	2	2 किलोमीटर
+hi	oblique	kilometer-per-hour	masculine	0	0 किलोमीटर प्रति घंटा	2	2 किलोमीटर प्रति घंटा
+hi	oblique	square-meter	masculine	0	0 वर्ग मीटर	2	2 वर्ग मीटर
+hi	oblique	byte	masculine	0	0 बाइट	2	2 बाइट
+hi	oblique	year-person	masculine	0	0 वर्ष	2	2 वर्ष
+hi	oblique	dot	-	0	0 बिंदु	2	2 बिंदु
+hi	oblique	gigabyte-per-second	masculine	0	0 गीगाबाइट प्रति सेकंड	2	2 गीगाबाइट प्रति सेकंड
+hi	oblique	liter-per-megabyte	masculine	0	0 लीटर प्रति मेगाबाइट	2	2 लीटर प्रति मेगाबाइट
+hi	oblique	liter-per-pint-metric	masculine	0	0 लीटर प्रति मेट्रिक पाइंट	2	2 लीटर प्रति मेट्रिक पाइंट
+hr	nominative	day	inanimate	0	0 dana	1	1 dan	2	2 dana
+hr	nominative	hour	inanimate	0	0 sati	1	1 sat	2	2 sata
+hr	nominative	kilometer	inanimate	0	0 kilometara	1	1 kilometar	2	2 kilometra
+hr	nominative	kilometer-per-hour	inanimate	0	0 kilometara na sat	1	1 kilometar na sat	2	2 kilometra na sat
+hr	nominative	square-meter	inanimate	0	0 kvadratnih metara	1	1 kvadratni metar	2	2 kvadratna metra
+hr	nominative	byte	inanimate	0	0 bajtova	1	1 bajt	2	2 bajta
+hr	nominative	year-person	feminine	0	0 godina	1	1 godina	2	2 godine
+hr	nominative	dot	-	0	0 točaka	1	1 točka	2	2 točke
+hr	nominative	gigabyte-per-second	inanimate	0	0 gigabajta/s	1	1 gigabajt/s	2	2 gigabajta/s
+hr	nominative	liter-per-megabyte	feminine	0	0 litara/megabajt	1	1 litra/megabajt	2	2 litre/megabajt
+hr	nominative	liter-per-pint-metric	feminine	0	0 litara/metrička pinta	1	1 litra/metrička pinta	2	2 litre/metrička pinta
+hr	accusative	day	inanimate	0	0 dana	1	1 dan	2	2 dana
+hr	accusative	hour	inanimate	0	0 sati	1	1 sat	2	2 sata
+hr	accusative	kilometer	inanimate	0	0 kilometara	1	1 kilometar	2	2 kilometra
+hr	accusative	kilometer-per-hour	inanimate	0	0 kilometara na sat	1	1 kilometar na sat	2	2 kilometra na sat
+hr	accusative	square-meter	inanimate	0	0 kvadratnih metara	1	1 kvadratni metar	2	2 kvadratna metra
+hr	accusative	byte	inanimate	0	0 bajtova	1	1 bajt	2	2 bajta
+hr	accusative	year-person	feminine	0	0 godina	1	1 godinu	2	2 godine
+hr	accusative	dot	-	0	0 točaka	1	1 točka	2	2 točke
+hr	accusative	gigabyte-per-second	inanimate	0	0 gigabajta/s	1	1 gigabajt/s	2	2 gigabajta/s
+hr	accusative	liter-per-megabyte	feminine	0	0 litara/megabajt	1	1 litru/megabajt	2	2 litre/megabajt
+hr	accusative	liter-per-pint-metric	feminine	0	0 litara/metrička pinta	1	1 litru/metrička pinta	2	2 litre/metrička pinta
+hr	genitive	day	inanimate	0	0 dana	1	1 dana	2	2 dana
+hr	genitive	hour	inanimate	0	0 sati	1	1 sata	2	2 sata
+hr	genitive	kilometer	inanimate	0	0 kilometara	1	1 kilometra	2	2 kilometra
+hr	genitive	kilometer-per-hour	inanimate	0	0 kilometara na sat	1	1 kilometra na sat	2	2 kilometra na sat
+hr	genitive	square-meter	inanimate	0	0 kvadratnih metara	1	1 kvadratnog metra	2	2 kvadratna metra
+hr	genitive	byte	inanimate	0	0 bajtova	1	1 bajta	2	2 bajta
+hr	genitive	year-person	feminine	0	0 godina	1	1 godine	2	2 godine
+hr	genitive	dot	-	0	0 točaka	1	1 točka	2	2 točke
+hr	genitive	gigabyte-per-second	inanimate	0	0 gigabajta/s	1	1 gigabajta/s	2	2 gigabajta/s
+hr	genitive	liter-per-megabyte	feminine	0	0 litara/megabajt	1	1 litre/megabajt	2	2 litre/megabajt
+hr	genitive	liter-per-pint-metric	feminine	0	0 litara/metrička pinta	1	1 litre/metrička pinta	2	2 litre/metrička pinta
+hr	instrumental	day	inanimate	0	0 dana	1	1 danom	2	2 dana
+hr	instrumental	hour	inanimate	0	0 sati	1	1 satom	2	2 sata
+hr	instrumental	kilometer	inanimate	0	0 kilometara	1	1 kilometrom	2	2 kilometra
+hr	instrumental	kilometer-per-hour	inanimate	0	0 kilometara na sat	1	1 kilometrom na sat	2	2 kilometra na sat
+hr	instrumental	square-meter	inanimate	0	0 kvadratnih metara	1	1 kvadratnim metrom	2	2 kvadratna metra
+hr	instrumental	byte	inanimate	0	0 bajtova	1	1 bajtom	2	2 bajta
+hr	instrumental	year-person	feminine	0	0 godina	1	1 godinom	2	2 godine
+hr	instrumental	dot	-	0	0 točaka	1	1 točka	2	2 točke
+hr	instrumental	gigabyte-per-second	inanimate	0	0 gigabajta/s	1	1 gigabajtom/s	2	2 gigabajta/s
+hr	instrumental	liter-per-megabyte	feminine	0	0 litara/megabajt	1	1 litrom/megabajt	2	2 litre/megabajt
+hr	instrumental	liter-per-pint-metric	feminine	0	0 litara/metrička pinta	1	1 litrom/metrička pinta	2	2 litre/metrička pinta
+hu	nominative	day	-	0	0 nap	1	1 nap
+hu	nominative	hour	-	0	0 óra	1	1 óra
+hu	nominative	kilometer	-	0	0 kilométer	1	1 kilométer
+hu	nominative	kilometer-per-hour	-	0	0 kilométer per óra	1	1 kilométer per óra
+hu	nominative	square-meter	-	0	0 négyzetméter	1	1 négyzetméter
+hu	nominative	byte	-	0	0 bájt	1	1 bájt
+hu	nominative	year-person	-	0	0 év	1	1 év
+hu	nominative	dot	-	0	0 képpont	1	1 képpont
+hu	nominative	gigabyte-per-second	-	0	0 gigabájt/másodperc	1	1 gigabájt/másodperc
+hu	nominative	liter-per-megabyte	-	0	0 liter per megabájt	1	1 liter per megabájt
+hu	nominative	liter-per-pint-metric	-	0	0 liter per metrikus pint	1	1 liter per metrikus pint
+hu	accusative	day	-	0	0 napot	1	1 napot
+hu	accusative	hour	-	0	0 órát	1	1 órát
+hu	accusative	kilometer	-	0	0 kilométert	1	1 kilométert
+hu	accusative	kilometer-per-hour	-	0	0 kilométer per órát	1	1 kilométer per órát
+hu	accusative	square-meter	-	0	0 négyzetmétert	1	1 négyzetmétert
+hu	accusative	byte	-	0	0 bájtot	1	1 bájtot
+hu	accusative	year-person	-	0	0 évet	1	1 évet
+hu	accusative	dot	-	0	0 képpont	1	1 képpont
+hu	accusative	gigabyte-per-second	-	0	0 gigabájtot/másodperc	1	1 gigabájtot/másodperc
+hu	accusative	liter-per-megabyte	-	0	0 litert per megabájt	1	1 litert per megabájt
+hu	accusative	liter-per-pint-metric	-	0	0 litert per metrikus pint	1	1 litert per metrikus pint
+hu	instrumental	day	-	0	0 nappal	1	1 nappal
+hu	instrumental	hour	-	0	0 órával	1	1 órával
+hu	instrumental	kilometer	-	0	0 kilométerrel	1	1 kilométerrel
+hu	instrumental	kilometer-per-hour	-	0	0 kilométer per órával	1	1 kilométer per órával
+hu	instrumental	square-meter	-	0	0 négyzetméterrel	1	1 négyzetméterrel
+hu	instrumental	byte	-	0	0 bájttal	1	1 bájttal
+hu	instrumental	year-person	-	0	0 évvel	1	1 évvel
+hu	instrumental	dot	-	0	0 képpont	1	1 képpont
+hu	instrumental	gigabyte-per-second	-	0	0 gigabájttal/másodperc	1	1 gigabájttal/másodperc
+hu	instrumental	liter-per-megabyte	-	0	0 literrel per megabájt	1	1 literrel per megabájt
+hu	instrumental	liter-per-pint-metric	-	0	0 literrel per metrikus pint	1	1 literrel per metrikus pint
+hu	terminative	day	-	0	0 napig	1	1 napig
+hu	terminative	hour	-	0	0 óráig	1	1 óráig
+hu	terminative	kilometer	-	0	0 kilométerig	1	1 kilométerig
+hu	terminative	kilometer-per-hour	-	0	0 kilométer per óráig	1	1 kilométer per óráig
+hu	terminative	square-meter	-	0	0 négyzetméterig	1	1 négyzetméterig
+hu	terminative	byte	-	0	0 bájtig	1	1 bájtig
+hu	terminative	year-person	-	0	0 évig	1	1 évig
+hu	terminative	dot	-	0	0 képpont	1	1 képpont
+hu	terminative	gigabyte-per-second	-	0	0 gigabájtig/másodperc	1	1 gigabájtig/másodperc
+hu	terminative	liter-per-megabyte	-	0	0 literig per megabájt	1	1 literig per megabájt
+hu	terminative	liter-per-pint-metric	-	0	0 literig per metrikus pint	1	1 literig per metrikus pint
+hu	translative	day	-	0	0 nappá	1	1 nappá
+hu	translative	hour	-	0	0 órává	1	1 órává
+hu	translative	kilometer	-	0	0 kilométerré	1	1 kilométerré
+hu	translative	kilometer-per-hour	-	0	0 kilométer per órává	1	1 kilométer per órává
+hu	translative	square-meter	-	0	0 négyzetméterré	1	1 négyzetméterré
+hu	translative	byte	-	0	0 bájttá	1	1 bájttá
+hu	translative	year-person	-	0	0 évvé	1	1 évvé
+hu	translative	dot	-	0	0 képpont	1	1 képpont
+hu	translative	gigabyte-per-second	-	0	0 gigabájttá/másodperc	1	1 gigabájttá/másodperc
+hu	translative	liter-per-megabyte	-	0	0 literré per megabájt	1	1 literré per megabájt
+hu	translative	liter-per-pint-metric	-	0	0 literré per metrikus pint	1	1 literré per metrikus pint
+hy	nominative	day	-	0	0 օր	2	2 օր
+hy	nominative	hour	-	0	0 ժամ	2	2 ժամ
+hy	nominative	kilometer	-	0	0 կիլոմետր	2	2 կիլոմետր
+hy	nominative	kilometer-per-hour	-	0	0 կիլոմետր ժամում	2	2 կիլոմետր ժամում
+hy	nominative	square-meter	-	0	0 քառակուսի մետր	2	2 քառակուսի մետր
+hy	nominative	byte	-	0	0 բայթ	2	2 բայթ
+hy	nominative	year-person	-	0	0 տարի	2	2 տարի
+hy	nominative	dot	-	0	0 կետիկ	2	2 կետիկ
+hy	nominative	gigabyte-per-second	-	0	0 գիգաբայթ վայրկյանում	2	2 գիգաբայթ վայրկյանում
+hy	nominative	liter-per-megabyte	-	0	0 լիտր/մեգաբայթ	2	2 լիտր/մեգաբայթ
+hy	nominative	liter-per-pint-metric	-	0	0 լիտր/մետրիկ փինթ	2	2 լիտր/մետրիկ փինթ
+hy	ablative	day	-	0	0 օրից	2	2 օրից
+hy	ablative	hour	-	0	0 ժամից	2	2 ժամից
+hy	ablative	kilometer	-	0	0 կիլոմետրից	2	2 կիլոմետրից
+hy	ablative	kilometer-per-hour	-	0	ժամում 0 կիլոմետրից	2	ժամում 2 կիլոմետրից
+hy	ablative	square-meter	-	0	0 քառակուսի մետրից	2	2 քառակուսի մետրից
+hy	ablative	byte	-	0	0 բայթից	2	2 բայթից
+hy	ablative	year-person	-	0	0 տարուց	2	2 տարուց
+hy	ablative	dot	-	0	0 կետիկ	2	2 կետիկ
+hy	ablative	gigabyte-per-second	-	0	0 գիգաբայթից վայրկյանում	2	2 գիգաբայթից վայրկյանում
+hy	ablative	liter-per-megabyte	-	0	0 լիտրից/մեգաբայթ	2	2 լիտրից/մեգաբայթ
+hy	ablative	liter-per-pint-metric	-	0	0 լիտրից/մետրիկ փինթ	2	2 լիտրից/մետրիկ փինթ
+hy	dative	day	-	0	0 օրվան	2	2 օրվան
+hy	dative	hour	-	0	0 ժամին	2	2 ժամին
+hy	dative	kilometer	-	0	0 կիլոմետրին	2	2 կիլոմետրին
+hy	dative	kilometer-per-hour	-	0	ժամում 0 կիլոմետրին	2	ժամում 2 կիլոմետրին
+hy	dative	square-meter	-	0	0 քառակուսի մետրին	2	2 քառակուսի մետրին
+hy	dative	byte	-	0	0 բայթին	2	2 բայթին
+hy	dative	year-person	-	0	0 տարուն	2	2 տարուն
+hy	dative	dot	-	0	0 կետիկ	2	2 կետիկ
+hy	dative	gigabyte-per-second	-	0	0 գիգաբայթին վայրկյանում	2	2 գիգաբայթին վայրկյանում
+hy	dative	liter-per-megabyte	-	0	0 լիտրին/մեգաբայթ	2	2 լիտրին/մեգաբայթ
+hy	dative	liter-per-pint-metric	-	0	0 լիտրին/մետրիկ փինթ	2	2 լիտրին/մետրիկ փինթ
+hy	instrumental	day	-	0	0 օրով	2	2 օրով
+hy	instrumental	hour	-	0	0 ժամով	2	2 ժամով
+hy	instrumental	kilometer	-	0	0 կիլոմետրով	2	2 կիլոմետրով
+hy	instrumental	kilometer-per-hour	-	0	ժամում 0 կիլոմետրով	2	ժամում 2 կիլոմետրով
+hy	instrumental	square-meter	-	0	0 քառակուսի մետրով	2	2 քառակուսի մետրով
+hy	instrumental	byte	-	0	0 բայթով	2	2 բայթով
+hy	instrumental	year-person	-	0	0 տարով	2	2 տարով
+hy	instrumental	dot	-	0	0 կետիկ	2	2 կետիկ
+hy	instrumental	gigabyte-per-second	-	0	0 գիգաբայթով վայրկյանում	2	2 գիգաբայթով վայրկյանում
+hy	instrumental	liter-per-megabyte	-	0	0 լիտրով/մեգաբայթ	2	2 լիտրով/մեգաբայթ
+hy	instrumental	liter-per-pint-metric	-	0	0 լիտրով/մետրիկ փինթ	2	2 լիտրով/մետրիկ փինթ
+hy	locative	day	-	0	0 օրում	2	2 օրում
+hy	locative	hour	-	0	0 ժամում	2	2 ժամում
+hy	locative	kilometer	-	0	0 կիլոմետրում	2	2 կիլոմետրում
+hy	locative	kilometer-per-hour	-	0	ժամում 0 կիլոմետրում	2	ժամում 2 կիլոմետրում
+hy	locative	square-meter	-	0	0 քառակուսի մետրում	2	2 քառակուսի մետրում
+hy	locative	byte	-	0	0 բայթում	2	2 բայթում
+hy	locative	year-person	-	0	0 տարում	2	2 տարում
+hy	locative	dot	-	0	0 կետիկ	2	2 կետիկ
+hy	locative	gigabyte-per-second	-	0	0 գիգաբայթում վայրկյանում	2	2 գիգաբայթում վայրկյանում
+hy	locative	liter-per-megabyte	-	0	0 լիտրում/մեգաբայթ	2	2 լիտրում/մեգաբայթ
+hy	locative	liter-per-pint-metric	-	0	0 լիտրում/մետրիկ փինթ	2	2 լիտրում/մետրիկ փինթ
+is	nominative	day	masculine	0	0 dagar	1	1 dagur
+is	nominative	hour	feminine	0	0 klukkustundir	1	1 klukkustund
+is	nominative	kilometer	masculine	0	0 kílómetrar	1	1 kílómetri
+is	nominative	kilometer-per-hour	masculine	0	0 kílómetrar á klukkustund	1	1 kílómetri á klukkustund
+is	nominative	square-meter	masculine	0	0 fermetrar	1	1 fermetri
+is	nominative	byte	neuter	0	0 bæti	1	1 bæti
+is	nominative	year-person	neuter	0	0 ár	1	1 ár
+is	nominative	dot	-	0	0 pixlar	1	1 pixill
+is	nominative	gigabyte-per-second	neuter	0	0 gígabæti á sekúndu	1	1 gígabæti á sekúndu
+is	nominative	liter-per-megabyte	masculine	0	0 lítrar á megabæti	1	1 lítri á megabæti
+is	nominative	liter-per-pint-metric	masculine	0	0 lítrar á hálflítri	1	1 lítri á hálflítri
+is	accusative	day	masculine	0	0 daga	1	1 dag
+is	accusative	hour	feminine	0	0 klukkustundir	1	1 klukkustund
+is	accusative	kilometer	masculine	0	0 kílómetra	1	1 kílómetra
+is	accusative	kilometer-per-hour	masculine	0	0 kílómetra á klukkustund	1	1 kílómetra á klukkustund
+is	accusative	square-meter	masculine	0	0 fermetra	1	1 fermetra
+is	accusative	byte	neuter	0	0 bæti	1	1 bæti
+is	accusative	year-person	neuter	0	0 ár	1	1 ár
+is	accusative	dot	-	0	0 pixlar	1	1 pixill
+is	accusative	gigabyte-per-second	neuter	0	0 gígabæti á sekúndu	1	1 gígabæti á sekúndu
+is	accusative	liter-per-megabyte	masculine	0	0 lítra á megabæti	1	1 lítra á megabæti
+is	accusative	liter-per-pint-metric	masculine	0	0 lítra á hálflítri	1	1 lítra á hálflítri
+is	dative	day	masculine	0	0 dögum	1	1 degi
+is	dative	hour	feminine	0	0 klukkustundum	1	1 klukkustund
+is	dative	kilometer	masculine	0	0 kílómetrum	1	1 kílómetra
+is	dative	kilometer-per-hour	masculine	0	0 kílómetrum á klukkustund	1	1 kílómetra á klukkustund
+is	dative	square-meter	masculine	0	0 fermetrum	1	1 fermetra
+is	dative	byte	neuter	0	0 bætum	1	1 bæti
+is	dative	year-person	neuter	0	0 árum	1	1 ári
+is	dative	dot	-	0	0 pixlar	1	1 pixill
+is	dative	gigabyte-per-second	neuter	0	0 gígabætum á sekúndu	1	1 gígabæti á sekúndu
+is	dative	liter-per-megabyte	masculine	0	0 lítrum á megabæti	1	1 lítra á megabæti
+is	dative	liter-per-pint-metric	masculine	0	0 lítrum á hálflítri	1	1 lítra á hálflítri
+is	genitive	day	masculine	0	0 daga	1	1 dags
+is	genitive	hour	feminine	0	0 klukkustunda	1	1 klukkustundar
+is	genitive	kilometer	masculine	0	0 kílómetra	1	1 kílómetra
+is	genitive	kilometer-per-hour	masculine	0	0 kílómetra á klukkustund	1	1 kílómetra á klukkustund
+is	genitive	square-meter	masculine	0	0 fermetra	1	1 fermetra
+is	genitive	byte	neuter	0	0 bæta	1	1 bætis
+is	genitive	year-person	neuter	0	0 ára	1	1 árs
+is	genitive	dot	-	0	0 pixlar	1	1 pixill
+is	genitive	gigabyte-per-second	neuter	0	0 gígabæta á sekúndu	1	1 gígabætis á sekúndu
+is	genitive	liter-per-megabyte	masculine	0	0 lítra á megabæti	1	1 lítra á megabæti
+is	genitive	liter-per-pint-metric	masculine	0	0 lítra á hálflítri	1	1 lítra á hálflítri
+kn	nominative	day	neuter	0	0 ದಿನ	2	2 ದಿನಗಳು
+kn	nominative	hour	neuter	0	0 ಗಂಟೆ	2	2 ಗಂಟೆಗಳು
+kn	nominative	kilometer	neuter	0	0 ಕಿಲೋಮೀಟರ್	2	2 ಕಿಲೋಮೀಟರ್‌ಗಳು
+kn	nominative	kilometer-per-hour	neuter	0	0 ಕಿಲೋಮೀಟರ್ ಪ್ರತಿ ಗಂಟೆಗೆ	2	2 ಕಿಲೋಮೀಟರ್‌ಗಳು ಪ್ರತಿ ಗಂಟೆಗೆ
+kn	nominative	square-meter	neuter	0	0 ಚದರ ಮೀಟರ್	2	2 ಚದರ ಮೀಟರ್‌ಗಳು
+kn	nominative	byte	neuter	0	0 ಬೈಟ್‌	2	2 ಬೈಟ್‌ಗಳು
+kn	nominative	year-person	neuter	0	0 ವರ್ಷ	2	2 ವರ್ಷಗಳು
+kn	nominative	dot	-	0	0 ಡಾಟ್‌	2	2 ಡಾಟ್‌ಗಳು
+kn	nominative	gigabyte-per-second	neuter	0	ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ 0 ಗಿಗಾಬೈಟ್‌	2	ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ 2 ಗಿಗಾಬೈಟ್‌ಗಳು
+kn	nominative	liter-per-megabyte	neuter	0	ಪ್ರತಿ ಮೆಗಾಬೈಟ್‌ ಗೆ 0 ಲೀಟರ್	2	ಪ್ರತಿ ಮೆಗಾಬೈಟ್‌ ಗೆ 2 ಲೀಟರ್‌ಗಳು
+kn	nominative	liter-per-pint-metric	neuter	0	ಪ್ರತಿ ಮೆಟ್ರಿಕ್ ಪಿಂಟ್ ಗೆ 0 ಲೀಟರ್	2	ಪ್ರತಿ ಮೆಟ್ರಿಕ್ ಪಿಂಟ್ ಗೆ 2 ಲೀಟರ್‌ಗಳು
+kn	accusative	day	neuter	0	0 ದಿನವನ್ನು	2	2 ದಿನಗಳನ್ನು
+kn	accusative	hour	neuter	0	0 ಗಂಟೆಯನ್ನು	2	2 ಗಂಟೆಗಳನ್ನು
+kn	accusative	kilometer	neuter	0	0 ಕಿಲೋಮೀಟರ್ ಅನ್ನು	2	2 ಕಿಲೋಮೀಟರ್‌ಗಳನ್ನು
+kn	accusative	kilometer-per-hour	neuter	0	0ಕಿಲೋಮೀಟರ್ ಪ್ರತಿ ಗಂಟೆಯನ್ನು	2	2 ಕಿಲೋಮೀಟರ್‌ಗಳು ಪ್ರತಿ ಗಂಟೆಯನ್ನು
+kn	accusative	square-meter	neuter	0	0 ಚದರ ಮೀಟರ್ ಅನ್ನು	2	2 ಚದರ ಮೀಟರ್‌ಗಳನ್ನು
+kn	accusative	byte	neuter	0	0 ಬೈಟ್‌ ಅನ್ನು	2	2 ಬೈಟ್‌ಗಳನ್ನು
+kn	accusative	year-person	neuter	0	0 ವರ್ಷವನ್ನು	2	2 ವರ್ಷಗಳನ್ನು
+kn	accusative	dot	-	0	0 ಡಾಟ್‌	2	2 ಡಾಟ್‌ಗಳು
+kn	accusative	gigabyte-per-second	neuter	0	ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ 0 ಗಿಗಾಬೈಟ್‌ ಅನ್ನು	2	ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ 2 ಗಿಗಾಬೈಟ್‌ಗಳನ್ನು
+kn	accusative	liter-per-megabyte	neuter	0	ಪ್ರತಿ ಮೆಗಾಬೈಟ್‌ ಗೆ 0 ಲೀಟರನ್ನು	2	ಪ್ರತಿ ಮೆಗಾಬೈಟ್‌ ಗೆ 2 ಲೀಟರ್‌ಗಳನ್ನು
+kn	accusative	liter-per-pint-metric	neuter	0	ಪ್ರತಿ ಮೆಟ್ರಿಕ್ ಪಿಂಟ್ ಗೆ 0 ಲೀಟರನ್ನು	2	ಪ್ರತಿ ಮೆಟ್ರಿಕ್ ಪಿಂಟ್ ಗೆ 2 ಲೀಟರ್‌ಗಳನ್ನು
+kn	dative	day	neuter	0	0 ದಿನಕ್ಕೆ	2	2 ದಿನಗಳಿಗೆ
+kn	dative	hour	neuter	0	0 ಗಂಟೆಗೆ	2	2 ಗಂಟೆಗಳಿಗೆ
+kn	dative	kilometer	neuter	0	0 ಕಿಲೋಮೀಟರ್‌ಗೆ	2	2 ಕಿಲೋಮೀಟರ್‌ಗಳಿಗೆ
+kn	dative	kilometer-per-hour	neuter	0	0 ಕಿಲೋಮೀಟರ್ ಪ್ರತಿ ಗಂಟೆಗೆ	2	2 ಕಿಲೋಮೀಟರ್‌ಗಳು ಪ್ರತಿ ಗಂಟೆಗೆ
+kn	dative	square-meter	neuter	0	0 ಚದರ ಮೀಟರ್‌ಗೆ	2	2 ಚದರ ಮೀಟರ್‌ಗಳಿಗೆ
+kn	dative	byte	neuter	0	0 ಬೈಟ್‌ಗೆ	2	2 ಬೈಟ್‌ಗಳಿಗೆ
+kn	dative	year-person	neuter	0	0 ವರ್ಷಕ್ಕೆ	2	2 ವರ್ಷಗಳಿಗೆ
+kn	dative	dot	-	0	0 ಡಾಟ್‌	2	2 ಡಾಟ್‌ಗಳು
+kn	dative	gigabyte-per-second	neuter	0	ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ 0 ಗಿಗಾಬೈಟ್‌ಗೆ	2	ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ 2 ಗಿಗಾಬೈಟ್‌ಗಳಿಗೆ
+kn	dative	liter-per-megabyte	neuter	0	ಪ್ರತಿ ಮೆಗಾಬೈಟ್‌ ಗೆ 0 ಲೀಟರ್‌ಗೆ	2	ಪ್ರತಿ ಮೆಗಾಬೈಟ್‌ ಗೆ 2 ಲೀಟರ್‌ಗಳಿಗೆ
+kn	dative	liter-per-pint-metric	neuter	0	ಪ್ರತಿ ಮೆಟ್ರಿಕ್ ಪಿಂಟ್ ಗೆ 0 ಲೀಟರ್‌ಗೆ	2	ಪ್ರತಿ ಮೆಟ್ರಿಕ್ ಪಿಂಟ್ ಗೆ 2 ಲೀಟರ್‌ಗಳಿಗೆ
+kn	genitive	day	neuter	0	0 ದಿನದ	2	2 ದಿನಗಳ
+kn	genitive	hour	neuter	0	0 ಗಂಟೆಯ	2	2 ಗಂಟೆಗಳ
+kn	genitive	kilometer	neuter	0	0 ಕಿಲೋಮೀಟರ್‌ನ	2	2 ಕಿಲೋಮೀಟರ್‌ಗಳ
+kn	genitive	kilometer-per-hour	neuter	0	0 ಕಿಲೋಮೀಟರ್ ಪ್ರತಿ ಗಂಟೆಯ	2	2 ಕಿಲೋಮೀಟರ್‌ಗಳು ಪ್ರತಿ ಗಂಟೆಯ
+kn	genitive	square-meter	neuter	0	0 ಚದರ ಮೀಟರ್‌ನ	2	2 ಚದರ ಮೀಟರ್‌ಗಳ
+kn	genitive	byte	neuter	0	0 ಬೈಟ್‌ನ	2	2 ಬೈಟ್‌ಗಳ
+kn	genitive	year-person	neuter	0	0 ವರ್ಷದ	2	2 ವರ್ಷಗಳ
+kn	genitive	dot	-	0	0 ಡಾಟ್‌	2	2 ಡಾಟ್‌ಗಳು
+kn	genitive	gigabyte-per-second	neuter	0	ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ 0 ಗಿಗಾಬೈಟ್‌ನ	2	ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ 2 ಗಿಗಾಬೈಟ್‌ಗಳ
+kn	genitive	liter-per-megabyte	neuter	0	ಪ್ರತಿ ಮೆಗಾಬೈಟ್‌ ಗೆ 0 ಲೀಟರ್‌ನ	2	ಪ್ರತಿ ಮೆಗಾಬೈಟ್‌ ಗೆ 2 ಲೀಟರ್‌ಗಳ
+kn	genitive	liter-per-pint-metric	neuter	0	ಪ್ರತಿ ಮೆಟ್ರಿಕ್ ಪಿಂಟ್ ಗೆ 0 ಲೀಟರ್‌ನ	2	ಪ್ರತಿ ಮೆಟ್ರಿಕ್ ಪಿಂಟ್ ಗೆ 2 ಲೀಟರ್‌ಗಳ
+kn	locative	day	neuter	0	0 ದಿನದಲ್ಲಿ	2	2 ದಿನಗಳಲ್ಲಿ
+kn	locative	hour	neuter	0	0 ಗಂಟೆಯಲ್ಲಿ	2	2 ಗಂಟೆಗಳಲ್ಲಿ
+kn	locative	kilometer	neuter	0	0 ಕಿಲೋಮೀಟರ್‌ನಲ್ಲಿ	2	2 ಕಿಲೋಮೀಟರ್‌ಗಳಲ್ಲಿ
+kn	locative	kilometer-per-hour	neuter	0	0 ಕಿಲೋಮೀಟರ್ ಪ್ರತಿ ಗಂಟೆಯಲ್ಲಿ	2	2 ಕಿಲೋಮೀಟರ್‌ಗಳು ಪ್ರತಿ ಗಂಟೆಯಲ್ಲಿ
+kn	locative	square-meter	neuter	0	0 ಚದರ ಮೀಟರ್‌ನಲ್ಲಿ	2	2 ಚದರ ಮೀಟರ್‌ಗಳಲ್ಲಿ
+kn	locative	byte	neuter	0	0 ಬೈಟ್‌ನಲ್ಲಿ	2	2 ಬೈಟ್‌ಗಳಲ್ಲಿ
+kn	locative	year-person	neuter	0	0 ವರ್ಷದಲ್ಲಿ	2	2 ವರ್ಷಗಳಲ್ಲಿ
+kn	locative	dot	-	0	0 ಡಾಟ್‌	2	2 ಡಾಟ್‌ಗಳು
+kn	locative	gigabyte-per-second	neuter	0	ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ 0 ಗಿಗಾಬೈಟ್‌ನಲ್ಲಿ	2	ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ 2 ಗಿಗಾಬೈಟ್‌ಗಳಲ್ಲಿ
+kn	locative	liter-per-megabyte	neuter	0	ಪ್ರತಿ ಮೆಗಾಬೈಟ್‌ ಗೆ 0 ಲೀಟರ್‌ನಲ್ಲಿ	2	ಪ್ರತಿ ಮೆಗಾಬೈಟ್‌ ಗೆ 2 ಲೀಟರ್‌ಗಳಲ್ಲಿ
+kn	locative	liter-per-pint-metric	neuter	0	ಪ್ರತಿ ಮೆಟ್ರಿಕ್ ಪಿಂಟ್ ಗೆ 0 ಲೀಟರ್‌ನಲ್ಲಿ	2	ಪ್ರತಿ ಮೆಟ್ರಿಕ್ ಪಿಂಟ್ ಗೆ 2 ಲೀಟರ್‌ಗಳಲ್ಲಿ
+kn	vocative	day	neuter	0	0 ದಿನ	2	2 ದಿನಗಳು
+kn	vocative	hour	neuter	0	0 ಗಂಟೆ	2	2 ಗಂಟೆಗಳು
+kn	vocative	kilometer	neuter	0	0 ಕಿಲೋಮೀಟರ್	2	2 ಕಿಲೋಮೀಟರ್‌ಗಳು
+kn	vocative	kilometer-per-hour	neuter	0	0 ಕಿಲೋಮೀಟರ್ ಪ್ರತಿ ಗಂಟೆಗೆ	2	2 ಕಿಲೋಮೀಟರ್‌ಗಳು ಪ್ರತಿ ಗಂಟೆಗೆ
+kn	vocative	square-meter	neuter	0	0 ಚದರ ಮೀಟರ್	2	2 ಚದರ ಮೀಟರ್‌ಗಳು
+kn	vocative	byte	neuter	0	0 ಬೈಟ್‌	2	2 ಬೈಟ್‌ಗಳು
+kn	vocative	year-person	neuter	0	0 ವರ್ಷ	2	2 ವರ್ಷಗಳು
+kn	vocative	dot	-	0	0 ಡಾಟ್‌	2	2 ಡಾಟ್‌ಗಳು
+kn	vocative	gigabyte-per-second	neuter	0	ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ 0 ಗಿಗಾಬೈಟ್‌	2	ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ 2 ಗಿಗಾಬೈಟ್‌ಗಳು
+kn	vocative	liter-per-megabyte	neuter	0	ಪ್ರತಿ ಮೆಗಾಬೈಟ್‌ ಗೆ 0 ಲೀಟರ್	2	ಪ್ರತಿ ಮೆಗಾಬೈಟ್‌ ಗೆ 2 ಲೀಟರ್‌ಗಳು
+kn	vocative	liter-per-pint-metric	neuter	0	ಪ್ರತಿ ಮೆಟ್ರಿಕ್ ಪಿಂಟ್ ಗೆ 0 ಲೀಟರ್	2	ಪ್ರತಿ ಮೆಟ್ರಿಕ್ ಪಿಂಟ್ ಗೆ 2 ಲೀಟರ್‌ಗಳು
+lt	nominative	day	feminine	0	0 dienų	1	1 diena	1.5	1,5 dienos	2	2 dienos
+lt	nominative	hour	feminine	0	0 valandų	1	1 valanda	1.5	1,5 valandos	2	2 valandos
+lt	nominative	kilometer	masculine	0	0 kilometrų	1	1 kilometras	1.5	1,5 kilometro	2	2 kilometrai
+lt	nominative	kilometer-per-hour	masculine	0	0 kilometrų per valandą	1	1 kilometras per valandą	1.5	1,5 kilometro per valandą	2	2 kilometrai per valandą
+lt	nominative	square-meter	masculine	0	0 kvadratinių metrų	1	1 kvadratinis metras	1.5	1,5 kvadratinio metro	2	2 kvadratiniai metrai
+lt	nominative	byte	masculine	0	0 baitų	1	1 baitas	1.5	1,5 baito	2	2 baitai
+lt	nominative	year-person	masculine	0	0 metų	1	1 metai	1.5	1,5 metų	2	2 metai
+lt	nominative	dot	-	0	0 taškų	1	1 taškas	1.5	1,5 taško	2	2 taškai
+lt	nominative	gigabyte-per-second	masculine	0	0 gigabaitų/s	1	1 gigabaitas/s	1.5	1,5 gigabaito/s	2	2 gigabaitai/s
+lt	nominative	liter-per-megabyte	masculine	0	0 litrų/megabaitas	1	1 litras/megabaitas	1.5	1,5 litro/megabaitas	2	2 litrai/megabaitas
+lt	nominative	liter-per-pint-metric	masculine	0	0 litrų/metrinė pinta	1	1 litras/metrinė pinta	1.5	1,5 litro/metrinė pinta	2	2 litrai/metrinė pinta
+lt	accusative	day	feminine	0	0 dienų	1	1 dieną	1.5	1,5 dienos	2	2 dienas
+lt	accusative	hour	feminine	0	0 valandų	1	1 valandą	1.5	1,5 valandos	2	2 valandas
+lt	accusative	kilometer	masculine	0	0 kilometrų	1	1 kilometrą	1.5	1,5 kilometro	2	2 kilometrus
+lt	accusative	kilometer-per-hour	masculine	0	0 kilometrų per valandą	1	1 kilometrą per valandą	1.5	1,5 kilometro per valandą	2	2 kilometrus per valandą
+lt	accusative	square-meter	masculine	0	0 kvadratinių metrų	1	1 kvadratinį metrą	1.5	1,5 kvadratinio metro	2	2 kvadratinius metrus
+lt	accusative	byte	masculine	0	0 baitų	1	1 baitą	1.5	1,5 baito	2	2 baitus
+lt	accusative	year-person	masculine	0	0 metų	1	1 metus	1.5	1,5 metų	2	2 metus
+lt	accusative	dot	-	0	0 taškų	1	1 taškas	1.5	1,5 taško	2	2 taškai
+lt	accusative	gigabyte-per-second	masculine	0	0 gigabaitų/s	1	1 gigabaitą/s	1.5	1,5 gigabaito/s	2	2 gigabaitus/s
+lt	accusative	liter-per-megabyte	masculine	0	0 litrų/megabaitas	1	1 litrą/megabaitas	1.5	1,5 litro/megabaitas	2	2 litrus/megabaitas
+lt	accusative	liter-per-pint-metric	masculine	0	0 litrų/metrinė pinta	1	1 litrą/metrinė pinta	1.5	1,5 litro/metrinė pinta	2	2 litrus/metrinė pinta
+lt	dative	day	feminine	0	0 dienų	1	1 dienai	1.5	1,5 dienos	2	2 dienoms
+lt	dative	hour	feminine	0	0 valandų	1	1 valandai	1.5	1,5 valandos	2	2 valandoms
+lt	dative	kilometer	masculine	0	0 kilometrų	1	1 kilometrui	1.5	1,5 kilometro	2	2 kilometrams
+lt	dative	kilometer-per-hour	masculine	0	0 kilometrų per valandą	1	1 kilometrui per valandą	1.5	1,5 kilometro per valandą	2	2 kilometrams per valandą
+lt	dative	square-meter	masculine	0	0 kvadratinių metrų	1	1 kvadratiniam metrui	1.5	1,5 kvadratinio metro	2	2 kvadratiniams metrams
+lt	dative	byte	masculine	0	0 baitų	1	1 baitui	1.5	1,5 baito	2	2 baitams
+lt	dative	year-person	masculine	0	0 metų	1	1 metams	1.5	1,5 metų	2	2 metams
+lt	dative	dot	-	0	0 taškų	1	1 taškas	1.5	1,5 taško	2	2 taškai
+lt	dative	gigabyte-per-second	masculine	0	0 gigabaitų/s	1	1 gigabaitui/s	1.5	1,5 gigabaito/s	2	2 gigabaitams/s
+lt	dative	liter-per-megabyte	masculine	0	0 litrų/megabaitas	1	1 litrui/megabaitas	1.5	1,5 litro/megabaitas	2	2 litrams/megabaitas
+lt	dative	liter-per-pint-metric	masculine	0	0 litrų/metrinė pinta	1	1 litrui/metrinė pinta	1.5	1,5 litro/metrinė pinta	2	2 litrams/metrinė pinta
+lt	genitive	day	feminine	0	0 dienų	1	1 dienos	1.5	1,5 dienos	2	2 dienų
+lt	genitive	hour	feminine	0	0 valandų	1	1 valandos	1.5	1,5 valandos	2	2 valandų
+lt	genitive	kilometer	masculine	0	0 kilometrų	1	1 kilometro	1.5	1,5 kilometro	2	2 kilometrų
+lt	genitive	kilometer-per-hour	masculine	0	0 kilometrų per valandą	1	1 kilometro per valandą	1.5	1,5 kilometro per valandą	2	2 kilometrų per valandą
+lt	genitive	square-meter	masculine	0	0 kvadratinių metrų	1	1 kvadratinio metro	1.5	1,5 kvadratinio metro	2	2 kvadratinių metrų
+lt	genitive	byte	masculine	0	0 baitų	1	1 baito	1.5	1,5 baito	2	2 baitų
+lt	genitive	year-person	masculine	0	0 metų	1	1 metų	1.5	1,5 metų	2	2 metų
+lt	genitive	dot	-	0	0 taškų	1	1 taškas	1.5	1,5 taško	2	2 taškai
+lt	genitive	gigabyte-per-second	masculine	0	0 gigabaitų/s	1	1 gigabaito/s	1.5	1,5 gigabaito/s	2	2 gigabaitų/s
+lt	genitive	liter-per-megabyte	masculine	0	0 litrų/megabaitas	1	1 litro/megabaitas	1.5	1,5 litro/megabaitas	2	2 litro/megabaitas
+lt	genitive	liter-per-pint-metric	masculine	0	0 litrų/metrinė pinta	1	1 litro/metrinė pinta	1.5	1,5 litro/metrinė pinta	2	2 litro/metrinė pinta
+lt	instrumental	day	feminine	0	0 dienų	1	1 diena	1.5	1,5 dienos	2	2 dienomis
+lt	instrumental	hour	feminine	0	0 valandų	1	1 valanda	1.5	1,5 valandos	2	2 valandomis
+lt	instrumental	kilometer	masculine	0	0 kilometrų	1	1 kilometru	1.5	1,5 kilometro	2	2 kilometrais
+lt	instrumental	kilometer-per-hour	masculine	0	0 kilometrų per valandą	1	1 kilometru per valandą	1.5	1,5 kilometro per valandą	2	2 kilometrais per valandą
+lt	instrumental	square-meter	masculine	0	0 kvadratinių metrų	1	1 kvadratiniu metru	1.5	1,5 kvadratinio metro	2	2 kvadratiniais metrais
+lt	instrumental	byte	masculine	0	0 baitų	1	1 baitu	1.5	1,5 baito	2	2 baitais
+lt	instrumental	year-person	masculine	0	0 metų	1	1 metais	1.5	1,5 metų	2	2 metais
+lt	instrumental	dot	-	0	0 taškų	1	1 taškas	1.5	1,5 taško	2	2 taškai
+lt	instrumental	gigabyte-per-second	masculine	0	0 gigabaitų/s	1	1 gigabaitu/s	1.5	1,5 gigabaito/s	2	2 gigabaitais/s
+lt	instrumental	liter-per-megabyte	masculine	0	0 litrų/megabaitas	1	1 litru/megabaitas	1.5	1,5 litro/megabaitas	2	2 litrais/megabaitas
+lt	instrumental	liter-per-pint-metric	masculine	0	0 litrų/metrinė pinta	1	1 litru/metrinė pinta	1.5	1,5 litro/metrinė pinta	2	2 litrais/metrinė pinta
+lt	locative	day	feminine	0	0 dienų	1	1 dienoje	1.5	1,5 dienos	2	2 dienose
+lt	locative	hour	feminine	0	0 valandų	1	1 valandoje	1.5	1,5 valandos	2	2 valandose
+lt	locative	kilometer	masculine	0	0 kilometrų	1	1 kilometre	1.5	1,5 kilometro	2	2 kilometruose
+lt	locative	kilometer-per-hour	masculine	0	0 kilometrų per valandą	1	1 kilometre per valandą	1.5	1,5 kilometro per valandą	2	2 kilometruose per valandą
+lt	locative	square-meter	masculine	0	0 kvadratinių metrų	1	1 kvadratiniame metre	1.5	1,5 kvadratinio metro	2	2 kvadratiniuose metruose
+lt	locative	byte	masculine	0	0 baitų	1	1 baite	1.5	1,5 baito	2	2 baituose
+lt	locative	year-person	masculine	0	0 metų	1	1 metuose	1.5	1,5 metų	2	2 metuose
+lt	locative	dot	-	0	0 taškų	1	1 taškas	1.5	1,5 taško	2	2 taškai
+lt	locative	gigabyte-per-second	masculine	0	0 gigabaitų/s	1	1 gigabaite/s	1.5	1,5 gigabaito/s	2	2 gigabaituose/s
+lt	locative	liter-per-megabyte	masculine	0	0 litrų/megabaitas	1	1 litre/megabaitas	1.5	1,5 litro/megabaitas	2	2 litruose/megabaitas
+lt	locative	liter-per-pint-metric	masculine	0	0 litrų/metrinė pinta	1	1 litre/metrinė pinta	1.5	1,5 litro/metrinė pinta	2	2 litruose/metrinė pinta
+lv	nominative	day	feminine	0	0 dienu	1	1 diena	2	2 dienas
+lv	nominative	hour	feminine	0	0 stundu	1	1 stunda	2	2 stundas
+lv	nominative	kilometer	masculine	0	0 kilometru	1	1 kilometrs	2	2 kilometri
+lv	nominative	kilometer-per-hour	masculine	0	0 kilometru stundā	1	1 kilometrs stundā	2	2 kilometri stundā
+lv	nominative	square-meter	masculine	0	0 kvadrātmetru	1	1 kvadrātmetrs	2	2 kvadrātmetri
+lv	nominative	byte	masculine	0	0 baitu	1	1 baits	2	2 baiti
+lv	nominative	year-person	masculine	0	0 gadu	1	1 gads	2	2 gadi
+lv	nominative	dot	-	0	0 px	1	1 p.	2	2 p.
+lv	nominative	gigabyte-per-second	masculine	0	0 gigabaitu sekundē	1	1 gigabaits sekundē	2	2 gigabaiti sekundē
+lv	nominative	liter-per-megabyte	masculine	0	0 litru/megabaits	1	1 litrs/megabaits	2	2 litri/megabaits
+lv	nominative	liter-per-pint-metric	masculine	0	0 litru/metriskā pinte	1	1 litrs/metriskā pinte	2	2 litri/metriskā pinte
+lv	accusative	day	feminine	0	0 dienu	1	1 dienu	2	2 dienas
+lv	accusative	hour	feminine	0	0 stundu	1	1 stundu	2	2 stundas
+lv	accusative	kilometer	masculine	0	0 kilometru	1	1 kilometru	2	2 kilometrus
+lv	accusative	kilometer-per-hour	masculine	0	0 kilometru stundā	1	1 kilometru stundā	2	2 kilometrus stundā
+lv	accusative	square-meter	masculine	0	0 kvadrātmetru	1	1 kvadrātmetru	2	2 kvadrātmetrus
+lv	accusative	byte	masculine	0	0 baitu	1	1 baitu	2	2 baitus
+lv	accusative	year-person	masculine	0	0 gadu	1	1 gadu	2	2 gadus
+lv	accusative	dot	-	0	0 px	1	1 p.	2	2 p.
+lv	accusative	gigabyte-per-second	masculine	0	0 gigabaitu sekundē	1	1 gigabaitu sekundē	2	2 gigabaitus sekundē
+lv	accusative	liter-per-megabyte	masculine	0	0 litru/megabaits	1	1 litru/megabaits	2	2 litrus/megabaits
+lv	accusative	liter-per-pint-metric	masculine	0	0 litru/metriskā pinte	1	1 litru/metriskā pinte	2	2 litrus/metriskā pinte
+lv	dative	day	feminine	0	0 dienu	1	1 dienai	2	2 dienām
+lv	dative	hour	feminine	0	0 stundu	1	1 stundai	2	2 stundām
+lv	dative	kilometer	masculine	0	0 kilometru	1	1 kilometram	2	2 kilometriem
+lv	dative	kilometer-per-hour	masculine	0	0 kilometru stundā	1	1 kilometram stundā	2	2 kilometriem stundā
+lv	dative	square-meter	masculine	0	0 kvadrātmetru	1	1 kvadrātmetram	2	2 kvadrātmetriem
+lv	dative	byte	masculine	0	0 baitu	1	1 baitam	2	2 baitiem
+lv	dative	year-person	masculine	0	0 gadu	1	1 gadam	2	2 gadiem
+lv	dative	dot	-	0	0 px	1	1 p.	2	2 p.
+lv	dative	gigabyte-per-second	masculine	0	0 gigabaitu sekundē	1	1 gigabaitam sekundē	2	2 gigabaitiem sekundē
+lv	dative	liter-per-megabyte	masculine	0	0 litru/megabaits	1	1 litram/megabaits	2	2 litriem/megabaits
+lv	dative	liter-per-pint-metric	masculine	0	0 litru/metriskā pinte	1	1 litram/metriskā pinte	2	2 litriem/metriskā pinte
+lv	genitive	day	feminine	0	0 dienu	1	1 dienas	2	2 dienu
+lv	genitive	hour	feminine	0	0 stundu	1	1 stundas	2	2 stundu
+lv	genitive	kilometer	masculine	0	0 kilometru	1	1 kilometra	2	2 kilometru
+lv	genitive	kilometer-per-hour	masculine	0	0 kilometru stundā	1	1 kilometra stundā	2	2 kilometru stundā
+lv	genitive	square-meter	masculine	0	0 kvadrātmetru	1	1 kvadrātmetra	2	2 kvadrātmetru
+lv	genitive	byte	masculine	0	0 baitu	1	1 baita	2	2 baitu
+lv	genitive	year-person	masculine	0	0 gadu	1	1 gada	2	2 gadu
+lv	genitive	dot	-	0	0 px	1	1 p.	2	2 p.
+lv	genitive	gigabyte-per-second	masculine	0	0 gigabaitu sekundē	1	1 gigabaita sekundē	2	2 gigabaitu sekundē
+lv	genitive	liter-per-megabyte	masculine	0	0 litru/megabaits	1	1 litra/megabaits	2	2 litru/megabaits
+lv	genitive	liter-per-pint-metric	masculine	0	0 litru/metriskā pinte	1	1 litra/metriskā pinte	2	2 litru/metriskā pinte
+lv	locative	day	feminine	0	0 dienu	1	1 dienā	2	2 dienās
+lv	locative	hour	feminine	0	0 stundu	1	1 stundā	2	2 stundās
+lv	locative	kilometer	masculine	0	0 kilometru	1	1 kilometrā	2	2 kilometros
+lv	locative	kilometer-per-hour	masculine	0	0 kilometru stundā	1	1 kilometrā stundā	2	2 kilometros stundā
+lv	locative	square-meter	masculine	0	0 kvadrātmetru	1	1 kvadrātmetrā	2	2 kvadrātmetros
+lv	locative	byte	masculine	0	0 baitu	1	1 baitā	2	2 baitos
+lv	locative	year-person	masculine	0	0 gadu	1	1 gadā	2	2 gados
+lv	locative	dot	-	0	0 px	1	1 p.	2	2 p.
+lv	locative	gigabyte-per-second	masculine	0	0 gigabaitu sekundē	1	1 gigabaitā sekundē	2	2 gigabaitos sekundē
+lv	locative	liter-per-megabyte	masculine	0	0 litru/megabaits	1	1 litrā/megabaits	2	2 litros/megabaits
+lv	locative	liter-per-pint-metric	masculine	0	0 litru/metriskā pinte	1	1 litrā/metriskā pinte	2	2 litros/metriskā pinte
+ml	nominative	day	neuter	0	0 ദിവസം	1	1 ദിവസം
+ml	nominative	hour	neuter	0	0 മണിക്കൂർ	1	1 മണിക്കൂർ
+ml	nominative	kilometer	neuter	0	0 കിലോമീറ്റർ	1	1 കിലോമീറ്റർ
+ml	nominative	kilometer-per-hour	neuter	0	0 കിലോമീറ്റർ/മണിക്കൂർ	1	1 കിലോമീറ്റർ/മണിക്കൂർ
+ml	nominative	square-meter	neuter	0	0 ചതുരശ്ര മീറ്റർ	1	1 ചതുരശ്ര മീറ്റർ
+ml	nominative	byte	neuter	0	0 ബൈറ്റ്	1	1 ബൈറ്റ്
+ml	nominative	year-person	neuter	0	0 വർഷം	1	1 വർഷം
+ml	nominative	dot	-	0	0 ഡോട്ട്സ്	1	1 ഡോട്ട്
+ml	nominative	gigabyte-per-second	neuter	0	0 ഗിഗാബൈറ്റ് / സെക്കൻഡ്	1	1 ഗിഗാബൈറ്റ് / സെക്കൻഡ്
+ml	nominative	liter-per-megabyte	neuter	0	0 ലിറ്റർ/മെഗാബൈറ്റ്	1	1 ലിറ്റർ/മെഗാബൈറ്റ്
+ml	nominative	liter-per-pint-metric	neuter	0	0 ലിറ്റർ/മെട്രിക് പൈന്റ്	1	1 ലിറ്റർ/മെട്രിക് പൈന്റ്
+ml	accusative	day	neuter	0	0 ദിവസത്തെ	1	1 ദിവസത്തെ
+ml	accusative	hour	neuter	0	0 മണിക്കൂറിനെ	1	1 മണിക്കൂറിനെ
+ml	accusative	kilometer	neuter	0	0 കിലോമീറ്റർ	1	1 കിലോമീറ്റർ
+ml	accusative	kilometer-per-hour	neuter	0	0 കിലോമീറ്റർ/മണിക്കൂർ	1	1 കിലോമീറ്റർ/മണിക്കൂർ
+ml	accusative	square-meter	neuter	0	0 ചതുരശ്ര മീറ്റർ	1	1 ചതുരശ്ര മീറ്റർ
+ml	accusative	byte	neuter	0	0 ബൈറ്റിനെ	1	1 ബൈറ്റിനെ
+ml	accusative	year-person	neuter	0	0 വർഷത്തെ	1	1 വർഷത്തെ
+ml	accusative	dot	-	0	0 ഡോട്ട്സ്	1	1 ഡോട്ട്
+ml	accusative	gigabyte-per-second	neuter	0	0 ഗിഗാബൈറ്റ് / സെക്കൻഡ്	1	1 ഗിഗാബൈറ്റ് / സെക്കൻഡ്
+ml	accusative	liter-per-megabyte	neuter	0	0 ലിറ്ററിനെ/മെഗാബൈറ്റ്	1	1 ലിറ്ററിനെ/മെഗാബൈറ്റ്
+ml	accusative	liter-per-pint-metric	neuter	0	0 ലിറ്ററിനെ/മെട്രിക് പൈന്റ്	1	1 ലിറ്ററിനെ/മെട്രിക് പൈന്റ്
+ml	dative	day	neuter	0	0 ദിവസത്തിന്	1	1 ദിവസത്തിന്
+ml	dative	hour	neuter	0	0 മണിക്കൂറിന്	1	1 മണിക്കൂറിന്
+ml	dative	kilometer	neuter	0	0 കിലോമീറ്റർ	1	1 കിലോമീറ്റർ
+ml	dative	kilometer-per-hour	neuter	0	0 കിലോമീറ്റർ/മണിക്കൂർ	1	1 കിലോമീറ്റർ/മണിക്കൂർ
+ml	dative	square-meter	neuter	0	0 ചതുരശ്ര മീറ്റർ	1	1 ചതുരശ്ര മീറ്റർ
+ml	dative	byte	neuter	0	0 ബൈറ്റിന്	1	1 ബൈറ്റിന്
+ml	dative	year-person	neuter	0	0 വർഷത്തിന്	1	1 വർഷത്തിന്
+ml	dative	dot	-	0	0 ഡോട്ട്സ്	1	1 ഡോട്ട്
+ml	dative	gigabyte-per-second	neuter	0	0 ഗിഗാബൈറ്റ് / സെക്കൻഡ്	1	1 ഗിഗാബൈറ്റ് / സെക്കൻഡ്
+ml	dative	liter-per-megabyte	neuter	0	0 ലിറ്ററിന്/മെഗാബൈറ്റ്	1	1 ലിറ്ററിന്/മെഗാബൈറ്റ്
+ml	dative	liter-per-pint-metric	neuter	0	0 ലിറ്ററിന്/മെട്രിക് പൈന്റ്	1	1 ലിറ്ററിന്/മെട്രിക് പൈന്റ്
+ml	genitive	day	neuter	0	0 ദിവസത്തിന്റെ	1	1 ദിവസത്തിന്റെ
+ml	genitive	hour	neuter	0	0 മണിക്കൂറിന്റെ	1	1 മണിക്കൂറിന്റെ
+ml	genitive	kilometer	neuter	0	0 കിലോമീറ്റർ	1	1 കിലോമീറ്റർ
+ml	genitive	kilometer-per-hour	neuter	0	0 കിലോമീറ്റർ/മണിക്കൂർ	1	1 കിലോമീറ്റർ/മണിക്കൂർ
+ml	genitive	square-meter	neuter	0	0 ചതുരശ്ര മീറ്റർ	1	1 ചതുരശ്ര മീറ്റർ
+ml	genitive	byte	neuter	0	0 ബൈറ്റിന്റെ	1	1 ബൈറ്റിന്റെ
+ml	genitive	year-person	neuter	0	0 വർഷത്തിന്റെ	1	1 വർഷത്തിന്റെ
+ml	genitive	dot	-	0	0 ഡോട്ട്സ്	1	1 ഡോട്ട്
+ml	genitive	gigabyte-per-second	neuter	0	0 ഗിഗാബൈറ്റ് / സെക്കൻഡ്	1	1 ഗിഗാബൈറ്റ് / സെക്കൻഡ്
+ml	genitive	liter-per-megabyte	neuter	0	0 ലിറ്ററിന്റെ/മെഗാബൈറ്റ്	1	1 ലിറ്ററിന്റെ/മെഗാബൈറ്റ്
+ml	genitive	liter-per-pint-metric	neuter	0	0 ലിറ്ററിന്റെ/മെട്രിക് പൈന്റ്	1	1 ലിറ്ററിന്റെ/മെട്രിക് പൈന്റ്
+ml	instrumental	day	neuter	0	0 ദിവസം കൊണ്ട്	1	1 ദിവസം കൊണ്ട്
+ml	instrumental	hour	neuter	0	0 മണിക്കൂർ കൊണ്ട്	1	1 മണിക്കൂർ കൊണ്ട്
+ml	instrumental	kilometer	neuter	0	0 കിലോമീറ്റർ	1	1 കിലോമീറ്റർ
+ml	instrumental	kilometer-per-hour	neuter	0	0 കിലോമീറ്റർ/മണിക്കൂർ	1	1 കിലോമീറ്റർ/മണിക്കൂർ
+ml	instrumental	square-meter	neuter	0	0 ചതുരശ്ര മീറ്റർ	1	1 ചതുരശ്ര മീറ്റർ
+ml	instrumental	byte	neuter	0	0 ബൈറ്റിനാൽ	1	1 ബൈറ്റിനാൽ
+ml	instrumental	year-person	neuter	0	0 വർഷം കൊണ്ട്	1	1 വർഷം കൊണ്ട്
+ml	instrumental	dot	-	0	0 ഡോട്ട്സ്	1	1 ഡോട്ട്
+ml	instrumental	gigabyte-per-second	neuter	0	0 ഗിഗാബൈറ്റ് / സെക്കൻഡ്	1	1 ഗിഗാബൈറ്റ് / സെക്കൻഡ്
+ml	instrumental	liter-per-megabyte	neuter	0	0 ലിറ്റർ കൊണ്ട്/മെഗാബൈറ്റ്	1	1 ലിറ്റർ കൊണ്ട്/മെഗാബൈറ്റ്
+ml	instrumental	liter-per-pint-metric	neuter	0	0 ലിറ്റർ കൊണ്ട്/മെട്രിക് പൈന്റ്	1	1 ലിറ്റർ കൊണ്ട്/മെട്രിക് പൈന്റ്
+ml	locative	day	neuter	0	0 ദിവസത്തിൽ	1	1 ദിവസത്തിൽ
+ml	locative	hour	neuter	0	0 മണിക്കൂറിൽ	1	1 മണിക്കൂറിൽ
+ml	locative	kilometer	neuter	0	0 കിലോമീറ്റർ	1	1 കിലോമീറ്റർ
+ml	locative	kilometer-per-hour	neuter	0	0 കിലോമീറ്റർ/മണിക്കൂർ	1	1 കിലോമീറ്റർ/മണിക്കൂർ
+ml	locative	square-meter	neuter	0	0 ചതുരശ്ര മീറ്റർ	1	1 ചതുരശ്ര മീറ്റർ
+ml	locative	byte	neuter	0	0 ബൈറ്റിൽ	1	1 ബൈറ്റിൽ
+ml	locative	year-person	neuter	0	0 വർഷത്തിൽ	1	1 വർഷത്തിൽ
+ml	locative	dot	-	0	0 ഡോട്ട്സ്	1	1 ഡോട്ട്
+ml	locative	gigabyte-per-second	neuter	0	0 ഗിഗാബൈറ്റ് / സെക്കൻഡ്	1	1 ഗിഗാബൈറ്റ് / സെക്കൻഡ്
+ml	locative	liter-per-megabyte	neuter	0	0 ലിറ്ററിൽ/മെഗാബൈറ്റ്	1	1 ലിറ്ററിൽ/മെഗാബൈറ്റ്
+ml	locative	liter-per-pint-metric	neuter	0	0 ലിറ്ററിൽ/മെട്രിക് പൈന്റ്	1	1 ലിറ്ററിൽ/മെട്രിക് പൈന്റ്
+ml	sociative	day	neuter	0	0 ദിവസത്തോട്	1	1 ദിവസത്തോട്
+ml	sociative	hour	neuter	0	0 മണിക്കൂറിനോട്	1	1 മണിക്കൂറിനോട്
+ml	sociative	kilometer	neuter	0	0 കിലോമീറ്റർ	1	1 കിലോമീറ്റർ
+ml	sociative	kilometer-per-hour	neuter	0	0 കിലോമീറ്റർ/മണിക്കൂർ	1	1 കിലോമീറ്റർ/മണിക്കൂർ
+ml	sociative	square-meter	neuter	0	0 ചതുരശ്ര മീറ്റർ	1	1 ചതുരശ്ര മീറ്റർ
+ml	sociative	byte	neuter	0	0 ബൈറ്റിനോട്	1	1 ബൈറ്റിനോട്
+ml	sociative	year-person	neuter	0	0 വർഷത്തോട്	1	1 വർഷത്തോട്
+ml	sociative	dot	-	0	0 ഡോട്ട്സ്	1	1 ഡോട്ട്
+ml	sociative	gigabyte-per-second	neuter	0	0 ഗിഗാബൈറ്റ് / സെക്കൻഡ്	1	1 ഗിഗാബൈറ്റ് / സെക്കൻഡ്
+ml	sociative	liter-per-megabyte	neuter	0	0 ലിറ്ററിനോട്/മെഗാബൈറ്റ്	1	1 ലിറ്ററിനോട്/മെഗാബൈറ്റ്
+ml	sociative	liter-per-pint-metric	neuter	0	0 ലിറ്ററിനോട്/മെട്രിക് പൈന്റ്	1	1 ലിറ്ററിനോട്/മെട്രിക് പൈന്റ്
+mr	nominative	day	masculine	0	० दिवस	1	१ दिवस
+mr	nominative	hour	masculine	0	० तास	1	१ तास
+mr	nominative	kilometer	neuter	0	० किलोमीटर	1	१ किलोमीटर
+mr	nominative	kilometer-per-hour	neuter	0	० किलोमीटर प्रति तास	1	१ किलोमीटर प्रति तास
+mr	nominative	square-meter	neuter	0	० चौरस मीटर	1	१ चौरस मीटर
+mr	nominative	byte	neuter	0	० बाइट	1	१ बाइट
+mr	nominative	year-person	neuter	0	० वर्षे	1	१ वर्ष
+mr	nominative	dot	-	0	० पि	1	१ पि
+mr	nominative	gigabyte-per-second	masculine	0	० गिगाबाइट प्रति सेकंद	1	१ गिगाबाइट प्रति सेकंद
+mr	nominative	liter-per-megabyte	neuter	0	० लीटर प्रति मेगाबाइट	1	१ लीटर प्रति मेगाबाइट
+mr	nominative	liter-per-pint-metric	neuter	0	० लीटर प्रति मेट्रिक पिंट	1	१ लीटर प्रति मेट्रिक पिंट
+mr	ablative	day	masculine	0	० दिवसांहून	1	१ दिवसाहून
+mr	ablative	hour	masculine	0	० तासांपासून	1	१ तासापासून
+mr	ablative	kilometer	neuter	0	० किलोमीटरपासून	1	१ किलोमीटरहून
+mr	ablative	kilometer-per-hour	neuter	0	० किलोमीटर प्रति तासांपासून	1	१ किलोमीटर प्रति तासपासून
+mr	ablative	square-meter	neuter	0	० चौरस मीटरपासून	1	१ चौरस मीटरहून
+mr	ablative	byte	neuter	0	० बाइटहून	1	१ बाइटपासून
+mr	ablative	year-person	neuter	0	० वर्षांपासून	1	१ वर्षापासून
+mr	ablative	dot	-	0	० पि	1	१ पि
+mr	ablative	gigabyte-per-second	masculine	0	० गिगाबाइटपासून प्रति सेकंद	1	१ गिगाबाइटहून प्रति सेकंद
+mr	ablative	liter-per-megabyte	neuter	0	० लीटरहून प्रति मेगाबाइट	1	१ लीटरपासून प्रति मेगाबाइट
+mr	ablative	liter-per-pint-metric	neuter	0	० लीटरहून प्रति मेट्रिक पिंट	1	१ लीटरपासून प्रति मेट्रिक पिंट
+mr	accusative	day	masculine	0	० दिवसांनी	1	१ दिवसास
+mr	accusative	hour	masculine	0	० तासांना	1	१ तासास
+mr	accusative	kilometer	neuter	0	० किलोमीटरना	1	१ किलोमीटरला
+mr	accusative	kilometer-per-hour	neuter	0	० किलोमीटर प्रति तासांनी	1	१ किलोमीटर प्रति तासाला
+mr	accusative	square-meter	neuter	0	० चौरस मीटरनी	1	१ चौरस मीटरला
+mr	accusative	byte	neuter	0	० बाइटना	1	१ बाइटला
+mr	accusative	year-person	neuter	0	० वर्षांना	1	१ वर्षास
+mr	accusative	dot	-	0	० पि	1	१ पि
+mr	accusative	gigabyte-per-second	masculine	0	० गिगाबाइटना प्रति सेकंद	1	१ गिगाबाइटला प्रति सेकंद
+mr	accusative	liter-per-megabyte	neuter	0	० लीटरना प्रति मेगाबाइट	1	१ लीटरला प्रति मेगाबाइट
+mr	accusative	liter-per-pint-metric	neuter	0	० लीटरना प्रति मेट्रिक पिंट	1	१ लीटरला प्रति मेट्रिक पिंट
+mr	dative	day	masculine	0	० दिवसांना	1	१ दिवसाने
+mr	dative	hour	masculine	0	० तासांसाठी	1	१ तासाला
+mr	dative	kilometer	neuter	0	० किलोमीटरना	1	१ किलोमीटरला
+mr	dative	kilometer-per-hour	neuter	0	० किलोमीटर प्रति तासासाठी	1	१ किलोमीटर प्रति तासाला
+mr	dative	square-meter	neuter	0	० चौरस मीटरसाठी	1	१ चौरस मीटरला
+mr	dative	byte	neuter	0	० बाइटसाठी	1	१ बाइटला
+mr	dative	year-person	neuter	0	० वर्षांसाठी	1	१ वर्षाला
+mr	dative	dot	-	0	० पि	1	१ पि
+mr	dative	gigabyte-per-second	masculine	0	० गिगाबाइटसाठी प्रति सेकंद	1	१ गिगाबाइटला प्रति सेकंद
+mr	dative	liter-per-megabyte	neuter	0	० लीटरसाठी प्रति मेगाबाइट	1	१ लीटरला प्रति मेगाबाइट
+mr	dative	liter-per-pint-metric	neuter	0	० लीटरसाठी प्रति मेट्रिक पिंट	1	१ लीटरला प्रति मेट्रिक पिंट
+mr	ergative	day	masculine	0	० दिवसांशी	1	१ दिवसाशी
+mr	ergative	hour	masculine	0	० तासांनी	1	१ तासाने
+mr	ergative	kilometer	neuter	0	० किलोमीटरनी	1	१ किलोमीटरने
+mr	ergative	kilometer-per-hour	neuter	0	० किलोमीटर प्रति तासांनी	1	१ किलोमीटर प्रति तासाने
+mr	ergative	square-meter	neuter	0	० चौरस मीटरनी	1	१ चौरस मीटरने
+mr	ergative	byte	neuter	0	० बाइटनी	1	१ बाइटने
+mr	ergative	year-person	neuter	0	० वर्षांनी	1	१ वर्षाने
+mr	ergative	dot	-	0	० पि	1	१ पि
+mr	ergative	gigabyte-per-second	masculine	0	० गिगाबाइटनी प्रति सेकंद	1	१ गिगाबाइटने प्रति सेकंद
+mr	ergative	liter-per-megabyte	neuter	0	० लीटरनी प्रति मेगाबाइट	1	१ लीटरने प्रति मेगाबाइट
+mr	ergative	liter-per-pint-metric	neuter	0	० लीटरनी प्रति मेट्रिक पिंट	1	१ लीटरने प्रति मेट्रिक पिंट
+mr	genitive	day	masculine	0	० दिवसांचे	1	१ दिवसाची
+mr	genitive	hour	masculine	0	० तासांचे	1	१ तासाचा
+mr	genitive	kilometer	neuter	0	० किलोमीटरचे	1	१ किलोमीटरचा
+mr	genitive	kilometer-per-hour	neuter	0	० किलोमीटर प्रति तासांचा	1	१ किलोमीटर प्रति तासाचा
+mr	genitive	square-meter	neuter	0	० चौरस मीटरचे	1	१ चौरस मीटरचा
+mr	genitive	byte	neuter	0	० बाइटचे	1	१ बाइटचा
+mr	genitive	year-person	neuter	0	० वर्षांचे	1	१ वर्षाचा
+mr	genitive	dot	-	0	० पि	1	१ पि
+mr	genitive	gigabyte-per-second	masculine	0	० गिगाबाइटचे प्रति सेकंद	1	१ गिगाबाइटचा प्रति सेकंद
+mr	genitive	liter-per-megabyte	neuter	0	० लीटरचे प्रति मेगाबाइट	1	१ लीटरचा प्रति मेगाबाइट
+mr	genitive	liter-per-pint-metric	neuter	0	० लीटरचे प्रति मेट्रिक पिंट	1	१ लीटरचा प्रति मेट्रिक पिंट
+mr	locative	day	masculine	0	० दिवसांच्या	1	१ दिवसा
+mr	locative	hour	masculine	0	० तासांचा	1	१ तासाशी
+mr	locative	kilometer	neuter	0	० किलोमीटरमध्ये	1	१ किलोमीटरमध्ये
+mr	locative	kilometer-per-hour	neuter	0	० किलोमीटर प्रति तासात	1	१ किलोमीटर प्रति तासात
+mr	locative	square-meter	neuter	0	० चौरस मीटरमध्ये	1	१ चौरस मीटरमध्ये
+mr	locative	byte	neuter	0	० बाइटचा	1	१ बाइटशी
+mr	locative	year-person	neuter	0	० वर्षांचा	1	१ वर्षाशी
+mr	locative	dot	-	0	० पि	1	१ पि
+mr	locative	gigabyte-per-second	masculine	0	० गिगाबाइटमध्ये प्रति सेकंद	1	१ गिगाबाइटमध्ये प्रति सेकंद
+mr	locative	liter-per-megabyte	neuter	0	० लीटरचा प्रति मेगाबाइट	1	१ लीटरशी प्रति मेगाबाइट
+mr	locative	liter-per-pint-metric	neuter	0	० लीटरचा प्रति मेट्रिक पिंट	1	१ लीटरशी प्रति मेट्रिक पिंट
+mr	oblique	day	masculine	0	० दिवस	1	१ दिवस
+mr	oblique	hour	masculine	0	० तास	1	१ तास
+mr	oblique	kilometer	neuter	0	० किलोमीटर	1	१ किलोमीटर
+mr	oblique	kilometer-per-hour	neuter	0	० किलोमीटर प्रति तास	1	१ किलोमीटर प्रति तास
+mr	oblique	square-meter	neuter	0	० चौरस मीटर	1	१ चौरस मीटर
+mr	oblique	byte	neuter	0	० बाइट	1	१ बाइट
+mr	oblique	year-person	neuter	0	० वर्षे	1	१ वर्ष
+mr	oblique	dot	-	0	० पि	1	१ पि
+mr	oblique	gigabyte-per-second	masculine	0	० गिगाबाइट प्रति सेकंद	1	१ गिगाबाइट प्रति सेकंद
+mr	oblique	liter-per-megabyte	neuter	0	० लीटर प्रति मेगाबाइट	1	१ लीटर प्रति मेगाबाइट
+mr	oblique	liter-per-pint-metric	neuter	0	० लीटर प्रति मेट्रिक पिंट	1	१ लीटर प्रति मेट्रिक पिंट
+nb	nominative	day	neuter	0	0 døgn	1	1 døgn
+nb	nominative	hour	masculine	0	0 timer	1	1 time
+nb	nominative	kilometer	masculine	0	0 kilometer	1	1 kilometer
+nb	nominative	kilometer-per-hour	masculine	0	0 kilometer per time	1	1 kilometer per time
+nb	nominative	square-meter	masculine	0	0 kvadratmeter	1	1 kvadratmeter
+nb	nominative	byte	masculine	0	0 byte	1	1 byte
+nb	nominative	year-person	neuter	0	0 år	1	1 år
+nb	nominative	dot	-	0	0 punkter	1	1 punkt
+nb	nominative	gigabyte-per-second	masculine	0	0 gigabyte per sekund	1	1 gigabyte per sekund
+nb	nominative	liter-per-megabyte	masculine	0	0 liter per megabyte	1	1 liter per megabyte
+nb	nominative	liter-per-pint-metric	masculine	0	0 liter per metrisk pint	1	1 liter per metrisk pint
+nb	genitive	day	neuter	0	0 døgns	1	1 døgns
+nb	genitive	hour	masculine	0	0 timers	1	1 times
+nb	genitive	kilometer	masculine	0	0 kilometers	1	1 kilometers
+nb	genitive	kilometer-per-hour	masculine	0	0 kilometer per times	1	1 kilometer per times
+nb	genitive	square-meter	masculine	0	0 kvadratmeters	1	1 kvadratmeters
+nb	genitive	byte	masculine	0	0 bytes	1	1 bytes
+nb	genitive	year-person	neuter	0	0 års	1	1 års
+nb	genitive	dot	-	0	0 punkter	1	1 punkt
+nb	genitive	gigabyte-per-second	masculine	0	0 gigabytes per sekund	1	1 gigabytes per sekund
+nb	genitive	liter-per-megabyte	masculine	0	0 liters per megabyte	1	1 liters per megabyte
+nb	genitive	liter-per-pint-metric	masculine	0	0 liters per metrisk pint	1	1 liters per metrisk pint
+nn	nominative	day	neuter	0	0 døgn	1	1 døgn
+nn	nominative	hour	masculine	0	0 timar	1	1 time
+nn	nominative	kilometer	masculine	0	0 kilometer	1	1 kilometer
+nn	nominative	kilometer-per-hour	masculine	0	0 kilometer per time	1	1 kilometer per time
+nn	nominative	square-meter	masculine	0	0 kvadratmeter	1	1 kvadratmeter
+nn	nominative	byte	masculine	0	0 byte	1	1 byte
+nn	nominative	year-person	neuter	0	0 år	1	1 år
+nn	nominative	dot	-	0	0 punkt	1	1 punkt
+nn	nominative	gigabyte-per-second	masculine	0	0 gigabyte per sekund	1	1 gigabyte per sekund
+nn	nominative	liter-per-megabyte	masculine	0	0 liter per megabyte	1	1 liter per megabyte
+nn	nominative	liter-per-pint-metric	masculine	0	0 liter per metrisk pint	1	1 liter per metrisk pint
+nn	genitive	day	neuter	0	0 døgns	1	1 døgns
+nn	genitive	hour	masculine	0	0 timars	1	1 times
+nn	genitive	kilometer	masculine	0	0 kilometers	1	1 kilometers
+nn	genitive	kilometer-per-hour	masculine	0	0 kilometer per times	1	1 kilometer per times
+nn	genitive	square-meter	masculine	0	0 kvadratmeters	1	1 kvadratmeters
+nn	genitive	byte	masculine	0	0 bytes	1	1 bytes
+nn	genitive	year-person	neuter	0	0 års	1	1 års
+nn	genitive	dot	-	0	0 punkt	1	1 punkt
+nn	genitive	gigabyte-per-second	masculine	0	0 gigabytes per sekund	1	1 gigabytes per sekund
+nn	genitive	liter-per-megabyte	masculine	0	0 liters per megabyte	1	1 liters per megabyte
+nn	genitive	liter-per-pint-metric	masculine	0	0 liters per metrisk pint	1	1 liters per metrisk pint
+no	nominative	day	neuter	0	0 døgn	1	1 døgn
+no	nominative	hour	masculine	0	0 timer	1	1 time
+no	nominative	kilometer	masculine	0	0 kilometer	1	1 kilometer
+no	nominative	kilometer-per-hour	masculine	0	0 kilometer per time	1	1 kilometer per time
+no	nominative	square-meter	masculine	0	0 kvadratmeter	1	1 kvadratmeter
+no	nominative	byte	masculine	0	0 byte	1	1 byte
+no	nominative	year-person	neuter	0	0 år	1	1 år
+no	nominative	dot	-	0	0 punkter	1	1 punkt
+no	nominative	gigabyte-per-second	masculine	0	0 gigabyte per sekund	1	1 gigabyte per sekund
+no	nominative	liter-per-megabyte	masculine	0	0 liter per megabyte	1	1 liter per megabyte
+no	nominative	liter-per-pint-metric	masculine	0	0 liter per metrisk pint	1	1 liter per metrisk pint
+no	genitive	day	neuter	0	0 døgns	1	1 døgns
+no	genitive	hour	masculine	0	0 timers	1	1 times
+no	genitive	kilometer	masculine	0	0 kilometers	1	1 kilometers
+no	genitive	kilometer-per-hour	masculine	0	0 kilometer per times	1	1 kilometer per times
+no	genitive	square-meter	masculine	0	0 kvadratmeters	1	1 kvadratmeters
+no	genitive	byte	masculine	0	0 bytes	1	1 bytes
+no	genitive	year-person	neuter	0	0 års	1	1 års
+no	genitive	dot	-	0	0 punkter	1	1 punkt
+no	genitive	gigabyte-per-second	masculine	0	0 gigabytes per sekund	1	1 gigabytes per sekund
+no	genitive	liter-per-megabyte	masculine	0	0 liters per megabyte	1	1 liters per megabyte
+no	genitive	liter-per-pint-metric	masculine	0	0 liters per metrisk pint	1	1 liters per metrisk pint
+pa	nominative	day	masculine	0	0 ਦਿਨ	2	2 ਦਿਨ
+pa	nominative	hour	masculine	0	0 ਘੰਟਾ	2	2 ਘੰਟੇ
+pa	nominative	kilometer	masculine	0	0 ਕਿਲੋਮੀਟਰ	2	2 ਕਿਲੋਮੀਟਰ
+pa	nominative	kilometer-per-hour	masculine	0	0 ਕਿਲੋਮੀਟਰ ਪ੍ਰਤਿ ਘੰਟਾ	2	2 ਕਿਲੋਮੀਟਰ ਪ੍ਰਤਿ ਘੰਟਾ
+pa	nominative	square-meter	masculine	0	0 ਵਰਗ ਮੀਟਰ	2	2 ਵਰਗ ਮੀਟਰ
+pa	nominative	byte	feminine	0	0 ਬਾਇਟ	2	2 ਬਾਇਟ
+pa	nominative	year-person	masculine	0	0 ਸਾਲ	2	2 ਸਾਲ
+pa	nominative	dot	-	0	0 ਡਾਟ	2	2 ਡਾਟਸ
+pa	nominative	gigabyte-per-second	feminine	0	0 ਗੀਗਾਬਾਇਟ ਪ੍ਰਤਿ ਸਕਿੰਟ	2	2 ਗੀਗਾਬਾਇਟ ਪ੍ਰਤਿ ਸਕਿੰਟ
+pa	nominative	liter-per-megabyte	masculine	0	0 ਲਿਟਰ ਪ੍ਰਤੀ ਮੈਗਾਬਾਇਟ	2	2 ਲਿਟਰ ਪ੍ਰਤੀ ਮੈਗਾਬਾਇਟ
+pa	nominative	liter-per-pint-metric	masculine	0	0 ਲਿਟਰ ਪ੍ਰਤੀ ਮੀਟਰਿਕ ਪਿੰਟ	2	2 ਲਿਟਰ ਪ੍ਰਤੀ ਮੀਟਰਿਕ ਪਿੰਟ
+pa	oblique	day	masculine	0	0 ਦਿਨ	2	2 ਦਿਨ
+pa	oblique	hour	masculine	0	0 ਘੰਟੇ	2	2 ਘੰਟਿਆਂ
+pa	oblique	kilometer	masculine	0	0 ਕਿਲੋਮੀਟਰ	2	2 ਕਿਲੋਮੀਟਰ
+pa	oblique	kilometer-per-hour	masculine	0	0 ਕਿਲੋਮੀਟਰ ਪ੍ਰਤਿ ਘੰਟੇ	2	2 ਕਿਲੋਮੀਟਰ ਪ੍ਰਤਿ ਘੰਟੇ
+pa	oblique	square-meter	masculine	0	0 ਵਰਗ ਮੀਟਰ	2	2 ਵਰਗ ਮੀਟਰ
+pa	oblique	byte	feminine	0	0 ਬਾਇਟ	2	2 ਬਾਇਟ
+pa	oblique	year-person	masculine	0	0 ਸਾਲ	2	2 ਸਾਲਾਂ
+pa	oblique	dot	-	0	0 ਡਾਟ	2	2 ਡਾਟਸ
+pa	oblique	gigabyte-per-second	feminine	0	0 ਗੀਗਾਬਾਇਟ ਪ੍ਰਤਿ ਸਕਿੰਟ	2	2 ਗੀਗਾਬਾਇਟ ਪ੍ਰਤਿ ਸਕਿੰਟ
+pa	oblique	liter-per-megabyte	masculine	0	0 ਲਿਟਰ ਪ੍ਰਤੀ ਮੈਗਾਬਾਇਟ	2	2 ਲਿਟਰ ਪ੍ਰਤੀ ਮੈਗਾਬਾਇਟ
+pa	oblique	liter-per-pint-metric	masculine	0	0 ਲਿਟਰ ਪ੍ਰਤੀ ਮੀਟਰਿਕ ਪਿੰਟ	2	2 ਲਿਟਰ ਪ੍ਰਤੀ ਮੀਟਰਿਕ ਪਿੰਟ
+pl	nominative	day	inanimate	0	0 dni	1	1 dzień	1.5	1,5 dnia	2	2 dni
+pl	nominative	hour	feminine	0	0 godzin	1	1 godzina	1.5	1,5 godziny	2	2 godziny
+pl	nominative	kilometer	inanimate	0	0 kilometrów	1	1 kilometr	1.5	1,5 kilometra	2	2 kilometry
+pl	nominative	kilometer-per-hour	inanimate	0	0 kilometrów na godzinę	1	1 kilometr na godzinę	1.5	1,5 kilometra na godzinę	2	2 kilometry na godzinę
+pl	nominative	square-meter	inanimate	0	0 metrów kwadratowych	1	1 metr kwadratowy	1.5	1,5 metra kwadratowego	2	2 metry kwadratowe
+pl	nominative	byte	inanimate	0	0 bajtów	1	1 bajt	1.5	1,5 bajta	2	2 bajty
+pl	nominative	year-person	inanimate	0	0 lat	1	1 rok	1.5	1,5 roku	2	2 lata
+pl	nominative	dot	-	0	0 px	1	1 px	1.5	1,5 px	2	2 px
+pl	nominative	gigabyte-per-second	inanimate	0	0 gigabajtów na sekundę	1	1 gigabajt na sekundę	1.5	1,5 gigabajta na sekundę	2	2 gigabajty na sekundę
+pl	nominative	liter-per-megabyte	inanimate	0	0 litrów na megabajt	1	1 litr na megabajt	1.5	1,5 litra na megabajt	2	2 litry na megabajt
+pl	nominative	liter-per-pint-metric	inanimate	0	0 litrów na półkwarta metryczna	1	1 litr na półkwarta metryczna	1.5	1,5 litra na półkwarta metryczna	2	2 litry na półkwarta metryczna
+pl	accusative	day	inanimate	0	0 dni	1	1 dzień	1.5	1,5 dnia	2	2 dni
+pl	accusative	hour	feminine	0	0 godzin	1	1 godzinę	1.5	1,5 godziny	2	2 godziny
+pl	accusative	kilometer	inanimate	0	0 kilometrów	1	1 kilometr	1.5	1,5 kilometra	2	2 kilometry
+pl	accusative	kilometer-per-hour	inanimate	0	0 kilometrów na godzinę	1	1 kilometr na godzinę	1.5	1,5 kilometra na godzinę	2	2 kilometry na godzinę
+pl	accusative	square-meter	inanimate	0	0 metrów kwadratowych	1	1 metr kwadratowy	1.5	1,5 metra kwadratowego	2	2 metry kwadratowe
+pl	accusative	byte	inanimate	0	0 bajtów	1	1 bajt	1.5	1,5 bajta	2	2 bajty
+pl	accusative	year-person	inanimate	0	0 lat	1	1 rok	1.5	1,5 roku	2	2 lata
+pl	accusative	dot	-	0	0 px	1	1 px	1.5	1,5 px	2	2 px
+pl	accusative	gigabyte-per-second	inanimate	0	0 gigabajtów na sekundę	1	1 gigabajt na sekundę	1.5	1,5 gigabajta na sekundę	2	2 gigabajty na sekundę
+pl	accusative	liter-per-megabyte	inanimate	0	0 litrów na megabajt	1	1 litr na megabajt	1.5	1,5 litra na megabajt	2	2 litry na megabajt
+pl	accusative	liter-per-pint-metric	inanimate	0	0 litrów na półkwarta metryczna	1	1 litr na półkwarta metryczna	1.5	1,5 litra na półkwarta metryczna	2	2 litry na półkwarta metryczna
+pl	dative	day	inanimate	0	0 dniom	1	1 dniowi	1.5	1,5 dnia	2	2 dniom
+pl	dative	hour	feminine	0	0 godzinom	1	1 godzinie	1.5	1,5 godziny	2	2 godzinom
+pl	dative	kilometer	inanimate	0	0 kilometrom	1	1 kilometrowi	1.5	1,5 kilometra	2	2 kilometrom
+pl	dative	kilometer-per-hour	inanimate	0	0 kilometrom na godzinę	1	1 kilometrowi na godzinę	1.5	1,5 kilometra na godzinę	2	2 kilometrom na godzinę
+pl	dative	square-meter	inanimate	0	0 metrów kwadratowych	1	1 metr kwadratowy	1.5	1,5 metra kwadratowego	2	2 metry kwadratowe
+pl	dative	byte	inanimate	0	0 bajtów	1	1 bajt	1.5	1,5 bajta	2	2 bajty
+pl	dative	year-person	inanimate	0	0 latom	1	1 rokowi	1.5	1,5 roku	2	2 latom
+pl	dative	dot	-	0	0 px	1	1 px	1.5	1,5 px	2	2 px
+pl	dative	gigabyte-per-second	inanimate	0	0 gigabajtów na sekundę	1	1 gigabajt na sekundę	1.5	1,5 gigabajta na sekundę	2	2 gigabajty na sekundę
+pl	dative	liter-per-megabyte	inanimate	0	0 litrom na megabajt	1	1 litrowi na megabajt	1.5	1,5 litra na megabajt	2	2 litrom na megabajt
+pl	dative	liter-per-pint-metric	inanimate	0	0 litrom na półkwarta metryczna	1	1 litrowi na półkwarta metryczna	1.5	1,5 litra na półkwarta metryczna	2	2 litrom na półkwarta metryczna
+pl	genitive	day	inanimate	0	0 dni	1	1 dnia	1.5	1,5 dnia	2	2 dni
+pl	genitive	hour	feminine	0	0 godzin	1	1 godziny	1.5	1,5 godziny	2	2 godzin
+pl	genitive	kilometer	inanimate	0	0 kilometrów	1	1 kilometra	1.5	1,5 kilometra	2	2 kilometrów
+pl	genitive	kilometer-per-hour	inanimate	0	0 kilometrów na godzinę	1	1 kilometra na godzinę	1.5	1,5 kilometra na godzinę	2	2 kilometrów na godzinę
+pl	genitive	square-meter	inanimate	0	0 metrów kwadratowych	1	1 metra kwadratowego	1.5	1,5 metra kwadratowego	2	2 metrów kwadratowych
+pl	genitive	byte	inanimate	0	0 bajtów	1	1 bajta	1.5	1,5 bajta	2	2 bajtów
+pl	genitive	year-person	inanimate	0	0 lat	1	1 roku	1.5	1,5 roku	2	2 lat
+pl	genitive	dot	-	0	0 px	1	1 px	1.5	1,5 px	2	2 px
+pl	genitive	gigabyte-per-second	inanimate	0	0 gigabajtów na sekundę	1	1 gigabajta na sekundę	1.5	1,5 gigabajta na sekundę	2	2 gigabajtów na sekundę
+pl	genitive	liter-per-megabyte	inanimate	0	0 litrów na megabajt	1	1 litra na megabajt	1.5	1,5 litra na megabajt	2	2 litrów na megabajt
+pl	genitive	liter-per-pint-metric	inanimate	0	0 litrów na półkwarta metryczna	1	1 litra na półkwarta metryczna	1.5	1,5 litra na półkwarta metryczna	2	2 litrów na półkwarta metryczna
+pl	instrumental	day	inanimate	0	0 dniami	1	1 dniem	1.5	1,5 dnia	2	2 dniami
+pl	instrumental	hour	feminine	0	0 godzinami	1	1 godziną	1.5	1,5 godziny	2	2 godzinami
+pl	instrumental	kilometer	inanimate	0	0 kilometrami	1	1 kilomentrem	1.5	1,5 kilometra	2	2 kilometrami
+pl	instrumental	kilometer-per-hour	inanimate	0	0 kilometrami na godzinę	1	1 kilometrem na godzinę	1.5	1,5 kilometra na godzinę	2	2 kilometrami na godzinę
+pl	instrumental	square-meter	inanimate	0	0 metrów kwadratowych	1	1 metr kwadratowy	1.5	1,5 metra kwadratowego	2	2 metry kwadratowe
+pl	instrumental	byte	inanimate	0	0 bajtów	1	1 bajt	1.5	1,5 bajta	2	2 bajty
+pl	instrumental	year-person	inanimate	0	0 latami	1	1 rokiem	1.5	1,5 roku	2	2 latami
+pl	instrumental	dot	-	0	0 px	1	1 px	1.5	1,5 px	2	2 px
+pl	instrumental	gigabyte-per-second	inanimate	0	0 gigabajtów na sekundę	1	1 gigabajt na sekundę	1.5	1,5 gigabajta na sekundę	2	2 gigabajty na sekundę
+pl	instrumental	liter-per-megabyte	inanimate	0	0 litrami na megabajt	1	1 litrem na megabajt	1.5	1,5 litra na megabajt	2	2 litrami na megabajt
+pl	instrumental	liter-per-pint-metric	inanimate	0	0 litrami na półkwarta metryczna	1	1 litrem na półkwarta metryczna	1.5	1,5 litra na półkwarta metryczna	2	2 litrami na półkwarta metryczna
+pl	locative	day	inanimate	0	0 dniach	1	1 dniu	1.5	1,5 dnia	2	2 dniach
+pl	locative	hour	feminine	0	0 godzinach	1	1 godzinie	1.5	1,5 godziny	2	2 godzinach
+pl	locative	kilometer	inanimate	0	0 kilometrach	1	1 kilometrze	1.5	1,5 kilometra	2	2 kilometrach
+pl	locative	kilometer-per-hour	inanimate	0	0 kilometrach na godzinę	1	1 kilometrze na godzinę	1.5	1,5 kilometra na godzinę	2	2 kilometrach na godzinę
+pl	locative	square-meter	inanimate	0	0 metrów kwadratowych	1	1 metr kwadratowy	1.5	1,5 metra kwadratowego	2	2 metry kwadratowe
+pl	locative	byte	inanimate	0	0 bajtów	1	1 bajt	1.5	1,5 bajta	2	2 bajty
+pl	locative	year-person	inanimate	0	0 latach	1	1 roku	1.5	1,5 roku	2	2 latach
+pl	locative	dot	-	0	0 px	1	1 px	1.5	1,5 px	2	2 px
+pl	locative	gigabyte-per-second	inanimate	0	0 gigabajtów na sekundę	1	1 gigabajt na sekundę	1.5	1,5 gigabajta na sekundę	2	2 gigabajty na sekundę
+pl	locative	liter-per-megabyte	inanimate	0	0 litrach na megabajt	1	1 litrze na megabajt	1.5	1,5 litra na megabajt	2	2 litrach na megabajt
+pl	locative	liter-per-pint-metric	inanimate	0	0 litrach na półkwarta metryczna	1	1 litrze na półkwarta metryczna	1.5	1,5 litra na półkwarta metryczna	2	2 litrach na półkwarta metryczna
+pl	vocative	day	inanimate	0	0 dni	1	1 dniu	1.5	1,5 dnia	2	2 dni
+pl	vocative	hour	feminine	0	0 godzin	1	1 godzino	1.5	1,5 godziny	2	2 godziny
+pl	vocative	kilometer	inanimate	0	0 kilometrów	1	1 kilometrze	1.5	1,5 kilometra	2	2 kilometry
+pl	vocative	kilometer-per-hour	inanimate	0	0 kilometrów na godzinę	1	1 kilometrze na godzinę	1.5	1,5 kilometra na godzinę	2	2 kilometry na godzinę
+pl	vocative	square-meter	inanimate	0	0 metrów kwadratowych	1	1 metr kwadratowy	1.5	1,5 metra kwadratowego	2	2 metry kwadratowe
+pl	vocative	byte	inanimate	0	0 bajtów	1	1 bajt	1.5	1,5 bajta	2	2 bajty
+pl	vocative	year-person	inanimate	0	0 lat	1	1 roku	1.5	1,5 roku	2	2 lata
+pl	vocative	dot	-	0	0 px	1	1 px	1.5	1,5 px	2	2 px
+pl	vocative	gigabyte-per-second	inanimate	0	0 gigabajtów na sekundę	1	1 gigabajt na sekundę	1.5	1,5 gigabajta na sekundę	2	2 gigabajty na sekundę
+pl	vocative	liter-per-megabyte	inanimate	0	0 litrów na megabajt	1	1 litrze na megabajt	1.5	1,5 litra na megabajt	2	2 litry na megabajt
+pl	vocative	liter-per-pint-metric	inanimate	0	0 litrów na półkwarta metryczna	1	1 litrze na półkwarta metryczna	1.5	1,5 litra na półkwarta metryczna	2	2 litry na półkwarta metryczna
+ro	nominative	day	feminine	0	0 zile	1	1 zi	21	21 de zile
+ro	nominative	hour	feminine	0	0 ore	1	1 oră	21	21 de ore
+ro	nominative	kilometer	masculine	0	0 kilometri	1	1 kilometru	21	21 de kilometri
+ro	nominative	kilometer-per-hour	masculine	0	0 kilometri pe oră	1	1 kilometru pe oră	21	21 de kilometri pe oră
+ro	nominative	square-meter	masculine	0	0 metri pătrați	1	1 metru pătrat	21	21 de metri pătrați
+ro	nominative	byte	masculine	0	0 byți	1	1 byte	21	21 de byți
+ro	nominative	year-person	masculine	0	0 ani	1	1 an	21	21 de ani
+ro	nominative	dot	-	0	0 puncte	1	1 punct	21	21 de puncte
+ro	nominative	gigabyte-per-second	masculine	0	0 gigabyți pe secundă	1	1 gigabyte pe secundă	21	21 de gigabyți pe secundă
+ro	nominative	liter-per-megabyte	masculine	0	0 litri pe megabyte	1	1 litru pe megabyte	21	21 de litri pe megabyte
+ro	nominative	liter-per-pint-metric	masculine	0	0 litri pe pintă metrică	1	1 litru pe pintă metrică	21	21 de litri pe pintă metrică
+ro	genitive	day	feminine	0	0 zile	1	unei zile	21	21 de zile
+ro	genitive	hour	feminine	0	0 ore	1	unei ore	21	21 de ore
+ro	genitive	kilometer	masculine	0	0 kilometri	1	unui kilometru	21	21 de kilometri
+ro	genitive	kilometer-per-hour	masculine	0	0 kilometri pe oră	1	unui kilometru pe oră	21	21 de kilometri pe oră
+ro	genitive	square-meter	masculine	0	0 metri pătrați	1	unui metru pătrat	21	21 de metri pătrați
+ro	genitive	byte	masculine	0	0 byți	1	unui byte	21	21 de byți
+ro	genitive	year-person	masculine	0	0 ani	1	unui an	21	21 de ani
+ro	genitive	dot	-	0	0 puncte	1	1 punct	21	21 de puncte
+ro	genitive	gigabyte-per-second	masculine	0	0 gigabyți pe secundă	1	unui gigabyte pe secundă	21	21 de gigabyți pe secundă
+ro	genitive	liter-per-megabyte	masculine	0	0 litri pe megabyte	1	unui litru pe megabyte	21	21 de litri pe megabyte
+ro	genitive	liter-per-pint-metric	masculine	0	0 litri pe pintă metrică	1	unui litru pe pintă metrică	21	21 de litri pe pintă metrică
+ru	nominative	day	masculine	0	0 дней	1	1 день	1.5	1,5 дня	2	2 дня
+ru	nominative	hour	masculine	0	0 часов	1	1 час	1.5	1,5 часа	2	2 часа
+ru	nominative	kilometer	masculine	0	0 километров	1	1 километр	1.5	1,5 километра	2	2 километра
+ru	nominative	kilometer-per-hour	masculine	0	0 километров в час	1	1 километр в час	1.5	1,5 километра в час	2	2 километра в час
+ru	nominative	square-meter	masculine	0	0 квадратных метров	1	1 квадратный метр	1.5	1,5 квадратного метра	2	2 квадратных метра
+ru	nominative	byte	masculine	0	0 байт	1	1 байт	1.5	1,5 байта	2	2 байта
+ru	nominative	year-person	masculine	0	0 лет	1	1 год	1.5	1,5 года	2	2 года
+ru	nominative	dot	-	0	0 точек	1	1 точка	1.5	1,5 точки	2	2 точки
+ru	nominative	gigabyte-per-second	masculine	0	0 гигабайт в секунду	1	1 гигабайт в секунду	1.5	1,5 гигабайта в секунду	2	2 гигабайта в секунду
+ru	nominative	liter-per-megabyte	masculine	0	0 литров/мегабайт	1	1 литр/мегабайт	1.5	1,5 литра/мегабайт	2	2 литра/мегабайт
+ru	nominative	liter-per-pint-metric	masculine	0	0 литров/метрическая пинта	1	1 литр/метрическая пинта	1.5	1,5 литра/метрическая пинта	2	2 литра/метрическая пинта
+ru	accusative	day	masculine	0	0 дней	1	1 день	1.5	1,5 дня	2	2 дня
+ru	accusative	hour	masculine	0	0 часов	1	1 час	1.5	1,5 часа	2	2 часа
+ru	accusative	kilometer	masculine	0	0 километров	1	1 километр	1.5	1,5 километра	2	2 километра
+ru	accusative	kilometer-per-hour	masculine	0	0 километров в час	1	1 километр в час	1.5	1,5 километра в час	2	2 километра в час
+ru	accusative	square-meter	masculine	0	0 квадратных метров	1	1 квадратный метр	1.5	1,5 квадратного метра	2	2 квадратных метра
+ru	accusative	byte	masculine	0	0 байт	1	1 байт	1.5	1,5 байта	2	2 байта
+ru	accusative	year-person	masculine	0	0 лет	1	1 год	1.5	1,5 года	2	2 года
+ru	accusative	dot	-	0	0 точек	1	1 точка	1.5	1,5 точки	2	2 точки
+ru	accusative	gigabyte-per-second	masculine	0	0 гигабайт в секунду	1	1 гигабайт в секунду	1.5	1,5 гигабайта в секунду	2	2 гигабайта в секунду
+ru	accusative	liter-per-megabyte	masculine	0	0 литров/мегабайт	1	1 литр/мегабайт	1.5	1,5 литра/мегабайт	2	2 литра/мегабайт
+ru	accusative	liter-per-pint-metric	masculine	0	0 литров/метрическая пинта	1	1 литр/метрическая пинта	1.5	1,5 литра/метрическая пинта	2	2 литра/метрическая пинта
+ru	dative	day	masculine	0	0 дням	1	1 дню	1.5	1,5 дня	2	2 дням
+ru	dative	hour	masculine	0	0 часам	1	1 часу	1.5	1,5 часа	2	2 часам
+ru	dative	kilometer	masculine	0	0 километрам	1	1 километру	1.5	1,5 километра	2	2 километрам
+ru	dative	kilometer-per-hour	masculine	0	0 километрам в час	1	1 километру в час	1.5	1,5 километра в час	2	2 километрам в час
+ru	dative	square-meter	masculine	0	0 квадратным метрам	1	1 квадратному метру	1.5	1,5 квадратного метра	2	2 квадратным метрам
+ru	dative	byte	masculine	0	0 байтам	1	1 байту	1.5	1,5 байта	2	2 байтам
+ru	dative	year-person	masculine	0	0 годам	1	1 году	1.5	1,5 года	2	2 годам
+ru	dative	dot	-	0	0 точек	1	1 точка	1.5	1,5 точки	2	2 точки
+ru	dative	gigabyte-per-second	masculine	0	0 гигабайтам в секунду	1	1 гигабайту в секунду	1.5	1,5 гигабайта в секунду	2	2 гигабайтам в секунду
+ru	dative	liter-per-megabyte	masculine	0	0 литрам/мегабайт	1	1 литру/мегабайт	1.5	1,5 литра/мегабайт	2	2 литрам/мегабайт
+ru	dative	liter-per-pint-metric	masculine	0	0 литрам/метрическая пинта	1	1 литру/метрическая пинта	1.5	1,5 литра/метрическая пинта	2	2 литрам/метрическая пинта
+ru	genitive	day	masculine	0	0 дней	1	1 дня	1.5	1,5 дня	2	2 дней
+ru	genitive	hour	masculine	0	0 часов	1	1 часа	1.5	1,5 часа	2	2 часов
+ru	genitive	kilometer	masculine	0	0 километров	1	1 километра	1.5	1,5 километра	2	2 километров
+ru	genitive	kilometer-per-hour	masculine	0	0 километров в час	1	1 километра в час	1.5	1,5 километра в час	2	2 километров в час
+ru	genitive	square-meter	masculine	0	0 квадратных метров	1	1 квадратного метра	1.5	1,5 квадратного метра	2	2 квадратных метров
+ru	genitive	byte	masculine	0	0 байт	1	1 байта	1.5	1,5 байта	2	2 байт
+ru	genitive	year-person	masculine	0	0 лет	1	1 года	1.5	1,5 года	2	2 лет
+ru	genitive	dot	-	0	0 точек	1	1 точка	1.5	1,5 точки	2	2 точки
+ru	genitive	gigabyte-per-second	masculine	0	0 гигабайт в секунду	1	1 гигабайта в секунду	1.5	1,5 гигабайта в секунду	2	2 гигабайт в секунду
+ru	genitive	liter-per-megabyte	masculine	0	0 литров/мегабайт	1	1 литра/мегабайт	1.5	1,5 литра/мегабайт	2	2 литров/мегабайт
+ru	genitive	liter-per-pint-metric	masculine	0	0 литров/метрическая пинта	1	1 литра/метрическая пинта	1.5	1,5 литра/метрическая пинта	2	2 литров/метрическая пинта
+ru	instrumental	day	masculine	0	0 днями	1	1 днём	1.5	1,5 дня	2	2 днями
+ru	instrumental	hour	masculine	0	0 часами	1	1 часом	1.5	1,5 часа	2	2 часами
+ru	instrumental	kilometer	masculine	0	0 километрами	1	1 километром	1.5	1,5 километра	2	2 километрами
+ru	instrumental	kilometer-per-hour	masculine	0	0 километрами в час	1	1 километром в час	1.5	1,5 километра в час	2	2 километрами в час
+ru	instrumental	square-meter	masculine	0	0 квадратными метрами	1	1 квадратным метром	1.5	1,5 квадратного метра	2	2 квадратными метрами
+ru	instrumental	byte	masculine	0	0 байтами	1	1 байтом	1.5	1,5 байта	2	2 байтами
+ru	instrumental	year-person	masculine	0	0 годами	1	1 годом	1.5	1,5 года	2	2 годами
+ru	instrumental	dot	-	0	0 точек	1	1 точка	1.5	1,5 точки	2	2 точки
+ru	instrumental	gigabyte-per-second	masculine	0	0 гигабайтами в секунду	1	1 гигабайтом в секунду	1.5	1,5 гигабайта в секунду	2	2 гигабайтами в секунду
+ru	instrumental	liter-per-megabyte	masculine	0	0 литрами/мегабайт	1	1 литром/мегабайт	1.5	1,5 литра/мегабайт	2	2 литрами/мегабайт
+ru	instrumental	liter-per-pint-metric	masculine	0	0 литрами/метрическая пинта	1	1 литром/метрическая пинта	1.5	1,5 литра/метрическая пинта	2	2 литрами/метрическая пинта
+ru	locative	day	masculine	0	0 днях	1	1 дне	1.5	1,5 дня	2	2 днях
+ru	locative	hour	masculine	0	0 часах	1	1 часе	1.5	1,5 часа	2	2 часах
+ru	locative	kilometer	masculine	0	0 километрах	1	1 километре	1.5	1,5 километра	2	2 километрах
+ru	locative	kilometer-per-hour	masculine	0	0 километрах в час	1	1 километре в час	1.5	1,5 километра в час	2	2 километрах в час
+ru	locative	square-meter	masculine	0	0 квадратных метров	1	1 квадратный метр	1.5	1,5 квадратного метра	2	2 квадратных метра
+ru	locative	byte	masculine	0	0 байт	1	1 байт	1.5	1,5 байта	2	2 байта
+ru	locative	year-person	masculine	0	0 годах	1	1 годе	1.5	1,5 года	2	2 годах
+ru	locative	dot	-	0	0 точек	1	1 точка	1.5	1,5 точки	2	2 точки
+ru	locative	gigabyte-per-second	masculine	0	0 гигабайтах в секунду	1	1 гигабайте в секунду	1.5	1,5 гигабайта в секунду	2	2 гигабайтах в секунду
+ru	locative	liter-per-megabyte	masculine	0	0 литрах/мегабайт	1	1 литре/мегабайт	1.5	1,5 литра/мегабайт	2	2 литрах/мегабайт
+ru	locative	liter-per-pint-metric	masculine	0	0 литрах/метрическая пинта	1	1 литре/метрическая пинта	1.5	1,5 литра/метрическая пинта	2	2 литрах/метрическая пинта
+ru	prepositional	day	masculine	0	0 днях	1	1 дне	1.5	1,5 дня	2	2 днях
+ru	prepositional	hour	masculine	0	0 часах	1	1 часе	1.5	1,5 часа	2	2 часах
+ru	prepositional	kilometer	masculine	0	0 километрах	1	1 километре	1.5	1,5 километра	2	2 километрах
+ru	prepositional	kilometer-per-hour	masculine	0	0 километрах в час	1	1 километре в час	1.5	1,5 километра в час	2	2 километрах в час
+ru	prepositional	square-meter	masculine	0	0 квадратных метрах	1	1 квадратном метре	1.5	1,5 квадратного метра	2	2 квадратных метрах
+ru	prepositional	byte	masculine	0	0 байтах	1	1 байте	1.5	1,5 байта	2	2 байтах
+ru	prepositional	year-person	masculine	0	0 годах	1	1 годе	1.5	1,5 года	2	2 годах
+ru	prepositional	dot	-	0	0 точек	1	1 точка	1.5	1,5 точки	2	2 точки
+ru	prepositional	gigabyte-per-second	masculine	0	0 гигабайтах в секунду	1	1 гигабайте в секунду	1.5	1,5 гигабайта в секунду	2	2 гигабайтах в секунду
+ru	prepositional	liter-per-megabyte	masculine	0	0 литрах/мегабайт	1	1 литре/мегабайт	1.5	1,5 литра/мегабайт	2	2 литрах/мегабайт
+ru	prepositional	liter-per-pint-metric	masculine	0	0 литрах/метрическая пинта	1	1 литре/метрическая пинта	1.5	1,5 литра/метрическая пинта	2	2 литрах/метрическая пинта
+sk	nominative	day	inanimate	0	0 dní	1	1 deň	1.5	1,5 dňa	2	2 dni
+sk	nominative	hour	feminine	0	0 hodín	1	1 hodina	1.5	1,5 hodiny	2	2 hodiny
+sk	nominative	kilometer	inanimate	0	0 kilometrov	1	1 kilometer	1.5	1,5 kilometra	2	2 kilometre
+sk	nominative	kilometer-per-hour	inanimate	0	0 kilometrov za hodinu	1	1 kilometer za hodinu	1.5	1,5 kilometra za hodinu	2	2 kilometre za hodinu
+sk	nominative	square-meter	inanimate	0	0 metrov štvorcových	1	1 meter štvorcový	1.5	1,5 metra štvorcového	2	2 metre štvorcové
+sk	nominative	byte	inanimate	0	0 bajtov	1	1 bajt	1.5	1,5 bajtu	2	2 bajty
+sk	nominative	year-person	inanimate	0	0 rokov	1	1 rok	1.5	1,5 roka	2	2 roky
+sk	nominative	dot	-	0	0 bodov	1	1 bod	1.5	1,5 bodu	2	2 body
+sk	nominative	gigabyte-per-second	inanimate	0	0 gigabajtov za sekundu	1	1 gigabajt za sekundu	1.5	1,5 gigabajtu za sekundu	2	2 gigabajty za sekundu
+sk	nominative	liter-per-megabyte	inanimate	0	0 litrov/megabajt	1	1 liter/megabajt	1.5	1,5 litra/megabajt	2	2 litre/megabajt
+sk	nominative	liter-per-pint-metric	inanimate	0	0 litrov/metrická pinta	1	1 liter/metrická pinta	1.5	1,5 litra/metrická pinta	2	2 litre/metrická pinta
+sk	accusative	day	inanimate	0	0 dní	1	1 deň	1.5	1,5 dňa	2	2 dni
+sk	accusative	hour	feminine	0	0 hodín	1	1 hodinu	1.5	1,5 hodiny	2	2 hodiny
+sk	accusative	kilometer	inanimate	0	0 kilometrov	1	1 kilometer	1.5	1,5 kilometra	2	2 kilometre
+sk	accusative	kilometer-per-hour	inanimate	0	0 kilometrov za hodinu	1	1 kilometer za hodinu	1.5	1,5 kilometra za hodinu	2	2 kilometre za hodinu
+sk	accusative	square-meter	inanimate	0	0 metrov štvorcových	1	1 meter štvorcový	1.5	1,5 metra štvorcového	2	2 metre štvorcové
+sk	accusative	byte	inanimate	0	0 bajtov	1	1 bajt	1.5	1,5 bajtu	2	2 bajty
+sk	accusative	year-person	inanimate	0	0 rokov	1	1 rok	1.5	1,5 roka	2	2 roky
+sk	accusative	dot	-	0	0 bodov	1	1 bod	1.5	1,5 bodu	2	2 body
+sk	accusative	gigabyte-per-second	inanimate	0	0 gigabajtov za sekundu	1	1 gigabajt za sekundu	1.5	1,5 gigabajtu za sekundu	2	2 gigabajty za sekundu
+sk	accusative	liter-per-megabyte	inanimate	0	0 litrov/megabajt	1	1 liter/megabajt	1.5	1,5 litra/megabajt	2	2 litre/megabajt
+sk	accusative	liter-per-pint-metric	inanimate	0	0 litrov/metrická pinta	1	1 liter/metrická pinta	1.5	1,5 litra/metrická pinta	2	2 litre/metrická pinta
+sk	dative	day	inanimate	0	0 dňom	1	1 dňu	1.5	1,5 dňa	2	2 dňom
+sk	dative	hour	feminine	0	0 hodinám	1	1 hodine	1.5	1,5 hodiny	2	2 hodinám
+sk	dative	kilometer	inanimate	0	0 kilometrom	1	1 kilometru	1.5	1,5 kilometra	2	2 kilometrom
+sk	dative	kilometer-per-hour	inanimate	0	0 kilometrom za hodinu	1	1 kilometru za hodinu	1.5	1,5 kilometra za hodinu	2	2 kilometrom za hodinu
+sk	dative	square-meter	inanimate	0	0 metrom štvorcovým	1	1 metru štvorcovému	1.5	1,5 metra štvorcového	2	2 metrom štvorcovým
+sk	dative	byte	inanimate	0	0 bajtom	1	1 bajtu	1.5	1,5 bajtu	2	2 bajtom
+sk	dative	year-person	inanimate	0	0 rokom	1	1 roku	1.5	1,5 roka	2	2 rokom
+sk	dative	dot	-	0	0 bodov	1	1 bod	1.5	1,5 bodu	2	2 body
+sk	dative	gigabyte-per-second	inanimate	0	0 gigabajtom za sekundu	1	1 gigabajtu za sekundu	1.5	1,5 gigabajtu za sekundu	2	2 gigabajtom za sekundu
+sk	dative	liter-per-megabyte	inanimate	0	0 litrom/megabajt	1	1 litru/megabajt	1.5	1,5 litra/megabajt	2	2 litrom/megabajt
+sk	dative	liter-per-pint-metric	inanimate	0	0 litrom/metrická pinta	1	1 litru/metrická pinta	1.5	1,5 litra/metrická pinta	2	2 litrom/metrická pinta
+sk	genitive	day	inanimate	0	0 dní	1	1 dňa	1.5	1,5 dňa	2	2 dní
+sk	genitive	hour	feminine	0	0 hodín	1	1 hodiny	1.5	1,5 hodiny	2	2 hodín
+sk	genitive	kilometer	inanimate	0	0 kilometrov	1	1 kilometra	1.5	1,5 kilometra	2	2 kilometrov
+sk	genitive	kilometer-per-hour	inanimate	0	0 kilometrov za hodinu	1	1 kilometra za hodinu	1.5	1,5 kilometra za hodinu	2	2 kilometrov za hodinu
+sk	genitive	square-meter	inanimate	0	0 metrov štvorcových	1	1 metra štvorcového	1.5	1,5 metra štvorcového	2	2 metrov štvorcových
+sk	genitive	byte	inanimate	0	0 bajtov	1	1 bajtu	1.5	1,5 bajtu	2	2 bajtov
+sk	genitive	year-person	inanimate	0	0 rokov	1	1 roka	1.5	1,5 roka	2	2 rokov
+sk	genitive	dot	-	0	0 bodov	1	1 bod	1.5	1,5 bodu	2	2 body
+sk	genitive	gigabyte-per-second	inanimate	0	0 gigabajtov za sekundu	1	1 gigabajtu za sekundu	1.5	1,5 gigabajtu za sekundu	2	2 gigabajtov za sekundu
+sk	genitive	liter-per-megabyte	inanimate	0	0 litrov/megabajt	1	1 litra/megabajt	1.5	1,5 litra/megabajt	2	2 litrov/megabajt
+sk	genitive	liter-per-pint-metric	inanimate	0	0 litrov/metrická pinta	1	1 litra/metrická pinta	1.5	1,5 litra/metrická pinta	2	2 litrov/metrická pinta
+sk	instrumental	day	inanimate	0	0 dňami	1	1 dňom	1.5	1,5 dňa	2	2 dňami
+sk	instrumental	hour	feminine	0	0 hodinami	1	1 hodinou	1.5	1,5 hodiny	2	2 hodinami
+sk	instrumental	kilometer	inanimate	0	0 kilometrami	1	1 kilometrom	1.5	1,5 kilometra	2	2 kilometrami
+sk	instrumental	kilometer-per-hour	inanimate	0	0 kilometrami za hodinu	1	1 kilometrom za hodinu	1.5	1,5 kilometra za hodinu	2	2 kilometrami za hodinu
+sk	instrumental	square-meter	inanimate	0	0 metrami štvorcovými	1	1 metrom štvorcovým	1.5	1,5 metra štvorcového	2	2 metrami štvorcovými
+sk	instrumental	byte	inanimate	0	0 bajtmi	1	1 bajtom	1.5	1,5 bajtu	2	2 bajtmi
+sk	instrumental	year-person	inanimate	0	0 rokmi	1	1 rokom	1.5	1,5 roka	2	2 rokmi
+sk	instrumental	dot	-	0	0 bodov	1	1 bod	1.5	1,5 bodu	2	2 body
+sk	instrumental	gigabyte-per-second	inanimate	0	0 gigabajtmi za sekundu	1	1 gigabajtom za sekundu	1.5	1,5 gigabajtu za sekundu	2	2 gigabajtmi za sekundu
+sk	instrumental	liter-per-megabyte	inanimate	0	0 litrami/megabajt	1	1 litrom/megabajt	1.5	1,5 litra/megabajt	2	2 litrami/megabajt
+sk	instrumental	liter-per-pint-metric	inanimate	0	0 litrami/metrická pinta	1	1 litrom/metrická pinta	1.5	1,5 litra/metrická pinta	2	2 litrami/metrická pinta
+sk	locative	day	inanimate	0	0 dňoch	1	1 dni	1.5	1,5 dňa	2	2 dňoch
+sk	locative	hour	feminine	0	0 hodinách	1	1 hodine	1.5	1,5 hodiny	2	2 hodinách
+sk	locative	kilometer	inanimate	0	0 kilometroch	1	1 kilometri	1.5	1,5 kilometra	2	2 kilometroch
+sk	locative	kilometer-per-hour	inanimate	0	0 kilometroch za hodinu	1	1 kilometri za hodinu	1.5	1,5 kilometra za hodinu	2	2 kilometroch za hodinu
+sk	locative	square-meter	inanimate	0	0 metroch štvorcových	1	1 metri štvorcovom	1.5	1,5 metra štvorcového	2	2 metroch štvorcových
+sk	locative	byte	inanimate	0	0 bajtoch	1	1 bajte	1.5	1,5 bajtu	2	2 bajtoch
+sk	locative	year-person	inanimate	0	0 rokoch	1	1 roku	1.5	1,5 roka	2	2 rokoch
+sk	locative	dot	-	0	0 bodov	1	1 bod	1.5	1,5 bodu	2	2 body
+sk	locative	gigabyte-per-second	inanimate	0	0 gigabajtoch za sekundu	1	1 gigabajte za sekundu	1.5	1,5 gigabajtu za sekundu	2	2 gigabajtoch za sekundu
+sk	locative	liter-per-megabyte	inanimate	0	0 litroch/megabajt	1	1 litri/megabajt	1.5	1,5 litra/megabajt	2	2 litroch/megabajt
+sk	locative	liter-per-pint-metric	inanimate	0	0 litroch/metrická pinta	1	1 litri/metrická pinta	1.5	1,5 litra/metrická pinta	2	2 litroch/metrická pinta
+sl	nominative	day	masculine	0	0 dni	1	1 dan	2	2 dneva	3	3 dni
+sl	nominative	hour	feminine	0	0 ur	1	1 ura	2	2 uri	3	3 ure
+sl	nominative	kilometer	masculine	0	0 kilometrov	1	1 kilometer	2	2 kilometra	3	3 kilometri
+sl	nominative	kilometer-per-hour	masculine	0	0 kilometrov na uro	1	1 kilometer na uro	2	2 kilometra na uro	3	3 kilometri na uro
+sl	nominative	square-meter	masculine	0	0 kvadratnih metrov	1	1 kvadratni meter	2	2 kvadratna metra	3	3 kvadratni metri
+sl	nominative	byte	masculine	0	0 bajtov	1	1 bajt	2	2 bajta	3	3 bajti
+sl	nominative	year-person	neuter	0	0 let	1	1 leto	2	2 leti	3	3 let
+sl	nominative	dot	-	0	0 pik	1	1 pika	2	2 piki	3	3 pike
+sl	nominative	gigabyte-per-second	masculine	0	0 gigabajtov na sekundo	1	1 gigabajt na sekundo	2	2 gigabajta na sekundo	3	3 gigabajti na sekundo
+sl	nominative	liter-per-megabyte	masculine	0	0 litrov/megabajt	1	1 liter/megabajt	2	2 litra/megabajt	3	3 litri/megabajt
+sl	nominative	liter-per-pint-metric	masculine	0	0 litrov/metrična pinta	1	1 liter/metrična pinta	2	2 litra/metrična pinta	3	3 litri/metrična pinta
+sl	accusative	day	masculine	0	0 dni	1	1 dan	2	2 dneva	3	3 dni
+sl	accusative	hour	feminine	0	0 ur	1	1 uro	2	2 uri	3	3 ure
+sl	accusative	kilometer	masculine	0	0 kilometrov	1	1 kilometer	2	2 kilometra	3	3 kilometre
+sl	accusative	kilometer-per-hour	masculine	0	0 kilometrov na uro	1	1 kilometer na uro	2	2 kilometra na uro	3	3 kilometre na uro
+sl	accusative	square-meter	masculine	0	0 kvadratnih metrov	1	1 kvadratni meter	2	2 kvadratna metra	3	3 kvadratne metre
+sl	accusative	byte	masculine	0	0 bajtov	1	1 bajt	2	2 bajta	3	3 bajte
+sl	accusative	year-person	neuter	0	0 let	1	1 leto	2	2 leti	3	3 leta
+sl	accusative	dot	-	0	0 pik	1	1 pika	2	2 piki	3	3 pike
+sl	accusative	gigabyte-per-second	masculine	0	0 gigabajtov na sekundo	1	1 gigabajt na sekundo	2	2 gigabajta na sekundo	3	3 gigabajte na sekundo
+sl	accusative	liter-per-megabyte	masculine	0	0 litrov/megabajt	1	1 liter/megabajt	2	2 litra/megabajt	3	3 litre/megabajt
+sl	accusative	liter-per-pint-metric	masculine	0	0 litrov/metrična pinta	1	1 liter/metrična pinta	2	2 litra/metrična pinta	3	3 litre/metrična pinta
+sl	dative	day	masculine	0	0 dnem	1	1 dnevu	2	2 dnema	3	3 dnem
+sl	dative	hour	feminine	0	0 uram	1	1 uri	2	2 urama	3	3 uram
+sl	dative	kilometer	masculine	0	0 kilometrom	1	1 kilometru	2	2 kilometroma	3	3 kilometrom
+sl	dative	kilometer-per-hour	masculine	0	0 kilometrom na uro	1	1 kilometru na uro	2	2 kilometroma na uro	3	3 kilometrom na uro
+sl	dative	square-meter	masculine	0	0 kvadratnim metrom	1	1 kvadratnemu metru	2	2 kvadratnima metroma	3	3 kvadratnim metrom
+sl	dative	byte	masculine	0	0 bajtom	1	1 bajtu	2	2 bajtoma	3	3 bajtom
+sl	dative	year-person	neuter	0	0 letom	1	1 letu	2	2 letoma	3	3 letom
+sl	dative	dot	-	0	0 pik	1	1 pika	2	2 piki	3	3 pike
+sl	dative	gigabyte-per-second	masculine	0	0 gigabajtom na sekundo	1	1 gigabajtu na sekundo	2	2 gigabajtoma na sekundo	3	3 gigabajtom na sekundo
+sl	dative	liter-per-megabyte	masculine	0	0 litrom/megabajt	1	1 litru/megabajt	2	2 litroma/megabajt	3	3 litrom/megabajt
+sl	dative	liter-per-pint-metric	masculine	0	0 litrom/metrična pinta	1	1 litru/metrična pinta	2	2 litroma/metrična pinta	3	3 litrom/metrična pinta
+sl	genitive	day	masculine	0	0 dni	1	1 dneva	2	2 dni	3	3 dni
+sl	genitive	hour	feminine	0	0 ur	1	1 ure	2	2 ur	3	3 ur
+sl	genitive	kilometer	masculine	0	0 kilometrov	1	1 kilometra	2	2 kilometrov	3	3 kilometrov
+sl	genitive	kilometer-per-hour	masculine	0	0 kilometrov na uro	1	1 kilometra na uro	2	2 kilometrov na uro	3	3 kilometrov na uro
+sl	genitive	square-meter	masculine	0	0 kvadratnih metrov	1	1 kvadratnega metra	2	2 kvadratnih metrov	3	3 kvadratnih metrov
+sl	genitive	byte	masculine	0	0 bajtov	1	1 bajta	2	2 bajtov	3	3 bajtov
+sl	genitive	year-person	neuter	0	0 let	1	1 leta	2	2 let	3	3 let
+sl	genitive	dot	-	0	0 pik	1	1 pika	2	2 piki	3	3 pike
+sl	genitive	gigabyte-per-second	masculine	0	0 gigabajtov na sekundo	1	1 gigabajta na sekundo	2	2 gigabajtov na sekundo	3	3 gigabajtov na sekundo
+sl	genitive	liter-per-megabyte	masculine	0	0 litrov/megabajt	1	1 litra/megabajt	2	2 litrov/megabajt	3	3 litrov/megabajt
+sl	genitive	liter-per-pint-metric	masculine	0	0 litrov/metrična pinta	1	1 litra/metrična pinta	2	2 litrov/metrična pinta	3	3 litrov/metrična pinta
+sl	instrumental	day	masculine	0	0 dnevi	1	1 dnevom	2	2 dnema	3	3 dnevi
+sl	instrumental	hour	feminine	0	0 urami	1	1 uro	2	2 urama	3	3 urami
+sl	instrumental	kilometer	masculine	0	0 kilometri	1	1 kilometrom	2	2 kilometroma	3	3 kilometri
+sl	instrumental	kilometer-per-hour	masculine	0	0 kilometri na uro	1	1 kilometrom na uro	2	2 kilometroma na uro	3	3 kilometri na uro
+sl	instrumental	square-meter	masculine	0	0 kvadratnimi metri	1	1 kvadratnim metrom	2	2 kvadratnima metroma	3	3 kvadratnimi metri
+sl	instrumental	byte	masculine	0	0 bajti	1	1 bajtom	2	2 bajtoma	3	3 bajti
+sl	instrumental	year-person	neuter	0	0 leti	1	1 letom	2	2 letoma	3	3 leti
+sl	instrumental	dot	-	0	0 pik	1	1 pika	2	2 piki	3	3 pike
+sl	instrumental	gigabyte-per-second	masculine	0	0 gigabajti na sekundo	1	1 gigabajtom na sekundo	2	2 gigabajtoma na sekundo	3	3 gigabajti na sekundo
+sl	instrumental	liter-per-megabyte	masculine	0	0 litri/megabajt	1	1 litrom/megabajt	2	2 litroma/megabajt	3	3 litri/megabajt
+sl	instrumental	liter-per-pint-metric	masculine	0	0 litri/metrična pinta	1	1 litrom/metrična pinta	2	2 litroma/metrična pinta	3	3 litri/metrična pinta
+sl	locative	day	masculine	0	0 dneh	1	1 dnevu	2	2 dneh	3	3 dneh
+sl	locative	hour	feminine	0	0 urah	1	1 uri	2	2 urah	3	3 urah
+sl	locative	kilometer	masculine	0	0 kilometrih	1	1 kilometru	2	2 kilometrih	3	3 kilometrih
+sl	locative	kilometer-per-hour	masculine	0	0 kilometrih na uro	1	1 kilometru na uro	2	2 kilometrih na uro	3	3 kilometrih na uro
+sl	locative	square-meter	masculine	0	0 kvadratnih metrih	1	1 kvadratnem metru	2	2 kvadratnih metrih	3	3 kvadratnih metrih
+sl	locative	byte	masculine	0	0 bajtih	1	1 bajtu	2	2 bajtih	3	3 bajtih
+sl	locative	year-person	neuter	0	0 letih	1	1 letu	2	2 letih	3	3 letih
+sl	locative	dot	-	0	0 pik	1	1 pika	2	2 piki	3	3 pike
+sl	locative	gigabyte-per-second	masculine	0	0 gigabajtih na sekundo	1	1 gigabajtu na sekundo	2	2 gigabajtih na sekundo	3	3 gigabajtih na sekundo
+sl	locative	liter-per-megabyte	masculine	0	0 litrih/megabajt	1	1 litru/megabajt	2	2 litrih/megabajt	3	3 litrih/megabajt
+sl	locative	liter-per-pint-metric	masculine	0	0 litrih/metrična pinta	1	1 litru/metrična pinta	2	2 litrih/metrična pinta	3	3 litrih/metrična pinta
+sr	nominative	day	inanimate	0	0 дана	1	1 дан	2	2 дана
+sr	nominative	hour	inanimate	0	0 сати	1	1 сат	2	2 сата
+sr	nominative	kilometer	inanimate	0	0 километара	1	1 километар	2	2 километра
+sr	nominative	kilometer-per-hour	inanimate	0	0 километара на сат	1	1 километар на сат	2	2 километра на сат
+sr	nominative	square-meter	inanimate	0	0 квадратних метара	1	1 квадратни метар	2	2 квадратна метра
+sr	nominative	byte	inanimate	0	0 бајтова	1	1 бајт	2	2 бајта
+sr	nominative	year-person	feminine	0	0 година	1	1 година	2	2 године
+sr	nominative	dot	-	0	0 тачака	1	1 тачка	2	2 тачке
+sr	nominative	gigabyte-per-second	inanimate	0	0 гигабајтова/у секунди	1	1 гигабајт/у секунди	2	2 гигабајта/у секунди
+sr	nominative	liter-per-megabyte	inanimate	0	0 литара/мегабајт	1	1 литар/мегабајт	2	2 литра/мегабајт
+sr	nominative	liter-per-pint-metric	inanimate	0	0 литара/метричка пинта	1	1 литар/метричка пинта	2	2 литра/метричка пинта
+sr	accusative	day	inanimate	0	0 дана	1	1 дан	2	2 дана
+sr	accusative	hour	inanimate	0	0 сати	1	1 сат	2	2 сата
+sr	accusative	kilometer	inanimate	0	0 километара	1	1 километар	2	2 километра
+sr	accusative	kilometer-per-hour	inanimate	0	0 километара на сат	1	1 километар на сат	2	2 километра на сат
+sr	accusative	square-meter	inanimate	0	0 квадратних метара	1	1 квадратни метар	2	2 квадратна метра
+sr	accusative	byte	inanimate	0	0 бајтова	1	1 бајт	2	2 бајта
+sr	accusative	year-person	feminine	0	0 година	1	1 годину	2	2 године
+sr	accusative	dot	-	0	0 тачака	1	1 тачка	2	2 тачке
+sr	accusative	gigabyte-per-second	inanimate	0	0 гигабајтова/у секунди	1	1 гигабајт/у секунди	2	2 гигабајта/у секунди
+sr	accusative	liter-per-megabyte	inanimate	0	0 литара/мегабајт	1	1 литар/мегабајт	2	2 литра/мегабајт
+sr	accusative	liter-per-pint-metric	inanimate	0	0 литара/метричка пинта	1	1 литар/метричка пинта	2	2 литра/метричка пинта
+sr	genitive	day	inanimate	0	0 дана	1	1 дана	2	2 дана
+sr	genitive	hour	inanimate	0	0 сати	1	1 сата	2	2 сата
+sr	genitive	kilometer	inanimate	0	0 километара	1	1 километра	2	2 километра
+sr	genitive	kilometer-per-hour	inanimate	0	0 километара на сат	1	1 километра на сат	2	2 километра на сат
+sr	genitive	square-meter	inanimate	0	0 квадратних метара	1	1 квадратна метра	2	2 квадратна метра
+sr	genitive	byte	inanimate	0	0 бајтова	1	1 бајта	2	2 бајта
+sr	genitive	year-person	feminine	0	0 година	1	1 године	2	2 године
+sr	genitive	dot	-	0	0 тачака	1	1 тачка	2	2 тачке
+sr	genitive	gigabyte-per-second	inanimate	0	0 гигабајтова/у секунди	1	1 гигабајта/у секунди	2	2 гигабајта/у секунди
+sr	genitive	liter-per-megabyte	inanimate	0	0 литара/мегабајт	1	1 литра/мегабајт	2	2 литра/мегабајт
+sr	genitive	liter-per-pint-metric	inanimate	0	0 литара/метричка пинта	1	1 литра/метричка пинта	2	2 литра/метричка пинта
+sr	instrumental	day	inanimate	0	0 дана	1	1 даном	2	2 дана
+sr	instrumental	hour	inanimate	0	0 сати	1	1 сатом	2	2 сата
+sr	instrumental	kilometer	inanimate	0	0 километара	1	1 километром	2	2 километра
+sr	instrumental	kilometer-per-hour	inanimate	0	0 километара на сат	1	1 километром на сат	2	2 километра на сат
+sr	instrumental	square-meter	inanimate	0	0 квадратних метара	1	1 квадратним метром	2	2 квадратна метра
+sr	instrumental	byte	inanimate	0	0 бајтова	1	1 бајтом	2	2 бајта
+sr	instrumental	year-person	feminine	0	0 година	1	1 годином	2	2 године
+sr	instrumental	dot	-	0	0 тачака	1	1 тачка	2	2 тачке
+sr	instrumental	gigabyte-per-second	inanimate	0	0 гигабајтова/у секунди	1	1 гигабајтом/у секунди	2	2 гигабајта/у секунди
+sr	instrumental	liter-per-megabyte	inanimate	0	0 литара/мегабајт	1	1 литром/мегабајт	2	2 литра/мегабајт
+sr	instrumental	liter-per-pint-metric	inanimate	0	0 литара/метричка пинта	1	1 литром/метричка пинта	2	2 литра/метричка пинта
+sr-Latn	nominative	day	inanimate	0	0 dana	1	1 dan	2	2 dana
+sr-Latn	nominative	hour	inanimate	0	0 sati	1	1 sat	2	2 sata
+sr-Latn	nominative	kilometer	inanimate	0	0 kilometara	1	1 kilometar	2	2 kilometra
+sr-Latn	nominative	kilometer-per-hour	inanimate	0	0 kilometara na sat	1	1 kilometar na sat	2	2 kilometra na sat
+sr-Latn	nominative	square-meter	inanimate	0	0 kvadratnih metara	1	1 kvadratni metar	2	2 kvadratna metra
+sr-Latn	nominative	byte	inanimate	0	0 bajtova	1	1 bajt	2	2 bajta
+sr-Latn	nominative	year-person	feminine	0	0 godina	1	1 godina	2	2 godine
+sr-Latn	nominative	dot	-	0	0 tačaka	1	1 tačka	2	2 tačke
+sr-Latn	nominative	gigabyte-per-second	inanimate	0	0 gigabajtova/u sekundi	1	1 gigabajt/u sekundi	2	2 gigabajta/u sekundi
+sr-Latn	nominative	liter-per-megabyte	inanimate	0	0 litara/megabajt	1	1 litar/megabajt	2	2 litra/megabajt
+sr-Latn	nominative	liter-per-pint-metric	inanimate	0	0 litara/metrička pinta	1	1 litar/metrička pinta	2	2 litra/metrička pinta
+sr-Latn	accusative	day	inanimate	0	0 dana	1	1 dan	2	2 dana
+sr-Latn	accusative	hour	inanimate	0	0 sati	1	1 sat	2	2 sata
+sr-Latn	accusative	kilometer	inanimate	0	0 kilometara	1	1 kilometar	2	2 kilometra
+sr-Latn	accusative	kilometer-per-hour	inanimate	0	0 kilometara na sat	1	1 kilometar na sat	2	2 kilometra na sat
+sr-Latn	accusative	square-meter	inanimate	0	0 kvadratnih metara	1	1 kvadratni metar	2	2 kvadratna metra
+sr-Latn	accusative	byte	inanimate	0	0 bajtova	1	1 bajt	2	2 bajta
+sr-Latn	accusative	year-person	feminine	0	0 godina	1	1 godinu	2	2 godine
+sr-Latn	accusative	dot	-	0	0 tačaka	1	1 tačka	2	2 tačke
+sr-Latn	accusative	gigabyte-per-second	inanimate	0	0 gigabajtova/u sekundi	1	1 gigabajt/u sekundi	2	2 gigabajta/u sekundi
+sr-Latn	accusative	liter-per-megabyte	inanimate	0	0 litara/megabajt	1	1 litar/megabajt	2	2 litra/megabajt
+sr-Latn	accusative	liter-per-pint-metric	inanimate	0	0 litara/metrička pinta	1	1 litar/metrička pinta	2	2 litra/metrička pinta
+sr-Latn	genitive	day	inanimate	0	0 dana	1	1 dana	2	2 dana
+sr-Latn	genitive	hour	inanimate	0	0 sati	1	1 sata	2	2 sata
+sr-Latn	genitive	kilometer	inanimate	0	0 kilometara	1	1 kilometra	2	2 kilometra
+sr-Latn	genitive	kilometer-per-hour	inanimate	0	0 kilometara na sat	1	1 kilometra na sat	2	2 kilometra na sat
+sr-Latn	genitive	square-meter	inanimate	0	0 kvadratnih metara	1	1 kvadratna metra	2	2 kvadratna metra
+sr-Latn	genitive	byte	inanimate	0	0 bajtova	1	1 bajta	2	2 bajta
+sr-Latn	genitive	year-person	feminine	0	0 godina	1	1 godine	2	2 godine
+sr-Latn	genitive	dot	-	0	0 tačaka	1	1 tačka	2	2 tačke
+sr-Latn	genitive	gigabyte-per-second	inanimate	0	0 gigabajtova/u sekundi	1	1 gigabajta/u sekundi	2	2 gigabajta/u sekundi
+sr-Latn	genitive	liter-per-megabyte	inanimate	0	0 litara/megabajt	1	1 litra/megabajt	2	2 litra/megabajt
+sr-Latn	genitive	liter-per-pint-metric	inanimate	0	0 litara/metrička pinta	1	1 litra/metrička pinta	2	2 litra/metrička pinta
+sr-Latn	instrumental	day	inanimate	0	0 dana	1	1 danom	2	2 dana
+sr-Latn	instrumental	hour	inanimate	0	0 sati	1	1 satom	2	2 sata
+sr-Latn	instrumental	kilometer	inanimate	0	0 kilometara	1	1 kilometrom	2	2 kilometra
+sr-Latn	instrumental	kilometer-per-hour	inanimate	0	0 kilometara na sat	1	1 kilometrom na sat	2	2 kilometra na sat
+sr-Latn	instrumental	square-meter	inanimate	0	0 kvadratnih metara	1	1 kvadratnim metrom	2	2 kvadratna metra
+sr-Latn	instrumental	byte	inanimate	0	0 bajtova	1	1 bajtom	2	2 bajta
+sr-Latn	instrumental	year-person	feminine	0	0 godina	1	1 godinom	2	2 godine
+sr-Latn	instrumental	dot	-	0	0 tačaka	1	1 tačka	2	2 tačke
+sr-Latn	instrumental	gigabyte-per-second	inanimate	0	0 gigabajtova/u sekundi	1	1 gigabajtom/u sekundi	2	2 gigabajta/u sekundi
+sr-Latn	instrumental	liter-per-megabyte	inanimate	0	0 litara/megabajt	1	1 litrom/megabajt	2	2 litra/megabajt
+sr-Latn	instrumental	liter-per-pint-metric	inanimate	0	0 litara/metrička pinta	1	1 litrom/metrička pinta	2	2 litra/metrička pinta
+sv	nominative	day	neuter	0	0 dygn	1	1 dygn
+sv	nominative	hour	common	0	0 timmar	1	1 timme
+sv	nominative	kilometer	common	0	0 kilometer	1	1 kilometer
+sv	nominative	kilometer-per-hour	common	0	0 kilometer per timme	1	1 kilometer per timme
+sv	nominative	square-meter	common	0	0 kvadratmeter	1	1 kvadratmeter
+sv	nominative	byte	common	0	0 byte	1	1 byte
+sv	nominative	year-person	neuter	0	0 år	1	1 år
+sv	nominative	dot	-	0	0 bildpunkter	1	1 bildpunkt
+sv	nominative	gigabyte-per-second	common	0	0 gigabyte per sekund	1	1 gigabyte per sekund
+sv	nominative	liter-per-megabyte	common	0	0 liter per megabyte	1	1 liter per megabyte
+sv	nominative	liter-per-pint-metric	common	0	0 liter per metrisk pint	1	1 liter per metrisk pint
+sv	genitive	day	neuter	0	0 dygns	1	1 dygns
+sv	genitive	hour	common	0	0 timmars	1	1 timmes
+sv	genitive	kilometer	common	0	0 kilometers	1	1 kilometers
+sv	genitive	kilometer-per-hour	common	0	0 kilometer per timmes	1	1 kilometer per timmes
+sv	genitive	square-meter	common	0	0 kvadratmeters	1	1 kvadratmeters
+sv	genitive	byte	common	0	0 bytes	1	1 bytes
+sv	genitive	year-person	neuter	0	0 års	1	1 års
+sv	genitive	dot	-	0	0 bildpunkter	1	1 bildpunkt
+sv	genitive	gigabyte-per-second	common	0	0 gigabytes per sekund	1	1 gigabytes per sekund
+sv	genitive	liter-per-megabyte	common	0	0 liters per megabyte	1	1 liters per megabyte
+sv	genitive	liter-per-pint-metric	common	0	0 liters per metrisk pint	1	1 liters per metrisk pint
+ta	nominative	day	-	0	0 நாட்கள்	1	1 நாள்
+ta	nominative	hour	-	0	0 மணிநேரம்	1	1 மணிநேரம்
+ta	nominative	kilometer	-	0	0 கிலோமீட்டர்கள்	1	1 கிலோமீட்டர்
+ta	nominative	kilometer-per-hour	-	0	0 கிலோமீட்டர்கள்/மணிநேரம்	1	1 கிலோமீட்டர்/மணிநேரம்
+ta	nominative	square-meter	-	0	0 சதுர மீட்டர்கள்	1	1 சதுர மீட்டர்
+ta	nominative	byte	-	0	0 பைட்கள்	1	1 பைட்
+ta	nominative	year-person	-	0	0 ஆண்டுகள்	1	1 ஆண்டு
+ta	nominative	dot	-	0	0புள்ளிகள்	1	1புள்ளி
+ta	nominative	gigabyte-per-second	-	0	0 கிகாபைட்கள்/விநாடி	1	1 கிகாபைட்/விநாடி
+ta	nominative	liter-per-megabyte	-	0	0 லிட்டர்கள்/மெகாபைட்	1	1 லிட்டர்/மெகாபைட்
+ta	nominative	liter-per-pint-metric	-	0	0 லிட்டர்கள்/மெட்ரிக் பின்ட்	1	1 லிட்டர்/மெட்ரிக் பின்ட்
+ta	ablative	day	-	0	0 நாட்களில்	1	1 நாளில்
+ta	ablative	hour	-	0	0 மணிநேரத்தில்	1	1 மணிநேரத்தில்
+ta	ablative	kilometer	-	0	0 கிலோமீட்டர்களில்	1	1 கிலோமீட்டரில்
+ta	ablative	kilometer-per-hour	-	0	0 கிலோமீட்டர்கள்/மணிநேரத்தில்	1	1 கிலோமீட்டர்/மணிநேரத்தில்
+ta	ablative	square-meter	-	0	0 சதுர மீட்டர்களில்	1	1 சதுர மீட்டரில்
+ta	ablative	byte	-	0	0 பைட்களில்	1	1 பைட்டில்
+ta	ablative	year-person	-	0	0 ஆண்டுகளில்	1	1 ஆண்டில்
+ta	ablative	dot	-	0	0புள்ளிகள்	1	1புள்ளி
+ta	ablative	gigabyte-per-second	-	0	0 கிகாபைட்களில்/விநாடி	1	1 கிகாபைட்டில்/விநாடி
+ta	ablative	liter-per-megabyte	-	0	0 லிட்டர்களில்/மெகாபைட்	1	1 லிட்டரில்/மெகாபைட்
+ta	ablative	liter-per-pint-metric	-	0	0 லிட்டர்களில்/மெட்ரிக் பின்ட்	1	1 லிட்டரில்/மெட்ரிக் பின்ட்
+ta	accusative	day	-	0	0 நாட்களை	1	நாளை
+ta	accusative	hour	-	0	0 மணிநேரத்தை	1	1 மணிநேரத்தை
+ta	accusative	kilometer	-	0	0 கிலோமீட்டர்களை	1	1 கிலோமீட்டரை
+ta	accusative	kilometer-per-hour	-	0	0 கிலோமீட்டர்கள்/மணிநேரத்தை	1	1 கிலோமீட்டர்/மணிநேரத்தை
+ta	accusative	square-meter	-	0	0 சதுர மீட்டர்களை	1	1 சதுர மீட்டரை
+ta	accusative	byte	-	0	0 பைட்களை	1	1 பைட்டை
+ta	accusative	year-person	-	0	0 ஆண்டுகளை	1	1 ஆண்டை
+ta	accusative	dot	-	0	0புள்ளிகள்	1	1புள்ளி
+ta	accusative	gigabyte-per-second	-	0	0 கிகாபைட்களை/விநாடி	1	1 கிகாபைட்டை/விநாடி
+ta	accusative	liter-per-megabyte	-	0	0 லிட்டர்களை/மெகாபைட்	1	1 லிட்டரை/மெகாபைட்
+ta	accusative	liter-per-pint-metric	-	0	0 லிட்டர்களை/மெட்ரிக் பின்ட்	1	1 லிட்டரை/மெட்ரிக் பின்ட்
+ta	dative	day	-	0	0 நாட்களுக்கு	1	1 நாளுக்கு
+ta	dative	hour	-	0	0 மணிநேரத்திற்கு	1	1 மணிநேரத்திற்கு
+ta	dative	kilometer	-	0	0 கிலோமீட்டர்களுக்கு	1	1 கிலோமீட்டருக்கு
+ta	dative	kilometer-per-hour	-	0	0 கிலோமீட்டர்கள்/மணிநேரத்திற்கு	1	1 கிலோமீட்டர்/மணிநேரத்திற்கு
+ta	dative	square-meter	-	0	0 சதுர மீட்டர்களுக்கு	1	1 சதுர மீட்டருக்கு
+ta	dative	byte	-	0	0 பைட்களுக்கு	1	1 பைட்டுக்கு
+ta	dative	year-person	-	0	0 ஆண்டுகளுக்கு	1	1 ஆண்டுக்கு
+ta	dative	dot	-	0	0புள்ளிகள்	1	1புள்ளி
+ta	dative	gigabyte-per-second	-	0	0 கிகாபைட்களுக்கு/விநாடி	1	1 கிகாபைட்டுக்கு/விநாடி
+ta	dative	liter-per-megabyte	-	0	0 லிட்டர்களுக்கு/மெகாபைட்	1	1 லிட்டருக்கு/மெகாபைட்
+ta	dative	liter-per-pint-metric	-	0	0 லிட்டர்களுக்கு/மெட்ரிக் பின்ட்	1	1 லிட்டருக்கு/மெட்ரிக் பின்ட்
+uk	nominative	day	masculine	0	0 днів	1	1 день	1.5	1,5 дня	2	2 дні
+uk	nominative	hour	feminine	0	0 годин	1	1 година	1.5	1,5 години	2	2 години
+uk	nominative	kilometer	masculine	0	0 кілометрів	1	1 кілометр	1.5	1,5 кілометра	2	2 кілометри
+uk	nominative	kilometer-per-hour	masculine	0	0 кілометрів за годину	1	1 кілометр за годину	1.5	1,5 кілометра за годину	2	2 кілометри за годину
+uk	nominative	square-meter	masculine	0	0 квадратних метрів	1	1 квадратний метр	1.5	1,5 квадратного метра	2	2 квадратні метри
+uk	nominative	byte	masculine	0	0 байтів	1	1 байт	1.5	1,5 байта	2	2 байти
+uk	nominative	year-person	masculine	0	0 років	1	1 рік	1.5	1,5 року	2	2 роки
+uk	nominative	dot	-	0	0 точок	1	1 точка	1.5	1,5 точки	2	2 точки
+uk	nominative	gigabyte-per-second	masculine	0	0 гігабайтів на секунду	1	1 гігабайт на секунду	1.5	1,5 гігабайта на секунду	2	2 гігабайти на секунду
+uk	nominative	liter-per-megabyte	masculine	0	0 літрів на мегабайт	1	1 літр на мегабайт	1.5	1,5 літра на мегабайт	2	2 літри на мегабайт
+uk	nominative	liter-per-pint-metric	masculine	0	0 літрів на метрична пінта	1	1 літр на метрична пінта	1.5	1,5 літра на метрична пінта	2	2 літри на метрична пінта
+uk	accusative	day	masculine	0	0 днів	1	1 день	1.5	1,5 дня	2	2 дні
+uk	accusative	hour	feminine	0	0 годин	1	1 годину	1.5	1,5 години	2	2 години
+uk	accusative	kilometer	masculine	0	0 кілометрів	1	1 кілометр	1.5	1,5 кілометра	2	2 кілометри
+uk	accusative	kilometer-per-hour	masculine	0	0 кілометрів за годину	1	1 кілометр за годину	1.5	1,5 кілометра за годину	2	2 кілометри за годину
+uk	accusative	square-meter	masculine	0	0 квадратних метрів	1	1 квадратний метр	1.5	1,5 квадратного метра	2	2 квадратні метри
+uk	accusative	byte	masculine	0	0 байтів	1	1 байт	1.5	1,5 байта	2	2 байти
+uk	accusative	year-person	masculine	0	0 років	1	1 рік	1.5	1,5 року	2	2 роки
+uk	accusative	dot	-	0	0 точок	1	1 точка	1.5	1,5 точки	2	2 точки
+uk	accusative	gigabyte-per-second	masculine	0	0 гігабайтів на секунду	1	1 гігабайт на секунду	1.5	1,5 гігабайта на секунду	2	2 гігабайти на секунду
+uk	accusative	liter-per-megabyte	masculine	0	0 літрів на мегабайт	1	1 літр на мегабайт	1.5	1,5 літра на мегабайт	2	2 літри на мегабайт
+uk	accusative	liter-per-pint-metric	masculine	0	0 літрів на метрична пінта	1	1 літр на метрична пінта	1.5	1,5 літра на метрична пінта	2	2 літри на метрична пінта
+uk	dative	day	masculine	0	0 дням	1	1 дню	1.5	1,5 дня	2	2 дням
+uk	dative	hour	feminine	0	0 годинам	1	1 годині	1.5	1,5 години	2	2 годинам
+uk	dative	kilometer	masculine	0	0 кілометрам	1	1 кілометру	1.5	1,5 кілометра	2	2 кілометрам
+uk	dative	kilometer-per-hour	masculine	0	0 кілометрам за годину	1	1 кілометру за годину	1.5	1,5 кілометра за годину	2	2 кілометрам за годину
+uk	dative	square-meter	masculine	0	0 квадратним метрам	1	1 квадратному метру	1.5	1,5 квадратного метра	2	2 квадратним метрам
+uk	dative	byte	masculine	0	0 байтам	1	1 байту	1.5	1,5 байта	2	2 байтам
+uk	dative	year-person	masculine	0	0 рокам	1	1 року	1.5	1,5 року	2	2 рокам
+uk	dative	dot	-	0	0 точок	1	1 точка	1.5	1,5 точки	2	2 точки
+uk	dative	gigabyte-per-second	masculine	0	0 гігабайтам на секунду	1	1 гігабайту на секунду	1.5	1,5 гігабайта на секунду	2	2 гігабайтам на секунду
+uk	dative	liter-per-megabyte	masculine	0	0 літрам на мегабайт	1	1 літру на мегабайт	1.5	1,5 літра на мегабайт	2	2 літрам на мегабайт
+uk	dative	liter-per-pint-metric	masculine	0	0 літрам на метрична пінта	1	1 літру на метрична пінта	1.5	1,5 літра на метрична пінта	2	2 літрам на метрична пінта
+uk	genitive	day	masculine	0	0 днів	1	1 дня	1.5	1,5 дня	2	2 днів
+uk	genitive	hour	feminine	0	0 годин	1	1 години	1.5	1,5 години	2	2 годин
+uk	genitive	kilometer	masculine	0	0 кілометрів	1	1 кілометра	1.5	1,5 кілометра	2	2 кілометрів
+uk	genitive	kilometer-per-hour	masculine	0	0 кілометрів за годину	1	1 кілометра за годину	1.5	1,5 кілометра за годину	2	2 кілометрів за годину
+uk	genitive	square-meter	masculine	0	0 квадратних метрів	1	1 квадратного метра	1.5	1,5 квадратного метра	2	2 квадратних метрів
+uk	genitive	byte	masculine	0	0 байтів	1	1 байта	1.5	1,5 байта	2	2 байтів
+uk	genitive	year-person	masculine	0	0 років	1	1 року	1.5	1,5 року	2	2 років
+uk	genitive	dot	-	0	0 точок	1	1 точка	1.5	1,5 точки	2	2 точки
+uk	genitive	gigabyte-per-second	masculine	0	0 гігабайтів на секунду	1	1 гігабайта на секунду	1.5	1,5 гігабайта на секунду	2	2 гігабайтів на секунду
+uk	genitive	liter-per-megabyte	masculine	0	0 літрів на мегабайт	1	1 літра на мегабайт	1.5	1,5 літра на мегабайт	2	2 літрів на мегабайт
+uk	genitive	liter-per-pint-metric	masculine	0	0 літрів на метрична пінта	1	1 літра на метрична пінта	1.5	1,5 літра на метрична пінта	2	2 літрів на метрична пінта
+uk	instrumental	day	masculine	0	0 днями	1	1 днем	1.5	1,5 дня	2	2 днями
+uk	instrumental	hour	feminine	0	0 годинами	1	1 годиною	1.5	1,5 години	2	2 годинами
+uk	instrumental	kilometer	masculine	0	0 кілометрами	1	1 кілометром	1.5	1,5 кілометра	2	2 кілометрами
+uk	instrumental	kilometer-per-hour	masculine	0	0 кілометрами за годину	1	1 кілометром за годину	1.5	1,5 кілометра за годину	2	2 кілометрами за годину
+uk	instrumental	square-meter	masculine	0	0 квадратними метрами	1	1 квадратним метром	1.5	1,5 квадратного метра	2	2 квадратними метрами
+uk	instrumental	byte	masculine	0	0 байтами	1	1 байтом	1.5	1,5 байта	2	2 байтами
+uk	instrumental	year-person	masculine	0	0 роками	1	1 роком	1.5	1,5 року	2	2 роками
+uk	instrumental	dot	-	0	0 точок	1	1 точка	1.5	1,5 точки	2	2 точки
+uk	instrumental	gigabyte-per-second	masculine	0	0 гігабайтами на секунду	1	1 гігабайтом на секунду	1.5	1,5 гігабайта на секунду	2	2 гігабайтами на секунду
+uk	instrumental	liter-per-megabyte	masculine	0	0 літрами на мегабайт	1	1 літром на мегабайт	1.5	1,5 літра на мегабайт	2	2 літрами на мегабайт
+uk	instrumental	liter-per-pint-metric	masculine	0	0 літрами на метрична пінта	1	1 літром на метрична пінта	1.5	1,5 літра на метрична пінта	2	2 літрами на метрична пінта
+uk	locative	day	masculine	0	0 днях	1	1 дні	1.5	1,5 дня	2	2 днях
+uk	locative	hour	feminine	0	0 годинах	1	1 годині	1.5	1,5 години	2	2 годинах
+uk	locative	kilometer	masculine	0	0 кілометрах	1	1 кілометрі	1.5	1,5 кілометра	2	2 кілометрах
+uk	locative	kilometer-per-hour	masculine	0	0 кілометрах за годину	1	1 кілометрі за годину	1.5	1,5 кілометра за годину	2	2 кілометрах за годину
+uk	locative	square-meter	masculine	0	0 квадратних метрах	1	1 квадратному метрі	1.5	1,5 квадратного метра	2	2 квадратних метрах
+uk	locative	byte	masculine	0	0 байтах	1	1 байті	1.5	1,5 байта	2	2 байтах
+uk	locative	year-person	masculine	0	0 роках	1	1 році	1.5	1,5 року	2	2 роках
+uk	locative	dot	-	0	0 точок	1	1 точка	1.5	1,5 точки	2	2 точки
+uk	locative	gigabyte-per-second	masculine	0	0 гігабайтах на секунду	1	1 гігабайті на секунду	1.5	1,5 гігабайта на секунду	2	2 гігабайтах на секунду
+uk	locative	liter-per-megabyte	masculine	0	0 літрах на мегабайт	1	1 літрі на мегабайт	1.5	1,5 літра на мегабайт	2	2 літрах на мегабайт
+uk	locative	liter-per-pint-metric	masculine	0	0 літрах на метрична пінта	1	1 літрі на метрична пінта	1.5	1,5 літра на метрична пінта	2	2 літрах на метрична пінта
