@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-08
+
+Unit conversion and preferences, numbers in words, time zone names, ranges, grammatical cases and region data.
+
 ### Added
 
 - Add `unit.Convert`, which converts amounts between units, such as 100 °C to 212 °F, and `unit.Unit.ConvertibleTo`, which reports whether it can.
@@ -33,5 +37,6 @@ First release, with locale data generated from CLDR 49.
 
 - Add the packages `collate`, `currency`, `datetime`, `display`, `locale`, `number`, `ordinal`, `plural` and `unit`, generated from CLDR 49.
 
-[Unreleased]: https://github.com/romshark/cldr/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/romshark/cldr/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/romshark/cldr/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/romshark/cldr/commits/v0.1.0
