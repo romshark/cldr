@@ -40,6 +40,11 @@ import (
 	"github.com/romshark/cldr/plural"
 )
 
+// Run the benchmarks and write README.md with their results, in the root
+// of the module, with:
+//
+//	go run ./internal/cmd/genbench -bench
+//
 // Compare the libraries with:
 //
 //	go test -run=^$ -bench=. -benchmem -count=10 > bench.txt
@@ -442,6 +447,23 @@ func BenchmarkMatch(b *testing.B) {
 	}
 }
 
+// BenchmarkNewMatcher compares [locale.NewMatcher] with [language.NewMatcher]
+// of [size.Locales], which [BenchmarkMatch] calls before the timing.
+func BenchmarkNewMatcher(b *testing.B) {
+	b.Run("lib=x-text", func(b *testing.B) {
+		tags := parse(size.Locales[:], language.MustParse)
+		for b.Loop() {
+			_ = language.NewMatcher(tags)
+		}
+	})
+	b.Run("lib=cldr", func(b *testing.B) {
+		tags := parse(size.Locales[:], locale.MustParse)
+		for b.Loop() {
+			_ = locale.NewMatcher(tags...)
+		}
+	})
+}
+
 // BenchmarkCardinal compares the cardinal functions of [plural.LocaleFuncs]
 // with [xplural.Rules.MatchPlural] and [locales.Translator.CardinalPluralRule].
 func BenchmarkCardinal(b *testing.B) {
@@ -577,6 +599,28 @@ func BenchmarkCurrency(b *testing.B) {
 	}
 }
 
+// BenchmarkLookUp measures [number.Currency], [datetime.Date] and [datetime.Time]
+// in German, which [BenchmarkCurrency] and [BenchmarkDate] call before the timing.
+func BenchmarkLookUp(b *testing.B) {
+	tag := locale.MustParse("de")
+	b.Run("func=number.Currency/lib=cldr", func(b *testing.B) {
+		code := currency.MustParse("EUR")
+		for b.Loop() {
+			_ = number.Currency(tag, code)
+		}
+	})
+	b.Run("func=datetime.Date/lib=cldr", func(b *testing.B) {
+		for b.Loop() {
+			_ = datetime.Date(tag, datetime.Full)
+		}
+	})
+	b.Run("func=datetime.Time/lib=cldr", func(b *testing.B) {
+		for b.Loop() {
+			_ = datetime.Time(tag, datetime.Full)
+		}
+	})
+}
+
 // BenchmarkDate compares [datetime.Format.Format] with
 // [locales.Translator.FmtDateFull] and its siblings.
 func BenchmarkDate(b *testing.B) {
@@ -637,6 +681,23 @@ func BenchmarkSelf(b *testing.B) {
 			})
 		})
 	}
+}
+
+// BenchmarkNewCollator compares [collate.New] with [xcollate.New] in German,
+// which [BenchmarkCompare] and [BenchmarkKey] call before the timing.
+func BenchmarkNewCollator(b *testing.B) {
+	b.Run("lib=x-text", func(b *testing.B) {
+		tag := language.MustParse("de")
+		for b.Loop() {
+			_ = xcollate.New(tag)
+		}
+	})
+	b.Run("lib=cldr", func(b *testing.B) {
+		tag := locale.MustParse("de")
+		for b.Loop() {
+			_ = collate.New(tag)
+		}
+	})
 }
 
 // BenchmarkCompare compares [collate.Collator.Compare]
