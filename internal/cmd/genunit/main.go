@@ -90,7 +90,7 @@ func generate(path, pkgName string, fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
-	if err := buildRegions(t, regions); err != nil {
+	if t.regions, err = gen.RegularRegions(regions); err != nil {
 		return err
 	}
 	var buffer bytes.Buffer

@@ -1,5 +1,5 @@
-// Gencurrency generates the currency codes, fraction digits and symbols
-// of package currency from the data of CLDR.
+// Gencurrency generates the currency codes, fraction digits, symbols
+// and the currencies of regions of package currency from the data of CLDR.
 //
 // Package currency runs it with go generate:
 //
@@ -15,8 +15,11 @@
 //   - currency.xml, from common/validity of [CLDR], lists the currency codes
 //     with their status, such as deprecated, as [string ranges].
 //     cldr-json lacks it.
+//   - region.xml, from the same folder, lists the regions, whose regular ones
+//     the keywords rg and sd can select.
 //   - currencyData.json, from cldr-core/supplemental of [cldr-json],
-//     holds the fraction digits of the currencies, and their cash rounding.
+//     holds the fraction digits of the currencies, their cash rounding,
+//     and the currencies of each region with the dates of their use.
 //   - currencies.json holds the English names of the currencies and,
 //     for each locale, the symbols and narrow, formal and variant symbols
 //     that differ from those of its parent by truncation, such as en for en-IN.
@@ -47,11 +50,17 @@
 //     of package locale, and localesByID, their indexes in locales. So that common
 //     tags take one lookup, localeIDs also holds the likely region of each locale
 //     without one, such as en-US for en.
+//   - uses, the currencies of each region in the order of CLDR, which puts
+//     the primary legal tender first, with the minutes in UTC when their use
+//     starts and ends. A date starts and ends at midnight in UTC,
+//     or in the time zone of tz or to-tz, such as Europe/Zagreb.
+//   - regularRegions, a bit for each regular region of two letters.
 //
 // Gencurrency fails on invalid or inconsistent data, on rounding increments
-// other than for cash, which package currency doesn't support, and on a locale
+// other than for cash, which package currency doesn't support, on a locale
 // without the narrow, formal or variant symbol of its parent, which package
-// currency can't express.
+// currency can't express, and on attributes of the currencies of regions
+// that it doesn't know.
 //
 // # Tests
 //
@@ -87,7 +96,7 @@
 //	      | from_entries)
 //	  }' */currencies.json > currencies.json
 //
-// Replace currency.xml with that of the same release of CLDR.
+// Replace currency.xml and region.xml with those of the same release of CLDR.
 // Then run go generate ./currency, update the CLDR version in currency/doc.go,
 // and update gennumber to the same release.
 //

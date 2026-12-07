@@ -2,6 +2,7 @@ package currency_test
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/romshark/cldr/currency"
 	"github.com/romshark/cldr/locale"
@@ -33,4 +34,50 @@ func ExampleCode_Symbol() {
 	// en-CA US$ $
 	// fr $US $
 	// ja $ $
+}
+
+func ExampleForRegion() {
+	now := time.Date(2026, 12, 7, 0, 0, 0, 0, time.UTC)
+	for _, region := range []string{"CH", "DE", "PA", "AQ"} {
+		c, ok := currency.ForRegion(region, now)
+		fmt.Println(region, c, ok)
+	}
+	c, _ := currency.ForRegion("DE", time.Date(1995, 1, 1, 0, 0, 0, 0, time.UTC))
+	fmt.Println("DE in 1995:", c)
+	// Output:
+	// CH CHF true
+	// DE EUR true
+	// PA PAB true
+	// AQ XXX false
+	// DE in 1995: DEM
+}
+
+func ExampleForLocale() {
+	now := time.Date(2026, 12, 7, 0, 0, 0, 0, time.UTC)
+	tags := []string{"de-CH", "en", "en-GB-u-rg-uszzzz", "de-u-cu-chf", "es-419"}
+	for _, tag := range tags {
+		c, ok := currency.ForLocale(locale.MustParse(tag), now)
+		fmt.Println(tag, c, ok)
+	}
+	// Output:
+	// de-CH CHF true
+	// en USD true
+	// en-GB-u-rg-uszzzz USD true
+	// de-u-cu-chf CHF true
+	// es-419 XXX false
+}
+
+func ExampleUses() {
+	// The euro came to HR at midnight in Zagreb, 23:00 in UTC.
+	for _, u := range currency.Uses("HR")[:3] {
+		fmt.Print(u.Code, " from ", u.From.Format(time.DateTime))
+		if !u.To.IsZero() {
+			fmt.Print(" to ", u.To.Format(time.DateTime))
+		}
+		fmt.Println()
+	}
+	// Output:
+	// EUR from 2022-12-31 23:00:00
+	// HRK from 1994-05-30 00:00:00 to 2023-01-14 23:00:00
+	// HRD from 1991-12-23 00:00:00 to 1995-01-02 00:00:00
 }

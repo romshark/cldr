@@ -21,9 +21,10 @@ import (
 // and the files of CLDR:
 //
 // https://github.com/unicode-org/cldr/blob/main/common/validity/currency.xml
+// https://github.com/unicode-org/cldr/blob/main/common/validity/region.xml
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/currencyData.json
 //
-//go:embed currency.xml currencyData.json currencies.json
+//go:embed currency.xml region.xml currencyData.json currencies.json
 var cldrFS embed.FS
 
 // ModelVersion omits _unicodeVersion, which cldr-json doesn't keep current.
@@ -36,9 +37,14 @@ type ModelCurrencyData struct {
 		Version      ModelVersion `json:"version"`
 		CurrencyData struct {
 			Fractions map[string]ModelFraction `json:"fractions"`
+			Regions   map[string][]ModelUse    `json:"region"`
 		} `json:"currencyData"`
 	} `json:"supplemental"`
 }
+
+// ModelUse holds a currency of a region by code, with its attributes, such as
+// _from. They are a map, so that gencurrency can reject those it doesn't know.
+type ModelUse map[string]map[string]string
 
 // ModelFraction holds the fraction digits of a currency and its rounding increment
 // in units of the last digit, 0 for none, and those for cash, empty if the same.
@@ -87,6 +93,10 @@ func generate(path, pkgName string, fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
+	regions, err := gen.ReadXML[gen.ModelValidity](fsys, "region.xml")
+	if err != nil {
+		return err
+	}
 	data, err := gen.ReadJSON[ModelCurrencyData](fsys, "currencyData.json")
 	if err != nil {
 		return err
@@ -96,7 +106,8 @@ func generate(path, pkgName string, fsys fs.FS) error {
 		return err
 	}
 	var buffer bytes.Buffer
-	if err := write(&buffer, pkgName, &validity, &data, &currencies); err != nil {
+	err = write(&buffer, pkgName, &validity, &regions, &data, &currencies)
+	if err != nil {
 		return err
 	}
 	return gen.WriteSource(path, buffer.Bytes())
@@ -131,7 +142,7 @@ type symbol struct {
 }
 
 func write(
-	b *bytes.Buffer, pkgName string, validity *gen.ModelValidity,
+	b *bytes.Buffer, pkgName string, validity, regions *gen.ModelValidity,
 	data *ModelCurrencyData, currencies *ModelCurrencies,
 ) error {
 	codes, err := buildCodes(validity)
@@ -142,6 +153,14 @@ func write(
 		return err
 	}
 	symbols, err := buildSymbols(codes, currencies.Symbols)
+	if err != nil {
+		return err
+	}
+	uses, err := buildUses(codes, data.Supplemental.CurrencyData.Regions)
+	if err != nil {
+		return err
+	}
+	regular, err := gen.RegularRegions(*regions)
 	if err != nil {
 		return err
 	}
@@ -306,6 +325,31 @@ func write(
 	writef("var localesByID = [...]uint16{\n")
 	for i := range ids.Len() {
 		writef("%s, // %s\n", byID[ids.Key(i)], ids.Key(i))
+	}
+	writef("}\n\n")
+
+	writef("var uses = [...]use{\n")
+	for _, u := range uses {
+		from, to := "noStart", "noEnd"
+		if u.from != noStart {
+			from = strconv.Itoa(u.from)
+		}
+		if u.to != noEnd {
+			to = strconv.Itoa(u.to)
+		}
+		comment := strings.TrimSpace(u.region + " " + codes[u.code].code + " " + u.period)
+		writef("{'%c'<<8 | '%c', %d, %s, %s, %t}, // %s\n", u.region[0], u.region[1],
+			u.code, from, to, u.tender, comment)
+	}
+	writef("}\n\n")
+
+	writef("var regularRegions = [...]uint64{\n")
+	for _, w := range regular {
+		if w == 0 {
+			writef("0,\n")
+		} else {
+			writef("%#x,\n", w)
+		}
 	}
 	writef("}\n")
 	return nil

@@ -4,6 +4,7 @@ package gen
 import (
 	"encoding/json"
 	"encoding/xml"
+	"errors"
 	"fmt"
 	"go/format"
 	"io/fs"
@@ -78,6 +79,33 @@ func ExpandRange(r string) ([]string, error) {
 		codes = next
 	}
 	return codes, nil
+}
+
+// RegularRegions returns a bit for each regular region of two letters in v,
+// from AA to ZZ. ICU takes only those from the keywords rg and sd.
+func RegularRegions(v ModelValidity) ([(26*26 + 63) / 64]uint64, error) {
+	var regions [(26*26 + 63) / 64]uint64
+	for _, id := range v.IDs {
+		if id.Type != "region" || id.IDStatus != "regular" {
+			continue
+		}
+		for r := range strings.FieldsSeq(id.Codes) {
+			codes, err := ExpandRange(r)
+			if err != nil {
+				return regions, err
+			}
+			for _, c := range codes {
+				if len(c) == 2 && strings.Trim(c, "ABCDEFGHIJKLMNOPQRSTUVWXYZ") == "" {
+					i := int(c[0]-'A')*26 + int(c[1]-'A')
+					regions[i/64] |= 1 << (i % 64)
+				}
+			}
+		}
+	}
+	if regions == ([len(regions)]uint64{}) {
+		return regions, errors.New("no regular regions")
+	}
+	return regions, nil
 }
 
 // WriteSource formats the Go source src and writes it to the file path.

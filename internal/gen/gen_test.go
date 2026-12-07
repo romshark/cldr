@@ -67,6 +67,33 @@ func TestExpandRange(t *testing.T) {
 	}
 }
 
+// TestRegularRegions ensures that [RegularRegions] marks
+// the regular regions of two letters.
+func TestRegularRegions(t *testing.T) {
+	regions, err := RegularRegions(ModelValidity{IDs: []ModelID{
+		{Type: "region", IDStatus: "regular", Codes: "AD~F 001 US"},
+		{Type: "region", IDStatus: "private_use", Codes: "AA"},
+		{Type: "language", IDStatus: "regular", Codes: "aa"},
+	}})
+	test.RequireNoErr(t, err)
+	bit := func(r string) bool {
+		i := int(r[0]-'A')*26 + int(r[1]-'A')
+		return regions[i/64]>>(i%64)&1 != 0
+	}
+	for _, r := range [...]string{"AD", "AE", "AF", "US"} {
+		test.RequireTrue(t, bit(r), r)
+	}
+	for _, r := range [...]string{"AA", "AG", "UT"} {
+		test.RequireFalse(t, bit(r), r)
+	}
+	_, err = RegularRegions(ModelValidity{})
+	test.RequireErrContains(t, err, "no regular regions")
+	_, err = RegularRegions(ModelValidity{IDs: []ModelID{
+		{Type: "region", IDStatus: "regular", Codes: "AD~"},
+	}})
+	test.RequireErrContains(t, err, "AD~")
+}
+
 // TestWriteSource ensures that WriteSource writes the formatted source.
 func TestWriteSource(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "x.go")

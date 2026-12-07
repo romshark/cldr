@@ -312,40 +312,16 @@ func TestBuildLists(t *testing.T) {
 		`en: invalid long list pattern "{0}"`)
 }
 
-// TestBuildRegions ensures that [buildRegions] marks the regular regions
-// of two letters.
-func TestBuildRegions(t *testing.T) {
-	regions := new(tables)
-	test.RequireNoErr(t, buildRegions(regions, gen.ModelValidity{IDs: []gen.ModelID{
-		{Type: "region", IDStatus: "regular", Codes: "AD~F 001 US"},
-		{Type: "region", IDStatus: "private_use", Codes: "AA"},
-		{Type: "language", IDStatus: "regular", Codes: "aa"},
-	}}))
-	bit := func(r string) bool {
-		i := int(r[0]-'A')*26 + int(r[1]-'A')
-		return regions.regions[i/64]>>(i%64)&1 != 0
-	}
-	for _, r := range [...]string{"AD", "AE", "AF", "US"} {
-		test.RequireTrue(t, bit(r), r)
-	}
-	for _, r := range [...]string{"AA", "AG", "UT"} {
-		test.RequireFalse(t, bit(r), r)
-	}
-	test.RequireErrContains(t, buildRegions(new(tables), gen.ModelValidity{}),
-		"no regular regions")
-	test.RequireErrContains(t, buildRegions(new(tables), gen.ModelValidity{IDs: []gen.ModelID{
-		{Type: "region", IDStatus: "regular", Codes: "AD~"},
-	}}), "AD~")
-}
-
 // TestWriteConversions ensures that [writeConversions] writes the tables of
 // conversions and preferences that package unit reads.
 func TestWriteConversions(t *testing.T) {
 	tables := convertible(t)
 	test.RequireNoErr(t, buildConversions(tables, supplemental()))
-	test.RequireNoErr(t, buildRegions(tables, gen.ModelValidity{IDs: []gen.ModelID{
+	var err error
+	tables.regions, err = gen.RegularRegions(gen.ModelValidity{IDs: []gen.ModelID{
 		{Type: "region", IDStatus: "regular", Codes: "AA US"},
-	}}))
+	}})
+	test.RequireNoErr(t, err)
 	var b bytes.Buffer
 	writef := func(format string, args ...any) { fmt.Fprintf(&b, format, args...) }
 	test.RequireNoErr(t, writeConversions(writef, tables))

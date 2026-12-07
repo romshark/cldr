@@ -11,6 +11,7 @@ workflow publishes the section of a version as its GitHub release notes.
 - Add `unit.Convert`, which converts amounts between units, such as 100 °C to 212 °F, and `unit.Unit.ConvertibleTo`, which reports whether it can.
 - Support usage in `unit.Skeleton`, which formats amounts in the units that the locale prefers, such as 5 ft, 11 in for 1.8 m with usage/person-height in en-US, as ICU does.
 - Add `display.Namer.Region` and `display.Namer.Script`, which name regions and scripts, such as Switzerland for CH, and Simplified Han for Hans, as CLDR names scripts on their own.
+- Add `currency.ForRegion` and `currency.ForLocale`, which return the currency of a region or locale at a time, such as CHF for de-CH, and `currency.Uses`, which lists the currencies that a region uses or used, such as EUR and DEM for DE.
 
 ## [0.1.0] - 2026-12-07
 

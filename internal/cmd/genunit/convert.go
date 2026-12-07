@@ -11,7 +11,6 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/romshark/cldr/internal/gen"
 	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/locale"
 )
@@ -705,32 +704,6 @@ func systemsOf(systems string) int {
 		}
 	}
 	return bits
-}
-
-// buildRegions sets the bits of the regular regions of two letters in t.regions,
-// the regions that ICU takes from the keywords rg and sd.
-func buildRegions(t *tables, v gen.ModelValidity) error {
-	for _, id := range v.IDs {
-		if id.Type != "region" || id.IDStatus != "regular" {
-			continue
-		}
-		for r := range strings.FieldsSeq(id.Codes) {
-			codes, err := gen.ExpandRange(r)
-			if err != nil {
-				return err
-			}
-			for _, code := range codes {
-				if len(code) == 2 && isUpper(code[0]) && isUpper(code[1]) {
-					i := int(code[0]-'A')*26 + int(code[1]-'A')
-					t.regions[i/64] |= 1 << (i % 64)
-				}
-			}
-		}
-	}
-	if t.regions == ([len(t.regions)]uint64{}) {
-		return errors.New("no regular regions")
-	}
-	return nil
 }
 
 func isUpper(c byte) bool { return 'A' <= c && c <= 'Z' }

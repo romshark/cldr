@@ -12,7 +12,7 @@ This Go module provides locale data generated from the [Unicode CLDR](https://cl
 | Package | Provides |
 |:-|:-|
 | [collate](https://pkg.go.dev/github.com/romshark/cldr/collate) | Comparison and sort keys of strings in the [collation order](https://www.unicode.org/reports/tr35/tr35-collation.html) of locales, as ICU sorts them, with their collation types, such as the phonebook order of German, and settings, such as numeric order. |
-| [currency](https://pkg.go.dev/github.com/romshark/cldr/currency) | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency codes, with their fraction digits and their symbols in locales. |
+| [currency](https://pkg.go.dev/github.com/romshark/cldr/currency) | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency codes, with their fraction digits and their symbols in locales, and the currencies that regions use or used. |
 | [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, and those that [skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) such as yMMMd select as ICU does, with UTC by name and other time zones as [offsets from GMT](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology). |
 | [display](https://pkg.go.dev/github.com/romshark/cldr/display) | Locale names, such as Swiss High German for de-CH in English and Schweizer Hochdeutsch in German, following the [locale display name algorithm](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm), and the names of regions and scripts. |
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, and [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers. |
@@ -73,6 +73,9 @@ fmt.Println(s) // 1.234,50 €
 s, _ = number.Accounting(locale.MustParse("en"), currency.USD).Format(-5)
 fmt.Println(s) // ($5.00)
 
+c, _ := currency.ForLocale(locale.MustParse("de-CH"), time.Now())
+fmt.Println(c) // CHF
+
 // The operands of the number as written select its plural category.
 s, o = number.Decimal(locale.MustParse("en")).WithFractionDigits(1, 1).Format(1)
 fmt.Println(s, cardinal(o)) // 1.0 other
@@ -124,7 +127,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Currency formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Currency_Formats) | partial* | ✅ | ✅ |
 | [Accounting currency formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Currency_Formats) | ❌ | ✅ | ✅ |
 | [Currency names](https://www.unicode.org/reports/tr35/tr35-numbers.html#Currencies) | ❌ | ❌ | partial* |
-| [Currencies of regions](https://www.unicode.org/reports/tr35/tr35-numbers.html#Supplemental_Currency_Data) | ✅ | ❌ | ❌ |
+| [Currencies of regions](https://www.unicode.org/reports/tr35/tr35-numbers.html#Supplemental_Currency_Data) | ✅ | ❌ | ✅ |
 | [Cash rounding](https://www.unicode.org/reports/tr35/tr35-numbers.html#Supplemental_Currency_Data) | ✅ | ❌ | ✅ |
 | [Numbering systems](https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems) of the keyword nu | partial* | ❌ | ✅ |
 | [Compact decimal formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Compact_Number_Formats) | ❌ | ❌ | ✅ |

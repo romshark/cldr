@@ -38,25 +38,42 @@ func TestGenerateErrData(t *testing.T) {
 		<id type="currency" idStatus="unknown">XXX</id>
 	</idValidity></supplementalData>`)
 
+	regions := file(`<supplementalData><idValidity>
+		<id type="region" idStatus="regular">US</id>
+	</idValidity></supplementalData>`)
+
 	f(t, fstest.MapFS{}, "open currency.xml")
 	f(t, fstest.MapFS{"currency.xml": file("<")}, "currency.xml: XML syntax error")
-	f(t, fstest.MapFS{"currency.xml": validity}, "open currencyData.json")
-	f(t, fstest.MapFS{"currency.xml": validity, "currencyData.json": file("{")},
-		"currencyData.json: unexpected end")
-	f(t, fstest.MapFS{"currency.xml": validity, "currencyData.json": file("{}")},
-		"open currencies.json")
+	f(t, fstest.MapFS{"currency.xml": validity}, "open region.xml")
+	f(t, fstest.MapFS{"currency.xml": validity, "region.xml": file("<")},
+		"region.xml: XML syntax error")
+	f(t, fstest.MapFS{"currency.xml": validity, "region.xml": regions},
+		"open currencyData.json")
 	f(t, fstest.MapFS{
-		"currency.xml": validity, "currencyData.json": file("{}"),
-		"currencies.json": file("{"),
+		"currency.xml": validity, "region.xml": regions,
+		"currencyData.json": file("{"),
+	}, "currencyData.json: unexpected end")
+	f(t, fstest.MapFS{
+		"currency.xml": validity, "region.xml": regions,
+		"currencyData.json": file("{}"),
+	}, "open currencies.json")
+	f(t, fstest.MapFS{
+		"currency.xml": validity, "region.xml": regions,
+		"currencyData.json": file("{}"), "currencies.json": file("{"),
 	}, "currencies.json: unexpected end")
 	f(t, fstest.MapFS{
-		"currency.xml": validity, "currencyData.json": file("{}"),
-		"currencies.json": file("{}"),
+		"currency.xml": validity, "region.xml": regions,
+		"currencyData.json": file("{}"), "currencies.json": file("{}"),
 	}, "no default fractions")
 }
 
+// regular holds the regular regions US and DE.
+var regular = gen.ModelValidity{IDs: []gen.ModelID{
+	{Type: "region", IDStatus: "regular", Codes: "DE US"},
+}}
+
 // TestWrite ensures that [write] declares the codes in use and writes the tables
-// of codes, digits, cash roundings and symbols.
+// of codes, digits, cash roundings, symbols, uses and regular regions.
 func TestWrite(t *testing.T) {
 	validity := gen.ModelValidity{IDs: []gen.ModelID{
 		{Type: "currency", IDStatus: "regular", Codes: "EUR JPY"},
@@ -69,6 +86,13 @@ func TestWrite(t *testing.T) {
 		"DEFAULT": {Digits: "2", Rounding: "0"},
 		"EUR":     {Digits: "2", Rounding: "0", CashRounding: "5"},
 		"JPY":     {Digits: "0", Rounding: "0"},
+	}
+	data.Supplemental.CurrencyData.Regions = map[string][]ModelUse{
+		"DE": {
+			{"EUR": {"_from": "1999-01-01"}},
+			{"DEM": {"_from": "1948-06-20", "_to": "2002-02-28"}},
+		},
+		"ZZ": {{"XXX": {"_tender": "false"}}},
 	}
 	currencies := ModelCurrencies{
 		Names: map[string]string{
@@ -85,7 +109,7 @@ func TestWrite(t *testing.T) {
 		},
 	}
 	var b bytes.Buffer
-	test.RequireNoErr(t, write(&b, "currency", &validity, &data, &currencies))
+	test.RequireNoErr(t, write(&b, "currency", &validity, &regular, &data, &currencies))
 	out := b.String()
 	for _, s := range [...]string{
 		"// CLDR Version: 49\n",
@@ -127,6 +151,14 @@ func TestWrite(t *testing.T) {
 		"2, // ja-JP\n",
 		"3, // ko\n",
 		"root, // und\n",
+		"var uses = [...]use{\n" +
+			"{'D'<<8 | 'E', 2, 15252480, noEnd, true}, // DE EUR from=1999-01-01\n" +
+			"{'D'<<8 | 'E', 1, -11325600, 16915680, true}, " +
+			"// DE DEM from=1948-06-20 to=2002-02-28\n" +
+			"{'Z'<<8 | 'Z', 0, noStart, noEnd, false}, // ZZ XXX\n}",
+		// DE is bit 3*26+4, and US bit 20*26+18.
+		"var regularRegions = [...]uint64{\n0,\n0x40000,\n0,\n0,\n0,\n0,\n0,\n0,\n" +
+			"0x4000000,\n0,\n0,\n}",
 	} {
 		test.RequireTrue(t, strings.Contains(out, s), "%q", s)
 	}
@@ -145,14 +177,32 @@ func TestWriteErr(t *testing.T) {
 		var data ModelCurrencyData
 		data.Supplemental.CurrencyData.Fractions = fractions
 		currencies := ModelCurrencies{Symbols: symbols}
-		err := write(new(bytes.Buffer), "currency", &validity, &data, &currencies)
+		err := write(new(bytes.Buffer), "currency", &validity, &regular,
+			&data, &currencies)
 		test.RequireErrContains(t, err, expect)
 	}
 	fractions := map[string]ModelFraction{"DEFAULT": {Digits: "2", Rounding: "0"}}
+	und := map[string]map[string]ModelSymbols{"und": {}}
 
 	f(t, "EUR", fractions, nil, "no currency code XXX")
 	f(t, "XXX", nil, nil, "no default fractions")
 	f(t, "XXX", fractions, nil, "no symbols of the root locale und")
+
+	// The regular regions come last.
+	validity := gen.ModelValidity{IDs: []gen.ModelID{
+		{Type: "currency", IDStatus: "regular", Codes: "XXX"},
+	}}
+	var data ModelCurrencyData
+	data.Supplemental.CurrencyData.Fractions = fractions
+	currencies := ModelCurrencies{Symbols: und}
+	err := write(new(bytes.Buffer), "currency", &validity, &gen.ModelValidity{},
+		&data, &currencies)
+	test.RequireErrContains(t, err, "no regular regions")
+	data.Supplemental.CurrencyData.Regions = map[string][]ModelUse{
+		"DE": {{"EUR": {}}},
+	}
+	err = write(new(bytes.Buffer), "currency", &validity, &regular, &data, &currencies)
+	test.RequireErrContains(t, err, `DE EUR: unknown currency`)
 }
 
 // TestBuildCodes ensures that [buildCodes] expands the ranges of the currency
