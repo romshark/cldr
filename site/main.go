@@ -56,12 +56,25 @@ func generate(dir string, withWASM bool) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
-	version, err := goList("-m", "-f", "{{.Version}}", "github.com/romshark/morpheus")
+	root, err := goList("-m", "-f", "{{.Dir}}", "github.com/romshark/cldr")
+	if err != nil {
+		return err
+	}
+	changelog, err := os.ReadFile(filepath.Join(root, "CHANGELOG.md"))
+	if err != nil {
+		return err
+	}
+	release, ok := latestRelease(string(changelog))
+	if !ok {
+		return errors.New("CHANGELOG.md has no release")
+	}
+	morpheus, err := goList("-m", "-f", "{{.Version}}", "github.com/romshark/morpheus")
 	if err != nil {
 		return err
 	}
 	var b bytes.Buffer
-	err = page.Page(page.Data{MorpheusVersion: version}).Render(context.Background(), &b)
+	err = page.Page(page.Data{Version: release, MorpheusVersion: morpheus}).
+		Render(context.Background(), &b)
 	if err != nil {
 		return fmt.Errorf("rendering the page: %w", err)
 	}
@@ -84,10 +97,6 @@ func generate(dir string, withWASM bool) error {
 		return err
 	}
 
-	root, err := goList("-m", "-f", "{{.Dir}}", "github.com/romshark/cldr")
-	if err != nil {
-		return err
-	}
 	charts, err := filepath.Glob(filepath.Join(root, "bench", "charts", "*.svg"))
 	if err != nil {
 		return err
@@ -167,6 +176,22 @@ func buildWASM(dst string) error {
 		return err
 	}
 	return os.WriteFile(dst, b.Bytes(), 0o644)
+}
+
+// latestRelease returns the tag of the first release in changelog, which
+// lists the newest first.
+func latestRelease(changelog string) (tag string, ok bool) {
+	for line := range strings.Lines(changelog) {
+		rest, ok := strings.CutPrefix(line, "## [")
+		if !ok {
+			continue
+		}
+		version, _, ok := strings.Cut(rest, "]")
+		if ok && version != "Unreleased" {
+			return "v" + version, true
+		}
+	}
+	return "", false
 }
 
 func copyFile(dst, src string) error {

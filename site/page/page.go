@@ -17,6 +17,9 @@ import (
 
 // Data is what the page needs besides the demos.
 type Data struct {
+	// Version is the tag of the latest release, such as v0.1.0.
+	Version string
+
 	// MorpheusVersion selects the morpheus scripts and styles on jsDelivr.
 	// It must match go.mod, since they upgrade the markup of its templ components.
 	MorpheusVersion string
@@ -25,6 +28,14 @@ type Data struct {
 func (d Data) morpheus(file string) string {
 	const cdn = "https://cdn.jsdelivr.net/gh/romshark/morpheus@"
 	return cdn + d.MorpheusVersion + "/min/" + file
+}
+
+func (d Data) goGet() string {
+	return "go get github.com/romshark/cldr@" + d.Version
+}
+
+func (d Data) releaseURL() templ.SafeURL {
+	return templ.SafeURL("https://github.com/romshark/cldr/releases/tag/" + d.Version)
 }
 
 // localeSuggestions are suggestions only. The fields take any tag.

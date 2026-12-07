@@ -171,16 +171,19 @@ templ Page(d Data) {
 			<header class="top">
 				<div class="wrap">
 					<div class="id">
-						<h1>cldr</h1>
+						<h1>
+							cldr
+							<a class="version" href={ d.releaseURL() }>{ d.Version }</a>
+						</h1>
 						<p class="lede">
 							Fully-featured <a href="https://cldr.unicode.org/downloads/cldr-49">Unicode CLDR 49</a>
 							{ "Common Locale Data Repository for Go, with high performance and no dependencies." }
 						</p>
 					</div>
 					<div class="get">
-						@neo.ClipcopyAttrs(neo.ClipcopyOpts{Value: neo.Set("go get github.com/romshark/cldr")}, templ.Attributes{"class": "install"}) {
+						@neo.ClipcopyAttrs(neo.ClipcopyOpts{Value: neo.Set(d.goGet())}, templ.Attributes{"class": "install"}) {
 							<button type="button">
-								<code>go get github.com/romshark/cldr</code>
+								<code>{ d.goGet() }</code>
 								@neo.ClipcopyIdleAttrs(templ.Attributes{"class": "copy"}) {
 									Copy
 								}

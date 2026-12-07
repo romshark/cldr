@@ -20,6 +20,16 @@ func TestGenerate(t *testing.T) {
 	for _, d := range demo.All() {
 		test.RequireTrue(t, strings.Contains(html, `data-demo="`+d.ID+`"`), d.ID)
 	}
+	changelog, err := os.ReadFile(filepath.Join("..", "CHANGELOG.md"))
+	test.RequireNoErr(t, err)
+	release, ok := latestRelease(string(changelog))
+	test.RequireTrue(t, ok)
+	for _, s := range []string{
+		"<code>go get github.com/romshark/cldr@" + release + "</code>",
+		"/releases/tag/" + release + `">` + release + "</a>",
+	} {
+		test.RequireTrue(t, strings.Contains(html, s), s)
+	}
 	version, err := goList("-m", "-f", "{{.Version}}", "github.com/romshark/morpheus")
 	test.RequireNoErr(t, err)
 	test.RequireTrue(t, strings.Contains(html, "/morpheus@"+version+"/min/bundle.js"))
@@ -29,5 +39,26 @@ func TestGenerate(t *testing.T) {
 	} {
 		_, err := os.Stat(filepath.Join(dir, f))
 		test.RequireNoErr(t, err, f)
+	}
+}
+
+// TestLatestRelease ensures that latestRelease skips Unreleased and picks
+// the newest release.
+func TestLatestRelease(t *testing.T) {
+	for _, tc := range []struct {
+		name, changelog, tag string
+		ok                   bool
+	}{
+		{"none", "# Changelog\n\n## [Unreleased]\n\n- Add x.\n", "", false},
+		{
+			"several",
+			"## [Unreleased]\n\n## [0.2.0-rc.1] - 2027-01-02\n\n" +
+				"## [0.1.0] - 2026-12-07\n",
+			"v0.2.0-rc.1", true,
+		},
+	} {
+		tag, ok := latestRelease(tc.changelog)
+		test.RequireEqual(t, tc.tag, tag, tc.name)
+		test.RequireEqual(t, tc.ok, ok, tc.name)
 	}
 }
