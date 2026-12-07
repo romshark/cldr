@@ -44,6 +44,12 @@
 //	m := locale.NewMatcher(locale.MustParse("en"), locale.MustParse("es-419"))
 //	m.Match(locale.ParseAcceptLanguage("es-AR, en;q=0.8")...) // 1 (es-419), 0, High
 //
+// [RegionContains] and [Subregions] tell which regions contain which,
+// such as Latin America (419) and Western Europe (155):
+//
+//	locale.RegionContains("419", "MX")       // true
+//	slices.Collect(locale.Subregions("155")) // [AT BE CH DE FR LI LU MC NL]
+//
 // [Unicode locale identifiers]: https://www.unicode.org/reports/tr35/#Unicode_locale_identifier
 // [BCP 47]: https://www.rfc-editor.org/info/bcp47
 // [Unicode CLDR locale identifier]: https://www.unicode.org/reports/tr35/#unicode_cldr_locale_id

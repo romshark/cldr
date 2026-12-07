@@ -15,7 +15,7 @@ This Go module provides locale data generated from the [Unicode CLDR](https://cl
 | [currency](https://pkg.go.dev/github.com/romshark/cldr/currency) | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency codes, with their fraction digits and their symbols in locales, and the currencies that regions use or used. |
 | [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, and those that [skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) such as yMMMd select as ICU does, with UTC by name and other time zones as [offsets from GMT](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology). |
 | [display](https://pkg.go.dev/github.com/romshark/cldr/display) | Locale names, such as Swiss High German for de-CH in English and Schweizer Hochdeutsch in German, following the [locale display name algorithm](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm), and the names of regions and scripts. |
-| [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, and [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers. |
+| [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers, and the [regions that contain others](https://www.unicode.org/reports/tr35/tr35-info.html#Supplemental_Territory_Containment), such as continents. |
 | [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, scientific, percent, currency and accounting [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
 | [ordinal](https://pkg.go.dev/github.com/romshark/cldr/ordinal) | Integers as ordinals in digits by the [rule-based number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) of locales, such as 1st and 1er, also in their genders and cases. |
 | [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules) and [plural ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges): the plural categories of a locale and the category of a number or of a range, such as 1–3. |
@@ -45,6 +45,11 @@ fmt.Println(locale.MustParse("pa-PK").Direction()) // rtl
 m := locale.NewMatcher(locale.MustParse("en"), locale.MustParse("es-419"))
 i, _, conf := m.Match(locale.ParseAcceptLanguage("es-AR, en;q=0.8")...)
 fmt.Println(i, conf) // 1 High: es-419 matches es-AR closely
+
+fmt.Println(locale.RegionContains("EU", "AT")) // true
+
+// The countries of Western Europe.
+fmt.Println(slices.Collect(locale.Subregions("155"))) // [AT BE CH DE FR LI LU MC NL]
 
 cardinal, ordinal := plural.LocaleFuncs(locale.MustParse("en"))
 
@@ -119,7 +124,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) | partial* | ❌ | ✅ |
 | [Text direction](https://www.unicode.org/reports/tr35/tr35-general.html#Layout_Elements) | ❌ | ❌ | ✅ |
 | [Language matching](https://www.unicode.org/reports/tr35/#LanguageMatching) | ✅ | ❌ | ✅ |
-| [Territory containment](https://www.unicode.org/reports/tr35/tr35-info.html#Supplemental_Territory_Containment) | ✅ | ❌ | ❌ |
+| [Territory containment](https://www.unicode.org/reports/tr35/tr35-info.html#Supplemental_Territory_Containment) | ✅ | ❌ | ✅ |
 | [Plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules) | ✅ | ✅ | ✅ |
 | [Plural ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges) | ❌ | ✅ | ✅ |
 | [Decimal and percent formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) | ✅ | ✅ | ✅ |

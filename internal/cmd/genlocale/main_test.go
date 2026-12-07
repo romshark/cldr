@@ -171,6 +171,10 @@ func TestBuildErr(t *testing.T) {
 		`value type "several"`)
 	f(t, input{containment: map[string]ModelGroup{"001": {Contains: []string{"001"}}}},
 		"territory containment of 001 in a cycle")
+	f(t, input{containment: map[string]ModelGroup{
+		"001":              {Contains: []string{"US"}},
+		"001-status-other": {Contains: []string{"CA"}},
+	}}, `territory containment "001-status-other" of unknown status`)
 	f(t, input{matches: defaultMatches[:2]},
 		"language matches without the default rule *_*_*")
 	f(t, input{scripts: map[string]ModelScript{"Latn": {RTL: "maybe"}}},

@@ -270,6 +270,8 @@ type tables struct {
 	parentLocales []parentLocale
 	// matching holds the tables of the language matching.
 	matching *matchTables
+	// containment holds the tables of RegionContains and Subregions.
+	containment *territoryContainment
 	// rightToLeft holds the scripts written from right to left, sorted.
 	rightToLeft []string
 }
@@ -308,8 +310,12 @@ func build(d *data) (*tables, error) {
 	if t.keys, err = buildKeys(keys); err != nil {
 		return nil, err
 	}
-	containment, err := buildContainment(d.containment.Supplemental.TerritoryContainment)
+	groups := d.containment.Supplemental.TerritoryContainment
+	containment, err := buildContainment(groups)
 	if err != nil {
+		return nil, err
+	}
+	if t.containment, err = buildTerritoryContainment(groups); err != nil {
 		return nil, err
 	}
 	t.matching, err = buildMatching(
@@ -1492,4 +1498,5 @@ func write(b *bytes.Buffer, pkgName string, t *tables) {
 		"// rightToLeftScripts holds the scripts written from right to left.",
 		t.rightToLeft, 1)
 	writeMatching(b, t.matching)
+	writeTerritoryContainment(b, t.containment)
 }

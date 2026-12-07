@@ -3,6 +3,7 @@ package locale_test
 import (
 	"fmt"
 
+	"github.com/romshark/cldr/display"
 	"github.com/romshark/cldr/locale"
 )
 
@@ -72,6 +73,39 @@ func ExampleTag_Direction() {
 	// <p lang="ar" dir="rtl">
 	// <p lang="pa" dir="ltr">
 	// <p lang="pa-PK" dir="rtl">
+}
+
+func ExampleRegionContains() {
+	en := display.In(locale.MustParse("en"))
+	for _, p := range [][2]string{
+		{"155", "DE"},
+		{"150", "DE"},
+		{"419", "MX"},
+		{"EU", "CH"},
+		{"019", "419"},
+	} {
+		group, region := p[0], p[1]
+		fmt.Printf("%s (%s) contains %s (%s): %t\n", en.Region(group), group,
+			en.Region(region), region, locale.RegionContains(group, region))
+	}
+	// Output:
+	// Western Europe (155) contains Germany (DE): true
+	// Europe (150) contains Germany (DE): true
+	// Latin America (419) contains Mexico (MX): true
+	// European Union (EU) contains Switzerland (CH): false
+	// Americas (019) contains Latin America (419): true
+}
+
+func ExampleSubregions() {
+	en := display.In(locale.MustParse("en"))
+	for r := range locale.Subregions("150") {
+		fmt.Printf("%s (%s)\n", en.Region(r), r)
+	}
+	// Output:
+	// Southern Europe (039)
+	// Eastern Europe (151)
+	// Northern Europe (154)
+	// Western Europe (155)
 }
 
 func ExampleParseAcceptLanguage() {
