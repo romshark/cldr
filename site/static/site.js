@@ -100,13 +100,17 @@
 	// by the text typed.
 	const filter = (el) => {
 		const q = (el.query ?? valueOf(el)).trim().toLowerCase().replaceAll("_", "-");
+		// morpheus hides the options that are chips already.
+		const chips = new Set(el.values ?? []);
 		for (const o of el.querySelectorAll("neo-option")) {
-			const v = (o.getAttribute("value") ?? "").toLowerCase().replaceAll("_", "-");
+			const value = o.getAttribute("value") ?? "";
+			const v = value.toLowerCase().replaceAll("_", "-");
 			// Names, and parts of zone IDs such as Los in America/Los_Angeles, only
 			// match after 2 letters, or "de" would offer "español de México".
 			const words = o.textContent.toLowerCase().split(/[\s()（）/_]+/);
 			const show =
-				!q || v.startsWith(q) || (q.length > 2 && words.some((w) => w.startsWith(q)));
+				!chips.has(value) &&
+				(!q || v.startsWith(q) || (q.length > 2 && words.some((w) => w.startsWith(q))));
 			if (o.hidden === show) o.hidden = !show;
 		}
 	};
