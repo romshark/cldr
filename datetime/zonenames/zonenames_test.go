@@ -1,0 +1,182 @@
+package zonenames_test
+
+import (
+	"bufio"
+	"os"
+	"strings"
+	"testing"
+	"time"
+	_ "time/tzdata" // For the CLDR IDs that tz data on Linux may lack, such as Asia/Calcutta.
+
+	"github.com/romshark/cldr/datetime"
+	_ "github.com/romshark/cldr/datetime/zonenames"
+	"github.com/romshark/cldr/internal/test"
+	"github.com/romshark/cldr/locale"
+)
+
+var skeletons = [...]string{"z", "zzzz", "v", "vvvv"}
+
+// TestZones ensures that the zone fields write zones as ICU does
+// in testdata/zones.txt.
+func TestZones(t *testing.T) {
+	file, err := os.Open("testdata/zones.txt")
+	test.RequireNoErr(t, err)
+	defer func() { _ = file.Close() }()
+	type key struct {
+		tag      string
+		skeleton int
+	}
+	formats := make(map[key]datetime.Format)
+	locations := make(map[string]*time.Location)
+	lines := 0
+	s := bufio.NewScanner(file)
+	s.Buffer(nil, 1<<20)
+	for s.Scan() {
+		line := s.Text()
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		// A time and a zone, the zone in each of skeletons, and the tags.
+		fields := strings.Split(line, " | ")
+		at, zone, ok := strings.Cut(fields[0], " ")
+		if !ok || len(fields) != 2+len(skeletons) {
+			t.Fatalf("line %q", line)
+		}
+		tm, err := time.Parse(time.RFC3339, at)
+		test.RequireNoErr(t, err)
+		loc, ok := locations[zone]
+		if !ok {
+			// Etc/Unknown isn't in tz data.
+			loc, _ = time.LoadLocation(zone)
+			locations[zone] = loc
+		}
+		if loc == nil {
+			continue
+		}
+		tm = tm.In(loc)
+		lines++
+		for tag := range strings.FieldsSeq(fields[len(fields)-1]) {
+			for i, sk := range skeletons {
+				f, ok := formats[key{tag, i}]
+				if !ok {
+					f, err = datetime.Skeleton(locale.MustParse(tag), sk)
+					test.RequireNoErr(t, err)
+					formats[key{tag, i}] = f
+				}
+				test.RequireEqual(t,
+					fields[1+i],
+					f.Format(tm),
+					"%s %s %s %s", tag, zone, at, sk)
+			}
+		}
+	}
+	test.RequireNoErr(t, s.Err())
+	if lines < 5000 {
+		t.Fatalf("%d lines with zones", lines)
+	}
+}
+
+// TestFormats ensures that the full and long time formats write zone names.
+func TestFormats(t *testing.T) {
+	f := func(t *testing.T, tag string, length datetime.Length, zone, expect string) {
+		t.Helper()
+		loc, err := time.LoadLocation(zone)
+		test.RequireNoErr(t, err)
+		tm := time.Date(2026, time.December, 5, 15, 4, 5, 0, loc)
+		test.RequireEqual(t,
+			expect,
+			datetime.Time(locale.MustParse(tag), length).Format(tm))
+	}
+
+	f(t, "en", datetime.Full, "America/Los_Angeles", "3:04:05 PM Pacific Standard Time")
+	f(t, "en", datetime.Long, "America/Los_Angeles", "3:04:05 PM PST")
+	f(t, "en", datetime.Medium, "America/Los_Angeles", "3:04:05 PM")
+	// Aliases have the names of their zones.
+	f(t, "en", datetime.Full, "US/Pacific", "3:04:05 PM Pacific Standard Time")
+	f(t, "en-IN", datetime.Long, "Asia/Kolkata", "3:04:05 PM IST")
+	f(t, "de", datetime.Full, "Europe/Berlin", "15:04:05 Mitteleuropäische Normalzeit")
+	f(t, "de", datetime.Long, "Europe/Berlin", "15:04:05 MEZ")
+	f(t, "de", datetime.Long, "America/New_York", "15:04:05 GMT-5")
+	f(t, "ja", datetime.Full, "Asia/Tokyo", "15時04分05秒 日本標準時")
+	f(t, "en", datetime.Full, "UTC", "3:04:05 PM Coordinated Universal Time")
+	f(t, "en", datetime.Full, "Etc/GMT+5", "3:04:05 PM GMT-05:00")
+}
+
+// TestUnknownZones ensures that zones whose names aren't CLDR IDs, such as
+// fixed zones, have no names.
+func TestUnknownZones(t *testing.T) {
+	en := locale.MustParse("en")
+	f, err := datetime.Skeleton(en, "vvvv")
+	test.RequireNoErr(t, err)
+	tm := time.Date(2026, time.December, 5, 15, 4, 5, 0, time.FixedZone("PST", -8*3600))
+	test.RequireEqual(t, "GMT-08:00", f.Format(tm))
+	test.RequireEqual(t,
+		"3:04:05 PM GMT-08:00",
+		datetime.Time(en, datetime.Full).Format(tm))
+	tm = time.Date(2026, time.December, 5, 15, 4, 5, 0, time.FixedZone("", 0))
+	test.RequireEqual(t, "GMT+00:00", f.Format(tm))
+}
+
+// TestPaths ensures that zones named by the paths of their tz files,
+// as with TZ=/usr/share/zoneinfo/Europe/Berlin, have the names of their IDs.
+func TestPaths(t *testing.T) {
+	loc := time.FixedZone("/usr/share/zoneinfo/Europe/Berlin", 3600)
+	tm := time.Date(2026, time.December, 5, 15, 4, 5, 0, loc)
+	test.RequireEqual(t,
+		"15:04:05 MEZ",
+		datetime.Time(locale.MustParse("de"), datetime.Long).Format(tm))
+}
+
+// TestLocal ensures that times in [time.Local] have the names of the zone
+// that /etc/localtime links to.
+func TestLocal(t *testing.T) {
+	file, err := os.Readlink("/etc/localtime")
+	if err != nil || time.Local.String() != "Local" {
+		t.Skip("time.Local doesn't come from a link /etc/localtime")
+	}
+	id := file[strings.LastIndex(file, "zoneinfo/")+len("zoneinfo/"):]
+	loc, err := time.LoadLocation(id)
+	if err != nil {
+		t.Skip(err)
+	}
+	tm := time.Date(2026, time.December, 5, 15, 4, 5, 0, loc)
+	for _, sk := range skeletons {
+		f, err := datetime.Skeleton(locale.MustParse("en"), sk)
+		test.RequireNoErr(t, err)
+		test.RequireEqual(t, f.Format(tm), f.Format(tm.In(time.Local)), "%s %s", loc, sk)
+	}
+}
+
+// TestAllocs ensures that names don't allocate if dst has room.
+func TestAllocs(t *testing.T) {
+	loc, err := time.LoadLocation("Europe/Berlin")
+	test.RequireNoErr(t, err)
+	tm := time.Date(2026, time.December, 5, 15, 4, 5, 0, loc)
+	f, err := datetime.Skeleton(locale.MustParse("en"), "jmvvvv")
+	test.RequireNoErr(t, err)
+	full := datetime.Time(locale.MustParse("en"), datetime.Full)
+	var buf [128]byte
+	test.RequireEqual(t, "3:04 PM Central European Time", string(f.Append(buf[:0], tm)))
+	allocs := testing.AllocsPerRun(100, func() {
+		_ = f.Append(buf[:0], tm)
+		_ = full.Append(buf[:0], tm)
+	})
+	test.RequireEqual(t, 0.0, allocs)
+}
+
+// BenchmarkAppend measures formats with zone names.
+func BenchmarkAppend(b *testing.B) {
+	loc, err := time.LoadLocation("Europe/Berlin")
+	test.RequireNoErr(b, err)
+	tm := time.Date(2026, time.December, 5, 15, 4, 5, 0, loc)
+	for _, sk := range skeletons {
+		f, err := datetime.Skeleton(locale.MustParse("de"), sk)
+		test.RequireNoErr(b, err)
+		b.Run(sk, func(b *testing.B) {
+			var buf [64]byte
+			for b.Loop() {
+				_ = f.Append(buf[:0], tm)
+			}
+		})
+	}
+}

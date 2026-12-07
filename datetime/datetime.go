@@ -7,6 +7,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/romshark/cldr/internal/phash"
+	"github.com/romshark/cldr/internal/zonehook"
 	"github.com/romshark/cldr/locale"
 )
 
@@ -28,6 +29,8 @@ const (
 type Format struct {
 	pattern string
 	l       *localeData
+	// The index of the tag in [localeIDs] and its region, for [zonehook.Name].
+	id, region uint16
 }
 
 // localeData is a locale in the tables of datetime_gen.go.
@@ -106,10 +109,13 @@ var root = Date(locale.Root, Full)
 //	datetime.Date(de, datetime.Full).Format(t)  // Samstag, 5. Dezember 2026
 //	datetime.Date(de, datetime.Short).Format(t) // 05.12.26
 func Date(tag locale.Tag, length Length) Format {
-	l := &locales[lookup(tag)]
+	id := lookup(tag)
+	l := &locales[localesByID[id]]
 	return Format{
-		pattern(l.date[length]),
-		l.withDigits(l.numberingSystem(tag.Keyword("nu"))),
+		pattern: pattern(l.date[length]),
+		l:       l.withDigits(l.numberingSystem(tag.Keyword("nu"))),
+		id:      id,
+		region:  zonehook.Region(tag.Region()),
 	}
 }
 
@@ -123,15 +129,21 @@ func Date(tag locale.Tag, length Length) Format {
 // As in ICU, with the keyword hc, Time returns the format that [Skeleton] picks
 // for the fields, such as HH:mm for en-u-hc-h23.
 func Time(tag locale.Tag, length Length) Format {
-	l := &locales[lookup(tag)]
+	id := lookup(tag)
+	l := &locales[localesByID[id]]
 	p := l.time[length]
 	if c := hourCycle(tag.Keyword("hc")); c >= 0 {
 		p = hourCycleTimes[l.hourCycles][c][length]
 	}
-	return Format{pattern(p), l.withDigits(l.numberingSystem(tag.Keyword("nu")))}
+	return Format{
+		pattern: pattern(p),
+		l:       l.withDigits(l.numberingSystem(tag.Keyword("nu"))),
+		id:      id,
+		region:  zonehook.Region(tag.Region()),
+	}
 }
 
-// lookup returns the index of tag in [locales], or of its nearest parent.
+// lookup returns the index in [localeIDs] of tag, or of its nearest parent.
 func lookup(tag locale.Tag) uint16 {
 	for {
 		// The key stays on the stack unless it outgrows buf.
@@ -145,7 +157,7 @@ func lookup(tag locale.Tag) uint16 {
 			}
 		}
 		if i, ok := phash.Find(&localeIDs, key); ok {
-			return localesByID[i]
+			return uint16(i)
 		}
 		tag = tag.Parent()
 	}
@@ -379,13 +391,18 @@ func (f Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 			ns /= 10
 		}
 		return l.appendInt(dst, ns, n)
-	case 'O', 'v':
+	case 'O':
 		_, offset := v.t.Zone()
 		return l.appendGMT(dst, offset, n < 4)
-	case 'z':
+	case 'z', 'v':
+		if zonehook.Name != nil {
+			if p, a0, a1 := zonehook.Name(f.id, f.region, v.t, c, n); p != "" {
+				return appendPattern(dst, p, a0, a1)
+			}
+		}
 		// The abbreviation also matches Etc/UTC and a Local zone of UTC.
 		zone, offset := v.t.Zone()
-		if zone == "UTC" && offset == 0 && l.utc != 0 {
+		if c == 'z' && zone == "UTC" && offset == 0 && l.utc != 0 {
 			i := l.utc
 			if n < 4 {
 				i++
@@ -397,6 +414,22 @@ func (f Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 		return l.appendGMT(dst, offset, n < 4)
 	}
 	return dst
+}
+
+// appendPattern appends p with {0} and {1} replaced by a0 and a1.
+func appendPattern(dst []byte, p, a0, a1 string) []byte {
+	for {
+		i := strings.IndexByte(p, '{')
+		if i < 0 || i+2 >= len(p) || p[i+2] != '}' || p[i+1] != '0' && p[i+1] != '1' {
+			return append(dst, p...)
+		}
+		arg := a0
+		if p[i+1] == '1' {
+			arg = a1
+		}
+		dst = append(append(dst, p[:i]...), arg...)
+		p = p[i+3:]
+	}
 }
 
 // standAlone returns 1 for L and c, whose names stand alone, or else 0.

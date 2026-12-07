@@ -91,6 +91,16 @@ templ codesInput(key, value string) {
 	}, templ.Attributes{"data-k": key, "autocomplete": "off", "spellcheck": "false"})
 }
 
+templ zoneInput(key, value string) {
+	@neo.TextInputAttrs(neo.TextInputOpts{
+		Value:       neo.Set(value),
+		List:        neo.Set("zone-list"),
+		Placeholder: neo.Set("Europe/Paris or +01:00"),
+	}, templ.Attributes{
+		"data-k": key, "data-filter": "", "autocomplete": "off", "spellcheck": "false",
+	})
+}
+
 templ unitInput(key, value string) {
 	@neo.TextInputAttrs(neo.TextInputOpts{
 		Value:       neo.Set(value),
@@ -336,6 +346,14 @@ templ Page(d Data) {
 					@neo.Option(neo.OptionOpts{Value: neo.Set(s.Tag), Label: neo.Set(s.Tag)}) {
 						<code>{ s.Tag }</code>
 						<span lang={ s.Tag } dir={ s.Dir }>{ s.Name }</span>
+					}
+				}
+			}
+			@neo.DatalistAttrs(neo.DatalistOpts{ID: neo.Set("zone-list")}, nil) {
+				for _, z := range zoneSuggestions() {
+					@neo.Option(neo.OptionOpts{Value: neo.Set(z.ID), Label: neo.Set(z.ID)}) {
+						<code>{ z.ID }</code>
+						<span>{ z.Name }</span>
 					}
 				}
 			}
@@ -641,7 +659,7 @@ templ dateFields(s demo.State) {
 	}
 	<div class="pair">
 		@field("Zone") {
-			@selectInput("zone", s["zone"], options(demo.Zones(), ""))
+			@zoneInput("zone", s["zone"])
 		}
 		@field("Hour cycle, hc") {
 			@selectInput("hc", s["hc"], options(demo.HourCycles, "Default"))
@@ -655,6 +673,8 @@ templ datePart() {
 		<p>
 			<code>datetime.Date</code> and <code>datetime.Time</code> format in the full,
 			long, medium and short formats of a locale. The keyword hc sets the hour cycle.
+			Imported here, <code>datetime/zonenames</code> names zones, such as Pacific
+			Standard Time, which are otherwise offsets such as GMT-08:00.
 		</p>
 		@field("Locale") {
 			@localeInput("locale", s["locale"])

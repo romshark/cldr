@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -16,17 +17,24 @@ import (
 // ruleSets is the type of the RuleSets of [ModelDayPeriods].
 type ruleSets = map[string]map[string]ModelDayPeriodRule
 
-// TestGenerate ensures that datetime_gen.go is up to date.
+// TestGenerate ensures that datetime_gen.go and zonenames_gen.go are up to date.
 func TestGenerate(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "datetime_gen.go")
-	test.RequireNoErr(t, generate(path, "datetime", cldrFS))
+	dir := t.TempDir()
+	path := filepath.Join(dir, "datetime_gen.go")
+	zones := filepath.Join(dir, "zonenames_gen.go")
+	test.RequireNoErr(t, generate(path, "datetime", zones, cldrFS))
 
-	actual, err := os.ReadFile(path)
-	test.RequireNoErr(t, err)
-	expect, err := os.ReadFile("../../../datetime/datetime_gen.go")
-	test.RequireNoErr(t, err)
-	if !bytes.Equal(expect, actual) {
-		t.Fatal("datetime/datetime_gen.go is outdated, run go generate ./datetime")
+	for _, f := range [...]struct{ actual, expect string }{
+		{path, "datetime/datetime_gen.go"},
+		{zones, "datetime/zonenames/zonenames_gen.go"},
+	} {
+		actual, err := os.ReadFile(f.actual)
+		test.RequireNoErr(t, err)
+		expect, err := os.ReadFile("../../../" + f.expect)
+		test.RequireNoErr(t, err)
+		if !bytes.Equal(expect, actual) {
+			t.Fatalf("%s is outdated, run go generate ./datetime", f.expect)
+		}
 	}
 }
 
@@ -166,7 +174,8 @@ func TestWrite(t *testing.T) {
 		"de-CH":   {GMTFormat: "GMT {0}"},
 		"sr-Latn": {UTC: []string{"", "UTC"}},
 	}
-	test.RequireNoErr(t, write(&b, "datetime", periods, timeData, systems, dates))
+	_, _, err := write(&b, "datetime", periods, timeData, systems, dates)
+	test.RequireNoErr(t, err)
 	out := b.String()
 	// id returns the locale index of tag in localesByID, or "" if out lacks tag.
 	_, byID, _ := strings.Cut(out, "var localesByID = [...]uint16{\n")
@@ -241,7 +250,8 @@ func TestWrite(t *testing.T) {
 func TestWriteErr(t *testing.T) {
 	f := func(t *testing.T, data map[string]ModelDates, expect string) {
 		t.Helper()
-		err := write(new(bytes.Buffer), "datetime", periods, timeData, systems, data)
+		_, _, err := write(new(bytes.Buffer), "datetime",
+			periods, timeData, systems, data)
 		test.RequireErrContains(t, err, expect)
 	}
 
@@ -308,10 +318,10 @@ func TestWriteErr(t *testing.T) {
 	bad.HourFormat = "+HH:mm"
 	f(t, map[string]ModelDates{"und": bad}, `und: invalid hourFormat "+HH:mm"`)
 
-	err := write(new(bytes.Buffer), "datetime", periods, newTimeData("US", "k"), systems,
-		map[string]ModelDates{"und": root()})
+	_, _, err := write(new(bytes.Buffer), "datetime",
+		periods, newTimeData("US", "k"), systems, map[string]ModelDates{"und": root()})
 	test.RequireErrContains(t, err, `unsupported: preferred hours "k" of US`)
-	err = write(new(bytes.Buffer), "datetime", periods, timeData,
+	_, _, err = write(new(bytes.Buffer), "datetime", periods, timeData,
 		newSystems("latn", "0123456789", "arab", "٠١٢٣٤٥٦٧٨"),
 		map[string]ModelDates{"und": root()})
 	test.RequireErrContains(t, err,
@@ -585,7 +595,9 @@ func TestZoneOfErr(t *testing.T) {
 func TestGenerateErrData(t *testing.T) {
 	f := func(t *testing.T, fsys fstest.MapFS, expect string) {
 		t.Helper()
-		err := generate(filepath.Join(t.TempDir(), "datetime_gen.go"), "datetime", fsys)
+		dir := t.TempDir()
+		err := generate(filepath.Join(dir, "datetime_gen.go"), "datetime",
+			filepath.Join(dir, "zonenames_gen.go"), fsys)
 		test.RequireErrContains(t, err, expect)
 	}
 	file := func(s string) *fstest.MapFile { return &fstest.MapFile{Data: []byte(s)} }
@@ -616,4 +628,42 @@ func TestGenerateErrData(t *testing.T) {
 		"dayPeriods.json": periods, "timeData.json": timeData,
 		"numberingSystems.json": systems, "dates.json": file("{}"),
 	}, "no dates of the root locale und")
+
+	dates, err := json.Marshal(map[string]ModelDates{"und": root()})
+	test.RequireNoErr(t, err)
+	fsys := fstest.MapFS{"dates.json": file(string(dates))}
+	for _, name := range [...]string{
+		"dayPeriods.json", "timeData.json", "numberingSystems.json",
+	} {
+		data, err := fs.ReadFile(cldrFS, name)
+		test.RequireNoErr(t, err)
+		fsys[name] = file(string(data))
+	}
+	for _, x := range [...]struct{ name, data string }{
+		{"timezone.json", `{"keyword": {"u": {"tz": {` + testZones.keys + `}}}}`},
+		{"metaZones.json", `{"supplemental": {"metaZones": {` +
+			`"metazoneInfo": {"timezone": {` + testZones.usages + `}},` +
+			`"metazones": [` + testZones.goldens + `]}}}`},
+		{"primaryZones.json", `{"supplemental": {` +
+			`"primaryZones": {"DE": "Europe/Zurich"}}}`},
+		{"zones.json", `{}`},
+	} {
+		f(t, fsys, "open "+x.name)
+		fsys[x.name] = file("{")
+		f(t, fsys, x.name+": unexpected end")
+		fsys[x.name] = file(x.data)
+	}
+	f(t, fsys, "primary zone Europe/Zurich of DE isn't in the region")
+	fsys["primaryZones.json"] = file(`{}`)
+	f(t, fsys, "no zone names of the root locale und")
+	fsys["zones.json"] = file(`{"und": {"regionFormat": "{0}",` +
+		`"fallbackFormat": "{1} ({0})"}}`)
+	setAbsentNames(t, nil)
+	dir := t.TempDir()
+	path := filepath.Join(dir, "datetime_gen.go")
+	zones := filepath.Join(dir, "zonenames_gen.go")
+	test.RequireNoErr(t, generate(path, "datetime", zones, fsys))
+	out, err := os.ReadFile(zones)
+	test.RequireNoErr(t, err)
+	test.RequireTrue(t, bytes.Contains(out, []byte("// Europe/Dublin Irish\n")))
 }

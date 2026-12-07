@@ -8,6 +8,7 @@ import (
 
 	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/internal/skeleton"
+	"github.com/romshark/cldr/internal/zonehook"
 	"github.com/romshark/cldr/locale"
 )
 
@@ -68,7 +69,8 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 	if err := checkSkeleton(s); err != nil {
 		return Format{}, fmt.Errorf("datetime: skeleton %q: %w", s, err)
 	}
-	l := &locales[lookup(tag)]
+	id := lookup(tag)
+	l := &locales[localesByID[id]]
 	parsed := load()
 	system := l.numberingSystem(tag.Keyword("nu"))
 	decimal := name(l.decimals + numberingSystems[system].decimal)
@@ -85,7 +87,7 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 		c.monthNumerals = 0
 		l = &c
 	}
-	return Format{p, l}, nil
+	return Format{p, l, id, zonehook.Region(tag.Region())}, nil
 }
 
 // checkSkeleton fails on letters of no field, on C, and on [unsupportedFields].

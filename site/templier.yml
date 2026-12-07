@@ -1,7 +1,7 @@
 # Run as TEMPL_DEV_MODE_WATCH_ROOT=$PWD templier and open templier-host.
 # README.md explains the variable.
 
-templier-host: "localhost:8080"
+templier-host: "localhost:10000"
 templ-cmd: go tool templ
 # Startup includes building the WebAssembly module.
 proxy-timeout: 60s
@@ -22,8 +22,8 @@ app:
   dir-src-root: .
   dir-cmd: .
   dir-work: .
-  host: http://localhost:8081
-  flags: "-http localhost:8081"
+  host: http://localhost:10001
+  flags: "-http localhost:10001"
   exclude:
 
 compiler:

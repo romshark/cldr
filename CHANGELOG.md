@@ -17,6 +17,7 @@ workflow publishes the section of a version as its GitHub release notes.
 - Add the package `quote`, whose `quote.MarksOf` returns the quotation marks of a locale, such as „ and “ in de, and ‚ and ‘ for quotations within quotations.
 - Add `unit.Format.WithCase`, which puts long unit names in a grammatical `unit.Case`, such as 5 Kilometern in the dative in de, and `unit.Format.Gender`, which returns the `unit.Gender` of a unit, such as feminine for hours in de, as ICU does. The data of `unit` grows from about 1.6 MB to 2 MB of a binary.
 - Add `number.Format.FormatRange` and `unit.Format.FormatRange`, which format ranges as ICU does, such as 3–5, $3.00 – $5.00, ~5 and 1–3 days, with `AppendRange` variants, and `number.Format.RangePattern`.
+- Add the package `datetime/zonenames`, whose import makes the zone fields z and v of `datetime` formats write zone names as ICU does, such as Pacific Standard Time and PT for America/Los_Angeles in en, instead of GMT-08:00. The names take about 3 MB of a binary.
 
 ### Fixed
 

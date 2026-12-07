@@ -21,14 +21,18 @@ import (
 	"github.com/romshark/cldr/locale"
 )
 
-// cldrFS holds dates.json, which the package doc tells how to extract,
-// and the files of CLDR:
+// cldrFS holds dates.json and zones.json, which the package doc tells how
+// to extract, and the files of CLDR:
 //
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/dayPeriods.json
+// https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/metaZones.json
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/numberingSystems.json
+// https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/primaryZones.json
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/timeData.json
+// https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-bcp47/bcp47/timezone.json
 //
-//go:embed dates.json dayPeriods.json numberingSystems.json timeData.json
+//go:embed dates.json dayPeriods.json metaZones.json numberingSystems.json
+//go:embed primaryZones.json timeData.json timezone.json zones.json
 var cldrFS embed.FS
 
 // ModelVersion omits _unicodeVersion, which cldr-json doesn't keep current.
@@ -165,15 +169,18 @@ func (p *ModelPattern) UnmarshalJSON(data []byte) error {
 func main() {
 	fOut := flag.String("out", "datetime_gen.go", "Output Go file path")
 	fPkgName := flag.String("pkgname", "datetime", "Output Go package name")
+	fZones := flag.String("zones", "zonenames/zonenames_gen.go",
+		"Output Go file path of package zonenames")
 	flag.Parse()
 
-	if err := generate(*fOut, *fPkgName, cldrFS); err != nil {
+	if err := generate(*fOut, *fPkgName, *fZones, cldrFS); err != nil {
 		panic(err)
 	}
 }
 
-// generate writes the Go source of the date and time formats in fsys to the file path.
-func generate(path, pkgName string, fsys fs.FS) error {
+// generate writes the Go source of the date and time formats in fsys to the file
+// path, and that of the zone names to the file zonesPath.
+func generate(path, pkgName, zonesPath string, fsys fs.FS) error {
 	periods, err := gen.ReadJSON[ModelDayPeriods](fsys, "dayPeriods.json")
 	if err != nil {
 		return err
@@ -190,11 +197,39 @@ func generate(path, pkgName string, fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
-	var buffer bytes.Buffer
-	if err := write(&buffer, pkgName, &periods, &timeData, &systems, dates); err != nil {
+	var buffer, zoneBuffer bytes.Buffer
+	ids, tags, err := write(&buffer, pkgName, &periods, &timeData, &systems, dates)
+	if err != nil {
 		return err
 	}
-	return gen.WriteSource(path, buffer.Bytes())
+	keys, err := gen.ReadJSON[ModelTimeZoneKeys](fsys, "timezone.json")
+	if err != nil {
+		return err
+	}
+	meta, err := gen.ReadJSON[ModelMetaZones](fsys, "metaZones.json")
+	if err != nil {
+		return err
+	}
+	primary, err := gen.ReadJSON[ModelPrimaryZones](fsys, "primaryZones.json")
+	if err != nil {
+		return err
+	}
+	names, err := gen.ReadJSON[map[string]ModelZoneNames](fsys, "zones.json")
+	if err != nil {
+		return err
+	}
+	zones, err := newZoneTables(&keys, &meta, &primary)
+	if err != nil {
+		return err
+	}
+	version := periods.Supplemental.Version.CLDRVersion
+	if err := writeZones(&zoneBuffer, version, names, zones, ids, tags); err != nil {
+		return err
+	}
+	if err := gen.WriteSource(path, buffer.Bytes()); err != nil {
+		return err
+	}
+	return gen.WriteSource(zonesPath, zoneBuffer.Bytes())
 }
 
 // The widths of names, in the order of the arrays of localeData.
@@ -345,12 +380,14 @@ func (t *nameTable) add(list ...string) int {
 	return i
 }
 
+// write writes the source of package datetime. It returns the tags of localeIDs
+// in order, and the keys of the locales by tag.
 func write(
 	b *bytes.Buffer, pkgName string, periods *ModelDayPeriods, timeData *ModelTimeData,
 	systemData *ModelNumberingSystems, dates map[string]ModelDates,
-) error {
+) (order []string, tags map[string]string, err error) {
 	if _, ok := dates["und"]; !ok {
-		return errors.New("no dates of the root locale und")
+		return nil, nil, errors.New("no dates of the root locale und")
 	}
 	dates = maps.Clone(dates)
 	for k, decimals := range icuDecimals {
@@ -371,17 +408,17 @@ func write(
 	}
 	systems, err := newNumberingSystems(systemData, dates)
 	if err != nil {
-		return err
+		return nil, nil, err
 	}
 	// tags maps the tags of the locales to their keys in dates.
-	tags := make(map[string]string, len(dates))
+	tags = make(map[string]string, len(dates))
 	for _, k := range slices.Sorted(maps.Keys(dates)) {
 		tag, err := locale.Parse(k)
 		if err != nil {
-			return err
+			return nil, nil, err
 		}
 		if _, ok := tags[tag.String()]; ok {
-			return fmt.Errorf("locales %q and %q have the same tag", tag, k)
+			return nil, nil, fmt.Errorf("locales %q and %q have the same tag", tag, k)
 		}
 		tags[tag.String()] = k
 	}
@@ -396,7 +433,7 @@ func write(
 	for _, tag := range sorted {
 		_, err := build(tags[tag], resolved, tags, ruleSets, systems, &t, true)
 		if err != nil {
-			return fmt.Errorf("%s: %w", tags[tag], err)
+			return nil, nil, fmt.Errorf("%s: %w", tags[tag], err)
 		}
 	}
 	t.names.standard, t.patterns.standard = len(t.names.lists), len(t.patterns.lists)
@@ -404,7 +441,7 @@ func write(
 	for _, tag := range sorted {
 		l, err := build(tags[tag], resolved, tags, ruleSets, systems, &t, false)
 		if err != nil {
-			return fmt.Errorf("%s: %w", tags[tag], err)
+			return nil, nil, fmt.Errorf("%s: %w", tags[tag], err)
 		}
 		ids[tag] = t.locales.add(l)
 	}
@@ -412,12 +449,12 @@ func write(
 		len(t.entries.items) > 1<<16 || t.entryLists.n > 1<<16 ||
 		len(t.hourCycles.items) > 1<<16 || len(t.zones.items) > 1<<16 ||
 		len(t.locales.items) > 1<<16 {
-		return errors.New(
+		return nil, nil, errors.New(
 			"too many names, patterns, entries, hour cycles, zones or locales for uint16")
 	}
 	hour12, err := hour12Regions(timeData)
 	if err != nil {
-		return err
+		return nil, nil, err
 	}
 	// Package datetime looks up a tag and then its parents. The tags with the likely
 	// region of a locale, such as en-US for en, are common but aren't in the data:
@@ -441,10 +478,10 @@ func write(
 	writef("import \"github.com/romshark/cldr/internal/phash\"\n\n")
 
 	if err := writeNames(b, &t.names, "names", "skeletonNames"); err != nil {
-		return err
+		return nil, nil, err
 	}
 	if err := writeNames(b, &t.patterns, "patterns", "skeletonPatterns"); err != nil {
-		return err
+		return nil, nil, err
 	}
 
 	writef("var skeletons = [...]string{\n")
@@ -540,25 +577,26 @@ func write(
 
 	table, err := phash.New(slices.Collect(maps.Keys(ids)))
 	if err != nil {
-		return err
+		return nil, nil, err
 	}
 	writef("var localeIDs = %#v\n\n", table)
 	writef("var localesByID = [...]uint16{\n")
 	for i := range table.Len() {
 		writef("%d, // %s\n", ids[table.Key(i)], table.Key(i))
+		order = append(order, table.Key(i))
 	}
 	writef("}\n\n")
 
 	table, err = phash.New(hour12)
 	if err != nil {
-		return err
+		return nil, nil, err
 	}
 	writef("// hour12Regions holds the regions that prefer the hours 1 to 12, " +
 		"and the languages\n// that prefer other hours than their region, " +
 		"such as fr-CA, in the [time data].\n//\n// [time data]: " +
 		"https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Data\n")
 	writef("var hour12Regions = %#v\n", table)
-	return nil
+	return order, tags, nil
 }
 
 // writeNames writes the lists of t with writeItems, those of the date and time

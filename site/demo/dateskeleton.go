@@ -13,7 +13,7 @@ var dateSkeletonDemo = Demo{
 	Default: State{
 		"locale":   "fr",
 		"time":     "2026-12-05T15:04:05",
-		"zone":     "+01:00",
+		"zone":     "Europe/Paris",
 		"hc":       "",
 		"skeleton": "yMMMEdjm",
 	},
@@ -22,7 +22,7 @@ var dateSkeletonDemo = Demo{
 
 // DateSkeletonPresets each show a skeleton feature.
 var DateSkeletonPresets = []string{
-	"yMMMEdjm", "yMMMd", "MMMMEEEEd", "yMd", "jm", "Hms", "jmz", "Bhm",
+	"yMMMEdjm", "yMMMd", "MMMMEEEEd", "yMd", "jm", "Hms", "jmz", "jmv", "Bhm",
 	"GGGGy", "LLLL", "jmmssSSS", "yQQQ",
 }
 

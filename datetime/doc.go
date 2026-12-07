@@ -25,8 +25,9 @@
 // by name, such as Coordinated Universal Time in English, if the zone abbreviation
 // of a time is UTC, as with [time.Time.UTC]. Otherwise they write
 // the [localized GMT format], such as GMT-08:00, as CLDR does for zones without
-// a name. So do the fields O and v, always. [Zone names], such as Pacific Standard
-// Time, would take megabytes.
+// a name. So do the fields O and v, always. Importing package
+// [github.com/romshark/cldr/datetime/zonenames] gives z and v [zone names],
+// such as Pacific Standard Time.
 //
 // Based on [CLDR 49].
 //
@@ -41,6 +42,6 @@
 // [Fractions of seconds]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-second
 // [zone fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-zone
 // [localized GMT format]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology
-// [Zone names]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names
+// [zone names]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names
 // [CLDR 49]: https://www.unicode.org/cldr/charts/49/by_type/date_&_time.gregorian.html
 package datetime

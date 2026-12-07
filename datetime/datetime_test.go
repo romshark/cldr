@@ -133,7 +133,7 @@ func TestWithoutSkeletons(t *testing.T) {
 							t.Fatalf("locale %d, pattern %d: %v", i, p, r)
 						}
 					}()
-					Format{pattern(p), l}.Format(tm)
+					Format{pattern: pattern(p), l: l}.Format(tm)
 				}()
 			}
 		}
@@ -252,11 +252,14 @@ func TestFlexibleDayPeriods(t *testing.T) {
 // TestAppendPattern ensures that [Format.Append] writes the fields and the literal
 // text of patterns.
 func TestAppendPattern(t *testing.T) {
-	en := &locales[lookup(locale.MustParse("en"))]
+	en := &locales[localesByID[lookup(locale.MustParse("en"))]]
 	f := func(t *testing.T, pattern, expect string) {
 		t.Helper()
 		tm := time.Date(2026, time.March, 5, 15, 4, 5, 0, time.UTC)
-		test.RequireEqual(t, expect, Format{pattern, en}.Format(tm), "%q", pattern)
+		test.RequireEqual(t,
+			expect,
+			Format{pattern: pattern, l: en}.Format(tm),
+			"%q", pattern)
 	}
 
 	f(t, "", "")

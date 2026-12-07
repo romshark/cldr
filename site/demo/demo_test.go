@@ -58,7 +58,15 @@ func TestRenderJSON(t *testing.T) {
 			"datetime", `{"locale":"de","time":"2026-12-05T15:04:05"}`,
 			"Samstag, 5. Dezember 2026",
 		},
+		{"datetime", `{"locale":"en"}`, "Central European Standard Time"},
+		{"datetime", `{"locale":"en","zone":"+01:00"}`, "GMT+01:00"},
+		{"datetime", `{"zone":"Mars/Olympus"}`, `class="err"`},
 		{"dateskeleton", `{"locale":"de","skeleton":"yQQQ"}`, "unsupported field Q"},
+		{
+			"dateskeleton",
+			`{"locale":"de","zone":"America/Los_Angeles","skeleton":"jmv"}`,
+			"15:04 Los Angeles (Ortszeit)",
+		},
 		{
 			"unit", `{"locale":"en","unit":"gigabyte-per-second","amount":"2"}`,
 			"2 gigabytes per second",
@@ -247,14 +255,20 @@ func TestWithKeyword(t *testing.T) {
 	}
 }
 
-// TestParseTime ensures that parseTime reads datetime-local values and
-// applies zone offsets.
+// TestParseTime ensures that parseTime reads datetime-local values in zones
+// by ID and by offset.
 func TestParseTime(t *testing.T) {
 	for _, tc := range []struct {
 		zone   string
 		offset int
 	}{
-		{"UTC", 0}, {"+00:00", 0}, {"+05:30", 19800}, {"-08:00", -28800},
+		{"UTC", 0},
+		{"+00:00", 0},
+		{"+05:30", 19800},
+		{"-08:00", -28800},
+		{"Europe/Paris", 3600},
+		{" Asia/Calcutta ", 19800},
+		{"America/Los_Angeles", -28800},
 	} {
 		tm, err := parseTime("2026-12-05 15:04", tc.zone)
 		test.RequireNoErr(t, err, tc.zone)
@@ -265,8 +279,10 @@ func TestParseTime(t *testing.T) {
 	tm, err := parseTime("2026-12-05T15:04:05", "UTC")
 	test.RequireNoErr(t, err)
 	test.RequireEqual(t, time.Date(2026, 12, 5, 15, 4, 5, 0, time.UTC), tm)
-	_, err = parseTime("2026-12-05", "+1")
-	test.RequireErrContains(t, err, "isn't a zone offset")
+	for _, zone := range []string{"+1", "+0a:00", "", "Local", "Mars/Olympus"} {
+		_, err = parseTime("2026-12-05", zone)
+		test.RequireErrContains(t, err, "isn't a zone like Europe/Paris", zone)
+	}
 	_, err = parseTime("tomorrow", "UTC")
 	test.RequireErrContains(t, err, "isn't a time")
 }

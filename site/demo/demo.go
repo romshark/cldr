@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	_ "time/tzdata" // For time.LoadLocation in the browser.
 
 	"github.com/a-h/templ"
 
@@ -171,37 +172,49 @@ func (n num) String() string {
 	return strconv.FormatInt(n.Int, 10)
 }
 
-// zones are the offsets in use today. UTC is [time.UTC], which datetime names,
-// and the others are unnamed fixed zones. site.js selects the offset of the visitor.
-var zones = []string{
+// Zones are the zones that the zone fields suggest, one or more for each
+// standard offset in use today. site.js starts the fields at the zone
+// of the visitor.
+var Zones = []string{
 	"UTC",
-	"-12:00", "-11:00", "-10:00", "-09:30", "-09:00", "-08:00", "-07:00",
-	"-06:00", "-05:00", "-04:00", "-03:30", "-03:00", "-02:00", "-01:00",
-	"+00:00", "+01:00", "+02:00", "+03:00", "+03:30", "+04:00", "+04:30",
-	"+05:00", "+05:30", "+05:45", "+06:00", "+06:30", "+07:00", "+08:00",
-	"+08:45", "+09:00", "+09:30", "+10:00", "+10:30", "+11:00", "+12:00",
-	"+12:45", "+13:00", "+14:00",
+	"Pacific/Pago_Pago", "Pacific/Honolulu", "Pacific/Marquesas", "America/Anchorage",
+	"America/Los_Angeles", "America/Denver", "America/Phoenix", "America/Chicago",
+	"America/Mexico_City", "America/New_York", "America/Bogota", "America/Halifax",
+	"America/Santiago", "America/St_Johns", "America/Sao_Paulo",
+	"America/Argentina/Buenos_Aires", "America/Noronha", "Atlantic/Azores",
+	"Europe/London", "Europe/Dublin", "Africa/Lagos", "Europe/Paris", "Europe/Berlin",
+	"Africa/Cairo", "Africa/Johannesburg", "Europe/Athens", "Europe/Istanbul",
+	"Europe/Moscow", "Asia/Riyadh", "Asia/Tehran", "Asia/Dubai", "Asia/Kabul",
+	"Asia/Karachi", "Asia/Kolkata", "Asia/Kathmandu", "Asia/Dhaka", "Asia/Yangon",
+	"Asia/Bangkok", "Asia/Jakarta", "Asia/Shanghai", "Asia/Singapore", "Australia/Perth",
+	"Australia/Eucla", "Asia/Tokyo", "Asia/Seoul", "Australia/Darwin",
+	"Australia/Adelaide", "Australia/Sydney", "Australia/Lord_Howe", "Pacific/Noumea",
+	"Pacific/Auckland", "Pacific/Chatham", "Pacific/Tongatapu", "Pacific/Kiritimati",
 }
 
-func Zones() []string { return zones }
-
+// parseZone returns the zone of an ID, such as Europe/Paris, or of an offset,
+// such as +01:00, which has no name.
 func parseZone(zone string) (*time.Location, error) {
-	if zone == "UTC" {
-		return time.UTC, nil
+	zone = strings.TrimSpace(zone)
+	if len(zone) == 6 && (zone[0] == '+' || zone[0] == '-') && zone[3] == ':' {
+		h, err1 := strconv.Atoi(zone[1:3])
+		m, err2 := strconv.Atoi(zone[4:])
+		if err1 == nil && err2 == nil {
+			offset := h*3600 + m*60
+			if zone[0] == '-' {
+				offset = -offset
+			}
+			return time.FixedZone("", offset), nil
+		}
 	}
-	if len(zone) != 6 || (zone[0] != '+' && zone[0] != '-') || zone[3] != ':' {
-		return nil, fmt.Errorf("%q isn't a zone offset like +01:00", zone)
+	// "" is UTC to time.LoadLocation, and Local the zone of the machine that
+	// generates the page.
+	if zone != "" && zone != "Local" {
+		if loc, err := time.LoadLocation(zone); err == nil {
+			return loc, nil
+		}
 	}
-	h, err1 := strconv.Atoi(zone[1:3])
-	m, err2 := strconv.Atoi(zone[4:])
-	if err1 != nil || err2 != nil {
-		return nil, fmt.Errorf("%q isn't a zone offset like +01:00", zone)
-	}
-	offset := h*3600 + m*60
-	if zone[0] == '-' {
-		offset = -offset
-	}
-	return time.FixedZone("", offset), nil
+	return nil, fmt.Errorf("%q isn't a zone like Europe/Paris or +01:00", zone)
 }
 
 func parseTime(s, zone string) (time.Time, error) {

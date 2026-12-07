@@ -4,6 +4,7 @@ import (
 	"github.com/a-h/templ"
 
 	"github.com/romshark/cldr/datetime"
+	_ "github.com/romshark/cldr/datetime/zonenames"
 )
 
 var dateDemo = Demo{
@@ -11,7 +12,7 @@ var dateDemo = Demo{
 	Default: State{
 		"locale": "fr",
 		"time":   "2026-12-05T15:04:05",
-		"zone":   "+01:00",
+		"zone":   "Europe/Paris",
 		"hc":     "",
 	},
 	render: renderDate,

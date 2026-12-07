@@ -1,12 +1,13 @@
 // Gendatetime generates the date and time formats of package datetime
-// from the [date data] of CLDR.
+// and the zone names of package datetime/zonenames from the [date data] of CLDR.
 //
 // Package datetime runs it with go generate:
 //
 //	go generate ./datetime
 //
-// Gendatetime writes datetime_gen.go in the current directory.
-// The flags -out and -pkgname set another file and package name.
+// Gendatetime writes datetime_gen.go and zonenames/zonenames_gen.go in the current
+// directory. The flags -out and -pkgname set another file and package name,
+// and -zones another file for the zone names.
 //
 // # Input
 //
@@ -19,6 +20,14 @@
 //     that prefer other hours than their region, such as fr-CA.
 //   - numberingSystems.json, from cldr-core/supplemental, holds the digits
 //     of the [numbering systems], such as arab.
+//   - metaZones.json, from cldr-core/supplemental, holds the [metazones] that
+//     zones use over time, such as America_Pacific for America/Los_Angeles,
+//     and their golden zones by region.
+//   - primaryZones.json, from cldr-core/supplemental, holds the zone that
+//     the [generic location format] names by its region where the region
+//     has several, such as Europe/Berlin for DE.
+//   - timezone.json, from cldr-bcp47/bcp47, holds the zone IDs of CLDR, their
+//     aliases, such as Asia/Calcutta for Asia/Kolkata, and their regions.
 //   - dates.json holds, for each locale, the Gregorian [date and time formats],
 //     [available formats], [date-time formats] and [append items], the [names]
 //     of months, weekdays, day periods and eras, the names of [calendar fields],
@@ -27,9 +36,18 @@
 //     and the UTC names. A locale holds only what differs from its
 //     [parent locale], such as de for de-CH. As in ICU, the available formats
 //     with plural forms, such as yw, have empty patterns.
+//   - zones.json holds, for each locale, the [zone names] of metazones and zones,
+//     the exemplar cities, the region and fallback formats, and the names
+//     of the regions of zones. A locale holds only what differs from its
+//     parent locale.
 //
 // Gendatetime adds the decimal separators that ICU has from the CLDR XML
-// and cldr-json lacks, such as ، for arab in ur.
+// and cldr-json lacks, such as ، for arab in ur. Like ICU, it drops the long
+// standard names of the metazones British and Irish, and the short names
+// of metazones that the CLDR XML marks absent in a locale with ∅∅∅, such as
+// PST in en-001, which cldr-json lets the locale inherit. It also rounds
+// the times at which zones change metazones up to a minute, as ICU does
+// for 1972-01-07 00:44:30 in Africa/Monrovia.
 //
 // # Output
 //
@@ -59,6 +77,21 @@
 //   - hour12Regions, a table of the regions that prefer the hours 1 to 12,
 //     and of the languages that prefer other hours than their region.
 //
+// zonenames_gen.go holds:
+//
+//   - names, the zone names, region names and formats of all locales, packed
+//     so that they overlap, and entries, their offsets and lengths.
+//   - locales, the names of each locale by key, listed in keys, or marked
+//     in bitmaps with the number of keys before each word in ranks.
+//     localesByID and regionsByID hold the locale and region of each tag
+//     in localeIDs of datetime_gen.go.
+//   - zoneIDs, a table of the zone IDs and their aliases, and zonesByID,
+//     their indexes in zones.
+//   - zones, the zones with their regions, and usages, their metazones over
+//     time, with the offsets of standard and daylight time where tz data has
+//     negative DST, as for Europe/Dublin.
+//   - goldens and metazoneGoldens, the golden zones of each metazone by region.
+//
 // Gendatetime fails on invalid or inconsistent data, and on what package datetime
 // doesn't support:
 //
@@ -70,16 +103,18 @@
 //   - day periods that start between hours or last an instant, other than noon
 //     at 12:00. As in ICU, midnight is ignored.
 //   - hours other than h and H that regions prefer.
+//   - zone names with braces, region and fallback formats without {0} or {1},
+//     and zones of metaZones.json that timezone.json lacks.
 //
 // # Tests
 //
-// TestGenerate fails if datetime_gen.go is outdated.
+// TestGenerate fails if datetime_gen.go or zonenames_gen.go is outdated.
 //
 // # Updating CLDR
 //
-// Replace dayPeriods.json, timeData.json and numberingSystems.json with those
-// of a newer release of cldr-json, indented with 4 spaces so that their diffs
-// show only the changes:
+// Replace dayPeriods.json, timeData.json, numberingSystems.json, metaZones.json,
+// primaryZones.json and timezone.json with those of a newer release of cldr-json,
+// indented with 4 spaces so that their diffs show only the changes:
 //
 //	jq --indent 4 . dayPeriods.json
 //
@@ -147,11 +182,55 @@
 //	  cldr-dates-full/main/*/dateFields.json \
 //	  cldr-numbers-full/main/*/numbers.json > dates.json
 //
+// Extract zones.json in the same folder, which also holds cldr-bcp47
+// and cldr-localenames-full:
+//
+//	jq -n --indent 4 \
+//	  --slurpfile pl cldr-core/supplemental/parentLocales.json \
+//	  --slurpfile ls cldr-core/supplemental/likelySubtags.json \
+//	  --slurpfile tz cldr-bcp47/bcp47/timezone.json '
+//	  ([$tz[0].keyword.u.tz | to_entries[]
+//	    | select(.value | type == "object" and has("_alias"))
+//	    | (.value._alias | split(" ")[0]) as $id
+//	    | select(($id | contains("/")) and ($id | startswith("Etc/") | not))
+//	    | .value._region // (.key[:2] | ascii_upcase)] | unique) as $regions
+//	  | reduce (inputs.main | map_values(if .dates then .dates.timeZoneNames | {
+//	      regionFormat, fallbackFormat,
+//	      metazones: .metazone,
+//	      zones: [.zone // {} | paths(objects and ._type == "zone") as $p
+//	        | {key: $p | join("/"), value: getpath($p)
+//	          | with_entries(select(.key | test("^_|-alt-") | not))}] | from_entries
+//	    } else {regions: .localeDisplayNames.territories
+//	      | with_entries(select(.key | IN($regions[])))} end)) as $m ({}; . * $m)
+//	  | map_values(del(..|nulls) | del(..|select(. == {})))
+//	  | . as $all
+//	  | $pl[0].supplemental.parentLocales.parentLocale as $parents
+//	  | $ls[0].supplemental.likelySubtags as $likely
+//	  | def parent: (if $parents[.] then $parents[.] | sub("^root$"; "und")
+//	        else split("-") as $s
+//	        | if ($s | length) == 1 then "und"
+//	          elif ($s | length) == 2 and ($s[1] | test("^[A-Z][a-z]{3}$"))
+//	            and (($likely[$s[0]] // "") | split("-")[1]) != $s[1] then "und"
+//	          else $s[:-1] | join("-") end
+//	        end)
+//	      | if $all[.] then . else parent end;
+//	    def diff($p): if type == "object" then
+//	        with_entries(.key as $k | select(.value != $p[$k])
+//	          | .value |= diff($p[$k]))
+//	      else . end;
+//	    with_entries(.key as $l
+//	      | .value |= diff(if $l == "und" then null else $all[$l | parent] end))
+//	  | map_values(del(..|select(. == {})))
+//	' cldr-dates-full/main/*/timeZoneNames.json \
+//	  cldr-localenames-full/main/*/territories.json > zones.json
+//
 // Then run go generate ./datetime. Update the CLDR version in README.md
 // and datetime/doc.go. With a Node.js whose ICU has the same CLDR release,
 // and with that ICU4C, regenerate the test data as formats.js, skeletons.cpp
-// and keywords.cpp in datetime/testdata tell. Where TestNumberingSystems fails
-// on decimal separators, update icuDecimals.
+// and keywords.cpp in datetime/testdata and zones.cpp in
+// datetime/zonenames/testdata tell. Where TestNumberingSystems fails
+// on decimal separators, update icuDecimals. Where TestZones fails on names,
+// compare icuAbsentNames and icuMissingStandard with the CLDR XML and ICU.
 //
 // [date data]: https://www.unicode.org/reports/tr35/tr35-dates.html
 // [cldr-json]: https://github.com/unicode-org/cldr-json
@@ -165,6 +244,9 @@
 // [calendar fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Fields
 // [default numbering system]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Default_Numbering_System
 // [localized GMT format]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology
+// [metazones]: https://www.unicode.org/reports/tr35/tr35-dates.html#Metazone_Names
+// [generic location format]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology
+// [zone names]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names
 // [parent locale]: https://www.unicode.org/reports/tr35/#Parent_Locales
 // [matches skeletons]: https://www.unicode.org/reports/tr35/tr35-dates.html#Matching_Skeletons
 // [numbering systems]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems

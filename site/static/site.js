@@ -76,7 +76,7 @@
 	};
 
 	// Start the Tags field, the date pickers and the zones at the language,
-	// clock and UTC offset of the visitor.
+	// clock and zone of the visitor.
 	{
 		const tag = document.querySelector('[data-demo="tag"] [data-k="tag"]');
 		if (tag && navigator.language) setValue(tag, navigator.language);
@@ -90,21 +90,21 @@
 		}
 		const off = -now.getTimezoneOffset();
 		const abs = Math.abs(off);
-		const zone = `${off < 0 ? "-" : "+"}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
-		for (const el of document.querySelectorAll('neo-select[data-k="zone"]')) {
-			if (el.querySelector(`neo-option[value="${zone}"]`)) setValue(el, zone);
-		}
+		const offset = `${off < 0 ? "-" : "+"}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
+		const id = Intl.DateTimeFormat().resolvedOptions().timeZone;
+		const zone = id && id !== "Etc/Unknown" ? id : offset;
+		for (const el of document.querySelectorAll('[data-k="zone"]')) setValue(el, zone);
 	}
 
-	// Locale and unit fields share a datalist, which a server would filter by
-	// the text typed.
+	// Locale, unit and zone fields share datalists, which a server would filter
+	// by the text typed.
 	const filter = (el) => {
 		const q = (el.query ?? valueOf(el)).trim().toLowerCase().replaceAll("_", "-");
 		for (const o of el.querySelectorAll("neo-option")) {
-			const v = (o.getAttribute("value") ?? "").toLowerCase();
-			// Names only match after 2 letters, or "de" would offer
-			// "español de México".
-			const words = o.textContent.toLowerCase().split(/[\s()（）]+/);
+			const v = (o.getAttribute("value") ?? "").toLowerCase().replaceAll("_", "-");
+			// Names, and parts of zone IDs such as Los in America/Los_Angeles, only
+			// match after 2 letters, or "de" would offer "español de México".
+			const words = o.textContent.toLowerCase().split(/[\s()（）/_]+/);
 			const show =
 				!q || v.startsWith(q) || (q.length > 2 && words.some((w) => w.startsWith(q)));
 			if (o.hidden === show) o.hidden = !show;

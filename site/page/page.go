@@ -4,12 +4,15 @@ package page
 
 import (
 	"encoding/json"
+	"errors"
 	"strings"
+	"time"
 
 	"github.com/a-h/templ"
 	"github.com/romshark/morpheus/neo"
 
 	"github.com/romshark/cldr/currency"
+	"github.com/romshark/cldr/datetime"
 	"github.com/romshark/cldr/display"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/site/demo"
@@ -67,6 +70,33 @@ func suggestions() []suggestion {
 			dir = "rtl"
 		}
 		out[i] = suggestion{Tag: s, Name: display.Self(t), Dir: dir}
+	}
+	return out
+}
+
+type zoneSuggestion struct{ ID, Name string }
+
+// zoneSuggestions names [demo.Zones] by their generic names in English,
+// such as Pacific Time.
+func zoneSuggestions() []zoneSuggestion {
+	en := locale.MustParse("en")
+	generic, err1 := datetime.Skeleton(en, "vvvv")
+	specific, err2 := datetime.Skeleton(en, "zzzz")
+	if err := errors.Join(err1, err2); err != nil {
+		panic(err)
+	}
+	t := time.Date(2026, time.January, 15, 12, 0, 0, 0, time.UTC)
+	out := make([]zoneSuggestion, len(demo.Zones))
+	for i, id := range demo.Zones {
+		loc, err := time.LoadLocation(id)
+		if err != nil {
+			panic(err)
+		}
+		f := generic
+		if loc == time.UTC {
+			f = specific // The generic name of UTC is GMT+00:00.
+		}
+		out[i] = zoneSuggestion{ID: id, Name: f.Format(t.In(loc))}
 	}
 	return out
 }
