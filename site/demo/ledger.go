@@ -8,7 +8,12 @@ import (
 	"github.com/romshark/cldr/display"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
+	"github.com/romshark/cldr/unit"
 )
+
+// roadSkeleton writes kilometers as a locale writes the length of a road,
+// which en-US converts to miles, or to feet if short.
+const roadSkeleton = "unit/kilometer usage/road unit-width-full-name"
 
 var ledgerDemo = Demo{
 	ID: "ledger",
@@ -18,6 +23,7 @@ var ledgerDemo = Demo{
 		"amount":   "1234.5",
 		"currency": "EUR",
 		"time":     "2026-12-05T15:04",
+		"distance": "42.195",
 		// site.js sets prefer from navigator.languages.
 		"prefer": "",
 	},
@@ -25,18 +31,17 @@ var ledgerDemo = Demo{
 }
 
 type ledgerRow struct {
-	Tag, Name, Date, Time, Amount string
-	Dir                           string
-	Err                           string
-	Preferred                     bool
+	Tag, Name, Date, Time, Amount, Distance string
+	Dir                                     string
+	Err                                     string
+	Preferred                               bool
 }
 
 type ledgerView struct {
-	Rows     []ledgerRow
-	Currency string
-	Errs     []string
-	Prefer   string
-	Conf     string
+	Rows   []ledgerRow
+	Errs   []string
+	Prefer string
+	Conf   string
 }
 
 func renderLedger(s State) templ.Component {
@@ -49,11 +54,14 @@ func renderLedger(s State) templ.Component {
 	if err != nil {
 		v.Errs = append(v.Errs, "Currency: "+err.Error())
 	}
-	v.Currency = cur.String()
 	// The formats of the ledger don't show the zone.
 	t, err := parseTime(s["time"], "UTC")
 	if err != nil {
 		v.Errs = append(v.Errs, "Time: "+err.Error())
+	}
+	km, kmErr := parseNumber(s["distance"])
+	if kmErr != nil {
+		v.Errs = append(v.Errs, "Distance: "+kmErr.Error())
 	}
 
 	var tags []locale.Tag
@@ -75,6 +83,11 @@ func renderLedger(s State) templ.Component {
 		}
 		if amountErr == nil {
 			r.Amount, _ = formatNumber(number.Currency(tag, cur), amount)
+		}
+		if kmErr == nil {
+			if f, err := unit.Skeleton(tag, roadSkeleton); err == nil {
+				r.Distance, _ = formatUnit(f, km)
+			}
 		}
 		tags = append(tags, tag)
 		rows = append(rows, len(v.Rows))

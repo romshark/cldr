@@ -101,14 +101,14 @@ p code, li code, .sub code, .note code { background: color-mix(in srgb, var(--in
 
 /* Ledger */
 .ledger { padding-block: 28px 56px; }
-.ledger-controls { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto minmax(0, 3.4fr); gap: 14px; align-items: end; }
+.ledger-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: end; }
+.ledger-controls .wide { grid-column: 1 / -1; }
 /* Fits 12/05/2026, 03:04 PM and the picker icon. */
 .ledger-controls .when neo-textinput { min-width: calc(20ch + 64px); }
 .sheet { margin-top: 18px; background: var(--panel); border: 1px solid var(--ink); }
 table { width: 100%; border-collapse: collapse; }
 .ledger table thead th { text-align: start; vertical-align: bottom; padding: 12px 16px 10px; border-bottom: 1px solid var(--ink); font-size: 15px; font-weight: 700; white-space: nowrap; }
-.ledger table thead th code { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--mute); }
-.ledger table thead th:last-child, .ledger td:last-child { text-align: end; }
+.ledger table thead th.num, .ledger td.num { text-align: end; }
 .ledger tbody th, .ledger td { padding: 10px 16px; border-bottom: 1px solid var(--rule); vertical-align: baseline; font-size: 18px; }
 .ledger tbody tr:last-child > * { border-bottom: 0; }
 .ledger .loc { text-align: start; font-weight: 400; }
@@ -263,12 +263,10 @@ table.conversions td { font-variant-numeric: tabular-nums; }
 
 @media (max-width: 1000px) {
 	.top .wrap { grid-template-columns: minmax(0, 1fr); }
-	.ledger-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
-	.ledger-controls .wide { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {
 	.ledger-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.ledger-controls .when { grid-column: 1 / -1; }
+	.ledger-controls .when, .ledger-controls .dist { grid-column: 1 / -1; }
 }
 @media (max-width: 900px) {
 	.demo-body { grid-template-columns: minmax(0, 1fr); }

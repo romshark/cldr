@@ -372,7 +372,7 @@ templ Page(d Data) {
 
 templ ledger() {
 	{{ s := defaults("ledger") }}
-	<section id="ledger" class="demo ledger" data-demo="ledger" aria-label="One amount and one moment in many locales">
+	<section id="ledger" class="demo ledger" data-demo="ledger" aria-label="One amount, moment and distance in many locales">
 		<div class="wrap">
 			<div class="ledger-controls">
 				@field("Amount") {
@@ -384,6 +384,11 @@ templ ledger() {
 				<div class="when">
 					@field("Date and time") {
 						@dateTimeInput("time", s["time"], false)
+					}
+				</div>
+				<div class="dist">
+					@field("Distance in km") {
+						@numberInput("distance", s["distance"], 1, 0.5)
 					}
 				</div>
 				<div class="wide">

@@ -8,10 +8,11 @@ templ ledgerTable(v ledgerView) {
 		<table class="ledger stack">
 			<thead>
 				<tr>
-					<th scope="col">Locale <code>display.Self(tag)</code></th>
-					<th scope="col">Date <code>datetime.Date(tag, datetime.Full)</code></th>
-					<th scope="col">Time <code>datetime.Time(tag, datetime.Short)</code></th>
-					<th scope="col">Amount <code>{ "number.Currency(tag, currency." + v.Currency + ")" }</code></th>
+					<th scope="col">Locale</th>
+					<th scope="col">Date</th>
+					<th scope="col">Time</th>
+					<th scope="col" class="num">Amount</th>
+					<th scope="col" class="num">Distance</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -27,7 +28,7 @@ templ ledgerTable(v ledgerView) {
 							}
 						</th>
 						if r.Err != "" {
-							<td colspan="3" class="err">{ r.Err }</td>
+							<td colspan="4" class="err">{ r.Err }</td>
 						} else {
 							<td data-l="Date">
 								@localized(r.Tag, r.Dir, r.Date)
@@ -35,8 +36,11 @@ templ ledgerTable(v ledgerView) {
 							<td data-l="Time" class="nw">
 								@localized(r.Tag, r.Dir, r.Time)
 							</td>
-							<td data-l="Amount" class="nw">
+							<td data-l="Amount" class="nw num">
 								@localized(r.Tag, r.Dir, r.Amount)
+							</td>
+							<td data-l="Distance" class="nw num">
+								@localized(r.Tag, r.Dir, r.Distance)
 							</td>
 						}
 					</tr>
