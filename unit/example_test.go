@@ -177,3 +177,34 @@ func ExampleUnit_ConvertibleTo() {
 	// kilogram -> newton: false
 	// generic -> meter: false
 }
+
+func ExampleSystemOf() {
+	for _, tag := range []string{"en-US", "en-GB", "en-PR", "de", "de-u-ms-ussystem"} {
+		l := locale.MustParse(tag)
+		fmt.Printf("%s:\n", tag)
+		fmt.Printf("  - system: %s\n", unit.SystemOf(l))
+		fmt.Printf("  - temperature: %s\n", unit.TemperatureSystemOf(l))
+		fmt.Printf("  - paper: %s\n", unit.PaperSizeOf(l))
+	}
+	// Output:
+	// en-US:
+	//   - system: ussystem
+	//   - temperature: ussystem
+	//   - paper: US-Letter
+	// en-GB:
+	//   - system: uksystem
+	//   - temperature: uksystem
+	//   - paper: A4
+	// en-PR:
+	//   - system: metric
+	//   - temperature: ussystem
+	//   - paper: US-Letter
+	// de:
+	//   - system: metric
+	//   - temperature: metric
+	//   - paper: A4
+	// de-u-ms-ussystem:
+	//   - system: ussystem
+	//   - temperature: ussystem
+	//   - paper: A4
+}

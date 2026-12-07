@@ -19,7 +19,7 @@ import (
 
 // cldrFS holds the data files of CLDR, which the package doc tells how to extract.
 //
-//go:embed units.json currencies.json lists.json units.xml region.xml
+//go:embed units.json currencies.json lists.json units.xml region.xml measurementData.json
 var cldrFS embed.FS
 
 // ModelVersion omits _unicodeVersion, which cldr-json doesn't keep current.
@@ -55,6 +55,17 @@ func generate(path, pkgName string, fsys fs.FS) error {
 	}
 	t, err := build(data.Locales)
 	if err != nil {
+		return err
+	}
+	measurement, err := gen.ReadJSON[ModelMeasurementData](fsys, "measurementData.json")
+	if err != nil {
+		return err
+	}
+	if v := measurement.Supplemental.Version; v != data.Version {
+		return fmt.Errorf("measurementData.json is of CLDR %s, units.json of %s",
+			v.CLDRVersion, data.Version.CLDRVersion)
+	}
+	if t.measures, err = buildMeasures(measurement.Supplemental.Data); err != nil {
 		return err
 	}
 	currencies, err := gen.ReadJSON[ModelCurrencies](fsys, "currencies.json")
@@ -158,7 +169,8 @@ type tables struct {
 	preferences     []preference
 	preferenceLists []preferenceList // Sorted by quantity, usage and region.
 	// regions holds a bit for each regular region of two letters AA to ZZ.
-	regions [(26*26 + 63) / 64]uint64
+	regions  [(26*26 + 63) / 64]uint64
+	measures []measure
 }
 
 // localeRecords holds the records by which a locale differs from its
@@ -537,7 +549,11 @@ func write(b *bytes.Buffer, pkgName, cldrVersion string, t *tables) error {
 	if err := writeLists(writef, t, offsets); err != nil {
 		return err
 	}
-	return writeConversions(writef, t)
+	if err := writeConversions(writef, t); err != nil {
+		return err
+	}
+	writeMeasures(writef, t.measures)
+	return nil
 }
 
 // writeUnits writes the unit identifiers, and a variable per unit by category.

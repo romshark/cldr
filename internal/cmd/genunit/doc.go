@@ -1,6 +1,6 @@
 // Genunit generates the units of package unit from the [units] of CLDR,
-// with the names of currencies for skeletons, and the conversions and
-// preferences of units.
+// with the names of currencies for skeletons, the conversions and
+// preferences of units, and the measurement systems and paper sizes of regions.
 //
 // Package unit runs it with go generate:
 //
@@ -35,6 +35,10 @@
 // from common/supplemental of [CLDR], with the prefixes, constants, quantities,
 // conversions and preferences of units. It also embeds region.xml from
 // common/validity, whose regular regions the keywords rg and sd can select.
+//
+// measurementData.json, from cldr-core/supplemental of [cldr-json], holds the
+// measurement systems and paper sizes of regions, with the systems of temperatures
+// where they differ.
 //
 // # Output
 //
@@ -75,17 +79,21 @@
 //     usage in usages and region, with the measurement systems of all their units.
 //     A mixed unit, such as foot-and-inch, has two units.
 //   - regularRegions, a bit for each regular region of two letters.
+//   - measures, the measurement system, that of temperatures and the paper size
+//     of 001 and of each region that differs from it, sorted by region.
 //
 // Genunit fails on inconsistent data and on texts that package unit can't format,
 // such as patterns with quoting, in the names of currencies too. It also fails
 // on conversions and preferences that package unit can't handle, such as special
 // conversions other than beaufort, mixed units of more than two units, and
-// precisions other than precision-increment.
+// precisions other than precision-increment. It fails on unknown measurement
+// data too, such as categories other than temperature.
 //
 // # Tests
 //
 // TestGenerate fails if unit_gen.go is outdated. Package unit tests the formats
-// of unit preferences against those of ICU in testdata/usage.txt.
+// of unit preferences against those of ICU in testdata/usage.txt, and the
+// measurement systems and paper sizes in testdata/systems.txt.
 //
 // # Updating CLDR
 //
@@ -158,6 +166,11 @@
 //	        | with_entries(select(.value != $p[.key]))))}
 //	' cldr-misc-full/main/*/listPatterns.json > lists.json
 //
+// Replace measurementData.json with that of cldr-core/supplemental, indented
+// with 4 spaces so that its diff shows only the changes:
+//
+//	jq --indent 4 . measurementData.json
+//
 // From the same release of [CLDR], replace units.xml with that of
 // common/supplemental and region.xml with that of common/validity,
 // whose CLDR version genunit can't check.
@@ -170,8 +183,9 @@
 //	cd unit/testdata
 //	node units.js > units.txt
 //
-// and, with the ICU4C of the same CLDR release, as testdata/skeletons.cpp and
-// testdata/usage.cpp tell, skeletons.txt and usage.txt.
+// and, with the ICU4C of the same CLDR release, as testdata/skeletons.cpp,
+// testdata/usage.cpp and testdata/systems.cpp tell, skeletons.txt, usage.txt
+// and systems.txt.
 //
 // [units]: https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements
 // [CLDR]: https://github.com/unicode-org/cldr

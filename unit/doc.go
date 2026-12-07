@@ -23,6 +23,9 @@
 //	f, _ = unit.Skeleton(de, "unit/meter usage/person-height")
 //	s, _ = f.Format(1.8)                                     // 180 cm
 //
+// [SystemOf], [TemperatureSystemOf] and [PaperSizeOf] return the [measurement systems]
+// and paper size of a locale, such as USSystem and USLetter for en-US.
+//
 // Short and narrow percentages use the unit patterns of CLDR, such as 5٪ in ar.
 // ICU uses those of [number.Percent] instead, 5%.
 //
@@ -32,5 +35,6 @@
 //
 // [units]: https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements
 // [unit preferences]: https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Preferences
+// [measurement systems]: https://www.unicode.org/reports/tr35/tr35-general.html#Measurement_System_Data
 // [CLDR 49]: https://www.unicode.org/cldr/charts/49/by_type/units.speed_and_acceleration.html
 package unit

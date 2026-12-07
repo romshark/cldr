@@ -48,8 +48,8 @@ type preferenceList struct {
 	region          [2]byte // Such as US, or zero for 001.
 	first           uint16
 	n               uint8
-	// systems has a bit for each measurement system, metric, ussystem and
-	// uksystem, that every unit of the list belongs to.
+	// systems has the bit 1<<s for each [System] s that every unit
+	// of the list belongs to.
 	systems uint8
 }
 
@@ -200,21 +200,16 @@ func preferencesFor(tag locale.Tag, u Unit, usage string) ([]preference, error) 
 	l := regionList(lists, regionOf(tag))
 	// A measurement system that some unit of the list lacks replaces the region,
 	// but not uksystem in ICU, which takes it for imperial.
-	switch tag.Keyword("ms") {
-	case "metric":
-		if l.systems&1 == 0 {
-			l = regionList(lists, [2]byte{})
-		}
-	case "ussystem":
-		if l.systems&2 == 0 {
-			l = regionList(lists, [2]byte{'U', 'S'})
-		}
-	case "uksystem":
-		if l.systems&4 == 0 {
-			l = regionList(lists, [2]byte{'G', 'B'})
-		}
+	if s, ok := keywordSystem(tag); ok && l.systems>>s&1 == 0 {
+		l = regionList(lists, systemRegions[s])
 	}
 	return preferences[l.first : int(l.first)+int(l.n)], nil
+}
+
+// systemRegions holds the region whose preferences stand for each [System],
+// with 001 for metric.
+var systemRegions = [...][2]byte{
+	MetricSystem: {}, USSystem: {'U', 'S'}, UKSystem: {'G', 'B'},
 }
 
 // regionList returns the list of region in lists, or else that of 001,

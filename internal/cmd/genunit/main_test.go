@@ -372,18 +372,34 @@ func TestGenerateErrData(t *testing.T) {
 	})
 	test.RequireNoErr(t, err)
 	units := &fstest.MapFile{Data: data}
-	f(t, fstest.MapFS{"units.json": units}, "open currencies.json")
+	f(t, fstest.MapFS{"units.json": units}, "open measurementData.json")
+	version := func(v string) *fstest.MapFile {
+		return file(`{"supplemental": {"version": {"_cldrVersion": "` + v + `"}}}`)
+	}
+	f(t, fstest.MapFS{"units.json": units, "measurementData.json": version("48")},
+		"measurementData.json is of CLDR 48, units.json of 49")
+	f(t, fstest.MapFS{"units.json": units, "measurementData.json": version("49")},
+		"no measurementSystem of 001")
+
+	measurement := file(`{"supplemental": {"version": {"_cldrVersion": "49"},
+		"measurementData": {"measurementSystem": {"001": "metric"},
+			"paperSize": {"001": "A4"}}}}`)
+	f(t, fstest.MapFS{"units.json": units, "measurementData.json": measurement},
+		"open currencies.json")
 	f(t, fstest.MapFS{
-		"units.json":      units,
-		"currencies.json": file(`{"version": {"_cldrVersion": "48"}}`),
+		"units.json":           units,
+		"measurementData.json": measurement,
+		"currencies.json":      file(`{"version": {"_cldrVersion": "48"}}`),
 	}, "currencies.json is of CLDR 48, units.json of 49")
 	f(t, fstest.MapFS{
-		"units.json":      units,
-		"currencies.json": file(`{"version": {"_cldrVersion": "49"}}`),
+		"units.json":           units,
+		"measurementData.json": measurement,
+		"currencies.json":      file(`{"version": {"_cldrVersion": "49"}}`),
 	}, "no currencies of the root locale und")
 
 	fsys := fstest.MapFS{
-		"units.json": units,
+		"units.json":           units,
+		"measurementData.json": measurement,
 		"currencies.json": file(`{"version": {"_cldrVersion": "49"},
 			"locales": {"und": {"patterns": {"other": "{0} {1}"}}}}`),
 	}

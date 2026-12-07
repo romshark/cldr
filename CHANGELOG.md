@@ -13,6 +13,7 @@ workflow publishes the section of a version as its GitHub release notes.
 - Add `display.Namer.Region` and `display.Namer.Script`, which name regions and scripts, such as Switzerland for CH, and Simplified Han for Hans, as CLDR names scripts on their own.
 - Add `currency.ForRegion` and `currency.ForLocale`, which return the currency of a region or locale at a time, such as CHF for de-CH, and `currency.Uses`, which lists the currencies that a region uses or used, such as EUR and DEM for DE.
 - Add `locale.RegionContains`, which reports whether a region contains another, as Latin America (419) contains Mexico, and `locale.Subregions`, which iterates over the regions that a region contains directly, such as the countries of Western Europe (155).
+- Add `unit.SystemOf`, `unit.TemperatureSystemOf` and `unit.PaperSizeOf`, which return the measurement systems and paper size of a locale, such as the UK system and A4 for en-GB, and honor the keyword ms.
 
 ## [0.1.0] - 2026-12-07
 

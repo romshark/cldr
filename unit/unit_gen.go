@@ -48205,3 +48205,27 @@ var regularRegions = [...]uint64{
 	0x10000100004002,
 	0x100400408,
 }
+
+var measures = [...]measure{
+	{0x0, MetricSystem, MetricSystem, A4},          // 001
+	{0x4253, MetricSystem, USSystem, A4},           // BS
+	{0x425a, MetricSystem, USSystem, USLetter},     // BZ
+	{0x4341, MetricSystem, MetricSystem, USLetter}, // CA
+	{0x434c, MetricSystem, MetricSystem, USLetter}, // CL
+	{0x434f, MetricSystem, MetricSystem, USLetter}, // CO
+	{0x4352, MetricSystem, MetricSystem, USLetter}, // CR
+	{0x4742, UKSystem, UKSystem, A4},               // GB
+	{0x4754, MetricSystem, MetricSystem, USLetter}, // GT
+	{0x4b59, MetricSystem, USSystem, A4},           // KY
+	{0x4c52, USSystem, MetricSystem, A4},           // LR
+	{0x4d4d, UKSystem, MetricSystem, A4},           // MM
+	{0x4d58, MetricSystem, MetricSystem, USLetter}, // MX
+	{0x4e49, MetricSystem, MetricSystem, USLetter}, // NI
+	{0x5041, MetricSystem, MetricSystem, USLetter}, // PA
+	{0x5048, MetricSystem, MetricSystem, USLetter}, // PH
+	{0x5052, MetricSystem, USSystem, USLetter},     // PR
+	{0x5057, MetricSystem, USSystem, A4},           // PW
+	{0x5356, MetricSystem, MetricSystem, USLetter}, // SV
+	{0x5553, USSystem, USSystem, USLetter},         // US
+	{0x5645, MetricSystem, MetricSystem, USLetter}, // VE
+}
