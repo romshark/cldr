@@ -259,7 +259,9 @@ func TestRecordOf(t *testing.T) {
 	test.RequireNoErr(t, err)
 	test.RequireEqual(t, record{texts: [len(fieldNames)]string{"", "{1}당 {0}"}}, r)
 	// A pattern may lack the number, as يوم does in ar.
-	_, _, err = recordOf("duration-day", map[string]string{"one": "يوم", "other": "{0} يوم"})
+	_, _, err = recordOf("duration-day", map[string]string{
+		"one": "يوم", "other": "{0} يوم",
+	})
 	test.RequireNoErr(t, err)
 
 	// Case forms equal to the nominative are dropped, and so are cases left empty.

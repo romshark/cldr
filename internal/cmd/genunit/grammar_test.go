@@ -10,12 +10,13 @@ import (
 	"github.com/romshark/cldr/internal/test"
 )
 
-// derivation returns the derivations of locales with the gender rules per, times,
-// power and prefix, and perCase, the case of denominators, if any.
-func derivation(locales, per, times, power, prefix, perCase string) ModelDerivations {
+// derivation returns the derivations of locales with the gender rules per and
+// times, and perCase, the case of denominators, if any. Powers and prefixed units
+// take the gender of their unit.
+func derivation(locales, per, times, perCase string) ModelDerivations {
 	d := ModelDerivations{Locales: locales}
 	for _, r := range [...][2]string{
-		{"per", per}, {"times", times}, {"power", power}, {"prefix", prefix},
+		{"per", per}, {"times", times}, {"power", "0"}, {"prefix", "0"},
 	} {
 		d.Compounds = append(d.Compounds,
 			ModelDerivation{Feature: "gender", Structure: r[0], Value: r[1]})
@@ -47,9 +48,9 @@ func grammarOf(t *testing.T) *grammar {
 			Genders: []ModelValues{{Values: "masculine feminine neuter"}},
 		}},
 		Derivations: []ModelDerivations{
-			derivation("root", "0", "1", "0", "0", "nominative"),
-			derivation("de sr", "0", "1", "0", "0", "accusative"),
-			derivation("fr", "0", "0", "0", "0", ""),
+			derivation("root", "0", "1", "nominative"),
+			derivation("de sr", "0", "1", "accusative"),
+			derivation("fr", "0", "0", ""),
 		},
 	}, conv)
 	test.RequireNoErr(t, err)
@@ -79,7 +80,7 @@ func TestNewGrammarErr(t *testing.T) {
 		_, err := newGrammar(&m, nil)
 		test.RequireErrContains(t, err, expect)
 	}
-	root := derivation("root", "0", "1", "0", "0", "nominative")
+	root := derivation("root", "0", "1", "nominative")
 	f(t, ModelGrammar{
 		Features: []ModelFeatures{{
 			Cases: []ModelValues{{Values: "nominative aorist"}},
@@ -94,18 +95,18 @@ func TestNewGrammarErr(t *testing.T) {
 	}, `unsupported: gender "none"`)
 	f(t, ModelGrammar{
 		Derivations: []ModelDerivations{
-			root, derivation("xx yy", "1", "1", "0", "0", ""),
+			root, derivation("xx yy", "1", "1", ""),
 		},
 	}, `unsupported: gender "1" of per units in xx yy`)
 	f(t, ModelGrammar{
-		Derivations: []ModelDerivations{derivation("root", "", "1", "0", "0", "")},
+		Derivations: []ModelDerivations{derivation("root", "", "1", "")},
 	}, `unsupported: gender "" of per units in root`)
 	f(t, ModelGrammar{
 		Derivations: []ModelDerivations{
-			root, derivation("xx", "0", "1", "0", "0", "aorist"),
+			root, derivation("xx", "0", "1", "aorist"),
 		},
 	}, `unsupported: cases "compound" and "aorist" of per units in xx`)
-	d := derivation("xx", "0", "1", "0", "0", "")
+	d := derivation("xx", "0", "1", "")
 	d.Components = append(d.Components, ModelDerivation{
 		Feature: "case", Structure: "per", Value0: "nominative", Value1: "nominative",
 	})
@@ -276,7 +277,9 @@ func TestBuildCases(t *testing.T) {
 	}
 	masculine := slices.Index(genders[:], "masculine")
 	test.RequireEqual(t, masculine, gender("de", "length-meter"))
-	test.RequireEqual(t, slices.Index(genders[:], "feminine"), gender("de", "duration-hour"))
+	test.RequireEqual(t,
+		slices.Index(genders[:], "feminine"),
+		gender("de", "duration-hour"))
 	test.RequireEqual(t, masculine, gender("fr", "length-meter"))
 }
 

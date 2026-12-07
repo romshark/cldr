@@ -383,11 +383,12 @@ func parseFactor(s string, constants map[string]*big.Rat) (*big.Rat, error) {
 				return nil, fmt.Errorf("invalid factor %q", f)
 			}
 		}
-		if !divide {
+		switch {
+		case !divide:
 			r.Mul(r, v)
-		} else if v.Sign() != 0 {
+		case v.Sign() != 0:
 			r.Quo(r, v)
-		} else {
+		default:
 			return nil, fmt.Errorf("division by %q", f)
 		}
 		if op == 0 {
@@ -523,7 +524,9 @@ func buildConversions(t *tables, m *ModelSupplemental) error {
 		}
 		t.quantities = append(t.quantities, quantity{q.Quantity, t.baseIndex(f)})
 	}
-	slices.SortFunc(t.quantities, func(a, b quantity) int { return cmp.Compare(a.name, b.name) })
+	slices.SortFunc(t.quantities, func(a, b quantity) int {
+		return cmp.Compare(a.name, b.name)
+	})
 	return t.buildPreferences(c, m.Preferences)
 }
 
@@ -532,7 +535,9 @@ func buildConversions(t *tables, m *ModelSupplemental) error {
 func (t *tables) baseIndex(f baseForm) [2]int {
 	var indexes [2]int
 	for i, dims := range f {
-		j := slices.IndexFunc(t.dimensions, func(d []int) bool { return slices.Equal(d, dims) })
+		j := slices.IndexFunc(t.dimensions, func(d []int) bool {
+			return slices.Equal(d, dims)
+		})
 		if j < 0 {
 			j = len(t.dimensions)
 			t.dimensions = append(t.dimensions, dims)
@@ -568,7 +573,9 @@ func (t *tables) buildPreferences(c *conversionData, data []ModelPreferences) er
 	type key struct{ quantity, usage, region string }
 	lists := make(map[key][]preference)
 	for _, ps := range data {
-		q := slices.IndexFunc(t.quantities, func(q quantity) bool { return q.name == ps.Category })
+		q := slices.IndexFunc(t.quantities, func(q quantity) bool {
+			return q.name == ps.Category
+		})
 		if q < 0 {
 			return fmt.Errorf("preferences of unknown quantity %q", ps.Category)
 		}
@@ -579,7 +586,8 @@ func (t *tables) buildPreferences(c *conversionData, data []ModelPreferences) er
 			}
 			for r := range strings.FieldsSeq(p.Regions) {
 				if r != "001" && (len(r) != 2 || !isUpper(r[0]) || !isUpper(r[1])) {
-					return fmt.Errorf("%s %s: invalid region %q", ps.Category, ps.Usage, r)
+					return fmt.Errorf("%s %s: invalid region %q",
+						ps.Category, ps.Usage, r)
 				}
 				k := key{ps.Category, ps.Usage, r}
 				lists[k] = append(lists[k], pref)
@@ -623,7 +631,8 @@ func (t *tables) buildPreferences(c *conversionData, data []ModelPreferences) er
 			quantity: slices.IndexFunc(t.quantities, func(q quantity) bool {
 				return q.name == k.quantity
 			}),
-			usage: k.usage, region: k.region, first: first, n: len(prefs), systems: systems,
+			usage: k.usage, region: k.region,
+			first: first, n: len(prefs), systems: systems,
 		})
 	}
 	return nil
@@ -645,7 +654,8 @@ func (t *tables) preference(c *conversionData, p ModelPreference, q int) (
 	}
 	ids := strings.Split(p.Unit, "-and-")
 	if len(ids) > len(pref.ids) {
-		return pref, fmt.Errorf("%w: unit %q of more than two units", errUnsupported, p.Unit)
+		return pref, fmt.Errorf("%w: unit %q of more than two units",
+			errUnsupported, p.Unit)
 	}
 	var factors [2]*big.Rat
 	for i, id := range ids {
@@ -770,7 +780,8 @@ func writeConversions(writef func(string, ...any), t *tables) error {
 		if p.ids[1] != "" {
 			id += "-and-" + p.ids[1]
 		}
-		writef("}, %s, %d}, // %s\n", float(p.geq), slices.Index(precisions, p.precision), id)
+		writef("}, %s, %d}, // %s\n",
+			float(p.geq), slices.Index(precisions, p.precision), id)
 	}
 	writef("}\n\n")
 

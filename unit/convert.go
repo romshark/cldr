@@ -226,12 +226,13 @@ func toBeaufort(x float64) float64 {
 	lo, mid, hi := 0, 0, maxBeaufort+1
 	for lo < hi {
 		mid = (lo + hi) / 2
-		if x < beaufortSpeeds[mid] {
+		switch {
+		case x < beaufortSpeeds[mid]:
 			hi = mid
-		} else if x > beaufortSpeeds[mid+1] {
+		case x > beaufortSpeeds[mid+1]:
 			lo = mid + 1
-		} else {
-			break
+		default:
+			return float64(mid)
 		}
 	}
 	return float64(mid)

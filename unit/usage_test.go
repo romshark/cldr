@@ -121,7 +121,10 @@ func TestUsage(t *testing.T) {
 		{"en", "unit/mile-per-gallon usage/default", 25, "9.4 L/100 km"},
 		{"en", "unit/mile-per-hour usage/wind", 10, "10 mph"},
 		// ICU ignores per-measure-unit with a usage.
-		{"en", "measure-unit/length-mile per-measure-unit/duration-hour usage/wind", 10, "10 mi"},
+		{
+			"en", "measure-unit/length-mile per-measure-unit/duration-hour usage/wind",
+			10, "10 mi",
+		},
 		{"en", "unit/fahrenheit usage/default", 212, "212°F"},
 		{"en-u-mu-kelvin", "unit/fahrenheit usage/default", 212, "373 K"},
 		{"en", "unit/beaufort usage/wind", 5, "21 mph"},

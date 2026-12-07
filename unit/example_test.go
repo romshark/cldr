@@ -108,7 +108,8 @@ func ExampleFormat_WithCase() {
 func ExampleFormat_Gender() {
 	for _, tag := range []string{"de", "fr", "ru"} {
 		l := locale.MustParse(tag)
-		fmt.Println(tag, unit.Long(l, unit.Hour).Gender(), unit.Long(l, unit.Meter).Gender())
+		hour, meter := unit.Long(l, unit.Hour), unit.Long(l, unit.Meter)
+		fmt.Println(tag, hour.Gender(), meter.Gender())
 	}
 	// Output:
 	// de feminine masculine

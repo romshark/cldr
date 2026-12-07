@@ -113,7 +113,8 @@ func TestWithCase(t *testing.T) {
 	f(t, Short(de, Day).WithCase(Dative), 5, "5 Tg.")
 	f(t, Long(de, Day).WithCase(Vocative), 5, "5 Tage")
 	f(t, Long(de, Day).WithCase(Case(200)), 5, "5 Tage")
-	f(t, Long(de, MustParse("kilometer-per-day")).WithCase(Dative), 5, "5 Kilometern pro Tag")
+	f(t, Long(de, MustParse("kilometer-per-day")).WithCase(Dative), 5,
+		"5 Kilometern pro Tag")
 	f(t, Format{}.WithCase(Dative), 5, "5")
 
 	sk := func(tag locale.Tag, s string) Format {
@@ -123,7 +124,8 @@ func TestWithCase(t *testing.T) {
 	}
 	f(t, sk(de, "unit/day unit-width-full-name"), 5, "5 Tagen")
 	f(t, sk(de, "unit/day"), 5, "5 Tg.")
-	f(t, sk(de, "unit/meter usage/person-height unit-width-full-name"), 1.8, "180 Zentimetern")
+	f(t, sk(de, "unit/meter usage/person-height unit-width-full-name"), 1.8,
+		"180 Zentimetern")
 	f(t, sk(de, "currency/EUR unit-width-full-name"), 5, "5,00 Euro")
 	// WithCase copies the candidates of a usage.
 	height, err := Skeleton(de, "unit/meter usage/person-height unit-width-full-name")

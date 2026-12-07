@@ -169,8 +169,12 @@ func preferencesFor(tag locale.Tag, u Unit, usage string) ([]preference, error) 
 		}
 	}
 	lists := preferenceLists[:]
-	lists = lists[sort.Search(len(lists), func(i int) bool { return int(lists[i].quantity) >= q }):]
-	lists = lists[:sort.Search(len(lists), func(i int) bool { return int(lists[i].quantity) > q })]
+	lists = lists[sort.Search(len(lists), func(i int) bool {
+		return int(lists[i].quantity) >= q
+	}):]
+	lists = lists[:sort.Search(len(lists), func(i int) bool {
+		return int(lists[i].quantity) > q
+	})]
 	if len(lists) == 0 {
 		return nil, fmt.Errorf("%w for %s", errNoPreferences, quantities[q].name)
 	}

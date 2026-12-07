@@ -62,8 +62,11 @@ func TestConvert(t *testing.T) {
 // TestConvertNaN ensures that [Convert] converts NaN to NaN.
 func TestConvertNaN(t *testing.T) {
 	for _, c := range [...][2]Unit{
-		{Foot, Inch}, {Celsius, Fahrenheit}, {LiterPer100Kilometer, MilePerGallon},
-		{Beaufort, KilometerPerHour}, {KilometerPerHour, Beaufort},
+		{Foot, Inch},
+		{Celsius, Fahrenheit},
+		{LiterPer100Kilometer, MilePerGallon},
+		{Beaufort, KilometerPerHour},
+		{KilometerPerHour, Beaufort},
 	} {
 		y, err := Convert(math.NaN(), c[0], c[1])
 		test.RequireNoErr(t, err, "%s %s", c[0], c[1])
@@ -109,8 +112,10 @@ func TestConvertErr(t *testing.T) {
 		{Meter, MustParse("meter-per-second"), errIncompatible},
 		{MustParse("meter-per-second"), MustParse("second-per-meter"), nil},
 		{Beaufort, MustParse("second-per-meter"), errIncompatible},
-		{MustParse("beaufort-per-second"), MustParse("meter-per-square-second"),
-			errNoConversion},
+		{
+			MustParse("beaufort-per-second"), MustParse("meter-per-square-second"),
+			errNoConversion,
+		},
 		{Generic, Celsius, errNoConversion},
 		{Celsius, Generic, errNoConversion},
 		{Unit{}, Meter, errNoConversion},
@@ -124,14 +129,17 @@ func TestConvertErr(t *testing.T) {
 		}
 	}
 	_, err := Convert(1, Meter, Kilogram)
-	test.RequireEqual(t, "unit: converting meter to kilogram: incompatible units", err.Error())
+	test.RequireEqual(t,
+		"unit: converting meter to kilogram: incompatible units",
+		err.Error())
 }
 
 // TestConvertibleTo ensures that [Unit.ConvertibleTo] reports whether [Convert]
 // succeeds, without allocating.
 func TestConvertibleTo(t *testing.T) {
 	units := []Unit{
-		{}, Generic, Beaufort, MustParse("beaufort-per-second"),
+		{},
+		Generic, Beaufort, MustParse("beaufort-per-second"),
 		MustParse("meter-per-second"), MustParse("second-per-meter"),
 		LiterPer100Kilometer, MilePerGallon,
 	}

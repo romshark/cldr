@@ -189,9 +189,7 @@ func (g *grammar) derivedGender(
 		switch {
 		case len(rule) != 1:
 			return rule
-		case rule == "0":
-			end = start
-		default:
+		case rule != "0":
 			start = end
 		}
 	}

@@ -124,8 +124,9 @@
 //	    | {long, short, narrow}
 //	    | map_values(with_entries(select(.key | test("^[a-z]+-|^per$")))
 //	      | map_values(with_entries(
-//	          select(.key | test("^(displayName|perUnitPattern|compoundUnitPattern|gender)$")
-//	            or test("^(unitPattern|[a-z]+)-count-[a-z]+$"))
+//	          select(.key
+//	            | test("^(displayName|perUnitPattern|compoundUnitPattern|gender)$")
+//	              or test("^(unitPattern|[a-z]+)-count-[a-z]+$"))
 //	          | .key |= (sub("^unitPattern-count-"; "") | sub("-count-"; "-")))))))
 //	    as $m ({}; . * $m)
 //	  | . as $all

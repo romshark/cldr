@@ -49,7 +49,8 @@ func TestFloats(t *testing.T) {
 func supplemental() *ModelSupplemental {
 	return &ModelSupplemental{
 		Prefixes: []ModelPrefix{
-			{Type: "kilo", Power10: "3"}, {Type: "centi", Power10: "-2"},
+			{Type: "kilo", Power10: "3"},
+			{Type: "centi", Power10: "-2"},
 			{Type: "kibi", Power2: "10"},
 		},
 		Constants: []ModelConstant{{Name: "ft_to_m", Value: "0.3048"}},
@@ -63,16 +64,29 @@ func supplemental() *ModelSupplemental {
 		},
 		Conversions: []ModelConversion{
 			{Source: "meter", BaseUnit: "meter", Systems: "si metric"},
-			{Source: "foot", BaseUnit: "meter", Factor: "ft_to_m", Systems: "ussystem uksystem"},
-			{Source: "inch", BaseUnit: "meter", Factor: "ft_to_m/12",
-				Systems: "ussystem uksystem"},
+			{
+				Source: "foot", BaseUnit: "meter", Factor: "ft_to_m",
+				Systems: "ussystem uksystem",
+			},
+			{
+				Source: "inch", BaseUnit: "meter", Factor: "ft_to_m/12",
+				Systems: "ussystem uksystem",
+			},
 			{Source: "second", BaseUnit: "second", Systems: "si metric"},
-			{Source: "hour", BaseUnit: "second", Factor: "3600", Systems: "metric_adjacent"},
-			{Source: "liter", BaseUnit: "cubic-meter", Factor: "0.001", Systems: "metric"},
+			{
+				Source: "hour", BaseUnit: "second", Factor: "3600",
+				Systems: "metric_adjacent",
+			},
+			{
+				Source: "liter", BaseUnit: "cubic-meter", Factor: "0.001",
+				Systems: "metric",
+			},
 			{Source: "kelvin", BaseUnit: "kelvin", Systems: "si metric"},
 			{Source: "celsius", BaseUnit: "kelvin", Offset: "273.15", Systems: "metric"},
-			{Source: "beaufort", BaseUnit: "meter-per-second", Special: "beaufort",
-				Systems: "metric_adjacent"},
+			{
+				Source: "beaufort", BaseUnit: "meter-per-second", Special: "beaufort",
+				Systems: "metric_adjacent",
+			},
 		},
 		Preferences: []ModelPreferences{
 			{Category: "length", Usage: "default", Preferences: []ModelPreference{
@@ -158,7 +172,8 @@ func TestNewConversionDataErr(t *testing.T) {
 		_, err := newConversionData(m)
 		test.RequireErrContains(t, err, expect)
 	}
-	f(t, func(m *ModelSupplemental) { m.Prefixes[0].Power10 = "x" }, `invalid prefix "kilo"`)
+	f(t, func(m *ModelSupplemental) { m.Prefixes[0].Power10 = "x" },
+		`invalid prefix "kilo"`)
 	f(t, func(m *ModelSupplemental) { m.Constants[0].Value = "x" }, "constant ft_to_m")
 	f(t, func(m *ModelSupplemental) { m.Conversions[1].Source = "meter" },
 		`invalid or repeated conversion of "meter"`)
@@ -186,7 +201,9 @@ func TestBuildConversions(t *testing.T) {
 	}
 	test.RequireEqual(t, [2]float64{381, 1250},
 		[2]float64{conversion("foot").num, conversion("foot").den})
-	test.RequireEqual(t, [2]float64{5463, 20}, tables.offsets[conversion("celsius").offset])
+	test.RequireEqual(t,
+		[2]float64{5463, 20},
+		tables.offsets[conversion("celsius").offset])
 	test.RequireEqual(t, 0, conversion("kelvin").offset)
 	test.RequireEqual(t, 0.0, conversion("beaufort").num)
 
@@ -307,7 +324,8 @@ func TestBuildLists(t *testing.T) {
 	f(t, map[string]ModelList{"en": {}}, "no list patterns of the root locale und")
 	f(t, map[string]ModelList{"und": und, "e": {}}, `"e"`)
 	f(t, map[string]ModelList{"und": und, "de": {}}, "de: list patterns, but no units")
-	f(t, map[string]ModelList{"und": {"long": "{0}, {1}"}}, `und: invalid short list pattern ""`)
+	f(t, map[string]ModelList{"und": {"long": "{0}, {1}"}},
+		`und: invalid short list pattern ""`)
 	f(t, map[string]ModelList{"und": und, "en": {"long": "{0}"}},
 		`en: invalid long list pattern "{0}"`)
 }
