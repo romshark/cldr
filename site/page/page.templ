@@ -77,6 +77,20 @@ templ localeInput(key, value string) {
 	})
 }
 
+templ tagsInput(key, value string, wrap bool) {
+	@neo.TextInputAttrs(tagsOpts(value, wrap), templ.Attributes{
+		"data-k": key, "data-filter": "", "autocomplete": "off", "spellcheck": "false",
+	})
+}
+
+templ codesInput(key, value string) {
+	@neo.TextInputAttrs(neo.TextInputOpts{
+		Value:       neo.Set(value),
+		Placeholder: neo.Set("Add a region or script"),
+		Chips:       neo.Set(","),
+	}, templ.Attributes{"data-k": key, "autocomplete": "off", "spellcheck": "false"})
+}
+
 templ unitInput(key, value string) {
 	@neo.TextInputAttrs(neo.TextInputOpts{
 		Value:       neo.Set(value),
@@ -354,7 +368,7 @@ templ ledger() {
 				</div>
 				<div class="wide">
 					@field("Locales") {
-						@textInput("tags", s["tags"], "Tags, separated by commas")
+						@tagsInput("tags", s["tags"], false)
 					}
 				</div>
 			</div>
@@ -400,7 +414,7 @@ templ matchSection() {
 					and pt-PT finds pt-BR.
 				</p>
 				@field("Supported locales") {
-					@textInput("supported", s["supported"], "Tags, separated by commas")
+					@tagsInput("supported", s["supported"], true)
 				}
 				@field("Accept-Language") {
 					@textInput("header", s["header"], "es-AR, en;q=0.8")
@@ -770,7 +784,7 @@ templ preferPart() {
 			@usageInput("usage", s["usage"])
 		}
 		@field("Locales") {
-			@textInput("locales", s["locales"], "Tags, separated by commas")
+			@tagsInput("locales", s["locales"], true)
 		}
 		@presets("Try") {
 			for _, p := range demo.PreferPresets {
@@ -790,7 +804,7 @@ templ systemPart() {
 			units. The keyword ms sets the systems.
 		</p>
 		@field("Locales") {
-			@textInput("locales", s["locales"], "Tags, separated by commas")
+			@tagsInput("locales", s["locales"], true)
 		}
 	}
 }
@@ -866,7 +880,7 @@ templ displayPart() {
 			@localeInput("in", s["in"])
 		}
 		@field("Locales") {
-			@textInput("tags", s["tags"], "Tags, separated by commas")
+			@tagsInput("tags", s["tags"], true)
 		}
 		@presets("Name in") {
 			for _, l := range nameInPresets {
@@ -889,7 +903,7 @@ templ codesPart() {
 			@localeInput("in", s["in"])
 		}
 		@field("Codes") {
-			@textInput("codes", s["codes"], "Regions and scripts, separated by commas")
+			@codesInput("codes", s["codes"])
 		}
 		@lookup() {
 			All @regionCodes()
@@ -917,7 +931,7 @@ templ quoteSection() {
 					@textInput("text", s["text"], "CLDR")
 				}
 				@field("Locales") {
-					@textInput("locales", s["locales"], "Tags, separated by commas")
+					@tagsInput("locales", s["locales"], true)
 				}
 			}
 			@out("quote")

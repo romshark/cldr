@@ -172,6 +172,21 @@ func dateTimeOpts(value string, seconds bool) neo.TextInputOpts {
 	return opts
 }
 
+// tagsOpts takes locale tags as chips, with the suggestions of localeInput.
+// Unless they wrap, the chips stay on one row, which scrolls sideways.
+func tagsOpts(value string, wrap bool) neo.TextInputOpts {
+	opts := neo.TextInputOpts{
+		Value:       neo.Set(value),
+		List:        neo.Set("locales"),
+		Placeholder: neo.Set("Add a tag"),
+		Chips:       neo.Set(","),
+	}
+	if !wrap {
+		opts.ChipsWrap = neo.Set(false)
+	}
+	return opts
+}
+
 // benchChart names bench/charts/Name.svg and its -dark twin.
 type benchChart struct {
 	Name, Label, Alt string

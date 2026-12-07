@@ -38,7 +38,7 @@ func TestGenerate(t *testing.T) {
 	for _, f := range []string{
 		"site.css", "site.js", "charts/summary.svg", "charts/summary-dark.svg",
 		"icons/chevrons-up-down.svg", "icons/plus.svg", "icons/minus.svg",
-		"icons/ruler.svg",
+		"icons/x.svg", "icons/ruler.svg",
 	} {
 		_, err := os.Stat(filepath.Join(dir, f))
 		test.RequireNoErr(t, err, f)

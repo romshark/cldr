@@ -31,7 +31,9 @@
 			.join(", ");
 	};
 
+	// The results of a chips field also follow the text not yet a chip.
 	const valueOf = (el) => {
+		if (el.hasAttribute("chips") && el.values) return [...el.values, el.query].join(",");
 		const v = el.value;
 		if (typeof v === "string") return v;
 		if (v != null) return String(v);
@@ -96,9 +98,10 @@
 		}
 	}
 
-	// Locale and unit fields share a datalist, which a server would filter.
+	// Locale and unit fields share a datalist, which a server would filter by
+	// the text typed.
 	const filter = (el) => {
-		const q = valueOf(el).trim().toLowerCase().replaceAll("_", "-");
+		const q = (el.query ?? valueOf(el)).trim().toLowerCase().replaceAll("_", "-");
 		for (const o of el.querySelectorAll("neo-option")) {
 			const v = (o.getAttribute("value") ?? "").toLowerCase();
 			// Names only match after 2 letters, or "de" would offer
