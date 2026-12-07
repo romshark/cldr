@@ -23,6 +23,33 @@ func ExampleNamer_Name() {
 	// xyz "" ""
 }
 
+func ExampleNamer_Region() {
+	en := display.In(locale.MustParse("en"))
+	de := display.In(locale.MustParse("de"))
+	for _, code := range []string{"CH", "419", "MM", "BU", "XY"} {
+		fmt.Printf("%s %q %q\n", code, en.Region(code), de.Region(code))
+	}
+	// Output:
+	// CH "Switzerland" "Schweiz"
+	// 419 "Latin America" "Lateinamerika"
+	// MM "Myanmar (Burma)" "Myanmar"
+	// BU "Myanmar (Burma)" "Myanmar"
+	// XY "" ""
+}
+
+func ExampleNamer_Script() {
+	en := display.In(locale.MustParse("en"))
+	de := display.In(locale.MustParse("de"))
+	for _, code := range []string{"Latn", "Cyrl", "Hans", "Xyzw"} {
+		fmt.Printf("%s %q %q\n", code, en.Script(code), de.Script(code))
+	}
+	// Output:
+	// Latn "Latin" "Lateinisch"
+	// Cyrl "Cyrillic" "Kyrillisch"
+	// Hans "Simplified Han" "Vereinfachtes Chinesisch"
+	// Xyzw "" ""
+}
+
 func ExampleSelf() {
 	for _, tag := range []string{"de", "fr-CA", "ja", "ru", "sr-Latn"} {
 		fmt.Println(tag, display.Self(locale.MustParse(tag)))

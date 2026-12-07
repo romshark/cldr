@@ -381,9 +381,17 @@ func nearest(tag locale.Tag, ids map[string]int) int {
 
 var errUnsupported = errors.New("unsupported")
 
-// flatten returns the names of l by canonical code, such as zh-Hant, Latn, CH
-// and 1996, without empty names. It skips codes that [locale.Parse] replaces,
-// such as sh, which it turns into sr-Latn, as no tag has them.
+// The names of scripts on their own, such as Simplified Han for Hans, where locale
+// names have Simplified, have keys with altStandAlone in names.json, and codes
+// with standAlone in package display. Keys of up to 16 bytes are faster to find.
+const (
+	altStandAlone = "-alt-stand-alone"
+	standAlone    = "-stand-alone"
+)
+
+// flatten returns the names of l by canonical code, such as zh-Hant, Latn,
+// Hans-stand-alone, CH and 1996, without empty names. It skips codes that
+// [locale.Parse] replaces, such as sh, which it turns into sr-Latn, as no tag has them.
 func flatten(l *ModelLocale) (map[string]string, error) {
 	flat := make(map[string]string)
 	for _, kind := range [...]struct {
@@ -401,17 +409,24 @@ func flatten(l *ModelLocale) (map[string]string, error) {
 		}},
 	} {
 		for _, k := range slices.Sorted(maps.Keys(kind.names)) {
-			tag, err := locale.Parse(kind.prefix + k)
+			code, alone := k, false
+			if kind.name == "script" {
+				code, alone = strings.CutSuffix(k, altStandAlone)
+			}
+			tag, err := locale.Parse(kind.prefix + code)
 			if err != nil {
 				return nil, fmt.Errorf("invalid %s %q", kind.name, k)
 			}
-			if !strings.EqualFold(tag.String(), kind.prefix+k) {
+			if !strings.EqualFold(tag.String(), kind.prefix+code) {
 				continue
 			}
 			c := kind.code(tag)
 			// Such as ca-valencia, a language name with a variant, which TR35 allows.
 			if kind.prefix+c != tag.String() {
 				return nil, fmt.Errorf("%w: %s name of %q", errUnsupported, kind.name, k)
+			}
+			if alone {
+				c += standAlone
 			}
 			if _, ok := flat[c]; ok {
 				return nil, fmt.Errorf("names of %q collide", c)

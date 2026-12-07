@@ -1,13 +1,15 @@
-// Package display names locales in the languages of [CLDR 49]:
+// Package display names locales, regions and scripts in the languages of [CLDR 49]:
 //
 //	en := display.In(locale.MustParse("en"))
 //	en.Name(locale.MustParse("de"))         // German
 //	en.Name(locale.MustParse("fr-BE"))      // French (Belgium)
+//	en.Region("CH")                         // Switzerland
+//	en.Script("Cyrl")                       // Cyrillic
 //	display.Self(locale.MustParse("de-CH")) // Schweizer Hochdeutsch
 //
-// Names follow the [locale display name algorithm] of TR35 and are cased for running
-// text, such as немецкий for de in Russian, so a language picker may need
-// to capitalize them.
+// Locale names follow the [locale display name algorithm] of TR35. Names are cased
+// for running text, such as немецкий for de in Russian, so a language picker may
+// need to capitalize them.
 //
 // The names take about 2.4 MB in a binary.
 //

@@ -36,6 +36,10 @@ type localeData struct {
 // as offset<<entryLengthBits | length.
 const entryLengthBits = 10
 
+// standAlone follows the code of a script in [codes] for its name on its own,
+// such as Hans-stand-alone for Simplified Han.
+const standAlone = "-stand-alone"
+
 // pattern is a locale pattern, such as {0} ({1}), and a separator, such as {0}, {1},
 // without their placeholders. The language name comes first in both.
 type pattern struct {
@@ -141,6 +145,110 @@ func (n Namer) appendName(b []byte, start int, p *pattern, code string) ([]byte,
 	return b, true
 }
 
+// Region returns the name of a region, such as Switzerland for CH in English,
+// or "" if it has none:
+//
+//	en := display.In(locale.MustParse("en"))
+//	en.Region("CH")  // Switzerland
+//	en.Region("419") // Latin America
+//
+// Like [locale.Parse], Region ignores case and replaces deprecated codes,
+// such as BU with MM.
+func (n Namer) Region(code string) string {
+	var b [3]byte
+	switch {
+	case len(code) == 2 && letters(code):
+		b[0], b[1] = upper(code[0]), upper(code[1])
+	case len(code) == 3 && digits(code):
+		copy(b[:], code)
+	default:
+		return ""
+	}
+	k, ok := find(b[:len(code)], locale.Tag.Region)
+	if !ok {
+		return ""
+	}
+	return n.byKey(uint16(k))
+}
+
+// Script returns the name of a script on its own, such as Simplified Han for Hans
+// in English, or "" if it has none:
+//
+//	en := display.In(locale.MustParse("en"))
+//	en.Script("Cyrl") // Cyrillic
+//	en.Script("Hans") // Simplified Han
+//
+// Locale names have shorter names of some scripts, as in Cantonese (Simplified)
+// for yue-Hans. Browsers write Simplified for Hans too, as ICU4C ignores
+// the [stand-alone names] of CLDR.
+//
+// Like [locale.Parse], Script ignores case and replaces deprecated codes,
+// such as Qaai with Zinh.
+//
+// [stand-alone names]: https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_fields
+func (n Namer) Script(code string) string {
+	if len(code) != 4 || !letters(code) {
+		return ""
+	}
+	var b [4 + len(standAlone)]byte
+	b[0] = upper(code[0])
+	for i := 1; i < 4; i++ {
+		b[i] = lower(code[i])
+	}
+	k, ok := find(b[:4], locale.Tag.Script)
+	if !ok {
+		return ""
+	}
+	// Such as Zinh for Qaai.
+	replaced := codes.Key(k)
+	alone := append(append(b[:0], replaced...), standAlone...)
+	if a, ok := phash.Find(&codes, alone); ok {
+		if s := n.byKey(uint16(a)); s != "" {
+			return s
+		}
+	}
+	return n.byKey(uint16(k))
+}
+
+// find returns the index in [codes] of code, a region or script in canonical case
+// that get returns from a tag, and reports whether it is there.
+func find(code []byte, get func(locale.Tag) string) (int, bool) {
+	if k, ok := phash.Find(&codes, code); ok {
+		return k, true
+	}
+	// codes lacks those that locale.Parse replaces, such as BU.
+	var buf [8]byte
+	t, err := locale.ParseTag(string(append(append(buf[:0], "und-"...), code...)))
+	if !err.IsZero() {
+		return 0, false
+	}
+	return phash.Find(&codes, get(t))
+}
+
+// letters reports whether s holds only ASCII letters.
+func letters(s string) bool {
+	for i := range len(s) {
+		if c := lower(s[i]); c < 'a' || c > 'z' {
+			return false
+		}
+	}
+	return true
+}
+
+// digits reports whether s holds only ASCII digits.
+func digits(s string) bool {
+	for i := range len(s) {
+		if s[i] < '0' || s[i] > '9' {
+			return false
+		}
+	}
+	return true
+}
+
+// upper and lower change the case of an ASCII letter.
+func upper(c byte) byte { return c &^ 0x20 }
+func lower(c byte) byte { return c | 0x20 }
+
 // name returns the name of code from the locale of n or its nearest parent
 // that has one, or "" if none.
 func (n Namer) name(code string) string {
@@ -148,7 +256,12 @@ func (n Namer) name(code string) string {
 	if !ok {
 		return ""
 	}
-	key := uint16(k)
+	return n.byKey(uint16(k))
+}
+
+// byKey returns the name of the code with key in [codes] from the locale of n
+// or its nearest parent that has one, or "" if none.
+func (n Namer) byKey(key uint16) string {
 	for i := n.l; ; {
 		l := &locales[i]
 		if j, ok := l.find(key); ok {

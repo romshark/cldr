@@ -14,7 +14,7 @@ This Go module provides locale data generated from the [Unicode CLDR](https://cl
 | [collate](https://pkg.go.dev/github.com/romshark/cldr/collate) | Comparison and sort keys of strings in the [collation order](https://www.unicode.org/reports/tr35/tr35-collation.html) of locales, as ICU sorts them, with their collation types, such as the phonebook order of German, and settings, such as numeric order. |
 | [currency](https://pkg.go.dev/github.com/romshark/cldr/currency) | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency codes, with their fraction digits and their symbols in locales. |
 | [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, and those that [skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) such as yMMMd select as ICU does, with UTC by name and other time zones as [offsets from GMT](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology). |
-| [display](https://pkg.go.dev/github.com/romshark/cldr/display) | Locale names, such as Swiss High German for de-CH in English and Schweizer Hochdeutsch in German, following the [locale display name algorithm](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm). |
+| [display](https://pkg.go.dev/github.com/romshark/cldr/display) | Locale names, such as Swiss High German for de-CH in English and Schweizer Hochdeutsch in German, following the [locale display name algorithm](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm), and the names of regions and scripts. |
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, and [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers. |
 | [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, scientific, percent, currency and accounting [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
 | [ordinal](https://pkg.go.dev/github.com/romshark/cldr/ordinal) | Integers as ordinals in digits by the [rule-based number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) of locales, such as 1st and 1er, also in their genders and cases. |
@@ -94,6 +94,7 @@ fmt.Println(s) // 2,5 Tage
 
 en := display.In(locale.MustParse("en"))
 fmt.Println(en.Name(locale.MustParse("fr-BE")))      // French (Belgium)
+fmt.Println(en.Region("CH"))                         // Switzerland
 fmt.Println(display.Self(locale.MustParse("de-CH"))) // Schweizer Hochdeutsch
 
 words := []string{"ångström", "zebra", "apple"}
@@ -140,7 +141,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Time zone names](https://www.unicode.org/reports/tr35/tr35-dates.html#Using_Time_Zone_Names) | ❌ | partial* | partial* |
 | [Date parsing](https://www.unicode.org/reports/tr35/tr35-dates.html#Parsing_Dates_Times) | ❌ | ❌ | ❌ |
 | [Locale display names](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm) | ✅ | ❌ | ✅ |
-| [Region and script names](https://www.unicode.org/reports/tr35/tr35-general.html#Display_Name_Elements) | ✅ | ❌ | ❌ |
+| [Region and script names](https://www.unicode.org/reports/tr35/tr35-general.html#Display_Name_Elements) | ✅ | ❌ | ✅ |
 | [Keyword names](https://www.unicode.org/reports/tr35/tr35-general.html#Display_Name_Elements) | ❌ | ❌ | ❌ |
 | [Units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) | ❌ | ❌ | ✅ |
 | [Unit conversion](https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Conversion) | ❌ | ❌ | ✅ |

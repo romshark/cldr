@@ -10,8 +10,8 @@ import (
 	"github.com/romshark/cldr/locale"
 )
 
-// TestNames ensures that each locale that ICU has names tags as ICU does
-// in testdata/names.txt.
+// TestNames ensures that each locale that ICU has names tags, regions and scripts
+// as in testdata/names.txt.
 func TestNames(t *testing.T) {
 	file, err := os.Open("testdata/names.txt")
 	test.RequireNoErr(t, err)
@@ -24,17 +24,23 @@ func TestNames(t *testing.T) {
 		if line == "" || strings.HasPrefix(line, "#") {
 			continue
 		}
-		// The locale, then pairs of a tag and its name.
+		// The locale, then pairs of a tag, region or script and its name.
 		fields := strings.Split(line, "\t")
 		if len(fields)%2 != 1 {
 			t.Fatalf("line %q", line)
 		}
 		n := In(locale.MustParse(fields[0]))
 		for i := 1; i < len(fields); i += 2 {
-			test.RequireEqual(t,
-				fields[i+1],
-				n.Name(locale.MustParse(fields[i])),
-				"%s in %s", fields[i], fields[0])
+			var actual string
+			switch code := fields[i]; {
+			case code[0] >= 'a' && code[0] <= 'z': // A tag starts with its language.
+				actual = n.Name(locale.MustParse(code))
+			case len(code) == 4:
+				actual = n.Script(code)
+			default:
+				actual = n.Region(code)
+			}
+			test.RequireEqual(t, fields[i+1], actual, "%s in %s", fields[i], fields[0])
 			count++
 		}
 	}
@@ -91,6 +97,78 @@ func TestName(t *testing.T) {
 	f(t, "en", "de-CH-x-foo", "Swiss High German")
 }
 
+// TestRegion ensures that [Namer.Region] names regions in any case, replaces
+// deprecated codes and rejects other subtags.
+func TestRegion(t *testing.T) {
+	f := func(t *testing.T, in, code, expect string) {
+		t.Helper()
+		actual := In(locale.MustParse(in)).Region(code)
+		test.RequireEqual(t, expect, actual, "%s in %s", code, in)
+	}
+
+	f(t, "en", "CH", "Switzerland")
+	f(t, "en", "419", "Latin America")
+	f(t, "de", "CH", "Schweiz")
+	// Parentheses stay, where Name has brackets.
+	f(t, "en", "MM", "Myanmar (Burma)")
+	f(t, "zh", "CC", "科科斯（基林）群岛")
+	// Lowercase ch is also the language Chamorro.
+	f(t, "en", "ch", "Switzerland")
+	f(t, "en", "Ch", "Switzerland")
+	// locale.Parse replaces BU with MM, and SU with RU for und.
+	f(t, "en", "BU", "Myanmar (Burma)")
+	f(t, "en", "bu", "Myanmar (Burma)")
+	f(t, "en", "UK", "United Kingdom")
+	f(t, "en", "SU", "Russia")
+	f(t, "en", "ZZ", "Unknown Region")
+	f(t, "en", "XY", "")
+	f(t, "und", "CH", "")
+	// Not regions.
+	f(t, "en", "", "")
+	f(t, "en", "C", "")
+	f(t, "en", "CHE", "")
+	f(t, "en", "41", "")
+	f(t, "en", "4l9", "")
+	f(t, "en", "Latn", "")
+	f(t, "en", "C\xc3", "")
+}
+
+// TestScript ensures that [Namer.Script] prefers the names of scripts on their own,
+// names scripts in any case, replaces deprecated codes and rejects other subtags.
+func TestScript(t *testing.T) {
+	f := func(t *testing.T, in, code, expect string) {
+		t.Helper()
+		actual := In(locale.MustParse(in)).Script(code)
+		test.RequireEqual(t, expect, actual, "%s in %s", code, in)
+	}
+
+	f(t, "en", "Latn", "Latin")
+	f(t, "en", "Cyrl", "Cyrillic")
+	f(t, "en", "Hans", "Simplified Han")
+	f(t, "en", "Hant", "Traditional Han")
+	f(t, "en", "Rohg", "Hanifi Rohingya")
+	f(t, "de", "Hans", "Vereinfachtes Chinesisch")
+	f(t, "ja", "Hans", "漢字(簡体字)")
+	f(t, "en-GB", "Hans", "Simplified Han")
+	// fr lacks a name of Rohg on its own.
+	f(t, "fr", "Rohg", "hanifi")
+	f(t, "en", "latn", "Latin")
+	f(t, "en", "LATN", "Latin")
+	f(t, "en", "hans", "Simplified Han")
+	// locale.Parse replaces Qaai with Zinh.
+	f(t, "en", "Qaai", "Inherited")
+	f(t, "en", "Zzzz", "Unknown Script")
+	f(t, "en", "Xyzw", "")
+	f(t, "und", "Latn", "")
+	// Not scripts.
+	f(t, "en", "", "")
+	f(t, "en", "Lat", "")
+	f(t, "en", "Latin", "")
+	f(t, "en", "L4tn", "")
+	f(t, "en", "CH", "")
+	f(t, "en", "Hans-stand-alone", "")
+}
+
 // TestIn ensures that [In] finds the names of the locale of a tag or its nearest
 // parent, and that the zero [Namer] is that of the root locale.
 func TestIn(t *testing.T) {
@@ -124,7 +202,7 @@ func TestSelf(t *testing.T) {
 }
 
 // TestAllocs ensures that [In] and [Namer.Name] allocate only the names
-// they compose.
+// they compose, and [Namer.Region] and [Namer.Script] only for codes without names.
 func TestAllocs(t *testing.T) {
 	en := locale.MustParse("en")
 	for tag, allocs := range map[string]float64{
@@ -140,6 +218,29 @@ func TestAllocs(t *testing.T) {
 			testing.AllocsPerRun(100, func() { _ = In(en).Name(tag) }),
 			"%s", tag)
 	}
+	// Codes without names, such as the deprecated BU and Qaai, go through
+	// locale.ParseTag, which keeps its input.
+	for code, allocs := range map[string]float64{
+		"CH": 0,
+		"ch": 0,
+		"BU": 1,
+		"XY": 1,
+	} {
+		test.RequireEqual(t,
+			allocs,
+			testing.AllocsPerRun(100, func() { _ = In(en).Region(code) }),
+			"%s", code)
+	}
+	for code, allocs := range map[string]float64{
+		"Hans": 0,
+		"hans": 0,
+		"Qaai": 1,
+	} {
+		test.RequireEqual(t,
+			allocs,
+			testing.AllocsPerRun(100, func() { _ = In(en).Script(code) }),
+			"%s", code)
+	}
 }
 
 // BenchmarkName measures [Namer.Name] for de, de-CH, which has a name of its own,
@@ -151,6 +252,31 @@ func BenchmarkName(b *testing.B) {
 		b.Run("tag="+s, func(b *testing.B) {
 			for b.Loop() {
 				_ = en.Name(tag)
+			}
+		})
+	}
+}
+
+// BenchmarkRegion measures [Namer.Region] for CH and the deprecated BU.
+func BenchmarkRegion(b *testing.B) {
+	en := In(locale.MustParse("en"))
+	for _, code := range [...]string{"CH", "BU"} {
+		b.Run("code="+code, func(b *testing.B) {
+			for b.Loop() {
+				_ = en.Region(code)
+			}
+		})
+	}
+}
+
+// BenchmarkScript measures [Namer.Script] for Latn and Hans, which has a name
+// on its own.
+func BenchmarkScript(b *testing.B) {
+	en := In(locale.MustParse("en"))
+	for _, code := range [...]string{"Latn", "Hans"} {
+		b.Run("code="+code, func(b *testing.B) {
+			for b.Loop() {
+				_ = en.Script(code)
 			}
 		})
 	}

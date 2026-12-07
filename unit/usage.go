@@ -58,6 +58,9 @@ type preferenceList struct {
 type usageFormat struct {
 	candidates []candidate // By preference.
 	list       text        // The list pattern of two units, such as {0}, {1}.
+	// split is [split], which only usageSkeleton refers to, so that programs
+	// without Skeleton don't link the conversions.
+	split func(*usageFormat, float64) (*candidate, float64, float64)
 }
 
 // candidate formats the amounts of a unit preference.
@@ -115,6 +118,7 @@ func usageSkeleton(tag locale.Tag, s string, sk *numskel.Skeleton) (Format, erro
 	uf := &usageFormat{
 		candidates: make([]candidate, len(prefs)),
 		list:       listPatterns[listsOf[lookup(tag)]][width],
+		split:      split,
 	}
 	for i, p := range prefs {
 		c := &uf.candidates[i]
@@ -290,10 +294,30 @@ func keywordRegion(v string) ([2]byte, bool) {
 
 func isLetter(c byte) bool { return 'a' <= c|0x20 && c|0x20 <= 'z' }
 
-// append appends x in the unit that the locale prefers for its size,
-// as ICU's UnitsRouter picks it.
+// append appends x in the unit that the locale prefers for its size. A mixed
+// unit joins its parts as ICU's MixedUnitLongNameHandler does: the integer amount
+// of the first unit in the locale's decimal format, and the rest in the format
+// of the last unit.
 func (u *usageFormat) append(dst []byte, x float64) ([]byte, plural.Operands) {
-	c := &u.candidates[len(u.candidates)-1]
+	c, first, last := u.split(u, x)
+	if !c.mixed {
+		return c.last.appendFloat(dst, last)
+	}
+	var buf, buf2 [64]byte
+	a, _ := c.first.appendFloat(buf[:0], first)
+	b, o := c.last.appendFloat(buf2[:0], last)
+	return appendList(dst, u.list.String(), a, b), o
+}
+
+// epsilon is the difference between 1 and the next float64, DBL_EPSILON in C.
+const epsilon = 0x1p-52
+
+// split returns the candidate of u for x, as ICU's UnitsRouter picks it, and x
+// in its unit. For a mixed unit, it returns x in its first and last units,
+// as ICU's ComplexUnitsConverter splits it: the integer amount of the first unit
+// with the sign of x, and the rest without sign.
+func split(u *usageFormat, x float64) (c *candidate, first, last float64) {
+	c = &u.candidates[len(u.candidates)-1]
 	abs := math.Abs(x) * (1 + epsilon)
 	for i := range u.candidates {
 		if u.candidates[i].conv.convert(abs) >= u.candidates[i].limit {
@@ -302,21 +326,8 @@ func (u *usageFormat) append(dst []byte, x float64) ([]byte, plural.Operands) {
 		}
 	}
 	if !c.mixed {
-		return c.last.appendFloat(dst, c.conv.convert(x))
+		return c, 0, c.conv.convert(x)
 	}
-	return u.appendMixed(dst, c, x)
-}
-
-// epsilon is the difference between 1 and the next float64, DBL_EPSILON in C.
-const epsilon = 0x1p-52
-
-// appendMixed appends x in the mixed unit of c, as ICU's ComplexUnitsConverter
-// splits it and MixedUnitLongNameHandler joins it: the integer amount of the first
-// unit with the sign of x, in the locale's decimal format, and the rest in
-// the last unit, without sign, in c.last.
-func (u *usageFormat) appendMixed(dst []byte, c *candidate, x float64) (
-	[]byte, plural.Operands,
-) {
 	y := c.conv.convert(math.Abs(x))
 	n := 0.0 // As in ICU for NaN, and for the infinities too.
 	if !math.IsNaN(y) && !math.IsInf(y, 0) {
@@ -325,8 +336,8 @@ func (u *usageFormat) appendMixed(dst []byte, c *candidate, x float64) (
 	rest := c.next.convert(max(y-n, 0))
 	// The rest rounds as c.last formats it, which can carry to the first unit,
 	// as 11.99 inches to 1 foot.
-	var buf [64]byte
 	if !math.IsNaN(rest) && !math.IsInf(rest, 0) {
+		var buf [64]byte
 		_, o := c.last.num.AppendFloat(buf[:0], rest)
 		rounded := float64(o.I) + float64(o.F)/math.Pow10(o.V)
 		if carry := math.Floor(c.next.inverse(rounded) * (1 + epsilon)); carry > 0 {
@@ -337,10 +348,7 @@ func (u *usageFormat) appendMixed(dst []byte, c *candidate, x float64) (
 	if x < 0 && n != 0 {
 		n = -n
 	}
-	first, _ := c.first.appendFloat(buf[:0], n)
-	var buf2 [64]byte
-	last, o := c.last.appendFloat(buf2[:0], math.Abs(rest))
-	return appendList(dst, u.list.String(), first, last), o
+	return c, n, math.Abs(rest)
 }
 
 // appendList appends the list pattern p of two items with a and b.

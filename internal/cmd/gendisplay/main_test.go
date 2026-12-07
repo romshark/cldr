@@ -146,6 +146,11 @@ func TestWriteErr(t *testing.T) {
 		"und": root(),
 		"en":  {Scripts: map[string]string{"L": "Latin"}},
 	}, `en: invalid script "L"`)
+	// Only scripts have names on their own.
+	f(t, map[string]ModelLocale{
+		"und": root(),
+		"en":  {Territories: map[string]string{"CH-alt-stand-alone": "Switzerland"}},
+	}, `en: invalid region "CH-alt-stand-alone"`)
 }
 
 // TestBuild ensures that [build] keeps the names that differ from those
@@ -202,7 +207,13 @@ func TestFlatten(t *testing.T) {
 			"und":     "Unknown language",
 			"fr":      "",
 		},
-		Scripts:     map[string]string{"Latn": "Latin", "Qaai": "Inherited"},
+		Scripts: map[string]string{
+			"Latn":                 "Latin",
+			"Qaai":                 "Inherited",
+			"Hans":                 "Simplified",
+			"Hans-alt-stand-alone": "Simplified Han",
+			"Qaai-alt-stand-alone": "Inherited",
+		},
 		Territories: map[string]string{"CH": "Switzerland", "419": "Latin America"},
 		Variants: map[string]string{
 			"1996":  "German orthography of 1996",
@@ -216,9 +227,12 @@ func TestFlatten(t *testing.T) {
 		"es-419":  "Latin American Spanish",
 		"und":     "Unknown language",
 		"Latn":    "Latin",
+		"Hans":    "Simplified",
 		"CH":      "Switzerland",
 		"419":     "Latin America",
 		"1996":    "German orthography of 1996",
+		// Without -alt, as keys of up to 16 bytes are faster to find.
+		"Hans-stand-alone": "Simplified Han",
 	}, flat)
 }
 

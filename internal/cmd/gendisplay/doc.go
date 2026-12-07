@@ -12,10 +12,11 @@
 //
 // Gendisplay embeds names.json, which holds the CLDR version and, for each locale,
 // its locale pattern and separator and its names of languages, scripts, regions
-// and variants. A locale holds only what differs from its parent by truncation,
+// and variants, with those of scripts on their own, such as Hans-alt-stand-alone
+// for Simplified Han. A locale holds only what differs from its parent by truncation,
 // such as de for de-CH, with null for names it lacks. It is extracted from
 // [cldr-json], whose locales hold all of their data, inherited or not, without
-// alternative names such as UK for GB.
+// other alternative names, such as UK for GB.
 //
 // # Output
 //
@@ -36,7 +37,8 @@
 //   - locales, the range of each locale in entries and keys or bitmaps,
 //     and the indexes of its parent and pattern.
 //   - codes, a table of the canonical codes of languages, such as de-CH, scripts,
-//     regions and variants, whose indexes are their keys. It lacks codes
+//     regions and variants, whose indexes are their keys, and of the names
+//     of scripts on their own, such as Hans-stand-alone. It lacks codes
 //     that package locale replaces, such as sh with sr-Latn.
 //   - localeIDs, a table of the tags of the locales, in the canonical form
 //     of package locale, and localesByID, their indexes in locales. So that common
@@ -61,7 +63,9 @@
 //	    | with_entries(select(.key | IN("localeDisplayPattern",
 //	      "languages", "scripts", "territories", "variants")))
 //	    | (.localeDisplayPattern | values) |= {localePattern, localeSeparator}
-//	    | map_values(with_entries(select(.key | test("-alt-|-menu-") | not)))))
+//	    | with_entries(.key as $kind | .value |= with_entries(select(.key
+//	      | (test("-alt-|-menu-") | not)
+//	        or ($kind == "scripts" and endswith("-alt-stand-alone")))))))
 //	    as $m ({}; . * $m)
 //	  | . as $all
 //	  | def parent: (if test("-") then sub("-[^-]*$"; "") else "und" end)
