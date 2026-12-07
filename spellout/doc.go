@@ -17,9 +17,12 @@
 //	f.Format(1) // eine
 //
 // [RuleSets] lists them. [Duration] formats seconds by the rules of ICU 79.1,
-// as {d, duration}, which CLDR lacks:
+// as {d, duration}, which CLDR lacks, and [DurationWithRuleSet] by their other
+// rule sets, as {d, duration, %name}:
 //
 //	spellout.Duration(en).Format(62) // 1:02
+//	w, _ := spellout.DurationWithRuleSet(en, "with-words")
+//	w.Format(62) // 1 minute, 2 seconds
 //
 // The rules write large numbers in digits, such as from 10^18 in en.
 // Numbers that ICU fails on, such as the duration 59.5, format in digits too.

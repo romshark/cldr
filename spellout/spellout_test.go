@@ -2,6 +2,7 @@ package spellout
 
 import (
 	"bufio"
+	"maps"
 	"math"
 	"os"
 	"slices"
@@ -21,10 +22,9 @@ type icuNumbers struct {
 
 // icuLocale holds the results of a locale in testdata/spellout.txt.
 type icuLocale struct {
-	sets     map[string][]string // By rule set, without the %.
-	def      string
-	large    []string
-	duration []string
+	sets, durations  map[string][]string // By rule set, without the %.
+	def, durationDef string
+	large            []string
 }
 
 // readICU reads testdata/spellout.txt, with the locales in order.
@@ -81,7 +81,7 @@ func readICU(t *testing.T) (icuNumbers, map[string]*icuLocale, []string) {
 		}
 		l := locales[tag]
 		if l == nil {
-			l = &icuLocale{sets: map[string][]string{}}
+			l = &icuLocale{sets: map[string][]string{}, durations: map[string][]string{}}
 			locales[tag] = l
 			tags = append(tags, tag)
 		}
@@ -89,7 +89,11 @@ func readICU(t *testing.T) (icuNumbers, map[string]*icuLocale, []string) {
 		case "large":
 			l.large = fields[2:]
 		case "duration":
-			l.duration = fields[2:]
+			name, def := strings.CutSuffix(strings.TrimPrefix(fields[2], "%"), "*")
+			if def {
+				l.durationDef = name
+			}
+			l.durations[name] = fields[3:]
 		default:
 			name, def := strings.CutSuffix(strings.TrimPrefix(kind, "%"), "*")
 			if def {
@@ -122,6 +126,14 @@ func TestICU(t *testing.T) {
 		test.RequireEqual(t, expect, actual, "%s %s %v", tag, name, x)
 		count++
 	}
+	checkNames := func(def string, sets map[string][]string, names []string, tag string) {
+		t.Helper()
+		test.RequireEqual(t, def, names[0], "%s", tag)
+		test.RequireEqual(t,
+			strings.Join(slices.Sorted(maps.Keys(sets)), " "),
+			strings.Join(slices.Sorted(slices.Values(names)), " "),
+			"%s", tag)
+	}
 	for _, tag := range tags {
 		// cldr-json lacks the symbols of en-US-u-va-posix, which has the rules of en.
 		if tag == "en-US-u-va-posix" {
@@ -129,19 +141,8 @@ func TestICU(t *testing.T) {
 		}
 		l := locales[tag]
 		lt := locale.MustParse(tag)
-		names := RuleSets(lt)
-		test.RequireEqual(t, l.def, names[0], "%s", tag)
-		names = slices.Sorted(slices.Values(names))
-		test.RequireEqual(t,
-			strings.Join(slices.Sorted(func(yield func(string) bool) {
-				for name := range l.sets {
-					if !yield(name) {
-						return
-					}
-				}
-			}), " "),
-			strings.Join(names, " "),
-			"%s", tag)
+		checkNames(l.def, l.sets, RuleSets(lt), tag)
+		checkNames(l.durationDef, l.durations, DurationRuleSets(lt), tag)
 		for name, results := range l.sets {
 			f, err := WithRuleSet(lt, name)
 			test.RequireNoErr(t, err, "%s", tag)
@@ -161,11 +162,18 @@ func TestICU(t *testing.T) {
 		for i, x := range n.largeDoubles {
 			check(l.large[len(n.largeIntegers)+i], New(lt), x, tag, "large")
 		}
-		for i, x := range n.seconds {
-			check(l.duration[i], Duration(lt), x, tag, "duration")
-		}
-		for i, x := range n.fractionalSeconds {
-			check(l.duration[len(n.seconds)+i], Duration(lt), x, tag, "duration")
+		for name, results := range l.durations {
+			f, err := DurationWithRuleSet(lt, name)
+			test.RequireNoErr(t, err, "%s", tag)
+			if name == l.durationDef {
+				test.RequireEqual(t, Duration(lt).set, f.set)
+			}
+			for i, x := range n.seconds {
+				check(results[i], f, x, tag, name)
+			}
+			for i, x := range n.fractionalSeconds {
+				check(results[len(n.seconds)+i], f, x, tag, name)
+			}
 		}
 	}
 	if count < 500_000 {
@@ -248,6 +256,28 @@ func TestWithRuleSet(t *testing.T) {
 	}
 }
 
+// TestDurationWithRuleSet ensures that [DurationWithRuleSet] inherits public
+// duration rule sets and fails on others.
+func TestDurationWithRuleSet(t *testing.T) {
+	en := locale.MustParse("en")
+	f, err := DurationWithRuleSet(locale.MustParse("en-GB"), "with-words")
+	test.RequireNoErr(t, err)
+	test.RequireEqual(t, "1 hour, 1 minute, 1 second", f.Format(3661))
+	test.RequireDeepEqual(t,
+		[]string{"duration"},
+		DurationRuleSets(locale.MustParse("de")))
+	// %%min is private, and spellout rule sets aren't duration rule sets.
+	for _, name := range []string{"min", "spellout-numbering", "%duration"} {
+		_, err = DurationWithRuleSet(en, name)
+		test.RequireErrIs(t, errNoDurationRuleSet, err)
+		test.RequireEqual(t,
+			"spellout: en has no duration rule set "+strconv.Quote(name),
+			err.Error())
+	}
+	_, err = WithRuleSet(en, "with-words")
+	test.RequireErrIs(t, errNoRuleSet, err)
+}
+
 // TestZero ensures that the zero [Format] formats as [New] of [locale.Root].
 func TestZero(t *testing.T) {
 	root := New(locale.Root)
@@ -275,15 +305,18 @@ func TestAppend(t *testing.T) {
 	test.RequireEqual(t, "x one point five", string(f.AppendFloat([]byte("x "), 1.5)))
 }
 
-// TestAllocs ensures that New, WithRuleSet, Duration and appending don't allocate.
+// TestAllocs ensures that the functions that return formats and appending don't
+// allocate.
 func TestAllocs(t *testing.T) {
-	tag := locale.MustParse("fr-CA")
+	tag, en := locale.MustParse("fr-CA"), locale.MustParse("en")
 	var buf [256]byte
 	allocs := testing.AllocsPerRun(100, func() {
 		f, _ := WithRuleSet(tag, "spellout-ordinal-feminine")
 		_ = f.AppendInt(buf[:0], -1234567)
 		_ = New(tag).AppendFloat(buf[:0], 21.75)
 		_ = Duration(tag).AppendInt(buf[:0], 3661)
+		f, _ = DurationWithRuleSet(en, "with-words")
+		_ = f.AppendFloat(buf[:0], 3661.5)
 	})
 	test.RequireEqual(t, 0.0, allocs)
 	// The string allocates.

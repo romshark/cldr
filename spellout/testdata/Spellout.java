@@ -60,7 +60,8 @@ public class Spellout {
 		System.out.println("#   - a rule set, * if it is the default, and the results of the integers");
 		System.out.println("#     and doubles, or = and an earlier locale and rule set with the same;");
 		System.out.println("#   - large, and the results of the large numbers by the default rule set;");
-		System.out.println("#   - duration, and the results of the seconds and fractional seconds.");
+		System.out.println("#   - duration, a rule set of durations, * if it is the default, and the");
+		System.out.println("#     results of the seconds and fractional seconds.");
 		System.out.println(join("integers", integers));
 		System.out.println(join("doubles", doubles));
 		System.out.println(join("large-integers", largeIntegers));
@@ -119,14 +120,22 @@ public class Spellout {
 		}
 		b.append('\n');
 		RuleBasedNumberFormat d = new RuleBasedNumberFormat(l, RuleBasedNumberFormat.DURATION);
-		b.append(tag).append("\tduration");
-		for (long x : seconds) {
-			b.append('\t').append(d.format(x));
+		String[] durations = d.getRuleSetNames();
+		Arrays.sort(durations);
+		for (String set : durations) {
+			b.append(tag).append("\tduration\t").append(set);
+			if (set.equals(d.getDefaultRuleSetName())) {
+				b.append('*');
+			}
+			for (long x : seconds) {
+				b.append('\t').append(d.format(x, set));
+			}
+			for (double x : fractionalSeconds) {
+				b.append('\t').append(d.format(x, set));
+			}
+			b.append('\n');
 		}
-		for (double x : fractionalSeconds) {
-			b.append('\t').append(d.format(x));
-		}
-		return b.append('\n').toString();
+		return b.toString();
 	}
 
 	static String join(String name, long[] xs) {

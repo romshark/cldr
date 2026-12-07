@@ -24,18 +24,18 @@ func ExampleNew() {
 func ExampleWithRuleSet() {
 	en := locale.MustParse("en")
 	o, _ := spellout.WithRuleSet(en, "spellout-ordinal")
-	fmt.Println(o.Format(22))
+	fmt.Println("22 as an ordinal:", o.Format(22))
 	y, _ := spellout.WithRuleSet(en, "spellout-numbering-year")
-	fmt.Println(y.Format(1999))
+	fmt.Println("1999 as a year:", y.Format(1999))
 	f, _ := spellout.WithRuleSet(locale.MustParse("de"), "spellout-cardinal-feminine")
-	fmt.Println(f.Format(1))
+	fmt.Println("1 in German feminine:", f.Format(1))
 	_, err := spellout.WithRuleSet(en, "spellout-cardinal-feminine")
-	fmt.Println(err)
+	fmt.Println("error:", err)
 	// Output:
-	// twenty-second
-	// nineteen ninety-nine
-	// eine
-	// spellout: en has no rule set "spellout-cardinal-feminine"
+	// 22 as an ordinal: twenty-second
+	// 1999 as a year: nineteen ninety-nine
+	// 1 in German feminine: eine
+	// error: spellout: en has no rule set "spellout-cardinal-feminine"
 }
 
 func ExampleRuleSets() {
@@ -55,13 +55,26 @@ func ExampleRuleSets() {
 
 func ExampleDuration() {
 	d := spellout.Duration(locale.MustParse("en"))
-	fmt.Println(d.Format(5))
-	fmt.Println(d.Format(62))
-	fmt.Println(d.Format(3661))
+	for _, seconds := range []int{5, 62, 3661} {
+		fmt.Printf("%d seconds: %s\n", seconds, d.Format(seconds))
+	}
 	// Output:
-	// 5 sec.
-	// 1:02
-	// 1:01:01
+	// 5 seconds: 5 sec.
+	// 62 seconds: 1:02
+	// 3661 seconds: 1:01:01
+}
+
+func ExampleDurationWithRuleSet() {
+	en := locale.MustParse("en")
+	fmt.Println("rule sets:", spellout.DurationRuleSets(en))
+	d, _ := spellout.DurationWithRuleSet(en, "with-words")
+	for _, seconds := range []int{62, 3661} {
+		fmt.Printf("%d seconds: %s\n", seconds, d.Format(seconds))
+	}
+	// Output:
+	// rule sets: [duration with-words in-numerals]
+	// 62 seconds: 1 minute, 2 seconds
+	// 3661 seconds: 1 hour, 1 minute, 1 second
 }
 
 func ExampleFormat_Append() {

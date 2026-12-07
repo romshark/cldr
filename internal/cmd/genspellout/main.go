@@ -75,14 +75,15 @@ func generate(path, pkgName string, fsys fs.FS) error {
 
 // tables holds the data of spellout_gen.go.
 type tables struct {
-	sets    []*ruleSet // One of each class, the default of und first.
-	classes map[*ruleSet]int
-	locales []localeSets   // und first.
-	aliases map[string]int // The index in locales of each alias.
+	sets      []*ruleSet // One of each class, the default of und first.
+	classes   map[*ruleSet]int
+	locales   []localeSets   // und first.
+	durations []localeSets   // Of the locales with duration rules.
+	aliases   map[string]int // The index in locales of each alias.
 }
 
 // localeSets holds the public rule sets of a locale by name, the default first,
-// and its rule set of durations, as indexes in sets.
+// as indexes in sets, and the index in durations of its duration rule sets.
 type localeSets struct {
 	tag      string
 	names    []string
@@ -109,12 +110,14 @@ func build(spellout, durations, aliases map[string]string) (*tables, error) {
 	i := slices.Index(tags, "und")
 	tags = slices.Insert(slices.Delete(tags, i, i+1), 0, "und")
 
+	durationTags := slices.Sorted(maps.Keys(parsedDurations))
+
 	// The default of und comes first, for the zero Format.
 	all := []*ruleSet{parsed["und"].def}
 	for _, tag := range tags {
 		all = append(all, parsed[tag].sets...)
 	}
-	for _, tag := range slices.Sorted(maps.Keys(parsedDurations)) {
+	for _, tag := range durationTags {
 		all = append(all, parsedDurations[tag].sets...)
 	}
 	t := &tables{classes: refine(all)}
@@ -123,27 +126,37 @@ func build(spellout, durations, aliases map[string]string) (*tables, error) {
 			t.sets = append(t.sets, s)
 		}
 	}
+	for _, tag := range durationTags {
+		t.durations = append(t.durations, t.publicSets(tag, parsedDurations[tag]))
+	}
 	for _, tag := range tags {
-		f := parsed[tag]
-		l := localeSets{tag: tag}
-		for _, s := range f.sets {
-			if s.public() && s != f.def {
-				l.names = append(l.names, s.name[1:])
-				l.sets = append(l.sets, t.classes[s])
-			}
-		}
-		l.names = slices.Insert(l.names, 0, f.def.name[1:])
-		l.sets = slices.Insert(l.sets, 0, t.classes[f.def])
+		l := t.publicSets(tag, parsed[tag])
 		d := nearest(locale.MustParse(tag), func(tag string) bool {
 			return parsedDurations[tag] != nil
 		})
-		l.duration = t.classes[parsedDurations[d].def]
+		l.duration = slices.Index(durationTags, d)
 		t.locales = append(t.locales, l)
 	}
 	if t.aliases, err = resolve(aliases, tags); err != nil {
 		return nil, err
 	}
 	return t, nil
+}
+
+// publicSets returns the public rule sets of f, the rules of tag.
+func (t *tables) publicSets(tag string, f *formatter) localeSets {
+	l := localeSets{
+		tag:   tag,
+		names: []string{f.def.name[1:]},
+		sets:  []int{t.classes[f.def]},
+	}
+	for _, s := range f.sets {
+		if s.public() && s != f.def {
+			l.names = append(l.names, s.name[1:])
+			l.sets = append(l.sets, t.classes[s])
+		}
+	}
+	return l
 }
 
 // resolve maps each alias and alias target missing from tags to the index in tags
@@ -385,12 +398,15 @@ func write(b *bytes.Buffer, pkgName, cldrVersion, icuVersion string, t *tables) 
 		}
 		o.sets = append(o.sets, set)
 	}
-	for _, l := range t.locales {
+	names := 0
+	for _, l := range slices.Concat(t.locales, t.durations) {
 		o.texts = append(o.texts, l.names...)
+		names += len(l.names)
 	}
 	switch {
 	case len(o.sets) > 1<<16, len(o.rules) > 1<<16, len(o.subs) > 1<<16,
-		len(o.bases) > 1<<16, len(o.plurals) > 1<<16, len(o.patterns) > 1<<16:
+		len(o.bases) > 1<<16, len(o.plurals) > 1<<16, len(o.patterns) > 1<<16,
+		names >= 1<<16:
 		return errors.New("tables too long")
 	case len(o.divisors) > 1<<6:
 		return fmt.Errorf("%d divisors", len(o.divisors))
@@ -509,7 +525,7 @@ func write(b *bytes.Buffer, pkgName, cldrVersion, icuVersion string, t *tables) 
 	writef("}\n\n")
 
 	writef("var setNames = [...]setName{\n")
-	for _, l := range t.locales {
+	for _, l := range slices.Concat(t.locales, t.durations) {
 		for i, name := range l.names {
 			writef("{%s, %d},", ref(name), l.sets[i])
 		}
@@ -522,6 +538,13 @@ func write(b *bytes.Buffer, pkgName, cldrVersion, icuVersion string, t *tables) 
 	for _, l := range t.locales {
 		writef("{first: %d, n: %d, duration: %d}, // %s\n",
 			first, len(l.names), l.duration, l.tag)
+		first += len(l.names)
+	}
+	writef("}\n\n")
+
+	writef("var durations = [...]durationData{\n")
+	for _, l := range t.durations {
+		writef("{first: %d, n: %d}, // %s\n", first, len(l.names), l.tag)
 		first += len(l.names)
 	}
 	writef("}\n\n")

@@ -118,20 +118,27 @@ type setName struct {
 }
 
 // localeData holds the n public rule sets of a locale from [setNames][first],
-// the default first, and the index in [ruleSets] of its durations.
+// the default first, and the index in [durations] of its duration rule sets.
 type localeData struct{ first, n, duration uint16 }
+
+// durationData holds the n public duration rule sets of a locale from
+// [setNames][first], the default first.
+type durationData struct{ first, n uint16 }
 
 // text returns the text of ref, the offset in [texts] << 8 | the length.
 func text(ref uint32) string { return texts[ref>>8 : ref>>8+ref&0xff] }
 
-var errNoRuleSet = errors.New("no rule set")
+var (
+	errNoRuleSet         = errors.New("no rule set")
+	errNoDurationRuleSet = errors.New("no duration rule set")
+)
 
 // New returns the format of the default rule set of tag, spellout-numbering:
 //
 //	en := locale.MustParse("en")
 //	spellout.New(en).Format(1234) // one thousand two hundred thirty-four
 func New(tag locale.Tag) Format {
-	return newFormat(tag, setNames[locales[lookup(tag)].first].set)
+	return newFormat(tag, spelloutSets(tag)[0].set)
 }
 
 // WithRuleSet is like [New], but formats by the rule set name, one of [RuleSets]:
@@ -142,13 +149,7 @@ func New(tag locale.Tag) Format {
 // Unlike ICU messages, which write it as %spellout-ordinal and fall back to the default,
 // it fails if tag lacks the rule set.
 func WithRuleSet(tag locale.Tag, name string) (Format, error) {
-	l := locales[lookup(tag)]
-	for _, s := range setNames[l.first : l.first+l.n] {
-		if text(s.name) == name {
-			return newFormat(tag, s.set), nil
-		}
-	}
-	return Format{}, fmt.Errorf("spellout: %s has %w %q", tag, errNoRuleSet, name)
+	return withRuleSet(tag, spelloutSets(tag), name, errNoRuleSet)
 }
 
 // RuleSets returns the names of the rule sets of tag for [WithRuleSet],
@@ -159,12 +160,7 @@ func WithRuleSet(tag locale.Tag, name string) (Format, error) {
 //	//  spellout-cardinal spellout-cardinal-verbose
 //	//  spellout-ordinal spellout-ordinal-verbose]
 func RuleSets(tag locale.Tag) []string {
-	l := locales[lookup(tag)]
-	names := make([]string, l.n)
-	for i, s := range setNames[l.first : l.first+l.n] {
-		names[i] = text(s.name)
-	}
-	return names
+	return names(spelloutSets(tag))
 }
 
 // Duration returns the format of tag for durations in seconds,
@@ -174,7 +170,56 @@ func RuleSets(tag locale.Tag) []string {
 //	d.Format(62)   // 1:02
 //	d.Format(3661) // 1:01:01
 func Duration(tag locale.Tag) Format {
-	return newFormat(tag, locales[lookup(tag)].duration)
+	return newFormat(tag, durationSets(tag)[0].set)
+}
+
+// DurationWithRuleSet is like [Duration], but formats by the rule set name,
+// one of [DurationRuleSets], as ICU formats {d, duration, %name}:
+//
+//	f, _ := spellout.DurationWithRuleSet(locale.MustParse("en"), "with-words")
+//	f.Format(3661) // 1 hour, 1 minute, 1 second
+//
+// Like [WithRuleSet], it fails if tag lacks the rule set.
+func DurationWithRuleSet(tag locale.Tag, name string) (Format, error) {
+	return withRuleSet(tag, durationSets(tag), name, errNoDurationRuleSet)
+}
+
+// DurationRuleSets returns the names of the duration rule sets of tag for
+// [DurationWithRuleSet], the default first:
+//
+//	spellout.DurationRuleSets(locale.MustParse("en"))
+//	// [duration with-words in-numerals]
+func DurationRuleSets(tag locale.Tag) []string {
+	return names(durationSets(tag))
+}
+
+// spelloutSets returns the public rule sets of tag, the default first.
+func spelloutSets(tag locale.Tag) []setName {
+	l := locales[lookup(tag)]
+	return setNames[l.first : l.first+l.n]
+}
+
+// durationSets returns the public duration rule sets of tag, the default first.
+func durationSets(tag locale.Tag) []setName {
+	d := durations[locales[lookup(tag)].duration]
+	return setNames[d.first : d.first+d.n]
+}
+
+func withRuleSet(tag locale.Tag, sets []setName, name string, err error) (Format, error) {
+	for _, s := range sets {
+		if text(s.name) == name {
+			return newFormat(tag, s.set), nil
+		}
+	}
+	return Format{}, fmt.Errorf("spellout: %s has %w %q", tag, err, name)
+}
+
+func names(sets []setName) []string {
+	names := make([]string, len(sets))
+	for i, s := range sets {
+		names[i] = text(s.name)
+	}
+	return names
 }
 
 func newFormat(tag locale.Tag, set uint16) Format {

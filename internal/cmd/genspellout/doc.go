@@ -39,8 +39,8 @@
 //   - commaRules, the rules that replace special rules where the decimal
 //     separator is a comma, such as x,x.
 //   - bases, divisors, subs, patterns and plurals, which the rules refer to.
-//   - setNames and locales, the public rule sets of each locale by name, its
-//     default first, and its rule set of durations.
+//   - setNames, locales and durations, the public rule sets of each locale by
+//     name, the default first, and those of the locales with duration rules.
 //   - localeIDs and localesByID, the locales by tag, with the aliases of ICU.
 //     So that common tags take one lookup, they also hold likely regions,
 //     such as en-US for en.

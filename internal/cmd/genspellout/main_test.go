@@ -75,17 +75,17 @@ func TestWrite(t *testing.T) {
 		"package spellout\n",
 		"import \"github.com/romshark/cldr/internal/phash\"\n",
 		"var texts = \"\" +\n" +
-			"\"minus zeronetwothsten-spellout-numberingspellout-ordinal\"\n",
+			"\"minus zerotwothsten-spellout-numberingspellout-ordinalduratione\"\n",
 		// The default of und first: its normal rule, then its -x rule.
 		// The bracket of ten[->>] makes the rules of 10 and 11.
 		"var rules = [...]rule{\n" +
 			"{text: 0, subs: [2]uint16{1, 0}},\n" +
 			"{text: 0<<8 | 6, subs: [2]uint16{2, 0}, pos: [3]uint8{6, 0, 0}},\n" +
 			"{text: 6<<8 | 4},\n" +
-			"{text: 9<<8 | 3, base: 1},\n" +
-			"{text: 12<<8 | 3, base: 2},\n" +
-			"{text: 18<<8 | 3, base: 3, info: 1},\n" +
-			"{text: 18<<8 | 4, base: 4, subs: [2]uint16{3, 0}, " +
+			"{text: 60<<8 | 3, base: 1},\n" +
+			"{text: 10<<8 | 3, base: 2},\n" +
+			"{text: 16<<8 | 3, base: 3, info: 1},\n" +
+			"{text: 16<<8 | 4, base: 4, subs: [2]uint16{3, 0}, " +
 			"pos: [3]uint8{4, 0, 0}, info: 1},\n" +
 			"{text: 0, plural: 1, subs: [2]uint16{4, 0}, info: 64},\n" +
 			"{text: 0, subs: [2]uint16{1, 0}},\n}\n",
@@ -103,14 +103,15 @@ func TestWrite(t *testing.T) {
 			"{minInt: 0, minFrac: 0, maxFrac: 0, primary: 0, secondary: 0},\n" +
 			"{minInt: 1, minFrac: 0, maxFrac: 0, primary: 3, secondary: 3},\n}\n",
 		"var plurals = [...]pluralTexts{\n{},\n" +
-			"{texts: [6]uint32{15<<8 | 2, 17<<8 | 2, 15<<8 | 2, 15<<8 | 2, " +
-			"15<<8 | 2, 15<<8 | 2, }, ordinal: true},\n}\n",
-		"var setNames = [...]setName{\n" +
-			"{22<<8 | 18, 0},\n{22<<8 | 18, 1},{40<<8 | 16, 2},\n}\n",
+			"{texts: [6]uint32{13<<8 | 2, 15<<8 | 2, 13<<8 | 2, 13<<8 | 2, " +
+			"13<<8 | 2, 13<<8 | 2, }, ordinal: true},\n}\n",
 		// The durations of und differ from its numbers, which have -x.
+		"var setNames = [...]setName{\n" +
+			"{20<<8 | 18, 0},\n{20<<8 | 18, 1},{38<<8 | 16, 2},\n{54<<8 | 8, 3},\n}\n",
 		"var locales = [...]localeData{\n" +
-			"{first: 0, n: 1, duration: 3}, // und\n" +
-			"{first: 1, n: 2, duration: 3}, // en\n}\n",
+			"{first: 0, n: 1, duration: 0}, // und\n" +
+			"{first: 1, n: 2, duration: 0}, // en\n}\n",
+		"var durations = [...]durationData{\n{first: 3, n: 1}, // und\n}\n",
 		"1, // en-US\n",
 	} {
 		test.RequireTrue(t, strings.Contains(out, s), "%q", s)
@@ -153,10 +154,14 @@ func TestBuild(t *testing.T) {
 		byTag["fr"].names)
 	test.RequireEqual(t, byTag["und"].sets[0], byTag["fr"].sets[0])
 	test.RequireEqual(t, 0, byTag["und"].sets[0])
-	// The durations of und format as its numbers, and it inherits them.
-	test.RequireEqual(t, 0, byTag["und"].duration)
-	test.RequireEqual(t, 0, byTag["it"].duration)
-	test.RequireTrue(t, byTag["en"].duration != 0)
+	test.RequireDeepEqual(t,
+		[]string{"duration", "in-numerals"},
+		tables.durations[0].names)
+	test.RequireEqual(t, 0, byTag["en"].duration)
+	test.RequireEqual(t, 1, byTag["und"].duration)
+	test.RequireEqual(t, 1, byTag["it"].duration)
+	// The durations of und format as its numbers.
+	test.RequireDeepEqual(t, []int{0}, tables.durations[1].sets)
 	// The default of und, three each of en and de, the year of fr, and two
 	// durations of en.
 	test.RequireEqual(t, 10, len(tables.sets))
