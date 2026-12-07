@@ -115,28 +115,58 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) | partial* | ❌ | ✅ |
 | [Text direction](https://www.unicode.org/reports/tr35/tr35-general.html#Layout_Elements) | ❌ | ❌ | ✅ |
 | [Language matching](https://www.unicode.org/reports/tr35/#LanguageMatching) | ✅ | ❌ | ✅ |
+| [Territory containment](https://www.unicode.org/reports/tr35/tr35-info.html#Supplemental_Territory_Containment) | ✅ | ❌ | ❌ |
 | [Plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules) | ✅ | ✅ | ✅ |
 | [Plural ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges) | ❌ | ✅ | ✅ |
 | [Decimal and percent formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) | ✅ | ✅ | ✅ |
 | [Scientific notation](https://www.unicode.org/reports/tr35/tr35-numbers.html#Scientific_Notation) | ✅ | ❌ | ✅ |
 | [Currency formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Currency_Formats) | partial* | ✅ | ✅ |
 | [Accounting currency formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Currency_Formats) | ❌ | ✅ | ✅ |
+| [Currency names](https://www.unicode.org/reports/tr35/tr35-numbers.html#Currencies) | ❌ | ❌ | partial* |
+| [Currencies of regions](https://www.unicode.org/reports/tr35/tr35-numbers.html#Supplemental_Currency_Data) | ✅ | ❌ | ❌ |
+| [Cash rounding](https://www.unicode.org/reports/tr35/tr35-numbers.html#Supplemental_Currency_Data) | ✅ | ❌ | ✅ |
 | [Numbering systems](https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems) of the keyword nu | partial* | ❌ | ✅ |
+| [Compact decimal formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Compact_Number_Formats) | ❌ | ❌ | ✅ |
+| [Number ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Range_Formatting) | ❌ | ❌ | ❌ |
+| [Number parsing](https://www.unicode.org/reports/tr35/tr35-numbers.html#Parsing_Numbers) | ❌ | ❌ | ❌ |
 | [Date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#dateFormats) | ❌ | ✅ | ✅ |
+| [Calendars](https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Elements) other than Gregorian | ❌ | ❌ | ❌ |
+| [Week data](https://www.unicode.org/reports/tr35/tr35-dates.html#Week_Data) | ❌ | ❌ | ❌ |
 | [Flexible day periods](https://www.unicode.org/reports/tr35/tr35-dates.html#Day_Period_Rule_Sets) | ❌ | ❌ | ✅ |
 | [Hour cycles](https://www.unicode.org/reports/tr35/#UnicodeHourCycleIdentifier) of the keyword hc | ❌ | ❌ | ✅ |
 | [Skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) | ❌ | ❌ | partial* |
+| [Date intervals](https://www.unicode.org/reports/tr35/tr35-dates.html#intervalFormats) | ❌ | ❌ | ❌ |
+| [Relative times](https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Fields) | ❌ | ❌ | ❌ |
 | [Time zone names](https://www.unicode.org/reports/tr35/tr35-dates.html#Using_Time_Zone_Names) | ❌ | partial* | partial* |
+| [Date parsing](https://www.unicode.org/reports/tr35/tr35-dates.html#Parsing_Dates_Times) | ❌ | ❌ | ❌ |
 | [Locale display names](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm) | ✅ | ❌ | ✅ |
+| [Region and script names](https://www.unicode.org/reports/tr35/tr35-general.html#Display_Name_Elements) | ✅ | ❌ | ❌ |
+| [Keyword names](https://www.unicode.org/reports/tr35/tr35-general.html#Display_Name_Elements) | ❌ | ❌ | ❌ |
 | [Units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) | ❌ | ❌ | ✅ |
+| [Unit conversion](https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Conversion) | ❌ | ❌ | ❌ |
+| [Unit preferences](https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Preferences) | ❌ | ❌ | ❌ |
+| [Measurement systems](https://www.unicode.org/reports/tr35/tr35-general.html#Measurement_System_Data) | ❌ | ❌ | ❌ |
+| [Grammatical case and gender](https://www.unicode.org/reports/tr35/tr35-general.html#Grammatical_Features) of units | ❌ | ❌ | ❌ |
 | [Ordinals in digits](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) | ❌ | ❌ | ✅ |
+| [Numbers in words](https://www.unicode.org/reports/tr35/tr35-numbers.html#SpelloutRules) | ❌ | ❌ | ❌ |
 | [Collation](https://www.unicode.org/reports/tr35/tr35-collation.html) | ✅ | ❌ | ✅ |
+| [Lists](https://www.unicode.org/reports/tr35/tr35-general.html#ListPatterns) | ❌ | ❌ | ❌ |
+| [Exemplar characters](https://www.unicode.org/reports/tr35/tr35-general.html#Exemplars) | ❌ | ❌ | ❌ |
+| [Quotation marks](https://www.unicode.org/reports/tr35/tr35-general.html#Delimiter_Elements) | ❌ | ❌ | ❌ |
+| [Capitalization in context](https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements) | ❌ | ❌ | ❌ |
+| [Segmentation](https://www.unicode.org/reports/tr35/tr35-general.html#Segmentations) | ❌ | ❌ | ❌ |
+| [Transliteration](https://www.unicode.org/reports/tr35/tr35-general.html#Transforms) | ❌ | ❌ | ❌ |
+| [Emoji names and keywords](https://www.unicode.org/reports/tr35/tr35-general.html#Annotations) | ❌ | ❌ | ❌ |
+| [Person names](https://www.unicode.org/reports/tr35/tr35-personNames.html) | ❌ | ❌ | ❌ |
+| [Keyboards](https://www.unicode.org/reports/tr35/tr35-keyboards.html) | ❌ | ❌ | ❌ |
+| [MessageFormat 2](https://www.unicode.org/reports/tr35/tr35-messageFormat.html) | ❌ | ❌ | ❌ |
 
 \* Partial support:
 
 - x/text replaces some aliases, such as iw with he, but keeps others, such as cmn-TW for zh-TW and en-SU for en-RU.
 - x/text guesses the missing language, script or region of a tag with `Tag.Base`, `Tag.Script` and `Tag.Region`, but can't maximize or minimize a tag.
 - x/text puts the currency symbol first in every locale, as in € 1.234,50 in German.
+- cldr names currencies only in amounts, such as 5.00 euros by `unit.Skeleton`, and not alone.
 - x/text writes numbers in the digits of nu, as in en-u-nu-arab, but ignores native, as in hi-u-nu-native, and hanidec.
 - cldr fails on skeletons with fields it can't format, such as weeks, quarters, the day period b and the zone fields Z, V, X and x.
 - go-playground names a time zone by its abbreviation in Go, so it writes Eastern Standard Time for EST in New York, but CET in Berlin and UTC in every locale.
