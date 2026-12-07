@@ -184,7 +184,7 @@ table.rows td.why.ok { color: var(--mute); }
 table.rows td.bad { color: var(--brick); }
 table.rows tr.under > * { border-top: 0; padding-top: 0; }
 table.matches thead th { white-space: nowrap; }
-.ordinals td.num, .quotes td { font-size: 18px; }
+.ordinals td.num, .quotes td, .spellouts td { font-size: 18px; }
 .ordinals tbody th, .names tbody th, .quotes tbody th { white-space: nowrap; }
 table.kv { border-top: 1px solid var(--rule); }
 .big + .scroll { margin-top: 14px; }

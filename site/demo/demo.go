@@ -58,6 +58,7 @@ var demos = []Demo{
 	systemDemo,
 	convertDemo,
 	ordinalDemo,
+	spelloutDemo,
 	displayDemo,
 	codesDemo,
 	quoteDemo,

@@ -1,0 +1,37 @@
+package demo
+
+templ spelloutResult(v spelloutView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if len(v.Lines) > 0 {
+		@Code(v.Lines...)
+	}
+	if len(v.Rows) > 0 {
+		<div class="scroll">
+			<table class="rows kv spellouts">
+				<thead>
+					<tr>
+						<th scope="col">Rule set</th>
+						<th scope="col">In words</th>
+					</tr>
+				</thead>
+				<tbody>
+					for i, r := range v.Rows {
+						<tr class={ templ.KV("mine", i == 0) }>
+							<th scope="row"><code>{ r.RuleSet }</code></th>
+							<td>
+								@localized(v.Tag, v.Dir, r.Out)
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+		<p class="note">
+			The first rule set is the default of <code>{ v.Tag }</code>, which
+			<code>spellout.New</code> takes. <code>spellout.WithRuleSet</code>
+			takes the others by name.
+		</p>
+	}
+}

@@ -249,7 +249,7 @@ templ Page(d Data) {
 			<title>cldr for Go</title>
 			<meta
 				name="description"
-				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, units and their conversion, ordinals, names, quotation marks and collation, demonstrated live."
+				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, units and their conversion, ordinals, numbers in words, names, quotation marks and collation, demonstrated live."
 			/>
 			<link
 				rel="icon"
@@ -313,6 +313,7 @@ templ Page(d Data) {
 						<a href="#units">Units</a>
 						<a href="#conversion">Conversion</a>
 						<a href="#ordinals">Ordinals</a>
+						<a href="#spellout">Spellout</a>
 						<a href="#names">Names</a>
 						<a href="#quotes">Quotes</a>
 						<a href="#collation">Collation</a>
@@ -335,6 +336,7 @@ templ Page(d Data) {
 				@unitSection()
 				@convertSection()
 				@ordinalSection()
+				@spelloutSection()
 				@displaySection()
 				@quoteSection()
 				@collateSection()
@@ -877,6 +879,39 @@ templ ordinalSection() {
 				}
 			}
 			@out("ordinal")
+		</div>
+	}
+}
+
+templ spelloutSection() {
+	{{ s := defaults("spellout") }}
+	@section(sectionInfo{ID: "spellout", Demo: "spellout", Title: "Numbers in Words", Pkg: "spellout"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					<code>spellout.New</code> spells out numbers by the default rule set of
+					a locale, as ICU does for { "{" }n, spellout{ "}" }. The other rule sets
+					write ordinals, years, and grammatical genders and cases.
+					<code>spellout.Duration</code> formats seconds.
+				</p>
+				@field("Locale") {
+					@localeInput("locale", s["locale"])
+				}
+				@field("Number") {
+					@numberInput("number", s["number"], 1, 0.5)
+				}
+				@presets("Try") {
+					for _, l := range []string{"fr", "de", "es", "ru", "hi", "ja", "ar", "en-IN"} {
+						@presetButton(preset("locale", l), l)
+					}
+				}
+				@presets("Numbers") {
+					for _, n := range []string{"21", "1999", "3.5", "123456", "3661"} {
+						@presetButton(preset("number", n), n)
+					}
+				}
+			}
+			@out("spellout")
 		</div>
 	}
 }

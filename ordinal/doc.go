@@ -18,7 +18,8 @@
 //
 // Numbers are written in the digits and separators of [number.Decimal], but grouped
 // as the rules say, such as 1.000.º in es, where number.Decimal writes 1000.
-// Ordinals in words, such as twenty-second, aren't supported.
+// Package [github.com/romshark/cldr/spellout] writes ordinals in words,
+// such as twenty-second.
 //
 // The data takes about 50 KB of a binary.
 //
