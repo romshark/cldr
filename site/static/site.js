@@ -31,9 +31,7 @@
 			.join(", ");
 	};
 
-	// The results of a chips field also follow the text not yet a chip.
 	const valueOf = (el) => {
-		if (el.hasAttribute("chips") && el.values) return [...el.values, el.query].join(",");
 		const v = el.value;
 		if (typeof v === "string") return v;
 		if (v != null) return String(v);
@@ -114,7 +112,13 @@
 	};
 
 	for (const section of sections) {
-		for (const type of events) section.addEventListener(type, () => schedule(section));
+		for (const type of events) {
+			section.addEventListener(type, (e) => {
+				// A chips field changes once a chip is in, not as you type.
+				if (type === "input" && e.target.matches?.("[chips]")) return;
+				schedule(section);
+			});
+		}
 		section.addEventListener("input", (e) => {
 			const el = e.target.closest?.("[data-filter]");
 			if (el) filter(el);
