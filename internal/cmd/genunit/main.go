@@ -17,10 +17,9 @@ import (
 	"github.com/romshark/cldr/locale"
 )
 
-// cldrFS holds units.json and currencies.json, which the package doc tells how
-// to extract.
+// cldrFS holds the data files of CLDR, which the package doc tells how to extract.
 //
-//go:embed units.json currencies.json
+//go:embed units.json currencies.json lists.json units.xml region.xml
 var cldrFS embed.FS
 
 // ModelVersion omits _unicodeVersion, which cldr-json doesn't keep current.
@@ -67,6 +66,31 @@ func generate(path, pkgName string, fsys fs.FS) error {
 			currencies.Version.CLDRVersion, data.Version.CLDRVersion)
 	}
 	if err := buildCurrencies(t, currencies.Locales); err != nil {
+		return err
+	}
+	lists, err := gen.ReadJSON[ModelLists](fsys, "lists.json")
+	if err != nil {
+		return err
+	}
+	if lists.Version != data.Version {
+		return fmt.Errorf("lists.json is of CLDR %s, units.json of %s",
+			lists.Version.CLDRVersion, data.Version.CLDRVersion)
+	}
+	if err := buildLists(t, lists.Locales); err != nil {
+		return err
+	}
+	supplemental, err := gen.ReadXML[ModelSupplemental](fsys, "units.xml")
+	if err != nil {
+		return err
+	}
+	if err := buildConversions(t, &supplemental); err != nil {
+		return err
+	}
+	regions, err := gen.ReadXML[gen.ModelValidity](fsys, "region.xml")
+	if err != nil {
+		return err
+	}
+	if err := buildRegions(t, regions); err != nil {
 		return err
 	}
 	var buffer bytes.Buffer
@@ -117,6 +141,24 @@ type tables struct {
 	currencyPatternsOf []int
 	// currencyNames holds the names by which each locale differs, sorted by key.
 	currencyNames [][]currencyName
+
+	// listPatterns holds each distinct set of the list patterns of two units
+	// by width, and listsOf the index of that of each locale.
+	listPatterns [][len(widths)]string
+	listsOf      []int
+
+	// bases holds the base units of the conversions, such as meter, and dimensions
+	// each distinct set of their powers.
+	bases       []string
+	dimensions  [][]int
+	conversions []conversion // By unit, as units.
+	offsets     [][2]float64 // Each distinct offset, as a numerator and a denominator.
+
+	quantities      []quantity // Sorted by name.
+	preferences     []preference
+	preferenceLists []preferenceList // Sorted by quantity, usage and region.
+	// regions holds a bit for each regular region of two letters AA to ZZ.
+	regions [(26*26 + 63) / 64]uint64
 }
 
 // localeRecords holds the records by which a locale differs from its
@@ -436,6 +478,9 @@ func write(b *bytes.Buffer, pkgName, cldrVersion string, t *tables) error {
 	for _, r := range t.records {
 		all = append(all, r[:]...)
 	}
+	for _, p := range t.listPatterns {
+		all = append(all, p[:]...)
+	}
 	texts, offsets, err := gen.Pack(all)
 	if err != nil {
 		return err
@@ -486,7 +531,13 @@ func write(b *bytes.Buffer, pkgName, cldrVersion string, t *tables) error {
 	if err := writeLocaleIDs(writef, t); err != nil {
 		return err
 	}
-	return writeCurrencies(writef, t)
+	if err := writeCurrencies(writef, t); err != nil {
+		return err
+	}
+	if err := writeLists(writef, t, offsets); err != nil {
+		return err
+	}
+	return writeConversions(writef, t)
 }
 
 // writeUnits writes the unit identifiers, and a variable per unit by category.

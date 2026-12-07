@@ -19,7 +19,7 @@ This Go module provides locale data generated from the [Unicode CLDR](https://cl
 | [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, scientific, percent, currency and accounting [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, and the plural operands of the numbers they write. |
 | [ordinal](https://pkg.go.dev/github.com/romshark/cldr/ordinal) | Integers as ordinals in digits by the [rule-based number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) of locales, such as 1st and 1er, also in their genders and cases. |
 | [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules) and [plural ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges): the plural categories of a locale and the category of a number or of a range, such as 1–3. |
-| [unit](https://pkg.go.dev/github.com/romshark/cldr/unit) | Amounts in the [units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) of locales, such as 5 km/h and 5 Kilometer pro Stunde, in their long, short and narrow forms. |
+| [unit](https://pkg.go.dev/github.com/romshark/cldr/unit) | Amounts in the [units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) of locales, such as 5 km/h and 5 Kilometer pro Stunde, in their long, short and narrow forms, and in the units that locales prefer, such as 5 ft, 11 in for 1.8 m in en-US. Conversions between units. |
 
 ```go
 tag, err := locale.Parse("iw_IL")
@@ -143,8 +143,8 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Region and script names](https://www.unicode.org/reports/tr35/tr35-general.html#Display_Name_Elements) | ✅ | ❌ | ❌ |
 | [Keyword names](https://www.unicode.org/reports/tr35/tr35-general.html#Display_Name_Elements) | ❌ | ❌ | ❌ |
 | [Units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) | ❌ | ❌ | ✅ |
-| [Unit conversion](https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Conversion) | ❌ | ❌ | ❌ |
-| [Unit preferences](https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Preferences) | ❌ | ❌ | ❌ |
+| [Unit conversion](https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Conversion) | ❌ | ❌ | ✅ |
+| [Unit preferences](https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Preferences) | ❌ | ❌ | ✅ |
 | [Measurement systems](https://www.unicode.org/reports/tr35/tr35-general.html#Measurement_System_Data) | ❌ | ❌ | ❌ |
 | [Grammatical case and gender](https://www.unicode.org/reports/tr35/tr35-general.html#Grammatical_Features) of units | ❌ | ❌ | ❌ |
 | [Ordinals in digits](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) | ❌ | ❌ | ✅ |
@@ -196,6 +196,6 @@ The generators under [internal/cmd](internal/cmd) embed the CLDR data they gener
 - [gencurrency](internal/cmd/gencurrency/doc.go) for the currencies,
 - [gendatetime](internal/cmd/gendatetime/doc.go) for the date and time formats,
 - [gendisplay](internal/cmd/gendisplay/doc.go) for the locale names,
-- [genunit](internal/cmd/genunit/doc.go) for the units,
+- [genunit](internal/cmd/genunit/doc.go) for the units, their conversions and preferences,
 - [genordinal](internal/cmd/genordinal/doc.go) for the ordinals and
 - [gencollate](internal/cmd/gencollate/doc.go) for the collations.

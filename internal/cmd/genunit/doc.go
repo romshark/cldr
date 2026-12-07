@@ -1,5 +1,6 @@
 // Genunit generates the units of package unit from the [units] of CLDR,
-// with the names of currencies for skeletons.
+// with the names of currencies for skeletons, and the conversions and
+// preferences of units.
 //
 // Package unit runs it with go generate:
 //
@@ -26,6 +27,15 @@
 // currencies by plural category, with the display name as name. A locale holds only
 // what differs from its truncation parent, with null for texts that it drops.
 //
+// lists.json holds, for each locale and width, the list pattern of two units,
+// such as {0}, {1}, which joins the parts of mixed units, as in 5 ft, 11 in.
+// A locale holds only what differs from its truncation parent.
+//
+// cldr-json drops the precisions of unit preferences, so genunit embeds units.xml
+// from common/supplemental of [CLDR], with the prefixes, constants, quantities,
+// conversions and preferences of units. It also embeds region.xml from
+// common/validity, whose regular regions the keywords rg and sd can select.
+//
 // # Output
 //
 // unit_gen.go holds:
@@ -50,13 +60,32 @@
 //     by its code. Package unit looks the name up in the category and then in
 //     other, each through [Tag.Parent], so a locale keeps the names by which
 //     that lookup would differ.
+//   - listPatterns, the distinct list patterns of two units by width,
+//     and listsOf, the index of those of each locale.
+//   - conversions, by unit, the factor to its base unit as a numerator and
+//     a denominator, exact where they fit, the index of its offset in offsets,
+//     such as 273.15 of celsius, and the indexes in dimensions of the powers
+//     of the base units in its numerator and denominator. As in ICU, they don't
+//     cancel, so the base unit of liter-per-100-kilometer is cubic-meter-per-meter.
+//     Package unit converts beaufort by a table, and generic doesn't convert.
+//   - quantities, such as length, by name, with the indexes of their base units
+//     in dimensions.
+//   - preferences, the unit preferences with their least amounts and their
+//     precisions in precisions, and preferenceLists, those of each quantity,
+//     usage in usages and region, with the measurement systems of all their units.
+//     A mixed unit, such as foot-and-inch, has two units.
+//   - regularRegions, a bit for each regular region of two letters.
 //
 // Genunit fails on inconsistent data and on texts that package unit can't format,
-// such as patterns with quoting, in the names of currencies too.
+// such as patterns with quoting, in the names of currencies too. It also fails
+// on conversions and preferences that package unit can't handle, such as special
+// conversions other than beaufort, mixed units of more than two units, and
+// precisions other than precision-increment.
 //
 // # Tests
 //
-// TestGenerate fails if unit_gen.go is outdated.
+// TestGenerate fails if unit_gen.go is outdated. Package unit tests the formats
+// of unit preferences against those of ICU in testdata/usage.txt.
 //
 // # Updating CLDR
 //
@@ -112,6 +141,27 @@
 //	' cldr-numbers-full/main/*/currencies.json cldr-numbers-full/main/*/numbers.json \
 //	  > currencies.json
 //
+// Extract lists.json in the same folder, which also holds cldr-misc-full:
+//
+//	jq -n --indent 4 --slurpfile core cldr-core/supplemental/parentLocales.json '
+//	  reduce (inputs.main | map_values(.listPatterns
+//	    | {long: .["listPattern-type-unit"]["2"],
+//	       short: .["listPattern-type-unit-short"]["2"],
+//	       narrow: .["listPattern-type-unit-narrow"]["2"]}))
+//	    as $m ({}; . * $m)
+//	  | . as $all
+//	  | def parent: (if test("-") then sub("-[^-]*$"; "") else "und" end)
+//	      | if $all[.] then . else parent end;
+//	    {version: {_cldrVersion: $core[0].supplemental.version._cldrVersion},
+//	     locales: with_entries(.key as $l
+//	      | .value |= ((if $l == "und" then {} else $all[$l | parent] end) as $p
+//	        | with_entries(select(.value != $p[.key]))))}
+//	' cldr-misc-full/main/*/listPatterns.json > lists.json
+//
+// From the same release of [CLDR], replace units.xml with that of
+// common/supplemental and region.xml with that of common/validity,
+// whose CLDR version genunit can't check.
+//
 // Then update [aliases] from root.xml and run go generate ./unit. A unit that
 // CLDR drops removes its variable, which breaks users. Update the CLDR version
 // in README.md and unit/doc.go, and, with a Node.js whose ICU has the same
@@ -120,10 +170,11 @@
 //	cd unit/testdata
 //	node units.js > units.txt
 //
-// and, with the ICU4C of the same CLDR release, as testdata/skeletons.cpp tells,
-// skeletons.txt.
+// and, with the ICU4C of the same CLDR release, as testdata/skeletons.cpp and
+// testdata/usage.cpp tell, skeletons.txt and usage.txt.
 //
 // [units]: https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements
+// [CLDR]: https://github.com/unicode-org/cldr
 // [cldr-json]: https://github.com/unicode-org/cldr-json
 // [Tag.Parent]: https://pkg.go.dev/github.com/romshark/cldr/locale#Tag.Parent
 package main

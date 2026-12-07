@@ -36,9 +36,10 @@ var errUnsupported = errors.New("unsupported")
 // currencies with unit-width-full-name, and percent and permille with
 // unit-width-full-name or in compact notation.
 //
-// Skeleton doesn't support usage, rounding-mode-unnecessary, or currencies that
-// [currency.Parse] rejects. [Format.WithFractionDigits] and [Format.WithGrouping]
-// don't change its formats.
+// Skeleton doesn't support rounding-mode-unnecessary or currencies that
+// [currency.Parse] rejects, nor usage, which [github.com/romshark/cldr/unit.Skeleton]
+// supports. [Format.WithFractionDigits] and [Format.WithGrouping] don't change
+// its formats.
 //
 // [number skeleton]: https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html
 func Skeleton(tag locale.Tag, s string) (Format, error) {

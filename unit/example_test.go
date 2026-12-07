@@ -110,3 +110,70 @@ func ExampleSkeleton() {
 	// 12,345.678GB/s
 	// 12,345.7 percent
 }
+
+func ExampleSkeleton_usage() {
+	for _, tag := range []string{"en-US", "en-GB", "de", "de-u-ms-ussystem"} {
+		road, _ := unit.Skeleton(locale.MustParse(tag), "unit/meter usage/road")
+		height, _ := unit.Skeleton(locale.MustParse(tag),
+			"unit/meter usage/person-height")
+		r1, _ := road.Format(150)
+		r2, _ := road.Format(25000)
+		h, _ := height.Format(1.8)
+		fmt.Println(tag, r1, "|", r2, "|", h)
+	}
+	// Output:
+	// en-US 500 ft | 16 mi | 5 ft, 11 in
+	// en-GB 150 yd | 16 mi | 5 ft, 11 in
+	// de 150 m | 25 km | 180 cm
+	// de-u-ms-ussystem 500 ft | 16 mi | 5 ft, 11 in
+}
+
+func ExampleConvert() {
+	for _, c := range []struct {
+		x        float64
+		from, to unit.Unit
+	}{
+		{100, unit.Celsius, unit.Fahrenheit},
+		{1, unit.Mile, unit.Kilometer},
+		{5, unit.LiterPer100Kilometer, unit.MilePerGallon},
+		{1, unit.Meter, unit.Second},
+	} {
+		x, err := unit.Convert(c.x, c.from, c.to)
+		if err != nil {
+			fmt.Println(err)
+			continue
+		}
+		fmt.Printf("%v %s = %.6g %s\n", c.x, c.from, x, c.to)
+	}
+	// Output:
+	// 100 celsius = 212 fahrenheit
+	// 1 mile = 1.60934 kilometer
+	// 5 liter-per-100-kilometer = 47.0429 mile-per-gallon
+	// unit: converting meter to second: incompatible units
+}
+
+func ExampleUnit_ConvertibleTo() {
+	for _, c := range []struct{ from, to unit.Unit }{
+		{unit.KilometerPerHour, unit.Knot},
+		{unit.LiterPer100Kilometer, unit.MilePerGallon},
+		{unit.Celsius, unit.Fahrenheit},
+		{unit.Beaufort, unit.MeterPerSecond},
+		{unit.KilowattHour, unit.Joule},
+		{unit.MustParse("gigabyte-per-second"), unit.MustParse("megabit-per-second")},
+		{unit.Meter, unit.Second},
+		{unit.Kilogram, unit.Newton},
+		{unit.Generic, unit.Meter},
+	} {
+		fmt.Printf("%s -> %s: %t\n", c.from, c.to, c.from.ConvertibleTo(c.to))
+	}
+	// Output:
+	// kilometer-per-hour -> knot: true
+	// liter-per-100-kilometer -> mile-per-gallon: true
+	// celsius -> fahrenheit: true
+	// beaufort -> meter-per-second: true
+	// kilowatt-hour -> joule: true
+	// gigabyte-per-second -> megabit-per-second: true
+	// meter -> second: false
+	// kilogram -> newton: false
+	// generic -> meter: false
+}

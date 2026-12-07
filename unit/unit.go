@@ -81,6 +81,8 @@ type Format struct {
 	plain *number.Format
 	// currency, for a skeleton with a currency by name, replaces the unit.
 	currency *currencyFormat
+	// usage, for a skeleton with a usage, replaces the others.
+	usage *usageFormat
 }
 
 // text is the offset of a string in [texts], with its length
@@ -234,10 +236,14 @@ func (f Format) WithFractionDigits(minDigits, maxDigits int) Format {
 }
 
 // Name returns the name of the unit without a number, such as kilometers or km,
-// as in a table heading.
+// as in a table heading. For a skeleton with a usage, that is the unit
+// it prefers first, such as feet, inches for person-height in en-US.
 func (f Format) Name() string {
-	if f.currency != nil {
+	switch {
+	case f.currency != nil:
 		return f.currency.name
+	case f.usage != nil:
+		return f.usage.name()
 	}
 	name := f.name.String()
 	if f.per == 0 {
@@ -249,6 +255,9 @@ func (f Format) Name() string {
 
 // Append is like [Format.Format], but appends to dst and returns the extended buffer.
 func (f Format) Append[T number.Value](dst []byte, x T) ([]byte, plural.Operands) {
+	if f.usage != nil {
+		return f.usage.append(dst, float64(x))
+	}
 	var buf [64]byte
 	num, o := f.num.Append(buf[:0], x)
 	po := o
@@ -262,6 +271,15 @@ func (f Format) Append[T number.Value](dst []byte, x T) ([]byte, plural.Operands
 // AppendFloat is like [Format.FormatFloat],
 // but appends to dst and returns the extended buffer.
 func (f Format) AppendFloat(dst []byte, x float64) ([]byte, plural.Operands) {
+	if f.usage != nil {
+		return f.usage.append(dst, x)
+	}
+	return f.appendFloat(dst, x)
+}
+
+// appendFloat is AppendFloat without a usage, which usageFormat calls,
+// so that escape analysis sees no recursion.
+func (f Format) appendFloat(dst []byte, x float64) ([]byte, plural.Operands) {
 	var buf [64]byte
 	num, o := f.num.AppendFloat(buf[:0], x)
 	po := o
@@ -275,6 +293,9 @@ func (f Format) AppendFloat(dst []byte, x float64) ([]byte, plural.Operands) {
 // AppendInt is like [Format.FormatInt],
 // but appends to dst and returns the extended buffer.
 func (f Format) AppendInt(dst []byte, x int64) ([]byte, plural.Operands) {
+	if f.usage != nil {
+		return f.usage.append(dst, float64(x))
+	}
 	var buf [64]byte
 	num, o := f.num.AppendInt(buf[:0], x)
 	po := o
@@ -288,6 +309,9 @@ func (f Format) AppendInt(dst []byte, x int64) ([]byte, plural.Operands) {
 // AppendUint is like [Format.FormatUint],
 // but appends to dst and returns the extended buffer.
 func (f Format) AppendUint(dst []byte, x uint64) ([]byte, plural.Operands) {
+	if f.usage != nil {
+		return f.usage.append(dst, float64(x))
+	}
 	var buf [64]byte
 	num, o := f.num.AppendUint(buf[:0], x)
 	po := o

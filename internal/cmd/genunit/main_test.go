@@ -381,6 +381,28 @@ func TestGenerateErrData(t *testing.T) {
 		"units.json":      units,
 		"currencies.json": file(`{"version": {"_cldrVersion": "49"}}`),
 	}, "no currencies of the root locale und")
+
+	fsys := fstest.MapFS{
+		"units.json": units,
+		"currencies.json": file(`{"version": {"_cldrVersion": "49"},
+			"locales": {"und": {"patterns": {"other": "{0} {1}"}}}}`),
+	}
+	f(t, fsys, "open lists.json")
+	fsys["lists.json"] = file(`{"version": {"_cldrVersion": "48"}}`)
+	f(t, fsys, "lists.json is of CLDR 48, units.json of 49")
+	fsys["lists.json"] = file(`{"version": {"_cldrVersion": "49"}}`)
+	f(t, fsys, "no list patterns of the root locale und")
+	fsys["lists.json"] = file(`{"version": {"_cldrVersion": "49"}, "locales": {"und": {
+		"long": "{0}, {1}", "short": "{0}, {1}", "narrow": "{0}, {1}"}}}`)
+	f(t, fsys, "open units.xml")
+	fsys["units.xml"] = file("<")
+	f(t, fsys, "units.xml: ")
+	fsys["units.xml"] = file(`<supplementalData><convertUnits>
+		<convertUnit source="meter" baseUnit="meter"/>
+		<convertUnit source="second" baseUnit="second"/>
+		<convertUnit source="hour" baseUnit="second" factor="3600"/>
+	</convertUnits></supplementalData>`)
+	f(t, fsys, "no unit beaufort")
 }
 
 // TestBuildCurrencies ensures that [buildCurrencies] keeps the names by which

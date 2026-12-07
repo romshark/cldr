@@ -34,8 +34,31 @@ import (
 // Currencies with unit-width-full-name take the names of their plural forms,
 // or else their codes, as ICU does.
 //
+// A skeleton with a usage, such as unit/meter usage/road, formats amounts in the
+// unit that the locale prefers for their size, by the [unit preferences] of CLDR,
+// as ICU picks them:
+//
+//	us := locale.MustParse("en-US")
+//	f, _ = unit.Skeleton(us, "unit/meter usage/road")
+//	s, _ = f.Format(100) // 350 ft
+//	f, _ = unit.Skeleton(us, "unit/meter usage/person-height")
+//	s, _ = f.Format(1.8) // 5 ft, 11 in
+//
+// The region of the preferences is that of the keyword rg, such as
+// en-u-rg-gbzzzz, of the locale, or of the keyword sd, or else the likely region
+// of the locale. The keyword ms selects a measurement system, and mu the unit
+// of temperatures. ICU ignores ms-uksystem, which takes the preferences of GB
+// here. A mixed unit, such as foot-and-inch, writes the integer amount of its
+// first unit in the decimal format of the locale. As in ICU, a usage ignores
+// per-measure-unit, and fails for units whose base units cancel out, such as
+// milligram-ofglucose-per-deciliter. Skeleton doesn't support usage with scale.
+//
 // [number skeleton]: https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html
+// [unit preferences]: https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Preferences
 func Skeleton(tag locale.Tag, s string) (Format, error) {
+	if sk, err := numskel.Parse(s); err == nil && sk.Usage != "" {
+		return usageSkeleton(tag, s, &sk)
+	}
 	num, err := number.Skeleton(tag, s)
 	if err == nil {
 		return Format{num: num}, nil

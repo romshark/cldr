@@ -189,7 +189,7 @@ func TestSkeletonErr(t *testing.T) {
 		err      error
 	}{
 		{"measure-unit/meter", numskel.ErrSyntax},
-		{"measure-unit/length-meter usage/road", nil},
+		{"measure-unit/length-meter usage/road scale/2", nil},
 		// Mixed units, and more than one denominator.
 		{"unit/foot-and-inch", errUnknown},
 		{"unit/kilometer-per-second-per-second", errUnknown},

@@ -1,0 +1,1178 @@
+{
+    "version": {
+        "_cldrVersion": "49"
+    },
+    "locales": {
+        "ady-JO": {},
+        "ady-TR": {},
+        "ady": {},
+        "af-NA": {},
+        "af": {
+            "narrow": "{0} {1}"
+        },
+        "agq": {},
+        "ak": {
+            "long": "{0} ne {1}",
+            "short": "{0} ne {1}",
+            "narrow": "{0} {1}"
+        },
+        "am": {
+            "long": "{0} እና {1}",
+            "short": "{0} እና {1}",
+            "narrow": "{0} እና {1}"
+        },
+        "ar-AE": {},
+        "ar-BH": {},
+        "ar-DJ": {},
+        "ar-DZ": {},
+        "ar-EG": {},
+        "ar-EH": {},
+        "ar-ER": {},
+        "ar-IL": {},
+        "ar-IQ": {},
+        "ar-JO": {},
+        "ar-KM": {},
+        "ar-KW": {},
+        "ar-LB": {},
+        "ar-LY": {},
+        "ar-MA": {},
+        "ar-MR": {},
+        "ar-OM": {},
+        "ar-PS": {},
+        "ar-QA": {},
+        "ar-SA": {},
+        "ar-SD": {},
+        "ar-SO": {},
+        "ar-SS": {},
+        "ar-SY": {},
+        "ar-TD": {},
+        "ar-TN": {},
+        "ar-YE": {},
+        "ar": {
+            "long": "{0} و{1}",
+            "short": "{0} و{1}",
+            "narrow": "{0} و{1}"
+        },
+        "as": {
+            "narrow": "{0} {1}"
+        },
+        "asa": {},
+        "ast": {
+            "long": "{0} y {1}",
+            "short": "{0} y {1}",
+            "narrow": "{0} y {1}"
+        },
+        "az-Cyrl": {},
+        "az-Latn": {},
+        "az": {},
+        "ba": {
+            "long": "{0} һәм {1}",
+            "short": "{0} һәм {1}",
+            "narrow": "{0} һәм {1}"
+        },
+        "bal-Latn": {},
+        "bas": {},
+        "be-tarask": {},
+        "be": {
+            "long": "{0} {1}",
+            "short": "{0} {1}",
+            "narrow": "{0} {1}"
+        },
+        "bem": {},
+        "bez": {},
+        "bg": {
+            "long": "{0} и {1}",
+            "short": "{0} и {1}",
+            "narrow": "{0} и {1}"
+        },
+        "bgc": {},
+        "bho": {},
+        "blo": {
+            "long": "{0} na {1}",
+            "short": "{0} na {1}"
+        },
+        "bm": {},
+        "bn-IN": {},
+        "bn": {},
+        "bo-IN": {},
+        "bo": {},
+        "br": {},
+        "brx": {
+            "long": "{0} आरो {1}",
+            "short": "{0} आरो {1}",
+            "narrow": "{0} आरो {1}"
+        },
+        "bs-Cyrl": {
+            "long": "{0} и {1}",
+            "short": "{0} и {1}",
+            "narrow": "{0} и {1}"
+        },
+        "bs-Latn": {},
+        "bs": {
+            "long": "{0} i {1}",
+            "short": "{0} i {1}",
+            "narrow": "{0} i {1}"
+        },
+        "bua": {},
+        "ca-AD": {},
+        "ca-ES-valencia": {},
+        "ca-FR": {},
+        "ca-IT": {},
+        "ca": {
+            "long": "{0} i {1}",
+            "short": "{0} i {1}",
+            "narrow": "{0} i {1}"
+        },
+        "ccp-IN": {},
+        "ccp": {},
+        "ce": {},
+        "ceb": {
+            "narrow": "{0} {1}"
+        },
+        "cgg": {},
+        "chr": {
+            "narrow": "{0} {1}"
+        },
+        "ckb-IR": {},
+        "ckb": {},
+        "cop": {},
+        "cs": {
+            "long": "{0} a {1}",
+            "narrow": "{0} {1}"
+        },
+        "csw": {
+            "long": "{0} ᐊᐠᐘ {1}",
+            "short": "{0} ᐊᐠᐘ {1}",
+            "narrow": "{0} ᐊᐠᐘ {1}"
+        },
+        "cv": {
+            "long": "{0} {1}",
+            "short": "{0} {1}",
+            "narrow": "{0} {1}"
+        },
+        "cy": {},
+        "da-GL": {},
+        "da": {
+            "long": "{0} og {1}",
+            "short": "{0} og {1}",
+            "narrow": "{0} og {1}"
+        },
+        "dav": {},
+        "de-AT": {},
+        "de-BE": {},
+        "de-CH": {},
+        "de-IT": {},
+        "de-LI": {},
+        "de-LU": {},
+        "de": {},
+        "dje": {},
+        "doi": {
+            "long": "{0} ते {1}",
+            "short": "{0} ते {1}",
+            "narrow": "{0} ते {1}"
+        },
+        "dsb": {
+            "long": "{0} a {1}"
+        },
+        "dua": {},
+        "dyo": {},
+        "dz": {
+            "long": "{0} དང་ {1}",
+            "short": "{0} དང་ {1}",
+            "narrow": "{0} དང་ {1}"
+        },
+        "ebu": {},
+        "ee-TG": {},
+        "ee": {
+            "long": "{0} kple {1}",
+            "short": "{0} kple {1}",
+            "narrow": "{0} kple {1}"
+        },
+        "el-CY": {},
+        "el-polyton": {},
+        "el": {
+            "narrow": "{0} {1}"
+        },
+        "en-001": {},
+        "en-150": {},
+        "en-AE": {},
+        "en-AG": {},
+        "en-AI": {},
+        "en-AS": {},
+        "en-AT": {},
+        "en-AU": {},
+        "en-BB": {},
+        "en-BE": {},
+        "en-BI": {},
+        "en-BM": {},
+        "en-BS": {},
+        "en-BW": {},
+        "en-BZ": {},
+        "en-CA": {},
+        "en-CC": {},
+        "en-CH": {},
+        "en-CK": {},
+        "en-CM": {},
+        "en-CX": {},
+        "en-CY": {},
+        "en-CZ": {},
+        "en-DE": {},
+        "en-DG": {},
+        "en-DK": {},
+        "en-DM": {},
+        "en-EE": {},
+        "en-ER": {},
+        "en-ES": {},
+        "en-FI": {},
+        "en-FJ": {},
+        "en-FK": {},
+        "en-FM": {},
+        "en-FR": {},
+        "en-GB": {},
+        "en-GD": {},
+        "en-GE": {},
+        "en-GG": {},
+        "en-GH": {},
+        "en-GI": {},
+        "en-GM": {},
+        "en-GS": {},
+        "en-GU": {},
+        "en-GY": {},
+        "en-HK": {},
+        "en-HU": {},
+        "en-ID": {},
+        "en-IE": {},
+        "en-IL": {},
+        "en-IM": {},
+        "en-IN": {},
+        "en-IO": {},
+        "en-IT": {},
+        "en-JE": {},
+        "en-JM": {},
+        "en-JP": {},
+        "en-KE": {},
+        "en-KI": {},
+        "en-KN": {},
+        "en-KY": {},
+        "en-LC": {},
+        "en-LR": {},
+        "en-LS": {},
+        "en-LT": {},
+        "en-LV": {},
+        "en-MG": {},
+        "en-MH": {},
+        "en-MO": {},
+        "en-MP": {},
+        "en-MS": {},
+        "en-MT": {},
+        "en-MU": {},
+        "en-MV": {},
+        "en-MW": {},
+        "en-MY": {},
+        "en-NA": {},
+        "en-NF": {},
+        "en-NG": {},
+        "en-NL": {},
+        "en-NO": {},
+        "en-NR": {},
+        "en-NU": {},
+        "en-NZ": {},
+        "en-PG": {},
+        "en-PH": {},
+        "en-PK": {},
+        "en-PL": {},
+        "en-PN": {},
+        "en-PR": {},
+        "en-PT": {},
+        "en-PW": {},
+        "en-RO": {},
+        "en-RW": {},
+        "en-SB": {},
+        "en-SC": {},
+        "en-SD": {},
+        "en-SE": {},
+        "en-SG": {},
+        "en-SH": {},
+        "en-SI": {},
+        "en-SK": {},
+        "en-SL": {},
+        "en-SS": {},
+        "en-SX": {},
+        "en-SZ": {},
+        "en-TC": {},
+        "en-TK": {},
+        "en-TO": {},
+        "en-TT": {},
+        "en-TV": {},
+        "en-TZ": {},
+        "en-UA": {},
+        "en-UG": {},
+        "en-UM": {},
+        "en-VC": {},
+        "en-VG": {},
+        "en-VI": {},
+        "en-VU": {},
+        "en-WS": {},
+        "en-ZA": {},
+        "en-ZM": {},
+        "en-ZW": {},
+        "en": {
+            "narrow": "{0} {1}"
+        },
+        "eo": {
+            "narrow": "{0} {1}"
+        },
+        "es-419": {},
+        "es-AR": {},
+        "es-BO": {},
+        "es-BR": {},
+        "es-BZ": {},
+        "es-CL": {},
+        "es-CO": {},
+        "es-CR": {},
+        "es-CU": {},
+        "es-DO": {},
+        "es-EA": {},
+        "es-EC": {},
+        "es-GQ": {},
+        "es-GT": {},
+        "es-HN": {},
+        "es-IC": {},
+        "es-MX": {},
+        "es-NI": {},
+        "es-PA": {},
+        "es-PE": {},
+        "es-PH": {},
+        "es-PR": {},
+        "es-PY": {},
+        "es-SV": {},
+        "es-US": {},
+        "es-UY": {},
+        "es-VE": {},
+        "es": {
+            "long": "{0} y {1}",
+            "short": "{0} y {1}",
+            "narrow": "{0} {1}"
+        },
+        "et": {
+            "narrow": "{0} {1}"
+        },
+        "eu": {
+            "long": "{0} eta {1}",
+            "short": "{0} eta {1}",
+            "narrow": "{0} eta {1}"
+        },
+        "ewo": {},
+        "fa-AF": {},
+        "fa": {
+            "long": "{0} و {1}",
+            "short": "{0}،‏ {1}",
+            "narrow": "{0} {1}"
+        },
+        "ff-Adlm-BF": {},
+        "ff-Adlm-CM": {},
+        "ff-Adlm-GH": {},
+        "ff-Adlm-GM": {},
+        "ff-Adlm-GW": {},
+        "ff-Adlm-LR": {},
+        "ff-Adlm-MR": {},
+        "ff-Adlm-NE": {},
+        "ff-Adlm-NG": {},
+        "ff-Adlm-SL": {},
+        "ff-Adlm-SN": {},
+        "ff-Adlm": {
+            "long": "{0} 𞤫 {1}",
+            "short": "{0} 𞤫 {1}",
+            "narrow": "{0} {1}"
+        },
+        "ff-Latn-BF": {},
+        "ff-Latn-CM": {},
+        "ff-Latn-GH": {},
+        "ff-Latn-GM": {},
+        "ff-Latn-GN": {},
+        "ff-Latn-GW": {},
+        "ff-Latn-LR": {},
+        "ff-Latn-MR": {},
+        "ff-Latn-NE": {},
+        "ff-Latn-NG": {},
+        "ff-Latn-SL": {},
+        "ff-Latn": {},
+        "ff": {},
+        "fi": {
+            "long": "{0} ja {1}",
+            "narrow": "{0} {1}"
+        },
+        "fil": {
+            "narrow": "{0} {1}"
+        },
+        "fo-DK": {},
+        "fo": {
+            "narrow": "{0} {1}"
+        },
+        "fr-BE": {},
+        "fr-BF": {},
+        "fr-BI": {},
+        "fr-BJ": {},
+        "fr-BL": {},
+        "fr-CA": {},
+        "fr-CD": {},
+        "fr-CF": {},
+        "fr-CG": {},
+        "fr-CH": {},
+        "fr-CI": {},
+        "fr-CM": {},
+        "fr-DJ": {},
+        "fr-DZ": {},
+        "fr-GA": {},
+        "fr-GF": {},
+        "fr-GN": {},
+        "fr-GP": {},
+        "fr-GQ": {},
+        "fr-HT": {},
+        "fr-KM": {},
+        "fr-LU": {},
+        "fr-MA": {},
+        "fr-MC": {},
+        "fr-MF": {},
+        "fr-MG": {},
+        "fr-ML": {},
+        "fr-MQ": {},
+        "fr-MR": {},
+        "fr-MU": {},
+        "fr-NC": {},
+        "fr-NE": {},
+        "fr-PF": {},
+        "fr-PM": {},
+        "fr-RE": {},
+        "fr-RW": {},
+        "fr-SC": {},
+        "fr-SN": {},
+        "fr-SY": {},
+        "fr-TD": {},
+        "fr-TG": {},
+        "fr-TN": {},
+        "fr-VU": {},
+        "fr-WF": {},
+        "fr-YT": {},
+        "fr": {
+            "long": "{0} et {1}",
+            "short": "{0} et {1}",
+            "narrow": "{0} {1}"
+        },
+        "fur": {
+            "long": "{0} e {1}",
+            "short": "{0} e {1}",
+            "narrow": "{0} e {1}"
+        },
+        "fy": {
+            "long": "{0} en {1}"
+        },
+        "ga-GB": {},
+        "ga": {
+            "long": "{0} agus {1}",
+            "narrow": "{0} {1}"
+        },
+        "gaa": {},
+        "gd": {
+            "long": "{0} agus {1}",
+            "short": "{0} ’s {1}",
+            "narrow": "{0} {1}"
+        },
+        "gl": {
+            "long": "{0} e {1}"
+        },
+        "gsw-FR": {},
+        "gsw-LI": {},
+        "gsw": {
+            "long": "{0} und {1}",
+            "short": "{0} und {1}",
+            "narrow": "{0} und {1}"
+        },
+        "gu": {
+            "long": "{0} અને {1}"
+        },
+        "guz": {},
+        "gv": {},
+        "ha-GH": {},
+        "ha-NE": {},
+        "ha": {},
+        "haw": {},
+        "he": {
+            "narrow": "{0} {1}"
+        },
+        "hi-Latn": {
+            "long": "{0} aur {1}",
+            "narrow": "{0}, {1}"
+        },
+        "hi": {
+            "long": "{0} और {1}",
+            "narrow": "{0} {1}"
+        },
+        "hr-BA": {},
+        "hr": {
+            "long": "{0} i {1}",
+            "short": "{0} i {1}",
+            "narrow": "{0} {1}"
+        },
+        "hsb": {
+            "long": "{0} a {1}"
+        },
+        "hu": {
+            "long": "{0} és {1}",
+            "short": "{0} és {1}",
+            "narrow": "{0} és {1}"
+        },
+        "hy": {
+            "long": "{0} և {1}",
+            "short": "{0} և {1}",
+            "narrow": "{0} {1}"
+        },
+        "ia": {
+            "narrow": "{0} {1}"
+        },
+        "id": {},
+        "ie": {
+            "long": "{0} e {1}",
+            "short": "{0} e {1}",
+            "narrow": "{0} e {1}"
+        },
+        "ig": {
+            "narrow": "{0} {1}"
+        },
+        "ii": {
+            "long": "{0}ꌋꆀ{1}",
+            "short": "{0}ꌋꆀ{1}",
+            "narrow": "{0}ꌋꆀ{1}"
+        },
+        "is": {
+            "long": "{0} og {1}",
+            "short": "{0} og {1}",
+            "narrow": "{0} og {1}"
+        },
+        "it-CH": {},
+        "it-SM": {},
+        "it-VA": {},
+        "it": {
+            "long": "{0} e {1}",
+            "short": "{0} e {1}",
+            "narrow": "{0} {1}"
+        },
+        "ja": {
+            "long": "{0} {1}",
+            "short": "{0} {1}",
+            "narrow": "{0}{1}"
+        },
+        "jgo": {
+            "long": "{0} pɔp {1}",
+            "short": "{0} pɔp {1}",
+            "narrow": "{0} pɔp {1}"
+        },
+        "jmc": {},
+        "jv": {
+            "narrow": "{0} {1}"
+        },
+        "ka": {},
+        "kab": {},
+        "kam": {},
+        "kbd-TR": {},
+        "kbd": {},
+        "kde": {},
+        "kea": {
+            "long": "{0} i {1}"
+        },
+        "kek": {
+            "long": "{0} ut {1}",
+            "short": "{0} ut {1}",
+            "narrow": "{0} ut {1}"
+        },
+        "kgp": {
+            "long": "{0} kar {1}",
+            "short": "{0} kar {1}",
+            "narrow": "{0} {1}"
+        },
+        "khq": {},
+        "ki": {},
+        "kk-Arab": {
+            "long": "{0}، {1}",
+            "short": "{0}، {1}"
+        },
+        "kk-Cyrl": {},
+        "kk-KZ": {},
+        "kk": {
+            "long": "{0} {1}",
+            "short": "{0} {1}",
+            "narrow": "{0} {1}"
+        },
+        "kkj": {},
+        "kl": {},
+        "kln": {},
+        "km": {
+            "long": "{0} {1}",
+            "short": "{0} {1}",
+            "narrow": "{0} {1}"
+        },
+        "kn": {
+            "narrow": "{0} {1}"
+        },
+        "ko-CN": {},
+        "ko-KP": {},
+        "ko": {
+            "long": "{0} {1}",
+            "short": "{0} {1}",
+            "narrow": "{0} {1}"
+        },
+        "kok-Deva": {},
+        "kok-Latn": {},
+        "kok": {
+            "narrow": "{0} {1}"
+        },
+        "ks-Arab": {},
+        "ks-Deva": {
+            "long": "{0} ति {1}",
+            "short": "{0} ति {1}",
+            "narrow": "{0} ति {1}"
+        },
+        "ks": {
+            "long": "{0} تٕہ {1}",
+            "short": "{0} تٕہ {1}",
+            "narrow": "{0} تٕہ {1}"
+        },
+        "ksb": {},
+        "ksf": {},
+        "ksh": {
+            "narrow": "{0} {1}"
+        },
+        "ku-Latn-IQ": {},
+        "ku-Latn-SY": {},
+        "ku-Latn": {},
+        "ku-TR": {},
+        "ku": {
+            "long": "{0} û {1}",
+            "short": "{0} û {1}",
+            "narrow": "{0} {1}"
+        },
+        "kw": {},
+        "kxv-Deva": {
+            "long": "{0} ऑड़े {1}",
+            "short": "{0} ऑड़े {1}"
+        },
+        "kxv-Latn": {},
+        "kxv-Orya": {
+            "long": "{0} ଅଡ଼େ {1}",
+            "short": "{0} ଅଡ଼େ {1}"
+        },
+        "kxv-Telu": {
+            "long": "{0} మరియు {1}",
+            "short": "{0} మరియు {1}"
+        },
+        "kxv": {
+            "narrow": "{0} {1}"
+        },
+        "ky": {
+            "narrow": "{0} {1}"
+        },
+        "lag": {},
+        "lb": {
+            "narrow": "{0} {1}"
+        },
+        "lg": {},
+        "lij": {},
+        "lkt": {},
+        "lld": {
+            "long": "{0} y {1}",
+            "short": "{0} y {1}",
+            "narrow": "{0} y {1}"
+        },
+        "lmo": {},
+        "ln-AO": {},
+        "ln-CF": {},
+        "ln-CG": {},
+        "ln": {},
+        "lo": {
+            "narrow": "{0} {1}"
+        },
+        "lrc-IQ": {},
+        "lrc": {},
+        "lt": {
+            "long": "{0} ir {1}",
+            "short": "{0} {1}",
+            "narrow": "{0} {1}"
+        },
+        "lu": {},
+        "luo": {},
+        "luy": {},
+        "lv": {
+            "long": "{0} un {1}",
+            "short": "{0} un {1}",
+            "narrow": "{0} {1}"
+        },
+        "mai": {
+            "long": "{0} और {1}",
+            "short": "{0} और {1}",
+            "narrow": "{0} और {1}"
+        },
+        "mas-TZ": {},
+        "mas": {},
+        "mer": {},
+        "mfe": {},
+        "mg": {},
+        "mgh": {},
+        "mgo": {},
+        "mi": {
+            "narrow": "{0} {1}"
+        },
+        "mk": {
+            "long": "{0} и {1}",
+            "short": "{0} и {1}",
+            "narrow": "{0} и {1}"
+        },
+        "ml": {},
+        "mn": {
+            "long": "{0} {1}",
+            "short": "{0} {1}",
+            "narrow": "{0} {1}"
+        },
+        "mni-Beng": {},
+        "mni": {
+            "long": "{0} অমসুং {1}",
+            "short": "{0} অমসুং {1}",
+            "narrow": "{0} অমসুং {1}"
+        },
+        "mr": {
+            "narrow": "{0} {1}"
+        },
+        "ms-BN": {},
+        "ms-ID": {},
+        "ms-SG": {},
+        "ms": {
+            "short": "{0} dan {1}",
+            "narrow": "{0} {1}"
+        },
+        "mt": {
+            "long": "{0} u {1}",
+            "short": "{0} u {1}"
+        },
+        "mua": {},
+        "my": {
+            "long": "{0}၊ {1}",
+            "short": "{0}၊ {1}",
+            "narrow": "{0}၊ {1}"
+        },
+        "mzn": {},
+        "naq": {},
+        "nb-SJ": {},
+        "nb": {
+            "long": "{0} og {1}"
+        },
+        "nd": {},
+        "nds-NL": {},
+        "nds": {},
+        "ne-IN": {},
+        "ne": {
+            "short": "{0} {1}",
+            "narrow": "{0} {1}"
+        },
+        "nl-AW": {},
+        "nl-BE": {},
+        "nl-BQ": {},
+        "nl-CW": {},
+        "nl-SR": {},
+        "nl-SX": {},
+        "nl": {
+            "long": "{0} en {1}"
+        },
+        "nmg": {},
+        "nn": {
+            "narrow": "{0} {1}"
+        },
+        "nnh": {},
+        "no": {
+            "long": "{0} og {1}"
+        },
+        "nqo": {},
+        "nso": {},
+        "nus": {},
+        "nyn": {},
+        "oc-ES": {},
+        "oc": {},
+        "om-KE": {},
+        "om": {},
+        "or": {
+            "narrow": "{0} {1}"
+        },
+        "os-RU": {},
+        "os": {
+            "long": "{0} ӕмӕ {1}",
+            "short": "{0} ӕмӕ {1}",
+            "narrow": "{0} ӕмӕ {1}"
+        },
+        "pa-Arab": {
+            "narrow": "{0}, {1}"
+        },
+        "pa-Guru": {},
+        "pa": {
+            "narrow": "{0} {1}"
+        },
+        "pcm": {
+            "narrow": "{0} {1}"
+        },
+        "pl": {
+            "long": "{0} i {1}",
+            "short": "{0} i {1}",
+            "narrow": "{0} i {1}"
+        },
+        "pms": {},
+        "prg": {},
+        "ps-PK": {},
+        "ps": {
+            "long": "{0} او {1}",
+            "short": "{0} و {1}",
+            "narrow": "{0} {1}"
+        },
+        "pt-AO": {
+            "narrow": "{0} e {1}"
+        },
+        "pt-CH": {
+            "narrow": "{0} e {1}"
+        },
+        "pt-CV": {
+            "narrow": "{0} e {1}"
+        },
+        "pt-GQ": {
+            "narrow": "{0} e {1}"
+        },
+        "pt-GW": {
+            "narrow": "{0} e {1}"
+        },
+        "pt-LU": {
+            "narrow": "{0} e {1}"
+        },
+        "pt-MO": {
+            "narrow": "{0} e {1}"
+        },
+        "pt-MZ": {
+            "narrow": "{0} e {1}"
+        },
+        "pt-PT": {
+            "narrow": "{0} e {1}"
+        },
+        "pt-ST": {
+            "narrow": "{0} e {1}"
+        },
+        "pt-TL": {
+            "narrow": "{0} e {1}"
+        },
+        "pt": {
+            "long": "{0} e {1}",
+            "short": "{0} e {1}",
+            "narrow": "{0} {1}"
+        },
+        "qu-BO": {},
+        "qu-EC": {},
+        "qu": {},
+        "quc": {},
+        "raj": {},
+        "rm": {
+            "narrow": "{0} {1}"
+        },
+        "rn": {},
+        "ro-MD": {},
+        "ro": {
+            "long": "{0} și {1}"
+        },
+        "rof": {},
+        "ru-BY": {},
+        "ru-KG": {},
+        "ru-KZ": {},
+        "ru-MD": {},
+        "ru-UA": {},
+        "ru": {
+            "long": "{0} {1}",
+            "short": "{0} {1}",
+            "narrow": "{0} {1}"
+        },
+        "rw": {},
+        "rwk": {},
+        "sa": {
+            "long": "{0} तथा {1}",
+            "short": "{0} तथा {1}",
+            "narrow": "{0} तथा {1}"
+        },
+        "sah": {
+            "long": "{0} уонна {1}",
+            "short": "{0} уонна {1}",
+            "narrow": "{0} уонна {1}"
+        },
+        "saq": {},
+        "sat-Olck": {},
+        "sat": {},
+        "sbp": {},
+        "sc": {
+            "long": "{0} e {1}",
+            "short": "{0} e {1}",
+            "narrow": "{0} {1}"
+        },
+        "scn": {
+            "long": "{0} e {1}",
+            "short": "{0} e {1}",
+            "narrow": "{0} e {1}"
+        },
+        "sd-Arab": {},
+        "sd-Deva": {
+            "long": "{0}, {1}",
+            "short": "{0}, {1}",
+            "narrow": "{0}, {1}"
+        },
+        "sd": {
+            "long": "{0}، {1}",
+            "short": "{0}، {1}",
+            "narrow": "{0}، {1}"
+        },
+        "se-FI": {},
+        "se-SE": {},
+        "se": {
+            "narrow": "{0} {1}"
+        },
+        "seh": {},
+        "ses": {},
+        "sg": {},
+        "shi-Latn": {},
+        "shi-Tfng": {},
+        "shi": {},
+        "shn-TH": {},
+        "shn": {
+            "long": "{0} လႄႈ {1}",
+            "short": "{0} လႄႈ {1}",
+            "narrow": "{0} လႄႈ {1}"
+        },
+        "si": {
+            "long": "{0} සහ {1}",
+            "short": "{0} සහ {1}",
+            "narrow": "{0} සහ {1}"
+        },
+        "sk": {},
+        "sl": {
+            "long": "{0} in {1}",
+            "short": "{0} in {1}",
+            "narrow": "{0} in {1}"
+        },
+        "smn": {},
+        "sn": {},
+        "so-DJ": {},
+        "so-ET": {},
+        "so-KE": {},
+        "so": {
+            "long": "{0} iyo {1}"
+        },
+        "sq-MK": {},
+        "sq-XK": {},
+        "sq": {
+            "long": "{0} e {1}",
+            "short": "{0} e {1}",
+            "narrow": "{0} e {1}"
+        },
+        "sr-Cyrl-BA": {},
+        "sr-Cyrl-ME": {},
+        "sr-Cyrl-XK": {},
+        "sr-Cyrl": {},
+        "sr-Latn-BA": {},
+        "sr-Latn-ME": {},
+        "sr-Latn-XK": {},
+        "sr-Latn": {
+            "long": "{0} i {1}",
+            "short": "{0} i {1}",
+            "narrow": "{0} i {1}"
+        },
+        "sr": {
+            "long": "{0} и {1}",
+            "short": "{0} и {1}",
+            "narrow": "{0} и {1}"
+        },
+        "st-LS": {},
+        "st": {},
+        "su-Latn": {},
+        "su": {
+            "long": "{0} sareng {1}",
+            "short": "{0} sareng {1}",
+            "narrow": "{0} sareng {1}"
+        },
+        "suz-Sunu": {},
+        "sv-AX": {},
+        "sv-FI": {},
+        "sv": {
+            "narrow": "{0} {1}"
+        },
+        "sw-CD": {},
+        "sw-KE": {},
+        "sw-UG": {},
+        "sw": {
+            "long": "{0} na {1}",
+            "short": "{0} na {1}",
+            "narrow": "{0} na {1}"
+        },
+        "syr-SY": {},
+        "syr": {
+            "long": "{0} ܘ{1}",
+            "short": "{0} ܘ{1}",
+            "narrow": "{0} ܘ{1}"
+        },
+        "szl": {},
+        "ta-LK": {},
+        "ta-MY": {},
+        "ta-SG": {},
+        "ta": {
+            "narrow": "{0} {1}"
+        },
+        "te": {},
+        "teo-KE": {},
+        "teo": {},
+        "tg": {
+            "long": "{0} ва {1}",
+            "short": "{0} ва {1}",
+            "narrow": "{0} {1}"
+        },
+        "th": {
+            "long": "{0} และ {1}",
+            "short": "{0} {1}",
+            "narrow": "{0} {1}"
+        },
+        "ti-ER": {},
+        "ti": {
+            "long": "{0}፣ {1}",
+            "short": "{0}፣ {1}",
+            "narrow": "{0} {1}"
+        },
+        "tk": {
+            "narrow": "{0} {1}"
+        },
+        "tn-BW": {},
+        "tn": {},
+        "to": {
+            "long": "{0} mo e {1}",
+            "short": "{0} mo e {1}",
+            "narrow": "{0} mo e {1}"
+        },
+        "tok": {},
+        "tr-CY": {},
+        "tr": {
+            "long": "{0} {1}",
+            "short": "{0} {1}",
+            "narrow": "{0} {1}"
+        },
+        "tt": {
+            "narrow": "{0} {1}"
+        },
+        "twq": {},
+        "tyv": {},
+        "tzm": {},
+        "ug": {
+            "long": "{0} and {1}",
+            "short": "{0} and {1}",
+            "narrow": "{0} and {1}"
+        },
+        "uk": {
+            "long": "{0} і {1}",
+            "short": "{0} і {1}",
+            "narrow": "{0} і {1}"
+        },
+        "und": {
+            "long": "{0}, {1}",
+            "short": "{0}, {1}",
+            "narrow": "{0}, {1}"
+        },
+        "ur-IN": {},
+        "ur": {
+            "long": "{0}، {1}",
+            "short": "{0} اور {1}",
+            "narrow": "{0} اور {1}"
+        },
+        "uz-Arab": {
+            "long": "{0}, {1}",
+            "short": "{0}, {1}",
+            "narrow": "{0}, {1}"
+        },
+        "uz-Cyrl": {
+            "long": "{0}, {1}",
+            "short": "{0}, {1}",
+            "narrow": "{0}, {1}"
+        },
+        "uz-Latn": {},
+        "uz": {
+            "long": "{0} {1}",
+            "short": "{0} {1}",
+            "narrow": "{0} {1}"
+        },
+        "vai-Latn": {},
+        "vai-Vaii": {},
+        "vai": {},
+        "vec": {
+            "long": "{0} e {1}",
+            "short": "{0} e {1}",
+            "narrow": "{0} {1}"
+        },
+        "vi": {
+            "narrow": "{0} {1}"
+        },
+        "vmw": {},
+        "vun": {},
+        "wae": {
+            "long": "{0} und {1}",
+            "short": "{0} und {1}",
+            "narrow": "{0} und {1}"
+        },
+        "wo": {},
+        "xh": {},
+        "xnr": {
+            "narrow": "{0} {1}"
+        },
+        "xog": {},
+        "yav": {},
+        "yi": {
+            "long": "{0} און {1}",
+            "short": "{0} און {1}",
+            "narrow": "{0} און {1}"
+        },
+        "yo-BJ": {},
+        "yo": {
+            "long": "{0} àti{1}",
+            "short": "{0} àti{1}",
+            "narrow": "{0} àti{1}"
+        },
+        "yrl-CO": {},
+        "yrl-VE": {},
+        "yrl": {
+            "long": "{0} asuí {1}",
+            "short": "{0} asuí {1}",
+            "narrow": "{0} {1}"
+        },
+        "yue-Hans": {},
+        "yue-Hant-CN": {},
+        "yue-Hant-MO": {},
+        "yue-Hant": {},
+        "yue": {
+            "long": "{0} {1}",
+            "short": "{0} {1}",
+            "narrow": "{0}{1}"
+        },
+        "za": {},
+        "zgh": {},
+        "zh-Hans-HK": {},
+        "zh-Hans-MO": {},
+        "zh-Hans-MY": {},
+        "zh-Hans-SG": {},
+        "zh-Hans": {},
+        "zh-Hant-HK": {},
+        "zh-Hant-MO": {},
+        "zh-Hant-MY": {},
+        "zh-Hant": {
+            "long": "{0} {1}",
+            "short": "{0} {1}"
+        },
+        "zh": {
+            "long": "{0}{1}",
+            "short": "{0}{1}",
+            "narrow": "{0}{1}"
+        },
+        "zu": {}
+    }
+}

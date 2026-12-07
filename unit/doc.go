@@ -13,12 +13,24 @@
 // [number.Skeleton] does. Names are always in the nominative case, as the package
 // has no grammatical cases or genders.
 //
+// [Convert] converts amounts between units, and [Skeleton] with a usage, such as
+// unit/meter usage/road, formats them in the units that the locale prefers,
+// by the [unit preferences] of CLDR:
+//
+//	x, _ := unit.Convert(100, unit.Celsius, unit.Fahrenheit) // 212
+//	f, _ := unit.Skeleton(us, "unit/meter usage/person-height")
+//	s, _ = f.Format(1.8)                                     // 5 ft, 11 in
+//	f, _ = unit.Skeleton(de, "unit/meter usage/person-height")
+//	s, _ = f.Format(1.8)                                     // 180 cm
+//
 // Short and narrow percentages use the unit patterns of CLDR, such as 5٪ in ar.
 // ICU uses those of [number.Percent] instead, 5%.
 //
 // The data takes about 1.6 MB of a binary, and the names of currencies,
-// which only [Skeleton] uses, 1.4 MB more.
+// which only [Skeleton] uses, 1.4 MB more. Conversions and unit preferences
+// take about 70 KB.
 //
 // [units]: https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements
+// [unit preferences]: https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Preferences
 // [CLDR 49]: https://www.unicode.org/cldr/charts/49/by_type/units.speed_and_acceleration.html
 package unit
