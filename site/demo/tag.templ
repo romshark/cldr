@@ -1,0 +1,39 @@
+package demo
+
+templ tagTable(v tagView) {
+	if v.Err != "" {
+		@call("t, err := locale.Parse("+quote(v.Input)+")", v.Tag+", "+v.Err)
+		<p class="big muted">Not a tag</p>
+		@errLine(v.Err)
+	} else {
+		@call("t, err := locale.Parse("+quote(v.Input)+")", v.Tag+", nil")
+		<p class="big"><code>{ v.Tag }</code></p>
+		<div class="scroll">
+			<table class="rows kv">
+				<tbody>
+					for _, r := range v.Rows {
+						<tr>
+							<th scope="row"><code>{ r.Call }</code></th>
+							<td class={ templ.KV("bad", r.Err) }>
+								if r.Value == "" || r.Value == `""` {
+									<span class="muted">{ r.Value }</span>
+								} else if len(r.Chain) > 0 {
+									for i, t := range r.Chain {
+										if i > 0 {
+											<span class="muted">{ " → " }</span>
+										}
+										{ t }
+									}
+								} else if r.Lang != "" {
+									@localized(r.Lang, r.Dir, r.Value)
+								} else {
+									{ r.Value }
+								}
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+}

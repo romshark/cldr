@@ -1,0 +1,50 @@
+package demo
+
+templ displayResult(v displayView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if len(v.Rows) > 0 && v.Rows[0].Err == "" {
+		@Code(
+			CodeLine{Code: "namer := display.In(locale.MustParse(" + quote(v.In) + "))"},
+			CodeLine{Code: "namer.Name(locale.MustParse(" + quote(v.Rows[0].Tag) + "))", Result: v.Rows[0].Name},
+			CodeLine{Code: "display.Self(locale.MustParse(" + quote(v.Rows[0].Tag) + "))", Result: v.Rows[0].Self},
+		)
+	}
+	<div class="scroll">
+		<table class="rows names stack">
+			<thead>
+				<tr>
+					<th scope="col">Tag</th>
+					<th scope="col">{ "In " + v.In }</th>
+					<th scope="col">In itself</th>
+				</tr>
+			</thead>
+			<tbody>
+				for _, r := range v.Rows {
+					<tr>
+						<th scope="row"><code>{ r.Tag }</code></th>
+						if r.Err != "" {
+							<td colspan="2" class="err">{ r.Err }</td>
+						} else {
+							<td data-l={ "In " + v.In }>
+								if r.Name == "" {
+									<span class="muted">none</span>
+								} else {
+									@localized(v.In, v.InDir, r.Name)
+								}
+							</td>
+							<td data-l="In itself">
+								if r.Self == "" {
+									<span class="muted">none</span>
+								} else {
+									@localized(r.Tag, r.Dir, r.Self)
+								}
+							</td>
+						}
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+}

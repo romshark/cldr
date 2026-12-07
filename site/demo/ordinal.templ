@@ -1,0 +1,43 @@
+package demo
+
+templ ordinalResult(v ordinalView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if len(v.Rows) > 0 && len(v.Rows[0].Out) > 0 {
+		@Code(
+			CodeLine{Code: "f, _ := ordinal.NewRuleSet(locale.MustParse(" + quote(v.Tag) + "), " + quote(v.Rows[len(v.Rows)-1].RuleSet) + ")"},
+			CodeLine{Code: "f.FormatInt(" + v.Numbers[0] + ")", Result: v.Rows[len(v.Rows)-1].Out[0]},
+		)
+		<div class="scroll">
+			<table class="rows ordinals">
+				<thead>
+					<tr>
+						<th scope="col">Rule set</th>
+						for i, n := range v.Numbers {
+							<th scope="col" class={ "num", templ.KV("mine", i == 0 && v.Number != "") }>{ n }</th>
+						}
+					</tr>
+				</thead>
+				<tbody>
+					for _, r := range v.Rows {
+						<tr>
+							<th scope="row" title={ r.RuleSet }><code>{ r.label() }</code></th>
+							for i, o := range r.Out {
+								<td class={ "num", templ.KV("mine", i == 0 && v.Number != "") }>
+									@localized(v.Tag, v.Dir, o)
+								</td>
+							}
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+		if len(v.Rows) == 1 {
+			<p class="note">
+				<code>{ v.Tag }</code> has only the default rule set.
+				Try fr, es, ru, uk, ca or hi for genders and cases.
+			</p>
+		}
+	}
+}

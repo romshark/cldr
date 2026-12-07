@@ -1,0 +1,11 @@
+package demo
+
+templ errLine(msg string) {
+	<p class="err">{ msg }</p>
+}
+
+// localized marks text with the language and direction of tag,
+// which fonts, line breaking and screen readers depend on.
+templ localized(tag, dir, text string) {
+	<span lang={ tag } dir={ dir }>{ text }</span>
+}

@@ -1,0 +1,46 @@
+package demo
+
+templ dateResult(v dateView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if len(v.Rows) > 0 {
+		if v.SkeletonErr != "" {
+			@call("f, err := datetime.Skeleton(tag, "+quote(v.Skeleton)+")", v.SkeletonErr)
+			<p class="big muted">Unsupported skeleton</p>
+			@errLine(v.SkeletonErr)
+		} else {
+			@Code(
+				CodeLine{Code: "f, _ := datetime.Skeleton(locale.MustParse(" + quote(v.Tag) + "), " + quote(v.Skeleton) + ")"},
+				CodeLine{Code: "f.Format(t)", Result: v.Result},
+			)
+			<p class="big">
+				@localized(v.Tag, v.Dir, v.Result)
+			</p>
+		}
+		<div class="scroll">
+			<table class="rows lengths stack">
+				<thead>
+					<tr>
+						<th scope="col">Length</th>
+						<th scope="col"><code>datetime.Date(tag, length)</code></th>
+						<th scope="col"><code>datetime.Time(tag, length)</code></th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, r := range v.Rows {
+						<tr>
+							<th scope="row"><code>{ "datetime." + r.Length }</code></th>
+							<td data-l="Date">
+								@localized(v.Tag, v.Dir, r.Date)
+							</td>
+							<td data-l="Time">
+								@localized(v.Tag, v.Dir, r.Time)
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+}

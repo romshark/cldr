@@ -1,0 +1,53 @@
+package demo
+
+templ ledgerTable(v ledgerView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	<div class="scroll">
+		<table class="ledger stack">
+			<thead>
+				<tr>
+					<th scope="col">Locale <code>display.Self(tag)</code></th>
+					<th scope="col">Date <code>datetime.Date(tag, datetime.Full)</code></th>
+					<th scope="col">Time <code>datetime.Time(tag, datetime.Short)</code></th>
+					<th scope="col">Amount <code>{ "number.Currency(tag, currency." + v.Currency + ")" }</code></th>
+				</tr>
+			</thead>
+			<tbody>
+				for _, r := range v.Rows {
+					<tr class={ templ.KV("pref", r.Preferred) }>
+						<th scope="row" class="loc">
+							<code>{ r.Tag }</code>
+							if r.Preferred {
+								<em>your browser</em>
+							}
+							if r.Name != "" {
+								@localized(r.Tag, r.Dir, r.Name)
+							}
+						</th>
+						if r.Err != "" {
+							<td colspan="3" class="err">{ r.Err }</td>
+						} else {
+							<td data-l="Date">
+								@localized(r.Tag, r.Dir, r.Date)
+							</td>
+							<td data-l="Time" class="nw">
+								@localized(r.Tag, r.Dir, r.Time)
+							</td>
+							<td data-l="Amount" class="nw">
+								@localized(r.Tag, r.Dir, r.Amount)
+							</td>
+						}
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+	if v.Prefer != "" {
+		<p class="note">
+			Your browser asks for <code>{ v.Prefer }</code>.
+			<code>locale.Matcher</code> marks its pick with confidence { v.Conf }.
+		</p>
+	}
+}

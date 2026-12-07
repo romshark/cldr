@@ -1,0 +1,41 @@
+# Run as TEMPL_DEV_MODE_WATCH_ROOT=$PWD templier and open templier-host.
+# README.md explains the variable.
+
+templier-host: "localhost:8080"
+templ-cmd: go tool templ
+# Startup includes building the WebAssembly module.
+proxy-timeout: 60s
+debounce:
+lint: true
+format: true
+tls:
+
+watcher-ignore:
+  - "dst/**"
+
+log:
+  level: erronly
+  clear-on:
+  print-js-debug-logs: false
+
+app:
+  dir-src-root: .
+  dir-cmd: .
+  dir-work: .
+  host: http://localhost:8081
+  flags: "-http localhost:8081"
+  exclude:
+
+compiler:
+
+custom-watchers:
+  # templ asks only for a reload after a text edit, but the site renders the
+  # page and builds the WebAssembly module at startup.
+  - name: "Regenerate the site"
+    cmd:
+    include:
+      - "**/*_templ.go"
+    exclude:
+    fail-on-error:
+    requires: rebuild
+    debounce:

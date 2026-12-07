@@ -1,0 +1,642 @@
+package page
+
+import (
+	"github.com/romshark/cldr/site/demo"
+	"github.com/romshark/morpheus/neo"
+)
+
+templ field(label string) {
+	<label class="field">
+		<span>{ label }</span>
+		{ children... }
+	</label>
+}
+
+templ textInput(key, value, placeholder string) {
+	@neo.TextInputAttrs(neo.TextInputOpts{
+		Value:       neo.Set(value),
+		Placeholder: neo.Set(placeholder),
+	}, templ.Attributes{"data-k": key, "autocomplete": "off", "spellcheck": "false"})
+}
+
+// numberInput scrubs by sensitivity steps per pixel of drag.
+templ numberInput(key, value string, step, sensitivity float64) {
+	@neo.TextInputAttrs(neo.TextInputOpts{
+		Format:           neo.Set(neo.TextInputFormatNumber),
+		Inputmode:        neo.Set(neo.TextInputInputmodeDecimal),
+		Value:            neo.Set(value),
+		Stepper:          neo.Set(true),
+		Scrub:            neo.Set(neo.TextInputScrubHorizontal),
+		ScrubSensitivity: neo.Set(sensitivity),
+		Step:             neo.Set(step),
+	}, templ.Attributes{"data-k": key, "autocomplete": "off"})
+}
+
+templ integerInput(key, value string, nonNegative bool) {
+	@neo.TextInputAttrs(integerOpts(value, nonNegative), templ.Attributes{"data-k": key, "autocomplete": "off"})
+}
+
+templ dateTimeInput(key, value string, seconds bool) {
+	@neo.TextInputAttrs(dateTimeOpts(value, seconds), templ.Attributes{"data-k": key})
+}
+
+templ localeInput(key, value string) {
+	@neo.TextInputAttrs(neo.TextInputOpts{
+		Value:       neo.Set(value),
+		List:        neo.Set("locales"),
+		Placeholder: neo.Set("A tag, such as de-CH"),
+	}, templ.Attributes{
+		"data-k": key, "data-filter": "", "autocomplete": "off", "spellcheck": "false",
+	})
+}
+
+templ selectInput(key, value string, opts []option) {
+	@neo.SelectAttrs(neo.SelectOpts{Value: neo.Set(value)}, templ.Attributes{"data-k": key}) {
+		for _, o := range opts {
+			@neo.Option(neo.OptionOpts{Value: neo.Set(o.Value)}) {
+				{ o.Label }
+			}
+		}
+	}
+}
+
+templ segmented(key, value, label string, opts []option) {
+	@neo.ButtonGroupAttrs(neo.ButtonGroupOpts{
+		Value:     neo.Set(value),
+		AriaLabel: neo.Set(label),
+	}, templ.Attributes{"data-k": key}) {
+		for _, o := range opts {
+			@neo.ButtonAttrs(neo.ButtonOpts{}, templ.Attributes{"value": o.Value}) {
+				{ o.Label }
+			}
+		}
+	}
+}
+
+// presets holds buttons that set controls of their section.
+templ presets(label string) {
+	<div class="presets" role="group" aria-label={ label }>
+		<span class="presets-label">{ label }</span>
+		{ children... }
+	</div>
+}
+
+templ presetButton(values, label string) {
+	@neo.ButtonAttrs(neo.ButtonOpts{
+		Variant: neo.Set(neo.ButtonVariantGhost),
+		Size:    neo.Set("sm"),
+	}, templ.Attributes{"data-preset": values}) {
+		{ label }
+	}
+}
+
+// presetText is presetButton in the text font, for labels in words.
+templ presetText(values, label string) {
+	@neo.ButtonAttrs(neo.ButtonOpts{
+		Variant: neo.Set(neo.ButtonVariantGhost),
+		Size:    neo.Set("sm"),
+	}, templ.Attributes{"data-preset": values, "class": "prose"}) {
+		{ label }
+	}
+}
+
+type sectionInfo struct {
+	ID, Demo, Title, Pkg string
+}
+
+// heading links to section id. The # sticks to the last word, so it never
+// wraps onto a line alone.
+templ heading(id, title string) {
+	<h2 id={ id + "-h" }>
+		{ headOf(title) }
+		<span class="nw">
+			{ lastWord(title) }
+			<a class="anchor" href={ templ.SafeURL("#" + id) } aria-label="Link to this section">#</a>
+		</span>
+	</h2>
+}
+
+templ section(s sectionInfo) {
+	<section id={ s.ID } class="demo" data-demo={ s.Demo } aria-labelledby={ s.ID + "-h" }>
+		<div class="wrap">
+			<header class="demo-head">
+				@heading(s.ID, s.Title)
+				<a class="doc" href={ templ.SafeURL(pkg + s.Pkg) }>{ "Package " + s.Pkg }</a>
+			</header>
+			{ children... }
+		</div>
+	</section>
+}
+
+templ controls() {
+	<div class="controls">
+		{ children... }
+	</div>
+}
+
+templ out(id string) {
+	<div class="out" data-out>
+		@result(id)
+	</div>
+}
+
+templ Page(d Data) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<title>cldr for Go</title>
+			<meta
+				name="description"
+				content="Locale data of Unicode CLDR 49 for Go: tags, plural rules, numbers, currencies, dates, units, ordinals, locale names and collation, demonstrated live."
+			/>
+			<link
+				rel="icon"
+				href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23c8371e'/%3E%3C/svg%3E"
+			/>
+			<link rel="preconnect" href="https://fonts.googleapis.com"/>
+			<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+			<link
+				rel="stylesheet"
+				href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
+			/>
+			<link rel="stylesheet" href={ d.morpheus("morpheus.css") }/>
+			<link rel="stylesheet" href="site.css"/>
+			<script type="module" src={ d.morpheus("bundle.js") }></script>
+			<script src="wasm_exec.js" defer></script>
+			<script src="site.js" defer></script>
+		</head>
+		<body>
+			<header class="top">
+				<div class="wrap">
+					<div class="id">
+						<h1>cldr</h1>
+						<p class="lede">
+							Fully-featured <a href="https://cldr.unicode.org/downloads/cldr-49">Unicode CLDR 49</a>
+							{ "Common Locale Data Repository for Go, with high performance and no dependencies." }
+						</p>
+					</div>
+					<div class="get">
+						@neo.ClipcopyAttrs(neo.ClipcopyOpts{Value: neo.Set("go get github.com/romshark/cldr")}, templ.Attributes{"class": "install"}) {
+							<button type="button">
+								<code>go get github.com/romshark/cldr</code>
+								@neo.ClipcopyIdleAttrs(templ.Attributes{"class": "copy"}) {
+									Copy
+								}
+								@neo.ClipcopyCopiedAttrs(templ.Attributes{"class": "copy"}) {
+									Copied
+								}
+							</button>
+						}
+						<p class="links">
+							<a href="https://github.com/romshark/cldr">GitHub</a>
+							<a href="https://pkg.go.dev/github.com/romshark/cldr">Documentation</a>
+							<a href="https://github.com/romshark/cldr/blob/main/bench/README.md">Benchmarks</a>
+						</p>
+					</div>
+				</div>
+			</header>
+			<div class="bar">
+				<div class="wrap">
+					<nav aria-label="Demos">
+						<a href="#tags">Tags</a>
+						<a href="#matching">Matching</a>
+						<a href="#plurals">Plurals</a>
+						<a href="#numbers">Numbers</a>
+						<a href="#dates">Dates</a>
+						<a href="#units">Units</a>
+						<a href="#ordinals">Ordinals</a>
+						<a href="#names">Names</a>
+						<a href="#collation">Collation</a>
+						<a href="#performance">Performance</a>
+					</nav>
+					<p id="status" data-s="static" role="status">
+						<span>Loading playgrounds…</span>
+					</p>
+				</div>
+			</div>
+			<main>
+				@ledger()
+				@tagSection()
+				@matchSection()
+				@pluralSection()
+				@numberSection()
+				@dateSection()
+				@unitSection()
+				@ordinalSection()
+				@displaySection()
+				@collateSection()
+				@performance()
+			</main>
+			@footer()
+			@neo.DatalistAttrs(neo.DatalistOpts{ID: neo.Set("locales")}, nil) {
+				for _, s := range suggestions() {
+					@neo.Option(neo.OptionOpts{Value: neo.Set(s.Tag), Label: neo.Set(s.Tag)}) {
+						<code>{ s.Tag }</code>
+						<span lang={ s.Tag } dir={ s.Dir }>{ s.Name }</span>
+					}
+				}
+			}
+			@neo.DatalistAttrs(neo.DatalistOpts{ID: neo.Set("units")}, nil) {
+				for _, u := range demo.Units {
+					@neo.Option(neo.OptionOpts{Value: neo.Set(u)}) {
+						{ u }
+					}
+				}
+			}
+		</body>
+	</html>
+}
+
+templ ledger() {
+	{{ s := defaults("ledger") }}
+	<section id="ledger" class="demo ledger" data-demo="ledger" aria-label="One amount and one moment in many locales">
+		<div class="wrap">
+			<div class="ledger-controls">
+				@field("Amount") {
+					@numberInput("amount", s["amount"], 0.1, 2.5)
+				}
+				@field("Currency") {
+					@selectInput("currency", s["currency"], currencyOptions())
+				}
+				<div class="when">
+					@field("Date and time") {
+						@dateTimeInput("time", s["time"], false)
+					}
+				</div>
+				<div class="wide">
+					@field("Locales") {
+						@textInput("tags", s["tags"], "Tags, separated by commas")
+					}
+				</div>
+			</div>
+			<div class="out sheet" data-out>
+				@result("ledger")
+			</div>
+		</div>
+	</section>
+}
+
+templ tagSection() {
+	{{ s := defaults("tag") }}
+	@section(sectionInfo{ID: "tags", Demo: "tag", Title: "Tags parse to their canonical form", Pkg: "locale"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					<code>locale.Parse</code> reads BCP 47 tags and CLDR locale IDs and replaces
+					deprecated codes and aliases, as CLDR says. <code>Validate</code> checks every
+					subtag against the data of CLDR.
+				</p>
+				@field("Tag") {
+					@localeInput("tag", s["tag"])
+				}
+				@presets("Try") {
+					for _, p := range demo.TagPresets {
+						@presetButton(preset("tag", p), p)
+					}
+				}
+			}
+			@out("tag")
+		</div>
+	}
+}
+
+templ matchSection() {
+	{{ s := defaults("match") }}
+	@section(sectionInfo{ID: "matching", Demo: "match", Title: "Accept-Language picks the closest supported locale", Pkg: "locale"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					<code>locale.Matcher</code> weighs the languages of a header by their
+					q-values and by the language distances of CLDR, so es-AR finds es-419
+					and pt-PT finds pt-BR.
+				</p>
+				@field("Supported locales") {
+					@textInput("supported", s["supported"], "Tags, separated by commas")
+				}
+				@field("Accept-Language") {
+					@textInput("header", s["header"], "es-AR, en;q=0.8")
+				}
+				@presets("Try") {
+					for _, p := range demo.HeaderPresets {
+						@presetButton(preset("header", p), p)
+					}
+				}
+			}
+			@out("match")
+		</div>
+	}
+}
+
+templ pluralSection() {
+	{{ s := defaults("plural") }}
+	@section(sectionInfo{ID: "plurals", Demo: "plural", Title: "Each language sorts numbers into its own plural categories", Pkg: "plural"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					Russian takes one for 21 but many for 11, and Welsh has all 6 categories.
+					A number written with digits after the point, such as 1.0, can take
+					another category than 1.
+				</p>
+				@field("Locale") {
+					@localeInput("locale", s["locale"])
+				}
+				<div class="pair">
+					@field("Number") {
+						@numberInput("number", s["number"], 1, 0.1)
+					}
+					@field("Compact exponent, c") {
+						@integerInput("c", s["c"], true)
+					}
+				</div>
+				@field("Grid") {
+					@segmented("kind", s["kind"], "Grid", []option{{"cardinal", "Cardinal"}, {"ordinal", "Ordinal"}})
+				}
+				<div class="pair">
+					@field("Range from") {
+						@numberInput("from", s["from"], 1, 0.1)
+					}
+					@field("To") {
+						@numberInput("to", s["to"], 1, 0.1)
+					}
+				</div>
+				@presets("Try") {
+					@presetButton(preset("locale", "ar", "kind", "cardinal", "number", "11", "c", ""), "ar 11")
+					@presetButton(preset("locale", "cy", "kind", "ordinal", "number", "3", "c", ""), "cy ordinals")
+					@presetButton(preset("locale", "en", "kind", "ordinal", "number", "22", "c", ""), "en 22nd")
+					@presetButton(preset("locale", "en", "kind", "cardinal", "number", "1.0", "c", ""), "en 1.0")
+					@presetButton(preset("locale", "pl", "kind", "cardinal", "number", "22", "c", ""), "pl 22")
+					@presetButton(preset("locale", "fr", "kind", "cardinal", "number", "1.2", "c", "6"), "fr 1.2 million")
+					@presetButton(preset("locale", "lt", "kind", "cardinal", "number", "0.1", "c", ""), "lt 0.1")
+				}
+			}
+			@out("plural")
+		</div>
+	}
+}
+
+templ numberSection() {
+	{{ s := defaults("number") }}
+	@section(sectionInfo{ID: "numbers", Demo: "number", Title: "Numbers take the symbols, digits and grouping of the locale", Pkg: "number"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					Indian English groups by lakh and crore. The keyword nu switches the
+					digits, and ICU number skeletons select compact, scientific and other
+					notations. Package currency supplies the symbols and fraction digits.
+				</p>
+				@field("Locale") {
+					@localeInput("locale", s["locale"])
+				}
+				@field("Number") {
+					@numberInput("value", s["value"], 0.1, 0.5)
+				}
+				<div class="pair">
+					@field("Currency") {
+						@selectInput("currency", s["currency"], currencyOptions())
+					}
+					@field("Digits, nu") {
+						@selectInput("nu", s["nu"], options(demo.NumberingSystems, "Default"))
+					}
+				</div>
+				@field("Fraction digits") {
+					@segmented("digits", s["digits"], "Fraction digits", []option{{"", "Default"}, {"0", "0"}, {"2", "2"}, {"4", "4"}})
+				}
+				@field("Skeleton") {
+					@textInput("skeleton", s["skeleton"], "compact-short")
+				}
+				@presets("Skeletons") {
+					for _, p := range demo.SkeletonPresets {
+						@presetButton(preset("skeleton", p), p)
+					}
+				}
+			}
+			@out("number")
+		</div>
+	}
+}
+
+templ dateSection() {
+	{{ s := defaults("datetime") }}
+	@section(sectionInfo{ID: "dates", Demo: "datetime", Title: "Dates and times in 4 lengths, or by skeleton", Pkg: "datetime"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					<code>datetime.Skeleton</code> picks the pattern that ICU picks for a
+					skeleton such as yMMMEdjm. The keyword hc sets the hour cycle. Fields
+					the package lacks, such as quarters, fail with an error.
+				</p>
+				@field("Locale") {
+					@localeInput("locale", s["locale"])
+				}
+				@field("Date and time") {
+					@dateTimeInput("time", s["time"], true)
+				}
+				<div class="pair">
+					@field("Zone") {
+						@selectInput("zone", s["zone"], options(demo.Zones(), ""))
+					}
+					@field("Hour cycle, hc") {
+						@selectInput("hc", s["hc"], options(demo.HourCycles, "Default"))
+					}
+				</div>
+				@field("Skeleton") {
+					@textInput("skeleton", s["skeleton"], "yMMMd")
+				}
+				@presets("Skeletons") {
+					for _, p := range demo.DateSkeletonPresets {
+						@presetButton(preset("skeleton", p), p)
+					}
+				}
+			}
+			@out("datetime")
+		</div>
+	}
+}
+
+templ unitSection() {
+	{{ s := defaults("unit") }}
+	@section(sectionInfo{ID: "units", Demo: "unit", Title: "Units agree with their amounts", Pkg: "unit"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					The long, short and narrow names of the units of CLDR, also of compound
+					units such as gigabyte-per-second, in the plural form the amount takes.
+				</p>
+				@field("Locale") {
+					@localeInput("locale", s["locale"])
+				}
+				<div class="pair">
+					@field("Amount") {
+						@numberInput("amount", s["amount"], 1, 0.5)
+					}
+					@field("Unit") {
+						@neo.TextInputAttrs(neo.TextInputOpts{
+							Value:       neo.Set(s["unit"]),
+							List:        neo.Set("units"),
+							Placeholder: neo.Set("kilometer-per-hour"),
+						}, templ.Attributes{
+							"data-k": "unit", "data-filter": "", "autocomplete": "off", "spellcheck": "false",
+						})
+					}
+				</div>
+				@field("Skeleton options") {
+					@textInput("options", s["options"], "compact-short")
+				}
+				@presets("Options") {
+					for _, p := range demo.UnitOptions {
+						@presetButton(preset("options", p), p)
+					}
+				}
+			}
+			@out("unit")
+		</div>
+	}
+}
+
+templ ordinalSection() {
+	{{ s := defaults("ordinal") }}
+	@section(sectionInfo{ID: "ordinals", Demo: "ordinal", Title: "Ordinals in digits, by gender and case", Pkg: "ordinal"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					<code>ordinal.New</code> takes the default rule set of a locale, such as
+					1er and 2e in French. <code>ordinal.NewRuleSet</code> takes the others,
+					such as the feminine 1re.
+				</p>
+				@field("Locale") {
+					@localeInput("locale", s["locale"])
+				}
+				@field("Number") {
+					@integerInput("number", s["number"], false)
+				}
+				@presets("Try") {
+					for _, l := range []string{"fr", "es", "ca", "ru", "uk", "hi", "sv", "en", "ko"} {
+						@presetButton(preset("locale", l), l)
+					}
+				}
+			}
+			@out("ordinal")
+		</div>
+	}
+}
+
+templ displaySection() {
+	{{ s := defaults("display") }}
+	@section(sectionInfo{ID: "names", Demo: "display", Title: "Locales are named in any language", Pkg: "display"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					<code>display.In</code> names locales in another language and
+					<code>display.Self</code> in their own, by the locale display name
+					algorithm of TR35.
+				</p>
+				@field("Name in") {
+					@localeInput("in", s["in"])
+				}
+				@field("Locales") {
+					@textInput("tags", s["tags"], "Tags, separated by commas")
+				}
+				@presets("Name in") {
+					for _, l := range []string{"en", "de", "ja", "ar", "ru", "hi", "zh-Hant", "sw"} {
+						@presetButton(preset("in", l), l)
+					}
+				}
+			}
+			@out("display")
+		</div>
+	}
+}
+
+templ collateSection() {
+	{{ s := defaults("collate") }}
+	@section(sectionInfo{ID: "collation", Demo: "collate", Title: "Words sort as readers of the locale expect", Pkg: "collate"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					<code>collate.New</code> compares strings as ICU does, with the collation
+					types and settings of the keywords co, kn, ka and kf. The lines join the
+					place of each word in byte order to its place in the locale.
+				</p>
+				@field("Locale") {
+					@localeInput("locale", s["locale"])
+				}
+				@field("Words, separated by commas or lines") {
+					@neo.TextareaAttrs(neo.TextareaOpts{
+						Value: neo.Set(s["words"]),
+						Rows:  neo.Set(4),
+					}, templ.Attributes{"data-k": "words", "spellcheck": "false"})
+				}
+				@presets("Try") {
+					for _, p := range demo.CollatePresets {
+						@presetText(preset("locale", p.Locale, "words", p.Words), p.Label)
+					}
+				}
+			}
+			@out("collate")
+		</div>
+	}
+}
+
+templ performance() {
+	<section id="performance" class="demo perf" aria-labelledby="performance-h">
+		<div class="wrap">
+			<header class="demo-head">
+				@heading("performance", "High Performance at a low footprint")
+				<a class="doc" href="https://github.com/romshark/cldr/blob/main/bench/README.md">All benchmarks</a>
+			</header>
+			<div class="demo-body">
+				<div class="controls">
+					<p>
+						romshark/cldr is built to be fast, to avoid allocations,
+						and to add little to the size of the binary executable.
+					</p>
+					<p>
+						Each Format method returns a new string and has an Append
+						counterpart, which writes into a buffer you reuse without allocating.
+					</p>
+					@appendExample()
+				</div>
+				@benchTabs()
+			</div>
+		</div>
+	</section>
+}
+
+templ benchTabs() {
+	{{ first := benchCharts[0].Name }}
+	@neo.TabsAttrs(neo.TabsOpts{Value: neo.Set(first)}, templ.Attributes{"class": "out charts"}) {
+		@neo.TabList("Benchmarks") {
+			for _, c := range benchCharts {
+				@neo.Tab(c.Name, first) {
+					{ c.Label }
+				}
+			}
+		}
+		for _, c := range benchCharts {
+			@neo.TabPanel(c.Name, first) {
+				<picture>
+					<source media="(prefers-color-scheme: dark)" srcset={ "charts/" + c.Name + "-dark.svg" }/>
+					<img src={ "charts/" + c.Name + ".svg" } alt={ c.Alt }/>
+				</picture>
+			}
+		}
+	}
+}
+
+templ footer() {
+	<footer class="foot">
+		<div class="wrap">
+			<p>
+				<a href="https://github.com/romshark/cldr">github.com/romshark/cldr</a>
+				is MIT licensed. Its data comes from the
+				<a href="https://cldr.unicode.org/">Unicode CLDR</a>, version 49,
+				under the <a href="https://www.unicode.org/license.txt">Unicode License v3</a>.
+			</p>
+			<p>
+				<a href="https://github.com/romshark/cldr/issues">Report an issue</a>
+			</p>
+		</div>
+	</footer>
+}

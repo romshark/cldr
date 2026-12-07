@@ -1,0 +1,51 @@
+package demo
+
+import "strconv"
+
+templ collateResult(v collateView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if len(v.Order) > 0 {
+		@Code(
+			CodeLine{Code: "c := collate.New(locale.MustParse(" + quote(v.Tag) + "))"},
+			CodeLine{Code: "slices.SortFunc(words, c.Compare)"},
+			CodeLine{Code: "c.Key(nil, " + quote(v.Order[0]) + ")", Result: v.Key},
+		)
+		<div class="slope">
+			<h3 class="subhead">Bytes <code>slices.Sort</code></h3>
+			<span></span>
+			<h3 class="subhead">
+				<code>{ v.Tag }</code>
+				<code>c.Compare</code>
+			</h3>
+			<ol>
+				for i, w := range v.Bytes {
+					<li><b>{ strconv.Itoa(i+1) }</b>{ w }</li>
+				}
+			</ol>
+			<svg
+				viewBox={ "0 0 100 " + strconv.Itoa(v.Height) }
+				preserveAspectRatio="none"
+				height={ strconv.Itoa(v.Height) }
+				aria-hidden="true"
+			>
+				for _, l := range v.Links {
+					if !l.Moved {
+						<path d={ l.path() }></path>
+					}
+				}
+				for _, l := range v.Links {
+					if l.Moved {
+						<path class="mv" d={ l.path() }></path>
+					}
+				}
+			</svg>
+			<ol lang={ v.Tag }>
+				for i, w := range v.Order {
+					<li><b>{ strconv.Itoa(i+1) }</b>{ w }</li>
+				}
+			</ol>
+		</div>
+	}
+}

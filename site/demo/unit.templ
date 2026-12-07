@@ -1,0 +1,60 @@
+package demo
+
+templ unitResult(v unitView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if len(v.Rows) > 0 {
+		@Code(
+			CodeLine{Code: "tag, u := locale.MustParse(" + quote(v.Tag) + "), unit.MustParse(" + quote(v.Unit) + ")"},
+		)
+		<div class="scroll">
+			<table class="rows formats">
+				<thead>
+					<tr>
+						<th scope="col">{ "Format(" + v.Amount + ")" }</th>
+						<th scope="col">Result</th>
+						<th scope="col">Plural</th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, r := range v.Rows {
+						<tr>
+							<th scope="row"><code>{ r.Call }</code></th>
+							if r.Err != "" {
+								<td colspan="2" class="err">{ r.Err }</td>
+							} else {
+								<td class="res nw">
+									@localized(v.Tag, v.Dir, r.Out)
+								</td>
+								<td>
+									@category(r.Cat)
+								</td>
+							}
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+		<h3 class="subhead">The long name agrees with the amount</h3>
+		<div class="scroll">
+			<table class="rows agreement">
+				<tbody>
+					for _, r := range v.Agreement {
+						<tr>
+							<th scope="row"><code>{ r.Call }</code></th>
+							<td class="res">
+								@localized(v.Tag, v.Dir, r.Out)
+							</td>
+							<td>
+								if r.Cat != "" {
+									@category(r.Cat)
+								}
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+}

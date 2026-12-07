@@ -1,0 +1,43 @@
+package demo
+
+templ numberResult(v numberView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	@call("tag := locale.MustParse("+quote(v.Tag)+")", "")
+	if len(v.Rows) > 0 {
+		<div class="scroll">
+			<table class="rows formats">
+				<thead>
+					<tr>
+						<th scope="col">{ "Format(" + v.Value + ")" }</th>
+						<th scope="col">Result</th>
+						<th scope="col">Plural</th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, r := range v.Rows {
+						<tr>
+							<th scope="row"><code>{ r.Call }</code></th>
+							if r.Err != "" {
+								<td colspan="2" class="err">{ r.Err }</td>
+							} else {
+								<td class="res nw">
+									@localized(v.Tag, v.Dir, r.Out)
+								</td>
+								<td>
+									@category(r.Cat)
+								</td>
+							}
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+		<p class="note">
+			The plural category comes from the operands that Format returns,
+			which describe the number as written. So 1 and 1.0 can differ.
+		</p>
+		@Code(v.Symbols...)
+	}
+}

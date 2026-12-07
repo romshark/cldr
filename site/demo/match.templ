@@ -1,0 +1,65 @@
+package demo
+
+templ matchResult(v matchView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if len(v.Supported) > 0 {
+		@call(v.code(), v.Result)
+		if v.Matched {
+			<p class="big"><code>{ v.Supported[v.Pick] }</code></p>
+			<p class="sub">{ "for " }<code>{ v.PickFor }</code>, with confidence { v.Conf }</p>
+		} else {
+			<p class="big muted">No match</p>
+			<p class="sub">Match returns 0, the first supported locale, <code>{ v.Supported[0] }</code>.</p>
+		}
+		<ul class="chips" aria-label="Supported locales">
+			for i, t := range v.Supported {
+				<li class={ templ.KV("on", v.Matched && i == v.Pick) }><code>{ t }</code></li>
+			}
+		</ul>
+		if len(v.PerTag) > 0 || len(v.Skipped) > 0 {
+			<div class="scroll">
+				<table class="rows matches">
+					<thead>
+						<tr>
+							<th scope="col">Desired, by q</th>
+							<th scope="col">Alone, it matches</th>
+							<th scope="col">Confidence</th>
+						</tr>
+					</thead>
+					<tbody>
+						for _, r := range v.PerTag {
+							<tr>
+								<th scope="row"><code>{ r.Desired }</code></th>
+								<td>
+									if r.Supported != "" {
+										<code>{ r.Supported }</code>
+									} else {
+										<span class="muted">none</span>
+									}
+								</td>
+								<td>{ r.Conf }</td>
+							</tr>
+							if r.Invalid != "" {
+								<tr class="under">
+									<td colspan="3" class="why">{ r.Invalid }</td>
+								</tr>
+							}
+						}
+						for _, s := range v.Skipped {
+							<tr>
+								<th scope="row"><code class="muted">{ s.Entry }</code></th>
+								<td colspan="2" class={ "why", templ.KV("ok", !s.IllFormed) }>
+									{ "Skipped: " + s.Reason }
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		} else {
+			<p class="sub muted">The header names no language.</p>
+		}
+	}
+}
