@@ -72,6 +72,17 @@ templ selectInput(key, value string, opts []option) {
 	}
 }
 
+templ usageInput(key, value string) {
+	@neo.SelectAttrs(neo.SelectOpts{Value: neo.Set(value)}, templ.Attributes{"data-k": key}) {
+		for _, u := range demo.Usages {
+			@neo.Option(neo.OptionOpts{Value: neo.Set(u)}) {
+				@neo.IconAttrs(usageIcons[u], templ.Attributes{"aria-hidden": "true"})
+				{ u }
+			}
+		}
+	}
+}
+
 templ segmented(key, value, label string, opts []option) {
 	@neo.ButtonGroupAttrs(neo.ButtonGroupOpts{
 		Value:     neo.Set(value),
@@ -720,7 +731,7 @@ templ preferPart() {
 			}
 		</div>
 		@field("Usage") {
-			@selectInput("usage", s["usage"], options(demo.Usages, ""))
+			@usageInput("usage", s["usage"])
 		}
 		@field("Locales") {
 			@textInput("locales", s["locales"], "Tags, separated by commas")

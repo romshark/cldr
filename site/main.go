@@ -32,6 +32,8 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/romshark/morpheus/neo"
+
 	"github.com/romshark/cldr/site/page"
 )
 
@@ -72,6 +74,14 @@ func generate(dir string, withWASM bool) error {
 	if err != nil {
 		return err
 	}
+	// [neo.Icon] inlines these SVGs. The page fetches them again unless the
+	// base matches --neo-icon-base in site.css.
+	icons, err := fs.Sub(static, "static/icons")
+	if err != nil {
+		return err
+	}
+	neo.SetIconFS(icons)
+	neo.SetIconBase("icons")
 	var b bytes.Buffer
 	err = page.Page(page.Data{Version: release, MorpheusVersion: morpheus}).
 		Render(context.Background(), &b)
@@ -91,7 +101,11 @@ func generate(dir string, withWASM bool) error {
 		if err != nil {
 			return err
 		}
-		return os.WriteFile(filepath.Join(dir, d.Name()), b, 0o644)
+		dst := filepath.Join(dir, strings.TrimPrefix(path, "static/"))
+		if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+			return err
+		}
+		return os.WriteFile(dst, b, 0o644)
 	})
 	if err != nil {
 		return err

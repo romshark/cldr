@@ -27,6 +27,7 @@ func TestGenerate(t *testing.T) {
 	for _, s := range []string{
 		"<code>go get github.com/romshark/cldr@" + release + "</code>",
 		"/releases/tag/" + release + `">` + release + "</a>",
+		`class="lucide lucide-ruler"`,
 	} {
 		test.RequireTrue(t, strings.Contains(html, s), s)
 	}
@@ -36,6 +37,7 @@ func TestGenerate(t *testing.T) {
 	for _, f := range []string{
 		"site.css", "site.js", "charts/summary.svg", "charts/summary-dark.svg",
 		"icons/chevrons-up-down.svg", "icons/plus.svg", "icons/minus.svg",
+		"icons/ruler.svg",
 	} {
 		_, err := os.Stat(filepath.Join(dir, f))
 		test.RequireNoErr(t, err, f)

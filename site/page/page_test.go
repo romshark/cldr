@@ -11,6 +11,7 @@ import (
 	"github.com/romshark/cldr/internal/test"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
+	"github.com/romshark/cldr/site/demo"
 )
 
 // TestAppendExample ensures that the calls of appendExample allocate as
@@ -35,6 +36,16 @@ func TestAppendExample(t *testing.T) {
 		test.RequireEqual(t, tc.allocs, testing.AllocsPerRun(100, tc.f), tc.name)
 	}
 	_ = s
+}
+
+// TestUsageIcons ensures that static/icons has an icon for each usage.
+func TestUsageIcons(t *testing.T) {
+	for _, u := range demo.Usages {
+		icon, ok := usageIcons[u]
+		test.RequireTrue(t, ok, u)
+		_, err := os.Stat(filepath.Join("..", "static", "icons", icon+".svg"))
+		test.RequireNoErr(t, err, u)
+	}
 }
 
 // TestBenchCharts ensures that bench/charts has both versions of each

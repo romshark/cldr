@@ -104,6 +104,33 @@ func options(values []string, empty string) []option {
 	return out
 }
 
+// usageIcons are the Lucide icons of [demo.Usages], in static/icons.
+var usageIcons = map[string]string{
+	"default":       "circle-dot",
+	"baromtrc":      "gauge",
+	"blood-glucose": "syringe",
+	"engine":        "cog",
+	"floor":         "house",
+	"fluid":         "glass-water",
+	"focal-length":  "camera",
+	"food":          "utensils",
+	"geograph":      "map",
+	"land":          "land-plot",
+	"media":         "film",
+	"oil":           "droplet",
+	"person":        "person-standing",
+	"person-age":    "cake",
+	"person-height": "ruler",
+	"rainfall":      "cloud-rain",
+	"road":          "route",
+	"snowfall":      "cloud-snow",
+	"vehicle":       "car",
+	"vehicle-fuel":  "fuel",
+	"visiblty":      "eye",
+	"weather":       "cloud-sun",
+	"wind":          "wind",
+}
+
 // preset encodes key-value pairs as the data-preset that site.js applies.
 func preset(kv ...string) string {
 	m := map[string]string{}
