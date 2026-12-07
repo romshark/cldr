@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="224" viewBox="0 0 840 224" role="img" aria-labelledby="title desc" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif' font-size="13">
 <title id="title">Time per operation of x/text, go-playground, romshark/cldr</title>
 <desc id="desc">A marker per library and row. Time per operation in ns: lower is faster.</desc>
-<rect x="439.5" y="13.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="439.5" y="13.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="454.0" y="18" dy="0.35em" fill="#191919">x/text</text>
 <path d="M526.9 12.0l6 6-6 6-6-6z" fill="#f47230" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="536.9" y="18" dy="0.35em" fill="#191919">go-playground</text>
@@ -23,27 +23,27 @@
 <text x="812.0" y="214.0" text-anchor="end" fill="#666666">Time per operation in ns: lower is faster</text>
 <text x="422.0" y="50.0" dy="0.35em" text-anchor="end" fill="#191919">Format 1234567.891 in English with 2 fraction digits</text>
 <line x1="468.1" y1="50.0" x2="639.5" y2="50.0" stroke="#c2c2c2"/>
-<rect x="635.0" y="45.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="635.0" y="45.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <path d="M471.0 39.5l6 6-6 6-6-6z" fill="#f47230" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="468.1" cy="54.5" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="422.0" y="78.0" dy="0.35em" text-anchor="end" fill="#191919">Format 1234567.891 in German with 2 fraction digits</text>
 <line x1="468.1" y1="78.0" x2="637.3" y2="78.0" stroke="#c2c2c2"/>
-<rect x="632.8" y="73.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="632.8" y="73.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <path d="M471.0 67.5l6 6-6 6-6-6z" fill="#f47230" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="468.1" cy="82.5" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="422.0" y="106.0" dy="0.35em" text-anchor="end" fill="#191919">Format 1234567.891 in Indian English with 2 fraction digits</text>
 <line x1="471.9" y1="106.0" x2="637.6" y2="106.0" stroke="#c2c2c2"/>
-<rect x="633.1" y="101.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="633.1" y="101.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <path d="M472.0 95.5l6 6-6 6-6-6z" fill="#f47230" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="471.9" cy="110.5" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="422.0" y="134.0" dy="0.35em" text-anchor="end" fill="#191919">Format 1234567.891 US dollars in English</text>
 <line x1="470.6" y1="134.0" x2="755.3" y2="134.0" stroke="#c2c2c2"/>
-<rect x="750.8" y="129.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="750.8" y="129.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <path d="M470.8 123.5l6 6-6 6-6-6z" fill="#f47230" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="470.6" cy="138.5" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="422.0" y="162.0" dy="0.35em" text-anchor="end" fill="#191919">Format 1234567.891 euros in German</text>
 <line x1="471.5" y1="162.0" x2="756.8" y2="162.0" stroke="#c2c2c2"/>
-<rect x="752.3" y="157.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="752.3" y="157.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <path d="M473.7 151.5l6 6-6 6-6-6z" fill="#f47230" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="471.5" cy="166.5" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 </svg>

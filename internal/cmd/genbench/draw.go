@@ -168,7 +168,7 @@ func marker(i int, x, y float64, th *theme) string {
 		th.series[i], th.surface)
 	switch i {
 	case 0:
-		return fmt.Sprintf(`<rect x="%.1f" y="%.1f" width="9" height="9" rx="1.5" %s/>`,
+		return fmt.Sprintf(`<rect x="%.1f" y="%.1f" width="9" height="9" %s/>`,
 			x-4.5, y-4.5, style)
 	case 1:
 		return fmt.Sprintf(`<path d="M%.1f %.1fl6 6-6 6-6-6z" %s/>`, x, y-6, style)

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="364" viewBox="0 0 840 364" role="img" aria-labelledby="title desc" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif' font-size="13">
 <title id="title">Time per operation of x/text, go-playground, romshark/cldr</title>
 <desc id="desc">A marker per library and row. Time per operation, log scale: lower is faster.</desc>
-<rect x="382.5" y="13.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="382.5" y="13.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="397.0" y="18" dy="0.35em" fill="#191919">x/text</text>
 <path d="M469.9 12.0l6 6-6 6-6-6z" fill="#f47230" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="479.9" y="18" dy="0.35em" fill="#191919">go-playground</text>
@@ -19,25 +19,25 @@
 <text x="812.0" y="354.0" text-anchor="end" fill="#666666">Time per operation, log scale: lower is faster</text>
 <text x="365.0" y="50.0" dy="0.35em" text-anchor="end" fill="#191919">Parse <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>en-US</tspan></text>
 <line x1="627.3" y1="50.0" x2="690.7" y2="50.0" stroke="#c2c2c2"/>
-<rect x="686.2" y="45.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="686.2" y="45.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="627.3" cy="50.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="365.0" y="78.0" dy="0.35em" text-anchor="end" fill="#191919">Parse an Accept-Language header of 5 languages</text>
 <line x1="716.3" y1="78.0" x2="808.7" y2="78.0" stroke="#c2c2c2"/>
-<rect x="804.2" y="73.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="804.2" y="73.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="716.3" cy="78.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="365.0" y="106.0" dy="0.35em" text-anchor="end" fill="#191919">Cardinal plural category of 11 in Arabic</text>
 <line x1="416.2" y1="106.0" x2="519.4" y2="106.0" stroke="#c2c2c2"/>
-<rect x="514.9" y="101.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="514.9" y="101.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <path d="M450.0 100.0l6 6-6 6-6-6z" fill="#f47230" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="416.2" cy="106.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="365.0" y="134.0" dy="0.35em" text-anchor="end" fill="#191919">Format 1234567.891 in German with 2 fraction digits</text>
 <line x1="611.6" y1="134.0" x2="729.5" y2="134.0" stroke="#c2c2c2"/>
-<rect x="725.0" y="129.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="725.0" y="129.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <path d="M617.2 123.5l6 6-6 6-6-6z" fill="#f47230" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="611.6" cy="138.5" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="365.0" y="162.0" dy="0.35em" text-anchor="end" fill="#191919">Format 1234567.891 euros in German</text>
 <line x1="618.2" y1="162.0" x2="758.8" y2="162.0" stroke="#c2c2c2"/>
-<rect x="754.3" y="157.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="754.3" y="157.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <path d="M622.2 151.5l6 6-6 6-6-6z" fill="#f47230" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="618.2" cy="166.5" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="365.0" y="190.0" dy="0.35em" text-anchor="end" fill="#191919">Format a date in the full date format of German</text>
@@ -50,14 +50,14 @@
 <circle cx="601.5" cy="218.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="365.0" y="246.0" dy="0.35em" text-anchor="end" fill="#191919">Name <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>fr-BE</tspan> in English</text>
 <line x1="626.7" y1="246.0" x2="696.9" y2="246.0" stroke="#c2c2c2"/>
-<rect x="692.4" y="241.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="692.4" y="241.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="626.7" cy="246.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="365.0" y="274.0" dy="0.35em" text-anchor="end" fill="#191919">Name <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>de-CH</tspan> in itself</text>
 <line x1="603.8" y1="274.0" x2="676.6" y2="274.0" stroke="#c2c2c2"/>
-<rect x="672.1" y="269.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="672.1" y="269.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="603.8" cy="274.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="365.0" y="302.0" dy="0.35em" text-anchor="end" fill="#191919">Compare <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>Müller</tspan> and <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>Mueller</tspan> in German</text>
 <line x1="626.7" y1="302.0" x2="672.1" y2="302.0" stroke="#c2c2c2"/>
-<rect x="667.6" y="297.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="667.6" y="297.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="626.7" cy="302.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 </svg>

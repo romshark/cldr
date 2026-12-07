@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="476" viewBox="0 0 840 476" role="img" aria-labelledby="title desc" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif' font-size="13">
 <title id="title">Time per operation of x/text, romshark/cldr</title>
 <desc id="desc">A marker per library and row. Time per operation in ns: lower is faster.</desc>
-<rect x="346.5" y="13.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="346.5" y="13.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="361.0" y="18" dy="0.35em" fill="#191919">x/text</text>
 <circle cx="433.9" cy="18.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="443.9" y="18" dy="0.35em" fill="#191919">romshark/cldr</text>
@@ -21,58 +21,58 @@
 <text x="812.0" y="466.0" text-anchor="end" fill="#666666">Time per operation in ns: lower is faster</text>
 <text x="329.0" y="50.0" dy="0.35em" text-anchor="end" fill="#191919">Parse <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>en</tspan></text>
 <line x1="367.6" y1="50.0" x2="397.4" y2="50.0" stroke="#c2c2c2"/>
-<rect x="392.9" y="45.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="392.9" y="45.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="367.6" cy="50.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="329.0" y="78.0" dy="0.35em" text-anchor="end" fill="#191919">Parse <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>en-US</tspan></text>
 <line x1="369.2" y1="78.0" x2="411.8" y2="78.0" stroke="#c2c2c2"/>
-<rect x="407.3" y="73.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="407.3" y="73.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="369.2" cy="78.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="329.0" y="106.0" dy="0.35em" text-anchor="end" fill="#191919">Parse <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>pt-BR</tspan></text>
 <line x1="369.4" y1="106.0" x2="410.7" y2="106.0" stroke="#c2c2c2"/>
-<rect x="406.2" y="101.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="406.2" y="101.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="369.4" cy="106.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="329.0" y="134.0" dy="0.35em" text-anchor="end" fill="#191919">Parse <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>es-419</tspan></text>
 <line x1="372.8" y1="134.0" x2="426.6" y2="134.0" stroke="#c2c2c2"/>
-<rect x="422.1" y="129.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="422.1" y="129.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="372.8" cy="134.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="329.0" y="162.0" dy="0.35em" text-anchor="end" fill="#191919">Parse <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>zh-Hant-TW</tspan></text>
 <line x1="378.0" y1="162.0" x2="426.3" y2="162.0" stroke="#c2c2c2"/>
-<rect x="421.8" y="157.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="421.8" y="157.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="378.0" cy="162.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="329.0" y="190.0" dy="0.35em" text-anchor="end" fill="#191919">Parse <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>en-us</tspan></text>
 <line x1="375.5" y1="190.0" x2="415.1" y2="190.0" stroke="#c2c2c2"/>
-<rect x="410.6" y="185.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="410.6" y="185.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="375.5" cy="190.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="329.0" y="218.0" dy="0.35em" text-anchor="end" fill="#191919">Parse <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>en_US</tspan></text>
 <line x1="369.7" y1="218.0" x2="413.6" y2="218.0" stroke="#c2c2c2"/>
-<rect x="409.1" y="213.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="409.1" y="213.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="369.7" cy="218.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="329.0" y="246.0" dy="0.35em" text-anchor="end" fill="#191919">Parse an Accept-Language header of 1 language</text>
 <line x1="362.2" y1="246.0" x2="417.9" y2="246.0" stroke="#c2c2c2"/>
-<rect x="413.4" y="241.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="413.4" y="241.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="362.2" cy="246.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="329.0" y="274.0" dy="0.35em" text-anchor="end" fill="#191919">Parse an Accept-Language header of 2 languages</text>
 <line x1="383.9" y1="274.0" x2="511.3" y2="274.0" stroke="#c2c2c2"/>
-<rect x="506.8" y="269.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="506.8" y="269.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="383.9" cy="274.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="329.0" y="302.0" dy="0.35em" text-anchor="end" fill="#191919">Parse an Accept-Language header of 5 languages</text>
 <line x1="445.8" y1="302.0" x2="787.8" y2="302.0" stroke="#c2c2c2"/>
-<rect x="783.3" y="297.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="783.3" y="297.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="445.8" cy="302.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="329.0" y="330.0" dy="0.35em" text-anchor="end" fill="#191919">Match <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>de</tspan> to 20 locales</text>
 <line x1="361.8" y1="330.0" x2="370.8" y2="330.0" stroke="#c2c2c2"/>
-<rect x="366.3" y="321.0" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="366.3" y="321.0" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="361.8" cy="334.5" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="329.0" y="358.0" dy="0.35em" text-anchor="end" fill="#191919">Match <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>de-CH</tspan> to 20 locales</text>
 <line x1="362.5" y1="358.0" x2="427.4" y2="358.0" stroke="#c2c2c2"/>
-<rect x="422.9" y="353.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="422.9" y="353.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="362.5" cy="358.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="329.0" y="386.0" dy="0.35em" text-anchor="end" fill="#191919">Match <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>es-419, es</tspan> to 20 locales</text>
 <line x1="379.5" y1="386.0" x2="391.8" y2="386.0" stroke="#c2c2c2"/>
-<rect x="387.3" y="381.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="387.3" y="381.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="379.5" cy="386.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="329.0" y="414.0" dy="0.35em" text-anchor="end" fill="#191919">Match <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>sv-SE, sv, en-US, en</tspan> to 20 locales</text>
 <line x1="385.8" y1="414.0" x2="440.9" y2="414.0" stroke="#c2c2c2"/>
-<rect x="436.4" y="409.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="436.4" y="409.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="385.8" cy="414.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 </svg>

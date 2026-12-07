@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="364" viewBox="0 0 840 364" role="img" aria-labelledby="title desc" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif' font-size="13">
 <title id="title">Time per operation of x/text, romshark/cldr</title>
 <desc id="desc">A marker per library and row. Time per operation in ns: lower is faster.</desc>
-<rect x="439.5" y="13.5" width="9" height="9" rx="1.5" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
+<rect x="439.5" y="13.5" width="9" height="9" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <text x="454.0" y="18" dy="0.35em" fill="#efefef">x/text</text>
 <circle cx="526.9" cy="18.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <text x="536.9" y="18" dy="0.35em" fill="#efefef">romshark/cldr</text>
@@ -19,42 +19,42 @@
 <text x="812.0" y="354.0" text-anchor="end" fill="#9c9c9c">Time per operation in ns: lower is faster</text>
 <text x="422.0" y="50.0" dy="0.35em" text-anchor="end" fill="#efefef">Compare <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>apple</tspan> and <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>Apple</tspan> in English</text>
 <line x1="512.4" y1="50.0" x2="637.4" y2="50.0" stroke="#474747"/>
-<rect x="632.9" y="45.5" width="9" height="9" rx="1.5" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
+<rect x="632.9" y="45.5" width="9" height="9" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <circle cx="512.4" cy="50.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <text x="422.0" y="78.0" dy="0.35em" text-anchor="end" fill="#efefef">Compare <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>Müller</tspan> and <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>Mueller</tspan> in German</text>
 <line x1="485.9" y1="78.0" x2="537.3" y2="78.0" stroke="#474747"/>
-<rect x="532.8" y="73.5" width="9" height="9" rx="1.5" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
+<rect x="532.8" y="73.5" width="9" height="9" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <circle cx="485.9" cy="78.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <text x="422.0" y="106.0" dy="0.35em" text-anchor="end" fill="#efefef">Compare <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>がっこう</tspan> and <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>カタカナ</tspan> in Japanese</text>
 <line x1="485.2" y1="106.0" x2="700.7" y2="106.0" stroke="#474747"/>
-<rect x="696.2" y="101.5" width="9" height="9" rx="1.5" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
+<rect x="696.2" y="101.5" width="9" height="9" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <circle cx="485.2" cy="106.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <text x="422.0" y="134.0" dy="0.35em" text-anchor="end" fill="#efefef">Compare <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>中文</tspan> and <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>漢字</tspan> in Chinese</text>
 <line x1="456.3" y1="134.0" x2="461.2" y2="134.0" stroke="#474747"/>
-<rect x="451.8" y="125.0" width="9" height="9" rx="1.5" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
+<rect x="451.8" y="125.0" width="9" height="9" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <circle cx="461.2" cy="138.5" r="5" fill="#00a888" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <text x="422.0" y="162.0" dy="0.35em" text-anchor="end" fill="#efefef">Compare <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>The quick brown fox jumps</tspan> and <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>…jumped</tspan> in English</text>
 <line x1="479.2" y1="162.0" x2="806.0" y2="162.0" stroke="#474747"/>
-<rect x="801.5" y="157.5" width="9" height="9" rx="1.5" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
+<rect x="801.5" y="157.5" width="9" height="9" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <circle cx="479.2" cy="162.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <text x="422.0" y="190.0" dy="0.35em" text-anchor="end" fill="#efefef">Sort key of <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>apple</tspan> in English</text>
 <line x1="516.5" y1="190.0" x2="559.5" y2="190.0" stroke="#474747"/>
-<rect x="555.0" y="185.5" width="9" height="9" rx="1.5" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
+<rect x="555.0" y="185.5" width="9" height="9" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <circle cx="516.5" cy="190.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <text x="422.0" y="218.0" dy="0.35em" text-anchor="end" fill="#efefef">Sort key of <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>Müller</tspan> in German</text>
 <line x1="539.2" y1="218.0" x2="627.4" y2="218.0" stroke="#474747"/>
-<rect x="622.9" y="213.5" width="9" height="9" rx="1.5" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
+<rect x="622.9" y="213.5" width="9" height="9" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <circle cx="539.2" cy="218.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <text x="422.0" y="246.0" dy="0.35em" text-anchor="end" fill="#efefef">Sort key of <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>がっこう</tspan> in Japanese</text>
 <line x1="527.9" y1="246.0" x2="713.1" y2="246.0" stroke="#474747"/>
-<rect x="708.6" y="241.5" width="9" height="9" rx="1.5" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
+<rect x="708.6" y="241.5" width="9" height="9" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <circle cx="527.9" cy="246.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <text x="422.0" y="274.0" dy="0.35em" text-anchor="end" fill="#efefef">Sort key of <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>中文</tspan> in Chinese</text>
 <line x1="473.0" y1="274.0" x2="487.3" y2="274.0" stroke="#474747"/>
-<rect x="468.5" y="269.5" width="9" height="9" rx="1.5" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
+<rect x="468.5" y="269.5" width="9" height="9" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <circle cx="487.3" cy="274.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <text x="422.0" y="302.0" dy="0.35em" text-anchor="end" fill="#efefef">Sort key of <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>The quick brown fox jumps</tspan> in English</text>
 <line x1="721.9" y1="302.0" x2="772.0" y2="302.0" stroke="#474747"/>
-<rect x="767.5" y="297.5" width="9" height="9" rx="1.5" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
+<rect x="767.5" y="297.5" width="9" height="9" fill="#338ced" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 <circle cx="721.9" cy="302.0" r="5" fill="#00a888" stroke="#0d1117" stroke-width="4" paint-order="stroke"/>
 </svg>

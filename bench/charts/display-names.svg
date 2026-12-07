@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="224" viewBox="0 0 840 224" role="img" aria-labelledby="title desc" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif' font-size="13">
 <title id="title">Time per operation of x/text, romshark/cldr</title>
 <desc id="desc">A marker per library and row. Time per operation in ns: lower is faster.</desc>
-<rect x="171.5" y="13.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="171.5" y="13.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="186.0" y="18" dy="0.35em" fill="#191919">x/text</text>
 <circle cx="258.9" cy="18.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="268.9" y="18" dy="0.35em" fill="#191919">romshark/cldr</text>
@@ -19,22 +19,22 @@
 <text x="812.0" y="214.0" text-anchor="end" fill="#666666">Time per operation in ns: lower is faster</text>
 <text x="154.0" y="50.0" dy="0.35em" text-anchor="end" fill="#191919">Name <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>de</tspan> in English</text>
 <line x1="198.2" y1="50.0" x2="326.9" y2="50.0" stroke="#c2c2c2"/>
-<rect x="322.4" y="45.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="322.4" y="45.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="198.2" cy="50.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="154.0" y="78.0" dy="0.35em" text-anchor="end" fill="#191919">Name <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>de-CH</tspan> in English</text>
 <line x1="227.7" y1="78.0" x2="321.2" y2="78.0" stroke="#c2c2c2"/>
-<rect x="316.7" y="73.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="316.7" y="73.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="227.7" cy="78.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="154.0" y="106.0" dy="0.35em" text-anchor="end" fill="#191919">Name <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>fr-BE</tspan> in English</text>
 <line x1="334.7" y1="106.0" x2="677.2" y2="106.0" stroke="#c2c2c2"/>
-<rect x="672.7" y="101.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="672.7" y="101.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="334.7" cy="106.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="154.0" y="134.0" dy="0.35em" text-anchor="end" fill="#191919">Name <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>de</tspan> in itself</text>
 <line x1="230.7" y1="134.0" x2="370.2" y2="134.0" stroke="#c2c2c2"/>
-<rect x="365.7" y="129.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="365.7" y="129.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="230.7" cy="134.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <text x="154.0" y="162.0" dy="0.35em" text-anchor="end" fill="#191919">Name <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>de-CH</tspan> in itself</text>
 <line x1="284.1" y1="162.0" x2="536.7" y2="162.0" stroke="#c2c2c2"/>
-<rect x="532.2" y="157.5" width="9" height="9" rx="1.5" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
+<rect x="532.2" y="157.5" width="9" height="9" fill="#257de0" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 <circle cx="284.1" cy="162.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="4" paint-order="stroke"/>
 </svg>
