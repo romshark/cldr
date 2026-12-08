@@ -63,6 +63,8 @@ var demos = []Demo{
 	codesDemo,
 	quoteDemo,
 	collateDemo,
+	translitDemo,
+	translitRulesDemo,
 }
 
 // All returns the demos in page order.

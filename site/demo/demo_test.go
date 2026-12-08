@@ -2,6 +2,7 @@ package demo
 
 import (
 	"context"
+	"html"
 	"slices"
 	"strings"
 	"testing"
@@ -126,11 +127,44 @@ func TestRenderJSON(t *testing.T) {
 			`<li><b>1</b>z</li><li><b>2</b>ö</li>`,
 		},
 		{"ledger", `{"tags":"en, de","prefer":"de-AT, en;q=0.5"}`, `class="pref"`},
+		{
+			"translit", `{"id":"Greek-Latin","text":"Αθήνα"}`,
+			`t.Apply(&#34;Αθήνα&#34;)<span class="ret"> // Athḗna`,
+		},
+		// A compound ID lists its steps, and a global filter none.
+		{"translit", `{"id":"Any-Latin; Lower","text":"Αθήνα"}`, `<td>athḗna</td>`},
+		{"translit", `{"id":"Greek-Klingon"}`, `translit: unknown ID`},
+		{
+			"translitrules", `{"rules":"a > b;","text":"cat"}`,
+			"translit.Compile(`a &gt; b;`)",
+		},
+		{"translitrules", `{"rules":"a > b;","text":"cat"}`, "// cbt"},
+		{"translitrules", `{"rules":"a {"}`, `class="err"`},
 	} {
 		var b strings.Builder
 		test.RequireNoErr(t, RenderJSON(&b, tc.id, tc.state), tc.id, tc.state)
 		test.RequireTrue(t, strings.Contains(b.String(), tc.contains),
 			tc.id, tc.state, b.String())
+	}
+}
+
+// TestTranslitPresets ensures that each of TranslitPresets and
+// TranslitRulePresets changes its text.
+func TestTranslitPresets(t *testing.T) {
+	f := func(t *testing.T, d Demo, s State, label, text string) {
+		t.Helper()
+		var b strings.Builder
+		test.RequireNoErr(t, d.Render(s).Render(context.Background(), &b), label)
+		out := b.String()
+		test.RequireFalse(t, strings.Contains(out, `class="err"`), label)
+		same := `<span class="ret"> // ` + html.EscapeString(text) + "<"
+		test.RequireFalse(t, strings.Contains(out, same), label)
+	}
+	for _, p := range TranslitPresets {
+		f(t, translitDemo, State{"id": p.ID, "text": p.Text}, p.Label, p.Text)
+	}
+	for _, p := range TranslitRulePresets {
+		f(t, translitRulesDemo, State{"rules": p.Rules, "text": p.Text}, p.Label, p.Text)
 	}
 }
 
