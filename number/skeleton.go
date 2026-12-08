@@ -11,15 +11,30 @@ import (
 	"unicode/utf8"
 
 	"github.com/romshark/cldr/currency"
+	"github.com/romshark/cldr/internal/currencyhook"
 	"github.com/romshark/cldr/internal/numskel"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/plural"
 )
 
-// ErrUnit is wrapped by the errors of [Skeleton] for skeletons that name a unit.
-var ErrUnit = errors.New("names a unit")
+var (
+	// ErrSyntax is wrapped by the errors of [Skeleton] for skeletons that ICU
+	// rejects or fails to format by.
+	ErrSyntax = numskel.ErrSyntax
+	// ErrUnsupported is wrapped by the errors of [Skeleton] for skeletons that
+	// it doesn't support, which ICU may.
+	ErrUnsupported = errors.New("unsupported")
+	// ErrUnit is wrapped by the errors of [Skeleton] for skeletons that name a unit.
+	ErrUnit = errors.New("names a unit")
+)
 
-var errUnsupported = errors.New("unsupported")
+var (
+	errUsage    = fmt.Errorf("%w: usage without a unit", ErrUnsupported)
+	errRounding = fmt.Errorf("%w: rounding-mode-unnecessary", ErrUnsupported)
+	errCurrency = fmt.Errorf("%w: unknown currency", ErrUnsupported)
+	errScale    = fmt.Errorf("%w: scale of more than %d digits",
+		ErrUnsupported, precisionDigits)
+)
 
 // Skeleton returns the format of the locale that tag identifies by the
 // [number skeleton] s, as ICU's NumberFormatter formats it:
@@ -32,46 +47,89 @@ var errUnsupported = errors.New("unsupported")
 //
 // For a skeleton that names its unit, Skeleton returns the format of the numbers
 // alone, with an error that wraps [ErrUnit], and leaves the unit to
-// [github.com/romshark/cldr/unit.Skeleton]. Units of measure name theirs, and so do
-// currencies with unit-width-full-name, and percent and permille with
-// unit-width-full-name or in compact notation.
+// [github.com/romshark/cldr/unit.Skeleton]. Units of measure name theirs, with or
+// without a usage, and so do currencies with unit-width-full-name, and percent and
+// permille with unit-width-full-name or in compact notation.
 //
-// Skeleton doesn't support rounding-mode-unnecessary or currencies that
-// [currency.Parse] rejects, nor usage, which [github.com/romshark/cldr/unit.Skeleton]
-// supports. [Format.WithFractionDigits] and [Format.WithGrouping] don't change
-// its formats.
+// Skeleton doesn't support rounding-mode-unnecessary, currencies that
+// [currency.Parse] rejects, or a usage without a unit of measure.
+// [Format.WithFractionDigits] and [Format.WithGrouping] don't change its formats.
 //
 // [number skeleton]: https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html
 func Skeleton(tag locale.Tag, s string) (Format, error) {
 	sk, err := numskel.Parse(s)
 	if err == nil {
 		var f Format
-		if f, err = newSkeleton(tag, &sk); err == nil || errors.Is(err, ErrUnit) {
-			return f, wrapSkeleton(s, err)
+		if f, err = newSkeleton(tag, &sk); err == nil {
+			return f, nil
+		}
+		if errors.Is(err, ErrUnit) {
+			return f, SkeletonError{s, err}
 		}
 	}
-	return Format{}, wrapSkeleton(s, err)
+	return Format{}, SkeletonError{s, err}
 }
 
-func wrapSkeleton(s string, err error) error {
-	if err == nil {
-		return nil
+// ValidateSkeleton returns the error of [Skeleton] for s, unless it wraps
+// [ErrUnit], without making a format. The error doesn't depend on the locale.
+//
+// To avoid allocating the error, use [SkeletonValidityError].
+func ValidateSkeleton(s string) error {
+	if err := SkeletonValidityError(s); !err.IsZero() {
+		return err
 	}
-	return &skeletonError{s, err}
+	return nil
 }
 
-// skeletonError is an error of [Skeleton] for the skeleton s.
-// Unlike [fmt.Errorf], it formats its message only when asked.
-type skeletonError struct {
-	s   string
-	err error
+// SkeletonValidityError is like [ValidateSkeleton], but doesn't allocate the error.
+// It returns the zero [SkeletonError] if s is valid:
+//
+//	if err := number.SkeletonValidityError(s); !err.IsZero() {
+//		fmt.Println(err) // number: skeleton "currency/EU": invalid skeleton
+//	}
+//
+// Don't return it as an error without checking [SkeletonError.IsZero],
+// since its zero value isn't nil:
+//
+//	func check(s string) error {
+//		return number.SkeletonValidityError(s) // Wrong: never nil, even if s is valid.
+//	}
+func SkeletonValidityError(s string) SkeletonError {
+	sk, err := numskel.Parse(s)
+	if err == nil {
+		_, err = validate(&sk)
+	}
+	if err == nil && sk.Scale != "" {
+		_, err = parseScale(sk.Scale)
+	}
+	if err != nil {
+		return SkeletonError{s, err}
+	}
+	return SkeletonError{}
 }
 
-func (e *skeletonError) Error() string {
-	return fmt.Sprintf("number: skeleton %q: %v", e.s, e.err)
+// SkeletonError is the error of [Skeleton] and [SkeletonValidityError].
+// Zero value means that the skeleton is valid.
+type SkeletonError struct {
+	input string
+	err   error
 }
 
-func (e *skeletonError) Unwrap() error { return e.err }
+// IsZero reports whether e is zero, which means that the skeleton is valid.
+func (e SkeletonError) IsZero() bool { return e.err == nil }
+
+// Error constructs and returns the message of e.
+func (e SkeletonError) Error() string {
+	if e.IsZero() {
+		return "number: valid skeleton"
+	}
+	return fmt.Sprintf("number: skeleton %q: %v", e.input, e.err)
+}
+
+// Unwrap returns the reason of e, which is or wraps [ErrSyntax], [ErrUnsupported]
+// or, from [Skeleton], [ErrUnit]. Unlike errors.Is(e, ErrUnsupported),
+// errors.Is(e.Unwrap(), ErrUnsupported) doesn't allocate.
+func (e SkeletonError) Unwrap() error { return e.err }
 
 // skeletonAppender is [*skeletonFormat]. An interface, unlike a pointer, keeps the
 // code and types of skeletons out of programs that call neither [Skeleton] nor
@@ -156,16 +214,61 @@ type affixes struct {
 	noBody         bool
 }
 
+// validated holds what [validate] looks up for [newSkeleton].
+type validated struct {
+	system string // The numbering system, if any, and its digit zero.
+	zero   rune
+	code   currency.Code
+}
+
+// validate checks sk as [newSkeleton] does, except for [ErrUnit] and the scale,
+// which [parseScale] checks.
+func validate(sk *numskel.Skeleton) (v validated, err error) {
+	var ok bool
+	if sk.NumberingSystem != "" {
+		v.system, v.zero, ok = numberingSystemNamed(sk.NumberingSystem)
+		if !ok || v.zero == 0 {
+			return v, ErrSyntax
+		}
+	}
+	if sk.Usage != "" && sk.Unit != numskel.MeasureUnit {
+		return v, errUsage
+	}
+	if sk.RoundingMode == numskel.Unnecessary {
+		return v, errRounding
+	}
+	if sk.Unit == numskel.Currency {
+		if v.code, ok = parseCurrency(sk.Currency); !ok {
+			return v, errCurrency
+		}
+	}
+	return v, nil
+}
+
+// parseCurrency is [currency.Parse] without its error.
+func parseCurrency(s string) (currency.Code, bool) {
+	return currencyhook.Parse.(func(string) (currency.Code, bool))(s)
+}
+
+// parseScale returns the multiplier of scale/s.
+func parseScale(s string) (quantity, error) {
+	m := parseQuantity(s)
+	if m.n > precisionDigits {
+		return m, errScale
+	}
+	return m, nil
+}
+
 // newSkeleton is [Skeleton] for the parsed skeleton sk.
 func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
+	v, err := validate(sk)
+	if err != nil {
+		return Format{}, err
+	}
 	var i int
 	var zero rune
 	if sk.NumberingSystem != "" {
-		name, z, ok := numberingSystemNamed(sk.NumberingSystem)
-		if !ok || z == 0 {
-			return Format{}, numskel.ErrSyntax
-		}
-		i, zero = lookupSystem(tag, name, z)
+		i, zero = lookupSystem(tag, v.system, v.zero)
 	} else {
 		i, zero = lookup(tag)
 	}
@@ -175,12 +278,6 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 	}
 	syms := &skeletonSymbols[data.symbols]
 
-	if sk.Usage != "" {
-		return Format{}, fmt.Errorf("%w: usage", errUnsupported)
-	}
-	if sk.RoundingMode == numskel.Unnecessary {
-		return Format{}, fmt.Errorf("%w: rounding-mode-unnecessary", errUnsupported)
-	}
 	compact := sk.Notation == numskel.CompactShort || sk.Notation == numskel.CompactLong
 	isCurrency := sk.Unit == numskel.Currency
 	isPercent := sk.Unit == numskel.Percent || sk.Unit == numskel.Permille
@@ -188,13 +285,7 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 	// As in ICU, a percent or permille with full names or in compact notation
 	// is a unit of measure, with the decimal pattern.
 	isUnit := sk.Unit == numskel.MeasureUnit || isPercent && (fullName || compact)
-	var code currency.Code
-	if isCurrency {
-		var err error
-		if code, err = currency.Parse(strings.ToUpper(sk.Currency)); err != nil {
-			return Format{}, fmt.Errorf("%w: currency %s", errUnsupported, sk.Currency)
-		}
-	}
+	code := v.code
 
 	pair := &skeletonPair{
 		x: skeletonFormat{
@@ -263,9 +354,9 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 	}
 
 	if sk.Scale != "" {
-		m := parseQuantity(sk.Scale)
-		if m.n > precisionDigits {
-			return Format{}, fmt.Errorf("%w: scale %s", errUnsupported, sk.Scale)
+		m, err := parseScale(sk.Scale)
+		if err != nil {
+			return Format{}, err
 		}
 		if m.n == 1 && m.digits[0] == '1' && !m.neg {
 			x.scale = m.point - 1
@@ -342,7 +433,7 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 			f.symbol = code.Symbol(tag)
 		}
 	}
-	if isUnit || isCurrency && fullName {
+	if sk.NamesUnit() {
 		return f, ErrUnit
 	}
 	return f, nil
@@ -1043,15 +1134,20 @@ func (q *quantity) set(d *decimal) {
 // parseQuantity parses the decimal number s, such as -1.5E3, which numskel has checked.
 func parseQuantity(s string) quantity {
 	var q quantity
-	s = strings.ToUpper(s)
 	if s[0] == '+' || s[0] == '-' {
 		q.neg = s[0] == '-'
 		s = s[1:]
 	}
-	mantissa, exponent, _ := strings.Cut(s, "E")
+	mantissa, exponent, _ := numskel.CutExponent(s)
 	integer, fraction, _ := strings.Cut(mantissa, ".")
-	digits := strings.TrimLeft(integer+fraction, "0")
-	q.point = len(digits) - len(fraction)
+	// As strings.TrimLeft(integer+fraction, "0").
+	integer = strings.TrimLeft(integer, "0")
+	q.point = len(integer)
+	if integer == "" {
+		digits := strings.TrimLeft(fraction, "0")
+		q.point = len(digits) - len(fraction)
+		fraction = digits
+	}
 	e := 0
 	if exponent != "" {
 		sign := 1
@@ -1067,12 +1163,13 @@ func parseQuantity(s string) quantity {
 		e *= sign
 	}
 	q.point += e
-	if len(digits) > len(q.digits) {
+	if n := len(integer) + len(fraction); n > len(q.digits) {
 		// More digits than a scale may have, which the caller rejects.
-		q.n = len(digits)
+		q.n = n
 		return q
 	}
-	q.n = copy(q.digits[:], digits)
+	q.n = copy(q.digits[:], integer)
+	q.n += copy(q.digits[q.n:], fraction)
 	q.trim()
 	return q
 }

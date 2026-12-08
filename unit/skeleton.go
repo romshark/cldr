@@ -6,6 +6,7 @@ import (
 	"slices"
 	"sort"
 	"strings"
+	"unsafe"
 
 	"github.com/romshark/cldr/internal/numskel"
 	"github.com/romshark/cldr/locale"
@@ -53,6 +54,10 @@ import (
 // per-measure-unit, and fails for units whose base units cancel out, such as
 // milligram-ofglucose-per-deciliter. Skeleton doesn't support usage with scale.
 //
+// Its errors wrap [number.ErrSyntax] or [number.ErrUnsupported], as those of
+// number.Skeleton do. Units by identifier that [Parse] doesn't know,
+// such as unit/foot-and-inch, are unsupported, since ICU knows more.
+//
 // [number skeleton]: https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html
 // [unit preferences]: https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Preferences
 func Skeleton(tag locale.Tag, s string) (Format, error) {
@@ -64,7 +69,8 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 		return Format{num: num}, nil
 	}
 	if !errors.Is(err, number.ErrUnit) {
-		return Format{}, err
+		// The reason of the number.SkeletonError, with the prefix of this package.
+		return Format{}, SkeletonError{s, errors.Unwrap(err)}
 	}
 	// number.Skeleton parsed s, and its currency, if any.
 	sk, _ := numskel.Parse(s)
@@ -74,7 +80,7 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 	} else {
 		u, err := skeletonUnit(&sk)
 		if err != nil {
-			return Format{}, fmt.Errorf("unit: skeleton %q: %w", s, err)
+			return Format{}, SkeletonError{s, err}
 		}
 		width := long
 		switch sk.UnitWidth {
@@ -89,12 +95,80 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 	if sk.Notation == numskel.CompactShort || sk.Notation == numskel.CompactLong {
 		plain, err := number.Skeleton(tag, withoutCompact(s, &sk))
 		if err != nil && !errors.Is(err, number.ErrUnit) {
-			return Format{}, err
+			return Format{}, SkeletonError{s, err}
 		}
 		f.plain = &plain
 	}
 	return f, nil
 }
+
+// ValidateSkeleton returns an error if [Skeleton] fails for s, which doesn't
+// depend on the locale, without making a format. The error wraps
+// [number.ErrSyntax] or [number.ErrUnsupported], as that of Skeleton does.
+//
+// To avoid allocating the error, use [SkeletonValidityError].
+func ValidateSkeleton(s string) error {
+	if err := SkeletonValidityError(s); !err.IsZero() {
+		return err
+	}
+	return nil
+}
+
+// SkeletonValidityError is like [ValidateSkeleton], but doesn't allocate the error.
+// It returns the zero [SkeletonError] if s is valid:
+//
+//	if err := unit.SkeletonValidityError(s); !err.IsZero() {
+//		fmt.Println(err) // unit: skeleton "unit/xyz": unsupported: unknown unit
+//	}
+//
+// Don't return it as an error without checking [SkeletonError.IsZero],
+// since its zero value isn't nil:
+//
+//	func check(s string) error {
+//		return unit.SkeletonValidityError(s) // Wrong: never nil, even if s is valid.
+//	}
+func SkeletonValidityError(s string) SkeletonError {
+	sk, err := numskel.Parse(s)
+	if err == nil && sk.Usage != "" {
+		if _, err := checkUsage(&sk); err != nil {
+			return SkeletonError{s, err}
+		}
+	}
+	if err := number.SkeletonValidityError(s); !err.IsZero() {
+		return SkeletonError{s, err.Unwrap()}
+	}
+	// Skeleton looks up the units that number.Skeleton leaves to it,
+	// which checkUsage has done for those with a usage.
+	if sk.NamesUnit() && sk.Unit != numskel.Currency && sk.Usage == "" {
+		if _, err := skeletonUnit(&sk); err != nil {
+			return SkeletonError{s, err}
+		}
+	}
+	return SkeletonError{}
+}
+
+// SkeletonError is the error of [Skeleton] and [SkeletonValidityError].
+// Zero value means that the skeleton is valid.
+type SkeletonError struct {
+	input string
+	err   error
+}
+
+// IsZero reports whether e is zero, which means that the skeleton is valid.
+func (e SkeletonError) IsZero() bool { return e.err == nil }
+
+// Error constructs and returns the message of e.
+func (e SkeletonError) Error() string {
+	if e.IsZero() {
+		return "unit: valid skeleton"
+	}
+	return fmt.Sprintf("unit: skeleton %q: %v", e.input, e.err)
+}
+
+// Unwrap returns the reason of e, which is or wraps [number.ErrSyntax] or
+// [number.ErrUnsupported]. Unlike errors.Is(e, number.ErrUnsupported),
+// errors.Is(e.Unwrap(), number.ErrUnsupported) doesn't allocate.
+func (e SkeletonError) Unwrap() error { return e.err }
 
 // withoutCompact returns the skeleton s, parsed as sk, in simple notation, keeping
 // the default precision of compact notation.
@@ -112,6 +186,17 @@ func withoutCompact(s string, sk *numskel.Skeleton) string {
 	return strings.Join(fields, " ")
 }
 
+var (
+	// errInvalidUnit is the error of a unit of measure that ICU doesn't know either.
+	errInvalidUnit = fmt.Errorf("%w: %w", number.ErrSyntax, errUnknown)
+	// errUnsupportedUnit is the error of a unit that ICU may know,
+	// such as foot-and-inch.
+	errUnsupportedUnit = fmt.Errorf("%w: %w", number.ErrUnsupported, errUnknown)
+)
+
+// skeletonUnit returns the unit of sk. Units of measure, and those per them,
+// that [Parse] doesn't know are invalid, as in ICU. Other units that it doesn't
+// know are unsupported, since ICU knows more.
 func skeletonUnit(sk *numskel.Skeleton) (Unit, error) {
 	var id string
 	switch {
@@ -124,14 +209,28 @@ func skeletonUnit(sk *numskel.Skeleton) (Unit, error) {
 	default:
 		id = subtype(sk.MeasureUnit)
 	}
-	if sk.PerUnit != "" {
-		id += "-per-" + subtype(sk.PerUnit)
+	u, ok := parse(id)
+	switch {
+	case !ok && !sk.Identifier:
+		return Unit{}, errInvalidUnit
+	case sk.PerUnit == "" && ok:
+		return u, nil
+	case sk.PerUnit == "":
+		return Unit{}, errUnsupportedUnit
 	}
-	u, err := Parse(id)
-	if err != nil {
-		return Unit{}, errUnknown
+	per := subtype(sk.PerUnit)
+	if _, ok := parse(per); !ok {
+		return Unit{}, errInvalidUnit
 	}
-	return u, nil
+	// Longer identifiers are unknown.
+	var buf [2*maxIDLen + len("-per-")]byte
+	if len(id)+len("-per-")+len(per) <= len(buf) {
+		b := append(append(append(buf[:0], id...), "-per-"...), per...)
+		if u, ok := parse(unsafe.String(unsafe.SliceData(b), len(b))); ok {
+			return u, nil
+		}
+	}
+	return Unit{}, errUnsupportedUnit
 }
 
 // subtype returns the unit identifier of the type and subtype t, such as meter

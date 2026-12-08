@@ -26,24 +26,36 @@ type Unit struct {
 
 var errUnknown = errors.New("unknown unit")
 
+// maxIDLen is the length of the longest identifier in [ids],
+// milligram-ofglucose-per-deciliter.
+const maxIDLen = 33
+
 // Parse returns the unit with the [identifier] s, such as kilometer-per-hour.
 // It also accepts one unit per another, such as gigabyte-per-second,
 // if neither has -per- itself.
 //
 // [identifier]: https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Identifiers
 func Parse(s string) (Unit, error) {
+	if u, ok := parse(s); ok {
+		return u, nil
+	}
+	return Unit{}, fmt.Errorf("unit: parsing %q: %w", s, errUnknown)
+}
+
+// parse is [Parse] without its error.
+func parse(s string) (Unit, bool) {
 	if i, ok := phash.Find(&ids, s); ok {
-		return Unit{u: uint16(i + 1)}, nil
+		return Unit{u: uint16(i + 1)}, true
 	}
 	num, den, ok := strings.Cut(s, "-per-")
 	if ok && !strings.Contains(den, "-per-") {
 		n, ok1 := phash.Find(&ids, num)
 		d, ok2 := phash.Find(&ids, den)
 		if ok1 && ok2 {
-			return Unit{u: uint16(n + 1), per: uint16(d + 1)}, nil
+			return Unit{u: uint16(n + 1), per: uint16(d + 1)}, true
 		}
 	}
-	return Unit{}, fmt.Errorf("unit: parsing %q: %w", s, errUnknown)
+	return Unit{}, false
 }
 
 // MustParse is like [Parse] but panics if s isn't a unit.

@@ -2,15 +2,17 @@ package unit
 
 import (
 	"bufio"
+	"errors"
 	"math"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
 
-	"github.com/romshark/cldr/internal/numskel"
 	"github.com/romshark/cldr/internal/test"
 	"github.com/romshark/cldr/locale"
+	"github.com/romshark/cldr/number"
 )
 
 // TestSkeletons ensures that [Skeleton] formats numbers with their units as ICU
@@ -180,34 +182,163 @@ func TestSkeleton(t *testing.T) {
 	}
 }
 
+// skeletonErr is a skeleton that [Skeleton] rejects with an error that wraps err,
+// unless nil, and class, either [number.ErrSyntax] or [number.ErrUnsupported].
+type skeletonErr struct {
+	skeleton   string
+	err, class error
+}
+
+func (c *skeletonErr) check(t *testing.T, err error) {
+	t.Helper()
+	if c.err != nil {
+		test.RequireErrIs(t, c.err, err, "%q", c.skeleton)
+	}
+	test.RequireEqual(t, c.class, class(err), "%q", c.skeleton)
+}
+
+// class returns nil for nil, [number.ErrSyntax] or [number.ErrUnsupported] for an
+// error that wraps one of them, and otherwise err.
+func class(err error) error {
+	syntax := errors.Is(err, number.ErrSyntax)
+	unsupported := errors.Is(err, number.ErrUnsupported)
+	switch {
+	case syntax && !unsupported:
+		return number.ErrSyntax
+	case unsupported && !syntax:
+		return number.ErrUnsupported
+	}
+	return err
+}
+
+// skeletonErrs are skeletons that [Skeleton] rejects.
+var skeletonErrs = []skeletonErr{
+	{"measure-unit/meter", nil, number.ErrSyntax},
+	{"measure-unit/length-meter usage/road scale/2", nil, number.ErrUnsupported},
+	// Mixed units, and more than one denominator.
+	{"unit/foot-and-inch", errUnknown, number.ErrUnsupported},
+	{"unit/kilometer-per-second-per-second", errUnknown, number.ErrUnsupported},
+	{
+		"measure-unit/speed-kilometer-per-hour per-measure-unit/duration-second",
+		errUnknown, number.ErrUnsupported,
+	},
+	// ICU knows the units of measure that package unit knows.
+	{"measure-unit/length-xyz", errUnknown, number.ErrSyntax},
+	{
+		"percent per-measure-unit/duration-xyz unit-width-full-name",
+		errUnknown, number.ErrSyntax,
+	},
+	// A currency that package currency doesn't know.
+	{"currency/QQQ unit-width-full-name", nil, number.ErrUnsupported},
+	// A unit per another, longer than any that Parse knows.
+	{
+		"measure-unit/consumption-liter-per-100-kilometer " +
+			"per-measure-unit/duration-millisecond",
+		errUnknown, number.ErrUnsupported,
+	},
+}
+
 // TestSkeletonErr ensures that [Skeleton] rejects invalid skeletons, and those
-// with units that it doesn't support, with the zero [Format].
+// with units that it doesn't support, with the zero [Format] and a [SkeletonError],
+// as [SkeletonValidityError] does.
 func TestSkeletonErr(t *testing.T) {
 	en := locale.MustParse("en")
-	for _, c := range [...]struct {
-		skeleton string
-		err      error
-	}{
-		{"measure-unit/meter", numskel.ErrSyntax},
-		{"measure-unit/length-meter usage/road scale/2", nil},
-		// Mixed units, and more than one denominator.
-		{"unit/foot-and-inch", errUnknown},
-		{"unit/kilometer-per-second-per-second", errUnknown},
-		{"measure-unit/length-xyz", errUnknown},
-		// A currency that package currency doesn't know.
-		{"currency/QQQ unit-width-full-name", nil},
-	} {
+	for _, c := range skeletonErrs {
 		f, err := Skeleton(en, c.skeleton)
-		if c.err != nil {
-			test.RequireErrIs(t, c.err, err, "%q", c.skeleton)
-		} else {
-			test.RequireErr(t, err, "%q", c.skeleton)
-		}
+		c.check(t, err)
+		test.RequireTrue(t, errors.As(err, new(SkeletonError)), "%q", c.skeleton)
 		test.RequireEqual(t, Format{}.num, f.num, "%q", c.skeleton)
 		test.RequireEqual(t, text(0), f.patterns[otherField-zeroField], "%q", c.skeleton)
+		c.check(t, SkeletonValidityError(c.skeleton).Unwrap())
 	}
 	_, err := Skeleton(en, "unit/foot-and-inch")
-	test.RequireEqual(t, `unit: skeleton "unit/foot-and-inch": unknown unit`, err.Error())
+	test.RequireEqual(t,
+		`unit: skeleton "unit/foot-and-inch": unsupported: unknown unit`,
+		err.Error())
+}
+
+// testSkeletons returns the distinct locales and skeletons of
+// testdata/skeletons.txt and testdata/usage.txt, with locales that have
+// keywords, and the skeletons of [skeletonErrs] and [usageErrs].
+func testSkeletons(tb testing.TB) (tags, skeletons []string) {
+	tb.Helper()
+	tags = []string{"en-u-mu-celsius", "en-US-u-ms-metric", "en-u-rg-gbzzzz"}
+	for _, name := range [...]string{"testdata/skeletons.txt", "testdata/usage.txt"} {
+		data, err := os.ReadFile(name)
+		test.RequireNoErr(tb, err)
+		for line := range strings.Lines(string(data)) {
+			if fields := strings.Split(line, "\t"); len(fields) > 1 && line[0] != '#' {
+				tags, skeletons = append(tags, fields[0]), append(skeletons, fields[1])
+			}
+		}
+	}
+	for _, c := range slices.Concat(skeletonErrs, usageErrs) {
+		skeletons = append(skeletons, c.skeleton)
+	}
+	slices.Sort(tags)
+	slices.Sort(skeletons)
+	return slices.Compact(tags), slices.Compact(skeletons)
+}
+
+// TestValidateSkeleton ensures that [ValidateSkeleton] fails where [Skeleton] does,
+// with an error of the same class, for the locales and skeletons of [testSkeletons].
+func TestValidateSkeleton(t *testing.T) {
+	tags, skeletons := testSkeletons(t)
+	for _, tag := range tags {
+		for _, s := range skeletons {
+			_, err := Skeleton(locale.MustParse(tag), s)
+			test.RequireEqual(t, class(err), class(ValidateSkeleton(s)), "%s %q", tag, s)
+		}
+	}
+}
+
+// TestSkeletonValidityError ensures that [SkeletonValidityError] returns
+// the zero [SkeletonError] for a valid skeleton.
+func TestSkeletonValidityError(t *testing.T) {
+	err := SkeletonValidityError("unit/meter usage/road")
+	test.RequireTrue(t, err.IsZero())
+	test.RequireEqual(t, SkeletonError{}, err)
+	test.RequireEqual(t, "unit: valid skeleton", err.Error())
+	test.RequireNoErr(t, err.Unwrap())
+}
+
+// TestSkeletonValidityErrorAllocs ensures that [SkeletonValidityError]
+// doesn't allocate, whether the skeleton is valid or not.
+func TestSkeletonValidityErrorAllocs(t *testing.T) {
+	_, skeletons := testSkeletons(t)
+	skeletons = append(skeletons,
+		"measure-unit/length-kilometer per-measure-unit/duration-hour",
+		"unit/kilometer-per-hour compact-short",
+		"currency/EUR unit-width-full-name", "percent compact-short",
+		"measure-unit/area-square-kilometer per-measure-unit/duration-millisecond")
+	for _, s := range skeletons {
+		allocs := testing.AllocsPerRun(10, func() { _ = SkeletonValidityError(s) })
+		test.RequireEqual(t, 0.0, allocs, "%q", s)
+	}
+}
+
+// FuzzSkeletonValidityError ensures that [SkeletonValidityError] doesn't
+// allocate, that [ValidateSkeleton] returns its error, if any, and that
+// [Skeleton] fails where they do, with an error of the same class.
+func FuzzSkeletonValidityError(f *testing.F) {
+	_, skeletons := testSkeletons(f)
+	for _, s := range skeletons {
+		f.Add(s)
+	}
+	en := locale.MustParse("en")
+	f.Fuzz(func(t *testing.T, s string) {
+		_, err := Skeleton(en, s)
+		checkErr := SkeletonValidityError(s)
+		validateErr := ValidateSkeleton(s)
+		test.RequireEqual(t, err == nil, checkErr.IsZero(), "%q", s)
+		test.RequireEqual(t, err == nil, validateErr == nil, "%q", s)
+		if err != nil {
+			test.RequireEqual(t, class(err), class(checkErr.Unwrap()), "%q", s)
+			test.RequireEqual(t, checkErr.Error(), validateErr.Error(), "%q", s)
+		}
+		allocs := testing.AllocsPerRun(10, func() { _ = SkeletonValidityError(s) })
+		test.RequireEqual(t, 0.0, allocs, "%q", s)
+	})
 }
 
 // TestSkeletonAllocs ensures that appending by formats of [Skeleton],
@@ -245,4 +376,21 @@ func TestSpecial(t *testing.T) {
 	test.RequireEqual(t, "NaN\u00a0jours", str(fr.Format(math.NaN())))
 	test.RequireEqual(t, "∞\u00a0jours", str(fr.Format(float32(math.Inf(1)))))
 	test.RequireEqual(t, "-∞\u00a0jours", str(fr.FormatFloat(math.Inf(-1))))
+}
+
+// BenchmarkSkeletonValidityError measures [SkeletonValidityError].
+func BenchmarkSkeletonValidityError(b *testing.B) {
+	for _, s := range [...]string{
+		"measure-unit/length-meter unit-width-full-name",
+		"measure-unit/length-kilometer per-measure-unit/duration-hour",
+		"unit/meter usage/road", "currency/EUR unit-width-full-name",
+		// Invalid and unsupported:
+		"measure-unit/length-xyz", "unit/foot-and-inch", "unit/bit usage/default",
+	} {
+		b.Run(s, func(b *testing.B) {
+			for b.Loop() {
+				_ = SkeletonValidityError(s)
+			}
+		})
+	}
 }

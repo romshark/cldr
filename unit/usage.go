@@ -11,12 +11,21 @@ import (
 
 	"github.com/romshark/cldr/internal/numskel"
 	"github.com/romshark/cldr/locale"
+	"github.com/romshark/cldr/number"
 	"github.com/romshark/cldr/plural"
 )
 
 var (
 	errNoQuantity    = errors.New("unit of no quantity")
 	errNoPreferences = errors.New("no unit preferences")
+)
+
+var (
+	errUsage              = fmt.Errorf("%w: usage without a unit", number.ErrUnsupported)
+	errUsageScale         = fmt.Errorf("%w: scale with a usage", number.ErrUnsupported)
+	errUsageNoQuantity    = fmt.Errorf("%w: %w", number.ErrSyntax, errNoQuantity)
+	errUsageNoConversion  = fmt.Errorf("%w: %w", number.ErrUnsupported, errNoConversion)
+	errUsageNoPreferences = fmt.Errorf("%w: %w", number.ErrUnsupported, errNoPreferences)
 )
 
 // conversion converts amounts x of a unit to its base unit as
@@ -75,28 +84,55 @@ type candidate struct {
 	first Format
 }
 
-// usageSkeleton returns the format of the skeleton s, parsed as sk, with a usage.
-func usageSkeleton(tag locale.Tag, s string, sk *numskel.Skeleton) (Format, error) {
-	fail := func(err error) (Format, error) {
-		return Format{}, fmt.Errorf("unit: skeleton %q: %w", s, err)
-	}
+// checkedUsage is what [checkUsage] finds for a skeleton with a usage.
+type checkedUsage struct {
+	unit     Unit
+	quantity int              // Index in quantities.
+	lists    []preferenceList // Those of the usage, for every region.
+}
+
+// checkUsage checks sk, which has a usage, as [usageSkeleton] does,
+// except for the errors of package number.
+func checkUsage(sk *numskel.Skeleton) (checkedUsage, error) {
+	var c checkedUsage
 	if sk.Unit != numskel.MeasureUnit {
-		return fail(errors.New("usage without a unit"))
+		return c, errUsage
 	}
 	if sk.Scale != "" {
-		return fail(errors.New("unsupported scale with a usage"))
+		return c, errUsageScale
 	}
 	// ICU ignores per-measure-unit with a usage.
 	input := *sk
 	input.PerUnit = ""
-	u, err := skeletonUnit(&input)
+	var err error
+	if c.unit, err = skeletonUnit(&input); err != nil {
+		return c, err
+	}
+	c.quantity, err = quantityOf(c.unit)
+	switch {
+	case errors.Is(err, errNoQuantity):
+		// As in ICU.
+		return c, errUsageNoQuantity
+	case err != nil: // errNoConversion, the other error of quantityOf.
+		return c, errUsageNoConversion
+	}
+	var ok bool
+	if c.lists, ok = usageLists(c.quantity, sk.Usage); !ok {
+		return c, errUsageNoPreferences
+	}
+	return c, nil
+}
+
+// usageSkeleton returns the format of the skeleton s, parsed as sk, with a usage.
+func usageSkeleton(tag locale.Tag, s string, sk *numskel.Skeleton) (Format, error) {
+	fail := func(err error) (Format, error) {
+		return Format{}, SkeletonError{s, err}
+	}
+	c, err := checkUsage(sk)
 	if err != nil {
 		return fail(err)
 	}
-	prefs, err := preferencesFor(tag, u, sk.Usage)
-	if err != nil {
-		return fail(err)
-	}
+	u, prefs := c.unit, preferencesFor(tag, &c)
 	width := long
 	switch sk.UnitWidth {
 	case numskel.WidthShort:
@@ -152,22 +188,30 @@ var muPreferences = [...]preference{
 }
 
 // preferencesFor returns the unit preferences of the locale of tag for amounts
-// of u by usage, as ICU's UnitPreferences::getPreferencesFor finds them.
-func preferencesFor(tag locale.Tag, u Unit, usage string) ([]preference, error) {
-	q, err := quantityOf(u)
-	if err != nil {
-		return nil, err
-	}
-	if quantities[q].name == "temperature" {
+// of the unit of c, as ICU's UnitPreferences::getPreferencesFor finds them.
+func preferencesFor(tag locale.Tag, c *checkedUsage) []preference {
+	if quantities[c.quantity].name == "temperature" {
 		switch tag.Keyword("mu") {
 		case "celsius":
-			return muPreferences[0:1], nil
+			return muPreferences[0:1]
 		case "fahrenhe":
-			return muPreferences[1:2], nil
+			return muPreferences[1:2]
 		case "kelvin":
-			return muPreferences[2:3], nil
+			return muPreferences[2:3]
 		}
 	}
+	l := regionList(c.lists, regionOf(tag))
+	// A measurement system that some unit of the list lacks replaces the region,
+	// but not uksystem in ICU, which takes it for imperial.
+	if s, ok := keywordSystem(tag); ok && l.systems>>s&1 == 0 {
+		l = regionList(c.lists, systemRegions[s])
+	}
+	return preferences[l.first : int(l.first)+int(l.n)]
+}
+
+// usageLists returns the preference lists of quantities[q] for usage,
+// for every region, and reports whether there are any.
+func usageLists(q int, usage string) ([]preferenceList, bool) {
 	lists := preferenceLists[:]
 	lists = lists[sort.Search(len(lists), func(i int) bool {
 		return int(lists[i].quantity) >= q
@@ -176,7 +220,7 @@ func preferencesFor(tag locale.Tag, u Unit, usage string) ([]preference, error) 
 		return int(lists[i].quantity) > q
 	})]
 	if len(lists) == 0 {
-		return nil, fmt.Errorf("%w for %s", errNoPreferences, quantities[q].name)
+		return nil, false
 	}
 	// As in ICU, a usage falls back to its parent, such as land-agriculture
 	// to land, and then to default.
@@ -198,16 +242,10 @@ func preferencesFor(tag locale.Tag, u Unit, usage string) ([]preference, error) 
 		} else if usage != "default" {
 			usage = "default"
 		} else {
-			return nil, fmt.Errorf("%w for %s", errNoPreferences, quantities[q].name)
+			return nil, false
 		}
 	}
-	l := regionList(lists, regionOf(tag))
-	// A measurement system that some unit of the list lacks replaces the region,
-	// but not uksystem in ICU, which takes it for imperial.
-	if s, ok := keywordSystem(tag); ok && l.systems>>s&1 == 0 {
-		l = regionList(lists, systemRegions[s])
-	}
-	return preferences[l.first : int(l.first)+int(l.n)], nil
+	return lists, true
 }
 
 // systemRegions holds the region whose preferences stand for each [System],
@@ -227,8 +265,8 @@ func regionList(lists []preferenceList, region [2]byte) *preferenceList {
 	return &lists[0]
 }
 
-// quantityOf returns the index in quantities of the quantity of u. As in ICU,
-// it tries the base unit of u, such as cubic-meter-per-meter for
+// quantityOf returns the index in quantities of the quantity of u.
+// As in ICU, it tries the base unit of u, such as cubic-meter-per-meter for
 // liter-per-100-kilometer, its reciprocal, and both simplified, unless a base
 // unit cancels out, which ICU keeps with power 0.
 func quantityOf(u Unit) (int, error) {

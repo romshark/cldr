@@ -6,9 +6,9 @@
 package numskel
 
 import (
-	"cmp"
 	"errors"
-	"strconv"
+	"fmt"
+	"math"
 	"strings"
 	"unicode/utf8"
 )
@@ -16,8 +16,8 @@ import (
 var (
 	// ErrSyntax is the error of an invalid skeleton.
 	ErrSyntax = errors.New("invalid skeleton")
-	// ErrRange is the error of a digit count beyond the limits of ICU.
-	ErrRange = errors.New("number of digits out of range")
+	// ErrRange wraps [ErrSyntax] for digit counts beyond the limits of ICU.
+	ErrRange = fmt.Errorf("%w: number of digits out of range", ErrSyntax)
 )
 
 // Notation is a notation stem, such as compact-short.
@@ -177,6 +177,22 @@ type Skeleton struct {
 	DecimalAlways   bool
 	// Usage is the usage of the unit, which converts it, if any.
 	Usage string
+}
+
+// NamesUnit reports whether sk names a unit, which package unit writes and package
+// number doesn't. Units of measure do, and so do currencies with full names and,
+// as in ICU, percent and permille with full names or in compact notation.
+func (sk *Skeleton) NamesUnit() bool {
+	switch sk.Unit {
+	case MeasureUnit:
+		return true
+	case Percent, Permille:
+		return sk.UnitWidth == WidthFullName ||
+			sk.Notation == CompactShort || sk.Notation == CompactLong
+	case Currency:
+		return sk.UnitWidth == WidthFullName
+	}
+	return false
 }
 
 // maxDigits is the most digits of the options of ICU, kMaxIntFracSig.
@@ -633,9 +649,9 @@ func isDecimal(s string) bool {
 	if s != "" && (s[0] == '+' || s[0] == '-') {
 		s = s[1:]
 	}
-	mantissa, exponent, hasExponent := strings.Cut(strings.ToUpper(s), "E")
+	mantissa, exponent, hasExponent := CutExponent(s)
 	integer, fraction, _ := strings.Cut(mantissa, ".")
-	if integer+fraction == "" || !allDigits(integer) || !allDigits(fraction) {
+	if integer == "" && fraction == "" || !allDigits(integer) || !allDigits(fraction) {
 		return false
 	}
 	if hasExponent {
@@ -645,6 +661,14 @@ func isDecimal(s string) bool {
 		return exponent != "" && allDigits(exponent)
 	}
 	return true
+}
+
+// CutExponent cuts the decimal number s around e or E, as [strings.Cut] does.
+func CutExponent(s string) (mantissa, exponent string, found bool) {
+	if i := strings.IndexAny(s, "eE"); i >= 0 {
+		return s[:i], s[i+1:], true
+	}
+	return s, "", false
 }
 
 func allDigits(s string) bool {
@@ -871,32 +895,74 @@ func (sk *Skeleton) parseIncrementOption(t string) error {
 	if !isInvariant(t) || !isDecimal(t) {
 		return ErrSyntax
 	}
-	number, exponent, _ := strings.Cut(strings.ToUpper(strings.TrimLeft(t, "+-")), "E")
+	number, exponent, _ := CutExponent(strings.TrimLeft(t, "+-"))
 	integer, fraction, _ := strings.Cut(number, ".")
-	magnitude, err := strconv.Atoi(cmp.Or(exponent, "0"))
-	if err != nil || magnitude < -maxDigits || magnitude > maxDigits {
+	magnitude, ok := parseExponent(exponent)
+	if !ok {
 		return ErrRange
 	}
-	digits := strings.TrimLeft(integer+fraction, "0")
-	trimmed := strings.TrimRight(digits, "0")
-	magnitude += len(digits) - len(trimmed) - len(fraction)
-	digits = trimmed
+	// The mantissa is the digits lo to hi of integer and fraction as one number,
+	// without leading and trailing zeros, times 10^zeros.
+	n := len(integer) + len(fraction)
+	digit := func(i int) byte {
+		if i < len(integer) {
+			return integer[i]
+		}
+		return fraction[i-len(integer)]
+	}
+	lo, hi, zeros := 0, n, 0
+	for lo < n && digit(lo) == '0' {
+		lo++
+	}
+	for hi > lo && digit(hi-1) == '0' {
+		hi--
+	}
+	magnitude += n - hi - len(fraction)
 	if i := strings.IndexByte(t, '.'); i >= 0 {
 		// The digits shift to the magnitude, and those below it drop.
 		m := i - len(t) + 1
 		if shift := magnitude - m; shift >= 0 {
-			digits += strings.Repeat("0", shift)
+			zeros = shift
 		} else {
-			digits = digits[:max(len(digits)+shift, 0)]
+			hi = max(hi+shift, lo)
 		}
 		magnitude = m
 	}
-	mantissa, err := strconv.ParseUint(digits, 10, 64)
-	if err != nil || mantissa == 0 {
+	if lo == hi {
 		return ErrRange
+	}
+	var mantissa uint64
+	for i := lo; i < hi+zeros; i++ {
+		var d uint64
+		if i < hi {
+			d = uint64(digit(i) - '0')
+		}
+		if mantissa > (math.MaxUint64-d)/10 {
+			return ErrRange
+		}
+		mantissa = mantissa*10 + d
 	}
 	sk.Precision = Precision{
 		Type: Increment, IncrementMantissa: mantissa, IncrementMagnitude: magnitude,
 	}
 	return nil
+}
+
+// parseExponent returns the exponent e, or 0 if e is empty, and reports whether
+// it is at most maxDigits in magnitude.
+func parseExponent(e string) (int, bool) {
+	neg := e != "" && e[0] == '-'
+	if e != "" && (e[0] == '+' || e[0] == '-') {
+		e = e[1:]
+	}
+	n := 0
+	for i := 0; i < len(e); i++ {
+		if n = n*10 + int(e[i]-'0'); n > maxDigits {
+			return 0, false
+		}
+	}
+	if neg {
+		n = -n
+	}
+	return n, true
 }
