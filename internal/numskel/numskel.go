@@ -78,6 +78,12 @@ type Precision struct {
 	HideIfWhole bool
 }
 
+// CompactPrecision is the default precision of compact notation,
+// precision-integer/@@*.
+var CompactPrecision = Precision{
+	Type: FractionSignificant, MinSig: 1, MaxSig: 2, Relaxed: true, Retain: true,
+}
+
 // RoundingMode is a rounding mode, in the order of UNumberFormatRoundingMode.
 type RoundingMode uint8
 
@@ -391,12 +397,6 @@ func Parse(s string) (Skeleton, error) {
 		start = i
 	}
 	return sk, nil
-}
-
-// Fields splits s at Pattern_White_Space into stems with their options, such as
-// currency/EUR.
-func Fields(s string) []string {
-	return strings.FieldsFunc(s, isWhiteSpace)
 }
 
 // isWhiteSpace reports whether r is Pattern_White_Space.

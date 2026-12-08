@@ -268,12 +268,11 @@ func TestParseAllocs(t *testing.T) {
 	test.RequireEqual(t, 0.0, allocs)
 }
 
-// TestFields ensures that Fields splits skeletons at Pattern_White_Space.
-func TestFields(t *testing.T) {
-	test.RequireDeepEqual(t,
-		[]string{"compact-short", "currency/EUR", ".00"},
-		Fields(" compact-short\t\u200ecurrency/EUR\u2029.00 "))
-	test.RequireEqual(t, 0, len(Fields(" \n")))
+// TestCompactPrecision ensures that [CompactPrecision] is precision-integer/@@*.
+func TestCompactPrecision(t *testing.T) {
+	sk, err := Parse("precision-integer/@@*")
+	test.RequireNoErr(t, err)
+	test.RequireEqual(t, sk.Precision, CompactPrecision)
 }
 
 // TestAccounting ensures that SignDisplay.Accounting tells the accounting

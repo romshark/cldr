@@ -161,6 +161,7 @@ var usageErrs = []skeletonErr{
 	{"usage/road", nil, number.ErrUnsupported},
 	{"percent usage/default", nil, number.ErrUnsupported},
 	{"unit/meter usage/road scale/2", nil, number.ErrUnsupported},
+	{"unit/meter usage/road rounding-mode-unnecessary", nil, number.ErrUnsupported},
 	{"unit/generic usage/default", errNoConversion, number.ErrUnsupported},
 	{"unit/bit usage/default", errNoPreferences, number.ErrUnsupported},
 	// ICU finds no quantity of a unit whose base units cancel out.
@@ -173,8 +174,8 @@ var usageErrs = []skeletonErr{
 	{"measure-unit/length-xyz usage/default", errUnknown, number.ErrSyntax},
 }
 
-// TestUsageErr ensures that [Skeleton] rejects usages of units without
-// preferences, and with a scale, as [SkeletonValidityError] does.
+// TestUsageErr ensures that [Skeleton] rejects [usageErrs] with the errors
+// of [SkeletonValidityError].
 func TestUsageErr(t *testing.T) {
 	en := locale.MustParse("en")
 	for _, c := range usageErrs {
@@ -182,6 +183,10 @@ func TestUsageErr(t *testing.T) {
 		c.check(t, err)
 		test.RequireEqual(t, (*usageFormat)(nil), f.usage, "%q", c.skeleton)
 		c.check(t, SkeletonValidityError(c.skeleton).Unwrap())
+		test.RequireEqual(t,
+			SkeletonValidityError(c.skeleton).Error(),
+			err.Error(),
+			"%q", c.skeleton)
 	}
 	_, err := Skeleton(en, "unit/bit usage/default")
 	test.RequireEqual(t,

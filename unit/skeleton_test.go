@@ -368,6 +368,32 @@ func TestSkeletonAllocs(t *testing.T) {
 	test.RequireEqual(t, 0.0, allocs)
 }
 
+// TestSkeletonNewAllocs ensures that [Skeleton] allocates only its number formats,
+// currency names, usage preferences and error.
+func TestSkeletonNewAllocs(t *testing.T) {
+	for _, c := range [...]struct {
+		tag, skeleton string
+		allocs        float64
+	}{
+		{"en", "percent", 1},
+		{"en", "measure-unit/length-meter unit-width-full-name", 1},
+		{"de-CH", "measure-unit/length-kilometer per-measure-unit/duration-hour", 1},
+		// The compact affixes, and [Format.plain] with its number format.
+		{"en", "unit/kilometer-per-hour compact-short", 4},
+		{"en", "currency/EUR unit-width-full-name", 2},
+		// The usage, its candidates, and 2 number formats.
+		{"en-US", "unit/meter usage/person-height", 4},
+		// The usage, its candidates, and 4 number formats.
+		{"en-US", "unit/meter usage/road", 6},
+		// The number format, made before the unit fails, and the error.
+		{"en", "unit/foot-and-inch", 2},
+	} {
+		tag := locale.MustParse(c.tag)
+		allocs := testing.AllocsPerRun(100, func() { _, _ = Skeleton(tag, c.skeleton) })
+		test.RequireEqual(t, c.allocs, allocs, "%s %q", c.tag, c.skeleton)
+	}
+}
+
 // TestSpecial ensures that NaN and the infinities take the pattern
 // of the plural category other, as in ICU.
 func TestSpecial(t *testing.T) {
@@ -376,6 +402,22 @@ func TestSpecial(t *testing.T) {
 	test.RequireEqual(t, "NaN\u00a0jours", str(fr.Format(math.NaN())))
 	test.RequireEqual(t, "∞\u00a0jours", str(fr.Format(float32(math.Inf(1)))))
 	test.RequireEqual(t, "-∞\u00a0jours", str(fr.FormatFloat(math.Inf(-1))))
+}
+
+// BenchmarkSkeleton measures [Skeleton].
+func BenchmarkSkeleton(b *testing.B) {
+	tag := locale.MustParse("en-US")
+	for _, s := range [...]string{
+		"measure-unit/length-meter unit-width-full-name",
+		"unit/kilometer-per-hour compact-short", "currency/EUR unit-width-full-name",
+		"unit/meter usage/road",
+	} {
+		b.Run(s, func(b *testing.B) {
+			for b.Loop() {
+				_, _ = Skeleton(tag, s)
+			}
+		})
+	}
 }
 
 // BenchmarkSkeletonValidityError measures [SkeletonValidityError].

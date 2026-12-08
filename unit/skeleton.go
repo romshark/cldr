@@ -8,6 +8,7 @@ import (
 	"strings"
 	"unsafe"
 
+	"github.com/romshark/cldr/internal/numberhook"
 	"github.com/romshark/cldr/internal/numskel"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
@@ -61,45 +62,79 @@ import (
 // [number skeleton]: https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html
 // [unit preferences]: https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Preferences
 func Skeleton(tag locale.Tag, s string) (Format, error) {
-	if sk, err := numskel.Parse(s); err == nil && sk.Usage != "" {
-		return usageSkeleton(tag, s, &sk)
+	sk, err := numskel.Parse(s)
+	if err != nil {
+		return Format{}, SkeletonError{s, err}
 	}
-	num, err := number.Skeleton(tag, s)
-	if err == nil {
-		return Format{num: num}, nil
-	}
-	if !errors.Is(err, number.ErrUnit) {
-		// The reason of the number.SkeletonError, with the prefix of this package.
-		return Format{}, SkeletonError{s, errors.Unwrap(err)}
-	}
-	// number.Skeleton parsed s, and its currency, if any.
-	sk, _ := numskel.Parse(s)
 	var f Format
-	if sk.Unit == numskel.Currency {
-		f = newCurrencyFormat(tag, strings.ToUpper(sk.Currency))
+	if sk.Usage != "" {
+		f, err = usageSkeleton(tag, &sk)
 	} else {
-		u, err := skeletonUnit(&sk)
-		if err != nil {
-			return Format{}, SkeletonError{s, err}
-		}
-		width := long
-		switch sk.UnitWidth {
-		case numskel.WidthShort:
-			width = short
-		case numskel.WidthNarrow:
-			width = narrow
-		}
-		f = newFormat(tag, u, width)
+		f, err = newSkeleton(tag, &sk)
 	}
+	if err != nil {
+		return Format{}, SkeletonError{s, err}
+	}
+	return f, nil
+}
+
+// newSkeleton is [Skeleton] for sk, which has no usage.
+func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
+	num, err := newNumber(tag, sk)
+	switch {
+	case err == nil:
+		return Format{num: num}, nil
+	case !errors.Is(err, number.ErrUnit):
+		return Format{}, err
+	case sk.Unit == numskel.Currency:
+		f := newCurrencyFormat(tag, strings.ToUpper(sk.Currency))
+		return withNumbers(tag, sk, f, num)
+	}
+	u, err := skeletonUnit(sk)
+	if err != nil {
+		return Format{}, err
+	}
+	return withNumbers(tag, sk, newFormat(tag, u, skeletonWidth(sk)), num)
+}
+
+// newNumber is [number.Skeleton] for sk, with the errors that
+// [number.SkeletonError] wraps, such as [number.ErrUnit].
+func newNumber(tag locale.Tag, sk *numskel.Skeleton) (number.Format, error) {
+	return numberhook.Skeleton.(interface {
+		Skeleton(locale.Tag, numskel.Skeleton) (number.Format, error)
+	}).Skeleton(tag, *sk)
+}
+
+// withNumbers returns f with num, the number format of sk, and in compact notation
+// with [Format.plain], which rounds as compact notation does.
+func withNumbers(
+	tag locale.Tag, sk *numskel.Skeleton, f Format, num number.Format,
+) (Format, error) {
 	f.num = num
 	if sk.Notation == numskel.CompactShort || sk.Notation == numskel.CompactLong {
-		plain, err := number.Skeleton(tag, withoutCompact(s, &sk))
+		simple := *sk
+		simple.Notation = numskel.Simple
+		if simple.Precision.Type == numskel.DefaultPrecision {
+			simple.Precision = numskel.CompactPrecision
+		}
+		plain, err := newNumber(tag, &simple)
 		if err != nil && !errors.Is(err, number.ErrUnit) {
-			return Format{}, SkeletonError{s, err}
+			return Format{}, err
 		}
 		f.plain = &plain
 	}
 	return f, nil
+}
+
+// skeletonWidth returns the width of unit names for sk.
+func skeletonWidth(sk *numskel.Skeleton) int {
+	switch sk.UnitWidth {
+	case numskel.WidthShort:
+		return short
+	case numskel.WidthNarrow:
+		return narrow
+	}
+	return long
 }
 
 // ValidateSkeleton returns an error if [Skeleton] fails for s, which doesn't
@@ -170,22 +205,6 @@ func (e SkeletonError) Error() string {
 // errors.Is(e.Unwrap(), number.ErrUnsupported) doesn't allocate.
 func (e SkeletonError) Unwrap() error { return e.err }
 
-// withoutCompact returns the skeleton s, parsed as sk, in simple notation, keeping
-// the default precision of compact notation.
-func withoutCompact(s string, sk *numskel.Skeleton) string {
-	fields := numskel.Fields(s)
-	for i, t := range fields {
-		switch t {
-		case "compact-short", "compact-long", "K", "KK":
-			fields[i] = "notation-simple"
-		}
-	}
-	if sk.Precision.Type == numskel.DefaultPrecision {
-		fields = append(fields, "precision-integer/@@*")
-	}
-	return strings.Join(fields, " ")
-}
-
 var (
 	// errInvalidUnit is the error of a unit of measure that ICU doesn't know either.
 	errInvalidUnit = fmt.Errorf("%w: %w", number.ErrSyntax, errUnknown)
@@ -240,27 +259,36 @@ func subtype(t string) string {
 	return strings.TrimSuffix(s, "-person")
 }
 
-// currencyFormat holds the patterns of a currency by plural category, from zero
-// to other, with its name in place of {1}, and its name in other.
+// currencyFormat holds the patterns and names of a currency by plural category,
+// from zero to other. A name replaces {1} in its pattern.
 type currencyFormat struct {
-	patterns [otherField - zeroField + 1]string
-	name     string
+	patterns *[otherField - zeroField + 1]string
+	names    [otherField - zeroField + 1]string
 }
 
 // newCurrencyFormat returns the format of amounts of the currency code in the locale
 // of tag, with its names, as ICU's LongNameHandler::forCurrencyLongNames makes it.
 func newCurrencyFormat(tag locale.Tag, code string) Format {
-	c := new(currencyFormat)
+	l := lookup(tag)
+	c := &currencyFormat{patterns: &currencyPatterns[currencyPatternsOf[l]]}
+	for i := range c.names {
+		c.names[i] = currencyName(l, code, i)
+	}
 	f := Format{currency: c}
 	f.cardinal, _ = plural.LocaleFuncs(tag)
 	f.selectRange = plural.LocaleRangeFunc(tag)
-	l := lookup(tag)
-	patterns := &currencyPatterns[currencyPatternsOf[l]]
-	for i, p := range patterns {
-		c.patterns[i] = strings.Replace(p, "{1}", currencyName(l, code, i), 1)
-	}
-	c.name = currencyName(l, code, otherField-zeroField)
 	return f
+}
+
+// appendCurrency appends the currency pattern p with num in {0} and name in {1}.
+func appendCurrency(dst []byte, p string, num []byte, name string) []byte {
+	before, after, ok := strings.Cut(p, "{1}")
+	if !ok {
+		return appendArg(dst, p, num)
+	}
+	dst = appendArg(dst, before, num)
+	dst = append(dst, name...)
+	return appendArg(dst, after, num)
 }
 
 // currencyName returns the name of the currency code in locale l in plural

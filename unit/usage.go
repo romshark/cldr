@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"cmp"
 	"errors"
 	"fmt"
 	"math"
@@ -123,34 +122,19 @@ func checkUsage(sk *numskel.Skeleton) (checkedUsage, error) {
 	return c, nil
 }
 
-// usageSkeleton returns the format of the skeleton s, parsed as sk, with a usage.
-func usageSkeleton(tag locale.Tag, s string, sk *numskel.Skeleton) (Format, error) {
-	fail := func(err error) (Format, error) {
-		return Format{}, SkeletonError{s, err}
-	}
+// usageSkeleton is [Skeleton] for sk, which has a usage.
+func usageSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 	c, err := checkUsage(sk)
 	if err != nil {
-		return fail(err)
+		return Format{}, err
 	}
 	u, prefs := c.unit, preferencesFor(tag, &c)
-	width := long
-	switch sk.UnitWidth {
-	case numskel.WidthShort:
-		width = short
-	case numskel.WidthNarrow:
-		width = narrow
-	}
-	// Each preference replaces the unit and usage of s with its unit, and, as in ICU,
-	// gives its precision where s lacks one, or that of compact notation.
-	var fields []string
-	for _, f := range numskel.Fields(s) {
-		switch stem, _, _ := strings.Cut(f, "/"); stem {
-		case "measure-unit", "per-measure-unit", "unit", "usage":
-		default:
-			fields = append(fields, f)
-		}
-	}
-	compact := sk.Notation == numskel.CompactShort || sk.Notation == numskel.CompactLong
+	width := skeletonWidth(sk)
+	// As in ICU, a preference rounds by its own precision unless sk has one
+	// or is in compact notation.
+	pref := *sk
+	ownPrecision := sk.Precision.Type != numskel.DefaultPrecision ||
+		sk.Notation == numskel.CompactShort || sk.Notation == numskel.CompactLong
 	uf := &usageFormat{
 		candidates: make([]candidate, len(prefs)),
 		list:       listPatterns[listsOf[lookup(tag)]][width],
@@ -166,17 +150,31 @@ func usageSkeleton(tag locale.Tag, s string, sk *numskel.Skeleton) (Format, erro
 			c.first = newFormat(tag, p.units[0], width)
 		}
 		if c.conv, err = newConverter(u, p.units[0]); err != nil {
-			return fail(err)
+			return Format{}, err
 		}
-		fs := append(slices.Clip(fields), "unit/"+last.String())
-		if sk.Precision.Type == numskel.DefaultPrecision && !compact {
-			fs = append(fs, cmp.Or(precisions[p.precision], "precision-integer/@@*"))
+		if !ownPrecision {
+			pref.Precision = preferencePrecision(p.precision)
 		}
-		if c.last, err = Skeleton(tag, strings.Join(fs, " ")); err != nil {
-			return fail(err)
+		num, err := newNumber(tag, &pref)
+		if err != nil && !errors.Is(err, number.ErrUnit) {
+			return Format{}, err
+		}
+		c.last, err = withNumbers(tag, &pref, newFormat(tag, last, width), num)
+		if err != nil {
+			return Format{}, err
 		}
 	}
 	return Format{usage: uf}, nil
+}
+
+// preferencePrecision returns the precision of precisions[i],
+// where "" stands for precision-integer/@@*.
+func preferencePrecision(i uint8) numskel.Precision {
+	if precisions[i] == "" {
+		return numskel.CompactPrecision
+	}
+	sk, _ := numskel.Parse(precisions[i])
+	return sk.Precision
 }
 
 // muPreferences holds the units of the keyword mu, which ICU takes for

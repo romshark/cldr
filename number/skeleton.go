@@ -12,6 +12,7 @@ import (
 
 	"github.com/romshark/cldr/currency"
 	"github.com/romshark/cldr/internal/currencyhook"
+	"github.com/romshark/cldr/internal/numberhook"
 	"github.com/romshark/cldr/internal/numskel"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/plural"
@@ -259,6 +260,15 @@ func parseScale(s string) (quantity, error) {
 	return m, nil
 }
 
+func init() { numberhook.Skeleton = skeletonHook{} }
+
+// skeletonHook is [numberhook.Skeleton].
+type skeletonHook struct{}
+
+func (skeletonHook) Skeleton(tag locale.Tag, sk numskel.Skeleton) (Format, error) {
+	return newSkeleton(tag, &sk)
+}
+
 // newSkeleton is [Skeleton] for the parsed skeleton sk.
 func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 	v, err := validate(sk)
@@ -368,10 +378,7 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 	if p := &x.precision; p.Type == numskel.DefaultPrecision {
 		switch {
 		case compact:
-			*p = numskel.Precision{
-				Type: numskel.FractionSignificant, MinSig: 1, MaxSig: 2,
-				Relaxed: true, Retain: true,
-			}
+			*p = numskel.CompactPrecision
 		case isCurrency:
 			p.Type = numskel.CurrencyStandard
 		default:
