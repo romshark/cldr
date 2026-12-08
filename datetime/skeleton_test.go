@@ -203,6 +203,32 @@ func TestSkeletonAllocs(t *testing.T) {
 		string(f.Append(buf[:0], tm)))
 }
 
+// TestSkeletonNewAllocs ensures that [Skeleton] allocates only the patterns
+// and locale data that it changes.
+func TestSkeletonNewAllocs(t *testing.T) {
+	for _, c := range [...]struct {
+		tag, skeleton string
+		allocs        float64
+	}{
+		{"en", "yMMMd", 0},
+		{"en", "jm", 0},
+		// E, MMM d, y with EEE.
+		{"en", "yMMMEd", 1},
+		// The date and time joined.
+		{"de", "yMMMdjm", 1},
+		// h:mm:ss a with the fraction of seconds.
+		{"en", "hmsSSS", 1},
+		// EEE, the fraction of seconds, the zone appended, and the date and time joined.
+		{"en", "GyMMMEdhmsSSSvvvv", 4},
+		// The locale data without Roman numerals.
+		{"haw", "yMd", 1},
+	} {
+		tag := locale.MustParse(c.tag)
+		allocs := testing.AllocsPerRun(100, func() { _, _ = Skeleton(tag, c.skeleton) })
+		test.RequireEqual(t, c.allocs, allocs, "%s %q", c.tag, c.skeleton)
+	}
+}
+
 // BenchmarkSkeleton measures [Skeleton] for skeletons that a pattern matches,
 // and for those that take several.
 func BenchmarkSkeleton(b *testing.B) {

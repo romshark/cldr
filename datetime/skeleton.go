@@ -74,7 +74,7 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 	parsed := load()
 	system := l.numberingSystem(tag.Keyword("nu"))
 	decimal := name(l.decimals + numberingSystems[system].decimal)
-	g := skeleton.Generator{Locale: patternMap{l, parsed, decimal}}
+	g := skeleton.Generator[patternMap]{Locale: patternMap{l, parsed, decimal}}
 	p := g.BestPattern(s, hourLetter(tag))
 	if field, ok := unsupportedField(p); ok {
 		return Format{}, fmt.Errorf("datetime: skeleton %q: %w %s in pattern %q",
