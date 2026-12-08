@@ -1,0 +1,34 @@
+package demo
+
+templ translitResult(v translitView) {
+	for _, e := range v.Errs {
+		@errLine(e)
+	}
+	if len(v.Lines) > 0 {
+		@Code(v.Lines...)
+	}
+	if len(v.Steps) > 0 {
+		<div class="scroll">
+			<table class="rows kv translits">
+				<thead>
+					<tr>
+						<th scope="col">Step</th>
+						<th scope="col">Text after it</th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, s := range v.Steps {
+						<tr>
+							<th scope="row"><code>{ s.ID }</code></th>
+							<td>{ s.Out }</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+		<p class="note">
+			Each transform of a compound ID takes the text that the one before
+			it returns.
+		</p>
+	}
+}

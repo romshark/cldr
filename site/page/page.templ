@@ -2,6 +2,7 @@ package page
 
 import (
 	"github.com/romshark/cldr/site/demo"
+	"github.com/romshark/cldr/translit"
 	"github.com/romshark/morpheus/neo"
 )
 
@@ -116,6 +117,16 @@ templ unitInput(key, value string) {
 		Value:       neo.Set(value),
 		List:        neo.Set("unit-list"),
 		Placeholder: neo.Set("kilometer-per-hour"),
+	}, templ.Attributes{
+		"data-k": key, "data-filter": "", "autocomplete": "off", "spellcheck": "false",
+	})
+}
+
+templ translitInput(key, value string) {
+	@neo.TextInputAttrs(neo.TextInputOpts{
+		Value:       neo.Set(value),
+		List:        neo.Set("translit-list"),
+		Placeholder: neo.Set("Any-Latin; Latin-ASCII"),
 	}, templ.Attributes{
 		"data-k": key, "data-filter": "", "autocomplete": "off", "spellcheck": "false",
 	})
@@ -259,7 +270,7 @@ templ Page(d Data) {
 			<title>cldr for Go</title>
 			<meta
 				name="description"
-				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, units and their conversion, ordinals, numbers in words, names, quotation marks and collation, demonstrated live."
+				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, units and their conversion, ordinals, numbers in words, names, quotation marks, collation and transliteration, demonstrated live."
 			/>
 			<link
 				rel="icon"
@@ -327,6 +338,7 @@ templ Page(d Data) {
 						<a href="#names">Names</a>
 						<a href="#quotes">Quotes</a>
 						<a href="#collation">Collation</a>
+						<a href="#translit">Transliteration</a>
 						<a href="#performance">Performance</a>
 					</nav>
 					<p id="status" data-s="static" role="status">
@@ -350,6 +362,7 @@ templ Page(d Data) {
 				@displaySection()
 				@quoteSection()
 				@collateSection()
+				@translitSection()
 				@performance()
 			</main>
 			@footer()
@@ -381,6 +394,13 @@ templ Page(d Data) {
 				for _, u := range demo.Units {
 					@neo.Option(neo.OptionOpts{Value: neo.Set(u)}) {
 						{ u }
+					}
+				}
+			}
+			@neo.DatalistAttrs(neo.DatalistOpts{ID: neo.Set("translit-list")}, nil) {
+				for _, id := range translit.IDs() {
+					@neo.Option(neo.OptionOpts{Value: neo.Set(id)}) {
+						{ id }
 					}
 				}
 			}
@@ -1044,6 +1064,68 @@ templ collateSection() {
 			}
 			@out("collate")
 		</div>
+	}
+}
+
+templ translitSection() {
+	@section(sectionInfo{ID: "translit", Title: "Transliteration", Pkg: "translit"}) {
+		@translitPart()
+		@translitRulesPart()
+	}
+}
+
+templ translitPart() {
+	{{ s := defaults("translit") }}
+	@part("translit-ids", "translit", "Transforms") {
+		<p>
+			<code>translit.New</code> takes the IDs of ICU for the transforms of CLDR,
+			from script to script, such as Greek-Latin, by the systems of BGN/PCGN and
+			UNGEGN, and into IPA, and of ICU, such as Any-Upper. IDs separated by
+			semicolons apply in turn, and a set in front, such as [:Greek:], limits
+			a transform to its characters.
+		</p>
+		@field("Transform") {
+			@translitInput("id", s["id"])
+		}
+		@lookup() {
+			The <a href="https://unicode-org.github.io/icu/userguide/transforms/general/#transliterator-identifiers">syntax of IDs</a>
+		}
+		@field("Text") {
+			@textInput("text", s["text"], "Αθήνα")
+		}
+		@presets("Try") {
+			for _, p := range demo.TranslitPresets {
+				@presetText(preset("id", p.ID, "text", p.Text), p.Label)
+			}
+		}
+	}
+}
+
+templ translitRulesPart() {
+	{{ s := defaults("translitrules") }}
+	@part("translit-rules", "translitrules", "Rules") {
+		<p>
+			<code>translit.Compile</code> takes rules of your own, which may replace
+			text in context, such as c before e or i, and call the transforms of
+			<code>translit.New</code>.
+		</p>
+		@field("Rules") {
+			@neo.TextareaAttrs(neo.TextareaOpts{
+				Value: neo.Set(s["rules"]),
+				Rows:  neo.Set(7),
+			}, templ.Attributes{"data-k": "rules", "spellcheck": "false"})
+		}
+		@lookup() {
+			The <a href="https://unicode-org.github.io/icu/userguide/transforms/general/rules.html">syntax of rules</a>
+		}
+		@field("Text") {
+			@textInput("text", s["text"], "Crème brûlée")
+		}
+		@presets("Try") {
+			for _, p := range demo.TranslitRulePresets {
+				@presetText(preset("rules", p.Rules, "text", p.Text), p.Label)
+			}
+		}
 	}
 }
 
