@@ -84,7 +84,7 @@ type format struct {
 	minInt   uint8 // The least number of integer digits.
 	scale    uint8 // The power of 10 that multiplies numbers, 2 for percent.
 	layout   layout
-	x        skeletonAppender // What writes numbers by a skeleton or [Scientific], if any.
+	x        skeletonAppender // Set by [Skeleton] and [Scientific].
 }
 
 // formatIDs are the indexes of the formats of a locale in [formats],

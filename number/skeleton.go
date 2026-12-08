@@ -715,7 +715,8 @@ var skeletonBuffers = sync.Pool{New: func() any { return new(skeletonBuffer) }}
 // appendSkeleton calls x.append with a pooled buffer and side, since passing dst
 // or s through an interface would move them to the heap.
 func appendSkeleton(
-	x skeletonAppender, f Format, dst []byte, neg bool, d decimal, special string, s *side,
+	x skeletonAppender, f Format, dst []byte, neg bool,
+	d decimal, special string, s *side,
 ) ([]byte, plural.Operands) {
 	b := skeletonBuffers.Get().(*skeletonBuffer)
 	var o plural.Operands
