@@ -293,6 +293,30 @@ func TestSkeletonAllocs(t *testing.T) {
 	test.RequireEqual(t, 0.0, allocs)
 }
 
+// TestSkeletonNewAllocs ensures that [Skeleton] allocates its format, the compact
+// affixes, the error, and the affixes that differ from their pattern, but no more.
+func TestSkeletonNewAllocs(t *testing.T) {
+	for _, c := range [...]struct {
+		tag, skeleton string
+		allocs        float64
+	}{
+		{"en", "", 1},
+		{"en", "percent", 1},
+		{"en", "measure-unit/length-meter unit-width-full-name", 2},
+		{"en", "compact-short", 2},
+		{"en", "scientific/+ee .00", 1},
+		// -¤, +¤, ~¤, ~-¤ and ~+¤.
+		{"en", "currency/EUR", 6},
+		{"sv", "currency/EUR", 1},
+		// Mio., Mrd. and Bio., 3 times each.
+		{"de-CH", "compact-short", 11},
+	} {
+		tag := locale.MustParse(c.tag)
+		allocs := testing.AllocsPerRun(100, func() { _, _ = Skeleton(tag, c.skeleton) })
+		test.RequireEqual(t, c.allocs, allocs, "%s %q", c.tag, c.skeleton)
+	}
+}
+
 // BenchmarkSkeleton measures [Skeleton].
 func BenchmarkSkeleton(b *testing.B) {
 	tag := locale.MustParse("de-CH")

@@ -260,6 +260,14 @@ func TestParseErr(t *testing.T) {
 	}
 }
 
+// TestParseAllocs ensures that Parse doesn't allocate.
+func TestParseAllocs(t *testing.T) {
+	allocs := testing.AllocsPerRun(100, func() {
+		_, _ = Parse("measure-unit/length-meter unit-width-full-name .00")
+	})
+	test.RequireEqual(t, 0.0, allocs)
+}
+
 // TestFields ensures that Fields splits skeletons at Pattern_White_Space.
 func TestFields(t *testing.T) {
 	test.RequireDeepEqual(t,

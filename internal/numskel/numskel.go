@@ -336,12 +336,14 @@ func Parse(s string) (Skeleton, error) {
 	sk := Skeleton{MinInt: 1, MaxInt: -1, Grouping: GroupDefault, RoundingMode: HalfEven}
 	var seen seen
 	st := stateNull
-	// Tokens end at white space and options at slashes; a trailing space
-	// ends the last token.
-	s += " "
+	// Tokens end at white space and options at slashes; the end of s,
+	// which stands for a space, ends the last token.
 	start := 0
-	for i := 0; i < len(s); {
-		r, size := utf8.DecodeRuneInString(s[i:])
+	for i := 0; i <= len(s); {
+		r, size := ' ', 1
+		if i < len(s) {
+			r, size = utf8.DecodeRuneInString(s[i:])
+		}
 		isToken, isOption := isWhiteSpace(r), r == '/'
 		if !isToken && !isOption {
 			i += size

@@ -84,7 +84,7 @@ type format struct {
 	minInt   uint8 // The least number of integer digits.
 	scale    uint8 // The power of 10 that multiplies numbers, 2 for percent.
 	layout   layout
-	x        skeletonFunc // What writes numbers by a skeleton or [Scientific], if any.
+	x        skeletonAppender // What writes numbers by a skeleton or [Scientific], if any.
 }
 
 // formatIDs are the indexes of the formats of a locale in [formats],
@@ -477,7 +477,7 @@ func (f Format) appendFloat(
 		return f.append(dst, neg, &d)
 	}
 	if f.f.x != nil {
-		return f.f.x.appendTo(f, dst, neg, decimal{}, symbol, nil)
+		return appendSkeleton(f.f.x, f, dst, neg, decimal{}, symbol, nil)
 	}
 	return f.appendSymbol(dst, neg, symbol), plural.Operands{}
 }
@@ -657,7 +657,7 @@ func (f Format) append(dst []byte, neg bool, d *decimal) ([]byte, plural.Operand
 	}
 	ff := f.f
 	if ff.x != nil {
-		return ff.x.appendTo(f, dst, neg, *d, "", nil)
+		return appendSkeleton(ff.x, f, dst, neg, *d, "", nil)
 	}
 	if d.n > 0 {
 		d.point += int(ff.scale)

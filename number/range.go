@@ -102,7 +102,7 @@ func appendSide[T Value](f Format, dst []byte, x T, s *side) ([]byte, plural.Ope
 	}
 	ff := f.f
 	if ff.x != nil {
-		return ff.x.appendTo(f, dst, neg, d, special, s)
+		return appendSkeleton(ff.x, f, dst, neg, d, special, s)
 	}
 	*s = side{prefix: ff.posPrefix, suffix: ff.posSuffix, neg: neg}
 	if neg {

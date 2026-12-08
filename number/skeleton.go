@@ -57,16 +57,36 @@ func wrapSkeleton(s string, err error) error {
 	if err == nil {
 		return nil
 	}
-	return fmt.Errorf("number: skeleton %q: %w", s, err)
+	return &skeletonError{s, err}
 }
 
-// skeletonFunc is [skeletonFormat.append]. A func, unlike a pointer, keeps the code
-// and types of skeletons out of programs that call neither [Skeleton] nor [Scientific].
-type skeletonFunc func(
-	f Format, dst []byte, neg bool, d decimal, special string, s *side,
-) (
-	[]byte, plural.Operands,
-)
+// skeletonError is an error of [Skeleton] for the skeleton s.
+// Unlike [fmt.Errorf], it formats its message only when asked.
+type skeletonError struct {
+	s   string
+	err error
+}
+
+func (e *skeletonError) Error() string {
+	return fmt.Sprintf("number: skeleton %q: %v", e.s, e.err)
+}
+
+func (e *skeletonError) Unwrap() error { return e.err }
+
+// skeletonAppender is [*skeletonFormat]. An interface, unlike a pointer, keeps the
+// code and types of skeletons out of programs that call neither [Skeleton] nor
+// [Scientific], and unlike a method value, it doesn't allocate.
+type skeletonAppender interface {
+	append(f Format, dst []byte, neg bool, d decimal, special string, s *side) (
+		[]byte, plural.Operands,
+	)
+}
+
+// skeletonPair allocates a format by a skeleton with its [skeletonFormat] at once.
+type skeletonPair struct {
+	f format
+	x skeletonFormat
+}
 
 // skeletonFormat holds the settings of a skeleton that [format] lacks.
 type skeletonFormat struct {
@@ -176,17 +196,21 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 		}
 	}
 
-	x := &skeletonFormat{
-		notation: sk.Notation, minExponent: sk.MinExponentDigits,
-		exponentSign: sk.ExponentSign, precision: sk.Precision, mode: sk.RoundingMode,
-		minInt: sk.MinInt, maxInt: sk.MaxInt,
-		sign: sk.SignDisplay, alwaysDot: sk.DecimalAlways,
-		plus: syms.plus, minus: syms.minus, exp: syms.exponential,
+	pair := &skeletonPair{
+		x: skeletonFormat{
+			notation: sk.Notation, minExponent: sk.MinExponentDigits,
+			exponentSign: sk.ExponentSign, precision: sk.Precision, mode: sk.RoundingMode,
+			minInt: sk.MinInt, maxInt: sk.MaxInt,
+			sign: sk.SignDisplay, alwaysDot: sk.DecimalAlways,
+			plus: syms.plus, minus: syms.minus, exp: syms.exponential,
+		},
+		f: format{
+			decimal: syms.decimal, group: syms.group, nan: syms.nan,
+			infinity: syms.infinity, zero: data.zero, currency: isCurrency, minInt: 1,
+		},
 	}
-	ff := &format{
-		decimal: syms.decimal, group: syms.group, nan: syms.nan, infinity: syms.infinity,
-		zero: data.zero, currency: isCurrency, minInt: 1, x: x.append,
-	}
+	x, ff := &pair.x, &pair.f
+	ff.x = x
 
 	var pattern string
 	if isCurrency {
@@ -351,12 +375,13 @@ func newScientific(data *skeletonData) *format {
 	mantissa, exponent, hasExponent := strings.Cut(number, "E")
 	_, fraction, _ := strings.Cut(mantissa, ".")
 	minFrac := strings.Count(fraction, "0")
-	x := &skeletonFormat{
+	pair := &skeletonPair{x: skeletonFormat{
 		layoutPrecision: true, mode: numskel.HalfEven, minInt: 1, maxInt: -1,
 		primary: raw.primary, secondary: raw.secondary, minGroup: int(data.minGrouping),
 		affixes: raw.affixes(syms, false),
 		plus:    syms.plus, minus: syms.minus, exp: syms.exponential,
-	}
+	}}
+	x := &pair.x
 	switch {
 	case !hasExponent:
 		// # of lo writes integers.
@@ -377,11 +402,12 @@ func newScientific(data *skeletonData) *format {
 		}
 		x.minExponent = len(exponent)
 	}
-	return &format{
+	pair.f = format{
 		decimal: syms.decimal, group: syms.group, nan: syms.nan, infinity: syms.infinity,
-		zero: data.zero, minInt: 1, x: x.append,
+		zero: data.zero, minInt: 1, x: x,
 		layout: newLayout(0, patternPrecision, 0, 0, 0),
 	}
+	return &pair.f
 }
 
 // setCompact takes the compact patterns of x from [compactSets].
@@ -521,6 +547,7 @@ func hasToken(a string, c byte) bool {
 // approximately sign, as patternInfoToStringBuilder builds them.
 func (r *rawPattern) affixes(s *symbols, perMille bool) affixes {
 	a := affixes{noBody: r.noBody}
+	var prefixes, suffixes affixMemo
 	for t := range len(a.prefix) {
 		sign, approx := t%signApprox, t >= signApprox
 		plusReplaces := sign == signPosSign && !r.posHasPlus
@@ -529,10 +556,6 @@ func (r *rawPattern) affixes(s *symbols, perMille bool) affixes {
 		raw := r.pos
 		if useNeg {
 			raw = r.neg
-		}
-		prefix := raw[0]
-		if !useNeg && (sign == signNeg || plusReplaces || approx) {
-			prefix = "-" + prefix
 		}
 		// What - becomes, as in ICU's signSymbols, with ~ for the approximately sign.
 		minus := "-"
@@ -546,62 +569,100 @@ func (r *rawPattern) affixes(s *symbols, perMille bool) affixes {
 		case plusReplaces:
 			minus = "+"
 		}
-		a.prefix[t] = unescape(prefix, s, minus, perMille)
-		a.suffix[t] = unescape(raw[1], s, minus, perMille)
+		prefix := prefixes.unescape(raw[0], s, minus, perMille)
+		if !useNeg && (sign == signNeg || plusReplaces || approx) {
+			// As a - before the prefix would.
+			prefix = unescape("-", s, minus, perMille) + prefix
+		}
+		a.prefix[t] = prefix
+		a.suffix[t] = suffixes.unescape(raw[1], s, minus, perMille)
 	}
 	return a
 }
 
+// affixMemo unescapes the prefixes or suffixes of the sign types of a pattern,
+// which share them, each once unless it holds -, which depends on the sign type.
+type affixMemo struct{ raw, unescaped string }
+
+func (m *affixMemo) unescape(raw string, s *symbols, minus string, perMille bool) string {
+	if raw != m.raw || strings.Contains(raw, "-") {
+		m.raw, m.unescaped = raw, unescape(raw, s, minus, perMille)
+	}
+	return m.unescaped
+}
+
 // unescape replaces the special characters of the affix a, except ¤, with the
 // symbols s, as AffixUtils::unescape. As in ICU, - becomes minus, such as ~-,
-// whose signs become symbols unless quoted, and % becomes ‰ if perMille,
-// even quoted.
+// whose signs become symbols unless quoted, and % becomes ‰ if perMille, even quoted.
 func unescape(a string, s *symbols, minus string, perMille bool) string {
-	switch {
-	case a == "-" && minus == "-":
-		return s.minus
-	case a == "-" && minus == "+":
-		return s.plus
-	case !strings.ContainsAny(a, "'-+~%‰¤"):
+	// Affixes that are a single symbol, as most are, take it without allocating.
+	switch a {
+	case "-":
+		switch minus {
+		case "-":
+			return s.minus
+		case "+":
+			return s.plus
+		case "~":
+			return s.approx
+		case "~-":
+			return s.approxMinus
+		case "~+":
+			return s.approxPlus
+		}
+	case "%":
+		if perMille {
+			return s.perMille
+		}
+		return s.percent
+	case "‰":
+		return s.perMille
+	}
+	if !strings.ContainsAny(a, "'-+~%‰") && !strings.Contains(a, "¤¤") {
 		return a
 	}
-	var b strings.Builder
+	var buf [64]byte
+	b := buf[:0]
 	quoted := false
 	for i := 0; i < len(a); {
 		r, size := utf8.DecodeRuneInString(a[i:])
 		i += size
 		switch {
 		case r == '\'' && i < len(a) && a[i] == '\'':
-			b.WriteByte('\'')
+			b = append(b, '\'')
 			i++
 		case r == '\'':
 			quoted = !quoted
 		case r == '-' && quoted:
-			b.WriteString(minus)
+			b = append(b, minus...)
 		case r == '%' && perMille && quoted:
-			b.WriteString("‰")
+			b = append(b, "‰"...)
 		case quoted:
-			b.WriteRune(r)
+			b = utf8.AppendRune(b, r)
 		case r == '-':
 			for _, c := range minus {
-				b.WriteString(sign(s, c))
+				b = append(b, sign(s, c)...)
 			}
 		case r == '+', r == '~':
-			b.WriteString(sign(s, r))
+			b = append(b, sign(s, r)...)
 		case r == '%' && !perMille:
-			b.WriteString(s.percent)
+			b = append(b, s.percent...)
 		case r == '%', r == '‰':
-			b.WriteString(s.perMille)
+			b = append(b, s.perMille...)
 		case r == '¤':
 			for i < len(a) && strings.HasPrefix(a[i:], "¤") {
 				i += len("¤")
 			}
-			b.WriteString("¤")
+			b = append(b, "¤"...)
 		default:
-			b.WriteRune(r)
+			b = utf8.AppendRune(b, r)
 		}
 	}
-	return b.String()
+	// Many affixes come out as they were, as ¤- does where the minus sign is -.
+	if string(b) == a {
+		return a
+	}
+	return string(b)
 }
 
 // sign returns the symbol of c, which is -, + or ~.
@@ -643,7 +704,7 @@ func signType(display numskel.SignDisplay, neg, zero bool) int {
 	return signPos
 }
 
-// skeletonBuffer is what [skeletonFunc.appendTo] pools.
+// skeletonBuffer is what [appendSkeleton] pools.
 type skeletonBuffer struct {
 	b []byte
 	s side
@@ -651,10 +712,10 @@ type skeletonBuffer struct {
 
 var skeletonBuffers = sync.Pool{New: func() any { return new(skeletonBuffer) }}
 
-// appendTo calls fn with a pooled buffer and side, since passing dst or s through
-// a func value would move them to the heap.
-func (fn skeletonFunc) appendTo(
-	f Format, dst []byte, neg bool, d decimal, special string, s *side,
+// appendSkeleton calls x.append with a pooled buffer and side, since passing dst
+// or s through an interface would move them to the heap.
+func appendSkeleton(
+	x skeletonAppender, f Format, dst []byte, neg bool, d decimal, special string, s *side,
 ) ([]byte, plural.Operands) {
 	b := skeletonBuffers.Get().(*skeletonBuffer)
 	var o plural.Operands
@@ -662,7 +723,7 @@ func (fn skeletonFunc) appendTo(
 	if s != nil {
 		bs = &b.s
 	}
-	b.b, o = fn(f, b.b[:0], neg, d, special, bs)
+	b.b, o = x.append(f, b.b[:0], neg, d, special, bs)
 	dst = append(dst, b.b...)
 	if s != nil {
 		*s = b.s
@@ -671,8 +732,8 @@ func (fn skeletonFunc) appendTo(
 	return dst, o
 }
 
-// append is [Format.append] for a skeleton. It writes special, the symbol of NaN
-// or infinity, instead of d if not empty.
+// append is [Format.append] for a skeleton. It writes special,
+// the symbol of NaN or infinity, instead of d if not empty.
 func (x *skeletonFormat) append(
 	f Format, dst []byte, neg bool, d decimal, special string, s *side,
 ) ([]byte, plural.Operands) {
@@ -760,8 +821,8 @@ func (x *skeletonFormat) append(
 	return f.appendAffix(dst, suffix, false, lastDigit), q.operands(v)
 }
 
-// appendDigits appends q with width integer digits, v fraction digits, a decimal
-// separator if dot, and its exponent in scientific notation.
+// appendDigits appends q with width integer digits, v fraction digits,
+// a decimal separator if dot, and its exponent in scientific notation.
 func (x *skeletonFormat) appendDigits(
 	f Format, dst []byte, q *quantity, width, v int, dot bool,
 ) []byte {
@@ -978,8 +1039,7 @@ func (q *quantity) set(d *decimal) {
 	q.point = d.point
 }
 
-// parseQuantity parses the decimal number s, such as -1.5E3, which numskel has
-// checked.
+// parseQuantity parses the decimal number s, such as -1.5E3, which numskel has checked.
 func parseQuantity(s string) quantity {
 	var q quantity
 	s = strings.ToUpper(s)
@@ -1341,11 +1401,14 @@ type skeletonData struct {
 type symbols struct {
 	decimal, group, currencyDecimal, currencyGroup string
 	percent, perMille, plus, minus, approx         string
-	exponential, infinity, nan                     string
+	// The approximately sign with the minus or plus sign, as [unescape] returns
+	// them for the affixes of sign types with the approximately sign.
+	approxMinus, approxPlus    string
+	exponential, infinity, nan string
 }
 
-// currencyPattern overrides the pattern, an index in [skeletonPatterns], and the
-// separators of a locale for the currency code.
+// currencyPattern overrides the pattern, an index in [skeletonPatterns],
+// and the separators of a locale for the currency code.
 type currencyPattern struct {
 	code           string
 	pattern        uint16
