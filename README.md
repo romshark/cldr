@@ -21,6 +21,7 @@ This Go module provides locale data generated from the [Unicode CLDR](https://cl
 | [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules) and [plural ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges): the plural categories of a locale and the category of a number or of a range, such as 1–3. |
 | [quote](https://pkg.go.dev/github.com/romshark/cldr/quote) | The [quotation marks](https://www.unicode.org/reports/tr35/tr35-general.html#Delimiter_Elements) of locales, such as „ and “ in German, and ‚ and ‘ for quotations within quotations. |
 | [spellout](https://pkg.go.dev/github.com/romshark/cldr/spellout) | Numbers in words by the [spellout rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#SpelloutRules) of locales, such as one thousand two hundred thirty-four, twenty-second and nineteen ninety-nine, also in their genders and cases, and durations such as 1:01:01 and 1 hour, 1 minute, 1 second, as ICU formats them. |
+| [translit](https://pkg.go.dev/github.com/romshark/cldr/translit) | Text in other scripts by the [transforms](https://www.unicode.org/reports/tr35/tr35-general.html#Transforms) of CLDR, such as Αθήνα, Москва and 東京 as Athḗna, Moskva and dōng jīng, and Crème brûlée as Creme brulee, as ICU transliterates them, also by rules of your own. |
 | [unit](https://pkg.go.dev/github.com/romshark/cldr/unit) | Amounts in the [units](https://www.unicode.org/reports/tr35/tr35-general.html#Unit_Elements) of locales, such as 5 km/h and 5 Kilometer pro Stunde, in their long, short and narrow forms, in grammatical cases, such as 5 Kilometern in the dative, and in the units that locales prefer, such as 5 ft, 11 in for 1.8 m in en-US. The genders of units, conversions between units, and the [measurement systems](https://www.unicode.org/reports/tr35/tr35-general.html#Measurement_System_Data) and paper sizes of locales, such as the UK system and A4 for en-GB. |
 
 ```go
@@ -119,6 +120,9 @@ fmt.Println(quote.MarksOf(de).Quote("Hallo")) // „Hallo“
 words := []string{"ångström", "zebra", "apple"}
 slices.SortFunc(words, collate.New(locale.MustParse("sv")).Compare)
 fmt.Println(words) // [apple zebra ångström]
+
+tr, _ := translit.New("Any-Latin; Latin-ASCII; Lower")
+fmt.Println(tr.Apply("Αθήνα, Москва, 東京")) // athena, moskva, dong jing
 ```
 
 ## Features
@@ -175,7 +179,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Quotation marks](https://www.unicode.org/reports/tr35/tr35-general.html#Delimiter_Elements) | ❌ | ❌ | ✅ |
 | [Capitalization in context](https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements) | ❌ | ❌ | ❌ |
 | [Segmentation](https://www.unicode.org/reports/tr35/tr35-general.html#Segmentations) | ❌ | ❌ | ❌ |
-| [Transliteration](https://www.unicode.org/reports/tr35/tr35-general.html#Transforms) | ❌ | ❌ | ❌ |
+| [Transliteration](https://www.unicode.org/reports/tr35/tr35-general.html#Transforms) | ❌ | ❌ | partial* |
 | [Emoji names and keywords](https://www.unicode.org/reports/tr35/tr35-general.html#Annotations) | ❌ | ❌ | ❌ |
 | [Person names](https://www.unicode.org/reports/tr35/tr35-personNames.html) | ❌ | ❌ | ❌ |
 | [Keyboards](https://www.unicode.org/reports/tr35/tr35-keyboards.html) | ❌ | ❌ | ❌ |
@@ -191,6 +195,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 - cldr fails on skeletons with fields it can't format, such as weeks, quarters, the day period b and the zone fields Z, V, X and x.
 - go-playground names a time zone by its abbreviation in Go, so it writes Eastern Standard Time for EST in New York, but CET in Berlin and UTC in every locale.
 - cldr names time zones only with the package datetime/zonenames, which takes about 3 MB, and only in the fields z and v.
+- cldr lacks the transforms Any-Name, Name-Any, Any-FCD and Any-FCC of ICU, and doesn't break Thai and other scripts without spaces into words, as ICU does with dictionaries.
 
 x/text uses the data of CLDR 32, go-playground of CLDR 36 and cldr of CLDR 49.
 
@@ -219,5 +224,6 @@ The generators under [internal/cmd](internal/cmd) embed the CLDR data they gener
 - [genunit](internal/cmd/genunit/doc.go) for the units, their conversions and preferences,
 - [genordinal](internal/cmd/genordinal/doc.go) for the ordinals,
 - [genspellout](internal/cmd/genspellout/doc.go) for the numbers in words and durations,
-- [genquote](internal/cmd/genquote/doc.go) for the quotation marks and
-- [gencollate](internal/cmd/gencollate/doc.go) for the collations.
+- [genquote](internal/cmd/genquote/doc.go) for the quotation marks,
+- [gencollate](internal/cmd/gencollate/doc.go) for the collations and
+- [gentranslit](internal/cmd/gentranslit/doc.go) for the transforms.
