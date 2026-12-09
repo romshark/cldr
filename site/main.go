@@ -9,7 +9,8 @@
 // git ignores the code that go generate writes with templ, so run it after
 // cloning and after editing a .templ file.
 //
-// The page loads [morpheus] from jsDelivr, at the version in go.mod.
+// The page loads a bundle of only the [morpheus] components it uses, built at
+// the version in go.mod.
 //
 // [morpheus]: https://github.com/romshark/morpheus
 package main
@@ -39,6 +40,12 @@ import (
 
 //go:embed static
 var static embed.FS
+
+// components are the morpheus components that the page uses.
+var components = []string{
+	"button", "buttongroup", "clipcopy", "datalist", "icon", "scroller",
+	"select", "tabs", "textarea", "textinput",
+}
 
 func main() {
 	out := flag.String("o", "dst", "write the site to this directory")
@@ -70,10 +77,6 @@ func generate(dir string, withWASM bool) error {
 	if !ok {
 		return errors.New("CHANGELOG.md has no release")
 	}
-	morpheus, err := goList("-m", "-f", "{{.Version}}", "github.com/romshark/morpheus")
-	if err != nil {
-		return err
-	}
 	// [neo.Icon] inlines these SVGs. The page fetches them again unless the
 	// base matches --neo-icon-base in site.css.
 	icons, err := fs.Sub(static, "static/icons")
@@ -83,8 +86,7 @@ func generate(dir string, withWASM bool) error {
 	neo.SetIconFS(icons)
 	neo.SetIconBase("icons")
 	var b bytes.Buffer
-	err = page.Page(page.Data{Version: release, MorpheusVersion: morpheus}).
-		Render(context.Background(), &b)
+	err = page.Page(page.Data{Version: release}).Render(context.Background(), &b)
 	if err != nil {
 		return fmt.Errorf("rendering the page: %w", err)
 	}
@@ -125,6 +127,11 @@ func generate(dir string, withWASM bool) error {
 		}
 	}
 
+	_, err = goCmd("tool", "morpheus", "bundle",
+		"-components", strings.Join(components, ","), "-themes", "none", "-o", dir)
+	if err != nil {
+		return err
+	}
 	// The selects, steppers, scrub handles, chips and nav arrows of morpheus
 	// load these from --neo-icon-base.
 	mdir, err := goList("-m", "-f", "{{.Dir}}", "github.com/romshark/morpheus")
