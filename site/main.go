@@ -125,8 +125,8 @@ func generate(dir string, withWASM bool) error {
 		}
 	}
 
-	// The selects, steppers, scrub handles and chips of morpheus load these
-	// from --neo-icon-base.
+	// The selects, steppers, scrub handles, chips and nav arrows of morpheus
+	// load these from --neo-icon-base.
 	mdir, err := goList("-m", "-f", "{{.Dir}}", "github.com/romshark/morpheus")
 	if err != nil {
 		return err
@@ -134,7 +134,9 @@ func generate(dir string, withWASM bool) error {
 	if err := os.MkdirAll(filepath.Join(dir, "icons"), 0o755); err != nil {
 		return err
 	}
-	for _, name := range []string{"chevrons-up-down", "plus", "minus", "x"} {
+	for _, name := range []string{
+		"chevrons-up-down", "chevron-left", "chevron-right", "plus", "minus", "x",
+	} {
 		icon := "icons/" + name + ".svg"
 		src := filepath.Join(mdir, "internal/site/static", icon)
 		if err := copyFile(filepath.Join(dir, icon), src); err != nil {

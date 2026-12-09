@@ -37,7 +37,8 @@ func TestGenerate(t *testing.T) {
 	test.RequireTrue(t, strings.Contains(html, "/morpheus@"+version+"/min/bundle.js"))
 	for _, f := range []string{
 		"site.css", "site.js", "charts/summary.svg", "charts/summary-dark.svg",
-		"icons/chevrons-up-down.svg", "icons/plus.svg", "icons/minus.svg",
+		"icons/chevrons-up-down.svg", "icons/chevron-left.svg",
+		"icons/chevron-right.svg", "icons/plus.svg", "icons/minus.svg",
 		"icons/x.svg", "icons/ruler.svg",
 	} {
 		_, err := os.Stat(filepath.Join(dir, f))

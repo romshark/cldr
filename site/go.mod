@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	github.com/a-h/templ v0.3.1118
 	github.com/romshark/cldr v0.0.0
-	github.com/romshark/morpheus v0.8.1
+	github.com/romshark/morpheus v0.9.0
 )
 
 require (

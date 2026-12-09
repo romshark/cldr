@@ -313,21 +313,23 @@ templ Page(d Data) {
 			<div class="bar">
 				<div class="wrap">
 					<nav aria-label="Demos">
-						<a href="#tags">Tags</a>
-						<a href="#matching">Matching</a>
-						<a href="#regions">Regions</a>
-						<a href="#plurals">Plurals</a>
-						<a href="#numbers">Numbers</a>
-						<a href="#currencies">Currencies</a>
-						<a href="#dates">Dates</a>
-						<a href="#units">Units</a>
-						<a href="#conversion">Conversion</a>
-						<a href="#ordinals">Ordinals</a>
-						<a href="#spellout">Spellout</a>
-						<a href="#names">Names</a>
-						<a href="#quotes">Quotes</a>
-						<a href="#collation">Collation</a>
-						<a href="#performance">Performance</a>
+						@neo.Scroller(neo.ScrollerOpts{}) {
+							<a href="#tags">Tags</a>
+							<a href="#matching">Matching</a>
+							<a href="#regions">Regions</a>
+							<a href="#plurals">Plurals</a>
+							<a href="#numbers">Numbers</a>
+							<a href="#currencies">Currencies</a>
+							<a href="#dates">Dates</a>
+							<a href="#units">Units</a>
+							<a href="#conversion">Conversion</a>
+							<a href="#ordinals">Ordinals</a>
+							<a href="#spellout">Spellout</a>
+							<a href="#names">Names</a>
+							<a href="#quotes">Quotes</a>
+							<a href="#collation">Collation</a>
+							<a href="#performance">Performance</a>
+						}
 					</nav>
 					<p id="status" data-s="static" role="status">
 						<span>Loading playgrounds…</span>
