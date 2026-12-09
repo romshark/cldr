@@ -163,6 +163,16 @@ func RuleSets(tag locale.Tag) []string {
 	return names(spelloutSets(tag))
 }
 
+// HasRuleSet reports whether [WithRuleSet] accepts name for tag:
+//
+//	en := locale.MustParse("en")
+//	spellout.HasRuleSet(en, "spellout-ordinal")           // true
+//	spellout.HasRuleSet(en, "spellout-cardinal-feminine") // false
+func HasRuleSet(tag locale.Tag, name string) bool {
+	_, ok := findSet(spelloutSets(tag), name)
+	return ok
+}
+
 // Duration returns the format of tag for durations in seconds,
 // as ICU formats {d, duration}:
 //
@@ -193,6 +203,15 @@ func DurationRuleSets(tag locale.Tag) []string {
 	return names(durationSets(tag))
 }
 
+// HasDurationRuleSet reports whether [DurationWithRuleSet] accepts name for tag:
+//
+//	spellout.HasDurationRuleSet(locale.MustParse("en"), "with-words") // true
+//	spellout.HasDurationRuleSet(locale.MustParse("de"), "with-words") // false
+func HasDurationRuleSet(tag locale.Tag, name string) bool {
+	_, ok := findSet(durationSets(tag), name)
+	return ok
+}
+
 // spelloutSets returns the public rule sets of tag, the default first.
 func spelloutSets(tag locale.Tag) []setName {
 	l := locales[lookup(tag)]
@@ -206,12 +225,19 @@ func durationSets(tag locale.Tag) []setName {
 }
 
 func withRuleSet(tag locale.Tag, sets []setName, name string, err error) (Format, error) {
-	for _, s := range sets {
-		if text(s.name) == name {
-			return newFormat(tag, s.set), nil
-		}
+	if set, ok := findSet(sets, name); ok {
+		return newFormat(tag, set), nil
 	}
 	return Format{}, fmt.Errorf("spellout: %s has %w %q", tag, err, name)
+}
+
+func findSet(sets []setName, name string) (uint16, bool) {
+	for _, s := range sets {
+		if text(s.name) == name {
+			return s.set, true
+		}
+	}
+	return 0, false
 }
 
 func names(sets []setName) []string {
