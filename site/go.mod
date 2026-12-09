@@ -1,10 +1,10 @@
 module github.com/romshark/cldr/site
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/a-h/templ v0.3.1118
-	github.com/romshark/cldr v0.0.0
+	github.com/romshark/cldr v0.2.0
 	github.com/romshark/morpheus v0.9.0
 )
 
@@ -20,10 +20,10 @@ require (
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/natefinch/atomic v1.0.1 // indirect
 	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/tools v0.52.0 // indirect
+	golang.org/x/tools v0.53.0 // indirect
 )
 
 // Demonstrate the code in this repository.
