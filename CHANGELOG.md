@@ -6,6 +6,26 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
+Skeleton validation, rule set checks and faster skeletons.
+
+### Added
+
+- Add `number.ValidateSkeleton`, `unit.ValidateSkeleton` and `datetime.ValidateSkeleton`, which check a skeleton without making a format, and `SkeletonValidityError` in each package, which does so without allocating, such as in 27 ns for yMMMd.
+- Add `number.ErrSyntax`, `number.ErrUnsupported`, `datetime.ErrSyntax` and `datetime.ErrUnsupported`, which the errors of `number.Skeleton`, `unit.Skeleton` and `datetime.Skeleton` wrap, to tell invalid skeletons, such as y-M, from unsupported ones, such as yQQQ.
+- Add `ordinal.HasRuleSet`, `spellout.HasRuleSet` and `spellout.HasDurationRuleSet`, which report whether a locale has a rule set, such as %digits-ordinal-feminine in fr, without allocating.
+
+### Changed
+
+- Speed up `number.Skeleton` by up to 61% and cut its allocations by up to 95%, such as from 89 to 11 for compact-short in de-CH.
+- Speed up `unit.Skeleton` by up to 40% and cut its allocations by up to 78%, such as from 25 to 6 for unit/meter usage/road in en-US.
+- Cut the allocations of `datetime.Skeleton` from 4-6 to 0 for skeletons such as yMMMd, jm and Hms in en, and from 22 to 4 for GyMMMEdhmsSSSvvvv.
+
+### Fixed
+
+- Quote a character outside ASCII whole in the errors of `datetime.Skeleton`, such as 'é', which was quoted as 'Ã'.
+
 ## [0.2.0] - 2026-12-08
 
 Unit conversion and preferences, numbers in words, time zone names, ranges, grammatical cases and region data.
@@ -37,6 +57,7 @@ First release, with locale data generated from CLDR 49.
 
 - Add the packages `collate`, `currency`, `datetime`, `display`, `locale`, `number`, `ordinal`, `plural` and `unit`, generated from CLDR 49.
 
-[Unreleased]: https://github.com/romshark/cldr/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/romshark/cldr/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/romshark/cldr/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/romshark/cldr/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/romshark/cldr/commits/v0.1.0
