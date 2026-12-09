@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strings"
 	"sync"
+	"unicode/utf8"
 
 	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/internal/skeleton"
@@ -45,8 +46,17 @@ func load() *[len(skeletons)]skeleton.Skeleton {
 }
 
 var (
-	errSyntax      = errors.New("invalid skeleton")
-	errUnsupported = errors.New("unsupported field")
+	// ErrSyntax is wrapped by the errors of [Skeleton] for invalid skeletons,
+	// such as y-M.
+	ErrSyntax = errors.New("invalid skeleton")
+	// ErrUnsupported is wrapped by the errors of [Skeleton] for fields
+	// that package datetime doesn't support.
+	ErrUnsupported = errors.New("unsupported field")
+)
+
+var (
+	errNoFields     = fmt.Errorf("%w: no fields", ErrSyntax)
+	errUnknownField = fmt.Errorf("%w: unknown field", ErrSyntax)
 )
 
 // Skeleton returns the format that ICU 79 picks for the [skeleton] s
@@ -56,9 +66,9 @@ var (
 //	f, _ := datetime.Skeleton(locale.MustParse("de"), "yMMMdjm")
 //	f.Format(t) // 5. Dez. 2026, 15:04
 //
-// Skeleton fails on the [hour field] C, and on fields of s or of the format
-// that package datetime doesn't support, such as [weeks], [quarters]
-// and the [day period] b.
+// Its errors wrap [ErrSyntax] for invalid skeletons, and [ErrUnsupported]
+// for the [hour field] C and for fields of s or of the format that package
+// datetime doesn't support, such as [weeks], [quarters] and the [day period] b.
 //
 // [skeleton]: https://www.unicode.org/reports/tr35/tr35-dates.html#Matching_Skeletons
 // [hour field]: https://www.unicode.org/reports/tr35/tr35-dates.html#Mapping_Requested_Time_Skeletons_To_Patterns
@@ -66,8 +76,8 @@ var (
 // [quarters]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-quarter
 // [day period]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-period
 func Skeleton(tag locale.Tag, s string) (Format, error) {
-	if err := checkSkeleton(s); err != nil {
-		return Format{}, fmt.Errorf("datetime: skeleton %q: %w", s, err)
+	if err := SkeletonValidityError(s); !err.IsZero() {
+		return Format{}, err
 	}
 	id := lookup(tag)
 	l := &locales[localesByID[id]]
@@ -77,8 +87,7 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 	g := skeleton.Generator[patternMap]{Locale: patternMap{l, parsed, decimal}}
 	p := g.BestPattern(s, hourLetter(tag))
 	if field, ok := unsupportedField(p); ok {
-		return Format{}, fmt.Errorf("datetime: skeleton %q: %w %s in pattern %q",
-			s, errUnsupported, field, p)
+		return Format{}, SkeletonError{s, ErrUnsupported, field, p}
 	}
 	l = l.withDigits(system)
 	// ICU writes numeric months in Roman numerals only in the standard formats.
@@ -90,11 +99,34 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 	return Format{p, l, id, zonehook.Region(tag.Region())}, nil
 }
 
-// checkSkeleton fails on letters of no field, on C, and on [unsupportedFields].
-// [Skeleton] checks the pattern that s selects separately.
-func checkSkeleton(s string) error {
+// ValidateSkeleton returns the error of [Skeleton] for s without making a format.
+// Skeleton can still fail with [ErrUnsupported] on a field of the pattern that
+// the locale selects, such as b in h:mm b, which en selects for hmb.
+//
+// To avoid allocating the error, use [SkeletonValidityError].
+func ValidateSkeleton(s string) error {
+	if err := SkeletonValidityError(s); !err.IsZero() {
+		return err
+	}
+	return nil
+}
+
+// SkeletonValidityError is like [ValidateSkeleton], but doesn't allocate the error.
+// It returns the zero [SkeletonError] if s is valid:
+//
+//	if err := datetime.SkeletonValidityError(s); !err.IsZero() {
+//		fmt.Println(err) // datetime: skeleton "yQQQ": unsupported field Q
+//	}
+//
+// Don't return it as an error without checking [SkeletonError.IsZero],
+// since its zero value isn't nil:
+//
+//	func check(s string) error {
+//		return datetime.SkeletonValidityError(s) // Wrong: never nil, even if valid.
+//	}
+func SkeletonValidityError(s string) SkeletonError {
 	if s == "" {
-		return fmt.Errorf("%w: no fields", errSyntax)
+		return SkeletonError{s, errNoFields, "", ""}
 	}
 	for i := 0; i < len(s); {
 		c := s[i]
@@ -105,18 +137,53 @@ func checkSkeleton(s string) error {
 		switch row, ok := skeleton.RowOf(c, j-i); {
 		case c == 'j' || c == 'J':
 		case !isLetter(c):
-			return fmt.Errorf("%w: %q", errSyntax, c)
+			_, n := utf8.DecodeRuneInString(s[i:])
+			return SkeletonError{s, ErrSyntax, s[i : i+n], ""}
 		case c == 'C':
-			return fmt.Errorf("%w %c", errUnsupported, c)
+			return SkeletonError{s, ErrUnsupported, s[i : i+1], ""}
 		case !ok:
-			return fmt.Errorf("%w: unknown field %s", errSyntax, s[i:j])
+			return SkeletonError{s, errUnknownField, s[i:j], ""}
 		case unsupportedFields&(1<<row.Field) != 0:
-			return fmt.Errorf("%w %c", errUnsupported, c)
+			return SkeletonError{s, ErrUnsupported, s[i : i+1], ""}
 		}
 		i = j
 	}
-	return nil
+	return SkeletonError{}
 }
+
+// SkeletonError is the error of [Skeleton] and [SkeletonValidityError].
+// Zero value means that the skeleton is valid.
+type SkeletonError struct {
+	input   string
+	err     error
+	field   string // The character or field at fault, in pattern or else in input.
+	pattern string // The pattern of the locale, if field is in it.
+}
+
+// IsZero reports whether e is zero, which means that the skeleton is valid.
+func (e SkeletonError) IsZero() bool { return e.err == nil }
+
+// Error constructs and returns the message of e.
+func (e SkeletonError) Error() string {
+	switch {
+	case e.IsZero():
+		return "datetime: valid skeleton"
+	case e.pattern != "":
+		return fmt.Sprintf("datetime: skeleton %q: %v %s in pattern %q",
+			e.input, e.err, e.field, e.pattern)
+	case e.field == "":
+		return fmt.Sprintf("datetime: skeleton %q: %v", e.input, e.err)
+	case !isLetter(e.field[0]): // A character that starts no field.
+		r, _ := utf8.DecodeRuneInString(e.field)
+		return fmt.Sprintf("datetime: skeleton %q: %v: %q", e.input, e.err, r)
+	}
+	return fmt.Sprintf("datetime: skeleton %q: %v %s", e.input, e.err, e.field)
+}
+
+// Unwrap returns the reason of e, which is or wraps [ErrSyntax] or [ErrUnsupported].
+// Unlike errors.Is(e, ErrUnsupported), errors.Is(e.Unwrap(), ErrUnsupported)
+// doesn't allocate.
+func (e SkeletonError) Unwrap() error { return e.err }
 
 // unsupportedFields holds the fields that package datetime writes
 // with no letter, such as weeks.
