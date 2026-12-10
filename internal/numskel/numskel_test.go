@@ -268,6 +268,26 @@ func TestParseAllocs(t *testing.T) {
 	test.RequireEqual(t, 0.0, allocs)
 }
 
+// BenchmarkParse measures [Parse] for long and concise skeletons and an invalid one.
+func BenchmarkParse(b *testing.B) {
+	for _, s := range [...]string{
+		".00",
+		"currency/EUR unit-width-full-name",
+		"measure-unit/length-meter unit-width-full-name .00",
+		"unit/kilometer-per-hour usage/road",
+		"precision-increment/0.05 rounding-mode-half-even group-min2 sign-accounting",
+		"scientific/+ee/sign-always precision-integer/@@*",
+		"KK %x100 ,_ +!",
+		"precision-increment/1E1000",
+	} {
+		b.Run(s, func(b *testing.B) {
+			for b.Loop() {
+				_, _ = Parse(s)
+			}
+		})
+	}
+}
+
 // TestCompactPrecision ensures that [CompactPrecision] is precision-integer/@@*.
 func TestCompactPrecision(t *testing.T) {
 	sk, err := Parse("precision-integer/@@*")
