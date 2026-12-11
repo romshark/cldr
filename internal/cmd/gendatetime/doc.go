@@ -55,13 +55,13 @@
 //
 //   - names, the lists of names such as months, each once, with their offsets
 //     in nameOffsets and nameWraps. patterns, patternOffsets and patternWraps
-//     hold the patterns the same way. They hold what the date and time formats
-//     use. skeletonNames and skeletonPatterns hold the rest, from the indexes
+//     hold the patterns the same way. They hold what the date and time formats use.
+//     skeletonNames and skeletonPatterns hold the rest, from the indexes
 //     firstSkeletonName and firstSkeletonPattern on, so that programs without
 //     Skeleton of package datetime leave them out.
 //   - skeletons, entries and entryLists, the pattern maps of the
-//     DateTimePatternGenerator of ICU, which [matches skeletons]. Each list holds
-//     the entries of a locale in the order that ICU tries them.
+//     DateTimePatternGenerator of ICU, which [matches skeletons].
+//     Each list holds the entries of a locale in the order that ICU tries them.
 //   - hourCycleTimes, the time formats for each value of the keyword [hc],
 //     such as HH:mm for h23 in en, which ICU picks by skeleton.
 //   - numberingSystems, the numbering systems by name, with their digit 0 and
@@ -74,15 +74,15 @@
 //     of package locale, and localesByID, their indexes in locales. So that common
 //     tags take one lookup, localeIDs also holds the likely region of each locale
 //     without one, such as en-US for en.
-//   - root, the format of the zero Format, so that package datetime builds
-//     nothing at init.
+//   - root, the format of the zero Format, so that package datetime has
+//     nothing to run at init.
 //   - hour12Regions, a table of the regions that prefer the hours 1 to 12,
 //     and of the languages that prefer other hours than their region.
 //
 // zonenames_gen.go holds:
 //
-//   - names, the zone names, region names and formats of all locales, packed
-//     so that they overlap, and entries, their offsets and lengths.
+//   - names, the zone names, region names and formats of all locales,
+//     packed so that they overlap, and entries, their offsets and lengths.
 //   - locales, the names of each locale by key, listed in keys, or marked
 //     in bitmaps with the number of keys before each word in ranks.
 //     localesByID and regionsByID hold the locale and region of each tag

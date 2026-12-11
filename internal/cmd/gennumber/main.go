@@ -1238,8 +1238,7 @@ func writeFormats(writef func(string, ...any), name string, formats []format) er
 	return nil
 }
 
-// formatLayout returns the layout of f, which package number packs
-// a byte each from the lowest.
+// formatLayout returns the layout of f, a byte per size from the lowest up.
 func formatLayout(f format) (int, error) {
 	sizes := []int{f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping}
 	layout := 0

@@ -95,7 +95,6 @@ func canonicalRegion(code string) (string, bool) {
 	id := packedID{lsr: r}
 	canonicalize(&id)
 	if id.lsr == r {
-		// Keep the case of a region that CLDR doesn't list, if canonical.
 		return regions.canonical(code), true
 	}
 	return id.lsr.region(), true

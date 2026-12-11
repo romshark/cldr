@@ -61,16 +61,14 @@ type subtagIndex struct {
 	pairs [26*26/64 + 1]uint64
 }
 
-// slotRules finds the rules of a subtagIndex of subtags of up to 3 characters,
-// such as languages and regions, by their slots: indexes holds the index
-// in the subtagIndex of the subtag of each rank of keys.
+// slotRules finds the rules of packed languages or regions in a [subtagIndex].
+// indexes[keys.rank(k)] is the index of k in the subtagIndex.
 type slotRules struct {
 	keys    slotIndex
 	indexes []uint16
 }
 
-// rules returns the positions in x, which r indexes, of the rules of the subtag
-// with the slots k.
+// rules returns the positions in x of the rules of the packed subtag k.
 func (r *slotRules) rules(x *subtagIndex, k uint64) []uint16 {
 	if !r.keys.has(k) {
 		return nil
@@ -110,16 +108,16 @@ func pairBit[S string | []byte](subtag S) (int, uint64, bool) {
 	return i / 64, 1 << (i % 64), true
 }
 
-// canonicalizeID is like canonicalize, for an unpacked id.
+// canonicalizeID is [canonicalize] for an unpacked id.
 func canonicalizeID(id *languageID) {
 	p := id.packed()
 	canonicalize(&p)
 	*id = p.unpacked()
 }
 
-// canonicalize replaces id with its canonical form according to
-// the section Processing LanguageIds of Annex C of TR35:
-// it applies the first alias rule that matches id until none does.
+// canonicalize replaces id with its canonical form, as in the section
+// Processing LanguageIds of Annex C of TR35, by applying the first alias rule
+// that matches until none does.
 func canonicalize(id *packedID) {
 	for {
 		i, ok := firstRule(id)
@@ -130,15 +128,14 @@ func canonicalize(id *packedID) {
 	}
 }
 
-// packedRule holds the language, script and region of the fields of an aliasRule
-// packed, and mask has the slots of those that from has. If to has more than
-// one region, as a territory alias may, regions is true and to has none.
+// packedRule is an [aliasRule] with the language, script and region of each side
+// packed, and mask covers those that from has. If a territory alias has more
+// than one replacement region, regions is true and to has none.
 type packedRule struct {
 	from, to, mask lsr
 	regions        bool
 }
 
-// unpacked returns the language, script, region and variants of s.
 func (s *subtags) unpacked() languageID {
 	return languageID{s.language(), s.script(), s.region(), s.variants()}
 }
@@ -158,7 +155,7 @@ func firstRule(id *packedID) (int, bool) {
 			}
 		}
 	}
-	// No rule has a language of more than 3 letters, which lsr marks.
+	// No rule has a long language.
 	if k := uint64(id.lsr>>35) & (1<<15 - 1); k != 0 {
 		find(rulesByLanguage.rules(&rulesBySubtag.language, k))
 	}
@@ -180,8 +177,7 @@ func firstRule(id *packedID) (int, bool) {
 	return first, first < len(aliasRules)
 }
 
-// matches reports whether each field of id includes the subtags of that field
-// of the rule r, which p packs.
+// matches reports whether id has every subtag of r.from, which p packs.
 func (p *packedRule) matches(r *aliasRule, id *packedID) bool {
 	// Variants first: most rules of a language have some, such as zh-guoyu,
 	// and most identifiers have none.
@@ -216,10 +212,9 @@ func hasVariant(variants, v string) bool {
 	return false
 }
 
-// apply returns id with the subtags of r.from replaced by those of r.to,
-// which p packs. A field that r.from lacks gets the subtags of r.to only
-// if it is empty in id. r must match id, so id has the subtags of each field
-// of r.from.
+// apply returns id with the subtags of r.from, which p packs, replaced by those
+// of r.to. A field that r.from lacks takes that of r.to only if id lacks it too.
+// r must match id.
 func (p *packedRule) apply(r *aliasRule, id packedID) packedID {
 	var replace lsr
 	if p.mask&languageMask != 0 || id.lsr&(languageMask|longLanguage) == 0 {
@@ -269,10 +264,9 @@ func replaceVariants(source, from, to string) string {
 	return strings.Join(variants, "-")
 }
 
-// likelyRegion returns the replacement region of a territory alias with regions,
-// separated by spaces, according to the territory exception of Annex C of TR35:
-// the likely region of the language and script of l if regions holds it,
-// or else the first of regions.
+// likelyRegion returns the replacement region of a territory alias with
+// the space-separated regions, following the territory exception of Annex C
+// of TR35. It's the likely region of l if regions holds it, or else the first.
 func likelyRegion(l lsr, regions string) lsr {
 	m, _ := (l &^ regionMask).maximize()
 	for region := range strings.SplitSeq(regions, " ") {

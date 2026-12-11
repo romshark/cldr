@@ -14,9 +14,9 @@ import (
 )
 
 var (
-	// Syntax and Unsupported are the errors that packages number and unit
-	// export for invalid skeletons and for those that they don't support.
-	// Their errors wrap them as package errs describes.
+	// number.ErrSyntax and number.ErrUnsupported point to Syntax and Unsupported,
+	// so that the errors of packages number and unit can wrap them as package
+	// errs describes.
 	Syntax      = errs.Text{Msg: "invalid skeleton"}
 	Unsupported = errs.Text{Msg: "unsupported"}
 
@@ -214,7 +214,7 @@ func (sk *Skeleton) NamesUnit() bool {
 const maxDigits = 999
 
 // stemNamed returns the stem or concise stem s, such as K, and reports whether
-// s is one. A switch, unlike a map, takes no code at init.
+// s is one. A map would take code at init.
 func stemNamed(s string) (stem, bool) {
 	switch s {
 	case "compact-short", "K":

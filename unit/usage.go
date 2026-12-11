@@ -21,8 +21,6 @@ var (
 	errNoPreferences error = &noPreferences
 )
 
-// The errors wrap number.ErrSyntax, number.ErrUnsupported and their causes
-// as package errs describes.
 var (
 	errUsage = &errs.Wrap{
 		Msg: "unsupported: usage without a unit", Err: &numskel.Unsupported,

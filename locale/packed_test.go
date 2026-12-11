@@ -13,15 +13,15 @@ import (
 	"github.com/romshark/cldr/internal/test"
 )
 
-// TestPackedCodes ensures that the constants of packed codes are those
-// that the pack functions return.
+// TestPackedCodes ensures that undLanguage, zzzzScript and zzRegion are what
+// [packLanguage], [packScript] and [packRegion] return.
 func TestPackedCodes(t *testing.T) {
 	test.RequireEqual(t, packLanguage("und"), undLanguage)
 	test.RequireEqual(t, packScript("Zzzz"), zzzzScript)
 	test.RequireEqual(t, packRegion("ZZ"), zzRegion)
 }
 
-// TestPackHook ensures that localehook.Pack reads the packed subtags of a tag.
+// TestPackHook ensures that [localehook.Pack] reads the packed subtags of a tag.
 func TestPackHook(t *testing.T) {
 	test.RequireEqual(t, 0, unsafe.Offsetof(Tag{}.lsr))
 	for _, s := range [...]string{"und", "en", "zh-Hant-TW", "es-419", "abcdef", "xyz"} {
@@ -83,7 +83,7 @@ func TestUnlistedSubtags(t *testing.T) {
 	test.RequireEqual(t, Root, tag.Parent().Parent())
 }
 
-// BenchmarkAccessors measures Tag.Language, Tag.Script and Tag.Region.
+// BenchmarkAccessors measures [Tag.Language], [Tag.Script] and [Tag.Region].
 func BenchmarkAccessors(b *testing.B) {
 	for _, s := range [...]string{"en", "zh-Hant-TW", "yue-Hant-HK", "es-419"} {
 		tag := MustParse(s)
@@ -114,7 +114,6 @@ func BenchmarkTagMap(b *testing.B) {
 	}
 }
 
-// newSlotIndex returns the slotIndex of keys.
 func newSlotIndex(keys []uint64) (x slotIndex) {
 	for _, k := range keys {
 		x.bits[k/64] |= 1 << (k % 64)
@@ -127,7 +126,7 @@ func newSlotIndex(keys []uint64) (x slotIndex) {
 	return x
 }
 
-// codeSlots returns the slots of the codes of c, of up to 3 characters.
+// codeSlots returns the codes of c, of up to 3 characters, packed.
 func codeSlots(c *codeSet) []uint64 {
 	keys := make([]uint64, 0, len(c.codes)/c.width)
 	for i := 0; i < len(c.codes); i += c.width {
@@ -137,8 +136,7 @@ func codeSlots(c *codeSet) []uint64 {
 }
 
 // TestCodeIndexes ensures that languageCodes, regionCodes and scriptCodes
-// find the codes of languages, regions and scripts, the first two
-// at their indexes.
+// find the codes of languages, regions and scripts, the first two at their indexes.
 func TestCodeIndexes(t *testing.T) {
 	keys := codeSlots(&languages)
 	test.RequireEqual(t, newSlotIndex(keys), languageCodes)
@@ -221,7 +219,7 @@ func TestPackedRules(t *testing.T) {
 		var keys []uint64
 		for i := range c.subtags.subtags.Len() {
 			subtag := c.subtags.subtags.Key(i)
-			// firstRule finds no rule of a language of more than 3 letters.
+			// firstRule finds no rule of a long language.
 			test.RequireTrue(t, len(subtag) <= 3, "%s", subtag)
 			k := packSlots(subtag, 3)
 			keys = append(keys, k)

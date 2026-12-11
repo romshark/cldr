@@ -345,8 +345,7 @@ func BenchmarkAppend(b *testing.B) {
 	}
 }
 
-// TestRoot ensures that root, the format of the zero Format, is the full date
-// format of the root locale.
+// TestRoot ensures that root is the [Full] [Date] format of [locale.Root].
 func TestRoot(t *testing.T) {
 	test.RequireEqual(t, Date(locale.Root, Full), root)
 }

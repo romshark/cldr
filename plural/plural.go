@@ -92,10 +92,10 @@ func Locales() []locale.Tag {
 	return tags
 }
 
-// lookup returns the rules of tag without its extensions and private use subtags,
-// or of its nearest parent with rules, which it finds by removing the last subtag:
-// a variant, then the region, the script and the language.
-// No locale with rules has variants, or a language that doesn't pack.
+// lookup returns the rules of tag, or of its nearest parent with rules,
+// found by removing the region, then the script, then the language.
+// No locale with rules has variants or a long language, so the packed
+// subtags of tag are enough.
 func lookup(tag locale.Tag) *localeRules {
 	// The keys of ruleIDs are packed the same way.
 	k, ok := localehook.Pack(unsafe.Pointer(&tag))

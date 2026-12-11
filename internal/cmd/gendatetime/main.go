@@ -380,7 +380,6 @@ func (t *nameTable) add(list ...string) int {
 	return i
 }
 
-// name returns name i of t.
 func (t *nameTable) name(i int) string {
 	first := 1
 	for _, list := range t.lists {
@@ -603,7 +602,8 @@ func write(
 	}
 	writef("}\n\n")
 
-	// The default numbering system of und has its digits, so Date keeps its locale.
+	// und has the digits of its default numbering system,
+	// so withDigits returns its locale as is.
 	root := ids["und"]
 	writef("// root is the format of the zero Format, Date(locale.Root, Full).\n")
 	writef("var root = Format{pattern: %q, l: &locales[%d], id: %d}\n\n",
@@ -664,8 +664,8 @@ func writeItems(b *bytes.Buffer, name string, lists [][]string, start int) error
 
 	var wraps []int
 	index, offset := 1, 0
-	// Slices, unlike arrays, let the items of package datetime hold them
-	// without code at init.
+	// The items of package datetime hold slices, and slicing an array
+	// would take code at init.
 	writef("var %sOffsets = []uint16{\n0,", strings.TrimSuffix(name, "s"))
 	if start == 0 {
 		writef(" 0,")

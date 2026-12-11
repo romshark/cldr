@@ -480,7 +480,8 @@ func rootSystem(tag locale.Tag, s string) bool {
 	return rootData(tag, name)
 }
 
-// TestErrors ensures that the errors read and wrap like those of fmt.Errorf.
+// TestErrors ensures that the errors have the text and wrap the errors
+// that [fmt.Errorf] would give them.
 func TestErrors(t *testing.T) {
 	test.RequireEqual(t, numskel.ErrSyntax, ErrSyntax)
 	test.RequireEqual(t, "unsupported", ErrUnsupported.Error())

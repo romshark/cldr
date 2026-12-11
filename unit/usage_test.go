@@ -245,7 +245,8 @@ func TestUsageAllocs(t *testing.T) {
 	test.RequireEqual(t, 0.0, allocs)
 }
 
-// TestErrors ensures that the errors read and wrap like those of fmt.Errorf.
+// TestErrors ensures that the errors have the text and wrap the errors
+// that [fmt.Errorf] would give them.
 func TestErrors(t *testing.T) {
 	for _, c := range [...]struct{ err, expect error }{
 		{errInvalidUnit, fmt.Errorf("%w: %w", number.ErrSyntax, errUnknown)},

@@ -47,7 +47,7 @@ func RequireErrIs(tb testing.TB, expect, actual error, msg ...any) {
 }
 
 // RequireSameErr fails tb unless actual has the text of expect and wraps
-// the same errors in the same way, with one Unwrap method or the other.
+// the same errors through the same Unwrap method.
 func RequireSameErr(tb testing.TB, expect, actual error, msg ...any) {
 	tb.Helper()
 	e, eMulti := unwrapped(expect)
@@ -61,7 +61,7 @@ func RequireSameErr(tb testing.TB, expect, actual error, msg ...any) {
 // unwrapped returns the errors that err wraps, and reports whether
 // it has the method Unwrap() []error.
 func unwrapped(err error) ([]error, bool) {
-	// The methods of err itself matter, not those of the errors it wraps.
+	// errors.As would also match the errors that err wraps.
 	switch err := any(err).(type) {
 	case interface{ Unwrap() error }:
 		return []error{err.Unwrap()}, false

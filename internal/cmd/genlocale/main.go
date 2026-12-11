@@ -534,9 +534,9 @@ func buildRules(data *ModelAliasData) (map[string]string, []rule, error) {
 	return legacy, rules, nil
 }
 
-// legacyShapes returns the bits that the shape of package locale returns
-// for the subtags of the aliases: one for their number and the length
-// of the second, each up to 7.
+// legacyShapes returns the bits that locale's shape returns for the aliases,
+// each of which marks a number of subtags and a length of the second,
+// both capped at 7.
 func legacyShapes(aliases map[string]string) uint64 {
 	var shapes uint64
 	for alias := range aliases {
@@ -734,8 +734,8 @@ func writeRuleIndex(writef func(string, ...any), rules []rule) error {
 			byRank[rank(keys, k)] = i
 		}
 		if f == 0 {
-			writef("\n// rulesByLanguage and rulesByRegion find the languages " +
-				"and the regions\n// of rulesBySubtag by their slots.\n")
+			writef("\n// rulesByLanguage and rulesByRegion find the rules " +
+				"of rulesBySubtag\n// by packed language or region.\n")
 		}
 		writef("var %s = slotRules{\nkeys: %s,\nindexes: []uint16{",
 			name, slotIndex(keys))
@@ -747,8 +747,8 @@ func writeRuleIndex(writef func(string, ...any), rules []rule) error {
 		}
 		writef("\n},\n}\n")
 	}
-	writef("\n// rulesByScript holds the scripts of rulesBySubtag " +
-		"at their indexes, packed.\n")
+	writef("\n// rulesByScript holds the scripts of rulesBySubtag packed, " +
+		"at the same indexes.\n")
 	writef("var rulesByScript = [...]lsr{")
 	for i := range tables[1].Len() {
 		writef("%#x, ", packLSR("", tables[1].Key(i), ""))
@@ -1341,9 +1341,8 @@ func write(b *bytes.Buffer, pkgName string, t *tables) {
 		"// legacyAliases maps the BCP 47 language tags that aren't Unicode language\n"+
 			"// identifiers, in lowercase, to their replacements.",
 		t.legacyAliases)
-	writef("\n// legacyShapes has the bit that shape returns " +
-		"for each of legacyAliases,\n" +
-		"// so that legacyAlias looks up only the subtags that may be one.\n")
+	writef("\n// legacyShapes has the bit of shape for each of legacyAliases,\n" +
+		"// so that legacyAlias looks up only tags that may be one.\n")
 	writef("const legacyShapes uint64 = %#x\n", legacyShapes(t.legacyAliases))
 
 	var rules, packedRules strings.Builder
@@ -1360,7 +1359,7 @@ func write(b *bytes.Buffer, pkgName string, t *tables) {
 	}
 	writef("\n// aliasRules holds the alias rules in the order of Annex C of TR35.\n")
 	writef("var aliasRules = [...]aliasRule{\n%s}\n", rules.String())
-	writef("\n// packedRules holds the rules of aliasRules packed, at their indexes.\n")
+	writef("\n// packedRules holds aliasRules packed, at the same indexes.\n")
 	writef("var packedRules = [...]packedRule{\n%s}\n", packedRules.String())
 	if err := writeRuleIndex(writef, t.rules); err != nil {
 		panic(err)
@@ -1533,8 +1532,7 @@ func write(b *bytes.Buffer, pkgName string, t *tables) {
 		writef("%s, // %s\n", strings.TrimPrefix(id.literal(), "languageID"), id)
 	}
 	writef("}\n")
-	writef("\n// parentLSRs holds the parent locales of parentIDs packed, " +
-		"at their indexes.\n")
+	writef("\n// parentLSRs holds parentIDs packed, at the same indexes.\n")
 	writef("var parentLSRs = [...]lsr{\n")
 	for _, id := range ids {
 		k, ok := packID(id)

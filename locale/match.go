@@ -19,10 +19,10 @@ type Matcher struct {
 	supported []supportedLocale
 	// indexes holds the index of each of supported in the arguments of NewMatcher.
 	indexes []int
-	// candidates maps desired languages, packed, to the supported locales that can
-	// match them, in order: those of the language and of rules for it. The others
-	// are at the default language distance, beyond the threshold. otherCandidates
-	// maps those that lsr can't hold, as maximized.other does.
+	// candidates maps packed desired languages to the supported locales that can
+	// match them, in order, which are those of the language itself and those that
+	// a language rule pairs with it. Any other locale is at the default language
+	// distance, beyond the threshold. otherCandidates is keyed by maximized.other.
 	candidates      map[lsr][]candidate
 	otherCandidates map[string][]candidate
 	// demotion lowers the threshold after each desired locale.
@@ -102,7 +102,7 @@ func newMatcher(def Tag, supported []Tag) *Matcher {
 			m.candidates[l] = append(m.candidates[l], candidate{index: j})
 		}
 	}
-	// The rules have languages of up to 3 letters.
+	// No rule has a long language.
 	for _, r := range languageRules {
 		desired, supported := packLanguage(r.desired), packLanguage(r.supported)
 		for _, s := range m.candidates[supported] {
@@ -238,10 +238,8 @@ func (c Confidence) String() string {
 
 // maximized is a locale as the matcher compares it.
 type maximized struct {
-	// lsr holds the language, script and region.
 	lsr lsr
-	// other holds a language of more than 3 letters, which lsr marks,
-	// or the private use subtags of a tag without lsr.
+	// other holds a long language, or the private use subtags of a tag whose lsr is 0.
 	other string
 	// pseudo is 'A', 'B' or 'C' for a pseudolocale, such as en-XA or en-PSACCENT.
 	pseudo byte
@@ -249,7 +247,6 @@ type maximized struct {
 	explicit uint8
 }
 
-// sameLanguage reports whether m and o have the same language.
 func (m *maximized) sameLanguage(o *maximized) bool {
 	return (m.lsr^o.lsr)&(languageMask|longLanguage) == 0 && m.other == o.other
 }
@@ -263,14 +260,14 @@ const (
 	explicitAll = explicitLanguage | explicitScript | explicitRegion
 )
 
-// maximizeForMatch maximizes the tag of id and extensions like ICU, which leaves
-// und, private use tags and pseudolocales alone and gives unknown languages
+// maximizeForMatch maximizes the tag of id and extensions like ICU, which leaves und,
+// private use tags and pseudolocales alone and gives unknown languages
 // the likely subtags of und.
 func maximizeForMatch(id packedID, extensions string) maximized {
 	if id == (packedID{}) && (extensions == "" || strings.HasPrefix(extensions, "x-")) {
 		return maximized{other: extensions, explicit: explicitAll}
 	}
-	// The region XA, XB or XC: X is 24, and A to C are 1 to 3.
+	// The region XA, XB or XC, where X packs as 24 and A to C as 1 to 3.
 	r := id.lsr & regionMask
 	if c := r >> 5 & 31; r>>10 == 24 && 1 <= c && c <= 3 && r&31 == 0 {
 		return maximized{
@@ -424,7 +421,7 @@ func distance(
 
 // scriptDistance returns the distance from desired to supported, whose scripts differ.
 func scriptDistance(desired, supported *maximized) int {
-	// A language that lsr can't hold matches no rule: the mask keeps its mark.
+	// The mask keeps the mark of a long language, so it matches no rule.
 	const mask = languageMask | longLanguage | scriptMask
 	key := packedScriptRule{desired: desired.lsr & mask, supported: supported.lsr & mask}
 	if i, ok := slices.BinarySearchFunc(packedScriptRules[:], key, comparePairs); ok {
@@ -532,8 +529,8 @@ type packedRegionRule struct {
 	oneway             bool
 }
 
-// packedRegionSubtags is a side of a packedRegionRule: mask has the slots
-// of the language and the script of lsr, unless they're "*".
+// packedRegionSubtags is a side of a packedRegionRule. mask covers
+// its language and script unless they are "*".
 type packedRegionSubtags struct {
 	lsr, mask  lsr
 	partitions uint64

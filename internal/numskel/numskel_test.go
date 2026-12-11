@@ -306,7 +306,8 @@ func TestAccounting(t *testing.T) {
 	}
 }
 
-// TestErrors ensures that the errors read and wrap like those of fmt.Errorf.
+// TestErrors ensures that the errors have the text and wrap the errors
+// that [fmt.Errorf] would give them.
 func TestErrors(t *testing.T) {
 	test.RequireEqual(t, "invalid skeleton", ErrSyntax.Error())
 	test.RequireEqual(t, "unsupported", Unsupported.Error())

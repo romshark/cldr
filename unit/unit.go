@@ -24,8 +24,6 @@ type Unit struct {
 	u, per uint16 // Indexes in [ids] plus 1, so that 0 is none.
 }
 
-// The errors that wrap errUnknown hold the address of unknownUnit,
-// as package errs describes.
 var (
 	unknownUnit       = errs.Text{Msg: "unknown unit"}
 	errUnknown  error = &unknownUnit

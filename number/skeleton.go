@@ -30,7 +30,6 @@ var (
 	ErrUnit = errors.New("names a unit")
 )
 
-// The errors wrap their causes as package errs describes.
 var (
 	errUsage = &errs.Wrap{
 		Msg: "unsupported: usage without a unit", Err: &numskel.Unsupported,

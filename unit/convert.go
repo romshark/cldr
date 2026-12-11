@@ -9,10 +9,8 @@ import (
 )
 
 var (
-	errIncompatible = errors.New("incompatible units")
-	noConversion    = errs.Text{Msg: "no conversion"}
-	// The errors that wrap errNoConversion hold the address of noConversion,
-	// as package errs describes.
+	errIncompatible       = errors.New("incompatible units")
+	noConversion          = errs.Text{Msg: "no conversion"}
 	errNoConversion error = &noConversion
 )
 

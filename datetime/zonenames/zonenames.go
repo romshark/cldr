@@ -149,7 +149,7 @@ func localZone() string {
 	return localZoneFile
 }
 
-// A sync.Once, unlike sync.OnceValue, takes no code at init.
+// sync.OnceValue would take code at init.
 var (
 	localZoneOnce sync.Once
 	localZoneFile string

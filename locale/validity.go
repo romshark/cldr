@@ -90,8 +90,8 @@ func (t Tag) validate() ValidityError {
 				if err := validateField(f); !err.IsZero() {
 					return err
 				}
-				// TR35 requires only the subdivision of sd in the region:
-				// en-GB-u-rg-uszzzz is valid. CLDR lists the region, so it's static.
+				// TR35 requires only the subdivision of sd to be in the region,
+				// so en-GB-u-rg-uszzzz is valid.
 				r := id.lsr.region()
 				if f.key == "sd" && r != "" && !hasPrefixFold(f.value, r) {
 					return ValidityError{
@@ -116,8 +116,8 @@ func hasPrefixFold(s, prefix string) bool {
 	return len(s) >= len(prefix) && strings.EqualFold(s[:len(prefix)], prefix)
 }
 
-// validatePacked is like validateID, for a packed id. The error lacks the subtag
-// if lsr holds it, which Error reads from the tag, so as not to allocate it.
+// validatePacked is [validateID] for a packed id. The error leaves out
+// a subtag that lsr holds, which Error reads from the tag.
 func validatePacked(id packedID) ValidityError {
 	switch l := id.lsr; {
 	case id.long != "":

@@ -598,7 +598,7 @@ func writeMatching(b *bytes.Buffer, t *matchTables) {
 		return fmt.Sprintf("packedRegionSubtags{%#x, %s, %s}",
 			packLSR(language, script, ""), mask, partitions(r.partitions))
 	}
-	writef("\n// packedRegionRules holds regionRules packed, in their order.\n")
+	writef("\n// packedRegionRules holds regionRules packed, in the same order.\n")
 	writef("var packedRegionRules = [...]packedRegionRule{\n")
 	for _, r := range t.regionRules {
 		writef("{\ndesired: %s,\n", packSide(r.desired))
@@ -628,8 +628,8 @@ func writeMatching(b *bytes.Buffer, t *matchTables) {
 	for i, k := range keys {
 		byRank[rank(keys, k)] = regions[i]
 	}
-	writef("\n// partitionRegions ranks the slots of the regions of regionPartitions,\n" +
-		"// and packedPartitions holds their partitions in the order of their ranks.\n")
+	writef("\n// partitionRegions ranks the packed regions of regionPartitions,\n" +
+		"// and packedPartitions holds their partitions by rank.\n")
 	writef("var partitionRegions = %s\n", slotIndex(keys))
 	writef("\nvar packedPartitions = [...]uint64{\n")
 	for chunk := range slices.Chunk(byRank, 3) {

@@ -257,8 +257,8 @@ func write(
 	var rangeFuncs indexer[rangeSet]
 
 	// Tables, unlike a call for each locale, take little code.
-	// Package plural looks up the language, script and region of a tag
-	// packed as package locale packs them, in 8 bytes, little-endian.
+	// Package plural looks up a tag by its packed subtags,
+	// which the keys hold in 8 bytes, little-endian.
 	keys := make([]string, len(locales))
 	byKey := make(map[string]string, len(locales))
 	for i, l := range locales {

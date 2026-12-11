@@ -27,7 +27,7 @@ func (t Tag) Parent() Tag {
 		return Root
 	}
 	p := id.parent()
-	// rest may hold the script too.
+	// rest may hold an unlisted script, so keep it only if the script stays.
 	if p.long == id.long && p.variants == id.variants &&
 		(t.rest == "" || p.lsr&scriptMask == id.lsr&scriptMask) {
 		return Tag{lsr: p.lsr, rest: t.rest}
@@ -37,7 +37,7 @@ func (t Tag) Parent() Tag {
 
 // parent returns the parent of id, which isn't the root locale.
 func (id packedID) parent() packedID {
-	// The keys of children are packed like lsr, and have no variants.
+	// children is keyed by lsr, and no child has variants or a long language.
 	if id.variants == "" && id.long == "" {
 		if i, ok := phash.FindUint64(&children, uint64(id.lsr)); ok {
 			return packedID{lsr: parentLSRs[parents[i]]}

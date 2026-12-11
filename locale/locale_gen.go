@@ -49,8 +49,8 @@ var legacyAliases = aliasTable{
 	},
 }
 
-// legacyShapes has the bit that shape returns for each of legacyAliases,
-// so that legacyAlias looks up only the subtags that may be one.
+// legacyShapes has the bit of shape for each of legacyAliases,
+// so that legacyAlias looks up only tags that may be one.
 const legacyShapes uint64 = 0xce80000
 
 // aliasRules holds the alias rules in the order of Annex C of TR35.
@@ -870,7 +870,7 @@ var aliasRules = [...]aliasRule{
 	{subtags{0, 0, 0, 0x12905}, subtags{0, 0, 0, 0}},             // und-xiang: und
 }
 
-// packedRules holds the rules of aliasRules packed, at their indexes.
+// packedRules holds aliasRules packed, at the same indexes.
 var packedRules = [...]packedRule{
 	{0x2677000000a40, 0x5a9800000000, languageMask | regionMask, false},  // sgn-BR: bzs
 	{0x2677000000de0, 0x737000000000, languageMask | regionMask, false},  // sgn-CO: csn
@@ -1849,8 +1849,8 @@ var rulesBySubtag = ruleIndex{
 	},
 }
 
-// rulesByLanguage and rulesByRegion find the languages and the regions
-// of rulesBySubtag by their slots.
+// rulesByLanguage and rulesByRegion find the rules of rulesBySubtag
+// by packed language or region.
 var rulesByLanguage = slotRules{
 	keys: slotIndex{
 		bits: [512]uint64{
@@ -2112,7 +2112,7 @@ var rulesByRegion = slotRules{
 	},
 }
 
-// rulesByScript holds the scripts of rulesBySubtag at their indexes, packed.
+// rulesByScript holds the scripts of rulesBySubtag packed, at the same indexes.
 var rulesByScript = [...]lsr{0x442148000}
 
 // uValueAliases maps a key of the u extension and an alias
@@ -2772,7 +2772,7 @@ var regions = codeSet{width: 3, upper: 3, codes: "" +
 	"XE XF XG XH XI XJ XK XL XM XN XO XP XQ XR XS XT XU XV XW XX XY XZ YD YE YT YU " +
 	"ZA ZM ZR ZW ZZ "}
 
-// languageCodes ranks the slots of languages, which are in their order.
+// languageCodes ranks the packed languages, whose rank is their index in languages.
 var languageCodes = slotIndex{
 	bits: [512]uint64{
 		0x10: 0x5fbfbff00000000, 0x11: 0x7ff7b7607fff7ff, 0x12: 0x6ae783f07bfd7f6, 0x13: 0x7fffffe0439cbb7,
@@ -2932,7 +2932,7 @@ var languageCodes = slotIndex{
 	},
 }
 
-// regionCodes holds the slots of regions.
+// regionCodes holds the packed regions.
 var regionCodes = slotIndex{
 	bits: [512]uint64{
 		0x10: 0x100000000, 0x11: 0x100000000, 0x12: 0x100000001, 0x13: 0x100000001,
@@ -3062,7 +3062,7 @@ var regionCodes = slotIndex{
 // at 2*(32*a + b), where a and b are the slots of the letters.
 // digitTriples holds each triple of digits, such as 000,
 // at 3*(100*a + 10*b + c), where a, b and c are the digits.
-// Each is long enough for the offset of any slots.
+// Each covers any slots, with "-" where there is no code.
 const (
 	lowerPairs   = "------------------------------------------------------------------aaabacadaeafagahaiajakalamanaoapaqarasatauavawaxayaz------------babbbcbdbebfbgbhbibjbkblbmbnbobpbqbrbsbtbubvbwbxbybz------------cacbcccdcecfcgchcicjckclcmcncocpcqcrcsctcucvcwcxcycz------------dadbdcdddedfdgdhdidjdkdldmdndodpdqdrdsdtdudvdwdxdydz------------eaebecedeeefegeheiejekelemeneoepeqereseteuevewexeyez------------fafbfcfdfefffgfhfifjfkflfmfnfofpfqfrfsftfufvfwfxfyfz------------gagbgcgdgegfggghgigjgkglgmgngogpgqgrgsgtgugvgwgxgygz------------hahbhchdhehfhghhhihjhkhlhmhnhohphqhrhshthuhvhwhxhyhz------------iaibicidieifigihiiijikiliminioipiqirisitiuiviwixiyiz------------jajbjcjdjejfjgjhjijjjkjljmjnjojpjqjrjsjtjujvjwjxjyjz------------kakbkckdkekfkgkhkikjkkklkmknkokpkqkrksktkukvkwkxkykz------------lalblcldlelflglhliljlklllmlnlolplqlrlsltlulvlwlxlylz------------mambmcmdmemfmgmhmimjmkmlmmmnmompmqmrmsmtmumvmwmxmymz------------nanbncndnenfngnhninjnknlnmnnnonpnqnrnsntnunvnwnxnynz------------oaobocodoeofogohoiojokolomonooopoqorosotouovowoxoyoz------------papbpcpdpepfpgphpipjpkplpmpnpopppqprpsptpupvpwpxpypz------------qaqbqcqdqeqfqgqhqiqjqkqlqmqnqoqpqqqrqsqtquqvqwqxqyqz------------rarbrcrdrerfrgrhrirjrkrlrmrnrorprqrrrsrtrurvrwrxryrz------------sasbscsdsesfsgshsisjskslsmsnsospsqsrssstsusvswsxsysz------------tatbtctdtetftgthtitjtktltmtntotptqtrtstttutvtwtxtytz------------uaubucudueufuguhuiujukulumunuoupuqurusutuuuvuwuxuyuz------------vavbvcvdvevfvgvhvivjvkvlvmvnvovpvqvrvsvtvuvvvwvxvyvz------------wawbwcwdwewfwgwhwiwjwkwlwmwnwowpwqwrwswtwuwvwwwxwywz------------xaxbxcxdxexfxgxhxixjxkxlxmxnxoxpxqxrxsxtxuxvxwxxxyxz------------yaybycydyeyfygyhyiyjykylymynyoypyqyrysytyuyvywyxyyyz------------zazbzczdzezfzgzhzizjzkzlzmznzozpzqzrzsztzuzvzwzxzyzz--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
 	upperPairs   = "------------------------------------------------------------------AAABACADAEAFAGAHAIAJAKALAMANAOAPAQARASATAUAVAWAXAYAZ------------BABBBCBDBEBFBGBHBIBJBKBLBMBNBOBPBQBRBSBTBUBVBWBXBYBZ------------CACBCCCDCECFCGCHCICJCKCLCMCNCOCPCQCRCSCTCUCVCWCXCYCZ------------DADBDCDDDEDFDGDHDIDJDKDLDMDNDODPDQDRDSDTDUDVDWDXDYDZ------------EAEBECEDEEEFEGEHEIEJEKELEMENEOEPEQERESETEUEVEWEXEYEZ------------FAFBFCFDFEFFFGFHFIFJFKFLFMFNFOFPFQFRFSFTFUFVFWFXFYFZ------------GAGBGCGDGEGFGGGHGIGJGKGLGMGNGOGPGQGRGSGTGUGVGWGXGYGZ------------HAHBHCHDHEHFHGHHHIHJHKHLHMHNHOHPHQHRHSHTHUHVHWHXHYHZ------------IAIBICIDIEIFIGIHIIIJIKILIMINIOIPIQIRISITIUIVIWIXIYIZ------------JAJBJCJDJEJFJGJHJIJJJKJLJMJNJOJPJQJRJSJTJUJVJWJXJYJZ------------KAKBKCKDKEKFKGKHKIKJKKKLKMKNKOKPKQKRKSKTKUKVKWKXKYKZ------------LALBLCLDLELFLGLHLILJLKLLLMLNLOLPLQLRLSLTLULVLWLXLYLZ------------MAMBMCMDMEMFMGMHMIMJMKMLMMMNMOMPMQMRMSMTMUMVMWMXMYMZ------------NANBNCNDNENFNGNHNINJNKNLNMNNNONPNQNRNSNTNUNVNWNXNYNZ------------OAOBOCODOEOFOGOHOIOJOKOLOMONOOOPOQOROSOTOUOVOWOXOYOZ------------PAPBPCPDPEPFPGPHPIPJPKPLPMPNPOPPPQPRPSPTPUPVPWPXPYPZ------------QAQBQCQDQEQFQGQHQIQJQKQLQMQNQOQPQQQRQSQTQUQVQWQXQYQZ------------RARBRCRDRERFRGRHRIRJRKRLRMRNRORPRQRRRSRTRURVRWRXRYRZ------------SASBSCSDSESFSGSHSISJSKSLSMSNSOSPSQSRSSSTSUSVSWSXSYSZ------------TATBTCTDTETFTGTHTITJTKTLTMTNTOTPTQTRTSTTTUTVTWTXTYTZ------------UAUBUCUDUEUFUGUHUIUJUKULUMUNUOUPUQURUSUTUUUVUWUXUYUZ------------VAVBVCVDVEVFVGVHVIVJVKVLVMVNVOVPVQVRVSVTVUVVVWVXVYVZ------------WAWBWCWDWEWFWGWHWIWJWKWLWMWNWOWPWQWRWSWTWUWVWWWXWYWZ------------XAXBXCXDXEXFXGXHXIXJXKXLXMXNXOXPXQXRXSXTXUXVXWXXXYXZ------------YAYBYCYDYEYFYGYHYIYJYKYLYMYNYOYPYQYRYSYTYUYVYWYXYYYZ------------ZAZBZCZDZEZFZGZHZIZJZKZLZMZNZOZPZQZRZSZTZUZVZWZXZYZZ--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
@@ -3752,7 +3752,7 @@ var parentIDs = [...]languageID{
 	{language: "zh", script: "Hant", region: "HK"}, // zh-Hant-HK
 }
 
-// parentLSRs holds the parent locales of parentIDs packed, at their indexes.
+// parentLSRs holds parentIDs packed, at the same indexes.
 var parentLSRs = [...]lsr{
 	0x0,             // und
 	0x1cf0000000000, // no
@@ -12039,8 +12039,8 @@ var rightToLeftScripts = codeSet{width: 4, upper: 1, codes: "" +
 	"NbatNkooOrkhOugrPalmPhliPhlpPhnxPrtiRohgSamrSarbSidtSogdSogoSyrcSyreSyrjSyrnThaa" +
 	"Yezi"}
 
-// scriptCodes finds the scripts by their slots k, each in the entry
-// k*scriptHash>>(32-scriptBits): k<<12 | rightToLeft | the index in scripts.
+// scriptCodes holds each packed script k at k*scriptHash>>(32-scriptBits)
+// as k<<12 | rightToLeft | its index in scripts.
 const (
 	scriptHash = 0x9e49327b
 	scriptBits = 11
@@ -12642,7 +12642,7 @@ var regionRules = []regionRule{
 	},
 }
 
-// packedRegionRules holds regionRules packed, in their order.
+// packedRegionRules holds regionRules packed, in the same order.
 var packedRegionRules = [...]packedRegionRule{
 	{
 		desired:   packedRegionSubtags{0x320000000000, languageMask | longLanguage, 0b00100000},
@@ -12834,8 +12834,8 @@ var regionPartitions = []regionPartition{
 	{"ZW", 0b00000010},
 }
 
-// partitionRegions ranks the slots of the regions of regionPartitions,
-// and packedPartitions holds their partitions in the order of their ranks.
+// partitionRegions ranks the packed regions of regionPartitions,
+// and packedPartitions holds their partitions by rank.
 var partitionRegions = slotIndex{
 	bits: [512]uint64{
 		0x11: 0x100000000, 0x12: 0x100000001, 0x13: 0x100000001, 0x14: 0x100000000,

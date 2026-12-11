@@ -116,7 +116,7 @@ func (l lsr) minimize() (lsr, bool) {
 	return full, true
 }
 
-// likelyID is like likely, for an unpacked id.
+// likelyID is [likely] for an unpacked id.
 func likelyID(id languageID) (languageID, bool) {
 	p := id.packed()
 	if p.long != "" {
@@ -179,8 +179,7 @@ func likelyOfLanguage(l lsr) (m lsr, more, ok bool) {
 }
 
 // isLikelyScript reports whether the script of l is the likely script
-// of its language. A language without likely subtags, such as und,
-// the language of [Root], has none.
+// of its language. und has no likely script.
 func (l lsr) isLikelyScript() bool {
 	if l&languageMask == 0 {
 		return false

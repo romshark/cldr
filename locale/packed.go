@@ -7,12 +7,11 @@ import (
 	"github.com/romshark/cldr/internal/localehook"
 )
 
-// lsr packs the language, script and region subtags of a language identifier
-// as [localehook] describes, in the 3, 4 and 3 slots that [packSlots] fills.
-// A language of 5 to 8 letters doesn't fit: lsr marks it with longLanguage
-// and keeps it elsewhere, with its slots 0. The lsr of a Tag marks a language
-// of 3 letters that CLDR doesn't list too, such as xyz, so that Tag.Language
-// finds each language without a call.
+// lsr packs the language, script and region of a language identifier
+// as [localehook] describes. A language of 5 to 8 letters doesn't fit,
+// so lsr marks it with longLanguage and leaves its slots 0. A [Tag] marks
+// an unlisted 3-letter language, such as xyz, the same way, so that every
+// language in its lsr is in the tables that [Tag.Language] reads.
 type lsr uint64
 
 const (
@@ -22,7 +21,8 @@ const (
 	longLanguage = lsr(localehook.LongLanguage)
 )
 
-// und, Zzzz and ZZ packed, as packLanguage, packScript and packRegion pack them.
+// The packed und, Zzzz and ZZ, written out since calls of packLanguage
+// and the others would run at init.
 const (
 	undLanguage = lsr(('u'&31)<<10|('n'&31)<<5|'d'&31) << 35
 	zzzzScript  = lsr(('Z'&31)<<15|('z'&31)<<10|('z'&31)<<5|'z'&31) << 15
@@ -33,9 +33,8 @@ func packLanguage(s string) lsr { return lsr(packSlots(s, 3)) << 35 }
 func packScript(s string) lsr   { return lsr(packSlots(s, 4)) << 15 }
 func packRegion(s string) lsr   { return lsr(packSlots(s, 3)) }
 
-// packSlots returns s in n slots of 5 bits, which are 0 past the end of s.
-// The last 5 bits of a letter, in either case, or of a digit aren't 0,
-// and those of a space are, so padding packs like the end of s.
+// packSlots packs the first n characters of s into slots of 5 bits, with 0
+// past the end of s. A space packs as 0 too, so padded subtags pack like others.
 func packSlots(s string, n int) uint64 {
 	var k uint64
 	for i := range n {
@@ -47,8 +46,8 @@ func packSlots(s string, n int) uint64 {
 	return k
 }
 
-// appendText appends the language, script and region of l, joined by "-".
-// The language is long if l marks one, or else und if l has none.
+// appendText appends the language, script and region of l, joined by "-",
+// with long for a long language and und for none.
 func (l lsr) appendText(b []byte, long string) []byte {
 	switch {
 	case l&longLanguage != 0:
@@ -67,7 +66,7 @@ func (l lsr) appendText(b []byte, long string) []byte {
 	return b
 }
 
-// appendLanguage appends the language in the slots of l in lowercase.
+// appendLanguage appends the language of l in lowercase.
 func (l lsr) appendLanguage(b []byte) []byte {
 	return appendSlots(b, uint64(l>>35), 3, 'a', 'a')
 }
@@ -80,15 +79,15 @@ func (l lsr) appendScript(b []byte) []byte {
 // appendRegion appends the region of l in uppercase.
 func (l lsr) appendRegion(b []byte) []byte {
 	if l&31 != 0 {
-		// Only a region of 3 digits fills the last slot. A digit has 16 to 25.
+		// Only a 3-digit region fills the last slot, and digits pack as 16 to 25.
 		return appendSlots(b, uint64(l), 3, '0'-15, '0'-15)
 	}
 	return appendSlots(b, uint64(l), 3, 'A', 'A')
 }
 
-// appendSlots appends the characters in the n slots that end at bit 0 of k,
-// up to the first 0. A slot c holds the character first-1+c,
-// or rest-1+c past the first slot.
+// appendSlots appends the characters in the low n slots of k up to an empty one.
+// A slot of 1 is first for the first character and rest for the others,
+// which lets a script be in title case.
 func appendSlots(b []byte, k uint64, n int, first, rest byte) []byte {
 	base := first - 1
 	for shift := 5 * (n - 1); shift >= 0; shift -= 5 {
@@ -102,8 +101,8 @@ func appendSlots(b []byte, k uint64, n int, first, rest byte) []byte {
 	return b
 }
 
-// The methods language, script and region of lsr are those of Tag,
-// whose bodies hold the fast paths. language returns "" for no language.
+// The language, script and region of l are those of a [Tag] with l,
+// except that language returns "" for no language.
 
 func (l lsr) language() string {
 	if l&languageMask == 0 {
@@ -114,7 +113,7 @@ func (l lsr) language() string {
 
 func (l lsr) script() string {
 	if l&scriptMask != 0 && !hasScript(l) {
-		// A Tag keeps such a script in rest, which l lacks.
+		// Tag.Script reads an unlisted script from rest.
 		var b [4]byte
 		return string(l.appendScript(b[:0]))
 	}
@@ -129,15 +128,14 @@ func hasScript(l lsr) bool {
 	return ok
 }
 
-// slotIndex ranks a set of keys of 15 bits, such as the slots of languages
-// or regions, without a search: bits has a bit for each key, and ranks holds
+// slotIndex is a set of 15-bit keys, such as packed languages or regions,
+// that ranks them without a search. bits has a bit per key, and ranks holds
 // the number of keys before each word of bits.
 type slotIndex struct {
 	bits  [1 << 15 / 64]uint64
 	ranks [1 << 15 / 64]uint16
 }
 
-// has reports whether x has k.
 func (x *slotIndex) has(k uint64) bool { return x.bits[k/64]&(1<<(k%64)) != 0 }
 
 // rank returns the number of keys of x less than k.
@@ -146,31 +144,30 @@ func (x *slotIndex) rank(k uint64) int {
 	return int(x.ranks[w]) + bits.OnesCount64(x.bits[w]&(bit-1))
 }
 
-// scriptEntry returns the entry of scriptCodes of the script of l,
-// and reports whether CLDR lists the script. Each is in the entry it hashes to.
+// scriptEntry returns the entry of [scriptCodes] for the script of l,
+// and reports whether CLDR lists the script.
+// The hash has no collisions, so there is nothing to probe.
 func scriptEntry(l lsr) (uint32, bool) {
 	k := uint32(l>>15) & (1<<20 - 1)
 	e := scriptCodes[k*scriptHash>>(32-scriptBits)]
 	return e, e>>12 == k && k != 0
 }
 
-// The bits of the entries of scriptCodes below the slots of the script.
+// The low bits of an entry of [scriptCodes].
 const (
-	// rightToLeft marks the scripts written right to left.
 	rightToLeft = 1 << 11
-	// scriptIndex holds the index of the script in scripts.
+	// scriptIndex masks the index in [scripts].
 	scriptIndex = rightToLeft - 1
 )
 
-// packedID is a languageID with its language, script and region in lsr.
-// long holds a language that lsr marks instead.
+// packedID is a [languageID] with its language, script and region packed.
+// long holds a language that doesn't fit.
 type packedID struct {
 	lsr      lsr
 	long     string
 	variants string
 }
 
-// packed returns id packed.
 func (id languageID) packed() packedID {
 	p := packedID{
 		lsr:      packScript(id.script) | packRegion(id.region),
@@ -185,8 +182,7 @@ func (id languageID) packed() packedID {
 	return p
 }
 
-// unpacked returns id with its subtags as strings,
-// which are those of CLDR if it lists them.
+// unpacked undoes [languageID.packed].
 func (id packedID) unpacked() languageID {
 	language := id.long
 	if language == "" {
@@ -195,11 +191,10 @@ func (id packedID) unpacked() languageID {
 	return languageID{language, id.lsr.script(), id.lsr.region(), id.variants}
 }
 
-// tag returns the tag of id, without extensions.
 func (id languageID) tag() Tag { return newTag(id.packed(), "", "") }
 
-// newTag returns the tag of id with the extensions. If src holds the subtags
-// that follow the region, joined, the tag holds them as a substring of src.
+// newTag returns the tag of id and extensions. If src holds the joined subtags
+// after the region, the rest of the tag is a substring of src.
 func newTag(id packedID, extensions, src string) Tag {
 	if unlistedLanguage(id.lsr) || id.lsr&scriptMask != 0 && !hasScript(id.lsr) {
 		return unlistedTag(id, extensions, src)
@@ -228,15 +223,15 @@ func newTag(id packedID, extensions, src string) Tag {
 	return t
 }
 
-// unlistedLanguage reports whether l has a language of 3 letters that CLDR doesn't list.
+// unlistedLanguage reports whether l has a 3-letter language that CLDR doesn't list.
 func unlistedLanguage(l lsr) bool {
 	k := uint64(l>>35) & (1<<15 - 1)
 	return k&31 != 0 && !languageCodes.has(k)
 }
 
-// unlistedTag is newTag for id with a language of 3 letters or a script
-// that CLDR doesn't list. The tag keeps such a language like a long one,
-// and such a script after the language in rest too.
+// unlistedTag is newTag for an id with a 3-letter language or a script
+// that CLDR doesn't list. It keeps such a language in rest like a long one,
+// followed by such a script, which lsr holds too.
 func unlistedTag(id packedID, extensions, src string) Tag {
 	var buf [128]byte
 	b := append(buf[:0], id.long...)
@@ -267,10 +262,10 @@ func (t Tag) id() (packedID, string) {
 	return packedID{t.lsr, long, variants}, extensions
 }
 
-// cut returns the language of t.rest that lsr marks, and the subtags
-// of t.rest that follow it and a script that CLDR doesn't list.
+// cut returns the long language in t.rest, and the subtags of t.rest
+// after it and after an unlisted script.
 func (t Tag) cut() (long, rest string) {
-	// Inlining spares a call to tags with neither.
+	// cut inlines, so tags with neither make no call.
 	if t.lsr&(longLanguage|scriptMask) == 0 {
 		return "", t.rest
 	}
@@ -289,8 +284,7 @@ func (t Tag) cutPrefix() (long, rest string) {
 	return long, rest
 }
 
-// split returns the subtags of t.rest: the language that lsr marks,
-// the variants and the extensions.
+// split returns the long language, the variants and the extensions of t.rest.
 func (t Tag) split() (long, variants, extensions string) {
 	long, s := t.cut()
 	// A singleton starts the extensions.

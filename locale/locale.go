@@ -12,9 +12,9 @@ import (
 //go:generate go run ../internal/cmd/genlocale
 
 // A Tag packs its language, script and region into lsr, and keeps the other
-// subtags as text in rest. Each slot of lsr holds the last 5 bits of a character:
-// 1 to 26 for a letter in either case, 16 to 25 for a digit, and 0 past the end
-// of the subtag, so that a missing subtag is 0.
+// subtags as text in rest. Each slot of lsr holds the low 5 bits of a character,
+// 1 to 26 for a letter in either case and 16 to 25 for a digit.
+// Empty slots are 0, so a missing subtag is 0.
 //
 //	 63      51   50   49      35 34          15 14       0
 //	+----------+------+----------+--------------+----------+
@@ -31,9 +31,10 @@ import (
 //	xyz-Abcd-YY              1     0  0  0   1  2  3  4   25 25 0   "xyz-Abcd"
 //	abcdef-fonipa            1     0  0  0   0  0  0  0   0  0  0   "abcdef-fonipa"
 //
-// rest holds, joined by "-", the language that the long flag marks, of 5 to 8
-// letters or of 3 that CLDR doesn't list, a script that CLDR doesn't list,
-// the variants, sorted, and the extensions. The accessors find each subtag
+// rest holds the other subtags joined by "-", in this order: a language that
+// the long flag marks, which has 5 to 8 letters or 3 that CLDR doesn't list,
+// a script that CLDR doesn't list, the sorted variants, and the canonical
+// extensions with the private use subtags last. The accessors find each subtag
 // without a call or an allocation:
 //
 //	Language  lowerPairs at the slots of 2 letters; languages.codes at the rank
@@ -47,12 +48,7 @@ import (
 // such as en-US, sr-Latn or de-u-co-phonebk. The zero value is [Root].
 // Equal tags have the same canonical form.
 type Tag struct {
-	// lsr holds the language, script and region.
-	lsr lsr
-	// rest holds the other subtags, joined by "-": the variants, sorted,
-	// and the canonical extensions, with the private use subtags last.
-	// A language that lsr marks with longLanguage comes first, and then
-	// a script that CLDR doesn't list, which lsr holds too.
+	lsr  lsr
 	rest string
 }
 
@@ -91,16 +87,16 @@ func (t Tag) AppendText(b []byte) ([]byte, error) {
 
 // Language returns the language subtag of t, which is und for [Root].
 func (t Tag) Language() string {
-	// It makes no calls, so that it needs no stack frame.
+	// Language makes no calls, so it needs no stack frame.
 	k := t.lsr >> 35 & (1<<15 - 1)
 	switch {
 	case k&31 == 0 && k != 0:
 		i := k >> 4
 		return lowerPairs[i : i+2]
 	case k != 0:
-		// The lsr of a tag holds only the languages of 3 letters
-		// that CLDR lists, which are in the order of their slots.
-		// The checks spare it bounds checks, whose panics would need a frame.
+		// A Tag packs only the 3-letter languages that CLDR lists,
+		// which languages.codes has in the order of their slots.
+		// The checks replace bounds checks, whose panics would need a frame.
 		i := uint(3 * languageCodes.rank(uint64(k)))
 		if codes := languages.codes; i < uint(len(codes)) {
 			if c := codes[i:]; len(c) >= 3 {
@@ -153,7 +149,7 @@ func (t Tag) Script() string {
 func (t Tag) Region() string {
 	switch k := t.lsr & regionMask; {
 	case k&31 != 0:
-		// Only a region of 3 digits fills the last slot. A digit has 16 to 25.
+		// Only a 3-digit region fills the last slot, and digits pack as 16 to 25.
 		i := 3 * ((k>>10&15)*100 + (k>>5&15)*10 + k&15)
 		return digitTriples[i : i+3]
 	case k != 0:
@@ -184,8 +180,8 @@ func (t Tag) Keyword(key string) string {
 	return keyword(t.rest, key)
 }
 
-// keyword returns the value of key in the u extension of rest, as Tag.Keyword does.
-// The subtags before the extensions, of more than one character, don't matter.
+// keyword is [Tag.Keyword] for the rest of a tag, whose subtags before
+// the extensions have more than one character.
 func keyword(rest, key string) string {
 	inU := false
 	for s := rest; s != ""; {
@@ -340,8 +336,7 @@ func (e SyntaxError) Error() string {
 
 // parse parses s into t, which is zero. Like the parser, it fills t
 // instead of returning it, which would copy it along.
-// parse avoids allocations: the rest of t is a substring of s
-// or of the data of CLDR, unless neither holds it.
+// parse doesn't allocate the rest of t if s or the data of CLDR holds it.
 func parse(t *Tag, s string) SyntaxError {
 	var buf [32]string
 	subtags, err := split(buf[:0], s)
@@ -502,7 +497,7 @@ func (p *parser) languageSubtags(id *languageID) SyntaxError {
 	return err
 }
 
-// packedID is like languageSubtags, but packs the language, script and region.
+// packedID is languageSubtags with the language, script and region packed.
 func (p *parser) packedID(id *packedID) SyntaxError {
 	language := p.peek()
 	if !isLanguage(language) {
@@ -527,8 +522,8 @@ func (p *parser) packedID(id *packedID) SyntaxError {
 	return err
 }
 
-// variants parses the variant subtags and returns them in canonical form:
-// in lowercase, sorted and joined by "-".
+// variants parses the variant subtags and returns them in lowercase,
+// sorted and joined by "-".
 func (p *parser) variants() (string, SyntaxError) {
 	var buf [8]string
 	list := buf[:0]
@@ -748,9 +743,9 @@ func (p *parser) value(key string) string {
 	return string(b)
 }
 
-// hasKey and appendFields don't call [slices.ContainsFunc] and [slices.SortFunc]:
-// the compiler can't tell that the functions they call don't keep their fields,
-// so it would allocate the subtags that parse holds on the heap.
+// hasKey and appendFields don't call [slices.ContainsFunc] and [slices.SortFunc],
+// since the compiler can't tell that their callbacks don't keep the fields,
+// and would move the subtags that parse holds to the heap.
 
 func hasKey(fields []field, key string) bool {
 	for _, f := range fields {

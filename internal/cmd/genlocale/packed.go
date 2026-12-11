@@ -8,8 +8,8 @@ import (
 	"strings"
 )
 
-// packLSR returns the language, script and region packed like the lsr
-// of package locale, which holds languages of up to 3 letters.
+// packLSR packs the language, script and region like locale's lsr,
+// which holds languages of up to 3 letters.
 func packLSR(language, script, region string) uint64 {
 	if len(language) > 3 {
 		panic(fmt.Sprintf("language %q of more than 3 letters", language))
@@ -17,8 +17,8 @@ func packLSR(language, script, region string) uint64 {
 	return packSlots(packSlots(packSlots(0, language, 3), script, 4), region, 3)
 }
 
-// lsrMask returns the masks of package locale of the language, script and region
-// that has, for a packed rule.
+// lsrMask returns the masks of the subtags that has marks,
+// such as languageMask | regionMask.
 func lsrMask(has [3]bool) string {
 	var masks []string
 	for i, name := range [...]string{"languageMask", "scriptMask", "regionMask"} {
@@ -32,11 +32,11 @@ func lsrMask(has [3]bool) string {
 	return strings.Join(masks, " | ")
 }
 
-// slotWords is the number of words of the bits of a slotIndex.
+// slotWords is the number of words in the bits of a slotIndex.
 const slotWords = 1 << 15 / 64
 
-// slotIndex returns a slotIndex of package locale of keys,
-// such as the slots of languages, as Go source.
+// slotIndex returns the Go source of locale's slotIndex of keys,
+// such as packed languages.
 func slotIndex(keys []uint64) string {
 	var words [slotWords]uint64
 	for _, k := range keys {
@@ -73,7 +73,7 @@ func slotIndex(keys []uint64) string {
 	return b.String()
 }
 
-// rank returns the rank of k in a slotIndex of keys: the number of keys less than k.
+// rank returns the number of keys less than k, as slotIndex.rank does.
 func rank(keys []uint64, k uint64) int {
 	n := 0
 	for _, key := range keys {
@@ -84,7 +84,7 @@ func rank(keys []uint64, k uint64) int {
 	return n
 }
 
-// codeSlots returns codes of up to n characters in n slots of 5 bits.
+// codeSlots packs codes of up to n characters into n slots each.
 func codeSlots(codes []string, n int) []uint64 {
 	keys := make([]uint64, len(codes))
 	for i, c := range codes {
@@ -96,23 +96,22 @@ func codeSlots(codes []string, n int) []uint64 {
 	return keys
 }
 
-// writeCodeIndexes writes the slot indexes of the languages and the regions
-// of package locale, which are in the order of codeSet, and the strings
-// of the codes that it finds by their slots alone.
+// writeCodeIndexes writes locale's slot indexes of the languages and regions,
+// which are in the order of codeSet, and the strings that hold the codes
+// of 2 letters and 3 digits.
 func writeCodeIndexes(writef func(string, ...any), languages, regions []string) {
 	keys := codeSlots(languages, 3)
 	if !slices.IsSorted(keys) {
 		panic("languages not in the order of their slots")
 	}
-	writef("\n// languageCodes ranks the slots of languages, which are in their order.\n")
+	writef("\n// languageCodes ranks the packed languages, " +
+		"whose rank is their index in languages.\n")
 	writef("var languageCodes = %s\n", slotIndex(keys))
-	writef("\n// regionCodes holds the slots of regions.\n")
+	writef("\n// regionCodes holds the packed regions.\n")
 	writef("var regionCodes = %s\n", slotIndex(codeSlots(regions, 3)))
 
-	// A pair of letters is at 2*(32*a + b), where a and b are their slots,
-	// 1 to 26, and a triple of digits at 3*(100*a + 10*b + c), where a, b and c
-	// are the digits. Package locale computes these offsets from slots of 15 bits,
-	// so the strings are long enough for any slots, with "-" elsewhere.
+	// Package locale computes the offsets from any 15 bits, so the strings
+	// cover every value, with "-" where there is no code.
 	var lower, upper, digits strings.Builder
 	for a := range 32 {
 		for b := range 32 {
@@ -120,7 +119,8 @@ func writeCodeIndexes(writef func(string, ...any), languages, regions []string) 
 				lower.WriteString("--")
 				continue
 			}
-			lower.WriteString(string(rune('a'-1+a)) + string(rune('a'-1+b)))
+			lower.WriteByte(byte('a' - 1 + a))
+			lower.WriteByte(byte('a' - 1 + b))
 		}
 	}
 	lower.WriteString("--")
@@ -134,21 +134,20 @@ func writeCodeIndexes(writef func(string, ...any), languages, regions []string) 
 		"// at 2*(32*a + b), where a and b are the slots of the letters.\n" +
 		"// digitTriples holds each triple of digits, such as 000,\n" +
 		"// at 3*(100*a + 10*b + c), where a, b and c are the digits.\n" +
-		"// Each is long enough for the offset of any slots.\n")
+		"// Each covers any slots, with \"-\" where there is no code.\n")
 	writef("const (\nlowerPairs = %q\nupperPairs = %q\ndigitTriples = %q\n)\n",
 		lower.String(), upper.String(), digits.String())
 }
 
-// The entries of the scriptCodes of package locale hold the key, the slots
-// of a script, the rightToLeft bit and the index of the script in scripts.
+// An entry of locale's scriptCodes is the packed script<<scriptKeyShift,
+// scriptRightToLeft for the scripts of rightToLeft, and the index in scripts.
 const (
 	scriptKeyShift    = 12
 	scriptRightToLeft = 1 << 11
 )
 
-// writeScriptCodes writes scriptCodes, the hash table of package locale
-// of scripts, in the order of codeSet, marking those of rightToLeft.
-// Its hash has no collisions, so that each script is in the slot it hashes to.
+// writeScriptCodes writes locale's hash table of the scripts, which are
+// in the order of codeSet. The hash has no collisions, so lookups don't probe.
 func writeScriptCodes(writef func(string, ...any), scripts, rightToLeft []string) {
 	if len(scripts) >= scriptRightToLeft {
 		panic("too many scripts")
@@ -171,8 +170,9 @@ func writeScriptCodes(writef func(string, ...any), scripts, rightToLeft []string
 			panic(fmt.Sprintf("right-to-left script %q not valid", s))
 		}
 	}
-	writef("\n// scriptCodes finds the scripts by their slots k, each in the entry\n" +
-		"// k*scriptHash>>(32-scriptBits): k<<12 | rightToLeft | the index in scripts.\n")
+	writef("\n// scriptCodes holds each packed script k " +
+		"at k*scriptHash>>(32-scriptBits)\n" +
+		"// as k<<12 | rightToLeft | its index in scripts.\n")
 	writef("const (\nscriptHash = %#x\nscriptBits = %d\n)\n", m, bits)
 	writef("\nvar scriptCodes = [1 << scriptBits]uint32{")
 	n := 0
@@ -188,9 +188,8 @@ func writeScriptCodes(writef func(string, ...any), scripts, rightToLeft []string
 	writef("\n}\n")
 }
 
-// scriptHash returns the number of bits of a hash k*m>>(32-bits) and its
-// multiplier m, so that the hashes of keys don't collide. It starts from
-// 8 slots per key and tries 2 million multipliers for each number of bits.
+// scriptHash returns bits and m such that k*m>>(32-bits) doesn't collide
+// for keys, with at least 8 slots per key.
 func scriptHash(keys []uint32) (bits int, m uint32) {
 	for bits = 1; 1<<bits < 8*len(keys); bits++ {
 	}
@@ -212,7 +211,7 @@ func scriptHash(keys []uint32) (bits int, m uint32) {
 	panic("no hash of scripts without collisions")
 }
 
-// packedRule returns the packedRule of package locale of r as Go source.
+// packedRule returns the Go source of r as locale's packedRule.
 func packedRule(r rule) string {
 	// A territory alias with more than one region leaves them to aliasRules.
 	to := r.to
@@ -226,8 +225,8 @@ func packedRule(r rule) string {
 		r.regions != nil)
 }
 
-// writePairs writes name, the sorted pairs of packed identifiers of pairs,
-// such as the likely subtags of und-AF.
+// writePairs writes the variable name, which holds pairs, such as und-AF
+// and its likely subtags, packed and sorted by key.
 func writePairs(writef func(string, ...any), name, doc string, pairs [][2]languageID) {
 	type pair struct {
 		k, v    uint64

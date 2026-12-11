@@ -53,8 +53,6 @@ var (
 	ErrUnsupported = errors.New("unsupported field")
 )
 
-// The errors that wrap ErrSyntax hold the address of syntax,
-// as package errs describes.
 var (
 	syntax          = errs.Text{Msg: "invalid skeleton"}
 	errNoFields     = &errs.Wrap{Msg: "invalid skeleton: no fields", Err: &syntax}

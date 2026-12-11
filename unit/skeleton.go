@@ -206,8 +206,6 @@ func (e SkeletonError) Error() string {
 // errors.Is(e.Unwrap(), number.ErrUnsupported) doesn't allocate.
 func (e SkeletonError) Unwrap() error { return e.err }
 
-// The errors wrap number.ErrSyntax, number.ErrUnsupported and errUnknown
-// as package errs describes.
 var (
 	// errInvalidUnit is the error of a unit of measure that ICU doesn't know either.
 	errInvalidUnit = &errs.Wraps{
