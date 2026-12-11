@@ -11,6 +11,38 @@ import (
 
 //go:generate go run ../internal/cmd/genlocale
 
+// A Tag packs its language, script and region into lsr, and keeps the other
+// subtags as text in rest. Each slot of lsr holds the last 5 bits of a character:
+// 1 to 26 for a letter in either case, 16 to 25 for a digit, and 0 past the end
+// of the subtag, so that a missing subtag is 0.
+//
+//	 63      51   50   49      35 34          15 14       0
+//	+----------+------+----------+--------------+----------+
+//	|  unused  | long | language |    script    |  region  |
+//	|          | flag | 3 slots  |   4 slots    | 3 slots  |
+//	+----------+------+----------+--------------+----------+
+//
+//	tag                      long  language  script       region    rest
+//	und (Root)               0     0  0  0   0  0  0  0   0  0  0   ""
+//	en                       0     5  14 0   0  0  0  0   0  0  0   ""
+//	zh-Hant-TW               0     26 8  0   8  1  14 20  20 23 0   ""
+//	es-419                   0     5  19 0   0  0  0  0   20 17 25  ""
+//	de-CH-1996-u-co-phonebk  0     4  5  0   0  0  0  0   3  8  0   "1996-u-co-phonebk"
+//	xyz-Abcd-YY              1     0  0  0   1  2  3  4   25 25 0   "xyz-Abcd"
+//	abcdef-fonipa            1     0  0  0   0  0  0  0   0  0  0   "abcdef-fonipa"
+//
+// rest holds, joined by "-", the language that the long flag marks, of 5 to 8
+// letters or of 3 that CLDR doesn't list, a script that CLDR doesn't list,
+// the variants, sorted, and the extensions. The accessors find each subtag
+// without a call or an allocation:
+//
+//	Language  lowerPairs at the slots of 2 letters; languages.codes at the rank
+//	          of the slots of 3 in languageCodes; the start of rest if long
+//	Script    scripts.codes at the index in the entry of scriptCodes that
+//	          the slots hash to, or else rest, after a long language
+//	Region    upperPairs at the slots of 2 letters; digitTriples at those
+//	          of 3 digits, the only region that fills the last slot
+
 // Tag is a Unicode locale identifier in canonical form,
 // such as en-US, sr-Latn or de-u-co-phonebk. The zero value is [Root].
 // Equal tags have the same canonical form.
@@ -728,7 +760,7 @@ func (p *parser) value(key string) string {
 	return string(b)
 }
 
-// hasKey and appendFields don't call slices.ContainsFunc and slices.SortFunc:
+// hasKey and appendFields don't call [slices.ContainsFunc] and [slices.SortFunc]:
 // the compiler can't tell that the functions they call don't keep their fields,
 // so it would allocate the subtags that parse holds on the heap.
 
