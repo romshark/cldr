@@ -674,11 +674,13 @@ func writeRuleIndex(writef func(string, ...any), rules []rule) error {
 	writef("\n// rulesBySubtag holds the positions in aliasRules of the rules " +
 		"by the subtag\n// of their first nonempty field.\n")
 	writef("var rulesBySubtag = ruleIndex{\n")
+	var tables [4]phash.Table
 	for f, name := range [...]string{"language", "script", "region", "variant"} {
 		table, err := phash.New(slices.Collect(maps.Keys(fields[f])))
 		if err != nil {
 			return fmt.Errorf("%s rules: %w", name, err)
 		}
+		tables[f] = table
 		var starts, positions []string
 		var pairs [26*26/64 + 1]uint64
 		for i := range table.Len() {
@@ -699,6 +701,41 @@ func writeRuleIndex(writef func(string, ...any), rules []rule) error {
 			writef("%#x, ", w)
 		}
 		writef("},\n},\n")
+	}
+	writef("}\n")
+
+	for f, name := range [...]string{0: "rulesByLanguage", 2: "rulesByRegion"} {
+		if name == "" {
+			continue
+		}
+		var subtags []string
+		for i := range tables[f].Len() {
+			subtags = append(subtags, tables[f].Key(i))
+		}
+		keys := codeSlots(subtags, 3)
+		byRank := make([]int, len(keys))
+		for i, k := range keys {
+			byRank[rank(keys, k)] = i
+		}
+		if f == 0 {
+			writef("\n// rulesByLanguage and rulesByRegion find the languages " +
+				"and the regions\n// of rulesBySubtag by their slots.\n")
+		}
+		writef("var %s = slotRules{\nkeys: %s,\nindexes: []uint16{",
+			name, slotIndex(keys))
+		for i, index := range byRank {
+			if i%16 == 0 {
+				writef("\n")
+			}
+			writef("%d, ", index)
+		}
+		writef("\n},\n}\n")
+	}
+	writef("\n// rulesByScript holds the scripts of rulesBySubtag " +
+		"at their indexes, packed.\n")
+	writef("var rulesByScript = [...]lsr{")
+	for i := range tables[1].Len() {
+		writef("%#x, ", packLSR("", tables[1].Key(i), ""))
 	}
 	writef("}\n")
 	return nil
@@ -726,9 +763,7 @@ func packID(id languageID) (uint64, bool) {
 	if len(id.language) > 3 || len(id.variants) > 0 {
 		return 0, false
 	}
-	k := packSlots(0, id.language, 3)
-	k = packSlots(k, id.script, 4)
-	return packSlots(k, id.region, 3), true
+	return packLSR(id.language, id.script, id.region), true
 }
 
 // packSlots appends s to k in n slots of 5 bits, as package locale does.
@@ -1291,18 +1326,22 @@ func write(b *bytes.Buffer, pkgName string, t *tables) {
 			"// identifiers, in lowercase, to their replacements.",
 		t.legacyAliases)
 
-	var rules strings.Builder
+	var rules, packedRules strings.Builder
 	for _, r := range t.rules {
 		// The region of a territory alias with more than one holds them all.
 		to := r.to
 		if r.regions != nil {
 			to.region = strings.Join(r.regions, " ")
 		}
-		fmt.Fprintf(&rules, "{%s, %s}, // %s: %s\n", refs(r.from), refs(to), r.from,
-			strings.ReplaceAll(to.String(), " ", ", "))
+		comment := fmt.Sprintf("%s: %s",
+			r.from, strings.ReplaceAll(to.String(), " ", ", "))
+		fmt.Fprintf(&rules, "{%s, %s}, // %s\n", refs(r.from), refs(to), comment)
+		fmt.Fprintf(&packedRules, "%s, // %s\n", packedRule(r), comment)
 	}
 	writef("\n// aliasRules holds the alias rules in the order of Annex C of TR35.\n")
 	writef("var aliasRules = [...]aliasRule{\n%s}\n", rules.String())
+	writef("\n// packedRules holds the rules of aliasRules packed, at their indexes.\n")
+	writef("var packedRules = [...]packedRule{\n%s}\n", packedRules.String())
 	if err := writeRuleIndex(writef, t.rules); err != nil {
 		panic(err)
 	}
@@ -1325,7 +1364,8 @@ func write(b *bytes.Buffer, pkgName string, t *tables) {
 
 	// writeCodes writes codes, sorted, as a codeSet in canonical case:
 	// in uppercase up to the index upper, in lowercase from there.
-	writeCodes := func(name, doc string, codes []string, upper int) {
+	// It returns them as the codeSet holds them, without padding.
+	writeCodes := func(name, doc string, codes []string, upper int) []string {
 		width := 0
 		cased := make([]string, len(codes))
 		for i, c := range codes {
@@ -1350,17 +1390,19 @@ func write(b *bytes.Buffer, pkgName string, t *tables) {
 			writef(" +\n%q", b.String())
 		}
 		writef("}\n")
+		return codes
 	}
 	c := t.codes
-	writeCodes("languages",
+	languages := writeCodes("languages",
 		"// languages holds the language subtags of the validity data.",
 		c.languages, 0)
-	writeCodes("scripts",
+	scripts := writeCodes("scripts",
 		"// scripts holds the script subtags of the validity data, such as Latn.",
 		c.scripts, 1)
-	writeCodes("regions",
+	regions := writeCodes("regions",
 		"// regions holds the region subtags of the validity data, such as US.",
 		c.regions, 3)
+	writeCodeIndexes(writef, languages, regions)
 	writeCodes("variants",
 		"// variants holds the variant subtags of the validity data.",
 		c.variants, 0)
@@ -1471,6 +1513,17 @@ func write(b *bytes.Buffer, pkgName string, t *tables) {
 		writef("%s, // %s\n", strings.TrimPrefix(id.literal(), "languageID"), id)
 	}
 	writef("}\n")
+	writef("\n// parentLSRs holds the parent locales of parentIDs packed, " +
+		"at their indexes.\n")
+	writef("var parentLSRs = [...]lsr{\n")
+	for _, id := range ids {
+		k, ok := packID(id)
+		if !ok {
+			panic(fmt.Sprintf("parent locale %s, which doesn't pack", id))
+		}
+		writef("%#x, // %s\n", k, id)
+	}
+	writef("}\n")
 	// The keys of children are the locales packed by packID, in 8 bytes,
 	// little-endian.
 	byKey := make(map[string]parentLocale)
@@ -1494,9 +1547,10 @@ func write(b *bytes.Buffer, pkgName string, t *tables) {
 	writef("}\n")
 
 	writeLikely(b, t.likely)
-	writeCodes("rightToLeftScripts",
+	rightToLeft := writeCodes("rightToLeftScripts",
 		"// rightToLeftScripts holds the scripts written from right to left.",
 		t.rightToLeft, 1)
+	writeScriptCodes(writef, scripts, rightToLeft)
 	writeMatching(b, t.matching)
 	writeTerritoryContainment(b, t.containment)
 }

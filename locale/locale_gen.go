@@ -866,6 +866,823 @@ var aliasRules = [...]aliasRule{
 	{subtags{0, 0, 0, 0x12905}, subtags{0, 0, 0, 0}},             // und-xiang: und
 }
 
+// packedRules holds the rules of aliasRules packed, at their indexes.
+var packedRules = [...]packedRule{
+	{0x2677000000a40, 0x5a9800000000, languageMask | regionMask, false},  // sgn-BR: bzs
+	{0x2677000000de0, 0x737000000000, languageMask | regionMask, false},  // sgn-CO: csn
+	{0x26770000010a0, 0xf33800000000, languageMask | regionMask, false},  // sgn-DE: gsg
+	{0x2677000001160, 0x936000000000, languageMask | regionMask, false},  // sgn-DK: dsl
+	{0x2677000001660, 0x2738000000000, languageMask | regionMask, false}, // sgn-ES: ssp
+	{0x2677000001a40, 0xd36000000000, languageMask | regionMask, false},  // sgn-FR: fsl
+	{0x2677000001c40, 0x464800000000, languageMask | regionMask, false},  // sgn-GB: bfi
+	{0x2677000001e40, 0xf39800000000, languageMask | regionMask, false},  // sgn-GR: gss
+	{0x26770000024a0, 0x1333800000000, languageMask | regionMask, false}, // sgn-IE: isg
+	{0x2677000002680, 0x1332800000000, languageMask | regionMask, false}, // sgn-IT: ise
+	{0x2677000002a00, 0x1536000000000, languageMask | regionMask, false}, // sgn-JP: jsl
+	{0x2677000003700, 0x1a69800000000, languageMask | regionMask, false}, // sgn-MX: mfs
+	{0x2677000003920, 0x1c39800000000, languageMask | regionMask, false}, // sgn-NI: ncs
+	{0x2677000003980, 0x932800000000, languageMask | regionMask, false},  // sgn-NL: dse
+	{0x26770000039e0, 0x1d34800000000, languageMask | regionMask, false}, // sgn-NO: nsi
+	{0x2677000004280, 0x2139000000000, languageMask | regionMask, false}, // sgn-PT: psr
+	{0x2677000004ca0, 0x2776000000000, languageMask | regionMask, false}, // sgn-SE: swl
+	{0x2677000005660, 0x332800000000, languageMask | regionMask, false},  // sgn-US: ase
+	{0x2677000006820, 0x2669800000000, languageMask | regionMask, false}, // sgn-ZA: sfs
+	{0x210000000000, 0x273c800000000, languageMask, false},               // aa-saaho: ssy
+	{0x32a000000000, 0x1427800000000, languageMask, false},               // art-lojban: jbo
+	{0x656000000000, 0x3143800000000, languageMask, false},               // cel-gaulish: xtg
+	{0x1190000000000, 0x119b800000000, languageMask, false},              // hy-arevmda: hyw
+	{0x1cf0000000000, 0x1c20000000000, languageMask, false},              // no-bokmal: nb
+	{0x1cf0000000000, 0x1ce0000000000, languageMask, false},              // no-nynorsk: nn
+	{0x3480000000000, 0x3480000000000, languageMask, false},              // zh-guoyu: zh
+	{0x3480000000000, 0x1015800000000, languageMask, false},              // zh-hakka: hak
+	{0x3480000000000, 0x1137000000000, languageMask, false},              // zh-xiang: hsn
+	{0x0, 0x0, 0, false}, // und-hepburn-heploc: und-alalc97
+	{0x216800000000, 0x219800000000, languageMask, false},   // aam: aas
+	{0x219000000000, 0x210000000000, languageMask, false},   // aar: aa
+	{0x225800000000, 0x220000000000, languageMask, false},   // abk: ab
+	{0x248000000000, 0x9a0000000000, languageMask, false},   // adp: dz
+	{0x269000000000, 0x260000000000, languageMask, false},   // afr: af
+	{0x278000000000, 0x303000000000, languageMask, false},   // agp: apf
+	{0x299800000000, 0x2d4800000000, languageMask, false},   // ais: ami
+	{0x2a8000000000, 0x301800000000, languageMask, false},   // ajp: apc
+	{0x2aa000000000, 0x251000000000, languageMask, false},   // ajt: aeb
+	{0x2aa800000000, 0x1521000000000, languageMask, false},  // aju: jrb
+	{0x2b0800000000, 0x2b0000000000, languageMask, false},   // aka: ak
+	{0x2c1000000000, 0x2710000000000, languageMask, false},  // alb: sq
+	{0x2c9800000000, 0x2710000000000, languageMask, false},  // als: sq
+	{0x2d4000000000, 0x2d0000000000, languageMask, false},   // amh: am
+	{0x320800000000, 0x320000000000, languageMask, false},   // ara: ar
+	{0x321000000000, 0x320000000000, languageMask, false},   // arb: ar
+	{0x323800000000, 0x2e0000000000, languageMask, false},   // arg: an
+	{0x326800000000, 0x1190000000000, languageMask, false},  // arm: hy
+	{0x332000000000, 0x26ed000000000, languageMask, false},  // asd: snz
+	{0x336800000000, 0x330000000000, languageMask, false},   // asm: as
+	{0x352800000000, 0x174d000000000, languageMask, false},  // aue: ktz
+	{0x360800000000, 0x360000000000, languageMask, false},   // ava: av
+	{0x362800000000, 0x250000000000, languageMask, false},   // ave: ae
+	{0x396800000000, 0x390000000000, languageMask, false},   // aym: ay
+	{0x399000000000, 0x390000000000, languageMask, false},   // ayr: ay
+	{0x39c000000000, 0x1d57000000000, languageMask, false},  // ayx: nun
+	{0x3a2800000000, 0x3a0000000000, languageMask, false},   // aze: az
+	{0x3a5000000000, 0x3a0000000000, languageMask, false},   // azj: az
+	{0x415800000000, 0x410000000000, languageMask, false},   // bak: ba
+	{0x416800000000, 0x4d0000000000, languageMask, false},   // bam: bm
+	{0x418800000000, 0xb50000000000, languageMask, false},   // baq: eu
+	{0x41d000000000, 0x1d67800000000, languageMask, false},  // baz: nvo
+	{0x431800000000, 0x416000000000, languageMask, false},   // bcc: bal
+	{0x436000000000, 0x495800000000, languageMask, false},   // bcl: bik
+	{0x456000000000, 0x450000000000, languageMask, false},   // bel: be
+	{0x457000000000, 0x4e0000000000, languageMask, false},   // ben: bn
+	{0x476800000000, 0x433800000000, languageMask, false},   // bgm: bcg
+	{0x480000000000, 0x487800000000, languageMask, false},   // bh: bho
+	{0x485800000000, 0xc26000000000, languageMask, false},   // bhk: fbl
+	{0x491800000000, 0x499000000000, languageMask, false},   // bic: bir
+	{0x494000000000, 0x487800000000, languageMask, false},   // bih: bho
+	{0x499800000000, 0x490000000000, languageMask, false},   // bis: bi
+	{0x4a2000000000, 0x926000000000, languageMask, false},   // bjd: drl
+	{0x4a8800000000, 0x5a1800000000, languageMask, false},   // bjq: bzc
+	{0x4b1000000000, 0xa25800000000, languageMask, false},   // bkb: ebk
+	{0x4c3800000000, 0x1220800000000, languageMask, false},  // blg: iba
+	{0x4f2000000000, 0x4f0000000000, languageMask, false},   // bod: bo
+	{0x4f9800000000, 0x530000000000, languageMask, false},   // bos: bs
+	{0x522800000000, 0x520000000000, languageMask, false},   // bre: br
+	{0x541000000000, 0x451000000000, languageMask, false},   // btb: beb
+	{0x556000000000, 0x470000000000, languageMask, false},   // bul: bg
+	{0x559000000000, 0x1b90000000000, languageMask, false},  // bur: my
+	{0x585800000000, 0x195c800000000, languageMask, false},  // bxk: luy
+	{0x589000000000, 0x550800000000, languageMask, false},   // bxr: bua
+	{0x61a000000000, 0x610000000000, languageMask, false},   // cat: ca
+	{0x638800000000, 0x24b4800000000, languageMask, false},  // ccq: rki
+	{0x659800000000, 0x730000000000, languageMask, false},   // ces: cs
+	{0x680800000000, 0x680000000000, languageMask, false},   // cha: ch
+	{0x682800000000, 0x650000000000, languageMask, false},   // che: ce
+	{0x684800000000, 0x3480000000000, languageMask, false},  // chi: zh
+	{0x68a800000000, 0x750000000000, languageMask, false},   // chu: cu
+	{0x68b000000000, 0x760000000000, languageMask, false},   // chv: cv
+	{0x6a9000000000, 0x1af6800000000, languageMask, false},  // cjr: mom
+	{0x6b0800000000, 0x6d9000000000, languageMask, false},   // cka: cmr
+	{0x6c2000000000, 0x2799000000000, languageMask, false},  // cld: syr
+	{0x6c9800000000, 0x2610000000000, languageMask, false},  // cls: sa
+	{0x6d5800000000, 0x3034000000000, languageMask, false},  // cmk: xch
+	{0x6d7000000000, 0x3480000000000, languageMask, false},  // cmn: zh
+	{0x6e9000000000, 0x27200000034a0, languageMask, false},  // cnr: sr-ME
+	{0x6f9000000000, 0x1770000000000, languageMask, false},  // cor: kw
+	{0x6f9800000000, 0x6f0000000000, languageMask, false},   // cos: co
+	{0x6fc800000000, 0x2095000000000, languageMask, false},  // coy: pij
+	{0x71a800000000, 0x2354000000000, languageMask, false},  // cqu: quh
+	{0x722800000000, 0x720000000000, languageMask, false},   // cre: cr
+	{0x772000000000, 0x720000000000, languageMask, false},   // cwd: cr
+	{0x796800000000, 0x790000000000, languageMask, false},   // cym: cy
+	{0x7a2800000000, 0x730000000000, languageMask, false},   // cze: cs
+	{0x813000000000, 0x8e5000000000, languageMask, false},   // daf: dnj
+	{0x817000000000, 0x810000000000, languageMask, false},   // dan: da
+	{0x818000000000, 0x1cad000000000, languageMask, false},  // dap: njz
+	{0x855800000000, 0x2716800000000, languageMask, false},  // dek: sqm
+	{0x85a800000000, 0x850000000000, languageMask, false},   // deu: de
+	{0x877800000000, 0x8f4800000000, languageMask, false},   // dgo: doi
+	{0x882000000000, 0x1b79000000000, languageMask, false},  // dhd: mwr
+	{0x895800000000, 0x897000000000, languageMask, false},   // dik: din
+	{0x898800000000, 0x35a0800000000, languageMask, false},  // diq: zza
+	{0x89a000000000, 0x893000000000, languageMask, false},   // dit: dif
+	{0x89b000000000, 0x960000000000, languageMask, false},   // div: dv
+	{0x8a6000000000, 0x9a2800000000, languageMask, false},   // djl: dze
+	{0x8b6000000000, 0x312000000000, languageMask, false},   // dkl: aqd
+	{0x924000000000, 0x1ae0000000000, languageMask, false},  // drh: mn
+	{0x929000000000, 0x17a5800000000, languageMask, false},  // drr: kzk
+	{0x92b800000000, 0xc100000004c0, languageMask, false},   // drw: fa-AF
+	{0x952000000000, 0x2b44000000000, languageMask, false},  // dud: uth
+	{0x955000000000, 0x97a800000000, languageMask, false},   // duj: dwu
+	{0x95a000000000, 0x1cc0000000000, languageMask, false},  // dut: nl
+	{0x976000000000, 0x82a000000000, languageMask, false},   // dwl: dbt
+	{0x9a7800000000, 0x9a0000000000, languageMask, false},   // dzo: dz
+	{0xab5800000000, 0xb40000000000, languageMask, false},   // ekk: et
+	{0xac6000000000, 0xac0000000000, languageMask, false},   // ell: el
+	{0xac8000000000, 0x2d8800000000, languageMask, false},   // elp: amq
+	{0xad5800000000, 0x1a17000000000, languageMask, false},  // emk: man
+	{0xae3800000000, 0xae0000000000, languageMask, false},   // eng: en
+	{0xb07800000000, 0xaf0000000000, languageMask, false},   // epo: eo
+	{0xb35800000000, 0x12b0000000000, languageMask, false},  // esk: ik
+	{0xb3a000000000, 0xb40000000000, languageMask, false},   // est: et
+	{0xb59800000000, 0xb50000000000, languageMask, false},   // eus: eu
+	{0xb72800000000, 0xa50000000000, languageMask, false},   // ewe: ee
+	{0xc17800000000, 0xcf0000000000, languageMask, false},   // fao: fo
+	{0xc19800000000, 0xc10000000000, languageMask, false},   // fas: fa
+	{0xc95000000000, 0xca0000000000, languageMask, false},   // fij: fj
+	{0xc97000000000, 0xc90000000000, languageMask, false},   // fin: fi
+	{0xd20800000000, 0xd20000000000, languageMask, false},   // fra: fr
+	{0xd22800000000, 0xd20000000000, languageMask, false},   // fre: fr
+	{0xd2c800000000, 0xd90000000000, languageMask, false},   // fry: fy
+	{0xd51800000000, 0xc60000000000, languageMask, false},   // fuc: ff
+	{0xd56000000000, 0xc60000000000, languageMask, false},   // ful: ff
+	{0xe1b000000000, 0x85b000000000, languageMask, false},   // gav: dev
+	{0xe1d000000000, 0x1ed0000000000, languageMask, false},  // gaz: om
+	{0xe21800000000, 0x2eec800000000, languageMask, false},  // gbc: wny
+	{0xe27800000000, 0xf21000000000, languageMask, false},   // gbo: grb
+	{0xe57800000000, 0x1610000000000, languageMask, false},  // geo: ka
+	{0xe59000000000, 0x850000000000, languageMask, false},   // ger: de
+	{0xe6c000000000, 0x2c15000000000, languageMask, false},  // gfx: vaj
+	{0xe77000000000, 0xf69000000000, languageMask, false},   // ggn: gvr
+	{0xe77800000000, 0xb33800000000, languageMask, false},   // ggo: esg
+	{0xe79000000000, 0xf4a800000000, languageMask, false},   // ggr: gtu
+	{0xe97800000000, 0x2fa800000000, languageMask, false},   // gio: aou
+	{0xec0800000000, 0xe40000000000, languageMask, false},   // gla: gd
+	{0xec2800000000, 0xe10000000000, languageMask, false},   // gle: ga
+	{0xec3800000000, 0xec0000000000, languageMask, false},   // glg: gl
+	{0xec4800000000, 0x17a5800000000, languageMask, false},  // gli: kzk
+	{0xecb000000000, 0xf60000000000, languageMask, false},   // glv: gv
+	{0xee7800000000, 0xef7000000000, languageMask, false},   // gno: gon
+	{0xef6800000000, 0x16f5800000000, languageMask, false},  // gom: kok
+	{0xf22800000000, 0xac0000000000, languageMask, false},   // gre: el
+	{0xf27000000000, 0xee0000000000, languageMask, false},   // grn: gn
+	{0xf44800000000, 0x1d91800000000, languageMask, false},  // gti: nyc
+	{0xf53800000000, 0xee0000000000, languageMask, false},   // gug: gn
+	{0xf55000000000, 0xf50000000000, languageMask, false},   // guj: gu
+	{0xf5b000000000, 0x95d000000000, languageMask, false},   // guv: duz
+	{0xf90800000000, 0xe20800000000, languageMask, false},   // gya: gba
+	{0x101a000000000, 0x1140000000000, languageMask, false}, // hat: ht
+	{0x101a800000000, 0x1010000000000, languageMask, false}, // hau: ha
+	{0x1029800000000, 0x2720303470000, languageMask, false}, // hbs: sr-Latn
+	{0x1047000000000, 0x1014800000000, languageMask, false}, // hdn: hai
+	{0x1050800000000, 0x10d7000000000, languageMask, false}, // hea: hmn
+	{0x1051000000000, 0x1050000000000, languageMask, false}, // heb: he
+	{0x1059000000000, 0x11a0000000000, languageMask, false}, // her: hz
+	{0x1096800000000, 0x272c000000000, languageMask, false}, // him: srx
+	{0x1097000000000, 0x1090000000000, languageMask, false}, // hin: hi
+	{0x10d7800000000, 0x10f0000000000, languageMask, false}, // hmo: ho
+	{0x1129000000000, 0x1416000000000, languageMask, false}, // hrr: jal
+	{0x112b000000000, 0x1120000000000, languageMask, false}, // hrv: hr
+	{0x1157000000000, 0x1150000000000, languageMask, false}, // hun: hu
+	{0x1192800000000, 0x1190000000000, languageMask, false}, // hye: hy
+	{0x1224800000000, 0x1f00800000000, languageMask, false}, // ibi: opa
+	{0x1227800000000, 0x1270000000000, languageMask, false}, // ibo: ig
+	{0x1232800000000, 0x1330000000000, languageMask, false}, // ice: is
+	{0x1247800000000, 0x12f0000000000, languageMask, false}, // ido: io
+	{0x1294800000000, 0x1290000000000, languageMask, false}, // iii: ii
+	{0x12b2800000000, 0x1350000000000, languageMask, false}, // ike: iu
+	{0x12ba800000000, 0x1350000000000, languageMask, false}, // iku: iu
+	{0x12c2800000000, 0x1250000000000, languageMask, false}, // ile: ie
+	{0x12c6000000000, 0x12c6800000000, languageMask, false}, // ill: ilm
+	{0x12cb800000000, 0xe16000000000, languageMask, false},  // ilw: gal
+	{0x12e0000000000, 0x1240000000000, languageMask, false}, // in: id
+	{0x12e0800000000, 0x1210000000000, languageMask, false}, // ina: ia
+	{0x12e2000000000, 0x1240000000000, languageMask, false}, // ind: id
+	{0x1305800000000, 0x12b0000000000, languageMask, false}, // ipk: ik
+	{0x1336000000000, 0x1330000000000, languageMask, false}, // isl: is
+	{0x1340800000000, 0x1340000000000, languageMask, false}, // ita: it
+	{0x1370000000000, 0x1050000000000, languageMask, false}, // iw: he
+	{0x13a4800000000, 0xba0800000000, languageMask, false},  // izi: eza
+	{0x1419000000000, 0x1475800000000, languageMask, false}, // jar: jgk
+	{0x141b000000000, 0x1560000000000, languageMask, false}, // jav: jv
+	{0x1453800000000, 0x1f91000000000, languageMask, false}, // jeg: oyb
+	{0x1490000000000, 0x3290000000000, languageMask, false}, // ji: yi
+	{0x1507000000000, 0x1410000000000, languageMask, false}, // jpn: ja
+	{0x1570000000000, 0x1560000000000, languageMask, false}, // jw: jv
+	{0x1616000000000, 0x16c0000000000, languageMask, false}, // kal: kl
+	{0x1617000000000, 0x16e0000000000, languageMask, false}, // kan: kn
+	{0x1619800000000, 0x1730000000000, languageMask, false}, // kas: ks
+	{0x161a000000000, 0x1610000000000, languageMask, false}, // kat: ka
+	{0x161a800000000, 0x1720000000000, languageMask, false}, // kau: kr
+	{0x161d000000000, 0x16b0000000000, languageMask, false}, // kaz: kk
+	{0x164b000000000, 0x34b2000000000, languageMask, false}, // kdv: zkd
+	{0x1671800000000, 0x2843000000000, languageMask, false}, // kgc: tdf
+	{0x1672000000000, 0x1c38800000000, languageMask, false}, // kgd: ncq
+	{0x1674000000000, 0x16d6000000000, languageMask, false}, // kgh: kml
+	{0x1676800000000, 0x20ca800000000, languageMask, false}, // kgm: plu
+	{0x1685800000000, 0x1ae0000000000, languageMask, false}, // khk: mn
+	{0x1686800000000, 0x16d0000000000, languageMask, false}, // khm: km
+	{0x1695800000000, 0x1690000000000, languageMask, false}, // kik: ki
+	{0x1697000000000, 0x2570000000000, languageMask, false}, // kin: rw
+	{0x1699000000000, 0x1790000000000, languageMask, false}, // kir: ky
+	{0x16d9000000000, 0x1750000000000, languageMask, false}, // kmr: ku
+	{0x16e1800000000, 0x1720000000000, languageMask, false}, // knc: kr
+	{0x16e3800000000, 0x1670000000000, languageMask, false}, // kng: kg
+	{0x16f5000000000, 0x177b000000000, languageMask, false}, // koj: kwv
+	{0x16f6800000000, 0x1760000000000, languageMask, false}, // kom: kv
+	{0x16f7000000000, 0x1670000000000, languageMask, false}, // kon: kg
+	{0x16f9000000000, 0x16f0000000000, languageMask, false}, // kor: ko
+	{0x1708000000000, 0x14b6800000000, languageMask, false}, // kpp: jkm
+	{0x170b000000000, 0x1760000000000, languageMask, false}, // kpv: kv
+	{0x1726800000000, 0x4d3000000000, languageMask, false},  // krm: bmf
+	{0x1749000000000, 0x948000000000, languageMask, false},  // ktr: dtp
+	{0x1750800000000, 0x16a0000000000, languageMask, false}, // kua: kj
+	{0x1759000000000, 0x1750000000000, languageMask, false}, // kur: ku
+	{0x1769800000000, 0xe45000000000, languageMask, false},  // kvs: gdj
+	{0x1778800000000, 0x3216800000000, languageMask, false}, // kwq: yam
+	{0x1782800000000, 0x2962000000000, languageMask, false}, // kxe: tvd
+	{0x1786000000000, 0x172a800000000, languageMask, false}, // kxl: kru
+	{0x17a4000000000, 0x876000000000, languageMask, false},  // kzh: dgl
+	{0x17a5000000000, 0x948000000000, languageMask, false},  // kzj: dtp
+	{0x17aa000000000, 0x948000000000, languageMask, false},  // kzt: dtp
+	{0x1815800000000, 0x1738000000000, languageMask, false}, // lak: ksp
+	{0x1817800000000, 0x18f0000000000, languageMask, false}, // lao: lo
+	{0x181a000000000, 0x1810000000000, languageMask, false}, // lat: la
+	{0x181b000000000, 0x1960000000000, languageMask, false}, // lav: lv
+	{0x1825800000000, 0x4e1800000000, languageMask, false},  // lbk: bnc
+	{0x1853800000000, 0xae6000000000, languageMask, false},  // leg: enl
+	{0x1894800000000, 0x2418800000000, languageMask, false}, // lii: raq
+	{0x1896800000000, 0x1890000000000, languageMask, false}, // lim: li
+	{0x1897000000000, 0x18e0000000000, languageMask, false}, // lin: ln
+	{0x189a000000000, 0x1940000000000, languageMask, false}, // lit: lt
+	{0x18c7800000000, 0x1c7a000000000, languageMask, false}, // llo: ngt
+	{0x18d6800000000, 0x24dc000000000, languageMask, false}, // lmm: rmx
+	{0x194d000000000, 0x1820000000000, languageMask, false}, // ltz: lb
+	{0x1951000000000, 0x1950000000000, languageMask, false}, // lub: lu
+	{0x1953800000000, 0x1870000000000, languageMask, false}, // lug: lg
+	{0x1969800000000, 0x1960000000000, languageMask, false}, // lvs: lv
+	{0x1a11800000000, 0x1ab0000000000, languageMask, false}, // mac: mk
+	{0x1a14000000000, 0x1a80000000000, languageMask, false}, // mah: mh
+	{0x1a16000000000, 0x1ac0000000000, languageMask, false}, // mal: ml
+	{0x1a17800000000, 0x1a90000000000, languageMask, false}, // mao: mi
+	{0x1a19000000000, 0x1b20000000000, languageMask, false}, // mar: mr
+	{0x1a1c800000000, 0x1b30000000000, languageMask, false}, // may: ms
+	{0x1a53800000000, 0x699000000000, languageMask, false},  // meg: cir
+	{0x1a7c000000000, 0x1425800000000, languageMask, false}, // mgx: jbk
+	{0x1a89000000000, 0x686800000000, languageMask, false},  // mhr: chm
+	{0x1ab2000000000, 0x1ab0000000000, languageMask, false}, // mkd: mk
+	{0x1ac3800000000, 0x1a70000000000, languageMask, false}, // mlg: mg
+	{0x1aca000000000, 0x1b40000000000, languageMask, false}, // mlt: mt
+	{0x1aea000000000, 0x2ee7000000000, languageMask, false}, // mnt: wnn
+	{0x1af0000000000, 0x24f0000000000, languageMask, false}, // mo: ro
+	{0x1af3000000000, 0x30ea000000000, languageMask, false}, // mof: xnt
+	{0x1af6000000000, 0x24f0000000000, languageMask, false}, // mol: ro
+	{0x1af7000000000, 0x1ae0000000000, languageMask, false}, // mon: mn
+	{0x1b22000000000, 0x1a78000000000, languageMask, false}, // mrd: mgp
+	{0x1b24800000000, 0x1a90000000000, languageMask, false}, // mri: mi
+	{0x1b30800000000, 0x1b30000000000, languageMask, false}, // msa: ms
+	{0x1b3a000000000, 0x1b2c800000000, languageMask, false}, // mst: mry
+	{0x1b58000000000, 0x2415000000000, languageMask, false}, // mup: raj
+	{0x1b72000000000, 0x8db800000000, languageMask, false},  // mwd: dmw
+	{0x1b75000000000, 0x2c15000000000, languageMask, false}, // mwj: vaj
+	{0x1b90800000000, 0x1b90000000000, languageMask, false}, // mya: my
+	{0x1b92000000000, 0x2f3800000000, languageMask, false},  // myd: aog
+	{0x1b9a000000000, 0x1b2c800000000, languageMask, false}, // myt: mry
+	{0x1c12000000000, 0x30ec800000000, languageMask, false}, // nad: xny
+	{0x1c1a800000000, 0x1c10000000000, languageMask, false}, // nau: na
+	{0x1c1b000000000, 0x1d60000000000, languageMask, false}, // nav: nv
+	{0x1c23000000000, 0x1d2a800000000, languageMask, false}, // nbf: nru
+	{0x1c26000000000, 0x1d20000000000, languageMask, false}, // nbl: nr
+	{0x1c2c000000000, 0xec6000000000, languageMask, false},  // nbx: gll
+	{0x1c38000000000, 0x164d000000000, languageMask, false}, // ncp: kdz
+	{0x1c42800000000, 0x1c40000000000, languageMask, false}, // nde: nd
+	{0x1c47800000000, 0x1c70000000000, languageMask, false}, // ndo: ng
+	{0x1c58000000000, 0x1c50000000000, languageMask, false}, // nep: ne
+	{0x1cc2000000000, 0x1cc0000000000, languageMask, false}, // nld: nl
+	{0x1cc7000000000, 0x3a2000000000, languageMask, false},  // nln: azd
+	{0x1cc9000000000, 0x1d25800000000, languageMask, false}, // nlr: nrk
+	{0x1ce7800000000, 0x1ce0000000000, languageMask, false}, // nno: nn
+	{0x1ce9800000000, 0x1c29000000000, languageMask, false}, // nns: nbr
+	{0x1cec000000000, 0x1c7b000000000, languageMask, false}, // nnx: ngv
+	{0x1cf1000000000, 0x1c20000000000, languageMask, false}, // nob: nb
+	{0x1cf6800000000, 0x629000000000, languageMask, false},  // nom: cbr
+	{0x1cf7800000000, 0x942000000000, languageMask, false},  // noo: dtd
+	{0x1cf9000000000, 0x1cf0000000000, languageMask, false}, // nor: no
+	{0x1d04800000000, 0x1c50000000000, languageMask, false}, // npi: ne
+	{0x1d42800000000, 0xab7800000000, languageMask, false},  // nte: eko
+	{0x1d49800000000, 0x2095000000000, languageMask, false}, // nts: pij
+	{0x1d8a800000000, 0x508000000000, languageMask, false},  // nxu: bpp
+	{0x1d90800000000, 0x1d90000000000, languageMask, false}, // nya: ny
+	{0x1e34800000000, 0x1e30000000000, languageMask, false}, // oci: oc
+	{0x1ea3800000000, 0x1ea0000000000, languageMask, false}, // ojg: oj
+	{0x1ea4800000000, 0x1ea0000000000, languageMask, false}, // oji: oj
+	{0x1f24800000000, 0x1f20000000000, languageMask, false}, // ori: or
+	{0x1f26800000000, 0x1ed0000000000, languageMask, false}, // orm: om
+	{0x1f2c800000000, 0x1f20000000000, languageMask, false}, // ory: or
+	{0x1f39800000000, 0x1f30000000000, languageMask, false}, // oss: os
+	{0x1f57000000000, 0x2c15000000000, languageMask, false}, // oun: vaj
+	{0x2017000000000, 0x2010000000000, languageMask, false}, // pan: pa
+	{0x201a000000000, 0x1789000000000, languageMask, false}, // pat: kxr
+	{0x202a800000000, 0x2130000000000, languageMask, false}, // pbu: ps
+	{0x2039000000000, 0x24c000000000, languageMask, false},  // pcr: adx
+	{0x2059000000000, 0xc10000000000, languageMask, false},  // per: fa
+	{0x2059800000000, 0xc10000000000, languageMask, false},  // pes: fa
+	{0x20c4800000000, 0x2090000000000, languageMask, false}, // pli: pi
+	{0x20ca000000000, 0x1a70000000000, languageMask, false}, // plt: mg
+	{0x20d1800000000, 0x115b800000000, languageMask, false}, // pmc: huw
+	{0x20d5800000000, 0x729000000000, languageMask, false},  // pmk: crr
+	{0x20da800000000, 0x2089000000000, languageMask, false}, // pmu: phr
+	{0x20e1000000000, 0x1814000000000, languageMask, false}, // pnb: lah
+	{0x20f6000000000, 0x20c0000000000, languageMask, false}, // pol: pl
+	{0x20f9000000000, 0x2140000000000, languageMask, false}, // por: pt
+	{0x2100800000000, 0x46c800000000, languageMask, false},  // ppa: bfy
+	{0x2109000000000, 0x1838800000000, languageMask, false}, // ppr: lcq
+	{0x2128000000000, 0xf50000000000, languageMask, false},  // prp: gu
+	{0x2129800000000, 0xc100000004c0, languageMask, false},  // prs: fa-AF
+	{0x212c800000000, 0x212a000000000, languageMask, false}, // pry: prt
+	{0x2159800000000, 0x2130000000000, languageMask, false}, // pus: ps
+	{0x215d000000000, 0x2151000000000, languageMask, false}, // puz: pub
+	{0x2352800000000, 0x2350000000000, languageMask, false}, // que: qu
+	{0x235d000000000, 0x2350000000000, languageMask, false}, // quz: qu
+	{0x24d9000000000, 0xadc000000000, languageMask, false},  // rmr: emx
+	{0x24dc800000000, 0x24f6800000000, languageMask, false}, // rmy: rom
+	{0x24f4000000000, 0x24d0000000000, languageMask, false}, // roh: rm
+	{0x24f7000000000, 0x24f0000000000, languageMask, false}, // ron: ro
+	{0x2556800000000, 0x24f0000000000, languageMask, false}, // rum: ro
+	{0x2557000000000, 0x24e0000000000, languageMask, false}, // run: rn
+	{0x2559800000000, 0x2550000000000, languageMask, false}, // rus: ru
+	{0x2613800000000, 0x2670000000000, languageMask, false}, // sag: sg
+	{0x2617000000000, 0x2610000000000, languageMask, false}, // san: sa
+	{0x2618000000000, 0x31a000000000, languageMask, false},  // sap: aqt
+	{0x2630800000000, 0x10c2800000000, languageMask, false}, // sca: hle
+	{0x2631800000000, 0x2720000000000, languageMask, false}, // scc: sr
+	{0x2639000000000, 0x1120000000000, languageMask, false}, // scr: hr
+	{0x2676000000000, 0x1335800000000, languageMask, false}, // sgl: isk
+	{0x2680000000000, 0x2720303470000, languageMask, false}, // sh: sr-Latn
+	{0x2686000000000, 0x1b24000000000, languageMask, false}, // shl: mrh
+	{0x2697000000000, 0x2690000000000, languageMask, false}, // sin: si
+	{0x26b5800000000, 0x1f91000000000, languageMask, false}, // skk: oyb
+	{0x26c5800000000, 0x26b0000000000, languageMask, false}, // slk: sk
+	{0x26c7800000000, 0x26b0000000000, languageMask, false}, // slo: sk
+	{0x26cb000000000, 0x26c0000000000, languageMask, false}, // slv: sl
+	{0x26d2000000000, 0x16d1000000000, languageMask, false}, // smd: kmb
+	{0x26d2800000000, 0x2650000000000, languageMask, false}, // sme: se
+	{0x26d7800000000, 0x26d0000000000, languageMask, false}, // smo: sm
+	{0x26e0800000000, 0x26e0000000000, languageMask, false}, // sna: sn
+	{0x26e1000000000, 0x1220800000000, languageMask, false}, // snb: iba
+	{0x26e2000000000, 0x2640000000000, languageMask, false}, // snd: sd
+	{0x26f6800000000, 0x26f0000000000, languageMask, false}, // som: so
+	{0x26fa000000000, 0x2740000000000, languageMask, false}, // sot: st
+	{0x2700800000000, 0xb30000000000, languageMask, false},  // spa: es
+	{0x270c800000000, 0x16c7000000000, languageMask, false}, // spy: kln
+	{0x2714800000000, 0x2710000000000, languageMask, false}, // sqi: sq
+	{0x2721800000000, 0x2630000000000, languageMask, false}, // src: sc
+	{0x2722000000000, 0x2630000000000, languageMask, false}, // srd: sc
+	{0x2728000000000, 0x2720000000000, languageMask, false}, // srp: sr
+	{0x273b800000000, 0x2730000000000, languageMask, false}, // ssw: ss
+	{0x2756000000000, 0x2672000000000, languageMask, false}, // sul: sgd
+	{0x2756800000000, 0x2acb800000000, languageMask, false}, // sum: ulw
+	{0x2757000000000, 0x2750000000000, languageMask, false}, // sun: su
+	{0x2770800000000, 0x2770000000000, languageMask, false}, // swa: sw
+	{0x2771800000000, 0x2770000000c80, languageMask, false}, // swc: sw-CD
+	{0x2772800000000, 0x2760000000000, languageMask, false}, // swe: sv
+	{0x2774000000000, 0x2770000000000, languageMask, false}, // swh: sw
+	{0x27a2000000000, 0x2ad4800000000, languageMask, false}, // szd: umi
+	{0x2814000000000, 0x2990000000000, languageMask, false}, // tah: ty
+	{0x2816800000000, 0x2810000000000, languageMask, false}, // tam: ta
+	{0x281a000000000, 0x2940000000000, languageMask, false}, // tat: tt
+	{0x284a800000000, 0x948000000000, languageMask, false},  // tdu: dtp
+	{0x2856000000000, 0x2850000000000, languageMask, false}, // tel: te
+	{0x2873800000000, 0x4a8000000000, languageMask, false},  // tgg: bjp
+	{0x2875800000000, 0x2870000000000, languageMask, false}, // tgk: tg
+	{0x2876000000000, 0xc96000000000, languageMask, false},  // tgl: fil
+	{0x2880800000000, 0x2880000000000, languageMask, false}, // tha: th
+	{0x2881800000000, 0x2907800000000, languageMask, false}, // thc: tpo
+	{0x288b800000000, 0x1ec0800000000, languageMask, false}, // thw: ola
+	{0x288c000000000, 0x1f91000000000, languageMask, false}, // thx: oyb
+	{0x2891000000000, 0x4f0000000000, languageMask, false},  // tib: bo
+	{0x2892000000000, 0x1342000000000, languageMask, false}, // tid: itd
+	{0x2892800000000, 0x2419800000000, languageMask, false}, // tie: ras
+	{0x2899000000000, 0x2890000000000, languageMask, false}, // tir: ti
+	{0x28b5800000000, 0x2976800000000, languageMask, false}, // tkk: twm
+	{0x28c0000000000, 0xc96000000000, languageMask, false},  // tl: fil
+	{0x28cb800000000, 0x2e57800000000, languageMask, false}, // tlw: weo
+	{0x28d5800000000, 0x2843800000000, languageMask, false}, // tmk: tdg
+	{0x28d8000000000, 0x2995000000000, languageMask, false}, // tmp: tyj
+	{0x28e2800000000, 0x1615800000000, languageMask, false}, // tne: kak
+	{0x28e3000000000, 0xc100000004c0, languageMask, false},  // tnf: fa-AF
+	{0x28f7000000000, 0x28f0000000000, languageMask, false}, // ton: to
+	{0x290b800000000, 0x2907000000000, languageMask, false}, // tpw: tpn
+	{0x2933000000000, 0x2815000000000, languageMask, false}, // tsf: taj
+	{0x2937000000000, 0x28e0000000000, languageMask, false}, // tsn: tn
+	{0x2937800000000, 0x2930000000000, languageMask, false}, // tso: ts
+	{0x2948800000000, 0x28d4000000000, languageMask, false}, // ttq: tmh
+	{0x2955800000000, 0x28b0000000000, languageMask, false}, // tuk: tk
+	{0x2959000000000, 0x2920000000000, languageMask, false}, // tur: tr
+	{0x2970000000000, 0x2b0000000000, languageMask, false},  // tw: ak
+	{0x2974800000000, 0x2b0000000000, languageMask, false},  // twi: ak
+	{0x2a93800000000, 0x2a70000000000, languageMask, false}, // uig: ug
+	{0x2ab9000000000, 0x2ab0000000000, languageMask, false}, // ukr: uk
+	{0x2ada800000000, 0x856000000000, languageMask, false},  // umu: del
+	{0x2ae8000000000, 0x2f27800000000, languageMask, false}, // unp: wro
+	{0x2af5800000000, 0xad0800000000, languageMask, false},  // uok: ema
+	{0x2b22000000000, 0x2b20000000000, languageMask, false}, // urd: ur
+	{0x2ba1000000000, 0x2ba0000000000, languageMask, false}, // uzb: uz
+	{0x2ba7000000000, 0x2ba0000000000, languageMask, false}, // uzn: uz
+	{0x2c57000000000, 0x2c50000000000, languageMask, false}, // ven: ve
+	{0x2c92800000000, 0x2c90000000000, languageMask, false}, // vie: vi
+	{0x2cf6000000000, 0x2cf0000000000, languageMask, false}, // vol: vo
+	{0x2e56000000000, 0x790000000000, languageMask, false},  // wel: cy
+	{0x2e7b800000000, 0x2e71000000000, languageMask, false}, // wgw: wgb
+	{0x2e9a000000000, 0x1cf6000000000, languageMask, false}, // wit: nol
+	{0x2e9b800000000, 0x1d77800000000, languageMask, false}, // wiw: nwo
+	{0x2ec7000000000, 0x2e10000000000, languageMask, false}, // wln: wa
+	{0x2ef6000000000, 0x2ef0000000000, languageMask, false}, // wol: wo
+	{0x3020800000000, 0x61c000000000, languageMask, false},  // xba: cax
+	{0x3087800000000, 0x3080000000000, languageMask, false}, // xho: xh
+	{0x3090800000000, 0x237000000000, languageMask, false},  // xia: acn
+	{0x30b4000000000, 0x2e1b800000000, languageMask, false}, // xkh: waw
+	{0x3102800000000, 0x1702800000000, languageMask, false}, // xpe: kpe
+	{0x3128800000000, 0x8db800000000, languageMask, false},  // xrq: dmw
+	{0x3135000000000, 0x2755000000000, languageMask, false}, // xsj: suj
+	{0x3136000000000, 0x857000000000, languageMask, false},  // xsl: den
+	{0x3139800000000, 0x34b7800000000, languageMask, false}, // xss: zko
+	{0x3222000000000, 0x24b4800000000, languageMask, false}, // ybd: rki
+	{0x3242000000000, 0x3290000000000, languageMask, false}, // ydd: yi
+	{0x3257000000000, 0x32e8800000000, languageMask, false}, // yen: ynq
+	{0x3292000000000, 0x3290000000000, languageMask, false}, // yid: yi
+	{0x329c800000000, 0x3326800000000, languageMask, false}, // yiy: yrm
+	{0x32d0800000000, 0x1929000000000, languageMask, false}, // yma: lrr
+	{0x32da000000000, 0x1b46800000000, languageMask, false}, // ymt: mtm
+	{0x32f6000000000, 0xae6800000000, languageMask, false},  // yol: enm
+	{0x32f9000000000, 0x32f0000000000, languageMask, false}, // yor: yo
+	{0x32f9800000000, 0x34f6800000000, languageMask, false}, // yos: zom
+	{0x335a800000000, 0x3353800000000, languageMask, false}, // yuu: yug
+	{0x3414800000000, 0x3418000000000, languageMask, false}, // zai: zap
+	{0x3480800000000, 0x3410000000000, languageMask, false}, // zha: za
+	{0x3487800000000, 0x3480000000000, languageMask, false}, // zho: zh
+	{0x3499000000000, 0x263b000000000, languageMask, false}, // zir: scv
+	{0x34b1000000000, 0x16a4000000000, languageMask, false}, // zkb: kjh
+	{0x3536800000000, 0x1b30000000000, languageMask, false}, // zsm: ms
+	{0x3556000000000, 0x3550000000000, languageMask, false}, // zul: zu
+	{0x3591000000000, 0x3410000000000, languageMask, false}, // zyb: za
+	{0x442148000, 0x692e40000, scriptMask, false},           // und-Qaai: und-Zinh
+	{0x4214, 0x4c0, regionMask, false},                      // und-004: und-AF
+	{0x4218, 0x580, regionMask, false},                      // und-008: und-AL
+	{0x4230, 0x620, regionMask, false},                      // und-010: und-AQ
+	{0x4232, 0x1340, regionMask, false},                     // und-012: und-DZ
+	{0x4236, 0x660, regionMask, false},                      // und-016: und-AS
+	{0x4250, 0x480, regionMask, false},                      // und-020: und-AD
+	{0x4254, 0x5e0, regionMask, false},                      // und-024: und-AO
+	{0x4258, 0x4e0, regionMask, false},                      // und-028: und-AG
+	{0x4271, 0x740, regionMask, false},                      // und-031: und-AZ
+	{0x4272, 0x640, regionMask, false},                      // und-032: und-AR
+	{0x4276, 0x6a0, regionMask, false},                      // und-036: und-AU
+	{0x4290, 0x680, regionMask, false},                      // und-040: und-AT
+	{0x4294, 0xa60, regionMask, false},                      // und-044: und-BS
+	{0x4298, 0x900, regionMask, false},                      // und-048: und-BH
+	{0x42b0, 0x880, regionMask, false},                      // und-050: und-BD
+	{0x42b1, 0x5a0, regionMask, false},                      // und-051: und-AM
+	{0x42b2, 0x840, regionMask, false},                      // und-052: und-BB
+	{0x42b6, 0x8a0, regionMask, false},                      // und-056: und-BE
+	{0x42d0, 0x9a0, regionMask, false},                      // und-060: und-BM
+	{0x42d2, 0x0, regionMask, true},                         // und-062: und-034, 143
+	{0x42d4, 0xa80, regionMask, false},                      // und-064: und-BT
+	{0x42d8, 0x9e0, regionMask, false},                      // und-068: und-BO
+	{0x42f0, 0x820, regionMask, false},                      // und-070: und-BA
+	{0x42f2, 0xae0, regionMask, false},                      // und-072: und-BW
+	{0x42f4, 0xac0, regionMask, false},                      // und-074: und-BV
+	{0x42f6, 0xa40, regionMask, false},                      // und-076: und-BR
+	{0x4314, 0xb40, regionMask, false},                      // und-084: und-BZ
+	{0x4316, 0x25e0, regionMask, false},                     // und-086: und-IO
+	{0x4330, 0x4c40, regionMask, false},                     // und-090: und-SB
+	{0x4332, 0x58e0, regionMask, false},                     // und-092: und-VG
+	{0x4336, 0x9c0, regionMask, false},                      // und-096: und-BN
+	{0x4610, 0x8e0, regionMask, false},                      // und-100: und-BG
+	{0x4614, 0x35a0, regionMask, false},                     // und-104: und-MM
+	{0x4618, 0x920, regionMask, false},                      // und-108: und-BI
+	{0x4632, 0xb20, regionMask, false},                      // und-112: und-BY
+	{0x4636, 0x2d00, regionMask, false},                     // und-116: und-KH
+	{0x4650, 0xda0, regionMask, false},                      // und-120: und-CM
+	{0x4654, 0xc20, regionMask, false},                      // und-124: und-CA
+	{0x4672, 0xec0, regionMask, false},                      // und-132: und-CV
+	{0x4676, 0x2f20, regionMask, false},                     // und-136: und-KY
+	{0x4690, 0xcc0, regionMask, false},                      // und-140: und-CF
+	{0x4694, 0x3160, regionMask, false},                     // und-144: und-LK
+	{0x4698, 0x5080, regionMask, false},                     // und-148: und-TD
+	{0x46b2, 0xd80, regionMask, false},                      // und-152: und-CL
+	{0x46b6, 0xdc0, regionMask, false},                      // und-156: und-CN
+	{0x46b8, 0x52e0, regionMask, false},                     // und-158: und-TW
+	{0x46d2, 0xf00, regionMask, false},                      // und-162: und-CX
+	{0x46d6, 0xc60, regionMask, false},                      // und-166: und-CC
+	{0x46f0, 0xde0, regionMask, false},                      // und-170: und-CO
+	{0x46f2, 0x0, regionMask, true},                         // und-172: und-RU, AM, AZ, BY, GE, KG, KZ, MD, TJ, TM, UA, UZ
+	{0x46f4, 0x2da0, regionMask, false},                     // und-174: und-KM
+	{0x46f5, 0x6680, regionMask, false},                     // und-175: und-YT
+	{0x46f8, 0xce0, regionMask, false},                      // und-178: und-CG
+	{0x4710, 0xc80, regionMask, false},                      // und-180: und-CD
+	{0x4714, 0xd60, regionMask, false},                      // und-184: und-CK
+	{0x4718, 0xe40, regionMask, false},                      // und-188: und-CR
+	{0x4731, 0x2240, regionMask, false},                     // und-191: und-HR
+	{0x4732, 0xea0, regionMask, false},                      // und-192: und-CU
+	{0x4736, 0xf20, regionMask, false},                      // und-196: und-CY
+	{0x4a10, 0x0, regionMask, true},                         // und-200: und-CZ, SK
+	{0x4a13, 0xf40, regionMask, false},                      // und-203: und-CZ
+	{0x4a14, 0x940, regionMask, false},                      // und-204: und-BJ
+	{0x4a18, 0x1160, regionMask, false},                     // und-208: und-DK
+	{0x4a32, 0x11a0, regionMask, false},                     // und-212: und-DM
+	{0x4a34, 0x11e0, regionMask, false},                     // und-214: und-DO
+	{0x4a38, 0x1460, regionMask, false},                     // und-218: und-EC
+	{0x4a52, 0x4ec0, regionMask, false},                     // und-222: und-SV
+	{0x4a56, 0x1e20, regionMask, false},                     // und-226: und-GQ
+	{0x4a70, 0x1680, regionMask, false},                     // und-230: und-ET
+	{0x4a71, 0x1680, regionMask, false},                     // und-231: und-ET
+	{0x4a72, 0x1640, regionMask, false},                     // und-232: und-ER
+	{0x4a73, 0x14a0, regionMask, false},                     // und-233: und-EE
+	{0x4a74, 0x19e0, regionMask, false},                     // und-234: und-FO
+	{0x4a78, 0x1960, regionMask, false},                     // und-238: und-FK
+	{0x4a79, 0x1e60, regionMask, false},                     // und-239: und-GS
+	{0x4a92, 0x1940, regionMask, false},                     // und-242: und-FJ
+	{0x4a96, 0x1920, regionMask, false},                     // und-246: und-FI
+	{0x4a98, 0x700, regionMask, false},                      // und-248: und-AX
+	{0x4a99, 0x1a40, regionMask, false},                     // und-249: und-FR
+	{0x4ab0, 0x1a40, regionMask, false},                     // und-250: und-FR
+	{0x4ab4, 0x1cc0, regionMask, false},                     // und-254: und-GF
+	{0x4ab8, 0x40c0, regionMask, false},                     // und-258: und-PF
+	{0x4ad0, 0x50c0, regionMask, false},                     // und-260: und-TF
+	{0x4ad2, 0x1140, regionMask, false},                     // und-262: und-DJ
+	{0x4ad6, 0x1c20, regionMask, false},                     // und-266: und-GA
+	{0x4ad8, 0x1ca0, regionMask, false},                     // und-268: und-GE
+	{0x4af0, 0x1da0, regionMask, false},                     // und-270: und-GM
+	{0x4af5, 0x4260, regionMask, false},                     // und-275: und-PS
+	{0x4af6, 0x10a0, regionMask, false},                     // und-276: und-DE
+	{0x4af8, 0x10a0, regionMask, false},                     // und-278: und-DE
+	{0x4b10, 0x10a0, regionMask, false},                     // und-280: und-DE
+	{0x4b18, 0x1d00, regionMask, false},                     // und-288: und-GH
+	{0x4b32, 0x1d20, regionMask, false},                     // und-292: und-GI
+	{0x4b36, 0x2d20, regionMask, false},                     // und-296: und-KI
+	{0x4e10, 0x1e40, regionMask, false},                     // und-300: und-GR
+	{0x4e14, 0x1d80, regionMask, false},                     // und-304: und-GL
+	{0x4e18, 0x1c80, regionMask, false},                     // und-308: und-GD
+	{0x4e32, 0x1e00, regionMask, false},                     // und-312: und-GP
+	{0x4e36, 0x1ea0, regionMask, false},                     // und-316: und-GU
+	{0x4e50, 0x1e80, regionMask, false},                     // und-320: und-GT
+	{0x4e54, 0x1dc0, regionMask, false},                     // und-324: und-GN
+	{0x4e58, 0x1f20, regionMask, false},                     // und-328: und-GY
+	{0x4e72, 0x2280, regionMask, false},                     // und-332: und-HT
+	{0x4e74, 0x21a0, regionMask, false},                     // und-334: und-HM
+	{0x4e76, 0x5820, regionMask, false},                     // und-336: und-VA
+	{0x4e90, 0x21c0, regionMask, false},                     // und-340: und-HN
+	{0x4e94, 0x2160, regionMask, false},                     // und-344: und-HK
+	{0x4e98, 0x22a0, regionMask, false},                     // und-348: und-HU
+	{0x4eb2, 0x2660, regionMask, false},                     // und-352: und-IS
+	{0x4eb6, 0x25c0, regionMask, false},                     // und-356: und-IN
+	{0x4ed0, 0x2480, regionMask, false},                     // und-360: und-ID
+	{0x4ed4, 0x2640, regionMask, false},                     // und-364: und-IR
+	{0x4ed8, 0x2620, regionMask, false},                     // und-368: und-IQ
+	{0x4ef2, 0x24a0, regionMask, false},                     // und-372: und-IE
+	{0x4ef6, 0x2580, regionMask, false},                     // und-376: und-IL
+	{0x4f10, 0x2680, regionMask, false},                     // und-380: und-IT
+	{0x4f14, 0xd20, regionMask, false},                      // und-384: und-CI
+	{0x4f18, 0x29a0, regionMask, false},                     // und-388: und-JM
+	{0x4f32, 0x2a00, regionMask, false},                     // und-392: und-JP
+	{0x4f38, 0x2f40, regionMask, false},                     // und-398: und-KZ
+	{0x5210, 0x29e0, regionMask, false},                     // und-400: und-JO
+	{0x5214, 0x2ca0, regionMask, false},                     // und-404: und-KE
+	{0x5218, 0x2e00, regionMask, false},                     // und-408: und-KP
+	{0x5230, 0x2e40, regionMask, false},                     // und-410: und-KR
+	{0x5234, 0x2ee0, regionMask, false},                     // und-414: und-KW
+	{0x5237, 0x2ce0, regionMask, false},                     // und-417: und-KG
+	{0x5238, 0x3020, regionMask, false},                     // und-418: und-LA
+	{0x5252, 0x3040, regionMask, false},                     // und-422: und-LB
+	{0x5256, 0x3260, regionMask, false},                     // und-426: und-LS
+	{0x5258, 0x32c0, regionMask, false},                     // und-428: und-LV
+	{0x5270, 0x3240, regionMask, false},                     // und-430: und-LR
+	{0x5274, 0x3320, regionMask, false},                     // und-434: und-LY
+	{0x5278, 0x3120, regionMask, false},                     // und-438: und-LI
+	{0x5290, 0x3280, regionMask, false},                     // und-440: und-LT
+	{0x5292, 0x32a0, regionMask, false},                     // und-442: und-LU
+	{0x5296, 0x35e0, regionMask, false},                     // und-446: und-MO
+	{0x52b0, 0x34e0, regionMask, false},                     // und-450: und-MG
+	{0x52b4, 0x36e0, regionMask, false},                     // und-454: und-MW
+	{0x52b8, 0x3720, regionMask, false},                     // und-458: und-MY
+	{0x52d2, 0x36c0, regionMask, false},                     // und-462: und-MV
+	{0x52d6, 0x3580, regionMask, false},                     // und-466: und-ML
+	{0x52f0, 0x3680, regionMask, false},                     // und-470: und-MT
+	{0x52f4, 0x3620, regionMask, false},                     // und-474: und-MQ
+	{0x52f8, 0x3640, regionMask, false},                     // und-478: und-MR
+	{0x5310, 0x36a0, regionMask, false},                     // und-480: und-MU
+	{0x5314, 0x3700, regionMask, false},                     // und-484: und-MX
+	{0x5332, 0x3460, regionMask, false},                     // und-492: und-MC
+	{0x5336, 0x35c0, regionMask, false},                     // und-496: und-MN
+	{0x5338, 0x3480, regionMask, false},                     // und-498: und-MD
+	{0x5339, 0x34a0, regionMask, false},                     // und-499: und-ME
+	{0x5610, 0x3660, regionMask, false},                     // und-500: und-MS
+	{0x5614, 0x3420, regionMask, false},                     // und-504: und-MA
+	{0x5618, 0x3740, regionMask, false},                     // und-508: und-MZ
+	{0x5632, 0x3da0, regionMask, false},                     // und-512: und-OM
+	{0x5636, 0x3820, regionMask, false},                     // und-516: und-NA
+	{0x5650, 0x3a40, regionMask, false},                     // und-520: und-NR
+	{0x5654, 0x3a00, regionMask, false},                     // und-524: und-NP
+	{0x5658, 0x3980, regionMask, false},                     // und-528: und-NL
+	{0x5670, 0x0, regionMask, true},                         // und-530: und-CW, SX, BQ
+	{0x5671, 0xee0, regionMask, false},                      // und-531: und-CW
+	{0x5672, 0x0, regionMask, true},                         // und-532: und-CW, SX, BQ
+	{0x5673, 0x6e0, regionMask, false},                      // und-533: und-AW
+	{0x5674, 0x4f00, regionMask, false},                     // und-534: und-SX
+	{0x5675, 0xa20, regionMask, false},                      // und-535: und-BQ
+	{0x5676, 0x0, regionMask, true},                         // und-536: und-SA, IQ
+	{0x5690, 0x3860, regionMask, false},                     // und-540: und-NC
+	{0x5698, 0x5aa0, regionMask, false},                     // und-548: und-VU
+	{0x56b4, 0x3b40, regionMask, false},                     // und-554: und-NZ
+	{0x56b8, 0x3920, regionMask, false},                     // und-558: und-NI
+	{0x56d2, 0x38a0, regionMask, false},                     // und-562: und-NE
+	{0x56d6, 0x38e0, regionMask, false},                     // und-566: und-NG
+	{0x56f0, 0x3aa0, regionMask, false},                     // und-570: und-NU
+	{0x56f4, 0x38c0, regionMask, false},                     // und-574: und-NF
+	{0x56f8, 0x39e0, regionMask, false},                     // und-578: und-NO
+	{0x5710, 0x3600, regionMask, false},                     // und-580: und-MP
+	{0x5711, 0x55a0, regionMask, false},                     // und-581: und-UM
+	{0x5712, 0x0, regionMask, true},                         // und-582: und-FM, MH, MP, PW
+	{0x5713, 0x19a0, regionMask, false},                     // und-583: und-FM
+	{0x5714, 0x3500, regionMask, false},                     // und-584: und-MH
+	{0x5715, 0x42e0, regionMask, false},                     // und-585: und-PW
+	{0x5716, 0x4160, regionMask, false},                     // und-586: und-PK
+	{0x5731, 0x4020, regionMask, false},                     // und-591: und-PA
+	{0x5738, 0x40e0, regionMask, false},                     // und-598: und-PG
+	{0x5a10, 0x4320, regionMask, false},                     // und-600: und-PY
+	{0x5a14, 0x40a0, regionMask, false},                     // und-604: und-PE
+	{0x5a18, 0x4100, regionMask, false},                     // und-608: und-PH
+	{0x5a32, 0x41c0, regionMask, false},                     // und-612: und-PN
+	{0x5a36, 0x4180, regionMask, false},                     // und-616: und-PL
+	{0x5a50, 0x4280, regionMask, false},                     // und-620: und-PT
+	{0x5a54, 0x1ee0, regionMask, false},                     // und-624: und-GW
+	{0x5a56, 0x5180, regionMask, false},                     // und-626: und-TL
+	{0x5a70, 0x4240, regionMask, false},                     // und-630: und-PR
+	{0x5a74, 0x4420, regionMask, false},                     // und-634: und-QA
+	{0x5a78, 0x48a0, regionMask, false},                     // und-638: und-RE
+	{0x5a92, 0x49e0, regionMask, false},                     // und-642: und-RO
+	{0x5a93, 0x4aa0, regionMask, false},                     // und-643: und-RU
+	{0x5a96, 0x4ae0, regionMask, false},                     // und-646: und-RW
+	{0x5ab2, 0x980, regionMask, false},                      // und-652: und-BL
+	{0x5ab4, 0x4d00, regionMask, false},                     // und-654: und-SH
+	{0x5ab9, 0x2dc0, regionMask, false},                     // und-659: und-KN
+	{0x5ad0, 0x520, regionMask, false},                      // und-660: und-AI
+	{0x5ad2, 0x3060, regionMask, false},                     // und-662: und-LC
+	{0x5ad3, 0x34c0, regionMask, false},                     // und-663: und-MF
+	{0x5ad6, 0x41a0, regionMask, false},                     // und-666: und-PM
+	{0x5af0, 0x5860, regionMask, false},                     // und-670: und-VC
+	{0x5af4, 0x4da0, regionMask, false},                     // und-674: und-SM
+	{0x5af8, 0x4e80, regionMask, false},                     // und-678: und-ST
+	{0x5b12, 0x4c20, regionMask, false},                     // und-682: und-SA
+	{0x5b16, 0x4dc0, regionMask, false},                     // und-686: und-SN
+	{0x5b18, 0x4a60, regionMask, false},                     // und-688: und-RS
+	{0x5b30, 0x4c60, regionMask, false},                     // und-690: und-SC
+	{0x5b34, 0x4d80, regionMask, false},                     // und-694: und-SL
+	{0x5e12, 0x4ce0, regionMask, false},                     // und-702: und-SG
+	{0x5e13, 0x4d60, regionMask, false},                     // und-703: und-SK
+	{0x5e14, 0x59c0, regionMask, false},                     // und-704: und-VN
+	{0x5e15, 0x4d20, regionMask, false},                     // und-705: und-SI
+	{0x5e16, 0x4de0, regionMask, false},                     // und-706: und-SO
+	{0x5e30, 0x6820, regionMask, false},                     // und-710: und-ZA
+	{0x5e36, 0x6ae0, regionMask, false},                     // und-716: und-ZW
+	{0x5e50, 0x64a0, regionMask, false},                     // und-720: und-YE
+	{0x5e54, 0x1660, regionMask, false},                     // und-724: und-ES
+	{0x5e58, 0x4e60, regionMask, false},                     // und-728: und-SS
+	{0x5e59, 0x4c80, regionMask, false},                     // und-729: und-SD
+	{0x5e72, 0x1500, regionMask, false},                     // und-732: und-EH
+	{0x5e76, 0x4c80, regionMask, false},                     // und-736: und-SD
+	{0x5e90, 0x4e40, regionMask, false},                     // und-740: und-SR
+	{0x5e94, 0x4d40, regionMask, false},                     // und-744: und-SJ
+	{0x5e98, 0x4f40, regionMask, false},                     // und-748: und-SZ
+	{0x5eb2, 0x4ca0, regionMask, false},                     // und-752: und-SE
+	{0x5eb6, 0xd00, regionMask, false},                      // und-756: und-CH
+	{0x5ed0, 0x4f20, regionMask, false},                     // und-760: und-SY
+	{0x5ed2, 0x5140, regionMask, false},                     // und-762: und-TJ
+	{0x5ed4, 0x5100, regionMask, false},                     // und-764: und-TH
+	{0x5ed8, 0x50e0, regionMask, false},                     // und-768: und-TG
+	{0x5ef2, 0x5160, regionMask, false},                     // und-772: und-TK
+	{0x5ef6, 0x51e0, regionMask, false},                     // und-776: und-TO
+	{0x5f10, 0x5280, regionMask, false},                     // und-780: und-TT
+	{0x5f14, 0x4a0, regionMask, false},                      // und-784: und-AE
+	{0x5f18, 0x51c0, regionMask, false},                     // und-788: und-TN
+	{0x5f32, 0x5240, regionMask, false},                     // und-792: und-TR
+	{0x5f35, 0x51a0, regionMask, false},                     // und-795: und-TM
+	{0x5f36, 0x5060, regionMask, false},                     // und-796: und-TC
+	{0x5f38, 0x52c0, regionMask, false},                     // und-798: und-TV
+	{0x6210, 0x54e0, regionMask, false},                     // und-800: und-UG
+	{0x6214, 0x5420, regionMask, false},                     // und-804: und-UA
+	{0x6217, 0x3560, regionMask, false},                     // und-807: und-MK
+	{0x6230, 0x0, regionMask, true},                         // und-810: und-RU, AM, AZ, BY, EE, GE, KZ, KG, LV, LT, MD, TJ, TM, UA, UZ
+	{0x6238, 0x14e0, regionMask, false},                     // und-818: und-EG
+	{0x6256, 0x1c40, regionMask, false},                     // und-826: und-GB
+	{0x6270, 0x0, regionMask, true},                         // und-830: und-JE, GG
+	{0x6271, 0x1ce0, regionMask, false},                     // und-831: und-GG
+	{0x6272, 0x28a0, regionMask, false},                     // und-832: und-JE
+	{0x6273, 0x25a0, regionMask, false},                     // und-833: und-IM
+	{0x6274, 0x5340, regionMask, false},                     // und-834: und-TZ
+	{0x6290, 0x5660, regionMask, false},                     // und-840: und-US
+	{0x62b0, 0x5920, regionMask, false},                     // und-850: und-VI
+	{0x62b4, 0x8c0, regionMask, false},                      // und-854: und-BF
+	{0x62b8, 0x5720, regionMask, false},                     // und-858: und-UY
+	{0x62d0, 0x5740, regionMask, false},                     // und-860: und-UZ
+	{0x62d2, 0x58a0, regionMask, false},                     // und-862: und-VE
+	{0x62f6, 0x5cc0, regionMask, false},                     // und-876: und-WF
+	{0x6312, 0x5e60, regionMask, false},                     // und-882: und-WS
+	{0x6316, 0x64a0, regionMask, false},                     // und-886: und-YE
+	{0x6317, 0x64a0, regionMask, false},                     // und-887: und-YE
+	{0x6330, 0x0, regionMask, true},                         // und-890: und-RS, ME, SI, HR, MK, BA
+	{0x6331, 0x0, regionMask, true},                         // und-891: und-RS, ME
+	{0x6334, 0x69a0, regionMask, false},                     // und-894: und-ZM
+	{0x66b8, 0x420, regionMask, false},                      // und-958: und-AA
+	{0x66b9, 0x45a0, regionMask, false},                     // und-959: und-QM
+	{0x66d0, 0x45c0, regionMask, false},                     // und-960: und-QN
+	{0x66d2, 0x4600, regionMask, false},                     // und-962: und-QP
+	{0x66d3, 0x4620, regionMask, false},                     // und-963: und-QQ
+	{0x66d4, 0x4640, regionMask, false},                     // und-964: und-QR
+	{0x66d5, 0x4660, regionMask, false},                     // und-965: und-QS
+	{0x66d6, 0x4680, regionMask, false},                     // und-966: und-QT
+	{0x66d7, 0x16a0, regionMask, false},                     // und-967: und-EU
+	{0x66d8, 0x46c0, regionMask, false},                     // und-968: und-QV
+	{0x66d9, 0x46e0, regionMask, false},                     // und-969: und-QW
+	{0x66f0, 0x4700, regionMask, false},                     // und-970: und-QX
+	{0x66f1, 0x4720, regionMask, false},                     // und-971: und-QY
+	{0x66f2, 0x4740, regionMask, false},                     // und-972: und-QZ
+	{0x66f3, 0x6020, regionMask, false},                     // und-973: und-XA
+	{0x66f4, 0x6040, regionMask, false},                     // und-974: und-XB
+	{0x66f5, 0x6060, regionMask, false},                     // und-975: und-XC
+	{0x66f6, 0x6080, regionMask, false},                     // und-976: und-XD
+	{0x66f7, 0x60a0, regionMask, false},                     // und-977: und-XE
+	{0x66f8, 0x60c0, regionMask, false},                     // und-978: und-XF
+	{0x66f9, 0x60e0, regionMask, false},                     // und-979: und-XG
+	{0x6710, 0x6100, regionMask, false},                     // und-980: und-XH
+	{0x6711, 0x6120, regionMask, false},                     // und-981: und-XI
+	{0x6712, 0x6140, regionMask, false},                     // und-982: und-XJ
+	{0x6713, 0x6160, regionMask, false},                     // und-983: und-XK
+	{0x6714, 0x6180, regionMask, false},                     // und-984: und-XL
+	{0x6715, 0x61a0, regionMask, false},                     // und-985: und-XM
+	{0x6716, 0x61c0, regionMask, false},                     // und-986: und-XN
+	{0x6717, 0x61e0, regionMask, false},                     // und-987: und-XO
+	{0x6718, 0x6200, regionMask, false},                     // und-988: und-XP
+	{0x6719, 0x6220, regionMask, false},                     // und-989: und-XQ
+	{0x6730, 0x6240, regionMask, false},                     // und-990: und-XR
+	{0x6731, 0x6260, regionMask, false},                     // und-991: und-XS
+	{0x6732, 0x6280, regionMask, false},                     // und-992: und-XT
+	{0x6733, 0x62a0, regionMask, false},                     // und-993: und-XU
+	{0x6734, 0x62c0, regionMask, false},                     // und-994: und-XV
+	{0x6735, 0x62e0, regionMask, false},                     // und-995: und-XW
+	{0x6736, 0x6300, regionMask, false},                     // und-996: und-XX
+	{0x6737, 0x6320, regionMask, false},                     // und-997: und-XY
+	{0x6738, 0x6340, regionMask, false},                     // und-998: und-XZ
+	{0x6739, 0x6b40, regionMask, false},                     // und-999: und-ZZ
+	{0x5c0, 0x0, regionMask, true},                          // und-AN: und-CW, SX, BQ
+	{0xaa0, 0x35a0, regionMask, false},                      // und-BU: und-MM
+	{0xe60, 0x0, regionMask, true},                          // und-CS: und-RS, ME
+	{0xe80, 0x2d20, regionMask, false},                      // und-CT: und-KI
+	{0x1080, 0x10a0, regionMask, false},                     // und-DD: und-DE
+	{0x1320, 0x940, regionMask, false},                      // und-DY: und-BJ
+	{0x1a20, 0x0, regionMask, true},                         // und-FQ: und-AQ, TF
+	{0x1b00, 0x1a40, regionMask, false},                     // und-FX: und-FR
+	{0x22c0, 0x8c0, regionMask, false},                      // und-HV: und-BF
+	{0x2a80, 0x55a0, regionMask, false},                     // und-JT: und-UM
+	{0x3520, 0x55a0, regionMask, false},                     // und-MI: und-UM
+	{0x3900, 0x5aa0, regionMask, false},                     // und-NH: und-VU
+	{0x3a20, 0x620, regionMask, false},                      // und-NQ: und-AQ
+	{0x3a80, 0x0, regionMask, true},                         // und-NT: und-SA, IQ
+	{0x4060, 0x0, regionMask, true},                         // und-PC: und-FM, MH, MP, PW
+	{0x42a0, 0x55a0, regionMask, false},                     // und-PU: und-UM
+	{0x4340, 0x4020, regionMask, false},                     // und-PZ: und-PA
+	{0x46a0, 0x16a0, regionMask, false},                     // und-QU: und-EU
+	{0x4900, 0x6ae0, regionMask, false},                     // und-RH: und-ZW
+	{0x4ea0, 0x0, regionMask, true},                         // und-SU: und-RU, AM, AZ, BY, EE, GE, KZ, KG, LV, LT, MD, TJ, TM, UA, UZ
+	{0x5200, 0x5180, regionMask, false},                     // und-TP: und-TL
+	{0x5560, 0x1c40, regionMask, false},                     // und-UK: und-GB
+	{0x5880, 0x59c0, regionMask, false},                     // und-VD: und-VN
+	{0x5d60, 0x55a0, regionMask, false},                     // und-WK: und-UM
+	{0x6480, 0x64a0, regionMask, false},                     // und-YD: und-YE
+	{0x66a0, 0x0, regionMask, true},                         // und-YU: und-RS, ME
+	{0x6a40, 0xc80, regionMask, false},                      // und-ZR: und-CD
+	{0x0, 0x700, 0, false},                                  // und-aaland: und-AX
+	{0x0, 0x0, 0, false},                                    // und-arevela: und
+	{0x0, 0x0, 0, false},                                    // und-arevmda: und
+	{0x0, 0x0, 0, false},                                    // und-bokmal: und
+	{0x0, 0x0, 0, false},                                    // und-hakka: und
+	{0x0, 0x0, 0, false},                                    // und-heploc: und-alalc97
+	{0x0, 0x0, 0, false},                                    // und-lojban: und
+	{0x0, 0x0, 0, false},                                    // und-nynorsk: und
+	{0x0, 0x0, 0, false},                                    // und-polytoni: und-polyton
+	{0x0, 0x0, 0, false},                                    // und-saaho: und
+	{0x0, 0x0, 0, false},                                    // und-xiang: und
+}
+
 // rulesBySubtag holds the positions in aliasRules of the rules by the subtag
 // of their first nonempty field.
 var rulesBySubtag = ruleIndex{
@@ -1027,6 +1844,272 @@ var rulesBySubtag = ruleIndex{
 		pairs:     [...]uint64{0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0},
 	},
 }
+
+// rulesByLanguage and rulesByRegion find the languages and the regions
+// of rulesBySubtag by their slots.
+var rulesByLanguage = slotRules{
+	keys: slotIndex{
+		bits: [512]uint64{
+			0x10: 0x4200100000000, 0x11: 0x800, 0x12: 0x10000, 0x13: 0x1000000040000,
+			0x14: 0x8000000000000, 0x15: 0x200310000, 0x16: 0x10000080004, 0x19: 0x201000102086,
+			0x1a: 0x2000000000, 0x1b: 0x22, 0x1c: 0x104200000000000, 0x1d: 0x420,
+			0x20: 0x402280000000000, 0x21: 0x100800000000, 0x22: 0x500000000000, 0x23: 0x200000000000,
+			0x24: 0x8010800000801, 0x25: 0x400020010, 0x26: 0x80, 0x27: 0x8001000000000,
+			0x29: 0x20, 0x2a: 0x4100000000004, 0x2c: 0x40800, 0x30: 0x10000000000000,
+			0x31: 0x2000000000000, 0x32: 0x8100000000000, 0x34: 0x600222, 0x35: 0x200040000,
+			0x36: 0x480000080010, 0x37: 0x20c000000040000, 0x38: 0x20000000000000, 0x39: 0x20,
+			0x3b: 0x1000000000, 0x3c: 0x200000000000, 0x3d: 0x20, 0x40: 0x1404000000000,
+			0x42: 0x20080000000000, 0x43: 0x800000000000, 0x44: 0x52080000000010, 0x45: 0x100000001000,
+			0x49: 0x840100, 0x4a: 0x10041000000000, 0x4b: 0x100000000000, 0x4d: 0x8000,
+			0x55: 0x80000000000, 0x56: 0x80000011000, 0x57: 0x80, 0x58: 0x8000,
+			0x59: 0x10080000000000, 0x5a: 0x8000000000000, 0x5b: 0x2000000000, 0x60: 0x8800000000000,
+			0x64: 0x440000000000, 0x69: 0x2000022, 0x6a: 0x100800000000, 0x70: 0x440000000000000,
+			0x71: 0x8008, 0x72: 0x4800000000000, 0x73: 0x4c00001000000, 0x74: 0x800000000000,
+			0x76: 0x4002a2, 0x77: 0x200000008000, 0x79: 0x4020, 0x7a: 0x40048000000200,
+			0x7c: 0x200000000, 0x80: 0x30000000000000, 0x81: 0x80000, 0x82: 0x4000600004000,
+			0x84: 0x600000000000, 0x86: 0x800000000000, 0x89: 0x440000, 0x8a: 0x400000000000,
+			0x8c: 0x2100000000, 0x91: 0x2000008200, 0x92: 0x8000, 0x94: 0x20000000000,
+			0x95: 0x20002000000000, 0x96: 0x801020, 0x97: 0x13, 0x98: 0x800,
+			0x99: 0x100000000000, 0x9a: 0x2, 0x9b: 0x100000000, 0x9d: 0x200,
+			0xa0: 0x44000000000000, 0xa2: 0x8000000000, 0xa4: 0x100000000, 0xa8: 0x4000,
+			0xab: 0x100000000, 0xb0: 0x438500000000000, 0xb2: 0x400000, 0xb3: 0x211800000000,
+			0xb4: 0x4480000002800, 0xb6: 0x4000000000000, 0xb7: 0x4640000000088, 0xb8: 0x410000,
+			0xb9: 0x2000, 0xba: 0x4000200040000, 0xbb: 0x2000000080000, 0xbc: 0x1020,
+			0xbd: 0x100500, 0xc0: 0x50880000000000, 0xc1: 0x800, 0xc2: 0x8000000000,
+			0xc4: 0x10620000000000, 0xc6: 0x200000008000, 0xca: 0x8404000000, 0xcb: 0x80000,
+			0xd0: 0x204910800000000, 0xd2: 0x8000000000, 0xd3: 0x100000000000000, 0xd4: 0x40000,
+			0xd5: 0x1000000000, 0xd6: 0x100080, 0xd7: 0x504100100000, 0xd9: 0x10000200000210,
+			0xda: 0x1000000000000, 0xdb: 0x41000000000, 0xdc: 0x10001200000000, 0xe0: 0x60001000000000,
+			0xe1: 0x1000001001040, 0xe2: 0x1000000008020, 0xe6: 0x44010, 0xe7: 0x4a00501088000,
+			0xe8: 0x200, 0xea: 0x80020, 0xec: 0x200200000, 0xf1: 0x20000000000,
+			0xf5: 0x280, 0xf9: 0x8000002002200, 0xfa: 0x400000000000, 0x100: 0x10400000000000,
+			0x101: 0x4000000200000, 0x102: 0xc000000000000, 0x106: 0x20080800100200, 0x107: 0x4100000000004,
+			0x108: 0x40002, 0x109: 0x2090000, 0x10a: 0x408000000000000, 0x11a: 0x400002000000000,
+			0x126: 0x204000000000000, 0x127: 0x410000000000, 0x12a: 0x8600000000000, 0x130: 0x1408000000000,
+			0x131: 0x4000a00000000, 0x133: 0x500000000000, 0x134: 0x400000001001, 0x135: 0x80000000000,
+			0x136: 0x803000408800, 0x137: 0x10200000000016, 0x138: 0x20002000002, 0x139: 0x80000000010018,
+			0x13a: 0x700000000000, 0x13b: 0x12a00000000, 0x13d: 0x10, 0x140: 0x10210000000000,
+			0x142: 0x100000200000, 0x143: 0x188000000000, 0x144: 0x400340180000a, 0x145: 0x80000000000,
+			0x146: 0x1080000800001, 0x147: 0x400000000060, 0x148: 0x800000, 0x149: 0xc04000000000,
+			0x14a: 0x4080000020000, 0x14b: 0x20100000000, 0x154: 0x8000000000, 0x155: 0x4000000000000,
+			0x156: 0x20000000000000, 0x157: 0x80000010000, 0x159: 0x10, 0x15d: 0x4004,
+			0x162: 0x400000000000, 0x164: 0x2000000000, 0x167: 0x100000000000, 0x172: 0x100000000000,
+			0x173: 0x80000000000000, 0x174: 0x90000000000000, 0x176: 0x4000, 0x177: 0x100000000000,
+			0x181: 0x2, 0x184: 0x200008000, 0x185: 0x10000000000, 0x188: 0x20,
+			0x189: 0x8140000020000, 0x191: 0x10, 0x192: 0x400000000010, 0x194: 0x200001000000000,
+			0x196: 0x10000200000000, 0x197: 0xc100000000000, 0x19a: 0x20000000000000, 0x1a0: 0x20000000000,
+			0x1a4: 0x4000000008003, 0x1a5: 0x400000000, 0x1a9: 0x200000000000, 0x1aa: 0x100000000000,
+			0x1ac: 0x400000000,
+		},
+		ranks: [512]uint16{
+			0x11: 3, 0x12: 4, 0x13: 5, 0x14: 7, 0x15: 8, 0x16: 12, 0x17: 15, 0x18: 15,
+			0x19: 15, 0x1a: 22, 0x1b: 23, 0x1c: 25, 0x1d: 28, 0x1e: 30, 0x1f: 30, 0x20: 30,
+			0x21: 34, 0x22: 36, 0x23: 38, 0x24: 39, 0x25: 44, 0x26: 47, 0x27: 48, 0x28: 50,
+			0x29: 50, 0x2a: 51, 0x2b: 54, 0x2c: 54, 0x2d: 56, 0x2e: 56, 0x2f: 56, 0x30: 56,
+			0x31: 57, 0x32: 58, 0x33: 60, 0x34: 60, 0x35: 65, 0x36: 67, 0x37: 71, 0x38: 75,
+			0x39: 76, 0x3a: 77, 0x3b: 77, 0x3c: 78, 0x3d: 79, 0x3e: 80, 0x3f: 80, 0x40: 80,
+			0x41: 83, 0x42: 83, 0x43: 85, 0x44: 86, 0x45: 91, 0x46: 93, 0x47: 93, 0x48: 93,
+			0x49: 93, 0x4a: 96, 0x4b: 99, 0x4c: 100, 0x4d: 100, 0x4e: 101, 0x4f: 101, 0x50: 101,
+			0x51: 101, 0x52: 101, 0x53: 101, 0x54: 101, 0x55: 101, 0x56: 102, 0x57: 105, 0x58: 106,
+			0x59: 107, 0x5a: 109, 0x5b: 110, 0x5c: 111, 0x5d: 111, 0x5e: 111, 0x5f: 111, 0x60: 111,
+			0x61: 113, 0x62: 113, 0x63: 113, 0x64: 113, 0x65: 115, 0x66: 115, 0x67: 115, 0x68: 115,
+			0x69: 115, 0x6a: 118, 0x6b: 120, 0x6c: 120, 0x6d: 120, 0x6e: 120, 0x6f: 120, 0x70: 120,
+			0x71: 122, 0x72: 124, 0x73: 126, 0x74: 130, 0x75: 131, 0x76: 131, 0x77: 136, 0x78: 138,
+			0x79: 138, 0x7a: 140, 0x7b: 144, 0x7c: 144, 0x7d: 145, 0x7e: 145, 0x7f: 145, 0x80: 145,
+			0x81: 147, 0x82: 148, 0x83: 152, 0x84: 152, 0x85: 154, 0x86: 154, 0x87: 155, 0x88: 155,
+			0x89: 155, 0x8a: 157, 0x8b: 158, 0x8c: 158, 0x8d: 160, 0x8e: 160, 0x8f: 160, 0x90: 160,
+			0x91: 160, 0x92: 163, 0x93: 164, 0x94: 164, 0x95: 165, 0x96: 167, 0x97: 170, 0x98: 173,
+			0x99: 174, 0x9a: 175, 0x9b: 176, 0x9c: 177, 0x9d: 177, 0x9e: 178, 0x9f: 178, 0xa0: 178,
+			0xa1: 180, 0xa2: 180, 0xa3: 181, 0xa4: 181, 0xa5: 182, 0xa6: 182, 0xa7: 182, 0xa8: 182,
+			0xa9: 183, 0xaa: 183, 0xab: 183, 0xac: 184, 0xad: 184, 0xae: 184, 0xaf: 184, 0xb0: 184,
+			0xb1: 190, 0xb2: 190, 0xb3: 191, 0xb4: 195, 0xb5: 200, 0xb6: 200, 0xb7: 201, 0xb8: 207,
+			0xb9: 209, 0xba: 210, 0xbb: 213, 0xbc: 215, 0xbd: 217, 0xbe: 220, 0xbf: 220, 0xc0: 220,
+			0xc1: 224, 0xc2: 225, 0xc3: 226, 0xc4: 226, 0xc5: 230, 0xc6: 230, 0xc7: 232, 0xc8: 232,
+			0xc9: 232, 0xca: 232, 0xcb: 235, 0xcc: 236, 0xcd: 236, 0xce: 236, 0xcf: 236, 0xd0: 236,
+			0xd1: 242, 0xd2: 242, 0xd3: 243, 0xd4: 244, 0xd5: 245, 0xd6: 246, 0xd7: 248, 0xd8: 253,
+			0xd9: 253, 0xda: 257, 0xdb: 258, 0xdc: 260, 0xdd: 263, 0xde: 263, 0xdf: 263, 0xe0: 263,
+			0xe1: 266, 0xe2: 270, 0xe3: 273, 0xe4: 273, 0xe5: 273, 0xe6: 273, 0xe7: 276, 0xe8: 284,
+			0xe9: 285, 0xea: 285, 0xeb: 287, 0xec: 287, 0xed: 289, 0xee: 289, 0xef: 289, 0xf0: 289,
+			0xf1: 289, 0xf2: 290, 0xf3: 290, 0xf4: 290, 0xf5: 290, 0xf6: 292, 0xf7: 292, 0xf8: 292,
+			0xf9: 292, 0xfa: 296, 0xfb: 297, 0xfc: 297, 0xfd: 297, 0xfe: 297, 0xff: 297, 0x100: 297,
+			0x101: 299, 0x102: 301, 0x103: 303, 0x104: 303, 0x105: 303, 0x106: 303, 0x107: 308, 0x108: 311,
+			0x109: 313, 0x10a: 316, 0x10b: 318, 0x10c: 318, 0x10d: 318, 0x10e: 318, 0x10f: 318, 0x110: 318,
+			0x111: 318, 0x112: 318, 0x113: 318, 0x114: 318, 0x115: 318, 0x116: 318, 0x117: 318, 0x118: 318,
+			0x119: 318, 0x11a: 318, 0x11b: 320, 0x11c: 320, 0x11d: 320, 0x11e: 320, 0x11f: 320, 0x120: 320,
+			0x121: 320, 0x122: 320, 0x123: 320, 0x124: 320, 0x125: 320, 0x126: 320, 0x127: 322, 0x128: 324,
+			0x129: 324, 0x12a: 324, 0x12b: 327, 0x12c: 327, 0x12d: 327, 0x12e: 327, 0x12f: 327, 0x130: 327,
+			0x131: 330, 0x132: 333, 0x133: 333, 0x134: 335, 0x135: 338, 0x136: 339, 0x137: 345, 0x138: 350,
+			0x139: 353, 0x13a: 357, 0x13b: 360, 0x13c: 364, 0x13d: 364, 0x13e: 365, 0x13f: 365, 0x140: 365,
+			0x141: 368, 0x142: 368, 0x143: 370, 0x144: 373, 0x145: 381, 0x146: 382, 0x147: 386, 0x148: 389,
+			0x149: 390, 0x14a: 393, 0x14b: 396, 0x14c: 398, 0x14d: 398, 0x14e: 398, 0x14f: 398, 0x150: 398,
+			0x151: 398, 0x152: 398, 0x153: 398, 0x154: 398, 0x155: 399, 0x156: 400, 0x157: 401, 0x158: 403,
+			0x159: 403, 0x15a: 404, 0x15b: 404, 0x15c: 404, 0x15d: 404, 0x15e: 406, 0x15f: 406, 0x160: 406,
+			0x161: 406, 0x162: 406, 0x163: 407, 0x164: 407, 0x165: 408, 0x166: 408, 0x167: 408, 0x168: 409,
+			0x169: 409, 0x16a: 409, 0x16b: 409, 0x16c: 409, 0x16d: 409, 0x16e: 409, 0x16f: 409, 0x170: 409,
+			0x171: 409, 0x172: 409, 0x173: 410, 0x174: 411, 0x175: 413, 0x176: 413, 0x177: 414, 0x178: 415,
+			0x179: 415, 0x17a: 415, 0x17b: 415, 0x17c: 415, 0x17d: 415, 0x17e: 415, 0x17f: 415, 0x180: 415,
+			0x181: 415, 0x182: 416, 0x183: 416, 0x184: 416, 0x185: 418, 0x186: 419, 0x187: 419, 0x188: 419,
+			0x189: 420, 0x18a: 424, 0x18b: 424, 0x18c: 424, 0x18d: 424, 0x18e: 424, 0x18f: 424, 0x190: 424,
+			0x191: 424, 0x192: 425, 0x193: 427, 0x194: 427, 0x195: 429, 0x196: 429, 0x197: 431, 0x198: 434,
+			0x199: 434, 0x19a: 434, 0x19b: 435, 0x19c: 435, 0x19d: 435, 0x19e: 435, 0x19f: 435, 0x1a0: 435,
+			0x1a1: 436, 0x1a2: 436, 0x1a3: 436, 0x1a4: 436, 0x1a5: 440, 0x1a6: 441, 0x1a7: 441, 0x1a8: 441,
+			0x1a9: 441, 0x1aa: 442, 0x1ab: 443, 0x1ac: 443, 0x1ad: 444, 0x1ae: 444, 0x1af: 444, 0x1b0: 444,
+			0x1b1: 444, 0x1b2: 444, 0x1b3: 444, 0x1b4: 444, 0x1b5: 444, 0x1b6: 444, 0x1b7: 444, 0x1b8: 444,
+			0x1b9: 444, 0x1ba: 444, 0x1bb: 444, 0x1bc: 444, 0x1bd: 444, 0x1be: 444, 0x1bf: 444, 0x1c0: 444,
+			0x1c1: 444, 0x1c2: 444, 0x1c3: 444, 0x1c4: 444, 0x1c5: 444, 0x1c6: 444, 0x1c7: 444, 0x1c8: 444,
+			0x1c9: 444, 0x1ca: 444, 0x1cb: 444, 0x1cc: 444, 0x1cd: 444, 0x1ce: 444, 0x1cf: 444, 0x1d0: 444,
+			0x1d1: 444, 0x1d2: 444, 0x1d3: 444, 0x1d4: 444, 0x1d5: 444, 0x1d6: 444, 0x1d7: 444, 0x1d8: 444,
+			0x1d9: 444, 0x1da: 444, 0x1db: 444, 0x1dc: 444, 0x1dd: 444, 0x1de: 444, 0x1df: 444, 0x1e0: 444,
+			0x1e1: 444, 0x1e2: 444, 0x1e3: 444, 0x1e4: 444, 0x1e5: 444, 0x1e6: 444, 0x1e7: 444, 0x1e8: 444,
+			0x1e9: 444, 0x1ea: 444, 0x1eb: 444, 0x1ec: 444, 0x1ed: 444, 0x1ee: 444, 0x1ef: 444, 0x1f0: 444,
+			0x1f1: 444, 0x1f2: 444, 0x1f3: 444, 0x1f4: 444, 0x1f5: 444, 0x1f6: 444, 0x1f7: 444, 0x1f8: 444,
+			0x1f9: 444, 0x1fa: 444, 0x1fb: 444, 0x1fc: 444, 0x1fd: 444, 0x1fe: 444, 0x1ff: 444,
+		},
+	},
+	indexes: []uint16{
+		43, 239, 278, 246, 260, 214, 301, 67, 30, 186, 261, 354, 167, 377, 229, 60,
+		254, 96, 193, 199, 152, 100, 306, 41, 320, 304, 443, 135, 154, 2, 419, 71,
+		26, 130, 383, 156, 112, 166, 217, 46, 204, 415, 438, 308, 29, 86, 331, 226,
+		83, 277, 255, 151, 284, 175, 9, 216, 374, 423, 439, 223, 421, 209, 32, 323,
+		305, 316, 15, 205, 20, 276, 430, 1, 17, 431, 5, 337, 74, 124, 25, 412,
+		332, 35, 116, 68, 319, 95, 28, 212, 196, 93, 80, 34, 195, 218, 19, 436,
+		197, 287, 115, 183, 417, 153, 177, 291, 142, 173, 298, 422, 315, 394, 62, 329,
+		73, 435, 165, 264, 222, 144, 237, 345, 350, 275, 381, 351, 91, 66, 49, 256,
+		146, 31, 162, 293, 242, 114, 425, 227, 92, 283, 282, 307, 176, 169, 122, 78,
+		402, 191, 97, 286, 121, 77, 363, 249, 187, 310, 373, 59, 233, 303, 236, 240,
+		257, 48, 318, 372, 39, 230, 410, 250, 160, 232, 327, 336, 302, 90, 359, 225,
+		158, 348, 138, 137, 192, 270, 325, 141, 228, 404, 407, 13, 322, 339, 397, 14,
+		126, 55, 335, 434, 321, 7, 85, 76, 139, 442, 155, 44, 24, 398, 201, 61,
+		356, 0, 72, 178, 433, 33, 36, 194, 294, 403, 159, 125, 21, 84, 243, 16,
+		378, 426, 134, 341, 347, 102, 113, 63, 107, 252, 40, 198, 289, 349, 346, 87,
+		53, 120, 328, 400, 221, 210, 375, 171, 200, 182, 390, 184, 279, 231, 81, 188,
+		111, 65, 248, 355, 312, 163, 344, 313, 265, 361, 314, 143, 220, 296, 241, 389,
+		118, 207, 185, 47, 272, 360, 420, 295, 172, 164, 297, 330, 10, 368, 129, 211,
+		148, 202, 253, 414, 127, 343, 238, 235, 189, 64, 42, 340, 3, 388, 99, 245,
+		106, 108, 281, 117, 23, 45, 358, 70, 244, 38, 271, 215, 174, 406, 292, 395,
+		82, 429, 391, 428, 396, 58, 280, 365, 140, 157, 27, 364, 409, 22, 299, 12,
+		384, 51, 269, 94, 413, 259, 8, 132, 131, 334, 263, 88, 366, 411, 386, 268,
+		416, 267, 75, 342, 136, 274, 387, 379, 50, 441, 273, 128, 18, 150, 69, 89,
+		362, 418, 247, 57, 311, 333, 367, 213, 380, 324, 382, 54, 6, 393, 101, 180,
+		376, 326, 357, 203, 179, 399, 288, 424, 370, 290, 149, 104, 181, 208, 262, 392,
+		224, 251, 161, 266, 285, 432, 437, 145, 147, 190, 371, 369, 440, 353, 219, 119,
+		234, 338, 385, 168, 170, 37, 105, 56, 352, 133, 408, 309, 405, 123, 4, 52,
+		109, 11, 206, 300, 258, 103, 98, 79, 427, 401, 110, 317,
+	},
+}
+var rulesByRegion = slotRules{
+	keys: slotIndex{
+		bits: [512]uint64{
+			0x17: 0x1, 0x2a: 0x100000000, 0x39: 0x100000000, 0x3a: 0x1,
+			0x42: 0x1, 0x4c: 0x100000000, 0x68: 0x100000000, 0x6c: 0x1,
+			0x8b: 0x1, 0xaa: 0x1, 0xd4: 0x100000000, 0xe4: 0x1,
+			0xe8: 0x100000000, 0xea: 0x1, 0x101: 0x100000000, 0x108: 0x45000001100000,
+			0x109: 0x46000001110000, 0x10a: 0x47000101110000, 0x10b: 0x55000001150000, 0x10c: 0x45000000500000,
+			0x10d: 0x1, 0x118: 0x44000001110000, 0x119: 0x44000000110000, 0x11a: 0x144000101110000,
+			0x11b: 0x135000000440000, 0x11c: 0x46000001110000, 0x124: 0x1, 0x128: 0x114000001190000,
+			0x129: 0x31f000000440000, 0x12a: 0x111000003440000, 0x12b: 0x161000001450000, 0x12c: 0x44000001010000,
+			0x138: 0x44000001110000, 0x139: 0x54000001110000, 0x13a: 0x44000101110000, 0x13b: 0x44000001110000,
+			0x13c: 0x104000001110000, 0x148: 0x191000001110001, 0x149: 0x111000001440000, 0x14a: 0x111000000450000,
+			0x14b: 0x111000000440000, 0x14c: 0x344000000110000, 0x155: 0x100000000, 0x158: 0x44000001110000,
+			0x159: 0x7f000001110000, 0x15a: 0x110000001010000, 0x15b: 0x111000000440000, 0x15c: 0x1020000007f0000,
+			0x162: 0x1, 0x168: 0x44000001110000, 0x169: 0x111000000510000, 0x16a: 0x2140000004c0000,
+			0x16b: 0x1110000004d0000, 0x16c: 0x11000001440000, 0x175: 0x100000000, 0x178: 0x410000007c0000,
+			0x179: 0x44000003110000, 0x17a: 0x44000001110000, 0x17b: 0x44000001150000, 0x17c: 0x164000001110000,
+			0x188: 0x101000000910000, 0x189: 0x1f000000400000, 0x18a: 0x111000000010000, 0x18b: 0x40000000050000,
+			0x18c: 0x13000000c40000, 0x192: 0x1, 0x19a: 0x300000100000000, 0x19b: 0x3ff000003fd0000,
+			0x19c: 0x3ff000003ff0000, 0x1a9: 0x1,
+		},
+		ranks: [512]uint16{
+			0x18: 1, 0x19: 1, 0x1a: 1, 0x1b: 1, 0x1c: 1, 0x1d: 1, 0x1e: 1, 0x1f: 1,
+			0x20: 1, 0x21: 1, 0x22: 1, 0x23: 1, 0x24: 1, 0x25: 1, 0x26: 1, 0x27: 1,
+			0x28: 1, 0x29: 1, 0x2a: 1, 0x2b: 2, 0x2c: 2, 0x2d: 2, 0x2e: 2, 0x2f: 2,
+			0x30: 2, 0x31: 2, 0x32: 2, 0x33: 2, 0x34: 2, 0x35: 2, 0x36: 2, 0x37: 2,
+			0x38: 2, 0x39: 2, 0x3a: 3, 0x3b: 4, 0x3c: 4, 0x3d: 4, 0x3e: 4, 0x3f: 4,
+			0x40: 4, 0x41: 4, 0x42: 4, 0x43: 5, 0x44: 5, 0x45: 5, 0x46: 5, 0x47: 5,
+			0x48: 5, 0x49: 5, 0x4a: 5, 0x4b: 5, 0x4c: 5, 0x4d: 6, 0x4e: 6, 0x4f: 6,
+			0x50: 6, 0x51: 6, 0x52: 6, 0x53: 6, 0x54: 6, 0x55: 6, 0x56: 6, 0x57: 6,
+			0x58: 6, 0x59: 6, 0x5a: 6, 0x5b: 6, 0x5c: 6, 0x5d: 6, 0x5e: 6, 0x5f: 6,
+			0x60: 6, 0x61: 6, 0x62: 6, 0x63: 6, 0x64: 6, 0x65: 6, 0x66: 6, 0x67: 6,
+			0x68: 6, 0x69: 7, 0x6a: 7, 0x6b: 7, 0x6c: 7, 0x6d: 8, 0x6e: 8, 0x6f: 8,
+			0x70: 8, 0x71: 8, 0x72: 8, 0x73: 8, 0x74: 8, 0x75: 8, 0x76: 8, 0x77: 8,
+			0x78: 8, 0x79: 8, 0x7a: 8, 0x7b: 8, 0x7c: 8, 0x7d: 8, 0x7e: 8, 0x7f: 8,
+			0x80: 8, 0x81: 8, 0x82: 8, 0x83: 8, 0x84: 8, 0x85: 8, 0x86: 8, 0x87: 8,
+			0x88: 8, 0x89: 8, 0x8a: 8, 0x8b: 8, 0x8c: 9, 0x8d: 9, 0x8e: 9, 0x8f: 9,
+			0x90: 9, 0x91: 9, 0x92: 9, 0x93: 9, 0x94: 9, 0x95: 9, 0x96: 9, 0x97: 9,
+			0x98: 9, 0x99: 9, 0x9a: 9, 0x9b: 9, 0x9c: 9, 0x9d: 9, 0x9e: 9, 0x9f: 9,
+			0xa0: 9, 0xa1: 9, 0xa2: 9, 0xa3: 9, 0xa4: 9, 0xa5: 9, 0xa6: 9, 0xa7: 9,
+			0xa8: 9, 0xa9: 9, 0xaa: 9, 0xab: 10, 0xac: 10, 0xad: 10, 0xae: 10, 0xaf: 10,
+			0xb0: 10, 0xb1: 10, 0xb2: 10, 0xb3: 10, 0xb4: 10, 0xb5: 10, 0xb6: 10, 0xb7: 10,
+			0xb8: 10, 0xb9: 10, 0xba: 10, 0xbb: 10, 0xbc: 10, 0xbd: 10, 0xbe: 10, 0xbf: 10,
+			0xc0: 10, 0xc1: 10, 0xc2: 10, 0xc3: 10, 0xc4: 10, 0xc5: 10, 0xc6: 10, 0xc7: 10,
+			0xc8: 10, 0xc9: 10, 0xca: 10, 0xcb: 10, 0xcc: 10, 0xcd: 10, 0xce: 10, 0xcf: 10,
+			0xd0: 10, 0xd1: 10, 0xd2: 10, 0xd3: 10, 0xd4: 10, 0xd5: 11, 0xd6: 11, 0xd7: 11,
+			0xd8: 11, 0xd9: 11, 0xda: 11, 0xdb: 11, 0xdc: 11, 0xdd: 11, 0xde: 11, 0xdf: 11,
+			0xe0: 11, 0xe1: 11, 0xe2: 11, 0xe3: 11, 0xe4: 11, 0xe5: 12, 0xe6: 12, 0xe7: 12,
+			0xe8: 12, 0xe9: 13, 0xea: 13, 0xeb: 14, 0xec: 14, 0xed: 14, 0xee: 14, 0xef: 14,
+			0xf0: 14, 0xf1: 14, 0xf2: 14, 0xf3: 14, 0xf4: 14, 0xf5: 14, 0xf6: 14, 0xf7: 14,
+			0xf8: 14, 0xf9: 14, 0xfa: 14, 0xfb: 14, 0xfc: 14, 0xfd: 14, 0xfe: 14, 0xff: 14,
+			0x100: 14, 0x101: 14, 0x102: 15, 0x103: 15, 0x104: 15, 0x105: 15, 0x106: 15, 0x107: 15,
+			0x108: 15, 0x109: 20, 0x10a: 26, 0x10b: 34, 0x10c: 42, 0x10d: 47, 0x10e: 48, 0x10f: 48,
+			0x110: 48, 0x111: 48, 0x112: 48, 0x113: 48, 0x114: 48, 0x115: 48, 0x116: 48, 0x117: 48,
+			0x118: 48, 0x119: 53, 0x11a: 57, 0x11b: 64, 0x11c: 71, 0x11d: 77, 0x11e: 77, 0x11f: 77,
+			0x120: 77, 0x121: 77, 0x122: 77, 0x123: 77, 0x124: 77, 0x125: 78, 0x126: 78, 0x127: 78,
+			0x128: 78, 0x129: 85, 0x12a: 94, 0x12b: 101, 0x12c: 109, 0x12d: 113, 0x12e: 113, 0x12f: 113,
+			0x130: 113, 0x131: 113, 0x132: 113, 0x133: 113, 0x134: 113, 0x135: 113, 0x136: 113, 0x137: 113,
+			0x138: 113, 0x139: 118, 0x13a: 124, 0x13b: 130, 0x13c: 135, 0x13d: 140, 0x13e: 140, 0x13f: 140,
+			0x140: 140, 0x141: 140, 0x142: 140, 0x143: 140, 0x144: 140, 0x145: 140, 0x146: 140, 0x147: 140,
+			0x148: 140, 0x149: 148, 0x14a: 154, 0x14b: 160, 0x14c: 165, 0x14d: 171, 0x14e: 171, 0x14f: 171,
+			0x150: 171, 0x151: 171, 0x152: 171, 0x153: 171, 0x154: 171, 0x155: 171, 0x156: 172, 0x157: 172,
+			0x158: 172, 0x159: 177, 0x15a: 187, 0x15b: 191, 0x15c: 196, 0x15d: 205, 0x15e: 205, 0x15f: 205,
+			0x160: 205, 0x161: 205, 0x162: 205, 0x163: 206, 0x164: 206, 0x165: 206, 0x166: 206, 0x167: 206,
+			0x168: 206, 0x169: 211, 0x16a: 217, 0x16b: 223, 0x16c: 230, 0x16d: 235, 0x16e: 235, 0x16f: 235,
+			0x170: 235, 0x171: 235, 0x172: 235, 0x173: 235, 0x174: 235, 0x175: 235, 0x176: 236, 0x177: 236,
+			0x178: 236, 0x179: 243, 0x17a: 249, 0x17b: 254, 0x17c: 260, 0x17d: 267, 0x17e: 267, 0x17f: 267,
+			0x180: 267, 0x181: 267, 0x182: 267, 0x183: 267, 0x184: 267, 0x185: 267, 0x186: 267, 0x187: 267,
+			0x188: 267, 0x189: 272, 0x18a: 278, 0x18b: 282, 0x18c: 285, 0x18d: 291, 0x18e: 291, 0x18f: 291,
+			0x190: 291, 0x191: 291, 0x192: 291, 0x193: 292, 0x194: 292, 0x195: 292, 0x196: 292, 0x197: 292,
+			0x198: 292, 0x199: 292, 0x19a: 292, 0x19b: 295, 0x19c: 314, 0x19d: 334, 0x19e: 334, 0x19f: 334,
+			0x1a0: 334, 0x1a1: 334, 0x1a2: 334, 0x1a3: 334, 0x1a4: 334, 0x1a5: 334, 0x1a6: 334, 0x1a7: 334,
+			0x1a8: 334, 0x1a9: 334, 0x1aa: 335, 0x1ab: 335, 0x1ac: 335, 0x1ad: 335, 0x1ae: 335, 0x1af: 335,
+			0x1b0: 335, 0x1b1: 335, 0x1b2: 335, 0x1b3: 335, 0x1b4: 335, 0x1b5: 335, 0x1b6: 335, 0x1b7: 335,
+			0x1b8: 335, 0x1b9: 335, 0x1ba: 335, 0x1bb: 335, 0x1bc: 335, 0x1bd: 335, 0x1be: 335, 0x1bf: 335,
+			0x1c0: 335, 0x1c1: 335, 0x1c2: 335, 0x1c3: 335, 0x1c4: 335, 0x1c5: 335, 0x1c6: 335, 0x1c7: 335,
+			0x1c8: 335, 0x1c9: 335, 0x1ca: 335, 0x1cb: 335, 0x1cc: 335, 0x1cd: 335, 0x1ce: 335, 0x1cf: 335,
+			0x1d0: 335, 0x1d1: 335, 0x1d2: 335, 0x1d3: 335, 0x1d4: 335, 0x1d5: 335, 0x1d6: 335, 0x1d7: 335,
+			0x1d8: 335, 0x1d9: 335, 0x1da: 335, 0x1db: 335, 0x1dc: 335, 0x1dd: 335, 0x1de: 335, 0x1df: 335,
+			0x1e0: 335, 0x1e1: 335, 0x1e2: 335, 0x1e3: 335, 0x1e4: 335, 0x1e5: 335, 0x1e6: 335, 0x1e7: 335,
+			0x1e8: 335, 0x1e9: 335, 0x1ea: 335, 0x1eb: 335, 0x1ec: 335, 0x1ed: 335, 0x1ee: 335, 0x1ef: 335,
+			0x1f0: 335, 0x1f1: 335, 0x1f2: 335, 0x1f3: 335, 0x1f4: 335, 0x1f5: 335, 0x1f6: 335, 0x1f7: 335,
+			0x1f8: 335, 0x1f9: 335, 0x1fa: 335, 0x1fb: 335, 0x1fc: 335, 0x1fd: 335, 0x1fe: 335, 0x1ff: 335,
+		},
+	},
+	indexes: []uint16{
+		74, 38, 58, 85, 11, 224, 7, 69, 126, 287, 192, 32, 162, 240, 206, 171,
+		166, 152, 163, 68, 231, 112, 326, 260, 168, 177, 82, 153, 128, 3, 16, 160,
+		121, 253, 39, 130, 193, 161, 170, 65, 254, 22, 285, 60, 77, 31, 33, 20,
+		55, 274, 270, 36, 307, 174, 105, 41, 106, 114, 44, 234, 204, 148, 262, 172,
+		173, 218, 293, 273, 295, 300, 315, 251, 70, 190, 310, 294, 47, 304, 255, 0,
+		37, 13, 197, 279, 233, 94, 195, 125, 158, 34, 151, 115, 56, 333, 40, 50,
+		330, 189, 17, 301, 288, 19, 321, 51, 132, 62, 302, 268, 185, 331, 49, 267,
+		154, 35, 108, 117, 258, 257, 203, 141, 8, 21, 237, 280, 214, 256, 131, 43,
+		298, 272, 143, 72, 80, 316, 217, 318, 305, 201, 46, 146, 325, 290, 282, 314,
+		123, 286, 149, 14, 309, 109, 45, 227, 25, 57, 250, 175, 210, 26, 28, 311,
+		183, 150, 264, 278, 159, 61, 89, 124, 220, 92, 275, 241, 191, 76, 184, 194,
+		238, 323, 1, 144, 313, 232, 320, 291, 259, 266, 244, 223, 180, 129, 111, 75,
+		4, 186, 306, 328, 12, 327, 329, 54, 181, 247, 226, 134, 292, 78, 242, 91,
+		265, 322, 145, 317, 169, 289, 269, 283, 63, 98, 229, 142, 24, 188, 67, 196,
+		27, 334, 239, 66, 277, 176, 332, 136, 133, 104, 312, 199, 276, 246, 198, 222,
+		178, 93, 324, 221, 303, 9, 18, 263, 208, 219, 235, 284, 138, 135, 113, 88,
+		87, 205, 97, 6, 79, 29, 84, 118, 243, 64, 167, 71, 73, 95, 215, 216,
+		182, 245, 103, 209, 249, 59, 236, 81, 139, 100, 119, 308, 156, 107, 252, 297,
+		116, 281, 200, 23, 83, 5, 164, 53, 101, 52, 230, 99, 110, 137, 86, 122,
+		207, 212, 30, 211, 157, 90, 2, 155, 179, 147, 225, 120, 102, 15, 261, 202,
+		187, 48, 213, 299, 296, 271, 140, 248, 127, 96, 319, 42, 228, 165, 10,
+	},
+}
+
+// rulesByScript holds the scripts of rulesBySubtag at their indexes, packed.
+var rulesByScript = [...]lsr{0x442148000}
 
 // uValueAliases maps a key of the u extension and an alias
 // or a deprecated value, joined by "-", to the canonical value.
@@ -1684,6 +2767,303 @@ var regions = codeSet{width: 3, upper: 3, codes: "" +
 	"TP TR TT TV TW TZ UA UG UM UN US UY UZ VA VC VE VG VI VN VU WF WS XA XB XC XD " +
 	"XE XF XG XH XI XJ XK XL XM XN XO XP XQ XR XS XT XU XV XW XX XY XZ YD YE YT YU " +
 	"ZA ZM ZR ZW ZZ "}
+
+// languageCodes ranks the slots of languages, which are in their order.
+var languageCodes = slotIndex{
+	bits: [512]uint64{
+		0x10: 0x5fbfbff00000000, 0x11: 0x7ff7b7607fff7ff, 0x12: 0x6ae783f07bfd7f6, 0x13: 0x7fffffe0439cbb7,
+		0x14: 0x39ffffe001dfb86, 0x15: 0x7ffbffd04b94282, 0x16: 0x7fffeef07fffffa, 0x17: 0x53c7ffe07ffffff,
+		0x18: 0x415789a07fffffe, 0x19: 0x7ffdfff07ffdf3d, 0x1a: 0x7bffffe07ffffbe, 0x1b: 0x3fcebbe0078fa15,
+		0x1c: 0x73fdbbf010038a4, 0x1d: 0x410e49f, 0x20: 0x7fdd7ff00000000, 0x21: 0x6fffffe07fffffe,
+		0x22: 0x7ffafff07fffffe, 0x23: 0x7fffeff07bffffe, 0x24: 0x7f7fdff07ffffff, 0x25: 0x7ffffde07fffffe,
+		0x26: 0x7ffffff07dffffe, 0x27: 0x7f7ffe707fffeff, 0x28: 0x7ffffde07ffffbe, 0x29: 0x3ffffef07ffffdf,
+		0x2a: 0x7fbeffe07fffffe, 0x2b: 0x7bffffe07f7fffe, 0x2c: 0x7dffffe05effffe, 0x2d: 0x7fffffe,
+		0x30: 0x7efffff00000000, 0x31: 0xff5ba02fedfbe, 0x32: 0x2105887060ce7fa, 0x33: 0x88a00002092,
+		0x34: 0x285693e0797fddd, 0x35: 0x77ef106024deb22, 0x36: 0x1cfaaa02b8bf3a, 0x37: 0x7f3fdff01bf9b8e,
+		0x38: 0x2000100329c2ee, 0x39: 0x7ffffff07dfffdf, 0x3a: 0x3ffbf8f0639f1ba, 0x3b: 0x1000b600004081,
+		0x3c: 0x800700000100, 0x3d: 0x10c900, 0x40: 0x7efbffb00000000, 0x41: 0x4000802f7f6f6,
+		0x42: 0x44f7bf9008cc6b2, 0x43: 0x5bcdbbe00000000, 0x44: 0x7bfffde01ecf292, 0x45: 0x10c188200a4fe7e,
+		0x46: 0x3ecf8fe00006880, 0x47: 0x7dfdb6e02f4ceb2, 0x48: 0x10000, 0x49: 0x402db2402bed3be,
+		0x4a: 0x7effffe023deb16, 0x4b: 0x6ac180200000003, 0x4c: 0x224f29600000000, 0x4d: 0x50b3,
+		0x50: 0x200000000, 0x51: 0x20c000000248888, 0x52: 0x2100000000, 0x53: 0x300b00200000222,
+		0x54: 0x51000000280000, 0x55: 0x205baaa00000002, 0x56: 0x7abeaa60121ab21, 0x57: 0x10000101e6f15f,
+		0x58: 0x200, 0x59: 0x32afba1009c8b82, 0x5a: 0x20011053cc10d, 0x5b: 0x800000004120,
+		0x5c: 0x800200100000, 0x5d: 0x22, 0x60: 0x7357fd700000000, 0x61: 0x8000000001000,
+		0x62: 0x4000000000000, 0x63: 0x4000000002201, 0x64: 0xb5106300000000, 0x65: 0x40080000000001,
+		0x66: 0x21000002045302, 0x67: 0x10c621100000284, 0x68: 0x8000000000020, 0x69: 0x81020001fa819,
+		0x6a: 0x276677c00000000, 0x6b: 0x2200040000, 0x6c: 0x100000000, 0x70: 0x7ffffff00000000,
+		0x71: 0x14507807effffe, 0x72: 0x7ca3fde013effff, 0x73: 0xb4d8b601100800, 0x74: 0x7bff3be001cd92a,
+		0x75: 0x21c03200246a00, 0x76: 0x7e671b602a49f1d, 0x77: 0x7fffffe04b6ffbf, 0x78: 0x24420200004022,
+		0x79: 0x89f0a007feaf9e, 0x7a: 0x5fffbff00200202, 0x7b: 0x1b466fe020df46b, 0x7c: 0x604f2f601000000,
+		0x7d: 0x4202, 0x80: 0x7cfffff00000000, 0x81: 0x1020020c006, 0x82: 0x239302084000,
+		0x83: 0x80200000000000, 0x84: 0x194bfd702040200, 0x85: 0x8492200000200, 0x86: 0x7ff7ffe00300036,
+		0x87: 0x6ddbf3f0028e7b2, 0x88: 0x88000, 0x89: 0x8510405b5a82b, 0x8a: 0x7ffbffd01288201,
+		0x8b: 0x800a00404828, 0x8c: 0x180000300000000, 0x8d: 0x1, 0x90: 0x5420100000000,
+		0x91: 0x41102022473b6, 0x92: 0x1003c023f, 0x93: 0x88f0a502202866, 0x94: 0x4400100810204,
+		0x95: 0x5dd9b210008c428, 0x96: 0x21cd22200e9ba86, 0x97: 0xa400010419f5ad, 0x98: 0xa0000000008200,
+		0x99: 0x74ebbb0324cb22, 0x9a: 0x200107dcba3d, 0x9b: 0x8a80100400004, 0x9c: 0x100800200001008,
+		0x9d: 0x4042300, 0xa0: 0x73efd7f00000000, 0xa1: 0x18000000b4ee20, 0xa2: 0x345ba400100082,
+		0xa3: 0x882400000000, 0xa4: 0x272b3bf00080200, 0xa5: 0x2da00200040020, 0xa6: 0x18c521e00080020,
+		0xa7: 0x8c009400081692, 0xa8: 0x4000001040002, 0xa9: 0x100000340006, 0xaa: 0x2bdfb1e00000000,
+		0xab: 0x20100004011, 0xac: 0x200002200000000, 0xb0: 0x3c7afff00000000, 0xb1: 0x7fffffe07fffffe,
+		0xb2: 0x7fffffe07f7fffa, 0xb3: 0x3ffffff07fffffe, 0xb4: 0x7fbb7ff07ffdffe, 0xb5: 0x7ffffff077fffff,
+		0xb6: 0x7ffffff07ffffff, 0xb7: 0x7fb9ffb07fffeff, 0xb8: 0x7fffffe07fffffe, 0xb9: 0x7ffffff07fdff7f,
+		0xba: 0x7fbfffd07fffffe, 0xbb: 0x7ffffff07ffffff, 0xbc: 0x7ffffff07ffff7e, 0xbd: 0x7fffffe,
+		0xc0: 0x7af7fff00000000, 0xc1: 0xb317807fefeef, 0xc2: 0x7fffffe0003ff96, 0xc3: 0x43efb8700004006,
+		0xc4: 0x7ef9fff00397302, 0xc5: 0x23cf73e01811222, 0xc6: 0x7e7fffe012bfffe, 0xc7: 0x7ffffef04a8f797,
+		0xc8: 0x400000100c022, 0xc9: 0x2ddf3be0454faaa, 0xca: 0x6ffff7b0028c389, 0xcb: 0xb8b1a200281a03,
+		0xcc: 0x408200002000, 0xcd: 0x4005100, 0xd0: 0x5fb6ef600000000, 0xd1: 0x7fffffe07ffff7e,
+		0xd2: 0x6fffffe07ff7ffe, 0xd3: 0x7ffffff07fffffe, 0xd4: 0x7bfffff07bfffff, 0xd5: 0x7ffffef07ffffbe,
+		0xd6: 0x7f7fffe05efff7f, 0xd7: 0x7ffaffb07ffffff, 0xd8: 0x7ffffee07ffffbe, 0xd9: 0x7fffffd07fffdff,
+		0xda: 0x77fffbe03ffffff, 0xdb: 0x7fffffe07fffbf6, 0xdc: 0x7fffffd07fffffe, 0xdd: 0x7ffffbe,
+		0xe0: 0x79fffff00000000, 0xe1: 0x53ffffe03ffefff, 0xe2: 0x7feefff07ff7fdf, 0xe3: 0x7ffffff00241012,
+		0xe4: 0x7fefffe07f7ebfe, 0xe5: 0x5ffeffe073cf716, 0xe6: 0x7fffffe07e6feab, 0xe7: 0x6fbfffb07ff7fff,
+		0xe8: 0x212f8800328d386, 0xe9: 0x7fffbfe05357aef, 0xea: 0x7fffffe07adaeb0, 0xeb: 0x384a2ae0000a101,
+		0xec: 0x3fffffd0126fab2, 0xed: 0x62c2a16, 0xf0: 0x44080a00000000, 0xf1: 0x20a1030034ba00,
+		0xf2: 0x300802, 0xf3: 0x2080ac00288000, 0xf4: 0x402200300000, 0xf5: 0x56cffbe00c9008d,
+		0xf6: 0x3f7daaf0034a836, 0xf7: 0xc409001bdcea6, 0xf8: 0x210a802, 0xf9: 0x131c21b07fcc1ab,
+		0xfa: 0x622607befa36, 0xfb: 0x120000000010, 0xfc: 0x200201400000000, 0xfd: 0x2000,
+		0x100: 0x7ffbbff00000000, 0x101: 0x857ffe067df3ec, 0x102: 0x74bbff60030c20a, 0x103: 0x6285a9200001022,
+		0x104: 0x7fdf7ff00f6ff92, 0x105: 0x3dc18e00100000, 0x106: 0x7beff7e06ffddff, 0x107: 0x7dbebf807ffffbe,
+		0x108: 0x802022003ffa22, 0x109: 0x2bff3bb07bffbfe, 0x10a: 0x7b7aefe02f7c303, 0x10b: 0x84e28600000000,
+		0x10c: 0x328602000002000, 0x10d: 0x4120, 0x110: 0x7fffffe00000000, 0x111: 0x7fffffe07fffffe,
+		0x112: 0x7fffffe07fffffe, 0x113: 0x7fffffe07fffffe, 0x114: 0x7fffffe07fffffe, 0x115: 0x7fffffe07fffffe,
+		0x116: 0x7fffffe07fffffe, 0x117: 0x7fffffe07fffffe, 0x118: 0x7fffffe07fffffe, 0x119: 0x7fffffe07fffffe,
+		0x11a: 0x7cf7bdf07fffffe, 0x11b: 0x18212a0689f72a, 0x11c: 0x1000200bfd10a, 0x120: 0x7ffffde00000000,
+		0x121: 0x4000011804, 0x122: 0x21c76a600000004, 0x123: 0x2c482200000000, 0x124: 0x34706600010080,
+		0x125: 0x90230600080280, 0x126: 0x7fffbff00000000, 0x127: 0xa5b0ff00855097, 0x128: 0x104000,
+		0x129: 0x807a040010a200, 0x12a: 0x6338bed00882108, 0x12b: 0x4b80300000000, 0x12c: 0x28400000800010,
+		0x12d: 0x100, 0x130: 0x7ffbf7f00000000, 0x131: 0x5fbdbe707fffffe, 0x132: 0x6ffffff057ffdef,
+		0x133: 0x7bdffbf00882024, 0x134: 0x7ffbff707ffffbf, 0x135: 0x7ffefff00bdf8be, 0x136: 0x7ff7fdf07bf77fb,
+		0x137: 0x7efdfbf07efffed, 0x138: 0x13eed03037ffabc, 0x139: 0x77fffff07fefbef, 0x13a: 0x7debeaf02fffff7,
+		0x13b: 0x3ffffcd010c282f, 0x13c: 0x38cfa1e00acf8ac, 0x13d: 0x2c950be, 0x140: 0x7efdeff00000000,
+		0x141: 0x7bbfbfe07fffffe, 0x142: 0x7ffebff037efffe, 0x143: 0x7ffc7ff0014c200, 0x144: 0x7fbfffb07ff7b79,
+		0x145: 0x5ff78f700a9f682, 0x146: 0x6fffffe03ffffdf, 0x147: 0x7efbffd07fffbff, 0x148: 0xb7f00407f7feea,
+		0x149: 0x7ff3fff07ffffff, 0x14a: 0x7fbf7fe06ffffff, 0x14b: 0x3b7f1ff03b8fab2, 0x14c: 0x77d5723033ee7ae,
+		0x14d: 0x100f502, 0x150: 0x4600000000000, 0x151: 0x2241202, 0x152: 0x80000002036a2,
+		0x153: 0x200c12700000200, 0x154: 0x48000000004002, 0x155: 0x2eb1b8300000200, 0x156: 0x2de29e02a07a6e,
+		0x157: 0x480005256ab2, 0x158: 0x400200, 0x159: 0x290b0207f5ffef, 0x15a: 0x24600000250122,
+		0x15b: 0x200001120, 0x15c: 0x200000000, 0x15d: 0x84001, 0x160: 0x26df7e200000000,
+		0x161: 0x804, 0x162: 0x5b01900000000, 0x163: 0x14000000000000, 0x164: 0x5850d900000000,
+		0x165: 0x431fe0200000800, 0x166: 0x7ef3ffe00090000, 0x167: 0x14000100012800, 0x169: 0x40520000188002,
+		0x16a: 0x10600000008000, 0x16b: 0x200000000, 0x170: 0x7ffffff00000000, 0x171: 0x20200df3f66,
+		0x172: 0xbde39a02300c90, 0x173: 0x2a0828600000080, 0x174: 0x2f47fec00200882, 0x175: 0x2a4101600000202,
+		0x176: 0x198e3be03ecbbaa, 0x177: 0x28ceaff02a1eabc, 0x178: 0x8, 0x179: 0x6c0a8207edfb96,
+		0x17a: 0x374711600802b44, 0x17b: 0x84800600000000, 0x17c: 0x204620600800002, 0x180: 0x2fffebe00000000,
+		0x181: 0x2f4f1ac0385e6be, 0x182: 0x3d30940202a80a, 0x183: 0xa472d600000002, 0x184: 0x24d52060074203b,
+		0x185: 0x7ffdffe00100004, 0x186: 0x7fffdfe0229c2be, 0x187: 0x85ea98063eef96, 0x188: 0x10000207fffffe,
+		0x189: 0x26ff73e00b662b6, 0x18a: 0x35f49606fff7be, 0x18b: 0x949cba0008c220, 0x18c: 0x2101c0600142804,
+		0x18d: 0x12100, 0x190: 0x7fffffe00000000, 0x191: 0x551000300ff36, 0x192: 0x27c562a000808b2,
+		0x193: 0xad320200000000, 0x194: 0x77f7fc300081012, 0x195: 0x234fb8200000000, 0x196: 0x51ffbbe0224f2a6,
+		0x197: 0x3187a85002ad9b6, 0x198: 0x401e986, 0x199: 0x20df0980288fa26, 0x19a: 0x7b77efe02811002,
+		0x19b: 0xb6508200100002, 0x19c: 0x424000002203082, 0x19d: 0x880, 0x1a0: 0x7ffbfff00000000,
+		0x1a1: 0x11200b0102a, 0x1a2: 0x618200000400, 0x1a3: 0x4610600000000, 0x1a4: 0x484780601804a15,
+		0x1a5: 0x475c99600000000, 0x1a6: 0x7fffffe00aa6422, 0x1a7: 0xea108000808b2, 0x1a8: 0x2007fffffe,
+		0x1a9: 0x2438020009c082, 0x1aa: 0x2006103033b70a0, 0x1ab: 0x200000000, 0x1ac: 0x1448401000000,
+		0x1ad: 0x402,
+	},
+	ranks: [512]uint16{
+		0x11: 24, 0x12: 72, 0x13: 111, 0x14: 153, 0x15: 190, 0x16: 225, 0x17: 275, 0x18: 322,
+		0x19: 360, 0x1a: 409, 0x1b: 459, 0x1c: 492, 0x1d: 521, 0x1e: 533, 0x1f: 533, 0x20: 533,
+		0x21: 557, 0x22: 608, 0x23: 659, 0x24: 710, 0x25: 762, 0x26: 813, 0x27: 865, 0x28: 915,
+		0x29: 965, 0x2a: 1016, 0x2b: 1066, 0x2c: 1116, 0x2d: 1165, 0x2e: 1191, 0x2f: 1191, 0x30: 1191,
+		0x31: 1217, 0x32: 1253, 0x33: 1278, 0x34: 1286, 0x35: 1320, 0x36: 1349, 0x37: 1378, 0x38: 1419,
+		0x39: 1435, 0x3a: 1487, 0x3b: 1525, 0x3c: 1534, 0x3d: 1539, 0x3e: 1544, 0x3f: 1544, 0x40: 1544,
+		0x41: 1568, 0x42: 1590, 0x43: 1619, 0x44: 1638, 0x45: 1676, 0x46: 1699, 0x47: 1722, 0x48: 1758,
+		0x49: 1759, 0x4a: 1787, 0x4b: 1827, 0x4c: 1838, 0x4d: 1850, 0x4e: 1857, 0x4f: 1857, 0x50: 1857,
+		0x51: 1858, 0x52: 1867, 0x53: 1869, 0x54: 1878, 0x55: 1883, 0x56: 1896, 0x57: 1923, 0x58: 1942,
+		0x59: 1943, 0x5a: 1968, 0x5b: 1983, 0x5c: 1987, 0x5d: 1990, 0x5e: 1992, 0x5f: 1992, 0x60: 1992,
+		0x61: 2012, 0x62: 2014, 0x63: 2015, 0x64: 2019, 0x65: 2029, 0x66: 2032, 0x67: 2041, 0x68: 2052,
+		0x69: 2054, 0x6a: 2068, 0x6b: 2084, 0x6c: 2087, 0x6d: 2088, 0x6e: 2088, 0x6f: 2088, 0x70: 2088,
+		0x71: 2115, 0x72: 2148, 0x73: 2189, 0x74: 2205, 0x75: 2238, 0x76: 2251, 0x77: 2282, 0x78: 2329,
+		0x79: 2337, 0x7a: 2367, 0x7b: 2395, 0x7c: 2425, 0x7d: 2440, 0x7e: 2443, 0x7f: 2443, 0x80: 2443,
+		0x81: 2468, 0x82: 2475, 0x83: 2485, 0x84: 2487, 0x85: 2507, 0x86: 2514, 0x87: 2545, 0x88: 2578,
+		0x89: 2580, 0x8a: 2599, 0x8b: 2630, 0x8c: 2638, 0x8d: 2642, 0x8e: 2643, 0x8f: 2643, 0x90: 2643,
+		0x91: 2648, 0x92: 2665, 0x93: 2677, 0x94: 2695, 0x95: 2702, 0x96: 2723, 0x97: 2746, 0x98: 2765,
+		0x99: 2769, 0x9a: 2796, 0x9b: 2816, 0x9c: 2823, 0x9d: 2828, 0x9e: 2833, 0x9f: 2833, 0xa0: 2833,
+		0xa1: 2855, 0xa2: 2868, 0xa3: 2882, 0xa4: 2886, 0xa5: 2905, 0xa6: 2914, 0xa7: 2927, 0xa8: 2940,
+		0xa9: 2944, 0xaa: 2950, 0xab: 2968, 0xac: 2973, 0xad: 2976, 0xae: 2976, 0xaf: 2976, 0xb0: 2976,
+		0xb1: 2997, 0xb2: 3049, 0xb3: 3099, 0xb4: 3151, 0xb5: 3200, 0xb6: 3253, 0xb7: 3307, 0xb8: 3356,
+		0xb9: 3408, 0xba: 3460, 0xbb: 3511, 0xbc: 3565, 0xbd: 3617, 0xbe: 3643, 0xbf: 3643, 0xc0: 3643,
+		0xc1: 3667, 0xc2: 3701, 0xc3: 3741, 0xc4: 3761, 0xc5: 3795, 0xc6: 3819, 0xc7: 3863, 0xc8: 3905,
+		0xc9: 3911, 0xca: 3944, 0xcb: 3977, 0xcc: 3995, 0xcd: 3999, 0xce: 4003, 0xcf: 4003, 0xd0: 4003,
+		0xd1: 4023, 0xd2: 4074, 0xd3: 4124, 0xd4: 4177, 0xd5: 4229, 0xd6: 4280, 0xd7: 4329, 0xd8: 4380,
+		0xd9: 4430, 0xda: 4482, 0xdb: 4532, 0xdc: 4582, 0xdd: 4634, 0xde: 4659, 0xdf: 4659, 0xe0: 4659,
+		0xe1: 4684, 0xe2: 4732, 0xe3: 4782, 0xe4: 4814, 0xe5: 4862, 0xe6: 4903, 0xe7: 4949, 0xe8: 4999,
+		0xe9: 5020, 0xea: 5063, 0xeb: 5105, 0xec: 5121, 0xed: 5160, 0xee: 5171, 0xef: 5171, 0xf0: 5171,
+		0xf1: 5176, 0xf2: 5190, 0xf3: 5194, 0xf4: 5203, 0xf5: 5208, 0xf6: 5236, 0xf7: 5266, 0xf8: 5287,
+		0xf9: 5293, 0xfa: 5321, 0xfb: 5346, 0xfc: 5349, 0xfd: 5353, 0xfe: 5354, 0xff: 5354, 0x100: 5354,
+		0x101: 5379, 0x102: 5415, 0x103: 5442, 0x104: 5456, 0x105: 5498, 0x106: 5511, 0x107: 5558, 0x108: 5603,
+		0x109: 5621, 0x10a: 5665, 0x10b: 5700, 0x10c: 5709, 0x10d: 5717, 0x10e: 5720, 0x10f: 5720, 0x110: 5720,
+		0x111: 5746, 0x112: 5798, 0x113: 5850, 0x114: 5902, 0x115: 5954, 0x116: 6006, 0x117: 6058, 0x118: 6110,
+		0x119: 6162, 0x11a: 6214, 0x11b: 6262, 0x11c: 6284, 0x11d: 6299, 0x11e: 6299, 0x11f: 6299, 0x120: 6299,
+		0x121: 6324, 0x122: 6329, 0x123: 6343, 0x124: 6350, 0x125: 6362, 0x126: 6372, 0x127: 6398, 0x128: 6423,
+		0x129: 6425, 0x12a: 6436, 0x12b: 6457, 0x12c: 6464, 0x12d: 6469, 0x12e: 6470, 0x12f: 6470, 0x130: 6470,
+		0x131: 6495, 0x132: 6542, 0x133: 6591, 0x134: 6620, 0x135: 6671, 0x136: 6714, 0x137: 6762, 0x138: 6810,
+		0x139: 6844, 0x13a: 6894, 0x13b: 6939, 0x13c: 6972, 0x13d: 7000, 0x13e: 7013, 0x13f: 7013, 0x140: 7013,
+		0x141: 7037, 0x142: 7086, 0x143: 7134, 0x144: 7163, 0x145: 7210, 0x146: 7243, 0x147: 7293, 0x148: 7343,
+		0x149: 7376, 0x14a: 7428, 0x14b: 7478, 0x14c: 7515, 0x14d: 7550, 0x14e: 7558, 0x14f: 7558, 0x150: 7558,
+		0x151: 7561, 0x152: 7567, 0x153: 7576, 0x154: 7585, 0x155: 7589, 0x156: 7604, 0x157: 7630, 0x158: 7645,
+		0x159: 7647, 0x15a: 7678, 0x15b: 7688, 0x15c: 7692, 0x15d: 7693, 0x15e: 7696, 0x15f: 7696, 0x160: 7696,
+		0x161: 7713, 0x162: 7715, 0x163: 7723, 0x164: 7725, 0x165: 7735, 0x166: 7748, 0x167: 7773, 0x168: 7779,
+		0x169: 7779, 0x16a: 7787, 0x16b: 7791, 0x16c: 7792, 0x16d: 7792, 0x16e: 7792, 0x16f: 7792, 0x170: 7792,
+		0x171: 7819, 0x172: 7838, 0x173: 7860, 0x174: 7869, 0x175: 7891, 0x176: 7901, 0x177: 7933, 0x178: 7964,
+		0x179: 7965, 0x17a: 7993, 0x17b: 8013, 0x17c: 8018, 0x17d: 8027, 0x17e: 8027, 0x17f: 8027, 0x180: 8027,
+		0x181: 8049, 0x182: 8080, 0x183: 8097, 0x184: 8110, 0x185: 8130, 0x186: 8157, 0x187: 8195, 0x188: 8224,
+		0x189: 8252, 0x18a: 8284, 0x18b: 8320, 0x18c: 8337, 0x18d: 8349, 0x18e: 8352, 0x18f: 8352, 0x190: 8352,
+		0x191: 8378, 0x192: 8397, 0x193: 8416, 0x194: 8425, 0x195: 8450, 0x196: 8463, 0x197: 8495, 0x198: 8520,
+		0x199: 8530, 0x19a: 8553, 0x19b: 8580, 0x19c: 8591, 0x19d: 8600, 0x19e: 8602, 0x19f: 8602, 0x1a0: 8602,
+		0x1a1: 8628, 0x1a2: 8638, 0x1a3: 8644, 0x1a4: 8650, 0x1a5: 8667, 0x1a6: 8681, 0x1a7: 8716, 0x1a8: 8729,
+		0x1a9: 8756, 0x1aa: 8768, 0x1ab: 8786, 0x1ac: 8787, 0x1ad: 8793, 0x1ae: 8795, 0x1af: 8795, 0x1b0: 8795,
+		0x1b1: 8795, 0x1b2: 8795, 0x1b3: 8795, 0x1b4: 8795, 0x1b5: 8795, 0x1b6: 8795, 0x1b7: 8795, 0x1b8: 8795,
+		0x1b9: 8795, 0x1ba: 8795, 0x1bb: 8795, 0x1bc: 8795, 0x1bd: 8795, 0x1be: 8795, 0x1bf: 8795, 0x1c0: 8795,
+		0x1c1: 8795, 0x1c2: 8795, 0x1c3: 8795, 0x1c4: 8795, 0x1c5: 8795, 0x1c6: 8795, 0x1c7: 8795, 0x1c8: 8795,
+		0x1c9: 8795, 0x1ca: 8795, 0x1cb: 8795, 0x1cc: 8795, 0x1cd: 8795, 0x1ce: 8795, 0x1cf: 8795, 0x1d0: 8795,
+		0x1d1: 8795, 0x1d2: 8795, 0x1d3: 8795, 0x1d4: 8795, 0x1d5: 8795, 0x1d6: 8795, 0x1d7: 8795, 0x1d8: 8795,
+		0x1d9: 8795, 0x1da: 8795, 0x1db: 8795, 0x1dc: 8795, 0x1dd: 8795, 0x1de: 8795, 0x1df: 8795, 0x1e0: 8795,
+		0x1e1: 8795, 0x1e2: 8795, 0x1e3: 8795, 0x1e4: 8795, 0x1e5: 8795, 0x1e6: 8795, 0x1e7: 8795, 0x1e8: 8795,
+		0x1e9: 8795, 0x1ea: 8795, 0x1eb: 8795, 0x1ec: 8795, 0x1ed: 8795, 0x1ee: 8795, 0x1ef: 8795, 0x1f0: 8795,
+		0x1f1: 8795, 0x1f2: 8795, 0x1f3: 8795, 0x1f4: 8795, 0x1f5: 8795, 0x1f6: 8795, 0x1f7: 8795, 0x1f8: 8795,
+		0x1f9: 8795, 0x1fa: 8795, 0x1fb: 8795, 0x1fc: 8795, 0x1fd: 8795, 0x1fe: 8795, 0x1ff: 8795,
+	},
+}
+
+// regionCodes holds the slots of regions.
+var regionCodes = slotIndex{
+	bits: [512]uint64{
+		0x10: 0x100000000, 0x11: 0x100000000, 0x12: 0x100000001, 0x13: 0x100000001,
+		0x14: 0x100000000, 0x16: 0x100000001, 0x17: 0x100000001, 0x18: 0x100000000,
+		0x19: 0x100000001, 0x1a: 0x100000001, 0x1b: 0x100000000, 0x1c: 0x1,
+		0x1d: 0x1, 0x20: 0x100000000, 0x21: 0x1, 0x22: 0x100000001,
+		0x23: 0x100000001, 0x24: 0x100000001, 0x25: 0x1, 0x26: 0x100000001,
+		0x27: 0x100000001, 0x28: 0x100000000, 0x29: 0x100000001, 0x2a: 0x100000001,
+		0x2b: 0x100000001, 0x2c: 0x100000000, 0x2d: 0x1, 0x30: 0x100000000,
+		0x31: 0x100000000, 0x32: 0x1, 0x33: 0x100000001, 0x34: 0x100000001,
+		0x35: 0x100000000, 0x36: 0x100000001, 0x37: 0x100000001, 0x38: 0x100000001,
+		0x39: 0x100000001, 0x3a: 0x100000000, 0x3b: 0x100000001, 0x3c: 0x100000001,
+		0x3d: 0x1, 0x42: 0x100000001, 0x43: 0x100000000, 0x45: 0x100000001,
+		0x46: 0x100000000, 0x47: 0x100000000, 0x4d: 0x1, 0x50: 0x100000000,
+		0x51: 0x100000000, 0x52: 0x100000000, 0x53: 0x100000000, 0x54: 0x1,
+		0x59: 0x100000001, 0x5a: 0x100000001, 0x5d: 0x1, 0x64: 0x100000000,
+		0x65: 0x100000001, 0x66: 0x100000000, 0x67: 0x100000000, 0x69: 0x1,
+		0x6c: 0x1, 0x70: 0x100000000, 0x71: 0x1, 0x72: 0x100000001,
+		0x73: 0x100000001, 0x74: 0x100000001, 0x76: 0x100000001, 0x77: 0x1,
+		0x78: 0x100000001, 0x79: 0x100000001, 0x7a: 0x100000001, 0x7b: 0x100000000,
+		0x7c: 0x100000000, 0x85: 0x100000000, 0x86: 0x100000000, 0x87: 0x1,
+		0x89: 0x1, 0x8a: 0x100000001, 0x91: 0x100000000, 0x92: 0x100000001,
+		0x96: 0x100000001, 0x97: 0x100000001, 0x98: 0x100000000, 0x99: 0x100000001,
+		0x9a: 0x1, 0xa2: 0x100000000, 0xa6: 0x100000000, 0xa7: 0x100000000,
+		0xa8: 0x1, 0xb2: 0x100000000, 0xb3: 0x100000000, 0xb4: 0x100000001,
+		0xb6: 0x100000000, 0xb7: 0x1, 0xb8: 0x1, 0xb9: 0x1,
+		0xbb: 0x100000000, 0xbc: 0x100000000, 0xbd: 0x1, 0xc0: 0x100000000,
+		0xc1: 0x100000001, 0xc4: 0x100000000, 0xc5: 0x100000000, 0xc9: 0x100000001,
+		0xca: 0x100000001, 0xcb: 0x1, 0xcc: 0x100000000, 0xd0: 0x100000000,
+		0xd1: 0x100000000, 0xd2: 0x100000001, 0xd3: 0x100000001, 0xd4: 0x1,
+		0xd5: 0x100000000, 0xd6: 0x100000001, 0xd7: 0x100000001, 0xd8: 0x100000001,
+		0xd9: 0x100000001, 0xda: 0x100000001, 0xdb: 0x100000001, 0xdc: 0x100000001,
+		0xdd: 0x1, 0xe0: 0x100000000, 0xe1: 0x100000000, 0xe2: 0x100000000,
+		0xe3: 0x100000001, 0xe4: 0x100000000, 0xe6: 0x1, 0xe7: 0x100000000,
+		0xe8: 0x1, 0xe9: 0x1, 0xea: 0x100000001, 0xed: 0x1,
+		0xf6: 0x100000000, 0x100: 0x100000000, 0x102: 0x100000000, 0x103: 0x100000001,
+		0x104: 0x1, 0x105: 0x100000000, 0x106: 0x100000001, 0x107: 0x1,
+		0x108: 0x3ba0000022e0000, 0x109: 0x231000102020001, 0x10a: 0x98000000000001, 0x10b: 0x100020000,
+		0x10c: 0x100000000, 0x110: 0x100000000, 0x116: 0x100000000, 0x117: 0x100000001,
+		0x118: 0x100000001, 0x119: 0x100000001, 0x11a: 0x330001002c0001, 0x11b: 0x100000001,
+		0x11c: 0x100000001, 0x11d: 0x1, 0x122: 0x100000000, 0x127: 0x100000000,
+		0x128: 0x40000, 0x129: 0x100000000, 0x12a: 0x100000000, 0x12b: 0x100000000,
+		0x130: 0x100000000, 0x131: 0x100000001, 0x132: 0x100000001, 0x133: 0x100000000,
+		0x134: 0x100000001, 0x135: 0x100000001, 0x136: 0x100000001, 0x137: 0x100000001,
+		0x139: 0x100000001, 0x13a: 0x100000001, 0x13b: 0x1, 0x13c: 0x100000001,
+		0x13d: 0x1, 0x140: 0x100000000, 0x141: 0x100000000, 0x142: 0x1,
+		0x143: 0x100000001, 0x144: 0x1, 0x145: 0x100000001, 0x146: 0x100000001,
+		0x147: 0x100000001, 0x148: 0x200000000000001, 0x149: 0x1, 0x14a: 0x1,
+		0x14b: 0x100000001, 0x14d: 0x1, 0x150: 0x100000000, 0x153: 0x100000000,
+		0x156: 0x100000000, 0x157: 0x1, 0x159: 0x100000000, 0x15c: 0x100000000,
+		0x15d: 0x1, 0x160: 0x100000000, 0x161: 0x100000000, 0x162: 0x100000000,
+		0x163: 0x100000000, 0x164: 0x100000000, 0x167: 0x1, 0x16a: 0x100000000,
+		0x173: 0x1, 0x179: 0x100000000, 0x180: 0x100000000, 0x181: 0x100000001,
+		0x182: 0x100000001, 0x183: 0x100000001, 0x184: 0x100000001, 0x185: 0x100000001,
+		0x186: 0x100000001, 0x187: 0x100000001, 0x188: 0x100000001, 0x189: 0x100000001,
+		0x18a: 0x100000001, 0x18b: 0x100000001, 0x18c: 0x100000001, 0x18d: 0x1,
+		0x192: 0x100000001, 0x19a: 0x100000001, 0x1a0: 0x100000000, 0x1a6: 0x100000000,
+		0x1a9: 0x1, 0x1ab: 0x100000000, 0x1ad: 0x1,
+	},
+	ranks: [512]uint16{
+		0x11: 1, 0x12: 2, 0x13: 4, 0x14: 6, 0x15: 7, 0x16: 7, 0x17: 9, 0x18: 11,
+		0x19: 12, 0x1a: 14, 0x1b: 16, 0x1c: 17, 0x1d: 18, 0x1e: 19, 0x1f: 19, 0x20: 19,
+		0x21: 20, 0x22: 21, 0x23: 23, 0x24: 25, 0x25: 27, 0x26: 28, 0x27: 30, 0x28: 32,
+		0x29: 33, 0x2a: 35, 0x2b: 37, 0x2c: 39, 0x2d: 40, 0x2e: 41, 0x2f: 41, 0x30: 41,
+		0x31: 42, 0x32: 43, 0x33: 44, 0x34: 46, 0x35: 48, 0x36: 49, 0x37: 51, 0x38: 53,
+		0x39: 55, 0x3a: 57, 0x3b: 58, 0x3c: 60, 0x3d: 62, 0x3e: 63, 0x3f: 63, 0x40: 63,
+		0x41: 63, 0x42: 63, 0x43: 65, 0x44: 66, 0x45: 66, 0x46: 68, 0x47: 69, 0x48: 70,
+		0x49: 70, 0x4a: 70, 0x4b: 70, 0x4c: 70, 0x4d: 70, 0x4e: 71, 0x4f: 71, 0x50: 71,
+		0x51: 72, 0x52: 73, 0x53: 74, 0x54: 75, 0x55: 76, 0x56: 76, 0x57: 76, 0x58: 76,
+		0x59: 76, 0x5a: 78, 0x5b: 80, 0x5c: 80, 0x5d: 80, 0x5e: 81, 0x5f: 81, 0x60: 81,
+		0x61: 81, 0x62: 81, 0x63: 81, 0x64: 81, 0x65: 82, 0x66: 84, 0x67: 85, 0x68: 86,
+		0x69: 86, 0x6a: 87, 0x6b: 87, 0x6c: 87, 0x6d: 88, 0x6e: 88, 0x6f: 88, 0x70: 88,
+		0x71: 89, 0x72: 90, 0x73: 92, 0x74: 94, 0x75: 96, 0x76: 96, 0x77: 98, 0x78: 99,
+		0x79: 101, 0x7a: 103, 0x7b: 105, 0x7c: 106, 0x7d: 107, 0x7e: 107, 0x7f: 107, 0x80: 107,
+		0x81: 107, 0x82: 107, 0x83: 107, 0x84: 107, 0x85: 107, 0x86: 108, 0x87: 109, 0x88: 110,
+		0x89: 110, 0x8a: 111, 0x8b: 113, 0x8c: 113, 0x8d: 113, 0x8e: 113, 0x8f: 113, 0x90: 113,
+		0x91: 113, 0x92: 114, 0x93: 116, 0x94: 116, 0x95: 116, 0x96: 116, 0x97: 118, 0x98: 120,
+		0x99: 121, 0x9a: 123, 0x9b: 124, 0x9c: 124, 0x9d: 124, 0x9e: 124, 0x9f: 124, 0xa0: 124,
+		0xa1: 124, 0xa2: 124, 0xa3: 125, 0xa4: 125, 0xa5: 125, 0xa6: 125, 0xa7: 126, 0xa8: 127,
+		0xa9: 128, 0xaa: 128, 0xab: 128, 0xac: 128, 0xad: 128, 0xae: 128, 0xaf: 128, 0xb0: 128,
+		0xb1: 128, 0xb2: 128, 0xb3: 129, 0xb4: 130, 0xb5: 132, 0xb6: 132, 0xb7: 133, 0xb8: 134,
+		0xb9: 135, 0xba: 136, 0xbb: 136, 0xbc: 137, 0xbd: 138, 0xbe: 139, 0xbf: 139, 0xc0: 139,
+		0xc1: 140, 0xc2: 142, 0xc3: 142, 0xc4: 142, 0xc5: 143, 0xc6: 144, 0xc7: 144, 0xc8: 144,
+		0xc9: 144, 0xca: 146, 0xcb: 148, 0xcc: 149, 0xcd: 150, 0xce: 150, 0xcf: 150, 0xd0: 150,
+		0xd1: 151, 0xd2: 152, 0xd3: 154, 0xd4: 156, 0xd5: 157, 0xd6: 158, 0xd7: 160, 0xd8: 162,
+		0xd9: 164, 0xda: 166, 0xdb: 168, 0xdc: 170, 0xdd: 172, 0xde: 173, 0xdf: 173, 0xe0: 173,
+		0xe1: 174, 0xe2: 175, 0xe3: 176, 0xe4: 178, 0xe5: 179, 0xe6: 179, 0xe7: 180, 0xe8: 181,
+		0xe9: 182, 0xea: 183, 0xeb: 185, 0xec: 185, 0xed: 185, 0xee: 186, 0xef: 186, 0xf0: 186,
+		0xf1: 186, 0xf2: 186, 0xf3: 186, 0xf4: 186, 0xf5: 186, 0xf6: 186, 0xf7: 187, 0xf8: 187,
+		0xf9: 187, 0xfa: 187, 0xfb: 187, 0xfc: 187, 0xfd: 187, 0xfe: 187, 0xff: 187, 0x100: 187,
+		0x101: 188, 0x102: 188, 0x103: 189, 0x104: 191, 0x105: 192, 0x106: 193, 0x107: 195, 0x108: 196,
+		0x109: 208, 0x10a: 216, 0x10b: 220, 0x10c: 222, 0x10d: 223, 0x10e: 223, 0x10f: 223, 0x110: 223,
+		0x111: 224, 0x112: 224, 0x113: 224, 0x114: 224, 0x115: 224, 0x116: 224, 0x117: 225, 0x118: 227,
+		0x119: 229, 0x11a: 231, 0x11b: 240, 0x11c: 242, 0x11d: 244, 0x11e: 245, 0x11f: 245, 0x120: 245,
+		0x121: 245, 0x122: 245, 0x123: 246, 0x124: 246, 0x125: 246, 0x126: 246, 0x127: 246, 0x128: 247,
+		0x129: 248, 0x12a: 249, 0x12b: 250, 0x12c: 251, 0x12d: 251, 0x12e: 251, 0x12f: 251, 0x130: 251,
+		0x131: 252, 0x132: 254, 0x133: 256, 0x134: 257, 0x135: 259, 0x136: 261, 0x137: 263, 0x138: 265,
+		0x139: 265, 0x13a: 267, 0x13b: 269, 0x13c: 270, 0x13d: 272, 0x13e: 273, 0x13f: 273, 0x140: 273,
+		0x141: 274, 0x142: 275, 0x143: 276, 0x144: 278, 0x145: 279, 0x146: 281, 0x147: 283, 0x148: 285,
+		0x149: 287, 0x14a: 288, 0x14b: 289, 0x14c: 291, 0x14d: 291, 0x14e: 292, 0x14f: 292, 0x150: 292,
+		0x151: 293, 0x152: 293, 0x153: 293, 0x154: 294, 0x155: 294, 0x156: 294, 0x157: 295, 0x158: 296,
+		0x159: 296, 0x15a: 297, 0x15b: 297, 0x15c: 297, 0x15d: 298, 0x15e: 299, 0x15f: 299, 0x160: 299,
+		0x161: 300, 0x162: 301, 0x163: 302, 0x164: 303, 0x165: 304, 0x166: 304, 0x167: 304, 0x168: 305,
+		0x169: 305, 0x16a: 305, 0x16b: 306, 0x16c: 306, 0x16d: 306, 0x16e: 306, 0x16f: 306, 0x170: 306,
+		0x171: 306, 0x172: 306, 0x173: 306, 0x174: 307, 0x175: 307, 0x176: 307, 0x177: 307, 0x178: 307,
+		0x179: 307, 0x17a: 308, 0x17b: 308, 0x17c: 308, 0x17d: 308, 0x17e: 308, 0x17f: 308, 0x180: 308,
+		0x181: 309, 0x182: 311, 0x183: 313, 0x184: 315, 0x185: 317, 0x186: 319, 0x187: 321, 0x188: 323,
+		0x189: 325, 0x18a: 327, 0x18b: 329, 0x18c: 331, 0x18d: 333, 0x18e: 334, 0x18f: 334, 0x190: 334,
+		0x191: 334, 0x192: 334, 0x193: 336, 0x194: 336, 0x195: 336, 0x196: 336, 0x197: 336, 0x198: 336,
+		0x199: 336, 0x19a: 336, 0x19b: 338, 0x19c: 338, 0x19d: 338, 0x19e: 338, 0x19f: 338, 0x1a0: 338,
+		0x1a1: 339, 0x1a2: 339, 0x1a3: 339, 0x1a4: 339, 0x1a5: 339, 0x1a6: 339, 0x1a7: 340, 0x1a8: 340,
+		0x1a9: 340, 0x1aa: 341, 0x1ab: 341, 0x1ac: 342, 0x1ad: 342, 0x1ae: 343, 0x1af: 343, 0x1b0: 343,
+		0x1b1: 343, 0x1b2: 343, 0x1b3: 343, 0x1b4: 343, 0x1b5: 343, 0x1b6: 343, 0x1b7: 343, 0x1b8: 343,
+		0x1b9: 343, 0x1ba: 343, 0x1bb: 343, 0x1bc: 343, 0x1bd: 343, 0x1be: 343, 0x1bf: 343, 0x1c0: 343,
+		0x1c1: 343, 0x1c2: 343, 0x1c3: 343, 0x1c4: 343, 0x1c5: 343, 0x1c6: 343, 0x1c7: 343, 0x1c8: 343,
+		0x1c9: 343, 0x1ca: 343, 0x1cb: 343, 0x1cc: 343, 0x1cd: 343, 0x1ce: 343, 0x1cf: 343, 0x1d0: 343,
+		0x1d1: 343, 0x1d2: 343, 0x1d3: 343, 0x1d4: 343, 0x1d5: 343, 0x1d6: 343, 0x1d7: 343, 0x1d8: 343,
+		0x1d9: 343, 0x1da: 343, 0x1db: 343, 0x1dc: 343, 0x1dd: 343, 0x1de: 343, 0x1df: 343, 0x1e0: 343,
+		0x1e1: 343, 0x1e2: 343, 0x1e3: 343, 0x1e4: 343, 0x1e5: 343, 0x1e6: 343, 0x1e7: 343, 0x1e8: 343,
+		0x1e9: 343, 0x1ea: 343, 0x1eb: 343, 0x1ec: 343, 0x1ed: 343, 0x1ee: 343, 0x1ef: 343, 0x1f0: 343,
+		0x1f1: 343, 0x1f2: 343, 0x1f3: 343, 0x1f4: 343, 0x1f5: 343, 0x1f6: 343, 0x1f7: 343, 0x1f8: 343,
+		0x1f9: 343, 0x1fa: 343, 0x1fb: 343, 0x1fc: 343, 0x1fd: 343, 0x1fe: 343, 0x1ff: 343,
+	},
+}
+
+// lowerPairs and upperPairs hold each pair of letters, such as aa and AA,
+// at 2*(32*a + b), where a and b are the slots of the letters.
+// digitTriples holds each triple of digits, such as 000,
+// at 3*(100*a + 10*b + c), where a, b and c are the digits.
+// Each is long enough for the offset of any slots.
+const (
+	lowerPairs   = "------------------------------------------------------------------aaabacadaeafagahaiajakalamanaoapaqarasatauavawaxayaz------------babbbcbdbebfbgbhbibjbkblbmbnbobpbqbrbsbtbubvbwbxbybz------------cacbcccdcecfcgchcicjckclcmcncocpcqcrcsctcucvcwcxcycz------------dadbdcdddedfdgdhdidjdkdldmdndodpdqdrdsdtdudvdwdxdydz------------eaebecedeeefegeheiejekelemeneoepeqereseteuevewexeyez------------fafbfcfdfefffgfhfifjfkflfmfnfofpfqfrfsftfufvfwfxfyfz------------gagbgcgdgegfggghgigjgkglgmgngogpgqgrgsgtgugvgwgxgygz------------hahbhchdhehfhghhhihjhkhlhmhnhohphqhrhshthuhvhwhxhyhz------------iaibicidieifigihiiijikiliminioipiqirisitiuiviwixiyiz------------jajbjcjdjejfjgjhjijjjkjljmjnjojpjqjrjsjtjujvjwjxjyjz------------kakbkckdkekfkgkhkikjkkklkmknkokpkqkrksktkukvkwkxkykz------------lalblcldlelflglhliljlklllmlnlolplqlrlsltlulvlwlxlylz------------mambmcmdmemfmgmhmimjmkmlmmmnmompmqmrmsmtmumvmwmxmymz------------nanbncndnenfngnhninjnknlnmnnnonpnqnrnsntnunvnwnxnynz------------oaobocodoeofogohoiojokolomonooopoqorosotouovowoxoyoz------------papbpcpdpepfpgphpipjpkplpmpnpopppqprpsptpupvpwpxpypz------------qaqbqcqdqeqfqgqhqiqjqkqlqmqnqoqpqqqrqsqtquqvqwqxqyqz------------rarbrcrdrerfrgrhrirjrkrlrmrnrorprqrrrsrtrurvrwrxryrz------------sasbscsdsesfsgshsisjskslsmsnsospsqsrssstsusvswsxsysz------------tatbtctdtetftgthtitjtktltmtntotptqtrtstttutvtwtxtytz------------uaubucudueufuguhuiujukulumunuoupuqurusutuuuvuwuxuyuz------------vavbvcvdvevfvgvhvivjvkvlvmvnvovpvqvrvsvtvuvvvwvxvyvz------------wawbwcwdwewfwgwhwiwjwkwlwmwnwowpwqwrwswtwuwvwwwxwywz------------xaxbxcxdxexfxgxhxixjxkxlxmxnxoxpxqxrxsxtxuxvxwxxxyxz------------yaybycydyeyfygyhyiyjykylymynyoypyqyrysytyuyvywyxyyyz------------zazbzczdzezfzgzhzizjzkzlzmznzozpzqzrzsztzuzvzwzxzyzz--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
+	upperPairs   = "------------------------------------------------------------------AAABACADAEAFAGAHAIAJAKALAMANAOAPAQARASATAUAVAWAXAYAZ------------BABBBCBDBEBFBGBHBIBJBKBLBMBNBOBPBQBRBSBTBUBVBWBXBYBZ------------CACBCCCDCECFCGCHCICJCKCLCMCNCOCPCQCRCSCTCUCVCWCXCYCZ------------DADBDCDDDEDFDGDHDIDJDKDLDMDNDODPDQDRDSDTDUDVDWDXDYDZ------------EAEBECEDEEEFEGEHEIEJEKELEMENEOEPEQERESETEUEVEWEXEYEZ------------FAFBFCFDFEFFFGFHFIFJFKFLFMFNFOFPFQFRFSFTFUFVFWFXFYFZ------------GAGBGCGDGEGFGGGHGIGJGKGLGMGNGOGPGQGRGSGTGUGVGWGXGYGZ------------HAHBHCHDHEHFHGHHHIHJHKHLHMHNHOHPHQHRHSHTHUHVHWHXHYHZ------------IAIBICIDIEIFIGIHIIIJIKILIMINIOIPIQIRISITIUIVIWIXIYIZ------------JAJBJCJDJEJFJGJHJIJJJKJLJMJNJOJPJQJRJSJTJUJVJWJXJYJZ------------KAKBKCKDKEKFKGKHKIKJKKKLKMKNKOKPKQKRKSKTKUKVKWKXKYKZ------------LALBLCLDLELFLGLHLILJLKLLLMLNLOLPLQLRLSLTLULVLWLXLYLZ------------MAMBMCMDMEMFMGMHMIMJMKMLMMMNMOMPMQMRMSMTMUMVMWMXMYMZ------------NANBNCNDNENFNGNHNINJNKNLNMNNNONPNQNRNSNTNUNVNWNXNYNZ------------OAOBOCODOEOFOGOHOIOJOKOLOMONOOOPOQOROSOTOUOVOWOXOYOZ------------PAPBPCPDPEPFPGPHPIPJPKPLPMPNPOPPPQPRPSPTPUPVPWPXPYPZ------------QAQBQCQDQEQFQGQHQIQJQKQLQMQNQOQPQQQRQSQTQUQVQWQXQYQZ------------RARBRCRDRERFRGRHRIRJRKRLRMRNRORPRQRRRSRTRURVRWRXRYRZ------------SASBSCSDSESFSGSHSISJSKSLSMSNSOSPSQSRSSSTSUSVSWSXSYSZ------------TATBTCTDTETFTGTHTITJTKTLTMTNTOTPTQTRTSTTTUTVTWTXTYTZ------------UAUBUCUDUEUFUGUHUIUJUKULUMUNUOUPUQURUSUTUUUVUWUXUYUZ------------VAVBVCVDVEVFVGVHVIVJVKVLVMVNVOVPVQVRVSVTVUVVVWVXVYVZ------------WAWBWCWDWEWFWGWHWIWJWKWLWMWNWOWPWQWRWSWTWUWVWWWXWYWZ------------XAXBXCXDXEXFXGXHXIXJXKXLXMXNXOXPXQXRXSXTXUXVXWXXXYXZ------------YAYBYCYDYEYFYGYHYIYJYKYLYMYNYOYPYQYRYSYTYUYVYWYXYYYZ------------ZAZBZCZDZEZFZGZHZIZJZKZLZMZNZOZPZQZRZSZTZUZVZWZXZYZZ--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
+	digitTriples = "000001002003004005006007008009010011012013014015016017018019020021022023024025026027028029030031032033034035036037038039040041042043044045046047048049050051052053054055056057058059060061062063064065066067068069070071072073074075076077078079080081082083084085086087088089090091092093094095096097098099100101102103104105106107108109110111112113114115116117118119120121122123124125126127128129130131132133134135136137138139140141142143144145146147148149150151152153154155156157158159160161162163164165166167168169170171172173174175176177178179180181182183184185186187188189190191192193194195196197198199200201202203204205206207208209210211212213214215216217218219220221222223224225226227228229230231232233234235236237238239240241242243244245246247248249250251252253254255256257258259260261262263264265266267268269270271272273274275276277278279280281282283284285286287288289290291292293294295296297298299300301302303304305306307308309310311312313314315316317318319320321322323324325326327328329330331332333334335336337338339340341342343344345346347348349350351352353354355356357358359360361362363364365366367368369370371372373374375376377378379380381382383384385386387388389390391392393394395396397398399400401402403404405406407408409410411412413414415416417418419420421422423424425426427428429430431432433434435436437438439440441442443444445446447448449450451452453454455456457458459460461462463464465466467468469470471472473474475476477478479480481482483484485486487488489490491492493494495496497498499500501502503504505506507508509510511512513514515516517518519520521522523524525526527528529530531532533534535536537538539540541542543544545546547548549550551552553554555556557558559560561562563564565566567568569570571572573574575576577578579580581582583584585586587588589590591592593594595596597598599600601602603604605606607608609610611612613614615616617618619620621622623624625626627628629630631632633634635636637638639640641642643644645646647648649650651652653654655656657658659660661662663664665666667668669670671672673674675676677678679680681682683684685686687688689690691692693694695696697698699700701702703704705706707708709710711712713714715716717718719720721722723724725726727728729730731732733734735736737738739740741742743744745746747748749750751752753754755756757758759760761762763764765766767768769770771772773774775776777778779780781782783784785786787788789790791792793794795796797798799800801802803804805806807808809810811812813814815816817818819820821822823824825826827828829830831832833834835836837838839840841842843844845846847848849850851852853854855856857858859860861862863864865866867868869870871872873874875876877878879880881882883884885886887888889890891892893894895896897898899900901902903904905906907908909910911912913914915916917918919920921922923924925926927928929930931932933934935936937938939940941942943944945946947948949950951952953954955956957958959960961962963964965966967968969970971972973974975976977978979980981982983984985986987988989990991992993994995996997998999------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
+)
 
 // variants holds the variant subtags of the validity data.
 var variants = codeSet{width: 8, codes: "" +
@@ -2366,6 +3746,18 @@ var parentIDs = [...]languageID{
 	{language: "es", region: "419"},                // es-419
 	{language: "pt", region: "PT"},                 // pt-PT
 	{language: "zh", script: "Hant", region: "HK"}, // zh-Hant-HK
+}
+
+// parentLSRs holds the parent locales of parentIDs packed, at their indexes.
+var parentLSRs = [...]lsr{
+	0x0,             // und
+	0x1cf0000000000, // no
+	0xae0000004211,  // en-001
+	0xae00000046b0,  // en-150
+	0xae00000025c0,  // en-IN
+	0xb30000005239,  // es-419
+	0x2140000004280, // pt-PT
+	0x3480202ea2160, // zh-Hant-HK
 }
 
 // children holds the locales with a parent, packed by packID.
@@ -10047,11 +11439,673 @@ var likelySubtags = table{keyWidth: 10, width: 20, records: "" +
 	"zh     US zh HantUS zh     VN zh HantVN zh Bopo   zh BopoTW zh Hanb   zh HanbTW " +
 	"zh Hant   zh HantTW "}
 
+// likelyTable holds the keys and values of likelySubtags packed,
+// sorted by key.
+var likelyTable = [...][2]lsr{
+	{0x0, 0xae0303475660},              // und: en-Latn-US
+	{0x480, 0x610303470480},            // und-AD: ca-Latn-AD
+	{0x4a0, 0x3200641104a0},            // und-AE: ar-Arab-AE
+	{0x4c0, 0xc100641104c0},            // und-AF: fa-Arab-AF
+	{0x580, 0x2710303470580},           // und-AL: sq-Latn-AL
+	{0x5a0, 0x1190064d705a0},           // und-AM: hy-Armn-AM
+	{0x5e0, 0x21403034705e0},           // und-AO: pt-Latn-AO
+	{0x640, 0xb30303470640},            // und-AR: es-Latn-AR
+	{0x660, 0x26d0303470660},           // und-AS: sm-Latn-AS
+	{0x680, 0x850303470680},            // und-AT: de-Latn-AT
+	{0x6e0, 0x1cc03034706e0},           // und-AW: nl-Latn-AW
+	{0x700, 0x2760303470700},           // und-AX: sv-Latn-AX
+	{0x740, 0x3a0303470740},            // und-AZ: az-Latn-AZ
+	{0x820, 0x530303470820},            // und-BA: bs-Latn-BA
+	{0x880, 0x4e008ae38880},            // und-BD: bn-Beng-BD
+	{0x8a0, 0x1cc03034708a0},           // und-BE: nl-Latn-BE
+	{0x8c0, 0xd203034708c0},            // und-BF: fr-Latn-BF
+	{0x8e0, 0x4700f32608e0},            // und-BG: bg-Cyrl-BG
+	{0x900, 0x320064110900},            // und-BH: ar-Arab-BH
+	{0x920, 0x24e0303470920},           // und-BI: rn-Latn-BI
+	{0x940, 0xd20303470940},            // und-BJ: fr-Latn-BJ
+	{0x980, 0xd20303470980},            // und-BL: fr-Latn-BL
+	{0x9c0, 0x1b303034709c0},           // und-BN: ms-Latn-BN
+	{0x9e0, 0xb303034709e0},            // und-BO: es-Latn-BO
+	{0xa20, 0x2018303470a20},           // und-BQ: pap-Latn-BQ
+	{0xa40, 0x2140303470a40},           // und-BR: pt-Latn-BR
+	{0xa80, 0x9a05122a0a80},            // und-BT: dz-Tibt-BT
+	{0xac0, 0x1cf0303470ac0},           // und-BV: no-Latn-BV
+	{0xb20, 0x25500f3260b20},           // und-BY: ru-Cyrl-BY
+	{0xc60, 0x1b30064110c60},           // und-CC: ms-Arab-CC
+	{0xc80, 0xd20303470c80},            // und-CD: fr-Latn-CD
+	{0xcc0, 0x2670303470cc0},           // und-CF: sg-Latn-CF
+	{0xce0, 0xd20303470ce0},            // und-CG: fr-Latn-CG
+	{0xd00, 0x850303470d00},            // und-CH: de-Latn-CH
+	{0xd20, 0xd20303470d20},            // und-CI: fr-Latn-CI
+	{0xd80, 0xb30303470d80},            // und-CL: es-Latn-CL
+	{0xda0, 0xd20303470da0},            // und-CM: fr-Latn-CM
+	{0xdc0, 0x3480202e98dc0},           // und-CN: zh-Hans-CN
+	{0xde0, 0xb30303470de0},            // und-CO: es-Latn-CO
+	{0xe40, 0xb30303470e40},            // und-CR: es-Latn-CR
+	{0xea0, 0xb30303470ea0},            // und-CU: es-Latn-CU
+	{0xec0, 0x2140303470ec0},           // und-CV: pt-Latn-CV
+	{0xee0, 0x2018303470ee0},           // und-CW: pap-Latn-CW
+	{0xf20, 0xac01e4558f20},            // und-CY: el-Grek-CY
+	{0xf40, 0x730303470f40},            // und-CZ: cs-Latn-CZ
+	{0x10a0, 0x8503034710a0},           // und-DE: de-Latn-DE
+	{0x1140, 0xd20303471140},           // und-DJ: fr-Latn-DJ
+	{0x1160, 0x810303471160},           // und-DK: da-Latn-DK
+	{0x11e0, 0xb303034711e0},           // und-DO: es-Latn-DO
+	{0x1340, 0x320064111340},           // und-DZ: ar-Arab-DZ
+	{0x1420, 0xb30303471420},           // und-EA: es-Latn-EA
+	{0x1460, 0xb30303471460},           // und-EC: es-Latn-EC
+	{0x14a0, 0xb403034714a0},           // und-EE: et-Latn-EE
+	{0x14e0, 0x3200641114e0},           // und-EG: ar-Arab-EG
+	{0x1500, 0x320064111500},           // und-EH: ar-Arab-EH
+	{0x1640, 0x2890168849640},          // und-ER: ti-Ethi-ER
+	{0x1660, 0xb30303471660},           // und-ES: es-Latn-ES
+	{0x1680, 0x2d0168849680},           // und-ET: am-Ethi-ET
+	{0x1920, 0xc90303471920},           // und-FI: fi-Latn-FI
+	{0x19e0, 0xcf03034719e0},           // und-FO: fo-Latn-FO
+	{0x1a40, 0xd20303471a40},           // und-FR: fr-Latn-FR
+	{0x1c20, 0xd20303471c20},           // und-GA: fr-Latn-GA
+	{0x1ca0, 0x16101caf91ca0},          // und-GE: ka-Geor-GE
+	{0x1cc0, 0xd20303471cc0},           // und-GF: fr-Latn-GF
+	{0x1d00, 0x2b0303471d00},           // und-GH: ak-Latn-GH
+	{0x1d80, 0x16c0303471d80},          // und-GL: kl-Latn-GL
+	{0x1dc0, 0xd20303471dc0},           // und-GN: fr-Latn-GN
+	{0x1e00, 0xd20303471e00},           // und-GP: fr-Latn-GP
+	{0x1e20, 0xb30303471e20},           // und-GQ: es-Latn-GQ
+	{0x1e40, 0xac01e4559e40},           // und-GR: el-Grek-GR
+	{0x1e80, 0xb30303471e80},           // und-GT: es-Latn-GT
+	{0x1ee0, 0x2140303471ee0},          // und-GW: pt-Latn-GW
+	{0x2160, 0x3480202ea2160},          // und-HK: zh-Hant-HK
+	{0x21c0, 0xb303034721c0},           // und-HN: es-Latn-HN
+	{0x2240, 0x1120303472240},          // und-HR: hr-Latn-HR
+	{0x2280, 0x1140303472280},          // und-HT: ht-Latn-HT
+	{0x22a0, 0x11503034722a0},          // und-HU: hu-Latn-HU
+	{0x2460, 0xb30303472460},           // und-IC: es-Latn-IC
+	{0x2480, 0x1240303472480},          // und-ID: id-Latn-ID
+	{0x2580, 0x105020a292580},          // und-IL: he-Hebr-IL
+	{0x25c0, 0x109010b60a5c0},          // und-IN: hi-Deva-IN
+	{0x2620, 0x320064112620},           // und-IQ: ar-Arab-IQ
+	{0x2640, 0xc10064112640},           // und-IR: fa-Arab-IR
+	{0x2660, 0x1330303472660},          // und-IS: is-Latn-IS
+	{0x2680, 0x1340303472680},          // und-IT: it-Latn-IT
+	{0x29e0, 0x3200641129e0},           // und-JO: ar-Arab-JO
+	{0x2a00, 0x14102a0172a00},          // und-JP: ja-Jpan-JP
+	{0x2ca0, 0x2770303472ca0},          // und-KE: sw-Latn-KE
+	{0x2ce0, 0x17900f3262ce0},          // und-KG: ky-Cyrl-KG
+	{0x2d00, 0x16d02d0d92d00},          // und-KH: km-Khmr-KH
+	{0x2da0, 0x320064112da0},           // und-KM: ar-Arab-KM
+	{0x2e00, 0x16f02df22ae00},          // und-KP: ko-Kore-KP
+	{0x2e40, 0x16f02df22ae40},          // und-KR: ko-Kore-KR
+	{0x2ee0, 0x320064112ee0},           // und-KW: ar-Arab-KW
+	{0x2f40, 0x25500f3262f40},          // und-KZ: ru-Cyrl-KZ
+	{0x3020, 0x18f0302f7b020},          // und-LA: lo-Laoo-LA
+	{0x3040, 0x320064113040},           // und-LB: ar-Arab-LB
+	{0x3120, 0x850303473120},           // und-LI: de-Latn-LI
+	{0x3160, 0x26904d2e43160},          // und-LK: si-Sinh-LK
+	{0x3260, 0x2740303473260},          // und-LS: st-Latn-LS
+	{0x3280, 0x1940303473280},          // und-LT: lt-Latn-LT
+	{0x32a0, 0xd203034732a0},           // und-LU: fr-Latn-LU
+	{0x32c0, 0x19603034732c0},          // und-LV: lv-Latn-LV
+	{0x3320, 0x320064113320},           // und-LY: ar-Arab-LY
+	{0x3420, 0x320064113420},           // und-MA: ar-Arab-MA
+	{0x3460, 0xd20303473460},           // und-MC: fr-Latn-MC
+	{0x3480, 0x24f0303473480},          // und-MD: ro-Latn-MD
+	{0x34a0, 0x27203034734a0},          // und-ME: sr-Latn-ME
+	{0x34c0, 0xd203034734c0},           // und-MF: fr-Latn-MF
+	{0x34e0, 0x1a703034734e0},          // und-MG: mg-Latn-MG
+	{0x3560, 0x1ab00f3263560},          // und-MK: mk-Cyrl-MK
+	{0x3580, 0x4d0303473580},           // und-ML: bm-Latn-ML
+	{0x35a0, 0x1b90372d935a0},          // und-MM: my-Mymr-MM
+	{0x35c0, 0x1ae00f32635c0},          // und-MN: mn-Cyrl-MN
+	{0x35e0, 0x3480202ea35e0},          // und-MO: zh-Hant-MO
+	{0x3620, 0xd20303473620},           // und-MQ: fr-Latn-MQ
+	{0x3640, 0x320064113640},           // und-MR: ar-Arab-MR
+	{0x3680, 0x1b40303473680},          // und-MT: mt-Latn-MT
+	{0x36a0, 0xd203034736a0},           // und-MU: fr-Latn-MU
+	{0x36c0, 0x96051010b6c0},           // und-MV: dv-Thaa-MV
+	{0x3700, 0xb30303473700},           // und-MX: es-Latn-MX
+	{0x3720, 0x1b30303473720},          // und-MY: ms-Latn-MY
+	{0x3740, 0x2140303473740},          // und-MZ: pt-Latn-MZ
+	{0x3820, 0x260303473820},           // und-NA: af-Latn-NA
+	{0x3860, 0xd20303473860},           // und-NC: fr-Latn-NC
+	{0x38a0, 0x10103034738a0},          // und-NE: ha-Latn-NE
+	{0x3920, 0xb30303473920},           // und-NI: es-Latn-NI
+	{0x3980, 0x1cc0303473980},          // und-NL: nl-Latn-NL
+	{0x39e0, 0x1c203034739e0},          // und-NO: nb-Latn-NO
+	{0x3a00, 0x1c5010b60ba00},          // und-NP: ne-Deva-NP
+	{0x3da0, 0x320064113da0},           // und-OM: ar-Arab-OM
+	{0x4020, 0xb30303474020},           // und-PA: es-Latn-PA
+	{0x40a0, 0xb303034740a0},           // und-PE: es-Latn-PE
+	{0x40c0, 0xd203034740c0},           // und-PF: fr-Latn-PF
+	{0x40e0, 0x2904b034740e0},          // und-PG: tpi-Latn-PG
+	{0x4100, 0xc96303474100},           // und-PH: fil-Latn-PH
+	{0x4160, 0x2b20064114160},          // und-PK: ur-Arab-PK
+	{0x4180, 0x20c0303474180},          // und-PL: pl-Latn-PL
+	{0x41a0, 0xd203034741a0},           // und-PM: fr-Latn-PM
+	{0x4240, 0xb30303474240},           // und-PR: es-Latn-PR
+	{0x4260, 0x320064114260},           // und-PS: ar-Arab-PS
+	{0x4280, 0x2140303474280},          // und-PT: pt-Latn-PT
+	{0x42e0, 0x201ab034742e0},          // und-PW: pau-Latn-PW
+	{0x4320, 0xee0303474320},           // und-PY: gn-Latn-PY
+	{0x4420, 0x320064114420},           // und-QA: ar-Arab-QA
+	{0x48a0, 0xd203034748a0},           // und-RE: fr-Latn-RE
+	{0x49e0, 0x24f03034749e0},          // und-RO: ro-Latn-RO
+	{0x4a60, 0x27200f3264a60},          // und-RS: sr-Cyrl-RS
+	{0x4aa0, 0x25500f3264aa0},          // und-RU: ru-Cyrl-RU
+	{0x4ae0, 0x2570303474ae0},          // und-RW: rw-Latn-RW
+	{0x4c20, 0x320064114c20},           // und-SA: ar-Arab-SA
+	{0x4c60, 0xd20303474c60},           // und-SC: fr-Latn-SC
+	{0x4c80, 0x320064114c80},           // und-SD: ar-Arab-SD
+	{0x4ca0, 0x2760303474ca0},          // und-SE: sv-Latn-SE
+	{0x4d20, 0x26c0303474d20},          // und-SI: sl-Latn-SI
+	{0x4d40, 0x1c20303474d40},          // und-SJ: nb-Latn-SJ
+	{0x4d60, 0x26b0303474d60},          // und-SK: sk-Latn-SK
+	{0x4da0, 0x1340303474da0},          // und-SM: it-Latn-SM
+	{0x4dc0, 0x2ef0303474dc0},          // und-SN: wo-Latn-SN
+	{0x4de0, 0x26f0303474de0},          // und-SO: so-Latn-SO
+	{0x4e40, 0x1cc0303474e40},          // und-SR: nl-Latn-SR
+	{0x4e60, 0x320064114e60},           // und-SS: ar-Arab-SS
+	{0x4e80, 0x2140303474e80},          // und-ST: pt-Latn-ST
+	{0x4ec0, 0xb30303474ec0},           // und-SV: es-Latn-SV
+	{0x4f20, 0x320064114f20},           // und-SY: ar-Arab-SY
+	{0x5080, 0x320064115080},           // und-TD: ar-Arab-TD
+	{0x50c0, 0xd203034750c0},           // und-TF: fr-Latn-TF
+	{0x50e0, 0xd203034750e0},           // und-TG: fr-Latn-TG
+	{0x5100, 0x288051014d100},          // und-TH: th-Thai-TH
+	{0x5140, 0x28700f3265140},          // und-TJ: tg-Cyrl-TJ
+	{0x5160, 0x28b6303475160},          // und-TK: tkl-Latn-TK
+	{0x5180, 0x2140303475180},          // und-TL: pt-Latn-TL
+	{0x51a0, 0x28b03034751a0},          // und-TM: tk-Latn-TM
+	{0x51c0, 0x3200641151c0},           // und-TN: ar-Arab-TN
+	{0x51e0, 0x28f03034751e0},          // und-TO: to-Latn-TO
+	{0x5239, 0xb30303475239},           // und-419: es-Latn-419
+	{0x5240, 0x2920303475240},          // und-TR: tr-Latn-TR
+	{0x52c0, 0x29663034752c0},          // und-TV: tvl-Latn-TV
+	{0x52e0, 0x3480202ea52e0},          // und-TW: zh-Hant-TW
+	{0x5340, 0x2770303475340},          // und-TZ: sw-Latn-TZ
+	{0x5420, 0x2ab00f3265420},          // und-UA: uk-Cyrl-UA
+	{0x54e0, 0x27703034754e0},          // und-UG: sw-Latn-UG
+	{0x5720, 0xb30303475720},           // und-UY: es-Latn-UY
+	{0x5740, 0x2ba0303475740},          // und-UZ: uz-Latn-UZ
+	{0x5820, 0x1340303475820},          // und-VA: it-Latn-VA
+	{0x58a0, 0xb303034758a0},           // und-VE: es-Latn-VE
+	{0x59c0, 0x2c903034759c0},          // und-VN: vi-Latn-VN
+	{0x5aa0, 0x490303475aa0},           // und-VU: bi-Latn-VU
+	{0x5cc0, 0xd20303475cc0},           // und-WF: fr-Latn-WF
+	{0x5e60, 0x26d0303475e60},          // und-WS: sm-Latn-WS
+	{0x6160, 0x2710303476160},          // und-XK: sq-Latn-XK
+	{0x64a0, 0x3200641164a0},           // und-YE: ar-Arab-YE
+	{0x6680, 0xd20303476680},           // und-YT: fr-Latn-YT
+	{0x6ae0, 0x26e0303476ae0},          // und-ZW: sn-Latn-ZW
+	{0x48c68000, 0xc60048c69dc0},       // und-Adlm: ff-Adlm-GN
+	{0x4e810000, 0x301384e810740},      // und-Aghb: xag-Aghb-AZ
+	{0x50f68000, 0x287850f6a5c0},       // und-Ahom: aho-Ahom-IN
+	{0x64110000, 0x3200641114e0},       // und-Arab: ar-Arab-EG
+	{0x641104c0, 0xc100641104c0},       // und-Arab-AF: fa-Arab-AF
+	{0x64110740, 0x3a0064110740},       // und-Arab-AZ: az-Arab-AZ
+	{0x641109c0, 0x1b300641109c0},      // und-Arab-BN: ms-Arab-BN
+	{0x64110c60, 0x1b30064110c60},      // und-Arab-CC: ms-Arab-CC
+	{0x64110dc0, 0x2a70064110dc0},      // und-Arab-CN: ug-Arab-CN
+	{0x64111c40, 0x2b20064111c40},      // und-Arab-GB: ur-Arab-GB
+	{0x64112480, 0x1b30064112480},      // und-Arab-ID: ms-Arab-ID
+	{0x641125c0, 0x2b200641125c0},      // und-Arab-IN: ur-Arab-IN
+	{0x64112640, 0xc10064112640},       // und-Arab-IR: fa-Arab-IR
+	{0x64112d00, 0x6a0864112d00},       // und-Arab-KH: cja-Arab-KH
+	{0x641135a0, 0x24838641135a0},      // und-Arab-MM: rhg-Arab-MM
+	{0x641135c0, 0x16b00641135c0},      // und-Arab-MN: kk-Arab-MN
+	{0x641136a0, 0x2b200641136a0},      // und-Arab-MU: ur-Arab-MU
+	{0x641138e0, 0x10100641138e0},      // und-Arab-NG: ha-Arab-NG
+	{0x64114160, 0x2b20064114160},      // und-Arab-PK: ur-Arab-PK
+	{0x64115100, 0x1a60864115100},      // und-Arab-TH: mfa-Arab-TH
+	{0x64115140, 0xc10064115140},       // und-Arab-TJ: fa-Arab-TJ
+	{0x64115240, 0x301864115240},       // und-Arab-TR: apc-Arab-TR
+	{0x64116680, 0x2771064116680},      // und-Arab-YT: swb-Arab-YT
+	{0x64d48000, 0x321864d4a640},       // und-Armi: arc-Armi-IR
+	{0x64d70000, 0x1190064d705a0},      // und-Armn: hy-Armn-AM
+	{0x6d3a0000, 0x25006d3a2640},       // und-Avst: ae-Avst-IR
+	{0x82c48000, 0x417082c4a480},       // und-Bali: ban-Bali-ID
+	{0x82da8000, 0x41c082da8da0},       // und-Bamu: bax-Bamu-CM
+	{0x83398000, 0x53888339b240},       // und-Bass: bsq-Bass-LR
+	{0x83458000, 0x42188345a480},       // und-Batk: bbc-Batk-ID
+	{0x8ae38000, 0x4e008ae38880},       // und-Beng: bn-Beng-BD
+	{0x8b230000, 0x341388b234c80},      // und-Berf: zag-Berf-SD
+	{0x90b98000, 0x2610090b9a5c0},      // und-Bhks: sa-Bhks-IN
+	{0x9f078000, 0x348009f07d2e0},      // und-Bopo: zh-Bopo-TW
+	{0xa4140000, 0x20b08a41425c0},      // und-Brah: pka-Brah-IN
+	{0xa4148000, 0xd200a4149a40},       // und-Brai: fr-Brai-FR
+	{0xaa748000, 0x5538aa74a480},       // und-Bugi: bug-Bugi-ID
+	{0xaa820000, 0x4ba8aa824100},       // und-Buhd: bku-Buhd-PH
+	{0xc2b68000, 0x6380c2b68880},       // und-Cakm: ccp-Cakm-BD
+	{0xc2e98000, 0x13500c2e98c20},      // und-Cans: iu-Cans-CA
+	{0xc3248000, 0x30390c324d240},      // und-Cari: xcr-Cari-TR
+	{0xd0168000, 0x6a68d016d9c0},       // und-Cham: cjm-Cham-VN
+	{0xd0590000, 0x6890d0595660},       // und-Cher: chr-Cher-US
+	{0xd1298000, 0x30378d129d740},      // und-Chrs: xco-Chrs-UZ
+	{0xdf0a0000, 0x6f80df0a14e0},       // und-Copt: cop-Copt-EG
+	{0xe0d70000, 0xe0d70f20},           // und-Cpmn: und-Cpmn-CY
+	{0xe12a0000, 0xa3c8e12a0f20},       // und-Cprt: ecy-Cprt-CY
+	{0xf3260000, 0x25500f3264aa0},      // und-Cyrl: ru-Cyrl-RU
+	{0xf32604c0, 0x16108f32604c0},      // und-Cyrl-AF: kaa-Cyrl-AF
+	{0xf3260580, 0x1ab00f3260580},      // und-Cyrl-AL: mk-Cyrl-AL
+	{0xf3260740, 0x3a00f3260740},       // und-Cyrl-AZ: az-Cyrl-AZ
+	{0xf3260820, 0x27200f3260820},      // und-Cyrl-BA: sr-Cyrl-BA
+	{0xf32608e0, 0x4700f32608e0},       // und-Cyrl-BG: bg-Cyrl-BG
+	{0xf3261ca0, 0x2200f3261ca0},       // und-Cyrl-GE: ab-Cyrl-GE
+	{0xf3261e40, 0x1ab00f3261e40},      // und-Cyrl-GR: mk-Cyrl-GR
+	{0xf3262640, 0x16108f3262640},      // und-Cyrl-IR: kaa-Cyrl-IR
+	{0xf32629e0, 0x24c8f32629e0},       // und-Cyrl-JO: ady-Cyrl-JO
+	{0xf3262ce0, 0x17900f3262ce0},      // und-Cyrl-KG: ky-Cyrl-KG
+	{0xf3263480, 0x2ab00f3263480},      // und-Cyrl-MD: uk-Cyrl-MD
+	{0xf32634a0, 0x27200f32634a0},      // und-Cyrl-ME: sr-Cyrl-ME
+	{0xf3263560, 0x1ab00f3263560},      // und-Cyrl-MK: mk-Cyrl-MK
+	{0xf32635c0, 0x1ae00f32635c0},      // und-Cyrl-MN: mn-Cyrl-MN
+	{0xf32649e0, 0x4700f32649e0},       // und-Cyrl-RO: bg-Cyrl-RO
+	{0xf3264a60, 0x27200f3264a60},      // und-Cyrl-RS: sr-Cyrl-RS
+	{0xf3264d60, 0x2ab00f3264d60},      // und-Cyrl-SK: uk-Cyrl-SK
+	{0xf3265140, 0x28700f3265140},      // und-Cyrl-TJ: tg-Cyrl-TJ
+	{0xf3265240, 0x16220f3265240},      // und-Cyrl-TR: kbd-Cyrl-TR
+	{0xf3265420, 0x2ab00f3265420},      // und-Cyrl-UA: uk-Cyrl-UA
+	{0xf3265740, 0x2ba00f3265740},      // und-Cyrl-UZ: uz-Cyrl-UZ
+	{0xf3266160, 0x27200f3266160},      // und-Cyrl-XK: sr-Cyrl-XK
+	{0x10b608000, 0x109010b60a5c0},     // und-Deva: hi-Deva-IN
+	{0x10b608a80, 0x1c5010b608a80},     // und-Deva-BT: ne-Deva-BT
+	{0x10b609940, 0x109310b609940},     // und-Deva-FJ: hif-Deva-FJ
+	{0x10b60b6a0, 0x48790b60b6a0},      // und-Deva-MU: bho-Deva-MU
+	{0x10b60ba00, 0x1c5010b60ba00},     // und-Deva-NP: ne-Deva-NP
+	{0x10b60c160, 0x54b10b60c160},      // und-Deva-PK: btv-Deva-PK
+	{0x112158000, 0x96011215b6c0},      // und-Diak: dv-Diak-MV
+	{0x11e790000, 0x8f491e7925c0},      // und-Dogr: doi-Dogr-IN
+	{0x12b060000, 0xd2012b061a40},      // und-Dupl: fr-Dupl-FR
+	{0x14f980000, 0xa7c94f9814e0},      // und-Egyp: egy-Egyp-EG
+	{0x158208000, 0x2710158208580},     // und-Elba: sq-Elba-AL
+	{0x159968000, 0x32195996a640},      // und-Elym: arc-Elym-IR
+	{0x168848000, 0x2d0168849680},      // und-Ethi: am-Ethi-ET
+	{0x168849640, 0x2890168849640},     // und-Ethi-ER: ti-Ethi-ER
+	{0x1c3208000, 0x2ef01c320cdc0},     // und-Gara: wo-Gara-SN
+	{0x1caf90000, 0x16101caf91ca0},     // und-Geor: ka-Geor-GE
+	{0x1d8138000, 0x7501d81388e0},      // und-Glag: cu-Glag-BG
+	{0x1dee38000, 0x2f339dee3a5c0},     // und-Gong: wsg-Gong-IN
+	{0x1dee68000, 0xb339dee6a5c0},      // und-Gonm: esg-Gonm-IN
+	{0x1df440000, 0xefa1df445420},      // und-Goth: got-Goth-UA
+	{0x1e4170000, 0x26101e41725c0},     // und-Gran: sa-Gran-IN
+	{0x1e4558000, 0xac01e4559e40},      // und-Grek: el-Grek-GR
+	{0x1e455d240, 0x47c1e455d240},      // und-Grek-TR: bgx-Grek-TR
+	{0x1eaa90000, 0xf501eaa925c0},      // und-Gujr: gu-Gujr-IN
+	{0x1eab40000, 0xf691eab43a00},      // und-Gukh: gvr-Gukh-NP
+	{0x1eb2a8000, 0x20101eb2aa5c0},     // und-Guru: pa-Guru-IN
+	{0x202e10000, 0x3480202e152e0},     // und-Hanb: zh-Hanb-TW
+	{0x202e38000, 0x16f0202e3ae40},     // und-Hang: ko-Hang-KR
+	{0x202e48000, 0x3480202e48dc0},     // und-Hani: zh-Hani-CN
+	{0x202e78000, 0x10e7202e7c100},     // und-Hano: hnn-Hano-PH
+	{0x202e98000, 0x3480202e98dc0},     // und-Hans: zh-Hans-CN
+	{0x202ea0000, 0x3480202ea52e0},     // und-Hant: zh-Hant-TW
+	{0x202ea0c20, 0x3352a02ea0c20},     // und-Hant-CA: yue-Hant-CA
+	{0x202ea0dc0, 0x3352a02ea0dc0},     // und-Hant-CN: yue-Hant-CN
+	{0x203490000, 0x321a03492620},      // und-Hatr: arc-Hatr-IQ
+	{0x20a290000, 0x105020a292580},     // und-Hebr: he-Hebr-IL
+	{0x20a294ca0, 0x329020a294ca0},     // und-Hebr-SE: yi-Hebr-SE
+	{0x20a295420, 0x329020a295420},     // und-Hebr-UA: yi-Hebr-UA
+	{0x20a295660, 0x329020a295660},     // und-Hebr-US: yi-Hebr-US
+	{0x213208000, 0x141021320aa00},     // und-Hira: ja-Hira-JP
+	{0x2195b8000, 0x10caa195bd240},     // und-Hluw: hlu-Hluw-TR
+	{0x21ae38000, 0x10e521ae3b020},     // und-Hmng: hnj-Hmng-LA
+	{0x21ae80000, 0x1b7ba1ae85660},     // und-Hmnp: mww-Hmnp-US
+	{0x21ae806a0, 0x10e521ae806a0},     // und-Hmnp-AU: hnj-Hmnp-AU
+	{0x21ae81a40, 0x10e521ae81a40},     // und-Hmnp-FR: hnj-Hmnp-FR
+	{0x21ae81cc0, 0x10e521ae81cc0},     // und-Hmnp-GF: hnj-Hmnp-GF
+	{0x21ae83020, 0x10e521ae83020},     // und-Hmnp-LA: hnj-Hmnp-LA
+	{0x21ae835a0, 0x10e521ae835a0},     // und-Hmnp-MM: hnj-Hmnp-MM
+	{0x21ae84e40, 0x10e521ae84e40},     // und-Hmnp-SR: hnj-Hmnp-SR
+	{0x21ae85100, 0x10e521ae85100},     // und-Hmnp-TH: hnj-Hmnp-TH
+	{0x22ae38000, 0x115022ae3a2a0},     // und-Hung: hu-Hung-HU
+	{0x268160000, 0xb4a268162680},      // und-Ital: ett-Ital-IT
+	{0x282d78000, 0x16f0282d7ae40},     // und-Jamo: ko-Jamo-KR
+	{0x283608000, 0x156028360a480},     // und-Java: jv-Java-ID
+	{0x2a0170000, 0x14102a0172a00},     // und-Jpan: ja-Jpan-JP
+	{0x2ab218000, 0x1551aab218dc0},     // und-Jurc: juc-Jurc-CN
+	{0x2c2c48000, 0xabcac2c4b5a0},      // und-Kali: eky-Kali-MM
+	{0x2c2e08000, 0x14102c2e0aa00},     // und-Kana: ja-Kana-JP
+	{0x2c3748000, 0x161bac374a480},     // und-Kawi: kaw-Kawi-ID
+	{0x2d0190000, 0x20722d0194160},     // und-Khar: pgd-Khar-PK
+	{0x2d0d90000, 0x16d02d0d92d00},     // und-Khmr: km-Khmr-KH
+	{0x2d0f50000, 0x26402d0f525c0},     // und-Khoj: sd-Khoj-IN
+	{0x2d3498000, 0x34ba2d3498dc0},     // und-Kits: zkt-Kits-CN
+	{0x2dc408000, 0x16e02dc40a5c0},     // und-Knda: kn-Knda-IN
+	{0x2df228000, 0x16f02df22ae40},     // und-Kore: ko-Kore-KR
+	{0x2e4148000, 0x4182e414a5c0},      // und-Krai: bap-Krai-IN
+	{0x2e8848000, 0x487ae884a5c0},      // und-Kthi: bho-Kthi-IN
+	{0x302e08000, 0x1cf2302e0d100},     // und-Lana: nod-Lana-TH
+	{0x302e0b5a0, 0x274ab02e0b5a0},     // und-Lana-MM: stu-Lana-MM
+	{0x302f78000, 0x18f0302f7b020},     // und-Laoo: lo-Laoo-LA
+	{0x3034704a0, 0xae03034704a0},      // und-Latn-AE: en-Latn-AE
+	{0x3034704c0, 0x28b03034704c0},     // und-Latn-AF: tk-Latn-AF
+	{0x3034705a0, 0x17503034705a0},     // und-Latn-AM: ku-Latn-AM
+	{0x303470880, 0xae0303470880},      // und-Latn-BD: en-Latn-BD
+	{0x3034708e0, 0xae03034708e0},      // und-Latn-BG: en-Latn-BG
+	{0x303470a80, 0xae0303470a80},      // und-Latn-BT: en-Latn-BT
+	{0x303470c60, 0xae0303470c60},      // und-Latn-CC: en-Latn-CC
+	{0x303470dc0, 0x3410303470dc0},     // und-Latn-CN: za-Latn-CN
+	{0x303470f20, 0x2920303470f20},     // und-Latn-CY: tr-Latn-CY
+	{0x303471340, 0xd20303471340},      // und-Latn-DZ: fr-Latn-DZ
+	{0x3034714e0, 0xae03034714e0},      // und-Latn-EG: en-Latn-EG
+	{0x303471640, 0xae0303471640},      // und-Latn-ER: en-Latn-ER
+	{0x303471680, 0xae0303471680},      // und-Latn-ET: en-Latn-ET
+	{0x303471e40, 0xae0303471e40},      // und-Latn-GR: en-Latn-GR
+	{0x303472160, 0xae0303472160},      // und-Latn-HK: en-Latn-HK
+	{0x303472580, 0xae0303472580},      // und-Latn-IL: en-Latn-IL
+	{0x3034725c0, 0xae03034725c0},      // und-Latn-IN: en-Latn-IN
+	{0x303472620, 0xae0303472620},      // und-Latn-IQ: en-Latn-IQ
+	{0x303472640, 0x28b0303472640},     // und-Latn-IR: tk-Latn-IR
+	{0x3034729e0, 0xae03034729e0},      // und-Latn-JO: en-Latn-JO
+	{0x303472da0, 0xd20303472da0},      // und-Latn-KM: fr-Latn-KM
+	{0x303472f40, 0xae0303472f40},      // und-Latn-KZ: en-Latn-KZ
+	{0x303473040, 0xae0303473040},      // und-Latn-LB: en-Latn-LB
+	{0x303473160, 0xae0303473160},      // und-Latn-LK: en-Latn-LK
+	{0x303473420, 0xd20303473420},      // und-Latn-MA: fr-Latn-MA
+	{0x303473560, 0x2710303473560},     // und-Latn-MK: sq-Latn-MK
+	{0x3034735a0, 0x1611b034735a0},     // und-Latn-MM: kac-Latn-MM
+	{0x3034735e0, 0xae03034735e0},      // und-Latn-MO: en-Latn-MO
+	{0x303473640, 0xd20303473640},      // und-Latn-MR: fr-Latn-MR
+	{0x3034736c0, 0xae03034736c0},      // und-Latn-MV: en-Latn-MV
+	{0x303473a00, 0xae0303473a00},      // und-Latn-NP: en-Latn-NP
+	{0x303474160, 0xae0303474160},      // und-Latn-PK: en-Latn-PK
+	{0x303474aa0, 0xae0303474aa0},      // und-Latn-RU: en-Latn-RU
+	{0x303474c80, 0xae0303474c80},      // und-Latn-SD: en-Latn-SD
+	{0x303474e60, 0xae0303474e60},      // und-Latn-SS: en-Latn-SS
+	{0x303474f20, 0x1750303474f20},     // und-Latn-SY: ku-Latn-SY
+	{0x303475080, 0xd20303475080},      // und-Latn-TD: fr-Latn-TD
+	{0x303475100, 0xae0303475100},      // und-Latn-TH: en-Latn-TH
+	{0x3034751c0, 0xd203034751c0},      // und-Latn-TN: fr-Latn-TN
+	{0x3034752e0, 0x292b3034752e0},     // und-Latn-TW: trv-Latn-TW
+	{0x303475420, 0x20c0303475420},     // und-Latn-UA: pl-Latn-UA
+	{0x3034764a0, 0xae03034764a0},      // und-Latn-YE: en-Latn-YE
+	{0x30b018000, 0x185830b01a5c0},     // und-Lepc: lep-Lepc-IN
+	{0x312d10000, 0x1893312d125c0},     // und-Limb: lif-Limb-IN
+	{0x312e08000, 0x1811312e09e40},     // und-Lina: lab-Lina-GR
+	{0x312e10000, 0xedcb12e11e40},      // und-Linb: gmy-Linb-GR
+	{0x3133a8000, 0x1899b133a8dc0},     // und-Lisu: lis-Lisu-CN
+	{0x332348000, 0x30c1b3234d240},     // und-Lyci: xlc-Lyci-TR
+	{0x332448000, 0x30c233244d240},     // und-Lydi: xld-Lydi-TR
+	{0x342850000, 0x10903428525c0},     // und-Mahj: hi-Mahj-IN
+	{0x342b08000, 0x1a15b42b0a480},     // und-Maka: mak-Maka-ID
+	{0x342e20000, 0x1b9d342e22640},     // und-Mand: myz-Mand-IR
+	{0x342e48000, 0x30d7342e48dc0},     // und-Mani: xmn-Mani-CN
+	{0x343218000, 0x4f0343218dc0},      // und-Marc: bo-Marc-CN
+	{0x34a430000, 0x8d334a4338e0},      // und-Medf: dmf-Medf-NG
+	{0x34ae20000, 0x1a5734ae24d80},     // und-Mend: men-Mend-SL
+	{0x34b218000, 0x30d934b21cc80},     // und-Merc: xmr-Merc-SD
+	{0x34b278000, 0x30d934b27cc80},     // und-Mero: xmr-Mero-SD
+	{0x359968000, 0x1ac035996a5c0},     // und-Mlym: ml-Mlym-IN
+	{0x35e448000, 0x1b2035e44a5c0},     // und-Modi: mr-Modi-IN
+	{0x35ee38000, 0x1ae035ee38dc0},     // und-Mong: mn-Mong-CN
+	{0x364f78000, 0x1b27b64f78880},     // und-Mroo: mro-Mroo-BD
+	{0x368548000, 0x1ae4b6854a5c0},     // und-Mtei: mni-Mtei-IN
+	{0x36aca0000, 0x26b936aca4160},     // und-Mult: skr-Mult-PK
+	{0x372d90000, 0x1b90372d935a0},     // und-Mymr: my-Mymr-MM
+	{0x372d925c0, 0x168a372d925c0},     // und-Mymr-IN: kht-Mymr-IN
+	{0x372d95100, 0x1aebb72d95100},     // und-Mymr-TH: mnw-Mymr-TH
+	{0x382768000, 0x2ae938276a5c0},     // und-Nagm: unr-Nagm-IN
+	{0x382e20000, 0x2610382e225c0},     // und-Nand: sa-Nand-IN
+	{0x383210000, 0x30e0b83214c20},     // und-Narb: xna-Narb-SA
+	{0x3841a0000, 0x321b841a29e0},      // und-Nbat: arc-Nbat-JO
+	{0x38b708000, 0x1c5bb8b70ba00},     // und-Newa: new-Newa-NP
+	{0x396f78000, 0x1a17396f79dc0},     // und-Nkoo: man-Nkoo-GN
+	{0x396f7b580, 0x4d0396f7b580},      // und-Nkoo-ML: bm-Nkoo-ML
+	{0x3ce168000, 0x2670bce16a4a0},     // und-Ogam: sga-Ogam-IE
+	{0x3d8358000, 0x261a3d835a5c0},     // und-Olck: sat-Olck-IN
+	{0x3dc178000, 0x2ae93dc17a5c0},     // und-Onao: unr-Onao-IN
+	{0x3e4b40000, 0x1f45be4b435c0},     // und-Orkh: otk-Orkh-MN
+	{0x3e5908000, 0x1f203e590a5c0},     // und-Orya: or-Orya-IN
+	{0x3e6728000, 0x1f30be672d660},     // und-Osge: osa-Osge-US
+	{0x3e6d08000, 0x26f03e6d0cde0},     // und-Osma: so-Osma-SO
+	{0x3ea790000, 0x1f54bea790dc0},     // und-Ougr: oui-Ougr-CN
+	{0x402c68000, 0x321c02c6cf20},      // und-Palm: arc-Palm-SY
+	{0x403518000, 0x74240351b5a0},      // und-Pauc: ctd-Pauc-MM
+	{0x407570000, 0x407572620},         // und-Pcun: und-Pcun-IQ
+	{0x40b268000, 0x176040b26caa0},     // und-Perm: kv-Perm-RU
+	{0x410138000, 0x19a4410138dc0},     // und-Phag: lzh-Phag-CN
+	{0x410c48000, 0x2016410c4a640},     // und-Phli: pal-Phli-IR
+	{0x410c80000, 0x2016410c80dc0},     // und-Phlp: pal-Phlp-CN
+	{0x410ec0000, 0x2087410ec3040},     // und-Phnx: phn-Phnx-LB
+	{0x419220000, 0x10d2419220dc0},     // und-Plrd: hmd-Plrd-CN
+	{0x425448000, 0x310942544a640},     // und-Prti: xpr-Prti-IR
+	{0x494e38000, 0x2455494e3a480},     // und-Rjng: rej-Rjng-ID
+	{0x49e838000, 0x2483c9e83b5a0},     // und-Rohg: rhg-Rohg-MM
+	{0x4aae90000, 0x1cf74aae94ca0},     // und-Runr: non-Runr-SE
+	{0x4c2d90000, 0x26d84c2d92580},     // und-Samr: smp-Samr-IL
+	{0x4c3210000, 0x3130cc32164a0},     // und-Sarb: xsa-Sarb-YE
+	{0x4c3590000, 0x261d4c35925c0},     // und-Saur: saz-Saur-IN
+	{0x4ca160000, 0x1e344ca160dc0},     // und-Seal: och-Seal-CN
+	{0x4ceeb8000, 0x332cceebd660},      // und-Sgnw: ase-Sgnw-US
+	{0x4d01b8000, 0xae04d01b9c40},      // und-Shaw: en-Shaw-GB
+	{0x4d1220000, 0x26104d12225c0},     // und-Shrd: sa-Shrd-IN
+	{0x4d2420000, 0x26104d24225c0},     // und-Sidd: sa-Sidd-IN
+	{0x4d24a0000, 0x31324d24a5240},     // und-Sidt: xsd-Sidt-TR
+	{0x4d2e20000, 0x26404d2e225c0},     // und-Sind: sd-Sind-IN
+	{0x4d2e40000, 0x26904d2e43160},     // und-Sinh: si-Sinh-LK
+	{0x4de720000, 0x26f3cde725740},     // und-Sogd: sog-Sogd-UZ
+	{0x4de778000, 0x26f3cde77d740},     // und-Sogo: sog-Sogo-UZ
+	{0x4df208000, 0x27214df20a5c0},     // und-Sora: srb-Sora-IN
+	{0x4df978000, 0x6d3cdf97b5c0},      // und-Soyo: cmg-Soyo-MN
+	{0x4eae20000, 0x27504eae22480},     // und-Sund: su-Sund-ID
+	{0x4eaea8000, 0x275d4eaeaba00},     // und-Sunu: suz-Sunu-NP
+	{0x4f2c78000, 0x27964f2c78880},     // und-Sylo: syl-Sylo-BD
+	{0x4f3218000, 0x27994f321a620},     // und-Syrc: syr-Syrc-IQ
+	{0x502710000, 0x282bd02714100},     // und-Tagb: tbw-Tagb-PH
+	{0x502b90000, 0x8f4d02b925c0},      // und-Takr: doi-Takr-IN
+	{0x502c28000, 0x2842502c28dc0},     // und-Tale: tdd-Tale-CN
+	{0x502ca8000, 0x1681502ca8dc0},     // und-Talu: khb-Talu-CN
+	{0x502d60000, 0x2810502d625c0},     // und-Taml: ta-Taml-IN
+	{0x502e38000, 0x2983d02e38dc0},     // und-Tang: txg-Tang-CN
+	{0x5036a0000, 0x4ca5036a59c0},      // und-Tavt: blt-Tavt-VN
+	{0x503978000, 0x299550397d9c0},     // und-Tayo: tyj-Tayo-VN
+	{0x50aca8000, 0x285050acaa5c0},     // und-Telu: te-Telu-IN
+	{0x50ce38000, 0x347450ce3b420},     // und-Tfng: zgh-Tfng-MA
+	{0x50ec38000, 0xc9650ec3c100},      // und-Tglg: fil-Tglg-PH
+	{0x510108000, 0x96051010b6c0},      // und-Thaa: dv-Thaa-MV
+	{0x510148000, 0x288051014d100},     // und-Thai: th-Thai-TH
+	{0x510148dc0, 0x1838510148dc0},     // und-Thai-CN: lcp-Thai-CN
+	{0x51014ad00, 0x164a51014ad00},     // und-Thai-KH: kdt-Thai-KH
+	{0x51014b020, 0x164a51014b020},     // und-Thai-LA: kdt-Thai-LA
+	{0x5122a0000, 0x4f05122a0dc0},      // und-Tibt: bo-Tibt-CN
+	{0x5122a0a80, 0x9a05122a0a80},      // und-Tibt-BT: dz-Tibt-BT
+	{0x513240000, 0x1a14d132425c0},     // und-Tirh: mai-Tirh-IN
+	{0x51d308000, 0x1d3a51d30a5c0},     // und-Tnsa: nst-Tnsa-IN
+	{0x51e490000, 0x271051e490580},     // und-Todr: sq-Todr-AL
+	{0x51ec98000, 0x172ad1ec9a5c0},     // und-Tols: kru-Tols-IN
+	{0x51f478000, 0x2987d1f47a5c0},     // und-Toto: txo-Toto-IN
+	{0x52b438000, 0x261052b43a5c0},     // und-Tutg: sa-Tutg-IN
+	{0x54e190000, 0x2a70d4e194f20},     // und-Ugar: uga-Ugar-SY
+	{0x582948000, 0x2c14d8294b240},     // und-Vaii: vai-Vaii-LR
+	{0x593440000, 0x2710593440580},     // und-Vith: sq-Vith-AL
+	{0x5c3208000, 0x10f1dc320a5c0},     // und-Wara: hoc-Wara-IN
+	{0x5c6878000, 0x1ce85c687a5c0},     // und-Wcho: nnp-Wcho-IN
+	{0x620578000, 0x2057e2057a640},     // und-Xpeo: peo-Xpeo-IR
+	{0x6275c0000, 0x2b5e275c2620},      // und-Xsux: akk-Xsux-IQ
+	{0x64ba48000, 0x175064ba49ca0},     // und-Yezi: ku-Yezi-GE
+	{0x652948000, 0x1290652948dc0},     // und-Yiii: ii-Yiii-CN
+	{0x682e10000, 0x6d3e82e135c0},      // und-Zanb: cmg-Zanb-MN
+	{0x228800005240, 0x228b03475240},   // abq-TR: abq-Latn-TR
+	{0x228b03470000, 0x228b03475240},   // abq-Latn: abq-Latn-TR
+	{0x321a03490000, 0x321a03492620},   // arc-Hatr: arc-Hatr-IQ
+	{0x321b841a0000, 0x321b841a29e0},   // arc-Nbat: arc-Nbat-JO
+	{0x321c02c68000, 0x321c02c6cf20},   // arc-Palm: arc-Palm-SY
+	{0x3a0000002620, 0x3a0064112620},   // az-IQ: az-Arab-IQ
+	{0x3a0000002640, 0x3a0064112640},   // az-IR: az-Arab-IR
+	{0x3a0000004aa0, 0x3a00f3264aa0},   // az-RU: az-Cyrl-RU
+	{0x3a0064110000, 0x3a0064112640},   // az-Arab: az-Arab-IR
+	{0x4182e4148000, 0x4182e414a5c0},   // bap-Krai: bap-Krai-IN
+	{0x7501d8138000, 0x7501d81388e0},   // cu-Glag: cu-Glag-BG
+	{0xae04d01b8000, 0xae04d01b9c40},   // en-Shaw: en-Shaw-GB
+	{0xc60048c68000, 0xc60048c69dc0},   // ff-Adlm: ff-Adlm-GN
+	{0x1010000000da0, 0x1010064110da0}, // ha-CM: ha-Arab-CM
+	{0x1010000004c80, 0x1010064114c80}, // ha-SD: ha-Arab-SD
+	{0x10158000052e0, 0x1015a02ea52e0}, // hak-TW: hak-Hant-TW
+	{0x1015a02ea0000, 0x1015a02ea52e0}, // hak-Hant: hak-Hant-TW
+	{0x10e521ae38000, 0x10e521ae3b020}, // hnj-Hmng: hnj-Hmng-LA
+	{0x16b00000004c0, 0x16b00641104c0}, // kk-AF: kk-Arab-AF
+	{0x16b0000000dc0, 0x16b0064110dc0}, // kk-CN: kk-Arab-CN
+	{0x16b0000002640, 0x16b0064112640}, // kk-IR: kk-Arab-IR
+	{0x16b00000035c0, 0x16b00641135c0}, // kk-MN: kk-Arab-MN
+	{0x16b0064110000, 0x16b0064110dc0}, // kk-Arab: kk-Arab-CN
+	{0x17500000005a0, 0x17500f32605a0}, // ku-AM: ku-Cyrl-AM
+	{0x1750000000740, 0x17500f3260740}, // ku-AZ: ku-Cyrl-AZ
+	{0x1750000001ca0, 0x17500f3261ca0}, // ku-GE: ku-Cyrl-GE
+	{0x1750000002620, 0x1750064112620}, // ku-IQ: ku-Arab-IQ
+	{0x1750000002640, 0x1750064112640}, // ku-IR: ku-Arab-IR
+	{0x1750000003040, 0x1750064113040}, // ku-LB: ku-Arab-LB
+	{0x17500000051a0, 0x17500f32651a0}, // ku-TM: ku-Cyrl-TM
+	{0x1750064110000, 0x1750064112620}, // ku-Arab: ku-Arab-IQ
+	{0x17500f3260000, 0x17500f32605a0}, // ku-Cyrl: ku-Cyrl-AM
+	{0x175064ba48000, 0x175064ba49ca0}, // ku-Yezi: ku-Yezi-GE
+	{0x1790000000dc0, 0x1790064110dc0}, // ky-CN: ky-Arab-CN
+	{0x1790000005240, 0x1790303475240}, // ky-TR: ky-Latn-TR
+	{0x1790064110000, 0x1790064110dc0}, // ky-Arab: ky-Arab-CN
+	{0x1790303470000, 0x1790303475240}, // ky-Latn: ky-Latn-TR
+	{0x1893312d10000, 0x1893312d125c0}, // lif-Limb: lif-Limb-IN
+	{0x19ad000001ca0, 0x19ad1caf91ca0}, // lzz-GE: lzz-Geor-GE
+	{0x19ad1caf90000, 0x19ad1caf91ca0}, // lzz-Geor: lzz-Geor-GE
+	{0x1a17396f78000, 0x1a17396f79dc0}, // man-Nkoo: man-Nkoo-GN
+	{0x1a5c800004dc0, 0x1a5cb03474dc0}, // mey-SN: mey-Latn-SN
+	{0x1a5cb03470000, 0x1a5cb03474dc0}, // mey-Latn: mey-Latn-SN
+	{0x1ae0000000dc0, 0x1ae035ee38dc0}, // mn-CN: mn-Mong-CN
+	{0x1ae035ee38000, 0x1ae035ee38dc0}, // mn-Mong: mn-Mong-CN
+	{0x1b30000000c60, 0x1b30064110c60}, // ms-CC: ms-Arab-CC
+	{0x1c170000035e0, 0x1c17202ea35e0}, // nan-MO: nan-Hant-MO
+	{0x1c170000052e0, 0x1c17202ea52e0}, // nan-TW: nan-Hant-TW
+	{0x1c17202ea0000, 0x1c17202ea52e0}, // nan-Hant: nan-Hant-TW
+	{0x2010000004160, 0x2010064114160}, // pa-PK: pa-Arab-PK
+	{0x2010064110000, 0x2010064114160}, // pa-Arab: pa-Arab-PK
+	{0x2016410c80000, 0x2016410c80dc0}, // pal-Phlp: pal-Phlp-CN
+	{0x20900000025c0, 0x209010b60a5c0}, // pi-IN: pi-Deva-IN
+	{0x2090000003160, 0x20904d2e43160}, // pi-LK: pi-Sinh-LK
+	{0x20900000035a0, 0x2090372d935a0}, // pi-MM: pi-Mymr-MM
+	{0x2090000005100, 0x209051014d100}, // pi-TH: pi-Thai-TH
+	{0x209010b608000, 0x209010b60a5c0}, // pi-Deva: pi-Deva-IN
+	{0x2090372d90000, 0x2090372d935a0}, // pi-Mymr: pi-Mymr-MM
+	{0x20904d2e40000, 0x20904d2e43160}, // pi-Sinh: pi-Sinh-LK
+	{0x2090510148000, 0x209051014d100}, // pi-Thai: pi-Thai-TH
+	{0x20ea000004aa0, 0x20ea0f3264aa0}, // pnt-RU: pnt-Cyrl-RU
+	{0x20ea000005240, 0x20ea303475240}, // pnt-TR: pnt-Latn-TR
+	{0x20ea0f3260000, 0x20ea0f3264aa0}, // pnt-Cyrl: pnt-Cyrl-RU
+	{0x20ea303470000, 0x20ea303475240}, // pnt-Latn: pnt-Latn-TR
+	{0x26400000025c0, 0x264010b60a5c0}, // sd-IN: sd-Deva-IN
+	{0x264010b608000, 0x264010b60a5c0}, // sd-Deva: sd-Deva-IN
+	{0x26402d0f50000, 0x26402d0f525c0}, // sd-Khoj: sd-Khoj-IN
+	{0x26404d2e20000, 0x26404d2e225c0}, // sd-Sind: sd-Sind-IN
+	{0x27200000034a0, 0x27203034734a0}, // sr-ME: sr-Latn-ME
+	{0x27200000049e0, 0x27203034749e0}, // sr-RO: sr-Latn-RO
+	{0x2720000005240, 0x2720303475240}, // sr-TR: sr-Latn-TR
+	{0x274a800000dc0, 0x274ad02c28dc0}, // stu-CN: stu-Tale-CN
+	{0x274ad02c28000, 0x274ad02c28dc0}, // stu-Tale: stu-Tale-CN
+	{0x2870000004160, 0x2870064114160}, // tg-PK: tg-Arab-PK
+	{0x2870064110000, 0x2870064114160}, // tg-Arab: tg-Arab-PK
+	{0x2a70000002f40, 0x2a700f3262f40}, // ug-KZ: ug-Cyrl-KZ
+	{0x2a700000035c0, 0x2a700f32635c0}, // ug-MN: ug-Cyrl-MN
+	{0x2a700f3260000, 0x2a700f3262f40}, // ug-Cyrl: ug-Cyrl-KZ
+	{0x2ae9000003a00, 0x2ae910b60ba00}, // unr-NP: unr-Deva-NP
+	{0x2ae910b608000, 0x2ae910b60ba00}, // unr-Deva: unr-Deva-NP
+	{0x2ba00000004c0, 0x2ba00641104c0}, // uz-AF: uz-Arab-AF
+	{0x2ba0000000dc0, 0x2ba00f3260dc0}, // uz-CN: uz-Cyrl-CN
+	{0x2ba0064110000, 0x2ba00641104c0}, // uz-Arab: uz-Arab-AF
+	{0x3352800000dc0, 0x3352a02e98dc0}, // yue-CN: yue-Hans-CN
+	{0x3352a02e98000, 0x3352a02e98dc0}, // yue-Hans: yue-Hans-CN
+	{0x34800000006a0, 0x3480202ea06a0}, // zh-AU: zh-Hant-AU
+	{0x34800000009c0, 0x3480202ea09c0}, // zh-BN: zh-Hant-BN
+	{0x3480000001c40, 0x3480202ea1c40}, // zh-GB: zh-Hant-GB
+	{0x3480000001cc0, 0x3480202ea1cc0}, // zh-GF: zh-Hant-GF
+	{0x3480000002160, 0x3480202ea2160}, // zh-HK: zh-Hant-HK
+	{0x3480000002480, 0x3480202ea2480}, // zh-ID: zh-Hant-ID
+	{0x34800000035e0, 0x3480202ea35e0}, // zh-MO: zh-Hant-MO
+	{0x3480000004020, 0x3480202ea4020}, // zh-PA: zh-Hant-PA
+	{0x34800000040c0, 0x3480202ea40c0}, // zh-PF: zh-Hant-PF
+	{0x3480000004100, 0x3480202ea4100}, // zh-PH: zh-Hant-PH
+	{0x3480000004e40, 0x3480202ea4e40}, // zh-SR: zh-Hant-SR
+	{0x3480000005100, 0x3480202ea5100}, // zh-TH: zh-Hant-TH
+	{0x34800000052e0, 0x3480202ea52e0}, // zh-TW: zh-Hant-TW
+	{0x3480000005660, 0x3480202ea5660}, // zh-US: zh-Hant-US
+	{0x34800000059c0, 0x3480202ea59c0}, // zh-VN: zh-Hant-VN
+	{0x348009f078000, 0x348009f07d2e0}, // zh-Bopo: zh-Bopo-TW
+	{0x3480202e10000, 0x3480202e152e0}, // zh-Hanb: zh-Hanb-TW
+	{0x3480202ea0000, 0x3480202ea52e0}, // zh-Hant: zh-Hant-TW
+}
+
 // rightToLeftScripts holds the scripts written from right to left.
 var rightToLeftScripts = codeSet{width: 4, upper: 1, codes: "" +
 	"AdlmArabAranArmiAvstChrsCprtElymGaraHatrHebrHungKharLydiMandManiMendMercMeroNarb" +
 	"NbatNkooOrkhOugrPalmPhliPhlpPhnxPrtiRohgSamrSarbSidtSogdSogoSyrcSyreSyrjSyrnThaa" +
 	"Yezi"}
+
+// scriptCodes finds the scripts by their slots k, each in the entry
+// k*scriptHash>>(32-scriptBits): k<<12 | rightToLeft | the index in scripts.
+const (
+	scriptHash = 0x9e49327b
+	scriptBits = 11
+)
+
+var scriptCodes = [1 << scriptBits]uint32{
+	4: 0x55643046, 7: 0x1a0b2018, 14: 0x3be8802d, 35: 0x216c101f,
+	36: 0x1067300a, 42: 0x884520b2, 44: 0x72def873, 58: 0x3b02702a,
+	59: 0xd4f250f2, 66: 0xa56870e5, 68: 0xa072f0d9, 70: 0x506c1044,
+	100: 0x82190883, 104: 0x7b82f077, 106: 0x8842808e, 113: 0xda74807,
+	115: 0xc9ae006, 127: 0x704ed06e, 152: 0x8844a0aa, 157: 0x806a307e,
+	160: 0x5a1b204b, 184: 0x8843509b, 190: 0xd36880f1, 194: 0x625c1059,
+	195: 0x38641828, 212: 0xa15950da, 229: 0x884570b7, 239: 0xa3e8f0e4,
+	253: 0xb26880e8, 260: 0x9d02001, 261: 0x884420a2, 275: 0x14829011,
+	276: 0x455c7841, 285: 0x9a2440c2, 287: 0x9a5c40c5, 293: 0x8842d093,
+	301: 0x986b20be, 305: 0x6d0a906b, 317: 0x7c968878, 333: 0xa19c70db,
+	338: 0x80eae07f, 339: 0x8844f0af, 347: 0x405c2033, 359: 0x9a4948c4,
+	367: 0x23cf2021, 371: 0x8843a0a0, 382: 0x6856105f, 384: 0x6b32d067,
+	385: 0x8058d87d, 399: 0x3d552030, 403: 0x8842508b, 407: 0x13e0f00f,
+	411: 0x9e6458cf, 415: 0xa24540df, 424: 0x405cf036, 425: 0xc822803,
+	426: 0x4145283a, 448: 0x3c82e02e, 449: 0x884470a7, 480: 0x432b703c,
+	481: 0x88432098, 500: 0x115c700c, 526: 0xd67390f5, 527: 0x884540b4,
+	534: 0x405c7034, 544: 0x6bdc7069, 562: 0x2242b020, 572: 0x1e65301e,
+	573: 0x154e9012, 579: 0x9a4840c3, 591: 0x8842a090, 595: 0x9be410c9,
+	598: 0x9e64a8d0, 608: 0x9942c0bf, 612: 0x405d4038, 616: 0x7cce507a,
+	621: 0x9bcef8c8, 622: 0xa3d930e3, 633: 0x5d109051, 636: 0x8844c0ac,
+	668: 0x8843709d, 672: 0x61603057, 685: 0x10589008, 687: 0x3d655032,
+	697: 0x5a69304d, 700: 0x88422088, 710: 0x585c1048, 723: 0x69486063,
+	727: 0xa26480e0, 732: 0x5b88104e, 746: 0x884440a4, 747: 0x586e9049,
+	757: 0x60687055, 769: 0x9d5d50cc, 778: 0x8842f095, 780: 0x74d15074,
+	786: 0x3bdcd02c, 787: 0x44974040, 793: 0x605ef053, 798: 0x6267505b,
+	807: 0x6850a05e, 816: 0x2b32d826, 817: 0x685c4860, 819: 0xa3c920e2,
+	824: 0x884510b1, 826: 0x2560c023, 878: 0x6c9ef06a, 888: 0x8842708d,
+	894: 0xc4eb80ec, 908: 0x84a89886, 909: 0xa05c70d7, 915: 0x9bf2f0ca,
+	933: 0x884490a9, 956: 0x4d02c042, 965: 0x8843409a, 966: 0xa20290de,
+	977: 0x8164d080, 990: 0x6648985d, 1004: 0x685c9861, 1006: 0xa9c320e6,
+	1011: 0x884560b6, 1019: 0x405c9035, 1020: 0x69643865, 1028: 0x9bce48c7,
+	1038: 0x3c8ab02f, 1043: 0x884410a1, 1056: 0x14828010, 1068: 0x5c829050,
+	1075: 0x8842c092, 1076: 0xa20218dd, 1083: 0xa05950d5, 1084: 0x9a0370c1,
+	1087: 0xa3a610e1, 1096: 0x29f30024, 1105: 0x105b5009, 1106: 0x929c70b9,
+	1110: 0x7cda107b, 1114: 0x93d078ba, 1121: 0x8844e0ae, 1126: 0x435d003e,
+	1153: 0x8843909f, 1160: 0x821d8884, 1172: 0xa1ed002, 1185: 0x8842408a,
+	1217: 0x6d59406c, 1230: 0x99dd70c0, 1231: 0x884460a6, 1238: 0x1c25481c,
+	1256: 0x9a5c80c6, 1263: 0x88431097, 1267: 0x505af043, 1270: 0x1856d014,
+	1282: 0x7d4f287c, 1284: 0xc82e804, 1298: 0x24e54022, 1302: 0xa05850d4,
+	1308: 0x884530b3, 1311: 0x918d800, 1321: 0x6bc89068, 1326: 0x18649016,
+	1329: 0x5a03284a, 1370: 0x9e58f0cd, 1372: 0x8842908f, 1378: 0xb86410e9,
+	1380: 0x3bdc702b, 1387: 0xc97498ed, 1393: 0x405d3037, 1408: 0x185d3015,
+	1418: 0x8844b0ab, 1428: 0x6646905c, 1429: 0x6068e056, 1440: 0x5a1ea04c,
+	1450: 0x8843609c, 1453: 0xd63180f4, 1461: 0x625c205a, 1469: 0x2d109027,
+	1471: 0x6e5b206d, 1476: 0x82189882, 1478: 0x58589047, 1482: 0x88421087,
+	1489: 0x5402e045, 1496: 0x884580b8, 1504: 0xa1d870dc, 1510: 0x1217300e,
+	1528: 0x884430a3, 1535: 0xa05ac0d6, 1539: 0x60686054, 1555: 0xb8d0f0ea,
+	1560: 0x8842e094, 1567: 0x9e64e8d1, 1572: 0xa06d40d8, 1574: 0x1164600d,
+	1575: 0x1a02d017, 1590: 0x40692839, 1605: 0x884500b0, 1616: 0x716e1072,
+	1633: 0x3d568031, 1645: 0xd25c80f0, 1648: 0xd6b5a0f6, 1655: 0x79c2d075,
+	1669: 0x8842608c, 1678: 0x70834871, 1688: 0x395f2029, 1694: 0x7cb21079,
+	1713: 0x1a253819, 1715: 0x884480a8, 1722: 0x82027081, 1728: 0x4264103b,
+	1745: 0xa04e20d2, 1747: 0x88433099, 1755: 0x1068b00b, 1763: 0x985b28bc,
+	1765: 0x7b06b076, 1770: 0x9d5c40cb, 1779: 0xc40af0eb, 1793: 0x884550b5,
+	1819: 0xa05720d3, 1821: 0x1be1401a, 1832: 0xca5290ee, 1836: 0x986428bd,
+	1851: 0x70642870, 1857: 0x8842b091, 1858: 0x2b041025, 1880: 0x6964f866,
+	1881: 0x83244085, 1889: 0x955d20bb, 1891: 0x68643062, 1899: 0x625a2058,
+	1903: 0x8844d0ad, 1915: 0x43a8c03f, 1933: 0xd05c20ef, 1935: 0x8843809e,
+	1936: 0x605c1052, 1943: 0xb05290e7, 1948: 0x1e64c01d, 1967: 0x88423089,
+	1974: 0x9e6438ce, 1975: 0xc9a9805, 1978: 0x1c1ae01b, 1994: 0x695c4864,
+	1995: 0x15504013, 1996: 0x5be4504f, 1997: 0xd4f2d0f3, 2012: 0x884450a5,
+	2018: 0x435c703d, 2043: 0x705c406f, 2044: 0x88430096,
+}
 
 // The distances of the default matching rules *, *_* and *_*_*.
 const (
@@ -10445,6 +12499,60 @@ var scriptRules = []scriptRule{
 	{"zh", "Latn", "zh", "Hans", 20},
 }
 
+// packedScriptRules holds scriptRules packed, sorted by comparePairs.
+var packedScriptRules = [...]packedScriptRule{
+	{0x2d0168848000, 0xae0303470000, 10},   // am-Ethi: en-Latn
+	{0x320303470000, 0x320064110000, 20},   // ar-Latn: ar-Arab
+	{0x3a0303470000, 0x25500f3260000, 10},  // az-Latn: ru-Cyrl
+	{0x4e008ae38000, 0xae0303470000, 10},   // bn-Beng: en-Latn
+	{0x4e0303470000, 0x4e008ae38000, 20},   // bn-Latn: bn-Beng
+	{0x4f05122a0000, 0x3480202e98000, 10},  // bo-Tibt: zh-Hans
+	{0xf50303470000, 0xf501eaa90000, 20},   // gu-Latn: gu-Gujr
+	{0x1090303470000, 0x109010b608000, 20}, // hi-Latn: hi-Deva
+	{0x1190064d70000, 0x25500f3260000, 10}, // hy-Armn: ru-Cyrl
+	{0x1410202e48000, 0x14102a0170000, 5},  // ja-Hani: ja-Jpan
+	{0x1410213208000, 0x1410224ba0000, 5},  // ja-Hira: ja-Hrkt
+	{0x1410213208000, 0x14102a0170000, 5},  // ja-Hira: ja-Jpan
+	{0x1410224ba0000, 0x14102a0170000, 5},  // ja-Hrkt: ja-Jpan
+	{0x14102c2e08000, 0x1410224ba0000, 5},  // ja-Kana: ja-Hrkt
+	{0x14102c2e08000, 0x14102a0170000, 5},  // ja-Kana: ja-Jpan
+	{0x1410303470000, 0x14102a0170000, 5},  // ja-Latn: ja-Jpan
+	{0x16101caf90000, 0xae0303470000, 10},  // ka-Geor: en-Latn
+	{0x16d02d0d90000, 0xae0303470000, 10},  // km-Khmr: en-Latn
+	{0x16e02dc408000, 0xae0303470000, 10},  // kn-Knda: en-Latn
+	{0x16e0303470000, 0x16e02dc408000, 20}, // kn-Latn: kn-Knda
+	{0x16f0202e38000, 0x16f02df228000, 5},  // ko-Hang: ko-Kore
+	{0x16f0202e48000, 0x16f02df228000, 5},  // ko-Hani: ko-Kore
+	{0x16f0282d78000, 0x16f0202e38000, 5},  // ko-Jamo: ko-Hang
+	{0x16f0282d78000, 0x16f02df228000, 5},  // ko-Jamo: ko-Kore
+	{0x18f0302f78000, 0xae0303470000, 10},  // lo-Laoo: en-Latn
+	{0x1ac0303470000, 0x1ac0359968000, 20}, // ml-Latn: ml-Mlym
+	{0x1ac0359968000, 0xae0303470000, 10},  // ml-Mlym: en-Latn
+	{0x1b20303470000, 0x1b2010b608000, 20}, // mr-Latn: mr-Deva
+	{0x1b90372d90000, 0xae0303470000, 10},  // my-Mymr: en-Latn
+	{0x1c5010b608000, 0xae0303470000, 10},  // ne-Deva: en-Latn
+	{0x1f203e5908000, 0xae0303470000, 10},  // or-Orya: en-Latn
+	{0x20101eb2a8000, 0xae0303470000, 10},  // pa-Guru: en-Latn
+	{0x2130064110000, 0xae0303470000, 10},  // ps-Arab: en-Latn
+	{0x2640064110000, 0xae0303470000, 10},  // sd-Arab: en-Latn
+	{0x26904d2e40000, 0xae0303470000, 10},  // si-Sinh: en-Latn
+	{0x27200f3260000, 0x2720303470000, 5},  // sr-Cyrl: sr-Latn
+	{0x2720303470000, 0x27200f3260000, 5},  // sr-Latn: sr-Cyrl
+	{0x2810303470000, 0x2810502d60000, 20}, // ta-Latn: ta-Taml
+	{0x2810502d60000, 0xae0303470000, 10},  // ta-Taml: en-Latn
+	{0x2850303470000, 0x285050aca8000, 20}, // te-Latn: te-Telu
+	{0x285050aca8000, 0xae0303470000, 10},  // te-Telu: en-Latn
+	{0x2890168848000, 0xae0303470000, 10},  // ti-Ethi: en-Latn
+	{0x28b0303470000, 0x25500f3260000, 10}, // tk-Latn: ru-Cyrl
+	{0x2b20064110000, 0xae0303470000, 10},  // ur-Arab: en-Latn
+	{0x2ba0303470000, 0x25500f3260000, 10}, // uz-Latn: ru-Cyrl
+	{0x329020a290000, 0xae0303470000, 10},  // yi-Hebr: en-Latn
+	{0x3410303470000, 0x3480202e98000, 10}, // za-Latn: zh-Hans
+	{0x3480202e48000, 0x3480202e98000, 20}, // zh-Hani: zh-Hans
+	{0x3480202e48000, 0x3480202ea0000, 20}, // zh-Hani: zh-Hant
+	{0x3480303470000, 0x3480202e98000, 20}, // zh-Latn: zh-Hans
+}
+
 // regionRules holds the matching rules for regions in order,
 // without the default.
 var regionRules = []regionRule{
@@ -10526,6 +12634,90 @@ var regionRules = []regionRule{
 	{
 		desired:   regionSubtags{"zh", "Hant", 0b11111111},
 		supported: regionSubtags{"zh", "Hant", 0b11111111},
+		distance:  5,
+	},
+}
+
+// packedRegionRules holds regionRules packed, in their order.
+var packedRegionRules = [...]packedRegionRule{
+	{
+		desired:   packedRegionSubtags{0x320000000000, languageMask | longLanguage, 0b00100000},
+		supported: packedRegionSubtags{0x320000000000, languageMask | longLanguage, 0b00100000},
+		distance:  4,
+	},
+	{
+		desired:   packedRegionSubtags{0x320000000000, languageMask | longLanguage, 0b11011110},
+		supported: packedRegionSubtags{0x320000000000, languageMask | longLanguage, 0b11011110},
+		distance:  4,
+	},
+	{
+		desired:   packedRegionSubtags{0x320000000000, languageMask | longLanguage, 0b11111111},
+		supported: packedRegionSubtags{0x320000000000, languageMask | longLanguage, 0b11111111},
+		distance:  5,
+	},
+	{
+		desired:   packedRegionSubtags{0xae0000000000, languageMask | longLanguage, 0b00011000},
+		supported: packedRegionSubtags{0xae0000000000, languageMask | longLanguage, 0b00011000},
+		distance:  4,
+	},
+	{
+		desired:   packedRegionSubtags{0xae0000000000, languageMask | longLanguage, 0b11100110},
+		supported: packedRegionSubtags{0xae0000000000, languageMask | longLanguage, 0b01000000},
+		distance:  3,
+	},
+	{
+		desired:   packedRegionSubtags{0xae0000000000, languageMask | longLanguage, 0b11100110},
+		supported: packedRegionSubtags{0xae0000000000, languageMask | longLanguage, 0b11100110},
+		distance:  4,
+	},
+	{
+		desired:   packedRegionSubtags{0xae0000000000, languageMask | longLanguage, 0b11111111},
+		supported: packedRegionSubtags{0xae0000000000, languageMask | longLanguage, 0b11111111},
+		distance:  5,
+	},
+	{
+		desired:   packedRegionSubtags{0xb30000000000, languageMask | longLanguage, 0b00010100},
+		supported: packedRegionSubtags{0xb30000000000, languageMask | longLanguage, 0b00010100},
+		distance:  4,
+	},
+	{
+		desired:   packedRegionSubtags{0xb30000000000, languageMask | longLanguage, 0b11101010},
+		supported: packedRegionSubtags{0xb30000000000, languageMask | longLanguage, 0b11101010},
+		distance:  4,
+	},
+	{
+		desired:   packedRegionSubtags{0xb30000000000, languageMask | longLanguage, 0b11111111},
+		supported: packedRegionSubtags{0xb30000000000, languageMask | longLanguage, 0b11111111},
+		distance:  5,
+	},
+	{
+		desired:   packedRegionSubtags{0x2140000000000, languageMask | longLanguage, 0b00010100},
+		supported: packedRegionSubtags{0x2140000000000, languageMask | longLanguage, 0b00010100},
+		distance:  4,
+	},
+	{
+		desired:   packedRegionSubtags{0x2140000000000, languageMask | longLanguage, 0b11101010},
+		supported: packedRegionSubtags{0x2140000000000, languageMask | longLanguage, 0b11101010},
+		distance:  4,
+	},
+	{
+		desired:   packedRegionSubtags{0x2140000000000, languageMask | longLanguage, 0b11111111},
+		supported: packedRegionSubtags{0x2140000000000, languageMask | longLanguage, 0b11111111},
+		distance:  5,
+	},
+	{
+		desired:   packedRegionSubtags{0x3480202ea0000, languageMask | longLanguage | scriptMask, 0b10000000},
+		supported: packedRegionSubtags{0x3480202ea0000, languageMask | longLanguage | scriptMask, 0b10000000},
+		distance:  4,
+	},
+	{
+		desired:   packedRegionSubtags{0x3480202ea0000, languageMask | longLanguage | scriptMask, 0b01111110},
+		supported: packedRegionSubtags{0x3480202ea0000, languageMask | longLanguage | scriptMask, 0b01111110},
+		distance:  4,
+	},
+	{
+		desired:   packedRegionSubtags{0x3480202ea0000, languageMask | longLanguage | scriptMask, 0b11111111},
+		supported: packedRegionSubtags{0x3480202ea0000, languageMask | longLanguage | scriptMask, 0b11111111},
 		distance:  5,
 	},
 }
@@ -10636,6 +12828,233 @@ var regionPartitions = []regionPartition{
 	{"YE", 0b00000010}, {"YT", 0b00000010}, {"YU", 0b00000010},
 	{"ZA", 0b00000010}, {"ZM", 0b00000010}, {"ZR", 0b00000010},
 	{"ZW", 0b00000010},
+}
+
+// partitionRegions ranks the slots of the regions of regionPartitions,
+// and packedPartitions holds their partitions in the order of their ranks.
+var partitionRegions = slotIndex{
+	bits: [512]uint64{
+		0x11: 0x100000000, 0x12: 0x100000001, 0x13: 0x100000001, 0x14: 0x100000000,
+		0x16: 0x100000001, 0x17: 0x100000001, 0x18: 0x100000000, 0x19: 0x100000001,
+		0x1a: 0x100000001, 0x1b: 0x100000000, 0x1c: 0x1, 0x1d: 0x1,
+		0x20: 0x100000000, 0x21: 0x1, 0x22: 0x100000001, 0x23: 0x100000001,
+		0x24: 0x100000001, 0x25: 0x1, 0x26: 0x100000001, 0x27: 0x100000001,
+		0x28: 0x100000000, 0x29: 0x100000001, 0x2a: 0x100000001, 0x2b: 0x100000001,
+		0x2c: 0x100000000, 0x2d: 0x1, 0x30: 0x100000000, 0x31: 0x100000000,
+		0x32: 0x1, 0x33: 0x100000001, 0x34: 0x100000001, 0x35: 0x100000000,
+		0x36: 0x100000001, 0x37: 0x100000001, 0x38: 0x100000001, 0x39: 0x100000001,
+		0x3a: 0x100000000, 0x3b: 0x100000001, 0x3c: 0x100000001, 0x3d: 0x1,
+		0x42: 0x100000001, 0x43: 0x100000000, 0x45: 0x100000001, 0x46: 0x100000000,
+		0x47: 0x100000000, 0x4d: 0x1, 0x50: 0x100000000, 0x51: 0x100000000,
+		0x52: 0x100000000, 0x53: 0x100000000, 0x54: 0x1, 0x59: 0x100000001,
+		0x5a: 0x100000001, 0x5d: 0x1, 0x64: 0x100000000, 0x65: 0x100000001,
+		0x66: 0x100000000, 0x67: 0x100000000, 0x69: 0x1, 0x6c: 0x1,
+		0x70: 0x100000000, 0x71: 0x1, 0x72: 0x100000001, 0x73: 0x100000001,
+		0x74: 0x100000001, 0x76: 0x100000001, 0x77: 0x1, 0x78: 0x100000001,
+		0x79: 0x100000001, 0x7a: 0x100000001, 0x7b: 0x100000000, 0x7c: 0x100000000,
+		0x85: 0x100000000, 0x86: 0x100000000, 0x87: 0x1, 0x89: 0x1,
+		0x8a: 0x100000001, 0x91: 0x100000000, 0x92: 0x100000001, 0x96: 0x100000001,
+		0x97: 0x100000001, 0x98: 0x100000000, 0x99: 0x100000001, 0x9a: 0x1,
+		0xa2: 0x100000000, 0xa6: 0x100000000, 0xa7: 0x100000000, 0xa8: 0x1,
+		0xb2: 0x100000000, 0xb3: 0x100000000, 0xb4: 0x100000001, 0xb6: 0x100000000,
+		0xb7: 0x1, 0xb8: 0x1, 0xb9: 0x1, 0xbb: 0x100000000,
+		0xbc: 0x100000000, 0xbd: 0x1, 0xc0: 0x100000000, 0xc1: 0x100000001,
+		0xc4: 0x100000000, 0xc5: 0x100000000, 0xc9: 0x100000001, 0xca: 0x100000001,
+		0xcb: 0x1, 0xcc: 0x100000000, 0xd0: 0x100000000, 0xd1: 0x100000000,
+		0xd2: 0x100000001, 0xd3: 0x100000001, 0xd4: 0x1, 0xd5: 0x100000000,
+		0xd6: 0x100000001, 0xd7: 0x100000001, 0xd8: 0x100000001, 0xd9: 0x100000001,
+		0xda: 0x100000001, 0xdb: 0x100000001, 0xdc: 0x100000001, 0xdd: 0x1,
+		0xe0: 0x100000000, 0xe1: 0x100000000, 0xe2: 0x100000000, 0xe3: 0x100000001,
+		0xe4: 0x100000000, 0xe6: 0x1, 0xe7: 0x100000000, 0xe8: 0x1,
+		0xe9: 0x1, 0xea: 0x100000001, 0xed: 0x1, 0xf6: 0x100000000,
+		0x100: 0x100000000, 0x102: 0x100000000, 0x103: 0x100000001, 0x104: 0x1,
+		0x105: 0x100000000, 0x106: 0x100000001, 0x107: 0x1, 0x108: 0x3ba0000022e0000,
+		0x109: 0x231000102020001, 0x10a: 0x98000000000001, 0x10b: 0x100020000, 0x10c: 0x100000000,
+		0x110: 0x100000000, 0x117: 0x100000000, 0x11a: 0x330001002c0000, 0x122: 0x100000000,
+		0x127: 0x100000000, 0x128: 0x40000, 0x129: 0x100000000, 0x12a: 0x100000000,
+		0x12b: 0x100000000, 0x130: 0x100000000, 0x131: 0x100000001, 0x132: 0x100000001,
+		0x133: 0x100000000, 0x134: 0x100000001, 0x135: 0x100000001, 0x136: 0x100000001,
+		0x137: 0x100000001, 0x139: 0x100000001, 0x13a: 0x100000001, 0x13b: 0x1,
+		0x13c: 0x100000001, 0x13d: 0x1, 0x140: 0x100000000, 0x141: 0x100000000,
+		0x142: 0x1, 0x143: 0x100000001, 0x144: 0x1, 0x145: 0x100000001,
+		0x146: 0x100000001, 0x147: 0x100000001, 0x148: 0x200000000000001, 0x149: 0x1,
+		0x14a: 0x1, 0x14b: 0x100000001, 0x14d: 0x1, 0x150: 0x100000000,
+		0x153: 0x100000000, 0x156: 0x100000000, 0x157: 0x1, 0x159: 0x100000000,
+		0x15c: 0x100000000, 0x15d: 0x1, 0x160: 0x100000000, 0x161: 0x100000000,
+		0x162: 0x100000000, 0x163: 0x100000000, 0x164: 0x100000000, 0x167: 0x1,
+		0x16a: 0x100000000, 0x173: 0x1, 0x179: 0x100000000, 0x185: 0x100000000,
+		0x192: 0x100000001, 0x19a: 0x100000001, 0x1a0: 0x100000000, 0x1a6: 0x100000000,
+		0x1a9: 0x1, 0x1ab: 0x100000000,
+	},
+	ranks: [512]uint16{
+		0x12: 1, 0x13: 3, 0x14: 5, 0x15: 6, 0x16: 6, 0x17: 8, 0x18: 10, 0x19: 11,
+		0x1a: 13, 0x1b: 15, 0x1c: 16, 0x1d: 17, 0x1e: 18, 0x1f: 18, 0x20: 18, 0x21: 19,
+		0x22: 20, 0x23: 22, 0x24: 24, 0x25: 26, 0x26: 27, 0x27: 29, 0x28: 31, 0x29: 32,
+		0x2a: 34, 0x2b: 36, 0x2c: 38, 0x2d: 39, 0x2e: 40, 0x2f: 40, 0x30: 40, 0x31: 41,
+		0x32: 42, 0x33: 43, 0x34: 45, 0x35: 47, 0x36: 48, 0x37: 50, 0x38: 52, 0x39: 54,
+		0x3a: 56, 0x3b: 57, 0x3c: 59, 0x3d: 61, 0x3e: 62, 0x3f: 62, 0x40: 62, 0x41: 62,
+		0x42: 62, 0x43: 64, 0x44: 65, 0x45: 65, 0x46: 67, 0x47: 68, 0x48: 69, 0x49: 69,
+		0x4a: 69, 0x4b: 69, 0x4c: 69, 0x4d: 69, 0x4e: 70, 0x4f: 70, 0x50: 70, 0x51: 71,
+		0x52: 72, 0x53: 73, 0x54: 74, 0x55: 75, 0x56: 75, 0x57: 75, 0x58: 75, 0x59: 75,
+		0x5a: 77, 0x5b: 79, 0x5c: 79, 0x5d: 79, 0x5e: 80, 0x5f: 80, 0x60: 80, 0x61: 80,
+		0x62: 80, 0x63: 80, 0x64: 80, 0x65: 81, 0x66: 83, 0x67: 84, 0x68: 85, 0x69: 85,
+		0x6a: 86, 0x6b: 86, 0x6c: 86, 0x6d: 87, 0x6e: 87, 0x6f: 87, 0x70: 87, 0x71: 88,
+		0x72: 89, 0x73: 91, 0x74: 93, 0x75: 95, 0x76: 95, 0x77: 97, 0x78: 98, 0x79: 100,
+		0x7a: 102, 0x7b: 104, 0x7c: 105, 0x7d: 106, 0x7e: 106, 0x7f: 106, 0x80: 106, 0x81: 106,
+		0x82: 106, 0x83: 106, 0x84: 106, 0x85: 106, 0x86: 107, 0x87: 108, 0x88: 109, 0x89: 109,
+		0x8a: 110, 0x8b: 112, 0x8c: 112, 0x8d: 112, 0x8e: 112, 0x8f: 112, 0x90: 112, 0x91: 112,
+		0x92: 113, 0x93: 115, 0x94: 115, 0x95: 115, 0x96: 115, 0x97: 117, 0x98: 119, 0x99: 120,
+		0x9a: 122, 0x9b: 123, 0x9c: 123, 0x9d: 123, 0x9e: 123, 0x9f: 123, 0xa0: 123, 0xa1: 123,
+		0xa2: 123, 0xa3: 124, 0xa4: 124, 0xa5: 124, 0xa6: 124, 0xa7: 125, 0xa8: 126, 0xa9: 127,
+		0xaa: 127, 0xab: 127, 0xac: 127, 0xad: 127, 0xae: 127, 0xaf: 127, 0xb0: 127, 0xb1: 127,
+		0xb2: 127, 0xb3: 128, 0xb4: 129, 0xb5: 131, 0xb6: 131, 0xb7: 132, 0xb8: 133, 0xb9: 134,
+		0xba: 135, 0xbb: 135, 0xbc: 136, 0xbd: 137, 0xbe: 138, 0xbf: 138, 0xc0: 138, 0xc1: 139,
+		0xc2: 141, 0xc3: 141, 0xc4: 141, 0xc5: 142, 0xc6: 143, 0xc7: 143, 0xc8: 143, 0xc9: 143,
+		0xca: 145, 0xcb: 147, 0xcc: 148, 0xcd: 149, 0xce: 149, 0xcf: 149, 0xd0: 149, 0xd1: 150,
+		0xd2: 151, 0xd3: 153, 0xd4: 155, 0xd5: 156, 0xd6: 157, 0xd7: 159, 0xd8: 161, 0xd9: 163,
+		0xda: 165, 0xdb: 167, 0xdc: 169, 0xdd: 171, 0xde: 172, 0xdf: 172, 0xe0: 172, 0xe1: 173,
+		0xe2: 174, 0xe3: 175, 0xe4: 177, 0xe5: 178, 0xe6: 178, 0xe7: 179, 0xe8: 180, 0xe9: 181,
+		0xea: 182, 0xeb: 184, 0xec: 184, 0xed: 184, 0xee: 185, 0xef: 185, 0xf0: 185, 0xf1: 185,
+		0xf2: 185, 0xf3: 185, 0xf4: 185, 0xf5: 185, 0xf6: 185, 0xf7: 186, 0xf8: 186, 0xf9: 186,
+		0xfa: 186, 0xfb: 186, 0xfc: 186, 0xfd: 186, 0xfe: 186, 0xff: 186, 0x100: 186, 0x101: 187,
+		0x102: 187, 0x103: 188, 0x104: 190, 0x105: 191, 0x106: 192, 0x107: 194, 0x108: 195, 0x109: 207,
+		0x10a: 215, 0x10b: 219, 0x10c: 221, 0x10d: 222, 0x10e: 222, 0x10f: 222, 0x110: 222, 0x111: 223,
+		0x112: 223, 0x113: 223, 0x114: 223, 0x115: 223, 0x116: 223, 0x117: 223, 0x118: 224, 0x119: 224,
+		0x11a: 224, 0x11b: 232, 0x11c: 232, 0x11d: 232, 0x11e: 232, 0x11f: 232, 0x120: 232, 0x121: 232,
+		0x122: 232, 0x123: 233, 0x124: 233, 0x125: 233, 0x126: 233, 0x127: 233, 0x128: 234, 0x129: 235,
+		0x12a: 236, 0x12b: 237, 0x12c: 238, 0x12d: 238, 0x12e: 238, 0x12f: 238, 0x130: 238, 0x131: 239,
+		0x132: 241, 0x133: 243, 0x134: 244, 0x135: 246, 0x136: 248, 0x137: 250, 0x138: 252, 0x139: 252,
+		0x13a: 254, 0x13b: 256, 0x13c: 257, 0x13d: 259, 0x13e: 260, 0x13f: 260, 0x140: 260, 0x141: 261,
+		0x142: 262, 0x143: 263, 0x144: 265, 0x145: 266, 0x146: 268, 0x147: 270, 0x148: 272, 0x149: 274,
+		0x14a: 275, 0x14b: 276, 0x14c: 278, 0x14d: 278, 0x14e: 279, 0x14f: 279, 0x150: 279, 0x151: 280,
+		0x152: 280, 0x153: 280, 0x154: 281, 0x155: 281, 0x156: 281, 0x157: 282, 0x158: 283, 0x159: 283,
+		0x15a: 284, 0x15b: 284, 0x15c: 284, 0x15d: 285, 0x15e: 286, 0x15f: 286, 0x160: 286, 0x161: 287,
+		0x162: 288, 0x163: 289, 0x164: 290, 0x165: 291, 0x166: 291, 0x167: 291, 0x168: 292, 0x169: 292,
+		0x16a: 292, 0x16b: 293, 0x16c: 293, 0x16d: 293, 0x16e: 293, 0x16f: 293, 0x170: 293, 0x171: 293,
+		0x172: 293, 0x173: 293, 0x174: 294, 0x175: 294, 0x176: 294, 0x177: 294, 0x178: 294, 0x179: 294,
+		0x17a: 295, 0x17b: 295, 0x17c: 295, 0x17d: 295, 0x17e: 295, 0x17f: 295, 0x180: 295, 0x181: 295,
+		0x182: 295, 0x183: 295, 0x184: 295, 0x185: 295, 0x186: 296, 0x187: 296, 0x188: 296, 0x189: 296,
+		0x18a: 296, 0x18b: 296, 0x18c: 296, 0x18d: 296, 0x18e: 296, 0x18f: 296, 0x190: 296, 0x191: 296,
+		0x192: 296, 0x193: 298, 0x194: 298, 0x195: 298, 0x196: 298, 0x197: 298, 0x198: 298, 0x199: 298,
+		0x19a: 298, 0x19b: 300, 0x19c: 300, 0x19d: 300, 0x19e: 300, 0x19f: 300, 0x1a0: 300, 0x1a1: 301,
+		0x1a2: 301, 0x1a3: 301, 0x1a4: 301, 0x1a5: 301, 0x1a6: 301, 0x1a7: 302, 0x1a8: 302, 0x1a9: 302,
+		0x1aa: 303, 0x1ab: 303, 0x1ac: 304, 0x1ad: 304, 0x1ae: 304, 0x1af: 304, 0x1b0: 304, 0x1b1: 304,
+		0x1b2: 304, 0x1b3: 304, 0x1b4: 304, 0x1b5: 304, 0x1b6: 304, 0x1b7: 304, 0x1b8: 304, 0x1b9: 304,
+		0x1ba: 304, 0x1bb: 304, 0x1bc: 304, 0x1bd: 304, 0x1be: 304, 0x1bf: 304, 0x1c0: 304, 0x1c1: 304,
+		0x1c2: 304, 0x1c3: 304, 0x1c4: 304, 0x1c5: 304, 0x1c6: 304, 0x1c7: 304, 0x1c8: 304, 0x1c9: 304,
+		0x1ca: 304, 0x1cb: 304, 0x1cc: 304, 0x1cd: 304, 0x1ce: 304, 0x1cf: 304, 0x1d0: 304, 0x1d1: 304,
+		0x1d2: 304, 0x1d3: 304, 0x1d4: 304, 0x1d5: 304, 0x1d6: 304, 0x1d7: 304, 0x1d8: 304, 0x1d9: 304,
+		0x1da: 304, 0x1db: 304, 0x1dc: 304, 0x1dd: 304, 0x1de: 304, 0x1df: 304, 0x1e0: 304, 0x1e1: 304,
+		0x1e2: 304, 0x1e3: 304, 0x1e4: 304, 0x1e5: 304, 0x1e6: 304, 0x1e7: 304, 0x1e8: 304, 0x1e9: 304,
+		0x1ea: 304, 0x1eb: 304, 0x1ec: 304, 0x1ed: 304, 0x1ee: 304, 0x1ef: 304, 0x1f0: 304, 0x1f1: 304,
+		0x1f2: 304, 0x1f3: 304, 0x1f4: 304, 0x1f5: 304, 0x1f6: 304, 0x1f7: 304, 0x1f8: 304, 0x1f9: 304,
+		0x1fa: 304, 0x1fb: 304, 0x1fc: 304, 0x1fd: 304, 0x1fe: 304, 0x1ff: 304,
+	},
+}
+
+var packedPartitions = [...]uint64{
+	0b00000010, 0b00000010, 0b00000010, // AC, AD, AE
+	0b00000010, 0b00000100, 0b00000100, // AF, AG, AI
+	0b00000010, 0b00000010, 0b00000100, // AL, AM, AN
+	0b00000010, 0b00000010, 0b00000100, // AO, AQ, AR
+	0b00001000, 0b00000010, 0b00000010, // AS, AT, AU
+	0b00000100, 0b00000010, 0b00000010, // AW, AX, AZ
+	0b00000010, 0b00000100, 0b00000010, // BA, BB, BD
+	0b00000010, 0b00000010, 0b00000010, // BE, BF, BG
+	0b00000010, 0b00000010, 0b00000010, // BH, BI, BJ
+	0b00000100, 0b00000100, 0b00000010, // BL, BM, BN
+	0b00000100, 0b00000100, 0b00000100, // BO, BQ, BR
+	0b00000100, 0b00000010, 0b00000010, // BS, BT, BU
+	0b00000100, 0b00000010, 0b00000010, // BV, BW, BY
+	0b00000100, 0b00010000, 0b00000010, // BZ, CA, CC
+	0b00000010, 0b00000010, 0b00000010, // CD, CF, CG
+	0b00000010, 0b00000010, 0b00000010, // CH, CI, CK
+	0b00000100, 0b00000010, 0b00000010, // CL, CM, CN
+	0b00000100, 0b00000010, 0b00000010, // CO, CP, CQ
+	0b00000100, 0b00000010, 0b00000100, // CR, CS, CU
+	0b00000010, 0b00000100, 0b00000010, // CV, CW, CX
+	0b00000010, 0b00000010, 0b00000010, // CY, CZ, DD
+	0b00000010, 0b00000010, 0b00000010, // DE, DG, DJ
+	0b00000010, 0b00000100, 0b00000100, // DK, DM, DO
+	0b00100000, 0b00000010, 0b00000100, // DZ, EA, EC
+	0b00000010, 0b00000010, 0b00100000, // EE, EG, EH
+	0b00000010, 0b00000010, 0b00000010, // ER, ES, ET
+	0b00000010, 0b00000010, 0b00000010, // EU, EZ, FI
+	0b00000010, 0b00000100, 0b00000010, // FJ, FK, FM
+	0b00000010, 0b00000010, 0b00000010, // FO, FR, FX
+	0b00000010, 0b01000000, 0b00000100, // GA, GB, GD
+	0b00000010, 0b00000100, 0b00000010, // GE, GF, GG
+	0b00000010, 0b00000010, 0b00000100, // GH, GI, GL
+	0b00000010, 0b00000010, 0b00000100, // GM, GN, GP
+	0b00000010, 0b00000010, 0b00000100, // GQ, GR, GS
+	0b00000100, 0b00001000, 0b00000010, // GT, GU, GW
+	0b00000100, 0b10000000, 0b00000010, // GY, HK, HM
+	0b00000100, 0b00000010, 0b00000100, // HN, HR, HT
+	0b00000010, 0b00000010, 0b00000010, // HU, IC, ID
+	0b00000010, 0b00000010, 0b00000010, // IE, IL, IM
+	0b00000010, 0b00000010, 0b00000010, // IN, IO, IQ
+	0b00000010, 0b00000010, 0b00000010, // IR, IS, IT
+	0b00000010, 0b00000100, 0b00000010, // JE, JM, JO
+	0b00000010, 0b00000010, 0b00000010, // JP, KE, KG
+	0b00000010, 0b00000010, 0b00000010, // KH, KI, KM
+	0b00000100, 0b00000010, 0b00000010, // KN, KP, KR
+	0b00000010, 0b00000100, 0b00000010, // KW, KY, KZ
+	0b00000010, 0b00000010, 0b00000100, // LA, LB, LC
+	0b00000010, 0b00000010, 0b00000010, // LI, LK, LR
+	0b00000010, 0b00000010, 0b00000010, // LS, LT, LU
+	0b00000010, 0b00100000, 0b00100000, // LV, LY, MA
+	0b00000010, 0b00000010, 0b00000010, // MC, MD, ME
+	0b00000100, 0b00000010, 0b00001000, // MF, MG, MH
+	0b00000010, 0b00000010, 0b00000010, // MK, ML, MM
+	0b00000010, 0b10000000, 0b00001000, // MN, MO, MP
+	0b00000100, 0b00100000, 0b00000100, // MQ, MR, MS
+	0b00000010, 0b00000010, 0b00000010, // MT, MU, MV
+	0b00000010, 0b00000100, 0b00000010, // MW, MX, MY
+	0b00000010, 0b00000010, 0b00000010, // MZ, NA, NC
+	0b00000010, 0b00000010, 0b00000010, // NE, NF, NG
+	0b00000100, 0b00000010, 0b00000010, // NI, NL, NO
+	0b00000010, 0b00000010, 0b00000010, // NP, NR, NT
+	0b00000010, 0b00000010, 0b00000010, // NU, NZ, OM
+	0b00000100, 0b00000100, 0b00000010, // PA, PE, PF
+	0b00000010, 0b00001000, 0b00000010, // PG, PH, PK
+	0b00000010, 0b00000100, 0b00000010, // PL, PM, PN
+	0b11111110, 0b00100010, 0b00010100, // 001, 002, 003
+	0b00000100, 0b00001010, 0b00100010, // 005, 009, 011
+	0b00000100, 0b00000010, 0b00100010, // 013, 014, 015
+	0b00000010, 0b00000010, 0b00010100, // 017, 018, 019
+	0b00010000, 0b00010100, 0b00010100, // PR, 021, 029
+	0b00000010, 0b10000010, 0b00000010, // PS, 030, 034
+	0b00001010, 0b00000010, 0b00000010, // 035, 039, PT
+	0b00000010, 0b00000010, 0b00001010, // 053, 054, 057
+	0b00001010, 0b00000010, 0b00000100, // 061, PW, PY
+	0b00000010, 0b00000010, 0b10001010, // QA, QO, 142
+	0b00000010, 0b00000010, 0b00000010, // 143, 145, QU
+	0b01000010, 0b00000010, 0b01000010, // 150, 151, 154
+	0b00000010, 0b00000010, 0b00000010, // 155, RE, RO
+	0b00100010, 0b00000010, 0b00000010, // 202, RS, RU
+	0b00000010, 0b00000010, 0b00000010, // RW, SA, SB
+	0b00000010, 0b00000010, 0b00000010, // SC, SD, SE
+	0b00000010, 0b00000010, 0b00000010, // SG, SH, SI
+	0b00000010, 0b00000010, 0b00000010, // SJ, SK, SL
+	0b00000010, 0b00000010, 0b00000010, // SM, SN, SO
+	0b00000100, 0b00000010, 0b00000010, // SR, SS, ST
+	0b00000010, 0b00000100, 0b00000100, // SU, SV, SX
+	0b00000010, 0b00000010, 0b00000010, // SY, SZ, TA
+	0b00000100, 0b00000010, 0b00000010, // TC, TD, TF
+	0b00000010, 0b00000010, 0b00000010, // TG, TH, TJ
+	0b00000010, 0b00000010, 0b00000010, // TK, TL, TM
+	0b00100000, 0b00000010, 0b00000010, // TN, TO, TP
+	0b00010100, 0b00000010, 0b00000100, // 419, TR, TT
+	0b00000010, 0b00000010, 0b00000010, // TV, TW, TZ
+	0b00000010, 0b00000010, 0b00001000, // UA, UG, UM
+	0b01111110, 0b00010000, 0b00000100, // UN, US, UY
+	0b00000010, 0b00000010, 0b00000100, // UZ, VA, VC
+	0b00000100, 0b00000100, 0b00010000, // VE, VG, VI
+	0b00000010, 0b00000010, 0b00000010, // VN, VU, WF
+	0b00000010, 0b00000010, 0b00000010, // WS, XK, YD
+	0b00000010, 0b00000010, 0b00000010, // YE, YT, YU
+	0b00000010, 0b00000010, 0b00000010, // ZA, ZM, ZR
+	0b00000010, // ZW
 }
 
 // paradigmLocales holds the paradigm locales, which win ties.

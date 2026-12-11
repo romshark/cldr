@@ -50,17 +50,18 @@ func (t Tag) ValidityError() ValidityError {
 }
 
 func (t Tag) validate() ValidityError {
-	if err := validateID(t.id); !err.IsZero() {
+	id, extensions := t.id()
+	if err := validatePacked(id); !err.IsZero() {
 		return err
 	}
-	if t.extensions == "" {
+	if extensions == "" {
 		return ValidityError{}
 	}
 	// The extensions of a Tag are canonical: well-formed, in lowercase,
 	// and sorted by their singletons, with the private use subtags last.
 	var buf [32]string
-	subtags, _ := split(buf[:0], t.extensions)
-	p := parser{src: &t.extensions, subtags: subtags}
+	subtags, _ := split(buf[:0], extensions)
+	p := parser{src: &extensions, subtags: subtags}
 	for p.i < len(p.subtags) {
 		switch singleton := p.next(); singleton {
 		case "t":
@@ -90,8 +91,8 @@ func (t Tag) validate() ValidityError {
 					return err
 				}
 				// TR35 requires only the subdivision of sd in the region:
-				// en-GB-u-rg-uszzzz is valid.
-				r := t.id.region
+				// en-GB-u-rg-uszzzz is valid. CLDR lists the region, so it's static.
+				r := id.lsr.region()
 				if f.key == "sd" && r != "" && !hasPrefixFold(f.value, r) {
 					return ValidityError{
 						what:   "value",
@@ -113,6 +114,29 @@ func (t Tag) validate() ValidityError {
 // hasPrefixFold reports whether s starts with prefix, ignoring case.
 func hasPrefixFold(s, prefix string) bool {
 	return len(s) >= len(prefix) && strings.EqualFold(s[:len(prefix)], prefix)
+}
+
+// validatePacked is like validateID, for a packed id. The error lacks the subtag
+// if lsr holds it, which Error reads from the tag, so as not to allocate it.
+func validatePacked(id packedID) ValidityError {
+	switch l := id.lsr; {
+	case id.long != "":
+		return ValidityError{what: "language", subtag: id.long}
+	case l&languageMask != 0 && !languageCodes.has(uint64(l>>35)&(1<<15-1)):
+		return ValidityError{what: "language"}
+	case l&scriptMask != 0 && !hasScript(l):
+		return ValidityError{what: "script"}
+	case l&regionMask != 0 && !regionCodes.has(uint64(l&regionMask)):
+		return ValidityError{what: "region"}
+	}
+	if id.variants != "" {
+		for v := range strings.SplitSeq(id.variants, "-") {
+			if !variants.contains(v) {
+				return ValidityError{what: "variant", subtag: v}
+			}
+		}
+	}
+	return ValidityError{}
 }
 
 // validateID returns an error if the validity data doesn't list a subtag of id.
@@ -155,6 +179,7 @@ type ValidityError struct {
 	// what is the kind of subtag, such as "region" or "value".
 	what string
 	// subtag is the invalid subtag, or the subtags of a value joined by "-".
+	// It is "" for the language, script or region of tag, which Error reads.
 	subtag string
 	// key is the key of a value. region is the region of the tag
 	// if the value of sd isn't in it.
@@ -173,6 +198,16 @@ func (e ValidityError) Error() string {
 		return "locale: valid"
 	}
 	subtag := e.subtag
+	if subtag == "" && !e.inT {
+		switch e.what {
+		case "language":
+			subtag = e.tag.Language()
+		case "script":
+			subtag = e.tag.Script()
+		case "region":
+			subtag = e.tag.Region()
+		}
+	}
 	// The t extension has its subtags in lowercase.
 	switch e.what {
 	case "script":

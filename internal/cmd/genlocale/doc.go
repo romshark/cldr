@@ -111,6 +111,15 @@
 //   - subregionCodes holds the direct subregions of each group, without groupings
 //     such as EU in 001, and subregionEnds where they end.
 //
+// Package locale packs the language, script and region of a tag into an integer.
+// So that it has nothing to build at init, locale_gen.go also holds tables
+// in that form: languageCodes, regionCodes and scriptCodes find the codes,
+// and lowerPairs, upperPairs and digitTriples hold the codes of 2 letters
+// or 3 digits; packedRules holds aliasRules, which rulesByLanguage, rulesByScript
+// and rulesByRegion index; likelyTable and parentLSRs hold likelySubtags
+// and parentIDs; and packedScriptRules, packedRegionRules, partitionRegions
+// and packedPartitions hold the rules and partitions of the matching.
+//
 // Genlocale fails on data that package locale can't handle: data that Annex C
 // doesn't specify, such as a language alias with more than one replacement;
 // a key with a preferred key or an alias that is a well-formed key, because
@@ -120,8 +129,9 @@
 // regions in a cycle or outside 001; a territory containment of a status other
 // than grouping and deprecated, or with more than 64 groups; matching rules out
 // of the order that TR35 expects, misplaced wildcards and macroregions in rules;
-// a regular script without a direction; and an ill-formed code, type name
-// or variable.
+// a regular script without a direction; a language of more than 3 letters
+// in an alias rule, a matching rule or a parent locale, which doesn't pack;
+// and an ill-formed code, type name or variable.
 // A failure keeps the old locale_gen.go.
 //
 // # Tests
@@ -134,6 +144,7 @@
 // locale/testdata/likelySubtags.txt of CLDR, [Matcher] against
 // locale/testdata/localeMatcherTest.txt of [ICU], and [RegionContains]
 // and [Subregions] against the regions of ICU in locale/testdata/regions.txt.
+// It checks the packed tables against the tables they pack.
 //
 // # Updating CLDR
 //

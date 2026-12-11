@@ -58,7 +58,7 @@ func TestParent(t *testing.T) {
 	test.RequireEqual(t, Root, Root.Parent())
 }
 
-// unpackID returns the languageID that packID packs into k.
+// unpackID returns the languageID that lsr packs into k.
 func unpackID(k uint64) languageID {
 	unpack := func(shift, n int, letter byte) string {
 		var b []byte
@@ -92,18 +92,17 @@ func TestParentLocales(t *testing.T) {
 	for i := range children.Len() {
 		k := binary.LittleEndian.Uint64([]byte(children.Key(i)))
 		id, parent := unpackID(k), parentIDs[parents[i]]
-		pk, ok := packID(id)
-		test.RequireTrue(t, ok && pk == k, "%#x: %s", k, Tag{id: id})
-		test.RequireEqual(t, Tag{id: parent}, Tag{id: id}.Parent())
-		for _, tag := range [...]Tag{{id: id}, {id: parent}} {
+		test.RequireEqual(t, packedID{lsr: lsr(k)}, id.packed(), "%#x: %s", k, id.tag())
+		test.RequireEqual(t, parent.tag(), id.tag().Parent())
+		for _, tag := range [...]Tag{id.tag(), parent.tag()} {
 			test.RequireEqual(t, tag, MustParse(tag.String()), "%s", tag)
 		}
 		// Genlocale fails on parent locales in a cycle.
-		p, n := Tag{id: id}.Parent(), 1
+		p, n := id.tag().Parent(), 1
 		for ; p != Root && n < 10; n++ {
 			p = p.Parent()
 		}
-		test.RequireEqual(t, Root, p, "%d parents of %s", n, Tag{id: id})
+		test.RequireEqual(t, Root, p, "%d parents of %s", n, id.tag())
 	}
 }
 

@@ -459,7 +459,7 @@ func TestRulesBySubtag(t *testing.T) {
 		&rulesBySubtag.region, &rulesBySubtag.variant,
 	} {
 		for i := range x.subtags.Len() {
-			positions := x.get(x.subtags.Key(i))
+			positions := rulesOf(x, x.subtags.Key(i))
 			test.RequireTrue(t, slices.IsSorted(positions))
 			count += len(positions)
 		}
@@ -478,7 +478,7 @@ func TestRulesBySubtag(t *testing.T) {
 			x = &rulesBySubtag.variant
 			subtag, _, _ = strings.Cut(from.variants(), "-")
 		}
-		test.RequireTrue(t, slices.Contains(x.get(subtag), uint16(i)), "rule %d", i)
+		test.RequireTrue(t, slices.Contains(rulesOf(x, subtag), uint16(i)), "rule %d", i)
 	}
 }
 
