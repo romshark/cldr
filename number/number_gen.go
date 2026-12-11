@@ -3825,6 +3825,9 @@ var formatsByID = [...]formatIDs{
 	{39, 40, 85, 0},    // kgp
 }
 
+// root is the format of the zero Format, Decimal(locale.Root).
+var root = Format{f: &formats[7], layout: 0x103030300 | 1<<rangeShift}
+
 var numberingSystems = [...]numberingSystem{
 	{"adlm", '\U0001e950'},
 	{"ahom", '\U00011730'},

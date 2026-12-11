@@ -144,10 +144,16 @@ func zoneOf(loc *time.Location) (uint16, bool) {
 
 // localZone returns the file that /etc/localtime links to, from which Go reads
 // [time.Local] on Linux and macOS.
-var localZone = sync.OnceValue(func() string {
-	file, _ := os.Readlink("/etc/localtime")
-	return file
-})
+func localZone() string {
+	localZoneOnce.Do(func() { localZoneFile, _ = os.Readlink("/etc/localtime") })
+	return localZoneFile
+}
+
+// A sync.Once, unlike sync.OnceValue, takes no code at init.
+var (
+	localZoneOnce sync.Once
+	localZoneFile string
+)
 
 // locale is an index in [locales].
 type locale uint16

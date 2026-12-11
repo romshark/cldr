@@ -7,9 +7,30 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"unsafe"
 
+	"github.com/romshark/cldr/internal/localehook"
 	"github.com/romshark/cldr/internal/test"
 )
+
+// TestPackedCodes ensures that the constants of packed codes are those
+// that the pack functions return.
+func TestPackedCodes(t *testing.T) {
+	test.RequireEqual(t, packLanguage("und"), undLanguage)
+	test.RequireEqual(t, packScript("Zzzz"), zzzzScript)
+	test.RequireEqual(t, packRegion("ZZ"), zzRegion)
+}
+
+// TestPackHook ensures that localehook.Pack reads the packed subtags of a tag.
+func TestPackHook(t *testing.T) {
+	test.RequireEqual(t, 0, unsafe.Offsetof(Tag{}.lsr))
+	for _, s := range [...]string{"und", "en", "zh-Hant-TW", "es-419", "abcdef", "xyz"} {
+		tag := MustParse(s)
+		k, ok := localehook.Pack(unsafe.Pointer(&tag))
+		test.RequireEqual(t, uint64(tag.lsr), k, "%s", s)
+		test.RequireEqual(t, tag.lsr&longLanguage == 0, ok, "%s", s)
+	}
+}
 
 // TestLongLanguage ensures that a tag with a language of 5 to 8 letters,
 // which doesn't pack, keeps it before its variants and extensions.

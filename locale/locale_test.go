@@ -533,13 +533,19 @@ func TestAliasTables(t *testing.T) {
 	}
 }
 
-// TestLegacyAliases ensures that legacy aliases are lowercase and replacements parse.
+// TestLegacyAliases ensures that legacy aliases are lowercase, replacements parse
+// and legacyShapes has the shape of each alias.
 func TestLegacyAliases(t *testing.T) {
+	var shapes uint64
 	for k, r := range aliasMap(&legacyAliases) {
 		test.RequireEqual(t, strings.ToLower(k), k)
 		_, err := Parse(r)
 		test.RequireNoErr(t, err, "%s: %s", k, r)
+		subtags, syntaxErr := split(nil, k)
+		test.RequireTrue(t, syntaxErr.IsZero(), "%s", k)
+		shapes |= shape(subtags)
 	}
+	test.RequireEqual(t, shapes, legacyShapes)
 }
 
 // TestParseAllocs ensures that Parse doesn't allocate the strings of a tag

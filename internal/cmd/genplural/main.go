@@ -12,6 +12,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unsafe"
 
 	"github.com/romshark/cldr/internal/gen"
 	"github.com/romshark/cldr/internal/localehook"
@@ -258,12 +259,11 @@ func write(
 	// Tables, unlike a call for each locale, take little code.
 	// Package plural looks up the language, script and region of a tag
 	// packed as package locale packs them, in 8 bytes, little-endian.
-	pack := localehook.Pack.(func(locale.Tag) (uint64, bool))
 	keys := make([]string, len(locales))
 	byKey := make(map[string]string, len(locales))
 	for i, l := range locales {
 		tag := locale.MustParse(l)
-		k, ok := pack(tag)
+		k, ok := localehook.Pack(unsafe.Pointer(&tag))
 		if !ok || len(tag.Variants()) > 0 {
 			return fmt.Errorf("locale %q doesn't pack", l)
 		}

@@ -19,20 +19,15 @@ const (
 	languageMask = lsr(localehook.Language)
 	scriptMask   = lsr(localehook.Script)
 	regionMask   = lsr(localehook.Region)
-	longLanguage = lsr(1 << 50)
+	longLanguage = lsr(localehook.LongLanguage)
 )
 
-var (
-	undLanguage = packLanguage("und")
-	zzzzScript  = packScript("Zzzz")
-	zzRegion    = packRegion("ZZ")
+// und, Zzzz and ZZ packed, as packLanguage, packScript and packRegion pack them.
+const (
+	undLanguage = lsr(('u'&31)<<10|('n'&31)<<5|'d'&31) << 35
+	zzzzScript  = lsr(('Z'&31)<<15|('z'&31)<<10|('z'&31)<<5|'z'&31) << 15
+	zzRegion    = lsr(('Z'&31)<<10 | ('Z'&31)<<5)
 )
-
-func init() {
-	localehook.Pack = func(t Tag) (uint64, bool) {
-		return uint64(t.lsr), t.lsr&longLanguage == 0
-	}
-}
 
 func packLanguage(s string) lsr { return lsr(packSlots(s, 3)) << 35 }
 func packScript(s string) lsr   { return lsr(packSlots(s, 4)) << 15 }

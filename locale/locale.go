@@ -435,18 +435,6 @@ func legacyAlias(subtags []string) (string, bool) {
 	return replacement(&legacyAliases, appendJoined(buf[:0], subtags))
 }
 
-// legacyShapes has the bit that shape returns for each of legacyAliases,
-// so that legacyAlias looks up only the subtags that may be one.
-var legacyShapes = func() uint64 {
-	var shapes uint64
-	for i := range legacyAliases.aliases.Len() {
-		var buf [8]string
-		subtags, _ := split(buf[:0], legacyAliases.aliases.Key(i))
-		shapes |= shape(subtags)
-	}
-	return shapes
-}()
-
 // shape returns a bit for the number of subtags and the length of the second,
 // each up to 7.
 func shape(subtags []string) uint64 {

@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unicode/utf8"
 
+	"github.com/romshark/cldr/internal/errs"
 	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/internal/skeleton"
 	"github.com/romshark/cldr/internal/zonehook"
@@ -31,11 +32,9 @@ var (
 // calls it, so that the linker drops these tables from programs without it.
 func load() *[len(skeletons)]skeleton.Skeleton {
 	loadOnce.Do(func() {
-		skeletonItems.names = items{
-			skeletonNames, skeletonNameOffsets[:], skeletonNameWraps[:],
-		}
+		skeletonItems.names = items{skeletonNames, skeletonNameOffsets, skeletonNameWraps}
 		skeletonItems.patterns = items{
-			skeletonPatterns, skeletonPatternOffsets[:], skeletonPatternWraps[:],
+			skeletonPatterns, skeletonPatternOffsets, skeletonPatternWraps,
 		}
 		parsed = new([len(skeletons)]skeleton.Skeleton)
 		for i, s := range skeletons {
@@ -48,15 +47,18 @@ func load() *[len(skeletons)]skeleton.Skeleton {
 var (
 	// ErrSyntax is wrapped by the errors of [Skeleton] for invalid skeletons,
 	// such as y-M.
-	ErrSyntax = errors.New("invalid skeleton")
+	ErrSyntax error = &syntax
 	// ErrUnsupported is wrapped by the errors of [Skeleton] for fields
 	// that package datetime doesn't support.
 	ErrUnsupported = errors.New("unsupported field")
 )
 
+// The errors that wrap ErrSyntax hold the address of syntax,
+// as package errs describes.
 var (
-	errNoFields     = fmt.Errorf("%w: no fields", ErrSyntax)
-	errUnknownField = fmt.Errorf("%w: unknown field", ErrSyntax)
+	syntax          = errs.Text{Msg: "invalid skeleton"}
+	errNoFields     = &errs.Wrap{Msg: "invalid skeleton: no fields", Err: &syntax}
+	errUnknownField = &errs.Wrap{Msg: "invalid skeleton: unknown field", Err: &syntax}
 )
 
 // Skeleton returns the format that ICU 79 picks for the [skeleton] s

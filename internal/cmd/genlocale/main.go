@@ -534,6 +534,22 @@ func buildRules(data *ModelAliasData) (map[string]string, []rule, error) {
 	return legacy, rules, nil
 }
 
+// legacyShapes returns the bits that the shape of package locale returns
+// for the subtags of the aliases: one for their number and the length
+// of the second, each up to 7.
+func legacyShapes(aliases map[string]string) uint64 {
+	var shapes uint64
+	for alias := range aliases {
+		subtags := strings.Split(alias, "-")
+		second := 0
+		if len(subtags) > 1 {
+			second = min(len(subtags[1]), 7)
+		}
+		shapes |= 1 << (min(len(subtags), 7)<<3 | second)
+	}
+	return shapes
+}
+
 // isLocaleID reports whether s is a well-formed Unicode language identifier,
 // optionally followed by private use subtags, such as en-x-i-default.
 func isLocaleID(s string) bool {
@@ -1325,6 +1341,10 @@ func write(b *bytes.Buffer, pkgName string, t *tables) {
 		"// legacyAliases maps the BCP 47 language tags that aren't Unicode language\n"+
 			"// identifiers, in lowercase, to their replacements.",
 		t.legacyAliases)
+	writef("\n// legacyShapes has the bit that shape returns " +
+		"for each of legacyAliases,\n" +
+		"// so that legacyAlias looks up only the subtags that may be one.\n")
+	writef("const legacyShapes uint64 = %#x\n", legacyShapes(t.legacyAliases))
 
 	var rules, packedRules strings.Builder
 	for _, r := range t.rules {

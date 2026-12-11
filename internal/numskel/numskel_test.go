@@ -1,6 +1,7 @@
 package numskel
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -303,4 +304,13 @@ func TestAccounting(t *testing.T) {
 			s == SignAccountingExceptZero || s == SignAccountingNegative
 		test.RequireEqual(t, expect, s.Accounting(), "%d", s)
 	}
+}
+
+// TestErrors ensures that the errors read and wrap like those of fmt.Errorf.
+func TestErrors(t *testing.T) {
+	test.RequireEqual(t, "invalid skeleton", ErrSyntax.Error())
+	test.RequireEqual(t, "unsupported", Unsupported.Error())
+	test.RequireSameErr(t,
+		fmt.Errorf("%w: number of digits out of range", ErrSyntax),
+		ErrRange)
 }

@@ -2,12 +2,12 @@ package unit
 
 import (
 	"errors"
-	"fmt"
 	"math"
 	"slices"
 	"sort"
 	"strings"
 
+	"github.com/romshark/cldr/internal/errs"
 	"github.com/romshark/cldr/internal/numskel"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
@@ -15,16 +15,33 @@ import (
 )
 
 var (
-	errNoQuantity    = errors.New("unit of no quantity")
-	errNoPreferences = errors.New("no unit preferences")
+	noQuantity             = errs.Text{Msg: "unit of no quantity"}
+	errNoQuantity    error = &noQuantity
+	noPreferences          = errs.Text{Msg: "no unit preferences"}
+	errNoPreferences error = &noPreferences
 )
 
+// The errors wrap number.ErrSyntax, number.ErrUnsupported and their causes
+// as package errs describes.
 var (
-	errUsage              = fmt.Errorf("%w: usage without a unit", number.ErrUnsupported)
-	errUsageScale         = fmt.Errorf("%w: scale with a usage", number.ErrUnsupported)
-	errUsageNoQuantity    = fmt.Errorf("%w: %w", number.ErrSyntax, errNoQuantity)
-	errUsageNoConversion  = fmt.Errorf("%w: %w", number.ErrUnsupported, errNoConversion)
-	errUsageNoPreferences = fmt.Errorf("%w: %w", number.ErrUnsupported, errNoPreferences)
+	errUsage = &errs.Wrap{
+		Msg: "unsupported: usage without a unit", Err: &numskel.Unsupported,
+	}
+	errUsageScale = &errs.Wrap{
+		Msg: "unsupported: scale with a usage", Err: &numskel.Unsupported,
+	}
+	errUsageNoQuantity = &errs.Wraps{
+		Msg:  "invalid skeleton: unit of no quantity",
+		Errs: []error{&numskel.Syntax, &noQuantity},
+	}
+	errUsageNoConversion = &errs.Wraps{
+		Msg:  "unsupported: no conversion",
+		Errs: []error{&numskel.Unsupported, &noConversion},
+	}
+	errUsageNoPreferences = &errs.Wraps{
+		Msg:  "unsupported: no unit preferences",
+		Errs: []error{&numskel.Unsupported, &noPreferences},
+	}
 )
 
 // conversion converts amounts x of a unit to its base unit as

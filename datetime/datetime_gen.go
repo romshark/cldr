@@ -1030,7 +1030,7 @@ const names = "" +
 	"ISontoUMsombulukoULwesibiliULwesithathuULwesineULwesihlanuUMgqibelo" + // 7906
 	"isikhathi somhlaba esididiyelweUTC" // 7913
 
-var nameOffsets = [...]uint16{
+var nameOffsets = []uint16{
 	0, 0,
 	18, 30, 48, 72, 98, 118, 138, 158, 174, 194, 212, 234,
 	250, 260, 272, 294, 308, 328, 340,
@@ -2057,7 +2057,7 @@ var nameOffsets = [...]uint16{
 	13264, 13267,
 }
 
-var nameWraps = [...]uint16{6497}
+var nameWraps = []uint16{6497}
 
 const skeletonNames = "" +
 	"123456789101112" + // 7915
@@ -4089,7 +4089,7 @@ const skeletonNames = "" +
 	"IsikhathiUnyakaIkotaInyangaIvikiIviki leNyangaUsuku evikiniDay Of YearWeekday Of MonthUsukuAM/PMIhoraIminithiIsekhondiF14Isikhathi sendawo" + // 29355
 	"entathakusaentathakusaentathakusaentathakusaentathakusaentathakusaekuseniekuseniekuseniekusenieminieminieminintambamantambamantambamantambamantambamantambamaebusukuebusukuebusukuebusukuebusukuemini" // 29371
 
-var skeletonNameOffsets = [...]uint16{
+var skeletonNameOffsets = []uint16{
 	0,
 	1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15,
 	29, 39, 55, 77, 99, 117, 135, 153, 167, 185, 201, 219,
@@ -6121,7 +6121,7 @@ var skeletonNameOffsets = [...]uint16{
 	45619, 45630, 45641, 45652, 45663, 45674, 45681, 45688, 45695, 45702, 45707, 45712, 45717, 45725, 45733, 45741, 45749, 45757, 45765, 45772, 45779, 45786, 45793, 45800, 45805,
 }
 
-var skeletonNameWraps = [...]uint16{8253, 15975}
+var skeletonNameWraps = []uint16{8253, 15975}
 
 const firstSkeletonName = 7915
 
@@ -6685,7 +6685,7 @@ const patterns = "" +
 	"Bh:mm:ss" + // 557
 	"Bh:mm" // 558
 
-var patternOffsets = [...]uint16{
+var patternOffsets = []uint16{
 	0, 0,
 	14,
 	22,
@@ -7247,7 +7247,7 @@ var patternOffsets = [...]uint16{
 	8126,
 }
 
-var patternWraps = [...]uint16{}
+var patternWraps = []uint16{}
 
 const skeletonPatterns = "" +
 	"h B" + // 559
@@ -8751,7 +8751,7 @@ const skeletonPatterns = "" +
 	"d/M（E）" + // 2057
 	"vah時" // 2058
 
-var skeletonPatternOffsets = [...]uint16{
+var skeletonPatternOffsets = []uint16{
 	0,
 	3,
 	9,
@@ -10255,7 +10255,7 @@ var skeletonPatternOffsets = [...]uint16{
 	16494,
 }
 
-var skeletonPatternWraps = [...]uint16{}
+var skeletonPatternWraps = []uint16{}
 
 const firstSkeletonPattern = 559
 
@@ -17636,6 +17636,9 @@ var localesByID = [...]uint16{
 	78,  // en-AT
 	251, // mzn-IR
 }
+
+// root is the format of the zero Format, Date(locale.Root, Full).
+var root = Format{pattern: "y MMMM d, EEEE", l: &locales[362], id: 300}
 
 // hour12Regions holds the regions that prefer the hours 1 to 12, and the languages
 // that prefer other hours than their region, such as fr-CA, in the [time data].

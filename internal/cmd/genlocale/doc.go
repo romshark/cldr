@@ -36,7 +36,8 @@
 //
 //   - legacyAliases maps the language aliases that aren't Unicode language
 //     identifiers, such as i-klingon, to their replacements.
-//     Package locale replaces only a whole tag.
+//     Package locale replaces only a whole tag. legacyShapes tells it
+//     which numbers and lengths of subtags to look up.
 //   - aliasRules holds the other language aliases, and the script,
 //     territory and variant aliases, as rules in the order of Annex C,
 //     with their subtags in aliasSubtags. rulesBySubtag indexes them

@@ -12,6 +12,7 @@ import (
 
 	"github.com/romshark/cldr/currency"
 	"github.com/romshark/cldr/internal/currencyhook"
+	"github.com/romshark/cldr/internal/errs"
 	"github.com/romshark/cldr/internal/numberhook"
 	"github.com/romshark/cldr/internal/numskel"
 	"github.com/romshark/cldr/locale"
@@ -21,20 +22,28 @@ import (
 var (
 	// ErrSyntax is wrapped by the errors of [Skeleton] for skeletons that ICU
 	// rejects or fails to format by.
-	ErrSyntax = numskel.ErrSyntax
+	ErrSyntax error = &numskel.Syntax
 	// ErrUnsupported is wrapped by the errors of [Skeleton] for skeletons that
 	// it doesn't support, which ICU may.
-	ErrUnsupported = errors.New("unsupported")
+	ErrUnsupported error = &numskel.Unsupported
 	// ErrUnit is wrapped by the errors of [Skeleton] for skeletons that name a unit.
 	ErrUnit = errors.New("names a unit")
 )
 
+// The errors wrap their causes as package errs describes.
 var (
-	errUsage    = fmt.Errorf("%w: usage without a unit", ErrUnsupported)
-	errRounding = fmt.Errorf("%w: rounding-mode-unnecessary", ErrUnsupported)
-	errCurrency = fmt.Errorf("%w: unknown currency", ErrUnsupported)
-	errScale    = fmt.Errorf("%w: scale of more than %d digits",
-		ErrUnsupported, precisionDigits)
+	errUsage = &errs.Wrap{
+		Msg: "unsupported: usage without a unit", Err: &numskel.Unsupported,
+	}
+	errRounding = &errs.Wrap{
+		Msg: "unsupported: rounding-mode-unnecessary", Err: &numskel.Unsupported,
+	}
+	errCurrency = &errs.Wrap{
+		Msg: "unsupported: unknown currency", Err: &numskel.Unsupported,
+	}
+	errScale = &errs.Wrap{
+		Msg: "unsupported: scale of more than 34 digits", Err: &numskel.Unsupported,
+	}
 )
 
 // Skeleton returns the format of the locale that tag identifies by the

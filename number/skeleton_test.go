@@ -479,3 +479,18 @@ func rootSystem(tag locale.Tag, s string) bool {
 	name, _, _ = strings.Cut(name, " ")
 	return rootData(tag, name)
 }
+
+// TestErrors ensures that the errors read and wrap like those of fmt.Errorf.
+func TestErrors(t *testing.T) {
+	test.RequireEqual(t, numskel.ErrSyntax, ErrSyntax)
+	test.RequireEqual(t, "unsupported", ErrUnsupported.Error())
+	for _, c := range [...]struct{ err, expect error }{
+		{errUsage, fmt.Errorf("%w: usage without a unit", ErrUnsupported)},
+		{errRounding, fmt.Errorf("%w: rounding-mode-unnecessary", ErrUnsupported)},
+		{errCurrency, fmt.Errorf("%w: unknown currency", ErrUnsupported)},
+		{errScale, fmt.Errorf("%w: scale of more than %d digits",
+			ErrUnsupported, precisionDigits)},
+	} {
+		test.RequireSameErr(t, c.expect, c.err)
+	}
+}

@@ -74,6 +74,8 @@
 //     of package locale, and localesByID, their indexes in locales. So that common
 //     tags take one lookup, localeIDs also holds the likely region of each locale
 //     without one, such as en-US for en.
+//   - root, the format of the zero Format, so that package datetime builds
+//     nothing at init.
 //   - hour12Regions, a table of the regions that prefer the hours 1 to 12,
 //     and of the languages that prefer other hours than their region.
 //

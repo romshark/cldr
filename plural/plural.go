@@ -2,6 +2,7 @@ package plural
 
 import (
 	"strings"
+	"unsafe"
 
 	"github.com/romshark/cldr/internal/localehook"
 	"github.com/romshark/cldr/internal/phash"
@@ -91,16 +92,13 @@ func Locales() []locale.Tag {
 	return tags
 }
 
-// pack returns the language, script and region of a tag packed,
-// as the keys of [ruleIDs] are, and reports whether they fit.
-var pack = localehook.Pack.(func(locale.Tag) (uint64, bool))
-
 // lookup returns the rules of tag without its extensions and private use subtags,
 // or of its nearest parent with rules, which it finds by removing the last subtag:
 // a variant, then the region, the script and the language.
 // No locale with rules has variants, or a language that doesn't pack.
 func lookup(tag locale.Tag) *localeRules {
-	k, ok := pack(tag)
+	// The keys of ruleIDs are packed the same way.
+	k, ok := localehook.Pack(unsafe.Pointer(&tag))
 	if !ok {
 		return &ruleEntries[und]
 	}

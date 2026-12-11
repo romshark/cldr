@@ -49,6 +49,10 @@ var legacyAliases = aliasTable{
 	},
 }
 
+// legacyShapes has the bit that shape returns for each of legacyAliases,
+// so that legacyAlias looks up only the subtags that may be one.
+const legacyShapes uint64 = 0xce80000
+
 // aliasRules holds the alias rules in the order of Annex C of TR35.
 var aliasRules = [...]aliasRule{
 	{subtags{0x8303, 0, 0x8602, 0}, subtags{0x8803, 0, 0, 0}},    // sgn-BR: bzs

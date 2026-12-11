@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -43,6 +44,31 @@ func RequireErrIs(tb testing.TB, expect, actual error, msg ...any) {
 	if !errors.Is(actual, expect) {
 		tb.Fatalf("\nexpected: %#v;\nreceived: %#v\n%s", expect, actual, msgStr(msg...))
 	}
+}
+
+// RequireSameErr fails tb unless actual has the text of expect and wraps
+// the same errors in the same way, with one Unwrap method or the other.
+func RequireSameErr(tb testing.TB, expect, actual error, msg ...any) {
+	tb.Helper()
+	e, eMulti := unwrapped(expect)
+	a, aMulti := unwrapped(actual)
+	if expect.Error() != actual.Error() || eMulti != aMulti || !slices.Equal(e, a) {
+		tb.Fatalf("\nexpected: %q wrapping %v;\nreceived: %q wrapping %v\n%s",
+			expect, e, actual, a, msgStr(msg...))
+	}
+}
+
+// unwrapped returns the errors that err wraps, and reports whether
+// it has the method Unwrap() []error.
+func unwrapped(err error) ([]error, bool) {
+	// The methods of err itself matter, not those of the errors it wraps.
+	switch err := any(err).(type) {
+	case interface{ Unwrap() error }:
+		return []error{err.Unwrap()}, false
+	case interface{ Unwrap() []error }:
+		return err.Unwrap(), true
+	}
+	return nil, false
 }
 
 // RequireErr fails tb if err is nil.

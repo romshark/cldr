@@ -380,6 +380,18 @@ func (t *nameTable) add(list ...string) int {
 	return i
 }
 
+// name returns name i of t.
+func (t *nameTable) name(i int) string {
+	first := 1
+	for _, list := range t.lists {
+		if i < first+len(list) {
+			return list[i-first]
+		}
+		first += len(list)
+	}
+	return ""
+}
+
 // write writes the source of package datetime. It returns the tags of localeIDs
 // in order, and the keys of the locales by tag.
 func write(
@@ -581,11 +593,21 @@ func write(
 	}
 	writef("var localeIDs = %#v\n\n", table)
 	writef("var localesByID = [...]uint16{\n")
+	rootID := 0
 	for i := range table.Len() {
 		writef("%d, // %s\n", ids[table.Key(i)], table.Key(i))
 		order = append(order, table.Key(i))
+		if table.Key(i) == "und" {
+			rootID = i
+		}
 	}
 	writef("}\n\n")
+
+	// The default numbering system of und has its digits, so Date keeps its locale.
+	root := ids["und"]
+	writef("// root is the format of the zero Format, Date(locale.Root, Full).\n")
+	writef("var root = Format{pattern: %q, l: &locales[%d], id: %d}\n\n",
+		t.patterns.name(t.locales.items[root].date[0]), root, rootID)
 
 	table, err = phash.New(hour12)
 	if err != nil {
@@ -642,7 +664,9 @@ func writeItems(b *bytes.Buffer, name string, lists [][]string, start int) error
 
 	var wraps []int
 	index, offset := 1, 0
-	writef("var %sOffsets = [...]uint16{\n0,", strings.TrimSuffix(name, "s"))
+	// Slices, unlike arrays, let the items of package datetime hold them
+	// without code at init.
+	writef("var %sOffsets = []uint16{\n0,", strings.TrimSuffix(name, "s"))
 	if start == 0 {
 		writef(" 0,")
 		index++
@@ -663,7 +687,7 @@ func writeItems(b *bytes.Buffer, name string, lists [][]string, start int) error
 		writef("\n")
 	}
 	writef("}\n\n")
-	writef("var %sWraps = [...]uint16{", strings.TrimSuffix(name, "s"))
+	writef("var %sWraps = []uint16{", strings.TrimSuffix(name, "s"))
 	for i, w := range wraps {
 		if i > 0 {
 			writef(", ")

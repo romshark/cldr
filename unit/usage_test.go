@@ -2,6 +2,7 @@ package unit
 
 import (
 	"bufio"
+	"fmt"
 	"math"
 	"os"
 	"strconv"
@@ -242,4 +243,25 @@ func TestUsageAllocs(t *testing.T) {
 		}
 	})
 	test.RequireEqual(t, 0.0, allocs)
+}
+
+// TestErrors ensures that the errors read and wrap like those of fmt.Errorf.
+func TestErrors(t *testing.T) {
+	for _, c := range [...]struct{ err, expect error }{
+		{errInvalidUnit, fmt.Errorf("%w: %w", number.ErrSyntax, errUnknown)},
+		{errUnsupportedUnit, fmt.Errorf("%w: %w", number.ErrUnsupported, errUnknown)},
+		{errUsage, fmt.Errorf("%w: usage without a unit", number.ErrUnsupported)},
+		{errUsageScale, fmt.Errorf("%w: scale with a usage", number.ErrUnsupported)},
+		{errUsageNoQuantity, fmt.Errorf("%w: %w", number.ErrSyntax, errNoQuantity)},
+		{
+			errUsageNoConversion,
+			fmt.Errorf("%w: %w", number.ErrUnsupported, errNoConversion),
+		},
+		{
+			errUsageNoPreferences,
+			fmt.Errorf("%w: %w", number.ErrUnsupported, errNoPreferences),
+		},
+	} {
+		test.RequireSameErr(t, c.expect, c.err)
+	}
 }
