@@ -2,7 +2,10 @@ package datetime
 
 import (
 	"bufio"
+	"errors"
+	"fmt"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -40,7 +43,7 @@ func TestSkeletons(t *testing.T) {
 		tag := locale.MustParse(fields[0])
 		f, err := Skeleton(tag, fields[1])
 		if field, ok := unsupportedField(fields[2]); ok {
-			test.RequireErrIs(t, errUnsupported, err, "%s %s", tag, fields[1])
+			test.RequireErrIs(t, ErrUnsupported, err, "%s %s", tag, fields[1])
 			test.RequireErrContains(t, err, field, "%s %s", tag, fields[1])
 			failures++
 			continue
@@ -116,40 +119,153 @@ func TestSkeletonMonthNumerals(t *testing.T) {
 	test.RequireEqual(t, "5/xii/26", Date(tag, Short).Format(tm))
 }
 
-// TestSkeletonErr ensures that [Skeleton] fails on invalid skeletons,
-// and on fields of skeletons or patterns that package datetime doesn't support.
-func TestSkeletonErr(t *testing.T) {
-	f := func(t *testing.T, tag, skeleton string, expect error, msg string) {
-		t.Helper()
-		_, err := Skeleton(locale.MustParse(tag), skeleton)
-		test.RequireErrIs(t, expect, err, "%s %s", tag, skeleton)
-		test.RequireEqual(t, msg, err.Error())
-	}
-
-	f(t, "en", "", errSyntax, `datetime: skeleton "": invalid skeleton: no fields`)
-	f(t, "en", "y-M", errSyntax, `datetime: skeleton "y-M": invalid skeleton: '-'`)
-	f(t, "en", "y'M'", errSyntax, `datetime: skeleton "y'M'": invalid skeleton: '\''`)
-	f(t, "en", "yMMMi", errSyntax,
-		`datetime: skeleton "yMMMi": invalid skeleton: unknown field i`)
-	f(t, "en", "Cm", errUnsupported, `datetime: skeleton "Cm": unsupported field C`)
-	f(t, "en", "yQQQ", errUnsupported, `datetime: skeleton "yQQQ": unsupported field Q`)
-	f(t, "en", "yw", errUnsupported, `datetime: skeleton "yw": unsupported field w`)
-	f(t, "en", "MMMMW", errUnsupported, `datetime: skeleton "MMMMW": unsupported field W`)
-	f(t, "en", "yD", errUnsupported, `datetime: skeleton "yD": unsupported field D`)
-	f(t, "en", "MEF", errUnsupported, `datetime: skeleton "MEF": unsupported field F`)
-	f(t, "en", "Yw", errUnsupported, `datetime: skeleton "Yw": unsupported field w`)
-	f(t, "en", "Y", errUnsupported,
-		`datetime: skeleton "Y": unsupported field Y in pattern "Y"`)
-	f(t, "en", "hmb", errUnsupported,
-		`datetime: skeleton "hmb": unsupported field b in pattern "h:mm\u202fb"`)
-	f(t, "en", "hmZ", errUnsupported,
-		`datetime: skeleton "hmZ": unsupported field Z in pattern "h:mm\u202fa Z"`)
-	f(t, "en", "Md e", errSyntax, `datetime: skeleton "Md e": invalid skeleton: ' '`)
-	f(t, "en", "Mde", errUnsupported,
-		`datetime: skeleton "Mde": unsupported field e in pattern "e, M/d"`)
+// skeletonErrs are skeletons that [Skeleton] rejects in a locale.
+var skeletonErrs = [...]struct {
+	tag, skeleton string
+	err           error
+	msg           string
+}{
+	{"en", "", ErrSyntax, `datetime: skeleton "": invalid skeleton: no fields`},
+	{"en", "y-M", ErrSyntax, `datetime: skeleton "y-M": invalid skeleton: '-'`},
+	{"en", "y'M'", ErrSyntax, `datetime: skeleton "y'M'": invalid skeleton: '\''`},
+	{"en", "Md e", ErrSyntax, `datetime: skeleton "Md e": invalid skeleton: ' '`},
+	{
+		"en", "y\u00e9", ErrSyntax,
+		"datetime: skeleton \"y\u00e9\": invalid skeleton: '\u00e9'",
+	},
+	{
+		"en", "yMMMi", ErrSyntax,
+		`datetime: skeleton "yMMMi": invalid skeleton: unknown field i`,
+	},
+	{"en", "Cm", ErrUnsupported, `datetime: skeleton "Cm": unsupported field C`},
+	{"en", "yQQQ", ErrUnsupported, `datetime: skeleton "yQQQ": unsupported field Q`},
+	{"en", "yw", ErrUnsupported, `datetime: skeleton "yw": unsupported field w`},
+	{"en", "MMMMW", ErrUnsupported, `datetime: skeleton "MMMMW": unsupported field W`},
+	{"en", "yD", ErrUnsupported, `datetime: skeleton "yD": unsupported field D`},
+	{"en", "MEF", ErrUnsupported, `datetime: skeleton "MEF": unsupported field F`},
+	{"en", "Yw", ErrUnsupported, `datetime: skeleton "Yw": unsupported field w`},
+	// Fields of the pattern of the locale, which [ValidateSkeleton] accepts.
+	{
+		"en", "Y", ErrUnsupported,
+		`datetime: skeleton "Y": unsupported field Y in pattern "Y"`,
+	},
+	{
+		"en", "hmb", ErrUnsupported,
+		`datetime: skeleton "hmb": unsupported field b in pattern "h:mm\u202fb"`,
+	},
+	{
+		"en", "hmZ", ErrUnsupported,
+		`datetime: skeleton "hmZ": unsupported field Z in pattern "h:mm\u202fa Z"`,
+	},
+	{
+		"en", "Mde", ErrUnsupported,
+		`datetime: skeleton "Mde": unsupported field e in pattern "e, M/d"`,
+	},
 	// gd has an available format with Y.
-	f(t, "gd", "yMMM", errUnsupported,
-		`datetime: skeleton "yMMM": unsupported field Y in pattern "LLL Y"`)
+	{
+		"gd", "yMMM", ErrUnsupported,
+		`datetime: skeleton "yMMM": unsupported field Y in pattern "LLL Y"`,
+	},
+}
+
+// TestSkeletonErr ensures that [Skeleton] rejects [skeletonErrs] with a [SkeletonError]
+// and the zero [Format].
+func TestSkeletonErr(t *testing.T) {
+	for _, c := range skeletonErrs {
+		f, err := Skeleton(locale.MustParse(c.tag), c.skeleton)
+		test.RequireErrIs(t, c.err, err, "%s %q", c.tag, c.skeleton)
+		test.RequireTrue(t,
+			errors.As(err, new(SkeletonError)),
+			"%s %q", c.tag, c.skeleton)
+		test.RequireEqual(t, c.msg, err.Error())
+		test.RequireEqual(t, Format{}, f, "%s %q", c.tag, c.skeleton)
+	}
+}
+
+// testSkeletons returns the distinct skeletons of testdata/skeletons.txt
+// and [skeletonErrs].
+func testSkeletons(tb testing.TB) []string {
+	tb.Helper()
+	data, err := os.ReadFile("testdata/skeletons.txt")
+	test.RequireNoErr(tb, err)
+	var skeletons []string
+	for line := range strings.Lines(string(data)) {
+		if fields := strings.Split(line, "\t"); len(fields) > 1 && line[0] != '#' {
+			skeletons = append(skeletons, fields[1])
+		}
+	}
+	for _, c := range skeletonErrs {
+		skeletons = append(skeletons, c.skeleton)
+	}
+	slices.Sort(skeletons)
+	return slices.Compact(skeletons)
+}
+
+// patternErr returns err, or nil if it is about a field of the pattern of the locale.
+func patternErr(err error) error {
+	var e SkeletonError
+	if errors.As(err, &e) && e.pattern != "" {
+		return nil
+	}
+	return err
+}
+
+// TestValidateSkeleton ensures that [ValidateSkeleton] returns the [patternErr]
+// of [Skeleton] in every locale for [testSkeletons].
+func TestValidateSkeleton(t *testing.T) {
+	skeletons := testSkeletons(t)
+	for i := range localeIDs.Len() {
+		tag := locale.MustParse(localeIDs.Key(i))
+		for _, s := range skeletons {
+			_, err := Skeleton(tag, s)
+			test.RequireEqual(t,
+				fmt.Sprint(patternErr(err)),
+				fmt.Sprint(ValidateSkeleton(s)),
+				"%s %q", tag, s)
+		}
+	}
+}
+
+// TestSkeletonValidityError ensures that [SkeletonValidityError] returns
+// the zero [SkeletonError] for a valid skeleton.
+func TestSkeletonValidityError(t *testing.T) {
+	err := SkeletonValidityError("yMMMd")
+	test.RequireTrue(t, err.IsZero())
+	test.RequireEqual(t, SkeletonError{}, err)
+	test.RequireEqual(t, "datetime: valid skeleton", err.Error())
+	test.RequireNoErr(t, err.Unwrap())
+}
+
+// TestSkeletonValidityErrorAllocs ensures that [SkeletonValidityError]
+// doesn't allocate, whether the skeleton is valid or not.
+func TestSkeletonValidityErrorAllocs(t *testing.T) {
+	for _, s := range testSkeletons(t) {
+		allocs := testing.AllocsPerRun(10, func() { _ = SkeletonValidityError(s) })
+		test.RequireEqual(t, 0.0, allocs, "%q", s)
+	}
+}
+
+// FuzzSkeletonValidityError ensures that [SkeletonValidityError] doesn't
+// allocate, and that it and [ValidateSkeleton] return the [patternErr] of [Skeleton].
+func FuzzSkeletonValidityError(f *testing.F) {
+	for _, s := range testSkeletons(f) {
+		f.Add(s)
+	}
+	en := locale.MustParse("en")
+	f.Fuzz(func(t *testing.T, s string) {
+		_, err := Skeleton(en, s)
+		err = patternErr(err)
+		checkErr := SkeletonValidityError(s)
+		validateErr := ValidateSkeleton(s)
+		test.RequireEqual(t, err == nil, checkErr.IsZero(), "%q", s)
+		test.RequireEqual(t, err == nil, validateErr == nil, "%q", s)
+		if err != nil {
+			test.RequireEqual(t, err.Error(), checkErr.Error(), "%q", s)
+			test.RequireEqual(t, err.Error(), validateErr.Error(), "%q", s)
+		}
+		allocs := testing.AllocsPerRun(10, func() { _ = SkeletonValidityError(s) })
+		test.RequireEqual(t, 0.0, allocs, "%q", s)
+	})
 }
 
 // TestHourLetter ensures that [hourLetter] returns the hour field that
@@ -203,6 +319,32 @@ func TestSkeletonAllocs(t *testing.T) {
 		string(f.Append(buf[:0], tm)))
 }
 
+// TestSkeletonNewAllocs ensures that [Skeleton] allocates only the patterns
+// and locale data that it changes.
+func TestSkeletonNewAllocs(t *testing.T) {
+	for _, c := range [...]struct {
+		tag, skeleton string
+		allocs        float64
+	}{
+		{"en", "yMMMd", 0},
+		{"en", "jm", 0},
+		// E, MMM d, y with EEE.
+		{"en", "yMMMEd", 1},
+		// The date and time joined.
+		{"de", "yMMMdjm", 1},
+		// h:mm:ss a with the fraction of seconds.
+		{"en", "hmsSSS", 1},
+		// EEE, the fraction of seconds, the zone appended, and the date and time joined.
+		{"en", "GyMMMEdhmsSSSvvvv", 4},
+		// The locale data without Roman numerals.
+		{"haw", "yMd", 1},
+	} {
+		tag := locale.MustParse(c.tag)
+		allocs := testing.AllocsPerRun(100, func() { _, _ = Skeleton(tag, c.skeleton) })
+		test.RequireEqual(t, c.allocs, allocs, "%s %q", c.tag, c.skeleton)
+	}
+}
+
 // BenchmarkSkeleton measures [Skeleton] for skeletons that a pattern matches,
 // and for those that take several.
 func BenchmarkSkeleton(b *testing.B) {
@@ -214,4 +356,23 @@ func BenchmarkSkeleton(b *testing.B) {
 			}
 		})
 	}
+}
+
+// BenchmarkSkeletonValidityError measures [SkeletonValidityError].
+func BenchmarkSkeletonValidityError(b *testing.B) {
+	for _, s := range [...]string{"yMMMd", "GyMMMEdhmsSSSvvvv", "yMMMi", "yQQQ"} {
+		b.Run("skeleton="+s, func(b *testing.B) {
+			for b.Loop() {
+				_ = SkeletonValidityError(s)
+			}
+		})
+	}
+}
+
+// TestErrors ensures that the errors have the text and wrap the errors
+// that [fmt.Errorf] would give them.
+func TestErrors(t *testing.T) {
+	test.RequireEqual(t, "invalid skeleton", ErrSyntax.Error())
+	test.RequireSameErr(t, fmt.Errorf("%w: no fields", ErrSyntax), errNoFields)
+	test.RequireSameErr(t, fmt.Errorf("%w: unknown field", ErrSyntax), errUnknownField)
 }

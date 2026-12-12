@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"errors"
 	"fmt"
 	"maps"
@@ -275,8 +276,8 @@ func checkRule(desired, supported []string, distance int) error {
 			ok := x == "*"
 			switch i {
 			case 0:
-				n := len(x)
-				ok = ok || isAlpha(x) && (n >= 2 && n <= 3 || n >= 5 && n <= 8)
+				// Package locale packs languages of up to 3 letters.
+				ok = ok || isAlpha(x) && len(x) >= 2 && len(x) <= 3
 			case 1:
 				ok = ok || len(x) == 4 && isAlpha(strings.ToLower(x)) &&
 					x == strings.ToUpper(x[:1])+strings.ToLower(x[1:])
@@ -437,6 +438,17 @@ func writeLikely(b *bytes.Buffer, likely []likelySubtags) {
 		"// likelySubtags holds the other likely subtags, such as zh-Hant-TW\n"+
 			"// for und-TW, as records of two identifiers padded with spaces.",
 		width+7, 2*(width+7), others)
+	var pairs [][2]languageID
+	for _, l := range likely {
+		if l.from.language == "" || l.from.size() > 1 {
+			pairs = append(pairs, [2]languageID{l.from, l.to})
+		}
+	}
+	writef := func(format string, args ...any) { fmt.Fprintf(b, format, args...) }
+	writePairs(writef, "likelyTable",
+		"// likelyTable holds the keys and values of likelySubtags packed,\n"+
+			"// sorted by key.",
+		pairs)
 }
 
 // writeLikelyLanguages writes the likely subtags of languages, sorted by language,
@@ -532,6 +544,27 @@ func writeMatching(b *bytes.Buffer, t *matchTables) {
 		writef("{%q, %q, %q, %q, %d},\n", k[0], k[1], k[2], k[3], t.scripts[k])
 	}
 	writef("}\n")
+	type scriptRule struct {
+		desired, supported uint64
+		key                [4]string
+	}
+	var scriptRules []scriptRule
+	for k := range t.scripts {
+		scriptRules = append(scriptRules, scriptRule{
+			packLSR(k[0], k[1], ""), packLSR(k[2], k[3], ""), k,
+		})
+	}
+	slices.SortFunc(scriptRules, func(a, b scriptRule) int {
+		return cmp.Or(cmp.Compare(a.desired, b.desired),
+			cmp.Compare(a.supported, b.supported))
+	})
+	writef("\n// packedScriptRules holds scriptRules packed, sorted by comparePairs.\n")
+	writef("var packedScriptRules = [...]packedScriptRule{\n")
+	for _, r := range scriptRules {
+		writef("{%#x, %#x, %d}, // %s-%s: %s-%s\n", r.desired, r.supported,
+			t.scripts[r.key], r.key[0], r.key[1], r.key[2], r.key[3])
+	}
+	writef("}\n")
 
 	partitions := func(p uint64) string {
 		return fmt.Sprintf("0b%0*b", t.partitionCount, p)
@@ -551,6 +584,32 @@ func writeMatching(b *bytes.Buffer, t *matchTables) {
 		writef("},\n")
 	}
 	writef("}\n")
+	packSide := func(r regionSubtags) string {
+		language, script := r.language, r.script
+		mask := lsrMask([3]bool{language != "*", script != "*"})
+		if language != "*" {
+			mask = strings.Replace(mask, "languageMask", "languageMask | longLanguage", 1)
+		} else {
+			language = ""
+		}
+		if script == "*" {
+			script = ""
+		}
+		return fmt.Sprintf("packedRegionSubtags{%#x, %s, %s}",
+			packLSR(language, script, ""), mask, partitions(r.partitions))
+	}
+	writef("\n// packedRegionRules holds regionRules packed, in the same order.\n")
+	writef("var packedRegionRules = [...]packedRegionRule{\n")
+	for _, r := range t.regionRules {
+		writef("{\ndesired: %s,\n", packSide(r.desired))
+		writef("supported: %s,\n", packSide(r.supported))
+		writef("distance: %d,\n", r.distance)
+		if r.oneway {
+			writef("oneway: true,\n")
+		}
+		writef("},\n")
+	}
+	writef("}\n")
 
 	writef("\n// regionPartitions maps sorted regions to their partitions.\n" +
 		"// A partition holds the regions that the same variables and rules hold,\n" +
@@ -562,6 +621,22 @@ func writeMatching(b *bytes.Buffer, t *matchTables) {
 			writef("{%q, %s}, ", r, partitions(t.partitions[r]))
 		}
 		writef("\n")
+	}
+	writef("}\n")
+	keys := codeSlots(regions, 3)
+	byRank := make([]string, len(keys))
+	for i, k := range keys {
+		byRank[rank(keys, k)] = regions[i]
+	}
+	writef("\n// partitionRegions ranks the packed regions of regionPartitions,\n" +
+		"// and packedPartitions holds their partitions by rank.\n")
+	writef("var partitionRegions = %s\n", slotIndex(keys))
+	writef("\nvar packedPartitions = [...]uint64{\n")
+	for chunk := range slices.Chunk(byRank, 3) {
+		for _, r := range chunk {
+			writef("%s, ", partitions(t.partitions[r]))
+		}
+		writef("// %s\n", strings.Join(chunk, ", "))
 	}
 	writef("}\n")
 

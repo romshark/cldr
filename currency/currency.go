@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/romshark/cldr/internal/currencyhook"
 	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/locale"
 )
@@ -65,8 +66,24 @@ var (
 // Parse returns the code of s, such as USD or usd. It accepts the codes
 // that CLDR knows, including those of currencies no longer in use, such as DEM.
 func Parse(s string) (Code, error) {
+	c, err := parse(s)
+	if err != nil {
+		return Code{}, fmt.Errorf("currency: parsing %q: %w", s, err)
+	}
+	return c, nil
+}
+
+func init() {
+	currencyhook.Parse = func(s string) (Code, bool) {
+		c, err := parse(s)
+		return c, err == nil
+	}
+}
+
+// parse is [Parse] without s in its errors.
+func parse(s string) (Code, error) {
 	if len(s) != 3 {
-		return Code{}, fmt.Errorf("currency: parsing %q: %w", s, errSyntax)
+		return Code{}, errSyntax
 	}
 	var k [3]byte
 	for i := range k {
@@ -75,7 +92,7 @@ func Parse(s string) (Code, error) {
 			c -= 'a' - 'A'
 		}
 		if c < 'A' || c > 'Z' {
-			return Code{}, fmt.Errorf("currency: parsing %q: %w", s, errSyntax)
+			return Code{}, errSyntax
 		}
 		k[i] = c
 	}
@@ -95,7 +112,7 @@ func Parse(s string) (Code, error) {
 			return Code{uint16(m)}, nil
 		}
 	}
-	return Code{}, fmt.Errorf("currency: parsing %q: %w", s, errUnknown)
+	return Code{}, errUnknown
 }
 
 // MustParse is like [Parse] but panics if s isn't a code.

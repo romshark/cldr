@@ -282,9 +282,9 @@ templ Page(d Data) {
 				rel="stylesheet"
 				href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
 			/>
-			<link rel="stylesheet" href={ d.morpheus("morpheus.css") }/>
+			<link rel="stylesheet" href="morpheus.min.css"/>
 			<link rel="stylesheet" href="site.css"/>
-			<script type="module" src={ d.morpheus("bundle.js") }></script>
+			<script type="module" src="morpheus.min.js"></script>
 			<script src="wasm_exec.js" defer></script>
 			<script src="site.js" defer></script>
 		</head>
@@ -324,22 +324,24 @@ templ Page(d Data) {
 			<div class="bar">
 				<div class="wrap">
 					<nav aria-label="Demos">
-						<a href="#tags">Tags</a>
-						<a href="#matching">Matching</a>
-						<a href="#regions">Regions</a>
-						<a href="#plurals">Plurals</a>
-						<a href="#numbers">Numbers</a>
-						<a href="#currencies">Currencies</a>
-						<a href="#dates">Dates</a>
-						<a href="#units">Units</a>
-						<a href="#conversion">Conversion</a>
-						<a href="#ordinals">Ordinals</a>
-						<a href="#spellout">Spellout</a>
-						<a href="#names">Names</a>
-						<a href="#quotes">Quotes</a>
-						<a href="#collation">Collation</a>
-						<a href="#translit">Transliteration</a>
-						<a href="#performance">Performance</a>
+						@neo.Scroller(neo.ScrollerOpts{}) {
+							<a href="#tags">Tags</a>
+							<a href="#matching">Matching</a>
+							<a href="#regions">Regions</a>
+							<a href="#plurals">Plurals</a>
+							<a href="#numbers">Numbers</a>
+							<a href="#currencies">Currencies</a>
+							<a href="#dates">Dates</a>
+							<a href="#units">Units</a>
+							<a href="#conversion">Conversion</a>
+							<a href="#ordinals">Ordinals</a>
+							<a href="#spellout">Spellout</a>
+							<a href="#names">Names</a>
+							<a href="#quotes">Quotes</a>
+							<a href="#collation">Collation</a>
+							<a href="#translit">Transliteration</a>
+							<a href="#performance">Performance</a>
+						}
 					</nav>
 					<p id="status" data-s="static" role="status">
 						<span>Loading playgrounds…</span>

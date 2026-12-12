@@ -1,9 +1,10 @@
 package plural
 
 import (
-	"bytes"
-	"slices"
+	"strings"
+	"unsafe"
 
+	"github.com/romshark/cldr/internal/localehook"
 	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/locale"
 )
@@ -83,11 +84,7 @@ func LocaleRangeFunc(tag locale.Tag) func(start, end string) string {
 // and legacy codes under which CLDR also lists rules, such as mo,
 // which parses as ro, and sh, which parses as sr-Latn and falls back to sr.
 func Locales() []locale.Tag {
-	ids := make([]string, ruleIDs.Len())
-	for i := range ids {
-		ids[i] = ruleIDs.Key(i)
-	}
-	slices.Sort(ids)
+	ids := strings.Fields(localeIDs)
 	tags := make([]locale.Tag, len(ids))
 	for i, id := range ids {
 		tags[i] = locale.MustParse(id)
@@ -95,28 +92,22 @@ func Locales() []locale.Tag {
 	return tags
 }
 
-// lookup returns the rules of tag without its extensions and private use
-// subtags, or of its nearest parent with rules, which it finds by removing
-// the last subtag: a variant, then the region, the script and the language.
+// lookup returns the rules of tag, or of its nearest parent with rules,
+// found by removing the region, then the script, then the language.
+// No locale with rules has variants or a long language, so the packed
+// subtags of tag are enough.
 func lookup(tag locale.Tag) *localeRules {
-	// The key stays on the stack unless it outgrows buf.
-	var buf [64]byte
-	key, _ := tag.AppendText(buf[:0])
-	// The extensions and private use subtags start with a subtag of one character.
-	for i := 0; i+2 < len(key); i++ {
-		if key[i] == '-' && key[i+2] == '-' {
-			key = key[:i]
-			break
-		}
+	// The keys of ruleIDs are packed the same way.
+	k, ok := localehook.Pack(unsafe.Pointer(&tag))
+	if !ok {
+		return &ruleEntries[und]
 	}
-	for {
-		if i, ok := phash.Find(&ruleIDs, key); ok {
+	for _, drop := range [...]uint64{
+		0, localehook.Region, localehook.Region | localehook.Script,
+	} {
+		if i, ok := phash.FindUint64(&ruleIDs, k&^drop); ok {
 			return &ruleEntries[i]
 		}
-		i := bytes.LastIndexByte(key, '-')
-		if i < 0 {
-			return &ruleEntries[und]
-		}
-		key = key[:i]
 	}
+	return &ruleEntries[und]
 }

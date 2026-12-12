@@ -61,22 +61,42 @@ type subtagIndex struct {
 	pairs [26*26/64 + 1]uint64
 }
 
-// get returns the positions of the rules of subtag.
-func (x *subtagIndex) get(subtag string) []uint16 {
+// slotRules finds the rules of packed languages or regions in a [subtagIndex].
+// indexes[keys.rank(k)] is the index of k in the subtagIndex.
+type slotRules struct {
+	keys    slotIndex
+	indexes []uint16
+}
+
+// rules returns the positions in x of the rules of the packed subtag k.
+func (r *slotRules) rules(x *subtagIndex, k uint64) []uint16 {
+	if !r.keys.has(k) {
+		return nil
+	}
+	return x.positionsOf(int(r.indexes[r.keys.rank(k)]))
+}
+
+// positionsOf returns the positions of the rules of subtag i of x.
+func (x *subtagIndex) positionsOf(i int) []uint16 {
+	return x.positions[x.starts[i]:x.starts[i+1]]
+}
+
+// rulesOf returns the positions in x of the rules of subtag.
+func rulesOf[S string | []byte](x *subtagIndex, subtag S) []uint16 {
 	word, bit, ok := pairBit(subtag)
-	if subtag == "" || ok && x.pairs[word]&bit == 0 {
+	if len(subtag) == 0 || ok && x.pairs[word]&bit == 0 {
 		return nil
 	}
 	i, ok := phash.Find(&x.subtags, subtag)
 	if !ok {
 		return nil
 	}
-	return x.positions[x.starts[i]:x.starts[i+1]]
+	return x.positionsOf(i)
 }
 
 // pairBit returns the word and the bit of subtag in a bitmap of the subtags
 // of two letters, ignoring case, and reports whether subtag has two letters.
-func pairBit(subtag string) (int, uint64, bool) {
+func pairBit[S string | []byte](subtag S) (int, uint64, bool) {
 	if len(subtag) != 2 {
 		return 0, 0, false
 	}
@@ -88,58 +108,84 @@ func pairBit(subtag string) (int, uint64, bool) {
 	return i / 64, 1 << (i % 64), true
 }
 
-// canonicalizeID replaces id with its canonical form according to
-// the section Processing LanguageIds of Annex C of TR35:
-// it applies the first alias rule that matches id until none does.
+// canonicalizeID is [canonicalize] for an unpacked id.
 func canonicalizeID(id *languageID) {
+	p := id.packed()
+	canonicalize(&p)
+	*id = p.unpacked()
+}
+
+// canonicalize replaces id with its canonical form, as in the section
+// Processing LanguageIds of Annex C of TR35, by applying the first alias rule
+// that matches until none does.
+func canonicalize(id *packedID) {
 	for {
-		r := firstRule(id)
-		if r == nil {
+		i, ok := firstRule(id)
+		if !ok {
 			return
 		}
-		*id = r.apply(*id)
+		*id = packedRules[i].apply(&aliasRules[i], *id)
 	}
 }
 
-// firstRule returns the first rule of aliasRules that matches id, or nil if none does.
-func firstRule(id *languageID) *aliasRule {
+// packedRule is an [aliasRule] with the language, script and region of each side
+// packed, and mask covers those that from has. If a territory alias has more
+// than one replacement region, regions is true and to has none.
+type packedRule struct {
+	from, to, mask lsr
+	regions        bool
+}
+
+func (s *subtags) unpacked() languageID {
+	return languageID{s.language(), s.script(), s.region(), s.variants()}
+}
+
+// firstRule returns the index of the first rule of aliasRules that matches id,
+// and reports whether one does.
+func firstRule(id *packedID) (int, bool) {
 	first := len(aliasRules)
 	find := func(positions []uint16) {
 		for _, i := range positions {
 			if int(i) >= first {
 				return
 			}
-			if aliasRules[i].matches(id) {
+			if packedRules[i].matches(&aliasRules[i], id) {
 				first = int(i)
 				return
 			}
 		}
 	}
-	find(rulesBySubtag.language.get(id.language))
-	find(rulesBySubtag.script.get(id.script))
-	find(rulesBySubtag.region.get(id.region))
-	if id.variants != "" {
-		for v := range strings.SplitSeq(id.variants, "-") {
-			find(rulesBySubtag.variant.get(v))
+	// No rule has a long language.
+	if k := uint64(id.lsr>>35) & (1<<15 - 1); k != 0 {
+		find(rulesByLanguage.rules(&rulesBySubtag.language, k))
+	}
+	if s := id.lsr & scriptMask; s != 0 {
+		for i, k := range rulesByScript {
+			if k == s {
+				find(rulesBySubtag.script.positionsOf(i))
+			}
 		}
 	}
-	if first == len(aliasRules) {
-		return nil
+	if k := uint64(id.lsr & regionMask); k != 0 {
+		find(rulesByRegion.rules(&rulesBySubtag.region, k))
 	}
-	return &aliasRules[first]
+	if id.variants != "" {
+		for v := range strings.SplitSeq(id.variants, "-") {
+			find(rulesOf(&rulesBySubtag.variant, v))
+		}
+	}
+	return first, first < len(aliasRules)
 }
 
-// matches reports whether each field of id includes the subtags of that field of r.from.
-func (r *aliasRule) matches(id *languageID) bool {
-	from := &r.from
+// matches reports whether id has every subtag of r.from, which p packs.
+func (p *packedRule) matches(r *aliasRule, id *packedID) bool {
 	// Variants first: most rules of a language have some, such as zh-guoyu,
 	// and most identifiers have none.
-	if from[3] != 0 && (id.variants == "" || !hasVariants(id.variants, from.variants())) {
+	if r.from[3] != 0 &&
+		(id.variants == "" || !hasVariants(id.variants, r.from.variants())) {
 		return false
 	}
-	return (from[0] == 0 || from.language() == id.language) &&
-		(from[1] == 0 || from.script() == id.script) &&
-		(from[2] == 0 || from.region() == id.region)
+	return id.lsr&p.mask == p.from
 }
 
 // hasVariants reports whether the variants in set include each of those in subset.
@@ -166,25 +212,26 @@ func hasVariant(variants, v string) bool {
 	return false
 }
 
-// apply returns id with the subtags of r.from replaced by those of r.to.
-// A field that r.from lacks gets the subtags of r.to only if it is empty in id.
-// r must match id, so id has the subtags of each field of r.from.
-func (r *aliasRule) apply(id languageID) languageID {
-	from, to := &r.from, &r.to
-	if from[0] != 0 || id.language == "" {
-		id.language = to.language()
+// apply returns id with the subtags of r.from, which p packs, replaced by those
+// of r.to. A field that r.from lacks takes that of r.to only if id lacks it too.
+// r must match id.
+func (p *packedRule) apply(r *aliasRule, id packedID) packedID {
+	var replace lsr
+	if p.mask&languageMask != 0 || id.lsr&(languageMask|longLanguage) == 0 {
+		replace |= languageMask
 	}
-	if from[1] != 0 || id.script == "" {
-		id.script = to.script()
+	if p.mask&scriptMask != 0 || id.lsr&scriptMask == 0 {
+		replace |= scriptMask
 	}
-	if from[2] != 0 || id.region == "" {
-		id.region = to.region()
-		if len(id.region) > 3 { // More than one, as a region has 2 letters or 3 digits.
-			id.region = likelyRegion(id, id.region)
-		}
+	if p.mask&regionMask != 0 || id.lsr&regionMask == 0 {
+		replace |= regionMask
 	}
-	if from[3] != 0 || to[3] != 0 {
-		id.variants = replaceVariants(id.variants, from.variants(), to.variants())
+	id.lsr = id.lsr&^replace | p.to&replace
+	if p.regions && replace&regionMask != 0 {
+		id.lsr |= likelyRegion(id.lsr, r.to.region())
+	}
+	if r.from[3] != 0 || r.to[3] != 0 {
+		id.variants = replaceVariants(id.variants, r.from.variants(), r.to.variants())
 	}
 	return id
 }
@@ -217,17 +264,16 @@ func replaceVariants(source, from, to string) string {
 	return strings.Join(variants, "-")
 }
 
-// likelyRegion returns the replacement region of a territory alias with regions,
-// separated by spaces, according to the territory exception of Annex C of TR35:
-// the likely region of the language and script of id if regions holds it,
-// or else the first of regions.
-func likelyRegion(id languageID, regions string) string {
-	m, _ := maximize(languageID{language: id.language, script: id.script})
+// likelyRegion returns the replacement region of a territory alias with
+// the space-separated regions, following the territory exception of Annex C
+// of TR35. It's the likely region of l if regions holds it, or else the first.
+func likelyRegion(l lsr, regions string) lsr {
+	m, _ := (l &^ regionMask).maximize()
 	for region := range strings.SplitSeq(regions, " ") {
-		if region == m.region {
-			return region
+		if r := packRegion(region); r == m&regionMask {
+			return r
 		}
 	}
 	first, _, _ := strings.Cut(regions, " ")
-	return first
+	return packRegion(first)
 }

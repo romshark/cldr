@@ -35,6 +35,7 @@ func TestICU(t *testing.T) {
 		tag := locale.MustParse(fields[0])
 		f, err := NewRuleSet(tag, fields[1])
 		test.RequireNoErr(t, err, "%s", fields[0])
+		test.RequireTrue(t, HasRuleSet(tag, fields[1]), "%s %s", fields[0], fields[1])
 		if fields[1] == "%digits-ordinal" {
 			test.RequireEqual(t, New(tag).set, f.set, "%s", fields[0])
 		}
@@ -94,13 +95,17 @@ func TestRange(t *testing.T) {
 		New(locale.MustParse("af")).FormatInt(math.MaxInt64))
 }
 
-// TestNewRuleSet ensures that [NewRuleSet] inherits rule sets and fails on others.
+// TestNewRuleSet ensures that [NewRuleSet] and [HasRuleSet] inherit rule sets
+// and reject others.
 func TestNewRuleSet(t *testing.T) {
-	f, err := NewRuleSet(locale.MustParse("fr-CA"), "%digits-ordinal-feminine")
+	frCA, enGB := locale.MustParse("fr-CA"), locale.MustParse("en-GB")
+	f, err := NewRuleSet(frCA, "%digits-ordinal-feminine")
 	test.RequireNoErr(t, err)
 	test.RequireEqual(t, "1re", f.Format(1))
+	test.RequireTrue(t, HasRuleSet(frCA, "%digits-ordinal-feminine"))
 	for _, name := range []string{"%digits-ordinal-masculine", "%spellout-ordinal", ""} {
-		_, err = NewRuleSet(locale.MustParse("en-GB"), name)
+		test.RequireFalse(t, HasRuleSet(enGB, name), "%q", name)
+		_, err = NewRuleSet(enGB, name)
 		test.RequireErrIs(t, errUnknown, err)
 		test.RequireEqual(t,
 			"ordinal: unknown rule set "+strconv.Quote(name)+" in en-GB",
@@ -133,7 +138,7 @@ func TestAppend(t *testing.T) {
 	test.RequireEqual(t, "x23rd", string(f.AppendUint([]byte("x"), 23)))
 }
 
-// TestAllocs ensures that formats and appending don't allocate.
+// TestAllocs ensures that formats, appending and [HasRuleSet] don't allocate.
 func TestAllocs(t *testing.T) {
 	tag := locale.MustParse("es-MX")
 	var buf [64]byte
@@ -141,6 +146,8 @@ func TestAllocs(t *testing.T) {
 		f, _ := NewRuleSet(tag, "%digits-ordinal-feminine")
 		_ = f.AppendInt(buf[:0], -1234567)
 		_ = New(tag).AppendUint(buf[:0], 21)
+		_ = HasRuleSet(tag, "%digits-ordinal-feminine")
+		_ = HasRuleSet(tag, "%digits-ordinal-neuter")
 	})
 	test.RequireEqual(t, 0.0, allocs)
 	// The string allocates.
@@ -157,6 +164,21 @@ func BenchmarkNew(b *testing.B) {
 		b.Run(s, func(b *testing.B) {
 			for b.Loop() {
 				_ = New(tag)
+			}
+		})
+	}
+}
+
+// BenchmarkHasRuleSet measures [HasRuleSet] for a rule set and a missing one.
+func BenchmarkHasRuleSet(b *testing.B) {
+	tag := locale.MustParse("fr-CA")
+	for _, name := range [...]string{
+		"%digits-ordinal-feminine",
+		"%digits-ordinal-neuter",
+	} {
+		b.Run(name, func(b *testing.B) {
+			for b.Loop() {
+				_ = HasRuleSet(tag, name)
 			}
 		})
 	}

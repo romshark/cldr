@@ -71,7 +71,7 @@ func appendRange[T number.Value](
 			c = plural.Other
 		}
 	}
-	return f.appendPattern(dst, f.patternOf(c), num), o1, o2
+	return f.appendCategory(dst, c, num), o1, o2
 }
 
 // approximate reports whether f writes the range from start to end, whose operands

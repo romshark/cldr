@@ -43,6 +43,8 @@
 // the formats of other tags through their parent locales. So that common tags
 // take one lookup, gennumber also registers each locale without a region
 // with its likely region, such as en-US for en, and the formats it inherits.
+// It writes root, the format of the zero Format, so that package number has
+// nothing to run at init.
 //
 // As in ICU, a numbering system takes the symbols and patterns it lacks
 // from latn, and a currency takes its pattern and separators from the locale

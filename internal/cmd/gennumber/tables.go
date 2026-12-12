@@ -194,6 +194,8 @@ func (t *tables) writeSkeletons(writef func(string, ...any)) error {
 			s.Decimal, s.Group, s.CurrencyDecimal, s.CurrencyGroup)
 		writef("percent: %q, perMille: %q, plus: %q, minus: %q, approx: %q,\n",
 			s.PercentSign, s.PerMille, s.PlusSign, s.MinusSign, s.ApproximatelySign)
+		writef("approxMinus: %q, approxPlus: %q,\n",
+			s.ApproximatelySign+s.MinusSign, s.ApproximatelySign+s.PlusSign)
 		writef("exponential: %q, infinity: %q, nan: %q,\n",
 			s.Exponential, s.Infinity, s.NaN)
 		writef("},\n")

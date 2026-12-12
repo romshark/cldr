@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"embed"
+	"encoding/binary"
 	"errors"
 	"flag"
 	"fmt"
@@ -11,8 +12,10 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unsafe"
 
 	"github.com/romshark/cldr/internal/gen"
+	"github.com/romshark/cldr/internal/localehook"
 	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/locale"
 )
@@ -254,21 +257,38 @@ func write(
 	var rangeFuncs indexer[rangeSet]
 
 	// Tables, unlike a call for each locale, take little code.
-	ids, err := phash.New(locales)
+	// Package plural looks up a tag by its packed subtags,
+	// which the keys hold in 8 bytes, little-endian.
+	keys := make([]string, len(locales))
+	byKey := make(map[string]string, len(locales))
+	for i, l := range locales {
+		tag := locale.MustParse(l)
+		k, ok := localehook.Pack(unsafe.Pointer(&tag))
+		if !ok || len(tag.Variants()) > 0 {
+			return fmt.Errorf("locale %q doesn't pack", l)
+		}
+		keys[i] = string(binary.LittleEndian.AppendUint64(nil, k))
+		byKey[keys[i]] = l
+	}
+	ids, err := phash.New(keys)
 	if err != nil {
 		return err
 	}
+	writef("// ruleIDs holds the locales with rules, packed.\n")
 	writef("var ruleIDs = %#v\n\n", ids)
-	und, _ := phash.Find(&ids, "und")
+	writef("// localeIDs holds the locales with rules, sorted and separated by spaces.\n")
+	writef("const localeIDs = %q\n\n", strings.Join(locales, " "))
+	und, _ := phash.FindUint64(&ids, 0)
 	writef("// und is the index of the root locale in ruleIDs.\nconst und = %d\n\n", und)
 	writef("var ruleEntries = [...]localeRules{\n")
 	for i := range ids.Len() {
-		cardinal := cardinalRules[ids.Key(i)].ruleSet()
-		ordinal := ordinalRules[ids.Key(i)].ruleSet()
+		l := byKey[ids.Key(i)]
+		cardinal := cardinalRules[l].ruleSet()
+		ordinal := ordinalRules[l].ruleSet()
 		writef("{%s,\n%s,\n%d, %d, %d}, // %s\n",
 			categoriesLiteral(cardinal), categoriesLiteral(ordinal),
 			funcs.index(cardinal), funcs.index(ordinal),
-			rangeFuncs.index(localeRanges(ids.Key(i))), ids.Key(i))
+			rangeFuncs.index(localeRanges(l)), l)
 	}
 	writef("}\n\n")
 	if len(funcs.values) > 1<<8 {

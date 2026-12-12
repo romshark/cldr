@@ -99,7 +99,8 @@ func TestConfidenceString(t *testing.T) {
 func TestMoreLikelyThan(t *testing.T) {
 	f := func(t *testing.T, a, b string, expect bool) {
 		t.Helper()
-		ma, mb := maximizeForMatch(MustParse(a)), maximizeForMatch(MustParse(b))
+		ma := maximizeForMatch(MustParse(a).id())
+		mb := maximizeForMatch(MustParse(b).id())
 		test.RequireEqual(t, expect, ma.moreLikelyThan(&mb), "%s, %s", a, b)
 	}
 	f(t, "zh-Hans", "zh-Hant", true)
@@ -292,17 +293,17 @@ func TestSupportedLocaleRules(t *testing.T) {
 	for _, language := range []string{"ar", "en", "es", "pt", "zh", "de"} {
 		for _, script := range []string{"Latn", "Hant"} {
 			for _, region := range regions {
-				locales = append(locales,
-					maximized{language: language, script: script, region: region})
+				l := packLanguage(language) | packScript(script) | packRegion(region)
+				locales = append(locales, maximized{lsr: l})
 			}
 		}
 	}
 	for _, s := range locales {
 		kept := newSupportedLocale(s)
 		all := kept
-		all.rules = regionRules
+		all.rules = packedRegionRules[:]
 		for _, d := range locales {
-			if d.language != s.language {
+			if !d.sameLanguage(&s) {
 				continue
 			}
 			desired := desiredLocale{maximized: d}
@@ -320,16 +321,18 @@ func (m *Matcher) matchAll(desired []Tag) (index, matched int, conf Confidence) 
 	best, matched, bestDist := -1, -1, 0
 	threshold := defaultScriptDistance << microBits
 	for i, t := range desired {
-		d := desiredLocale{maximized: maximizeForMatch(t)}
+		d := desiredLocale{maximized: maximizeForMatch(t.id())}
 		found := false
 		for j := range m.supported {
 			s := m.supported[j]
-			s.rules = regionRules
+			s.rules = packedRegionRules[:]
 			languageDist := 0
-			if d.language != s.language {
+			if !d.sameLanguage(&s.maximized) {
 				languageDist = defaultLanguageDistance
 				for _, r := range languageRules {
-					if r.desired == d.language && r.supported == s.language {
+					if d.other == "" && s.other == "" &&
+						d.lsr&languageMask == packLanguage(r.desired) &&
+						s.lsr&languageMask == packLanguage(r.supported) {
 						languageDist = r.distance
 					}
 				}

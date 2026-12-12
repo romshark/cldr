@@ -93,8 +93,9 @@ p code, li code, .sub code, .note code { background: color-mix(in srgb, var(--in
 /* Sticky bar */
 .bar { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--rule); }
 .bar .wrap { display: flex; align-items: center; gap: 8px 24px; min-height: 48px; }
-.bar nav { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; flex: 1; padding-block: 12px; }
-.bar nav a { flex: none; text-decoration: none; white-space: nowrap; font-weight: 500; font-size: 15px; }
+.bar nav { flex: 1; }
+.bar neo-scroller { --neo-scroller-gap: 18px; --neo-scroller-padding: 12px 0; }
+.bar nav a { text-decoration: none; white-space: nowrap; font-weight: 500; font-size: 15px; }
 .bar nav a[aria-current] { color: var(--brick); }
 #status { margin: 0; font-size: 13px; color: var(--mute); white-space: nowrap; }
 #status[data-s="error"] { color: var(--brick); }
@@ -301,7 +302,8 @@ table.conversions td { font-variant-numeric: tabular-nums; }
 	.grid span { height: 28px; font-size: 13px; }
 	.grid { gap: 2px; }
 	.bar .wrap { flex-wrap: wrap; }
-	.bar nav { flex: 1 1 100%; padding-block: 10px 2px; }
+	.bar nav { flex: 1 1 100%; }
+	.bar neo-scroller { --neo-scroller-padding: 10px 0 2px; }
 	#status { padding-bottom: 8px; }
 }
 

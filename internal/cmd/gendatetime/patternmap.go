@@ -207,7 +207,7 @@ func hourCycleTimes(
 	var times [4][4]string
 	for c := range hourCycles {
 		for i, s := range timeSkeletons {
-			g := skeleton.Generator{Locale: m}
+			g := skeleton.Generator[*mapLocale]{Locale: m}
 			times[c][i] = g.BestPattern(s, hourCycles[c])
 		}
 	}

@@ -146,6 +146,7 @@ func TestICU(t *testing.T) {
 		for name, results := range l.sets {
 			f, err := WithRuleSet(lt, name)
 			test.RequireNoErr(t, err, "%s", tag)
+			test.RequireTrue(t, HasRuleSet(lt, name), "%s %s", tag, name)
 			if len(results) != len(n.integers)+len(n.doubles) {
 				t.Fatalf("%s %s: %d results", tag, name, len(results))
 			}
@@ -165,6 +166,7 @@ func TestICU(t *testing.T) {
 		for name, results := range l.durations {
 			f, err := DurationWithRuleSet(lt, name)
 			test.RequireNoErr(t, err, "%s", tag)
+			test.RequireTrue(t, HasDurationRuleSet(lt, name), "%s %s", tag, name)
 			if name == l.durationDef {
 				test.RequireEqual(t, Duration(lt).set, f.set)
 			}
@@ -236,19 +238,22 @@ func TestFallback(t *testing.T) {
 	test.RequireEqual(t, "x59.5", string(d.AppendFloat([]byte("x"), 59.5)))
 }
 
-// TestWithRuleSet ensures that [WithRuleSet] inherits public rule sets
-// and fails on others.
+// TestWithRuleSet ensures that [WithRuleSet] and [HasRuleSet] inherit public
+// rule sets and reject others.
 func TestWithRuleSet(t *testing.T) {
-	f, err := WithRuleSet(locale.MustParse("fr-CA"), "spellout-cardinal-feminine")
+	frCA, enGB := locale.MustParse("fr-CA"), locale.MustParse("en-GB")
+	f, err := WithRuleSet(frCA, "spellout-cardinal-feminine")
 	test.RequireNoErr(t, err)
 	test.RequireEqual(t, "vingt-et-une", f.Format(21))
+	test.RequireTrue(t, HasRuleSet(frCA, "spellout-cardinal-feminine"))
 	f, err = WithRuleSet(locale.MustParse("ru"), "spellout-cardinal-feminine")
 	test.RequireNoErr(t, err)
 	test.RequireEqual(t, "\u0434\u0432\u0435", f.Format(2))
 	// %%and is private, and names don't start with %.
 	names := []string{"spellout-cardinal-feminine", "%spellout-ordinal", "and", ""}
 	for _, name := range names {
-		_, err = WithRuleSet(locale.MustParse("en-GB"), name)
+		test.RequireFalse(t, HasRuleSet(enGB, name), "%q", name)
+		_, err = WithRuleSet(enGB, name)
 		test.RequireErrIs(t, errNoRuleSet, err)
 		test.RequireEqual(t,
 			"spellout: en-GB has no rule set "+strconv.Quote(name),
@@ -256,24 +261,27 @@ func TestWithRuleSet(t *testing.T) {
 	}
 }
 
-// TestDurationWithRuleSet ensures that [DurationWithRuleSet] inherits public
-// duration rule sets and fails on others.
+// TestDurationWithRuleSet ensures that [DurationWithRuleSet] and
+// [HasDurationRuleSet] inherit public duration rule sets and reject others.
 func TestDurationWithRuleSet(t *testing.T) {
-	en := locale.MustParse("en")
-	f, err := DurationWithRuleSet(locale.MustParse("en-GB"), "with-words")
+	en, de := locale.MustParse("en"), locale.MustParse("de")
+	enGB := locale.MustParse("en-GB")
+	f, err := DurationWithRuleSet(enGB, "with-words")
 	test.RequireNoErr(t, err)
 	test.RequireEqual(t, "1 hour, 1 minute, 1 second", f.Format(3661))
-	test.RequireDeepEqual(t,
-		[]string{"duration"},
-		DurationRuleSets(locale.MustParse("de")))
+	test.RequireTrue(t, HasDurationRuleSet(enGB, "with-words"))
+	test.RequireDeepEqual(t, []string{"duration"}, DurationRuleSets(de))
+	test.RequireFalse(t, HasDurationRuleSet(de, "with-words"))
 	// %%min is private, and spellout rule sets aren't duration rule sets.
 	for _, name := range []string{"min", "spellout-numbering", "%duration"} {
+		test.RequireFalse(t, HasDurationRuleSet(en, name), "%q", name)
 		_, err = DurationWithRuleSet(en, name)
 		test.RequireErrIs(t, errNoDurationRuleSet, err)
 		test.RequireEqual(t,
 			"spellout: en has no duration rule set "+strconv.Quote(name),
 			err.Error())
 	}
+	test.RequireFalse(t, HasRuleSet(en, "with-words"))
 	_, err = WithRuleSet(en, "with-words")
 	test.RequireErrIs(t, errNoRuleSet, err)
 }
@@ -305,8 +313,8 @@ func TestAppend(t *testing.T) {
 	test.RequireEqual(t, "x one point five", string(f.AppendFloat([]byte("x "), 1.5)))
 }
 
-// TestAllocs ensures that the functions that return formats and appending don't
-// allocate.
+// TestAllocs ensures that formats, appending,
+// [HasRuleSet] and [HasDurationRuleSet] don't allocate.
 func TestAllocs(t *testing.T) {
 	tag, en := locale.MustParse("fr-CA"), locale.MustParse("en")
 	var buf [256]byte
@@ -317,6 +325,10 @@ func TestAllocs(t *testing.T) {
 		_ = Duration(tag).AppendInt(buf[:0], 3661)
 		f, _ = DurationWithRuleSet(en, "with-words")
 		_ = f.AppendFloat(buf[:0], 3661.5)
+		_ = HasRuleSet(tag, "spellout-ordinal-feminine")
+		_ = HasRuleSet(tag, "spellout-ordinal-neuter")
+		_ = HasDurationRuleSet(en, "with-words")
+		_ = HasDurationRuleSet(en, "with-letters")
 	})
 	test.RequireEqual(t, 0.0, allocs)
 	// The string allocates.
@@ -324,4 +336,19 @@ func TestAllocs(t *testing.T) {
 	allocs = testing.AllocsPerRun(100, func() { s = New(tag).Format(21) })
 	test.RequireEqual(t, 1.0, allocs)
 	test.RequireEqual(t, "vingt-et-un", s)
+}
+
+// BenchmarkHasRuleSet measures [HasRuleSet] for a rule set and a missing one.
+func BenchmarkHasRuleSet(b *testing.B) {
+	tag := locale.MustParse("fr-CA")
+	for _, name := range [...]string{
+		"spellout-ordinal-feminine",
+		"spellout-ordinal-neuter",
+	} {
+		b.Run(name, func(b *testing.B) {
+			for b.Loop() {
+				_ = HasRuleSet(tag, name)
+			}
+		})
+	}
 }

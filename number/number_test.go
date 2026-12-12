@@ -698,3 +698,8 @@ func BenchmarkCurrency(b *testing.B) {
 		})
 	}
 }
+
+// TestRoot ensures that root is the [Decimal] format of [locale.Root].
+func TestRoot(t *testing.T) {
+	test.RequireEqual(t, Decimal(locale.Root), root)
+}

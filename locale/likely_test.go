@@ -143,7 +143,7 @@ func TestLikelyTables(t *testing.T) {
 	// A few lack a language, such as und-Cpmn-CY (undeciphered Cypro-Minoan in Cyprus).
 	check := func(t *testing.T, id languageID) {
 		t.Helper()
-		tag := Tag{id: id}
+		tag := id.tag()
 		test.RequireTrue(t, id.script != "" && id.region != "", "%s", tag)
 		again, err := Parse(tag.String())
 		test.RequireNoErr(t, err, "%s", tag)
@@ -161,8 +161,8 @@ func TestLikelyTables(t *testing.T) {
 			}
 		}
 		language := string(b)
-		test.RequireEqual(t, uint64(l.language), packSlots(0, language, 3))
-		id, ok := likely(languageID{language: language})
+		test.RequireEqual(t, uint64(l.language), packSlots(language, 3))
+		id, ok := likelyID(languageID{language: language})
 		test.RequireTrue(t, ok, "%s", language)
 		test.RequireEqual(t, language, id.language)
 		check(t, id)
@@ -178,11 +178,11 @@ func TestLikelyTables(t *testing.T) {
 			script:   strings.TrimSpace(r[w : w+4]),
 			region:   strings.TrimSpace(r[w+4 : w+7]),
 		}
-		id, ok := likely(key)
-		test.RequireTrue(t, ok, "%s", Tag{id: key})
+		id, ok := likelyID(key)
+		test.RequireTrue(t, ok, "%s", key.tag())
 		check(t, id)
 		if key.language != "" {
-			test.RequireTrue(t, more[key.language], "%s", Tag{id: key})
+			test.RequireTrue(t, more[key.language], "%s", key.tag())
 			seen[key.language] = true
 		}
 	}

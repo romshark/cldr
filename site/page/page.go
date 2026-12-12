@@ -22,15 +22,6 @@ import (
 type Data struct {
 	// Version is the tag of the latest release, such as v0.1.0.
 	Version string
-
-	// MorpheusVersion selects the morpheus scripts and styles on jsDelivr.
-	// It must match go.mod, since they upgrade the markup of its templ components.
-	MorpheusVersion string
-}
-
-func (d Data) morpheus(file string) string {
-	const cdn = "https://cdn.jsdelivr.net/gh/romshark/morpheus@"
-	return cdn + d.MorpheusVersion + "/min/" + file
 }
 
 func (d Data) goGet() string {

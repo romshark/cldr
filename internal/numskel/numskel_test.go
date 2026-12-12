@@ -1,6 +1,7 @@
 package numskel
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -260,12 +261,39 @@ func TestParseErr(t *testing.T) {
 	}
 }
 
-// TestFields ensures that Fields splits skeletons at Pattern_White_Space.
-func TestFields(t *testing.T) {
-	test.RequireDeepEqual(t,
-		[]string{"compact-short", "currency/EUR", ".00"},
-		Fields(" compact-short\t\u200ecurrency/EUR\u2029.00 "))
-	test.RequireEqual(t, 0, len(Fields(" \n")))
+// TestParseAllocs ensures that Parse doesn't allocate.
+func TestParseAllocs(t *testing.T) {
+	allocs := testing.AllocsPerRun(100, func() {
+		_, _ = Parse("measure-unit/length-meter unit-width-full-name .00")
+	})
+	test.RequireEqual(t, 0.0, allocs)
+}
+
+// BenchmarkParse measures [Parse] for long and concise skeletons and an invalid one.
+func BenchmarkParse(b *testing.B) {
+	for _, s := range [...]string{
+		".00",
+		"currency/EUR unit-width-full-name",
+		"measure-unit/length-meter unit-width-full-name .00",
+		"unit/kilometer-per-hour usage/road",
+		"precision-increment/0.05 rounding-mode-half-even group-min2 sign-accounting",
+		"scientific/+ee/sign-always precision-integer/@@*",
+		"KK %x100 ,_ +!",
+		"precision-increment/1E1000",
+	} {
+		b.Run(s, func(b *testing.B) {
+			for b.Loop() {
+				_, _ = Parse(s)
+			}
+		})
+	}
+}
+
+// TestCompactPrecision ensures that [CompactPrecision] is precision-integer/@@*.
+func TestCompactPrecision(t *testing.T) {
+	sk, err := Parse("precision-integer/@@*")
+	test.RequireNoErr(t, err)
+	test.RequireEqual(t, sk.Precision, CompactPrecision)
 }
 
 // TestAccounting ensures that SignDisplay.Accounting tells the accounting
@@ -276,4 +304,14 @@ func TestAccounting(t *testing.T) {
 			s == SignAccountingExceptZero || s == SignAccountingNegative
 		test.RequireEqual(t, expect, s.Accounting(), "%d", s)
 	}
+}
+
+// TestErrors ensures that the errors have the text and wrap the errors
+// that [fmt.Errorf] would give them.
+func TestErrors(t *testing.T) {
+	test.RequireEqual(t, "invalid skeleton", ErrSyntax.Error())
+	test.RequireEqual(t, "unsupported", Unsupported.Error())
+	test.RequireSameErr(t,
+		fmt.Errorf("%w: number of digits out of range", ErrSyntax),
+		ErrRange)
 }

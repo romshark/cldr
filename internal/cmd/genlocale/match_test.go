@@ -208,6 +208,7 @@ func TestBuildMatchingErr(t *testing.T) {
 	f(t, rule(3, "sr_Latn", "sr_Latn"), `same subtag "Latn" on both sides`)
 	f(t, rule(0, "EN", "nb"), `ill-formed subtag "EN"`)
 	f(t, rule(0, "e", "nb"), `ill-formed subtag "e"`)
+	f(t, rule(0, "abcde", "nb"), `ill-formed subtag "abcde"`)
 	f(t, rule(3, "sr_latn", "sr_Cyrl"), `ill-formed subtag "latn"`)
 	f(t, rule(6, "en_*_$xx", "en_*_$xx"), `unknown variable "$xx"`)
 	f(t, rule(6, "en_*_150", "en_*_150"), `with region "150"`)
@@ -313,6 +314,13 @@ var likelyLanguages = [...]likelyLanguage{
 // for und-TW, as records of two identifiers padded with spaces.
 var likelySubtags = table{keyWidth: 9, width: 18, records: "" +
 "      419esLatn419zh    TW zhHantTW "}
+
+// likelyTable holds the keys and values of likelySubtags packed,
+// sorted by key.
+var likelyTable = [...][2]lsr{
+{0x5239, 0xb30303475239}, // und-419: es-Latn-419
+{0x34800000052e0, 0x3480202ea52e0}, // zh-TW: zh-Hant-TW
+}
 `
 	test.RequireEqual(t, expect, b.String())
 }
