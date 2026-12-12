@@ -4,11 +4,14 @@ import (
 	"errors"
 	"fmt"
 	"math"
+
+	"github.com/romshark/cldr/internal/errs"
 )
 
 var (
-	errIncompatible = errors.New("incompatible units")
-	errNoConversion = errors.New("no conversion")
+	errIncompatible       = errors.New("incompatible units")
+	noConversion          = errs.Text{Msg: "no conversion"}
+	errNoConversion error = &noConversion
 )
 
 // Convert returns the amount x of unit from in unit to:

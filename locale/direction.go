@@ -32,12 +32,11 @@ func (d Direction) String() string {
 // A tag without a likely script, such as qaa (the first language code for private use),
 // is LeftToRight, as in ICU.
 func (t Tag) Direction() Direction {
-	script := t.id.script
-	if script == "" || script == "Zzzz" {
-		id, _ := maximize(t.id)
-		script = id.script
+	l := t.lsr
+	if s := l & scriptMask; s == 0 || s == zzzzScript {
+		l, _ = l.maximize()
 	}
-	if rightToLeftScripts.contains(script) {
+	if e, ok := scriptEntry(l); ok && e&rightToLeft != 0 {
 		return RightToLeft
 	}
 	return LeftToRight

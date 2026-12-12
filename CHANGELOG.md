@@ -6,6 +6,11 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+### Changed
+
+- Speed up package `locale` by 42% (geomean) and `plural.LocaleFuncs` by up to 81%, and shrink `locale.Tag` from 80 to 24 bytes.
+- Remove the work at init, which took 15-26 µs and 47 allocations.
+
 ## [0.3.0] - 2026-12-09
 
 Skeleton validation, rule set checks and faster skeletons.

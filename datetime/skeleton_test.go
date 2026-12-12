@@ -368,3 +368,11 @@ func BenchmarkSkeletonValidityError(b *testing.B) {
 		})
 	}
 }
+
+// TestErrors ensures that the errors have the text and wrap the errors
+// that [fmt.Errorf] would give them.
+func TestErrors(t *testing.T) {
+	test.RequireEqual(t, "invalid skeleton", ErrSyntax.Error())
+	test.RequireSameErr(t, fmt.Errorf("%w: no fields", ErrSyntax), errNoFields)
+	test.RequireSameErr(t, fmt.Errorf("%w: unknown field", ErrSyntax), errUnknownField)
+}

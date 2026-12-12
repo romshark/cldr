@@ -97,9 +97,6 @@ type currencyFormat struct {
 	format uint16
 }
 
-// root is the format of the zero [Format].
-var root = Decimal(locale.Root)
-
 // Decimal returns the decimal format of the locale that tag identifies:
 //
 //	s, _ := number.Decimal(locale.MustParse("de")).Format(1234.5678) // 1.234,568

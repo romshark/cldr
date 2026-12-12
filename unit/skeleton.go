@@ -8,6 +8,7 @@ import (
 	"strings"
 	"unsafe"
 
+	"github.com/romshark/cldr/internal/errs"
 	"github.com/romshark/cldr/internal/numberhook"
 	"github.com/romshark/cldr/internal/numskel"
 	"github.com/romshark/cldr/locale"
@@ -207,10 +208,16 @@ func (e SkeletonError) Unwrap() error { return e.err }
 
 var (
 	// errInvalidUnit is the error of a unit of measure that ICU doesn't know either.
-	errInvalidUnit = fmt.Errorf("%w: %w", number.ErrSyntax, errUnknown)
+	errInvalidUnit = &errs.Wraps{
+		Msg:  "invalid skeleton: unknown unit",
+		Errs: []error{&numskel.Syntax, &unknownUnit},
+	}
 	// errUnsupportedUnit is the error of a unit that ICU may know,
 	// such as foot-and-inch.
-	errUnsupportedUnit = fmt.Errorf("%w: %w", number.ErrUnsupported, errUnknown)
+	errUnsupportedUnit = &errs.Wraps{
+		Msg:  "unsupported: unknown unit",
+		Errs: []error{&numskel.Unsupported, &unknownUnit},
+	}
 )
 
 // skeletonUnit returns the unit of sk. Units of measure, and those per them,

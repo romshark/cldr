@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"errors"
 	"fmt"
 	"math"
 	"math/bits"
@@ -10,6 +9,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/romshark/cldr/internal/errs"
 	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
@@ -24,7 +24,10 @@ type Unit struct {
 	u, per uint16 // Indexes in [ids] plus 1, so that 0 is none.
 }
 
-var errUnknown = errors.New("unknown unit")
+var (
+	unknownUnit       = errs.Text{Msg: "unknown unit"}
+	errUnknown  error = &unknownUnit
+)
 
 // maxIDLen is the length of the longest identifier in [ids],
 // milligram-ofglucose-per-deciliter.
