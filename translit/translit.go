@@ -2,7 +2,6 @@ package translit
 
 import (
 	"fmt"
-	"slices"
 	"sync"
 
 	"github.com/romshark/cldr/internal/rbt"
@@ -51,7 +50,11 @@ func Compile(rules string) (Transform, error) {
 // Transliterator::getAvailableIDs, sorted. New also takes others that stand
 // for these, such as Latn-Grek for Latin-Greek.
 func IDs() []string {
-	return slices.Clone(registry().ids)
+	ids := make([]string, len(listedIDs))
+	for i, e := range listedIDs {
+		ids[i] = entry(e).id()
+	}
+	return ids
 }
 
 // session holds the text and scratch space of a call of Apply or Append.

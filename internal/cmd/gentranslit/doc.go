@@ -26,16 +26,17 @@
 //
 // # Output
 //
-// translit_gen.go holds deflated data, which package translit inflates when
-// first needed:
+// translit_gen.go holds tables that the compiler lays out statically, so
+// that package translit builds nothing at init or when first used:
 //
-//   - ucdData, the Unicode properties.
-//   - registryData, the IDs, each with its rules, alias or the transform
-//     of package translit that it names.
-//   - likelyData, the likely scripts of languages.
-//   - programData, the compiled rules of each rules file in both directions,
-//     from programStarts[i] to programStarts[i+1], so that package translit
-//     inflates only those it uses.
+//   - the Unicode properties, with the full decompositions and case forms
+//   - registryIDs, the IDs, each with its rules, alias or the transform
+//     of package translit that it names
+//   - likelyKeys, the likely scripts of languages and regions, packed
+//
+// programData holds the compiled rules of each rules file in both
+// directions, deflated in groups from programStarts[i] to programStarts[i+1],
+// so that package translit inflates only those it uses.
 //
 // Gentranslit fails on rules that ICU rejects.
 //

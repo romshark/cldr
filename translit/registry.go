@@ -5,30 +5,17 @@ import (
 	"errors"
 	"fmt"
 	"slices"
-	"strconv"
+	"sort"
 	"strings"
-	"sync"
 	"sync/atomic"
 
 	"github.com/romshark/cldr/internal/rbt"
 )
 
-// entry is an ID of the registry, as ICU's TransliteratorEntry, with its
-// transform once made.
-type entry struct {
-	kind byte   // A kind of registryData, in lowercase.
-	id   string // The ID.
-	arg  string // The number of the program or the ID of the alias.
+// entry is the index of an ID in registryIDs, as ICU's TransliteratorEntry.
+type entry int
 
-	instance atomic.Pointer[instance]
-}
-
-type instance struct {
-	tr  *transform
-	err error
-}
-
-// The kinds of the entries of registryData.
+// The kinds of registryKinds.
 const (
 	entryRules   = 'r' // A program of programData.
 	entryAlias   = 'a' // Another ID.
@@ -36,85 +23,99 @@ const (
 	entryAny     = 'y' // An anyTransform.
 )
 
-// registryTables holds the IDs of registryData: a line per ID of a kind,
-// an ID and an argument, separated by spaces. The kind is uppercase if the
-// ID is hidden.
-type registryTables struct {
-	entries    map[string]*entry // By the ID in lowercase.
-	ids        []string          // The IDs that aren't hidden.
-	anyTargets map[string]bool   // The targets of entryAny in lowercase.
+type instance struct {
+	tr  *transform
+	err error
 }
 
-var registry = sync.OnceValue(func() *registryTables {
-	r := &registryTables{
-		entries:    make(map[string]*entry),
-		anyTargets: make(map[string]bool),
-	}
-	for line := range strings.Lines(string(inflate(registryData))) {
-		f := strings.Fields(line)
-		e := &entry{kind: f[0][0] | 0x20, id: f[1]}
-		if len(f) > 2 {
-			e.arg = f[2]
-		}
-		if f[0][0] == e.kind {
-			r.ids = append(r.ids, e.id)
-		}
-		if e.kind == entryAny {
-			_, target, _, _ := rbt.SplitID(e.id)
-			r.anyTargets[strings.ToLower(target)] = true
-		}
-		r.entries[strings.ToLower(e.id)] = e
-	}
-	slices.Sort(r.ids)
-	return r
-})
+// instances holds the transform of each entry once made.
+var instances [len(registryEnds)]atomic.Pointer[instance]
 
-// The entries that ICU makes of the transform rules of its locale el,
-// for the IDs from el to Latin and back.
-var (
-	elToLatin   = &entry{kind: entryAlias, id: "el-Latin", arg: "Greek-Latin/UNGEGN"}
-	elFromLatin = &entry{kind: entryAlias, id: "Latin-el", arg: "Latin-Greek/UNGEGN"}
-)
+// id returns the ID of e.
+func (e entry) id() string {
+	start := uint16(0)
+	if e > 0 {
+		start = registryEnds[e-1]
+	}
+	return registryIDs[start:registryEnds[e]]
+}
 
-// lookup returns the entry of an ID, ignoring case, or nil.
-func lookup(id string) *entry {
-	return registry().entries[strings.ToLower(id)]
+// lookup returns the entry of an ID, ignoring case, and reports whether
+// there is one.
+func lookup(id string) (entry, bool) {
+	id = foldable(id)
+	i := sort.Search(len(registryEnds), func(i int) bool {
+		return compareFold(entry(i).id(), id) >= 0
+	})
+	if i < len(registryEnds) && compareFold(entry(i).id(), id) == 0 {
+		return entry(i), true
+	}
+	return 0, false
+}
+
+// foldable returns s in lowercase if it isn't ASCII, so that compareFold
+// matches it as [strings.ToLower] does.
+func foldable(s string) string {
+	for i := range len(s) {
+		if s[i] >= 0x80 {
+			return strings.ToLower(s)
+		}
+	}
+	return s
+}
+
+// compareFold compares a and b as their ASCII lowercase forms.
+func compareFold(a, b string) int {
+	for i := range min(len(a), len(b)) {
+		x, y := a[i], b[i]
+		if 'A' <= x && x <= 'Z' {
+			x += 'a' - 'A'
+		}
+		if 'A' <= y && y <= 'Z' {
+			y += 'a' - 'A'
+		}
+		if x != y {
+			return int(x) - int(y)
+		}
+	}
+	return len(a) - len(b)
 }
 
 // find returns the entry of the source, target and variant of an ID, as
 // ICU's TransliteratorRegistry::find: an entry with the ID, or else with
 // the canonical names of the source and target and the variant, or else
 // with the fallbacks of the source and target, without the variant.
-func find(source, target, variant string) *entry {
-	if e := lookup(rbt.JoinID(source, target, variant)); e != nil {
-		return e
+func find(source, target, variant string) (entry, bool) {
+	if e, ok := lookup(rbt.JoinID(source, target, variant)); ok {
+		return e, true
 	}
 	src, trg := newSpec(source), newSpec(target)
 	if variant != "" {
-		if e := lookup(rbt.JoinID(src[0].name, trg[0].name, variant)); e != nil {
-			return e
+		if e, ok := lookup(rbt.JoinID(src[0].name, trg[0].name, variant)); ok {
+			return e, true
 		}
 	}
 	for _, t := range trg {
 		for _, s := range src {
-			if e := lookup(rbt.JoinID(s.name, t.name, "")); e != nil {
-				return e
+			if e, ok := lookup(rbt.JoinID(s.name, t.name, "")); ok {
+				return e, true
 			}
-			// ICU's locale el has rules to Latin, and ICU looks them up
-			// for the target of a source that isn't a locale.
+			// ICU's locale el has rules to Latin, which alias those of
+			// UNGEGN, and ICU looks them up for the target of a source that
+			// isn't a locale.
 			switch {
 			case s.locale:
 				if s.name == "el" && strings.EqualFold(t.name, "Latin") {
-					return elToLatin
+					return lookup("Greek-Latin/UNGEGN")
 				}
 			case t.locale:
 				if t.name == "el" && strings.EqualFold(s.name, "Latin") {
-					return elFromLatin
+					return lookup("Latin-Greek/UNGEGN")
 				}
 			}
 		}
 	}
-	return nil
+	return 0, false
 }
 
 // specStep is a source or target of an ID that find tries, and whether it
@@ -171,46 +172,42 @@ func idError(err error, id string) error {
 // semicolons, as ICU's Transliterator::createBasicInstance.
 func basicTransform(id string) (*transform, error) {
 	source, target, variant, _ := rbt.SplitID(id)
-	e := find(source, target, variant)
-	if e == nil {
+	e, ok := find(source, target, variant)
+	if !ok {
 		return nil, idError(errUnknown, id)
 	}
 	return e.transform()
 }
 
 // transform returns the transform of e, which it makes once.
-func (e *entry) transform() (*transform, error) {
-	if in := e.instance.Load(); in != nil {
+func (e entry) transform() (*transform, error) {
+	p := &instances[e]
+	if in := p.Load(); in != nil {
 		return in.tr, in.err
 	}
 	// Concurrent calls may both make the transform, which is the same.
 	in := new(instance)
-	switch e.kind {
+	switch registryKinds[e] {
 	case entryRules:
-		in.tr, in.err = programTransform(e.arg)
+		in.tr, in.err = programTransform(int(registryArgs[e]))
 	case entryAlias:
-		in.tr, in.err = newTransform(e.arg)
+		in.tr, in.err = entry(registryArgs[e]).transform()
 	case entryBuiltin:
-		if in.tr = builtin(e.id); in.tr == nil {
-			in.err = idError(errUnsupported, e.id)
+		if in.tr = builtin(e.id()); in.tr == nil {
+			in.err = idError(errUnsupported, e.id())
 		}
 	case entryAny:
-		in.tr = newAny(e.id)
+		in.tr = newAny(e.id())
 	}
-	if !e.instance.CompareAndSwap(nil, in) {
-		in = e.instance.Load()
+	if !p.CompareAndSwap(nil, in) {
+		in = p.Load()
 	}
 	return in.tr, in.err
 }
 
-// programTransform returns the transform of the program number arg of
-// programData. Each rules file has two numbers, for its forward and reverse
-// programs.
-func programTransform(arg string) (*transform, error) {
-	n, err := strconv.Atoi(arg)
-	if err != nil || n < 0 {
-		return nil, errBadProgram
-	}
+// programTransform returns the transform of program n of programData.
+// Each rules file has two numbers, for its forward and reverse programs.
+func programTransform(n int) (*transform, error) {
 	g, found := slices.BinarySearch(programFirst[:], uint16(min(n, 0xFFFF)))
 	if !found {
 		g--

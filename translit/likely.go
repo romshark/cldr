@@ -1,51 +1,14 @@
 package translit
 
 import (
+	"slices"
 	"strings"
-	"sync"
-
-	"github.com/romshark/cldr/internal/rbt"
 )
-
-// likelyTables holds the likely scripts of languages, from likelyData: a
-// bit for each language of two letters and then of three letters, set if
-// CLDR knows it, and then lines of a script and the languages and
-// language-region pairs of that likely script. The lines omit the
-// languages of the likely script Latn and the pairs of the likely script
-// of their language, or of Latn for und. A last line of root and locales
-// lists the locales whose parent is root.
-type likelyTables struct {
-	known        []byte
-	scripts      map[string]string
-	rootChildren map[string]bool
-}
-
-var likely = sync.OnceValue(func() *likelyTables {
-	const knownLen = (26*26 + 26*26*26 + 7) / 8
-	data := inflate(likelyData)
-	l := &likelyTables{
-		known:        data[:knownLen],
-		scripts:      make(map[string]string),
-		rootChildren: make(map[string]bool),
-	}
-	for line := range strings.Lines(string(data[knownLen:])) {
-		f := strings.Fields(line)
-		for _, k := range f[1:] {
-			if f[0] == "root" {
-				l.rootChildren[k] = true
-			} else {
-				l.scripts[k] = f[0]
-			}
-		}
-	}
-	return l
-})
 
 // likelyScript returns the likely script of a language and region, as
 // ICU's ulocimp_addLikelySubtags, or false if CLDR doesn't know the
 // language.
 func likelyScript(lang, region string) (string, bool) {
-	l := likely()
 	if lang == "" {
 		lang = "und"
 	}
@@ -63,40 +26,70 @@ func likelyScript(lang, region string) (string, bool) {
 	default:
 		return "", false
 	}
-	if l.known[i/8]&(1<<(i%8)) == 0 {
+	if likelyLanguages[i/8]&(1<<(i%8)) == 0 {
 		return "", false
 	}
-	if region != "" {
-		if s, ok := l.scripts[lang+"-"+region]; ok {
-			return s, true
-		}
-	}
-	if s, ok := l.scripts[lang]; ok {
-		return s, true
-	}
-	return "Latn", true
+	return defaultScript(lang, region), true
 }
 
 // defaultScript returns the likely script of a language and region, or
 // Latn, as ICU's getDefaultScript.
 func defaultScript(lang, region string) string {
-	l := likely()
-	if s, ok := l.scripts[lang+"-"+region]; ok && region != "" {
-		return s
+	l, ok := packLanguage(lang)
+	if !ok {
+		return "Latn"
 	}
-	if s, ok := l.scripts[lang]; ok {
-		return s
+	if r, ok := packRegion(region); ok {
+		if i, ok := slices.BinarySearch(likelyKeys[:], l<<15|r); ok {
+			return likelyCodes[likelyScripts[i]]
+		}
+	}
+	if i, ok := slices.BinarySearch(likelyKeys[:], l<<15); ok {
+		return likelyCodes[likelyScripts[i]]
 	}
 	return "Latn"
+}
+
+// packLanguage packs a language of 2 or 3 lowercase letters in 5 bits per
+// letter, as package locale does.
+func packLanguage(s string) (uint32, bool) {
+	return pack(s, 'a', 'z')
+}
+
+// packRegion packs a region of 2 uppercase letters or 3 digits in 5 bits
+// per character, as package locale does.
+func packRegion(s string) (uint32, bool) {
+	if len(s) == 3 {
+		return pack(s, '0', '9')
+	}
+	return pack(s, 'A', 'Z')
+}
+
+// pack packs 2 or 3 characters from lo to hi in the low 5 bits of each,
+// the last 0 for 2.
+func pack(s string, lo, hi byte) (uint32, bool) {
+	if len(s) < 2 || len(s) > 3 {
+		return 0, false
+	}
+	var k uint32
+	for i := range 3 {
+		k <<= 5
+		if i < len(s) {
+			if s[i] < lo || s[i] > hi {
+				return 0, false
+			}
+			k |= uint32(s[i] & 31)
+		}
+	}
+	return k, true
 }
 
 // scriptCode returns the script of the name of a script, such as Greek or
 // Grek, or of a locale, such as el, as ICU's uscript_getCode.
 func scriptCode(name string) (uint8, bool) {
-	u := ucd()
 	triedNames := false
 	if !strings.ContainsAny(name, "-_") {
-		if v, ok := u.scriptValues[rbt.LooseName(name)]; ok {
+		if v, ok := scriptValue(name); ok {
 			return v, true
 		}
 		triedNames = true
@@ -106,9 +99,9 @@ func scriptCode(name string) (uint8, bool) {
 	case len(lang) >= 8:
 		// ICU fails to read such languages.
 	case lang == "ja":
-		return u.scriptValues["kana"], true
+		return scriptValue("Kana")
 	case lang == "ko":
-		return u.scriptValues["hang"], true
+		return scriptValue("Hang")
 	case script != "":
 		if v, ok := localeScript(script); ok {
 			return v, true
@@ -120,7 +113,7 @@ func scriptCode(name string) (uint8, bool) {
 		}
 	}
 	if !triedNames {
-		if v, ok := u.scriptValues[rbt.LooseName(name)]; ok {
+		if v, ok := scriptValue(name); ok {
 			return v, true
 		}
 	}
@@ -130,12 +123,10 @@ func scriptCode(name string) (uint8, bool) {
 // localeScript returns the script of the script subtag of a locale, for
 // which Hans and Hant are Hani.
 func localeScript(script string) (uint8, bool) {
-	script = strings.ToLower(script)
-	if script == "hans" || script == "hant" {
-		script = "hani"
+	if strings.EqualFold(script, "Hans") || strings.EqualFold(script, "Hant") {
+		script = "Hani"
 	}
-	v, ok := ucd().scriptValues[script]
-	return v, ok
+	return scriptValue(script)
 }
 
 // parseLocale returns the language, script and region of a locale ID, such
@@ -204,7 +195,7 @@ func hasBundle(name string) bool {
 				return false
 			}
 			name = name[:i]
-		case likely().rootChildren[name]:
+		case isRootChild(name):
 			name = "root"
 		case script != "" && region != "":
 			if defaultScript(lang, region) == script {
@@ -228,6 +219,12 @@ func hasBundle(name string) bool {
 		}
 	}
 	return false
+}
+
+// isRootChild reports whether the parent of the locale name is root.
+func isRootChild(name string) bool {
+	_, ok := slices.BinarySearch(rootChildren[:], name)
+	return ok
 }
 
 func isAlpha(s string) bool {

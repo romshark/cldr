@@ -1,38 +1,37 @@
 package translit
 
 import (
+	"slices"
 	"strconv"
-	"strings"
 
 	"github.com/romshark/cldr/internal/rbt"
 )
 
 // props resolves the property queries of sets, such as [:Greek:], with the
-// properties of ucdData: the general category, the script, the canonical
-// combining class and the binary properties.
+// general category, the script, the canonical combining class and the
+// binary properties.
 type props struct{}
 
 // Property implements [rbt.Props].
 func (props) Property(prop, value string) (*rbt.Set, bool) {
-	u := ucd()
 	value = rbt.LooseName(value)
-	switch rbt.LooseName(prop) {
+	switch prop = rbt.LooseName(prop); prop {
 	case "gc", "generalcategory":
-		v, ok := u.gcValues[value]
+		v, ok := findName(&gcNames, gcNamesValues[:], value)
 		if !ok {
 			return nil, false
 		}
-		group := u.gcNames[v]
-		in := func(x uint8) bool { return inCategory(u.gcNames[x], group) }
-		return runSet(&u.gc, in), true
+		group := gcCodes[v]
+		in := func(x uint8) bool { return inCategory(gcCodes[x], group) }
+		return runSet(&gcRuns, in), true
 	case "sc", "script":
-		v, ok := u.scriptValues[value]
+		v, ok := scriptValue(value)
 		if !ok {
 			return nil, false
 		}
-		return runSet(&u.script, func(x uint8) bool { return x == v }), true
+		return runSet(&scriptRuns, func(x uint8) bool { return x == v }), true
 	case "ccc", "canonicalcombiningclass":
-		v, ok := u.cccValues[value]
+		v, ok := findName(&cccNames, cccNamesValues[:], value)
 		if !ok {
 			// ICU takes any class by number.
 			n, err := strconv.ParseUint(value, 10, 8)
@@ -41,13 +40,13 @@ func (props) Property(prop, value string) (*rbt.Set, bool) {
 			}
 			v = uint8(n)
 		}
-		return runSet(&u.ccc, func(x uint8) bool { return x == v }), true
+		return runSet(&cccRuns, func(x uint8) bool { return x == v }), true
 	}
-	i, ok := u.binaryNames[rbt.LooseName(prop)]
+	i, ok := findName(&binaryNames, binaryNamesValues[:], prop)
 	if !ok {
 		return nil, false
 	}
-	s := &rbt.Set{Ranges: u.binary[i]}
+	s := &rbt.Set{Ranges: binaryRanges[i]}
 	switch value {
 	case "", "y", "yes", "t", "true":
 		return s.Clone(), true
@@ -61,7 +60,8 @@ func (props) Property(prop, value string) (*rbt.Set, bool) {
 
 // IsAnyTarget implements [rbt.AnyTargets].
 func (props) IsAnyTarget(target string) bool {
-	return registry().anyTargets[strings.ToLower(target)]
+	_, ok := slices.BinarySearchFunc(anyTargets[:], foldable(target), compareFold)
+	return ok
 }
 
 // inCategory reports whether the general category gc is group, or in it
