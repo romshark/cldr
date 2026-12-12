@@ -99,9 +99,6 @@ type zone struct {
 // such as + and : in +HH:mm.
 type offsetFormat struct{ prefix, sep, suffix string }
 
-// root is the format of the zero [Format].
-var root = Date(locale.Root, Full)
-
 // Date returns the date format of the locale that tag identifies:
 //
 //	t := time.Date(2026, time.December, 5, 0, 0, 0, 0, time.UTC)
@@ -464,8 +461,8 @@ type items struct {
 }
 
 var (
-	nameItems    = items{names, nameOffsets[:], nameWraps[:]}
-	patternItems = items{patterns, patternOffsets[:], patternWraps[:]}
+	nameItems    = items{names, nameOffsets, nameWraps}
+	patternItems = items{patterns, patternOffsets, patternWraps}
 	// skeletonItems holds the names and patterns that only [Skeleton] uses.
 	// Skeleton sets it, so that the linker drops them from programs without it.
 	skeletonItems struct{ names, patterns items }

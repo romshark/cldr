@@ -75,13 +75,29 @@ func New(tag locale.Tag) Format {
 //
 // It fails if the locale lacks the rule set. ICU messages fall back to the default.
 func NewRuleSet(tag locale.Tag, name string) (Format, error) {
+	if set, ok := findSet(tag, name); ok {
+		return newFormat(tag, set), nil
+	}
+	return Format{}, fmt.Errorf("ordinal: %w %q in %s", errUnknown, name, tag)
+}
+
+// HasRuleSet reports whether [NewRuleSet] accepts name for tag:
+//
+//	ordinal.HasRuleSet(locale.MustParse("fr"), "%digits-ordinal-feminine") // true
+//	ordinal.HasRuleSet(locale.MustParse("en"), "%digits-ordinal-feminine") // false
+func HasRuleSet(tag locale.Tag, name string) bool {
+	_, ok := findSet(tag, name)
+	return ok
+}
+
+func findSet(tag locale.Tag, name string) (uint16, bool) {
 	l := locales[lookup(tag)]
 	for _, s := range setNames[l.first : l.first+l.n] {
 		if s.name == name {
-			return newFormat(tag, s.set), nil
+			return s.set, true
 		}
 	}
-	return Format{}, fmt.Errorf("ordinal: %w %q in %s", errUnknown, name, tag)
+	return 0, false
 }
 
 func newFormat(tag locale.Tag, set uint16) Format {

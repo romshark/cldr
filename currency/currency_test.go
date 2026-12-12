@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/romshark/cldr/internal/currencyhook"
 	"github.com/romshark/cldr/internal/test"
 	"github.com/romshark/cldr/locale"
 )
@@ -46,6 +47,19 @@ func TestParseErr(t *testing.T) {
 	// The first code after XXX is ADP, and the last ZWR.
 	f(t, "AAA", errUnknown)
 	f(t, "ZZZ", errUnknown)
+}
+
+// TestParseHook ensures that [currencyhook.Parse] agrees with [Parse] without allocating.
+func TestParseHook(t *testing.T) {
+	parse := currencyhook.Parse.(func(string) (Code, bool))
+	for _, s := range [...]string{"USD", "usd", "XXX", "ZWR", "", "US", "U1D", "ABC"} {
+		expect, err := Parse(s)
+		c, ok := parse(s)
+		test.RequireEqual(t, err == nil, ok, "%q", s)
+		test.RequireEqual(t, expect, c, "%q", s)
+		allocs := testing.AllocsPerRun(10, func() { _, _ = parse(s) })
+		test.RequireEqual(t, 0.0, allocs, "%q", s)
+	}
 }
 
 // TestMustParse ensures that [MustParse] returns the code of a string,

@@ -1,7 +1,15 @@
-// Package phash finds strings in static tables by minimal perfect hashing.
+// Package phash finds strings in static tables by [minimal perfect hashing].
 // The generators under internal/cmd write such tables instead of map literals,
 // which take the 16 bytes of a string header per key in a binary,
 // and are built on the heap at init.
+//
+// A table hashes its keys into buckets and keeps a seed per bucket that places
+// the keys of the bucket at free indexes, as [PTHash] does after [CHD].
+// The seeds take 2 bytes each, uncompressed.
+//
+// [minimal perfect hashing]: https://arxiv.org/abs/2506.06536
+// [PTHash]: https://arxiv.org/abs/2104.10402
+// [CHD]: https://cmph.sourceforge.net/papers/esa09.pdf
 package phash
 
 import (

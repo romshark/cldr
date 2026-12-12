@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -236,36 +237,141 @@ func TestSkeletonUnit(t *testing.T) {
 			str(f.FormatFloat(c.x)),
 			"%s %q", c.tag, c.skeleton)
 	}
+	// A usage converts the unit, as package unit does.
+	_, err := Skeleton(locale.MustParse("en"), "measure-unit/length-meter usage/road")
+	test.RequireErrIs(t, ErrUnit, err)
+}
+
+// skeletonErrs are skeletons that [Skeleton] rejects,
+// with the error that its error wraps.
+var skeletonErrs = [...]struct {
+	skeleton string
+	err      error
+}{
+	{"compact-short compact-long", ErrSyntax},
+	{"currency/EU", ErrSyntax},
+	// ICU fails to format by these.
+	{"precision-increment/0", numskel.ErrRange},
+	{"precision-increment/1E1000", numskel.ErrRange},
+	{"precision-increment/" + strings.Repeat("9", 20), numskel.ErrRange},
+	{".0/@" + strings.Repeat("#", 999), numskel.ErrRange},
+	// The keywords of tags aren't numbering systems.
+	{"numbering-system/native", ErrSyntax},
+	{"numbering-system/xyz", ErrSyntax},
+	{"usage/road", ErrUnsupported},
+	{"percent usage/default", ErrUnsupported},
+	{"rounding-mode-unnecessary", ErrUnsupported},
+	{"currency/XYZ", ErrUnsupported},
+	// The products of ICU keep 34 digits.
+	{"scale/1." + strings.Repeat("1", 34), ErrUnsupported},
 }
 
 // TestSkeletonErr ensures that [Skeleton] rejects invalid skeletons, and those
-// with options that it doesn't support, with the zero [Format].
+// with options that it doesn't support, with the zero [Format] and a [SkeletonError]
+// that wraps either [ErrSyntax] or [ErrUnsupported], as [SkeletonValidityError] does.
 func TestSkeletonErr(t *testing.T) {
 	en := locale.MustParse("en")
-	for _, c := range [...]struct {
-		skeleton string
-		err      error
-	}{
-		{"compact-short compact-long", numskel.ErrSyntax},
-		{"currency/EU", numskel.ErrSyntax},
-		// ICU fails to format by these.
-		{"precision-increment/0", numskel.ErrRange},
-		{".0/@" + strings.Repeat("#", 999), numskel.ErrRange},
-		// The keywords of tags aren't numbering systems.
-		{"numbering-system/native", numskel.ErrSyntax},
-		{"numbering-system/xyz", numskel.ErrSyntax},
-		{"usage/road", errUnsupported},
-		{"measure-unit/length-meter usage/road", errUnsupported},
-		{"rounding-mode-unnecessary", errUnsupported},
-		{"currency/XYZ", errUnsupported},
-		// The products of ICU keep 34 digits.
-		{"scale/1." + strings.Repeat("1", 34), errUnsupported},
-	} {
+	for _, c := range skeletonErrs {
 		f, err := Skeleton(en, c.skeleton)
 		test.RequireErrIs(t, c.err, err, "%.40q", c.skeleton)
+		test.RequireTrue(t,
+			errors.Is(err, ErrSyntax) != errors.Is(err, ErrUnsupported),
+			"%.40q", c.skeleton)
+		test.RequireTrue(t, errors.As(err, new(SkeletonError)), "%.40q", c.skeleton)
 		test.RequireErrContains(t, err, fmt.Sprintf("number: skeleton %q: ", c.skeleton))
 		test.RequireEqual(t, Format{}, f, "%.40q", c.skeleton)
+		test.RequireErrIs(t,
+			c.err,
+			SkeletonValidityError(c.skeleton).Unwrap(),
+			"%.40q", c.skeleton)
 	}
+}
+
+// testSkeletons returns the distinct skeletons of testdata/skeletons.txt
+// and [skeletonErrs].
+func testSkeletons(tb testing.TB) []string {
+	tb.Helper()
+	data, err := os.ReadFile("testdata/skeletons.txt")
+	test.RequireNoErr(tb, err)
+	var skeletons []string
+	for line := range strings.Lines(string(data)) {
+		if fields := strings.Split(line, "\t"); len(fields) > 1 && line[0] != '#' {
+			skeletons = append(skeletons, fields[1])
+		}
+	}
+	for _, c := range skeletonErrs {
+		skeletons = append(skeletons, c.skeleton)
+	}
+	slices.Sort(skeletons)
+	return slices.Compact(skeletons)
+}
+
+// TestValidateSkeleton ensures that [ValidateSkeleton] returns the error of
+// [Skeleton] in every locale, unless it wraps [ErrUnit], for the skeletons of
+// testdata/skeletons.txt and [skeletonErrs].
+func TestValidateSkeleton(t *testing.T) {
+	skeletons := testSkeletons(t)
+	for i := range localeIDs.Len() {
+		tag := locale.MustParse(localeIDs.Key(i))
+		for _, s := range skeletons {
+			_, err := Skeleton(tag, s)
+			if errors.Is(err, ErrUnit) {
+				err = nil
+			}
+			test.RequireEqual(t, fmt.Sprint(err), fmt.Sprint(ValidateSkeleton(s)),
+				"%s %.40q", tag, s)
+		}
+	}
+}
+
+// TestSkeletonValidityError ensures that [SkeletonValidityError] returns
+// the zero [SkeletonError] for a valid skeleton.
+func TestSkeletonValidityError(t *testing.T) {
+	err := SkeletonValidityError("percent")
+	test.RequireTrue(t, err.IsZero())
+	test.RequireEqual(t, SkeletonError{}, err)
+	test.RequireEqual(t, "number: valid skeleton", err.Error())
+	test.RequireNoErr(t, err.Unwrap())
+}
+
+// TestSkeletonValidityErrorAllocs ensures that [SkeletonValidityError]
+// doesn't allocate, whether the skeleton is valid or not.
+func TestSkeletonValidityErrorAllocs(t *testing.T) {
+	skeletons := append(testSkeletons(t),
+		"compact-short currency/eur", "unit/meter usage/road",
+		"measure-unit/length-meter unit-width-full-name",
+		"numbering-system/arab percent scale/0.5 .00",
+		"precision-increment/5e-1", "scale/1e3")
+	for _, s := range skeletons {
+		allocs := testing.AllocsPerRun(10, func() { _ = SkeletonValidityError(s) })
+		test.RequireEqual(t, 0.0, allocs, "%.40q", s)
+	}
+}
+
+// FuzzSkeletonValidityError ensures that [SkeletonValidityError] doesn't
+// allocate, and that it and [ValidateSkeleton] return the error of [Skeleton],
+// unless it wraps [ErrUnit].
+func FuzzSkeletonValidityError(f *testing.F) {
+	for _, s := range testSkeletons(f) {
+		f.Add(s)
+	}
+	en := locale.MustParse("en")
+	f.Fuzz(func(t *testing.T, s string) {
+		_, err := Skeleton(en, s)
+		if errors.Is(err, ErrUnit) {
+			err = nil
+		}
+		checkErr := SkeletonValidityError(s)
+		validateErr := ValidateSkeleton(s)
+		test.RequireEqual(t, err == nil, checkErr.IsZero(), "%.40q", s)
+		test.RequireEqual(t, err == nil, validateErr == nil, "%.40q", s)
+		if err != nil {
+			test.RequireEqual(t, err.Error(), checkErr.Error(), "%.40q", s)
+			test.RequireEqual(t, err.Error(), validateErr.Error(), "%.40q", s)
+		}
+		allocs := testing.AllocsPerRun(10, func() { _ = SkeletonValidityError(s) })
+		test.RequireEqual(t, 0.0, allocs, "%.40q", s)
+	})
 }
 
 // TestSkeletonAllocs ensures that the Append methods of formats by [Skeleton]
@@ -293,6 +399,30 @@ func TestSkeletonAllocs(t *testing.T) {
 	test.RequireEqual(t, 0.0, allocs)
 }
 
+// TestSkeletonNewAllocs ensures that [Skeleton] allocates its format, the compact
+// affixes, the error, and the affixes that differ from their pattern, but no more.
+func TestSkeletonNewAllocs(t *testing.T) {
+	for _, c := range [...]struct {
+		tag, skeleton string
+		allocs        float64
+	}{
+		{"en", "", 1},
+		{"en", "percent", 1},
+		{"en", "measure-unit/length-meter unit-width-full-name", 2},
+		{"en", "compact-short", 2},
+		{"en", "scientific/+ee .00", 1},
+		// -¤, +¤, ~¤, ~-¤ and ~+¤.
+		{"en", "currency/EUR", 6},
+		{"sv", "currency/EUR", 1},
+		// Mio., Mrd. and Bio., 3 times each.
+		{"de-CH", "compact-short", 11},
+	} {
+		tag := locale.MustParse(c.tag)
+		allocs := testing.AllocsPerRun(100, func() { _, _ = Skeleton(tag, c.skeleton) })
+		test.RequireEqual(t, c.allocs, allocs, "%s %q", c.tag, c.skeleton)
+	}
+}
+
 // BenchmarkSkeleton measures [Skeleton].
 func BenchmarkSkeleton(b *testing.B) {
 	tag := locale.MustParse("de-CH")
@@ -300,6 +430,23 @@ func BenchmarkSkeleton(b *testing.B) {
 		b.Run(s, func(b *testing.B) {
 			for b.Loop() {
 				_, _ = Skeleton(tag, s)
+			}
+		})
+	}
+}
+
+// BenchmarkSkeletonValidityError measures [SkeletonValidityError].
+func BenchmarkSkeletonValidityError(b *testing.B) {
+	for _, s := range [...]string{
+		"compact-short", "currency/EUR sign-accounting .00",
+		"measure-unit/length-meter unit-width-full-name",
+		"numbering-system/arab scale/0.5 .00",
+		// Invalid and unsupported:
+		"currency/EU", "currency/XYZ",
+	} {
+		b.Run(s, func(b *testing.B) {
+			for b.Loop() {
+				_ = SkeletonValidityError(s)
 			}
 		})
 	}
@@ -331,4 +478,20 @@ func rootSystem(tag locale.Tag, s string) bool {
 	}
 	name, _, _ = strings.Cut(name, " ")
 	return rootData(tag, name)
+}
+
+// TestErrors ensures that the errors have the text and wrap the errors
+// that [fmt.Errorf] would give them.
+func TestErrors(t *testing.T) {
+	test.RequireEqual(t, numskel.ErrSyntax, ErrSyntax)
+	test.RequireEqual(t, "unsupported", ErrUnsupported.Error())
+	for _, c := range [...]struct{ err, expect error }{
+		{errUsage, fmt.Errorf("%w: usage without a unit", ErrUnsupported)},
+		{errRounding, fmt.Errorf("%w: rounding-mode-unnecessary", ErrUnsupported)},
+		{errCurrency, fmt.Errorf("%w: unknown currency", ErrUnsupported)},
+		{errScale, fmt.Errorf("%w: scale of more than %d digits",
+			ErrUnsupported, precisionDigits)},
+	} {
+		test.RequireSameErr(t, c.expect, c.err)
+	}
 }

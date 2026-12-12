@@ -6,18 +6,27 @@
 package numskel
 
 import (
-	"cmp"
-	"errors"
-	"strconv"
+	"math"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/romshark/cldr/internal/errs"
 )
 
 var (
+	// number.ErrSyntax and number.ErrUnsupported point to Syntax and Unsupported,
+	// so that the errors of packages number and unit can wrap them as package
+	// errs describes.
+	Syntax      = errs.Text{Msg: "invalid skeleton"}
+	Unsupported = errs.Text{Msg: "unsupported"}
+
 	// ErrSyntax is the error of an invalid skeleton.
-	ErrSyntax = errors.New("invalid skeleton")
-	// ErrRange is the error of a digit count beyond the limits of ICU.
-	ErrRange = errors.New("number of digits out of range")
+	ErrSyntax error = &Syntax
+	// ErrRange wraps [ErrSyntax] for digit counts beyond the limits of ICU.
+	ErrRange error = &errs.Wrap{
+		Msg: "invalid skeleton: number of digits out of range",
+		Err: &Syntax,
+	}
 )
 
 // Notation is a notation stem, such as compact-short.
@@ -76,6 +85,12 @@ type Precision struct {
 	IncrementMagnitude int
 	// HideIfWhole hides the fraction digits of whole numbers.
 	HideIfWhole bool
+}
+
+// CompactPrecision is the default precision of compact notation,
+// precision-integer/@@*.
+var CompactPrecision = Precision{
+	Type: FractionSignificant, MinSig: 1, MaxSig: 2, Relaxed: true, Retain: true,
 }
 
 // RoundingMode is a rounding mode, in the order of UNumberFormatRoundingMode.
@@ -179,89 +194,147 @@ type Skeleton struct {
 	Usage string
 }
 
+// NamesUnit reports whether sk names a unit, which package unit writes and package
+// number doesn't. Units of measure do, and so do currencies with full names and,
+// as in ICU, percent and permille with full names or in compact notation.
+func (sk *Skeleton) NamesUnit() bool {
+	switch sk.Unit {
+	case MeasureUnit:
+		return true
+	case Percent, Permille:
+		return sk.UnitWidth == WidthFullName ||
+			sk.Notation == CompactShort || sk.Notation == CompactLong
+	case Currency:
+		return sk.UnitWidth == WidthFullName
+	}
+	return false
+}
+
 // maxDigits is the most digits of the options of ICU, kMaxIntFracSig.
 const maxDigits = 999
 
-// stems maps the stems and concise stems, such as K, to their kinds and values.
-var stems = map[string]stem{
-	"compact-short": {kind: notationStem, value: uint8(CompactShort)},
-	"compact-long":  {kind: notationStem, value: uint8(CompactLong)},
-	"scientific":    {kind: notationStem, value: uint8(Scientific)},
-	"engineering":   {kind: notationStem, value: uint8(Engineering)},
-	"notation-simple": {
-		kind: notationStem, value: uint8(Simple),
-	},
-	"base-unit":                   {kind: unitStem, value: uint8(BaseUnit)},
-	"percent":                     {kind: unitStem, value: uint8(Percent)},
-	"permille":                    {kind: unitStem, value: uint8(Permille)},
-	"precision-integer":           {kind: precisionStem, value: uint8(Fraction)},
-	"precision-unlimited":         {kind: precisionStem, value: uint8(Unlimited)},
-	"precision-currency-standard": {kind: precisionStem, value: uint8(CurrencyStandard)},
-	"precision-currency-cash":     {kind: precisionStem, value: uint8(CurrencyCash)},
-	"rounding-mode-ceiling":       {kind: roundingStem, value: uint8(Ceiling)},
-	"rounding-mode-floor":         {kind: roundingStem, value: uint8(Floor)},
-	"rounding-mode-down":          {kind: roundingStem, value: uint8(Down)},
-	"rounding-mode-up":            {kind: roundingStem, value: uint8(Up)},
-	"rounding-mode-half-even":     {kind: roundingStem, value: uint8(HalfEven)},
-	"rounding-mode-half-odd":      {kind: roundingStem, value: uint8(HalfOdd)},
-	"rounding-mode-half-ceiling":  {kind: roundingStem, value: uint8(HalfCeiling)},
-	"rounding-mode-half-floor":    {kind: roundingStem, value: uint8(HalfFloor)},
-	"rounding-mode-half-down":     {kind: roundingStem, value: uint8(HalfDown)},
-	"rounding-mode-half-up":       {kind: roundingStem, value: uint8(HalfUp)},
-	"rounding-mode-unnecessary":   {kind: roundingStem, value: uint8(Unnecessary)},
-	"integer-width-trunc":         {kind: integerWidthTruncStem},
-	"group-off":                   {kind: groupingStem, value: uint8(GroupOff)},
-	"group-min2":                  {kind: groupingStem, value: uint8(GroupMin2)},
-	"group-auto":                  {kind: groupingStem, value: uint8(GroupAuto)},
-	"group-on-aligned":            {kind: groupingStem, value: uint8(GroupOnAligned)},
-	"group-thousands":             {kind: groupingStem, value: uint8(GroupThousands)},
-	"latin":                       {kind: latinStem},
-	"unit-width-narrow":           {kind: unitWidthStem, value: uint8(WidthNarrow)},
-	"unit-width-short":            {kind: unitWidthStem, value: uint8(WidthShort)},
-	"unit-width-full-name":        {kind: unitWidthStem, value: uint8(WidthFullName)},
-	"unit-width-iso-code":         {kind: unitWidthStem, value: uint8(WidthISOCode)},
-	"unit-width-formal":           {kind: unitWidthStem, value: uint8(WidthFormal)},
-	"unit-width-variant":          {kind: unitWidthStem, value: uint8(WidthVariant)},
-	"unit-width-hidden":           {kind: unitWidthStem, value: uint8(WidthHidden)},
-	"sign-auto":                   {kind: signStem, value: uint8(SignAuto)},
-	"sign-always":                 {kind: signStem, value: uint8(SignAlways)},
-	"sign-never":                  {kind: signStem, value: uint8(SignNever)},
-	"sign-accounting":             {kind: signStem, value: uint8(SignAccounting)},
-	"sign-accounting-always":      {kind: signStem, value: uint8(SignAccountingAlways)},
-	"sign-except-zero":            {kind: signStem, value: uint8(SignExceptZero)},
-	"sign-accounting-except-zero": {
-		kind: signStem, value: uint8(SignAccountingExceptZero),
-	},
-	"sign-negative":            {kind: signStem, value: uint8(SignNegative)},
-	"sign-accounting-negative": {kind: signStem, value: uint8(SignAccountingNegative)},
-	"decimal-auto":             {kind: decimalStem},
-	"decimal-always":           {kind: decimalStem, value: 1},
-
-	"precision-increment": {kind: incrementStem},
-	"measure-unit":        {kind: measureUnitStem},
-	"per-measure-unit":    {kind: perMeasureUnitStem},
-	"unit":                {kind: identifierUnitStem},
-	"usage":               {kind: usageStem},
-	"currency":            {kind: currencyStem},
-	"integer-width":       {kind: integerWidthStem},
-	"numbering-system":    {kind: numberingSystemStem},
-	"scale":               {kind: scaleStem},
-
-	"K":     {kind: notationStem, value: uint8(CompactShort)},
-	"KK":    {kind: notationStem, value: uint8(CompactLong)},
-	"%":     {kind: unitStem, value: uint8(Percent)},
-	"%x100": {kind: percent100Stem},
-	",_":    {kind: groupingStem, value: uint8(GroupOff)},
-	",?":    {kind: groupingStem, value: uint8(GroupMin2)},
-	",!":    {kind: groupingStem, value: uint8(GroupOnAligned)},
-	"+!":    {kind: signStem, value: uint8(SignAlways)},
-	"+_":    {kind: signStem, value: uint8(SignNever)},
-	"()":    {kind: signStem, value: uint8(SignAccounting)},
-	"()!":   {kind: signStem, value: uint8(SignAccountingAlways)},
-	"+?":    {kind: signStem, value: uint8(SignExceptZero)},
-	"()?":   {kind: signStem, value: uint8(SignAccountingExceptZero)},
-	"+-":    {kind: signStem, value: uint8(SignNegative)},
-	"()-":   {kind: signStem, value: uint8(SignAccountingNegative)},
+// stemNamed returns the stem or concise stem s, such as K, and reports whether
+// s is one. A map would take code at init.
+func stemNamed(s string) (stem, bool) {
+	switch s {
+	case "compact-short", "K":
+		return stem{notationStem, uint8(CompactShort)}, true
+	case "compact-long", "KK":
+		return stem{notationStem, uint8(CompactLong)}, true
+	case "scientific":
+		return stem{notationStem, uint8(Scientific)}, true
+	case "engineering":
+		return stem{notationStem, uint8(Engineering)}, true
+	case "notation-simple":
+		return stem{notationStem, uint8(Simple)}, true
+	case "base-unit":
+		return stem{unitStem, uint8(BaseUnit)}, true
+	case "percent", "%":
+		return stem{unitStem, uint8(Percent)}, true
+	case "permille":
+		return stem{unitStem, uint8(Permille)}, true
+	case "precision-integer":
+		return stem{precisionStem, uint8(Fraction)}, true
+	case "precision-unlimited":
+		return stem{precisionStem, uint8(Unlimited)}, true
+	case "precision-currency-standard":
+		return stem{precisionStem, uint8(CurrencyStandard)}, true
+	case "precision-currency-cash":
+		return stem{precisionStem, uint8(CurrencyCash)}, true
+	case "rounding-mode-ceiling":
+		return stem{roundingStem, uint8(Ceiling)}, true
+	case "rounding-mode-floor":
+		return stem{roundingStem, uint8(Floor)}, true
+	case "rounding-mode-down":
+		return stem{roundingStem, uint8(Down)}, true
+	case "rounding-mode-up":
+		return stem{roundingStem, uint8(Up)}, true
+	case "rounding-mode-half-even":
+		return stem{roundingStem, uint8(HalfEven)}, true
+	case "rounding-mode-half-odd":
+		return stem{roundingStem, uint8(HalfOdd)}, true
+	case "rounding-mode-half-ceiling":
+		return stem{roundingStem, uint8(HalfCeiling)}, true
+	case "rounding-mode-half-floor":
+		return stem{roundingStem, uint8(HalfFloor)}, true
+	case "rounding-mode-half-down":
+		return stem{roundingStem, uint8(HalfDown)}, true
+	case "rounding-mode-half-up":
+		return stem{roundingStem, uint8(HalfUp)}, true
+	case "rounding-mode-unnecessary":
+		return stem{roundingStem, uint8(Unnecessary)}, true
+	case "integer-width-trunc":
+		return stem{kind: integerWidthTruncStem}, true
+	case "group-off", ",_":
+		return stem{groupingStem, uint8(GroupOff)}, true
+	case "group-min2", ",?":
+		return stem{groupingStem, uint8(GroupMin2)}, true
+	case "group-auto":
+		return stem{groupingStem, uint8(GroupAuto)}, true
+	case "group-on-aligned", ",!":
+		return stem{groupingStem, uint8(GroupOnAligned)}, true
+	case "group-thousands":
+		return stem{groupingStem, uint8(GroupThousands)}, true
+	case "latin":
+		return stem{kind: latinStem}, true
+	case "unit-width-narrow":
+		return stem{unitWidthStem, uint8(WidthNarrow)}, true
+	case "unit-width-short":
+		return stem{unitWidthStem, uint8(WidthShort)}, true
+	case "unit-width-full-name":
+		return stem{unitWidthStem, uint8(WidthFullName)}, true
+	case "unit-width-iso-code":
+		return stem{unitWidthStem, uint8(WidthISOCode)}, true
+	case "unit-width-formal":
+		return stem{unitWidthStem, uint8(WidthFormal)}, true
+	case "unit-width-variant":
+		return stem{unitWidthStem, uint8(WidthVariant)}, true
+	case "unit-width-hidden":
+		return stem{unitWidthStem, uint8(WidthHidden)}, true
+	case "sign-auto":
+		return stem{signStem, uint8(SignAuto)}, true
+	case "sign-always", "+!":
+		return stem{signStem, uint8(SignAlways)}, true
+	case "sign-never", "+_":
+		return stem{signStem, uint8(SignNever)}, true
+	case "sign-accounting", "()":
+		return stem{signStem, uint8(SignAccounting)}, true
+	case "sign-accounting-always", "()!":
+		return stem{signStem, uint8(SignAccountingAlways)}, true
+	case "sign-except-zero", "+?":
+		return stem{signStem, uint8(SignExceptZero)}, true
+	case "sign-accounting-except-zero", "()?":
+		return stem{signStem, uint8(SignAccountingExceptZero)}, true
+	case "sign-negative", "+-":
+		return stem{signStem, uint8(SignNegative)}, true
+	case "sign-accounting-negative", "()-":
+		return stem{signStem, uint8(SignAccountingNegative)}, true
+	case "decimal-auto":
+		return stem{kind: decimalStem}, true
+	case "decimal-always":
+		return stem{decimalStem, 1}, true
+	case "precision-increment":
+		return stem{kind: incrementStem}, true
+	case "measure-unit":
+		return stem{kind: measureUnitStem}, true
+	case "per-measure-unit":
+		return stem{kind: perMeasureUnitStem}, true
+	case "unit":
+		return stem{kind: identifierUnitStem}, true
+	case "usage":
+		return stem{kind: usageStem}, true
+	case "currency":
+		return stem{kind: currencyStem}, true
+	case "integer-width":
+		return stem{kind: integerWidthStem}, true
+	case "numbering-system":
+		return stem{kind: numberingSystemStem}, true
+	case "scale":
+		return stem{kind: scaleStem}, true
+	case "%x100":
+		return stem{kind: percent100Stem}, true
+	}
+	return stem{}, false
 }
 
 type stemKind uint8
@@ -336,12 +409,14 @@ func Parse(s string) (Skeleton, error) {
 	sk := Skeleton{MinInt: 1, MaxInt: -1, Grouping: GroupDefault, RoundingMode: HalfEven}
 	var seen seen
 	st := stateNull
-	// Tokens end at white space and options at slashes; a trailing space
-	// ends the last token.
-	s += " "
+	// Tokens end at white space and options at slashes; the end of s,
+	// which stands for a space, ends the last token.
 	start := 0
-	for i := 0; i < len(s); {
-		r, size := utf8.DecodeRuneInString(s[i:])
+	for i := 0; i <= len(s); {
+		r, size := ' ', 1
+		if i < len(s) {
+			r, size = utf8.DecodeRuneInString(s[i:])
+		}
 		isToken, isOption := isWhiteSpace(r), r == '/'
 		if !isToken && !isOption {
 			i += size
@@ -373,12 +448,6 @@ func Parse(s string) (Skeleton, error) {
 		start = i
 	}
 	return sk, nil
-}
-
-// Fields splits s at Pattern_White_Space into stems with their options, such as
-// currency/EUR.
-func Fields(s string) []string {
-	return strings.FieldsFunc(s, isWhiteSpace)
 }
 
 // isWhiteSpace reports whether r is Pattern_White_Space.
@@ -420,7 +489,7 @@ func (sk *Skeleton) parseStem(t string, seen *seen) (state, error) {
 		return stateNull, sk.parseIntegerStem(t)
 	}
 
-	st, ok := stems[t]
+	st, ok := stemNamed(t)
 	if !ok {
 		return 0, ErrSyntax
 	}
@@ -581,7 +650,7 @@ func (sk *Skeleton) parseOption(st state, t string) (state, error) {
 		if ok, err := sk.parseExponentWidthOption(t); ok || err != nil {
 			return stateScientific, err
 		}
-		if s, ok := stems[t]; ok && s.kind == signStem {
+		if s, ok := stemNamed(t); ok && s.kind == signStem {
 			sk.ExponentSign = SignDisplay(s.value)
 			return stateScientific, nil
 		}
@@ -631,9 +700,9 @@ func isDecimal(s string) bool {
 	if s != "" && (s[0] == '+' || s[0] == '-') {
 		s = s[1:]
 	}
-	mantissa, exponent, hasExponent := strings.Cut(strings.ToUpper(s), "E")
+	mantissa, exponent, hasExponent := CutExponent(s)
 	integer, fraction, _ := strings.Cut(mantissa, ".")
-	if integer+fraction == "" || !allDigits(integer) || !allDigits(fraction) {
+	if integer == "" && fraction == "" || !allDigits(integer) || !allDigits(fraction) {
 		return false
 	}
 	if hasExponent {
@@ -643,6 +712,14 @@ func isDecimal(s string) bool {
 		return exponent != "" && allDigits(exponent)
 	}
 	return true
+}
+
+// CutExponent cuts the decimal number s around e or E, as [strings.Cut] does.
+func CutExponent(s string) (mantissa, exponent string, found bool) {
+	if i := strings.IndexAny(s, "eE"); i >= 0 {
+		return s[:i], s[i+1:], true
+	}
+	return s, "", false
 }
 
 func allDigits(s string) bool {
@@ -869,32 +946,74 @@ func (sk *Skeleton) parseIncrementOption(t string) error {
 	if !isInvariant(t) || !isDecimal(t) {
 		return ErrSyntax
 	}
-	number, exponent, _ := strings.Cut(strings.ToUpper(strings.TrimLeft(t, "+-")), "E")
+	number, exponent, _ := CutExponent(strings.TrimLeft(t, "+-"))
 	integer, fraction, _ := strings.Cut(number, ".")
-	magnitude, err := strconv.Atoi(cmp.Or(exponent, "0"))
-	if err != nil || magnitude < -maxDigits || magnitude > maxDigits {
+	magnitude, ok := parseExponent(exponent)
+	if !ok {
 		return ErrRange
 	}
-	digits := strings.TrimLeft(integer+fraction, "0")
-	trimmed := strings.TrimRight(digits, "0")
-	magnitude += len(digits) - len(trimmed) - len(fraction)
-	digits = trimmed
+	// The mantissa is the digits lo to hi of integer and fraction as one number,
+	// without leading and trailing zeros, times 10^zeros.
+	n := len(integer) + len(fraction)
+	digit := func(i int) byte {
+		if i < len(integer) {
+			return integer[i]
+		}
+		return fraction[i-len(integer)]
+	}
+	lo, hi, zeros := 0, n, 0
+	for lo < n && digit(lo) == '0' {
+		lo++
+	}
+	for hi > lo && digit(hi-1) == '0' {
+		hi--
+	}
+	magnitude += n - hi - len(fraction)
 	if i := strings.IndexByte(t, '.'); i >= 0 {
 		// The digits shift to the magnitude, and those below it drop.
 		m := i - len(t) + 1
 		if shift := magnitude - m; shift >= 0 {
-			digits += strings.Repeat("0", shift)
+			zeros = shift
 		} else {
-			digits = digits[:max(len(digits)+shift, 0)]
+			hi = max(hi+shift, lo)
 		}
 		magnitude = m
 	}
-	mantissa, err := strconv.ParseUint(digits, 10, 64)
-	if err != nil || mantissa == 0 {
+	if lo == hi {
 		return ErrRange
+	}
+	var mantissa uint64
+	for i := lo; i < hi+zeros; i++ {
+		var d uint64
+		if i < hi {
+			d = uint64(digit(i) - '0')
+		}
+		if mantissa > (math.MaxUint64-d)/10 {
+			return ErrRange
+		}
+		mantissa = mantissa*10 + d
 	}
 	sk.Precision = Precision{
 		Type: Increment, IncrementMantissa: mantissa, IncrementMagnitude: magnitude,
 	}
 	return nil
+}
+
+// parseExponent returns the exponent e, or 0 if e is empty, and reports whether
+// it is at most maxDigits in magnitude.
+func parseExponent(e string) (int, bool) {
+	neg := e != "" && e[0] == '-'
+	if e != "" && (e[0] == '+' || e[0] == '-') {
+		e = e[1:]
+	}
+	n := 0
+	for i := 0; i < len(e); i++ {
+		if n = n*10 + int(e[i]-'0'); n > maxDigits {
+			return 0, false
+		}
+	}
+	if neg {
+		n = -n
+	}
+	return n, true
 }

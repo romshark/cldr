@@ -167,6 +167,15 @@ func TestParse(t *testing.T) {
 	test.RequireEqual(t, `unit: parsing "foo": unknown unit`, err.Error())
 }
 
+// TestMaxIDLen ensures that maxIDLen is the length of the longest identifier.
+func TestMaxIDLen(t *testing.T) {
+	n := 0
+	for i := range ids.Len() {
+		n = max(n, len(ids.Key(i)))
+	}
+	test.RequireEqual(t, n, maxIDLen)
+}
+
 // TestMustParse ensures that [MustParse] panics if [Parse] fails.
 func TestMustParse(t *testing.T) {
 	test.RequireEqual(t, Kilometer, MustParse("kilometer"))

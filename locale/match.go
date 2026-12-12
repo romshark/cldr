@@ -3,7 +3,6 @@ package locale
 import (
 	"cmp"
 	"slices"
-	"sort"
 	"strconv"
 	"strings"
 )
@@ -20,10 +19,12 @@ type Matcher struct {
 	supported []supportedLocale
 	// indexes holds the index of each of supported in the arguments of NewMatcher.
 	indexes []int
-	// candidates maps desired languages to the supported locales that can match
-	// them, in order: those of the language and of rules for it. The others are
-	// at the default language distance, beyond the threshold.
-	candidates map[string][]candidate
+	// candidates maps packed desired languages to the supported locales that can
+	// match them, in order, which are those of the language itself and those that
+	// a language rule pairs with it. Any other locale is at the default language
+	// distance, beyond the threshold. otherCandidates is keyed by maximized.other.
+	candidates      map[lsr][]candidate
+	otherCandidates map[string][]candidate
 	// demotion lowers the threshold after each desired locale.
 	demotion int
 }
@@ -53,20 +54,23 @@ func newMatcher(def Tag, supported []Tag) *Matcher {
 		supported: make([]supportedLocale, 0, len(supported)),
 		indexes:   make([]int, 0, len(supported)),
 	}
-	en := maximized{language: "en", script: "Latn", region: "US", explicit: explicitAll}
+	en := maximized{
+		lsr:      packLanguage("en") | packScript("Latn") | packRegion("US"),
+		explicit: explicitAll,
+	}
 	enGB := en
-	enGB.region = "GB"
+	enGB.lsr = enGB.lsr&^regionMask | packRegion("GB")
 	supportedGB := newSupportedLocale(enGB)
 	m.demotion = distance(&desiredLocale{maximized: en}, &supportedGB, 0, maxDistance)
 	paradigms := make([]maximized, len(paradigmLocales))
 	for i, id := range paradigmLocales {
-		paradigms[i] = maximizeForMatch(Tag{id: id})
+		paradigms[i] = maximizeForMatch(id.packed(), "")
 	}
-	maxDef := maximizeForMatch(def)
+	maxDef := maximizeForMatch(def.id())
 	all := make([]maximized, len(supported))
 	order := make([]int, len(supported))
 	for i, t := range supported {
-		all[i] = maximizeForMatch(t)
+		all[i] = maximizeForMatch(t.id())
 		switch {
 		case all[i].equivalent(maxDef):
 			order[i] = 0
@@ -86,26 +90,43 @@ func newMatcher(def Tag, supported []Tag) *Matcher {
 			}
 		}
 	}
-	m.candidates = make(map[string][]candidate)
+	m.candidates = make(map[lsr][]candidate)
+	m.otherCandidates = make(map[string][]candidate)
 	for j := range m.supported {
-		l := m.supported[j].language
-		m.candidates[l] = append(m.candidates[l], candidate{index: j})
+		s := &m.supported[j]
+		if s.other != "" {
+			c := m.otherCandidates[s.other]
+			m.otherCandidates[s.other] = append(c, candidate{index: j})
+		} else {
+			l := s.lsr & languageMask
+			m.candidates[l] = append(m.candidates[l], candidate{index: j})
+		}
 	}
+	// No rule has a long language.
 	for _, r := range languageRules {
-		for _, s := range m.candidates[r.supported] {
-			if m.supported[s.index].language != r.supported {
+		desired, supported := packLanguage(r.desired), packLanguage(r.supported)
+		for _, s := range m.candidates[supported] {
+			if m.supported[s.index].lsr&languageMask != supported {
 				continue
 			}
 			// Insert in order.
-			c := m.candidates[r.desired]
+			c := m.candidates[desired]
 			c = append(c, candidate{s.index, r.distance})
 			for i := len(c) - 1; i > 0 && c[i-1].index > c[i].index; i-- {
 				c[i-1], c[i] = c[i], c[i-1]
 			}
-			m.candidates[r.desired] = c
+			m.candidates[desired] = c
 		}
 	}
 	return m
+}
+
+// candidatesOf returns the supported locales that can match the language of d.
+func (m *Matcher) candidatesOf(d *maximized) []candidate {
+	if d.other != "" {
+		return m.otherCandidates[d.other]
+	}
+	return m.candidates[d.lsr&languageMask]
 }
 
 // Match returns the index of the supported locale that best matches desired,
@@ -127,15 +148,16 @@ func (m *Matcher) match(desired []Tag) (index, matched int, conf Confidence) {
 	threshold := defaultScriptDistance << microBits
 	for i, t := range desired {
 		var d desiredLocale
-		language := t.id.language
-		if language == "" {
-			d.maximized = maximizeForMatch(t)
-			language = d.language
+		id, extensions := t.id()
+		language := maximized{lsr: id.lsr & languageMask, other: id.long}
+		if language == (maximized{}) {
+			d.maximized = maximizeForMatch(id, extensions)
+			language = d.maximized
 		}
-		candidates := m.candidates[language]
-		if len(candidates) > 0 && t.id.language != "" {
+		candidates := m.candidatesOf(&language)
+		if len(candidates) > 0 && id.lsr&(languageMask|longLanguage) != 0 {
 			// Maximizing keeps the language, so skip it when nothing can match.
-			d.maximized = maximizeForMatch(t)
+			d.maximized = maximizeForMatch(id, extensions)
 		}
 		found := false
 		for _, c := range candidates {
@@ -216,11 +238,17 @@ func (c Confidence) String() string {
 
 // maximized is a locale as the matcher compares it.
 type maximized struct {
-	language, script, region string
+	lsr lsr
+	// other holds a long language, or the private use subtags of a tag whose lsr is 0.
+	other string
 	// pseudo is 'A', 'B' or 'C' for a pseudolocale, such as en-XA or en-PSACCENT.
 	pseudo byte
 	// explicit has a bit for each subtag that the locale itself has.
 	explicit uint8
+}
+
+func (m *maximized) sameLanguage(o *maximized) bool {
+	return (m.lsr^o.lsr)&(languageMask|longLanguage) == 0 && m.other == o.other
 }
 
 // The bits of maximized.explicit.
@@ -232,20 +260,20 @@ const (
 	explicitAll = explicitLanguage | explicitScript | explicitRegion
 )
 
-// maximizeForMatch maximizes t like ICU, which leaves und, private use tags
-// and pseudolocales alone and gives unknown languages the likely subtags of und.
-func maximizeForMatch(t Tag) maximized {
-	id := t.id
-	if id.language == "" && id.script == "" && id.region == "" && id.variants == "" &&
-		(t.extensions == "" || strings.HasPrefix(t.extensions, "x-")) {
-		return maximized{language: t.extensions, explicit: explicitAll}
+// maximizeForMatch maximizes the tag of id and extensions like ICU, which leaves und,
+// private use tags and pseudolocales alone and gives unknown languages
+// the likely subtags of und.
+func maximizeForMatch(id packedID, extensions string) maximized {
+	if id == (packedID{}) && (extensions == "" || strings.HasPrefix(extensions, "x-")) {
+		return maximized{other: extensions, explicit: explicitAll}
 	}
-	if r := id.region; len(r) == 2 && r[0] == 'X' && 'A' <= r[1] && r[1] <= 'C' {
+	// The region XA, XB or XC, where X packs as 24 and A to C as 1 to 3.
+	r := id.lsr & regionMask
+	if c := r >> 5 & 31; r>>10 == 24 && 1 <= c && c <= 3 && r&31 == 0 {
 		return maximized{
-			language: id.language,
-			script:   id.script,
-			region:   id.region,
-			pseudo:   id.region[1],
+			lsr:      id.lsr,
+			other:    id.long,
+			pseudo:   byte('A' - 1 + c),
 			explicit: explicitAll,
 		}
 	}
@@ -260,59 +288,53 @@ func maximizeForMatch(t Tag) maximized {
 		pseudo, region = 'C', "XC"
 	}
 	if pseudo != 0 {
-		m := maximized{
-			language: id.language,
-			script:   id.script,
-			region:   id.region,
-			pseudo:   pseudo,
-			explicit: explicitAll,
-		}
-		if id.region == "" {
-			m.region = region
+		m := maximized{lsr: id.lsr, other: id.long, pseudo: pseudo, explicit: explicitAll}
+		if r == 0 {
+			m.lsr |= packRegion(region)
 			m.explicit = explicitLanguage | explicitScript
 		}
 		return m
 	}
-	var m maximized
-	if id.language != "" {
+	m := maximized{other: id.long}
+	if id.lsr&(languageMask|longLanguage) != 0 {
 		m.explicit |= explicitLanguage
 	}
-	if id.script != "" && id.script != "Zzzz" {
+	if s := id.lsr & scriptMask; s != 0 && s != zzzzScript {
 		m.explicit |= explicitScript
 	}
-	if id.region != "" && id.region != "ZZ" {
+	if r != 0 && r != zzRegion {
 		m.explicit |= explicitRegion
 	}
-	full, ok := maximize(id)
+	full, ok := id.lsr.maximize()
 	if !ok {
-		full, _ = maximize(languageID{script: id.script, region: id.region})
-		full.language = id.language
+		// Keep the language, which has no likely subtags.
+		full, _ = (id.lsr & (scriptMask | regionMask)).maximize()
+		full = full&^languageMask | id.lsr&(languageMask|longLanguage)
 	}
-	m.language, m.script, m.region = full.language, full.script, full.region
+	m.lsr = full
 	return m
 }
 
 // equivalent reports whether m and o differ at most in their explicit subtags.
 func (m maximized) equivalent(o maximized) bool {
-	return m.language == o.language && m.script == o.script && m.region == o.region &&
-		m.pseudo == o.pseudo
+	return m.lsr == o.lsr && m.other == o.other && m.pseudo == o.pseudo
 }
 
 // moreLikelyThan reports whether m wins a tie with o, as in ICU, by having
 // the likely script of their language or, with the same script, its likely region.
 func (m *maximized) moreLikelyThan(o *maximized) bool {
-	if m.language != o.language || m.pseudo != o.pseudo {
+	if !m.sameLanguage(o) || m.pseudo != o.pseudo {
 		return false
 	}
-	l, ok := likely(languageID{language: m.language})
+	l, ok := likely(m.lsr & (languageMask | longLanguage))
 	if !ok || m.pseudo != 0 {
-		l, _ = likely(languageID{})
+		l, _ = likely(0)
 	}
 	switch {
-	case m.script != o.script:
-		return m.pseudo == 0 && m.script == l.script
-	case m.region != o.region:
-		return m.region == l.region
+	case (m.lsr^o.lsr)&scriptMask != 0:
+		return m.pseudo == 0 && m.lsr&scriptMask == l&scriptMask
+	case (m.lsr^o.lsr)&regionMask != 0:
+		return m.lsr&regionMask == l&regionMask
 	}
 	return false
 }
@@ -341,23 +363,25 @@ type supportedLocale struct {
 	maximized
 	// partitions holds the region partitions.
 	partitions uint64
-	// rules holds regionRules from the first to the last that can match the locale.
-	rules []regionRule
+	// rules holds the region rules from the first to the last
+	// that can match the locale.
+	rules []packedRegionRule
 }
 
 // newSupportedLocale returns m as distance compares it.
 func newSupportedLocale(m maximized) supportedLocale {
-	s := supportedLocale{maximized: m, partitions: regionPartitionsOf(m.region)}
-	first, end := len(regionRules), 0
-	for i := range regionRules {
-		r := &regionRules[i]
+	s := supportedLocale{maximized: m, partitions: regionPartitionsOf(m.lsr)}
+	rules := packedRegionRules[:]
+	first, end := len(rules), 0
+	for i := range rules {
+		r := &rules[i]
 		if r.supported.matches(&m, s.partitions) ||
 			!r.oneway && r.desired.matches(&m, s.partitions) {
 			first, end = min(first, i), i+1
 		}
 	}
 	if first < end {
-		s.rules = regionRules[first:end]
+		s.rules = rules[first:end]
 	}
 	return s
 }
@@ -371,21 +395,21 @@ func distance(
 	var dist int
 	if d.pseudo != 0 || s.pseudo != 0 {
 		// No rule mentions pseudolocales.
-		if d.language != s.language || d.pseudo != s.pseudo {
+		if !d.sameLanguage(s) || d.pseudo != s.pseudo {
 			dist += defaultLanguageDistance
 		}
-		if d.script != s.script || d.pseudo != s.pseudo {
+		if (d.lsr^s.lsr)&scriptMask != 0 || d.pseudo != s.pseudo {
 			dist += defaultScriptDistance
 		}
-		if d.region != s.region {
+		if (d.lsr^s.lsr)&regionMask != 0 {
 			dist += defaultRegionDistance
 		}
 	} else {
 		dist = languageDist
-		if dist<<microBits <= limit && d.script != s.script {
+		if dist<<microBits <= limit && (d.lsr^s.lsr)&scriptMask != 0 {
 			dist += scriptDistance(d, s)
 		}
-		if dist<<microBits <= limit && d.region != s.region {
+		if dist<<microBits <= limit && (d.lsr^s.lsr)&regionMask != 0 {
 			dist += regionDistance(desired, supported, limit>>microBits-dist)
 		}
 	}
@@ -395,21 +419,13 @@ func distance(
 	return dist << microBits
 }
 
-// scriptDistance returns the distance from desired to supported,
-// whose scripts differ.
+// scriptDistance returns the distance from desired to supported, whose scripts differ.
 func scriptDistance(desired, supported *maximized) int {
-	l := scriptRules
-	i := sort.Search(len(l), func(i int) bool {
-		return cmp.Or(strings.Compare(l[i].desiredLanguage, desired.language),
-			strings.Compare(l[i].desiredScript, desired.script),
-			strings.Compare(l[i].supportedLanguage, supported.language),
-			strings.Compare(l[i].supportedScript, supported.script)) >= 0
-	})
-	if i < len(l) && l[i].desiredLanguage == desired.language &&
-		l[i].desiredScript == desired.script &&
-		l[i].supportedLanguage == supported.language &&
-		l[i].supportedScript == supported.script {
-		return l[i].distance
+	// The mask keeps the mark of a long language, so it matches no rule.
+	const mask = languageMask | longLanguage | scriptMask
+	key := packedScriptRule{desired: desired.lsr & mask, supported: supported.lsr & mask}
+	if i, ok := slices.BinarySearchFunc(packedScriptRules[:], key, comparePairs); ok {
+		return packedScriptRules[i].distance
 	}
 	return defaultScriptDistance
 }
@@ -422,7 +438,7 @@ func regionDistance(desired *desiredLocale, supported *supportedLocale, limit in
 		return defaultRegionDistance
 	}
 	if desired.partitions == 0 {
-		desired.partitions = regionPartitionsOf(desired.region)
+		desired.partitions = regionPartitionsOf(desired.lsr)
 	}
 	dist := 0
 	for d := desired.partitions; d != 0; d &= d - 1 {
@@ -440,7 +456,7 @@ func regionDistance(desired *desiredLocale, supported *supportedLocale, limit in
 // regionRuleDistance returns the distance of the first of rules that matches
 // desired and supported with regions in the partitions d and s.
 func regionRuleDistance(
-	rules []regionRule, desired, supported *maximized, d, s uint64,
+	rules []packedRegionRule, desired, supported *maximized, d, s uint64,
 ) int {
 	for i := range rules {
 		r := &rules[i]
@@ -453,13 +469,11 @@ func regionRuleDistance(
 	return defaultRegionDistance
 }
 
-// regionPartitionsOf returns the partitions of region, or partition 0
+// regionPartitionsOf returns the partitions of the region of l, or partition 0
 // for an unknown region.
-func regionPartitionsOf(region string) uint64 {
-	l := regionPartitions
-	i := sort.Search(len(l), func(i int) bool { return l[i].region >= region })
-	if i < len(l) && l[i].region == region {
-		return l[i].partitions
+func regionPartitionsOf(l lsr) uint64 {
+	if k := uint64(l & regionMask); partitionRegions.has(k) {
+		return packedPartitions[partitionRegions.rank(k)]
 	}
 	return 1
 }
@@ -490,14 +504,39 @@ type regionSubtags struct {
 	partitions       uint64
 }
 
-// matches reports whether r matches m with a region in the partition p.
-func (r *regionSubtags) matches(m *maximized, p uint64) bool {
-	return r.partitions&p != 0 && (r.language == "*" || r.language == m.language) &&
-		(r.script == "*" || r.script == m.script)
-}
-
 // regionPartition holds the partitions that a region intersects.
 type regionPartition struct {
 	region     string
 	partitions uint64
+}
+
+// packedScriptRule is a scriptRule with the language and script of each side packed.
+type packedScriptRule struct {
+	desired, supported lsr
+	distance           int
+}
+
+// comparePairs compares a and b by their desired and then supported subtags.
+func comparePairs(a, b packedScriptRule) int {
+	return cmp.Or(cmp.Compare(a.desired, b.desired),
+		cmp.Compare(a.supported, b.supported))
+}
+
+// packedRegionRule is a regionRule with its sides packed.
+type packedRegionRule struct {
+	desired, supported packedRegionSubtags
+	distance           int
+	oneway             bool
+}
+
+// packedRegionSubtags is a side of a packedRegionRule. mask covers
+// its language and script unless they are "*".
+type packedRegionSubtags struct {
+	lsr, mask  lsr
+	partitions uint64
+}
+
+// matches reports whether r matches m with a region in the partition p.
+func (r *packedRegionSubtags) matches(m *maximized, p uint64) bool {
+	return r.partitions&p != 0 && m.lsr&r.mask == r.lsr
 }

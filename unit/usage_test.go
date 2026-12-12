@@ -2,6 +2,7 @@ package unit
 
 import (
 	"bufio"
+	"fmt"
 	"math"
 	"os"
 	"strconv"
@@ -10,6 +11,7 @@ import (
 
 	"github.com/romshark/cldr/internal/test"
 	"github.com/romshark/cldr/locale"
+	"github.com/romshark/cldr/number"
 	"github.com/romshark/cldr/plural"
 )
 
@@ -154,35 +156,42 @@ func TestUsageName(t *testing.T) {
 	}
 }
 
-// TestUsageErr ensures that [Skeleton] rejects usages of units without
-// preferences, and with a scale.
+// usageErrs are skeletons with a usage that [Skeleton] rejects,
+// with the errors that its error wraps.
+var usageErrs = []skeletonErr{
+	{"usage/road", nil, number.ErrUnsupported},
+	{"percent usage/default", nil, number.ErrUnsupported},
+	{"unit/meter usage/road scale/2", nil, number.ErrUnsupported},
+	{"unit/meter usage/road rounding-mode-unnecessary", nil, number.ErrUnsupported},
+	{"unit/generic usage/default", errNoConversion, number.ErrUnsupported},
+	{"unit/bit usage/default", errNoPreferences, number.ErrUnsupported},
+	// ICU finds no quantity of a unit whose base units cancel out.
+	{
+		"unit/milligram-ofglucose-per-deciliter usage/blood-glucose",
+		errNoQuantity, number.ErrSyntax,
+	},
+	{"unit/meter-per-meter usage/default", errNoQuantity, number.ErrSyntax},
+	{"unit/xyz usage/default", errUnknown, number.ErrUnsupported},
+	{"measure-unit/length-xyz usage/default", errUnknown, number.ErrSyntax},
+}
+
+// TestUsageErr ensures that [Skeleton] rejects [usageErrs] with the errors
+// of [SkeletonValidityError].
 func TestUsageErr(t *testing.T) {
 	en := locale.MustParse("en")
-	for _, c := range [...]struct {
-		skeleton string
-		err      error
-	}{
-		{"usage/road", nil},
-		{"percent usage/default", nil},
-		{"unit/meter usage/road scale/2", nil},
-		{"unit/generic usage/default", errNoConversion},
-		{"unit/bit usage/default", errNoPreferences},
-		// ICU finds no quantity of a unit whose base units cancel out.
-		{"unit/milligram-ofglucose-per-deciliter usage/blood-glucose", errNoQuantity},
-		{"unit/meter-per-meter usage/default", errNoQuantity},
-		{"unit/xyz usage/default", errUnknown},
-	} {
+	for _, c := range usageErrs {
 		f, err := Skeleton(en, c.skeleton)
-		if c.err != nil {
-			test.RequireErrIs(t, c.err, err, "%q", c.skeleton)
-		} else {
-			test.RequireErr(t, err, "%q", c.skeleton)
-		}
+		c.check(t, err)
 		test.RequireEqual(t, (*usageFormat)(nil), f.usage, "%q", c.skeleton)
+		c.check(t, SkeletonValidityError(c.skeleton).Unwrap())
+		test.RequireEqual(t,
+			SkeletonValidityError(c.skeleton).Error(),
+			err.Error(),
+			"%q", c.skeleton)
 	}
 	_, err := Skeleton(en, "unit/bit usage/default")
 	test.RequireEqual(t,
-		`unit: skeleton "unit/bit usage/default": no unit preferences for digital`,
+		`unit: skeleton "unit/bit usage/default": unsupported: no unit preferences`,
 		err.Error())
 }
 
@@ -234,4 +243,26 @@ func TestUsageAllocs(t *testing.T) {
 		}
 	})
 	test.RequireEqual(t, 0.0, allocs)
+}
+
+// TestErrors ensures that the errors have the text and wrap the errors
+// that [fmt.Errorf] would give them.
+func TestErrors(t *testing.T) {
+	for _, c := range [...]struct{ err, expect error }{
+		{errInvalidUnit, fmt.Errorf("%w: %w", number.ErrSyntax, errUnknown)},
+		{errUnsupportedUnit, fmt.Errorf("%w: %w", number.ErrUnsupported, errUnknown)},
+		{errUsage, fmt.Errorf("%w: usage without a unit", number.ErrUnsupported)},
+		{errUsageScale, fmt.Errorf("%w: scale with a usage", number.ErrUnsupported)},
+		{errUsageNoQuantity, fmt.Errorf("%w: %w", number.ErrSyntax, errNoQuantity)},
+		{
+			errUsageNoConversion,
+			fmt.Errorf("%w: %w", number.ErrUnsupported, errNoConversion),
+		},
+		{
+			errUsageNoPreferences,
+			fmt.Errorf("%w: %w", number.ErrUnsupported, errNoPreferences),
+		},
+	} {
+		test.RequireSameErr(t, c.expect, c.err)
+	}
 }

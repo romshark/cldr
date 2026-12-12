@@ -190,10 +190,9 @@
 }
 
 // Highlights the nav link of the last section whose top has passed the upper
-// third of the window.
+// third of the window. The nav's neo-scroller keeps it in view.
 {
-	const nav = document.querySelector(".bar nav");
-	const links = [...nav.querySelectorAll("a[href^='#']")];
+	const links = [...document.querySelectorAll(".bar nav a[href^='#']")];
 	const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
 	let current = null;
 	let frame = 0;
@@ -211,14 +210,7 @@
 		if (next === current) return;
 		current?.removeAttribute("aria-current");
 		current = next;
-		if (!current) return;
-		current.setAttribute("aria-current", "location");
-		// On narrow screens the nav scrolls sideways.
-		const l = current.getBoundingClientRect();
-		const n = nav.getBoundingClientRect();
-		if (l.left < n.left || l.right > n.right) {
-			nav.scrollBy({ left: l.left - n.left - (n.width - l.width) / 2 });
-		}
+		current?.setAttribute("aria-current", "location");
 	};
 	const schedule = () => {
 		if (!frame) frame = requestAnimationFrame(update);

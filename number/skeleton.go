@@ -11,15 +11,39 @@ import (
 	"unicode/utf8"
 
 	"github.com/romshark/cldr/currency"
+	"github.com/romshark/cldr/internal/currencyhook"
+	"github.com/romshark/cldr/internal/errs"
+	"github.com/romshark/cldr/internal/numberhook"
 	"github.com/romshark/cldr/internal/numskel"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/plural"
 )
 
-// ErrUnit is wrapped by the errors of [Skeleton] for skeletons that name a unit.
-var ErrUnit = errors.New("names a unit")
+var (
+	// ErrSyntax is wrapped by the errors of [Skeleton] for skeletons that ICU
+	// rejects or fails to format by.
+	ErrSyntax error = &numskel.Syntax
+	// ErrUnsupported is wrapped by the errors of [Skeleton] for skeletons that
+	// it doesn't support, which ICU may.
+	ErrUnsupported error = &numskel.Unsupported
+	// ErrUnit is wrapped by the errors of [Skeleton] for skeletons that name a unit.
+	ErrUnit = errors.New("names a unit")
+)
 
-var errUnsupported = errors.New("unsupported")
+var (
+	errUsage = &errs.Wrap{
+		Msg: "unsupported: usage without a unit", Err: &numskel.Unsupported,
+	}
+	errRounding = &errs.Wrap{
+		Msg: "unsupported: rounding-mode-unnecessary", Err: &numskel.Unsupported,
+	}
+	errCurrency = &errs.Wrap{
+		Msg: "unsupported: unknown currency", Err: &numskel.Unsupported,
+	}
+	errScale = &errs.Wrap{
+		Msg: "unsupported: scale of more than 34 digits", Err: &numskel.Unsupported,
+	}
+)
 
 // Skeleton returns the format of the locale that tag identifies by the
 // [number skeleton] s, as ICU's NumberFormatter formats it:
@@ -32,41 +56,104 @@ var errUnsupported = errors.New("unsupported")
 //
 // For a skeleton that names its unit, Skeleton returns the format of the numbers
 // alone, with an error that wraps [ErrUnit], and leaves the unit to
-// [github.com/romshark/cldr/unit.Skeleton]. Units of measure name theirs, and so do
-// currencies with unit-width-full-name, and percent and permille with
-// unit-width-full-name or in compact notation.
+// [github.com/romshark/cldr/unit.Skeleton]. Units of measure name theirs, with or
+// without a usage, and so do currencies with unit-width-full-name, and percent and
+// permille with unit-width-full-name or in compact notation.
 //
-// Skeleton doesn't support rounding-mode-unnecessary or currencies that
-// [currency.Parse] rejects, nor usage, which [github.com/romshark/cldr/unit.Skeleton]
-// supports. [Format.WithFractionDigits] and [Format.WithGrouping] don't change
-// its formats.
+// Skeleton doesn't support rounding-mode-unnecessary, currencies that
+// [currency.Parse] rejects, or a usage without a unit of measure.
+// [Format.WithFractionDigits] and [Format.WithGrouping] don't change its formats.
 //
 // [number skeleton]: https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html
 func Skeleton(tag locale.Tag, s string) (Format, error) {
 	sk, err := numskel.Parse(s)
 	if err == nil {
 		var f Format
-		if f, err = newSkeleton(tag, &sk); err == nil || errors.Is(err, ErrUnit) {
-			return f, wrapSkeleton(s, err)
+		if f, err = newSkeleton(tag, &sk); err == nil {
+			return f, nil
+		}
+		if errors.Is(err, ErrUnit) {
+			return f, SkeletonError{s, err}
 		}
 	}
-	return Format{}, wrapSkeleton(s, err)
+	return Format{}, SkeletonError{s, err}
 }
 
-func wrapSkeleton(s string, err error) error {
-	if err == nil {
-		return nil
+// ValidateSkeleton returns the error of [Skeleton] for s, unless it wraps
+// [ErrUnit], without making a format. The error doesn't depend on the locale.
+//
+// To avoid allocating the error, use [SkeletonValidityError].
+func ValidateSkeleton(s string) error {
+	if err := SkeletonValidityError(s); !err.IsZero() {
+		return err
 	}
-	return fmt.Errorf("number: skeleton %q: %w", s, err)
+	return nil
 }
 
-// skeletonFunc is [skeletonFormat.append]. A func, unlike a pointer, keeps the code
-// and types of skeletons out of programs that call neither [Skeleton] nor [Scientific].
-type skeletonFunc func(
-	f Format, dst []byte, neg bool, d decimal, special string, s *side,
-) (
-	[]byte, plural.Operands,
-)
+// SkeletonValidityError is like [ValidateSkeleton], but doesn't allocate the error.
+// It returns the zero [SkeletonError] if s is valid:
+//
+//	if err := number.SkeletonValidityError(s); !err.IsZero() {
+//		fmt.Println(err) // number: skeleton "currency/EU": invalid skeleton
+//	}
+//
+// Don't return it as an error without checking [SkeletonError.IsZero],
+// since its zero value isn't nil:
+//
+//	func check(s string) error {
+//		return number.SkeletonValidityError(s) // Wrong: never nil, even if s is valid.
+//	}
+func SkeletonValidityError(s string) SkeletonError {
+	sk, err := numskel.Parse(s)
+	if err == nil {
+		_, err = validate(&sk)
+	}
+	if err == nil && sk.Scale != "" {
+		_, err = parseScale(sk.Scale)
+	}
+	if err != nil {
+		return SkeletonError{s, err}
+	}
+	return SkeletonError{}
+}
+
+// SkeletonError is the error of [Skeleton] and [SkeletonValidityError].
+// Zero value means that the skeleton is valid.
+type SkeletonError struct {
+	input string
+	err   error
+}
+
+// IsZero reports whether e is zero, which means that the skeleton is valid.
+func (e SkeletonError) IsZero() bool { return e.err == nil }
+
+// Error constructs and returns the message of e.
+func (e SkeletonError) Error() string {
+	if e.IsZero() {
+		return "number: valid skeleton"
+	}
+	return fmt.Sprintf("number: skeleton %q: %v", e.input, e.err)
+}
+
+// Unwrap returns the reason of e, which is or wraps [ErrSyntax], [ErrUnsupported]
+// or, from [Skeleton], [ErrUnit]. Unlike errors.Is(e, ErrUnsupported),
+// errors.Is(e.Unwrap(), ErrUnsupported) doesn't allocate.
+func (e SkeletonError) Unwrap() error { return e.err }
+
+// skeletonAppender is [*skeletonFormat]. An interface, unlike a pointer, keeps the
+// code and types of skeletons out of programs that call neither [Skeleton] nor
+// [Scientific], and unlike a method value, it doesn't allocate.
+type skeletonAppender interface {
+	append(f Format, dst []byte, neg bool, d decimal, special string, s *side) (
+		[]byte, plural.Operands,
+	)
+}
+
+// skeletonPair allocates a format by a skeleton with its [skeletonFormat] at once.
+type skeletonPair struct {
+	f format
+	x skeletonFormat
+}
 
 // skeletonFormat holds the settings of a skeleton that [format] lacks.
 type skeletonFormat struct {
@@ -136,16 +223,70 @@ type affixes struct {
 	noBody         bool
 }
 
+// validated holds what [validate] looks up for [newSkeleton].
+type validated struct {
+	system string // The numbering system, if any, and its digit zero.
+	zero   rune
+	code   currency.Code
+}
+
+// validate checks sk as [newSkeleton] does, except for [ErrUnit] and the scale,
+// which [parseScale] checks.
+func validate(sk *numskel.Skeleton) (v validated, err error) {
+	var ok bool
+	if sk.NumberingSystem != "" {
+		v.system, v.zero, ok = numberingSystemNamed(sk.NumberingSystem)
+		if !ok || v.zero == 0 {
+			return v, ErrSyntax
+		}
+	}
+	if sk.Usage != "" && sk.Unit != numskel.MeasureUnit {
+		return v, errUsage
+	}
+	if sk.RoundingMode == numskel.Unnecessary {
+		return v, errRounding
+	}
+	if sk.Unit == numskel.Currency {
+		if v.code, ok = parseCurrency(sk.Currency); !ok {
+			return v, errCurrency
+		}
+	}
+	return v, nil
+}
+
+// parseCurrency is [currency.Parse] without its error.
+func parseCurrency(s string) (currency.Code, bool) {
+	return currencyhook.Parse.(func(string) (currency.Code, bool))(s)
+}
+
+// parseScale returns the multiplier of scale/s.
+func parseScale(s string) (quantity, error) {
+	m := parseQuantity(s)
+	if m.n > precisionDigits {
+		return m, errScale
+	}
+	return m, nil
+}
+
+func init() { numberhook.Skeleton = skeletonHook{} }
+
+// skeletonHook is [numberhook.Skeleton].
+type skeletonHook struct{}
+
+func (skeletonHook) Skeleton(tag locale.Tag, sk numskel.Skeleton) (Format, error) {
+	return newSkeleton(tag, &sk)
+}
+
 // newSkeleton is [Skeleton] for the parsed skeleton sk.
 func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
+	v, err := validate(sk)
+	if err != nil {
+		return Format{}, err
+	}
 	var i int
 	var zero rune
 	if sk.NumberingSystem != "" {
-		name, z, ok := numberingSystemNamed(sk.NumberingSystem)
-		if !ok || z == 0 {
-			return Format{}, numskel.ErrSyntax
-		}
-		i, zero = lookupSystem(tag, name, z)
+		i, zero = lookupSystem(tag, v.system, v.zero)
 	} else {
 		i, zero = lookup(tag)
 	}
@@ -155,12 +296,6 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 	}
 	syms := &skeletonSymbols[data.symbols]
 
-	if sk.Usage != "" {
-		return Format{}, fmt.Errorf("%w: usage", errUnsupported)
-	}
-	if sk.RoundingMode == numskel.Unnecessary {
-		return Format{}, fmt.Errorf("%w: rounding-mode-unnecessary", errUnsupported)
-	}
 	compact := sk.Notation == numskel.CompactShort || sk.Notation == numskel.CompactLong
 	isCurrency := sk.Unit == numskel.Currency
 	isPercent := sk.Unit == numskel.Percent || sk.Unit == numskel.Permille
@@ -168,25 +303,23 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 	// As in ICU, a percent or permille with full names or in compact notation
 	// is a unit of measure, with the decimal pattern.
 	isUnit := sk.Unit == numskel.MeasureUnit || isPercent && (fullName || compact)
-	var code currency.Code
-	if isCurrency {
-		var err error
-		if code, err = currency.Parse(strings.ToUpper(sk.Currency)); err != nil {
-			return Format{}, fmt.Errorf("%w: currency %s", errUnsupported, sk.Currency)
-		}
-	}
+	code := v.code
 
-	x := &skeletonFormat{
-		notation: sk.Notation, minExponent: sk.MinExponentDigits,
-		exponentSign: sk.ExponentSign, precision: sk.Precision, mode: sk.RoundingMode,
-		minInt: sk.MinInt, maxInt: sk.MaxInt,
-		sign: sk.SignDisplay, alwaysDot: sk.DecimalAlways,
-		plus: syms.plus, minus: syms.minus, exp: syms.exponential,
+	pair := &skeletonPair{
+		x: skeletonFormat{
+			notation: sk.Notation, minExponent: sk.MinExponentDigits,
+			exponentSign: sk.ExponentSign, precision: sk.Precision, mode: sk.RoundingMode,
+			minInt: sk.MinInt, maxInt: sk.MaxInt,
+			sign: sk.SignDisplay, alwaysDot: sk.DecimalAlways,
+			plus: syms.plus, minus: syms.minus, exp: syms.exponential,
+		},
+		f: format{
+			decimal: syms.decimal, group: syms.group, nan: syms.nan,
+			infinity: syms.infinity, zero: data.zero, currency: isCurrency, minInt: 1,
+		},
 	}
-	ff := &format{
-		decimal: syms.decimal, group: syms.group, nan: syms.nan, infinity: syms.infinity,
-		zero: data.zero, currency: isCurrency, minInt: 1, x: x.append,
-	}
+	x, ff := &pair.x, &pair.f
+	ff.x = x
 
 	var pattern string
 	if isCurrency {
@@ -239,9 +372,9 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 	}
 
 	if sk.Scale != "" {
-		m := parseQuantity(sk.Scale)
-		if m.n > precisionDigits {
-			return Format{}, fmt.Errorf("%w: scale %s", errUnsupported, sk.Scale)
+		m, err := parseScale(sk.Scale)
+		if err != nil {
+			return Format{}, err
 		}
 		if m.n == 1 && m.digits[0] == '1' && !m.neg {
 			x.scale = m.point - 1
@@ -253,10 +386,7 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 	if p := &x.precision; p.Type == numskel.DefaultPrecision {
 		switch {
 		case compact:
-			*p = numskel.Precision{
-				Type: numskel.FractionSignificant, MinSig: 1, MaxSig: 2,
-				Relaxed: true, Retain: true,
-			}
+			*p = numskel.CompactPrecision
 		case isCurrency:
 			p.Type = numskel.CurrencyStandard
 		default:
@@ -318,7 +448,7 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 			f.symbol = code.Symbol(tag)
 		}
 	}
-	if isUnit || isCurrency && fullName {
+	if sk.NamesUnit() {
 		return f, ErrUnit
 	}
 	return f, nil
@@ -351,12 +481,13 @@ func newScientific(data *skeletonData) *format {
 	mantissa, exponent, hasExponent := strings.Cut(number, "E")
 	_, fraction, _ := strings.Cut(mantissa, ".")
 	minFrac := strings.Count(fraction, "0")
-	x := &skeletonFormat{
+	pair := &skeletonPair{x: skeletonFormat{
 		layoutPrecision: true, mode: numskel.HalfEven, minInt: 1, maxInt: -1,
 		primary: raw.primary, secondary: raw.secondary, minGroup: int(data.minGrouping),
 		affixes: raw.affixes(syms, false),
 		plus:    syms.plus, minus: syms.minus, exp: syms.exponential,
-	}
+	}}
+	x := &pair.x
 	switch {
 	case !hasExponent:
 		// # of lo writes integers.
@@ -377,11 +508,12 @@ func newScientific(data *skeletonData) *format {
 		}
 		x.minExponent = len(exponent)
 	}
-	return &format{
+	pair.f = format{
 		decimal: syms.decimal, group: syms.group, nan: syms.nan, infinity: syms.infinity,
-		zero: data.zero, minInt: 1, x: x.append,
+		zero: data.zero, minInt: 1, x: x,
 		layout: newLayout(0, patternPrecision, 0, 0, 0),
 	}
+	return &pair.f
 }
 
 // setCompact takes the compact patterns of x from [compactSets].
@@ -521,6 +653,7 @@ func hasToken(a string, c byte) bool {
 // approximately sign, as patternInfoToStringBuilder builds them.
 func (r *rawPattern) affixes(s *symbols, perMille bool) affixes {
 	a := affixes{noBody: r.noBody}
+	var prefixes, suffixes affixMemo
 	for t := range len(a.prefix) {
 		sign, approx := t%signApprox, t >= signApprox
 		plusReplaces := sign == signPosSign && !r.posHasPlus
@@ -529,10 +662,6 @@ func (r *rawPattern) affixes(s *symbols, perMille bool) affixes {
 		raw := r.pos
 		if useNeg {
 			raw = r.neg
-		}
-		prefix := raw[0]
-		if !useNeg && (sign == signNeg || plusReplaces || approx) {
-			prefix = "-" + prefix
 		}
 		// What - becomes, as in ICU's signSymbols, with ~ for the approximately sign.
 		minus := "-"
@@ -546,62 +675,100 @@ func (r *rawPattern) affixes(s *symbols, perMille bool) affixes {
 		case plusReplaces:
 			minus = "+"
 		}
-		a.prefix[t] = unescape(prefix, s, minus, perMille)
-		a.suffix[t] = unescape(raw[1], s, minus, perMille)
+		prefix := prefixes.unescape(raw[0], s, minus, perMille)
+		if !useNeg && (sign == signNeg || plusReplaces || approx) {
+			// As a - before the prefix would.
+			prefix = unescape("-", s, minus, perMille) + prefix
+		}
+		a.prefix[t] = prefix
+		a.suffix[t] = suffixes.unescape(raw[1], s, minus, perMille)
 	}
 	return a
 }
 
+// affixMemo unescapes the prefixes or suffixes of the sign types of a pattern,
+// which share them, each once unless it holds -, which depends on the sign type.
+type affixMemo struct{ raw, unescaped string }
+
+func (m *affixMemo) unescape(raw string, s *symbols, minus string, perMille bool) string {
+	if raw != m.raw || strings.Contains(raw, "-") {
+		m.raw, m.unescaped = raw, unescape(raw, s, minus, perMille)
+	}
+	return m.unescaped
+}
+
 // unescape replaces the special characters of the affix a, except ¤, with the
 // symbols s, as AffixUtils::unescape. As in ICU, - becomes minus, such as ~-,
-// whose signs become symbols unless quoted, and % becomes ‰ if perMille,
-// even quoted.
+// whose signs become symbols unless quoted, and % becomes ‰ if perMille, even quoted.
 func unescape(a string, s *symbols, minus string, perMille bool) string {
-	switch {
-	case a == "-" && minus == "-":
-		return s.minus
-	case a == "-" && minus == "+":
-		return s.plus
-	case !strings.ContainsAny(a, "'-+~%‰¤"):
+	// Affixes that are a single symbol, as most are, take it without allocating.
+	switch a {
+	case "-":
+		switch minus {
+		case "-":
+			return s.minus
+		case "+":
+			return s.plus
+		case "~":
+			return s.approx
+		case "~-":
+			return s.approxMinus
+		case "~+":
+			return s.approxPlus
+		}
+	case "%":
+		if perMille {
+			return s.perMille
+		}
+		return s.percent
+	case "‰":
+		return s.perMille
+	}
+	if !strings.ContainsAny(a, "'-+~%‰") && !strings.Contains(a, "¤¤") {
 		return a
 	}
-	var b strings.Builder
+	var buf [64]byte
+	b := buf[:0]
 	quoted := false
 	for i := 0; i < len(a); {
 		r, size := utf8.DecodeRuneInString(a[i:])
 		i += size
 		switch {
 		case r == '\'' && i < len(a) && a[i] == '\'':
-			b.WriteByte('\'')
+			b = append(b, '\'')
 			i++
 		case r == '\'':
 			quoted = !quoted
 		case r == '-' && quoted:
-			b.WriteString(minus)
+			b = append(b, minus...)
 		case r == '%' && perMille && quoted:
-			b.WriteString("‰")
+			b = append(b, "‰"...)
 		case quoted:
-			b.WriteRune(r)
+			b = utf8.AppendRune(b, r)
 		case r == '-':
 			for _, c := range minus {
-				b.WriteString(sign(s, c))
+				b = append(b, sign(s, c)...)
 			}
 		case r == '+', r == '~':
-			b.WriteString(sign(s, r))
+			b = append(b, sign(s, r)...)
 		case r == '%' && !perMille:
-			b.WriteString(s.percent)
+			b = append(b, s.percent...)
 		case r == '%', r == '‰':
-			b.WriteString(s.perMille)
+			b = append(b, s.perMille...)
 		case r == '¤':
 			for i < len(a) && strings.HasPrefix(a[i:], "¤") {
 				i += len("¤")
 			}
-			b.WriteString("¤")
+			b = append(b, "¤"...)
 		default:
-			b.WriteRune(r)
+			b = utf8.AppendRune(b, r)
 		}
 	}
-	return b.String()
+	// Many affixes come out as they were, as ¤- does where the minus sign is -.
+	if string(b) == a {
+		return a
+	}
+	return string(b)
 }
 
 // sign returns the symbol of c, which is -, + or ~.
@@ -643,7 +810,7 @@ func signType(display numskel.SignDisplay, neg, zero bool) int {
 	return signPos
 }
 
-// skeletonBuffer is what [skeletonFunc.appendTo] pools.
+// skeletonBuffer is what [appendSkeleton] pools.
 type skeletonBuffer struct {
 	b []byte
 	s side
@@ -651,10 +818,11 @@ type skeletonBuffer struct {
 
 var skeletonBuffers = sync.Pool{New: func() any { return new(skeletonBuffer) }}
 
-// appendTo calls fn with a pooled buffer and side, since passing dst or s through
-// a func value would move them to the heap.
-func (fn skeletonFunc) appendTo(
-	f Format, dst []byte, neg bool, d decimal, special string, s *side,
+// appendSkeleton calls x.append with a pooled buffer and side, since passing dst
+// or s through an interface would move them to the heap.
+func appendSkeleton(
+	x skeletonAppender, f Format, dst []byte, neg bool,
+	d decimal, special string, s *side,
 ) ([]byte, plural.Operands) {
 	b := skeletonBuffers.Get().(*skeletonBuffer)
 	var o plural.Operands
@@ -662,7 +830,7 @@ func (fn skeletonFunc) appendTo(
 	if s != nil {
 		bs = &b.s
 	}
-	b.b, o = fn(f, b.b[:0], neg, d, special, bs)
+	b.b, o = x.append(f, b.b[:0], neg, d, special, bs)
 	dst = append(dst, b.b...)
 	if s != nil {
 		*s = b.s
@@ -671,8 +839,8 @@ func (fn skeletonFunc) appendTo(
 	return dst, o
 }
 
-// append is [Format.append] for a skeleton. It writes special, the symbol of NaN
-// or infinity, instead of d if not empty.
+// append is [Format.append] for a skeleton. It writes special,
+// the symbol of NaN or infinity, instead of d if not empty.
 func (x *skeletonFormat) append(
 	f Format, dst []byte, neg bool, d decimal, special string, s *side,
 ) ([]byte, plural.Operands) {
@@ -760,8 +928,8 @@ func (x *skeletonFormat) append(
 	return f.appendAffix(dst, suffix, false, lastDigit), q.operands(v)
 }
 
-// appendDigits appends q with width integer digits, v fraction digits, a decimal
-// separator if dot, and its exponent in scientific notation.
+// appendDigits appends q with width integer digits, v fraction digits,
+// a decimal separator if dot, and its exponent in scientific notation.
 func (x *skeletonFormat) appendDigits(
 	f Format, dst []byte, q *quantity, width, v int, dot bool,
 ) []byte {
@@ -978,19 +1146,23 @@ func (q *quantity) set(d *decimal) {
 	q.point = d.point
 }
 
-// parseQuantity parses the decimal number s, such as -1.5E3, which numskel has
-// checked.
+// parseQuantity parses the decimal number s, such as -1.5E3, which numskel has checked.
 func parseQuantity(s string) quantity {
 	var q quantity
-	s = strings.ToUpper(s)
 	if s[0] == '+' || s[0] == '-' {
 		q.neg = s[0] == '-'
 		s = s[1:]
 	}
-	mantissa, exponent, _ := strings.Cut(s, "E")
+	mantissa, exponent, _ := numskel.CutExponent(s)
 	integer, fraction, _ := strings.Cut(mantissa, ".")
-	digits := strings.TrimLeft(integer+fraction, "0")
-	q.point = len(digits) - len(fraction)
+	// As strings.TrimLeft(integer+fraction, "0").
+	integer = strings.TrimLeft(integer, "0")
+	q.point = len(integer)
+	if integer == "" {
+		digits := strings.TrimLeft(fraction, "0")
+		q.point = len(digits) - len(fraction)
+		fraction = digits
+	}
 	e := 0
 	if exponent != "" {
 		sign := 1
@@ -1006,12 +1178,13 @@ func parseQuantity(s string) quantity {
 		e *= sign
 	}
 	q.point += e
-	if len(digits) > len(q.digits) {
+	if n := len(integer) + len(fraction); n > len(q.digits) {
 		// More digits than a scale may have, which the caller rejects.
-		q.n = len(digits)
+		q.n = n
 		return q
 	}
-	q.n = copy(q.digits[:], digits)
+	q.n = copy(q.digits[:], integer)
+	q.n += copy(q.digits[q.n:], fraction)
 	q.trim()
 	return q
 }
@@ -1341,11 +1514,14 @@ type skeletonData struct {
 type symbols struct {
 	decimal, group, currencyDecimal, currencyGroup string
 	percent, perMille, plus, minus, approx         string
-	exponential, infinity, nan                     string
+	// The approximately sign with the minus or plus sign, as [unescape] returns
+	// them for the affixes of sign types with the approximately sign.
+	approxMinus, approxPlus    string
+	exponential, infinity, nan string
 }
 
-// currencyPattern overrides the pattern, an index in [skeletonPatterns], and the
-// separators of a locale for the currency code.
+// currencyPattern overrides the pattern, an index in [skeletonPatterns],
+// and the separators of a locale for the currency code.
 type currencyPattern struct {
 	code           string
 	pattern        uint16

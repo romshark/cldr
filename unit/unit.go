@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"errors"
 	"fmt"
 	"math"
 	"math/bits"
@@ -10,6 +9,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/romshark/cldr/internal/errs"
 	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
@@ -24,7 +24,14 @@ type Unit struct {
 	u, per uint16 // Indexes in [ids] plus 1, so that 0 is none.
 }
 
-var errUnknown = errors.New("unknown unit")
+var (
+	unknownUnit       = errs.Text{Msg: "unknown unit"}
+	errUnknown  error = &unknownUnit
+)
+
+// maxIDLen is the length of the longest identifier in [ids],
+// milligram-ofglucose-per-deciliter.
+const maxIDLen = 33
 
 // Parse returns the unit with the [identifier] s, such as kilometer-per-hour.
 // It also accepts one unit per another, such as gigabyte-per-second,
@@ -32,18 +39,26 @@ var errUnknown = errors.New("unknown unit")
 //
 // [identifier]: https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Identifiers
 func Parse(s string) (Unit, error) {
+	if u, ok := parse(s); ok {
+		return u, nil
+	}
+	return Unit{}, fmt.Errorf("unit: parsing %q: %w", s, errUnknown)
+}
+
+// parse is [Parse] without its error.
+func parse(s string) (Unit, bool) {
 	if i, ok := phash.Find(&ids, s); ok {
-		return Unit{u: uint16(i + 1)}, nil
+		return Unit{u: uint16(i + 1)}, true
 	}
 	num, den, ok := strings.Cut(s, "-per-")
 	if ok && !strings.Contains(den, "-per-") {
 		n, ok1 := phash.Find(&ids, num)
 		d, ok2 := phash.Find(&ids, den)
 		if ok1 && ok2 {
-			return Unit{u: uint16(n + 1), per: uint16(d + 1)}, nil
+			return Unit{u: uint16(n + 1), per: uint16(d + 1)}, true
 		}
 	}
-	return Unit{}, fmt.Errorf("unit: parsing %q: %w", s, errUnknown)
+	return Unit{}, false
 }
 
 // MustParse is like [Parse] but panics if s isn't a unit.
@@ -279,7 +294,7 @@ func (f Format) WithFractionDigits(minDigits, maxDigits int) Format {
 func (f Format) Name() string {
 	switch {
 	case f.currency != nil:
-		return f.currency.name
+		return f.currency.names[otherField-zeroField]
 	case f.usage != nil:
 		return f.usage.name()
 	}
@@ -405,7 +420,19 @@ func special(x float64) bool { return math.IsNaN(x) || math.IsInf(x, 0) }
 
 // append appends num in the pattern for o, or for NaN and the infinities if special.
 func (f Format) append(dst, num []byte, o plural.Operands, special bool) []byte {
-	return f.appendPattern(dst, f.pattern(o, special), num)
+	if f.unitless() {
+		return f.appendPattern(dst, "{0}", num)
+	}
+	return f.appendCategory(dst, f.category(o, special), num)
+}
+
+// appendCategory appends num in the pattern of the plural category c.
+func (f Format) appendCategory(dst []byte, c string, num []byte) []byte {
+	if f.currency != nil {
+		i := pluralIndex(c)
+		return appendCurrency(dst, f.currency.patterns[i], num, f.currency.names[i])
+	}
+	return f.appendPattern(dst, f.patternOf(c), num)
 }
 
 // appendPattern appends num in the pattern p, and in the per unit pattern of f if any.
@@ -421,14 +448,6 @@ func (f Format) unitless() bool {
 	return f.currency == nil && f.patterns[otherField-zeroField] == 0
 }
 
-// pattern returns the pattern of the plural category of o.
-func (f Format) pattern(o plural.Operands, special bool) string {
-	if f.unitless() {
-		return "{0}"
-	}
-	return f.patternOf(f.category(o, special))
-}
-
 // category returns the plural category of o. As in ICU, NaN and the infinities,
 // if special, take other.
 func (f Format) category(o plural.Operands, special bool) string {
@@ -439,20 +458,9 @@ func (f Format) category(o plural.Operands, special bool) string {
 }
 
 // patternOf returns the pattern of the plural category c, or else that of other.
+// A currency pattern keeps {1} for the name.
 func (f Format) patternOf(c string) string {
-	i := otherField - zeroField
-	switch c {
-	case plural.Zero:
-		i = 0
-	case plural.One:
-		i = 1
-	case plural.Two:
-		i = 2
-	case plural.Few:
-		i = 3
-	case plural.Many:
-		i = 4
-	}
+	i := pluralIndex(c)
 	if f.currency != nil {
 		return f.currency.patterns[i]
 	}
@@ -460,6 +468,23 @@ func (f Format) patternOf(c string) string {
 		return p.String()
 	}
 	return f.patterns[otherField-zeroField].String()
+}
+
+// pluralIndex returns the index of the plural category c, from zero to other.
+func pluralIndex(c string) int {
+	switch c {
+	case plural.Zero:
+		return 0
+	case plural.One:
+		return 1
+	case plural.Two:
+		return 2
+	case plural.Few:
+		return 3
+	case plural.Many:
+		return 4
+	}
+	return otherField - zeroField
 }
 
 // appendPer appends per with p and num in {0}, and the name in perName in {1}.

@@ -1164,6 +1164,19 @@ func (g *generator) write(b *bytes.Buffer, pkgName string) error {
 	}
 	writef("}\n\n")
 
+	// Decimal finds und itself, in its default numbering system.
+	und, ok := ids["und"]
+	if !ok {
+		return errors.New("no data of the root locale und")
+	}
+	layout, err := formatLayout(t.formats[und.decimal])
+	if err != nil {
+		return err
+	}
+	writef("// root is the format of the zero Format, Decimal(locale.Root).\n")
+	writef("var root = Format{f: &formats[%d], layout: %#x | %d<<rangeShift}\n\n",
+		und.decimal, layout, ranges["und"])
+
 	writef("var numberingSystems = [...]numberingSystem{\n")
 	systems := g.systems.Supplemental.NumberingSystems
 	for _, name := range slices.Sorted(maps.Keys(systems)) {
@@ -1213,14 +1226,9 @@ func writeFormats(writef func(string, ...any), name string, formats []format) er
 			writef("currency: true,\n")
 		}
 		writef("minInt: %d, scale: %d,\n", f.minInt, f.scale)
-		// The layout of package number holds a byte each from the lowest.
-		sizes := []int{f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping}
-		layout := 0
-		for i, n := range sizes {
-			if n < 0 || n > 0xff {
-				return fmt.Errorf("format sizes %v out of range", sizes)
-			}
-			layout |= n << (8 * i)
+		layout, err := formatLayout(f)
+		if err != nil {
+			return err
 		}
 		writef("layout: %#x, // %d, %d, %d, %d, %d\n", layout,
 			f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping)
@@ -1228,4 +1236,17 @@ func writeFormats(writef func(string, ...any), name string, formats []format) er
 	}
 	writef("}\n\n")
 	return nil
+}
+
+// formatLayout returns the layout of f, a byte per size from the lowest up.
+func formatLayout(f format) (int, error) {
+	sizes := []int{f.minFrac, f.maxFrac, f.primary, f.secondary, f.minGrouping}
+	layout := 0
+	for i, n := range sizes {
+		if n < 0 || n > 0xff {
+			return 0, fmt.Errorf("format sizes %v out of range", sizes)
+		}
+		layout |= n << (8 * i)
+	}
+	return layout, nil
 }

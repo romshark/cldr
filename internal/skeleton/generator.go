@@ -1,9 +1,6 @@
 package skeleton
 
-import (
-	"math"
-	"strings"
-)
+import "math"
 
 // Locale is the data of a locale that a [Generator] matches skeletons with.
 type Locale interface {
@@ -33,8 +30,8 @@ const (
 )
 
 // Generator holds the state of ICU's DateTimePatternGenerator.
-type Generator struct {
-	Locale Locale
+type Generator[L Locale] struct {
+	Locale L
 	req    Skeleton // The requested skeleton, with j and J replaced.
 	hour   byte     // The hour field of j: h, H, K or k.
 	capJ   bool     // The skeleton has J.
@@ -46,9 +43,10 @@ type Generator struct {
 // BestPattern returns the pattern for the skeleton s as getBestPattern does
 // without options, with hour, which is h, H, K or k, for j. s must not have
 // the field C.
-func (g *Generator) BestPattern(s string, hour byte) string {
+func (g *Generator[L]) BestPattern(s string, hour byte) string {
 	g.hour = hour
-	g.req = Parse(g.mapMetacharacters(s))
+	var buf [64]byte
+	g.req = Parse(string(g.appendMetacharacters(buf[:0], s)))
 	p, specified := g.bestRaw(math.MaxUint32)
 	if g.missing == 0 && g.extra == 0 {
 		return g.adjust(p, specified, false)
@@ -76,12 +74,11 @@ func (g *Generator) BestPattern(s string, hour byte) string {
 	return format(g.Locale.DateTime(length), tm, date)
 }
 
-// mapMetacharacters returns s with [j and J] replaced, as mapSkeletonMetacharacters
-// does.
+// appendMetacharacters appends s with [j and J] replaced,
+// as mapSkeletonMetacharacters does.
 //
 // [j and J]: https://www.unicode.org/reports/tr35/tr35-dates.html#Mapping_Requested_Time_Skeletons_To_Patterns
-func (g *Generator) mapMetacharacters(s string) string {
-	var b strings.Builder
+func (g *Generator[L]) appendMetacharacters(dst []byte, s string) []byte {
 	for i := 0; i < len(s); i++ {
 		switch s[i] {
 		case 'j':
@@ -97,23 +94,30 @@ func (g *Generator) mapMetacharacters(s string) string {
 				if extra >= 2 {
 					periods = 3 + extra>>1
 				}
-				b.WriteString(strings.Repeat("a", periods))
+				dst = appendRepeat(dst, 'a', periods)
 			}
-			b.WriteString(strings.Repeat(string(g.hour), 1+extra&1))
+			dst = appendRepeat(dst, g.hour, 1+extra&1)
 		case 'J':
-			b.WriteByte('H')
+			dst = append(dst, 'H')
 			g.capJ = true
 		default:
-			b.WriteByte(s[i])
+			dst = append(dst, s[i])
 		}
 	}
-	return b.String()
+	return dst
+}
+
+func appendRepeat(dst []byte, c byte, n int) []byte {
+	for range n {
+		dst = append(dst, c)
+	}
+	return dst
 }
 
 // bestRaw returns the pattern nearest to the requested fields in mask, and its
 // skeleton if an available format specifies it, as getBestRaw does.
 // It sets g.missing and g.extra.
-func (g *Generator) bestRaw(mask uint32) (string, *Skeleton) {
+func (g *Generator[L]) bestRaw(mask uint32) (string, *Skeleton) {
 	best, bestMissing, bestEntry := math.MaxInt32, -1, -1
 	var specified *Skeleton
 	for i := 0; ; i++ {
@@ -158,8 +162,9 @@ func yearLengthIsCompatible(req, trial *Skeleton) bool {
 // as adjustFieldTypes does without options. specified is the skeleton of p
 // if an available format specifies it. With fraction, adjust appends
 // the requested fraction of seconds to the seconds.
-func (g *Generator) adjust(p string, specified *Skeleton, fraction bool) string {
-	var b strings.Builder
+func (g *Generator[L]) adjust(p string, specified *Skeleton, fraction bool) string {
+	var buf [128]byte
+	b := buf[:0]
 	t := &g.tokens
 	t.Split(p)
 	for i := 0; i < t.N; i++ {
@@ -167,36 +172,41 @@ func (g *Generator) adjust(p string, specified *Skeleton, fraction bool) string 
 		if field[0] == '\'' {
 			var quoted string
 			quoted, i = t.Quoted(p, i)
-			b.WriteString(quoted)
+			b = append(b, quoted...)
 			continue
 		}
 		if t.Separator(p, i) {
-			b.WriteString(field)
+			b = append(b, field...)
 			continue
 		}
 		row, ok := RowOf(field[0], len(field))
 		f := int(row.Field)
 		switch {
 		case !ok:
-			b.WriteString(field)
+			b = append(b, field...)
 		case fraction && f == Second:
-			b.WriteString(field)
-			b.WriteString(g.Locale.Decimal())
+			b = append(b, field...)
+			b = append(b, g.Locale.Decimal()...)
 			s := g.req.Fields[FractionalSecond]
-			b.WriteString(strings.Repeat(string(s.Letter), int(s.Len)))
+			b = appendRepeat(b, s.Letter, int(s.Len))
 		case g.req.Types[f] != 0:
 			c, n := g.adjustField(field, row, specified)
-			b.WriteString(strings.Repeat(string(c), n))
+			b = appendRepeat(b, c, n)
 		default:
-			b.WriteString(field)
+			b = append(b, field...)
 		}
 	}
-	return b.String()
+	if string(b) == p {
+		return p
+	}
+	return string(b)
 }
 
 // adjustField returns the letter and length of field, whose row is row,
 // for the requested skeleton.
-func (g *Generator) adjustField(field string, row Row, specified *Skeleton) (byte, int) {
+func (g *Generator[L]) adjustField(
+	field string, row Row, specified *Skeleton,
+) (byte, int) {
 	f := int(row.Field)
 	req := g.req.Fields[f]
 	reqLen := int(req.Len)
@@ -241,7 +251,7 @@ func hasDayPeriod(c byte) bool { return c == 'h' || c == 'K' }
 // of the nearest pattern.
 //
 // [missing fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#Missing_Skeleton_Fields
-func (g *Generator) bestAppending(mask uint32) string {
+func (g *Generator[L]) bestAppending(mask uint32) string {
 	if mask == 0 {
 		return ""
 	}
@@ -260,8 +270,9 @@ func (g *Generator) bestAppending(mask uint32) string {
 		p = g.adjust(p, specified, false)
 		top := topField(start &^ g.missing)
 		// The name of the field is quoted text in the pattern.
-		result = format(g.Locale.AppendItem(top), result, p,
-			"'"+g.Locale.FieldName(top)+"'")
+		var buf [64]byte
+		name := append(append(append(buf[:0], '\''), g.Locale.FieldName(top)...), '\'')
+		result = format(g.Locale.AppendItem(top), result, p, string(name))
 		last = g.missing
 	}
 	return result
@@ -280,28 +291,29 @@ func topField(mask uint32) int {
 // Two apostrophes stand for one, and an apostrophe before a brace quotes
 // the text up to the next apostrophe.
 func format(p string, args ...string) string {
-	var b strings.Builder
+	var buf [128]byte
+	b := buf[:0]
 	quoted := false
 	for i := 0; i < len(p); {
 		c := p[i]
 		i++
 		switch {
 		case c == '\'' && i < len(p) && p[i] == '\'':
-			b.WriteByte('\'')
+			b = append(b, '\'')
 			i++
 		case c == '\'' && quoted:
 			quoted = false
 		case c == '\'' && i < len(p) && (p[i] == '{' || p[i] == '}'):
-			b.WriteByte(p[i])
+			b = append(b, p[i])
 			i++
 			quoted = true
 		case c == '{' && !quoted && i+1 < len(p) && '0' <= p[i] && p[i] <= '2' &&
 			p[i+1] == '}' && int(p[i]-'0') < len(args):
-			b.WriteString(args[p[i]-'0'])
+			b = append(b, args[p[i]-'0']...)
 			i += 2
 		default:
-			b.WriteByte(c)
+			b = append(b, c)
 		}
 	}
-	return b.String()
+	return string(b)
 }

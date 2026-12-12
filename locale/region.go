@@ -91,7 +91,11 @@ func canonicalRegion(code string) (string, bool) {
 	if !ok {
 		return "", false
 	}
-	id := languageID{region: regions.canonical(code)}
-	canonicalizeID(&id)
-	return id.region, true
+	r := packRegion(code)
+	id := packedID{lsr: r}
+	canonicalize(&id)
+	if id.lsr == r {
+		return regions.canonical(code), true
+	}
+	return id.lsr.region(), true
 }
