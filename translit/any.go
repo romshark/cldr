@@ -18,7 +18,7 @@ type anyTransform struct {
 }
 
 // none stands for the lack of a transform in anyTransform.transforms.
-var none = new(transform)
+var none transform
 
 // newAny returns the transform of an ID Any-Target/Variant.
 func newAny(id string) *transform {
@@ -92,16 +92,15 @@ func (a *anyTransform) transform(script int) *transform {
 	}
 	tr := a.transforms[script].Load()
 	if tr == nil {
-		short := ucd().scripts[script][0]
 		var err error
-		if tr, err = newTransform(short + "-" + a.target); err != nil {
-			tr = none
+		if tr, err = newTransform(scriptCodes[script] + "-" + a.target); err != nil {
+			tr = &none
 		}
 		if !a.transforms[script].CompareAndSwap(nil, tr) {
 			tr = a.transforms[script].Load()
 		}
 	}
-	if tr == none {
+	if tr == &none {
 		return nil
 	}
 	return tr

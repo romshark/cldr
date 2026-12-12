@@ -30,8 +30,9 @@ func TestGenerateErrData(t *testing.T) {
 	ucd, err := inputFS.ReadFile("ucd.txt")
 	test.RequireNoErr(t, err)
 	file := func(s string) *fstest.MapFile { return &fstest.MapFile{Data: []byte(s)} }
-	ids := strings.Join(builtins, "\n") +
-		"\nDigit-Tone\nTone-Digit\nGreek-Latin\nLatin-Greek\n"
+	const pinyin = "NumericPinyin-Pinyin\nPinyin-NumericPinyin\n"
+	ids := strings.Join(builtins, "\n") + "\nDigit-Tone\nTone-Digit\n" + pinyin +
+		"Greek-Latin\nLatin-Greek\n"
 	meta := func(visibility, direction string) *fstest.MapFile {
 		return file(`{"_source": "Greek", "_target": "Latin",
 			"_rulesFile": "Greek-Latin.txt",
@@ -45,6 +46,10 @@ func TestGenerateErrData(t *testing.T) {
 			"likely.txt":                  file("el el-Grek-GR\nroot az-Arab\n"),
 			"transforms/Greek-Latin.json": meta("external", "both"),
 			"transforms/Greek-Latin.txt":  file("α <> a ;"),
+			"transforms/Pinyin-NumericPinyin.json": file(`{"_source": "Pinyin",
+				"_target": "NumericPinyin", "_rulesFile": "Pinyin-NumericPinyin.txt",
+				"_visibility": "external", "_direction": "both"}`),
+			"transforms/Pinyin-NumericPinyin.txt": file("á <> a2 ;"),
 		}
 		for name, f := range files {
 			if f == nil {
@@ -78,6 +83,10 @@ func TestGenerateErrData(t *testing.T) {
 	f(t, m{"icuids.txt": file(strings.TrimSuffix(ids, "Latin-Greek\n"))},
 		"ICU doesn't list Latin-Greek")
 	f(t, m{rules: file("α > [ ;")}, "Greek-Latin: ")
+	f(t, m{
+		"transforms/Pinyin-NumericPinyin.json": nil,
+		"icuids.txt":                           file(strings.Replace(ids, pinyin, "", 1)),
+	}, "alias Digit-Tone of the unknown ID NumericPinyin-Pinyin")
 	f(t, m{"likely.txt": file("x")}, `likely.txt: bad line "x"`)
 	f(t, m{"likely.txt": file("e e-Grek-GR\nroot az-Arab\n")},
 		`likely.txt: bad language "e"`)

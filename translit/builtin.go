@@ -3,6 +3,8 @@ package translit
 import (
 	"slices"
 	"strings"
+
+	"github.com/romshark/cldr/internal/phash"
 )
 
 // builtin returns the transform implemented in Go with the ID id of the
@@ -239,10 +241,9 @@ const (
 
 // normalize appends the normalization of src to dst: NFD, NFC, NFKD or NFKC.
 func normalize(dst, src []rune, compat, compose bool) []rune {
-	u := ucd()
-	d := &u.nfd
+	d := &nfd
 	if compat {
-		d = &u.nfkd
+		d = &nfkd
 	}
 	start := len(dst)
 	for _, c := range src {
@@ -321,8 +322,11 @@ func composePair(a, b rune) (rune, bool) {
 		s%jamoTCount == 0 && 0 < t && t < jamoTCount {
 		return a + t, true
 	}
-	p, ok := ucd().compose[uint64(a)<<32|uint64(b)]
-	return p, ok
+	i, ok := phash.FindUint64(&compositions, uint64(a)<<32|uint64(b))
+	if !ok {
+		return 0, false
+	}
+	return composites[i], true
 }
 
 // escape replaces code points with hexadecimal or decimal escapes, as ICU's
@@ -494,14 +498,13 @@ func digitValue(c rune, radix int) int {
 // decimalValue returns the value of the decimal digit c, of the general
 // category Nd, or -1. Unicode encodes the digits from 0 to 9 in order.
 func decimalValue(c rune) int {
-	if ucd().gc.get(c) != gcNd {
+	if gcRuns.get(c) != gcNd {
 		return -1
 	}
 	// Find the first digit of the run of Nd code points.
-	u := ucd()
-	i, found := slices.BinarySearch(u.gc.starts, c)
+	i, found := slices.BinarySearch(gcRuns.starts, c)
 	if !found {
 		i--
 	}
-	return int(c-u.gc.starts[i]) % 10
+	return int(c-gcRuns.starts[i]) % 10
 }

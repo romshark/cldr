@@ -370,15 +370,19 @@ func applyProperty(props Props, name, value string) (*Set, error) {
 // LooseName returns name in lowercase without spaces, hyphens and
 // underscores, as ICU compares property names.
 func LooseName(name string) string {
-	var b strings.Builder
+	return string(AppendLooseName(nil, name))
+}
+
+// AppendLooseName appends the [LooseName] of name to b.
+func AppendLooseName(b []byte, name string) []byte {
 	for _, c := range name {
 		switch c {
 		case ' ', '-', '_', '\t', '\n', '\v', '\f', '\r':
 			continue
 		}
-		b.WriteRune(unicode.ToLower(c))
+		b = utf8.AppendRune(b, unicode.ToLower(c))
 	}
-	return b.String()
+	return b
 }
 
 func (lx *lexer) parseSet(depth int) (*Set, error) {

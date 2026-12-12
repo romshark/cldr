@@ -17,8 +17,8 @@
 // Thai-Latin and the other transforms of scripts without spaces. Its Unicode
 // properties are those of Unicode 18.
 //
-// The package takes about 800 KB of a binary, half of it the compiled rules
-// of CLDR, which it inflates for a transform when first used.
+// The package takes about 1.2 MB of a binary, a third of it the compiled
+// rules of CLDR, which it inflates for a transform when first used.
 //
 // [transforms]: https://www.unicode.org/reports/tr35/tr35-general.html#Transforms
 // [CLDR 49]: https://cldr.unicode.org/downloads/cldr-49

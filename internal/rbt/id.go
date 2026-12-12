@@ -28,33 +28,32 @@ type specs struct {
 	filterSet               *Set
 }
 
-// inverses holds the special inverses of targets with the source Any, by
-// their loose names, as ICU registers them.
-var inverses = map[string]string{
-	"remove": "Null",
-	"nfc":    "NFD",
-	"nfd":    "NFC",
-	"nfkc":   "NFKD",
-	"nfkd":   "NFKC",
-	"fcc":    "NFD",
-	"fcd":    "FCD",
-	"null":   "Null",
-	"upper":  "Lower",
-	"lower":  "Upper",
-	"title":  "Lower",
-}
-
 // AnyTargets is implemented by the Props that know the targets of the IDs
-// Any-Target that ICU registers for AnyTransliterator, whose inverse is
-// Any-Null.
+// Any-Target that ICU registers for AnyTransliterator, whose inverse is Any-Null.
 type AnyTargets interface {
 	IsAnyTarget(target string) bool
 }
 
+// specialInverse returns the inverse of a target with the source Any,
+// as ICU registers them.
 func specialInverse(target string, props Props) (string, bool) {
-	key := strings.ToLower(target)
-	if inv, ok := inverses[key]; ok {
-		return inv, true
+	switch strings.ToLower(target) {
+	case "null", "remove":
+		return "Null", true
+	case "nfc", "fcc":
+		return "NFD", true
+	case "nfd":
+		return "NFC", true
+	case "nfkc":
+		return "NFKD", true
+	case "nfkd":
+		return "NFKC", true
+	case "fcd":
+		return "FCD", true
+	case "lower":
+		return "Upper", true
+	case "upper", "title":
+		return "Lower", true
 	}
 	if at, ok := props.(AnyTargets); ok && at.IsAnyTarget(target) {
 		return "Null", true

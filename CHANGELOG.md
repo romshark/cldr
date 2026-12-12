@@ -8,7 +8,7 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ### Added
 
-- Add the package `translit`, whose `translit.New` transforms text by the transforms of CLDR and the IDs of ICU, such as Αθήνα, Москва and 東京 as athena, moskva and dong jing with Any-Latin; Latin-ASCII; Lower, as ICU does. `translit.Compile` transforms by rules of your own, and `translit.IDs` lists the IDs. It lacks Any-Name, Name-Any, Any-FCD and Any-FCC, and the dictionary word breaks of Thai-Latin. The package takes about 800 KB of a binary.
+- Add the package `translit`, whose `translit.New` transforms text by the transforms of CLDR and the IDs of ICU, such as Αθήνα, Москва and 東京 as athena, moskva and dong jing with Any-Latin; Latin-ASCII; Lower, as ICU does. `translit.Compile` transforms by rules of your own, and `translit.IDs` lists the IDs. It lacks Any-Name, Name-Any, Any-FCD and Any-FCC, and the dictionary word breaks of Thai-Latin. The package takes about 1.2 MB of a binary.
 
 ### Changed
 
