@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-12
+
+Faster locales and plural rules, smaller tags and no work at init.
+
 ### Changed
 
 - Speed up package `locale` by 42% (geomean) and `plural.LocaleFuncs` by up to 81%, and shrink `locale.Tag` from 80 to 24 bytes.
@@ -62,7 +66,8 @@ First release, with locale data generated from CLDR 49.
 
 - Add the packages `collate`, `currency`, `datetime`, `display`, `locale`, `number`, `ordinal`, `plural` and `unit`, generated from CLDR 49.
 
-[Unreleased]: https://github.com/romshark/cldr/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/romshark/cldr/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/romshark/cldr/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/romshark/cldr/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/romshark/cldr/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/romshark/cldr/commits/v0.1.0
