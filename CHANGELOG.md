@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+### Added
+
+- Add the package `list`, whose `list.And`, `list.Or` and `list.Unit` join items by the list patterns of CLDR, such as Anna, Ben, and Carl in en, in the widths `list.Wide`, `list.Short` and `list.Narrow`. As in ICU, Spanish y and o become e and u before /i/ and /o/ sounds, as in Pedro e Inés, and Hebrew ו takes a hyphen before items that don't start with a Hebrew letter. `list.Format.Append` doesn't allocate, and the package takes about 17 KB of a binary.
+
 ## [0.3.1] - 2026-12-12
 
 Faster locales and plural rules, smaller tags and no work at init.

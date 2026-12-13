@@ -1,0 +1,2715 @@
+# The lists of ICU 79.1, from CLDR 49.0:
+#
+#	/tmp/lists contexts > contexts.txt
+#
+# Each line holds a locale, a type and width, an item X,
+# and the lists of A, X and of A, B, X.
+es	and-wide		A y 	A, B y 
+es	and-wide	i	A e i	A, B e i
+es	and-wide	Inés	A e Inés	A, B e Inés
+es	and-wide	inés	A e inés	A, B e inés
+es	and-wide	IGNACIO	A e IGNACIO	A, B e IGNACIO
+es	and-wide	Íñigo	A y Íñigo	A, B y Íñigo
+es	and-wide	h	A y h	A, B y h
+es	and-wide	hi	A e hi	A, B e hi
+es	and-wide	Hi	A e Hi	A, B e Hi
+es	and-wide	hijos	A e hijos	A, B e hijos
+es	and-wide	HIJOS	A e HIJOS	A, B e HIJOS
+es	and-wide	hielo	A y hielo	A, B y hielo
+es	and-wide	HIE	A y HIE	A, B y HIE
+es	and-wide	hiato	A y hiato	A, B y hiato
+es	and-wide	hioides	A e hioides	A, B e hioides
+es	and-wide	huevo	A y huevo	A, B y huevo
+es	and-wide	o	A y o	A, B y o
+es	and-wide	Oscar	A y Oscar	A, B y Oscar
+es	and-wide	otoño	A y otoño	A, B y otoño
+es	and-wide	Óscar	A y Óscar	A, B y Óscar
+es	and-wide	hora	A y hora	A, B y hora
+es	and-wide	HORA	A y HORA	A, B y HORA
+es	and-wide	ho	A y ho	A, B y ho
+es	and-wide	8	A y 8	A, B y 8
+es	and-wide	80	A y 80	A, B y 80
+es	and-wide	1	A y 1	A, B y 1
+es	and-wide	11	A y 11	A, B y 11
+es	and-wide	11 años	A y 11 años	A, B y 11 años
+es	and-wide	110	A y 110	A, B y 110
+es	and-wide	11a	A y 11a	A, B y 11a
+es	and-wide	y	A y y	A, B y y
+es	and-wide	yo	A y yo	A, B y yo
+es	and-wide	u	A y u	A, B y u
+es	and-wide	e	A y e	A, B y e
+es	and-wide	Anna	A y Anna	A, B y Anna
+es	and-wide	123	A y 123	A, B y 123
+es	and-wide	-	A y -	A, B y -
+es	and-wide	יוסי	A y יוסי	A, B y יוסי
+es	and-wide	ְא	A y ְא	A, B y ְא
+es	and-wide	﬩	A y ﬩	A, B y ﬩
+es	and-wide	שׁ	A y שׁ	A, B y שׁ
+es	and-wide	ׯ	A y ׯ	A, B y ׯ
+es	and-wide	֑א	A y ֑א	A, B y ֑א
+es	and-short		A y 	A, B y 
+es	and-short	i	A e i	A, B e i
+es	and-short	Inés	A e Inés	A, B e Inés
+es	and-short	inés	A e inés	A, B e inés
+es	and-short	IGNACIO	A e IGNACIO	A, B e IGNACIO
+es	and-short	Íñigo	A y Íñigo	A, B y Íñigo
+es	and-short	h	A y h	A, B y h
+es	and-short	hi	A e hi	A, B e hi
+es	and-short	Hi	A e Hi	A, B e Hi
+es	and-short	hijos	A e hijos	A, B e hijos
+es	and-short	HIJOS	A e HIJOS	A, B e HIJOS
+es	and-short	hielo	A y hielo	A, B y hielo
+es	and-short	HIE	A y HIE	A, B y HIE
+es	and-short	hiato	A y hiato	A, B y hiato
+es	and-short	hioides	A e hioides	A, B e hioides
+es	and-short	huevo	A y huevo	A, B y huevo
+es	and-short	o	A y o	A, B y o
+es	and-short	Oscar	A y Oscar	A, B y Oscar
+es	and-short	otoño	A y otoño	A, B y otoño
+es	and-short	Óscar	A y Óscar	A, B y Óscar
+es	and-short	hora	A y hora	A, B y hora
+es	and-short	HORA	A y HORA	A, B y HORA
+es	and-short	ho	A y ho	A, B y ho
+es	and-short	8	A y 8	A, B y 8
+es	and-short	80	A y 80	A, B y 80
+es	and-short	1	A y 1	A, B y 1
+es	and-short	11	A y 11	A, B y 11
+es	and-short	11 años	A y 11 años	A, B y 11 años
+es	and-short	110	A y 110	A, B y 110
+es	and-short	11a	A y 11a	A, B y 11a
+es	and-short	y	A y y	A, B y y
+es	and-short	yo	A y yo	A, B y yo
+es	and-short	u	A y u	A, B y u
+es	and-short	e	A y e	A, B y e
+es	and-short	Anna	A y Anna	A, B y Anna
+es	and-short	123	A y 123	A, B y 123
+es	and-short	-	A y -	A, B y -
+es	and-short	יוסי	A y יוסי	A, B y יוסי
+es	and-short	ְא	A y ְא	A, B y ְא
+es	and-short	﬩	A y ﬩	A, B y ﬩
+es	and-short	שׁ	A y שׁ	A, B y שׁ
+es	and-short	ׯ	A y ׯ	A, B y ׯ
+es	and-short	֑א	A y ֑א	A, B y ֑א
+es	and-narrow		A y 	A, B y 
+es	and-narrow	i	A e i	A, B e i
+es	and-narrow	Inés	A e Inés	A, B e Inés
+es	and-narrow	inés	A e inés	A, B e inés
+es	and-narrow	IGNACIO	A e IGNACIO	A, B e IGNACIO
+es	and-narrow	Íñigo	A y Íñigo	A, B y Íñigo
+es	and-narrow	h	A y h	A, B y h
+es	and-narrow	hi	A e hi	A, B e hi
+es	and-narrow	Hi	A e Hi	A, B e Hi
+es	and-narrow	hijos	A e hijos	A, B e hijos
+es	and-narrow	HIJOS	A e HIJOS	A, B e HIJOS
+es	and-narrow	hielo	A y hielo	A, B y hielo
+es	and-narrow	HIE	A y HIE	A, B y HIE
+es	and-narrow	hiato	A y hiato	A, B y hiato
+es	and-narrow	hioides	A e hioides	A, B e hioides
+es	and-narrow	huevo	A y huevo	A, B y huevo
+es	and-narrow	o	A y o	A, B y o
+es	and-narrow	Oscar	A y Oscar	A, B y Oscar
+es	and-narrow	otoño	A y otoño	A, B y otoño
+es	and-narrow	Óscar	A y Óscar	A, B y Óscar
+es	and-narrow	hora	A y hora	A, B y hora
+es	and-narrow	HORA	A y HORA	A, B y HORA
+es	and-narrow	ho	A y ho	A, B y ho
+es	and-narrow	8	A y 8	A, B y 8
+es	and-narrow	80	A y 80	A, B y 80
+es	and-narrow	1	A y 1	A, B y 1
+es	and-narrow	11	A y 11	A, B y 11
+es	and-narrow	11 años	A y 11 años	A, B y 11 años
+es	and-narrow	110	A y 110	A, B y 110
+es	and-narrow	11a	A y 11a	A, B y 11a
+es	and-narrow	y	A y y	A, B y y
+es	and-narrow	yo	A y yo	A, B y yo
+es	and-narrow	u	A y u	A, B y u
+es	and-narrow	e	A y e	A, B y e
+es	and-narrow	Anna	A y Anna	A, B y Anna
+es	and-narrow	123	A y 123	A, B y 123
+es	and-narrow	-	A y -	A, B y -
+es	and-narrow	יוסי	A y יוסי	A, B y יוסי
+es	and-narrow	ְא	A y ְא	A, B y ְא
+es	and-narrow	﬩	A y ﬩	A, B y ﬩
+es	and-narrow	שׁ	A y שׁ	A, B y שׁ
+es	and-narrow	ׯ	A y ׯ	A, B y ׯ
+es	and-narrow	֑א	A y ֑א	A, B y ֑א
+es	or-wide		A o 	A, B o 
+es	or-wide	i	A o i	A, B o i
+es	or-wide	Inés	A o Inés	A, B o Inés
+es	or-wide	inés	A o inés	A, B o inés
+es	or-wide	IGNACIO	A o IGNACIO	A, B o IGNACIO
+es	or-wide	Íñigo	A o Íñigo	A, B o Íñigo
+es	or-wide	h	A o h	A, B o h
+es	or-wide	hi	A o hi	A, B o hi
+es	or-wide	Hi	A o Hi	A, B o Hi
+es	or-wide	hijos	A o hijos	A, B o hijos
+es	or-wide	HIJOS	A o HIJOS	A, B o HIJOS
+es	or-wide	hielo	A o hielo	A, B o hielo
+es	or-wide	HIE	A o HIE	A, B o HIE
+es	or-wide	hiato	A o hiato	A, B o hiato
+es	or-wide	hioides	A o hioides	A, B o hioides
+es	or-wide	huevo	A o huevo	A, B o huevo
+es	or-wide	o	A u o	A, B u o
+es	or-wide	Oscar	A u Oscar	A, B u Oscar
+es	or-wide	otoño	A u otoño	A, B u otoño
+es	or-wide	Óscar	A o Óscar	A, B o Óscar
+es	or-wide	hora	A u hora	A, B u hora
+es	or-wide	HORA	A u HORA	A, B u HORA
+es	or-wide	ho	A u ho	A, B u ho
+es	or-wide	8	A u 8	A, B u 8
+es	or-wide	80	A u 80	A, B u 80
+es	or-wide	1	A o 1	A, B o 1
+es	or-wide	11	A u 11	A, B u 11
+es	or-wide	11 años	A u 11 años	A, B u 11 años
+es	or-wide	110	A o 110	A, B o 110
+es	or-wide	11a	A o 11a	A, B o 11a
+es	or-wide	y	A o y	A, B o y
+es	or-wide	yo	A o yo	A, B o yo
+es	or-wide	u	A o u	A, B o u
+es	or-wide	e	A o e	A, B o e
+es	or-wide	Anna	A o Anna	A, B o Anna
+es	or-wide	123	A o 123	A, B o 123
+es	or-wide	-	A o -	A, B o -
+es	or-wide	יוסי	A o יוסי	A, B o יוסי
+es	or-wide	ְא	A o ְא	A, B o ְא
+es	or-wide	﬩	A o ﬩	A, B o ﬩
+es	or-wide	שׁ	A o שׁ	A, B o שׁ
+es	or-wide	ׯ	A o ׯ	A, B o ׯ
+es	or-wide	֑א	A o ֑א	A, B o ֑א
+es	or-short		A o 	A, B o 
+es	or-short	i	A o i	A, B o i
+es	or-short	Inés	A o Inés	A, B o Inés
+es	or-short	inés	A o inés	A, B o inés
+es	or-short	IGNACIO	A o IGNACIO	A, B o IGNACIO
+es	or-short	Íñigo	A o Íñigo	A, B o Íñigo
+es	or-short	h	A o h	A, B o h
+es	or-short	hi	A o hi	A, B o hi
+es	or-short	Hi	A o Hi	A, B o Hi
+es	or-short	hijos	A o hijos	A, B o hijos
+es	or-short	HIJOS	A o HIJOS	A, B o HIJOS
+es	or-short	hielo	A o hielo	A, B o hielo
+es	or-short	HIE	A o HIE	A, B o HIE
+es	or-short	hiato	A o hiato	A, B o hiato
+es	or-short	hioides	A o hioides	A, B o hioides
+es	or-short	huevo	A o huevo	A, B o huevo
+es	or-short	o	A u o	A, B u o
+es	or-short	Oscar	A u Oscar	A, B u Oscar
+es	or-short	otoño	A u otoño	A, B u otoño
+es	or-short	Óscar	A o Óscar	A, B o Óscar
+es	or-short	hora	A u hora	A, B u hora
+es	or-short	HORA	A u HORA	A, B u HORA
+es	or-short	ho	A u ho	A, B u ho
+es	or-short	8	A u 8	A, B u 8
+es	or-short	80	A u 80	A, B u 80
+es	or-short	1	A o 1	A, B o 1
+es	or-short	11	A u 11	A, B u 11
+es	or-short	11 años	A u 11 años	A, B u 11 años
+es	or-short	110	A o 110	A, B o 110
+es	or-short	11a	A o 11a	A, B o 11a
+es	or-short	y	A o y	A, B o y
+es	or-short	yo	A o yo	A, B o yo
+es	or-short	u	A o u	A, B o u
+es	or-short	e	A o e	A, B o e
+es	or-short	Anna	A o Anna	A, B o Anna
+es	or-short	123	A o 123	A, B o 123
+es	or-short	-	A o -	A, B o -
+es	or-short	יוסי	A o יוסי	A, B o יוסי
+es	or-short	ְא	A o ְא	A, B o ְא
+es	or-short	﬩	A o ﬩	A, B o ﬩
+es	or-short	שׁ	A o שׁ	A, B o שׁ
+es	or-short	ׯ	A o ׯ	A, B o ׯ
+es	or-short	֑א	A o ֑א	A, B o ֑א
+es	or-narrow		A o 	A, B o 
+es	or-narrow	i	A o i	A, B o i
+es	or-narrow	Inés	A o Inés	A, B o Inés
+es	or-narrow	inés	A o inés	A, B o inés
+es	or-narrow	IGNACIO	A o IGNACIO	A, B o IGNACIO
+es	or-narrow	Íñigo	A o Íñigo	A, B o Íñigo
+es	or-narrow	h	A o h	A, B o h
+es	or-narrow	hi	A o hi	A, B o hi
+es	or-narrow	Hi	A o Hi	A, B o Hi
+es	or-narrow	hijos	A o hijos	A, B o hijos
+es	or-narrow	HIJOS	A o HIJOS	A, B o HIJOS
+es	or-narrow	hielo	A o hielo	A, B o hielo
+es	or-narrow	HIE	A o HIE	A, B o HIE
+es	or-narrow	hiato	A o hiato	A, B o hiato
+es	or-narrow	hioides	A o hioides	A, B o hioides
+es	or-narrow	huevo	A o huevo	A, B o huevo
+es	or-narrow	o	A u o	A, B u o
+es	or-narrow	Oscar	A u Oscar	A, B u Oscar
+es	or-narrow	otoño	A u otoño	A, B u otoño
+es	or-narrow	Óscar	A o Óscar	A, B o Óscar
+es	or-narrow	hora	A u hora	A, B u hora
+es	or-narrow	HORA	A u HORA	A, B u HORA
+es	or-narrow	ho	A u ho	A, B u ho
+es	or-narrow	8	A u 8	A, B u 8
+es	or-narrow	80	A u 80	A, B u 80
+es	or-narrow	1	A o 1	A, B o 1
+es	or-narrow	11	A u 11	A, B u 11
+es	or-narrow	11 años	A u 11 años	A, B u 11 años
+es	or-narrow	110	A o 110	A, B o 110
+es	or-narrow	11a	A o 11a	A, B o 11a
+es	or-narrow	y	A o y	A, B o y
+es	or-narrow	yo	A o yo	A, B o yo
+es	or-narrow	u	A o u	A, B o u
+es	or-narrow	e	A o e	A, B o e
+es	or-narrow	Anna	A o Anna	A, B o Anna
+es	or-narrow	123	A o 123	A, B o 123
+es	or-narrow	-	A o -	A, B o -
+es	or-narrow	יוסי	A o יוסי	A, B o יוסי
+es	or-narrow	ְא	A o ְא	A, B o ְא
+es	or-narrow	﬩	A o ﬩	A, B o ﬩
+es	or-narrow	שׁ	A o שׁ	A, B o שׁ
+es	or-narrow	ׯ	A o ׯ	A, B o ׯ
+es	or-narrow	֑א	A o ֑א	A, B o ֑א
+es	unit-wide		A y 	A, B y 
+es	unit-wide	i	A e i	A, B e i
+es	unit-wide	Inés	A e Inés	A, B e Inés
+es	unit-wide	inés	A e inés	A, B e inés
+es	unit-wide	IGNACIO	A e IGNACIO	A, B e IGNACIO
+es	unit-wide	Íñigo	A y Íñigo	A, B y Íñigo
+es	unit-wide	h	A y h	A, B y h
+es	unit-wide	hi	A e hi	A, B e hi
+es	unit-wide	Hi	A e Hi	A, B e Hi
+es	unit-wide	hijos	A e hijos	A, B e hijos
+es	unit-wide	HIJOS	A e HIJOS	A, B e HIJOS
+es	unit-wide	hielo	A y hielo	A, B y hielo
+es	unit-wide	HIE	A y HIE	A, B y HIE
+es	unit-wide	hiato	A y hiato	A, B y hiato
+es	unit-wide	hioides	A e hioides	A, B e hioides
+es	unit-wide	huevo	A y huevo	A, B y huevo
+es	unit-wide	o	A y o	A, B y o
+es	unit-wide	Oscar	A y Oscar	A, B y Oscar
+es	unit-wide	otoño	A y otoño	A, B y otoño
+es	unit-wide	Óscar	A y Óscar	A, B y Óscar
+es	unit-wide	hora	A y hora	A, B y hora
+es	unit-wide	HORA	A y HORA	A, B y HORA
+es	unit-wide	ho	A y ho	A, B y ho
+es	unit-wide	8	A y 8	A, B y 8
+es	unit-wide	80	A y 80	A, B y 80
+es	unit-wide	1	A y 1	A, B y 1
+es	unit-wide	11	A y 11	A, B y 11
+es	unit-wide	11 años	A y 11 años	A, B y 11 años
+es	unit-wide	110	A y 110	A, B y 110
+es	unit-wide	11a	A y 11a	A, B y 11a
+es	unit-wide	y	A y y	A, B y y
+es	unit-wide	yo	A y yo	A, B y yo
+es	unit-wide	u	A y u	A, B y u
+es	unit-wide	e	A y e	A, B y e
+es	unit-wide	Anna	A y Anna	A, B y Anna
+es	unit-wide	123	A y 123	A, B y 123
+es	unit-wide	-	A y -	A, B y -
+es	unit-wide	יוסי	A y יוסי	A, B y יוסי
+es	unit-wide	ְא	A y ְא	A, B y ְא
+es	unit-wide	﬩	A y ﬩	A, B y ﬩
+es	unit-wide	שׁ	A y שׁ	A, B y שׁ
+es	unit-wide	ׯ	A y ׯ	A, B y ׯ
+es	unit-wide	֑א	A y ֑א	A, B y ֑א
+es	unit-short		A y 	A, B, 
+es	unit-short	i	A e i	A, B, i
+es	unit-short	Inés	A e Inés	A, B, Inés
+es	unit-short	inés	A e inés	A, B, inés
+es	unit-short	IGNACIO	A e IGNACIO	A, B, IGNACIO
+es	unit-short	Íñigo	A y Íñigo	A, B, Íñigo
+es	unit-short	h	A y h	A, B, h
+es	unit-short	hi	A e hi	A, B, hi
+es	unit-short	Hi	A e Hi	A, B, Hi
+es	unit-short	hijos	A e hijos	A, B, hijos
+es	unit-short	HIJOS	A e HIJOS	A, B, HIJOS
+es	unit-short	hielo	A y hielo	A, B, hielo
+es	unit-short	HIE	A y HIE	A, B, HIE
+es	unit-short	hiato	A y hiato	A, B, hiato
+es	unit-short	hioides	A e hioides	A, B, hioides
+es	unit-short	huevo	A y huevo	A, B, huevo
+es	unit-short	o	A y o	A, B, o
+es	unit-short	Oscar	A y Oscar	A, B, Oscar
+es	unit-short	otoño	A y otoño	A, B, otoño
+es	unit-short	Óscar	A y Óscar	A, B, Óscar
+es	unit-short	hora	A y hora	A, B, hora
+es	unit-short	HORA	A y HORA	A, B, HORA
+es	unit-short	ho	A y ho	A, B, ho
+es	unit-short	8	A y 8	A, B, 8
+es	unit-short	80	A y 80	A, B, 80
+es	unit-short	1	A y 1	A, B, 1
+es	unit-short	11	A y 11	A, B, 11
+es	unit-short	11 años	A y 11 años	A, B, 11 años
+es	unit-short	110	A y 110	A, B, 110
+es	unit-short	11a	A y 11a	A, B, 11a
+es	unit-short	y	A y y	A, B, y
+es	unit-short	yo	A y yo	A, B, yo
+es	unit-short	u	A y u	A, B, u
+es	unit-short	e	A y e	A, B, e
+es	unit-short	Anna	A y Anna	A, B, Anna
+es	unit-short	123	A y 123	A, B, 123
+es	unit-short	-	A y -	A, B, -
+es	unit-short	יוסי	A y יוסי	A, B, יוסי
+es	unit-short	ְא	A y ְא	A, B, ְא
+es	unit-short	﬩	A y ﬩	A, B, ﬩
+es	unit-short	שׁ	A y שׁ	A, B, שׁ
+es	unit-short	ׯ	A y ׯ	A, B, ׯ
+es	unit-short	֑א	A y ֑א	A, B, ֑א
+es	unit-narrow		A 	A B 
+es	unit-narrow	i	A i	A B i
+es	unit-narrow	Inés	A Inés	A B Inés
+es	unit-narrow	inés	A inés	A B inés
+es	unit-narrow	IGNACIO	A IGNACIO	A B IGNACIO
+es	unit-narrow	Íñigo	A Íñigo	A B Íñigo
+es	unit-narrow	h	A h	A B h
+es	unit-narrow	hi	A hi	A B hi
+es	unit-narrow	Hi	A Hi	A B Hi
+es	unit-narrow	hijos	A hijos	A B hijos
+es	unit-narrow	HIJOS	A HIJOS	A B HIJOS
+es	unit-narrow	hielo	A hielo	A B hielo
+es	unit-narrow	HIE	A HIE	A B HIE
+es	unit-narrow	hiato	A hiato	A B hiato
+es	unit-narrow	hioides	A hioides	A B hioides
+es	unit-narrow	huevo	A huevo	A B huevo
+es	unit-narrow	o	A o	A B o
+es	unit-narrow	Oscar	A Oscar	A B Oscar
+es	unit-narrow	otoño	A otoño	A B otoño
+es	unit-narrow	Óscar	A Óscar	A B Óscar
+es	unit-narrow	hora	A hora	A B hora
+es	unit-narrow	HORA	A HORA	A B HORA
+es	unit-narrow	ho	A ho	A B ho
+es	unit-narrow	8	A 8	A B 8
+es	unit-narrow	80	A 80	A B 80
+es	unit-narrow	1	A 1	A B 1
+es	unit-narrow	11	A 11	A B 11
+es	unit-narrow	11 años	A 11 años	A B 11 años
+es	unit-narrow	110	A 110	A B 110
+es	unit-narrow	11a	A 11a	A B 11a
+es	unit-narrow	y	A y	A B y
+es	unit-narrow	yo	A yo	A B yo
+es	unit-narrow	u	A u	A B u
+es	unit-narrow	e	A e	A B e
+es	unit-narrow	Anna	A Anna	A B Anna
+es	unit-narrow	123	A 123	A B 123
+es	unit-narrow	-	A -	A B -
+es	unit-narrow	יוסי	A יוסי	A B יוסי
+es	unit-narrow	ְא	A ְא	A B ְא
+es	unit-narrow	﬩	A ﬩	A B ﬩
+es	unit-narrow	שׁ	A שׁ	A B שׁ
+es	unit-narrow	ׯ	A ׯ	A B ׯ
+es	unit-narrow	֑א	A ֑א	A B ֑א
+es-419	and-wide		A y 	A, B y 
+es-419	and-wide	i	A e i	A, B e i
+es-419	and-wide	Inés	A e Inés	A, B e Inés
+es-419	and-wide	inés	A e inés	A, B e inés
+es-419	and-wide	IGNACIO	A e IGNACIO	A, B e IGNACIO
+es-419	and-wide	Íñigo	A y Íñigo	A, B y Íñigo
+es-419	and-wide	h	A y h	A, B y h
+es-419	and-wide	hi	A e hi	A, B e hi
+es-419	and-wide	Hi	A e Hi	A, B e Hi
+es-419	and-wide	hijos	A e hijos	A, B e hijos
+es-419	and-wide	HIJOS	A e HIJOS	A, B e HIJOS
+es-419	and-wide	hielo	A y hielo	A, B y hielo
+es-419	and-wide	HIE	A y HIE	A, B y HIE
+es-419	and-wide	hiato	A y hiato	A, B y hiato
+es-419	and-wide	hioides	A e hioides	A, B e hioides
+es-419	and-wide	huevo	A y huevo	A, B y huevo
+es-419	and-wide	o	A y o	A, B y o
+es-419	and-wide	Oscar	A y Oscar	A, B y Oscar
+es-419	and-wide	otoño	A y otoño	A, B y otoño
+es-419	and-wide	Óscar	A y Óscar	A, B y Óscar
+es-419	and-wide	hora	A y hora	A, B y hora
+es-419	and-wide	HORA	A y HORA	A, B y HORA
+es-419	and-wide	ho	A y ho	A, B y ho
+es-419	and-wide	8	A y 8	A, B y 8
+es-419	and-wide	80	A y 80	A, B y 80
+es-419	and-wide	1	A y 1	A, B y 1
+es-419	and-wide	11	A y 11	A, B y 11
+es-419	and-wide	11 años	A y 11 años	A, B y 11 años
+es-419	and-wide	110	A y 110	A, B y 110
+es-419	and-wide	11a	A y 11a	A, B y 11a
+es-419	and-wide	y	A y y	A, B y y
+es-419	and-wide	yo	A y yo	A, B y yo
+es-419	and-wide	u	A y u	A, B y u
+es-419	and-wide	e	A y e	A, B y e
+es-419	and-wide	Anna	A y Anna	A, B y Anna
+es-419	and-wide	123	A y 123	A, B y 123
+es-419	and-wide	-	A y -	A, B y -
+es-419	and-wide	יוסי	A y יוסי	A, B y יוסי
+es-419	and-wide	ְא	A y ְא	A, B y ְא
+es-419	and-wide	﬩	A y ﬩	A, B y ﬩
+es-419	and-wide	שׁ	A y שׁ	A, B y שׁ
+es-419	and-wide	ׯ	A y ׯ	A, B y ׯ
+es-419	and-wide	֑א	A y ֑א	A, B y ֑א
+es-419	and-short		A y 	A, B y 
+es-419	and-short	i	A e i	A, B e i
+es-419	and-short	Inés	A e Inés	A, B e Inés
+es-419	and-short	inés	A e inés	A, B e inés
+es-419	and-short	IGNACIO	A e IGNACIO	A, B e IGNACIO
+es-419	and-short	Íñigo	A y Íñigo	A, B y Íñigo
+es-419	and-short	h	A y h	A, B y h
+es-419	and-short	hi	A e hi	A, B e hi
+es-419	and-short	Hi	A e Hi	A, B e Hi
+es-419	and-short	hijos	A e hijos	A, B e hijos
+es-419	and-short	HIJOS	A e HIJOS	A, B e HIJOS
+es-419	and-short	hielo	A y hielo	A, B y hielo
+es-419	and-short	HIE	A y HIE	A, B y HIE
+es-419	and-short	hiato	A y hiato	A, B y hiato
+es-419	and-short	hioides	A e hioides	A, B e hioides
+es-419	and-short	huevo	A y huevo	A, B y huevo
+es-419	and-short	o	A y o	A, B y o
+es-419	and-short	Oscar	A y Oscar	A, B y Oscar
+es-419	and-short	otoño	A y otoño	A, B y otoño
+es-419	and-short	Óscar	A y Óscar	A, B y Óscar
+es-419	and-short	hora	A y hora	A, B y hora
+es-419	and-short	HORA	A y HORA	A, B y HORA
+es-419	and-short	ho	A y ho	A, B y ho
+es-419	and-short	8	A y 8	A, B y 8
+es-419	and-short	80	A y 80	A, B y 80
+es-419	and-short	1	A y 1	A, B y 1
+es-419	and-short	11	A y 11	A, B y 11
+es-419	and-short	11 años	A y 11 años	A, B y 11 años
+es-419	and-short	110	A y 110	A, B y 110
+es-419	and-short	11a	A y 11a	A, B y 11a
+es-419	and-short	y	A y y	A, B y y
+es-419	and-short	yo	A y yo	A, B y yo
+es-419	and-short	u	A y u	A, B y u
+es-419	and-short	e	A y e	A, B y e
+es-419	and-short	Anna	A y Anna	A, B y Anna
+es-419	and-short	123	A y 123	A, B y 123
+es-419	and-short	-	A y -	A, B y -
+es-419	and-short	יוסי	A y יוסי	A, B y יוסי
+es-419	and-short	ְא	A y ְא	A, B y ְא
+es-419	and-short	﬩	A y ﬩	A, B y ﬩
+es-419	and-short	שׁ	A y שׁ	A, B y שׁ
+es-419	and-short	ׯ	A y ׯ	A, B y ׯ
+es-419	and-short	֑א	A y ֑א	A, B y ֑א
+es-419	and-narrow		A y 	A, B y 
+es-419	and-narrow	i	A e i	A, B e i
+es-419	and-narrow	Inés	A e Inés	A, B e Inés
+es-419	and-narrow	inés	A e inés	A, B e inés
+es-419	and-narrow	IGNACIO	A e IGNACIO	A, B e IGNACIO
+es-419	and-narrow	Íñigo	A y Íñigo	A, B y Íñigo
+es-419	and-narrow	h	A y h	A, B y h
+es-419	and-narrow	hi	A e hi	A, B e hi
+es-419	and-narrow	Hi	A e Hi	A, B e Hi
+es-419	and-narrow	hijos	A e hijos	A, B e hijos
+es-419	and-narrow	HIJOS	A e HIJOS	A, B e HIJOS
+es-419	and-narrow	hielo	A y hielo	A, B y hielo
+es-419	and-narrow	HIE	A y HIE	A, B y HIE
+es-419	and-narrow	hiato	A y hiato	A, B y hiato
+es-419	and-narrow	hioides	A e hioides	A, B e hioides
+es-419	and-narrow	huevo	A y huevo	A, B y huevo
+es-419	and-narrow	o	A y o	A, B y o
+es-419	and-narrow	Oscar	A y Oscar	A, B y Oscar
+es-419	and-narrow	otoño	A y otoño	A, B y otoño
+es-419	and-narrow	Óscar	A y Óscar	A, B y Óscar
+es-419	and-narrow	hora	A y hora	A, B y hora
+es-419	and-narrow	HORA	A y HORA	A, B y HORA
+es-419	and-narrow	ho	A y ho	A, B y ho
+es-419	and-narrow	8	A y 8	A, B y 8
+es-419	and-narrow	80	A y 80	A, B y 80
+es-419	and-narrow	1	A y 1	A, B y 1
+es-419	and-narrow	11	A y 11	A, B y 11
+es-419	and-narrow	11 años	A y 11 años	A, B y 11 años
+es-419	and-narrow	110	A y 110	A, B y 110
+es-419	and-narrow	11a	A y 11a	A, B y 11a
+es-419	and-narrow	y	A y y	A, B y y
+es-419	and-narrow	yo	A y yo	A, B y yo
+es-419	and-narrow	u	A y u	A, B y u
+es-419	and-narrow	e	A y e	A, B y e
+es-419	and-narrow	Anna	A y Anna	A, B y Anna
+es-419	and-narrow	123	A y 123	A, B y 123
+es-419	and-narrow	-	A y -	A, B y -
+es-419	and-narrow	יוסי	A y יוסי	A, B y יוסי
+es-419	and-narrow	ְא	A y ְא	A, B y ְא
+es-419	and-narrow	﬩	A y ﬩	A, B y ﬩
+es-419	and-narrow	שׁ	A y שׁ	A, B y שׁ
+es-419	and-narrow	ׯ	A y ׯ	A, B y ׯ
+es-419	and-narrow	֑א	A y ֑א	A, B y ֑א
+es-419	or-wide		A o 	A, B o 
+es-419	or-wide	i	A o i	A, B o i
+es-419	or-wide	Inés	A o Inés	A, B o Inés
+es-419	or-wide	inés	A o inés	A, B o inés
+es-419	or-wide	IGNACIO	A o IGNACIO	A, B o IGNACIO
+es-419	or-wide	Íñigo	A o Íñigo	A, B o Íñigo
+es-419	or-wide	h	A o h	A, B o h
+es-419	or-wide	hi	A o hi	A, B o hi
+es-419	or-wide	Hi	A o Hi	A, B o Hi
+es-419	or-wide	hijos	A o hijos	A, B o hijos
+es-419	or-wide	HIJOS	A o HIJOS	A, B o HIJOS
+es-419	or-wide	hielo	A o hielo	A, B o hielo
+es-419	or-wide	HIE	A o HIE	A, B o HIE
+es-419	or-wide	hiato	A o hiato	A, B o hiato
+es-419	or-wide	hioides	A o hioides	A, B o hioides
+es-419	or-wide	huevo	A o huevo	A, B o huevo
+es-419	or-wide	o	A u o	A, B u o
+es-419	or-wide	Oscar	A u Oscar	A, B u Oscar
+es-419	or-wide	otoño	A u otoño	A, B u otoño
+es-419	or-wide	Óscar	A o Óscar	A, B o Óscar
+es-419	or-wide	hora	A u hora	A, B u hora
+es-419	or-wide	HORA	A u HORA	A, B u HORA
+es-419	or-wide	ho	A u ho	A, B u ho
+es-419	or-wide	8	A u 8	A, B u 8
+es-419	or-wide	80	A u 80	A, B u 80
+es-419	or-wide	1	A o 1	A, B o 1
+es-419	or-wide	11	A u 11	A, B u 11
+es-419	or-wide	11 años	A u 11 años	A, B u 11 años
+es-419	or-wide	110	A o 110	A, B o 110
+es-419	or-wide	11a	A o 11a	A, B o 11a
+es-419	or-wide	y	A o y	A, B o y
+es-419	or-wide	yo	A o yo	A, B o yo
+es-419	or-wide	u	A o u	A, B o u
+es-419	or-wide	e	A o e	A, B o e
+es-419	or-wide	Anna	A o Anna	A, B o Anna
+es-419	or-wide	123	A o 123	A, B o 123
+es-419	or-wide	-	A o -	A, B o -
+es-419	or-wide	יוסי	A o יוסי	A, B o יוסי
+es-419	or-wide	ְא	A o ְא	A, B o ְא
+es-419	or-wide	﬩	A o ﬩	A, B o ﬩
+es-419	or-wide	שׁ	A o שׁ	A, B o שׁ
+es-419	or-wide	ׯ	A o ׯ	A, B o ׯ
+es-419	or-wide	֑א	A o ֑א	A, B o ֑א
+es-419	or-short		A o 	A, B o 
+es-419	or-short	i	A o i	A, B o i
+es-419	or-short	Inés	A o Inés	A, B o Inés
+es-419	or-short	inés	A o inés	A, B o inés
+es-419	or-short	IGNACIO	A o IGNACIO	A, B o IGNACIO
+es-419	or-short	Íñigo	A o Íñigo	A, B o Íñigo
+es-419	or-short	h	A o h	A, B o h
+es-419	or-short	hi	A o hi	A, B o hi
+es-419	or-short	Hi	A o Hi	A, B o Hi
+es-419	or-short	hijos	A o hijos	A, B o hijos
+es-419	or-short	HIJOS	A o HIJOS	A, B o HIJOS
+es-419	or-short	hielo	A o hielo	A, B o hielo
+es-419	or-short	HIE	A o HIE	A, B o HIE
+es-419	or-short	hiato	A o hiato	A, B o hiato
+es-419	or-short	hioides	A o hioides	A, B o hioides
+es-419	or-short	huevo	A o huevo	A, B o huevo
+es-419	or-short	o	A u o	A, B u o
+es-419	or-short	Oscar	A u Oscar	A, B u Oscar
+es-419	or-short	otoño	A u otoño	A, B u otoño
+es-419	or-short	Óscar	A o Óscar	A, B o Óscar
+es-419	or-short	hora	A u hora	A, B u hora
+es-419	or-short	HORA	A u HORA	A, B u HORA
+es-419	or-short	ho	A u ho	A, B u ho
+es-419	or-short	8	A u 8	A, B u 8
+es-419	or-short	80	A u 80	A, B u 80
+es-419	or-short	1	A o 1	A, B o 1
+es-419	or-short	11	A u 11	A, B u 11
+es-419	or-short	11 años	A u 11 años	A, B u 11 años
+es-419	or-short	110	A o 110	A, B o 110
+es-419	or-short	11a	A o 11a	A, B o 11a
+es-419	or-short	y	A o y	A, B o y
+es-419	or-short	yo	A o yo	A, B o yo
+es-419	or-short	u	A o u	A, B o u
+es-419	or-short	e	A o e	A, B o e
+es-419	or-short	Anna	A o Anna	A, B o Anna
+es-419	or-short	123	A o 123	A, B o 123
+es-419	or-short	-	A o -	A, B o -
+es-419	or-short	יוסי	A o יוסי	A, B o יוסי
+es-419	or-short	ְא	A o ְא	A, B o ְא
+es-419	or-short	﬩	A o ﬩	A, B o ﬩
+es-419	or-short	שׁ	A o שׁ	A, B o שׁ
+es-419	or-short	ׯ	A o ׯ	A, B o ׯ
+es-419	or-short	֑א	A o ֑א	A, B o ֑א
+es-419	or-narrow		A o 	A, B o 
+es-419	or-narrow	i	A o i	A, B o i
+es-419	or-narrow	Inés	A o Inés	A, B o Inés
+es-419	or-narrow	inés	A o inés	A, B o inés
+es-419	or-narrow	IGNACIO	A o IGNACIO	A, B o IGNACIO
+es-419	or-narrow	Íñigo	A o Íñigo	A, B o Íñigo
+es-419	or-narrow	h	A o h	A, B o h
+es-419	or-narrow	hi	A o hi	A, B o hi
+es-419	or-narrow	Hi	A o Hi	A, B o Hi
+es-419	or-narrow	hijos	A o hijos	A, B o hijos
+es-419	or-narrow	HIJOS	A o HIJOS	A, B o HIJOS
+es-419	or-narrow	hielo	A o hielo	A, B o hielo
+es-419	or-narrow	HIE	A o HIE	A, B o HIE
+es-419	or-narrow	hiato	A o hiato	A, B o hiato
+es-419	or-narrow	hioides	A o hioides	A, B o hioides
+es-419	or-narrow	huevo	A o huevo	A, B o huevo
+es-419	or-narrow	o	A u o	A, B u o
+es-419	or-narrow	Oscar	A u Oscar	A, B u Oscar
+es-419	or-narrow	otoño	A u otoño	A, B u otoño
+es-419	or-narrow	Óscar	A o Óscar	A, B o Óscar
+es-419	or-narrow	hora	A u hora	A, B u hora
+es-419	or-narrow	HORA	A u HORA	A, B u HORA
+es-419	or-narrow	ho	A u ho	A, B u ho
+es-419	or-narrow	8	A u 8	A, B u 8
+es-419	or-narrow	80	A u 80	A, B u 80
+es-419	or-narrow	1	A o 1	A, B o 1
+es-419	or-narrow	11	A u 11	A, B u 11
+es-419	or-narrow	11 años	A u 11 años	A, B u 11 años
+es-419	or-narrow	110	A o 110	A, B o 110
+es-419	or-narrow	11a	A o 11a	A, B o 11a
+es-419	or-narrow	y	A o y	A, B o y
+es-419	or-narrow	yo	A o yo	A, B o yo
+es-419	or-narrow	u	A o u	A, B o u
+es-419	or-narrow	e	A o e	A, B o e
+es-419	or-narrow	Anna	A o Anna	A, B o Anna
+es-419	or-narrow	123	A o 123	A, B o 123
+es-419	or-narrow	-	A o -	A, B o -
+es-419	or-narrow	יוסי	A o יוסי	A, B o יוסי
+es-419	or-narrow	ְא	A o ְא	A, B o ְא
+es-419	or-narrow	﬩	A o ﬩	A, B o ﬩
+es-419	or-narrow	שׁ	A o שׁ	A, B o שׁ
+es-419	or-narrow	ׯ	A o ׯ	A, B o ׯ
+es-419	or-narrow	֑א	A o ֑א	A, B o ֑א
+es-419	unit-wide		A y 	A, B y 
+es-419	unit-wide	i	A e i	A, B e i
+es-419	unit-wide	Inés	A e Inés	A, B e Inés
+es-419	unit-wide	inés	A e inés	A, B e inés
+es-419	unit-wide	IGNACIO	A e IGNACIO	A, B e IGNACIO
+es-419	unit-wide	Íñigo	A y Íñigo	A, B y Íñigo
+es-419	unit-wide	h	A y h	A, B y h
+es-419	unit-wide	hi	A e hi	A, B e hi
+es-419	unit-wide	Hi	A e Hi	A, B e Hi
+es-419	unit-wide	hijos	A e hijos	A, B e hijos
+es-419	unit-wide	HIJOS	A e HIJOS	A, B e HIJOS
+es-419	unit-wide	hielo	A y hielo	A, B y hielo
+es-419	unit-wide	HIE	A y HIE	A, B y HIE
+es-419	unit-wide	hiato	A y hiato	A, B y hiato
+es-419	unit-wide	hioides	A e hioides	A, B e hioides
+es-419	unit-wide	huevo	A y huevo	A, B y huevo
+es-419	unit-wide	o	A y o	A, B y o
+es-419	unit-wide	Oscar	A y Oscar	A, B y Oscar
+es-419	unit-wide	otoño	A y otoño	A, B y otoño
+es-419	unit-wide	Óscar	A y Óscar	A, B y Óscar
+es-419	unit-wide	hora	A y hora	A, B y hora
+es-419	unit-wide	HORA	A y HORA	A, B y HORA
+es-419	unit-wide	ho	A y ho	A, B y ho
+es-419	unit-wide	8	A y 8	A, B y 8
+es-419	unit-wide	80	A y 80	A, B y 80
+es-419	unit-wide	1	A y 1	A, B y 1
+es-419	unit-wide	11	A y 11	A, B y 11
+es-419	unit-wide	11 años	A y 11 años	A, B y 11 años
+es-419	unit-wide	110	A y 110	A, B y 110
+es-419	unit-wide	11a	A y 11a	A, B y 11a
+es-419	unit-wide	y	A y y	A, B y y
+es-419	unit-wide	yo	A y yo	A, B y yo
+es-419	unit-wide	u	A y u	A, B y u
+es-419	unit-wide	e	A y e	A, B y e
+es-419	unit-wide	Anna	A y Anna	A, B y Anna
+es-419	unit-wide	123	A y 123	A, B y 123
+es-419	unit-wide	-	A y -	A, B y -
+es-419	unit-wide	יוסי	A y יוסי	A, B y יוסי
+es-419	unit-wide	ְא	A y ְא	A, B y ְא
+es-419	unit-wide	﬩	A y ﬩	A, B y ﬩
+es-419	unit-wide	שׁ	A y שׁ	A, B y שׁ
+es-419	unit-wide	ׯ	A y ׯ	A, B y ׯ
+es-419	unit-wide	֑א	A y ֑א	A, B y ֑א
+es-419	unit-short		A y 	A, B, 
+es-419	unit-short	i	A e i	A, B, i
+es-419	unit-short	Inés	A e Inés	A, B, Inés
+es-419	unit-short	inés	A e inés	A, B, inés
+es-419	unit-short	IGNACIO	A e IGNACIO	A, B, IGNACIO
+es-419	unit-short	Íñigo	A y Íñigo	A, B, Íñigo
+es-419	unit-short	h	A y h	A, B, h
+es-419	unit-short	hi	A e hi	A, B, hi
+es-419	unit-short	Hi	A e Hi	A, B, Hi
+es-419	unit-short	hijos	A e hijos	A, B, hijos
+es-419	unit-short	HIJOS	A e HIJOS	A, B, HIJOS
+es-419	unit-short	hielo	A y hielo	A, B, hielo
+es-419	unit-short	HIE	A y HIE	A, B, HIE
+es-419	unit-short	hiato	A y hiato	A, B, hiato
+es-419	unit-short	hioides	A e hioides	A, B, hioides
+es-419	unit-short	huevo	A y huevo	A, B, huevo
+es-419	unit-short	o	A y o	A, B, o
+es-419	unit-short	Oscar	A y Oscar	A, B, Oscar
+es-419	unit-short	otoño	A y otoño	A, B, otoño
+es-419	unit-short	Óscar	A y Óscar	A, B, Óscar
+es-419	unit-short	hora	A y hora	A, B, hora
+es-419	unit-short	HORA	A y HORA	A, B, HORA
+es-419	unit-short	ho	A y ho	A, B, ho
+es-419	unit-short	8	A y 8	A, B, 8
+es-419	unit-short	80	A y 80	A, B, 80
+es-419	unit-short	1	A y 1	A, B, 1
+es-419	unit-short	11	A y 11	A, B, 11
+es-419	unit-short	11 años	A y 11 años	A, B, 11 años
+es-419	unit-short	110	A y 110	A, B, 110
+es-419	unit-short	11a	A y 11a	A, B, 11a
+es-419	unit-short	y	A y y	A, B, y
+es-419	unit-short	yo	A y yo	A, B, yo
+es-419	unit-short	u	A y u	A, B, u
+es-419	unit-short	e	A y e	A, B, e
+es-419	unit-short	Anna	A y Anna	A, B, Anna
+es-419	unit-short	123	A y 123	A, B, 123
+es-419	unit-short	-	A y -	A, B, -
+es-419	unit-short	יוסי	A y יוסי	A, B, יוסי
+es-419	unit-short	ְא	A y ְא	A, B, ְא
+es-419	unit-short	﬩	A y ﬩	A, B, ﬩
+es-419	unit-short	שׁ	A y שׁ	A, B, שׁ
+es-419	unit-short	ׯ	A y ׯ	A, B, ׯ
+es-419	unit-short	֑א	A y ֑א	A, B, ֑א
+es-419	unit-narrow		A 	A B 
+es-419	unit-narrow	i	A i	A B i
+es-419	unit-narrow	Inés	A Inés	A B Inés
+es-419	unit-narrow	inés	A inés	A B inés
+es-419	unit-narrow	IGNACIO	A IGNACIO	A B IGNACIO
+es-419	unit-narrow	Íñigo	A Íñigo	A B Íñigo
+es-419	unit-narrow	h	A h	A B h
+es-419	unit-narrow	hi	A hi	A B hi
+es-419	unit-narrow	Hi	A Hi	A B Hi
+es-419	unit-narrow	hijos	A hijos	A B hijos
+es-419	unit-narrow	HIJOS	A HIJOS	A B HIJOS
+es-419	unit-narrow	hielo	A hielo	A B hielo
+es-419	unit-narrow	HIE	A HIE	A B HIE
+es-419	unit-narrow	hiato	A hiato	A B hiato
+es-419	unit-narrow	hioides	A hioides	A B hioides
+es-419	unit-narrow	huevo	A huevo	A B huevo
+es-419	unit-narrow	o	A o	A B o
+es-419	unit-narrow	Oscar	A Oscar	A B Oscar
+es-419	unit-narrow	otoño	A otoño	A B otoño
+es-419	unit-narrow	Óscar	A Óscar	A B Óscar
+es-419	unit-narrow	hora	A hora	A B hora
+es-419	unit-narrow	HORA	A HORA	A B HORA
+es-419	unit-narrow	ho	A ho	A B ho
+es-419	unit-narrow	8	A 8	A B 8
+es-419	unit-narrow	80	A 80	A B 80
+es-419	unit-narrow	1	A 1	A B 1
+es-419	unit-narrow	11	A 11	A B 11
+es-419	unit-narrow	11 años	A 11 años	A B 11 años
+es-419	unit-narrow	110	A 110	A B 110
+es-419	unit-narrow	11a	A 11a	A B 11a
+es-419	unit-narrow	y	A y	A B y
+es-419	unit-narrow	yo	A yo	A B yo
+es-419	unit-narrow	u	A u	A B u
+es-419	unit-narrow	e	A e	A B e
+es-419	unit-narrow	Anna	A Anna	A B Anna
+es-419	unit-narrow	123	A 123	A B 123
+es-419	unit-narrow	-	A -	A B -
+es-419	unit-narrow	יוסי	A יוסי	A B יוסי
+es-419	unit-narrow	ְא	A ְא	A B ְא
+es-419	unit-narrow	﬩	A ﬩	A B ﬩
+es-419	unit-narrow	שׁ	A שׁ	A B שׁ
+es-419	unit-narrow	ׯ	A ׯ	A B ׯ
+es-419	unit-narrow	֑א	A ֑א	A B ֑א
+es-MX	and-wide		A y 	A, B y 
+es-MX	and-wide	i	A e i	A, B e i
+es-MX	and-wide	Inés	A e Inés	A, B e Inés
+es-MX	and-wide	inés	A e inés	A, B e inés
+es-MX	and-wide	IGNACIO	A e IGNACIO	A, B e IGNACIO
+es-MX	and-wide	Íñigo	A y Íñigo	A, B y Íñigo
+es-MX	and-wide	h	A y h	A, B y h
+es-MX	and-wide	hi	A e hi	A, B e hi
+es-MX	and-wide	Hi	A e Hi	A, B e Hi
+es-MX	and-wide	hijos	A e hijos	A, B e hijos
+es-MX	and-wide	HIJOS	A e HIJOS	A, B e HIJOS
+es-MX	and-wide	hielo	A y hielo	A, B y hielo
+es-MX	and-wide	HIE	A y HIE	A, B y HIE
+es-MX	and-wide	hiato	A y hiato	A, B y hiato
+es-MX	and-wide	hioides	A e hioides	A, B e hioides
+es-MX	and-wide	huevo	A y huevo	A, B y huevo
+es-MX	and-wide	o	A y o	A, B y o
+es-MX	and-wide	Oscar	A y Oscar	A, B y Oscar
+es-MX	and-wide	otoño	A y otoño	A, B y otoño
+es-MX	and-wide	Óscar	A y Óscar	A, B y Óscar
+es-MX	and-wide	hora	A y hora	A, B y hora
+es-MX	and-wide	HORA	A y HORA	A, B y HORA
+es-MX	and-wide	ho	A y ho	A, B y ho
+es-MX	and-wide	8	A y 8	A, B y 8
+es-MX	and-wide	80	A y 80	A, B y 80
+es-MX	and-wide	1	A y 1	A, B y 1
+es-MX	and-wide	11	A y 11	A, B y 11
+es-MX	and-wide	11 años	A y 11 años	A, B y 11 años
+es-MX	and-wide	110	A y 110	A, B y 110
+es-MX	and-wide	11a	A y 11a	A, B y 11a
+es-MX	and-wide	y	A y y	A, B y y
+es-MX	and-wide	yo	A y yo	A, B y yo
+es-MX	and-wide	u	A y u	A, B y u
+es-MX	and-wide	e	A y e	A, B y e
+es-MX	and-wide	Anna	A y Anna	A, B y Anna
+es-MX	and-wide	123	A y 123	A, B y 123
+es-MX	and-wide	-	A y -	A, B y -
+es-MX	and-wide	יוסי	A y יוסי	A, B y יוסי
+es-MX	and-wide	ְא	A y ְא	A, B y ְא
+es-MX	and-wide	﬩	A y ﬩	A, B y ﬩
+es-MX	and-wide	שׁ	A y שׁ	A, B y שׁ
+es-MX	and-wide	ׯ	A y ׯ	A, B y ׯ
+es-MX	and-wide	֑א	A y ֑א	A, B y ֑א
+es-MX	and-short		A y 	A, B y 
+es-MX	and-short	i	A e i	A, B e i
+es-MX	and-short	Inés	A e Inés	A, B e Inés
+es-MX	and-short	inés	A e inés	A, B e inés
+es-MX	and-short	IGNACIO	A e IGNACIO	A, B e IGNACIO
+es-MX	and-short	Íñigo	A y Íñigo	A, B y Íñigo
+es-MX	and-short	h	A y h	A, B y h
+es-MX	and-short	hi	A e hi	A, B e hi
+es-MX	and-short	Hi	A e Hi	A, B e Hi
+es-MX	and-short	hijos	A e hijos	A, B e hijos
+es-MX	and-short	HIJOS	A e HIJOS	A, B e HIJOS
+es-MX	and-short	hielo	A y hielo	A, B y hielo
+es-MX	and-short	HIE	A y HIE	A, B y HIE
+es-MX	and-short	hiato	A y hiato	A, B y hiato
+es-MX	and-short	hioides	A e hioides	A, B e hioides
+es-MX	and-short	huevo	A y huevo	A, B y huevo
+es-MX	and-short	o	A y o	A, B y o
+es-MX	and-short	Oscar	A y Oscar	A, B y Oscar
+es-MX	and-short	otoño	A y otoño	A, B y otoño
+es-MX	and-short	Óscar	A y Óscar	A, B y Óscar
+es-MX	and-short	hora	A y hora	A, B y hora
+es-MX	and-short	HORA	A y HORA	A, B y HORA
+es-MX	and-short	ho	A y ho	A, B y ho
+es-MX	and-short	8	A y 8	A, B y 8
+es-MX	and-short	80	A y 80	A, B y 80
+es-MX	and-short	1	A y 1	A, B y 1
+es-MX	and-short	11	A y 11	A, B y 11
+es-MX	and-short	11 años	A y 11 años	A, B y 11 años
+es-MX	and-short	110	A y 110	A, B y 110
+es-MX	and-short	11a	A y 11a	A, B y 11a
+es-MX	and-short	y	A y y	A, B y y
+es-MX	and-short	yo	A y yo	A, B y yo
+es-MX	and-short	u	A y u	A, B y u
+es-MX	and-short	e	A y e	A, B y e
+es-MX	and-short	Anna	A y Anna	A, B y Anna
+es-MX	and-short	123	A y 123	A, B y 123
+es-MX	and-short	-	A y -	A, B y -
+es-MX	and-short	יוסי	A y יוסי	A, B y יוסי
+es-MX	and-short	ְא	A y ְא	A, B y ְא
+es-MX	and-short	﬩	A y ﬩	A, B y ﬩
+es-MX	and-short	שׁ	A y שׁ	A, B y שׁ
+es-MX	and-short	ׯ	A y ׯ	A, B y ׯ
+es-MX	and-short	֑א	A y ֑א	A, B y ֑א
+es-MX	and-narrow		A y 	A, B y 
+es-MX	and-narrow	i	A e i	A, B e i
+es-MX	and-narrow	Inés	A e Inés	A, B e Inés
+es-MX	and-narrow	inés	A e inés	A, B e inés
+es-MX	and-narrow	IGNACIO	A e IGNACIO	A, B e IGNACIO
+es-MX	and-narrow	Íñigo	A y Íñigo	A, B y Íñigo
+es-MX	and-narrow	h	A y h	A, B y h
+es-MX	and-narrow	hi	A e hi	A, B e hi
+es-MX	and-narrow	Hi	A e Hi	A, B e Hi
+es-MX	and-narrow	hijos	A e hijos	A, B e hijos
+es-MX	and-narrow	HIJOS	A e HIJOS	A, B e HIJOS
+es-MX	and-narrow	hielo	A y hielo	A, B y hielo
+es-MX	and-narrow	HIE	A y HIE	A, B y HIE
+es-MX	and-narrow	hiato	A y hiato	A, B y hiato
+es-MX	and-narrow	hioides	A e hioides	A, B e hioides
+es-MX	and-narrow	huevo	A y huevo	A, B y huevo
+es-MX	and-narrow	o	A y o	A, B y o
+es-MX	and-narrow	Oscar	A y Oscar	A, B y Oscar
+es-MX	and-narrow	otoño	A y otoño	A, B y otoño
+es-MX	and-narrow	Óscar	A y Óscar	A, B y Óscar
+es-MX	and-narrow	hora	A y hora	A, B y hora
+es-MX	and-narrow	HORA	A y HORA	A, B y HORA
+es-MX	and-narrow	ho	A y ho	A, B y ho
+es-MX	and-narrow	8	A y 8	A, B y 8
+es-MX	and-narrow	80	A y 80	A, B y 80
+es-MX	and-narrow	1	A y 1	A, B y 1
+es-MX	and-narrow	11	A y 11	A, B y 11
+es-MX	and-narrow	11 años	A y 11 años	A, B y 11 años
+es-MX	and-narrow	110	A y 110	A, B y 110
+es-MX	and-narrow	11a	A y 11a	A, B y 11a
+es-MX	and-narrow	y	A y y	A, B y y
+es-MX	and-narrow	yo	A y yo	A, B y yo
+es-MX	and-narrow	u	A y u	A, B y u
+es-MX	and-narrow	e	A y e	A, B y e
+es-MX	and-narrow	Anna	A y Anna	A, B y Anna
+es-MX	and-narrow	123	A y 123	A, B y 123
+es-MX	and-narrow	-	A y -	A, B y -
+es-MX	and-narrow	יוסי	A y יוסי	A, B y יוסי
+es-MX	and-narrow	ְא	A y ְא	A, B y ְא
+es-MX	and-narrow	﬩	A y ﬩	A, B y ﬩
+es-MX	and-narrow	שׁ	A y שׁ	A, B y שׁ
+es-MX	and-narrow	ׯ	A y ׯ	A, B y ׯ
+es-MX	and-narrow	֑א	A y ֑א	A, B y ֑א
+es-MX	or-wide		A o 	A, B o 
+es-MX	or-wide	i	A o i	A, B o i
+es-MX	or-wide	Inés	A o Inés	A, B o Inés
+es-MX	or-wide	inés	A o inés	A, B o inés
+es-MX	or-wide	IGNACIO	A o IGNACIO	A, B o IGNACIO
+es-MX	or-wide	Íñigo	A o Íñigo	A, B o Íñigo
+es-MX	or-wide	h	A o h	A, B o h
+es-MX	or-wide	hi	A o hi	A, B o hi
+es-MX	or-wide	Hi	A o Hi	A, B o Hi
+es-MX	or-wide	hijos	A o hijos	A, B o hijos
+es-MX	or-wide	HIJOS	A o HIJOS	A, B o HIJOS
+es-MX	or-wide	hielo	A o hielo	A, B o hielo
+es-MX	or-wide	HIE	A o HIE	A, B o HIE
+es-MX	or-wide	hiato	A o hiato	A, B o hiato
+es-MX	or-wide	hioides	A o hioides	A, B o hioides
+es-MX	or-wide	huevo	A o huevo	A, B o huevo
+es-MX	or-wide	o	A u o	A, B u o
+es-MX	or-wide	Oscar	A u Oscar	A, B u Oscar
+es-MX	or-wide	otoño	A u otoño	A, B u otoño
+es-MX	or-wide	Óscar	A o Óscar	A, B o Óscar
+es-MX	or-wide	hora	A u hora	A, B u hora
+es-MX	or-wide	HORA	A u HORA	A, B u HORA
+es-MX	or-wide	ho	A u ho	A, B u ho
+es-MX	or-wide	8	A u 8	A, B u 8
+es-MX	or-wide	80	A u 80	A, B u 80
+es-MX	or-wide	1	A o 1	A, B o 1
+es-MX	or-wide	11	A u 11	A, B u 11
+es-MX	or-wide	11 años	A u 11 años	A, B u 11 años
+es-MX	or-wide	110	A o 110	A, B o 110
+es-MX	or-wide	11a	A o 11a	A, B o 11a
+es-MX	or-wide	y	A o y	A, B o y
+es-MX	or-wide	yo	A o yo	A, B o yo
+es-MX	or-wide	u	A o u	A, B o u
+es-MX	or-wide	e	A o e	A, B o e
+es-MX	or-wide	Anna	A o Anna	A, B o Anna
+es-MX	or-wide	123	A o 123	A, B o 123
+es-MX	or-wide	-	A o -	A, B o -
+es-MX	or-wide	יוסי	A o יוסי	A, B o יוסי
+es-MX	or-wide	ְא	A o ְא	A, B o ְא
+es-MX	or-wide	﬩	A o ﬩	A, B o ﬩
+es-MX	or-wide	שׁ	A o שׁ	A, B o שׁ
+es-MX	or-wide	ׯ	A o ׯ	A, B o ׯ
+es-MX	or-wide	֑א	A o ֑א	A, B o ֑א
+es-MX	or-short		A o 	A, B o 
+es-MX	or-short	i	A o i	A, B o i
+es-MX	or-short	Inés	A o Inés	A, B o Inés
+es-MX	or-short	inés	A o inés	A, B o inés
+es-MX	or-short	IGNACIO	A o IGNACIO	A, B o IGNACIO
+es-MX	or-short	Íñigo	A o Íñigo	A, B o Íñigo
+es-MX	or-short	h	A o h	A, B o h
+es-MX	or-short	hi	A o hi	A, B o hi
+es-MX	or-short	Hi	A o Hi	A, B o Hi
+es-MX	or-short	hijos	A o hijos	A, B o hijos
+es-MX	or-short	HIJOS	A o HIJOS	A, B o HIJOS
+es-MX	or-short	hielo	A o hielo	A, B o hielo
+es-MX	or-short	HIE	A o HIE	A, B o HIE
+es-MX	or-short	hiato	A o hiato	A, B o hiato
+es-MX	or-short	hioides	A o hioides	A, B o hioides
+es-MX	or-short	huevo	A o huevo	A, B o huevo
+es-MX	or-short	o	A u o	A, B u o
+es-MX	or-short	Oscar	A u Oscar	A, B u Oscar
+es-MX	or-short	otoño	A u otoño	A, B u otoño
+es-MX	or-short	Óscar	A o Óscar	A, B o Óscar
+es-MX	or-short	hora	A u hora	A, B u hora
+es-MX	or-short	HORA	A u HORA	A, B u HORA
+es-MX	or-short	ho	A u ho	A, B u ho
+es-MX	or-short	8	A u 8	A, B u 8
+es-MX	or-short	80	A u 80	A, B u 80
+es-MX	or-short	1	A o 1	A, B o 1
+es-MX	or-short	11	A u 11	A, B u 11
+es-MX	or-short	11 años	A u 11 años	A, B u 11 años
+es-MX	or-short	110	A o 110	A, B o 110
+es-MX	or-short	11a	A o 11a	A, B o 11a
+es-MX	or-short	y	A o y	A, B o y
+es-MX	or-short	yo	A o yo	A, B o yo
+es-MX	or-short	u	A o u	A, B o u
+es-MX	or-short	e	A o e	A, B o e
+es-MX	or-short	Anna	A o Anna	A, B o Anna
+es-MX	or-short	123	A o 123	A, B o 123
+es-MX	or-short	-	A o -	A, B o -
+es-MX	or-short	יוסי	A o יוסי	A, B o יוסי
+es-MX	or-short	ְא	A o ְא	A, B o ְא
+es-MX	or-short	﬩	A o ﬩	A, B o ﬩
+es-MX	or-short	שׁ	A o שׁ	A, B o שׁ
+es-MX	or-short	ׯ	A o ׯ	A, B o ׯ
+es-MX	or-short	֑א	A o ֑א	A, B o ֑א
+es-MX	or-narrow		A o 	A, B o 
+es-MX	or-narrow	i	A o i	A, B o i
+es-MX	or-narrow	Inés	A o Inés	A, B o Inés
+es-MX	or-narrow	inés	A o inés	A, B o inés
+es-MX	or-narrow	IGNACIO	A o IGNACIO	A, B o IGNACIO
+es-MX	or-narrow	Íñigo	A o Íñigo	A, B o Íñigo
+es-MX	or-narrow	h	A o h	A, B o h
+es-MX	or-narrow	hi	A o hi	A, B o hi
+es-MX	or-narrow	Hi	A o Hi	A, B o Hi
+es-MX	or-narrow	hijos	A o hijos	A, B o hijos
+es-MX	or-narrow	HIJOS	A o HIJOS	A, B o HIJOS
+es-MX	or-narrow	hielo	A o hielo	A, B o hielo
+es-MX	or-narrow	HIE	A o HIE	A, B o HIE
+es-MX	or-narrow	hiato	A o hiato	A, B o hiato
+es-MX	or-narrow	hioides	A o hioides	A, B o hioides
+es-MX	or-narrow	huevo	A o huevo	A, B o huevo
+es-MX	or-narrow	o	A u o	A, B u o
+es-MX	or-narrow	Oscar	A u Oscar	A, B u Oscar
+es-MX	or-narrow	otoño	A u otoño	A, B u otoño
+es-MX	or-narrow	Óscar	A o Óscar	A, B o Óscar
+es-MX	or-narrow	hora	A u hora	A, B u hora
+es-MX	or-narrow	HORA	A u HORA	A, B u HORA
+es-MX	or-narrow	ho	A u ho	A, B u ho
+es-MX	or-narrow	8	A u 8	A, B u 8
+es-MX	or-narrow	80	A u 80	A, B u 80
+es-MX	or-narrow	1	A o 1	A, B o 1
+es-MX	or-narrow	11	A u 11	A, B u 11
+es-MX	or-narrow	11 años	A u 11 años	A, B u 11 años
+es-MX	or-narrow	110	A o 110	A, B o 110
+es-MX	or-narrow	11a	A o 11a	A, B o 11a
+es-MX	or-narrow	y	A o y	A, B o y
+es-MX	or-narrow	yo	A o yo	A, B o yo
+es-MX	or-narrow	u	A o u	A, B o u
+es-MX	or-narrow	e	A o e	A, B o e
+es-MX	or-narrow	Anna	A o Anna	A, B o Anna
+es-MX	or-narrow	123	A o 123	A, B o 123
+es-MX	or-narrow	-	A o -	A, B o -
+es-MX	or-narrow	יוסי	A o יוסי	A, B o יוסי
+es-MX	or-narrow	ְא	A o ְא	A, B o ְא
+es-MX	or-narrow	﬩	A o ﬩	A, B o ﬩
+es-MX	or-narrow	שׁ	A o שׁ	A, B o שׁ
+es-MX	or-narrow	ׯ	A o ׯ	A, B o ׯ
+es-MX	or-narrow	֑א	A o ֑א	A, B o ֑א
+es-MX	unit-wide		A y 	A, B y 
+es-MX	unit-wide	i	A e i	A, B e i
+es-MX	unit-wide	Inés	A e Inés	A, B e Inés
+es-MX	unit-wide	inés	A e inés	A, B e inés
+es-MX	unit-wide	IGNACIO	A e IGNACIO	A, B e IGNACIO
+es-MX	unit-wide	Íñigo	A y Íñigo	A, B y Íñigo
+es-MX	unit-wide	h	A y h	A, B y h
+es-MX	unit-wide	hi	A e hi	A, B e hi
+es-MX	unit-wide	Hi	A e Hi	A, B e Hi
+es-MX	unit-wide	hijos	A e hijos	A, B e hijos
+es-MX	unit-wide	HIJOS	A e HIJOS	A, B e HIJOS
+es-MX	unit-wide	hielo	A y hielo	A, B y hielo
+es-MX	unit-wide	HIE	A y HIE	A, B y HIE
+es-MX	unit-wide	hiato	A y hiato	A, B y hiato
+es-MX	unit-wide	hioides	A e hioides	A, B e hioides
+es-MX	unit-wide	huevo	A y huevo	A, B y huevo
+es-MX	unit-wide	o	A y o	A, B y o
+es-MX	unit-wide	Oscar	A y Oscar	A, B y Oscar
+es-MX	unit-wide	otoño	A y otoño	A, B y otoño
+es-MX	unit-wide	Óscar	A y Óscar	A, B y Óscar
+es-MX	unit-wide	hora	A y hora	A, B y hora
+es-MX	unit-wide	HORA	A y HORA	A, B y HORA
+es-MX	unit-wide	ho	A y ho	A, B y ho
+es-MX	unit-wide	8	A y 8	A, B y 8
+es-MX	unit-wide	80	A y 80	A, B y 80
+es-MX	unit-wide	1	A y 1	A, B y 1
+es-MX	unit-wide	11	A y 11	A, B y 11
+es-MX	unit-wide	11 años	A y 11 años	A, B y 11 años
+es-MX	unit-wide	110	A y 110	A, B y 110
+es-MX	unit-wide	11a	A y 11a	A, B y 11a
+es-MX	unit-wide	y	A y y	A, B y y
+es-MX	unit-wide	yo	A y yo	A, B y yo
+es-MX	unit-wide	u	A y u	A, B y u
+es-MX	unit-wide	e	A y e	A, B y e
+es-MX	unit-wide	Anna	A y Anna	A, B y Anna
+es-MX	unit-wide	123	A y 123	A, B y 123
+es-MX	unit-wide	-	A y -	A, B y -
+es-MX	unit-wide	יוסי	A y יוסי	A, B y יוסי
+es-MX	unit-wide	ְא	A y ְא	A, B y ְא
+es-MX	unit-wide	﬩	A y ﬩	A, B y ﬩
+es-MX	unit-wide	שׁ	A y שׁ	A, B y שׁ
+es-MX	unit-wide	ׯ	A y ׯ	A, B y ׯ
+es-MX	unit-wide	֑א	A y ֑א	A, B y ֑א
+es-MX	unit-short		A y 	A, B, 
+es-MX	unit-short	i	A e i	A, B, i
+es-MX	unit-short	Inés	A e Inés	A, B, Inés
+es-MX	unit-short	inés	A e inés	A, B, inés
+es-MX	unit-short	IGNACIO	A e IGNACIO	A, B, IGNACIO
+es-MX	unit-short	Íñigo	A y Íñigo	A, B, Íñigo
+es-MX	unit-short	h	A y h	A, B, h
+es-MX	unit-short	hi	A e hi	A, B, hi
+es-MX	unit-short	Hi	A e Hi	A, B, Hi
+es-MX	unit-short	hijos	A e hijos	A, B, hijos
+es-MX	unit-short	HIJOS	A e HIJOS	A, B, HIJOS
+es-MX	unit-short	hielo	A y hielo	A, B, hielo
+es-MX	unit-short	HIE	A y HIE	A, B, HIE
+es-MX	unit-short	hiato	A y hiato	A, B, hiato
+es-MX	unit-short	hioides	A e hioides	A, B, hioides
+es-MX	unit-short	huevo	A y huevo	A, B, huevo
+es-MX	unit-short	o	A y o	A, B, o
+es-MX	unit-short	Oscar	A y Oscar	A, B, Oscar
+es-MX	unit-short	otoño	A y otoño	A, B, otoño
+es-MX	unit-short	Óscar	A y Óscar	A, B, Óscar
+es-MX	unit-short	hora	A y hora	A, B, hora
+es-MX	unit-short	HORA	A y HORA	A, B, HORA
+es-MX	unit-short	ho	A y ho	A, B, ho
+es-MX	unit-short	8	A y 8	A, B, 8
+es-MX	unit-short	80	A y 80	A, B, 80
+es-MX	unit-short	1	A y 1	A, B, 1
+es-MX	unit-short	11	A y 11	A, B, 11
+es-MX	unit-short	11 años	A y 11 años	A, B, 11 años
+es-MX	unit-short	110	A y 110	A, B, 110
+es-MX	unit-short	11a	A y 11a	A, B, 11a
+es-MX	unit-short	y	A y y	A, B, y
+es-MX	unit-short	yo	A y yo	A, B, yo
+es-MX	unit-short	u	A y u	A, B, u
+es-MX	unit-short	e	A y e	A, B, e
+es-MX	unit-short	Anna	A y Anna	A, B, Anna
+es-MX	unit-short	123	A y 123	A, B, 123
+es-MX	unit-short	-	A y -	A, B, -
+es-MX	unit-short	יוסי	A y יוסי	A, B, יוסי
+es-MX	unit-short	ְא	A y ְא	A, B, ְא
+es-MX	unit-short	﬩	A y ﬩	A, B, ﬩
+es-MX	unit-short	שׁ	A y שׁ	A, B, שׁ
+es-MX	unit-short	ׯ	A y ׯ	A, B, ׯ
+es-MX	unit-short	֑א	A y ֑א	A, B, ֑א
+es-MX	unit-narrow		A 	A B 
+es-MX	unit-narrow	i	A i	A B i
+es-MX	unit-narrow	Inés	A Inés	A B Inés
+es-MX	unit-narrow	inés	A inés	A B inés
+es-MX	unit-narrow	IGNACIO	A IGNACIO	A B IGNACIO
+es-MX	unit-narrow	Íñigo	A Íñigo	A B Íñigo
+es-MX	unit-narrow	h	A h	A B h
+es-MX	unit-narrow	hi	A hi	A B hi
+es-MX	unit-narrow	Hi	A Hi	A B Hi
+es-MX	unit-narrow	hijos	A hijos	A B hijos
+es-MX	unit-narrow	HIJOS	A HIJOS	A B HIJOS
+es-MX	unit-narrow	hielo	A hielo	A B hielo
+es-MX	unit-narrow	HIE	A HIE	A B HIE
+es-MX	unit-narrow	hiato	A hiato	A B hiato
+es-MX	unit-narrow	hioides	A hioides	A B hioides
+es-MX	unit-narrow	huevo	A huevo	A B huevo
+es-MX	unit-narrow	o	A o	A B o
+es-MX	unit-narrow	Oscar	A Oscar	A B Oscar
+es-MX	unit-narrow	otoño	A otoño	A B otoño
+es-MX	unit-narrow	Óscar	A Óscar	A B Óscar
+es-MX	unit-narrow	hora	A hora	A B hora
+es-MX	unit-narrow	HORA	A HORA	A B HORA
+es-MX	unit-narrow	ho	A ho	A B ho
+es-MX	unit-narrow	8	A 8	A B 8
+es-MX	unit-narrow	80	A 80	A B 80
+es-MX	unit-narrow	1	A 1	A B 1
+es-MX	unit-narrow	11	A 11	A B 11
+es-MX	unit-narrow	11 años	A 11 años	A B 11 años
+es-MX	unit-narrow	110	A 110	A B 110
+es-MX	unit-narrow	11a	A 11a	A B 11a
+es-MX	unit-narrow	y	A y	A B y
+es-MX	unit-narrow	yo	A yo	A B yo
+es-MX	unit-narrow	u	A u	A B u
+es-MX	unit-narrow	e	A e	A B e
+es-MX	unit-narrow	Anna	A Anna	A B Anna
+es-MX	unit-narrow	123	A 123	A B 123
+es-MX	unit-narrow	-	A -	A B -
+es-MX	unit-narrow	יוסי	A יוסי	A B יוסי
+es-MX	unit-narrow	ְא	A ְא	A B ְא
+es-MX	unit-narrow	﬩	A ﬩	A B ﬩
+es-MX	unit-narrow	שׁ	A שׁ	A B שׁ
+es-MX	unit-narrow	ׯ	A ׯ	A B ׯ
+es-MX	unit-narrow	֑א	A ֑א	A B ֑א
+he	and-wide		A ו	A, B ו
+he	and-wide	i	A ו-i	A, B ו-i
+he	and-wide	Inés	A ו-Inés	A, B ו-Inés
+he	and-wide	inés	A ו-inés	A, B ו-inés
+he	and-wide	IGNACIO	A ו-IGNACIO	A, B ו-IGNACIO
+he	and-wide	Íñigo	A ו-Íñigo	A, B ו-Íñigo
+he	and-wide	h	A ו-h	A, B ו-h
+he	and-wide	hi	A ו-hi	A, B ו-hi
+he	and-wide	Hi	A ו-Hi	A, B ו-Hi
+he	and-wide	hijos	A ו-hijos	A, B ו-hijos
+he	and-wide	HIJOS	A ו-HIJOS	A, B ו-HIJOS
+he	and-wide	hielo	A ו-hielo	A, B ו-hielo
+he	and-wide	HIE	A ו-HIE	A, B ו-HIE
+he	and-wide	hiato	A ו-hiato	A, B ו-hiato
+he	and-wide	hioides	A ו-hioides	A, B ו-hioides
+he	and-wide	huevo	A ו-huevo	A, B ו-huevo
+he	and-wide	o	A ו-o	A, B ו-o
+he	and-wide	Oscar	A ו-Oscar	A, B ו-Oscar
+he	and-wide	otoño	A ו-otoño	A, B ו-otoño
+he	and-wide	Óscar	A ו-Óscar	A, B ו-Óscar
+he	and-wide	hora	A ו-hora	A, B ו-hora
+he	and-wide	HORA	A ו-HORA	A, B ו-HORA
+he	and-wide	ho	A ו-ho	A, B ו-ho
+he	and-wide	8	A ו-8	A, B ו-8
+he	and-wide	80	A ו-80	A, B ו-80
+he	and-wide	1	A ו-1	A, B ו-1
+he	and-wide	11	A ו-11	A, B ו-11
+he	and-wide	11 años	A ו-11 años	A, B ו-11 años
+he	and-wide	110	A ו-110	A, B ו-110
+he	and-wide	11a	A ו-11a	A, B ו-11a
+he	and-wide	y	A ו-y	A, B ו-y
+he	and-wide	yo	A ו-yo	A, B ו-yo
+he	and-wide	u	A ו-u	A, B ו-u
+he	and-wide	e	A ו-e	A, B ו-e
+he	and-wide	Anna	A ו-Anna	A, B ו-Anna
+he	and-wide	123	A ו-123	A, B ו-123
+he	and-wide	-	A ו--	A, B ו--
+he	and-wide	יוסי	A ויוסי	A, B ויוסי
+he	and-wide	ְא	A וְא	A, B וְא
+he	and-wide	﬩	A ו﬩	A, B ו﬩
+he	and-wide	שׁ	A ושׁ	A, B ושׁ
+he	and-wide	ׯ	A וׯ	A, B וׯ
+he	and-wide	֑א	A ו֑א	A, B ו֑א
+he	and-short		A ו	A, B ו
+he	and-short	i	A ו-i	A, B ו-i
+he	and-short	Inés	A ו-Inés	A, B ו-Inés
+he	and-short	inés	A ו-inés	A, B ו-inés
+he	and-short	IGNACIO	A ו-IGNACIO	A, B ו-IGNACIO
+he	and-short	Íñigo	A ו-Íñigo	A, B ו-Íñigo
+he	and-short	h	A ו-h	A, B ו-h
+he	and-short	hi	A ו-hi	A, B ו-hi
+he	and-short	Hi	A ו-Hi	A, B ו-Hi
+he	and-short	hijos	A ו-hijos	A, B ו-hijos
+he	and-short	HIJOS	A ו-HIJOS	A, B ו-HIJOS
+he	and-short	hielo	A ו-hielo	A, B ו-hielo
+he	and-short	HIE	A ו-HIE	A, B ו-HIE
+he	and-short	hiato	A ו-hiato	A, B ו-hiato
+he	and-short	hioides	A ו-hioides	A, B ו-hioides
+he	and-short	huevo	A ו-huevo	A, B ו-huevo
+he	and-short	o	A ו-o	A, B ו-o
+he	and-short	Oscar	A ו-Oscar	A, B ו-Oscar
+he	and-short	otoño	A ו-otoño	A, B ו-otoño
+he	and-short	Óscar	A ו-Óscar	A, B ו-Óscar
+he	and-short	hora	A ו-hora	A, B ו-hora
+he	and-short	HORA	A ו-HORA	A, B ו-HORA
+he	and-short	ho	A ו-ho	A, B ו-ho
+he	and-short	8	A ו-8	A, B ו-8
+he	and-short	80	A ו-80	A, B ו-80
+he	and-short	1	A ו-1	A, B ו-1
+he	and-short	11	A ו-11	A, B ו-11
+he	and-short	11 años	A ו-11 años	A, B ו-11 años
+he	and-short	110	A ו-110	A, B ו-110
+he	and-short	11a	A ו-11a	A, B ו-11a
+he	and-short	y	A ו-y	A, B ו-y
+he	and-short	yo	A ו-yo	A, B ו-yo
+he	and-short	u	A ו-u	A, B ו-u
+he	and-short	e	A ו-e	A, B ו-e
+he	and-short	Anna	A ו-Anna	A, B ו-Anna
+he	and-short	123	A ו-123	A, B ו-123
+he	and-short	-	A ו--	A, B ו--
+he	and-short	יוסי	A ויוסי	A, B ויוסי
+he	and-short	ְא	A וְא	A, B וְא
+he	and-short	﬩	A ו﬩	A, B ו﬩
+he	and-short	שׁ	A ושׁ	A, B ושׁ
+he	and-short	ׯ	A וׯ	A, B וׯ
+he	and-short	֑א	A ו֑א	A, B ו֑א
+he	and-narrow		A ו	A, B ו
+he	and-narrow	i	A ו-i	A, B ו-i
+he	and-narrow	Inés	A ו-Inés	A, B ו-Inés
+he	and-narrow	inés	A ו-inés	A, B ו-inés
+he	and-narrow	IGNACIO	A ו-IGNACIO	A, B ו-IGNACIO
+he	and-narrow	Íñigo	A ו-Íñigo	A, B ו-Íñigo
+he	and-narrow	h	A ו-h	A, B ו-h
+he	and-narrow	hi	A ו-hi	A, B ו-hi
+he	and-narrow	Hi	A ו-Hi	A, B ו-Hi
+he	and-narrow	hijos	A ו-hijos	A, B ו-hijos
+he	and-narrow	HIJOS	A ו-HIJOS	A, B ו-HIJOS
+he	and-narrow	hielo	A ו-hielo	A, B ו-hielo
+he	and-narrow	HIE	A ו-HIE	A, B ו-HIE
+he	and-narrow	hiato	A ו-hiato	A, B ו-hiato
+he	and-narrow	hioides	A ו-hioides	A, B ו-hioides
+he	and-narrow	huevo	A ו-huevo	A, B ו-huevo
+he	and-narrow	o	A ו-o	A, B ו-o
+he	and-narrow	Oscar	A ו-Oscar	A, B ו-Oscar
+he	and-narrow	otoño	A ו-otoño	A, B ו-otoño
+he	and-narrow	Óscar	A ו-Óscar	A, B ו-Óscar
+he	and-narrow	hora	A ו-hora	A, B ו-hora
+he	and-narrow	HORA	A ו-HORA	A, B ו-HORA
+he	and-narrow	ho	A ו-ho	A, B ו-ho
+he	and-narrow	8	A ו-8	A, B ו-8
+he	and-narrow	80	A ו-80	A, B ו-80
+he	and-narrow	1	A ו-1	A, B ו-1
+he	and-narrow	11	A ו-11	A, B ו-11
+he	and-narrow	11 años	A ו-11 años	A, B ו-11 años
+he	and-narrow	110	A ו-110	A, B ו-110
+he	and-narrow	11a	A ו-11a	A, B ו-11a
+he	and-narrow	y	A ו-y	A, B ו-y
+he	and-narrow	yo	A ו-yo	A, B ו-yo
+he	and-narrow	u	A ו-u	A, B ו-u
+he	and-narrow	e	A ו-e	A, B ו-e
+he	and-narrow	Anna	A ו-Anna	A, B ו-Anna
+he	and-narrow	123	A ו-123	A, B ו-123
+he	and-narrow	-	A ו--	A, B ו--
+he	and-narrow	יוסי	A ויוסי	A, B ויוסי
+he	and-narrow	ְא	A וְא	A, B וְא
+he	and-narrow	﬩	A ו﬩	A, B ו﬩
+he	and-narrow	שׁ	A ושׁ	A, B ושׁ
+he	and-narrow	ׯ	A וׯ	A, B וׯ
+he	and-narrow	֑א	A ו֑א	A, B ו֑א
+he	or-wide		A או 	A, B או 
+he	or-wide	i	A או i	A, B או i
+he	or-wide	Inés	A או Inés	A, B או Inés
+he	or-wide	inés	A או inés	A, B או inés
+he	or-wide	IGNACIO	A או IGNACIO	A, B או IGNACIO
+he	or-wide	Íñigo	A או Íñigo	A, B או Íñigo
+he	or-wide	h	A או h	A, B או h
+he	or-wide	hi	A או hi	A, B או hi
+he	or-wide	Hi	A או Hi	A, B או Hi
+he	or-wide	hijos	A או hijos	A, B או hijos
+he	or-wide	HIJOS	A או HIJOS	A, B או HIJOS
+he	or-wide	hielo	A או hielo	A, B או hielo
+he	or-wide	HIE	A או HIE	A, B או HIE
+he	or-wide	hiato	A או hiato	A, B או hiato
+he	or-wide	hioides	A או hioides	A, B או hioides
+he	or-wide	huevo	A או huevo	A, B או huevo
+he	or-wide	o	A או o	A, B או o
+he	or-wide	Oscar	A או Oscar	A, B או Oscar
+he	or-wide	otoño	A או otoño	A, B או otoño
+he	or-wide	Óscar	A או Óscar	A, B או Óscar
+he	or-wide	hora	A או hora	A, B או hora
+he	or-wide	HORA	A או HORA	A, B או HORA
+he	or-wide	ho	A או ho	A, B או ho
+he	or-wide	8	A או 8	A, B או 8
+he	or-wide	80	A או 80	A, B או 80
+he	or-wide	1	A או 1	A, B או 1
+he	or-wide	11	A או 11	A, B או 11
+he	or-wide	11 años	A או 11 años	A, B או 11 años
+he	or-wide	110	A או 110	A, B או 110
+he	or-wide	11a	A או 11a	A, B או 11a
+he	or-wide	y	A או y	A, B או y
+he	or-wide	yo	A או yo	A, B או yo
+he	or-wide	u	A או u	A, B או u
+he	or-wide	e	A או e	A, B או e
+he	or-wide	Anna	A או Anna	A, B או Anna
+he	or-wide	123	A או 123	A, B או 123
+he	or-wide	-	A או -	A, B או -
+he	or-wide	יוסי	A או יוסי	A, B או יוסי
+he	or-wide	ְא	A או ְא	A, B או ְא
+he	or-wide	﬩	A או ﬩	A, B או ﬩
+he	or-wide	שׁ	A או שׁ	A, B או שׁ
+he	or-wide	ׯ	A או ׯ	A, B או ׯ
+he	or-wide	֑א	A או ֑א	A, B או ֑א
+he	or-short		A או 	A, B או 
+he	or-short	i	A או i	A, B או i
+he	or-short	Inés	A או Inés	A, B או Inés
+he	or-short	inés	A או inés	A, B או inés
+he	or-short	IGNACIO	A או IGNACIO	A, B או IGNACIO
+he	or-short	Íñigo	A או Íñigo	A, B או Íñigo
+he	or-short	h	A או h	A, B או h
+he	or-short	hi	A או hi	A, B או hi
+he	or-short	Hi	A או Hi	A, B או Hi
+he	or-short	hijos	A או hijos	A, B או hijos
+he	or-short	HIJOS	A או HIJOS	A, B או HIJOS
+he	or-short	hielo	A או hielo	A, B או hielo
+he	or-short	HIE	A או HIE	A, B או HIE
+he	or-short	hiato	A או hiato	A, B או hiato
+he	or-short	hioides	A או hioides	A, B או hioides
+he	or-short	huevo	A או huevo	A, B או huevo
+he	or-short	o	A או o	A, B או o
+he	or-short	Oscar	A או Oscar	A, B או Oscar
+he	or-short	otoño	A או otoño	A, B או otoño
+he	or-short	Óscar	A או Óscar	A, B או Óscar
+he	or-short	hora	A או hora	A, B או hora
+he	or-short	HORA	A או HORA	A, B או HORA
+he	or-short	ho	A או ho	A, B או ho
+he	or-short	8	A או 8	A, B או 8
+he	or-short	80	A או 80	A, B או 80
+he	or-short	1	A או 1	A, B או 1
+he	or-short	11	A או 11	A, B או 11
+he	or-short	11 años	A או 11 años	A, B או 11 años
+he	or-short	110	A או 110	A, B או 110
+he	or-short	11a	A או 11a	A, B או 11a
+he	or-short	y	A או y	A, B או y
+he	or-short	yo	A או yo	A, B או yo
+he	or-short	u	A או u	A, B או u
+he	or-short	e	A או e	A, B או e
+he	or-short	Anna	A או Anna	A, B או Anna
+he	or-short	123	A או 123	A, B או 123
+he	or-short	-	A או -	A, B או -
+he	or-short	יוסי	A או יוסי	A, B או יוסי
+he	or-short	ְא	A או ְא	A, B או ְא
+he	or-short	﬩	A או ﬩	A, B או ﬩
+he	or-short	שׁ	A או שׁ	A, B או שׁ
+he	or-short	ׯ	A או ׯ	A, B או ׯ
+he	or-short	֑א	A או ֑א	A, B או ֑א
+he	or-narrow		A או 	A, B או 
+he	or-narrow	i	A או i	A, B או i
+he	or-narrow	Inés	A או Inés	A, B או Inés
+he	or-narrow	inés	A או inés	A, B או inés
+he	or-narrow	IGNACIO	A או IGNACIO	A, B או IGNACIO
+he	or-narrow	Íñigo	A או Íñigo	A, B או Íñigo
+he	or-narrow	h	A או h	A, B או h
+he	or-narrow	hi	A או hi	A, B או hi
+he	or-narrow	Hi	A או Hi	A, B או Hi
+he	or-narrow	hijos	A או hijos	A, B או hijos
+he	or-narrow	HIJOS	A או HIJOS	A, B או HIJOS
+he	or-narrow	hielo	A או hielo	A, B או hielo
+he	or-narrow	HIE	A או HIE	A, B או HIE
+he	or-narrow	hiato	A או hiato	A, B או hiato
+he	or-narrow	hioides	A או hioides	A, B או hioides
+he	or-narrow	huevo	A או huevo	A, B או huevo
+he	or-narrow	o	A או o	A, B או o
+he	or-narrow	Oscar	A או Oscar	A, B או Oscar
+he	or-narrow	otoño	A או otoño	A, B או otoño
+he	or-narrow	Óscar	A או Óscar	A, B או Óscar
+he	or-narrow	hora	A או hora	A, B או hora
+he	or-narrow	HORA	A או HORA	A, B או HORA
+he	or-narrow	ho	A או ho	A, B או ho
+he	or-narrow	8	A או 8	A, B או 8
+he	or-narrow	80	A או 80	A, B או 80
+he	or-narrow	1	A או 1	A, B או 1
+he	or-narrow	11	A או 11	A, B או 11
+he	or-narrow	11 años	A או 11 años	A, B או 11 años
+he	or-narrow	110	A או 110	A, B או 110
+he	or-narrow	11a	A או 11a	A, B או 11a
+he	or-narrow	y	A או y	A, B או y
+he	or-narrow	yo	A או yo	A, B או yo
+he	or-narrow	u	A או u	A, B או u
+he	or-narrow	e	A או e	A, B או e
+he	or-narrow	Anna	A או Anna	A, B או Anna
+he	or-narrow	123	A או 123	A, B או 123
+he	or-narrow	-	A או -	A, B או -
+he	or-narrow	יוסי	A או יוסי	A, B או יוסי
+he	or-narrow	ְא	A או ְא	A, B או ְא
+he	or-narrow	﬩	A או ﬩	A, B או ﬩
+he	or-narrow	שׁ	A או שׁ	A, B או שׁ
+he	or-narrow	ׯ	A או ׯ	A, B או ׯ
+he	or-narrow	֑א	A או ֑א	A, B או ֑א
+he	unit-wide		A, 	A, B, 
+he	unit-wide	i	A, i	A, B, i
+he	unit-wide	Inés	A, Inés	A, B, Inés
+he	unit-wide	inés	A, inés	A, B, inés
+he	unit-wide	IGNACIO	A, IGNACIO	A, B, IGNACIO
+he	unit-wide	Íñigo	A, Íñigo	A, B, Íñigo
+he	unit-wide	h	A, h	A, B, h
+he	unit-wide	hi	A, hi	A, B, hi
+he	unit-wide	Hi	A, Hi	A, B, Hi
+he	unit-wide	hijos	A, hijos	A, B, hijos
+he	unit-wide	HIJOS	A, HIJOS	A, B, HIJOS
+he	unit-wide	hielo	A, hielo	A, B, hielo
+he	unit-wide	HIE	A, HIE	A, B, HIE
+he	unit-wide	hiato	A, hiato	A, B, hiato
+he	unit-wide	hioides	A, hioides	A, B, hioides
+he	unit-wide	huevo	A, huevo	A, B, huevo
+he	unit-wide	o	A, o	A, B, o
+he	unit-wide	Oscar	A, Oscar	A, B, Oscar
+he	unit-wide	otoño	A, otoño	A, B, otoño
+he	unit-wide	Óscar	A, Óscar	A, B, Óscar
+he	unit-wide	hora	A, hora	A, B, hora
+he	unit-wide	HORA	A, HORA	A, B, HORA
+he	unit-wide	ho	A, ho	A, B, ho
+he	unit-wide	8	A, 8	A, B, 8
+he	unit-wide	80	A, 80	A, B, 80
+he	unit-wide	1	A, 1	A, B, 1
+he	unit-wide	11	A, 11	A, B, 11
+he	unit-wide	11 años	A, 11 años	A, B, 11 años
+he	unit-wide	110	A, 110	A, B, 110
+he	unit-wide	11a	A, 11a	A, B, 11a
+he	unit-wide	y	A, y	A, B, y
+he	unit-wide	yo	A, yo	A, B, yo
+he	unit-wide	u	A, u	A, B, u
+he	unit-wide	e	A, e	A, B, e
+he	unit-wide	Anna	A, Anna	A, B, Anna
+he	unit-wide	123	A, 123	A, B, 123
+he	unit-wide	-	A, -	A, B, -
+he	unit-wide	יוסי	A, יוסי	A, B, יוסי
+he	unit-wide	ְא	A, ְא	A, B, ְא
+he	unit-wide	﬩	A, ﬩	A, B, ﬩
+he	unit-wide	שׁ	A, שׁ	A, B, שׁ
+he	unit-wide	ׯ	A, ׯ	A, B, ׯ
+he	unit-wide	֑א	A, ֑א	A, B, ֑א
+he	unit-short		A, 	A, B, 
+he	unit-short	i	A, i	A, B, i
+he	unit-short	Inés	A, Inés	A, B, Inés
+he	unit-short	inés	A, inés	A, B, inés
+he	unit-short	IGNACIO	A, IGNACIO	A, B, IGNACIO
+he	unit-short	Íñigo	A, Íñigo	A, B, Íñigo
+he	unit-short	h	A, h	A, B, h
+he	unit-short	hi	A, hi	A, B, hi
+he	unit-short	Hi	A, Hi	A, B, Hi
+he	unit-short	hijos	A, hijos	A, B, hijos
+he	unit-short	HIJOS	A, HIJOS	A, B, HIJOS
+he	unit-short	hielo	A, hielo	A, B, hielo
+he	unit-short	HIE	A, HIE	A, B, HIE
+he	unit-short	hiato	A, hiato	A, B, hiato
+he	unit-short	hioides	A, hioides	A, B, hioides
+he	unit-short	huevo	A, huevo	A, B, huevo
+he	unit-short	o	A, o	A, B, o
+he	unit-short	Oscar	A, Oscar	A, B, Oscar
+he	unit-short	otoño	A, otoño	A, B, otoño
+he	unit-short	Óscar	A, Óscar	A, B, Óscar
+he	unit-short	hora	A, hora	A, B, hora
+he	unit-short	HORA	A, HORA	A, B, HORA
+he	unit-short	ho	A, ho	A, B, ho
+he	unit-short	8	A, 8	A, B, 8
+he	unit-short	80	A, 80	A, B, 80
+he	unit-short	1	A, 1	A, B, 1
+he	unit-short	11	A, 11	A, B, 11
+he	unit-short	11 años	A, 11 años	A, B, 11 años
+he	unit-short	110	A, 110	A, B, 110
+he	unit-short	11a	A, 11a	A, B, 11a
+he	unit-short	y	A, y	A, B, y
+he	unit-short	yo	A, yo	A, B, yo
+he	unit-short	u	A, u	A, B, u
+he	unit-short	e	A, e	A, B, e
+he	unit-short	Anna	A, Anna	A, B, Anna
+he	unit-short	123	A, 123	A, B, 123
+he	unit-short	-	A, -	A, B, -
+he	unit-short	יוסי	A, יוסי	A, B, יוסי
+he	unit-short	ְא	A, ְא	A, B, ְא
+he	unit-short	﬩	A, ﬩	A, B, ﬩
+he	unit-short	שׁ	A, שׁ	A, B, שׁ
+he	unit-short	ׯ	A, ׯ	A, B, ׯ
+he	unit-short	֑א	A, ֑א	A, B, ֑א
+he	unit-narrow		A 	A B 
+he	unit-narrow	i	A i	A B i
+he	unit-narrow	Inés	A Inés	A B Inés
+he	unit-narrow	inés	A inés	A B inés
+he	unit-narrow	IGNACIO	A IGNACIO	A B IGNACIO
+he	unit-narrow	Íñigo	A Íñigo	A B Íñigo
+he	unit-narrow	h	A h	A B h
+he	unit-narrow	hi	A hi	A B hi
+he	unit-narrow	Hi	A Hi	A B Hi
+he	unit-narrow	hijos	A hijos	A B hijos
+he	unit-narrow	HIJOS	A HIJOS	A B HIJOS
+he	unit-narrow	hielo	A hielo	A B hielo
+he	unit-narrow	HIE	A HIE	A B HIE
+he	unit-narrow	hiato	A hiato	A B hiato
+he	unit-narrow	hioides	A hioides	A B hioides
+he	unit-narrow	huevo	A huevo	A B huevo
+he	unit-narrow	o	A o	A B o
+he	unit-narrow	Oscar	A Oscar	A B Oscar
+he	unit-narrow	otoño	A otoño	A B otoño
+he	unit-narrow	Óscar	A Óscar	A B Óscar
+he	unit-narrow	hora	A hora	A B hora
+he	unit-narrow	HORA	A HORA	A B HORA
+he	unit-narrow	ho	A ho	A B ho
+he	unit-narrow	8	A 8	A B 8
+he	unit-narrow	80	A 80	A B 80
+he	unit-narrow	1	A 1	A B 1
+he	unit-narrow	11	A 11	A B 11
+he	unit-narrow	11 años	A 11 años	A B 11 años
+he	unit-narrow	110	A 110	A B 110
+he	unit-narrow	11a	A 11a	A B 11a
+he	unit-narrow	y	A y	A B y
+he	unit-narrow	yo	A yo	A B yo
+he	unit-narrow	u	A u	A B u
+he	unit-narrow	e	A e	A B e
+he	unit-narrow	Anna	A Anna	A B Anna
+he	unit-narrow	123	A 123	A B 123
+he	unit-narrow	-	A -	A B -
+he	unit-narrow	יוסי	A יוסי	A B יוסי
+he	unit-narrow	ְא	A ְא	A B ְא
+he	unit-narrow	﬩	A ﬩	A B ﬩
+he	unit-narrow	שׁ	A שׁ	A B שׁ
+he	unit-narrow	ׯ	A ׯ	A B ׯ
+he	unit-narrow	֑א	A ֑א	A B ֑א
+he-IL	and-wide		A ו	A, B ו
+he-IL	and-wide	i	A ו-i	A, B ו-i
+he-IL	and-wide	Inés	A ו-Inés	A, B ו-Inés
+he-IL	and-wide	inés	A ו-inés	A, B ו-inés
+he-IL	and-wide	IGNACIO	A ו-IGNACIO	A, B ו-IGNACIO
+he-IL	and-wide	Íñigo	A ו-Íñigo	A, B ו-Íñigo
+he-IL	and-wide	h	A ו-h	A, B ו-h
+he-IL	and-wide	hi	A ו-hi	A, B ו-hi
+he-IL	and-wide	Hi	A ו-Hi	A, B ו-Hi
+he-IL	and-wide	hijos	A ו-hijos	A, B ו-hijos
+he-IL	and-wide	HIJOS	A ו-HIJOS	A, B ו-HIJOS
+he-IL	and-wide	hielo	A ו-hielo	A, B ו-hielo
+he-IL	and-wide	HIE	A ו-HIE	A, B ו-HIE
+he-IL	and-wide	hiato	A ו-hiato	A, B ו-hiato
+he-IL	and-wide	hioides	A ו-hioides	A, B ו-hioides
+he-IL	and-wide	huevo	A ו-huevo	A, B ו-huevo
+he-IL	and-wide	o	A ו-o	A, B ו-o
+he-IL	and-wide	Oscar	A ו-Oscar	A, B ו-Oscar
+he-IL	and-wide	otoño	A ו-otoño	A, B ו-otoño
+he-IL	and-wide	Óscar	A ו-Óscar	A, B ו-Óscar
+he-IL	and-wide	hora	A ו-hora	A, B ו-hora
+he-IL	and-wide	HORA	A ו-HORA	A, B ו-HORA
+he-IL	and-wide	ho	A ו-ho	A, B ו-ho
+he-IL	and-wide	8	A ו-8	A, B ו-8
+he-IL	and-wide	80	A ו-80	A, B ו-80
+he-IL	and-wide	1	A ו-1	A, B ו-1
+he-IL	and-wide	11	A ו-11	A, B ו-11
+he-IL	and-wide	11 años	A ו-11 años	A, B ו-11 años
+he-IL	and-wide	110	A ו-110	A, B ו-110
+he-IL	and-wide	11a	A ו-11a	A, B ו-11a
+he-IL	and-wide	y	A ו-y	A, B ו-y
+he-IL	and-wide	yo	A ו-yo	A, B ו-yo
+he-IL	and-wide	u	A ו-u	A, B ו-u
+he-IL	and-wide	e	A ו-e	A, B ו-e
+he-IL	and-wide	Anna	A ו-Anna	A, B ו-Anna
+he-IL	and-wide	123	A ו-123	A, B ו-123
+he-IL	and-wide	-	A ו--	A, B ו--
+he-IL	and-wide	יוסי	A ויוסי	A, B ויוסי
+he-IL	and-wide	ְא	A וְא	A, B וְא
+he-IL	and-wide	﬩	A ו﬩	A, B ו﬩
+he-IL	and-wide	שׁ	A ושׁ	A, B ושׁ
+he-IL	and-wide	ׯ	A וׯ	A, B וׯ
+he-IL	and-wide	֑א	A ו֑א	A, B ו֑א
+he-IL	and-short		A ו	A, B ו
+he-IL	and-short	i	A ו-i	A, B ו-i
+he-IL	and-short	Inés	A ו-Inés	A, B ו-Inés
+he-IL	and-short	inés	A ו-inés	A, B ו-inés
+he-IL	and-short	IGNACIO	A ו-IGNACIO	A, B ו-IGNACIO
+he-IL	and-short	Íñigo	A ו-Íñigo	A, B ו-Íñigo
+he-IL	and-short	h	A ו-h	A, B ו-h
+he-IL	and-short	hi	A ו-hi	A, B ו-hi
+he-IL	and-short	Hi	A ו-Hi	A, B ו-Hi
+he-IL	and-short	hijos	A ו-hijos	A, B ו-hijos
+he-IL	and-short	HIJOS	A ו-HIJOS	A, B ו-HIJOS
+he-IL	and-short	hielo	A ו-hielo	A, B ו-hielo
+he-IL	and-short	HIE	A ו-HIE	A, B ו-HIE
+he-IL	and-short	hiato	A ו-hiato	A, B ו-hiato
+he-IL	and-short	hioides	A ו-hioides	A, B ו-hioides
+he-IL	and-short	huevo	A ו-huevo	A, B ו-huevo
+he-IL	and-short	o	A ו-o	A, B ו-o
+he-IL	and-short	Oscar	A ו-Oscar	A, B ו-Oscar
+he-IL	and-short	otoño	A ו-otoño	A, B ו-otoño
+he-IL	and-short	Óscar	A ו-Óscar	A, B ו-Óscar
+he-IL	and-short	hora	A ו-hora	A, B ו-hora
+he-IL	and-short	HORA	A ו-HORA	A, B ו-HORA
+he-IL	and-short	ho	A ו-ho	A, B ו-ho
+he-IL	and-short	8	A ו-8	A, B ו-8
+he-IL	and-short	80	A ו-80	A, B ו-80
+he-IL	and-short	1	A ו-1	A, B ו-1
+he-IL	and-short	11	A ו-11	A, B ו-11
+he-IL	and-short	11 años	A ו-11 años	A, B ו-11 años
+he-IL	and-short	110	A ו-110	A, B ו-110
+he-IL	and-short	11a	A ו-11a	A, B ו-11a
+he-IL	and-short	y	A ו-y	A, B ו-y
+he-IL	and-short	yo	A ו-yo	A, B ו-yo
+he-IL	and-short	u	A ו-u	A, B ו-u
+he-IL	and-short	e	A ו-e	A, B ו-e
+he-IL	and-short	Anna	A ו-Anna	A, B ו-Anna
+he-IL	and-short	123	A ו-123	A, B ו-123
+he-IL	and-short	-	A ו--	A, B ו--
+he-IL	and-short	יוסי	A ויוסי	A, B ויוסי
+he-IL	and-short	ְא	A וְא	A, B וְא
+he-IL	and-short	﬩	A ו﬩	A, B ו﬩
+he-IL	and-short	שׁ	A ושׁ	A, B ושׁ
+he-IL	and-short	ׯ	A וׯ	A, B וׯ
+he-IL	and-short	֑א	A ו֑א	A, B ו֑א
+he-IL	and-narrow		A ו	A, B ו
+he-IL	and-narrow	i	A ו-i	A, B ו-i
+he-IL	and-narrow	Inés	A ו-Inés	A, B ו-Inés
+he-IL	and-narrow	inés	A ו-inés	A, B ו-inés
+he-IL	and-narrow	IGNACIO	A ו-IGNACIO	A, B ו-IGNACIO
+he-IL	and-narrow	Íñigo	A ו-Íñigo	A, B ו-Íñigo
+he-IL	and-narrow	h	A ו-h	A, B ו-h
+he-IL	and-narrow	hi	A ו-hi	A, B ו-hi
+he-IL	and-narrow	Hi	A ו-Hi	A, B ו-Hi
+he-IL	and-narrow	hijos	A ו-hijos	A, B ו-hijos
+he-IL	and-narrow	HIJOS	A ו-HIJOS	A, B ו-HIJOS
+he-IL	and-narrow	hielo	A ו-hielo	A, B ו-hielo
+he-IL	and-narrow	HIE	A ו-HIE	A, B ו-HIE
+he-IL	and-narrow	hiato	A ו-hiato	A, B ו-hiato
+he-IL	and-narrow	hioides	A ו-hioides	A, B ו-hioides
+he-IL	and-narrow	huevo	A ו-huevo	A, B ו-huevo
+he-IL	and-narrow	o	A ו-o	A, B ו-o
+he-IL	and-narrow	Oscar	A ו-Oscar	A, B ו-Oscar
+he-IL	and-narrow	otoño	A ו-otoño	A, B ו-otoño
+he-IL	and-narrow	Óscar	A ו-Óscar	A, B ו-Óscar
+he-IL	and-narrow	hora	A ו-hora	A, B ו-hora
+he-IL	and-narrow	HORA	A ו-HORA	A, B ו-HORA
+he-IL	and-narrow	ho	A ו-ho	A, B ו-ho
+he-IL	and-narrow	8	A ו-8	A, B ו-8
+he-IL	and-narrow	80	A ו-80	A, B ו-80
+he-IL	and-narrow	1	A ו-1	A, B ו-1
+he-IL	and-narrow	11	A ו-11	A, B ו-11
+he-IL	and-narrow	11 años	A ו-11 años	A, B ו-11 años
+he-IL	and-narrow	110	A ו-110	A, B ו-110
+he-IL	and-narrow	11a	A ו-11a	A, B ו-11a
+he-IL	and-narrow	y	A ו-y	A, B ו-y
+he-IL	and-narrow	yo	A ו-yo	A, B ו-yo
+he-IL	and-narrow	u	A ו-u	A, B ו-u
+he-IL	and-narrow	e	A ו-e	A, B ו-e
+he-IL	and-narrow	Anna	A ו-Anna	A, B ו-Anna
+he-IL	and-narrow	123	A ו-123	A, B ו-123
+he-IL	and-narrow	-	A ו--	A, B ו--
+he-IL	and-narrow	יוסי	A ויוסי	A, B ויוסי
+he-IL	and-narrow	ְא	A וְא	A, B וְא
+he-IL	and-narrow	﬩	A ו﬩	A, B ו﬩
+he-IL	and-narrow	שׁ	A ושׁ	A, B ושׁ
+he-IL	and-narrow	ׯ	A וׯ	A, B וׯ
+he-IL	and-narrow	֑א	A ו֑א	A, B ו֑א
+he-IL	or-wide		A או 	A, B או 
+he-IL	or-wide	i	A או i	A, B או i
+he-IL	or-wide	Inés	A או Inés	A, B או Inés
+he-IL	or-wide	inés	A או inés	A, B או inés
+he-IL	or-wide	IGNACIO	A או IGNACIO	A, B או IGNACIO
+he-IL	or-wide	Íñigo	A או Íñigo	A, B או Íñigo
+he-IL	or-wide	h	A או h	A, B או h
+he-IL	or-wide	hi	A או hi	A, B או hi
+he-IL	or-wide	Hi	A או Hi	A, B או Hi
+he-IL	or-wide	hijos	A או hijos	A, B או hijos
+he-IL	or-wide	HIJOS	A או HIJOS	A, B או HIJOS
+he-IL	or-wide	hielo	A או hielo	A, B או hielo
+he-IL	or-wide	HIE	A או HIE	A, B או HIE
+he-IL	or-wide	hiato	A או hiato	A, B או hiato
+he-IL	or-wide	hioides	A או hioides	A, B או hioides
+he-IL	or-wide	huevo	A או huevo	A, B או huevo
+he-IL	or-wide	o	A או o	A, B או o
+he-IL	or-wide	Oscar	A או Oscar	A, B או Oscar
+he-IL	or-wide	otoño	A או otoño	A, B או otoño
+he-IL	or-wide	Óscar	A או Óscar	A, B או Óscar
+he-IL	or-wide	hora	A או hora	A, B או hora
+he-IL	or-wide	HORA	A או HORA	A, B או HORA
+he-IL	or-wide	ho	A או ho	A, B או ho
+he-IL	or-wide	8	A או 8	A, B או 8
+he-IL	or-wide	80	A או 80	A, B או 80
+he-IL	or-wide	1	A או 1	A, B או 1
+he-IL	or-wide	11	A או 11	A, B או 11
+he-IL	or-wide	11 años	A או 11 años	A, B או 11 años
+he-IL	or-wide	110	A או 110	A, B או 110
+he-IL	or-wide	11a	A או 11a	A, B או 11a
+he-IL	or-wide	y	A או y	A, B או y
+he-IL	or-wide	yo	A או yo	A, B או yo
+he-IL	or-wide	u	A או u	A, B או u
+he-IL	or-wide	e	A או e	A, B או e
+he-IL	or-wide	Anna	A או Anna	A, B או Anna
+he-IL	or-wide	123	A או 123	A, B או 123
+he-IL	or-wide	-	A או -	A, B או -
+he-IL	or-wide	יוסי	A או יוסי	A, B או יוסי
+he-IL	or-wide	ְא	A או ְא	A, B או ְא
+he-IL	or-wide	﬩	A או ﬩	A, B או ﬩
+he-IL	or-wide	שׁ	A או שׁ	A, B או שׁ
+he-IL	or-wide	ׯ	A או ׯ	A, B או ׯ
+he-IL	or-wide	֑א	A או ֑א	A, B או ֑א
+he-IL	or-short		A או 	A, B או 
+he-IL	or-short	i	A או i	A, B או i
+he-IL	or-short	Inés	A או Inés	A, B או Inés
+he-IL	or-short	inés	A או inés	A, B או inés
+he-IL	or-short	IGNACIO	A או IGNACIO	A, B או IGNACIO
+he-IL	or-short	Íñigo	A או Íñigo	A, B או Íñigo
+he-IL	or-short	h	A או h	A, B או h
+he-IL	or-short	hi	A או hi	A, B או hi
+he-IL	or-short	Hi	A או Hi	A, B או Hi
+he-IL	or-short	hijos	A או hijos	A, B או hijos
+he-IL	or-short	HIJOS	A או HIJOS	A, B או HIJOS
+he-IL	or-short	hielo	A או hielo	A, B או hielo
+he-IL	or-short	HIE	A או HIE	A, B או HIE
+he-IL	or-short	hiato	A או hiato	A, B או hiato
+he-IL	or-short	hioides	A או hioides	A, B או hioides
+he-IL	or-short	huevo	A או huevo	A, B או huevo
+he-IL	or-short	o	A או o	A, B או o
+he-IL	or-short	Oscar	A או Oscar	A, B או Oscar
+he-IL	or-short	otoño	A או otoño	A, B או otoño
+he-IL	or-short	Óscar	A או Óscar	A, B או Óscar
+he-IL	or-short	hora	A או hora	A, B או hora
+he-IL	or-short	HORA	A או HORA	A, B או HORA
+he-IL	or-short	ho	A או ho	A, B או ho
+he-IL	or-short	8	A או 8	A, B או 8
+he-IL	or-short	80	A או 80	A, B או 80
+he-IL	or-short	1	A או 1	A, B או 1
+he-IL	or-short	11	A או 11	A, B או 11
+he-IL	or-short	11 años	A או 11 años	A, B או 11 años
+he-IL	or-short	110	A או 110	A, B או 110
+he-IL	or-short	11a	A או 11a	A, B או 11a
+he-IL	or-short	y	A או y	A, B או y
+he-IL	or-short	yo	A או yo	A, B או yo
+he-IL	or-short	u	A או u	A, B או u
+he-IL	or-short	e	A או e	A, B או e
+he-IL	or-short	Anna	A או Anna	A, B או Anna
+he-IL	or-short	123	A או 123	A, B או 123
+he-IL	or-short	-	A או -	A, B או -
+he-IL	or-short	יוסי	A או יוסי	A, B או יוסי
+he-IL	or-short	ְא	A או ְא	A, B או ְא
+he-IL	or-short	﬩	A או ﬩	A, B או ﬩
+he-IL	or-short	שׁ	A או שׁ	A, B או שׁ
+he-IL	or-short	ׯ	A או ׯ	A, B או ׯ
+he-IL	or-short	֑א	A או ֑א	A, B או ֑א
+he-IL	or-narrow		A או 	A, B או 
+he-IL	or-narrow	i	A או i	A, B או i
+he-IL	or-narrow	Inés	A או Inés	A, B או Inés
+he-IL	or-narrow	inés	A או inés	A, B או inés
+he-IL	or-narrow	IGNACIO	A או IGNACIO	A, B או IGNACIO
+he-IL	or-narrow	Íñigo	A או Íñigo	A, B או Íñigo
+he-IL	or-narrow	h	A או h	A, B או h
+he-IL	or-narrow	hi	A או hi	A, B או hi
+he-IL	or-narrow	Hi	A או Hi	A, B או Hi
+he-IL	or-narrow	hijos	A או hijos	A, B או hijos
+he-IL	or-narrow	HIJOS	A או HIJOS	A, B או HIJOS
+he-IL	or-narrow	hielo	A או hielo	A, B או hielo
+he-IL	or-narrow	HIE	A או HIE	A, B או HIE
+he-IL	or-narrow	hiato	A או hiato	A, B או hiato
+he-IL	or-narrow	hioides	A או hioides	A, B או hioides
+he-IL	or-narrow	huevo	A או huevo	A, B או huevo
+he-IL	or-narrow	o	A או o	A, B או o
+he-IL	or-narrow	Oscar	A או Oscar	A, B או Oscar
+he-IL	or-narrow	otoño	A או otoño	A, B או otoño
+he-IL	or-narrow	Óscar	A או Óscar	A, B או Óscar
+he-IL	or-narrow	hora	A או hora	A, B או hora
+he-IL	or-narrow	HORA	A או HORA	A, B או HORA
+he-IL	or-narrow	ho	A או ho	A, B או ho
+he-IL	or-narrow	8	A או 8	A, B או 8
+he-IL	or-narrow	80	A או 80	A, B או 80
+he-IL	or-narrow	1	A או 1	A, B או 1
+he-IL	or-narrow	11	A או 11	A, B או 11
+he-IL	or-narrow	11 años	A או 11 años	A, B או 11 años
+he-IL	or-narrow	110	A או 110	A, B או 110
+he-IL	or-narrow	11a	A או 11a	A, B או 11a
+he-IL	or-narrow	y	A או y	A, B או y
+he-IL	or-narrow	yo	A או yo	A, B או yo
+he-IL	or-narrow	u	A או u	A, B או u
+he-IL	or-narrow	e	A או e	A, B או e
+he-IL	or-narrow	Anna	A או Anna	A, B או Anna
+he-IL	or-narrow	123	A או 123	A, B או 123
+he-IL	or-narrow	-	A או -	A, B או -
+he-IL	or-narrow	יוסי	A או יוסי	A, B או יוסי
+he-IL	or-narrow	ְא	A או ְא	A, B או ְא
+he-IL	or-narrow	﬩	A או ﬩	A, B או ﬩
+he-IL	or-narrow	שׁ	A או שׁ	A, B או שׁ
+he-IL	or-narrow	ׯ	A או ׯ	A, B או ׯ
+he-IL	or-narrow	֑א	A או ֑א	A, B או ֑א
+he-IL	unit-wide		A, 	A, B, 
+he-IL	unit-wide	i	A, i	A, B, i
+he-IL	unit-wide	Inés	A, Inés	A, B, Inés
+he-IL	unit-wide	inés	A, inés	A, B, inés
+he-IL	unit-wide	IGNACIO	A, IGNACIO	A, B, IGNACIO
+he-IL	unit-wide	Íñigo	A, Íñigo	A, B, Íñigo
+he-IL	unit-wide	h	A, h	A, B, h
+he-IL	unit-wide	hi	A, hi	A, B, hi
+he-IL	unit-wide	Hi	A, Hi	A, B, Hi
+he-IL	unit-wide	hijos	A, hijos	A, B, hijos
+he-IL	unit-wide	HIJOS	A, HIJOS	A, B, HIJOS
+he-IL	unit-wide	hielo	A, hielo	A, B, hielo
+he-IL	unit-wide	HIE	A, HIE	A, B, HIE
+he-IL	unit-wide	hiato	A, hiato	A, B, hiato
+he-IL	unit-wide	hioides	A, hioides	A, B, hioides
+he-IL	unit-wide	huevo	A, huevo	A, B, huevo
+he-IL	unit-wide	o	A, o	A, B, o
+he-IL	unit-wide	Oscar	A, Oscar	A, B, Oscar
+he-IL	unit-wide	otoño	A, otoño	A, B, otoño
+he-IL	unit-wide	Óscar	A, Óscar	A, B, Óscar
+he-IL	unit-wide	hora	A, hora	A, B, hora
+he-IL	unit-wide	HORA	A, HORA	A, B, HORA
+he-IL	unit-wide	ho	A, ho	A, B, ho
+he-IL	unit-wide	8	A, 8	A, B, 8
+he-IL	unit-wide	80	A, 80	A, B, 80
+he-IL	unit-wide	1	A, 1	A, B, 1
+he-IL	unit-wide	11	A, 11	A, B, 11
+he-IL	unit-wide	11 años	A, 11 años	A, B, 11 años
+he-IL	unit-wide	110	A, 110	A, B, 110
+he-IL	unit-wide	11a	A, 11a	A, B, 11a
+he-IL	unit-wide	y	A, y	A, B, y
+he-IL	unit-wide	yo	A, yo	A, B, yo
+he-IL	unit-wide	u	A, u	A, B, u
+he-IL	unit-wide	e	A, e	A, B, e
+he-IL	unit-wide	Anna	A, Anna	A, B, Anna
+he-IL	unit-wide	123	A, 123	A, B, 123
+he-IL	unit-wide	-	A, -	A, B, -
+he-IL	unit-wide	יוסי	A, יוסי	A, B, יוסי
+he-IL	unit-wide	ְא	A, ְא	A, B, ְא
+he-IL	unit-wide	﬩	A, ﬩	A, B, ﬩
+he-IL	unit-wide	שׁ	A, שׁ	A, B, שׁ
+he-IL	unit-wide	ׯ	A, ׯ	A, B, ׯ
+he-IL	unit-wide	֑א	A, ֑א	A, B, ֑א
+he-IL	unit-short		A, 	A, B, 
+he-IL	unit-short	i	A, i	A, B, i
+he-IL	unit-short	Inés	A, Inés	A, B, Inés
+he-IL	unit-short	inés	A, inés	A, B, inés
+he-IL	unit-short	IGNACIO	A, IGNACIO	A, B, IGNACIO
+he-IL	unit-short	Íñigo	A, Íñigo	A, B, Íñigo
+he-IL	unit-short	h	A, h	A, B, h
+he-IL	unit-short	hi	A, hi	A, B, hi
+he-IL	unit-short	Hi	A, Hi	A, B, Hi
+he-IL	unit-short	hijos	A, hijos	A, B, hijos
+he-IL	unit-short	HIJOS	A, HIJOS	A, B, HIJOS
+he-IL	unit-short	hielo	A, hielo	A, B, hielo
+he-IL	unit-short	HIE	A, HIE	A, B, HIE
+he-IL	unit-short	hiato	A, hiato	A, B, hiato
+he-IL	unit-short	hioides	A, hioides	A, B, hioides
+he-IL	unit-short	huevo	A, huevo	A, B, huevo
+he-IL	unit-short	o	A, o	A, B, o
+he-IL	unit-short	Oscar	A, Oscar	A, B, Oscar
+he-IL	unit-short	otoño	A, otoño	A, B, otoño
+he-IL	unit-short	Óscar	A, Óscar	A, B, Óscar
+he-IL	unit-short	hora	A, hora	A, B, hora
+he-IL	unit-short	HORA	A, HORA	A, B, HORA
+he-IL	unit-short	ho	A, ho	A, B, ho
+he-IL	unit-short	8	A, 8	A, B, 8
+he-IL	unit-short	80	A, 80	A, B, 80
+he-IL	unit-short	1	A, 1	A, B, 1
+he-IL	unit-short	11	A, 11	A, B, 11
+he-IL	unit-short	11 años	A, 11 años	A, B, 11 años
+he-IL	unit-short	110	A, 110	A, B, 110
+he-IL	unit-short	11a	A, 11a	A, B, 11a
+he-IL	unit-short	y	A, y	A, B, y
+he-IL	unit-short	yo	A, yo	A, B, yo
+he-IL	unit-short	u	A, u	A, B, u
+he-IL	unit-short	e	A, e	A, B, e
+he-IL	unit-short	Anna	A, Anna	A, B, Anna
+he-IL	unit-short	123	A, 123	A, B, 123
+he-IL	unit-short	-	A, -	A, B, -
+he-IL	unit-short	יוסי	A, יוסי	A, B, יוסי
+he-IL	unit-short	ְא	A, ְא	A, B, ְא
+he-IL	unit-short	﬩	A, ﬩	A, B, ﬩
+he-IL	unit-short	שׁ	A, שׁ	A, B, שׁ
+he-IL	unit-short	ׯ	A, ׯ	A, B, ׯ
+he-IL	unit-short	֑א	A, ֑א	A, B, ֑א
+he-IL	unit-narrow		A 	A B 
+he-IL	unit-narrow	i	A i	A B i
+he-IL	unit-narrow	Inés	A Inés	A B Inés
+he-IL	unit-narrow	inés	A inés	A B inés
+he-IL	unit-narrow	IGNACIO	A IGNACIO	A B IGNACIO
+he-IL	unit-narrow	Íñigo	A Íñigo	A B Íñigo
+he-IL	unit-narrow	h	A h	A B h
+he-IL	unit-narrow	hi	A hi	A B hi
+he-IL	unit-narrow	Hi	A Hi	A B Hi
+he-IL	unit-narrow	hijos	A hijos	A B hijos
+he-IL	unit-narrow	HIJOS	A HIJOS	A B HIJOS
+he-IL	unit-narrow	hielo	A hielo	A B hielo
+he-IL	unit-narrow	HIE	A HIE	A B HIE
+he-IL	unit-narrow	hiato	A hiato	A B hiato
+he-IL	unit-narrow	hioides	A hioides	A B hioides
+he-IL	unit-narrow	huevo	A huevo	A B huevo
+he-IL	unit-narrow	o	A o	A B o
+he-IL	unit-narrow	Oscar	A Oscar	A B Oscar
+he-IL	unit-narrow	otoño	A otoño	A B otoño
+he-IL	unit-narrow	Óscar	A Óscar	A B Óscar
+he-IL	unit-narrow	hora	A hora	A B hora
+he-IL	unit-narrow	HORA	A HORA	A B HORA
+he-IL	unit-narrow	ho	A ho	A B ho
+he-IL	unit-narrow	8	A 8	A B 8
+he-IL	unit-narrow	80	A 80	A B 80
+he-IL	unit-narrow	1	A 1	A B 1
+he-IL	unit-narrow	11	A 11	A B 11
+he-IL	unit-narrow	11 años	A 11 años	A B 11 años
+he-IL	unit-narrow	110	A 110	A B 110
+he-IL	unit-narrow	11a	A 11a	A B 11a
+he-IL	unit-narrow	y	A y	A B y
+he-IL	unit-narrow	yo	A yo	A B yo
+he-IL	unit-narrow	u	A u	A B u
+he-IL	unit-narrow	e	A e	A B e
+he-IL	unit-narrow	Anna	A Anna	A B Anna
+he-IL	unit-narrow	123	A 123	A B 123
+he-IL	unit-narrow	-	A -	A B -
+he-IL	unit-narrow	יוסי	A יוסי	A B יוסי
+he-IL	unit-narrow	ְא	A ְא	A B ְא
+he-IL	unit-narrow	﬩	A ﬩	A B ﬩
+he-IL	unit-narrow	שׁ	A שׁ	A B שׁ
+he-IL	unit-narrow	ׯ	A ׯ	A B ׯ
+he-IL	unit-narrow	֑א	A ֑א	A B ֑א
+ca	and-wide		A i 	A, B i 
+ca	and-wide	i	A i i	A, B i i
+ca	and-wide	Inés	A i Inés	A, B i Inés
+ca	and-wide	inés	A i inés	A, B i inés
+ca	and-wide	IGNACIO	A i IGNACIO	A, B i IGNACIO
+ca	and-wide	Íñigo	A i Íñigo	A, B i Íñigo
+ca	and-wide	h	A i h	A, B i h
+ca	and-wide	hi	A i hi	A, B i hi
+ca	and-wide	Hi	A i Hi	A, B i Hi
+ca	and-wide	hijos	A i hijos	A, B i hijos
+ca	and-wide	HIJOS	A i HIJOS	A, B i HIJOS
+ca	and-wide	hielo	A i hielo	A, B i hielo
+ca	and-wide	HIE	A i HIE	A, B i HIE
+ca	and-wide	hiato	A i hiato	A, B i hiato
+ca	and-wide	hioides	A i hioides	A, B i hioides
+ca	and-wide	huevo	A i huevo	A, B i huevo
+ca	and-wide	o	A i o	A, B i o
+ca	and-wide	Oscar	A i Oscar	A, B i Oscar
+ca	and-wide	otoño	A i otoño	A, B i otoño
+ca	and-wide	Óscar	A i Óscar	A, B i Óscar
+ca	and-wide	hora	A i hora	A, B i hora
+ca	and-wide	HORA	A i HORA	A, B i HORA
+ca	and-wide	ho	A i ho	A, B i ho
+ca	and-wide	8	A i 8	A, B i 8
+ca	and-wide	80	A i 80	A, B i 80
+ca	and-wide	1	A i 1	A, B i 1
+ca	and-wide	11	A i 11	A, B i 11
+ca	and-wide	11 años	A i 11 años	A, B i 11 años
+ca	and-wide	110	A i 110	A, B i 110
+ca	and-wide	11a	A i 11a	A, B i 11a
+ca	and-wide	y	A i y	A, B i y
+ca	and-wide	yo	A i yo	A, B i yo
+ca	and-wide	u	A i u	A, B i u
+ca	and-wide	e	A i e	A, B i e
+ca	and-wide	Anna	A i Anna	A, B i Anna
+ca	and-wide	123	A i 123	A, B i 123
+ca	and-wide	-	A i -	A, B i -
+ca	and-wide	יוסי	A i יוסי	A, B i יוסי
+ca	and-wide	ְא	A i ְא	A, B i ְא
+ca	and-wide	﬩	A i ﬩	A, B i ﬩
+ca	and-wide	שׁ	A i שׁ	A, B i שׁ
+ca	and-wide	ׯ	A i ׯ	A, B i ׯ
+ca	and-wide	֑א	A i ֑א	A, B i ֑א
+ca	and-short		A i 	A, B i 
+ca	and-short	i	A i i	A, B i i
+ca	and-short	Inés	A i Inés	A, B i Inés
+ca	and-short	inés	A i inés	A, B i inés
+ca	and-short	IGNACIO	A i IGNACIO	A, B i IGNACIO
+ca	and-short	Íñigo	A i Íñigo	A, B i Íñigo
+ca	and-short	h	A i h	A, B i h
+ca	and-short	hi	A i hi	A, B i hi
+ca	and-short	Hi	A i Hi	A, B i Hi
+ca	and-short	hijos	A i hijos	A, B i hijos
+ca	and-short	HIJOS	A i HIJOS	A, B i HIJOS
+ca	and-short	hielo	A i hielo	A, B i hielo
+ca	and-short	HIE	A i HIE	A, B i HIE
+ca	and-short	hiato	A i hiato	A, B i hiato
+ca	and-short	hioides	A i hioides	A, B i hioides
+ca	and-short	huevo	A i huevo	A, B i huevo
+ca	and-short	o	A i o	A, B i o
+ca	and-short	Oscar	A i Oscar	A, B i Oscar
+ca	and-short	otoño	A i otoño	A, B i otoño
+ca	and-short	Óscar	A i Óscar	A, B i Óscar
+ca	and-short	hora	A i hora	A, B i hora
+ca	and-short	HORA	A i HORA	A, B i HORA
+ca	and-short	ho	A i ho	A, B i ho
+ca	and-short	8	A i 8	A, B i 8
+ca	and-short	80	A i 80	A, B i 80
+ca	and-short	1	A i 1	A, B i 1
+ca	and-short	11	A i 11	A, B i 11
+ca	and-short	11 años	A i 11 años	A, B i 11 años
+ca	and-short	110	A i 110	A, B i 110
+ca	and-short	11a	A i 11a	A, B i 11a
+ca	and-short	y	A i y	A, B i y
+ca	and-short	yo	A i yo	A, B i yo
+ca	and-short	u	A i u	A, B i u
+ca	and-short	e	A i e	A, B i e
+ca	and-short	Anna	A i Anna	A, B i Anna
+ca	and-short	123	A i 123	A, B i 123
+ca	and-short	-	A i -	A, B i -
+ca	and-short	יוסי	A i יוסי	A, B i יוסי
+ca	and-short	ְא	A i ְא	A, B i ְא
+ca	and-short	﬩	A i ﬩	A, B i ﬩
+ca	and-short	שׁ	A i שׁ	A, B i שׁ
+ca	and-short	ׯ	A i ׯ	A, B i ׯ
+ca	and-short	֑א	A i ֑א	A, B i ֑א
+ca	and-narrow		A i 	A, B i 
+ca	and-narrow	i	A i i	A, B i i
+ca	and-narrow	Inés	A i Inés	A, B i Inés
+ca	and-narrow	inés	A i inés	A, B i inés
+ca	and-narrow	IGNACIO	A i IGNACIO	A, B i IGNACIO
+ca	and-narrow	Íñigo	A i Íñigo	A, B i Íñigo
+ca	and-narrow	h	A i h	A, B i h
+ca	and-narrow	hi	A i hi	A, B i hi
+ca	and-narrow	Hi	A i Hi	A, B i Hi
+ca	and-narrow	hijos	A i hijos	A, B i hijos
+ca	and-narrow	HIJOS	A i HIJOS	A, B i HIJOS
+ca	and-narrow	hielo	A i hielo	A, B i hielo
+ca	and-narrow	HIE	A i HIE	A, B i HIE
+ca	and-narrow	hiato	A i hiato	A, B i hiato
+ca	and-narrow	hioides	A i hioides	A, B i hioides
+ca	and-narrow	huevo	A i huevo	A, B i huevo
+ca	and-narrow	o	A i o	A, B i o
+ca	and-narrow	Oscar	A i Oscar	A, B i Oscar
+ca	and-narrow	otoño	A i otoño	A, B i otoño
+ca	and-narrow	Óscar	A i Óscar	A, B i Óscar
+ca	and-narrow	hora	A i hora	A, B i hora
+ca	and-narrow	HORA	A i HORA	A, B i HORA
+ca	and-narrow	ho	A i ho	A, B i ho
+ca	and-narrow	8	A i 8	A, B i 8
+ca	and-narrow	80	A i 80	A, B i 80
+ca	and-narrow	1	A i 1	A, B i 1
+ca	and-narrow	11	A i 11	A, B i 11
+ca	and-narrow	11 años	A i 11 años	A, B i 11 años
+ca	and-narrow	110	A i 110	A, B i 110
+ca	and-narrow	11a	A i 11a	A, B i 11a
+ca	and-narrow	y	A i y	A, B i y
+ca	and-narrow	yo	A i yo	A, B i yo
+ca	and-narrow	u	A i u	A, B i u
+ca	and-narrow	e	A i e	A, B i e
+ca	and-narrow	Anna	A i Anna	A, B i Anna
+ca	and-narrow	123	A i 123	A, B i 123
+ca	and-narrow	-	A i -	A, B i -
+ca	and-narrow	יוסי	A i יוסי	A, B i יוסי
+ca	and-narrow	ְא	A i ְא	A, B i ְא
+ca	and-narrow	﬩	A i ﬩	A, B i ﬩
+ca	and-narrow	שׁ	A i שׁ	A, B i שׁ
+ca	and-narrow	ׯ	A i ׯ	A, B i ׯ
+ca	and-narrow	֑א	A i ֑א	A, B i ֑א
+ca	or-wide		A o 	A, B o 
+ca	or-wide	i	A o i	A, B o i
+ca	or-wide	Inés	A o Inés	A, B o Inés
+ca	or-wide	inés	A o inés	A, B o inés
+ca	or-wide	IGNACIO	A o IGNACIO	A, B o IGNACIO
+ca	or-wide	Íñigo	A o Íñigo	A, B o Íñigo
+ca	or-wide	h	A o h	A, B o h
+ca	or-wide	hi	A o hi	A, B o hi
+ca	or-wide	Hi	A o Hi	A, B o Hi
+ca	or-wide	hijos	A o hijos	A, B o hijos
+ca	or-wide	HIJOS	A o HIJOS	A, B o HIJOS
+ca	or-wide	hielo	A o hielo	A, B o hielo
+ca	or-wide	HIE	A o HIE	A, B o HIE
+ca	or-wide	hiato	A o hiato	A, B o hiato
+ca	or-wide	hioides	A o hioides	A, B o hioides
+ca	or-wide	huevo	A o huevo	A, B o huevo
+ca	or-wide	o	A o o	A, B o o
+ca	or-wide	Oscar	A o Oscar	A, B o Oscar
+ca	or-wide	otoño	A o otoño	A, B o otoño
+ca	or-wide	Óscar	A o Óscar	A, B o Óscar
+ca	or-wide	hora	A o hora	A, B o hora
+ca	or-wide	HORA	A o HORA	A, B o HORA
+ca	or-wide	ho	A o ho	A, B o ho
+ca	or-wide	8	A o 8	A, B o 8
+ca	or-wide	80	A o 80	A, B o 80
+ca	or-wide	1	A o 1	A, B o 1
+ca	or-wide	11	A o 11	A, B o 11
+ca	or-wide	11 años	A o 11 años	A, B o 11 años
+ca	or-wide	110	A o 110	A, B o 110
+ca	or-wide	11a	A o 11a	A, B o 11a
+ca	or-wide	y	A o y	A, B o y
+ca	or-wide	yo	A o yo	A, B o yo
+ca	or-wide	u	A o u	A, B o u
+ca	or-wide	e	A o e	A, B o e
+ca	or-wide	Anna	A o Anna	A, B o Anna
+ca	or-wide	123	A o 123	A, B o 123
+ca	or-wide	-	A o -	A, B o -
+ca	or-wide	יוסי	A o יוסי	A, B o יוסי
+ca	or-wide	ְא	A o ְא	A, B o ְא
+ca	or-wide	﬩	A o ﬩	A, B o ﬩
+ca	or-wide	שׁ	A o שׁ	A, B o שׁ
+ca	or-wide	ׯ	A o ׯ	A, B o ׯ
+ca	or-wide	֑א	A o ֑א	A, B o ֑א
+ca	or-short		A o 	A, B o 
+ca	or-short	i	A o i	A, B o i
+ca	or-short	Inés	A o Inés	A, B o Inés
+ca	or-short	inés	A o inés	A, B o inés
+ca	or-short	IGNACIO	A o IGNACIO	A, B o IGNACIO
+ca	or-short	Íñigo	A o Íñigo	A, B o Íñigo
+ca	or-short	h	A o h	A, B o h
+ca	or-short	hi	A o hi	A, B o hi
+ca	or-short	Hi	A o Hi	A, B o Hi
+ca	or-short	hijos	A o hijos	A, B o hijos
+ca	or-short	HIJOS	A o HIJOS	A, B o HIJOS
+ca	or-short	hielo	A o hielo	A, B o hielo
+ca	or-short	HIE	A o HIE	A, B o HIE
+ca	or-short	hiato	A o hiato	A, B o hiato
+ca	or-short	hioides	A o hioides	A, B o hioides
+ca	or-short	huevo	A o huevo	A, B o huevo
+ca	or-short	o	A o o	A, B o o
+ca	or-short	Oscar	A o Oscar	A, B o Oscar
+ca	or-short	otoño	A o otoño	A, B o otoño
+ca	or-short	Óscar	A o Óscar	A, B o Óscar
+ca	or-short	hora	A o hora	A, B o hora
+ca	or-short	HORA	A o HORA	A, B o HORA
+ca	or-short	ho	A o ho	A, B o ho
+ca	or-short	8	A o 8	A, B o 8
+ca	or-short	80	A o 80	A, B o 80
+ca	or-short	1	A o 1	A, B o 1
+ca	or-short	11	A o 11	A, B o 11
+ca	or-short	11 años	A o 11 años	A, B o 11 años
+ca	or-short	110	A o 110	A, B o 110
+ca	or-short	11a	A o 11a	A, B o 11a
+ca	or-short	y	A o y	A, B o y
+ca	or-short	yo	A o yo	A, B o yo
+ca	or-short	u	A o u	A, B o u
+ca	or-short	e	A o e	A, B o e
+ca	or-short	Anna	A o Anna	A, B o Anna
+ca	or-short	123	A o 123	A, B o 123
+ca	or-short	-	A o -	A, B o -
+ca	or-short	יוסי	A o יוסי	A, B o יוסי
+ca	or-short	ְא	A o ְא	A, B o ְא
+ca	or-short	﬩	A o ﬩	A, B o ﬩
+ca	or-short	שׁ	A o שׁ	A, B o שׁ
+ca	or-short	ׯ	A o ׯ	A, B o ׯ
+ca	or-short	֑א	A o ֑א	A, B o ֑א
+ca	or-narrow		A o 	A, B o 
+ca	or-narrow	i	A o i	A, B o i
+ca	or-narrow	Inés	A o Inés	A, B o Inés
+ca	or-narrow	inés	A o inés	A, B o inés
+ca	or-narrow	IGNACIO	A o IGNACIO	A, B o IGNACIO
+ca	or-narrow	Íñigo	A o Íñigo	A, B o Íñigo
+ca	or-narrow	h	A o h	A, B o h
+ca	or-narrow	hi	A o hi	A, B o hi
+ca	or-narrow	Hi	A o Hi	A, B o Hi
+ca	or-narrow	hijos	A o hijos	A, B o hijos
+ca	or-narrow	HIJOS	A o HIJOS	A, B o HIJOS
+ca	or-narrow	hielo	A o hielo	A, B o hielo
+ca	or-narrow	HIE	A o HIE	A, B o HIE
+ca	or-narrow	hiato	A o hiato	A, B o hiato
+ca	or-narrow	hioides	A o hioides	A, B o hioides
+ca	or-narrow	huevo	A o huevo	A, B o huevo
+ca	or-narrow	o	A o o	A, B o o
+ca	or-narrow	Oscar	A o Oscar	A, B o Oscar
+ca	or-narrow	otoño	A o otoño	A, B o otoño
+ca	or-narrow	Óscar	A o Óscar	A, B o Óscar
+ca	or-narrow	hora	A o hora	A, B o hora
+ca	or-narrow	HORA	A o HORA	A, B o HORA
+ca	or-narrow	ho	A o ho	A, B o ho
+ca	or-narrow	8	A o 8	A, B o 8
+ca	or-narrow	80	A o 80	A, B o 80
+ca	or-narrow	1	A o 1	A, B o 1
+ca	or-narrow	11	A o 11	A, B o 11
+ca	or-narrow	11 años	A o 11 años	A, B o 11 años
+ca	or-narrow	110	A o 110	A, B o 110
+ca	or-narrow	11a	A o 11a	A, B o 11a
+ca	or-narrow	y	A o y	A, B o y
+ca	or-narrow	yo	A o yo	A, B o yo
+ca	or-narrow	u	A o u	A, B o u
+ca	or-narrow	e	A o e	A, B o e
+ca	or-narrow	Anna	A o Anna	A, B o Anna
+ca	or-narrow	123	A o 123	A, B o 123
+ca	or-narrow	-	A o -	A, B o -
+ca	or-narrow	יוסי	A o יוסי	A, B o יוסי
+ca	or-narrow	ְא	A o ְא	A, B o ְא
+ca	or-narrow	﬩	A o ﬩	A, B o ﬩
+ca	or-narrow	שׁ	A o שׁ	A, B o שׁ
+ca	or-narrow	ׯ	A o ׯ	A, B o ׯ
+ca	or-narrow	֑א	A o ֑א	A, B o ֑א
+ca	unit-wide		A i 	A, B i 
+ca	unit-wide	i	A i i	A, B i i
+ca	unit-wide	Inés	A i Inés	A, B i Inés
+ca	unit-wide	inés	A i inés	A, B i inés
+ca	unit-wide	IGNACIO	A i IGNACIO	A, B i IGNACIO
+ca	unit-wide	Íñigo	A i Íñigo	A, B i Íñigo
+ca	unit-wide	h	A i h	A, B i h
+ca	unit-wide	hi	A i hi	A, B i hi
+ca	unit-wide	Hi	A i Hi	A, B i Hi
+ca	unit-wide	hijos	A i hijos	A, B i hijos
+ca	unit-wide	HIJOS	A i HIJOS	A, B i HIJOS
+ca	unit-wide	hielo	A i hielo	A, B i hielo
+ca	unit-wide	HIE	A i HIE	A, B i HIE
+ca	unit-wide	hiato	A i hiato	A, B i hiato
+ca	unit-wide	hioides	A i hioides	A, B i hioides
+ca	unit-wide	huevo	A i huevo	A, B i huevo
+ca	unit-wide	o	A i o	A, B i o
+ca	unit-wide	Oscar	A i Oscar	A, B i Oscar
+ca	unit-wide	otoño	A i otoño	A, B i otoño
+ca	unit-wide	Óscar	A i Óscar	A, B i Óscar
+ca	unit-wide	hora	A i hora	A, B i hora
+ca	unit-wide	HORA	A i HORA	A, B i HORA
+ca	unit-wide	ho	A i ho	A, B i ho
+ca	unit-wide	8	A i 8	A, B i 8
+ca	unit-wide	80	A i 80	A, B i 80
+ca	unit-wide	1	A i 1	A, B i 1
+ca	unit-wide	11	A i 11	A, B i 11
+ca	unit-wide	11 años	A i 11 años	A, B i 11 años
+ca	unit-wide	110	A i 110	A, B i 110
+ca	unit-wide	11a	A i 11a	A, B i 11a
+ca	unit-wide	y	A i y	A, B i y
+ca	unit-wide	yo	A i yo	A, B i yo
+ca	unit-wide	u	A i u	A, B i u
+ca	unit-wide	e	A i e	A, B i e
+ca	unit-wide	Anna	A i Anna	A, B i Anna
+ca	unit-wide	123	A i 123	A, B i 123
+ca	unit-wide	-	A i -	A, B i -
+ca	unit-wide	יוסי	A i יוסי	A, B i יוסי
+ca	unit-wide	ְא	A i ְא	A, B i ְא
+ca	unit-wide	﬩	A i ﬩	A, B i ﬩
+ca	unit-wide	שׁ	A i שׁ	A, B i שׁ
+ca	unit-wide	ׯ	A i ׯ	A, B i ׯ
+ca	unit-wide	֑א	A i ֑א	A, B i ֑א
+ca	unit-short		A i 	A, B i 
+ca	unit-short	i	A i i	A, B i i
+ca	unit-short	Inés	A i Inés	A, B i Inés
+ca	unit-short	inés	A i inés	A, B i inés
+ca	unit-short	IGNACIO	A i IGNACIO	A, B i IGNACIO
+ca	unit-short	Íñigo	A i Íñigo	A, B i Íñigo
+ca	unit-short	h	A i h	A, B i h
+ca	unit-short	hi	A i hi	A, B i hi
+ca	unit-short	Hi	A i Hi	A, B i Hi
+ca	unit-short	hijos	A i hijos	A, B i hijos
+ca	unit-short	HIJOS	A i HIJOS	A, B i HIJOS
+ca	unit-short	hielo	A i hielo	A, B i hielo
+ca	unit-short	HIE	A i HIE	A, B i HIE
+ca	unit-short	hiato	A i hiato	A, B i hiato
+ca	unit-short	hioides	A i hioides	A, B i hioides
+ca	unit-short	huevo	A i huevo	A, B i huevo
+ca	unit-short	o	A i o	A, B i o
+ca	unit-short	Oscar	A i Oscar	A, B i Oscar
+ca	unit-short	otoño	A i otoño	A, B i otoño
+ca	unit-short	Óscar	A i Óscar	A, B i Óscar
+ca	unit-short	hora	A i hora	A, B i hora
+ca	unit-short	HORA	A i HORA	A, B i HORA
+ca	unit-short	ho	A i ho	A, B i ho
+ca	unit-short	8	A i 8	A, B i 8
+ca	unit-short	80	A i 80	A, B i 80
+ca	unit-short	1	A i 1	A, B i 1
+ca	unit-short	11	A i 11	A, B i 11
+ca	unit-short	11 años	A i 11 años	A, B i 11 años
+ca	unit-short	110	A i 110	A, B i 110
+ca	unit-short	11a	A i 11a	A, B i 11a
+ca	unit-short	y	A i y	A, B i y
+ca	unit-short	yo	A i yo	A, B i yo
+ca	unit-short	u	A i u	A, B i u
+ca	unit-short	e	A i e	A, B i e
+ca	unit-short	Anna	A i Anna	A, B i Anna
+ca	unit-short	123	A i 123	A, B i 123
+ca	unit-short	-	A i -	A, B i -
+ca	unit-short	יוסי	A i יוסי	A, B i יוסי
+ca	unit-short	ְא	A i ְא	A, B i ְא
+ca	unit-short	﬩	A i ﬩	A, B i ﬩
+ca	unit-short	שׁ	A i שׁ	A, B i שׁ
+ca	unit-short	ׯ	A i ׯ	A, B i ׯ
+ca	unit-short	֑א	A i ֑א	A, B i ֑א
+ca	unit-narrow		A i 	A, B i 
+ca	unit-narrow	i	A i i	A, B i i
+ca	unit-narrow	Inés	A i Inés	A, B i Inés
+ca	unit-narrow	inés	A i inés	A, B i inés
+ca	unit-narrow	IGNACIO	A i IGNACIO	A, B i IGNACIO
+ca	unit-narrow	Íñigo	A i Íñigo	A, B i Íñigo
+ca	unit-narrow	h	A i h	A, B i h
+ca	unit-narrow	hi	A i hi	A, B i hi
+ca	unit-narrow	Hi	A i Hi	A, B i Hi
+ca	unit-narrow	hijos	A i hijos	A, B i hijos
+ca	unit-narrow	HIJOS	A i HIJOS	A, B i HIJOS
+ca	unit-narrow	hielo	A i hielo	A, B i hielo
+ca	unit-narrow	HIE	A i HIE	A, B i HIE
+ca	unit-narrow	hiato	A i hiato	A, B i hiato
+ca	unit-narrow	hioides	A i hioides	A, B i hioides
+ca	unit-narrow	huevo	A i huevo	A, B i huevo
+ca	unit-narrow	o	A i o	A, B i o
+ca	unit-narrow	Oscar	A i Oscar	A, B i Oscar
+ca	unit-narrow	otoño	A i otoño	A, B i otoño
+ca	unit-narrow	Óscar	A i Óscar	A, B i Óscar
+ca	unit-narrow	hora	A i hora	A, B i hora
+ca	unit-narrow	HORA	A i HORA	A, B i HORA
+ca	unit-narrow	ho	A i ho	A, B i ho
+ca	unit-narrow	8	A i 8	A, B i 8
+ca	unit-narrow	80	A i 80	A, B i 80
+ca	unit-narrow	1	A i 1	A, B i 1
+ca	unit-narrow	11	A i 11	A, B i 11
+ca	unit-narrow	11 años	A i 11 años	A, B i 11 años
+ca	unit-narrow	110	A i 110	A, B i 110
+ca	unit-narrow	11a	A i 11a	A, B i 11a
+ca	unit-narrow	y	A i y	A, B i y
+ca	unit-narrow	yo	A i yo	A, B i yo
+ca	unit-narrow	u	A i u	A, B i u
+ca	unit-narrow	e	A i e	A, B i e
+ca	unit-narrow	Anna	A i Anna	A, B i Anna
+ca	unit-narrow	123	A i 123	A, B i 123
+ca	unit-narrow	-	A i -	A, B i -
+ca	unit-narrow	יוסי	A i יוסי	A, B i יוסי
+ca	unit-narrow	ְא	A i ְא	A, B i ְא
+ca	unit-narrow	﬩	A i ﬩	A, B i ﬩
+ca	unit-narrow	שׁ	A i שׁ	A, B i שׁ
+ca	unit-narrow	ׯ	A i ׯ	A, B i ׯ
+ca	unit-narrow	֑א	A i ֑א	A, B i ֑א
+en	and-wide		A and 	A, B, and 
+en	and-wide	i	A and i	A, B, and i
+en	and-wide	Inés	A and Inés	A, B, and Inés
+en	and-wide	inés	A and inés	A, B, and inés
+en	and-wide	IGNACIO	A and IGNACIO	A, B, and IGNACIO
+en	and-wide	Íñigo	A and Íñigo	A, B, and Íñigo
+en	and-wide	h	A and h	A, B, and h
+en	and-wide	hi	A and hi	A, B, and hi
+en	and-wide	Hi	A and Hi	A, B, and Hi
+en	and-wide	hijos	A and hijos	A, B, and hijos
+en	and-wide	HIJOS	A and HIJOS	A, B, and HIJOS
+en	and-wide	hielo	A and hielo	A, B, and hielo
+en	and-wide	HIE	A and HIE	A, B, and HIE
+en	and-wide	hiato	A and hiato	A, B, and hiato
+en	and-wide	hioides	A and hioides	A, B, and hioides
+en	and-wide	huevo	A and huevo	A, B, and huevo
+en	and-wide	o	A and o	A, B, and o
+en	and-wide	Oscar	A and Oscar	A, B, and Oscar
+en	and-wide	otoño	A and otoño	A, B, and otoño
+en	and-wide	Óscar	A and Óscar	A, B, and Óscar
+en	and-wide	hora	A and hora	A, B, and hora
+en	and-wide	HORA	A and HORA	A, B, and HORA
+en	and-wide	ho	A and ho	A, B, and ho
+en	and-wide	8	A and 8	A, B, and 8
+en	and-wide	80	A and 80	A, B, and 80
+en	and-wide	1	A and 1	A, B, and 1
+en	and-wide	11	A and 11	A, B, and 11
+en	and-wide	11 años	A and 11 años	A, B, and 11 años
+en	and-wide	110	A and 110	A, B, and 110
+en	and-wide	11a	A and 11a	A, B, and 11a
+en	and-wide	y	A and y	A, B, and y
+en	and-wide	yo	A and yo	A, B, and yo
+en	and-wide	u	A and u	A, B, and u
+en	and-wide	e	A and e	A, B, and e
+en	and-wide	Anna	A and Anna	A, B, and Anna
+en	and-wide	123	A and 123	A, B, and 123
+en	and-wide	-	A and -	A, B, and -
+en	and-wide	יוסי	A and יוסי	A, B, and יוסי
+en	and-wide	ְא	A and ְא	A, B, and ְא
+en	and-wide	﬩	A and ﬩	A, B, and ﬩
+en	and-wide	שׁ	A and שׁ	A, B, and שׁ
+en	and-wide	ׯ	A and ׯ	A, B, and ׯ
+en	and-wide	֑א	A and ֑א	A, B, and ֑א
+en	and-short		A & 	A, B, & 
+en	and-short	i	A & i	A, B, & i
+en	and-short	Inés	A & Inés	A, B, & Inés
+en	and-short	inés	A & inés	A, B, & inés
+en	and-short	IGNACIO	A & IGNACIO	A, B, & IGNACIO
+en	and-short	Íñigo	A & Íñigo	A, B, & Íñigo
+en	and-short	h	A & h	A, B, & h
+en	and-short	hi	A & hi	A, B, & hi
+en	and-short	Hi	A & Hi	A, B, & Hi
+en	and-short	hijos	A & hijos	A, B, & hijos
+en	and-short	HIJOS	A & HIJOS	A, B, & HIJOS
+en	and-short	hielo	A & hielo	A, B, & hielo
+en	and-short	HIE	A & HIE	A, B, & HIE
+en	and-short	hiato	A & hiato	A, B, & hiato
+en	and-short	hioides	A & hioides	A, B, & hioides
+en	and-short	huevo	A & huevo	A, B, & huevo
+en	and-short	o	A & o	A, B, & o
+en	and-short	Oscar	A & Oscar	A, B, & Oscar
+en	and-short	otoño	A & otoño	A, B, & otoño
+en	and-short	Óscar	A & Óscar	A, B, & Óscar
+en	and-short	hora	A & hora	A, B, & hora
+en	and-short	HORA	A & HORA	A, B, & HORA
+en	and-short	ho	A & ho	A, B, & ho
+en	and-short	8	A & 8	A, B, & 8
+en	and-short	80	A & 80	A, B, & 80
+en	and-short	1	A & 1	A, B, & 1
+en	and-short	11	A & 11	A, B, & 11
+en	and-short	11 años	A & 11 años	A, B, & 11 años
+en	and-short	110	A & 110	A, B, & 110
+en	and-short	11a	A & 11a	A, B, & 11a
+en	and-short	y	A & y	A, B, & y
+en	and-short	yo	A & yo	A, B, & yo
+en	and-short	u	A & u	A, B, & u
+en	and-short	e	A & e	A, B, & e
+en	and-short	Anna	A & Anna	A, B, & Anna
+en	and-short	123	A & 123	A, B, & 123
+en	and-short	-	A & -	A, B, & -
+en	and-short	יוסי	A & יוסי	A, B, & יוסי
+en	and-short	ְא	A & ְא	A, B, & ְא
+en	and-short	﬩	A & ﬩	A, B, & ﬩
+en	and-short	שׁ	A & שׁ	A, B, & שׁ
+en	and-short	ׯ	A & ׯ	A, B, & ׯ
+en	and-short	֑א	A & ֑א	A, B, & ֑א
+en	and-narrow		A, 	A, B, 
+en	and-narrow	i	A, i	A, B, i
+en	and-narrow	Inés	A, Inés	A, B, Inés
+en	and-narrow	inés	A, inés	A, B, inés
+en	and-narrow	IGNACIO	A, IGNACIO	A, B, IGNACIO
+en	and-narrow	Íñigo	A, Íñigo	A, B, Íñigo
+en	and-narrow	h	A, h	A, B, h
+en	and-narrow	hi	A, hi	A, B, hi
+en	and-narrow	Hi	A, Hi	A, B, Hi
+en	and-narrow	hijos	A, hijos	A, B, hijos
+en	and-narrow	HIJOS	A, HIJOS	A, B, HIJOS
+en	and-narrow	hielo	A, hielo	A, B, hielo
+en	and-narrow	HIE	A, HIE	A, B, HIE
+en	and-narrow	hiato	A, hiato	A, B, hiato
+en	and-narrow	hioides	A, hioides	A, B, hioides
+en	and-narrow	huevo	A, huevo	A, B, huevo
+en	and-narrow	o	A, o	A, B, o
+en	and-narrow	Oscar	A, Oscar	A, B, Oscar
+en	and-narrow	otoño	A, otoño	A, B, otoño
+en	and-narrow	Óscar	A, Óscar	A, B, Óscar
+en	and-narrow	hora	A, hora	A, B, hora
+en	and-narrow	HORA	A, HORA	A, B, HORA
+en	and-narrow	ho	A, ho	A, B, ho
+en	and-narrow	8	A, 8	A, B, 8
+en	and-narrow	80	A, 80	A, B, 80
+en	and-narrow	1	A, 1	A, B, 1
+en	and-narrow	11	A, 11	A, B, 11
+en	and-narrow	11 años	A, 11 años	A, B, 11 años
+en	and-narrow	110	A, 110	A, B, 110
+en	and-narrow	11a	A, 11a	A, B, 11a
+en	and-narrow	y	A, y	A, B, y
+en	and-narrow	yo	A, yo	A, B, yo
+en	and-narrow	u	A, u	A, B, u
+en	and-narrow	e	A, e	A, B, e
+en	and-narrow	Anna	A, Anna	A, B, Anna
+en	and-narrow	123	A, 123	A, B, 123
+en	and-narrow	-	A, -	A, B, -
+en	and-narrow	יוסי	A, יוסי	A, B, יוסי
+en	and-narrow	ְא	A, ְא	A, B, ְא
+en	and-narrow	﬩	A, ﬩	A, B, ﬩
+en	and-narrow	שׁ	A, שׁ	A, B, שׁ
+en	and-narrow	ׯ	A, ׯ	A, B, ׯ
+en	and-narrow	֑א	A, ֑א	A, B, ֑א
+en	or-wide		A or 	A, B, or 
+en	or-wide	i	A or i	A, B, or i
+en	or-wide	Inés	A or Inés	A, B, or Inés
+en	or-wide	inés	A or inés	A, B, or inés
+en	or-wide	IGNACIO	A or IGNACIO	A, B, or IGNACIO
+en	or-wide	Íñigo	A or Íñigo	A, B, or Íñigo
+en	or-wide	h	A or h	A, B, or h
+en	or-wide	hi	A or hi	A, B, or hi
+en	or-wide	Hi	A or Hi	A, B, or Hi
+en	or-wide	hijos	A or hijos	A, B, or hijos
+en	or-wide	HIJOS	A or HIJOS	A, B, or HIJOS
+en	or-wide	hielo	A or hielo	A, B, or hielo
+en	or-wide	HIE	A or HIE	A, B, or HIE
+en	or-wide	hiato	A or hiato	A, B, or hiato
+en	or-wide	hioides	A or hioides	A, B, or hioides
+en	or-wide	huevo	A or huevo	A, B, or huevo
+en	or-wide	o	A or o	A, B, or o
+en	or-wide	Oscar	A or Oscar	A, B, or Oscar
+en	or-wide	otoño	A or otoño	A, B, or otoño
+en	or-wide	Óscar	A or Óscar	A, B, or Óscar
+en	or-wide	hora	A or hora	A, B, or hora
+en	or-wide	HORA	A or HORA	A, B, or HORA
+en	or-wide	ho	A or ho	A, B, or ho
+en	or-wide	8	A or 8	A, B, or 8
+en	or-wide	80	A or 80	A, B, or 80
+en	or-wide	1	A or 1	A, B, or 1
+en	or-wide	11	A or 11	A, B, or 11
+en	or-wide	11 años	A or 11 años	A, B, or 11 años
+en	or-wide	110	A or 110	A, B, or 110
+en	or-wide	11a	A or 11a	A, B, or 11a
+en	or-wide	y	A or y	A, B, or y
+en	or-wide	yo	A or yo	A, B, or yo
+en	or-wide	u	A or u	A, B, or u
+en	or-wide	e	A or e	A, B, or e
+en	or-wide	Anna	A or Anna	A, B, or Anna
+en	or-wide	123	A or 123	A, B, or 123
+en	or-wide	-	A or -	A, B, or -
+en	or-wide	יוסי	A or יוסי	A, B, or יוסי
+en	or-wide	ְא	A or ְא	A, B, or ְא
+en	or-wide	﬩	A or ﬩	A, B, or ﬩
+en	or-wide	שׁ	A or שׁ	A, B, or שׁ
+en	or-wide	ׯ	A or ׯ	A, B, or ׯ
+en	or-wide	֑א	A or ֑א	A, B, or ֑א
+en	or-short		A or 	A, B, or 
+en	or-short	i	A or i	A, B, or i
+en	or-short	Inés	A or Inés	A, B, or Inés
+en	or-short	inés	A or inés	A, B, or inés
+en	or-short	IGNACIO	A or IGNACIO	A, B, or IGNACIO
+en	or-short	Íñigo	A or Íñigo	A, B, or Íñigo
+en	or-short	h	A or h	A, B, or h
+en	or-short	hi	A or hi	A, B, or hi
+en	or-short	Hi	A or Hi	A, B, or Hi
+en	or-short	hijos	A or hijos	A, B, or hijos
+en	or-short	HIJOS	A or HIJOS	A, B, or HIJOS
+en	or-short	hielo	A or hielo	A, B, or hielo
+en	or-short	HIE	A or HIE	A, B, or HIE
+en	or-short	hiato	A or hiato	A, B, or hiato
+en	or-short	hioides	A or hioides	A, B, or hioides
+en	or-short	huevo	A or huevo	A, B, or huevo
+en	or-short	o	A or o	A, B, or o
+en	or-short	Oscar	A or Oscar	A, B, or Oscar
+en	or-short	otoño	A or otoño	A, B, or otoño
+en	or-short	Óscar	A or Óscar	A, B, or Óscar
+en	or-short	hora	A or hora	A, B, or hora
+en	or-short	HORA	A or HORA	A, B, or HORA
+en	or-short	ho	A or ho	A, B, or ho
+en	or-short	8	A or 8	A, B, or 8
+en	or-short	80	A or 80	A, B, or 80
+en	or-short	1	A or 1	A, B, or 1
+en	or-short	11	A or 11	A, B, or 11
+en	or-short	11 años	A or 11 años	A, B, or 11 años
+en	or-short	110	A or 110	A, B, or 110
+en	or-short	11a	A or 11a	A, B, or 11a
+en	or-short	y	A or y	A, B, or y
+en	or-short	yo	A or yo	A, B, or yo
+en	or-short	u	A or u	A, B, or u
+en	or-short	e	A or e	A, B, or e
+en	or-short	Anna	A or Anna	A, B, or Anna
+en	or-short	123	A or 123	A, B, or 123
+en	or-short	-	A or -	A, B, or -
+en	or-short	יוסי	A or יוסי	A, B, or יוסי
+en	or-short	ְא	A or ְא	A, B, or ְא
+en	or-short	﬩	A or ﬩	A, B, or ﬩
+en	or-short	שׁ	A or שׁ	A, B, or שׁ
+en	or-short	ׯ	A or ׯ	A, B, or ׯ
+en	or-short	֑א	A or ֑א	A, B, or ֑א
+en	or-narrow		A or 	A, B, or 
+en	or-narrow	i	A or i	A, B, or i
+en	or-narrow	Inés	A or Inés	A, B, or Inés
+en	or-narrow	inés	A or inés	A, B, or inés
+en	or-narrow	IGNACIO	A or IGNACIO	A, B, or IGNACIO
+en	or-narrow	Íñigo	A or Íñigo	A, B, or Íñigo
+en	or-narrow	h	A or h	A, B, or h
+en	or-narrow	hi	A or hi	A, B, or hi
+en	or-narrow	Hi	A or Hi	A, B, or Hi
+en	or-narrow	hijos	A or hijos	A, B, or hijos
+en	or-narrow	HIJOS	A or HIJOS	A, B, or HIJOS
+en	or-narrow	hielo	A or hielo	A, B, or hielo
+en	or-narrow	HIE	A or HIE	A, B, or HIE
+en	or-narrow	hiato	A or hiato	A, B, or hiato
+en	or-narrow	hioides	A or hioides	A, B, or hioides
+en	or-narrow	huevo	A or huevo	A, B, or huevo
+en	or-narrow	o	A or o	A, B, or o
+en	or-narrow	Oscar	A or Oscar	A, B, or Oscar
+en	or-narrow	otoño	A or otoño	A, B, or otoño
+en	or-narrow	Óscar	A or Óscar	A, B, or Óscar
+en	or-narrow	hora	A or hora	A, B, or hora
+en	or-narrow	HORA	A or HORA	A, B, or HORA
+en	or-narrow	ho	A or ho	A, B, or ho
+en	or-narrow	8	A or 8	A, B, or 8
+en	or-narrow	80	A or 80	A, B, or 80
+en	or-narrow	1	A or 1	A, B, or 1
+en	or-narrow	11	A or 11	A, B, or 11
+en	or-narrow	11 años	A or 11 años	A, B, or 11 años
+en	or-narrow	110	A or 110	A, B, or 110
+en	or-narrow	11a	A or 11a	A, B, or 11a
+en	or-narrow	y	A or y	A, B, or y
+en	or-narrow	yo	A or yo	A, B, or yo
+en	or-narrow	u	A or u	A, B, or u
+en	or-narrow	e	A or e	A, B, or e
+en	or-narrow	Anna	A or Anna	A, B, or Anna
+en	or-narrow	123	A or 123	A, B, or 123
+en	or-narrow	-	A or -	A, B, or -
+en	or-narrow	יוסי	A or יוסי	A, B, or יוסי
+en	or-narrow	ְא	A or ְא	A, B, or ְא
+en	or-narrow	﬩	A or ﬩	A, B, or ﬩
+en	or-narrow	שׁ	A or שׁ	A, B, or שׁ
+en	or-narrow	ׯ	A or ׯ	A, B, or ׯ
+en	or-narrow	֑א	A or ֑א	A, B, or ֑א
+en	unit-wide		A, 	A, B, 
+en	unit-wide	i	A, i	A, B, i
+en	unit-wide	Inés	A, Inés	A, B, Inés
+en	unit-wide	inés	A, inés	A, B, inés
+en	unit-wide	IGNACIO	A, IGNACIO	A, B, IGNACIO
+en	unit-wide	Íñigo	A, Íñigo	A, B, Íñigo
+en	unit-wide	h	A, h	A, B, h
+en	unit-wide	hi	A, hi	A, B, hi
+en	unit-wide	Hi	A, Hi	A, B, Hi
+en	unit-wide	hijos	A, hijos	A, B, hijos
+en	unit-wide	HIJOS	A, HIJOS	A, B, HIJOS
+en	unit-wide	hielo	A, hielo	A, B, hielo
+en	unit-wide	HIE	A, HIE	A, B, HIE
+en	unit-wide	hiato	A, hiato	A, B, hiato
+en	unit-wide	hioides	A, hioides	A, B, hioides
+en	unit-wide	huevo	A, huevo	A, B, huevo
+en	unit-wide	o	A, o	A, B, o
+en	unit-wide	Oscar	A, Oscar	A, B, Oscar
+en	unit-wide	otoño	A, otoño	A, B, otoño
+en	unit-wide	Óscar	A, Óscar	A, B, Óscar
+en	unit-wide	hora	A, hora	A, B, hora
+en	unit-wide	HORA	A, HORA	A, B, HORA
+en	unit-wide	ho	A, ho	A, B, ho
+en	unit-wide	8	A, 8	A, B, 8
+en	unit-wide	80	A, 80	A, B, 80
+en	unit-wide	1	A, 1	A, B, 1
+en	unit-wide	11	A, 11	A, B, 11
+en	unit-wide	11 años	A, 11 años	A, B, 11 años
+en	unit-wide	110	A, 110	A, B, 110
+en	unit-wide	11a	A, 11a	A, B, 11a
+en	unit-wide	y	A, y	A, B, y
+en	unit-wide	yo	A, yo	A, B, yo
+en	unit-wide	u	A, u	A, B, u
+en	unit-wide	e	A, e	A, B, e
+en	unit-wide	Anna	A, Anna	A, B, Anna
+en	unit-wide	123	A, 123	A, B, 123
+en	unit-wide	-	A, -	A, B, -
+en	unit-wide	יוסי	A, יוסי	A, B, יוסי
+en	unit-wide	ְא	A, ְא	A, B, ְא
+en	unit-wide	﬩	A, ﬩	A, B, ﬩
+en	unit-wide	שׁ	A, שׁ	A, B, שׁ
+en	unit-wide	ׯ	A, ׯ	A, B, ׯ
+en	unit-wide	֑א	A, ֑א	A, B, ֑א
+en	unit-short		A, 	A, B, 
+en	unit-short	i	A, i	A, B, i
+en	unit-short	Inés	A, Inés	A, B, Inés
+en	unit-short	inés	A, inés	A, B, inés
+en	unit-short	IGNACIO	A, IGNACIO	A, B, IGNACIO
+en	unit-short	Íñigo	A, Íñigo	A, B, Íñigo
+en	unit-short	h	A, h	A, B, h
+en	unit-short	hi	A, hi	A, B, hi
+en	unit-short	Hi	A, Hi	A, B, Hi
+en	unit-short	hijos	A, hijos	A, B, hijos
+en	unit-short	HIJOS	A, HIJOS	A, B, HIJOS
+en	unit-short	hielo	A, hielo	A, B, hielo
+en	unit-short	HIE	A, HIE	A, B, HIE
+en	unit-short	hiato	A, hiato	A, B, hiato
+en	unit-short	hioides	A, hioides	A, B, hioides
+en	unit-short	huevo	A, huevo	A, B, huevo
+en	unit-short	o	A, o	A, B, o
+en	unit-short	Oscar	A, Oscar	A, B, Oscar
+en	unit-short	otoño	A, otoño	A, B, otoño
+en	unit-short	Óscar	A, Óscar	A, B, Óscar
+en	unit-short	hora	A, hora	A, B, hora
+en	unit-short	HORA	A, HORA	A, B, HORA
+en	unit-short	ho	A, ho	A, B, ho
+en	unit-short	8	A, 8	A, B, 8
+en	unit-short	80	A, 80	A, B, 80
+en	unit-short	1	A, 1	A, B, 1
+en	unit-short	11	A, 11	A, B, 11
+en	unit-short	11 años	A, 11 años	A, B, 11 años
+en	unit-short	110	A, 110	A, B, 110
+en	unit-short	11a	A, 11a	A, B, 11a
+en	unit-short	y	A, y	A, B, y
+en	unit-short	yo	A, yo	A, B, yo
+en	unit-short	u	A, u	A, B, u
+en	unit-short	e	A, e	A, B, e
+en	unit-short	Anna	A, Anna	A, B, Anna
+en	unit-short	123	A, 123	A, B, 123
+en	unit-short	-	A, -	A, B, -
+en	unit-short	יוסי	A, יוסי	A, B, יוסי
+en	unit-short	ְא	A, ְא	A, B, ְא
+en	unit-short	﬩	A, ﬩	A, B, ﬩
+en	unit-short	שׁ	A, שׁ	A, B, שׁ
+en	unit-short	ׯ	A, ׯ	A, B, ׯ
+en	unit-short	֑א	A, ֑א	A, B, ֑א
+en	unit-narrow		A 	A B 
+en	unit-narrow	i	A i	A B i
+en	unit-narrow	Inés	A Inés	A B Inés
+en	unit-narrow	inés	A inés	A B inés
+en	unit-narrow	IGNACIO	A IGNACIO	A B IGNACIO
+en	unit-narrow	Íñigo	A Íñigo	A B Íñigo
+en	unit-narrow	h	A h	A B h
+en	unit-narrow	hi	A hi	A B hi
+en	unit-narrow	Hi	A Hi	A B Hi
+en	unit-narrow	hijos	A hijos	A B hijos
+en	unit-narrow	HIJOS	A HIJOS	A B HIJOS
+en	unit-narrow	hielo	A hielo	A B hielo
+en	unit-narrow	HIE	A HIE	A B HIE
+en	unit-narrow	hiato	A hiato	A B hiato
+en	unit-narrow	hioides	A hioides	A B hioides
+en	unit-narrow	huevo	A huevo	A B huevo
+en	unit-narrow	o	A o	A B o
+en	unit-narrow	Oscar	A Oscar	A B Oscar
+en	unit-narrow	otoño	A otoño	A B otoño
+en	unit-narrow	Óscar	A Óscar	A B Óscar
+en	unit-narrow	hora	A hora	A B hora
+en	unit-narrow	HORA	A HORA	A B HORA
+en	unit-narrow	ho	A ho	A B ho
+en	unit-narrow	8	A 8	A B 8
+en	unit-narrow	80	A 80	A B 80
+en	unit-narrow	1	A 1	A B 1
+en	unit-narrow	11	A 11	A B 11
+en	unit-narrow	11 años	A 11 años	A B 11 años
+en	unit-narrow	110	A 110	A B 110
+en	unit-narrow	11a	A 11a	A B 11a
+en	unit-narrow	y	A y	A B y
+en	unit-narrow	yo	A yo	A B yo
+en	unit-narrow	u	A u	A B u
+en	unit-narrow	e	A e	A B e
+en	unit-narrow	Anna	A Anna	A B Anna
+en	unit-narrow	123	A 123	A B 123
+en	unit-narrow	-	A -	A B -
+en	unit-narrow	יוסי	A יוסי	A B יוסי
+en	unit-narrow	ְא	A ְא	A B ְא
+en	unit-narrow	﬩	A ﬩	A B ﬩
+en	unit-narrow	שׁ	A שׁ	A B שׁ
+en	unit-narrow	ׯ	A ׯ	A B ׯ
+en	unit-narrow	֑א	A ֑א	A B ֑א
