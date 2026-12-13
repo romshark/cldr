@@ -8,7 +8,12 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ### Added
 
+- Add the package `list`, whose `list.And`, `list.Or` and `list.Unit` join items by the list patterns of CLDR, such as Anna, Ben, and Carl in en, in the widths `list.Wide`, `list.Short` and `list.Narrow`. As in ICU, Spanish y and o become e and u before /i/ and /o/ sounds, as in Pedro e Inés, and Hebrew ו takes a hyphen before items that don't start with a Hebrew letter. `list.Format.Append` doesn't allocate, and the package takes about 17 KB of a binary.
 - Add the package `translit`, whose `translit.New` transforms text by the transforms of CLDR and the IDs of ICU, such as Αθήνα, Москва and 東京 as athena, moskva and dong jing with Any-Latin; Latin-ASCII; Lower, as ICU does. `translit.Compile` transforms by rules of your own, and `translit.IDs` lists the IDs. It lacks Any-Name, Name-Any, Any-FCD and Any-FCC, and the dictionary word breaks of Thai-Latin. The package takes about 1.2 MB of a binary.
+
+## [0.3.1] - 2026-12-12
+
+Faster locales and plural rules, smaller tags and no work at init.
 
 ### Changed
 
@@ -66,7 +71,8 @@ First release, with locale data generated from CLDR 49.
 
 - Add the packages `collate`, `currency`, `datetime`, `display`, `locale`, `number`, `ordinal`, `plural` and `unit`, generated from CLDR 49.
 
-[Unreleased]: https://github.com/romshark/cldr/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/romshark/cldr/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/romshark/cldr/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/romshark/cldr/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/romshark/cldr/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/romshark/cldr/commits/v0.1.0

@@ -123,6 +123,16 @@ func TestRenderJSON(t *testing.T) {
 		{"quote", `{"locales":"ja","text":"Unicode"}`, ">『Unicode』<"},
 		{"quote", `{"locales":"en--US"}`, `class="err"`},
 		{
+			"list", `{"locales":"en","items":"Anna, Ben, Carl","type":"and"}`,
+			"list.And(tag, list.Wide).Format(" +
+				"&#34;Anna&#34;, &#34;Ben&#34;, &#34;Carl&#34;)" +
+				`<span class="ret"> // Anna, Ben, and Carl`,
+		},
+		{"list", `{"locales":"es","items":"Pedro, Inés"}`, ">Pedro e Inés<"},
+		{"list", `{"locales":"en","items":"5 ft, 11 in","type":"unit"}`, ">5 ft 11 in<"},
+		{"list", `{"type":"xor"}`, `class="err"`},
+		{"list", `{"locales":"en--US"}`, `class="err"`},
+		{
 			"collate", `{"locale":"sv","words":"ö, z"}`,
 			`<li><b>1</b>z</li><li><b>2</b>ö</li>`,
 		},
@@ -145,6 +155,16 @@ func TestRenderJSON(t *testing.T) {
 		test.RequireNoErr(t, RenderJSON(&b, tc.id, tc.state), tc.id, tc.state)
 		test.RequireTrue(t, strings.Contains(b.String(), tc.contains),
 			tc.id, tc.state, b.String())
+	}
+}
+
+// TestListPresets ensures that each of ListPresets renders without errors.
+func TestListPresets(t *testing.T) {
+	for _, p := range ListPresets {
+		s := State{"type": p.Type, "items": p.Items, "locales": p.Locales}
+		var b strings.Builder
+		test.RequireNoErr(t, listDemo.Render(s).Render(context.Background(), &b), p.Label)
+		test.RequireFalse(t, strings.Contains(b.String(), `class="err"`), p.Label)
 	}
 }
 

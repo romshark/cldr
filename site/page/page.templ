@@ -92,6 +92,14 @@ templ codesInput(key, value string) {
 	}, templ.Attributes{"data-k": key, "autocomplete": "off", "spellcheck": "false"})
 }
 
+templ itemsInput(key, value string) {
+	@neo.TextInputAttrs(neo.TextInputOpts{
+		Value:       neo.Set(value),
+		Placeholder: neo.Set("Add an item"),
+		Chips:       neo.Set(","),
+	}, templ.Attributes{"data-k": key, "autocomplete": "off", "spellcheck": "false"})
+}
+
 templ zoneInput(key, value string) {
 	@neo.TextInputAttrs(neo.TextInputOpts{
 		Value:       neo.Set(value),
@@ -270,7 +278,7 @@ templ Page(d Data) {
 			<title>cldr for Go</title>
 			<meta
 				name="description"
-				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, units and their conversion, ordinals, numbers in words, names, quotation marks, collation and transliteration, demonstrated live."
+				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, units and their conversion, ordinals, numbers in words, names, quotation marks, lists, collation and transliteration, demonstrated live."
 			/>
 			<link
 				rel="icon"
@@ -338,6 +346,7 @@ templ Page(d Data) {
 							<a href="#spellout">Spellout</a>
 							<a href="#names">Names</a>
 							<a href="#quotes">Quotes</a>
+							<a href="#lists">Lists</a>
 							<a href="#collation">Collation</a>
 							<a href="#translit">Transliteration</a>
 							<a href="#performance">Performance</a>
@@ -363,6 +372,7 @@ templ Page(d Data) {
 				@spelloutSection()
 				@displaySection()
 				@quoteSection()
+				@listSection()
 				@collateSection()
 				@translitSection()
 				@performance()
@@ -1035,6 +1045,36 @@ templ quoteSection() {
 				}
 			}
 			@out("quote")
+		</div>
+	}
+}
+
+templ listSection() {
+	{{ s := defaults("list") }}
+	@section(sectionInfo{ID: "lists", Demo: "list", Title: "Lists", Pkg: "list"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					<code>list.And</code>, <code>list.Or</code> and <code>list.Unit</code>
+					join items into lists of all items, of alternatives and of measurements.
+					As in ICU, Spanish y becomes e before an /i/ sound, as in Pedro e Inés.
+				</p>
+				@field("Items") {
+					@itemsInput("items", s["items"])
+				}
+				@field("Type") {
+					@segmented("type", s["type"], "Type", []option{{"and", "And"}, {"or", "Or"}, {"unit", "Unit"}})
+				}
+				@field("Locales") {
+					@tagsInput("locales", s["locales"], true)
+				}
+				@presets("Try") {
+					for _, p := range demo.ListPresets {
+						@presetText(preset("type", p.Type, "items", p.Items, "locales", p.Locales), p.Label)
+					}
+				}
+			}
+			@out("list")
 		</div>
 	}
 }

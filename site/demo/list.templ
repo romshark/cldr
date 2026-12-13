@@ -1,0 +1,44 @@
+package demo
+
+templ listResult(v listView) {
+	if v.Err != "" {
+		@errLine(v.Err)
+	}
+	if len(v.Lines) > 0 {
+		@Code(v.Lines...)
+	}
+	if len(v.Rows) > 0 {
+		<div class="scroll">
+			<table class="rows stack lists">
+				<thead>
+					<tr>
+						<th scope="col">Locale</th>
+						<th scope="col">Wide</th>
+						<th scope="col">Short</th>
+						<th scope="col">Narrow</th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, r := range v.Rows {
+						<tr>
+							<th scope="row"><code>{ r.Tag }</code></th>
+							if r.Err != "" {
+								<td colspan="3" class="err">{ r.Err }</td>
+							} else {
+								<td data-l="Wide">
+									@localized(r.Tag, r.Dir, r.Lists[0])
+								</td>
+								<td data-l="Short">
+									@localized(r.Tag, r.Dir, r.Lists[1])
+								</td>
+								<td data-l="Narrow">
+									@localized(r.Tag, r.Dir, r.Lists[2])
+								</td>
+							}
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+}
