@@ -62,6 +62,7 @@ var demos = []Demo{
 	displayDemo,
 	codesDemo,
 	quoteDemo,
+	listDemo,
 	collateDemo,
 }
 
