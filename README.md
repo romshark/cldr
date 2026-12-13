@@ -16,6 +16,7 @@ This Go module provides locale data generated from the [Unicode CLDR](https://cl
 | [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, and those that [skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) such as yMMMd select as ICU does, with UTC by name and other time zones as [offsets from GMT](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology), or with the package [datetime/zonenames](https://pkg.go.dev/github.com/romshark/cldr/datetime/zonenames) by [name](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names), such as Pacific Standard Time. |
 | [display](https://pkg.go.dev/github.com/romshark/cldr/display) | Locale names, such as Swiss High German for de-CH in English and Schweizer Hochdeutsch in German, following the [locale display name algorithm](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm), and the names of regions and scripts. |
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers, and the [regions that contain others](https://www.unicode.org/reports/tr35/tr35-info.html#Supplemental_Territory_Containment), such as continents. |
+| [list](https://pkg.go.dev/github.com/romshark/cldr/list) | Lists of all items, of alternatives or of measurements by the [list patterns](https://www.unicode.org/reports/tr35/tr35-general.html#ListPatterns) of locales, such as A, B, and C in English and Pedro e Inés in Spanish, in wide, short and narrow forms. |
 | [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, scientific, percent, currency and accounting [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, ranges such as 3–5, and the plural operands of the numbers they write. |
 | [ordinal](https://pkg.go.dev/github.com/romshark/cldr/ordinal) | Integers as ordinals in digits by the [rule-based number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) of locales, such as 1st and 1er, also in their genders and cases. |
 | [plural](https://pkg.go.dev/github.com/romshark/cldr/plural) | The [plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules) and [plural ranges](https://www.unicode.org/reports/tr35/tr35-numbers.html#Plural_Ranges): the plural categories of a locale and the category of a number or of a range, such as 1–3. |
@@ -117,6 +118,8 @@ fmt.Println(display.Self(locale.MustParse("de-CH"))) // Schweizer Hochdeutsch
 
 fmt.Println(quote.MarksOf(de).Quote("Hallo")) // „Hallo“
 
+fmt.Println(list.And(de, list.Wide).Format("Anna", "Ben", "Carl")) // Anna, Ben und Carl
+
 words := []string{"ångström", "zebra", "apple"}
 slices.SortFunc(words, collate.New(locale.MustParse("sv")).Compare)
 fmt.Println(words) // [apple zebra ångström]
@@ -174,7 +177,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Ordinals in digits](https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting) | ❌ | ❌ | ✅ |
 | [Spellout rules](https://www.unicode.org/reports/tr35/tr35-numbers.html#SpelloutRules) | ❌ | ❌ | ✅ |
 | [Collation](https://www.unicode.org/reports/tr35/tr35-collation.html) | ✅ | ❌ | ✅ |
-| [Lists](https://www.unicode.org/reports/tr35/tr35-general.html#ListPatterns) | ❌ | ❌ | ❌ |
+| [Lists](https://www.unicode.org/reports/tr35/tr35-general.html#ListPatterns) | ❌ | ❌ | ✅ |
 | [Exemplar characters](https://www.unicode.org/reports/tr35/tr35-general.html#Exemplars) | ❌ | ❌ | ❌ |
 | [Quotation marks](https://www.unicode.org/reports/tr35/tr35-general.html#Delimiter_Elements) | ❌ | ❌ | ✅ |
 | [Capitalization in context](https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements) | ❌ | ❌ | ❌ |
@@ -225,5 +228,6 @@ The generators under [internal/cmd](internal/cmd) embed the CLDR data they gener
 - [genordinal](internal/cmd/genordinal/doc.go) for the ordinals,
 - [genspellout](internal/cmd/genspellout/doc.go) for the numbers in words and durations,
 - [genquote](internal/cmd/genquote/doc.go) for the quotation marks,
+- [genlist](internal/cmd/genlist/doc.go) for the list patterns,
 - [gencollate](internal/cmd/gencollate/doc.go) for the collations and
 - [gentranslit](internal/cmd/gentranslit/doc.go) for the transforms.
