@@ -9,6 +9,7 @@ workflow publishes the section of a version as its GitHub release notes.
 ### Added
 
 - Add the package `list`, whose `list.And`, `list.Or` and `list.Unit` join items by the list patterns of CLDR, such as Anna, Ben, and Carl in en, in the widths `list.Wide`, `list.Short` and `list.Narrow`. As in ICU, Spanish y and o become e and u before /i/ and /o/ sounds, as in Pedro e Inés, and Hebrew ו takes a hyphen before items that don't start with a Hebrew letter. `list.Format.Append` doesn't allocate, and the package takes about 17 KB of a binary.
+- Add the package `keyboard` with the 13 keyboard layouts of CLDR. `keyboard.New` returns a `keyboard.Keyboard`, whose `Layers`, `Layer` and `KeyAt` give its touch and hardware layers and the key of a scan code, and `Keyboard.NewInput` returns a `keyboard.Input`, which types with `Press`, `LongPress`, `MultiTap`, `Flick`, `Emit` and `Backspace`, such as ê for the dead key ^ and e in fr. Keystrokes don't allocate, and the package takes about 270 KB of a binary.
 
 ## [0.3.1] - 2026-12-12
 

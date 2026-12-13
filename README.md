@@ -15,6 +15,7 @@ This Go module provides locale data generated from the [Unicode CLDR](https://cl
 | [currency](https://pkg.go.dev/github.com/romshark/cldr/currency) | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency codes, with their fraction digits and their symbols in locales, and the currencies that regions use or used. |
 | [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, and those that [skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) such as yMMMd select as ICU does, with UTC by name and other time zones as [offsets from GMT](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology), or with the package [datetime/zonenames](https://pkg.go.dev/github.com/romshark/cldr/datetime/zonenames) by [name](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names), such as Pacific Standard Time. |
 | [display](https://pkg.go.dev/github.com/romshark/cldr/display) | Locale names, such as Swiss High German for de-CH in English and Schweizer Hochdeutsch in German, following the [locale display name algorithm](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm), and the names of regions and scripts. |
+| [keyboard](https://pkg.go.dev/github.com/romshark/cldr/keyboard) | The [keyboard layouts](https://www.unicode.org/reports/tr35/tr35-keyboards.html) of CLDR for touch screens and hardware keyboards, with their long presses, multi-taps and flicks, and typing with them, such as ê for the dead key ^ and e in French. |
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers, and the [regions that contain others](https://www.unicode.org/reports/tr35/tr35-info.html#Supplemental_Territory_Containment), such as continents. |
 | [list](https://pkg.go.dev/github.com/romshark/cldr/list) | Lists of all items, of alternatives or of measurements by the [list patterns](https://www.unicode.org/reports/tr35/tr35-general.html#ListPatterns) of locales, such as A, B, and C in English and Pedro e Inés in Spanish, in wide, short and narrow forms. |
 | [number](https://pkg.go.dev/github.com/romshark/cldr/number) | The decimal, scientific, percent, currency and accounting [number formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats) of locales, with their symbols, digits and grouping, ranges such as 3–5, and the plural operands of the numbers they write. |
@@ -119,6 +120,12 @@ fmt.Println(quote.MarksOf(de).Quote("Hallo")) // „Hallo“
 
 fmt.Println(list.And(de, list.Wide).Format("Anna", "Ben", "Carl")) // Anna, Ben und Carl
 
+kb, _ := keyboard.New(locale.MustParse("fr"))
+in := kb.NewInput("")
+in.Press("mark-caret")
+in.Press("e")
+fmt.Println(in.String()) // ê
+
 words := []string{"ångström", "zebra", "apple"}
 slices.SortFunc(words, collate.New(locale.MustParse("sv")).Compare)
 fmt.Println(words) // [apple zebra ångström]
@@ -181,7 +188,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Transliteration](https://www.unicode.org/reports/tr35/tr35-general.html#Transforms) | ❌ | ❌ | ❌ |
 | [Emoji names and keywords](https://www.unicode.org/reports/tr35/tr35-general.html#Annotations) | ❌ | ❌ | ❌ |
 | [Person names](https://www.unicode.org/reports/tr35/tr35-personNames.html) | ❌ | ❌ | ❌ |
-| [Keyboards](https://www.unicode.org/reports/tr35/tr35-keyboards.html) | ❌ | ❌ | ❌ |
+| [Keyboards](https://www.unicode.org/reports/tr35/tr35-keyboards.html) | ❌ | ❌ | ✅ |
 | [MessageFormat 2](https://www.unicode.org/reports/tr35/tr35-messageFormat.html) | ❌ | ❌ | ❌ |
 
 \* Partial support:
@@ -223,5 +230,6 @@ The generators under [internal/cmd](internal/cmd) embed the CLDR data they gener
 - [genordinal](internal/cmd/genordinal/doc.go) for the ordinals,
 - [genspellout](internal/cmd/genspellout/doc.go) for the numbers in words and durations,
 - [genquote](internal/cmd/genquote/doc.go) for the quotation marks,
-- [genlist](internal/cmd/genlist/doc.go) for the list patterns and
+- [genlist](internal/cmd/genlist/doc.go) for the list patterns,
+- [genkeyboard](internal/cmd/genkeyboard/doc.go) for the keyboards and
 - [gencollate](internal/cmd/gencollate/doc.go) for the collations.
