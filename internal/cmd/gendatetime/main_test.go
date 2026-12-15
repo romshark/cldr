@@ -639,6 +639,21 @@ func TestGenerateErrData(t *testing.T) {
 		test.RequireNoErr(t, err)
 		fsys[name] = file(string(data))
 	}
+	f(t, fsys, "open weekData.json")
+	fsys["weekData.json"] = file("{")
+	f(t, fsys, "weekData.json: unexpected end")
+	fsys["weekData.json"] = file("{}")
+	f(t, fsys, "no firstDay of 001")
+	fsys["weekData.json"] = file(`{"supplemental": {"weekData": {` +
+		`"firstDay": {"001": "mon"}, "minDays": {"001": "1"},` +
+		`"weekendStart": {"001": "sat"}, "weekendEnd": {"001": "sun"}}}}`)
+	f(t, fsys, "open region.xml")
+	fsys["region.xml"] = file("<")
+	f(t, fsys, "region.xml: XML syntax error")
+	fsys["region.xml"] = file("<supplementalData/>")
+	f(t, fsys, "no regular regions")
+	fsys["region.xml"] = file(`<supplementalData><idValidity>` +
+		`<id type="region" idStatus="regular">US</id></idValidity></supplementalData>`)
 	for _, x := range [...]struct{ name, data string }{
 		{"timezone.json", `{"keyword": {"u": {"tz": {` + testZones.keys + `}}}}`},
 		{"metaZones.json", `{"supplemental": {"metaZones": {` +

@@ -29,10 +29,13 @@ import (
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/numberingSystems.json
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/primaryZones.json
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/timeData.json
+// https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/weekData.json
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-bcp47/bcp47/timezone.json
+// https://github.com/unicode-org/cldr/blob/main/common/validity/region.xml
 //
 //go:embed dates.json dayPeriods.json metaZones.json numberingSystems.json
-//go:embed primaryZones.json timeData.json timezone.json zones.json
+//go:embed primaryZones.json region.xml timeData.json timezone.json weekData.json
+//go:embed zones.json
 var cldrFS embed.FS
 
 // ModelVersion omits _unicodeVersion, which cldr-json doesn't keep current.
@@ -202,6 +205,23 @@ func generate(path, pkgName, zonesPath string, fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
+	weekData, err := gen.ReadJSON[ModelWeekData](fsys, "weekData.json")
+	if err != nil {
+		return err
+	}
+	weeks, regionWeeks, err := weekTables(&weekData)
+	if err != nil {
+		return err
+	}
+	validity, err := gen.ReadXML[gen.ModelValidity](fsys, "region.xml")
+	if err != nil {
+		return err
+	}
+	regular, err := gen.RegularRegions(validity)
+	if err != nil {
+		return err
+	}
+	writeWeeks(&buffer, weeks, regionWeeks, regular[:])
 	keys, err := gen.ReadJSON[ModelTimeZoneKeys](fsys, "timezone.json")
 	if err != nil {
 		return err

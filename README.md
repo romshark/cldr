@@ -13,7 +13,7 @@ This Go module provides locale data generated from the [Unicode CLDR](https://cl
 |:-|:-|
 | [collate](https://pkg.go.dev/github.com/romshark/cldr/collate) | Comparison and sort keys of strings in the [collation order](https://www.unicode.org/reports/tr35/tr35-collation.html) of locales, as ICU sorts them, with their collation types, such as the phonebook order of German, and settings, such as numeric order. |
 | [currency](https://pkg.go.dev/github.com/romshark/cldr/currency) | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency codes, with their fraction digits and their symbols in locales, and the currencies that regions use or used. |
-| [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, and those that [skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) such as yMMMd select as ICU does, with UTC by name and other time zones as [offsets from GMT](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology), or with the package [datetime/zonenames](https://pkg.go.dev/github.com/romshark/cldr/datetime/zonenames) by [name](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names), such as Pacific Standard Time. |
+| [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, and those that [skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) such as yMMMd select as ICU does, with UTC by name and other time zones as [offsets from GMT](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology), or with the package [datetime/zonenames](https://pkg.go.dev/github.com/romshark/cldr/datetime/zonenames) by [name](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names), such as Pacific Standard Time. The [week data](https://www.unicode.org/reports/tr35/tr35-dates.html#Week_Data) of regions, such as weeks from Sunday in the US, and week numbers by it. |
 | [display](https://pkg.go.dev/github.com/romshark/cldr/display) | Locale names, such as Swiss High German for de-CH in English and Schweizer Hochdeutsch in German, following the [locale display name algorithm](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm), and the names of regions and scripts. |
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers, and the [regions that contain others](https://www.unicode.org/reports/tr35/tr35-info.html#Supplemental_Territory_Containment), such as continents. |
 | [list](https://pkg.go.dev/github.com/romshark/cldr/list) | Lists of all items, of alternatives or of measurements by the [list patterns](https://www.unicode.org/reports/tr35/tr35-general.html#ListPatterns) of locales, such as A, B, and C in English and Pedro e Inés in Spanish, in wide, short and narrow forms. |
@@ -102,6 +102,10 @@ fmt.Println(datetime.Time(de, datetime.Full).Format(t)) // 15:04:05 GMT+01:00
 f, _ := datetime.Skeleton(de, "yMMMdjm")
 fmt.Println(f.Format(t)) // 5. Dez. 2026, 15:04
 
+fmt.Println(datetime.FirstDayOf(locale.MustParse("en-US")))         // Sunday
+fmt.Println(datetime.IsWeekend(locale.MustParse("he"), time.Friday)) // true
+fmt.Println(datetime.WeekOf(de, t))                                  // 2026 49
+
 s, _ = unit.Short(de, unit.KilometerPerHour).Format(120)
 fmt.Println(s) // 120 km/h
 s, _ = unit.Long(de, unit.Day).Format(2.5)
@@ -154,7 +158,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Number parsing](https://www.unicode.org/reports/tr35/tr35-numbers.html#Parsing_Numbers) | ❌ | ❌ | ❌ |
 | [Date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#dateFormats) | ❌ | ✅ | ✅ |
 | [Calendars](https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Elements) other than Gregorian | ❌ | ❌ | ❌ |
-| [Week data](https://www.unicode.org/reports/tr35/tr35-dates.html#Week_Data) | ❌ | ❌ | ❌ |
+| [Week data](https://www.unicode.org/reports/tr35/tr35-dates.html#Week_Data) | ❌ | ❌ | ✅ |
 | [Flexible day periods](https://www.unicode.org/reports/tr35/tr35-dates.html#Day_Period_Rule_Sets) | ❌ | ❌ | ✅ |
 | [Hour cycles](https://www.unicode.org/reports/tr35/#UnicodeHourCycleIdentifier) of the keyword hc | ❌ | ❌ | ✅ |
 | [Skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) | ❌ | ❌ | partial* |
@@ -217,7 +221,7 @@ The generators under [internal/cmd](internal/cmd) embed the CLDR data they gener
 - [genplural](internal/cmd/genplural/doc.go) for the plural rules and ranges,
 - [gennumber](internal/cmd/gennumber/doc.go) for the number formats,
 - [gencurrency](internal/cmd/gencurrency/doc.go) for the currencies,
-- [gendatetime](internal/cmd/gendatetime/doc.go) for the date and time formats,
+- [gendatetime](internal/cmd/gendatetime/doc.go) for the date and time formats and the week data,
 - [gendisplay](internal/cmd/gendisplay/doc.go) for the locale names,
 - [genunit](internal/cmd/genunit/doc.go) for the units, their conversions and preferences,
 - [genordinal](internal/cmd/genordinal/doc.go) for the ordinals,

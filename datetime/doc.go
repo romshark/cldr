@@ -29,6 +29,14 @@
 // [github.com/romshark/cldr/datetime/zonenames] gives z and v [zone names],
 // such as Pacific Standard Time.
 //
+// [FirstDayOf], [MinDaysOf] and [IsWeekend] return the [week data] of the region
+// of a tag, such as weeks from Sunday in the US. [WeekOf] numbers weeks by it,
+// like [time.Time.ISOWeek]:
+//
+//	t := time.Date(2027, time.January, 1, 0, 0, 0, 0, time.UTC)
+//	datetime.WeekOf(locale.MustParse("en-US"), t) // 2027, 1
+//	datetime.WeekOf(de, t)                        // 2026, 53
+//
 // Based on [CLDR 49].
 //
 // [date and time formats]: https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns
@@ -43,5 +51,6 @@
 // [zone fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-zone
 // [localized GMT format]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology
 // [zone names]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names
+// [week data]: https://www.unicode.org/reports/tr35/tr35-dates.html#Week_Data
 // [CLDR 49]: https://www.unicode.org/cldr/charts/49/by_type/date_&_time.gregorian.html
 package datetime

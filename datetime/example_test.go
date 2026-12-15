@@ -80,3 +80,43 @@ func ExampleSkeleton() {
 	// ja MMMMEEEEd "12月5日土曜日"
 	// ja jm "15:04"
 }
+
+func ExampleFirstDayOf() {
+	for _, tag := range []string{"en-US", "de", "ar-EG", "en-US-u-fw-mon"} {
+		fmt.Println(tag, datetime.FirstDayOf(locale.MustParse(tag)))
+	}
+	// Output:
+	// en-US Sunday
+	// de Monday
+	// ar-EG Saturday
+	// en-US-u-fw-mon Monday
+}
+
+func ExampleIsWeekend() {
+	for _, tag := range []string{"en-US", "he-IL", "hi-IN"} {
+		l := locale.MustParse(tag)
+		var weekend []time.Weekday
+		for d := time.Sunday; d <= time.Saturday; d++ {
+			if datetime.IsWeekend(l, d) {
+				weekend = append(weekend, d)
+			}
+		}
+		fmt.Println(tag, weekend)
+	}
+	// Output:
+	// en-US [Sunday Saturday]
+	// he-IL [Friday Saturday]
+	// hi-IN [Sunday]
+}
+
+func ExampleWeekOf() {
+	t := time.Date(2027, time.January, 1, 0, 0, 0, 0, time.UTC) // A Friday.
+	for _, tag := range []string{"en-US", "de", "pt-PT"} {
+		year, week := datetime.WeekOf(locale.MustParse(tag), t)
+		fmt.Printf("%s %d-W%02d\n", tag, year, week)
+	}
+	// Output:
+	// en-US 2027-W01
+	// de 2026-W53
+	// pt-PT 2026-W52
+}

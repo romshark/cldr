@@ -1,5 +1,6 @@
-// Gendatetime generates the date and time formats of package datetime
-// and the zone names of package datetime/zonenames from the [date data] of CLDR.
+// Gendatetime generates the date and time formats and the week data of package
+// datetime and the zone names of package datetime/zonenames from the [date data]
+// of CLDR.
 //
 // Package datetime runs it with go generate:
 //
@@ -28,6 +29,9 @@
 //     has several, such as Europe/Berlin for DE.
 //   - timezone.json, from cldr-bcp47/bcp47, holds the zone IDs of CLDR, their
 //     aliases, such as Asia/Calcutta for Asia/Kolkata, and their regions.
+//   - weekData.json, from cldr-core/supplemental, holds the [week data] of regions.
+//   - region.xml, from common/validity of [CLDR], lists the regular regions,
+//     the only ones that ICU takes from the keywords rg and sd.
 //   - dates.json holds, for each locale, the Gregorian [date and time formats],
 //     [available formats], [date-time formats] and [append items], the [names]
 //     of months, weekdays, day periods and eras, the names of [calendar fields],
@@ -78,6 +82,10 @@
 //     nothing to run at init.
 //   - hour12Regions, a table of the regions that prefer the hours 1 to 12,
 //     and of the languages that prefer other hours than their region.
+//   - weeks, the distinct week data of regions, 001 first, and regionWeeks,
+//     the index in weeks of each region from AA to ZZ. Like ICU's Calendar,
+//     they ignore alternative data, such as GB-alt-variant.
+//   - regularRegions, a bit for each regular region of two letters.
 //
 // zonenames_gen.go holds:
 //
@@ -107,6 +115,7 @@
 //   - hours other than h and H that regions prefer.
 //   - zone names with braces, region and fallback formats without {0} or {1},
 //     and zones of metaZones.json that timezone.json lacks.
+//   - week data of regions of digits other than 001.
 //
 // # Tests
 //
@@ -115,10 +124,12 @@
 // # Updating CLDR
 //
 // Replace dayPeriods.json, timeData.json, numberingSystems.json, metaZones.json,
-// primaryZones.json and timezone.json with those of a newer release of cldr-json,
-// indented with 4 spaces so that their diffs show only the changes:
+// primaryZones.json, timezone.json and weekData.json with those of a newer release
+// of cldr-json, indented with 4 spaces so that their diffs show only the changes:
 //
 //	jq --indent 4 . dayPeriods.json
+//
+// Replace region.xml with that of the same release of CLDR.
 //
 // Extract dates.json in the folder of the same release that holds cldr-core,
 // cldr-dates-full and cldr-numbers-full:
@@ -228,13 +239,14 @@
 //
 // Then run go generate ./datetime. Update the CLDR version in README.md
 // and datetime/doc.go. With a Node.js whose ICU has the same CLDR release,
-// and with that ICU4C, regenerate the test data as formats.js, skeletons.cpp
-// and keywords.cpp in datetime/testdata and zones.cpp in
+// and with that ICU4C, regenerate the test data as formats.js, skeletons.cpp,
+// keywords.cpp and weeks.cpp in datetime/testdata and zones.cpp in
 // datetime/zonenames/testdata tell. Where TestNumberingSystems fails
 // on decimal separators, update icuDecimals. Where TestZones fails on names,
 // compare icuAbsentNames and icuMissingStandard with the CLDR XML and ICU.
 //
 // [date data]: https://www.unicode.org/reports/tr35/tr35-dates.html
+// [CLDR]: https://github.com/unicode-org/cldr
 // [cldr-json]: https://github.com/unicode-org/cldr-json
 // [day periods]: https://www.unicode.org/reports/tr35/tr35-dates.html#Day_Period_Rule_Sets
 // [time data]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Data
@@ -254,4 +266,5 @@
 // [numbering systems]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems
 // [nu]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems
 // [hc]: https://www.unicode.org/reports/tr35/#UnicodeHourCycleIdentifier
+// [week data]: https://www.unicode.org/reports/tr35/tr35-dates.html#Week_Data
 package main

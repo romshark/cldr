@@ -17665,3 +17665,154 @@ var hour12Regions = phash.Table{
 		"\x85\x00C\x00\a\x00\t\x00\xe3\x00\x03\x01\x00\x00\x81\x00\t\x00\x1e\x029\x01A\x00\x02\x00\n\x00\x1f\x00\x14\x00" +
 		"\x9a\x00V\x00\x13\x02@\x00@\x00l\x00\x01\x00\x11\x00\x00\x00\x15\x02",
 }
+
+// weeks holds the distinct [week data] of regions, that of 001 first.
+//
+// [week data]: https://www.unicode.org/reports/tr35/tr35-dates.html#Week_Data
+var weeks = [...]weekData{
+	{1, 1, 0b1000001}, // mon 1 sat sun
+	{1, 4, 0b1000001}, // mon 4 sat sun
+	{6, 1, 0b0110000}, // sat 1 thu fri
+	{0, 1, 0b1000001}, // sun 1 sat sun
+	{6, 1, 0b1100000}, // sat 1 fri sat
+	{6, 1, 0b1000001}, // sat 1 sat sun
+	{0, 1, 0b1100000}, // sun 1 fri sat
+	{0, 1, 0b0000001}, // sun 1 sun
+	{6, 1, 0b0100000}, // sat 1 fri
+	{0, 4, 0b1000001}, // sun 4 sat sun
+	{5, 1, 0b1000001}, // fri 1 sat sun
+	{1, 1, 0b0000001}, // mon 1 sun
+}
+
+// regionWeeks holds the index in weeks of each region from AA to ZZ.
+var regionWeeks = [26 * 26]uint8{
+	3:   1,  // AD
+	5:   2,  // AF
+	6:   3,  // AG
+	13:  1,  // AN
+	18:  3,  // AS
+	19:  1,  // AT
+	23:  1,  // AX
+	29:  3,  // BD
+	30:  1,  // BE
+	32:  1,  // BG
+	33:  4,  // BH
+	43:  3,  // BR
+	44:  3,  // BS
+	45:  3,  // BT
+	48:  3,  // BW
+	51:  3,  // BZ
+	52:  3,  // CA
+	59:  1,  // CH
+	66:  3,  // CO
+	77:  1,  // CZ
+	82:  1,  // DE
+	87:  5,  // DJ
+	88:  1,  // DK
+	90:  3,  // DM
+	92:  3,  // DO
+	103: 4,  // DZ
+	108: 1,  // EE
+	110: 4,  // EG
+	122: 1,  // ES
+	123: 3,  // ET
+	138: 1,  // FI
+	139: 1,  // FJ
+	144: 1,  // FO
+	147: 1,  // FR
+	157: 1,  // GB
+	161: 1,  // GF
+	162: 1,  // GG
+	164: 1,  // GI
+	171: 1,  // GP
+	173: 1,  // GR
+	175: 3,  // GT
+	176: 3,  // GU
+	192: 3,  // HK
+	195: 3,  // HN
+	202: 1,  // HU
+	211: 3,  // ID
+	212: 1,  // IE
+	219: 6,  // IL
+	220: 1,  // IM
+	221: 7,  // IN
+	224: 4,  // IQ
+	225: 8,  // IR
+	226: 9,  // IS
+	227: 1,  // IT
+	238: 1,  // JE
+	246: 3,  // JM
+	248: 4,  // JO
+	249: 3,  // JP
+	264: 3,  // KE
+	267: 3,  // KH
+	277: 3,  // KR
+	282: 4,  // KW
+	286: 3,  // LA
+	294: 1,  // LI
+	305: 1,  // LT
+	306: 1,  // LU
+	310: 4,  // LY
+	314: 1,  // MC
+	319: 3,  // MH
+	324: 3,  // MM
+	326: 3,  // MO
+	328: 1,  // MQ
+	331: 3,  // MT
+	333: 10, // MV
+	335: 3,  // MX
+	337: 3,  // MZ
+	346: 3,  // NI
+	349: 1,  // NL
+	352: 1,  // NO
+	353: 3,  // NP
+	376: 4,  // OM
+	390: 3,  // PA
+	394: 3,  // PE
+	397: 3,  // PH
+	400: 3,  // PK
+	401: 1,  // PL
+	407: 3,  // PR
+	409: 9,  // PT
+	414: 3,  // PY
+	416: 4,  // QA
+	446: 1,  // RE
+	462: 1,  // RU
+	468: 6,  // SA
+	471: 4,  // SD
+	472: 1,  // SE
+	474: 3,  // SG
+	477: 1,  // SJ
+	478: 1,  // SK
+	480: 1,  // SM
+	489: 3,  // SV
+	492: 4,  // SY
+	501: 3,  // TH
+	513: 3,  // TT
+	516: 3,  // TW
+	526: 11, // UG
+	532: 3,  // UM
+	538: 3,  // US
+	546: 1,  // VA
+	550: 3,  // VE
+	554: 3,  // VI
+	590: 3,  // WS
+	628: 6,  // YE
+	650: 3,  // ZA
+	672: 3,  // ZW
+}
+
+// regularRegions holds a bit for each regular region from AA to ZZ.
+var regularRegions = [...]uint64{
+	0xdeddbdefeedf597c,
+	0xe00d58015943f3f,
+	0x15fb9fb0095c00,
+	0x340400f781c068d,
+	0xfd4f8141f42b1d00,
+	0x100084b25d7fffc,
+	0x40000001538f3c40,
+	0x9fbb7ae7fdf15100,
+	0x4085570410419a,
+	0x10000100004002,
+	0x100400408,
+}

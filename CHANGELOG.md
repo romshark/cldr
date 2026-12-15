@@ -9,6 +9,7 @@ workflow publishes the section of a version as its GitHub release notes.
 ### Added
 
 - Add the package `list`, whose `list.And`, `list.Or` and `list.Unit` join items by the list patterns of CLDR, such as Anna, Ben, and Carl in en, in the widths `list.Wide`, `list.Short` and `list.Narrow`. As in ICU, Spanish y and o become e and u before /i/ and /o/ sounds, as in Pedro e Inés, and Hebrew ו takes a hyphen before items that don't start with a Hebrew letter. `list.Format.Append` doesn't allocate, and the package takes about 17 KB of a binary.
+- Add `datetime.FirstDayOf`, `datetime.MinDaysOf` and `datetime.IsWeekend`, which return the week data of the region of a locale as ICU does, such as weeks from Sunday in en-US and the weekend of Friday and Saturday in he, and honor the keywords fw and rg, and `datetime.WeekOf`, which numbers weeks by it, such as week 53 of 2026 for January 1, 2027 in de. They don't allocate, and the data takes under 1 KB of a binary.
 
 ## [0.3.1] - 2026-12-12
 
