@@ -132,6 +132,21 @@ func TestRenderJSON(t *testing.T) {
 		{"list", `{"type":"xor"}`, `class="err"`},
 		{"list", `{"locales":"en--US"}`, `class="err"`},
 		{
+			"week", `{"locales":"en-US","date":"2027-01-01"}`,
+			`datetime.WeekOf(tag, t)<span class="ret"> // 2027, 1`,
+		},
+		{"week", `{"locales":"de","date":"2027-01-01"}`, "<code>2026-W53</code>"},
+		{
+			"week", `{"locales":"de","fw":"sun"}`,
+			`datetime.FirstDayOf(tag)<span class="ret"> // Sunday`,
+		},
+		{
+			"week", `{"locales":"he-IL"}`,
+			`<li class="we">ו׳</li><li class="we">ש׳</li></ol>`,
+		},
+		{"week", `{"date":"x"}`, `class="err"`},
+		{"week", `{"locales":"en--US"}`, `class="err"`},
+		{
 			"collate", `{"locale":"sv","words":"ö, z"}`,
 			`<li><b>1</b>z</li><li><b>2</b>ö</li>`,
 		},
@@ -151,6 +166,20 @@ func TestListPresets(t *testing.T) {
 		var b strings.Builder
 		test.RequireNoErr(t, listDemo.Render(s).Render(context.Background(), &b), p.Label)
 		test.RequireFalse(t, strings.Contains(b.String(), `class="err"`), p.Label)
+	}
+}
+
+// TestWeekPresets ensures that each of WeekPresets renders without errors
+// on each of WeekDates.
+func TestWeekPresets(t *testing.T) {
+	for _, p := range WeekPresets {
+		for _, d := range WeekDates {
+			s := State{"locales": p.Locales, "date": d}
+			var b strings.Builder
+			err := weekDemo.Render(s).Render(context.Background(), &b)
+			test.RequireNoErr(t, err, p.Label)
+			test.RequireFalse(t, strings.Contains(b.String(), `class="err"`), p.Label, d)
+		}
 	}
 }
 

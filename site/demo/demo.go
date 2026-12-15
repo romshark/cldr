@@ -52,6 +52,7 @@ var demos = []Demo{
 	currencyDemo,
 	dateDemo,
 	dateSkeletonDemo,
+	weekDemo,
 	unitDemo,
 	unitPluralDemo,
 	preferDemo,

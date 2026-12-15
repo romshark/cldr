@@ -215,6 +215,11 @@ table.kv { border-top: 1px solid var(--rule); }
 .grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; padding: 0 16px 16px; }
 .grid span { display: grid; place-items: center; height: 34px; background: var(--c); color: var(--f); font-size: 14px; font-variant-numeric: tabular-nums; }
 
+/* Weeks. Each .we is a weekend day. */
+.week { list-style: none; display: flex; gap: 3px; margin: 0; padding: 0; }
+.week li { flex: none; min-width: 2.4em; padding: 2px 6px 3px; border: 1px solid var(--rule); text-align: center; white-space: nowrap; }
+.week li.we { background: var(--tint); border-color: var(--brick); color: var(--brick); }
+
 /* Collation */
 .slope { display: grid; grid-template-columns: minmax(0, 1fr) minmax(48px, 140px) minmax(0, 1fr); padding: 0 16px 16px; border-top: 1px solid var(--rule); }
 .slope .subhead { border: 0; padding: 14px 0 10px; display: flex; flex-wrap: wrap; gap: 4px 8px; }
@@ -290,6 +295,10 @@ table.conversions td { font-variant-numeric: tabular-nums; }
 	.rows.stack tbody th, .rows.stack td { padding: 2px 14px; border: 0; }
 	.rows.stack td { display: flex; justify-content: space-between; gap: 12px; text-align: end; }
 	.rows.stack td::before { content: attr(data-l); flex: none; color: var(--mute); font-size: 14px; }
+	/* The days take the full width under their label. */
+	.rows.stack td.days { flex-wrap: wrap; gap: 4px; }
+	.rows.stack .week { flex: 1 0 100%; }
+	.rows.stack .week li { flex: 1 0 auto; padding-inline: 2px; }
 	table.rows td.res { font-size: 18px; white-space: normal; }
 	/* The countries take the full width under their subregion. */
 	table.regions thead { display: none; }

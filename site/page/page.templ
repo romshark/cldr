@@ -67,6 +67,13 @@ templ dateTimeInput(key, value string, seconds bool) {
 	@neo.TextInputAttrs(dateTimeOpts(value, seconds), templ.Attributes{"data-k": key})
 }
 
+templ dateInput(key, value string) {
+	@neo.TextInputAttrs(neo.TextInputOpts{
+		Type:  neo.Set(neo.TextInputType("date")),
+		Value: neo.Set(value),
+	}, templ.Attributes{"data-k": key})
+}
+
 templ localeInput(key, value string) {
 	@neo.TextInputAttrs(neo.TextInputOpts{
 		Value:       neo.Set(value),
@@ -267,7 +274,7 @@ templ Page(d Data) {
 			<title>cldr for Go</title>
 			<meta
 				name="description"
-				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, units and their conversion, ordinals, numbers in words, names, quotation marks, lists and collation, demonstrated live."
+				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, weeks, units and their conversion, ordinals, numbers in words, names, quotation marks, lists and collation, demonstrated live."
 			/>
 			<link
 				rel="icon"
@@ -686,6 +693,7 @@ templ dateSection() {
 	@section(sectionInfo{ID: "dates", Title: "Dates & Times", Pkg: "datetime"}) {
 		@datePart()
 		@dateSkeletonPart()
+		@weekPart()
 	}
 }
 
@@ -746,6 +754,40 @@ templ dateSkeletonPart() {
 		@presets("Skeletons") {
 			for _, p := range demo.DateSkeletonPresets {
 				@presetButton(preset("skeleton", p), p)
+			}
+		}
+	}
+}
+
+templ weekPart() {
+	{{ s := defaults("week") }}
+	@part("dates-weeks", "week", "Weeks") {
+		<p>
+			<code>datetime.FirstDayOf</code>, <code>datetime.MinDaysOf</code> and
+			<code>datetime.IsWeekend</code> return the week data of the region of a locale.
+			<code>datetime.WeekOf</code> numbers weeks by it, so January 1, 2027 is in
+			week 1 in the US and in week 53 of 2026 in Germany. The keyword fw sets the
+			first day.
+		</p>
+		<div class="pair">
+			@field("Date") {
+				@dateInput("date", s["date"])
+			}
+			@field("First day, fw") {
+				@selectInput("fw", s["fw"], options(demo.FirstDays, "Default"))
+			}
+		</div>
+		@field("Locales") {
+			@tagsInput("locales", s["locales"], true)
+		}
+		@presets("Dates") {
+			for _, d := range demo.WeekDates {
+				@presetButton(preset("date", d), d)
+			}
+		}
+		@presets("Try") {
+			for _, p := range demo.WeekPresets {
+				@presetText(preset("locales", p.Locales), p.Label)
 			}
 		}
 	}
