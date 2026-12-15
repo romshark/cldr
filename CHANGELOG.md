@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-15
+
+List formatting and week data.
+
 ### Added
 
 - Add the package `list`, whose `list.And`, `list.Or` and `list.Unit` join items by the list patterns of CLDR, such as Anna, Ben, and Carl in en, in the widths `list.Wide`, `list.Short` and `list.Narrow`. As in ICU, Spanish y and o become e and u before /i/ and /o/ sounds, as in Pedro e Inés, and Hebrew ו takes a hyphen before items that don't start with a Hebrew letter. `list.Format.Append` doesn't allocate, and the package takes about 17 KB of a binary.
@@ -71,7 +75,8 @@ First release, with locale data generated from CLDR 49.
 
 - Add the packages `collate`, `currency`, `datetime`, `display`, `locale`, `number`, `ordinal`, `plural` and `unit`, generated from CLDR 49.
 
-[Unreleased]: https://github.com/romshark/cldr/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/romshark/cldr/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/romshark/cldr/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/romshark/cldr/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/romshark/cldr/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/romshark/cldr/compare/v0.1.0...v0.2.0
