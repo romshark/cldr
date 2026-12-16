@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16
+
+Relative times and more skeleton fields.
+
 ### Added
 
 - Add the quarters Q and q, the weeks w, W and Y, the day of the year D, the weekday of the month F, the day period b and the ISO 8601 zones Z, X and x to the formats of `datetime.Skeleton`, as ICU does, such as 4. Quartal 2026 for yQQQQ in de and 12:00 noon for hmb in en. Weeks follow the week data of `datetime.WeekOf`. These skeletons used to fail with `datetime.ErrUnsupported`. They add about 49 KB to binaries that call `datetime.Skeleton` and under 1 KB to others.
@@ -80,7 +84,8 @@ First release, with locale data generated from CLDR 49.
 
 - Add the packages `collate`, `currency`, `datetime`, `display`, `locale`, `number`, `ordinal`, `plural` and `unit`, generated from CLDR 49.
 
-[Unreleased]: https://github.com/romshark/cldr/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/romshark/cldr/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/romshark/cldr/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/romshark/cldr/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/romshark/cldr/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/romshark/cldr/compare/v0.2.0...v0.3.0
