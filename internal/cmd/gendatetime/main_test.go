@@ -479,17 +479,17 @@ func TestLocaleDataNames(t *testing.T) {
 // and Time of package datetime support and fails on the others.
 func TestCheckPattern(t *testing.T) {
 	const supported = "G GGGG GGGGG y yy yyyy yyyyyyyyy M MM MMM MMMM MMMMM " +
-		"L LL LLL LLLL LLLLL d dd E EEE EEEE EEEEE EEEEEE eee eeeeee ccc cccccc " +
-		"a aaaa aaaaa B BBBB BBBBB h hh H HH K KK k kk m mm s ss " +
+		"L LL LLL LLLL LLLLL d dd D DDD F E EEE EEEE EEEEE EEEEEE eee eeeeee " +
+		"ccc cccccc a aaaa aaaaa B BBBB BBBBB h hh H HH K KK k kk m mm s ss " +
 		"S SSS SSSSSSSSS z zzzz Z ZZZZ ZZZZZ O OOOO v vvvv X XXXXX x xxxxx"
 	for s := range strings.FieldsSeq(supported) {
 		_, err := checkPattern(s)
 		test.RequireNoErr(t, err, s)
 	}
 	// Only the formats of skeletons may have quarters, weeks and b.
-	const unsupported = "GGGGGG yyyyyyyyyy MMMMMM LLLLLL ddd EEEEEEE e ee c cc " +
-		"aaaaaa b BBBBBB hhh SSSSSSSSSS zzzzz ZZZZZZ OO vv XXXXXX Y u U r Q q w W " +
-		"D F g V A C"
+	const unsupported = "GGGGGG yyyyyyyyyy MMMMMM LLLLLL ddd DDDD FF EEEEEEE e ee " +
+		"c cc aaaaaa b BBBBBB hhh SSSSSSSSSS zzzzz ZZZZZZ OO vv XXXXXX Y u U r " +
+		"Q q w W g V A C"
 	for s := range strings.FieldsSeq(unsupported) {
 		_, err := checkPattern("'x' " + s)
 		test.RequireErrContains(t, err, "unsupported: field "+s)

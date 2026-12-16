@@ -45,14 +45,14 @@ func TestFirstRow(t *testing.T) {
 // formats.
 func TestSupported(t *testing.T) {
 	for s := range strings.FieldsSeq("G GGGGG y yyyyyyyyy Y YY YYYYYYYYY Q QQQQQ " +
-		"q qqqqq MMMMM LLLLL w ww W WW d dd E EEEEEE eee eeeeee ccc cccccc " +
+		"q qqqqq MMMMM LLLLL w ww W WW d dd D DDD F E EEEEEE eee eeeeee ccc cccccc " +
 		"a aaaaa b bbbbb B BBBBB h hh H HH K KK k kk m mm s ss S SSSSSSSSS " +
 		"z zzzz Z ZZZZZ O OOOO v vvvv X XXXXX x xxxxx") {
 		test.RequireTrue(t, Supported(s[0], len(s)), s)
 	}
 	for s := range strings.FieldsSeq("GGGGGG yyyyyyyyyy YYYYYYYYYY QQQQQQ qqqqqq " +
-		"MMMMMM www WWW ddd EEEEEEE e ee c cc bbbbbb hhh SSSSSSSSSS zzzzz " +
-		"ZZZZZZ OO vv XXXXXX xxxxxx u U r D F g V A j J C") {
+		"MMMMMM www WWW ddd DDDD FF EEEEEEE e ee c cc bbbbbb hhh SSSSSSSSSS " +
+		"zzzzz ZZZZZZ OO vv XXXXXX xxxxxx u U r g V A j J C") {
 		test.RequireFalse(t, Supported(s[0], len(s)), s)
 	}
 }

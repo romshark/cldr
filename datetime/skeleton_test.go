@@ -177,6 +177,27 @@ func TestSkeletonWeeks(t *testing.T) {
 	f(t, "en", -123, time.January, 3, "-123 -23 -0123 1 01 1")
 }
 
+// TestSkeletonDays ensures that the formats of [Skeleton] write the day of the year
+// and the weekday of the month as ICU does.
+func TestSkeletonDays(t *testing.T) {
+	f := func(t *testing.T, tag string, y int, m time.Month, d int, expect string) {
+		t.Helper()
+		format, err := Skeleton(locale.MustParse(tag), "D")
+		test.RequireNoErr(t, err)
+		format.pattern = "D DD DDD F"
+		tm := time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
+		test.RequireEqual(t, expect, format.Format(tm), "%s %v", tag, tm)
+	}
+
+	f(t, "en", 2027, time.January, 4, "4 04 004 1")
+	f(t, "en", 2026, time.February, 8, "39 39 039 2")
+	f(t, "en", 2026, time.March, 28, "87 87 087 4")
+	f(t, "en", 2026, time.March, 29, "88 88 088 5")
+	f(t, "en", 2026, time.December, 31, "365 365 365 5")
+	f(t, "en", 2028, time.December, 31, "366 366 366 5")
+	f(t, "ar-EG", 2026, time.March, 28, "٨٧ ٨٧ ٠٨٧ ٤")
+}
+
 // TestSkeletonMonthNumerals ensures that [Skeleton] formats write numeric months
 // in digits where [Date] formats of haw write Roman numerals.
 func TestSkeletonMonthNumerals(t *testing.T) {
@@ -207,12 +228,19 @@ var skeletonErrs = [...]struct {
 		`datetime: skeleton "yMMMi": invalid skeleton: unknown field i`,
 	},
 	{"en", "Cm", ErrUnsupported, `datetime: skeleton "Cm": unsupported field C`},
-	{"en", "yD", ErrUnsupported, `datetime: skeleton "yD": unsupported field D`},
-	{"en", "MEF", ErrUnsupported, `datetime: skeleton "MEF": unsupported field F`},
 	// Fields of the pattern of the locale, which [ValidateSkeleton] accepts.
 	{
 		"en", "Mde", ErrUnsupported,
 		`datetime: skeleton "Mde": unsupported field e in pattern "e, M/d"`,
+	},
+	{
+		"en", "yg", ErrUnsupported,
+		`datetime: skeleton "yg": unsupported field g in pattern "y ('day': g)"`,
+	},
+	// TR35 defines F only.
+	{
+		"en", "FF", ErrUnsupported,
+		`datetime: skeleton "FF": unsupported field FF in pattern "FF"`,
 	},
 	{
 		"en", "hmV", ErrUnsupported,
@@ -416,7 +444,7 @@ func BenchmarkSkeleton(b *testing.B) {
 
 // BenchmarkSkeletonValidityError measures [SkeletonValidityError].
 func BenchmarkSkeletonValidityError(b *testing.B) {
-	for _, s := range [...]string{"yMMMd", "GyMMMEdhmsSSSvvvv", "yMMMi", "yD"} {
+	for _, s := range [...]string{"yMMMd", "GyMMMEdhmsSSSvvvv", "yMMMi", "Cm"} {
 		b.Run("skeleton="+s, func(b *testing.B) {
 			for b.Loop() {
 				_ = SkeletonValidityError(s)

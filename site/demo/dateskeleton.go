@@ -23,7 +23,7 @@ var dateSkeletonDemo = Demo{
 // DateSkeletonPresets each show a skeleton feature.
 var DateSkeletonPresets = []string{
 	"yMMMEdjm", "yMMMd", "MMMMEEEEd", "yMd", "jm", "Hms", "jmz", "jmv", "Bhm",
-	"GGGGy", "LLLL", "jmmssSSS", "yQQQQ", "jmX", "yD",
+	"GGGGy", "LLLL", "jmmssSSS", "yQQQQ", "jmX", "yD", "jmV",
 }
 
 type dateSkeletonView struct {

@@ -738,8 +738,8 @@ templ dateSkeletonPart() {
 	@part("dates-skeletons", "dateskeleton", "Skeletons") {
 		<p>
 			<code>datetime.Skeleton</code> picks the pattern that ICU picks for a skeleton
-			such as yMMMEdjm. Fields the package lacks, such as the day of the year D,
-			fail with an error.
+			such as yMMMEdjm. Fields the package lacks, such as the zone field V, fail
+			with an error.
 		</p>
 		@field("Locale") {
 			@localeInput("locale", s["locale"])

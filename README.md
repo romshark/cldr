@@ -195,7 +195,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 - x/text puts the currency symbol first in every locale, as in € 1.234,50 in German.
 - cldr names currencies only in amounts, such as 5.00 euros by `unit.Skeleton`, and not alone.
 - x/text writes numbers in the digits of nu, as in en-u-nu-arab, but ignores native, as in hi-u-nu-native, and hanidec.
-- cldr fails on skeletons with fields it can't format, such as the day of the year D and the zone field V.
+- cldr fails on skeletons with fields it can't format, such as the zone field V and the modified Julian day g.
 - go-playground names a time zone by its abbreviation in Go, so it writes Eastern Standard Time for EST in New York, but CET in Berlin and UTC in every locale.
 - cldr names time zones only with the package datetime/zonenames, which takes about 3 MB, and only in the fields z and v.
 

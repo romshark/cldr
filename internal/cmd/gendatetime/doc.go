@@ -107,7 +107,7 @@
 // doesn't support:
 //
 //   - fields of the date and time formats that package datetime doesn't support,
-//     such as D, or that only the formats of skeletons may have, those of quarters,
+//     such as V, or that only the formats of skeletons may have, those of quarters,
 //     weeks and b. Available formats may have them, and Skeleton of package
 //     datetime fails on those that it doesn't support.
 //   - [numbering systems] other than romanlow for months, and those whose digits

@@ -195,6 +195,10 @@ func Supported(c byte, n int) bool {
 		return 3 <= n && n <= 6
 	case 'w', 'W', 'd', 'h', 'H', 'K', 'k', 'm', 's':
 		return n <= 2
+	case 'D':
+		return n <= 3
+	case 'F':
+		return n == 1
 	case 'z':
 		return n <= 4
 	case 'v', 'O':

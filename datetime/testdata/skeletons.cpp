@@ -32,8 +32,8 @@ static const char* const locales[] = {
     "zu",
 };
 
-// Each width of each supported field, alone and combined, and fields that
-// package datetime doesn't support, D in the skeleton and V in the pattern.
+// Each width of each supported field, alone and combined, and fields and widths
+// that package datetime doesn't support, such as g, V and DDDD.
 static const char* const skeletons[] = {
     "y", "yy", "yyyy", "yM", "yMd", "yMEd", "yMMM", "yMMMd", "yMMMEd", "yMMMM",
     "yMMMMd", "yMMMMEEEEd", "yyMd", "yyMMMd", "yyyyMMdd", "yd", "Y", "YY", "YYYY",
@@ -47,8 +47,9 @@ static const char* const skeletons[] = {
     "EHm", "ms", "mSSS", "hmsSSS", "HmsS", "jmv", "jmvvvv", "jmz", "jmzzzz", "jmZ",
     "jmZZZZ", "jmZZZZZ", "jmO", "jmOOOO", "jmX", "jmXX", "jmXXX", "jmXXXX",
     "jmXXXXX", "jmx", "jmxx", "jmxxx", "jmxxxx", "jmxxxxx", "yMdjm", "yMMMdjm",
-    "yMMMMdjms", "yMMMMEEEEdjmz", "yMMMEdHmsSS", "GyMMMEdhm", "yQQQQEdjmbXXX", "yD",
-    "jmV",
+    "yMMMMdjms", "yMMMMEEEEdjmz", "yMMMEdHmsSS", "GyMMMEdhm", "yQQQQEdjmbXXX", "D",
+    "DD", "DDD", "yD", "yDDD", "F", "EF", "Fd", "MEF", "yMMMEF", "DDDD", "FF",
+    "yg", "jmV",
 };
 
 // An afternoon at an offset with minutes, the first hour of a day, noon,

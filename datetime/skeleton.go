@@ -68,13 +68,13 @@ var (
 //	f.Format(t) // 5. Dez. 2026, 15:04
 //
 // Its errors wrap [ErrSyntax] for invalid skeletons, and [ErrUnsupported]
-// for the [hour field] C and for fields of s or of the format that package
-// datetime doesn't support, such as the [day of the year] D and the [time zone] V.
+// for the [hour field] C and for fields of the format that package datetime
+// doesn't support, such as the [time zone] V and the [modified Julian day] g.
 //
 // [skeleton]: https://www.unicode.org/reports/tr35/tr35-dates.html#Matching_Skeletons
 // [hour field]: https://www.unicode.org/reports/tr35/tr35-dates.html#Mapping_Requested_Time_Skeletons_To_Patterns
-// [day of the year]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-day
 // [time zone]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-zone
+// [modified Julian day]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-day
 func Skeleton(tag locale.Tag, s string) (Format, error) {
 	if err := SkeletonValidityError(s); !err.IsZero() {
 		return Format{}, err
@@ -121,7 +121,7 @@ func ValidateSkeleton(s string) error {
 // It returns the zero [SkeletonError] if s is valid:
 //
 //	if err := datetime.SkeletonValidityError(s); !err.IsZero() {
-//		fmt.Println(err) // datetime: skeleton "yD": unsupported field D
+//		fmt.Println(err) // datetime: skeleton "y-M": invalid skeleton: '-'
 //	}
 //
 // Don't return it as an error without checking [SkeletonError.IsZero],
@@ -140,7 +140,7 @@ func SkeletonValidityError(s string) SkeletonError {
 		for j < len(s) && s[j] == c {
 			j++
 		}
-		switch row, ok := skeleton.RowOf(c, j-i); {
+		switch _, ok := skeleton.RowOf(c, j-i); {
 		case c == 'j' || c == 'J':
 		case !isLetter(c):
 			_, n := utf8.DecodeRuneInString(s[i:])
@@ -149,8 +149,6 @@ func SkeletonValidityError(s string) SkeletonError {
 			return SkeletonError{s, ErrUnsupported, s[i : i+1], ""}
 		case !ok:
 			return SkeletonError{s, errUnknownField, s[i:j], ""}
-		case unsupportedFields&(1<<row.Field) != 0:
-			return SkeletonError{s, ErrUnsupported, s[i : i+1], ""}
 		}
 		i = j
 	}
@@ -190,10 +188,6 @@ func (e SkeletonError) Error() string {
 // Unlike errors.Is(e, ErrUnsupported), errors.Is(e.Unwrap(), ErrUnsupported)
 // doesn't allocate.
 func (e SkeletonError) Unwrap() error { return e.err }
-
-// unsupportedFields holds the fields that package datetime writes
-// with no letter, such as days of the year.
-const unsupportedFields = 1<<skeleton.DayOfYear | 1<<skeleton.DayOfWeekInMonth
 
 // unsupportedField returns the first field of pattern p that package datetime
 // doesn't support, if any.

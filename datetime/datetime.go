@@ -427,7 +427,7 @@ func (f *Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 }
 
 // appendSkeletonField is appendField for the fields that only the formats
-// of [Skeleton] have in CLDR, those of quarters, weeks, b and ISO 8601 zones.
+// of [Skeleton] have in CLDR, such as quarters and weeks.
 func (f *Format) appendSkeletonField(dst []byte, v *values, c byte, n int) []byte {
 	l := f.l
 	switch c {
@@ -456,6 +456,11 @@ func (f *Format) appendSkeletonField(dst []byte, v *values, c byte, n int) []byt
 	case 'W':
 		w := weekOfMonth(v.t, time.Weekday(f.tag.firstDay), int(f.tag.minDays))
 		return l.appendInt(dst, w, n)
+	case 'D':
+		return l.appendInt(dst, v.t.YearDay(), n)
+	case 'F':
+		v.date()
+		return l.appendInt(dst, (v.day-1)/7+1, n)
 	case 'b':
 		v.clock()
 		if f.isNoon(v) {
