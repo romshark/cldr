@@ -274,7 +274,7 @@ templ Page(d Data) {
 			<title>cldr for Go</title>
 			<meta
 				name="description"
-				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, weeks, units and their conversion, ordinals, numbers in words, names, quotation marks, lists and collation, demonstrated live."
+				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, weeks, relative times, units and their conversion, ordinals, numbers in words, names, quotation marks, lists and collation, demonstrated live."
 			/>
 			<link
 				rel="icon"
@@ -336,6 +336,7 @@ templ Page(d Data) {
 							<a href="#numbers">Numbers</a>
 							<a href="#currencies">Currencies</a>
 							<a href="#dates">Dates</a>
+							<a href="#relative">Relative</a>
 							<a href="#units">Units</a>
 							<a href="#conversion">Conversion</a>
 							<a href="#ordinals">Ordinals</a>
@@ -361,6 +362,7 @@ templ Page(d Data) {
 				@numberSection()
 				@currencySection()
 				@dateSection()
+				@relTimeSection()
 				@unitSection()
 				@convertSection()
 				@ordinalSection()
@@ -790,6 +792,48 @@ templ weekPart() {
 				@presetText(preset("locales", p.Locales), p.Label)
 			}
 		}
+	}
+}
+
+templ relTimeSection() {
+	{{ s := defaults("reltime") }}
+	@section(sectionInfo{ID: "relative", Demo: "reltime", Title: "Relative Times", Pkg: "reltime"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					<code>reltime.Long</code>, <code>reltime.Short</code> and
+					<code>reltime.Narrow</code> format times relative to now, such as 3 days ago.
+					As in ICU, <code>Format.Format</code> writes the phrases of a locale, such as
+					yesterday and <span lang="de">übermorgen</span>, and
+					<code>Format.FormatNumeric</code> always writes the number.
+				</p>
+				<div class="pair">
+					@field("Offset") {
+						@numberInput("offset", s["offset"], 1, 0.1)
+					}
+					@field("Unit") {
+						@selectInput("unit", s["unit"], options(demo.RelTimeUnits, ""))
+					}
+				</div>
+				@field("Method") {
+					@segmented("method", s["method"], "Method", []option{{"Format", "Format"}, {"FormatNumeric", "FormatNumeric"}})
+				}
+				@field("Locales") {
+					@tagsInput("locales", s["locales"], true)
+				}
+				@presets("Offsets") {
+					for _, o := range demo.RelTimeOffsets {
+						@presetButton(preset("offset", o), o)
+					}
+				}
+				@presets("Try") {
+					for _, p := range demo.RelTimePresets {
+						@presetText(preset("offset", p.Offset, "unit", p.Unit, "locales", p.Locales), p.Label)
+					}
+				}
+			}
+			@out("reltime")
+		</div>
 	}
 }
 

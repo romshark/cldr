@@ -53,6 +53,7 @@ var demos = []Demo{
 	dateDemo,
 	dateSkeletonDemo,
 	weekDemo,
+	relTimeDemo,
 	unitDemo,
 	unitPluralDemo,
 	preferDemo,

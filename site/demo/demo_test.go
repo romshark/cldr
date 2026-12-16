@@ -149,6 +149,20 @@ func TestRenderJSON(t *testing.T) {
 		{"week", `{"date":"x"}`, `class="err"`},
 		{"week", `{"locales":"en--US"}`, `class="err"`},
 		{
+			"reltime", `{"locales":"de","offset":"2","unit":"day"}`,
+			`reltime.Long(tag, reltime.Day).Format(2)<span class="ret"> // übermorgen`,
+		},
+		{
+			"reltime", `{"locales":"de","offset":"2","method":"FormatNumeric"}`,
+			`<span lang="de" dir="ltr">in 2 Tagen</span>`,
+		},
+		{"reltime", `{"locales":"en","offset":"-1.5","unit":"hour"}`, ">1.5 hours ago<"},
+		{"reltime", `{"locales":"en","offset":"3","unit":"month"}`, ">in 3mo<"},
+		{"reltime", `{"offset":"x"}`, `class="err"`},
+		{"reltime", `{"unit":"days"}`, `class="err"`},
+		{"reltime", `{"method":"Numeric"}`, `class="err"`},
+		{"reltime", `{"locales":"en--US"}`, `class="err"`},
+		{
 			"collate", `{"locale":"sv","words":"ö, z"}`,
 			`<li><b>1</b>z</li><li><b>2</b>ö</li>`,
 		},
@@ -168,6 +182,22 @@ func TestListPresets(t *testing.T) {
 		var b strings.Builder
 		test.RequireNoErr(t, listDemo.Render(s).Render(context.Background(), &b), p.Label)
 		test.RequireFalse(t, strings.Contains(b.String(), `class="err"`), p.Label)
+	}
+}
+
+// TestRelTimePresets ensures that each of RelTimePresets renders without errors
+// with each method.
+func TestRelTimePresets(t *testing.T) {
+	for _, p := range RelTimePresets {
+		for _, m := range []string{"Format", "FormatNumeric"} {
+			s := State{
+				"offset": p.Offset, "unit": p.Unit, "method": m, "locales": p.Locales,
+			}
+			var b strings.Builder
+			err := relTimeDemo.Render(s).Render(context.Background(), &b)
+			test.RequireNoErr(t, err, p.Label)
+			test.RequireFalse(t, strings.Contains(b.String(), `class="err"`), p.Label, m)
+		}
 	}
 }
 
