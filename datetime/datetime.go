@@ -2,6 +2,7 @@ package datetime
 
 import (
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -29,8 +30,15 @@ const (
 type Format struct {
 	pattern string
 	l       *localeData
+	tag     formatTag
+}
+
+// formatTag holds what a [Format] takes from its tag besides the locale data.
+type formatTag struct {
 	// The index of the tag in [localeIDs] and its region, for [zonehook.Name].
 	id, region uint16
+	// The first day of the week and the days that week 1 needs, for w, W and Y.
+	firstDay, minDays uint8
 }
 
 // localeData is a locale in the tables of datetime_gen.go.
@@ -60,14 +68,21 @@ type localeData struct {
 	monthNumerals      uint16       // Roman numerals for numeric months, as in haw.
 	zone               uint16       // Index in [zones].
 	utc                uint16       // The long and short UTC names, each empty if none.
-	zero               rune         // Digit 0, then 1 to 9 in Unicode, or 〇 of [hanidec].
+	zero               rune         // Digit 0, followed by 1 to 9, or 〇 of [hanidec].
 	// The default, native, traditional and finance numbering systems,
 	// as indexes in [numberingSystems].
 	systems [4]uint8
 }
 
-// numberingSystem is a [numbering system]. Algorithmic ones, such as roman,
-// have the digits of latn.
+// skeletonLocale holds the names of a locale that only the formats of [Skeleton]
+// write, in the order of [locales].
+type skeletonLocale struct {
+	quarters [2][3]uint16 // Format and stand-alone, by width.
+	noon     uint16       // The names of noon for b, by width, each empty if none.
+}
+
+// numberingSystem is a [numbering system].
+// Algorithmic ones, such as roman, have the digits of latn.
 //
 // [numbering system]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems
 type numberingSystem struct {
@@ -86,6 +101,12 @@ const (
 
 // width returns the width of names for a field of n letters, such as wide for MMMM.
 func width(n int) int { return max(n-3, abbreviated) }
+
+// amPM returns AM or PM for hour as an index for [name],
+// in the width of a field of n letters.
+func (l *localeData) amPM(hour, n int) uint16 {
+	return l.dayPeriods[width(n)] + uint16(hour/12)
+}
 
 // zone is a [localized GMT format], such as GMT+01:00, split around the offset.
 //
@@ -111,8 +132,7 @@ func Date(tag locale.Tag, length Length) Format {
 	return Format{
 		pattern: pattern(l.date[length]),
 		l:       l.withDigits(l.numberingSystem(tag.Keyword("nu"))),
-		id:      id,
-		region:  zonehook.Region(tag.Region()),
+		tag:     formatTag{id: id, region: zonehook.Region(tag.Region())},
 	}
 }
 
@@ -135,8 +155,7 @@ func Time(tag locale.Tag, length Length) Format {
 	return Format{
 		pattern: pattern(p),
 		l:       l.withDigits(l.numberingSystem(tag.Keyword("nu"))),
-		id:      id,
-		region:  zonehook.Region(tag.Region()),
+		tag:     formatTag{id: id, region: zonehook.Region(tag.Region())},
 	}
 }
 
@@ -308,7 +327,7 @@ func (v *values) clock() {
 // appendField appends the field of the letter c repeated n times, such as MMMM.
 // gendatetime and [Skeleton] reject patterns with other fields,
 // and gendatetime ensures that locales have the names of all fields.
-func (f Format) appendField(dst []byte, v *values, c byte, n int) []byte {
+func (f *Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 	l := f.l
 	switch c {
 	case 'G':
@@ -346,18 +365,12 @@ func (f Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 		return append(dst, name(l.weekdays[standAlone(c)][width(n)]+w)...)
 	case 'a':
 		v.clock()
-		p := l.dayPeriods[width(n)]
-		if v.hour >= 12 {
-			p++
-		}
-		return append(dst, name(p)...)
+		return append(dst, name(l.amPM(v.hour, n))...)
 	case 'B':
 		v.clock()
 		h := uint16(v.hour)
-		// As in ICU, noon is 12:00:00, ignoring the minutes and seconds that
-		// the pattern lacks. Locales without a name for noon use that of hour 12.
-		if h == 12 && (v.minute == 0 || !hasField(f.pattern, 'm')) &&
-			(v.second == 0 || !hasField(f.pattern, 's')) {
+		// Locales without a name for noon use that of hour 12.
+		if f.isNoon(v) {
 			h = 24
 		}
 		return append(dst, name(l.flexibleDayPeriods[width(n)]+h)...)
@@ -393,7 +406,7 @@ func (f Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 		return l.appendGMT(dst, offset, n < 4)
 	case 'z', 'v':
 		if zonehook.Name != nil {
-			if p, a0, a1 := zonehook.Name(f.id, f.region, v.t, c, n); p != "" {
+			if p, a0, a1 := zonehook.Name(f.tag.id, f.tag.region, v.t, c, n); p != "" {
 				return appendPattern(dst, p, a0, a1)
 			}
 		}
@@ -409,6 +422,64 @@ func (f Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 			}
 		}
 		return l.appendGMT(dst, offset, n < 4)
+	}
+	return f.appendSkeletonField(dst, v, c, n)
+}
+
+// appendSkeletonField is appendField for the fields that only the formats
+// of [Skeleton] have in CLDR, those of quarters, weeks, b and ISO 8601 zones.
+func (f *Format) appendSkeletonField(dst []byte, v *values, c byte, n int) []byte {
+	l := f.l
+	switch c {
+	case 'Y':
+		y, _ := f.week(v.t)
+		// ICU writes the minus sign of the locale.
+		if y < 0 {
+			dst = append(dst, '-')
+			y = -y
+		}
+		if n == 2 {
+			y %= 100
+		}
+		return l.appendInt(dst, y, n)
+	case 'Q', 'q':
+		v.date()
+		q := uint16(v.month-1) / 3
+		if n >= 3 {
+			s := f.skeletonLocale()
+			return append(dst, name(s.quarters[standAlone(c)][width(n)]+q)...)
+		}
+		return l.appendInt(dst, int(q)+1, n)
+	case 'w':
+		_, w := f.week(v.t)
+		return l.appendInt(dst, w, n)
+	case 'W':
+		w := weekOfMonth(v.t, time.Weekday(f.tag.firstDay), int(f.tag.minDays))
+		return l.appendInt(dst, w, n)
+	case 'b':
+		v.clock()
+		if f.isNoon(v) {
+			if s := f.skeletonLocale(); s.noon != 0 {
+				if noon := name(s.noon + uint16(width(n))); noon != "" {
+					return append(dst, noon...)
+				}
+			}
+		}
+		return append(dst, name(l.amPM(v.hour, n))...)
+	case 'Z':
+		_, offset := v.t.Zone()
+		switch n {
+		case 4:
+			return l.appendGMT(dst, offset, false)
+		case 5:
+			return isoFormat{extended: true, utc: true, seconds: true}.append(dst, offset)
+		}
+		return isoFormat{seconds: true}.append(dst, offset)
+	case 'X', 'x':
+		_, offset := v.t.Zone()
+		return isoFormat{
+			extended: n == 3 || n == 5, utc: c == 'X', short: n == 1, seconds: n >= 4,
+		}.append(dst, offset)
 	}
 	return dst
 }
@@ -429,12 +500,30 @@ func appendPattern(dst []byte, p, a0, a1 string) []byte {
 	}
 }
 
-// standAlone returns 1 for L and c, whose names stand alone, or else 0.
+// standAlone returns 1 for L, c and q, whose names stand alone, or else 0.
 func standAlone(c byte) int {
-	if c == 'L' || c == 'c' {
+	if c == 'L' || c == 'c' || c == 'q' {
 		return 1
 	}
 	return 0
+}
+
+// skeletonLocale returns the names of the locale of f that only formats
+// of [Skeleton] write.
+func (f *Format) skeletonLocale() *skeletonLocale {
+	return &skeletonItems.locales[localesByID[f.tag.id]]
+}
+
+// week returns the week of the year of t and its year by the week data of f.
+func (f *Format) week(t time.Time) (year, week int) {
+	return weekNumber(t, time.Weekday(f.tag.firstDay), int(f.tag.minDays))
+}
+
+// isNoon reports whether v is noon for b and B. As in ICU, that is 12:00:00,
+// ignoring the minutes and seconds that the pattern lacks.
+func (f *Format) isNoon(v *values) bool {
+	return v.hour == 12 && (v.minute == 0 || !hasField(f.pattern, 'm')) &&
+		(v.second == 0 || !hasField(f.pattern, 's'))
 }
 
 // hasField reports whether pattern p has a field of letter c.
@@ -463,9 +552,12 @@ type items struct {
 var (
 	nameItems    = items{names, nameOffsets, nameWraps}
 	patternItems = items{patterns, patternOffsets, patternWraps}
-	// skeletonItems holds the names and patterns that only [Skeleton] uses.
+	// skeletonItems holds the names, patterns and locales that only [Skeleton] uses.
 	// Skeleton sets it, so that the linker drops them from programs without it.
-	skeletonItems struct{ names, patterns items }
+	skeletonItems struct {
+		names, patterns items
+		locales         []skeletonLocale
+	}
 )
 
 // name returns name i of [names] or, from [firstSkeletonName] on,
@@ -579,4 +671,48 @@ func (l *localeData) appendGMT(dst []byte, offset int, short bool) []byte {
 	}
 	dst = append(dst, o.suffix...)
 	return append(dst, z.suffix...)
+}
+
+// isoFormat is an [ISO 8601 format] of offsets, which writes Latin digits
+// in every locale, as ICU does.
+//
+// [ISO 8601 format]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology
+type isoFormat struct {
+	extended bool // +01:30, or else +0130.
+	utc      bool // Z for UTC, or else +0000.
+	short    bool // +01 for whole hours.
+	seconds  bool // The seconds unless 0, or else truncated.
+}
+
+// append appends an offset in seconds east of UTC in format o.
+func (o isoFormat) append(dst []byte, offset int) []byte {
+	if !o.seconds {
+		offset = offset / 60 * 60
+	}
+	if o.utc && offset == 0 {
+		return append(dst, 'Z')
+	}
+	sign := byte('+')
+	if offset < 0 {
+		sign, offset = '-', -offset
+	}
+	fields := [...]int{offset / 3600, offset / 60 % 60, offset % 60}
+	last := 1
+	switch {
+	case fields[2] != 0:
+		last = 2
+	case o.short && fields[1] == 0:
+		last = 0
+	}
+	dst = append(dst, sign)
+	for i, n := range fields[:last+1] {
+		if i > 0 && o.extended {
+			dst = append(dst, ':')
+		}
+		if n < 10 {
+			dst = append(dst, '0')
+		}
+		dst = strconv.AppendInt(dst, int64(n), 10)
+	}
+	return dst
 }

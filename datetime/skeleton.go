@@ -36,6 +36,7 @@ func load() *[len(skeletons)]skeleton.Skeleton {
 		skeletonItems.patterns = items{
 			skeletonPatterns, skeletonPatternOffsets, skeletonPatternWraps,
 		}
+		skeletonItems.locales = skeletonLocales[:]
 		parsed = new([len(skeletons)]skeleton.Skeleton)
 		for i, s := range skeletons {
 			parsed[i] = skeleton.Parse(s)
@@ -68,13 +69,12 @@ var (
 //
 // Its errors wrap [ErrSyntax] for invalid skeletons, and [ErrUnsupported]
 // for the [hour field] C and for fields of s or of the format that package
-// datetime doesn't support, such as [weeks], [quarters] and the [day period] b.
+// datetime doesn't support, such as the [day of the year] D and the [time zone] V.
 //
 // [skeleton]: https://www.unicode.org/reports/tr35/tr35-dates.html#Matching_Skeletons
 // [hour field]: https://www.unicode.org/reports/tr35/tr35-dates.html#Mapping_Requested_Time_Skeletons_To_Patterns
-// [weeks]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-week
-// [quarters]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-quarter
-// [day period]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-period
+// [day of the year]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-day
+// [time zone]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-zone
 func Skeleton(tag locale.Tag, s string) (Format, error) {
 	if err := SkeletonValidityError(s); !err.IsZero() {
 		return Format{}, err
@@ -96,12 +96,18 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 		c.monthNumerals = 0
 		l = &c
 	}
-	return Format{p, l, id, zonehook.Region(tag.Region())}, nil
+	f := Format{p, l, formatTag{id: id, region: zonehook.Region(tag.Region())}}
+	// Quoted text may match too, which only costs the lookup.
+	if strings.ContainsAny(p, "wWY") {
+		first, minDays := weekRules(tag)
+		f.tag.firstDay, f.tag.minDays = uint8(first), uint8(minDays)
+	}
+	return f, nil
 }
 
 // ValidateSkeleton returns the error of [Skeleton] for s without making a format.
 // Skeleton can still fail with [ErrUnsupported] on a field of the pattern that
-// the locale selects, such as b in h:mm b, which en selects for hmb.
+// the locale selects, such as e in e, M/d, which en selects for Mde.
 //
 // To avoid allocating the error, use [SkeletonValidityError].
 func ValidateSkeleton(s string) error {
@@ -115,7 +121,7 @@ func ValidateSkeleton(s string) error {
 // It returns the zero [SkeletonError] if s is valid:
 //
 //	if err := datetime.SkeletonValidityError(s); !err.IsZero() {
-//		fmt.Println(err) // datetime: skeleton "yQQQ": unsupported field Q
+//		fmt.Println(err) // datetime: skeleton "yD": unsupported field D
 //	}
 //
 // Don't return it as an error without checking [SkeletonError.IsZero],
@@ -186,9 +192,8 @@ func (e SkeletonError) Error() string {
 func (e SkeletonError) Unwrap() error { return e.err }
 
 // unsupportedFields holds the fields that package datetime writes
-// with no letter, such as weeks.
-const unsupportedFields = 1<<skeleton.Quarter | 1<<skeleton.WeekOfYear |
-	1<<skeleton.WeekOfMonth | 1<<skeleton.DayOfYear | 1<<skeleton.DayOfWeekInMonth
+// with no letter, such as days of the year.
+const unsupportedFields = 1<<skeleton.DayOfYear | 1<<skeleton.DayOfWeekInMonth
 
 // unsupportedField returns the first field of pattern p that package datetime
 // doesn't support, if any.

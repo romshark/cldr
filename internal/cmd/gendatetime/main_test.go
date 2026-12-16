@@ -72,11 +72,13 @@ func root() ModelDates {
 	days := widths(weekdays[:], "Sun Mon Tue Wed Thu Fri Sat",
 		"Sunday Monday Tuesday Wednesday Thursday Friday Saturday",
 		"S M T W T F S", "Su Mo Tu We Th Fr Sa")
+	quarters := widths(quarterKeys[:], "Q1 Q2 Q3 Q4", "Q1 Q2 Q3 Q4", "1 2 3 4", "")
 	return ModelDates{
 		NumberingSystems: map[string]string{"default": "latn", "native": "latn"},
 		Decimals:         map[string]string{"latn": "."},
 		Months:           ModelContexts{Format: months, StandAlone: months},
 		Days:             ModelContexts{Format: days, StandAlone: days},
+		Quarters:         ModelContexts{Format: quarters, StandAlone: quarters},
 		DayPeriods:       widths([]string{"am", "pm"}, "AM PM", "AM PM", "a p", ""),
 		Eras:             widths([]string{"0", "1"}, "BC AD", "BC AD", "B A", ""),
 		DateFormats:      formats("EEEE, MMMM d, y", "MMMM d, y", "MMM d, y", "M/d/yy"),
@@ -163,13 +165,17 @@ func TestWrite(t *testing.T) {
 	var b bytes.Buffer
 	dates := map[string]ModelDates{
 		"und": root(),
-		// en inherits everything, and en-GB has a pattern and a name of its own.
+		// en inherits everything, and en-GB has a pattern and names of its own.
 		"en": {},
 		"en-GB": {
 			DateFormats: map[string]ModelPattern{"medium": {Value: "d MMM y"}},
 			Months: ModelContexts{Format: ModelWidths{
 				Abbreviated: map[string]string{"9": "Sept"},
 			}},
+			DayPeriods: ModelWidths{
+				Abbreviated: map[string]string{"noon": "noon"},
+				Narrow:      map[string]string{"noon": "n"},
+			},
 		},
 		"de-CH":   {GMTFormat: "GMT {0}"},
 		"sr-Latn": {UTC: []string{"", "UTC"}},
@@ -216,13 +222,19 @@ func TestWrite(t *testing.T) {
 	// After the empty name 0 come the names that the formats of und use,
 	// the abbreviated months of en-GB and the UTC names of sr-Latn, then those
 	// that only skeletons use. Skeletons and entries come once each, entry 0 first.
+	// en-GB has no wide name of noon.
 	for _, s := range [...]string{
 		"\"JanFebMarAprMayJunJulAugSepOctNovDec\" + // 1\n",
 		"\"Coordinated Universal TimeUTC\" + // 34\n",
 		"\"JanFebMarAprMayJunJulAugSeptOctNovDec\" + // 36\n",
 		"\"UTC\" // 48\n",
 		"\"JFMAMJJASOND\" + // 50\n",
-		"\"{1} 'at' {0}{1} 'at' {0}{1}, {0}{1}, {0}\" + // 89\n",
+		"\"Q1Q2Q3Q4\" + // 83\n",
+		"\"{1} 'at' {0}{1} 'at' {0}{1}, {0}{1}, {0}\" + // 97\n",
+		"\"noonn\" // 186\n",
+		"var skeletonLocales = [...]skeletonLocale{\n" +
+			"{quarters: [2][3]uint16{{83, 83, 87}, {83, 83, 87}}}, // de-CH\n",
+		"{quarters: [2][3]uint16{{83, 83, 87}, {83, 83, 87}}, noon: 186}, // en-GB\n",
 		"var nameOffsets = []uint16{\n0, 0,\n3,",
 		"var nameWraps = []uint16{}",
 		"var skeletonNameOffsets = []uint16{\n0,\n1,",
@@ -231,7 +243,7 @@ func TestWrite(t *testing.T) {
 		"const firstSkeletonPattern = 16\n",
 		"var hourCycleTimes = [...][4][4]uint16{\n" +
 			"{{9, 9, 9, 9}, {10, 10, 10, 10}, {11, 11, 11, 12}, {13, 13, 13, 14}},\n}",
-		"dateTime: 89, ",
+		"dateTime: 97, ",
 		"utc: 34, ",
 		"utc: 48, ",
 		"\"G\",\n",
@@ -285,6 +297,13 @@ func TestWriteErr(t *testing.T) {
 	bad = root()
 	bad.Days.Format.Short = nil
 	f(t, map[string]ModelDates{"und": bad}, "und: no weekdays sun")
+	bad = root()
+	bad.Quarters.StandAlone.Wide = names(quarterKeys[:], "Q1")
+	f(t, map[string]ModelDates{"und": bad}, "und: no quarters 2")
+	bad = root()
+	bad.TimeFormats["short"] = ModelPattern{Value: "h:mm b"}
+	f(t, map[string]ModelDates{"und": bad},
+		`und: short time format "h:mm b": unsupported: field b`)
 	bad = root()
 	delete(bad.DateTimeFormats, "medium")
 	f(t, map[string]ModelDates{"und": bad}, "und: no date-time formats medium")
@@ -456,19 +475,21 @@ func TestLocaleDataNames(t *testing.T) {
 	f(t, 'O', 4, nil)
 }
 
-// TestCheckPattern ensures that [checkPattern] accepts the fields that package
-// datetime supports and fails on the others.
+// TestCheckPattern ensures that [checkPattern] accepts the fields that Date
+// and Time of package datetime support and fails on the others.
 func TestCheckPattern(t *testing.T) {
 	const supported = "G GGGG GGGGG y yy yyyy yyyyyyyyy M MM MMM MMMM MMMMM " +
 		"L LL LLL LLLL LLLLL d dd E EEE EEEE EEEEE EEEEEE eee eeeeee ccc cccccc " +
 		"a aaaa aaaaa B BBBB BBBBB h hh H HH K KK k kk m mm s ss " +
-		"S SSS SSSSSSSSS z zzzz O OOOO v vvvv"
+		"S SSS SSSSSSSSS z zzzz Z ZZZZ ZZZZZ O OOOO v vvvv X XXXXX x xxxxx"
 	for s := range strings.FieldsSeq(supported) {
 		_, err := checkPattern(s)
 		test.RequireNoErr(t, err, s)
 	}
+	// Only the formats of skeletons may have quarters, weeks and b.
 	const unsupported = "GGGGGG yyyyyyyyyy MMMMMM LLLLLL ddd EEEEEEE e ee c cc " +
-		"aaaaaa b BBBBBB hhh SSSSSSSSSS zzzzz OO vv Y u U r Q q w W D F g Z V X x A C"
+		"aaaaaa b BBBBBB hhh SSSSSSSSSS zzzzz ZZZZZZ OO vv XXXXXX Y u U r Q q w W " +
+		"D F g V A C"
 	for s := range strings.FieldsSeq(unsupported) {
 		_, err := checkPattern("'x' " + s)
 		test.RequireErrContains(t, err, "unsupported: field "+s)

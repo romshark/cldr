@@ -109,6 +109,8 @@ type ModelDates struct {
 	Months ModelContexts `json:"months"`
 	// Days holds the names of the weekdays under sun to sat.
 	Days ModelContexts `json:"days"`
+	// Quarters holds the names of the quarters under 1 to 4.
+	Quarters ModelContexts `json:"quarters"`
 	// DayPeriods holds the names of the day periods, such as am and morning1.
 	DayPeriods ModelWidths `json:"dayPeriods"`
 	// Eras holds the names of BC under 0 and of AD under 1.
@@ -260,14 +262,17 @@ const (
 	short
 )
 
-// localeData mirrors the localeData of package datetime.
+// localeData mirrors the localeData of package datetime,
+// and its skeletonLocale in quarters and noon.
 type localeData struct {
 	date, time         [4]int
 	hourCycles         int // Index in tables.hourCycles.
 	entries            int
 	months             [2][3]int // Format and stand-alone, by width.
 	weekdays           [2][4]int
+	quarters           [2][3]int
 	dayPeriods         [3]int
+	noon               int
 	flexibleDayPeriods [3]int
 	eras               [3]int
 	dateTime           int
@@ -304,9 +309,9 @@ func (l *localeData) names(f field) *int {
 	return nil
 }
 
-// standAlone returns 1 for L and c, whose names stand alone, or else 0.
+// standAlone returns 1 for L, c and q, whose names stand alone, or else 0.
 func standAlone(c byte) int {
-	if c == 'L' || c == 'c' {
+	if c == 'L' || c == 'c' || c == 'q' {
 		return 1
 	}
 	return 0
@@ -606,6 +611,18 @@ func write(
 	}
 	writef("}\n\n")
 
+	writef("var skeletonLocales = [...]skeletonLocale{\n")
+	for i, l := range t.locales.items {
+		q := l.quarters
+		writef("{quarters: [2][3]uint16{{%d, %d, %d}, {%d, %d, %d}}",
+			q[0][0], q[0][1], q[0][2], q[1][0], q[1][1], q[1][2])
+		if l.noon != 0 {
+			writef(", noon: %d", l.noon)
+		}
+		writef("}, // %s\n", firstTags[i])
+	}
+	writef("}\n\n")
+
 	table, err := phash.New(slices.Collect(maps.Keys(ids)))
 	if err != nil {
 		return nil, nil, err
@@ -626,7 +643,7 @@ func write(
 	// so withDigits returns its locale as is.
 	root := ids["und"]
 	writef("// root is the format of the zero Format, Date(locale.Root, Full).\n")
-	writef("var root = Format{pattern: %q, l: &locales[%d], id: %d}\n\n",
+	writef("var root = Format{pattern: %q, l: &locales[%d], tag: formatTag{id: %d}}\n\n",
 		t.patterns.name(t.locales.items[root].date[0]), root, rootID)
 
 	table, err = phash.New(hour12)
@@ -784,6 +801,7 @@ func (d *ModelDates) inherit(p ModelDates) {
 	inherit(&d.Decimals, p.Decimals)
 	d.Months.inherit(p.Months)
 	d.Days.inherit(p.Days)
+	d.Quarters.inherit(p.Quarters)
 	d.DayPeriods.inherit(p.DayPeriods)
 	d.Eras.inherit(p.Eras)
 	inherit(&d.DateFormats, p.DateFormats)
@@ -856,6 +874,9 @@ var lengths = [...]string{"full", "long", "medium", "short"}
 
 // weekdays are the keys of the weekdays, in the order of [time.Weekday].
 var weekdays = [...]string{"sun", "mon", "tue", "wed", "thu", "fri", "sat"}
+
+// quarterKeys are the keys of the quarters.
+var quarterKeys = [...]string{"1", "2", "3", "4"}
 
 // romanLower holds the months 1 to 12 in the numbering system romanlow.
 var romanLower = []string{
@@ -968,7 +989,8 @@ func build(
 	for _, s := range systems.symbols {
 		decimals[s] = decimal(&d, s)
 	}
-	months, days := monthKeys(), weekdays[:]
+	months, days, quarters := monthKeys(), weekdays[:], quarterKeys[:]
+	q := &d.Quarters
 	ampm, eras := []string{"am", "pm"}, []string{"0", "1"}
 	for _, list := range [...]struct {
 		name  string
@@ -990,6 +1012,12 @@ func build(
 		{"weekdays", d.Days.StandAlone.Wide, days, &l.weekdays[1][wide]},
 		{"weekdays", d.Days.StandAlone.Narrow, days, &l.weekdays[1][narrow]},
 		{"weekdays", d.Days.StandAlone.Short, days, &l.weekdays[1][short]},
+		{"quarters", q.Format.Abbreviated, quarters, &l.quarters[0][abbreviated]},
+		{"quarters", q.Format.Wide, quarters, &l.quarters[0][wide]},
+		{"quarters", q.Format.Narrow, quarters, &l.quarters[0][narrow]},
+		{"quarters", q.StandAlone.Abbreviated, quarters, &l.quarters[1][abbreviated]},
+		{"quarters", q.StandAlone.Wide, quarters, &l.quarters[1][wide]},
+		{"quarters", q.StandAlone.Narrow, quarters, &l.quarters[1][narrow]},
 		{"day periods", d.DayPeriods.Abbreviated, ampm, &l.dayPeriods[abbreviated]},
 		{"day periods", d.DayPeriods.Wide, ampm, &l.dayPeriods[wide]},
 		{"day periods", d.DayPeriods.Narrow, ampm, &l.dayPeriods[narrow]},
@@ -1019,6 +1047,14 @@ func build(
 	// Without names, package datetime writes the offset from GMT.
 	if strings.Join(d.UTC, "") != "" {
 		add(&l.utc, d.UTC...)
+	}
+	// Without names, b writes AM or PM.
+	noon := []string{
+		d.DayPeriods.Abbreviated["noon"], d.DayPeriods.Wide["noon"],
+		d.DayPeriods.Narrow["noon"],
+	}
+	if strings.Join(noon, "") != "" {
+		add(&l.noon, noon...)
 	}
 	for w, names := range [...]map[string]string{
 		d.DayPeriods.Abbreviated, d.DayPeriods.Wide, d.DayPeriods.Narrow,
@@ -1235,15 +1271,15 @@ func fieldsOf(p string) ([]field, error) {
 	return fields, nil
 }
 
-// checkPattern returns the fields of pattern p, and fails on those that package
-// datetime doesn't support.
+// checkPattern returns the fields of pattern p, a date or time format, and fails
+// on those that Date and Time of package datetime don't support.
 func checkPattern(p string) ([]field, error) {
 	fields, err := fieldsOf(p)
 	if err != nil {
 		return nil, err
 	}
 	for _, f := range fields {
-		if !skeleton.Supported(f.letter, f.count) {
+		if !skeleton.Supported(f.letter, f.count) || skeleton.SkeletonOnly(f.letter) {
 			return nil, fmt.Errorf("%w: field %s",
 				errUnsupported, strings.Repeat(string(f.letter), f.count))
 		}
@@ -1253,9 +1289,8 @@ func checkPattern(p string) ([]field, error) {
 
 // flexibleDayPeriods returns the names of the [day periods] of the hours 0 to 23
 // in the locale k, then that of noon, or of 12:00 if k has no noon. As in ICU,
-// k takes the rules of its nearest parent by truncation but names from its
-// parents in CLDR, ignores midnight, and falls back to AM or PM for periods
-// without a name.
+// k takes the rules of its nearest parent by truncation but names from its parents
+// in CLDR, ignores midnight, and falls back to AM or PM for periods without a name.
 //
 // [day periods]: https://www.unicode.org/reports/tr35/tr35-dates.html#Day_Period_Rule_Sets
 func flexibleDayPeriods(

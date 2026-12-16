@@ -32,21 +32,27 @@ static const char* const locales[] = {
     "zu",
 };
 
-// Each width of each supported field, alone and combined.
+// Each width of each supported field, alone and combined, and fields that
+// package datetime doesn't support, D in the skeleton and V in the pattern.
 static const char* const skeletons[] = {
     "y", "yy", "yyyy", "yM", "yMd", "yMEd", "yMMM", "yMMMd", "yMMMEd", "yMMMM",
-    "yMMMMd", "yMMMMEEEEd", "yyMd", "yyMMMd", "yyyyMMdd", "yd", "M", "MM", "MMM",
-    "MMMM", "MMMMM", "LLL", "LLLL", "Md", "MEd", "MMMd", "MMMEd", "MMMMd",
-    "MMMMEEEEd", "d", "dd", "Ed", "E", "EEEE", "EEEEE", "EEEEEE", "ccc", "cccc",
-    "Gy", "GyMMMd", "GGGGyMMMMd", "GGGGGyMd", "j", "jj", "jm", "jjmm", "jms",
-    "jjjm", "jjjjjm", "J", "Jm", "Jms", "h", "hm", "hms", "hmaaaa", "H", "Hm",
-    "Hms", "K", "Km", "k", "km", "Bh", "Bhm", "Bhms", "BBBBhm", "EBhm", "Ehm",
-    "EHm", "ms", "mSSS", "hmsSSS", "HmsS", "jmv", "jmvvvv", "jmz", "jmzzzz",
-    "jmO", "jmOOOO", "yMdjm", "yMMMdjm", "yMMMMdjms", "yMMMMEEEEdjmz",
-    "yMMMEdHmsSS", "GyMMMEdhm",
+    "yMMMMd", "yMMMMEEEEd", "yyMd", "yyMMMd", "yyyyMMdd", "yd", "Y", "YY", "YYYY",
+    "yQQQ", "yQQQQ", "Q", "QQ", "QQQ", "QQQQ", "QQQQQ", "q", "qqq", "qqqq", "qqqqq",
+    "yMMMQ", "M", "MM", "MMM", "MMMM", "MMMMM", "LLL", "LLLL", "Md", "MEd", "MMMd",
+    "MMMEd", "MMMMd", "MMMMEEEEd", "w", "ww", "W", "yw", "MMMMW", "d", "dd", "Ed",
+    "E", "EEEE", "EEEEE", "EEEEEE", "ccc", "cccc", "Gy", "GyMMMd", "GGGGyMMMMd",
+    "GGGGGyMd", "j", "jj", "jm", "jjmm", "jms", "jjjm", "jjjjjm", "J", "Jm", "Jms",
+    "h", "hm", "hms", "hmaaaa", "H", "Hm", "Hms", "K", "Km", "k", "km", "hb", "hmb",
+    "hmsb", "hmbbbb", "hmbbbbb", "jmb", "Bh", "Bhm", "Bhms", "BBBBhm", "EBhm", "Ehm",
+    "EHm", "ms", "mSSS", "hmsSSS", "HmsS", "jmv", "jmvvvv", "jmz", "jmzzzz", "jmZ",
+    "jmZZZZ", "jmZZZZZ", "jmO", "jmOOOO", "jmX", "jmXX", "jmXXX", "jmXXXX",
+    "jmXXXXX", "jmx", "jmxx", "jmxxx", "jmxxxx", "jmxxxxx", "yMdjm", "yMMMdjm",
+    "yMMMMdjms", "yMMMMEEEEdjmz", "yMMMEdHmsSS", "GyMMMEdhm", "yQQQQEdjmbXXX", "yD",
+    "jmV",
 };
 
-// An afternoon at an offset with minutes, the first hour of a day, and noon.
+// An afternoon at an offset with minutes, the first hour of a day, noon,
+// and New Year's Day in UTC.
 static const struct {
     UDate date;
     int32_t offset;  // In minutes.
@@ -54,6 +60,7 @@ static const struct {
     {1796495645678.0, -(3 * 60 + 30)},  // 2026-12-05T15:04:05.678-03:30
     {1799017687009.0, 60},              // 2027-01-04T00:08:07.009+01:00
     {1780812900000.0, 5 * 60 + 45},     // 2026-06-07T12:00:00+05:45
+    {1798761600000.0, 0},               // 2027-01-01T00:00:00Z
 };
 
 static std::string utf8(const UnicodeString& s) {
@@ -73,9 +80,9 @@ int main() {
                  "#\t/tmp/skeletons > skeletons.txt\n"
                  "#\n"
                  "# Each line holds a locale, a skeleton, its pattern, and the times\n"
-                 "# 2026-12-05T15:04:05.678-03:30, 2027-01-04T00:08:07.009+01:00 and\n"
-                 "# 2026-06-07T12:00:00+05:45 in the pattern. A locale leaves out\n"
-                 "# the lines of its parent by truncation.\n";
+                 "# 2026-12-05T15:04:05.678-03:30, 2027-01-04T00:08:07.009+01:00,\n"
+                 "# 2026-06-07T12:00:00+05:45 and 2027-01-01T00:00:00Z in the pattern.\n"
+                 "# A locale leaves out the lines of its parent by truncation.\n";
     std::map<std::string, std::map<std::string, std::string>> lines;
     for (const char* tag : locales) {
         Locale loc = Locale::forLanguageTag(std::string(tag) + "-u-ca-gregory", status);

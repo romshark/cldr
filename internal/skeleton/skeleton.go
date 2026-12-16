@@ -185,20 +185,30 @@ func FirstRow(f int) Row {
 // Supported reports whether package datetime writes c repeated n times.
 func Supported(c byte, n int) bool {
 	switch c {
-	case 'y', 'S':
+	case 'y', 'Y', 'S':
 		return n <= 9
-	case 'G', 'M', 'L', 'a', 'B':
+	case 'G', 'Q', 'q', 'M', 'L', 'a', 'b', 'B', 'Z', 'X', 'x':
 		return n <= 5
 	case 'E':
 		return n <= 6
 	case 'c', 'e':
 		return 3 <= n && n <= 6
-	case 'd', 'h', 'H', 'K', 'k', 'm', 's':
+	case 'w', 'W', 'd', 'h', 'H', 'K', 'k', 'm', 's':
 		return n <= 2
 	case 'z':
 		return n <= 4
 	case 'v', 'O':
 		return n == 1 || n == 4
+	}
+	return false
+}
+
+// SkeletonOnly reports whether only the formats of skeletons may have fields of c,
+// whose data Date and Time of package datetime don't look up: quarters, weeks and b.
+func SkeletonOnly(c byte) bool {
+	switch c {
+	case 'Q', 'q', 'w', 'W', 'Y', 'b':
+		return true
 	}
 	return false
 }

@@ -17,15 +17,15 @@
 // they write Latin digits. The keyword [hc] sets the hour cycle, such as 15:04
 // in en-u-hc-h23.
 //
-// Formats use the Gregorian calendar. They ignore the keywords [ca] and [rg]
-// of a tag, and the [calendars that regions prefer], such as Buddhist in Thailand.
+// Formats use the Gregorian calendar. They ignore the keyword [ca] of a tag and
+// the [calendars that regions prefer], such as Buddhist in th-TH and en-u-rg-thzzzz.
 // [Fractions of seconds] keep their digits past milliseconds, where ICU writes zeros.
 //
 // The [zone fields] z and zzzz, as in the full and long time formats, write UTC
 // by name, such as Coordinated Universal Time in English, if the zone abbreviation
 // of a time is UTC, as with [time.Time.UTC]. Otherwise they write
 // the [localized GMT format], such as GMT-08:00, as CLDR does for zones without
-// a name. So do the fields O and v, always. Importing package
+// a name. So do the fields O, v and ZZZZ, always. Importing package
 // [github.com/romshark/cldr/datetime/zonenames] gives z and v [zone names],
 // such as Pacific Standard Time.
 //
@@ -37,6 +37,8 @@
 //	datetime.WeekOf(locale.MustParse("en-US"), t) // 2027, 1
 //	datetime.WeekOf(de, t)                        // 2026, 53
 //
+// The [week fields] w, W and Y of formats by [Skeleton] number weeks the same way.
+//
 // Based on [CLDR 49].
 //
 // [date and time formats]: https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns
@@ -45,12 +47,12 @@
 // [ca]: https://www.unicode.org/reports/tr35/#Unicode_Calendar_Identifier
 // [hc]: https://www.unicode.org/reports/tr35/#UnicodeHourCycleIdentifier
 // [nu]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems
-// [rg]: https://www.unicode.org/reports/tr35/#Region_Override
 // [calendars that regions prefer]: https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Preference_Data
 // [Fractions of seconds]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-second
 // [zone fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-zone
 // [localized GMT format]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology
 // [zone names]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names
 // [week data]: https://www.unicode.org/reports/tr35/tr35-dates.html#Week_Data
+// [week fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-week
 // [CLDR 49]: https://www.unicode.org/cldr/charts/49/by_type/date_&_time.gregorian.html
 package datetime

@@ -26,6 +26,7 @@ func TestSkeletons(t *testing.T) {
 			time.FixedZone("", -(3*3600+30*60))),
 		time.Date(2027, time.January, 4, 0, 8, 7, 9e6, time.FixedZone("", 3600)),
 		time.Date(2026, time.June, 7, 12, 0, 0, 0, time.FixedZone("", 5*3600+45*60)),
+		time.Date(2027, time.January, 1, 0, 0, 0, 0, time.FixedZone("", 0)),
 	}
 	lines, failures := 0, 0
 	s := bufio.NewScanner(file)
@@ -60,6 +61,46 @@ func TestSkeletons(t *testing.T) {
 	test.RequireNoErr(t, s.Err())
 	if lines < 1000 || failures == 0 {
 		t.Fatalf("%d test lines, %d of failures", lines, failures)
+	}
+}
+
+// TestSkeletonNames ensures that the formats of [Skeleton] write the quarters
+// and noon of each locale that ICU has as ICU does in testdata/names.txt.
+func TestSkeletonNames(t *testing.T) {
+	file, err := os.Open("testdata/names.txt")
+	test.RequireNoErr(t, err)
+	defer func() { _ = file.Close() }()
+	var times [4]time.Time
+	for i := range times {
+		times[i] = time.Date(2026, time.Month(2+3*i), 15, 12, 0, 0, 0, time.UTC)
+	}
+	lines := 0
+	s := bufio.NewScanner(file)
+	for s.Scan() {
+		line := s.Text()
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		lines++
+		// A locale, a pattern, and the times in it.
+		fields := strings.Split(line, "\t")
+		if len(fields) != 2+len(times) {
+			t.Fatalf("line %q", line)
+		}
+		tag := locale.MustParse(fields[0])
+		f, err := Skeleton(tag, "QQQ")
+		test.RequireNoErr(t, err, "%s", tag)
+		f.pattern = fields[1]
+		for i, tm := range times {
+			test.RequireEqual(t,
+				fields[2+i],
+				f.Format(tm),
+				"%s %q at %v", tag, fields[1], tm)
+		}
+	}
+	test.RequireNoErr(t, s.Err())
+	if lines < 1000 {
+		t.Fatalf("only %d test lines", lines)
 	}
 }
 
@@ -108,6 +149,34 @@ func TestSkeleton(t *testing.T) {
 	f(t, "haw", "yMd", "d/M/y")
 }
 
+// TestSkeletonWeeks ensures that the formats of [Skeleton] number weeks
+// by the week data and keywords of the locale as ICU does, with its signed
+// week years before year 1.
+func TestSkeletonWeeks(t *testing.T) {
+	f := func(t *testing.T, tag string, y int, m time.Month, d int, expect string) {
+		t.Helper()
+		format, err := Skeleton(locale.MustParse(tag), "w")
+		test.RequireNoErr(t, err)
+		format.pattern = "Y YY YYYY w ww W"
+		tm := time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
+		test.RequireEqual(t, expect, format.Format(tm), "%s %v", tag, tm)
+	}
+
+	f(t, "en", 2027, time.January, 1, "2027 27 2027 1 01 1")
+	f(t, "en", 2026, time.December, 31, "2027 27 2027 1 01 5")
+	f(t, "en", 2026, time.March, 31, "2026 26 2026 14 14 5")
+	// Before week 1 of a month come the days of week 0.
+	f(t, "de", 2027, time.January, 1, "2026 26 2026 53 53 0")
+	f(t, "de", 2026, time.March, 1, "2026 26 2026 9 09 0")
+	f(t, "en-u-fw-mon", 2027, time.January, 3, "2027 27 2027 1 01 1")
+	f(t, "en-US-u-fw-sat-rg-dezzzz", 2027, time.January, 1, "2026 26 2026 52 52 0")
+	f(t, "en-US-u-fw-sat-rg-dezzzz", 2026, time.March, 31, "2026 26 2026 13 13 5")
+	// Year 0 is 1 BC.
+	f(t, "en", 0, time.January, 3, "0 00 0000 2 02 2")
+	f(t, "de", -1, time.January, 3, "-2 -02 -0002 53 53 0")
+	f(t, "en", -123, time.January, 3, "-123 -23 -0123 1 01 1")
+}
+
 // TestSkeletonMonthNumerals ensures that [Skeleton] formats write numeric months
 // in digits where [Date] formats of haw write Roman numerals.
 func TestSkeletonMonthNumerals(t *testing.T) {
@@ -138,33 +207,16 @@ var skeletonErrs = [...]struct {
 		`datetime: skeleton "yMMMi": invalid skeleton: unknown field i`,
 	},
 	{"en", "Cm", ErrUnsupported, `datetime: skeleton "Cm": unsupported field C`},
-	{"en", "yQQQ", ErrUnsupported, `datetime: skeleton "yQQQ": unsupported field Q`},
-	{"en", "yw", ErrUnsupported, `datetime: skeleton "yw": unsupported field w`},
-	{"en", "MMMMW", ErrUnsupported, `datetime: skeleton "MMMMW": unsupported field W`},
 	{"en", "yD", ErrUnsupported, `datetime: skeleton "yD": unsupported field D`},
 	{"en", "MEF", ErrUnsupported, `datetime: skeleton "MEF": unsupported field F`},
-	{"en", "Yw", ErrUnsupported, `datetime: skeleton "Yw": unsupported field w`},
 	// Fields of the pattern of the locale, which [ValidateSkeleton] accepts.
-	{
-		"en", "Y", ErrUnsupported,
-		`datetime: skeleton "Y": unsupported field Y in pattern "Y"`,
-	},
-	{
-		"en", "hmb", ErrUnsupported,
-		`datetime: skeleton "hmb": unsupported field b in pattern "h:mm\u202fb"`,
-	},
-	{
-		"en", "hmZ", ErrUnsupported,
-		`datetime: skeleton "hmZ": unsupported field Z in pattern "h:mm\u202fa Z"`,
-	},
 	{
 		"en", "Mde", ErrUnsupported,
 		`datetime: skeleton "Mde": unsupported field e in pattern "e, M/d"`,
 	},
-	// gd has an available format with Y.
 	{
-		"gd", "yMMM", ErrUnsupported,
-		`datetime: skeleton "yMMM": unsupported field Y in pattern "LLL Y"`,
+		"en", "hmV", ErrUnsupported,
+		`datetime: skeleton "hmV": unsupported field V in pattern "h:mm\u202fa V"`,
 	},
 }
 
@@ -309,14 +361,18 @@ func TestHourLetter(t *testing.T) {
 // TestSkeletonAllocs ensures that the formats of [Skeleton] don't allocate
 // to append times.
 func TestSkeletonAllocs(t *testing.T) {
-	f, err := Skeleton(locale.MustParse("zh-Hant"), "GyMMMEdBhmsSSSz")
-	test.RequireNoErr(t, err)
 	tm := time.Date(2026, time.December, 5, 12, 0, 0, 0, time.FixedZone("", 3600))
-	var buf [128]byte
-	allocs := testing.AllocsPerRun(100, func() { _ = f.Append(buf[:0], tm) })
-	test.RequireEqual(t, 0.0, allocs)
-	test.RequireEqual(t, "西元2026年12月5日 週六 中午12:00:00.000 [GMT+1]",
-		string(f.Append(buf[:0], tm)))
+	for _, c := range [...]struct{ tag, skeleton, expect string }{
+		{"zh-Hant", "GyMMMEdBhmsSSSz", "西元2026年12月5日 週六 中午12:00:00.000 [GMT+1]"},
+		{"en", "yQQQwhmbx", "Q4 2026 (week: 49), 12:00\u202fnoon +01"},
+	} {
+		f, err := Skeleton(locale.MustParse(c.tag), c.skeleton)
+		test.RequireNoErr(t, err)
+		var buf [128]byte
+		allocs := testing.AllocsPerRun(100, func() { _ = f.Append(buf[:0], tm) })
+		test.RequireEqual(t, 0.0, allocs, "%s %s", c.tag, c.skeleton)
+		test.RequireEqual(t, c.expect, string(f.Append(buf[:0], tm)))
+	}
 }
 
 // TestSkeletonNewAllocs ensures that [Skeleton] allocates only the patterns
@@ -360,7 +416,7 @@ func BenchmarkSkeleton(b *testing.B) {
 
 // BenchmarkSkeletonValidityError measures [SkeletonValidityError].
 func BenchmarkSkeletonValidityError(b *testing.B) {
-	for _, s := range [...]string{"yMMMd", "GyMMMEdhmsSSSvvvv", "yMMMi", "yQQQ"} {
+	for _, s := range [...]string{"yMMMd", "GyMMMEdhmsSSSvvvv", "yMMMi", "yD"} {
 		b.Run("skeleton="+s, func(b *testing.B) {
 			for b.Loop() {
 				_ = SkeletonValidityError(s)

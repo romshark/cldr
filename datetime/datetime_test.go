@@ -121,6 +121,7 @@ func TestWithoutSkeletons(t *testing.T) {
 	saved := skeletonItems
 	defer func() { skeletonItems = saved }()
 	skeletonItems.names, skeletonItems.patterns = items{}, items{}
+	skeletonItems.locales = nil
 	// Year 0 is 1 BC, and noon and UTC have names of their own.
 	tm := time.Date(0, time.December, 5, 12, 0, 0, 0, time.UTC)
 	for i := range locales {
@@ -275,6 +276,30 @@ func TestAppendPattern(t *testing.T) {
 	f(t, "HH'h'mm", "15h04")
 	f(t, "'de' MMMM", "de March")
 	f(t, "MMMM 'de'", "March de")
+}
+
+// TestISOZones ensures that the zone fields Z, X and x write offsets as ICU does.
+func TestISOZones(t *testing.T) {
+	f := func(t *testing.T, tag string, offset int, pattern, expect string) {
+		t.Helper()
+		l := &locales[localesByID[lookup(locale.MustParse(tag))]]
+		tm := time.Date(2026, time.December, 5, 15, 4, 5, 0, time.FixedZone("", offset))
+		test.RequireEqual(t,
+			expect,
+			Format{pattern: pattern, l: l}.Format(tm),
+			"%s %d %q", tag, offset, pattern)
+	}
+
+	f(t, "en", 0, "Z ZZZZ ZZZZZ", "+0000 GMT+00:00 Z")
+	f(t, "en", 0, "X XXX x xxx", "Z Z +00 +00:00")
+	f(t, "en", 19800, "Z XX XXX", "+0530 +0530 +05:30")
+	f(t, "en", 3601, "Z ZZZZ ZZZZZ", "+010001 GMT+01:00:01 +01:00:01")
+	f(t, "en", 3601, "X XX XXX XXXX XXXXX", "+01 +0100 +01:00 +010001 +01:00:01")
+	// Without seconds, offsets lose them, and X writes Z for those under a minute.
+	f(t, "en", -28378, "Z X XXX XXXX XXXXX", "-075258 -0752 -07:52 -075258 -07:52:58")
+	f(t, "en", -30, "Z ZZZZZ X XXXX x xxx", "-000030 -00:00:30 Z -000030 +00 +00:00")
+	// Only ZZZZ writes the digits of the locale.
+	f(t, "ar-EG", -28378, "Z ZZZZ XXX x", "-075258 غرينتش-٠٧:٥٢:٥٨ -07:52 -0752")
 }
 
 // TestZero ensures that the zero [Format] is the full date format

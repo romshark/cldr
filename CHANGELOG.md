@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+### Added
+
+- Add the quarters Q and q, the weeks w, W and Y, the day period b and the ISO 8601 zones Z, X and x to the formats of `datetime.Skeleton`, as ICU does, such as 4. Quartal 2026 for yQQQQ in de and 12:00 noon for hmb in en. Weeks follow the week data of `datetime.WeekOf`. These skeletons used to fail with `datetime.ErrUnsupported`. They add about 49 KB to binaries that call `datetime.Skeleton` and under 1 KB to others.
+
 ## [0.4.0] - 2026-12-15
 
 List formatting and week data.

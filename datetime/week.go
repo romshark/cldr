@@ -53,12 +53,18 @@ func IsWeekend(tag locale.Tag, d time.Weekday) bool {
 //	datetime.WeekOf(locale.MustParse("en-US"), t) // 2027, 1
 //	datetime.WeekOf(locale.MustParse("de"), t)    // 2026, 53
 func WeekOf(tag locale.Tag, t time.Time) (year, week int) {
+	first, minDays := weekRules(tag)
+	return weekNumber(t, first, minDays)
+}
+
+// weekRules returns [FirstDayOf] and [MinDaysOf] of tag.
+func weekRules(tag locale.Tag) (first time.Weekday, minDays int) {
 	w := weekOf(tag)
 	first, ok := keywordDay(tag.Keyword("fw"))
 	if !ok {
 		first = time.Weekday(w.firstDay)
 	}
-	return weekNumber(t, first, int(w.minDays))
+	return first, int(w.minDays)
 }
 
 // weekNumber is [WeekOf] with weeks that start on first
@@ -78,6 +84,19 @@ func weekNumber(t time.Time, first time.Weekday, minDays int) (year, week int) {
 		return year + 1, 1
 	}
 	return year, (day-start)/7 + 1
+}
+
+// weekOfMonth returns the week of the month of t with weeks that start on first and
+// a week 1 of at least minDays days. As in ICU, the days before week 1 are in week 0.
+func weekOfMonth(t time.Time, first time.Weekday, minDays int) int {
+	day := t.Day() - 1
+	// The 1st is day d1 of its week, from 0.
+	d1 := ((int(t.Weekday()-first)-day)%7 + 7) % 7
+	week := (day + d1) / 7
+	if 7-d1 >= minDays {
+		week++
+	}
+	return week
 }
 
 // week1 returns the day on which week 1 starts, counted from January 1 as 0,

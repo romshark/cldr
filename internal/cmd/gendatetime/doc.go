@@ -34,16 +34,15 @@
 //     the only ones that ICU takes from the keywords rg and sd.
 //   - dates.json holds, for each locale, the Gregorian [date and time formats],
 //     [available formats], [date-time formats] and [append items], the [names]
-//     of months, weekdays, day periods and eras, the names of [calendar fields],
-//     the [default numbering system] and those of the keyword [nu], such as native,
-//     the decimal separators of numbering systems, the [localized GMT format],
-//     and the UTC names. A locale holds only what differs from its
-//     [parent locale], such as de for de-CH. As in ICU, the available formats
-//     with plural forms, such as yw, have empty patterns.
+//     of months, weekdays, quarters, day periods and eras, the names
+//     of [calendar fields], the [default numbering system] and those of the keyword
+//     [nu], such as native, the decimal separators of numbering systems,
+//     the [localized GMT format], and the UTC names. A locale holds only what
+//     differs from its [parent locale], such as de for de-CH. As in ICU,
+//     the available formats with plural forms, such as yw, have empty patterns.
 //   - zones.json holds, for each locale, the [zone names] of metazones and zones,
-//     the exemplar cities, the region and fallback formats, and the names
-//     of the regions of zones. A locale holds only what differs from its
-//     parent locale.
+//     the exemplar cities, the region and fallback formats, and the names of
+//     the regions of zones. A locale holds only what differs from its parent locale.
 //
 // Gendatetime adds the decimal separators that ICU has from the CLDR XML
 // and cldr-json lacks, such as ، for arab in ur. Like ICU, it drops the long
@@ -73,7 +72,9 @@
 //     such as roman, have the digits of latn.
 //   - zones, the localized GMT formats.
 //   - locales, the indexes of the patterns, names, entries, hour cycles, decimal
-//     separators, numbering systems and zone of each locale.
+//     separators, numbering systems and zone of each locale. skeletonLocales holds,
+//     in the same order, the indexes of the names that only the formats
+//     of skeletons write, those of quarters and noon.
 //   - localeIDs, a table of the tags of the locales, in the canonical form
 //     of package locale, and localesByID, their indexes in locales. So that common
 //     tags take one lookup, localeIDs also holds the likely region of each locale
@@ -105,9 +106,10 @@
 // Gendatetime fails on invalid or inconsistent data, and on what package datetime
 // doesn't support:
 //
-//   - fields of the date and time formats that it doesn't support, such as w.
-//     Available formats may have them, and Skeleton of package datetime
-//     fails on those.
+//   - fields of the date and time formats that package datetime doesn't support,
+//     such as D, or that only the formats of skeletons may have, those of quarters,
+//     weeks and b. Available formats may have them, and Skeleton of package
+//     datetime fails on those that it doesn't support.
 //   - [numbering systems] other than romanlow for months, and those whose digits
 //     aren't consecutive, other than hanidec.
 //   - day periods that start between hours or last an instant, other than noon
@@ -150,6 +152,8 @@
 //	      months: $g.months | {format, standAlone: .["stand-alone"]}
 //	        | map_values(map_values(names)),
 //	      days: $g.days | {format, standAlone: .["stand-alone"]}
+//	        | map_values(map_values(names)),
+//	      quarters: $g.quarters | {format, standAlone: .["stand-alone"]}
 //	        | map_values(map_values(names)),
 //	      dayPeriods: $g.dayPeriods.format | map_values(names),
 //	      eras: $g.eras

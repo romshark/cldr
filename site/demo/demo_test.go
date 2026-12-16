@@ -62,7 +62,8 @@ func TestRenderJSON(t *testing.T) {
 		{"datetime", `{"locale":"en"}`, "Central European Standard Time"},
 		{"datetime", `{"locale":"en","zone":"+01:00"}`, "GMT+01:00"},
 		{"datetime", `{"zone":"Mars/Olympus"}`, `class="err"`},
-		{"dateskeleton", `{"locale":"de","skeleton":"yQQQ"}`, "unsupported field Q"},
+		{"dateskeleton", `{"locale":"de","skeleton":"yQQQQ"}`, "4. Quartal 2026"},
+		{"dateskeleton", `{"locale":"de","skeleton":"yD"}`, "unsupported field D"},
 		{
 			"dateskeleton",
 			`{"locale":"de","zone":"America/Los_Angeles","skeleton":"jmv"}`,
