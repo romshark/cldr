@@ -6,7 +6,8 @@
 //	s, _ = number.Currency(de, currency.EUR).Format(1234.5) // 1.234,50 €
 //
 // [Skeleton] takes the format from an ICU [number skeleton] instead, such as
-// compact-short or currency/EUR sign-accounting.
+// compact-short or currency/EUR sign-accounting, and [Pattern] from a
+// [number pattern], such as #,##0.00.
 // [Format.FormatRange] writes ranges, such as 3–5 and €3.00 – €5.00.
 //
 // Formats use the numbering system of the keyword nu of a tag, such as Thai digits
@@ -28,5 +29,6 @@
 //
 // [number formats]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Formats
 // [number skeleton]: https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html
+// [number pattern]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Patterns
 // [CLDR 49]: https://www.unicode.org/cldr/charts/49/by_type/numbers.number_formatting_patterns.html
 package number

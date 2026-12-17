@@ -11,6 +11,11 @@
 //	f, _ := datetime.Skeleton(de, "yMMMdjm")
 //	f.Format(t) // 5. Dez. 2026, 15:04
 //
+// [Pattern] formats by [pattern], as {t, date, yyyy-MM-dd} does:
+//
+//	f, _ = datetime.Pattern(de, "d. MMMM y, HH:mm 'Uhr'")
+//	f.Format(t) // 5. Dezember 2026, 15:04 Uhr
+//
 // Formats use the digits of the [default numbering system] of a locale, such as
 // Arabic-Indic digits in ar-EG, or those of the keyword [nu] of a tag, such as Latin
 // digits in ar-EG-u-nu-latn. With algorithmic numbering systems, such as roman,
@@ -37,12 +42,14 @@
 //	datetime.WeekOf(locale.MustParse("en-US"), t) // 2027, 1
 //	datetime.WeekOf(de, t)                        // 2026, 53
 //
-// The [week fields] w, W and Y of formats by [Skeleton] number weeks the same way.
+// The [week fields] w, W and Y of formats by [Skeleton] and [Pattern] number weeks
+// the same way.
 //
 // Based on [CLDR 49].
 //
 // [date and time formats]: https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns
 // [skeleton]: https://www.unicode.org/reports/tr35/tr35-dates.html#Matching_Skeletons
+// [pattern]: https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Field_Symbol_Table
 // [default numbering system]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Default_Numbering_System
 // [ca]: https://www.unicode.org/reports/tr35/#Unicode_Calendar_Identifier
 // [hc]: https://www.unicode.org/reports/tr35/#UnicodeHourCycleIdentifier

@@ -1,0 +1,1335 @@
+# Patterns in ICU 79.1, from CLDR 49.0, as MessageFormat
+# writes {t, date, pattern}:
+#
+#	/tmp/patterns > patterns.txt
+#
+# Each line holds a locale, a pattern, and the times
+# 2026-12-05T15:04:05.678-03:30, 2027-01-04T00:08:07.009+01:00,
+# 2026-06-07T12:00:00+05:45 and 2027-01-01T00:00:00Z in the pattern.
+# A locale leaves out the lines of its parent by truncation.
+und	G GG GGG GGGG GGGGG GGGGGG	CE CE CE CE CE CE	CE CE CE CE CE CE	CE CE CE CE CE CE	CE CE CE CE CE CE
+und	y yy yyy yyyy yyyyy yyyyyyyyyy yyyyyyyyyyyy	2026 26 2026 2026 02026 0000002026 0000002026	2027 27 2027 2027 02027 0000002027 0000002027	2026 26 2026 2026 02026 0000002026 0000002026	2027 27 2027 2027 02027 0000002027 0000002027
+und	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2027 27 2027 2027 02027
+und	u uu uuu uuuu uuuuu	2026 2026 2026 2026 02026	2027 2027 2027 2027 02027	2026 2026 2026 2026 02026	2027 2027 2027 2027 02027
+und	U UU UUU UUUU UUUUU	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2027 27 2027 2027 02027
+und	r rr rrr rrrr rrrrr	2026 2026 2026 2026 02026	2027 2027 2027 2027 02027	2026 2026 2026 2026 02026	2027 2027 2027 2027 02027
+und	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 Q4 Q4 4 4	1 01 Q1 Q1 1 1	2 02 Q2 Q2 2 2	1 01 Q1 Q1 1 1
+und	q qq qqq qqqq qqqqq qqqqqq	4 04 Q4 Q4 4 4	1 01 Q1 Q1 1 1	2 02 Q2 Q2 2 2	1 01 Q1 Q1 1 1
+und	M MM MMM MMMM MMMMM MMMMMM	12 12 M12 M12 12 000012	1 01 M01 M01 1 000001	6 06 M06 M06 6 000006	1 01 M01 M01 1 000001
+und	L LL LLL LLLL LLLLL LLLLLL	12 12 M12 M12 12 000012	1 01 M01 M01 1 000001	6 06 M06 M06 6 000006	1 01 M01 M01 1 000001
+und	w ww www W WW	49 49 049 1 01	2 02 002 2 02	24 24 024 2 02	1 01 001 1 01
+und	d dd D DD DDD DDDD F FF	5 05 339 339 339 0339 1 01	4 04 4 04 004 0004 1 01	7 07 158 158 158 0158 1 01	1 01 1 01 001 0001 1 01
+und	g gg ggggggggggggg	2461380 2461380 0002461380	2461410 2461410 0002461410	2461199 2461199 0002461199	2461407 2461407 0002461407
+und	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Sat Sat Sat Sat S Sat Sat	Mon Mon Mon Mon M Mon Mon	Sun Sun Sun Sun S Sun Sun	Fri Fri Fri Fri F Fri Fri
+und	e ee eee eeee eeeee eeeeee eeeeeee	7 07 Sat Sat S Sat Sat	2 02 Mon Mon M Mon Mon	1 01 Sun Sun S Sun Sun	6 06 Fri Fri F Fri Fri
+und	c cc ccc cccc ccccc cccccc ccccccc	7 7 Sat Sat S Sat Sat	2 2 Mon Mon M Mon Mon	1 1 Sun Sun S Sun Sun	6 6 Fri Fri F Fri Fri
+und	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM PM PM	AM AM AM AM AM AM	PM PM PM PM PM PM	AM AM AM AM AM AM
+und	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	PM PM PM PM PM PM	AM AM AM AM AM AM
+und	B BB BBB BBBB BBBBB BBBBBB	PM PM PM PM PM PM	AM AM AM AM AM AM	PM PM PM PM PM PM	AM AM AM AM AM AM
+und	h hh hhh H HH HHH K KK k kk	3 03 003 15 15 015 3 03 15 15	12 12 012 0 00 000 0 00 24 24	12 12 012 12 12 012 0 00 12 12	12 12 012 0 00 000 0 00 24 24
+und	m mm mmm s ss sss	4 04 004 5 05 005	8 08 008 7 07 007	0 00 000 0 00 000	0 00 000 0 00 000
+und	S SS SSS SSSS SSSSSSSSSS SSSSSSSSSSSSSSSS	6 67 678 6780 6780000000 6780000000000	0 00 009 0090 0090000000 0090000000000	0 00 000 0000 0000000000 0000000000000	0 00 000 0000 0000000000 0000000000000
+und	A AAAAAAAAAAAA	54245678 0054245678	487009 0000487009	43200000 0043200000	0 0000000000
+und	z zz zzz zzzz zzzzz	GMT-3:30 GMT-3:30 GMT-3:30 GMT-03:30 GMT-03:30	GMT+1 GMT+1 GMT+1 GMT+01:00 GMT+01:00	GMT+5:45 GMT+5:45 GMT+5:45 GMT+05:45 GMT+05:45	GMT+0 GMT+0 GMT+0 GMT+00:00 GMT+00:00
+und	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-03:30 -03:30 GMT-03:30	+0100 +0100 +0100 GMT+01:00 +01:00 GMT+01:00	+0545 +0545 +0545 GMT+05:45 +05:45 GMT+05:45	+0000 +0000 +0000 GMT+00:00 Z GMT+00:00
+und	O OOOO v vvvv	GMT-3:30 GMT-03:30 GMT-3:30 GMT-03:30	GMT+1 GMT+01:00 GMT+1 GMT+01:00	GMT+5:45 GMT+05:45 GMT+5:45 GMT+05:45	GMT+0 GMT+00:00 GMT+0 GMT+00:00
+und	X XX XXX XXXX XXXXX	-0330 -0330 -03:30 -0330 -03:30	+01 +0100 +01:00 +0100 +01:00	+0545 +0545 +05:45 +0545 +05:45	Z Z Z Z Z
+und	x xx xxx xxxx xxxxx	-0330 -0330 -03:30 -0330 -03:30	+01 +0100 +01:00 +0100 +01:00	+0545 +0545 +05:45 +0545 +05:45	+00 +0000 +00:00 +0000 +00:00
+und	l yl	 2026	 2027	 2026	 2027
+und	yyyy-MM-dd	2026-12-05	2027-01-04	2026-06-07	2027-01-01
+und	dd.MM.yyyy HH:mm	05.12.2026 15:04	04.01.2027 00:08	07.06.2026 12:00	01.01.2027 00:00
+und	EEE, d MMM yyyy HH:mm:ss Z	Sat, 5 M12 2026 15:04:05 -0330	Mon, 4 M01 2027 00:08:07 +0100	Sun, 7 M06 2026 12:00:00 +0545	Fri, 1 M01 2027 00:00:00 +0000
+und	yyyy-MM-dd'T'HH:mm:ss.SSSXXX	2026-12-05T15:04:05.678-03:30	2027-01-04T00:08:07.009+01:00	2026-06-07T12:00:00.000+05:45	2027-01-01T00:00:00.000Z
+und	h:mm a	3:04 PM	12:08 AM	12:00 PM	12:00 AM
+und	EEEE, MMMM d, y 'at' h:mm a zzzz	Sat, M12 5, 2026 at 3:04 PM GMT-03:30	Mon, M01 4, 2027 at 12:08 AM GMT+01:00	Sun, M06 7, 2026 at 12:00 PM GMT+05:45	Fri, M01 1, 2027 at 12:00 AM GMT+00:00
+und	QQQ yyyy, 'week' w 'of' Y	Q4 2026, week 49 of 2026	Q1 2027, week 2 of 2027	Q2 2026, week 24 of 2026	Q1 2027, week 1 of 2027
+und	'o''clock' h, '''' ''	o'clock 3, '' '	o'clock 12, '' '	o'clock 12, '' '	o'clock 12, '' '
+und	h 'unterminated	3 unterminated	12 unterminated	12 unterminated	12 unterminated
+af	G GG GGG GGGG GGGGG GGGGGG	n.C. n.C. n.C. ná Christus n.C. n.C.	n.C. n.C. n.C. ná Christus n.C. n.C.	n.C. n.C. n.C. ná Christus n.C. n.C.	n.C. n.C. n.C. ná Christus n.C. n.C.
+af	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 K4 4de kwartaal 4 4	1 01 K1 1ste kwartaal 1 1	2 02 K2 2de kwartaal 2 2	1 01 K1 1ste kwartaal 1 1
+af	q qq qqq qqqq qqqqq qqqqqq	4 04 K4 4de kwartaal 4 4	1 01 K1 1ste kwartaal 1 1	2 02 K2 2de kwartaal 2 2	1 01 K1 1ste kwartaal 1 1
+af	M MM MMM MMMM MMMMM MMMMMM	12 12 Des. Desember D 000012	1 01 Jan. Januarie J 000001	6 06 Jun. Junie J 000006	1 01 Jan. Januarie J 000001
+af	L LL LLL LLLL LLLLL LLLLLL	12 12 Des. Desember D 000012	1 01 Jan. Januarie J 000001	6 06 Jun. Junie J 000006	1 01 Jan. Januarie J 000001
+af	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Sa. Sa. Sa. Saterdag S Sa. Sa.	Ma. Ma. Ma. Maandag M Ma. Ma.	So. So. So. Sondag S So. So.	Vr. Vr. Vr. Vrydag V Vr. Vr.
+af	e ee eee eeee eeeee eeeeee eeeeeee	7 07 Sa. Saterdag S Sa. Sa.	2 02 Ma. Maandag M Ma. Ma.	1 01 So. Sondag S So. So.	6 06 Vr. Vrydag V Vr. Vr.
+af	c cc ccc cccc ccccc cccccc ccccccc	7 7 Sa. Saterdag S Sa. Sa.	2 2 Ma. Maandag M Ma. Ma.	1 1 So. Sondag S So. So.	6 6 Vr. Vrydag V Vr. Vr.
+af	a aa aaa aaaa aaaaa aaaaaa	nm. nm. nm. nm. n nm.	vm. vm. vm. vm. v vm.	nm. nm. nm. nm. n nm.	vm. vm. vm. vm. v vm.
+af	b bb bbb bbbb bbbbb bbbbbb	nm. nm. nm. nm. n nm.	vm. vm. vm. vm. v vm.	nm. nm. nm. nm. n nm.	vm. vm. vm. vm. v vm.
+af	B BB BBB BBBB BBBBB BBBBBB	die middag die middag die middag die middag die middag die middag	die nag die nag die nag die nag die nag die nag	die middag die middag die middag die middag die middag die middag	die nag die nag die nag die nag die nag die nag
+af	EEE, d MMM yyyy HH:mm:ss Z	Sa., 5 Des. 2026 15:04:05 -0330	Ma., 4 Jan. 2027 00:08:07 +0100	So., 7 Jun. 2026 12:00:00 +0545	Vr., 1 Jan. 2027 00:00:00 +0000
+af	h:mm a	3:04 nm.	12:08 vm.	12:00 nm.	12:00 vm.
+af	EEEE, MMMM d, y 'at' h:mm a zzzz	Saterdag, Desember 5, 2026 at 3:04 nm. GMT-03:30	Maandag, Januarie 4, 2027 at 12:08 vm. GMT+01:00	Sondag, Junie 7, 2026 at 12:00 nm. GMT+05:45	Vrydag, Januarie 1, 2027 at 12:00 vm. GMT+00:00
+af	QQQ yyyy, 'week' w 'of' Y	K4 2026, week 49 of 2026	K1 2027, week 2 of 2027	K2 2026, week 24 of 2026	K1 2027, week 1 of 2027
+am	G GG GGG GGGG GGGGG GGGGGG	ዓ/ም ዓ/ም ዓ/ም ዓመተ ምሕረት ዓ/ም ዓ/ም	ዓ/ም ዓ/ም ዓ/ም ዓመተ ምሕረት ዓ/ም ዓ/ም	ዓ/ም ዓ/ም ዓ/ም ዓመተ ምሕረት ዓ/ም ዓ/ም	ዓ/ም ዓ/ም ዓ/ም ዓመተ ምሕረት ዓ/ም ዓ/ም
+am	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 ሩብ4 4ኛው ሩብ 4 4	1 01 ሩብ1 1ኛው ሩብ 1 1	2 02 ሩብ2 2ኛው ሩብ 2 2	1 01 ሩብ1 1ኛው ሩብ 1 1
+am	q qq qqq qqqq qqqqq qqqqqq	4 04 ሩብ4 4ኛው ሩብ 4 4	1 01 ሩብ1 1ኛው ሩብ 1 1	2 02 ሩብ2 2ኛው ሩብ 2 2	1 01 ሩብ1 1ኛው ሩብ 1 1
+am	M MM MMM MMMM MMMMM MMMMMM	12 12 ዲሴም ዲሴምበር ዲ 000012	1 01 ጃን ጃንዋሪ ጃ 000001	6 06 ጁን ጁን ጁ 000006	1 01 ጃን ጃንዋሪ ጃ 000001
+am	L LL LLL LLLL LLLLL LLLLLL	12 12 ዲሴም ዲሴምበር ዲ 000012	1 01 ጃን ጃንዋሪ ጃ 000001	6 06 ጁን ጁን ጁ 000006	1 01 ጃን ጃንዋሪ ጃ 000001
+am	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	ቅዳሜ ቅዳሜ ቅዳሜ ቅዳሜ ቅ ቅ ቅዳሜ	ሰኞ ሰኞ ሰኞ ሰኞ ሰ ሰ ሰኞ	እሑድ እሑድ እሑድ እሑድ እ እ እሑድ	ዓርብ ዓርብ ዓርብ ዓርብ ዓ ዓ ዓርብ
+am	e ee eee eeee eeeee eeeeee eeeeeee	7 07 ቅዳሜ ቅዳሜ ቅ ቅ ቅዳሜ	2 02 ሰኞ ሰኞ ሰ ሰ ሰኞ	1 01 እሑድ እሑድ እ እ እሑድ	6 06 ዓርብ ዓርብ ዓ ዓ ዓርብ
+am	c cc ccc cccc ccccc cccccc ccccccc	7 7 ቅዳሜ ቅዳሜ ቅ ቅ ቅዳሜ	2 2 ሰኞ ሰኞ ሰ ሰ ሰኞ	1 1 እሑድ እሑድ እ እ እሑድ	6 6 ዓርብ ዓርብ ዓ ዓ ዓርብ
+am	a aa aaa aaaa aaaaa aaaaaa	ከሰዓት ከሰዓት ከሰዓት ከሰዓት ከ ከሰዓት	ጥዋት ጥዋት ጥዋት ጥዋት ጠ ጥዋት	ከሰዓት ከሰዓት ከሰዓት ከሰዓት ከ ከሰዓት	ጥዋት ጥዋት ጥዋት ጥዋት ጠ ጥዋት
+am	b bb bbb bbbb bbbbb bbbbbb	ከሰዓት ከሰዓት ከሰዓት ከሰዓት ከ ከሰዓት	ጥዋት ጥዋት ጥዋት ጥዋት ጠ ጥዋት	ቀትር ቀትር ቀትር ቀትር ቀ ቀትር	ጥዋት ጥዋት ጥዋት ጥዋት ጠ ጥዋት
+am	B BB BBB BBBB BBBBB BBBBBB	ከሰዓት ከሰዓት ከሰዓት ከሰዓት ከሰዓት ከሰዓት	በሌሊት በሌሊት በሌሊት በሌሊት በሌሊት በሌሊት	ቀትር ቀትር ቀትር ቀትር ቀ ቀትር	በሌሊት በሌሊት በሌሊት በሌሊት በሌሊት በሌሊት
+am	z zz zzz zzzz zzzzz	ጂ ኤም ቲ-330 ጂ ኤም ቲ-330 ጂ ኤም ቲ-330 ጂ ኤም ቲ-0330 ጂ ኤም ቲ-0330	ጂ ኤም ቲ+1 ጂ ኤም ቲ+1 ጂ ኤም ቲ+1 ጂ ኤም ቲ+0100 ጂ ኤም ቲ+0100	ጂ ኤም ቲ+545 ጂ ኤም ቲ+545 ጂ ኤም ቲ+545 ጂ ኤም ቲ+0545 ጂ ኤም ቲ+0545	ጂ ኤም ቲ+0 ጂ ኤም ቲ+0 ጂ ኤም ቲ+0 ጂ ኤም ቲ+0000 ጂ ኤም ቲ+0000
+am	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 ጂ ኤም ቲ-0330 -03:30 ጂ ኤም ቲ-0330	+0100 +0100 +0100 ጂ ኤም ቲ+0100 +01:00 ጂ ኤም ቲ+0100	+0545 +0545 +0545 ጂ ኤም ቲ+0545 +05:45 ጂ ኤም ቲ+0545	+0000 +0000 +0000 ጂ ኤም ቲ+0000 Z ጂ ኤም ቲ+0000
+am	O OOOO v vvvv	ጂ ኤም ቲ-330 ጂ ኤም ቲ-0330 ጂ ኤም ቲ-330 ጂ ኤም ቲ-0330	ጂ ኤም ቲ+1 ጂ ኤም ቲ+0100 ጂ ኤም ቲ+1 ጂ ኤም ቲ+0100	ጂ ኤም ቲ+545 ጂ ኤም ቲ+0545 ጂ ኤም ቲ+545 ጂ ኤም ቲ+0545	ጂ ኤም ቲ+0 ጂ ኤም ቲ+0000 ጂ ኤም ቲ+0 ጂ ኤም ቲ+0000
+am	EEE, d MMM yyyy HH:mm:ss Z	ቅዳሜ, 5 ዲሴም 2026 15:04:05 -0330	ሰኞ, 4 ጃን 2027 00:08:07 +0100	እሑድ, 7 ጁን 2026 12:00:00 +0545	ዓርብ, 1 ጃን 2027 00:00:00 +0000
+am	h:mm a	3:04 ከሰዓት	12:08 ጥዋት	12:00 ከሰዓት	12:00 ጥዋት
+am	EEEE, MMMM d, y 'at' h:mm a zzzz	ቅዳሜ, ዲሴምበር 5, 2026 at 3:04 ከሰዓት ጂ ኤም ቲ-0330	ሰኞ, ጃንዋሪ 4, 2027 at 12:08 ጥዋት ጂ ኤም ቲ+0100	እሑድ, ጁን 7, 2026 at 12:00 ከሰዓት ጂ ኤም ቲ+0545	ዓርብ, ጃንዋሪ 1, 2027 at 12:00 ጥዋት ጂ ኤም ቲ+0000
+am	QQQ yyyy, 'week' w 'of' Y	ሩብ4 2026, week 49 of 2026	ሩብ1 2027, week 2 of 2027	ሩብ2 2026, week 24 of 2026	ሩብ1 2027, week 1 of 2027
+ar	G GG GGG GGGG GGGGG GGGGGG	م م م ميلادي م م	م م م ميلادي م م	م م م ميلادي م م	م م م ميلادي م م
+ar	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 الربع الرابع الربع الرابع ٤ ٤	1 01 الربع الأول الربع الأول ١ ١	2 02 الربع الثاني الربع الثاني ٢ ٢	1 01 الربع الأول الربع الأول ١ ١
+ar	q qq qqq qqqq qqqqq qqqqqq	4 04 الربع الرابع الربع الرابع ٤ ٤	1 01 الربع الأول الربع الأول ١ ١	2 02 الربع الثاني الربع الثاني ٢ ٢	1 01 الربع الأول الربع الأول ١ ١
+ar	M MM MMM MMMM MMMMM MMMMMM	12 12 ديسمبر ديسمبر د 000012	1 01 يناير يناير ي 000001	6 06 يونيو يونيو ن 000006	1 01 يناير يناير ي 000001
+ar	L LL LLL LLLL LLLLL LLLLLL	12 12 ديسمبر ديسمبر د 000012	1 01 يناير يناير ي 000001	6 06 يونيو يونيو ن 000006	1 01 يناير يناير ي 000001
+ar	w ww www W WW	50 50 050 2 02	2 02 002 2 02	24 24 024 2 02	1 01 001 1 01
+ar	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	السبت السبت السبت السبت س سبت السبت	الاثنين الاثنين الاثنين الاثنين ن إثنين الاثنين	الأحد الأحد الأحد الأحد ح أحد الأحد	الجمعة الجمعة الجمعة الجمعة ج جمعة الجمعة
+ar	e ee eee eeee eeeee eeeeee eeeeeee	1 01 السبت السبت س سبت السبت	3 03 الاثنين الاثنين ن إثنين الاثنين	2 02 الأحد الأحد ح أحد الأحد	7 07 الجمعة الجمعة ج جمعة الجمعة
+ar	c cc ccc cccc ccccc cccccc ccccccc	1 1 السبت السبت س سبت السبت	3 3 الاثنين الاثنين ن إثنين الاثنين	2 2 الأحد الأحد ح أحد الأحد	7 7 الجمعة الجمعة ج جمعة الجمعة
+ar	a aa aaa aaaa aaaaa aaaaaa	م م م م م م	ص ص ص ص ص ص	م م م م م م	ص ص ص ص ص ص
+ar	b bb bbb bbbb bbbbb bbbbbb	م م م م م م	ص ص ص ص ص ص	م م م م م م	ص ص ص ص ص ص
+ar	B BB BBB BBBB BBBBB BBBBBB	بعد الظهر بعد الظهر بعد الظهر بعد الظهر بعد الظهر بعد الظهر	في المساء في المساء في المساء في المساء منتصف الليل في المساء	ظهرًا ظهرًا ظهرًا ظهرًا ظهرًا ظهرًا	في المساء في المساء في المساء في المساء منتصف الليل في المساء
+ar	z zz zzz zzzz zzzzz	غرينتش-3:30 غرينتش-3:30 غرينتش-3:30 غرينتش-03:30 غرينتش-03:30	غرينتش+1 غرينتش+1 غرينتش+1 غرينتش+01:00 غرينتش+01:00	غرينتش+5:45 غرينتش+5:45 غرينتش+5:45 غرينتش+05:45 غرينتش+05:45	غرينتش+0 غرينتش+0 غرينتش+0 غرينتش+00:00 غرينتش+00:00
+ar	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 غرينتش-03:30 -03:30 غرينتش-03:30	+0100 +0100 +0100 غرينتش+01:00 +01:00 غرينتش+01:00	+0545 +0545 +0545 غرينتش+05:45 +05:45 غرينتش+05:45	+0000 +0000 +0000 غرينتش+00:00 Z غرينتش+00:00
+ar	O OOOO v vvvv	غرينتش-3:30 غرينتش-03:30 غرينتش-3:30 غرينتش-03:30	غرينتش+1 غرينتش+01:00 غرينتش+1 غرينتش+01:00	غرينتش+5:45 غرينتش+05:45 غرينتش+5:45 غرينتش+05:45	غرينتش+0 غرينتش+00:00 غرينتش+0 غرينتش+00:00
+ar	EEE, d MMM yyyy HH:mm:ss Z	السبت, 5 ديسمبر 2026 15:04:05 -0330	الاثنين, 4 يناير 2027 00:08:07 +0100	الأحد, 7 يونيو 2026 12:00:00 +0545	الجمعة, 1 يناير 2027 00:00:00 +0000
+ar	h:mm a	3:04 م	12:08 ص	12:00 م	12:00 ص
+ar	EEEE, MMMM d, y 'at' h:mm a zzzz	السبت, ديسمبر 5, 2026 at 3:04 م غرينتش-03:30	الاثنين, يناير 4, 2027 at 12:08 ص غرينتش+01:00	الأحد, يونيو 7, 2026 at 12:00 م غرينتش+05:45	الجمعة, يناير 1, 2027 at 12:00 ص غرينتش+00:00
+ar	QQQ yyyy, 'week' w 'of' Y	الربع الرابع 2026, week 50 of 2026	الربع الأول 2027, week 2 of 2027	الربع الثاني 2026, week 24 of 2026	الربع الأول 2027, week 1 of 2027
+ar-EG	y yy yyy yyyy yyyyy yyyyyyyyyy yyyyyyyyyyyy	٢٠٢٦ ٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦ ٠٠٠٠٠٠٢٠٢٦ ٠٠٠٠٠٠٢٠٢٦	٢٠٢٧ ٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧ ٠٠٠٠٠٠٢٠٢٧ ٠٠٠٠٠٠٢٠٢٧	٢٠٢٦ ٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦ ٠٠٠٠٠٠٢٠٢٦ ٠٠٠٠٠٠٢٠٢٦	٢٠٢٧ ٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧ ٠٠٠٠٠٠٢٠٢٧ ٠٠٠٠٠٠٢٠٢٧
+ar-EG	Y YY YYY YYYY YYYYY	٢٠٢٦ ٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧	٢٠٢٦ ٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧
+ar-EG	u uu uuu uuuu uuuuu	٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧	٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧
+ar-EG	U UU UUU UUUU UUUUU	٢٠٢٦ ٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧	٢٠٢٦ ٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧
+ar-EG	r rr rrr rrrr rrrrr	٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧	٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧
+ar-EG	Q QQ QQQ QQQQ QQQQQ QQQQQQ	٤ ٠٤ الربع الرابع الربع الرابع ٤ ٤	١ ٠١ الربع الأول الربع الأول ١ ١	٢ ٠٢ الربع الثاني الربع الثاني ٢ ٢	١ ٠١ الربع الأول الربع الأول ١ ١
+ar-EG	q qq qqq qqqq qqqqq qqqqqq	٤ ٠٤ الربع الرابع الربع الرابع ٤ ٤	١ ٠١ الربع الأول الربع الأول ١ ١	٢ ٠٢ الربع الثاني الربع الثاني ٢ ٢	١ ٠١ الربع الأول الربع الأول ١ ١
+ar-EG	M MM MMM MMMM MMMMM MMMMMM	١٢ ١٢ ديسمبر ديسمبر د ٠٠٠٠١٢	١ ٠١ يناير يناير ي ٠٠٠٠٠١	٦ ٠٦ يونيو يونيو ن ٠٠٠٠٠٦	١ ٠١ يناير يناير ي ٠٠٠٠٠١
+ar-EG	L LL LLL LLLL LLLLL LLLLLL	١٢ ١٢ ديسمبر ديسمبر د ٠٠٠٠١٢	١ ٠١ يناير يناير ي ٠٠٠٠٠١	٦ ٠٦ يونيو يونيو ن ٠٠٠٠٠٦	١ ٠١ يناير يناير ي ٠٠٠٠٠١
+ar-EG	w ww www W WW	٥٠ ٥٠ ٠٥٠ ٢ ٠٢	٢ ٠٢ ٠٠٢ ٢ ٠٢	٢٤ ٢٤ ٠٢٤ ٢ ٠٢	١ ٠١ ٠٠١ ١ ٠١
+ar-EG	d dd D DD DDD DDDD F FF	٥ ٠٥ ٣٣٩ ٣٣٩ ٣٣٩ ٠٣٣٩ ١ ٠١	٤ ٠٤ ٤ ٠٤ ٠٠٤ ٠٠٠٤ ١ ٠١	٧ ٠٧ ١٥٨ ١٥٨ ١٥٨ ٠١٥٨ ١ ٠١	١ ٠١ ١ ٠١ ٠٠١ ٠٠٠١ ١ ٠١
+ar-EG	g gg ggggggggggggg	٢٤٦١٣٨٠ ٢٤٦١٣٨٠ ٠٠٠٢٤٦١٣٨٠	٢٤٦١٤١٠ ٢٤٦١٤١٠ ٠٠٠٢٤٦١٤١٠	٢٤٦١١٩٩ ٢٤٦١١٩٩ ٠٠٠٢٤٦١١٩٩	٢٤٦١٤٠٧ ٢٤٦١٤٠٧ ٠٠٠٢٤٦١٤٠٧
+ar-EG	e ee eee eeee eeeee eeeeee eeeeeee	١ ٠١ السبت السبت س سبت السبت	٣ ٠٣ الاثنين الاثنين ن إثنين الاثنين	٢ ٠٢ الأحد الأحد ح أحد الأحد	٧ ٠٧ الجمعة الجمعة ج جمعة الجمعة
+ar-EG	c cc ccc cccc ccccc cccccc ccccccc	١ ١ السبت السبت س سبت السبت	٣ ٣ الاثنين الاثنين ن إثنين الاثنين	٢ ٢ الأحد الأحد ح أحد الأحد	٧ ٧ الجمعة الجمعة ج جمعة الجمعة
+ar-EG	h hh hhh H HH HHH K KK k kk	٣ ٠٣ ٠٠٣ ١٥ ١٥ ٠١٥ ٣ ٠٣ ١٥ ١٥	١٢ ١٢ ٠١٢ ٠ ٠٠ ٠٠٠ ٠ ٠٠ ٢٤ ٢٤	١٢ ١٢ ٠١٢ ١٢ ١٢ ٠١٢ ٠ ٠٠ ١٢ ١٢	١٢ ١٢ ٠١٢ ٠ ٠٠ ٠٠٠ ٠ ٠٠ ٢٤ ٢٤
+ar-EG	m mm mmm s ss sss	٤ ٠٤ ٠٠٤ ٥ ٠٥ ٠٠٥	٨ ٠٨ ٠٠٨ ٧ ٠٧ ٠٠٧	٠ ٠٠ ٠٠٠ ٠ ٠٠ ٠٠٠	٠ ٠٠ ٠٠٠ ٠ ٠٠ ٠٠٠
+ar-EG	S SS SSS SSSS SSSSSSSSSS SSSSSSSSSSSSSSSS	٦ ٦٧ ٦٧٨ ٦٧٨٠ ٦٧٨٠٠٠٠٠٠٠ ٦٧٨٠٠٠٠٠٠٠٠٠٠	٠ ٠٠ ٠٠٩ ٠٠٩٠ ٠٠٩٠٠٠٠٠٠٠ ٠٠٩٠٠٠٠٠٠٠٠٠٠	٠ ٠٠ ٠٠٠ ٠٠٠٠ ٠٠٠٠٠٠٠٠٠٠ ٠٠٠٠٠٠٠٠٠٠٠٠٠	٠ ٠٠ ٠٠٠ ٠٠٠٠ ٠٠٠٠٠٠٠٠٠٠ ٠٠٠٠٠٠٠٠٠٠٠٠٠
+ar-EG	A AAAAAAAAAAAA	٥٤٢٤٥٦٧٨ ٠٠٥٤٢٤٥٦٧٨	٤٨٧٠٠٩ ٠٠٠٠٤٨٧٠٠٩	٤٣٢٠٠٠٠٠ ٠٠٤٣٢٠٠٠٠٠	٠ ٠٠٠٠٠٠٠٠٠٠
+ar-EG	z zz zzz zzzz zzzzz	غرينتش-٣:٣٠ غرينتش-٣:٣٠ غرينتش-٣:٣٠ غرينتش-٠٣:٣٠ غرينتش-٠٣:٣٠	غرينتش+١ غرينتش+١ غرينتش+١ غرينتش+٠١:٠٠ غرينتش+٠١:٠٠	غرينتش+٥:٤٥ غرينتش+٥:٤٥ غرينتش+٥:٤٥ غرينتش+٠٥:٤٥ غرينتش+٠٥:٤٥	غرينتش+٠ غرينتش+٠ غرينتش+٠ غرينتش+٠٠:٠٠ غرينتش+٠٠:٠٠
+ar-EG	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 غرينتش-٠٣:٣٠ -03:30 غرينتش-٠٣:٣٠	+0100 +0100 +0100 غرينتش+٠١:٠٠ +01:00 غرينتش+٠١:٠٠	+0545 +0545 +0545 غرينتش+٠٥:٤٥ +05:45 غرينتش+٠٥:٤٥	+0000 +0000 +0000 غرينتش+٠٠:٠٠ Z غرينتش+٠٠:٠٠
+ar-EG	O OOOO v vvvv	غرينتش-٣:٣٠ غرينتش-٠٣:٣٠ غرينتش-٣:٣٠ غرينتش-٠٣:٣٠	غرينتش+١ غرينتش+٠١:٠٠ غرينتش+١ غرينتش+٠١:٠٠	غرينتش+٥:٤٥ غرينتش+٠٥:٤٥ غرينتش+٥:٤٥ غرينتش+٠٥:٤٥	غرينتش+٠ غرينتش+٠٠:٠٠ غرينتش+٠ غرينتش+٠٠:٠٠
+ar-EG	l yl	 ٢٠٢٦	 ٢٠٢٧	 ٢٠٢٦	 ٢٠٢٧
+ar-EG	yyyy-MM-dd	٢٠٢٦-١٢-٠٥	٢٠٢٧-٠١-٠٤	٢٠٢٦-٠٦-٠٧	٢٠٢٧-٠١-٠١
+ar-EG	dd.MM.yyyy HH:mm	٠٥.١٢.٢٠٢٦ ١٥:٠٤	٠٤.٠١.٢٠٢٧ ٠٠:٠٨	٠٧.٠٦.٢٠٢٦ ١٢:٠٠	٠١.٠١.٢٠٢٧ ٠٠:٠٠
+ar-EG	EEE, d MMM yyyy HH:mm:ss Z	السبت, ٥ ديسمبر ٢٠٢٦ ١٥:٠٤:٠٥ -0330	الاثنين, ٤ يناير ٢٠٢٧ ٠٠:٠٨:٠٧ +0100	الأحد, ٧ يونيو ٢٠٢٦ ١٢:٠٠:٠٠ +0545	الجمعة, ١ يناير ٢٠٢٧ ٠٠:٠٠:٠٠ +0000
+ar-EG	yyyy-MM-dd'T'HH:mm:ss.SSSXXX	٢٠٢٦-١٢-٠٥T١٥:٠٤:٠٥.٦٧٨-03:30	٢٠٢٧-٠١-٠٤T٠٠:٠٨:٠٧.٠٠٩+01:00	٢٠٢٦-٠٦-٠٧T١٢:٠٠:٠٠.٠٠٠+05:45	٢٠٢٧-٠١-٠١T٠٠:٠٠:٠٠.٠٠٠Z
+ar-EG	h:mm a	٣:٠٤ م	١٢:٠٨ ص	١٢:٠٠ م	١٢:٠٠ ص
+ar-EG	EEEE, MMMM d, y 'at' h:mm a zzzz	السبت, ديسمبر ٥, ٢٠٢٦ at ٣:٠٤ م غرينتش-٠٣:٣٠	الاثنين, يناير ٤, ٢٠٢٧ at ١٢:٠٨ ص غرينتش+٠١:٠٠	الأحد, يونيو ٧, ٢٠٢٦ at ١٢:٠٠ م غرينتش+٠٥:٤٥	الجمعة, يناير ١, ٢٠٢٧ at ١٢:٠٠ ص غرينتش+٠٠:٠٠
+ar-EG	QQQ yyyy, 'week' w 'of' Y	الربع الرابع ٢٠٢٦, week ٥٠ of ٢٠٢٦	الربع الأول ٢٠٢٧, week ٢ of ٢٠٢٧	الربع الثاني ٢٠٢٦, week ٢٤ of ٢٠٢٦	الربع الأول ٢٠٢٧, week ١ of ٢٠٢٧
+ar-EG	'o''clock' h, '''' ''	o'clock ٣, '' '	o'clock ١٢, '' '	o'clock ١٢, '' '	o'clock ١٢, '' '
+ar-EG	h 'unterminated	٣ unterminated	١٢ unterminated	١٢ unterminated	١٢ unterminated
+ar-SA	y yy yyy yyyy yyyyy yyyyyyyyyy yyyyyyyyyyyy	٢٠٢٦ ٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦ ٠٠٠٠٠٠٢٠٢٦ ٠٠٠٠٠٠٢٠٢٦	٢٠٢٧ ٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧ ٠٠٠٠٠٠٢٠٢٧ ٠٠٠٠٠٠٢٠٢٧	٢٠٢٦ ٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦ ٠٠٠٠٠٠٢٠٢٦ ٠٠٠٠٠٠٢٠٢٦	٢٠٢٧ ٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧ ٠٠٠٠٠٠٢٠٢٧ ٠٠٠٠٠٠٢٠٢٧
+ar-SA	Y YY YYY YYYY YYYYY	٢٠٢٦ ٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧	٢٠٢٦ ٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧
+ar-SA	u uu uuu uuuu uuuuu	٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧	٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧
+ar-SA	U UU UUU UUUU UUUUU	٢٠٢٦ ٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧	٢٠٢٦ ٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧
+ar-SA	r rr rrr rrrr rrrrr	٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧	٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٢٠٢٦ ٠٢٠٢٦	٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٢٠٢٧ ٠٢٠٢٧
+ar-SA	Q QQ QQQ QQQQ QQQQQ QQQQQQ	٤ ٠٤ الربع الرابع الربع الرابع ٤ ٤	١ ٠١ الربع الأول الربع الأول ١ ١	٢ ٠٢ الربع الثاني الربع الثاني ٢ ٢	١ ٠١ الربع الأول الربع الأول ١ ١
+ar-SA	q qq qqq qqqq qqqqq qqqqqq	٤ ٠٤ الربع الرابع الربع الرابع ٤ ٤	١ ٠١ الربع الأول الربع الأول ١ ١	٢ ٠٢ الربع الثاني الربع الثاني ٢ ٢	١ ٠١ الربع الأول الربع الأول ١ ١
+ar-SA	M MM MMM MMMM MMMMM MMMMMM	١٢ ١٢ ديسمبر ديسمبر د ٠٠٠٠١٢	١ ٠١ يناير يناير ي ٠٠٠٠٠١	٦ ٠٦ يونيو يونيو ن ٠٠٠٠٠٦	١ ٠١ يناير يناير ي ٠٠٠٠٠١
+ar-SA	L LL LLL LLLL LLLLL LLLLLL	١٢ ١٢ ديسمبر ديسمبر د ٠٠٠٠١٢	١ ٠١ يناير يناير ي ٠٠٠٠٠١	٦ ٠٦ يونيو يونيو ن ٠٠٠٠٠٦	١ ٠١ يناير يناير ي ٠٠٠٠٠١
+ar-SA	w ww www W WW	٤٩ ٤٩ ٠٤٩ ١ ٠١	٢ ٠٢ ٠٠٢ ٢ ٠٢	٢٤ ٢٤ ٠٢٤ ٢ ٠٢	١ ٠١ ٠٠١ ١ ٠١
+ar-SA	d dd D DD DDD DDDD F FF	٥ ٠٥ ٣٣٩ ٣٣٩ ٣٣٩ ٠٣٣٩ ١ ٠١	٤ ٠٤ ٤ ٠٤ ٠٠٤ ٠٠٠٤ ١ ٠١	٧ ٠٧ ١٥٨ ١٥٨ ١٥٨ ٠١٥٨ ١ ٠١	١ ٠١ ١ ٠١ ٠٠١ ٠٠٠١ ١ ٠١
+ar-SA	g gg ggggggggggggg	٢٤٦١٣٨٠ ٢٤٦١٣٨٠ ٠٠٠٢٤٦١٣٨٠	٢٤٦١٤١٠ ٢٤٦١٤١٠ ٠٠٠٢٤٦١٤١٠	٢٤٦١١٩٩ ٢٤٦١١٩٩ ٠٠٠٢٤٦١١٩٩	٢٤٦١٤٠٧ ٢٤٦١٤٠٧ ٠٠٠٢٤٦١٤٠٧
+ar-SA	e ee eee eeee eeeee eeeeee eeeeeee	٧ ٠٧ السبت السبت س سبت السبت	٢ ٠٢ الاثنين الاثنين ن إثنين الاثنين	١ ٠١ الأحد الأحد ح أحد الأحد	٦ ٠٦ الجمعة الجمعة ج جمعة الجمعة
+ar-SA	c cc ccc cccc ccccc cccccc ccccccc	٧ ٧ السبت السبت س سبت السبت	٢ ٢ الاثنين الاثنين ن إثنين الاثنين	١ ١ الأحد الأحد ح أحد الأحد	٦ ٦ الجمعة الجمعة ج جمعة الجمعة
+ar-SA	h hh hhh H HH HHH K KK k kk	٣ ٠٣ ٠٠٣ ١٥ ١٥ ٠١٥ ٣ ٠٣ ١٥ ١٥	١٢ ١٢ ٠١٢ ٠ ٠٠ ٠٠٠ ٠ ٠٠ ٢٤ ٢٤	١٢ ١٢ ٠١٢ ١٢ ١٢ ٠١٢ ٠ ٠٠ ١٢ ١٢	١٢ ١٢ ٠١٢ ٠ ٠٠ ٠٠٠ ٠ ٠٠ ٢٤ ٢٤
+ar-SA	m mm mmm s ss sss	٤ ٠٤ ٠٠٤ ٥ ٠٥ ٠٠٥	٨ ٠٨ ٠٠٨ ٧ ٠٧ ٠٠٧	٠ ٠٠ ٠٠٠ ٠ ٠٠ ٠٠٠	٠ ٠٠ ٠٠٠ ٠ ٠٠ ٠٠٠
+ar-SA	S SS SSS SSSS SSSSSSSSSS SSSSSSSSSSSSSSSS	٦ ٦٧ ٦٧٨ ٦٧٨٠ ٦٧٨٠٠٠٠٠٠٠ ٦٧٨٠٠٠٠٠٠٠٠٠٠	٠ ٠٠ ٠٠٩ ٠٠٩٠ ٠٠٩٠٠٠٠٠٠٠ ٠٠٩٠٠٠٠٠٠٠٠٠٠	٠ ٠٠ ٠٠٠ ٠٠٠٠ ٠٠٠٠٠٠٠٠٠٠ ٠٠٠٠٠٠٠٠٠٠٠٠٠	٠ ٠٠ ٠٠٠ ٠٠٠٠ ٠٠٠٠٠٠٠٠٠٠ ٠٠٠٠٠٠٠٠٠٠٠٠٠
+ar-SA	A AAAAAAAAAAAA	٥٤٢٤٥٦٧٨ ٠٠٥٤٢٤٥٦٧٨	٤٨٧٠٠٩ ٠٠٠٠٤٨٧٠٠٩	٤٣٢٠٠٠٠٠ ٠٠٤٣٢٠٠٠٠٠	٠ ٠٠٠٠٠٠٠٠٠٠
+ar-SA	z zz zzz zzzz zzzzz	غرينتش-٣:٣٠ غرينتش-٣:٣٠ غرينتش-٣:٣٠ غرينتش-٠٣:٣٠ غرينتش-٠٣:٣٠	غرينتش+١ غرينتش+١ غرينتش+١ غرينتش+٠١:٠٠ غرينتش+٠١:٠٠	غرينتش+٥:٤٥ غرينتش+٥:٤٥ غرينتش+٥:٤٥ غرينتش+٠٥:٤٥ غرينتش+٠٥:٤٥	غرينتش+٠ غرينتش+٠ غرينتش+٠ غرينتش+٠٠:٠٠ غرينتش+٠٠:٠٠
+ar-SA	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 غرينتش-٠٣:٣٠ -03:30 غرينتش-٠٣:٣٠	+0100 +0100 +0100 غرينتش+٠١:٠٠ +01:00 غرينتش+٠١:٠٠	+0545 +0545 +0545 غرينتش+٠٥:٤٥ +05:45 غرينتش+٠٥:٤٥	+0000 +0000 +0000 غرينتش+٠٠:٠٠ Z غرينتش+٠٠:٠٠
+ar-SA	O OOOO v vvvv	غرينتش-٣:٣٠ غرينتش-٠٣:٣٠ غرينتش-٣:٣٠ غرينتش-٠٣:٣٠	غرينتش+١ غرينتش+٠١:٠٠ غرينتش+١ غرينتش+٠١:٠٠	غرينتش+٥:٤٥ غرينتش+٠٥:٤٥ غرينتش+٥:٤٥ غرينتش+٠٥:٤٥	غرينتش+٠ غرينتش+٠٠:٠٠ غرينتش+٠ غرينتش+٠٠:٠٠
+ar-SA	l yl	 ٢٠٢٦	 ٢٠٢٧	 ٢٠٢٦	 ٢٠٢٧
+ar-SA	yyyy-MM-dd	٢٠٢٦-١٢-٠٥	٢٠٢٧-٠١-٠٤	٢٠٢٦-٠٦-٠٧	٢٠٢٧-٠١-٠١
+ar-SA	dd.MM.yyyy HH:mm	٠٥.١٢.٢٠٢٦ ١٥:٠٤	٠٤.٠١.٢٠٢٧ ٠٠:٠٨	٠٧.٠٦.٢٠٢٦ ١٢:٠٠	٠١.٠١.٢٠٢٧ ٠٠:٠٠
+ar-SA	EEE, d MMM yyyy HH:mm:ss Z	السبت, ٥ ديسمبر ٢٠٢٦ ١٥:٠٤:٠٥ -0330	الاثنين, ٤ يناير ٢٠٢٧ ٠٠:٠٨:٠٧ +0100	الأحد, ٧ يونيو ٢٠٢٦ ١٢:٠٠:٠٠ +0545	الجمعة, ١ يناير ٢٠٢٧ ٠٠:٠٠:٠٠ +0000
+ar-SA	yyyy-MM-dd'T'HH:mm:ss.SSSXXX	٢٠٢٦-١٢-٠٥T١٥:٠٤:٠٥.٦٧٨-03:30	٢٠٢٧-٠١-٠٤T٠٠:٠٨:٠٧.٠٠٩+01:00	٢٠٢٦-٠٦-٠٧T١٢:٠٠:٠٠.٠٠٠+05:45	٢٠٢٧-٠١-٠١T٠٠:٠٠:٠٠.٠٠٠Z
+ar-SA	h:mm a	٣:٠٤ م	١٢:٠٨ ص	١٢:٠٠ م	١٢:٠٠ ص
+ar-SA	EEEE, MMMM d, y 'at' h:mm a zzzz	السبت, ديسمبر ٥, ٢٠٢٦ at ٣:٠٤ م غرينتش-٠٣:٣٠	الاثنين, يناير ٤, ٢٠٢٧ at ١٢:٠٨ ص غرينتش+٠١:٠٠	الأحد, يونيو ٧, ٢٠٢٦ at ١٢:٠٠ م غرينتش+٠٥:٤٥	الجمعة, يناير ١, ٢٠٢٧ at ١٢:٠٠ ص غرينتش+٠٠:٠٠
+ar-SA	QQQ yyyy, 'week' w 'of' Y	الربع الرابع ٢٠٢٦, week ٤٩ of ٢٠٢٦	الربع الأول ٢٠٢٧, week ٢ of ٢٠٢٧	الربع الثاني ٢٠٢٦, week ٢٤ of ٢٠٢٦	الربع الأول ٢٠٢٧, week ١ of ٢٠٢٧
+ar-SA	'o''clock' h, '''' ''	o'clock ٣, '' '	o'clock ١٢, '' '	o'clock ١٢, '' '	o'clock ١٢, '' '
+ar-SA	h 'unterminated	٣ unterminated	١٢ unterminated	١٢ unterminated	١٢ unterminated
+bg	G GG GGG GGGG GGGGG GGGGGG	сл.Хр. сл.Хр. сл.Хр. след Христа сл.Хр. сл.Хр.	сл.Хр. сл.Хр. сл.Хр. след Христа сл.Хр. сл.Хр.	сл.Хр. сл.Хр. сл.Хр. след Христа сл.Хр. сл.Хр.	сл.Хр. сл.Хр. сл.Хр. след Христа сл.Хр. сл.Хр.
+bg	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+bg	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4. трим. 4. тримесечие 4 4	1 01 1. трим. 1. тримесечие 1 1	2 02 2. трим. 2. тримесечие 2 2	1 01 1. трим. 1. тримесечие 1 1
+bg	q qq qqq qqqq qqqqq qqqqqq	4 04 4. трим. 4. тримесечие 4 4	1 01 1. трим. 1. тримесечие 1 1	2 02 2. трим. 2. тримесечие 2 2	1 01 1. трим. 1. тримесечие 1 1
+bg	M MM MMM MMMM MMMMM MMMMMM	12 12 дек декември д 000012	1 01 яну януари я 000001	6 06 юни юни ю 000006	1 01 яну януари я 000001
+bg	L LL LLL LLLL LLLLL LLLLLL	12 12 дек декември д 000012	1 01 яну януари я 000001	6 06 юни юни ю 000006	1 01 яну януари я 000001
+bg	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+bg	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	сб сб сб събота с сб сб	пн пн пн понеделник п пн пн	нд нд нд неделя н нд нд	пт пт пт петък п пт пт
+bg	e ee eee eeee eeeee eeeeee eeeeeee	6 06 сб събота с сб сб	1 01 пн понеделник п пн пн	7 07 нд неделя н нд нд	5 05 пт петък п пт пт
+bg	c cc ccc cccc ccccc cccccc ccccccc	6 6 сб събота с сб сб	1 1 пн понеделник п пн пн	7 7 нд неделя н нд нд	5 5 пт петък п пт пт
+bg	a aa aaa aaaa aaaaa aaaaaa	pm pm pm pm pm pm	am am am am am am	pm pm pm pm pm pm	am am am am am am
+bg	b bb bbb bbbb bbbbb bbbbbb	pm pm pm pm pm pm	am am am am am am	pm pm pm pm pm pm	am am am am am am
+bg	B BB BBB BBBB BBBBB BBBBBB	следобед следобед следобед следобед следобед следобед	през нощта през нощта през нощта през нощта през нощта през нощта	на обяд на обяд на обяд на обяд на обяд на обяд	през нощта през нощта през нощта през нощта през нощта през нощта
+bg	z zz zzz zzzz zzzzz	Гринуич-3:30 Гринуич-3:30 Гринуич-3:30 Гринуич-03:30 Гринуич-03:30	Гринуич+1 Гринуич+1 Гринуич+1 Гринуич+01:00 Гринуич+01:00	Гринуич+5:45 Гринуич+5:45 Гринуич+5:45 Гринуич+05:45 Гринуич+05:45	Гринуич+0 Гринуич+0 Гринуич+0 Гринуич+00:00 Гринуич+00:00
+bg	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 Гринуич-03:30 -03:30 Гринуич-03:30	+0100 +0100 +0100 Гринуич+01:00 +01:00 Гринуич+01:00	+0545 +0545 +0545 Гринуич+05:45 +05:45 Гринуич+05:45	+0000 +0000 +0000 Гринуич+00:00 Z Гринуич+00:00
+bg	O OOOO v vvvv	Гринуич-3:30 Гринуич-03:30 Гринуич-3:30 Гринуич-03:30	Гринуич+1 Гринуич+01:00 Гринуич+1 Гринуич+01:00	Гринуич+5:45 Гринуич+05:45 Гринуич+5:45 Гринуич+05:45	Гринуич+0 Гринуич+00:00 Гринуич+0 Гринуич+00:00
+bg	EEE, d MMM yyyy HH:mm:ss Z	сб, 5 дек 2026 15:04:05 -0330	пн, 4 яну 2027 00:08:07 +0100	нд, 7 юни 2026 12:00:00 +0545	пт, 1 яну 2027 00:00:00 +0000
+bg	h:mm a	3:04 pm	12:08 am	12:00 pm	12:00 am
+bg	EEEE, MMMM d, y 'at' h:mm a zzzz	събота, декември 5, 2026 at 3:04 pm Гринуич-03:30	понеделник, януари 4, 2027 at 12:08 am Гринуич+01:00	неделя, юни 7, 2026 at 12:00 pm Гринуич+05:45	петък, януари 1, 2027 at 12:00 am Гринуич+00:00
+bg	QQQ yyyy, 'week' w 'of' Y	4. трим. 2026, week 49 of 2026	1. трим. 2027, week 1 of 2027	2. трим. 2026, week 23 of 2026	1. трим. 2027, week 53 of 2026
+bn	G GG GGG GGGG GGGGG GGGGGG	খ্রি. খ্রি. খ্রি. খ্রিস্টাব্দ খ্রি. খ্রি.	খ্রি. খ্রি. খ্রি. খ্রিস্টাব্দ খ্রি. খ্রি.	খ্রি. খ্রি. খ্রি. খ্রিস্টাব্দ খ্রি. খ্রি.	খ্রি. খ্রি. খ্রি. খ্রিস্টাব্দ খ্রি. খ্রি.
+bn	y yy yyy yyyy yyyyy yyyyyyyyyy yyyyyyyyyyyy	২০২৬ ২৬ ২০২৬ ২০২৬ ০২০২৬ ০০০০০০২০২৬ ০০০০০০২০২৬	২০২৭ ২৭ ২০২৭ ২০২৭ ০২০২৭ ০০০০০০২০২৭ ০০০০০০২০২৭	২০২৬ ২৬ ২০২৬ ২০২৬ ০২০২৬ ০০০০০০২০২৬ ০০০০০০২০২৬	২০২৭ ২৭ ২০২৭ ২০২৭ ০২০২৭ ০০০০০০২০২৭ ০০০০০০২০২৭
+bn	Y YY YYY YYYY YYYYY	২০২৬ ২৬ ২০২৬ ২০২৬ ০২০২৬	২০২৭ ২৭ ২০২৭ ২০২৭ ০২০২৭	২০২৬ ২৬ ২০২৬ ২০২৬ ০২০২৬	২০২৭ ২৭ ২০২৭ ২০২৭ ০২০২৭
+bn	u uu uuu uuuu uuuuu	২০২৬ ২০২৬ ২০২৬ ২০২৬ ০২০২৬	২০২৭ ২০২৭ ২০২৭ ২০২৭ ০২০২৭	২০২৬ ২০২৬ ২০২৬ ২০২৬ ০২০২৬	২০২৭ ২০২৭ ২০২৭ ২০২৭ ০২০২৭
+bn	U UU UUU UUUU UUUUU	২০২৬ ২৬ ২০২৬ ২০২৬ ০২০২৬	২০২৭ ২৭ ২০২৭ ২০২৭ ০২০২৭	২০২৬ ২৬ ২০২৬ ২০২৬ ০২০২৬	২০২৭ ২৭ ২০২৭ ২০২৭ ০২০২৭
+bn	r rr rrr rrrr rrrrr	২০২৬ ২০২৬ ২০২৬ ২০২৬ ০২০২৬	২০২৭ ২০২৭ ২০২৭ ২০২৭ ০২০২৭	২০২৬ ২০২৬ ২০২৬ ২০২৬ ০২০২৬	২০২৭ ২০২৭ ২০২৭ ২০২৭ ০২০২৭
+bn	Q QQ QQQ QQQQ QQQQQ QQQQQQ	৪ ০৪ ৪র্থ ত্রৈমাসিক ৪র্থ ত্রৈমাসিক ৪ ৪	১ ০১ ১ম ত্রৈমাসিক ১ম ত্রৈমাসিক ১ ১	২ ০২ ২য় ত্রৈমাসিক ২য় ত্রৈমাসিক ২ ২	১ ০১ ১ম ত্রৈমাসিক ১ম ত্রৈমাসিক ১ ১
+bn	q qq qqq qqqq qqqqq qqqqqq	৪ ০৪ Q4 ৪র্থ ত্রৈমাসিক ৪ ৪	১ ০১ Q1 ১ম ত্রৈমাসিক ১ ১	২ ০২ Q2 ২য় ত্রৈমাসিক ২ ২	১ ০১ Q1 ১ম ত্রৈমাসিক ১ ১
+bn	M MM MMM MMMM MMMMM MMMMMM	১২ ১২ ডিসে ডিসেম্বর ডি ০০০০১২	১ ০১ জানু জানুয়ারি জা ০০০০০১	৬ ০৬ জুন জুন জুন ০০০০০৬	১ ০১ জানু জানুয়ারি জা ০০০০০১
+bn	L LL LLL LLLL LLLLL LLLLLL	১২ ১২ ডিসে ডিসেম্বর ডি ০০০০১২	১ ০১ জানু জানুয়ারি জা ০০০০০১	৬ ০৬ জুন জুন জুন ০০০০০৬	১ ০১ জানু জানুয়ারি জা ০০০০০১
+bn	w ww www W WW	৪৯ ৪৯ ০৪৯ ১ ০১	২ ০২ ০০২ ২ ০২	২৪ ২৪ ০২৪ ২ ০২	১ ০১ ০০১ ১ ০১
+bn	d dd D DD DDD DDDD F FF	৫ ০৫ ৩৩৯ ৩৩৯ ৩৩৯ ০৩৩৯ ১ ০১	৪ ০৪ ৪ ০৪ ০০৪ ০০০৪ ১ ০১	৭ ০৭ ১৫৮ ১৫৮ ১৫৮ ০১৫৮ ১ ০১	১ ০১ ১ ০১ ০০১ ০০০১ ১ ০১
+bn	g gg ggggggggggggg	২৪৬১৩৮০ ২৪৬১৩৮০ ০০০২৪৬১৩৮০	২৪৬১৪১০ ২৪৬১৪১০ ০০০২৪৬১৪১০	২৪৬১১৯৯ ২৪৬১১৯৯ ০০০২৪৬১১৯৯	২৪৬১৪০৭ ২৪৬১৪০৭ ০০০২৪৬১৪০৭
+bn	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	শনি শনি শনি শনিবার শ শনি শনি	সোম সোম সোম সোমবার সো সোঃ সোম	রবি রবি রবি রবিবার র রঃ রবি	শুক্র শুক্র শুক্র শুক্রবার শু শুঃ শুক্র
+bn	e ee eee eeee eeeee eeeeee eeeeeee	৭ ০৭ শনি শনিবার শ শনি শনি	২ ০২ সোম সোমবার সো সোঃ সোম	১ ০১ রবি রবিবার র রঃ রবি	৬ ০৬ শুক্র শুক্রবার শু শুঃ শুক্র
+bn	c cc ccc cccc ccccc cccccc ccccccc	৭ ৭ শনি শনিবার শ শনি শনি	২ ২ সোম সোমবার সো সোঃ সোম	১ ১ রবি রবিবার র রঃ রবি	৬ ৬ শুক্র শুক্রবার শু শুঃ শুক্র
+bn	B BB BBB BBBB BBBBB BBBBBB	দুপুর দুপুর দুপুর দুপুরবেলায় দুপুর দুপুরবেলায়	রাত্রি রাত্রি রাত্রি রাত্রিবেলায় রাত্রি রাত্রিবেলায়	দুপুর দুপুর দুপুর দুপুরবেলায় দুপুর দুপুরবেলায়	রাত্রি রাত্রি রাত্রি রাত্রিবেলায় রাত্রি রাত্রিবেলায়
+bn	h hh hhh H HH HHH K KK k kk	৩ ০৩ ০০৩ ১৫ ১৫ ০১৫ ৩ ০৩ ১৫ ১৫	১২ ১২ ০১২ ০ ০০ ০০০ ০ ০০ ২৪ ২৪	১২ ১২ ০১২ ১২ ১২ ০১২ ০ ০০ ১২ ১২	১২ ১২ ০১২ ০ ০০ ০০০ ০ ০০ ২৪ ২৪
+bn	m mm mmm s ss sss	৪ ০৪ ০০৪ ৫ ০৫ ০০৫	৮ ০৮ ০০৮ ৭ ০৭ ০০৭	০ ০০ ০০০ ০ ০০ ০০০	০ ০০ ০০০ ০ ০০ ০০০
+bn	S SS SSS SSSS SSSSSSSSSS SSSSSSSSSSSSSSSS	৬ ৬৭ ৬৭৮ ৬৭৮০ ৬৭৮০০০০০০০ ৬৭৮০০০০০০০০০০	০ ০০ ০০৯ ০০৯০ ০০৯০০০০০০০ ০০৯০০০০০০০০০০	০ ০০ ০০০ ০০০০ ০০০০০০০০০০ ০০০০০০০০০০০০০	০ ০০ ০০০ ০০০০ ০০০০০০০০০০ ০০০০০০০০০০০০০
+bn	A AAAAAAAAAAAA	৫৪২৪৫৬৭৮ ০০৫৪২৪৫৬৭৮	৪৮৭০০৯ ০০০০৪৮৭০০৯	৪৩২০০০০০ ০০৪৩২০০০০০	০ ০০০০০০০০০০
+bn	z zz zzz zzzz zzzzz	GMT -৩:৩০ GMT -৩:৩০ GMT -৩:৩০ GMT -০৩:৩০ GMT -০৩:৩০	GMT +১ GMT +১ GMT +১ GMT +০১:০০ GMT +০১:০০	GMT +৫:৪৫ GMT +৫:৪৫ GMT +৫:৪৫ GMT +০৫:৪৫ GMT +০৫:৪৫	GMT +০ GMT +০ GMT +০ GMT +০০:০০ GMT +০০:০০
+bn	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT -০৩:৩০ -03:30 GMT -০৩:৩০	+0100 +0100 +0100 GMT +০১:০০ +01:00 GMT +০১:০০	+0545 +0545 +0545 GMT +০৫:৪৫ +05:45 GMT +০৫:৪৫	+0000 +0000 +0000 GMT +০০:০০ Z GMT +০০:০০
+bn	O OOOO v vvvv	GMT -৩:৩০ GMT -০৩:৩০ GMT -৩:৩০ GMT -০৩:৩০	GMT +১ GMT +০১:০০ GMT +১ GMT +০১:০০	GMT +৫:৪৫ GMT +০৫:৪৫ GMT +৫:৪৫ GMT +০৫:৪৫	GMT +০ GMT +০০:০০ GMT +০ GMT +০০:০০
+bn	l yl	 ২০২৬	 ২০২৭	 ২০২৬	 ২০২৭
+bn	yyyy-MM-dd	২০২৬-১২-০৫	২০২৭-০১-০৪	২০২৬-০৬-০৭	২০২৭-০১-০১
+bn	dd.MM.yyyy HH:mm	০৫.১২.২০২৬ ১৫:০৪	০৪.০১.২০২৭ ০০:০৮	০৭.০৬.২০২৬ ১২:০০	০১.০১.২০২৭ ০০:০০
+bn	EEE, d MMM yyyy HH:mm:ss Z	শনি, ৫ ডিসে ২০২৬ ১৫:০৪:০৫ -0330	সোম, ৪ জানু ২০২৭ ০০:০৮:০৭ +0100	রবি, ৭ জুন ২০২৬ ১২:০০:০০ +0545	শুক্র, ১ জানু ২০২৭ ০০:০০:০০ +0000
+bn	yyyy-MM-dd'T'HH:mm:ss.SSSXXX	২০২৬-১২-০৫T১৫:০৪:০৫.৬৭৮-03:30	২০২৭-০১-০৪T০০:০৮:০৭.০০৯+01:00	২০২৬-০৬-০৭T১২:০০:০০.০০০+05:45	২০২৭-০১-০১T০০:০০:০০.০০০Z
+bn	h:mm a	৩:০৪ PM	১২:০৮ AM	১২:০০ PM	১২:০০ AM
+bn	EEEE, MMMM d, y 'at' h:mm a zzzz	শনিবার, ডিসেম্বর ৫, ২০২৬ at ৩:০৪ PM GMT -০৩:৩০	সোমবার, জানুয়ারি ৪, ২০২৭ at ১২:০৮ AM GMT +০১:০০	রবিবার, জুন ৭, ২০২৬ at ১২:০০ PM GMT +০৫:৪৫	শুক্রবার, জানুয়ারি ১, ২০২৭ at ১২:০০ AM GMT +০০:০০
+bn	QQQ yyyy, 'week' w 'of' Y	৪র্থ ত্রৈমাসিক ২০২৬, week ৪৯ of ২০২৬	১ম ত্রৈমাসিক ২০২৭, week ২ of ২০২৭	২য় ত্রৈমাসিক ২০২৬, week ২৪ of ২০২৬	১ম ত্রৈমাসিক ২০২৭, week ১ of ২০২৭
+bn	'o''clock' h, '''' ''	o'clock ৩, '' '	o'clock ১২, '' '	o'clock ১২, '' '	o'clock ১২, '' '
+bn	h 'unterminated	৩ unterminated	১২ unterminated	১২ unterminated	১২ unterminated
+ca	G GG GGG GGGG GGGGG GGGGGG	dC dC dC després de Crist dC dC	dC dC dC després de Crist dC dC	dC dC dC després de Crist dC dC	dC dC dC després de Crist dC dC
+ca	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+ca	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4T 4t trimestre 4 4	1 01 1T 1r trimestre 1 1	2 02 2T 2n trimestre 2 2	1 01 1T 1r trimestre 1 1
+ca	q qq qqq qqqq qqqqq qqqqqq	4 04 4T 4t trimestre 4 4	1 01 1T 1r trimestre 1 1	2 02 2T 2n trimestre 2 2	1 01 1T 1r trimestre 1 1
+ca	M MM MMM MMMM MMMMM MMMMMM	12 12 de des. de desembre DS 000012	1 01 de gen. de gener GN 000001	6 06 de juny de juny JN 000006	1 01 de gen. de gener GN 000001
+ca	L LL LLL LLLL LLLLL LLLLLL	12 12 des. desembre DS 000012	1 01 gen. gener GN 000001	6 06 juny juny JN 000006	1 01 gen. gener GN 000001
+ca	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+ca	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	ds. ds. ds. dissabte ds. ds. ds.	dl. dl. dl. dilluns dl. dl. dl.	dg. dg. dg. diumenge dg. dg. dg.	dv. dv. dv. divendres dv. dv. dv.
+ca	e ee eee eeee eeeee eeeeee eeeeeee	6 06 ds. dissabte ds. ds. ds.	1 01 dl. dilluns dl. dl. dl.	7 07 dg. diumenge dg. dg. dg.	5 05 dv. divendres dv. dv. dv.
+ca	c cc ccc cccc ccccc cccccc ccccccc	6 6 ds. dissabte ds. ds. ds.	1 1 dl. dilluns dl. dl. dl.	7 7 dg. diumenge dg. dg. dg.	5 5 dv. divendres dv. dv. dv.
+ca	a aa aaa aaaa aaaaa aaaaaa	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.
+ca	b bb bbb bbbb bbbbb bbbbbb	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.
+ca	B BB BBB BBBB BBBBB BBBBBB	tarda tarda tarda tarda tarda tarda	matinada matinada matinada matinada matinada matinada	migdia migdia migdia migdia migdia migdia	matinada matinada matinada matinada matinada matinada
+ca	EEE, d MMM yyyy HH:mm:ss Z	ds., 5 de des. 2026 15:04:05 -0330	dl., 4 de gen. 2027 00:08:07 +0100	dg., 7 de juny 2026 12:00:00 +0545	dv., 1 de gen. 2027 00:00:00 +0000
+ca	h:mm a	3:04 p. m.	12:08 a. m.	12:00 p. m.	12:00 a. m.
+ca	EEEE, MMMM d, y 'at' h:mm a zzzz	dissabte, de desembre 5, 2026 at 3:04 p. m. GMT-03:30	dilluns, de gener 4, 2027 at 12:08 a. m. GMT+01:00	diumenge, de juny 7, 2026 at 12:00 p. m. GMT+05:45	divendres, de gener 1, 2027 at 12:00 a. m. GMT+00:00
+ca	QQQ yyyy, 'week' w 'of' Y	4T 2026, week 49 of 2026	1T 2027, week 1 of 2027	2T 2026, week 23 of 2026	1T 2027, week 53 of 2026
+cs	G GG GGG GGGG GGGGG GGGGGG	n. l. n. l. n. l. našeho letopočtu n.l. n. l.	n. l. n. l. n. l. našeho letopočtu n.l. n. l.	n. l. n. l. n. l. našeho letopočtu n.l. n. l.	n. l. n. l. n. l. našeho letopočtu n.l. n. l.
+cs	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+cs	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 Q4 4. čtvrtletí 4 4	1 01 Q1 1. čtvrtletí 1 1	2 02 Q2 2. čtvrtletí 2 2	1 01 Q1 1. čtvrtletí 1 1
+cs	q qq qqq qqqq qqqqq qqqqqq	4 04 Q4 4. čtvrtletí 4 4	1 01 Q1 1. čtvrtletí 1 1	2 02 Q2 2. čtvrtletí 2 2	1 01 Q1 1. čtvrtletí 1 1
+cs	M MM MMM MMMM MMMMM MMMMMM	12 12 pro prosince 12 000012	1 01 led ledna 1 000001	6 06 čvn června 6 000006	1 01 led ledna 1 000001
+cs	L LL LLL LLLL LLLLL LLLLLL	12 12 pro prosinec 12 000012	1 01 led leden 1 000001	6 06 čvn červen 6 000006	1 01 led leden 1 000001
+cs	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+cs	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	so so so sobota S so so	po po po pondělí P po po	ne ne ne neděle N ne ne	pá pá pá pátek P pá pá
+cs	e ee eee eeee eeeee eeeeee eeeeeee	6 06 so sobota S so so	1 01 po pondělí P po po	7 07 ne neděle N ne ne	5 05 pá pátek P pá pá
+cs	c cc ccc cccc ccccc cccccc ccccccc	6 6 so sobota S so so	1 1 po pondělí P po po	7 7 ne neděle N ne ne	5 5 pá pátek P pá pá
+cs	a aa aaa aaaa aaaaa aaaaaa	odp. odp. odp. odp. odp. odp.	dop. dop. dop. dop. dop. dop.	odp. odp. odp. odp. odp. odp.	dop. dop. dop. dop. dop. dop.
+cs	b bb bbb bbbb bbbbb bbbbbb	odp. odp. odp. odp. odp. odp.	dop. dop. dop. dop. dop. dop.	pol. pol. pol. poledne pol. poledne	dop. dop. dop. dop. dop. dop.
+cs	B BB BBB BBBB BBBBB BBBBBB	odp. odp. odp. odpoledne o. odpoledne	v n. v n. v n. v noci n. v noci	pol. pol. pol. poledne pol. poledne	v n. v n. v n. v noci n. v noci
+cs	EEE, d MMM yyyy HH:mm:ss Z	so, 5 pro 2026 15:04:05 -0330	po, 4 led 2027 00:08:07 +0100	ne, 7 čvn 2026 12:00:00 +0545	pá, 1 led 2027 00:00:00 +0000
+cs	h:mm a	3:04 odp.	12:08 dop.	12:00 odp.	12:00 dop.
+cs	EEEE, MMMM d, y 'at' h:mm a zzzz	sobota, prosince 5, 2026 at 3:04 odp. GMT-03:30	pondělí, ledna 4, 2027 at 12:08 dop. GMT+01:00	neděle, června 7, 2026 at 12:00 odp. GMT+05:45	pátek, ledna 1, 2027 at 12:00 dop. GMT+00:00
+cs	QQQ yyyy, 'week' w 'of' Y	Q4 2026, week 49 of 2026	Q1 2027, week 1 of 2027	Q2 2026, week 23 of 2026	Q1 2027, week 53 of 2026
+da	G GG GGG GGGG GGGGG GGGGGG	e.Kr. e.Kr. e.Kr. efter Kristus eKr e.Kr.	e.Kr. e.Kr. e.Kr. efter Kristus eKr e.Kr.	e.Kr. e.Kr. e.Kr. efter Kristus eKr e.Kr.	e.Kr. e.Kr. e.Kr. efter Kristus eKr e.Kr.
+da	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+da	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4. kvt. 4. kvartal 4 4	1 01 1. kvt. 1. kvartal 1 1	2 02 2. kvt. 2. kvartal 2 2	1 01 1. kvt. 1. kvartal 1 1
+da	q qq qqq qqqq qqqqq qqqqqq	4 04 4. kvt. 4. kvartal 4 4	1 01 1. kvt. 1. kvartal 1 1	2 02 2. kvt. 2. kvartal 2 2	1 01 1. kvt. 1. kvartal 1 1
+da	M MM MMM MMMM MMMMM MMMMMM	12 12 dec. december D 000012	1 01 jan. januar J 000001	6 06 jun. juni J 000006	1 01 jan. januar J 000001
+da	L LL LLL LLLL LLLLL LLLLLL	12 12 dec. december D 000012	1 01 jan. januar J 000001	6 06 jun. juni J 000006	1 01 jan. januar J 000001
+da	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+da	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	lør. lør. lør. lørdag L lø. lør.	man. man. man. mandag M ma. man.	søn. søn. søn. søndag S sø. søn.	fre. fre. fre. fredag F fr. fre.
+da	e ee eee eeee eeeee eeeeee eeeeeee	6 06 lør. lørdag L lø. lør.	1 01 man. mandag M ma. man.	7 07 søn. søndag S sø. søn.	5 05 fre. fredag F fr. fre.
+da	c cc ccc cccc ccccc cccccc ccccccc	6 6 lør. lørdag L lø. lør.	1 1 man. mandag M ma. man.	7 7 søn. søndag S sø. søn.	5 5 fre. fredag F fr. fre.
+da	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
+da	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
+da	B BB BBB BBBB BBBBB BBBBBB	om eftermiddagen om eftermiddagen om eftermiddagen om eftermiddagen om eftermiddagen om eftermiddagen	om natten om natten om natten om natten om natten om natten	om eftermiddagen om eftermiddagen om eftermiddagen om eftermiddagen om eftermiddagen om eftermiddagen	om natten om natten om natten om natten om natten om natten
+da	z zz zzz zzzz zzzzz	GMT-3.30 GMT-3.30 GMT-3.30 GMT-03.30 GMT-03.30	GMT+1 GMT+1 GMT+1 GMT+01.00 GMT+01.00	GMT+5.45 GMT+5.45 GMT+5.45 GMT+05.45 GMT+05.45	GMT+0 GMT+0 GMT+0 GMT+00.00 GMT+00.00
+da	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-03.30 -03:30 GMT-03.30	+0100 +0100 +0100 GMT+01.00 +01:00 GMT+01.00	+0545 +0545 +0545 GMT+05.45 +05:45 GMT+05.45	+0000 +0000 +0000 GMT+00.00 Z GMT+00.00
+da	O OOOO v vvvv	GMT-3.30 GMT-03.30 GMT-3.30 GMT-03.30	GMT+1 GMT+01.00 GMT+1 GMT+01.00	GMT+5.45 GMT+05.45 GMT+5.45 GMT+05.45	GMT+0 GMT+00.00 GMT+0 GMT+00.00
+da	EEE, d MMM yyyy HH:mm:ss Z	lør., 5 dec. 2026 15:04:05 -0330	man., 4 jan. 2027 00:08:07 +0100	søn., 7 jun. 2026 12:00:00 +0545	fre., 1 jan. 2027 00:00:00 +0000
+da	EEEE, MMMM d, y 'at' h:mm a zzzz	lørdag, december 5, 2026 at 3:04 PM GMT-03.30	mandag, januar 4, 2027 at 12:08 AM GMT+01.00	søndag, juni 7, 2026 at 12:00 PM GMT+05.45	fredag, januar 1, 2027 at 12:00 AM GMT+00.00
+da	QQQ yyyy, 'week' w 'of' Y	4. kvt. 2026, week 49 of 2026	1. kvt. 2027, week 1 of 2027	2. kvt. 2026, week 23 of 2026	1. kvt. 2027, week 53 of 2026
+de	G GG GGG GGGG GGGGG GGGGGG	n. Chr. n. Chr. n. Chr. n. Chr. n. Chr. n. Chr.	n. Chr. n. Chr. n. Chr. n. Chr. n. Chr. n. Chr.	n. Chr. n. Chr. n. Chr. n. Chr. n. Chr. n. Chr.	n. Chr. n. Chr. n. Chr. n. Chr. n. Chr. n. Chr.
+de	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+de	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 Q4 4. Quartal 4 4	1 01 Q1 1. Quartal 1 1	2 02 Q2 2. Quartal 2 2	1 01 Q1 1. Quartal 1 1
+de	q qq qqq qqqq qqqqq qqqqqq	4 04 Q4 4. Quartal 4 4	1 01 Q1 1. Quartal 1 1	2 02 Q2 2. Quartal 2 2	1 01 Q1 1. Quartal 1 1
+de	M MM MMM MMMM MMMMM MMMMMM	12 12 Dez. Dezember D 000012	1 01 Jan. Januar J 000001	6 06 Juni Juni J 000006	1 01 Jan. Januar J 000001
+de	L LL LLL LLLL LLLLL LLLLLL	12 12 Dez Dezember D 000012	1 01 Jan Januar J 000001	6 06 Jun Juni J 000006	1 01 Jan Januar J 000001
+de	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+de	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Sa. Sa. Sa. Samstag S Sa. Sa.	Mo. Mo. Mo. Montag M Mo. Mo.	So. So. So. Sonntag S So. So.	Fr. Fr. Fr. Freitag F Fr. Fr.
+de	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Sa. Samstag S Sa. Sa.	1 01 Mo. Montag M Mo. Mo.	7 07 So. Sonntag S So. So.	5 05 Fr. Freitag F Fr. Fr.
+de	c cc ccc cccc ccccc cccccc ccccccc	6 6 Sa Samstag S Sa. Sa	1 1 Mo Montag M Mo. Mo	7 7 So Sonntag S So. So	5 5 Fr Freitag F Fr. Fr
+de	B BB BBB BBBB BBBBB BBBBBB	nachm. nachm. nachm. nachmittags nachm. nachmittags	nachts nachts nachts nachts nachts nachts	mittags mittags mittags mittags mittags mittags	nachts nachts nachts nachts nachts nachts
+de	EEE, d MMM yyyy HH:mm:ss Z	Sa., 5 Dez. 2026 15:04:05 -0330	Mo., 4 Jan. 2027 00:08:07 +0100	So., 7 Juni 2026 12:00:00 +0545	Fr., 1 Jan. 2027 00:00:00 +0000
+de	EEEE, MMMM d, y 'at' h:mm a zzzz	Samstag, Dezember 5, 2026 at 3:04 PM GMT-03:30	Montag, Januar 4, 2027 at 12:08 AM GMT+01:00	Sonntag, Juni 7, 2026 at 12:00 PM GMT+05:45	Freitag, Januar 1, 2027 at 12:00 AM GMT+00:00
+de	QQQ yyyy, 'week' w 'of' Y	Q4 2026, week 49 of 2026	Q1 2027, week 1 of 2027	Q2 2026, week 23 of 2026	Q1 2027, week 53 of 2026
+de-AT	M MM MMM MMMM MMMMM MMMMMM	12 12 Dez. Dezember D 000012	1 01 Jän. Jänner J 000001	6 06 Juni Juni J 000006	1 01 Jän. Jänner J 000001
+de-AT	L LL LLL LLLL LLLLL LLLLLL	12 12 Dez Dezember D 000012	1 01 Jän Jänner J 000001	6 06 Jun Juni J 000006	1 01 Jän Jänner J 000001
+de-AT	EEE, d MMM yyyy HH:mm:ss Z	Sa., 5 Dez. 2026 15:04:05 -0330	Mo., 4 Jän. 2027 00:08:07 +0100	So., 7 Juni 2026 12:00:00 +0545	Fr., 1 Jän. 2027 00:00:00 +0000
+de-AT	EEEE, MMMM d, y 'at' h:mm a zzzz	Samstag, Dezember 5, 2026 at 3:04 PM GMT-03:30	Montag, Jänner 4, 2027 at 12:08 AM GMT+01:00	Sonntag, Juni 7, 2026 at 12:00 PM GMT+05:45	Freitag, Jänner 1, 2027 at 12:00 AM GMT+00:00
+de-CH	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Sa. Sa. Sa. Samstag S Sa Sa.	Mo. Mo. Mo. Montag M Mo Mo.	So. So. So. Sonntag S So So.	Fr. Fr. Fr. Freitag F Fr Fr.
+de-CH	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Sa. Samstag S Sa Sa.	1 01 Mo. Montag M Mo Mo.	7 07 So. Sonntag S So So.	5 05 Fr. Freitag F Fr Fr.
+de-CH	c cc ccc cccc ccccc cccccc ccccccc	6 6 Sa Samstag S Sa Sa	1 1 Mo Montag M Mo Mo	7 7 So Sonntag S So So	5 5 Fr Freitag F Fr Fr
+el	G GG GGG GGGG GGGGG GGGGGG	μ.Χ. μ.Χ. μ.Χ. μετά Χριστόν μ.Χ. μ.Χ.	μ.Χ. μ.Χ. μ.Χ. μετά Χριστόν μ.Χ. μ.Χ.	μ.Χ. μ.Χ. μ.Χ. μετά Χριστόν μ.Χ. μ.Χ.	μ.Χ. μ.Χ. μ.Χ. μετά Χριστόν μ.Χ. μ.Χ.
+el	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+el	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 Τ4 4ο τρίμηνο 4 4	1 01 Τ1 1ο τρίμηνο 1 1	2 02 Τ2 2ο τρίμηνο 2 2	1 01 Τ1 1ο τρίμηνο 1 1
+el	q qq qqq qqqq qqqqq qqqqqq	4 04 Τ4 4ο τρίμηνο 4 4	1 01 Τ1 1ο τρίμηνο 1 1	2 02 Τ2 2ο τρίμηνο 2 2	1 01 Τ1 1ο τρίμηνο 1 1
+el	M MM MMM MMMM MMMMM MMMMMM	12 12 Δεκ Δεκεμβρίου Δ 000012	1 01 Ιαν Ιανουαρίου Ι 000001	6 06 Ιουν Ιουνίου Ι 000006	1 01 Ιαν Ιανουαρίου Ι 000001
+el	L LL LLL LLLL LLLLL LLLLLL	12 12 Δεκ Δεκέμβριος Δ 000012	1 01 Ιαν Ιανουάριος Ι 000001	6 06 Ιούν Ιούνιος Ι 000006	1 01 Ιαν Ιανουάριος Ι 000001
+el	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+el	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Σάβ Σάβ Σάβ Σάββατο Σ Σά Σάβ	Δευ Δευ Δευ Δευτέρα Δ Δε Δευ	Κυρ Κυρ Κυρ Κυριακή Κ Κυ Κυρ	Παρ Παρ Παρ Παρασκευή Π Πα Παρ
+el	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Σάβ Σάββατο Σ Σά Σάβ	1 01 Δευ Δευτέρα Δ Δε Δευ	7 07 Κυρ Κυριακή Κ Κυ Κυρ	5 05 Παρ Παρασκευή Π Πα Παρ
+el	c cc ccc cccc ccccc cccccc ccccccc	6 6 Σάβ Σάββατο Σ Σά Σάβ	1 1 Δευ Δευτέρα Δ Δε Δευ	7 7 Κυρ Κυριακή Κ Κυ Κυρ	5 5 Παρ Παρασκευή Π Πα Παρ
+el	a aa aaa aaaa aaaaa aaaaaa	μ.μ. μ.μ. μ.μ. μ.μ. μμ μ.μ.	π.μ. π.μ. π.μ. π.μ. πμ π.μ.	μ.μ. μ.μ. μ.μ. μ.μ. μμ μ.μ.	π.μ. π.μ. π.μ. π.μ. πμ π.μ.
+el	b bb bbb bbbb bbbbb bbbbbb	μ.μ. μ.μ. μ.μ. μ.μ. μμ μ.μ.	π.μ. π.μ. π.μ. π.μ. πμ π.μ.	μ.μ. μ.μ. μ.μ. μ.μ. μμ μ.μ.	π.μ. π.μ. π.μ. π.μ. πμ π.μ.
+el	B BB BBB BBBB BBBBB BBBBBB	μεσημ. μεσημ. μεσημ. το μεσημέρι μεσημ. το μεσημέρι	βράδυ βράδυ βράδυ το βράδυ βράδυ το βράδυ	μεσημ. μεσημ. μεσημ. το μεσημέρι μεσημ. το μεσημέρι	βράδυ βράδυ βράδυ το βράδυ βράδυ το βράδυ
+el	EEE, d MMM yyyy HH:mm:ss Z	Σάβ, 5 Δεκ 2026 15:04:05 -0330	Δευ, 4 Ιαν 2027 00:08:07 +0100	Κυρ, 7 Ιουν 2026 12:00:00 +0545	Παρ, 1 Ιαν 2027 00:00:00 +0000
+el	h:mm a	3:04 μ.μ.	12:08 π.μ.	12:00 μ.μ.	12:00 π.μ.
+el	EEEE, MMMM d, y 'at' h:mm a zzzz	Σάββατο, Δεκεμβρίου 5, 2026 at 3:04 μ.μ. GMT-03:30	Δευτέρα, Ιανουαρίου 4, 2027 at 12:08 π.μ. GMT+01:00	Κυριακή, Ιουνίου 7, 2026 at 12:00 μ.μ. GMT+05:45	Παρασκευή, Ιανουαρίου 1, 2027 at 12:00 π.μ. GMT+00:00
+el	QQQ yyyy, 'week' w 'of' Y	Τ4 2026, week 49 of 2026	Τ1 2027, week 1 of 2027	Τ2 2026, week 23 of 2026	Τ1 2027, week 53 of 2026
+en	G GG GGG GGGG GGGGG GGGGGG	AD AD AD Anno Domini A AD	AD AD AD Anno Domini A AD	AD AD AD Anno Domini A AD	AD AD AD Anno Domini A AD
+en	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 Q4 4th quarter 4 4	1 01 Q1 1st quarter 1 1	2 02 Q2 2nd quarter 2 2	1 01 Q1 1st quarter 1 1
+en	q qq qqq qqqq qqqqq qqqqqq	4 04 Q4 4th quarter 4 4	1 01 Q1 1st quarter 1 1	2 02 Q2 2nd quarter 2 2	1 01 Q1 1st quarter 1 1
+en	M MM MMM MMMM MMMMM MMMMMM	12 12 Dec December D 000012	1 01 Jan January J 000001	6 06 Jun June J 000006	1 01 Jan January J 000001
+en	L LL LLL LLLL LLLLL LLLLLL	12 12 Dec December D 000012	1 01 Jan January J 000001	6 06 Jun June J 000006	1 01 Jan January J 000001
+en	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Sat Sat Sat Saturday S Sa Sat	Mon Mon Mon Monday M Mo Mon	Sun Sun Sun Sunday S Su Sun	Fri Fri Fri Friday F Fr Fri
+en	e ee eee eeee eeeee eeeeee eeeeeee	7 07 Sat Saturday S Sa Sat	2 02 Mon Monday M Mo Mon	1 01 Sun Sunday S Su Sun	6 06 Fri Friday F Fr Fri
+en	c cc ccc cccc ccccc cccccc ccccccc	7 7 Sat Saturday S Sa Sat	2 2 Mon Monday M Mo Mon	1 1 Sun Sunday S Su Sun	6 6 Fri Friday F Fr Fri
+en	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
+en	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p PM	AM AM AM AM a AM	noon noon noon noon n noon	AM AM AM AM a AM
+en	B BB BBB BBBB BBBBB BBBBBB	in the afternoon in the afternoon in the afternoon in the afternoon in the afternoon in the afternoon	in the morning in the morning in the morning in the morning in the morning in the morning	noon noon noon noon n noon	in the morning in the morning in the morning in the morning in the morning in the morning
+en	EEE, d MMM yyyy HH:mm:ss Z	Sat, 5 Dec 2026 15:04:05 -0330	Mon, 4 Jan 2027 00:08:07 +0100	Sun, 7 Jun 2026 12:00:00 +0545	Fri, 1 Jan 2027 00:00:00 +0000
+en	EEEE, MMMM d, y 'at' h:mm a zzzz	Saturday, December 5, 2026 at 3:04 PM GMT-03:30	Monday, January 4, 2027 at 12:08 AM GMT+01:00	Sunday, June 7, 2026 at 12:00 PM GMT+05:45	Friday, January 1, 2027 at 12:00 AM GMT+00:00
+en-001	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+en-001	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Sat Saturday S Sa Sat	1 01 Mon Monday M Mo Mon	7 07 Sun Sunday S Su Sun	5 05 Fri Friday F Fr Fri
+en-001	c cc ccc cccc ccccc cccccc ccccccc	6 6 Sat Saturday S Sa Sat	1 1 Mon Monday M Mo Mon	7 7 Sun Sunday S Su Sun	5 5 Fri Friday F Fr Fri
+en-001	a aa aaa aaaa aaaaa aaaaaa	pm pm pm pm p pm	am am am am a am	pm pm pm pm p pm	am am am am a am
+en-001	b bb bbb bbbb bbbbb bbbbbb	pm pm pm pm p pm	am am am am a am	noon noon noon noon n noon	am am am am a am
+en-001	h:mm a	3:04 pm	12:08 am	12:00 pm	12:00 am
+en-001	EEEE, MMMM d, y 'at' h:mm a zzzz	Saturday, December 5, 2026 at 3:04 pm GMT-03:30	Monday, January 4, 2027 at 12:08 am GMT+01:00	Sunday, June 7, 2026 at 12:00 pm GMT+05:45	Friday, January 1, 2027 at 12:00 am GMT+00:00
+en-001	QQQ yyyy, 'week' w 'of' Y	Q4 2026, week 49 of 2026	Q1 2027, week 2 of 2027	Q2 2026, week 23 of 2026	Q1 2027, week 1 of 2027
+en-AU	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+en-AU	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Sat Saturday S Sa Sat	1 01 Mon Monday M Mo Mon	7 07 Sun Sunday S Su Sun	5 05 Fri Friday F Fr Fri
+en-AU	c cc ccc cccc ccccc cccccc ccccccc	6 6 Sat Saturday S Sa Sat	1 1 Mon Monday M Mo Mon	7 7 Sun Sunday S Su Sun	5 5 Fri Friday F Fr Fri
+en-AU	a aa aaa aaaa aaaaa aaaaaa	pm pm pm pm pm pm	am am am am am am	pm pm pm pm pm pm	am am am am am am
+en-AU	b bb bbb bbbb bbbbb bbbbbb	pm pm pm pm pm pm	am am am am am am	midday midday midday midday midday midday	am am am am am am
+en-AU	B BB BBB BBBB BBBBB BBBBBB	in the afternoon in the afternoon in the afternoon in the afternoon in the afternoon in the afternoon	in the morning in the morning in the morning in the morning in the morning in the morning	midday midday midday midday midday midday	in the morning in the morning in the morning in the morning in the morning in the morning
+en-AU	h:mm a	3:04 pm	12:08 am	12:00 pm	12:00 am
+en-AU	EEEE, MMMM d, y 'at' h:mm a zzzz	Saturday, December 5, 2026 at 3:04 pm GMT-03:30	Monday, January 4, 2027 at 12:08 am GMT+01:00	Sunday, June 7, 2026 at 12:00 pm GMT+05:45	Friday, January 1, 2027 at 12:00 am GMT+00:00
+en-AU	QQQ yyyy, 'week' w 'of' Y	Q4 2026, week 49 of 2026	Q1 2027, week 2 of 2027	Q2 2026, week 23 of 2026	Q1 2027, week 1 of 2027
+en-CA	a aa aaa aaaa aaaaa aaaaaa	p.m. p.m. p.m. p.m. pm p.m.	a.m. a.m. a.m. a.m. am a.m.	p.m. p.m. p.m. p.m. pm p.m.	a.m. a.m. a.m. a.m. am a.m.
+en-CA	b bb bbb bbbb bbbbb bbbbbb	p.m. p.m. p.m. p.m. pm p.m.	a.m. a.m. a.m. a.m. am a.m.	noon noon noon noon n noon	a.m. a.m. a.m. a.m. am a.m.
+en-CA	B BB BBB BBBB BBBBB BBBBBB	in the afternoon in the afternoon in the afternoon in the afternoon aft in the afternoon	in the morning in the morning in the morning in the morning mor in the morning	noon noon noon noon n noon	in the morning in the morning in the morning in the morning mor in the morning
+en-CA	h:mm a	3:04 p.m.	12:08 a.m.	12:00 p.m.	12:00 a.m.
+en-CA	EEEE, MMMM d, y 'at' h:mm a zzzz	Saturday, December 5, 2026 at 3:04 p.m. GMT-03:30	Monday, January 4, 2027 at 12:08 a.m. GMT+01:00	Sunday, June 7, 2026 at 12:00 p.m. GMT+05:45	Friday, January 1, 2027 at 12:00 a.m. GMT+00:00
+en-GB	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+en-GB	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+en-GB	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Sat Saturday S Sa Sat	1 01 Mon Monday M Mo Mon	7 07 Sun Sunday S Su Sun	5 05 Fri Friday F Fr Fri
+en-GB	c cc ccc cccc ccccc cccccc ccccccc	6 6 Sat Saturday S Sa Sat	1 1 Mon Monday M Mo Mon	7 7 Sun Sunday S Su Sun	5 5 Fri Friday F Fr Fri
+en-GB	a aa aaa aaaa aaaaa aaaaaa	pm pm pm pm p pm	am am am am a am	pm pm pm pm p pm	am am am am a am
+en-GB	b bb bbb bbbb bbbbb bbbbbb	pm pm pm pm p pm	am am am am a am	noon noon noon noon n noon	am am am am a am
+en-GB	h:mm a	3:04 pm	12:08 am	12:00 pm	12:00 am
+en-GB	EEEE, MMMM d, y 'at' h:mm a zzzz	Saturday, December 5, 2026 at 3:04 pm GMT-03:30	Monday, January 4, 2027 at 12:08 am GMT+01:00	Sunday, June 7, 2026 at 12:00 pm GMT+05:45	Friday, January 1, 2027 at 12:00 am GMT+00:00
+en-GB	QQQ yyyy, 'week' w 'of' Y	Q4 2026, week 49 of 2026	Q1 2027, week 1 of 2027	Q2 2026, week 23 of 2026	Q1 2027, week 53 of 2026
+es	G GG GGG GGGG GGGGG GGGGGG	d. C. d. C. d. C. después de Cristo d. C. d. C.	d. C. d. C. d. C. después de Cristo d. C. d. C.	d. C. d. C. d. C. después de Cristo d. C. d. C.	d. C. d. C. d. C. después de Cristo d. C. d. C.
+es	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+es	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 T4 4.º trimestre 4 4	1 01 T1 1.er trimestre 1 1	2 02 T2 2.º trimestre 2 2	1 01 T1 1.er trimestre 1 1
+es	q qq qqq qqqq qqqqq qqqqqq	4 04 T4 4.º trimestre 4 4	1 01 T1 1.er trimestre 1 1	2 02 T2 2.º trimestre 2 2	1 01 T1 1.er trimestre 1 1
+es	M MM MMM MMMM MMMMM MMMMMM	12 12 dic diciembre D 000012	1 01 ene enero E 000001	6 06 jun junio J 000006	1 01 ene enero E 000001
+es	L LL LLL LLLL LLLLL LLLLLL	12 12 dic diciembre D 000012	1 01 ene enero E 000001	6 06 jun junio J 000006	1 01 ene enero E 000001
+es	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+es	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	sáb sáb sáb sábado S SA sáb	lun lun lun lunes L LU lun	dom dom dom domingo D DO dom	vie vie vie viernes V VI vie
+es	e ee eee eeee eeeee eeeeee eeeeeee	6 06 sáb sábado S SA sáb	1 01 lun lunes L LU lun	7 07 dom domingo D DO dom	5 05 vie viernes V VI vie
+es	c cc ccc cccc ccccc cccccc ccccccc	6 6 sáb sábado S SA sáb	1 1 lun lunes L LU lun	7 7 dom domingo D DO dom	5 5 vie viernes V VI vie
+es	a aa aaa aaaa aaaaa aaaaaa	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.
+es	b bb bbb bbbb bbbbb bbbbbb	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.	del mediodía del mediodía del mediodía del mediodía del mediodía del mediodía	a. m. a. m. a. m. a. m. a. m. a. m.
+es	B BB BBB BBBB BBBBB BBBBBB	de la tarde de la tarde de la tarde de la tarde de la tarde de la tarde	de la madrugada de la madrugada de la madrugada de la madrugada de la madrugada de la madrugada	del mediodía del mediodía del mediodía del mediodía del mediodía del mediodía	de la madrugada de la madrugada de la madrugada de la madrugada de la madrugada de la madrugada
+es	EEE, d MMM yyyy HH:mm:ss Z	sáb, 5 dic 2026 15:04:05 -0330	lun, 4 ene 2027 00:08:07 +0100	dom, 7 jun 2026 12:00:00 +0545	vie, 1 ene 2027 00:00:00 +0000
+es	h:mm a	3:04 p. m.	12:08 a. m.	12:00 p. m.	12:00 a. m.
+es	EEEE, MMMM d, y 'at' h:mm a zzzz	sábado, diciembre 5, 2026 at 3:04 p. m. GMT-03:30	lunes, enero 4, 2027 at 12:08 a. m. GMT+01:00	domingo, junio 7, 2026 at 12:00 p. m. GMT+05:45	viernes, enero 1, 2027 at 12:00 a. m. GMT+00:00
+es	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 49 of 2026	T1 2027, week 1 of 2027	T2 2026, week 23 of 2026	T1 2027, week 53 of 2026
+es-419	G GG GGG GGGG GGGGG GGGGGG	d.C. d.C. d.C. después de Cristo d.C. d.C.	d.C. d.C. d.C. después de Cristo d.C. d.C.	d.C. d.C. d.C. después de Cristo d.C. d.C.	d.C. d.C. d.C. después de Cristo d.C. d.C.
+es-419	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2027 27 2027 2027 02027
+es-419	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 T4 4.º trimestre 4 4	1 01 T1 1.º trimestre 1 1	2 02 T2 2.º trimestre 2 2	1 01 T1 1.º trimestre 1 1
+es-419	q qq qqq qqqq qqqqq qqqqqq	4 04 T4 4.º trimestre 4 4	1 01 T1 1.º trimestre 1 1	2 02 T2 2.º trimestre 2 2	1 01 T1 1.º trimestre 1 1
+es-419	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+es-419	a aa aaa aaaa aaaaa aaaaaa	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.
+es-419	b bb bbb bbbb bbbbb bbbbbb	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.	del mediodía del mediodía del mediodía del mediodía del mediodía del mediodía	a.m. a.m. a.m. a.m. a.m. a.m.
+es-419	h:mm a	3:04 p.m.	12:08 a.m.	12:00 p.m.	12:00 a.m.
+es-419	EEEE, MMMM d, y 'at' h:mm a zzzz	sábado, diciembre 5, 2026 at 3:04 p.m. GMT-03:30	lunes, enero 4, 2027 at 12:08 a.m. GMT+01:00	domingo, junio 7, 2026 at 12:00 p.m. GMT+05:45	viernes, enero 1, 2027 at 12:00 a.m. GMT+00:00
+es-419	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 49 of 2026	T1 2027, week 2 of 2027	T2 2026, week 23 of 2026	T1 2027, week 1 of 2027
+es-MX	G GG GGG GGGG GGGGG GGGGGG	d.C. d.C. d.C. después de Cristo d.C. d.C.	d.C. d.C. d.C. después de Cristo d.C. d.C.	d.C. d.C. d.C. después de Cristo d.C. d.C.	d.C. d.C. d.C. después de Cristo d.C. d.C.
+es-MX	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2027 27 2027 2027 02027
+es-MX	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 T4 4.º trimestre 4 4	1 01 T1 1.º trimestre 1 1	2 02 T2 2.º trimestre 2 2	1 01 T1 1.º trimestre 1 1
+es-MX	q qq qqq qqqq qqqqq qqqqqq	4 04 T4 4.º trimestre 4 4	1 01 T1 1.º trimestre 1 1	2 02 T2 2.º trimestre 2 2	1 01 T1 1.º trimestre 1 1
+es-MX	w ww www W WW	49 49 049 1 01	2 02 002 2 02	24 24 024 2 02	1 01 001 1 01
+es-MX	e ee eee eeee eeeee eeeeee eeeeeee	7 07 sáb sábado S SA sáb	2 02 lun lunes L LU lun	1 01 dom domingo D DO dom	6 06 vie viernes V VI vie
+es-MX	c cc ccc cccc ccccc cccccc ccccccc	7 7 sáb sábado S SA sáb	2 2 lun lunes L LU lun	1 1 dom domingo D DO dom	6 6 vie viernes V VI vie
+es-MX	a aa aaa aaaa aaaaa aaaaaa	p.m. p.m. p.m. p.m. p. m. p.m.	a.m. a.m. a.m. a.m. a. m. a.m.	p.m. p.m. p.m. p.m. p. m. p.m.	a.m. a.m. a.m. a.m. a. m. a.m.
+es-MX	b bb bbb bbbb bbbbb bbbbbb	p.m. p.m. p.m. p.m. p. m. p.m.	a.m. a.m. a.m. a.m. a. m. a.m.	del mediodía del mediodía del mediodía del mediodía del mediodía del mediodía	a.m. a.m. a.m. a.m. a. m. a.m.
+es-MX	h:mm a	3:04 p.m.	12:08 a.m.	12:00 p.m.	12:00 a.m.
+es-MX	EEEE, MMMM d, y 'at' h:mm a zzzz	sábado, diciembre 5, 2026 at 3:04 p.m. GMT-03:30	lunes, enero 4, 2027 at 12:08 a.m. GMT+01:00	domingo, junio 7, 2026 at 12:00 p.m. GMT+05:45	viernes, enero 1, 2027 at 12:00 a.m. GMT+00:00
+es-MX	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 49 of 2026	T1 2027, week 2 of 2027	T2 2026, week 24 of 2026	T1 2027, week 1 of 2027
+es-US	G GG GGG GGGG GGGGG GGGGGG	d.C. d.C. d.C. después de Cristo d.C. d.C.	d.C. d.C. d.C. después de Cristo d.C. d.C.	d.C. d.C. d.C. después de Cristo d.C. d.C.	d.C. d.C. d.C. después de Cristo d.C. d.C.
+es-US	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2027 27 2027 2027 02027
+es-US	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 T4 4.º trimestre 4 4	1 01 T1 1er trimestre 1 1	2 02 T2 2.º trimestre 2 2	1 01 T1 1er trimestre 1 1
+es-US	q qq qqq qqqq qqqqq qqqqqq	4 04 T4 4.º trimestre 4 4	1 01 T1 1er trimestre 1 1	2 02 T2 2.º trimestre 2 2	1 01 T1 1er trimestre 1 1
+es-US	w ww www W WW	49 49 049 1 01	2 02 002 2 02	24 24 024 2 02	1 01 001 1 01
+es-US	e ee eee eeee eeeee eeeeee eeeeeee	7 07 sáb sábado S SA sáb	2 02 lun lunes L LU lun	1 01 dom domingo D DO dom	6 06 vie viernes V VI vie
+es-US	c cc ccc cccc ccccc cccccc ccccccc	7 7 sáb sábado S SA sáb	2 2 lun lunes L LU lun	1 1 dom domingo D DO dom	6 6 vie viernes V VI vie
+es-US	a aa aaa aaaa aaaaa aaaaaa	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.
+es-US	b bb bbb bbbb bbbbb bbbbbb	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.	del mediodía del mediodía del mediodía del mediodía del mediodía del mediodía	a.m. a.m. a.m. a.m. a.m. a.m.
+es-US	h:mm a	3:04 p.m.	12:08 a.m.	12:00 p.m.	12:00 a.m.
+es-US	EEEE, MMMM d, y 'at' h:mm a zzzz	sábado, diciembre 5, 2026 at 3:04 p.m. GMT-03:30	lunes, enero 4, 2027 at 12:08 a.m. GMT+01:00	domingo, junio 7, 2026 at 12:00 p.m. GMT+05:45	viernes, enero 1, 2027 at 12:00 a.m. GMT+00:00
+es-US	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 49 of 2026	T1 2027, week 2 of 2027	T2 2026, week 24 of 2026	T1 2027, week 1 of 2027
+eu	G GG GGG GGGG GGGGG GGGGGG	K.o. K.o. K.o. Kristo ondoren o K.o.	K.o. K.o. K.o. Kristo ondoren o K.o.	K.o. K.o. K.o. Kristo ondoren o K.o.	K.o. K.o. K.o. Kristo ondoren o K.o.
+eu	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+eu	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4Hh 4. hiruhilekoa 4 4	1 01 1Hh 1. hiruhilekoa 1 1	2 02 2Hh 2. hiruhilekoa 2 2	1 01 1Hh 1. hiruhilekoa 1 1
+eu	q qq qqq qqqq qqqqq qqqqqq	4 04 4Hh 4. hiruhilekoa 4 4	1 01 1Hh 1. hiruhilekoa 1 1	2 02 2Hh 2. hiruhilekoa 2 2	1 01 1Hh 1. hiruhilekoa 1 1
+eu	M MM MMM MMMM MMMMM MMMMMM	12 12 abe. abendua A 000012	1 01 urt. urtarrila U 000001	6 06 eka. ekaina E 000006	1 01 urt. urtarrila U 000001
+eu	L LL LLL LLLL LLLLL LLLLLL	12 12 abe. abendua A 000012	1 01 urt. urtarrila U 000001	6 06 eka. ekaina E 000006	1 01 urt. urtarrila U 000001
+eu	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+eu	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	lr. lr. lr. larunbata L lr. lr.	al. al. al. astelehena A al. al.	ig. ig. ig. igandea I ig. ig.	or. or. or. ostirala O or. or.
+eu	e ee eee eeee eeeee eeeeee eeeeeee	6 06 lr. larunbata L lr. lr.	1 01 al. astelehena A al. al.	7 07 ig. igandea I ig. ig.	5 05 or. ostirala O or. or.
+eu	c cc ccc cccc ccccc cccccc ccccccc	6 6 lr. larunbata L lr. lr.	1 1 al. astelehena A al. al.	7 7 ig. igandea I ig. ig.	5 5 or. ostirala O or. or.
+eu	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM a PM	AM AM AM AM g AM	PM PM PM PM a PM	AM AM AM AM g AM
+eu	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM a PM	AM AM AM AM g AM	PM PM PM PM a PM	AM AM AM AM g AM
+eu	B BB BBB BBBB BBBBB BBBBBB	arrats. arrats. arrats. arratsaldeko arrats. arratsaldeko	goizald. goizald. goizald. goizaldeko goizald. goizaldeko	eguerd. eguerd. eguerd. eguerdiko eguerd. eguerdiko	goizald. goizald. goizald. goizaldeko goizald. goizaldeko
+eu	z zz zzz zzzz zzzzz	GMT–3:30 GMT–3:30 GMT–3:30 GMT–03:30 GMT–03:30	GMT+1 GMT+1 GMT+1 GMT+01:00 GMT+01:00	GMT+5:45 GMT+5:45 GMT+5:45 GMT+05:45 GMT+05:45	GMT+0 GMT+0 GMT+0 GMT+00:00 GMT+00:00
+eu	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT–03:30 -03:30 GMT–03:30	+0100 +0100 +0100 GMT+01:00 +01:00 GMT+01:00	+0545 +0545 +0545 GMT+05:45 +05:45 GMT+05:45	+0000 +0000 +0000 GMT+00:00 Z GMT+00:00
+eu	O OOOO v vvvv	GMT–3:30 GMT–03:30 GMT–3:30 GMT–03:30	GMT+1 GMT+01:00 GMT+1 GMT+01:00	GMT+5:45 GMT+05:45 GMT+5:45 GMT+05:45	GMT+0 GMT+00:00 GMT+0 GMT+00:00
+eu	EEE, d MMM yyyy HH:mm:ss Z	lr., 5 abe. 2026 15:04:05 -0330	al., 4 urt. 2027 00:08:07 +0100	ig., 7 eka. 2026 12:00:00 +0545	or., 1 urt. 2027 00:00:00 +0000
+eu	EEEE, MMMM d, y 'at' h:mm a zzzz	larunbata, abendua 5, 2026 at 3:04 PM GMT–03:30	astelehena, urtarrila 4, 2027 at 12:08 AM GMT+01:00	igandea, ekaina 7, 2026 at 12:00 PM GMT+05:45	ostirala, urtarrila 1, 2027 at 12:00 AM GMT+00:00
+eu	QQQ yyyy, 'week' w 'of' Y	4Hh 2026, week 49 of 2026	1Hh 2027, week 1 of 2027	2Hh 2026, week 23 of 2026	1Hh 2027, week 53 of 2026
+fa	G GG GGG GGGG GGGGG GGGGGG	م. م. م. میلادی م م.	م. م. م. میلادی م م.	م. م. م. میلادی م م.	م. م. م. میلادی م م.
+fa	y yy yyy yyyy yyyyy yyyyyyyyyy yyyyyyyyyyyy	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶ ۰۰۰۰۰۰۲۰۲۶ ۰۰۰۰۰۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷ ۰۰۰۰۰۰۲۰۲۷ ۰۰۰۰۰۰۲۰۲۷	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶ ۰۰۰۰۰۰۲۰۲۶ ۰۰۰۰۰۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷ ۰۰۰۰۰۰۲۰۲۷ ۰۰۰۰۰۰۲۰۲۷
+fa	Y YY YYY YYYY YYYYY	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷
+fa	u uu uuu uuuu uuuuu	۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷	۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷
+fa	U UU UUU UUUU UUUUU	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷
+fa	r rr rrr rrrr rrrrr	۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷	۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷
+fa	Q QQ QQQ QQQQ QQQQQ QQQQQQ	۴ ۰۴ س‌م۴ سه‌ماههٔ چهارم ۴ ۴	۱ ۰۱ س‌م۱ سه‌ماههٔ اول ۱ ۱	۲ ۰۲ س‌م۲ سه‌ماههٔ دوم ۲ ۲	۱ ۰۱ س‌م۱ سه‌ماههٔ اول ۱ ۱
+fa	q qq qqq qqqq qqqqq qqqqqq	۴ ۰۴ س‌م۴ سه‌ماههٔ چهارم ۴ ۴	۱ ۰۱ س‌م۱ سه‌ماههٔ اول ۱ ۱	۲ ۰۲ س‌م۲ سه‌ماههٔ دوم ۲ ۲	۱ ۰۱ س‌م۱ سه‌ماههٔ اول ۱ ۱
+fa	M MM MMM MMMM MMMMM MMMMMM	۱۲ ۱۲ دسامبر دسامبر د ۰۰۰۰۱۲	۱ ۰۱ ژانویه ژانویه ژ ۰۰۰۰۰۱	۶ ۰۶ ژوئن ژوئن ژ ۰۰۰۰۰۶	۱ ۰۱ ژانویه ژانویه ژ ۰۰۰۰۰۱
+fa	L LL LLL LLLL LLLLL LLLLLL	۱۲ ۱۲ دسامبر دسامبر د ۰۰۰۰۱۲	۱ ۰۱ ژانویه ژانویه ژ ۰۰۰۰۰۱	۶ ۰۶ ژوئن ژوئن ژ ۰۰۰۰۰۶	۱ ۰۱ ژانویه ژانویه ژ ۰۰۰۰۰۱
+fa	w ww www W WW	۵۰ ۵۰ ۰۵۰ ۲ ۰۲	۲ ۰۲ ۰۰۲ ۲ ۰۲	۲۴ ۲۴ ۰۲۴ ۲ ۰۲	۱ ۰۱ ۰۰۱ ۱ ۰۱
+fa	d dd D DD DDD DDDD F FF	۵ ۰۵ ۳۳۹ ۳۳۹ ۳۳۹ ۰۳۳۹ ۱ ۰۱	۴ ۰۴ ۴ ۰۴ ۰۰۴ ۰۰۰۴ ۱ ۰۱	۷ ۰۷ ۱۵۸ ۱۵۸ ۱۵۸ ۰۱۵۸ ۱ ۰۱	۱ ۰۱ ۱ ۰۱ ۰۰۱ ۰۰۰۱ ۱ ۰۱
+fa	g gg ggggggggggggg	۲۴۶۱۳۸۰ ۲۴۶۱۳۸۰ ۰۰۰۲۴۶۱۳۸۰	۲۴۶۱۴۱۰ ۲۴۶۱۴۱۰ ۰۰۰۲۴۶۱۴۱۰	۲۴۶۱۱۹۹ ۲۴۶۱۱۹۹ ۰۰۰۲۴۶۱۱۹۹	۲۴۶۱۴۰۷ ۲۴۶۱۴۰۷ ۰۰۰۲۴۶۱۴۰۷
+fa	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	شنبه شنبه شنبه شنبه ش ش شنبه	دوشنبه دوشنبه دوشنبه دوشنبه د ۲ش دوشنبه	یکشنبه یکشنبه یکشنبه یکشنبه ی ۱ش یکشنبه	جمعه جمعه جمعه جمعه ج ج جمعه
+fa	e ee eee eeee eeeee eeeeee eeeeeee	۱ ۰۱ شنبه شنبه ش ش شنبه	۳ ۰۳ دوشنبه دوشنبه د ۲ش دوشنبه	۲ ۰۲ یکشنبه یکشنبه ی ۱ش یکشنبه	۷ ۰۷ جمعه جمعه ج ج جمعه
+fa	c cc ccc cccc ccccc cccccc ccccccc	۱ ۱ شنبه شنبه ش ش شنبه	۳ ۳ دوشنبه دوشنبه د ۲ش دوشنبه	۲ ۲ یکشنبه یکشنبه ی ۱ش یکشنبه	۷ ۷ جمعه جمعه ج ج جمعه
+fa	a aa aaa aaaa aaaaa aaaaaa	ب.ظ. ب.ظ. ب.ظ. بعدازظهر ب ب.ظ.	ق.ظ. ق.ظ. ق.ظ. قبل‌ازظهر ق ق.ظ.	ب.ظ. ب.ظ. ب.ظ. بعدازظهر ب ب.ظ.	ق.ظ. ق.ظ. ق.ظ. قبل‌ازظهر ق ق.ظ.
+fa	b bb bbb bbbb bbbbb bbbbbb	ب.ظ. ب.ظ. ب.ظ. بعدازظهر ب ب.ظ.	ق.ظ. ق.ظ. ق.ظ. قبل‌ازظهر ق ق.ظ.	ب.ظ. ب.ظ. ب.ظ. بعدازظهر ب ب.ظ.	ق.ظ. ق.ظ. ق.ظ. قبل‌ازظهر ق ق.ظ.
+fa	B BB BBB BBBB BBBBB BBBBBB	عصر عصر عصر عصر عصر عصر	نیمه‌شب نیمه‌شب نیمه‌شب نیمه‌شب نیمه‌شب نیمه‌شب	ظهر ظهر ظهر بعدازظهر ظهر بعدازظهر	نیمه‌شب نیمه‌شب نیمه‌شب نیمه‌شب نیمه‌شب نیمه‌شب
+fa	h hh hhh H HH HHH K KK k kk	۳ ۰۳ ۰۰۳ ۱۵ ۱۵ ۰۱۵ ۳ ۰۳ ۱۵ ۱۵	۱۲ ۱۲ ۰۱۲ ۰ ۰۰ ۰۰۰ ۰ ۰۰ ۲۴ ۲۴	۱۲ ۱۲ ۰۱۲ ۱۲ ۱۲ ۰۱۲ ۰ ۰۰ ۱۲ ۱۲	۱۲ ۱۲ ۰۱۲ ۰ ۰۰ ۰۰۰ ۰ ۰۰ ۲۴ ۲۴
+fa	m mm mmm s ss sss	۴ ۰۴ ۰۰۴ ۵ ۰۵ ۰۰۵	۸ ۰۸ ۰۰۸ ۷ ۰۷ ۰۰۷	۰ ۰۰ ۰۰۰ ۰ ۰۰ ۰۰۰	۰ ۰۰ ۰۰۰ ۰ ۰۰ ۰۰۰
+fa	S SS SSS SSSS SSSSSSSSSS SSSSSSSSSSSSSSSS	۶ ۶۷ ۶۷۸ ۶۷۸۰ ۶۷۸۰۰۰۰۰۰۰ ۶۷۸۰۰۰۰۰۰۰۰۰۰	۰ ۰۰ ۰۰۹ ۰۰۹۰ ۰۰۹۰۰۰۰۰۰۰ ۰۰۹۰۰۰۰۰۰۰۰۰۰	۰ ۰۰ ۰۰۰ ۰۰۰۰ ۰۰۰۰۰۰۰۰۰۰ ۰۰۰۰۰۰۰۰۰۰۰۰۰	۰ ۰۰ ۰۰۰ ۰۰۰۰ ۰۰۰۰۰۰۰۰۰۰ ۰۰۰۰۰۰۰۰۰۰۰۰۰
+fa	A AAAAAAAAAAAA	۵۴۲۴۵۶۷۸ ۰۰۵۴۲۴۵۶۷۸	۴۸۷۰۰۹ ۰۰۰۰۴۸۷۰۰۹	۴۳۲۰۰۰۰۰ ۰۰۴۳۲۰۰۰۰۰	۰ ۰۰۰۰۰۰۰۰۰۰
+fa	z zz zzz zzzz zzzzz	‎−۳:۳۰ گرینویچ ‎−۳:۳۰ گرینویچ ‎−۳:۳۰ گرینویچ ‎−۰۳:۳۰ گرینویچ ‎−۰۳:۳۰ گرینویچ	‎+۱ گرینویچ ‎+۱ گرینویچ ‎+۱ گرینویچ ‎+۰۱:۰۰ گرینویچ ‎+۰۱:۰۰ گرینویچ	‎+۵:۴۵ گرینویچ ‎+۵:۴۵ گرینویچ ‎+۵:۴۵ گرینویچ ‎+۰۵:۴۵ گرینویچ ‎+۰۵:۴۵ گرینویچ	‎+۰ گرینویچ ‎+۰ گرینویچ ‎+۰ گرینویچ ‎+۰۰:۰۰ گرینویچ ‎+۰۰:۰۰ گرینویچ
+fa	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 ‎−۰۳:۳۰ گرینویچ -03:30 ‎−۰۳:۳۰ گرینویچ	+0100 +0100 +0100 ‎+۰۱:۰۰ گرینویچ +01:00 ‎+۰۱:۰۰ گرینویچ	+0545 +0545 +0545 ‎+۰۵:۴۵ گرینویچ +05:45 ‎+۰۵:۴۵ گرینویچ	+0000 +0000 +0000 ‎+۰۰:۰۰ گرینویچ Z ‎+۰۰:۰۰ گرینویچ
+fa	O OOOO v vvvv	‎−۳:۳۰ گرینویچ ‎−۰۳:۳۰ گرینویچ ‎−۳:۳۰ گرینویچ ‎−۰۳:۳۰ گرینویچ	‎+۱ گرینویچ ‎+۰۱:۰۰ گرینویچ ‎+۱ گرینویچ ‎+۰۱:۰۰ گرینویچ	‎+۵:۴۵ گرینویچ ‎+۰۵:۴۵ گرینویچ ‎+۵:۴۵ گرینویچ ‎+۰۵:۴۵ گرینویچ	‎+۰ گرینویچ ‎+۰۰:۰۰ گرینویچ ‎+۰ گرینویچ ‎+۰۰:۰۰ گرینویچ
+fa	l yl	 ۲۰۲۶	 ۲۰۲۷	 ۲۰۲۶	 ۲۰۲۷
+fa	yyyy-MM-dd	۲۰۲۶-۱۲-۰۵	۲۰۲۷-۰۱-۰۴	۲۰۲۶-۰۶-۰۷	۲۰۲۷-۰۱-۰۱
+fa	dd.MM.yyyy HH:mm	۰۵.۱۲.۲۰۲۶ ۱۵:۰۴	۰۴.۰۱.۲۰۲۷ ۰۰:۰۸	۰۷.۰۶.۲۰۲۶ ۱۲:۰۰	۰۱.۰۱.۲۰۲۷ ۰۰:۰۰
+fa	EEE, d MMM yyyy HH:mm:ss Z	شنبه, ۵ دسامبر ۲۰۲۶ ۱۵:۰۴:۰۵ -0330	دوشنبه, ۴ ژانویه ۲۰۲۷ ۰۰:۰۸:۰۷ +0100	یکشنبه, ۷ ژوئن ۲۰۲۶ ۱۲:۰۰:۰۰ +0545	جمعه, ۱ ژانویه ۲۰۲۷ ۰۰:۰۰:۰۰ +0000
+fa	yyyy-MM-dd'T'HH:mm:ss.SSSXXX	۲۰۲۶-۱۲-۰۵T۱۵:۰۴:۰۵.۶۷۸-03:30	۲۰۲۷-۰۱-۰۴T۰۰:۰۸:۰۷.۰۰۹+01:00	۲۰۲۶-۰۶-۰۷T۱۲:۰۰:۰۰.۰۰۰+05:45	۲۰۲۷-۰۱-۰۱T۰۰:۰۰:۰۰.۰۰۰Z
+fa	h:mm a	۳:۰۴ ب.ظ.	۱۲:۰۸ ق.ظ.	۱۲:۰۰ ب.ظ.	۱۲:۰۰ ق.ظ.
+fa	EEEE, MMMM d, y 'at' h:mm a zzzz	شنبه, دسامبر ۵, ۲۰۲۶ at ۳:۰۴ ب.ظ. ‎−۰۳:۳۰ گرینویچ	دوشنبه, ژانویه ۴, ۲۰۲۷ at ۱۲:۰۸ ق.ظ. ‎+۰۱:۰۰ گرینویچ	یکشنبه, ژوئن ۷, ۲۰۲۶ at ۱۲:۰۰ ب.ظ. ‎+۰۵:۴۵ گرینویچ	جمعه, ژانویه ۱, ۲۰۲۷ at ۱۲:۰۰ ق.ظ. ‎+۰۰:۰۰ گرینویچ
+fa	QQQ yyyy, 'week' w 'of' Y	س‌م۴ ۲۰۲۶, week ۵۰ of ۲۰۲۶	س‌م۱ ۲۰۲۷, week ۲ of ۲۰۲۷	س‌م۲ ۲۰۲۶, week ۲۴ of ۲۰۲۶	س‌م۱ ۲۰۲۷, week ۱ of ۲۰۲۷
+fa	'o''clock' h, '''' ''	o'clock ۳, '' '	o'clock ۱۲, '' '	o'clock ۱۲, '' '	o'clock ۱۲, '' '
+fa	h 'unterminated	۳ unterminated	۱۲ unterminated	۱۲ unterminated	۱۲ unterminated
+fi	G GG GGG GGGG GGGGG GGGGGG	jKr. jKr. jKr. jälkeen Kristuksen syntymän jKr jKr.	jKr. jKr. jKr. jälkeen Kristuksen syntymän jKr jKr.	jKr. jKr. jKr. jälkeen Kristuksen syntymän jKr jKr.	jKr. jKr. jKr. jälkeen Kristuksen syntymän jKr jKr.
+fi	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+fi	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4. nelj. 4. neljännes 4 4	1 01 1. nelj. 1. neljännes 1 1	2 02 2. nelj. 2. neljännes 2 2	1 01 1. nelj. 1. neljännes 1 1
+fi	q qq qqq qqqq qqqqq qqqqqq	4 04 4. nelj. 4. neljännes 4 4	1 01 1. nelj. 1. neljännes 1 1	2 02 2. nelj. 2. neljännes 2 2	1 01 1. nelj. 1. neljännes 1 1
+fi	M MM MMM MMMM MMMMM MMMMMM	12 12 joulu joulukuuta J 000012	1 01 tammi tammikuuta T 000001	6 06 kesä kesäkuuta K 000006	1 01 tammi tammikuuta T 000001
+fi	L LL LLL LLLL LLLLL LLLLLL	12 12 joulu joulukuu J 000012	1 01 tammi tammikuu T 000001	6 06 kesä kesäkuu K 000006	1 01 tammi tammikuu T 000001
+fi	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+fi	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	la la la lauantaina L la la	ma ma ma maanantaina M ma ma	su su su sunnuntaina S su su	pe pe pe perjantaina P pe pe
+fi	e ee eee eeee eeeee eeeeee eeeeeee	6 06 la lauantaina L la la	1 01 ma maanantaina M ma ma	7 07 su sunnuntaina S su su	5 05 pe perjantaina P pe pe
+fi	c cc ccc cccc ccccc cccccc ccccccc	6 6 la lauantai L la la	1 1 ma maanantai M ma ma	7 7 su sunnuntai S su su	5 5 pe perjantai P pe pe
+fi	a aa aaa aaaa aaaaa aaaaaa	ip. ip. ip. ip. ip. ip.	ap. ap. ap. ap. ap. ap.	ip. ip. ip. ip. ip. ip.	ap. ap. ap. ap. ap. ap.
+fi	b bb bbb bbbb bbbbb bbbbbb	ip. ip. ip. ip. ip. ip.	ap. ap. ap. ap. ap. ap.	keskip. keskip. keskip. keskipäivällä kp. keskipäivällä	ap. ap. ap. ap. ap. ap.
+fi	B BB BBB BBBB BBBBB BBBBBB	iltap. iltap. iltap. iltapäivällä ip. iltapäivällä	yöllä yöllä yöllä yöllä yöllä yöllä	keskip. keskip. keskip. keskipäivällä kp. keskipäivällä	yöllä yöllä yöllä yöllä yöllä yöllä
+fi	z zz zzz zzzz zzzzz	UTC-3.30 UTC-3.30 UTC-3.30 UTC-03.30 UTC-03.30	UTC+1 UTC+1 UTC+1 UTC+01.00 UTC+01.00	UTC+5.45 UTC+5.45 UTC+5.45 UTC+05.45 UTC+05.45	UTC+0 UTC+0 UTC+0 UTC+00.00 UTC+00.00
+fi	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 UTC-03.30 -03:30 UTC-03.30	+0100 +0100 +0100 UTC+01.00 +01:00 UTC+01.00	+0545 +0545 +0545 UTC+05.45 +05:45 UTC+05.45	+0000 +0000 +0000 UTC+00.00 Z UTC+00.00
+fi	O OOOO v vvvv	UTC-3.30 UTC-03.30 UTC-3.30 UTC-03.30	UTC+1 UTC+01.00 UTC+1 UTC+01.00	UTC+5.45 UTC+05.45 UTC+5.45 UTC+05.45	UTC+0 UTC+00.00 UTC+0 UTC+00.00
+fi	EEE, d MMM yyyy HH:mm:ss Z	la, 5 joulu 2026 15:04:05 -0330	ma, 4 tammi 2027 00:08:07 +0100	su, 7 kesä 2026 12:00:00 +0545	pe, 1 tammi 2027 00:00:00 +0000
+fi	h:mm a	3:04 ip.	12:08 ap.	12:00 ip.	12:00 ap.
+fi	EEEE, MMMM d, y 'at' h:mm a zzzz	lauantaina, joulukuuta 5, 2026 at 3:04 ip. UTC-03.30	maanantaina, tammikuuta 4, 2027 at 12:08 ap. UTC+01.00	sunnuntaina, kesäkuuta 7, 2026 at 12:00 ip. UTC+05.45	perjantaina, tammikuuta 1, 2027 at 12:00 ap. UTC+00.00
+fi	QQQ yyyy, 'week' w 'of' Y	4. nelj. 2026, week 49 of 2026	1. nelj. 2027, week 1 of 2027	2. nelj. 2026, week 23 of 2026	1. nelj. 2027, week 53 of 2026
+fr	G GG GGG GGGG GGGGG GGGGGG	ap. J.-C. ap. J.-C. ap. J.-C. après Jésus-Christ ap. J.-C. ap. J.-C.	ap. J.-C. ap. J.-C. ap. J.-C. après Jésus-Christ ap. J.-C. ap. J.-C.	ap. J.-C. ap. J.-C. ap. J.-C. après Jésus-Christ ap. J.-C. ap. J.-C.	ap. J.-C. ap. J.-C. ap. J.-C. après Jésus-Christ ap. J.-C. ap. J.-C.
+fr	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+fr	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 T4 4e trimestre 4 4	1 01 T1 1er trimestre 1 1	2 02 T2 2e trimestre 2 2	1 01 T1 1er trimestre 1 1
+fr	q qq qqq qqqq qqqqq qqqqqq	4 04 T4 4e trimestre 4 4	1 01 T1 1er trimestre 1 1	2 02 T2 2e trimestre 2 2	1 01 T1 1er trimestre 1 1
+fr	M MM MMM MMMM MMMMM MMMMMM	12 12 déc. décembre D 000012	1 01 janv. janvier J 000001	6 06 juin juin J 000006	1 01 janv. janvier J 000001
+fr	L LL LLL LLLL LLLLL LLLLLL	12 12 déc. décembre D 000012	1 01 janv. janvier J 000001	6 06 juin juin J 000006	1 01 janv. janvier J 000001
+fr	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+fr	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	sam. sam. sam. samedi S sa sam.	lun. lun. lun. lundi L lu lun.	dim. dim. dim. dimanche D di dim.	ven. ven. ven. vendredi V ve ven.
+fr	e ee eee eeee eeeee eeeeee eeeeeee	6 06 sam. samedi S sa sam.	1 01 lun. lundi L lu lun.	7 07 dim. dimanche D di dim.	5 05 ven. vendredi V ve ven.
+fr	c cc ccc cccc ccccc cccccc ccccccc	6 6 sam. samedi S sa sam.	1 1 lun. lundi L lu lun.	7 7 dim. dimanche D di dim.	5 5 ven. vendredi V ve ven.
+fr	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	midi midi midi midi midi midi	AM AM AM AM AM AM
+fr	B BB BBB BBBB BBBBB BBBBBB	après-midi après-midi après-midi de l’après-midi ap.m. de l’après-midi	matin matin matin du matin matin du matin	midi midi midi midi midi midi	matin matin matin du matin matin du matin
+fr	z zz zzz zzzz zzzzz	UTC−3:30 UTC−3:30 UTC−3:30 UTC−03:30 UTC−03:30	UTC+1 UTC+1 UTC+1 UTC+01:00 UTC+01:00	UTC+5:45 UTC+5:45 UTC+5:45 UTC+05:45 UTC+05:45	UTC+0 UTC+0 UTC+0 UTC+00:00 UTC+00:00
+fr	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 UTC−03:30 -03:30 UTC−03:30	+0100 +0100 +0100 UTC+01:00 +01:00 UTC+01:00	+0545 +0545 +0545 UTC+05:45 +05:45 UTC+05:45	+0000 +0000 +0000 UTC+00:00 Z UTC+00:00
+fr	O OOOO v vvvv	UTC−3:30 UTC−03:30 UTC−3:30 UTC−03:30	UTC+1 UTC+01:00 UTC+1 UTC+01:00	UTC+5:45 UTC+05:45 UTC+5:45 UTC+05:45	UTC+0 UTC+00:00 UTC+0 UTC+00:00
+fr	EEE, d MMM yyyy HH:mm:ss Z	sam., 5 déc. 2026 15:04:05 -0330	lun., 4 janv. 2027 00:08:07 +0100	dim., 7 juin 2026 12:00:00 +0545	ven., 1 janv. 2027 00:00:00 +0000
+fr	EEEE, MMMM d, y 'at' h:mm a zzzz	samedi, décembre 5, 2026 at 3:04 PM UTC−03:30	lundi, janvier 4, 2027 at 12:08 AM UTC+01:00	dimanche, juin 7, 2026 at 12:00 PM UTC+05:45	vendredi, janvier 1, 2027 at 12:00 AM UTC+00:00
+fr	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 49 of 2026	T1 2027, week 1 of 2027	T2 2026, week 23 of 2026	T1 2027, week 53 of 2026
+fr-CA	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2027 27 2027 2027 02027
+fr-CA	w ww www W WW	49 49 049 1 01	2 02 002 2 02	24 24 024 2 02	1 01 001 1 01
+fr-CA	e ee eee eeee eeeee eeeeee eeeeeee	7 07 sam. samedi S sa sam.	2 02 lun. lundi L lu lun.	1 01 dim. dimanche D di dim.	6 06 ven. vendredi V ve ven.
+fr-CA	c cc ccc cccc ccccc cccccc ccccccc	7 7 sam. samedi S sa sam.	2 2 lun. lundi L lu lun.	1 1 dim. dimanche D di dim.	6 6 ven. vendredi V ve ven.
+fr-CA	a aa aaa aaaa aaaaa aaaaaa	p.m. p.m. p.m. p.m. p p.m.	a.m. a.m. a.m. a.m. a a.m.	p.m. p.m. p.m. p.m. p p.m.	a.m. a.m. a.m. a.m. a a.m.
+fr-CA	b bb bbb bbbb bbbbb bbbbbb	p.m. p.m. p.m. p.m. p p.m.	a.m. a.m. a.m. a.m. a a.m.	midi midi midi midi midi midi	a.m. a.m. a.m. a.m. a a.m.
+fr-CA	B BB BBB BBBB BBBBB BBBBBB	après-midi après-midi après-midi de l’après-midi après-midi de l’après-midi	du mat. du mat. du mat. du matin mat. du matin	midi midi midi midi midi midi	du mat. du mat. du mat. du matin mat. du matin
+fr-CA	h:mm a	3:04 p.m.	12:08 a.m.	12:00 p.m.	12:00 a.m.
+fr-CA	EEEE, MMMM d, y 'at' h:mm a zzzz	samedi, décembre 5, 2026 at 3:04 p.m. UTC−03:30	lundi, janvier 4, 2027 at 12:08 a.m. UTC+01:00	dimanche, juin 7, 2026 at 12:00 p.m. UTC+05:45	vendredi, janvier 1, 2027 at 12:00 a.m. UTC+00:00
+fr-CA	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 49 of 2026	T1 2027, week 2 of 2027	T2 2026, week 24 of 2026	T1 2027, week 1 of 2027
+fr-CH	B BB BBB BBBB BBBBB BBBBBB	de l’ap.m. de l’ap.m. de l’ap.m. de l’après-midi de l’ap.m. de l’après-midi	du mat. du mat. du mat. du matin du mat. du matin	midi midi midi midi midi midi	du mat. du mat. du mat. du matin du mat. du matin
+gd	G GG GGG GGGG GGGGG GGGGGG	AD AD AD An dèidh Chrìosta A AD	AD AD AD An dèidh Chrìosta A AD	AD AD AD An dèidh Chrìosta A AD	AD AD AD An dèidh Chrìosta A AD
+gd	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+gd	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 C4 4mh cairteal 4 4	1 01 C1 1d chairteal 1 1	2 02 C2 2na cairteal 2 2	1 01 C1 1d chairteal 1 1
+gd	q qq qqq qqqq qqqqq qqqqqq	4 04 C4 4mh cairteal 4 4	1 01 C1 1d chairteal 1 1	2 02 C2 2na cairteal 2 2	1 01 C1 1d chairteal 1 1
+gd	M MM MMM MMMM MMMMM MMMMMM	12 12 Dùbh dhen Dùbhlachd D 000012	1 01 Faoi dhen Fhaoilleach F 000001	6 06 Ògmh dhen Ògmhios Ò 000006	1 01 Faoi dhen Fhaoilleach F 000001
+gd	L LL LLL LLLL LLLLL LLLLLL	12 12 Dùbh An Dùbhlachd D 000012	1 01 Faoi Am Faoilleach F 000001	6 06 Ògmh An t-Ògmhios Ò 000006	1 01 Faoi Am Faoilleach F 000001
+gd	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+gd	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	DiS DiS DiS DiSathairne S Sa DiS	DiL DiL DiL DiLuain L Lu DiL	DiD DiD DiD DiDòmhnaich D Dò DiD	Dih Dih Dih DihAoine H hA Dih
+gd	e ee eee eeee eeeee eeeeee eeeeeee	6 06 DiS DiSathairne S Sa DiS	1 01 DiL DiLuain L Lu DiL	7 07 DiD DiDòmhnaich D Dò DiD	5 05 Dih DihAoine H hA Dih
+gd	c cc ccc cccc ccccc cccccc ccccccc	6 6 DiS DiSathairne S Sa DiS	1 1 DiL DiLuain L Lu DiL	7 7 DiD DiDòmhnaich D Dò DiD	5 5 Dih DihAoine H hA Dih
+gd	a aa aaa aaaa aaaaa aaaaaa	f f f f f f	m m m m m m	f f f f f f	m m m m m m
+gd	b bb bbb bbbb bbbbb bbbbbb	f f f f f f	m m m m m m	f f f f f f	m m m m m m
+gd	B BB BBB BBBB BBBBB BBBBBB	f f f f f f	m m m m m m	f f f f f f	m m m m m m
+gd	EEE, d MMM yyyy HH:mm:ss Z	DiS, 5 Dùbh 2026 15:04:05 -0330	DiL, 4 Faoi 2027 00:08:07 +0100	DiD, 7 Ògmh 2026 12:00:00 +0545	Dih, 1 Faoi 2027 00:00:00 +0000
+gd	h:mm a	3:04 f	12:08 m	12:00 f	12:00 m
+gd	EEEE, MMMM d, y 'at' h:mm a zzzz	DiSathairne, dhen Dùbhlachd 5, 2026 at 3:04 f GMT-03:30	DiLuain, dhen Fhaoilleach 4, 2027 at 12:08 m GMT+01:00	DiDòmhnaich, dhen Ògmhios 7, 2026 at 12:00 f GMT+05:45	DihAoine, dhen Fhaoilleach 1, 2027 at 12:00 m GMT+00:00
+gd	QQQ yyyy, 'week' w 'of' Y	C4 2026, week 49 of 2026	C1 2027, week 1 of 2027	C2 2026, week 23 of 2026	C1 2027, week 53 of 2026
+haw	M MM MMM MMMM MMMMM MMMMMM	12 12 Kek. Kekemapa 12 000012	1 01 Ian. Ianuali 1 000001	6 06 Iun. Iune 6 000006	1 01 Ian. Ianuali 1 000001
+haw	L LL LLL LLLL LLLLL LLLLLL	12 12 Kek. Kekemapa 12 000012	1 01 Ian. Ianuali 1 000001	6 06 Iun. Iune 6 000006	1 01 Ian. Ianuali 1 000001
+haw	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	P6 P6 P6 Poʻaono S P6 P6	P1 P1 P1 Poʻakahi M P1 P1	LP LP LP Lāpule S LP LP	P5 P5 P5 Poʻalima F P5 P5
+haw	e ee eee eeee eeeee eeeeee eeeeeee	7 07 P6 Poʻaono S P6 P6	2 02 P1 Poʻakahi M P1 P1	1 01 LP Lāpule S LP LP	6 06 P5 Poʻalima F P5 P5
+haw	c cc ccc cccc ccccc cccccc ccccccc	7 7 P6 Poʻaono S P6 P6	2 2 P1 Poʻakahi M P1 P1	1 1 LP Lāpule S LP LP	6 6 P5 Poʻalima F P5 P5
+haw	EEE, d MMM yyyy HH:mm:ss Z	P6, 5 Kek. 2026 15:04:05 -0330	P1, 4 Ian. 2027 00:08:07 +0100	LP, 7 Iun. 2026 12:00:00 +0545	P5, 1 Ian. 2027 00:00:00 +0000
+haw	EEEE, MMMM d, y 'at' h:mm a zzzz	Poʻaono, Kekemapa 5, 2026 at 3:04 PM GMT-03:30	Poʻakahi, Ianuali 4, 2027 at 12:08 AM GMT+01:00	Lāpule, Iune 7, 2026 at 12:00 PM GMT+05:45	Poʻalima, Ianuali 1, 2027 at 12:00 AM GMT+00:00
+he	G GG GGG GGGG GGGGG GGGGGG	לספירה לספירה לספירה לספירה אחריי לספירה	לספירה לספירה לספירה לספירה אחריי לספירה	לספירה לספירה לספירה לספירה אחריי לספירה	לספירה לספירה לספירה לספירה אחריי לספירה
+he	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 Q4 רבעון 4 4 4	1 01 Q1 רבעון 1 1 1	2 02 Q2 רבעון 2 2 2	1 01 Q1 רבעון 1 1 1
+he	q qq qqq qqqq qqqqq qqqqqq	4 04 Q4 רבעון 4 4 4	1 01 Q1 רבעון 1 1 1	2 02 Q2 רבעון 2 2 2	1 01 Q1 רבעון 1 1 1
+he	M MM MMM MMMM MMMMM MMMMMM	12 12 דצמ׳ דצמבר 12 000012	1 01 ינו׳ ינואר 1 000001	6 06 יוני יוני 6 000006	1 01 ינו׳ ינואר 1 000001
+he	L LL LLL LLLL LLLLL LLLLLL	12 12 דצמ׳ דצמבר 12 000012	1 01 ינו׳ ינואר 1 000001	6 06 יוני יוני 6 000006	1 01 ינו׳ ינואר 1 000001
+he	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	שבת שבת שבת יום שבת ש׳ ש׳ שבת	יום ב׳ יום ב׳ יום ב׳ יום שני ב׳ ב׳ יום ב׳	יום א׳ יום א׳ יום א׳ יום ראשון א׳ א׳ יום א׳	יום ו׳ יום ו׳ יום ו׳ יום שישי ו׳ ו׳ יום ו׳
+he	e ee eee eeee eeeee eeeeee eeeeeee	7 07 שבת יום שבת ש׳ ש׳ שבת	2 02 יום ב׳ יום שני ב׳ ב׳ יום ב׳	1 01 יום א׳ יום ראשון א׳ א׳ יום א׳	6 06 יום ו׳ יום שישי ו׳ ו׳ יום ו׳
+he	c cc ccc cccc ccccc cccccc ccccccc	7 7 שבת יום שבת ש׳ ש׳ שבת	2 2 יום ב׳ יום שני ב׳ ב׳ יום ב׳	1 1 יום א׳ יום ראשון א׳ א׳ יום א׳	6 6 יום ו׳ יום שישי ו׳ ו׳ יום ו׳
+he	B BB BBB BBBB BBBBB BBBBBB	צהריים צהריים צהריים בצהריים בצהריים בצהריים	לילה לילה לילה בלילה בלילה בלילה	צהריים צהריים צהריים בצהריים בצהריים בצהריים	לילה לילה לילה בלילה בלילה בלילה
+he	z zz zzz zzzz zzzzz	GMT-3:30‎‎ GMT-3:30‎‎ GMT-3:30‎‎ GMT-03:30‎‎ GMT-03:30‎‎	GMT‎+1‎ GMT‎+1‎ GMT‎+1‎ GMT‎+01:00‎ GMT‎+01:00‎	GMT‎+5:45‎ GMT‎+5:45‎ GMT‎+5:45‎ GMT‎+05:45‎ GMT‎+05:45‎	GMT‎+0‎ GMT‎+0‎ GMT‎+0‎ GMT‎+00:00‎ GMT‎+00:00‎
+he	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-03:30‎‎ -03:30 GMT-03:30‎‎	+0100 +0100 +0100 GMT‎+01:00‎ +01:00 GMT‎+01:00‎	+0545 +0545 +0545 GMT‎+05:45‎ +05:45 GMT‎+05:45‎	+0000 +0000 +0000 GMT‎+00:00‎ Z GMT‎+00:00‎
+he	O OOOO v vvvv	GMT-3:30‎‎ GMT-03:30‎‎ GMT-3:30‎‎ GMT-03:30‎‎	GMT‎+1‎ GMT‎+01:00‎ GMT‎+1‎ GMT‎+01:00‎	GMT‎+5:45‎ GMT‎+05:45‎ GMT‎+5:45‎ GMT‎+05:45‎	GMT‎+0‎ GMT‎+00:00‎ GMT‎+0‎ GMT‎+00:00‎
+he	EEE, d MMM yyyy HH:mm:ss Z	שבת, 5 דצמ׳ 2026 15:04:05 -0330	יום ב׳, 4 ינו׳ 2027 00:08:07 +0100	יום א׳, 7 יוני 2026 12:00:00 +0545	יום ו׳, 1 ינו׳ 2027 00:00:00 +0000
+he	EEEE, MMMM d, y 'at' h:mm a zzzz	יום שבת, דצמבר 5, 2026 at 3:04 PM GMT-03:30‎‎	יום שני, ינואר 4, 2027 at 12:08 AM GMT‎+01:00‎	יום ראשון, יוני 7, 2026 at 12:00 PM GMT‎+05:45‎	יום שישי, ינואר 1, 2027 at 12:00 AM GMT‎+00:00‎
+hi	G GG GGG GGGG GGGGG GGGGGG	ईस्वी ईस्वी ईस्वी ईसवी सन ईस्वी ईस्वी	ईस्वी ईस्वी ईस्वी ईसवी सन ईस्वी ईस्वी	ईस्वी ईस्वी ईस्वी ईसवी सन ईस्वी ईस्वी	ईस्वी ईस्वी ईस्वी ईसवी सन ईस्वी ईस्वी
+hi	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 ति4 चौथी तिमाही 4 4	1 01 ति1 पहली तिमाही 1 1	2 02 ति2 दूसरी तिमाही 2 2	1 01 ति1 पहली तिमाही 1 1
+hi	q qq qqq qqqq qqqqq qqqqqq	4 04 ति4 चौथी तिमाही 4 4	1 01 ति1 पहली तिमाही 1 1	2 02 ति2 दूसरी तिमाही 2 2	1 01 ति1 पहली तिमाही 1 1
+hi	M MM MMM MMMM MMMMM MMMMMM	12 12 दिस॰ दिसंबर दि 000012	1 01 जन॰ जनवरी ज 000001	6 06 जून जून जू 000006	1 01 जन॰ जनवरी ज 000001
+hi	L LL LLL LLLL LLLLL LLLLLL	12 12 दिस॰ दिसंबर दि 000012	1 01 जन॰ जनवरी ज 000001	6 06 जून जून जू 000006	1 01 जन॰ जनवरी ज 000001
+hi	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	शनि शनि शनि शनिवार श श शनि	सोम सोम सोम सोमवार सो सो सोम	रवि रवि रवि रविवार र र रवि	शुक्र शुक्र शुक्र शुक्रवार शु शु शुक्र
+hi	e ee eee eeee eeeee eeeeee eeeeeee	7 07 शनि शनिवार श श शनि	2 02 सोम सोमवार सो सो सोम	1 01 रवि रविवार र र रवि	6 06 शुक्र शुक्रवार शु शु शुक्र
+hi	c cc ccc cccc ccccc cccccc ccccccc	7 7 शनि शनिवार श श शनि	2 2 सोम सोमवार सो सो सोम	1 1 रवि रविवार र र रवि	6 6 शुक्र शुक्रवार शु शु शुक्र
+hi	a aa aaa aaaa aaaaa aaaaaa	pm pm pm pm pm pm	am am am am am am	pm pm pm pm pm pm	am am am am am am
+hi	b bb bbb bbbb bbbbb bbbbbb	pm pm pm pm pm pm	am am am am am am	pm pm pm pm pm pm	am am am am am am
+hi	B BB BBB BBBB BBBBB BBBBBB	दोपहर दोपहर दोपहर दोपहर दोपहर दोपहर	रात रात रात रात रात रात	दोपहर दोपहर दोपहर दोपहर दोपहर दोपहर	रात रात रात रात रात रात
+hi	EEE, d MMM yyyy HH:mm:ss Z	शनि, 5 दिस॰ 2026 15:04:05 -0330	सोम, 4 जन॰ 2027 00:08:07 +0100	रवि, 7 जून 2026 12:00:00 +0545	शुक्र, 1 जन॰ 2027 00:00:00 +0000
+hi	h:mm a	3:04 pm	12:08 am	12:00 pm	12:00 am
+hi	EEEE, MMMM d, y 'at' h:mm a zzzz	शनिवार, दिसंबर 5, 2026 at 3:04 pm GMT-03:30	सोमवार, जनवरी 4, 2027 at 12:08 am GMT+01:00	रविवार, जून 7, 2026 at 12:00 pm GMT+05:45	शुक्रवार, जनवरी 1, 2027 at 12:00 am GMT+00:00
+hi	QQQ yyyy, 'week' w 'of' Y	ति4 2026, week 49 of 2026	ति1 2027, week 2 of 2027	ति2 2026, week 24 of 2026	ति1 2027, week 1 of 2027
+hy	G GG GGG GGGG GGGGG GGGGGG	մ.թ. մ.թ. մ.թ. Քրիստոսից հետո մ.թ. մ.թ.	մ.թ. մ.թ. մ.թ. Քրիստոսից հետո մ.թ. մ.թ.	մ.թ. մ.թ. մ.թ. Քրիստոսից հետո մ.թ. մ.թ.	մ.թ. մ.թ. մ.թ. Քրիստոսից հետո մ.թ. մ.թ.
+hy	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4-րդ եռմս. 4-րդ եռամսյակ 4 4	1 01 1-ին եռմս. 1-ին եռամսյակ 1 1	2 02 2-րդ եռմս. 2-րդ եռամսյակ 2 2	1 01 1-ին եռմս. 1-ին եռամսյակ 1 1
+hy	q qq qqq qqqq qqqqq qqqqqq	4 04 4-րդ եռմս. 4-րդ եռամսյակ 4 4	1 01 1-ին եռմս. 1-ին եռամսյակ 1 1	2 02 2-րդ եռմս. 2-րդ եռամսյակ 2 2	1 01 1-ին եռմս. 1-ին եռամսյակ 1 1
+hy	M MM MMM MMMM MMMMM MMMMMM	12 12 դեկ դեկտեմբերի Դ 000012	1 01 հնվ հունվարի Հ 000001	6 06 հնս հունիսի Հ 000006	1 01 հնվ հունվարի Հ 000001
+hy	L LL LLL LLLL LLLLL LLLLLL	12 12 դեկ դեկտեմբեր Դ 000012	1 01 հնվ հունվար Հ 000001	6 06 հնս հունիս Հ 000006	1 01 հնվ հունվար Հ 000001
+hy	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+hy	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	շբթ շբթ շբթ շաբաթ Շ շբ շբթ	երկ երկ երկ երկուշաբթի Ե եկ երկ	կիր կիր կիր կիրակի Կ կր կիր	ուր ուր ուր ուրբաթ Ո ու ուր
+hy	e ee eee eeee eeeee eeeeee eeeeeee	6 06 շբթ շաբաթ Շ շբ շբթ	1 01 երկ երկուշաբթի Ե եկ երկ	7 07 կիր կիրակի Կ կր կիր	5 05 ուր ուրբաթ Ո ու ուր
+hy	c cc ccc cccc ccccc cccccc ccccccc	6 6 շբթ շաբաթ Շ շբ շբթ	1 1 երկ երկուշաբթի Ե եկ երկ	7 7 կիր կիրակի Կ կր կիր	5 5 ուր ուրբաթ Ո ու ուր
+hy	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	կեսօր կեսօր կեսօր կեսօրին կօ․ կեսօրին	AM AM AM AM AM AM
+hy	B BB BBB BBBB BBBBB BBBBBB	ցերեկը ցերեկը ցերեկը ցերեկվա ցրկ ցերեկվա	գիշերը գիշերը գիշերը գիշերվա գշր գիշերվա	կեսօր կեսօր կեսօր կեսօրին կօ․ կեսօրին	գիշերը գիշերը գիշերը գիշերվա գշր գիշերվա
+hy	EEE, d MMM yyyy HH:mm:ss Z	շբթ, 5 դեկ 2026 15:04:05 -0330	երկ, 4 հնվ 2027 00:08:07 +0100	կիր, 7 հնս 2026 12:00:00 +0545	ուր, 1 հնվ 2027 00:00:00 +0000
+hy	EEEE, MMMM d, y 'at' h:mm a zzzz	շաբաթ, դեկտեմբերի 5, 2026 at 3:04 PM GMT-03:30	երկուշաբթի, հունվարի 4, 2027 at 12:08 AM GMT+01:00	կիրակի, հունիսի 7, 2026 at 12:00 PM GMT+05:45	ուրբաթ, հունվարի 1, 2027 at 12:00 AM GMT+00:00
+hy	QQQ yyyy, 'week' w 'of' Y	4-րդ եռմս. 2026, week 49 of 2026	1-ին եռմս. 2027, week 2 of 2027	2-րդ եռմս. 2026, week 23 of 2026	1-ին եռմս. 2027, week 1 of 2027
+id	G GG GGG GGGG GGGGG GGGGGG	M M M Masehi M M	M M M Masehi M M	M M M Masehi M M	M M M Masehi M M
+id	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 K4 Kuartal ke-4 4 4	1 01 K1 Kuartal ke-1 1 1	2 02 K2 Kuartal ke-2 2 2	1 01 K1 Kuartal ke-1 1 1
+id	q qq qqq qqqq qqqqq qqqqqq	4 04 K4 Kuartal ke-4 4 4	1 01 K1 Kuartal ke-1 1 1	2 02 K2 Kuartal ke-2 2 2	1 01 K1 Kuartal ke-1 1 1
+id	M MM MMM MMMM MMMMM MMMMMM	12 12 Des Desember D 000012	1 01 Jan Januari J 000001	6 06 Jun Juni J 000006	1 01 Jan Januari J 000001
+id	L LL LLL LLLL LLLLL LLLLLL	12 12 Des Desember D 000012	1 01 Jan Januari J 000001	6 06 Jun Juni J 000006	1 01 Jan Januari J 000001
+id	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Sab Sab Sab Sabtu S Sab Sab	Sen Sen Sen Senin S Sen Sen	Min Min Min Minggu M Min Min	Jum Jum Jum Jumat J Jum Jum
+id	e ee eee eeee eeeee eeeeee eeeeeee	7 07 Sab Sabtu S Sab Sab	2 02 Sen Senin S Sen Sen	1 01 Min Minggu M Min Min	6 06 Jum Jumat J Jum Jum
+id	c cc ccc cccc ccccc cccccc ccccccc	7 7 Sab Sabtu S Sab Sab	2 2 Sen Senin S Sen Sen	1 1 Min Minggu M Min Min	6 6 Jum Jumat J Jum Jum
+id	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	tengah hari tengah hari tengah hari tengah hari tengah hari tengah hari	AM AM AM AM AM AM
+id	B BB BBB BBBB BBBBB BBBBBB	sore sore sore sore sore sore	pagi pagi pagi pagi pagi pagi	tengah hari tengah hari tengah hari tengah hari tengah hari tengah hari	pagi pagi pagi pagi pagi pagi
+id	z zz zzz zzzz zzzzz	GMT-3.30 GMT-3.30 GMT-3.30 GMT-03.30 GMT-03.30	GMT+1 GMT+1 GMT+1 GMT+01.00 GMT+01.00	GMT+5.45 GMT+5.45 GMT+5.45 GMT+05.45 GMT+05.45	GMT+0 GMT+0 GMT+0 GMT+00.00 GMT+00.00
+id	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-03.30 -03:30 GMT-03.30	+0100 +0100 +0100 GMT+01.00 +01:00 GMT+01.00	+0545 +0545 +0545 GMT+05.45 +05:45 GMT+05.45	+0000 +0000 +0000 GMT+00.00 Z GMT+00.00
+id	O OOOO v vvvv	GMT-3.30 GMT-03.30 GMT-3.30 GMT-03.30	GMT+1 GMT+01.00 GMT+1 GMT+01.00	GMT+5.45 GMT+05.45 GMT+5.45 GMT+05.45	GMT+0 GMT+00.00 GMT+0 GMT+00.00
+id	EEE, d MMM yyyy HH:mm:ss Z	Sab, 5 Des 2026 15:04:05 -0330	Sen, 4 Jan 2027 00:08:07 +0100	Min, 7 Jun 2026 12:00:00 +0545	Jum, 1 Jan 2027 00:00:00 +0000
+id	EEEE, MMMM d, y 'at' h:mm a zzzz	Sabtu, Desember 5, 2026 at 3:04 PM GMT-03.30	Senin, Januari 4, 2027 at 12:08 AM GMT+01.00	Minggu, Juni 7, 2026 at 12:00 PM GMT+05.45	Jumat, Januari 1, 2027 at 12:00 AM GMT+00.00
+id	QQQ yyyy, 'week' w 'of' Y	K4 2026, week 49 of 2026	K1 2027, week 2 of 2027	K2 2026, week 24 of 2026	K1 2027, week 1 of 2027
+it	G GG GGG GGGG GGGGG GGGGGG	d.C. d.C. d.C. dopo Cristo dC d.C.	d.C. d.C. d.C. dopo Cristo dC d.C.	d.C. d.C. d.C. dopo Cristo dC d.C.	d.C. d.C. d.C. dopo Cristo dC d.C.
+it	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+it	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 T4 4º trimestre 4 4	1 01 T1 1º trimestre 1 1	2 02 T2 2º trimestre 2 2	1 01 T1 1º trimestre 1 1
+it	q qq qqq qqqq qqqqq qqqqqq	4 04 T4 4º trimestre 4 4	1 01 T1 1º trimestre 1 1	2 02 T2 2º trimestre 2 2	1 01 T1 1º trimestre 1 1
+it	M MM MMM MMMM MMMMM MMMMMM	12 12 dic dicembre D 000012	1 01 gen gennaio G 000001	6 06 giu giugno G 000006	1 01 gen gennaio G 000001
+it	L LL LLL LLLL LLLLL LLLLLL	12 12 dic dicembre D 000012	1 01 gen gennaio G 000001	6 06 giu giugno G 000006	1 01 gen gennaio G 000001
+it	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+it	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	sab sab sab sabato S sab sab	lun lun lun lunedì L lun lun	dom dom dom domenica D dom dom	ven ven ven venerdì V ven ven
+it	e ee eee eeee eeeee eeeeee eeeeeee	6 06 sab sabato S sab sab	1 01 lun lunedì L lun lun	7 07 dom domenica D dom dom	5 05 ven venerdì V ven ven
+it	c cc ccc cccc ccccc cccccc ccccccc	6 6 sab sabato S sab sab	1 1 lun lunedì L lun lun	7 7 dom domenica D dom dom	5 5 ven venerdì V ven ven
+it	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p. PM	AM AM AM AM m. AM	PM PM PM PM p. PM	AM AM AM AM m. AM
+it	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p. PM	AM AM AM AM m. AM	mezzogiorno mezzogiorno mezzogiorno mezzogiorno mezzogiorno mezzogiorno	AM AM AM AM m. AM
+it	B BB BBB BBBB BBBBB BBBBBB	di pomeriggio di pomeriggio di pomeriggio del pomeriggio di pomeriggio del pomeriggio	di notte di notte di notte di notte di notte di notte	mezzogiorno mezzogiorno mezzogiorno mezzogiorno mezzogiorno mezzogiorno	di notte di notte di notte di notte di notte di notte
+it	EEE, d MMM yyyy HH:mm:ss Z	sab, 5 dic 2026 15:04:05 -0330	lun, 4 gen 2027 00:08:07 +0100	dom, 7 giu 2026 12:00:00 +0545	ven, 1 gen 2027 00:00:00 +0000
+it	EEEE, MMMM d, y 'at' h:mm a zzzz	sabato, dicembre 5, 2026 at 3:04 PM GMT-03:30	lunedì, gennaio 4, 2027 at 12:08 AM GMT+01:00	domenica, giugno 7, 2026 at 12:00 PM GMT+05:45	venerdì, gennaio 1, 2027 at 12:00 AM GMT+00:00
+it	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 49 of 2026	T1 2027, week 1 of 2027	T2 2026, week 23 of 2026	T1 2027, week 53 of 2026
+ja	G GG GGG GGGG GGGGG GGGGGG	西暦 西暦 西暦 西暦 AD 西暦	西暦 西暦 西暦 西暦 AD 西暦	西暦 西暦 西暦 西暦 AD 西暦	西暦 西暦 西暦 西暦 AD 西暦
+ja	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 Q4 第4四半期 4 4	1 01 Q1 第1四半期 1 1	2 02 Q2 第2四半期 2 2	1 01 Q1 第1四半期 1 1
+ja	q qq qqq qqqq qqqqq qqqqqq	4 04 Q4 第4四半期 4 4	1 01 Q1 第1四半期 1 1	2 02 Q2 第2四半期 2 2	1 01 Q1 第1四半期 1 1
+ja	M MM MMM MMMM MMMMM MMMMMM	12 12 12月 12月 12 000012	1 01 1月 1月 1 000001	6 06 6月 6月 6 000006	1 01 1月 1月 1 000001
+ja	L LL LLL LLLL LLLLL LLLLLL	12 12 12月 12月 12 000012	1 01 1月 1月 1 000001	6 06 6月 6月 6 000006	1 01 1月 1月 1 000001
+ja	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	土 土 土 土曜日 土 土 土	月 月 月 月曜日 月 月 月	日 日 日 日曜日 日 日 日	金 金 金 金曜日 金 金 金
+ja	e ee eee eeee eeeee eeeeee eeeeeee	7 07 土 土曜日 土 土 土	2 02 月 月曜日 月 月 月	1 01 日 日曜日 日 日 日	6 06 金 金曜日 金 金 金
+ja	c cc ccc cccc ccccc cccccc ccccccc	7 7 土 土曜日 土 土 土	2 2 月 月曜日 月 月 月	1 1 日 日曜日 日 日 日	6 6 金 金曜日 金 金 金
+ja	a aa aaa aaaa aaaaa aaaaaa	午後 午後 午後 午後 午後 午後	午前 午前 午前 午前 午前 午前	午後 午後 午後 午後 午後 午後	午前 午前 午前 午前 午前 午前
+ja	b bb bbb bbbb bbbbb bbbbbb	午後 午後 午後 午後 午後 午後	午前 午前 午前 午前 午前 午前	正午 正午 正午 正午 正午 正午	午前 午前 午前 午前 午前 午前
+ja	B BB BBB BBBB BBBBB BBBBBB	昼 昼 昼 昼 昼 昼	夜中 夜中 夜中 夜中 夜中 夜中	正午 正午 正午 正午 正午 正午	夜中 夜中 夜中 夜中 夜中 夜中
+ja	EEE, d MMM yyyy HH:mm:ss Z	土, 5 12月 2026 15:04:05 -0330	月, 4 1月 2027 00:08:07 +0100	日, 7 6月 2026 12:00:00 +0545	金, 1 1月 2027 00:00:00 +0000
+ja	h:mm a	3:04 午後	12:08 午前	12:00 午後	12:00 午前
+ja	EEEE, MMMM d, y 'at' h:mm a zzzz	土曜日, 12月 5, 2026 at 3:04 午後 GMT-03:30	月曜日, 1月 4, 2027 at 12:08 午前 GMT+01:00	日曜日, 6月 7, 2026 at 12:00 午後 GMT+05:45	金曜日, 1月 1, 2027 at 12:00 午前 GMT+00:00
+ka	G GG GGG GGGG GGGGG GGGGGG	ახ. წ. ახ. წ. ახ. წ. ახალი წელთაღრიცხვით ახ. წ. ახ. წ.	ახ. წ. ახ. წ. ახ. წ. ახალი წელთაღრიცხვით ახ. წ. ახ. წ.	ახ. წ. ახ. წ. ახ. წ. ახალი წელთაღრიცხვით ახ. წ. ახ. წ.	ახ. წ. ახ. წ. ახ. წ. ახალი წელთაღრიცხვით ახ. წ. ახ. წ.
+ka	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 IV კვ. IV კვარტალი 4 4	1 01 I კვ. I კვარტალი 1 1	2 02 II კვ. II კვარტალი 2 2	1 01 I კვ. I კვარტალი 1 1
+ka	q qq qqq qqqq qqqqq qqqqqq	4 04 IV კვ. IV კვარტალი 4 4	1 01 I კვ. I კვარტალი 1 1	2 02 II კვ. II კვარტალი 2 2	1 01 I კვ. I კვარტალი 1 1
+ka	M MM MMM MMMM MMMMM MMMMMM	12 12 დეკ დეკემბერი დ 000012	1 01 იან იანვარი ი 000001	6 06 ივნ ივნისი ი 000006	1 01 იან იანვარი ი 000001
+ka	L LL LLL LLLL LLLLL LLLLLL	12 12 დეკ დეკემბერი დ 000012	1 01 იან იანვარი ი 000001	6 06 ივნ ივნისი ი 000006	1 01 იან იანვარი ი 000001
+ka	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+ka	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	შაბ შაბ შაბ შაბათი შ შბ შაბ	ორშ ორშ ორშ ორშაბათი ო ორ ორშ	კვი კვი კვი კვირა კ კვ კვი	პარ პარ პარ პარასკევი პ პრ პარ
+ka	e ee eee eeee eeeee eeeeee eeeeeee	6 06 შაბ შაბათი შ შბ შაბ	1 01 ორშ ორშაბათი ო ორ ორშ	7 07 კვი კვირა კ კვ კვი	5 05 პარ პარასკევი პ პრ პარ
+ka	c cc ccc cccc ccccc cccccc ccccccc	6 6 შაბ შაბათი შ შბ შაბ	1 1 ორშ ორშაბათი ო ორ ორშ	7 7 კვი კვირა კ კვ კვი	5 5 პარ პარასკევი პ პრ პარ
+ka	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
+ka	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p PM	AM AM AM AM a AM	შუადღ. შუადღ. შუადღ. შუადღეს შუადღ. შუადღეს	AM AM AM AM a AM
+ka	B BB BBB BBBB BBBBB BBBBBB	ნაშუადღ. ნაშუადღ. ნაშუადღ. ნაშუადღევს ნაშუადღ. ნაშუადღევს	ღამ. ღამ. ღამ. ღამით ღამ. ღამით	შუადღ. შუადღ. შუადღ. შუადღეს შუადღ. შუადღეს	ღამ. ღამ. ღამ. ღამით ღამ. ღამით
+ka	EEE, d MMM yyyy HH:mm:ss Z	შაბ, 5 დეკ 2026 15:04:05 -0330	ორშ, 4 იან 2027 00:08:07 +0100	კვი, 7 ივნ 2026 12:00:00 +0545	პარ, 1 იან 2027 00:00:00 +0000
+ka	EEEE, MMMM d, y 'at' h:mm a zzzz	შაბათი, დეკემბერი 5, 2026 at 3:04 PM GMT-03:30	ორშაბათი, იანვარი 4, 2027 at 12:08 AM GMT+01:00	კვირა, ივნისი 7, 2026 at 12:00 PM GMT+05:45	პარასკევი, იანვარი 1, 2027 at 12:00 AM GMT+00:00
+ka	QQQ yyyy, 'week' w 'of' Y	IV კვ. 2026, week 49 of 2026	I კვ. 2027, week 2 of 2027	II კვ. 2026, week 23 of 2026	I კვ. 2027, week 1 of 2027
+kk	G GG GGG GGGG GGGGG GGGGGG	б.з. б.з. б.з. біздің заманымыз б.з. б.з.	б.з. б.з. б.з. біздің заманымыз б.з. б.з.	б.з. б.з. б.з. біздің заманымыз б.з. б.з.	б.з. б.з. б.з. біздің заманымыз б.з. б.з.
+kk	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 IV тқс. IV тоқсан IV IV	1 01 І тқс. І тоқсан I I	2 02 ІІ тқс. ІІ тоқсан II II	1 01 І тқс. І тоқсан I I
+kk	q qq qqq qqqq qqqqq qqqqqq	4 04 IV тқс. IV тоқсан IV IV	1 01 І тқс. І тоқсан I I	2 02 ІІ тқс. ІІ тоқсан II II	1 01 І тқс. І тоқсан I I
+kk	M MM MMM MMMM MMMMM MMMMMM	12 12 жел. желтоқсан Ж 000012	1 01 қаң. қаңтар Қ 000001	6 06 мау. маусым М 000006	1 01 қаң. қаңтар Қ 000001
+kk	L LL LLL LLLL LLLLL LLLLLL	12 12 жел. Желтоқсан Ж 000012	1 01 қаң. Қаңтар Қ 000001	6 06 мау. Маусым М 000006	1 01 қаң. Қаңтар Қ 000001
+kk	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+kk	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	сб сб сб сенбі С сб сб	дс дс дс дүйсенбі Д дс дс	жс жс жс жексенбі Ж жс жс	жм жм жм жұма Ж жм жм
+kk	e ee eee eeee eeeee eeeeee eeeeeee	6 06 сб сенбі С сб сб	1 01 дс дүйсенбі Д дс дс	7 07 жс жексенбі Ж жс жс	5 05 жм жұма Ж жм жм
+kk	c cc ccc cccc ccccc cccccc ccccccc	6 6 сб сенбі С сб сб	1 1 дс дүйсенбі Д дс дс	7 7 жс жексенбі Ж жс жс	5 5 жм жұма Ж жм жм
+kk	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	түскі түскі түскі түскі түскі түскі	AM AM AM AM AM AM
+kk	B BB BBB BBBB BBBBB BBBBBB	түстен кейінгі түстен кейінгі түстен кейінгі түстен кейінгі түстен кейінгі түстен кейінгі	түнгі түнгі түнгі түнгі түнгі түнгі	түскі түскі түскі түскі түскі түскі	түнгі түнгі түнгі түнгі түнгі түнгі
+kk	EEE, d MMM yyyy HH:mm:ss Z	сб, 5 жел. 2026 15:04:05 -0330	дс, 4 қаң. 2027 00:08:07 +0100	жс, 7 мау. 2026 12:00:00 +0545	жм, 1 қаң. 2027 00:00:00 +0000
+kk	EEEE, MMMM d, y 'at' h:mm a zzzz	сенбі, желтоқсан 5, 2026 at 3:04 PM GMT-03:30	дүйсенбі, қаңтар 4, 2027 at 12:08 AM GMT+01:00	жексенбі, маусым 7, 2026 at 12:00 PM GMT+05:45	жұма, қаңтар 1, 2027 at 12:00 AM GMT+00:00
+kk	QQQ yyyy, 'week' w 'of' Y	IV тқс. 2026, week 49 of 2026	І тқс. 2027, week 2 of 2027	ІІ тқс. 2026, week 23 of 2026	І тқс. 2027, week 1 of 2027
+kk-Arab	G GG GGG GGGG GGGGG GGGGGG	ب ز ب ز ب ز ءبىزدىڭ زامانىمىز ب ز ب ز	ب ز ب ز ب ز ءبىزدىڭ زامانىمىز ب ز ب ز	ب ز ب ز ب ز ءبىزدىڭ زامانىمىز ب ز ب ز	ب ز ب ز ب ز ءبىزدىڭ زامانىمىز ب ز ب ز
+kk-Arab	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4-توقسان ءتورتىنشى توقسان 4 4	1 01 1-توقسان ءبىرىنشى توقسان 1 1	2 02 2-توقسان ەكىنشى توقسان 2 2	1 01 1-توقسان ءبىرىنشى توقسان 1 1
+kk-Arab	q qq qqq qqqq qqqqq qqqqqq	4 04 4-توقسان ءتورتىنشى توقسان 4 4	1 01 1-توقسان ءبىرىنشى توقسان 1 1	2 02 2-توقسان ەكىنشى توقسان 2 2	1 01 1-توقسان ءبىرىنشى توقسان 1 1
+kk-Arab	M MM MMM MMMM MMMMM MMMMMM	12 12 جەلتوقسان جەلتوقسان 12 000012	1 01 قاڭتار قاڭتار 1 000001	6 06 ماۋسىم ماۋسىم 6 000006	1 01 قاڭتار قاڭتار 1 000001
+kk-Arab	L LL LLL LLLL LLLLL LLLLLL	12 12 جەلتوقسان جەلتوقسان 12 000012	1 01 قاڭتار قاڭتار 1 000001	6 06 ماۋسىم ماۋسىم 6 000006	1 01 قاڭتار قاڭتار 1 000001
+kk-Arab	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	سەن سەن سەن سەنبى س سن سەن	دۇي دۇي دۇي دۇيسەنبى د دۇ دۇي	جەك جەك جەك جەكسەنبى ج جە جەك	جۇم جۇم جۇم جۇما ج جۇ جۇم
+kk-Arab	e ee eee eeee eeeee eeeeee eeeeeee	6 06 سەن سەنبى س سن سەن	1 01 دۇي دۇيسەنبى د دۇ دۇي	7 07 جەك جەكسەنبى ج جە جەك	5 05 جۇم جۇما ج جۇ جۇم
+kk-Arab	c cc ccc cccc ccccc cccccc ccccccc	6 6 سەن سەنبى س سن سەن	1 1 دۇي دۇيسەنبى د دۇ دۇي	7 7 جەك جەكسەنبى ج جە جەك	5 5 جۇم جۇما ج جۇ جۇم
+kk-Arab	a aa aaa aaaa aaaaa aaaaaa	ت ك ت ك ت ك ت ك ت ك ت ك	ت د ت د ت د ت د ت د ت د	ت ك ت ك ت ك ت ك ت ك ت ك	ت د ت د ت د ت د ت د ت د
+kk-Arab	b bb bbb bbbb bbbbb bbbbbb	ت ك ت ك ت ك ت ك ت ك ت ك	ت د ت د ت د ت د ت د ت د	تۇسكى تۇسكى تۇسكى تۇسكى تۇسكى تۇسكى	ت د ت د ت د ت د ت د ت د
+kk-Arab	B BB BBB BBBB BBBBB BBBBBB	تۇستەن كەيىنگى تۇستەن كەيىنگى تۇستەن كەيىنگى تۇستەن كەيىنگى تۇستەن كەيىنگى تۇستەن كەيىنگى	تۇنگى تۇنگى تۇنگى تۇنگى تۇنگى تۇنگى	تۇسكى تۇسكى تۇسكى تۇسكى تۇسكى تۇسكى	تۇنگى تۇنگى تۇنگى تۇنگى تۇنگى تۇنگى
+kk-Arab	EEE, d MMM yyyy HH:mm:ss Z	سەن, 5 جەلتوقسان 2026 15:04:05 -0330	دۇي, 4 قاڭتار 2027 00:08:07 +0100	جەك, 7 ماۋسىم 2026 12:00:00 +0545	جۇم, 1 قاڭتار 2027 00:00:00 +0000
+kk-Arab	h:mm a	3:04 ت ك	12:08 ت د	12:00 ت ك	12:00 ت د
+kk-Arab	EEEE, MMMM d, y 'at' h:mm a zzzz	سەنبى, جەلتوقسان 5, 2026 at 3:04 ت ك GMT-03:30	دۇيسەنبى, قاڭتار 4, 2027 at 12:08 ت د GMT+01:00	جەكسەنبى, ماۋسىم 7, 2026 at 12:00 ت ك GMT+05:45	جۇما, قاڭتار 1, 2027 at 12:00 ت د GMT+00:00
+kk-Arab	QQQ yyyy, 'week' w 'of' Y	4-توقسان 2026, week 49 of 2026	1-توقسان 2027, week 2 of 2027	2-توقسان 2026, week 23 of 2026	1-توقسان 2027, week 1 of 2027
+ki	G GG GGG GGGG GGGGG GGGGGG	TK TK TK Thutha wa Kristũ TK TK	TK TK TK Thutha wa Kristũ TK TK	TK TK TK Thutha wa Kristũ TK TK	TK TK TK Thutha wa Kristũ TK TK
+ki	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 R4 Robo ya kana 4 4	1 01 R1 Robo ya mbere 1 1	2 02 R2 Robo ya kerĩ 2 2	1 01 R1 Robo ya mbere 1 1
+ki	q qq qqq qqqq qqqqq qqqqqq	4 04 R4 Robo ya kana 4 4	1 01 R1 Robo ya mbere 1 1	2 02 R2 Robo ya kerĩ 2 2	1 01 R1 Robo ya mbere 1 1
+ki	M MM MMM MMMM MMMMM MMMMMM	12 12 GAT Gatumu D 000012	1 01 MGA Mũgaa J 000001	6 06 GATH Gathathanwa G 000006	1 01 MGA Mũgaa J 000001
+ki	L LL LLL LLLL LLLLL LLLLLL	12 12 GAT Gatumu D 000012	1 01 MGA Mũgaa J 000001	6 06 GATH Gathathanwa G 000006	1 01 MGA Mũgaa J 000001
+ki	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	NJU NJU NJU Njuuma MŨT NJU NJU	MWA MWA MWA Mwambĩrĩrio MW MWA MWA	KMA KMA KMA Kiumia K KMA KMA	WETO WETO WETO Wetano WTO WETO WETO
+ki	e ee eee eeee eeeee eeeeee eeeeeee	7 07 NJU Njuuma MŨT NJU NJU	2 02 MWA Mwambĩrĩrio MW MWA MWA	1 01 KMA Kiumia K KMA KMA	6 06 WETO Wetano WTO WETO WETO
+ki	c cc ccc cccc ccccc cccccc ccccccc	7 7 MŨT Njuuma N MŨT MŨT	2 2 MWA Mwambĩrĩrio N MWA MWA	1 1 KMA Kiumia K KMA KMA	6 6 WETO Wetano N WETO WETO
+ki	a aa aaa aaaa aaaaa aaaaaa	Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ	Kiroko Kiroko Kiroko Kĩroko Kĩroko Kiroko	Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ	Kiroko Kiroko Kiroko Kĩroko Kĩroko Kiroko
+ki	b bb bbb bbbb bbbbb bbbbbb	Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ	Kiroko Kiroko Kiroko Kĩroko Kĩroko Kiroko	Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ	Kiroko Kiroko Kiroko Kĩroko Kĩroko Kiroko
+ki	B BB BBB BBBB BBBBB BBBBBB	Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ	Kiroko Kiroko Kiroko Kĩroko Kĩroko Kiroko	Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ Hwaĩ-inĩ	Kiroko Kiroko Kiroko Kĩroko Kĩroko Kiroko
+ki	EEE, d MMM yyyy HH:mm:ss Z	NJU, 5 GAT 2026 15:04:05 -0330	MWA, 4 MGA 2027 00:08:07 +0100	KMA, 7 GATH 2026 12:00:00 +0545	WETO, 1 MGA 2027 00:00:00 +0000
+ki	h:mm a	3:04 Hwaĩ-inĩ	12:08 Kiroko	12:00 Hwaĩ-inĩ	12:00 Kiroko
+ki	EEEE, MMMM d, y 'at' h:mm a zzzz	Njuuma, Gatumu 5, 2026 at 3:04 Hwaĩ-inĩ GMT-03:30	Mwambĩrĩrio, Mũgaa 4, 2027 at 12:08 Kiroko GMT+01:00	Kiumia, Gathathanwa 7, 2026 at 12:00 Hwaĩ-inĩ GMT+05:45	Wetano, Mũgaa 1, 2027 at 12:00 Kiroko GMT+00:00
+ki	QQQ yyyy, 'week' w 'of' Y	R4 2026, week 49 of 2026	R1 2027, week 2 of 2027	R2 2026, week 24 of 2026	R1 2027, week 1 of 2027
+km	G GG GGG GGGG GGGGG GGGGGG	គ.ស. គ.ស. គ.ស. គ្រិស្តសករាជ គ.ស. គ.ស.	គ.ស. គ.ស. គ.ស. គ្រិស្តសករាជ គ.ស. គ.ស.	គ.ស. គ.ស. គ.ស. គ្រិស្តសករាជ គ.ស. គ.ស.	គ.ស. គ.ស. គ.ស. គ្រិស្តសករាជ គ.ស. គ.ស.
+km	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 ត្រីមាសទី 4 ត្រីមាសទី 4 4 4	1 01 ត្រីមាសទី 1 ត្រីមាសទី 1 1 1	2 02 ត្រីមាសទី 2 ត្រីមាសទី 2 2 2	1 01 ត្រីមាសទី 1 ត្រីមាសទី 1 1 1
+km	q qq qqq qqqq qqqqq qqqqqq	4 04 ត្រីមាសទី 4 ត្រីមាសទី 4 4 4	1 01 ត្រីមាសទី 1 ត្រីមាសទី 1 1 1	2 02 ត្រីមាសទី 2 ត្រីមាសទី 2 2 2	1 01 ត្រីមាសទី 1 ត្រីមាសទី 1 1 1
+km	M MM MMM MMMM MMMMM MMMMMM	12 12 ធ្នូ ធ្នូ ធ 000012	1 01 មករា មករា ម 000001	6 06 មិថុនា មិថុនា ម 000006	1 01 មករា មករា ម 000001
+km	L LL LLL LLLL LLLLL LLLLLL	12 12 ធ្នូ ធ្នូ ធ 000012	1 01 មករា មករា ម 000001	6 06 មិថុនា មិថុនា ម 000006	1 01 មករា មករា ម 000001
+km	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	សៅរ៍ សៅរ៍ សៅរ៍ សៅរ៍ ស ស សៅរ៍	ចន្ទ ចន្ទ ចន្ទ ច័ន្ទ ច ច ចន្ទ	អាទិត្យ អាទិត្យ អាទិត្យ អាទិត្យ អ អា អាទិត្យ	សុក្រ សុក្រ សុក្រ សុក្រ ស សុ សុក្រ
+km	e ee eee eeee eeeee eeeeee eeeeeee	7 07 សៅរ៍ សៅរ៍ ស ស សៅរ៍	2 02 ចន្ទ ច័ន្ទ ច ច ចន្ទ	1 01 អាទិត្យ អាទិត្យ អ អា អាទិត្យ	6 06 សុក្រ សុក្រ ស សុ សុក្រ
+km	c cc ccc cccc ccccc cccccc ccccccc	7 7 សៅរ៍ សៅរ៍ ស ស សៅរ៍	2 2 ចន្ទ ចន្ទ ច ច ចន្ទ	1 1 អាទិត្យ អាទិត្យ អ អា អាទិត្យ	6 6 សុក្រ សុក្រ ស សុ សុក្រ
+km	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
+km	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p PM	AM AM AM AM a AM	ថ្ងៃត្រង់ ថ្ងៃត្រង់ ថ្ងៃត្រង់ ថ្ងៃត្រង់ ថ្ងៃត្រង់ ថ្ងៃត្រង់	AM AM AM AM a AM
+km	B BB BBB BBBB BBBBB BBBBBB	នៅពេលរសៀល នៅពេលរសៀល នៅពេលរសៀល នៅពេលរសៀល នៅពេលរសៀល នៅពេលរសៀល	នៅពេល​ព្រឹក នៅពេល​ព្រឹក នៅពេល​ព្រឹក នៅពេល​ព្រឹក នៅពេល​ព្រឹក នៅពេល​ព្រឹក	ថ្ងៃត្រង់ ថ្ងៃត្រង់ ថ្ងៃត្រង់ ថ្ងៃត្រង់ ថ្ងៃត្រង់ ថ្ងៃត្រង់	នៅពេល​ព្រឹក នៅពេល​ព្រឹក នៅពេល​ព្រឹក នៅពេល​ព្រឹក នៅពេល​ព្រឹក នៅពេល​ព្រឹក
+km	z zz zzz zzzz zzzzz	ម៉ោង​សកល -3:30 ម៉ោង​សកល -3:30 ម៉ោង​សកល -3:30 ម៉ោង​សកល -03:30 ម៉ោង​សកល -03:30	ម៉ោង​សកល +1 ម៉ោង​សកល +1 ម៉ោង​សកល +1 ម៉ោង​សកល +01:00 ម៉ោង​សកល +01:00	ម៉ោង​សកល +5:45 ម៉ោង​សកល +5:45 ម៉ោង​សកល +5:45 ម៉ោង​សកល +05:45 ម៉ោង​សកល +05:45	ម៉ោង​សកល +0 ម៉ោង​សកល +0 ម៉ោង​សកល +0 ម៉ោង​សកល +00:00 ម៉ោង​សកល +00:00
+km	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 ម៉ោង​សកល -03:30 -03:30 ម៉ោង​សកល -03:30	+0100 +0100 +0100 ម៉ោង​សកល +01:00 +01:00 ម៉ោង​សកល +01:00	+0545 +0545 +0545 ម៉ោង​សកល +05:45 +05:45 ម៉ោង​សកល +05:45	+0000 +0000 +0000 ម៉ោង​សកល +00:00 Z ម៉ោង​សកល +00:00
+km	O OOOO v vvvv	ម៉ោង​សកល -3:30 ម៉ោង​សកល -03:30 ម៉ោង​សកល -3:30 ម៉ោង​សកល -03:30	ម៉ោង​សកល +1 ម៉ោង​សកល +01:00 ម៉ោង​សកល +1 ម៉ោង​សកល +01:00	ម៉ោង​សកល +5:45 ម៉ោង​សកល +05:45 ម៉ោង​សកល +5:45 ម៉ោង​សកល +05:45	ម៉ោង​សកល +0 ម៉ោង​សកល +00:00 ម៉ោង​សកល +0 ម៉ោង​សកល +00:00
+km	EEE, d MMM yyyy HH:mm:ss Z	សៅរ៍, 5 ធ្នូ 2026 15:04:05 -0330	ចន្ទ, 4 មករា 2027 00:08:07 +0100	អាទិត្យ, 7 មិថុនា 2026 12:00:00 +0545	សុក្រ, 1 មករា 2027 00:00:00 +0000
+km	EEEE, MMMM d, y 'at' h:mm a zzzz	សៅរ៍, ធ្នូ 5, 2026 at 3:04 PM ម៉ោង​សកល -03:30	ច័ន្ទ, មករា 4, 2027 at 12:08 AM ម៉ោង​សកល +01:00	អាទិត្យ, មិថុនា 7, 2026 at 12:00 PM ម៉ោង​សកល +05:45	សុក្រ, មករា 1, 2027 at 12:00 AM ម៉ោង​សកល +00:00
+km	QQQ yyyy, 'week' w 'of' Y	ត្រីមាសទី 4 2026, week 49 of 2026	ត្រីមាសទី 1 2027, week 2 of 2027	ត្រីមាសទី 2 2026, week 24 of 2026	ត្រីមាសទី 1 2027, week 1 of 2027
+ko	G GG GGG GGGG GGGGG GGGGGG	AD AD AD 서기 AD AD	AD AD AD 서기 AD AD	AD AD AD 서기 AD AD	AD AD AD 서기 AD AD
+ko	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4분기 제 4/4분기 4 4	1 01 1분기 제 1/4분기 1 1	2 02 2분기 제 2/4분기 2 2	1 01 1분기 제 1/4분기 1 1
+ko	q qq qqq qqqq qqqqq qqqqqq	4 04 4분기 제 4/4분기 4 4	1 01 1분기 제 1/4분기 1 1	2 02 2분기 제 2/4분기 2 2	1 01 1분기 제 1/4분기 1 1
+ko	M MM MMM MMMM MMMMM MMMMMM	12 12 12월 12월 12월 000012	1 01 1월 1월 1월 000001	6 06 6월 6월 6월 000006	1 01 1월 1월 1월 000001
+ko	L LL LLL LLLL LLLLL LLLLLL	12 12 12월 12월 12월 000012	1 01 1월 1월 1월 000001	6 06 6월 6월 6월 000006	1 01 1월 1월 1월 000001
+ko	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	토 토 토 토요일 토 토 토	월 월 월 월요일 월 월 월	일 일 일 일요일 일 일 일	금 금 금 금요일 금 금 금
+ko	e ee eee eeee eeeee eeeeee eeeeeee	7 07 토 토요일 토 토 토	2 02 월 월요일 월 월 월	1 01 일 일요일 일 일 일	6 06 금 금요일 금 금 금
+ko	c cc ccc cccc ccccc cccccc ccccccc	7 7 토 토요일 토 토 토	2 2 월 월요일 월 월 월	1 1 일 일요일 일 일 일	6 6 금 금요일 금 금 금
+ko	a aa aaa aaaa aaaaa aaaaaa	오후 오후 오후 오후 오후 오후	오전 오전 오전 오전 오전 오전	오후 오후 오후 오후 오후 오후	오전 오전 오전 오전 오전 오전
+ko	b bb bbb bbbb bbbbb bbbbbb	오후 오후 오후 오후 오후 오후	오전 오전 오전 오전 오전 오전	정오 정오 정오 정오 정오 정오	오전 오전 오전 오전 오전 오전
+ko	B BB BBB BBBB BBBBB BBBBBB	오후 오후 오후 오후 오후 오후	밤 밤 밤 밤 밤 밤	정오 정오 정오 정오 정오 정오	밤 밤 밤 밤 밤 밤
+ko	EEE, d MMM yyyy HH:mm:ss Z	토, 5 12월 2026 15:04:05 -0330	월, 4 1월 2027 00:08:07 +0100	일, 7 6월 2026 12:00:00 +0545	금, 1 1월 2027 00:00:00 +0000
+ko	h:mm a	3:04 오후	12:08 오전	12:00 오후	12:00 오전
+ko	EEEE, MMMM d, y 'at' h:mm a zzzz	토요일, 12월 5, 2026 at 3:04 오후 GMT-03:30	월요일, 1월 4, 2027 at 12:08 오전 GMT+01:00	일요일, 6월 7, 2026 at 12:00 오후 GMT+05:45	금요일, 1월 1, 2027 at 12:00 오전 GMT+00:00
+ko	QQQ yyyy, 'week' w 'of' Y	4분기 2026, week 49 of 2026	1분기 2027, week 2 of 2027	2분기 2026, week 24 of 2026	1분기 2027, week 1 of 2027
+ksh	G GG GGG GGGG GGGGG GGGGGG	n. Chr. n. Chr. n. Chr. noh Krestos nC n. Chr.	n. Chr. n. Chr. n. Chr. noh Krestos nC n. Chr.	n. Chr. n. Chr. n. Chr. noh Krestos nC n. Chr.	n. Chr. n. Chr. n. Chr. noh Krestos nC n. Chr.
+ksh	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+ksh	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4.Q. 4. Quattahl 4 4	1 01 1.Q. 1. Quattahl 1 1	2 02 2.Q. 2. Quattahl 2 2	1 01 1.Q. 1. Quattahl 1 1
+ksh	q qq qqq qqqq qqqqq qqqqqq	4 04 4.Q. 4. Quattahl 4Q 4Q	1 01 1.Q. 1. Quattahl 1Q 1Q	2 02 2.Q. 2. Quattahl 2Q 2Q	1 01 1.Q. 1. Quattahl 1Q 1Q
+ksh	M MM MMM MMMM MMMMM MMMMMM	12 12 Dez Dezämber D 000012	1 01 Jan Jannewa J 000001	6 06 Jun Juuni J 000006	1 01 Jan Jannewa J 000001
+ksh	L LL LLL LLLL LLLLL LLLLLL	12 12 Dez. Dezämber D 000012	1 01 Jan. Jannewa J 000001	6 06 Jun. Juuni J 000006	1 01 Jan. Jannewa J 000001
+ksh	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+ksh	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Sa. Sa. Sa. Samsdaach S Sa Sa.	Mo. Mo. Mo. Mohndaach M Mo Mo.	Su. Su. Su. Sunndaach S Su Su.	Fr. Fr. Fr. Friidaach F Fr Fr.
+ksh	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Sa. Samsdaach S Sa Sa.	1 01 Mo. Mohndaach M Mo Mo.	7 07 Su. Sunndaach S Su Su.	5 05 Fr. Friidaach F Fr Fr.
+ksh	c cc ccc cccc ccccc cccccc ccccccc	6 6 Sa. Samsdaach S Sa Sa.	1 1 Mo. Mohndaach M Mo Mo.	7 7 Su. Sunndaach S Su Su.	5 5 Fr. Friidaach F Fr Fr.
+ksh	a aa aaa aaaa aaaaa aaaaaa	n.M. n.M. n.M. Uhr nommendaachs n.M. n.M.	v.M. v.M. v.M. Uhr vörmiddaachs v.M. v.M.	n.M. n.M. n.M. Uhr nommendaachs n.M. n.M.	v.M. v.M. v.M. Uhr vörmiddaachs v.M. v.M.
+ksh	b bb bbb bbbb bbbbb bbbbbb	n.M. n.M. n.M. Uhr nommendaachs n.M. n.M.	v.M. v.M. v.M. Uhr vörmiddaachs v.M. v.M.	n.M. n.M. n.M. Uhr nommendaachs n.M. n.M.	v.M. v.M. v.M. Uhr vörmiddaachs v.M. v.M.
+ksh	B BB BBB BBBB BBBBB BBBBBB	n.M. n.M. n.M. Uhr nommendaachs n.M. n.M.	v.M. v.M. v.M. Uhr vörmiddaachs v.M. v.M.	n.M. n.M. n.M. Uhr nommendaachs n.M. n.M.	v.M. v.M. v.M. Uhr vörmiddaachs v.M. v.M.
+ksh	EEE, d MMM yyyy HH:mm:ss Z	Sa., 5 Dez 2026 15:04:05 -0330	Mo., 4 Jan 2027 00:08:07 +0100	Su., 7 Jun 2026 12:00:00 +0545	Fr., 1 Jan 2027 00:00:00 +0000
+ksh	h:mm a	3:04 n.M.	12:08 v.M.	12:00 n.M.	12:00 v.M.
+ksh	EEEE, MMMM d, y 'at' h:mm a zzzz	Samsdaach, Dezämber 5, 2026 at 3:04 n.M. GMT-03:30	Mohndaach, Jannewa 4, 2027 at 12:08 v.M. GMT+01:00	Sunndaach, Juuni 7, 2026 at 12:00 n.M. GMT+05:45	Friidaach, Jannewa 1, 2027 at 12:00 v.M. GMT+00:00
+ksh	QQQ yyyy, 'week' w 'of' Y	4.Q. 2026, week 49 of 2026	1.Q. 2027, week 1 of 2027	2.Q. 2026, week 23 of 2026	1.Q. 2027, week 53 of 2026
+ku	G GG GGG GGGG GGGGG GGGGGG	PM PM PM Piştî Mîladê PM PM	PM PM PM Piştî Mîladê PM PM	PM PM PM Piştî Mîladê PM PM	PM PM PM Piştî Mîladê PM PM
+ku	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 Ç4 çaryeka 4an 4 4	1 01 Ç1 çaryeka 1ê 1 1	2 02 Ç2 çaryeka 2an 2 2	1 01 Ç1 çaryeka 1ê 1 1
+ku	q qq qqq qqqq qqqqq qqqqqq	4 04 Ç4 çaryeka 4an 4 4	1 01 Ç1 çaryeka 1ê 1 1	2 02 Ç2 çaryeka 2an 2 2	1 01 Ç1 çaryeka 1ê 1 1
+ku	M MM MMM MMMM MMMMM MMMMMM	12 12 brf berfanbar B 000012	1 01 rbn rêbendan R 000001	6 06 hzr hezîran H 000006	1 01 rbn rêbendan R 000001
+ku	L LL LLL LLLL LLLLL LLLLLL	12 12 brf berfanbar B 000012	1 01 rbn rêbendan R 000001	6 06 hzr hezîran H 000006	1 01 rbn rêbendan R 000001
+ku	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+ku	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	şem şem şem şemî Ş şm şem	dşm dşm dşm duşem D dş dşm	yşm yşm yşm yekşem Y yş yşm	înî înî înî înî Î în înî
+ku	e ee eee eeee eeeee eeeeee eeeeeee	6 06 şem şemî Ş şm şem	1 01 dşm duşem D dş dşm	7 07 yşm yekşem Y yş yşm	5 05 înî înî Î în înî
+ku	c cc ccc cccc ccccc cccccc ccccccc	6 6 şem şemî Ş şm şem	1 1 dşm duşem D dş dşm	7 7 yşm yekşem Y yş yşm	5 5 înî înî Î în înî
+ku	a aa aaa aaaa aaaaa aaaaaa	PN PN PN PN pn PN	BN BN BN BN bn BN	PN PN PN PN pn PN	BN BN BN BN bn BN
+ku	b bb bbb bbbb bbbbb bbbbbb	PN PN PN PN pn PN	BN BN BN BN bn BN	PN PN PN PN pn PN	BN BN BN BN bn BN
+ku	B BB BBB BBBB BBBBB BBBBBB	PN PN PN PN pn PN	BN BN BN BN bn BN	PN PN PN PN pn PN	BN BN BN BN bn BN
+ku	EEE, d MMM yyyy HH:mm:ss Z	şem, 5 brf 2026 15:04:05 -0330	dşm, 4 rbn 2027 00:08:07 +0100	yşm, 7 hzr 2026 12:00:00 +0545	înî, 1 rbn 2027 00:00:00 +0000
+ku	h:mm a	3:04 PN	12:08 BN	12:00 PN	12:00 BN
+ku	EEEE, MMMM d, y 'at' h:mm a zzzz	şemî, berfanbar 5, 2026 at 3:04 PN GMT-03:30	duşem, rêbendan 4, 2027 at 12:08 BN GMT+01:00	yekşem, hezîran 7, 2026 at 12:00 PN GMT+05:45	înî, rêbendan 1, 2027 at 12:00 BN GMT+00:00
+ku	QQQ yyyy, 'week' w 'of' Y	Ç4 2026, week 49 of 2026	Ç1 2027, week 2 of 2027	Ç2 2026, week 23 of 2026	Ç1 2027, week 1 of 2027
+lt	G GG GGG GGGG GGGGG GGGGGG	po Kr. po Kr. po Kr. po Kristaus po Kr. po Kr.	po Kr. po Kr. po Kr. po Kristaus po Kr. po Kr.	po Kr. po Kr. po Kr. po Kristaus po Kr. po Kr.	po Kr. po Kr. po Kr. po Kristaus po Kr. po Kr.
+lt	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+lt	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 IV k. IV ketvirtis 4 4	1 01 I k. I ketvirtis 1 1	2 02 II k. II ketvirtis 2 2	1 01 I k. I ketvirtis 1 1
+lt	q qq qqq qqqq qqqqq qqqqqq	4 04 IV ketv. IV ketvirtis 4 4	1 01 I ketv. I ketvirtis 1 1	2 02 II ketv. II ketvirtis 2 2	1 01 I ketv. I ketvirtis 1 1
+lt	M MM MMM MMMM MMMMM MMMMMM	12 12 gruod. gruodžio G 000012	1 01 saus. sausio S 000001	6 06 birž. birželio B 000006	1 01 saus. sausio S 000001
+lt	L LL LLL LLLL LLLLL LLLLLL	12 12 gruod. gruodis G 000012	1 01 saus. sausis S 000001	6 06 birž. birželis B 000006	1 01 saus. sausis S 000001
+lt	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+lt	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	št št št šeštadienis Š Št št	pr pr pr pirmadienis P Pr pr	sk sk sk sekmadienis S Sk sk	pn pn pn penktadienis P Pn pn
+lt	e ee eee eeee eeeee eeeeee eeeeeee	6 06 št šeštadienis Š Št št	1 01 pr pirmadienis P Pr pr	7 07 sk sekmadienis S Sk sk	5 05 pn penktadienis P Pn pn
+lt	c cc ccc cccc ccccc cccccc ccccccc	6 6 št šeštadienis Š Št št	1 1 pr pirmadienis P Pr pr	7 7 sk sekmadienis S Sk sk	5 5 pn penktadienis P Pn pn
+lt	a aa aaa aaaa aaaaa aaaaaa	popiet popiet popiet popiet pop. popiet	priešpiet priešpiet priešpiet priešpiet pr. p. priešpiet	popiet popiet popiet popiet pop. popiet	priešpiet priešpiet priešpiet priešpiet pr. p. priešpiet
+lt	b bb bbb bbbb bbbbb bbbbbb	popiet popiet popiet popiet pop. popiet	priešpiet priešpiet priešpiet priešpiet pr. p. priešpiet	perpiet perpiet perpiet perpiet perpiet perpiet	priešpiet priešpiet priešpiet priešpiet pr. p. priešpiet
+lt	B BB BBB BBBB BBBBB BBBBBB	popietė popietė popietė popietė popietė popietė	naktis naktis naktis naktis naktis naktis	perpiet perpiet perpiet perpiet perpiet perpiet	naktis naktis naktis naktis naktis naktis
+lt	z zz zzz zzzz zzzzz	GMT−3:30 GMT−3:30 GMT−3:30 GMT−03:30 GMT−03:30	GMT+1 GMT+1 GMT+1 GMT+01:00 GMT+01:00	GMT+5:45 GMT+5:45 GMT+5:45 GMT+05:45 GMT+05:45	GMT+0 GMT+0 GMT+0 GMT+00:00 GMT+00:00
+lt	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT−03:30 -03:30 GMT−03:30	+0100 +0100 +0100 GMT+01:00 +01:00 GMT+01:00	+0545 +0545 +0545 GMT+05:45 +05:45 GMT+05:45	+0000 +0000 +0000 GMT+00:00 Z GMT+00:00
+lt	O OOOO v vvvv	GMT−3:30 GMT−03:30 GMT−3:30 GMT−03:30	GMT+1 GMT+01:00 GMT+1 GMT+01:00	GMT+5:45 GMT+05:45 GMT+5:45 GMT+05:45	GMT+0 GMT+00:00 GMT+0 GMT+00:00
+lt	EEE, d MMM yyyy HH:mm:ss Z	št, 5 gruod. 2026 15:04:05 -0330	pr, 4 saus. 2027 00:08:07 +0100	sk, 7 birž. 2026 12:00:00 +0545	pn, 1 saus. 2027 00:00:00 +0000
+lt	h:mm a	3:04 popiet	12:08 priešpiet	12:00 popiet	12:00 priešpiet
+lt	EEEE, MMMM d, y 'at' h:mm a zzzz	šeštadienis, gruodžio 5, 2026 at 3:04 popiet GMT−03:30	pirmadienis, sausio 4, 2027 at 12:08 priešpiet GMT+01:00	sekmadienis, birželio 7, 2026 at 12:00 popiet GMT+05:45	penktadienis, sausio 1, 2027 at 12:00 priešpiet GMT+00:00
+lt	QQQ yyyy, 'week' w 'of' Y	IV k. 2026, week 49 of 2026	I k. 2027, week 1 of 2027	II k. 2026, week 23 of 2026	I k. 2027, week 53 of 2026
+mn	G GG GGG GGGG GGGGG GGGGGG	МЭ МЭ МЭ манай эриний МЭ МЭ	МЭ МЭ МЭ манай эриний МЭ МЭ	МЭ МЭ МЭ манай эриний МЭ МЭ	МЭ МЭ МЭ манай эриний МЭ МЭ
+mn	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 IV улирал 4-р улирал IV IV	1 01 I улирал 1-р улирал I I	2 02 II улирал 2-р улирал II II	1 01 I улирал 1-р улирал I I
+mn	q qq qqq qqqq qqqqq qqqqqq	4 04 IV улирал 4-р улирал IV IV	1 01 I улирал 1-р улирал I I	2 02 II улирал 2-р улирал II II	1 01 I улирал 1-р улирал I I
+mn	M MM MMM MMMM MMMMM MMMMMM	12 12 12-р сар арван хоёрдугаар сар XII 000012	1 01 1-р сар нэгдүгээр сар I 000001	6 06 6-р сар зургаадугаар сар VI 000006	1 01 1-р сар нэгдүгээр сар I 000001
+mn	L LL LLL LLLL LLLLL LLLLLL	12 12 12-р сар Арван хоёрдугаар сар XII 000012	1 01 1-р сар Нэгдүгээр сар I 000001	6 06 6-р сар Зургаадугаар сар VI 000006	1 01 1-р сар Нэгдүгээр сар I 000001
+mn	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+mn	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Бя Бя Бя бямба Бя Бя Бя	Да Да Да даваа Да Да Да	Ня Ня Ня ням Ня Ня Ня	Ба Ба Ба баасан Ба Ба Ба
+mn	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Бя бямба Бя Бя Бя	1 01 Да даваа Да Да Да	7 07 Ня ням Ня Ня Ня	5 05 Ба баасан Ба Ба Ба
+mn	c cc ccc cccc ccccc cccccc ccccccc	6 6 Бя Бямба Бя Бя Бя	1 1 Да Даваа Да Да Да	7 7 Ня Ням Ня Ня Ня	5 5 Ба Баасан Ба Ба Ба
+mn	a aa aaa aaaa aaaaa aaaaaa	ү.х. ү.х. ү.х. ү.х. ү.х. ү.х.	ү.ө. ү.ө. ү.ө. ү.ө. ү.ө. ү.ө.	ү.х. ү.х. ү.х. ү.х. ү.х. ү.х.	ү.ө. ү.ө. ү.ө. ү.ө. ү.ө. ү.ө.
+mn	b bb bbb bbbb bbbbb bbbbbb	ү.х. ү.х. ү.х. ү.х. ү.х. ү.х.	ү.ө. ү.ө. ү.ө. ү.ө. ү.ө. ү.ө.	үд дунд үд дунд үд дунд үд дунд үд дунд үд дунд	ү.ө. ү.ө. ү.ө. ү.ө. ү.ө. ү.ө.
+mn	B BB BBB BBBB BBBBB BBBBBB	өдөр өдөр өдөр өдөр өдөр өдөр	шөнө шөнө шөнө шөнө шөнө шөнө	үд дунд үд дунд үд дунд үд дунд үд дунд үд дунд	шөнө шөнө шөнө шөнө шөнө шөнө
+mn	EEE, d MMM yyyy HH:mm:ss Z	Бя, 5 12-р сар 2026 15:04:05 -0330	Да, 4 1-р сар 2027 00:08:07 +0100	Ня, 7 6-р сар 2026 12:00:00 +0545	Ба, 1 1-р сар 2027 00:00:00 +0000
+mn	h:mm a	3:04 ү.х.	12:08 ү.ө.	12:00 ү.х.	12:00 ү.ө.
+mn	EEEE, MMMM d, y 'at' h:mm a zzzz	бямба, арван хоёрдугаар сар 5, 2026 at 3:04 ү.х. GMT-03:30	даваа, нэгдүгээр сар 4, 2027 at 12:08 ү.ө. GMT+01:00	ням, зургаадугаар сар 7, 2026 at 12:00 ү.х. GMT+05:45	баасан, нэгдүгээр сар 1, 2027 at 12:00 ү.ө. GMT+00:00
+mn	QQQ yyyy, 'week' w 'of' Y	IV улирал 2026, week 49 of 2026	I улирал 2027, week 2 of 2027	II улирал 2026, week 23 of 2026	I улирал 2027, week 1 of 2027
+mr	G GG GGG GGGG GGGGG GGGGGG	इ. स. इ. स. इ. स. ईसवीसन इ. स. इ. स.	इ. स. इ. स. इ. स. ईसवीसन इ. स. इ. स.	इ. स. इ. स. इ. स. ईसवीसन इ. स. इ. स.	इ. स. इ. स. इ. स. ईसवीसन इ. स. इ. स.
+mr	y yy yyy yyyy yyyyy yyyyyyyyyy yyyyyyyyyyyy	२०२६ २६ २०२६ २०२६ ०२०२६ ००००००२०२६ ००००००२०२६	२०२७ २७ २०२७ २०२७ ०२०२७ ००००००२०२७ ००००००२०२७	२०२६ २६ २०२६ २०२६ ०२०२६ ००००००२०२६ ००००००२०२६	२०२७ २७ २०२७ २०२७ ०२०२७ ००००००२०२७ ००००००२०२७
+mr	Y YY YYY YYYY YYYYY	२०२६ २६ २०२६ २०२६ ०२०२६	२०२७ २७ २०२७ २०२७ ०२०२७	२०२६ २६ २०२६ २०२६ ०२०२६	२०२७ २७ २०२७ २०२७ ०२०२७
+mr	u uu uuu uuuu uuuuu	२०२६ २०२६ २०२६ २०२६ ०२०२६	२०२७ २०२७ २०२७ २०२७ ०२०२७	२०२६ २०२६ २०२६ २०२६ ०२०२६	२०२७ २०२७ २०२७ २०२७ ०२०२७
+mr	U UU UUU UUUU UUUUU	२०२६ २६ २०२६ २०२६ ०२०२६	२०२७ २७ २०२७ २०२७ ०२०२७	२०२६ २६ २०२६ २०२६ ०२०२६	२०२७ २७ २०२७ २०२७ ०२०२७
+mr	r rr rrr rrrr rrrrr	२०२६ २०२६ २०२६ २०२६ ०२०२६	२०२७ २०२७ २०२७ २०२७ ०२०२७	२०२६ २०२६ २०२६ २०२६ ०२०२६	२०२७ २०२७ २०२७ २०२७ ०२०२७
+mr	Q QQ QQQ QQQQ QQQQQ QQQQQQ	४ ०४ ति४ चतुर्थ तिमाही ४ ४	१ ०१ ति१ प्रथम तिमाही १ १	२ ०२ ति२ द्वितीय तिमाही २ २	१ ०१ ति१ प्रथम तिमाही १ १
+mr	q qq qqq qqqq qqqqq qqqqqq	४ ०४ ति४ चतुर्थ तिमाही ४ ४	१ ०१ ति१ प्रथम तिमाही १ १	२ ०२ ति२ द्वितीय तिमाही २ २	१ ०१ ति१ प्रथम तिमाही १ १
+mr	M MM MMM MMMM MMMMM MMMMMM	१२ १२ डिसें डिसेंबर डि ००००१२	१ ०१ जाने जानेवारी जा ०००००१	६ ०६ जून जून जू ०००००६	१ ०१ जाने जानेवारी जा ०००००१
+mr	L LL LLL LLLL LLLLL LLLLLL	१२ १२ डिसें डिसेंबर डि ००००१२	१ ०१ जाने जानेवारी जा ०००००१	६ ०६ जून जून जू ०००००६	१ ०१ जाने जानेवारी जा ०००००१
+mr	w ww www W WW	४९ ४९ ०४९ १ ०१	२ ०२ ००२ २ ०२	२४ २४ ०२४ २ ०२	१ ०१ ००१ १ ०१
+mr	d dd D DD DDD DDDD F FF	५ ०५ ३३९ ३३९ ३३९ ०३३९ १ ०१	४ ०४ ४ ०४ ००४ ०००४ १ ०१	७ ०७ १५८ १५८ १५८ ०१५८ १ ०१	१ ०१ १ ०१ ००१ ०००१ १ ०१
+mr	g gg ggggggggggggg	२४६१३८० २४६१३८० ०००२४६१३८०	२४६१४१० २४६१४१० ०००२४६१४१०	२४६११९९ २४६११९९ ०००२४६११९९	२४६१४०७ २४६१४०७ ०००२४६१४०७
+mr	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	शनि शनि शनि शनिवार श श शनि	सोम सोम सोम सोमवार सो सो सोम	रवि रवि रवि रविवार र र रवि	शुक्र शुक्र शुक्र शुक्रवार शु शु शुक्र
+mr	e ee eee eeee eeeee eeeeee eeeeeee	७ ०७ शनि शनिवार श श शनि	२ ०२ सोम सोमवार सो सो सोम	१ ०१ रवि रविवार र र रवि	६ ०६ शुक्र शुक्रवार शु शु शुक्र
+mr	c cc ccc cccc ccccc cccccc ccccccc	७ ७ शनि शनिवार श श शनि	२ २ सोम सोमवार सो सो सोम	१ १ रवि रविवार र र रवि	६ ६ शुक्र शुक्रवार शु शु शुक्र
+mr	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
+mr	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p PM	AM AM AM AM a AM	मध्यान्ह मध्यान्ह मध्यान्ह मध्यान्ह दु मध्यान्ह	AM AM AM AM a AM
+mr	B BB BBB BBBB BBBBB BBBBBB	दुपार दुपार दुपार दुपार दु दुपार	रात्र रात्र रात्र रात्र रा रात्र	मध्यान्ह मध्यान्ह मध्यान्ह मध्यान्ह दु मध्यान्ह	रात्र रात्र रात्र रात्र रा रात्र
+mr	h hh hhh H HH HHH K KK k kk	३ ०३ ००३ १५ १५ ०१५ ३ ०३ १५ १५	१२ १२ ०१२ ० ०० ००० ० ०० २४ २४	१२ १२ ०१२ १२ १२ ०१२ ० ०० १२ १२	१२ १२ ०१२ ० ०० ००० ० ०० २४ २४
+mr	m mm mmm s ss sss	४ ०४ ००४ ५ ०५ ००५	८ ०८ ००८ ७ ०७ ००७	० ०० ००० ० ०० ०००	० ०० ००० ० ०० ०००
+mr	S SS SSS SSSS SSSSSSSSSS SSSSSSSSSSSSSSSS	६ ६७ ६७८ ६७८० ६७८००००००० ६७८००००००००००	० ०० ००९ ००९० ००९००००००० ००९००००००००००	० ०० ००० ०००० ०००००००००० ०००००००००००००	० ०० ००० ०००० ०००००००००० ०००००००००००००
+mr	A AAAAAAAAAAAA	५४२४५६७८ ००५४२४५६७८	४८७००९ ००००४८७००९	४३२००००० ००४३२०००००	० ००००००००००
+mr	z zz zzz zzzz zzzzz	[GMT]-३:३० [GMT]-३:३० [GMT]-३:३० [GMT]-०३:३० [GMT]-०३:३०	[GMT]+१ [GMT]+१ [GMT]+१ [GMT]+०१:०० [GMT]+०१:००	[GMT]+५:४५ [GMT]+५:४५ [GMT]+५:४५ [GMT]+०५:४५ [GMT]+०५:४५	[GMT]+० [GMT]+० [GMT]+० [GMT]+००:०० [GMT]+००:००
+mr	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 [GMT]-०३:३० -03:30 [GMT]-०३:३०	+0100 +0100 +0100 [GMT]+०१:०० +01:00 [GMT]+०१:००	+0545 +0545 +0545 [GMT]+०५:४५ +05:45 [GMT]+०५:४५	+0000 +0000 +0000 [GMT]+००:०० Z [GMT]+००:००
+mr	O OOOO v vvvv	[GMT]-३:३० [GMT]-०३:३० [GMT]-३:३० [GMT]-०३:३०	[GMT]+१ [GMT]+०१:०० [GMT]+१ [GMT]+०१:००	[GMT]+५:४५ [GMT]+०५:४५ [GMT]+५:४५ [GMT]+०५:४५	[GMT]+० [GMT]+००:०० [GMT]+० [GMT]+००:००
+mr	l yl	 २०२६	 २०२७	 २०२६	 २०२७
+mr	yyyy-MM-dd	२०२६-१२-०५	२०२७-०१-०४	२०२६-०६-०७	२०२७-०१-०१
+mr	dd.MM.yyyy HH:mm	०५.१२.२०२६ १५:०४	०४.०१.२०२७ ००:०८	०७.०६.२०२६ १२:००	०१.०१.२०२७ ००:००
+mr	EEE, d MMM yyyy HH:mm:ss Z	शनि, ५ डिसें २०२६ १५:०४:०५ -0330	सोम, ४ जाने २०२७ ००:०८:०७ +0100	रवि, ७ जून २०२६ १२:००:०० +0545	शुक्र, १ जाने २०२७ ००:००:०० +0000
+mr	yyyy-MM-dd'T'HH:mm:ss.SSSXXX	२०२६-१२-०५T१५:०४:०५.६७८-03:30	२०२७-०१-०४T००:०८:०७.००९+01:00	२०२६-०६-०७T१२:००:००.०००+05:45	२०२७-०१-०१T००:००:००.०००Z
+mr	h:mm a	३:०४ PM	१२:०८ AM	१२:०० PM	१२:०० AM
+mr	EEEE, MMMM d, y 'at' h:mm a zzzz	शनिवार, डिसेंबर ५, २०२६ at ३:०४ PM [GMT]-०३:३०	सोमवार, जानेवारी ४, २०२७ at १२:०८ AM [GMT]+०१:००	रविवार, जून ७, २०२६ at १२:०० PM [GMT]+०५:४५	शुक्रवार, जानेवारी १, २०२७ at १२:०० AM [GMT]+००:००
+mr	QQQ yyyy, 'week' w 'of' Y	ति४ २०२६, week ४९ of २०२६	ति१ २०२७, week २ of २०२७	ति२ २०२६, week २४ of २०२६	ति१ २०२७, week १ of २०२७
+mr	'o''clock' h, '''' ''	o'clock ३, '' '	o'clock १२, '' '	o'clock १२, '' '	o'clock १२, '' '
+mr	h 'unterminated	३ unterminated	१२ unterminated	१२ unterminated	१२ unterminated
+ms	G GG GGG GGGG GGGGG GGGGGG	TM TM TM TM TM TM	TM TM TM TM TM TM	TM TM TM TM TM TM	TM TM TM TM TM TM
+ms	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 S4 Suku Ke-4 4 4	1 01 S1 Suku pertama 1 1	2 02 S2 Suku Ke-2 2 2	1 01 S1 Suku pertama 1 1
+ms	q qq qqq qqqq qqqqq qqqqqq	4 04 S4 Suku Ke-4 4 4	1 01 S1 Suku pertama 1 1	2 02 S2 Suku Ke-2 2 2	1 01 S1 Suku pertama 1 1
+ms	M MM MMM MMMM MMMMM MMMMMM	12 12 Dis Disember D 000012	1 01 Jan Januari J 000001	6 06 Jun Jun J 000006	1 01 Jan Januari J 000001
+ms	L LL LLL LLLL LLLLL LLLLLL	12 12 Dis Disember D 000012	1 01 Jan Januari J 000001	6 06 Jun Jun J 000006	1 01 Jan Januari J 000001
+ms	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+ms	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Sab Sab Sab Sabtu S Sa Sab	Isn Isn Isn Isnin I Is Isn	Ahd Ahd Ahd Ahad A Ah Ahd	Jum Jum Jum Jumaat J Ju Jum
+ms	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Sab Sabtu S Sa Sab	1 01 Isn Isnin I Is Isn	7 07 Ahd Ahad A Ah Ahd	5 05 Jum Jumaat J Ju Jum
+ms	c cc ccc cccc ccccc cccccc ccccccc	6 6 Sab Sabtu S Sa Sab	1 1 Isn Isnin I Is Isn	7 7 Ahd Ahad A Ah Ahd	5 5 Jum Jumaat J Ju Jum
+ms	a aa aaa aaaa aaaaa aaaaaa	PTG PTG PTG PTG PTG PTG	PG PG PG PG PG PG	PTG PTG PTG PTG PTG PTG	PG PG PG PG PG PG
+ms	b bb bbb bbbb bbbbb bbbbbb	PTG PTG PTG PTG PTG PTG	PG PG PG PG PG PG	PTG PTG PTG PTG PTG PTG	PG PG PG PG PG PG
+ms	B BB BBB BBBB BBBBB BBBBBB	petang petang petang petang petang petang	pagi pagi pagi tengah malam pagi tengah malam	tengah hari tengah hari tengah hari tengah hari tengah hari tengah hari	pagi pagi pagi tengah malam pagi tengah malam
+ms	EEE, d MMM yyyy HH:mm:ss Z	Sab, 5 Dis 2026 15:04:05 -0330	Isn, 4 Jan 2027 00:08:07 +0100	Ahd, 7 Jun 2026 12:00:00 +0545	Jum, 1 Jan 2027 00:00:00 +0000
+ms	h:mm a	3:04 PTG	12:08 PG	12:00 PTG	12:00 PG
+ms	EEEE, MMMM d, y 'at' h:mm a zzzz	Sabtu, Disember 5, 2026 at 3:04 PTG GMT-03:30	Isnin, Januari 4, 2027 at 12:08 PG GMT+01:00	Ahad, Jun 7, 2026 at 12:00 PTG GMT+05:45	Jumaat, Januari 1, 2027 at 12:00 PG GMT+00:00
+ms	QQQ yyyy, 'week' w 'of' Y	S4 2026, week 49 of 2026	S1 2027, week 2 of 2027	S2 2026, week 23 of 2026	S1 2027, week 1 of 2027
+my	G GG GGG GGGG GGGGG GGGGGG	အေဒီ အေဒီ အေဒီ ခရစ်နှစ် အေဒီ အေဒီ	အေဒီ အေဒီ အေဒီ ခရစ်နှစ် အေဒီ အေဒီ	အေဒီ အေဒီ အေဒီ ခရစ်နှစ် အေဒီ အေဒီ	အေဒီ အေဒီ အေဒီ ခရစ်နှစ် အေဒီ အေဒီ
+my	y yy yyy yyyy yyyyy yyyyyyyyyy yyyyyyyyyyyy	၂၀၂၆ ၂၆ ၂၀၂၆ ၂၀၂၆ ၀၂၀၂၆ ၀၀၀၀၀၀၂၀၂၆ ၀၀၀၀၀၀၂၀၂၆	၂၀၂၇ ၂၇ ၂၀၂၇ ၂၀၂၇ ၀၂၀၂၇ ၀၀၀၀၀၀၂၀၂၇ ၀၀၀၀၀၀၂၀၂၇	၂၀၂၆ ၂၆ ၂၀၂၆ ၂၀၂၆ ၀၂၀၂၆ ၀၀၀၀၀၀၂၀၂၆ ၀၀၀၀၀၀၂၀၂၆	၂၀၂၇ ၂၇ ၂၀၂၇ ၂၀၂၇ ၀၂၀၂၇ ၀၀၀၀၀၀၂၀၂၇ ၀၀၀၀၀၀၂၀၂၇
+my	Y YY YYY YYYY YYYYY	၂၀၂၆ ၂၆ ၂၀၂၆ ၂၀၂၆ ၀၂၀၂၆	၂၀၂၇ ၂၇ ၂၀၂၇ ၂၀၂၇ ၀၂၀၂၇	၂၀၂၆ ၂၆ ၂၀၂၆ ၂၀၂၆ ၀၂၀၂၆	၂၀၂၇ ၂၇ ၂၀၂၇ ၂၀၂၇ ၀၂၀၂၇
+my	u uu uuu uuuu uuuuu	၂၀၂၆ ၂၀၂၆ ၂၀၂၆ ၂၀၂၆ ၀၂၀၂၆	၂၀၂၇ ၂၀၂၇ ၂၀၂၇ ၂၀၂၇ ၀၂၀၂၇	၂၀၂၆ ၂၀၂၆ ၂၀၂၆ ၂၀၂၆ ၀၂၀၂၆	၂၀၂၇ ၂၀၂၇ ၂၀၂၇ ၂၀၂၇ ၀၂၀၂၇
+my	U UU UUU UUUU UUUUU	၂၀၂၆ ၂၆ ၂၀၂၆ ၂၀၂၆ ၀၂၀၂၆	၂၀၂၇ ၂၇ ၂၀၂၇ ၂၀၂၇ ၀၂၀၂၇	၂၀၂၆ ၂၆ ၂၀၂၆ ၂၀၂၆ ၀၂၀၂၆	၂၀၂၇ ၂၇ ၂၀၂၇ ၂၀၂၇ ၀၂၀၂၇
+my	r rr rrr rrrr rrrrr	၂၀၂၆ ၂၀၂၆ ၂၀၂၆ ၂၀၂၆ ၀၂၀၂၆	၂၀၂၇ ၂၀၂၇ ၂၀၂၇ ၂၀၂၇ ၀၂၀၂၇	၂၀၂၆ ၂၀၂၆ ၂၀၂၆ ၂၀၂၆ ၀၂၀၂၆	၂၀၂၇ ၂၀၂၇ ၂၀၂၇ ၂၀၂၇ ၀၂၀၂၇
+my	Q QQ QQQ QQQQ QQQQQ QQQQQQ	၄ ၀၄ Q4 စတုတ္ထ သုံးလပတ် စ စ	၁ ၀၁ Q1 ပထမ သုံးလပတ် ပ ပ	၂ ၀၂ Q2 ဒုတိယ သုံးလပတ် ဒု ဒု	၁ ၀၁ Q1 ပထမ သုံးလပတ် ပ ပ
+my	q qq qqq qqqq qqqqq qqqqqq	၄ ၀၄ Q4 စတုတ္ထ သုံးလပတ် စ စ	၁ ၀၁ Q1 ပထမ သုံးလပတ် ပ ပ	၂ ၀၂ Q2 ဒုတိယ သုံးလပတ် ဒု ဒု	၁ ၀၁ Q1 ပထမ သုံးလပတ် ပ ပ
+my	M MM MMM MMMM MMMMM MMMMMM	၁၂ ၁၂ ဒီ ဒီဇင်ဘာ ဒ ၀၀၀၀၁၂	၁ ၀၁ ဇန် ဇန်နဝါရီ ဇ ၀၀၀၀၀၁	၆ ၀၆ ဇွန် ဇွန် ဇ ၀၀၀၀၀၆	၁ ၀၁ ဇန် ဇန်နဝါရီ ဇ ၀၀၀၀၀၁
+my	L LL LLL LLLL LLLLL LLLLLL	၁၂ ၁၂ ဒီ ဒီဇင်ဘာ ဒ ၀၀၀၀၁၂	၁ ၀၁ ဇန် ဇန်နဝါရီ ဇ ၀၀၀၀၀၁	၆ ၀၆ ဇွန် ဇွန် ဇ ၀၀၀၀၀၆	၁ ၀၁ ဇန် ဇန်နဝါရီ ဇ ၀၀၀၀၀၁
+my	w ww www W WW	၄၉ ၄၉ ၀၄၉ ၁ ၀၁	၂ ၀၂ ၀၀၂ ၂ ၀၂	၂၄ ၂၄ ၀၂၄ ၂ ၀၂	၁ ၀၁ ၀၀၁ ၁ ၀၁
+my	d dd D DD DDD DDDD F FF	၅ ၀၅ ၃၃၉ ၃၃၉ ၃၃၉ ၀၃၃၉ ၁ ၀၁	၄ ၀၄ ၄ ၀၄ ၀၀၄ ၀၀၀၄ ၁ ၀၁	၇ ၀၇ ၁၅၈ ၁၅၈ ၁၅၈ ၀၁၅၈ ၁ ၀၁	၁ ၀၁ ၁ ၀၁ ၀၀၁ ၀၀၀၁ ၁ ၀၁
+my	g gg ggggggggggggg	၂၄၆၁၃၈၀ ၂၄၆၁၃၈၀ ၀၀၀၂၄၆၁၃၈၀	၂၄၆၁၄၁၀ ၂၄၆၁၄၁၀ ၀၀၀၂၄၆၁၄၁၀	၂၄၆၁၁၉၉ ၂၄၆၁၁၉၉ ၀၀၀၂၄၆၁၁၉၉	၂၄၆၁၄၀၇ ၂၄၆၁၄၀၇ ၀၀၀၂၄၆၁၄၀၇
+my	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	စနေ စနေ စနေ စနေ စ နေ စနေ	တနင်္လာ တနင်္လာ တနင်္လာ တနင်္လာ တ လာ တနင်္လာ	တနင်္ဂနွေ တနင်္ဂနွေ တနင်္ဂနွေ တနင်္ဂနွေ တ နွေ တနင်္ဂနွေ	သောကြာ သောကြာ သောကြာ သောကြာ သ ကြာ သောကြာ
+my	e ee eee eeee eeeee eeeeee eeeeeee	၇ ၀၇ စနေ စနေ စ နေ စနေ	၂ ၀၂ တနင်္လာ တနင်္လာ တ လာ တနင်္လာ	၁ ၀၁ တနင်္ဂနွေ တနင်္ဂနွေ တ နွေ တနင်္ဂနွေ	၆ ၀၆ သောကြာ သောကြာ သ ကြာ သောကြာ
+my	c cc ccc cccc ccccc cccccc ccccccc	၇ ၇ စနေ စနေ စ နေ စနေ	၂ ၂ တနင်္လာ တနင်္လာ တ လာ တနင်္လာ	၁ ၁ တနင်္ဂနွေ တနင်္ဂနွေ တ နွေ တနင်္ဂနွေ	၆ ၆ သောကြာ သောကြာ သ ကြာ သောကြာ
+my	a aa aaa aaaa aaaaa aaaaaa	ညနေ ညနေ ညနေ ညနေ ညနေ ညနေ	နံနက် နံနက် နံနက် နံနက် နံနက် နံနက်	ညနေ ညနေ ညနေ ညနေ ညနေ ညနေ	နံနက် နံနက် နံနက် နံနက် နံနက် နံနက်
+my	b bb bbb bbbb bbbbb bbbbbb	ညနေ ညနေ ညနေ ညနေ ညနေ ညနေ	နံနက် နံနက် နံနက် နံနက် နံနက် နံနက်	မွန်းတည့် မွန်းတည့် မွန်းတည့် မွန်းတည့် မွန်းတည့် မွန်းတည့်	နံနက် နံနက် နံနက် နံနက် နံနက် နံနက်
+my	B BB BBB BBBB BBBBB BBBBBB	နေ့လယ် နေ့လယ် နေ့လယ် နေ့လယ် နေ့လယ် နေ့လယ်	နံနက် နံနက် နံနက် နံနက် နံနက် နံနက်	မွန်းတည့် မွန်းတည့် မွန်းတည့် မွန်းတည့် မွန်းတည့် မွန်းတည့်	နံနက် နံနက် နံနက် နံနက် နံနက် နံနက်
+my	h hh hhh H HH HHH K KK k kk	၃ ၀၃ ၀၀၃ ၁၅ ၁၅ ၀၁၅ ၃ ၀၃ ၁၅ ၁၅	၁၂ ၁၂ ၀၁၂ ၀ ၀၀ ၀၀၀ ၀ ၀၀ ၂၄ ၂၄	၁၂ ၁၂ ၀၁၂ ၁၂ ၁၂ ၀၁၂ ၀ ၀၀ ၁၂ ၁၂	၁၂ ၁၂ ၀၁၂ ၀ ၀၀ ၀၀၀ ၀ ၀၀ ၂၄ ၂၄
+my	m mm mmm s ss sss	၄ ၀၄ ၀၀၄ ၅ ၀၅ ၀၀၅	၈ ၀၈ ၀၀၈ ၇ ၀၇ ၀၀၇	၀ ၀၀ ၀၀၀ ၀ ၀၀ ၀၀၀	၀ ၀၀ ၀၀၀ ၀ ၀၀ ၀၀၀
+my	S SS SSS SSSS SSSSSSSSSS SSSSSSSSSSSSSSSS	၆ ၆၇ ၆၇၈ ၆၇၈၀ ၆၇၈၀၀၀၀၀၀၀ ၆၇၈၀၀၀၀၀၀၀၀၀၀	၀ ၀၀ ၀၀၉ ၀၀၉၀ ၀၀၉၀၀၀၀၀၀၀ ၀၀၉၀၀၀၀၀၀၀၀၀၀	၀ ၀၀ ၀၀၀ ၀၀၀၀ ၀၀၀၀၀၀၀၀၀၀ ၀၀၀၀၀၀၀၀၀၀၀၀၀	၀ ၀၀ ၀၀၀ ၀၀၀၀ ၀၀၀၀၀၀၀၀၀၀ ၀၀၀၀၀၀၀၀၀၀၀၀၀
+my	A AAAAAAAAAAAA	၅၄၂၄၅၆၇၈ ၀၀၅၄၂၄၅၆၇၈	၄၈၇၀၀၉ ၀၀၀၀၄၈၇၀၀၉	၄၃၂၀၀၀၀၀ ၀၀၄၃၂၀၀၀၀၀	၀ ၀၀၀၀၀၀၀၀၀၀
+my	z zz zzz zzzz zzzzz	GMT-၃:၃၀ GMT-၃:၃၀ GMT-၃:၃၀ GMT-၀၃:၃၀ GMT-၀၃:၃၀	GMT+၁ GMT+၁ GMT+၁ GMT+၀၁:၀၀ GMT+၀၁:၀၀	GMT+၅:၄၅ GMT+၅:၄၅ GMT+၅:၄၅ GMT+၀၅:၄၅ GMT+၀၅:၄၅	GMT+၀ GMT+၀ GMT+၀ GMT+၀၀:၀၀ GMT+၀၀:၀၀
+my	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-၀၃:၃၀ -03:30 GMT-၀၃:၃၀	+0100 +0100 +0100 GMT+၀၁:၀၀ +01:00 GMT+၀၁:၀၀	+0545 +0545 +0545 GMT+၀၅:၄၅ +05:45 GMT+၀၅:၄၅	+0000 +0000 +0000 GMT+၀၀:၀၀ Z GMT+၀၀:၀၀
+my	O OOOO v vvvv	GMT-၃:၃၀ GMT-၀၃:၃၀ GMT-၃:၃၀ GMT-၀၃:၃၀	GMT+၁ GMT+၀၁:၀၀ GMT+၁ GMT+၀၁:၀၀	GMT+၅:၄၅ GMT+၀၅:၄၅ GMT+၅:၄၅ GMT+၀၅:၄၅	GMT+၀ GMT+၀၀:၀၀ GMT+၀ GMT+၀၀:၀၀
+my	l yl	 ၂၀၂၆	 ၂၀၂၇	 ၂၀၂၆	 ၂၀၂၇
+my	yyyy-MM-dd	၂၀၂၆-၁၂-၀၅	၂၀၂၇-၀၁-၀၄	၂၀၂၆-၀၆-၀၇	၂၀၂၇-၀၁-၀၁
+my	dd.MM.yyyy HH:mm	၀၅.၁၂.၂၀၂၆ ၁၅:၀၄	၀၄.၀၁.၂၀၂၇ ၀၀:၀၈	၀၇.၀၆.၂၀၂၆ ၁၂:၀၀	၀၁.၀၁.၂၀၂၇ ၀၀:၀၀
+my	EEE, d MMM yyyy HH:mm:ss Z	စနေ, ၅ ဒီ ၂၀၂၆ ၁၅:၀၄:၀၅ -0330	တနင်္လာ, ၄ ဇန် ၂၀၂၇ ၀၀:၀၈:၀၇ +0100	တနင်္ဂနွေ, ၇ ဇွန် ၂၀၂၆ ၁၂:၀၀:၀၀ +0545	သောကြာ, ၁ ဇန် ၂၀၂၇ ၀၀:၀၀:၀၀ +0000
+my	yyyy-MM-dd'T'HH:mm:ss.SSSXXX	၂၀၂၆-၁၂-၀၅T၁၅:၀၄:၀၅.၆၇၈-03:30	၂၀၂၇-၀၁-၀၄T၀၀:၀၈:၀၇.၀၀၉+01:00	၂၀၂၆-၀၆-၀၇T၁၂:၀၀:၀၀.၀၀၀+05:45	၂၀၂၇-၀၁-၀၁T၀၀:၀၀:၀၀.၀၀၀Z
+my	h:mm a	၃:၀၄ ညနေ	၁၂:၀၈ နံနက်	၁၂:၀၀ ညနေ	၁၂:၀၀ နံနက်
+my	EEEE, MMMM d, y 'at' h:mm a zzzz	စနေ, ဒီဇင်ဘာ ၅, ၂၀၂၆ at ၃:၀၄ ညနေ GMT-၀၃:၃၀	တနင်္လာ, ဇန်နဝါရီ ၄, ၂၀၂၇ at ၁၂:၀၈ နံနက် GMT+၀၁:၀၀	တနင်္ဂနွေ, ဇွန် ၇, ၂၀၂၆ at ၁၂:၀၀ ညနေ GMT+၀၅:၄၅	သောကြာ, ဇန်နဝါရီ ၁, ၂၀၂၇ at ၁၂:၀၀ နံနက် GMT+၀၀:၀၀
+my	QQQ yyyy, 'week' w 'of' Y	Q4 ၂၀၂၆, week ၄၉ of ၂၀၂၆	Q1 ၂၀၂၇, week ၂ of ၂၀၂၇	Q2 ၂၀၂၆, week ၂၄ of ၂၀၂၆	Q1 ၂၀၂၇, week ၁ of ၂၀၂၇
+my	'o''clock' h, '''' ''	o'clock ၃, '' '	o'clock ၁၂, '' '	o'clock ၁၂, '' '	o'clock ၁၂, '' '
+my	h 'unterminated	၃ unterminated	၁၂ unterminated	၁၂ unterminated	၁၂ unterminated
+nb	G GG GGG GGGG GGGGG GGGGGG	e.Kr. e.Kr. e.Kr. etter Kristus e.Kr. e.Kr.	e.Kr. e.Kr. e.Kr. etter Kristus e.Kr. e.Kr.	e.Kr. e.Kr. e.Kr. etter Kristus e.Kr. e.Kr.	e.Kr. e.Kr. e.Kr. etter Kristus e.Kr. e.Kr.
+nb	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+nb	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 K4 4. kvartal 4. 4.	1 01 K1 1. kvartal 1. 1.	2 02 K2 2. kvartal 2. 2.	1 01 K1 1. kvartal 1. 1.
+nb	q qq qqq qqqq qqqqq qqqqqq	4 04 K4 4. kvartal 4. 4.	1 01 K1 1. kvartal 1. 1.	2 02 K2 2. kvartal 2. 2.	1 01 K1 1. kvartal 1. 1.
+nb	M MM MMM MMMM MMMMM MMMMMM	12 12 des. desember D 000012	1 01 jan. januar J 000001	6 06 juni juni J 000006	1 01 jan. januar J 000001
+nb	L LL LLL LLLL LLLLL LLLLLL	12 12 des desember D 000012	1 01 jan januar J 000001	6 06 jun juni J 000006	1 01 jan januar J 000001
+nb	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+nb	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	lør. lør. lør. lørdag L lø. lør.	man. man. man. mandag M ma. man.	søn. søn. søn. søndag S sø. søn.	fre. fre. fre. fredag F fr. fre.
+nb	e ee eee eeee eeeee eeeeee eeeeeee	6 06 lør. lørdag L lø. lør.	1 01 man. mandag M ma. man.	7 07 søn. søndag S sø. søn.	5 05 fre. fredag F fr. fre.
+nb	c cc ccc cccc ccccc cccccc ccccccc	6 6 lør. lørdag L lø. lør.	1 1 man. mandag M ma. man.	7 7 søn. søndag S sø. søn.	5 5 fre. fredag F fr. fre.
+nb	a aa aaa aaaa aaaaa aaaaaa	p.m. p.m. p.m. p.m. p p.m.	a.m. a.m. a.m. a.m. a a.m.	p.m. p.m. p.m. p.m. p p.m.	a.m. a.m. a.m. a.m. a a.m.
+nb	b bb bbb bbbb bbbbb bbbbbb	p.m. p.m. p.m. p.m. p p.m.	a.m. a.m. a.m. a.m. a a.m.	p.m. p.m. p.m. p.m. p p.m.	a.m. a.m. a.m. a.m. a a.m.
+nb	B BB BBB BBBB BBBBB BBBBBB	etterm. etterm. etterm. på ettermiddagen em. på ettermiddagen	natt natt natt på natten nt. på natten	etterm. etterm. etterm. på ettermiddagen em. på ettermiddagen	natt natt natt på natten nt. på natten
+nb	EEE, d MMM yyyy HH:mm:ss Z	lør., 5 des. 2026 15:04:05 -0330	man., 4 jan. 2027 00:08:07 +0100	søn., 7 juni 2026 12:00:00 +0545	fre., 1 jan. 2027 00:00:00 +0000
+nb	h:mm a	3:04 p.m.	12:08 a.m.	12:00 p.m.	12:00 a.m.
+nb	EEEE, MMMM d, y 'at' h:mm a zzzz	lørdag, desember 5, 2026 at 3:04 p.m. GMT-03:30	mandag, januar 4, 2027 at 12:08 a.m. GMT+01:00	søndag, juni 7, 2026 at 12:00 p.m. GMT+05:45	fredag, januar 1, 2027 at 12:00 a.m. GMT+00:00
+nb	QQQ yyyy, 'week' w 'of' Y	K4 2026, week 49 of 2026	K1 2027, week 1 of 2027	K2 2026, week 23 of 2026	K1 2027, week 53 of 2026
+nl	G GG GGG GGGG GGGGG GGGGGG	n.Chr. n.Chr. n.Chr. na Christus n.C. n.Chr.	n.Chr. n.Chr. n.Chr. na Christus n.C. n.Chr.	n.Chr. n.Chr. n.Chr. na Christus n.C. n.Chr.	n.Chr. n.Chr. n.Chr. na Christus n.C. n.Chr.
+nl	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+nl	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 K4 4e kwartaal 4 4	1 01 K1 1e kwartaal 1 1	2 02 K2 2e kwartaal 2 2	1 01 K1 1e kwartaal 1 1
+nl	q qq qqq qqqq qqqqq qqqqqq	4 04 K4 4e kwartaal 4 4	1 01 K1 1e kwartaal 1 1	2 02 K2 2e kwartaal 2 2	1 01 K1 1e kwartaal 1 1
+nl	M MM MMM MMMM MMMMM MMMMMM	12 12 dec december D 000012	1 01 jan januari J 000001	6 06 jun juni J 000006	1 01 jan januari J 000001
+nl	L LL LLL LLLL LLLLL LLLLLL	12 12 dec december D 000012	1 01 jan januari J 000001	6 06 jun juni J 000006	1 01 jan januari J 000001
+nl	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+nl	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	za za za zaterdag Z za za	ma ma ma maandag M ma ma	zo zo zo zondag Z zo zo	vr vr vr vrijdag V vr vr
+nl	e ee eee eeee eeeee eeeeee eeeeeee	6 06 za zaterdag Z za za	1 01 ma maandag M ma ma	7 07 zo zondag Z zo zo	5 05 vr vrijdag V vr vr
+nl	c cc ccc cccc ccccc cccccc ccccccc	6 6 za zaterdag Z za za	1 1 ma maandag M ma ma	7 7 zo zondag Z zo zo	5 5 vr vrijdag V vr vr
+nl	a aa aaa aaaa aaaaa aaaaaa	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.
+nl	b bb bbb bbbb bbbbb bbbbbb	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.
+nl	B BB BBB BBBB BBBBB BBBBBB	’s middags ’s middags ’s middags ’s middags ’s middags ’s middags	’s nachts ’s nachts ’s nachts ’s nachts ’s nachts ’s nachts	’s middags ’s middags ’s middags ’s middags ’s middags ’s middags	’s nachts ’s nachts ’s nachts ’s nachts ’s nachts ’s nachts
+nl	EEE, d MMM yyyy HH:mm:ss Z	za, 5 dec 2026 15:04:05 -0330	ma, 4 jan 2027 00:08:07 +0100	zo, 7 jun 2026 12:00:00 +0545	vr, 1 jan 2027 00:00:00 +0000
+nl	h:mm a	3:04 p.m.	12:08 a.m.	12:00 p.m.	12:00 a.m.
+nl	EEEE, MMMM d, y 'at' h:mm a zzzz	zaterdag, december 5, 2026 at 3:04 p.m. GMT-03:30	maandag, januari 4, 2027 at 12:08 a.m. GMT+01:00	zondag, juni 7, 2026 at 12:00 p.m. GMT+05:45	vrijdag, januari 1, 2027 at 12:00 a.m. GMT+00:00
+nl	QQQ yyyy, 'week' w 'of' Y	K4 2026, week 49 of 2026	K1 2027, week 1 of 2027	K2 2026, week 23 of 2026	K1 2027, week 53 of 2026
+pa	G GG GGG GGGG GGGGG GGGGGG	ਸੰਨ ਸੰਨ ਸੰਨ ਈਸਵੀ ਸੰਨ ਸੰਨ ਸੰਨ	ਸੰਨ ਸੰਨ ਸੰਨ ਈਸਵੀ ਸੰਨ ਸੰਨ ਸੰਨ	ਸੰਨ ਸੰਨ ਸੰਨ ਈਸਵੀ ਸੰਨ ਸੰਨ ਸੰਨ	ਸੰਨ ਸੰਨ ਸੰਨ ਈਸਵੀ ਸੰਨ ਸੰਨ ਸੰਨ
+pa	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 ਤਿਮਾਹੀ4 ਚੌਥੀ ਤਿਮਾਹੀ 4 4	1 01 ਤਿਮਾਹੀ1 ਪਹਿਲੀ ਤਿਮਾਹੀ 1 1	2 02 ਤਿਮਾਹੀ2 ਦੂਜੀ ਤਿਮਾਹੀ 2 2	1 01 ਤਿਮਾਹੀ1 ਪਹਿਲੀ ਤਿਮਾਹੀ 1 1
+pa	q qq qqq qqqq qqqqq qqqqqq	4 04 ਤਿਮਾਹੀ4 ਚੌਥੀ ਤਿਮਾਹੀ 4 4	1 01 ਤਿਮਾਹੀ1 ਪਹਿਲੀ ਤਿਮਾਹੀ 1 1	2 02 ਤਿਮਾਹੀ2 ਦੂਜੀ ਤਿਮਾਹੀ 2 2	1 01 ਤਿਮਾਹੀ1 ਪਹਿਲੀ ਤਿਮਾਹੀ 1 1
+pa	M MM MMM MMMM MMMMM MMMMMM	12 12 ਦਸੰ ਦਸੰਬਰ ਦ 000012	1 01 ਜਨ ਜਨਵਰੀ ਜ 000001	6 06 ਜੂਨ ਜੂਨ ਜੂ 000006	1 01 ਜਨ ਜਨਵਰੀ ਜ 000001
+pa	L LL LLL LLLL LLLLL LLLLLL	12 12 ਦਸੰ ਦਸੰਬਰ ਦ 000012	1 01 ਜਨ ਜਨਵਰੀ ਜ 000001	6 06 ਜੂਨ ਜੂਨ ਜੂ 000006	1 01 ਜਨ ਜਨਵਰੀ ਜ 000001
+pa	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	ਸ਼ਨੀ ਸ਼ਨੀ ਸ਼ਨੀ ਸ਼ਨੀਵਾਰ ਸ਼ ਸ਼ਨੀ ਸ਼ਨੀ	ਸੋਮ ਸੋਮ ਸੋਮ ਸੋਮਵਾਰ ਸੋ ਸੋਮ ਸੋਮ	ਐਤ ਐਤ ਐਤ ਐਤਵਾਰ ਐ ਐਤ ਐਤ	ਸ਼ੁੱਕਰ ਸ਼ੁੱਕਰ ਸ਼ੁੱਕਰ ਸ਼ੁੱਕਰਵਾਰ ਸ਼ੁੱ ਸ਼ੁੱਕ ਸ਼ੁੱਕਰ
+pa	e ee eee eeee eeeee eeeeee eeeeeee	7 07 ਸ਼ਨੀ ਸ਼ਨੀਵਾਰ ਸ਼ ਸ਼ਨੀ ਸ਼ਨੀ	2 02 ਸੋਮ ਸੋਮਵਾਰ ਸੋ ਸੋਮ ਸੋਮ	1 01 ਐਤ ਐਤਵਾਰ ਐ ਐਤ ਐਤ	6 06 ਸ਼ੁੱਕਰ ਸ਼ੁੱਕਰਵਾਰ ਸ਼ੁੱ ਸ਼ੁੱਕ ਸ਼ੁੱਕਰ
+pa	c cc ccc cccc ccccc cccccc ccccccc	7 7 ਸ਼ਨੀ ਸ਼ਨੀਵਾਰ ਸ਼ ਸ਼ਨੀ ਸ਼ਨੀ	2 2 ਸੋਮ ਸੋਮਵਾਰ ਸੋ ਸੋਮ ਸੋਮ	1 1 ਐਤ ਐਤਵਾਰ ਐ ਐਤ ਐਤ	6 6 ਸ਼ੁੱਕਰ ਸ਼ੁੱਕਰਵਾਰ ਸ਼ੁੱ ਸ਼ੁੱਕ ਸ਼ੁੱਕਰ
+pa	B BB BBB BBBB BBBBB BBBBBB	ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ	ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ	ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ	ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ
+pa	EEE, d MMM yyyy HH:mm:ss Z	ਸ਼ਨੀ, 5 ਦਸੰ 2026 15:04:05 -0330	ਸੋਮ, 4 ਜਨ 2027 00:08:07 +0100	ਐਤ, 7 ਜੂਨ 2026 12:00:00 +0545	ਸ਼ੁੱਕਰ, 1 ਜਨ 2027 00:00:00 +0000
+pa	EEEE, MMMM d, y 'at' h:mm a zzzz	ਸ਼ਨੀਵਾਰ, ਦਸੰਬਰ 5, 2026 at 3:04 PM GMT-03:30	ਸੋਮਵਾਰ, ਜਨਵਰੀ 4, 2027 at 12:08 AM GMT+01:00	ਐਤਵਾਰ, ਜੂਨ 7, 2026 at 12:00 PM GMT+05:45	ਸ਼ੁੱਕਰਵਾਰ, ਜਨਵਰੀ 1, 2027 at 12:00 AM GMT+00:00
+pa	QQQ yyyy, 'week' w 'of' Y	ਤਿਮਾਹੀ4 2026, week 49 of 2026	ਤਿਮਾਹੀ1 2027, week 2 of 2027	ਤਿਮਾਹੀ2 2026, week 24 of 2026	ਤਿਮਾਹੀ1 2027, week 1 of 2027
+pa-Arab	G GG GGG GGGG GGGGG GGGGGG	سں سں سں سں سں سں	سں سں سں سں سں سں	سں سں سں سں سں سں	سں سں سں سں سں سں
+pa-Arab	y yy yyy yyyy yyyyy yyyyyyyyyy yyyyyyyyyyyy	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶ ۰۰۰۰۰۰۲۰۲۶ ۰۰۰۰۰۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷ ۰۰۰۰۰۰۲۰۲۷ ۰۰۰۰۰۰۲۰۲۷	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶ ۰۰۰۰۰۰۲۰۲۶ ۰۰۰۰۰۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷ ۰۰۰۰۰۰۲۰۲۷ ۰۰۰۰۰۰۲۰۲۷
+pa-Arab	Y YY YYY YYYY YYYYY	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷
+pa-Arab	u uu uuu uuuu uuuuu	۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷	۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷
+pa-Arab	U UU UUU UUUU UUUUU	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷
+pa-Arab	r rr rrr rrrr rrrrr	۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷	۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷
+pa-Arab	Q QQ QQQ QQQQ QQQQQ QQQQQQ	۴ ۰۴ چوتھاي چوتھا چوتھاي چوتھا 4 4	۱ ۰۱ چوتھاي پہلاں چوتھاي پہلاں 1 1	۲ ۰۲ چوتھاي دوجا چوتھاي دوجا 2 2	۱ ۰۱ چوتھاي پہلاں چوتھاي پہلاں 1 1
+pa-Arab	q qq qqq qqqq qqqqq qqqqqq	۴ ۰۴ چوتھاي چوتھا چوتھاي چوتھا 4 4	۱ ۰۱ چوتھاي پہلاں چوتھاي پہلاں 1 1	۲ ۰۲ چوتھاي دوجا چوتھاي دوجا 2 2	۱ ۰۱ چوتھاي پہلاں چوتھاي پہلاں 1 1
+pa-Arab	M MM MMM MMMM MMMMM MMMMMM	۱۲ ۱۲ دسمبر دسمبر 12 ۰۰۰۰۱۲	۱ ۰۱ جنوری جنوری 1 ۰۰۰۰۰۱	۶ ۰۶ جون جون 6 ۰۰۰۰۰۶	۱ ۰۱ جنوری جنوری 1 ۰۰۰۰۰۱
+pa-Arab	L LL LLL LLLL LLLLL LLLLLL	۱۲ ۱۲ دسمبر دسمبر 12 ۰۰۰۰۱۲	۱ ۰۱ جنوری جنوری 1 ۰۰۰۰۰۱	۶ ۰۶ جون جون 6 ۰۰۰۰۰۶	۱ ۰۱ جنوری جنوری 1 ۰۰۰۰۰۱
+pa-Arab	w ww www W WW	۴۹ ۴۹ ۰۴۹ ۱ ۰۱	۲ ۰۲ ۰۰۲ ۲ ۰۲	۲۴ ۲۴ ۰۲۴ ۲ ۰۲	۱ ۰۱ ۰۰۱ ۱ ۰۱
+pa-Arab	d dd D DD DDD DDDD F FF	۵ ۰۵ ۳۳۹ ۳۳۹ ۳۳۹ ۰۳۳۹ ۱ ۰۱	۴ ۰۴ ۴ ۰۴ ۰۰۴ ۰۰۰۴ ۱ ۰۱	۷ ۰۷ ۱۵۸ ۱۵۸ ۱۵۸ ۰۱۵۸ ۱ ۰۱	۱ ۰۱ ۱ ۰۱ ۰۰۱ ۰۰۰۱ ۱ ۰۱
+pa-Arab	g gg ggggggggggggg	۲۴۶۱۳۸۰ ۲۴۶۱۳۸۰ ۰۰۰۲۴۶۱۳۸۰	۲۴۶۱۴۱۰ ۲۴۶۱۴۱۰ ۰۰۰۲۴۶۱۴۱۰	۲۴۶۱۱۹۹ ۲۴۶۱۱۹۹ ۰۰۰۲۴۶۱۱۹۹	۲۴۶۱۴۰۷ ۲۴۶۱۴۰۷ ۰۰۰۲۴۶۱۴۰۷
+pa-Arab	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	ہفتہ ہفتہ ہفتہ ہفتہ S ہفتہ ہفتہ	پیر پیر پیر پیر M پیر پیر	اتوار اتوار اتوار اتوار S اتوار اتوار	جمعہ جمعہ جمعہ جمعہ F جمعہ جمعہ
+pa-Arab	e ee eee eeee eeeee eeeeee eeeeeee	۷ ۰۷ ہفتہ ہفتہ S ہفتہ ہفتہ	۲ ۰۲ پیر پیر M پیر پیر	۱ ۰۱ اتوار اتوار S اتوار اتوار	۶ ۰۶ جمعہ جمعہ F جمعہ جمعہ
+pa-Arab	c cc ccc cccc ccccc cccccc ccccccc	۷ ۷ ہفتہ ہفتہ S ہفتہ ہفتہ	۲ ۲ پیر پیر M پیر پیر	۱ ۱ اتوار اتوار S اتوار اتوار	۶ ۶ جمعہ جمعہ F جمعہ جمعہ
+pa-Arab	B BB BBB BBBB BBBBB BBBBBB	PM PM PM PM PM PM	AM AM AM AM AM AM	PM PM PM PM PM PM	AM AM AM AM AM AM
+pa-Arab	h hh hhh H HH HHH K KK k kk	۳ ۰۳ ۰۰۳ ۱۵ ۱۵ ۰۱۵ ۳ ۰۳ ۱۵ ۱۵	۱۲ ۱۲ ۰۱۲ ۰ ۰۰ ۰۰۰ ۰ ۰۰ ۲۴ ۲۴	۱۲ ۱۲ ۰۱۲ ۱۲ ۱۲ ۰۱۲ ۰ ۰۰ ۱۲ ۱۲	۱۲ ۱۲ ۰۱۲ ۰ ۰۰ ۰۰۰ ۰ ۰۰ ۲۴ ۲۴
+pa-Arab	m mm mmm s ss sss	۴ ۰۴ ۰۰۴ ۵ ۰۵ ۰۰۵	۸ ۰۸ ۰۰۸ ۷ ۰۷ ۰۰۷	۰ ۰۰ ۰۰۰ ۰ ۰۰ ۰۰۰	۰ ۰۰ ۰۰۰ ۰ ۰۰ ۰۰۰
+pa-Arab	S SS SSS SSSS SSSSSSSSSS SSSSSSSSSSSSSSSS	۶ ۶۷ ۶۷۸ ۶۷۸۰ ۶۷۸۰۰۰۰۰۰۰ ۶۷۸۰۰۰۰۰۰۰۰۰۰	۰ ۰۰ ۰۰۹ ۰۰۹۰ ۰۰۹۰۰۰۰۰۰۰ ۰۰۹۰۰۰۰۰۰۰۰۰۰	۰ ۰۰ ۰۰۰ ۰۰۰۰ ۰۰۰۰۰۰۰۰۰۰ ۰۰۰۰۰۰۰۰۰۰۰۰۰	۰ ۰۰ ۰۰۰ ۰۰۰۰ ۰۰۰۰۰۰۰۰۰۰ ۰۰۰۰۰۰۰۰۰۰۰۰۰
+pa-Arab	A AAAAAAAAAAAA	۵۴۲۴۵۶۷۸ ۰۰۵۴۲۴۵۶۷۸	۴۸۷۰۰۹ ۰۰۰۰۴۸۷۰۰۹	۴۳۲۰۰۰۰۰ ۰۰۴۳۲۰۰۰۰۰	۰ ۰۰۰۰۰۰۰۰۰۰
+pa-Arab	z zz zzz zzzz zzzzz	GMT-۳:۳۰ GMT-۳:۳۰ GMT-۳:۳۰ GMT-۰۳:۳۰ GMT-۰۳:۳۰	GMT+۱ GMT+۱ GMT+۱ GMT+۰۱:۰۰ GMT+۰۱:۰۰	GMT+۵:۴۵ GMT+۵:۴۵ GMT+۵:۴۵ GMT+۰۵:۴۵ GMT+۰۵:۴۵	GMT+۰ GMT+۰ GMT+۰ GMT+۰۰:۰۰ GMT+۰۰:۰۰
+pa-Arab	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-۰۳:۳۰ -03:30 GMT-۰۳:۳۰	+0100 +0100 +0100 GMT+۰۱:۰۰ +01:00 GMT+۰۱:۰۰	+0545 +0545 +0545 GMT+۰۵:۴۵ +05:45 GMT+۰۵:۴۵	+0000 +0000 +0000 GMT+۰۰:۰۰ Z GMT+۰۰:۰۰
+pa-Arab	O OOOO v vvvv	GMT-۳:۳۰ GMT-۰۳:۳۰ GMT-۳:۳۰ GMT-۰۳:۳۰	GMT+۱ GMT+۰۱:۰۰ GMT+۱ GMT+۰۱:۰۰	GMT+۵:۴۵ GMT+۰۵:۴۵ GMT+۵:۴۵ GMT+۰۵:۴۵	GMT+۰ GMT+۰۰:۰۰ GMT+۰ GMT+۰۰:۰۰
+pa-Arab	l yl	 ۲۰۲۶	 ۲۰۲۷	 ۲۰۲۶	 ۲۰۲۷
+pa-Arab	yyyy-MM-dd	۲۰۲۶-۱۲-۰۵	۲۰۲۷-۰۱-۰۴	۲۰۲۶-۰۶-۰۷	۲۰۲۷-۰۱-۰۱
+pa-Arab	dd.MM.yyyy HH:mm	۰۵.۱۲.۲۰۲۶ ۱۵:۰۴	۰۴.۰۱.۲۰۲۷ ۰۰:۰۸	۰۷.۰۶.۲۰۲۶ ۱۲:۰۰	۰۱.۰۱.۲۰۲۷ ۰۰:۰۰
+pa-Arab	EEE, d MMM yyyy HH:mm:ss Z	ہفتہ, ۵ دسمبر ۲۰۲۶ ۱۵:۰۴:۰۵ -0330	پیر, ۴ جنوری ۲۰۲۷ ۰۰:۰۸:۰۷ +0100	اتوار, ۷ جون ۲۰۲۶ ۱۲:۰۰:۰۰ +0545	جمعہ, ۱ جنوری ۲۰۲۷ ۰۰:۰۰:۰۰ +0000
+pa-Arab	yyyy-MM-dd'T'HH:mm:ss.SSSXXX	۲۰۲۶-۱۲-۰۵T۱۵:۰۴:۰۵.۶۷۸-03:30	۲۰۲۷-۰۱-۰۴T۰۰:۰۸:۰۷.۰۰۹+01:00	۲۰۲۶-۰۶-۰۷T۱۲:۰۰:۰۰.۰۰۰+05:45	۲۰۲۷-۰۱-۰۱T۰۰:۰۰:۰۰.۰۰۰Z
+pa-Arab	h:mm a	۳:۰۴ PM	۱۲:۰۸ AM	۱۲:۰۰ PM	۱۲:۰۰ AM
+pa-Arab	EEEE, MMMM d, y 'at' h:mm a zzzz	ہفتہ, دسمبر ۵, ۲۰۲۶ at ۳:۰۴ PM GMT-۰۳:۳۰	پیر, جنوری ۴, ۲۰۲۷ at ۱۲:۰۸ AM GMT+۰۱:۰۰	اتوار, جون ۷, ۲۰۲۶ at ۱۲:۰۰ PM GMT+۰۵:۴۵	جمعہ, جنوری ۱, ۲۰۲۷ at ۱۲:۰۰ AM GMT+۰۰:۰۰
+pa-Arab	QQQ yyyy, 'week' w 'of' Y	چوتھاي چوتھا ۲۰۲۶, week ۴۹ of ۲۰۲۶	چوتھاي پہلاں ۲۰۲۷, week ۲ of ۲۰۲۷	چوتھاي دوجا ۲۰۲۶, week ۲۴ of ۲۰۲۶	چوتھاي پہلاں ۲۰۲۷, week ۱ of ۲۰۲۷
+pa-Arab	'o''clock' h, '''' ''	o'clock ۳, '' '	o'clock ۱۲, '' '	o'clock ۱۲, '' '	o'clock ۱۲, '' '
+pa-Arab	h 'unterminated	۳ unterminated	۱۲ unterminated	۱۲ unterminated	۱۲ unterminated
+pl	G GG GGG GGGG GGGGG GGGGGG	n.e. n.e. n.e. naszej ery n.e. n.e.	n.e. n.e. n.e. naszej ery n.e. n.e.	n.e. n.e. n.e. naszej ery n.e. n.e.	n.e. n.e. n.e. naszej ery n.e. n.e.
+pl	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+pl	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 IV kw. IV kwartał 4 4	1 01 I kw. I kwartał 1 1	2 02 II kw. II kwartał 2 2	1 01 I kw. I kwartał 1 1
+pl	q qq qqq qqqq qqqqq qqqqqq	4 04 IV kw. IV kwartał 4 4	1 01 I kw. I kwartał 1 1	2 02 II kw. II kwartał 2 2	1 01 I kw. I kwartał 1 1
+pl	M MM MMM MMMM MMMMM MMMMMM	12 12 gru grudnia g 000012	1 01 sty stycznia s 000001	6 06 cze czerwca c 000006	1 01 sty stycznia s 000001
+pl	L LL LLL LLLL LLLLL LLLLLL	12 12 gru grudzień G 000012	1 01 sty styczeń S 000001	6 06 cze czerwiec C 000006	1 01 sty styczeń S 000001
+pl	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+pl	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	sob. sob. sob. sobota s sob sob.	pon. pon. pon. poniedziałek p pon pon.	niedz. niedz. niedz. niedziela n nie niedz.	pt. pt. pt. piątek p pią pt.
+pl	e ee eee eeee eeeee eeeeee eeeeeee	6 06 sob. sobota s sob sob.	1 01 pon. poniedziałek p pon pon.	7 07 niedz. niedziela n nie niedz.	5 05 pt. piątek p pią pt.
+pl	c cc ccc cccc ccccc cccccc ccccccc	6 6 sob. sobota S sob sob.	1 1 pon. poniedziałek P pon pon.	7 7 niedz. niedziela N nie niedz.	5 5 pt. piątek P pią pt.
+pl	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
+pl	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p PM	AM AM AM AM a AM	w południe w południe w południe w południe w poł. w południe	AM AM AM AM a AM
+pl	B BB BBB BBBB BBBBB BBBBBB	po południu po południu po południu po południu po poł. po południu	w nocy w nocy w nocy w nocy w nocy w nocy	w południe w południe w południe w południe w poł. w południe	w nocy w nocy w nocy w nocy w nocy w nocy
+pl	EEE, d MMM yyyy HH:mm:ss Z	sob., 5 gru 2026 15:04:05 -0330	pon., 4 sty 2027 00:08:07 +0100	niedz., 7 cze 2026 12:00:00 +0545	pt., 1 sty 2027 00:00:00 +0000
+pl	EEEE, MMMM d, y 'at' h:mm a zzzz	sobota, grudnia 5, 2026 at 3:04 PM GMT-03:30	poniedziałek, stycznia 4, 2027 at 12:08 AM GMT+01:00	niedziela, czerwca 7, 2026 at 12:00 PM GMT+05:45	piątek, stycznia 1, 2027 at 12:00 AM GMT+00:00
+pl	QQQ yyyy, 'week' w 'of' Y	IV kw. 2026, week 49 of 2026	I kw. 2027, week 1 of 2027	II kw. 2026, week 23 of 2026	I kw. 2027, week 53 of 2026
+pt	G GG GGG GGGG GGGGG GGGGGG	d.C. d.C. d.C. depois de Cristo d.C. d.C.	d.C. d.C. d.C. depois de Cristo d.C. d.C.	d.C. d.C. d.C. depois de Cristo d.C. d.C.	d.C. d.C. d.C. depois de Cristo d.C. d.C.
+pt	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 T4 4º trimestre 4 4	1 01 T1 1º trimestre 1 1	2 02 T2 2º trimestre 2 2	1 01 T1 1º trimestre 1 1
+pt	q qq qqq qqqq qqqqq qqqqqq	4 04 T4 4º trimestre 4 4	1 01 T1 1º trimestre 1 1	2 02 T2 2º trimestre 2 2	1 01 T1 1º trimestre 1 1
+pt	M MM MMM MMMM MMMMM MMMMMM	12 12 dez. dezembro D 000012	1 01 jan. janeiro J 000001	6 06 jun. junho J 000006	1 01 jan. janeiro J 000001
+pt	L LL LLL LLLL LLLLL LLLLLL	12 12 dez. dezembro D 000012	1 01 jan. janeiro J 000001	6 06 jun. junho J 000006	1 01 jan. janeiro J 000001
+pt	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	sáb. sáb. sáb. sábado S sáb. sáb.	seg. seg. seg. segunda-feira S seg. seg.	dom. dom. dom. domingo D dom. dom.	sex. sex. sex. sexta-feira S sex. sex.
+pt	e ee eee eeee eeeee eeeeee eeeeeee	7 07 sáb. sábado S sáb. sáb.	2 02 seg. segunda-feira S seg. seg.	1 01 dom. domingo D dom. dom.	6 06 sex. sexta-feira S sex. sex.
+pt	c cc ccc cccc ccccc cccccc ccccccc	7 7 sáb. sábado S sáb. sáb.	2 2 seg. segunda-feira S seg. seg.	1 1 dom. domingo D dom. dom.	6 6 sex. sexta-feira S sex. sex.
+pt	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	meio-dia meio-dia meio-dia meio-dia meio-dia meio-dia	AM AM AM AM AM AM
+pt	B BB BBB BBBB BBBBB BBBBBB	da tarde da tarde da tarde da tarde da tarde da tarde	da madrugada da madrugada da madrugada da madrugada da madrugada da madrugada	meio-dia meio-dia meio-dia meio-dia meio-dia meio-dia	da madrugada da madrugada da madrugada da madrugada da madrugada da madrugada
+pt	z zz zzz zzzz zzzzz	-3:30 GMT -3:30 GMT -3:30 GMT -03:30 GMT -03:30 GMT	+1 GMT +1 GMT +1 GMT +01:00 GMT +01:00 GMT	+5:45 GMT +5:45 GMT +5:45 GMT +05:45 GMT +05:45 GMT	+0 GMT +0 GMT +0 GMT +00:00 GMT +00:00 GMT
+pt	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 -03:30 GMT -03:30 -03:30 GMT	+0100 +0100 +0100 +01:00 GMT +01:00 +01:00 GMT	+0545 +0545 +0545 +05:45 GMT +05:45 +05:45 GMT	+0000 +0000 +0000 +00:00 GMT Z +00:00 GMT
+pt	O OOOO v vvvv	-3:30 GMT -03:30 GMT -3:30 GMT -03:30 GMT	+1 GMT +01:00 GMT +1 GMT +01:00 GMT	+5:45 GMT +05:45 GMT +5:45 GMT +05:45 GMT	+0 GMT +00:00 GMT +0 GMT +00:00 GMT
+pt	EEE, d MMM yyyy HH:mm:ss Z	sáb., 5 dez. 2026 15:04:05 -0330	seg., 4 jan. 2027 00:08:07 +0100	dom., 7 jun. 2026 12:00:00 +0545	sex., 1 jan. 2027 00:00:00 +0000
+pt	EEEE, MMMM d, y 'at' h:mm a zzzz	sábado, dezembro 5, 2026 at 3:04 PM -03:30 GMT	segunda-feira, janeiro 4, 2027 at 12:08 AM +01:00 GMT	domingo, junho 7, 2026 at 12:00 PM +05:45 GMT	sexta-feira, janeiro 1, 2027 at 12:00 AM +00:00 GMT
+pt	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 49 of 2026	T1 2027, week 2 of 2027	T2 2026, week 24 of 2026	T1 2027, week 1 of 2027
+pt-PT	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+pt-PT	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 T4 4.º trimestre 4 4	1 01 T1 1.º trimestre 1 1	2 02 T2 2.º trimestre 2 2	1 01 T1 1.º trimestre 1 1
+pt-PT	q qq qqq qqqq qqqqq qqqqqq	4 04 T4 4.º trimestre 4 4	1 01 T1 1.º trimestre 1 1	2 02 T2 2.º trimestre 2 2	1 01 T1 1.º trimestre 1 1
+pt-PT	w ww www W WW	48 48 048 1 01	1 01 001 1 01	23 23 023 2 02	52 52 052 0 00
+pt-PT	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	sábado sábado sábado sábado S sáb. sábado	segunda segunda segunda segunda-feira S seg. segunda	domingo domingo domingo domingo D dom. domingo	sexta sexta sexta sexta-feira S sex. sexta
+pt-PT	e ee eee eeee eeeee eeeeee eeeeeee	7 07 sábado sábado S sáb. sábado	2 02 segunda segunda-feira S seg. segunda	1 01 domingo domingo D dom. domingo	6 06 sexta sexta-feira S sex. sexta
+pt-PT	c cc ccc cccc ccccc cccccc ccccccc	7 7 sábado sábado S sáb. sábado	2 2 segunda segunda-feira S seg. segunda	1 1 domingo domingo D dom. domingo	6 6 sexta sexta-feira S sex. sexta
+pt-PT	a aa aaa aaaa aaaaa aaaaaa	p.m. p.m. p.m. da tarde p.m. p.m.	a.m. a.m. a.m. da manhã a.m. a.m.	p.m. p.m. p.m. da tarde p.m. p.m.	a.m. a.m. a.m. da manhã a.m. a.m.
+pt-PT	b bb bbb bbbb bbbbb bbbbbb	p.m. p.m. p.m. da tarde p.m. p.m.	a.m. a.m. a.m. da manhã a.m. a.m.	meio-dia meio-dia meio-dia meio-dia meio-dia meio-dia	a.m. a.m. a.m. da manhã a.m. a.m.
+pt-PT	B BB BBB BBBB BBBBB BBBBBB	da tarde da tarde da tarde da tarde tarde da tarde	da madrugada da madrugada da madrugada da madrugada madrugada da madrugada	meio-dia meio-dia meio-dia meio-dia meio-dia meio-dia	da madrugada da madrugada da madrugada da madrugada madrugada da madrugada
+pt-PT	EEE, d MMM yyyy HH:mm:ss Z	sábado, 5 dez. 2026 15:04:05 -0330	segunda, 4 jan. 2027 00:08:07 +0100	domingo, 7 jun. 2026 12:00:00 +0545	sexta, 1 jan. 2027 00:00:00 +0000
+pt-PT	h:mm a	3:04 p.m.	12:08 a.m.	12:00 p.m.	12:00 a.m.
+pt-PT	EEEE, MMMM d, y 'at' h:mm a zzzz	sábado, dezembro 5, 2026 at 3:04 p.m. -03:30 GMT	segunda-feira, janeiro 4, 2027 at 12:08 a.m. +01:00 GMT	domingo, junho 7, 2026 at 12:00 p.m. +05:45 GMT	sexta-feira, janeiro 1, 2027 at 12:00 a.m. +00:00 GMT
+pt-PT	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 48 of 2026	T1 2027, week 1 of 2027	T2 2026, week 23 of 2026	T1 2027, week 52 of 2026
+ro	G GG GGG GGGG GGGGG GGGGGG	d.Hr. d.Hr. d.Hr. după Hristos d.Hr. d.Hr.	d.Hr. d.Hr. d.Hr. după Hristos d.Hr. d.Hr.	d.Hr. d.Hr. d.Hr. după Hristos d.Hr. d.Hr.	d.Hr. d.Hr. d.Hr. după Hristos d.Hr. d.Hr.
+ro	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 trim. IV trimestrul al IV-lea IV IV	1 01 trim. I trimestrul I I I	2 02 trim. II trimestrul al II-lea II II	1 01 trim. I trimestrul I I I
+ro	q qq qqq qqqq qqqqq qqqqqq	4 04 trim. IV trimestrul al IV-lea IV IV	1 01 trim. I trimestrul I I I	2 02 trim. II trimestrul al II-lea II II	1 01 trim. I trimestrul I I I
+ro	M MM MMM MMMM MMMMM MMMMMM	12 12 dec. decembrie D 000012	1 01 ian. ianuarie I 000001	6 06 iun. iunie I 000006	1 01 ian. ianuarie I 000001
+ro	L LL LLL LLLL LLLLL LLLLLL	12 12 dec. decembrie D 000012	1 01 ian. ianuarie I 000001	6 06 iun. iunie I 000006	1 01 ian. ianuarie I 000001
+ro	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+ro	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	sâm. sâm. sâm. sâmbătă S sâ. sâm.	lun. lun. lun. luni L lu. lun.	dum. dum. dum. duminică D du. dum.	vin. vin. vin. vineri V vi. vin.
+ro	e ee eee eeee eeeee eeeeee eeeeeee	6 06 sâm. sâmbătă S sâ. sâm.	1 01 lun. luni L lu. lun.	7 07 dum. duminică D du. dum.	5 05 vin. vineri V vi. vin.
+ro	c cc ccc cccc ccccc cccccc ccccccc	6 6 sâm. sâmbătă S sâ. sâm.	1 1 lun. luni L lu. lun.	7 7 dum. duminică D du. dum.	5 5 vin. vineri V vi. vin.
+ro	a aa aaa aaaa aaaaa aaaaaa	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.
+ro	b bb bbb bbbb bbbbb bbbbbb	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.	amiază amiază amiază la amiază amiază la amiază	a.m. a.m. a.m. a.m. a.m. a.m.
+ro	B BB BBB BBBB BBBBB BBBBBB	după-amiaza după-amiaza după-amiaza după-amiaza după-amiaza după-amiaza	noaptea noaptea noaptea noaptea noaptea noaptea	amiază amiază amiază la amiază amiază la amiază	noaptea noaptea noaptea noaptea noaptea noaptea
+ro	EEE, d MMM yyyy HH:mm:ss Z	sâm., 5 dec. 2026 15:04:05 -0330	lun., 4 ian. 2027 00:08:07 +0100	dum., 7 iun. 2026 12:00:00 +0545	vin., 1 ian. 2027 00:00:00 +0000
+ro	h:mm a	3:04 p.m.	12:08 a.m.	12:00 p.m.	12:00 a.m.
+ro	EEEE, MMMM d, y 'at' h:mm a zzzz	sâmbătă, decembrie 5, 2026 at 3:04 p.m. GMT-03:30	luni, ianuarie 4, 2027 at 12:08 a.m. GMT+01:00	duminică, iunie 7, 2026 at 12:00 p.m. GMT+05:45	vineri, ianuarie 1, 2027 at 12:00 a.m. GMT+00:00
+ro	QQQ yyyy, 'week' w 'of' Y	trim. IV 2026, week 49 of 2026	trim. I 2027, week 2 of 2027	trim. II 2026, week 23 of 2026	trim. I 2027, week 1 of 2027
+ru	G GG GGG GGGG GGGGG GGGGGG	н. э. н. э. н. э. от Рождества Христова н.э. н. э.	н. э. н. э. н. э. от Рождества Христова н.э. н. э.	н. э. н. э. н. э. от Рождества Христова н.э. н. э.	н. э. н. э. н. э. от Рождества Христова н.э. н. э.
+ru	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+ru	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4-й кв. 4-й квартал 4 4	1 01 1-й кв. 1-й квартал 1 1	2 02 2-й кв. 2-й квартал 2 2	1 01 1-й кв. 1-й квартал 1 1
+ru	q qq qqq qqqq qqqqq qqqqqq	4 04 4-й кв. 4-й квартал 4 4	1 01 1-й кв. 1-й квартал 1 1	2 02 2-й кв. 2-й квартал 2 2	1 01 1-й кв. 1-й квартал 1 1
+ru	M MM MMM MMMM MMMMM MMMMMM	12 12 дек. декабря Д 000012	1 01 янв. января Я 000001	6 06 июн. июня И 000006	1 01 янв. января Я 000001
+ru	L LL LLL LLLL LLLLL LLLLLL	12 12 дек. декабрь Д 000012	1 01 янв. январь Я 000001	6 06 июнь июнь И 000006	1 01 янв. январь Я 000001
+ru	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+ru	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	сб сб сб суббота С сб сб	пн пн пн понедельник П пн пн	вс вс вс воскресенье В вс вс	пт пт пт пятница П пт пт
+ru	e ee eee eeee eeeee eeeeee eeeeeee	6 06 сб суббота С сб сб	1 01 пн понедельник П пн пн	7 07 вс воскресенье В вс вс	5 05 пт пятница П пт пт
+ru	c cc ccc cccc ccccc cccccc ccccccc	6 6 сб суббота С сб сб	1 1 пн понедельник П пн пн	7 7 вс воскресенье В вс вс	5 5 пт пятница П пт пт
+ru	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	полд. полд. полд. полдень полд. полдень	AM AM AM AM AM AM
+ru	B BB BBB BBBB BBBBB BBBBBB	дня дня дня дня дня дня	ночи ночи ночи ночи ночи ночи	полд. полд. полд. полдень полд. полдень	ночи ночи ночи ночи ночи ночи
+ru	EEE, d MMM yyyy HH:mm:ss Z	сб, 5 дек. 2026 15:04:05 -0330	пн, 4 янв. 2027 00:08:07 +0100	вс, 7 июн. 2026 12:00:00 +0545	пт, 1 янв. 2027 00:00:00 +0000
+ru	EEEE, MMMM d, y 'at' h:mm a zzzz	суббота, декабря 5, 2026 at 3:04 PM GMT-03:30	понедельник, января 4, 2027 at 12:08 AM GMT+01:00	воскресенье, июня 7, 2026 at 12:00 PM GMT+05:45	пятница, января 1, 2027 at 12:00 AM GMT+00:00
+ru	QQQ yyyy, 'week' w 'of' Y	4-й кв. 2026, week 49 of 2026	1-й кв. 2027, week 1 of 2027	2-й кв. 2026, week 23 of 2026	1-й кв. 2027, week 53 of 2026
+sc	G GG GGG GGGG GGGGG GGGGGG	p.C. p.C. p.C. a pustis de Cristu p.C. p.C.	p.C. p.C. p.C. a pustis de Cristu p.C. p.C.	p.C. p.C. p.C. a pustis de Cristu p.C. p.C.	p.C. p.C. p.C. a pustis de Cristu p.C. p.C.
+sc	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+sc	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 T4 4u trimestre 4 4	1 01 T1 1u trimestre 1 1	2 02 T2 2u trimestre 2 2	1 01 T1 1u trimestre 1 1
+sc	q qq qqq qqqq qqqqq qqqqqq	4 04 T4 4u trimestre 4 4	1 01 T1 1u trimestre 1 1	2 02 T2 2u trimestre 2 2	1 01 T1 1u trimestre 1 1
+sc	M MM MMM MMMM MMMMM MMMMMM	12 12 nad nadale N 000012	1 01 ghe ghennàrgiu G 000001	6 06 làm làmpadas L 000006	1 01 ghe ghennàrgiu G 000001
+sc	L LL LLL LLLL LLLLL LLLLLL	12 12 nad nadale N 000012	1 01 ghe ghennàrgiu G 000001	6 06 làm làmpadas L 000006	1 01 ghe ghennàrgiu G 000001
+sc	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+sc	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	sàb sàb sàb sàbadu S sàb sàb	lun lun lun lunis L lun lun	dom dom dom domìniga D dom dom	che che che chenàbura C che che
+sc	e ee eee eeee eeeee eeeeee eeeeeee	6 06 sàb sàbadu S sàb sàb	1 01 lun lunis L lun lun	7 07 dom domìniga D dom dom	5 05 che chenàbura C che che
+sc	c cc ccc cccc ccccc cccccc ccccccc	6 6 sàb sàbadu S sàb sàb	1 1 lun lunis L lun lun	7 7 dom domìniga D dom dom	5 5 che chenàbura C che che
+sc	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM b. PM	AM AM AM AM m. AM	PM PM PM PM b. PM	AM AM AM AM m. AM
+sc	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM b. PM	AM AM AM AM m. AM	PM PM PM PM b. PM	AM AM AM AM m. AM
+sc	B BB BBB BBBB BBBBB BBBBBB	PM PM PM PM b. PM	AM AM AM AM m. AM	PM PM PM PM b. PM	AM AM AM AM m. AM
+sc	EEE, d MMM yyyy HH:mm:ss Z	sàb, 5 nad 2026 15:04:05 -0330	lun, 4 ghe 2027 00:08:07 +0100	dom, 7 làm 2026 12:00:00 +0545	che, 1 ghe 2027 00:00:00 +0000
+sc	EEEE, MMMM d, y 'at' h:mm a zzzz	sàbadu, nadale 5, 2026 at 3:04 PM GMT-03:30	lunis, ghennàrgiu 4, 2027 at 12:08 AM GMT+01:00	domìniga, làmpadas 7, 2026 at 12:00 PM GMT+05:45	chenàbura, ghennàrgiu 1, 2027 at 12:00 AM GMT+00:00
+sc	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 49 of 2026	T1 2027, week 1 of 2027	T2 2026, week 23 of 2026	T1 2027, week 53 of 2026
+sr	G GG GGG GGGG GGGGG GGGGGG	н. е. н. е. н. е. нове ере н.е. н. е.	н. е. н. е. н. е. нове ере н.е. н. е.	н. е. н. е. н. е. нове ере н.е. н. е.	н. е. н. е. н. е. нове ере н.е. н. е.
+sr	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4. кв. четврти квартал 4. 4.	1 01 1. кв. први квартал 1. 1.	2 02 2. кв. други квартал 2. 2.	1 01 1. кв. први квартал 1. 1.
+sr	q qq qqq qqqq qqqqq qqqqqq	4 04 4. кв. четврти квартал 4. 4.	1 01 1. кв. први квартал 1. 1.	2 02 2. кв. други квартал 2. 2.	1 01 1. кв. први квартал 1. 1.
+sr	M MM MMM MMMM MMMMM MMMMMM	12 12 дец децембар д 000012	1 01 јан јануар ј 000001	6 06 јун јун ј 000006	1 01 јан јануар ј 000001
+sr	L LL LLL LLLL LLLLL LLLLLL	12 12 дец децембар д 000012	1 01 јан јануар ј 000001	6 06 јун јун ј 000006	1 01 јан јануар ј 000001
+sr	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+sr	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	суб суб суб субота с су суб	пон пон пон понедељак п по пон	нед нед нед недеља н не нед	пет пет пет петак п пе пет
+sr	e ee eee eeee eeeee eeeeee eeeeeee	6 06 суб субота с су суб	1 01 пон понедељак п по пон	7 07 нед недеља н не нед	5 05 пет петак п пе пет
+sr	c cc ccc cccc ccccc cccccc ccccccc	6 6 суб субота с су суб	1 1 пон понедељак п по пон	7 7 нед недеља н не нед	5 5 пет петак п пе пет
+sr	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	подне подне подне подне подне подне	AM AM AM AM AM AM
+sr	B BB BBB BBBB BBBBB BBBBBB	по подне по подне по подне по подне по подне по подне	ноћу ноћу ноћу ноћу ноћу ноћу	подне подне подне подне подне подне	ноћу ноћу ноћу ноћу ноћу ноћу
+sr	EEE, d MMM yyyy HH:mm:ss Z	суб, 5 дец 2026 15:04:05 -0330	пон, 4 јан 2027 00:08:07 +0100	нед, 7 јун 2026 12:00:00 +0545	пет, 1 јан 2027 00:00:00 +0000
+sr	EEEE, MMMM d, y 'at' h:mm a zzzz	субота, децембар 5, 2026 at 3:04 PM GMT-03:30	понедељак, јануар 4, 2027 at 12:08 AM GMT+01:00	недеља, јун 7, 2026 at 12:00 PM GMT+05:45	петак, јануар 1, 2027 at 12:00 AM GMT+00:00
+sr	QQQ yyyy, 'week' w 'of' Y	4. кв. 2026, week 49 of 2026	1. кв. 2027, week 2 of 2027	2. кв. 2026, week 23 of 2026	1. кв. 2027, week 1 of 2027
+sr-Latn	G GG GGG GGGG GGGGG GGGGGG	n. e. n. e. n. e. nove ere n.e. n. e.	n. e. n. e. n. e. nove ere n.e. n. e.	n. e. n. e. n. e. nove ere n.e. n. e.	n. e. n. e. n. e. nove ere n.e. n. e.
+sr-Latn	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4. kv. četvrti kvartal 4. 4.	1 01 1. kv. prvi kvartal 1. 1.	2 02 2. kv. drugi kvartal 2. 2.	1 01 1. kv. prvi kvartal 1. 1.
+sr-Latn	q qq qqq qqqq qqqqq qqqqqq	4 04 4. kv. četvrti kvartal 4. 4.	1 01 1. kv. prvi kvartal 1. 1.	2 02 2. kv. drugi kvartal 2. 2.	1 01 1. kv. prvi kvartal 1. 1.
+sr-Latn	M MM MMM MMMM MMMMM MMMMMM	12 12 dec decembar d 000012	1 01 jan januar j 000001	6 06 jun jun j 000006	1 01 jan januar j 000001
+sr-Latn	L LL LLL LLLL LLLLL LLLLLL	12 12 dec decembar d 000012	1 01 jan januar j 000001	6 06 jun jun j 000006	1 01 jan januar j 000001
+sr-Latn	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	sub sub sub subota s su sub	pon pon pon ponedeljak p po pon	ned ned ned nedelja n ne ned	pet pet pet petak p pe pet
+sr-Latn	e ee eee eeee eeeee eeeeee eeeeeee	6 06 sub subota s su sub	1 01 pon ponedeljak p po pon	7 07 ned nedelja n ne ned	5 05 pet petak p pe pet
+sr-Latn	c cc ccc cccc ccccc cccccc ccccccc	6 6 sub subota s su sub	1 1 pon ponedeljak p po pon	7 7 ned nedelja n ne ned	5 5 pet petak p pe pet
+sr-Latn	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	podne podne podne podne podne podne	AM AM AM AM AM AM
+sr-Latn	B BB BBB BBBB BBBBB BBBBBB	po podne po podne po podne po podne po podne po podne	noću noću noću noću noću noću	podne podne podne podne podne podne	noću noću noću noću noću noću
+sr-Latn	EEE, d MMM yyyy HH:mm:ss Z	sub, 5 dec 2026 15:04:05 -0330	pon, 4 jan 2027 00:08:07 +0100	ned, 7 jun 2026 12:00:00 +0545	pet, 1 jan 2027 00:00:00 +0000
+sr-Latn	EEEE, MMMM d, y 'at' h:mm a zzzz	subota, decembar 5, 2026 at 3:04 PM GMT-03:30	ponedeljak, januar 4, 2027 at 12:08 AM GMT+01:00	nedelja, jun 7, 2026 at 12:00 PM GMT+05:45	petak, januar 1, 2027 at 12:00 AM GMT+00:00
+sr-Latn	QQQ yyyy, 'week' w 'of' Y	4. kv. 2026, week 49 of 2026	1. kv. 2027, week 2 of 2027	2. kv. 2026, week 23 of 2026	1. kv. 2027, week 1 of 2027
+sv	G GG GGG GGGG GGGGG GGGGGG	e.Kr. e.Kr. e.Kr. efter Kristus e.Kr. e.Kr.	e.Kr. e.Kr. e.Kr. efter Kristus e.Kr. e.Kr.	e.Kr. e.Kr. e.Kr. efter Kristus e.Kr. e.Kr.	e.Kr. e.Kr. e.Kr. efter Kristus e.Kr. e.Kr.
+sv	Y YY YYY YYYY YYYYY	2026 26 2026 2026 02026	2027 27 2027 2027 02027	2026 26 2026 2026 02026	2026 26 2026 2026 02026
+sv	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 K4 4:e kvartalet 4 4	1 01 K1 1:a kvartalet 1 1	2 02 K2 2:a kvartalet 2 2	1 01 K1 1:a kvartalet 1 1
+sv	q qq qqq qqqq qqqqq qqqqqq	4 04 K4 4:e kvartalet 4 4	1 01 K1 1:a kvartalet 1 1	2 02 K2 2:a kvartalet 2 2	1 01 K1 1:a kvartalet 1 1
+sv	M MM MMM MMMM MMMMM MMMMMM	12 12 dec. december D 000012	1 01 jan. januari J 000001	6 06 juni juni J 000006	1 01 jan. januari J 000001
+sv	L LL LLL LLLL LLLLL LLLLLL	12 12 dec. december D 000012	1 01 jan. januari J 000001	6 06 juni juni J 000006	1 01 jan. januari J 000001
+sv	w ww www W WW	49 49 049 1 01	1 01 001 1 01	23 23 023 1 01	53 53 053 0 00
+sv	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	lör lör lör lördag L lö lör	mån mån mån måndag M må mån	sön sön sön söndag S sö sön	fre fre fre fredag F fr fre
+sv	e ee eee eeee eeeee eeeeee eeeeeee	6 06 lör lördag L lö lör	1 01 mån måndag M må mån	7 07 sön söndag S sö sön	5 05 fre fredag F fr fre
+sv	c cc ccc cccc ccccc cccccc ccccccc	6 6 lör lördag L lö lör	1 1 mån måndag M må mån	7 7 sön söndag S sö sön	5 5 fre fredag F fr fre
+sv	a aa aaa aaaa aaaaa aaaaaa	em em em em em em	fm fm fm fm fm fm	em em em em em em	fm fm fm fm fm fm
+sv	b bb bbb bbbb bbbbb bbbbbb	em em em em em em	fm fm fm fm fm fm	em em em em em em	fm fm fm fm fm fm
+sv	B BB BBB BBBB BBBBB BBBBBB	på efterm. på efterm. på efterm. på eftermiddagen på efterm. på eftermiddagen	på natten på natten på natten på natten på natten på natten	på efterm. på efterm. på efterm. på eftermiddagen på efterm. på eftermiddagen	på natten på natten på natten på natten på natten på natten
+sv	z zz zzz zzzz zzzzz	GMT−3:30 GMT−3:30 GMT−3:30 GMT−03:30 GMT−03:30	GMT+1 GMT+1 GMT+1 GMT+01:00 GMT+01:00	GMT+5:45 GMT+5:45 GMT+5:45 GMT+05:45 GMT+05:45	GMT+0 GMT+0 GMT+0 GMT+00:00 GMT+00:00
+sv	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT−03:30 -03:30 GMT−03:30	+0100 +0100 +0100 GMT+01:00 +01:00 GMT+01:00	+0545 +0545 +0545 GMT+05:45 +05:45 GMT+05:45	+0000 +0000 +0000 GMT+00:00 Z GMT+00:00
+sv	O OOOO v vvvv	GMT−3:30 GMT−03:30 GMT−3:30 GMT−03:30	GMT+1 GMT+01:00 GMT+1 GMT+01:00	GMT+5:45 GMT+05:45 GMT+5:45 GMT+05:45	GMT+0 GMT+00:00 GMT+0 GMT+00:00
+sv	EEE, d MMM yyyy HH:mm:ss Z	lör, 5 dec. 2026 15:04:05 -0330	mån, 4 jan. 2027 00:08:07 +0100	sön, 7 juni 2026 12:00:00 +0545	fre, 1 jan. 2027 00:00:00 +0000
+sv	h:mm a	3:04 em	12:08 fm	12:00 em	12:00 fm
+sv	EEEE, MMMM d, y 'at' h:mm a zzzz	lördag, december 5, 2026 at 3:04 em GMT−03:30	måndag, januari 4, 2027 at 12:08 fm GMT+01:00	söndag, juni 7, 2026 at 12:00 em GMT+05:45	fredag, januari 1, 2027 at 12:00 fm GMT+00:00
+sv	QQQ yyyy, 'week' w 'of' Y	K4 2026, week 49 of 2026	K1 2027, week 1 of 2027	K2 2026, week 23 of 2026	K1 2027, week 53 of 2026
+sw	G GG GGG GGGG GGGGG GGGGGG	BK BK BK Baada ya Kristo BK BK	BK BK BK Baada ya Kristo BK BK	BK BK BK Baada ya Kristo BK BK	BK BK BK Baada ya Kristo BK BK
+sw	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 Robo ya 4 Robo ya 4 4 4	1 01 Robo ya 1 Robo ya 1 1 1	2 02 Robo ya 2 Robo ya 2 2 2	1 01 Robo ya 1 Robo ya 1 1 1
+sw	q qq qqq qqqq qqqqq qqqqqq	4 04 Robo ya 4 Robo ya 4 4 4	1 01 Robo ya 1 Robo ya 1 1 1	2 02 Robo ya 2 Robo ya 2 2 2	1 01 Robo ya 1 Robo ya 1 1 1
+sw	M MM MMM MMMM MMMMM MMMMMM	12 12 Des Desemba D 000012	1 01 Jan Januari J 000001	6 06 Jun Juni J 000006	1 01 Jan Januari J 000001
+sw	L LL LLL LLLL LLLLL LLLLLL	12 12 Des Desemba D 000012	1 01 Jan Januari J 000001	6 06 Jun Juni J 000006	1 01 Jan Januari J 000001
+sw	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+sw	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Jumamosi Jumamosi Jumamosi Jumamosi S Jumamosi Jumamosi	Jumatatu Jumatatu Jumatatu Jumatatu M Jumatatu Jumatatu	Jumapili Jumapili Jumapili Jumapili S Jumapili Jumapili	Ijumaa Ijumaa Ijumaa Ijumaa F Ijumaa Ijumaa
+sw	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Jumamosi Jumamosi S Jumamosi Jumamosi	1 01 Jumatatu Jumatatu M Jumatatu Jumatatu	7 07 Jumapili Jumapili S Jumapili Jumapili	5 05 Ijumaa Ijumaa F Ijumaa Ijumaa
+sw	c cc ccc cccc ccccc cccccc ccccccc	6 6 Jumamosi Jumamosi S Jumamosi Jumamosi	1 1 Jumatatu Jumatatu M Jumatatu Jumatatu	7 7 Jumapili Jumapili S Jumapili Jumapili	5 5 Ijumaa Ijumaa F Ijumaa Ijumaa
+sw	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM pm PM	AM AM AM AM am AM	PM PM PM PM pm PM	AM AM AM AM am AM
+sw	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM pm PM	AM AM AM AM am AM	adhuhuri adhuhuri adhuhuri saa sita za mchana mchana saa sita za mchana	AM AM AM AM am AM
+sw	B BB BBB BBBB BBBBB BBBBBB	mchana mchana mchana mchana mchana mchana	usiku usiku usiku usiku usiku usiku	adhuhuri adhuhuri adhuhuri saa sita za mchana mchana saa sita za mchana	usiku usiku usiku usiku usiku usiku
+sw	z zz zzz zzzz zzzzz	GMT -3:30 GMT -3:30 GMT -3:30 GMT -03:30 GMT -03:30	GMT +1 GMT +1 GMT +1 GMT +01:00 GMT +01:00	GMT +5:45 GMT +5:45 GMT +5:45 GMT +05:45 GMT +05:45	GMT +0 GMT +0 GMT +0 GMT +00:00 GMT +00:00
+sw	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT -03:30 -03:30 GMT -03:30	+0100 +0100 +0100 GMT +01:00 +01:00 GMT +01:00	+0545 +0545 +0545 GMT +05:45 +05:45 GMT +05:45	+0000 +0000 +0000 GMT +00:00 Z GMT +00:00
+sw	O OOOO v vvvv	GMT -3:30 GMT -03:30 GMT -3:30 GMT -03:30	GMT +1 GMT +01:00 GMT +1 GMT +01:00	GMT +5:45 GMT +05:45 GMT +5:45 GMT +05:45	GMT +0 GMT +00:00 GMT +0 GMT +00:00
+sw	EEE, d MMM yyyy HH:mm:ss Z	Jumamosi, 5 Des 2026 15:04:05 -0330	Jumatatu, 4 Jan 2027 00:08:07 +0100	Jumapili, 7 Jun 2026 12:00:00 +0545	Ijumaa, 1 Jan 2027 00:00:00 +0000
+sw	EEEE, MMMM d, y 'at' h:mm a zzzz	Jumamosi, Desemba 5, 2026 at 3:04 PM GMT -03:30	Jumatatu, Januari 4, 2027 at 12:08 AM GMT +01:00	Jumapili, Juni 7, 2026 at 12:00 PM GMT +05:45	Ijumaa, Januari 1, 2027 at 12:00 AM GMT +00:00
+sw	QQQ yyyy, 'week' w 'of' Y	Robo ya 4 2026, week 49 of 2026	Robo ya 1 2027, week 2 of 2027	Robo ya 2 2026, week 23 of 2026	Robo ya 1 2027, week 1 of 2027
+ta	G GG GGG GGGG GGGGG GGGGGG	கி.பி. கி.பி. கி.பி. அன்னோ டோமினி கி.பி. கி.பி.	கி.பி. கி.பி. கி.பி. அன்னோ டோமினி கி.பி. கி.பி.	கி.பி. கி.பி. கி.பி. அன்னோ டோமினி கி.பி. கி.பி.	கி.பி. கி.பி. கி.பி. அன்னோ டோமினி கி.பி. கி.பி.
+ta	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 கா.4 நான்காம் காலாண்டு 4 4	1 01 கா.1 முதல் காலாண்டு 1 1	2 02 கா.2 இரண்டாம் காலாண்டு 2 2	1 01 கா.1 முதல் காலாண்டு 1 1
+ta	q qq qqq qqqq qqqqq qqqqqq	4 04 கா.4 நான்காம் காலாண்டு 4 4	1 01 கா.1 முதல் காலாண்டு 1 1	2 02 கா.2 இரண்டாம் காலாண்டு 2 2	1 01 கா.1 முதல் காலாண்டு 1 1
+ta	M MM MMM MMMM MMMMM MMMMMM	12 12 டிச. டிசம்பர் டி 000012	1 01 ஜன. ஜனவரி ஜ 000001	6 06 ஜூன் ஜூன் ஜூ 000006	1 01 ஜன. ஜனவரி ஜ 000001
+ta	L LL LLL LLLL LLLLL LLLLLL	12 12 டிச. டிசம்பர் டி 000012	1 01 ஜன. ஜனவரி ஜ 000001	6 06 ஜூன் ஜூன் ஜூ 000006	1 01 ஜன. ஜனவரி ஜ 000001
+ta	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	சனி சனி சனி சனி ச ச சனி	திங். திங். திங். திங்கள் தி தி திங்.	ஞாயி. ஞாயி. ஞாயி. ஞாயிறு ஞா ஞா ஞாயி.	வெள். வெள். வெள். வெள்ளி வெ வெ வெள்.
+ta	e ee eee eeee eeeee eeeeee eeeeeee	7 07 சனி சனி ச ச சனி	2 02 திங். திங்கள் தி தி திங்.	1 01 ஞாயி. ஞாயிறு ஞா ஞா ஞாயி.	6 06 வெள். வெள்ளி வெ வெ வெள்.
+ta	c cc ccc cccc ccccc cccccc ccccccc	7 7 சனி சனி ச ச சனி	2 2 திங். திங்கள் தி தி திங்.	1 1 ஞாயி. ஞாயிறு ஞா ஞா ஞாயி.	6 6 வெள். வெள்ளி வெ வெ வெள்.
+ta	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	நண்பகல் நண்பகல் நண்பகல் நண்பகல் நண். நண்பகல்	AM AM AM AM AM AM
+ta	B BB BBB BBBB BBBBB BBBBBB	பிற்பகல் பிற்பகல் பிற்பகல் பிற்பகல் பிற். பிற்பகல்	இரவு இரவு இரவு இரவு இர. இரவு	நண்பகல் நண்பகல் நண்பகல் நண்பகல் நண். நண்பகல்	இரவு இரவு இரவு இரவு இர. இரவு
+ta	EEE, d MMM yyyy HH:mm:ss Z	சனி, 5 டிச. 2026 15:04:05 -0330	திங்., 4 ஜன. 2027 00:08:07 +0100	ஞாயி., 7 ஜூன் 2026 12:00:00 +0545	வெள்., 1 ஜன. 2027 00:00:00 +0000
+ta	EEEE, MMMM d, y 'at' h:mm a zzzz	சனி, டிசம்பர் 5, 2026 at 3:04 PM GMT-03:30	திங்கள், ஜனவரி 4, 2027 at 12:08 AM GMT+01:00	ஞாயிறு, ஜூன் 7, 2026 at 12:00 PM GMT+05:45	வெள்ளி, ஜனவரி 1, 2027 at 12:00 AM GMT+00:00
+ta	QQQ yyyy, 'week' w 'of' Y	கா.4 2026, week 49 of 2026	கா.1 2027, week 2 of 2027	கா.2 2026, week 24 of 2026	கா.1 2027, week 1 of 2027
+te	G GG GGG GGGG GGGGG GGGGGG	క్రీశ క్రీశ క్రీశ క్రీస్తు శకం క్రీశ క్రీశ	క్రీశ క్రీశ క్రీశ క్రీస్తు శకం క్రీశ క్రీశ	క్రీశ క్రీశ క్రీశ క్రీస్తు శకం క్రీశ క్రీశ	క్రీశ క్రీశ క్రీశ క్రీస్తు శకం క్రీశ క్రీశ
+te	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 త్రై4 4వ త్రైమాసికం 4 4	1 01 త్రై1 1వ త్రైమాసికం 1 1	2 02 త్రై2 2వ త్రైమాసికం 2 2	1 01 త్రై1 1వ త్రైమాసికం 1 1
+te	q qq qqq qqqq qqqqq qqqqqq	4 04 త్రై4 4వ త్రైమాసికం 4 4	1 01 త్రై1 1వ త్రైమాసికం 1 1	2 02 త్రై2 2వ త్రైమాసికం 2 2	1 01 త్రై1 1వ త్రైమాసికం 1 1
+te	M MM MMM MMMM MMMMM MMMMMM	12 12 డిసెం డిసెంబర్ డి 000012	1 01 జన జనవరి జ 000001	6 06 జూన్ జూన్ జూ 000006	1 01 జన జనవరి జ 000001
+te	L LL LLL LLLL LLLLL LLLLLL	12 12 డిసెం డిసెంబర్ డి 000012	1 01 జన జనవరి జ 000001	6 06 జూన్ జూన్ జూ 000006	1 01 జన జనవరి జ 000001
+te	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	శని శని శని శనివారం శ శని శని	సోమ సోమ సోమ సోమవారం సో సోమ సోమ	ఆది ఆది ఆది ఆదివారం ఆ ఆది ఆది	శుక్ర శుక్ర శుక్ర శుక్రవారం శు శుక్ర శుక్ర
+te	e ee eee eeee eeeee eeeeee eeeeeee	7 07 శని శనివారం శ శని శని	2 02 సోమ సోమవారం సో సోమ సోమ	1 01 ఆది ఆదివారం ఆ ఆది ఆది	6 06 శుక్ర శుక్రవారం శు శుక్ర శుక్ర
+te	c cc ccc cccc ccccc cccccc ccccccc	7 7 శని శనివారం శ శని శని	2 2 సోమ సోమవారం సో సోమ సోమ	1 1 ఆది ఆదివారం ఆ ఆది ఆది	6 6 శుక్ర శుక్రవారం శు శుక్ర శుక్ర
+te	B BB BBB BBBB BBBBB BBBBBB	మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం	రాత్రి రాత్రి రాత్రి రాత్రి రాత్రి రాత్రి	మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం	రాత్రి రాత్రి రాత్రి రాత్రి రాత్రి రాత్రి
+te	EEE, d MMM yyyy HH:mm:ss Z	శని, 5 డిసెం 2026 15:04:05 -0330	సోమ, 4 జన 2027 00:08:07 +0100	ఆది, 7 జూన్ 2026 12:00:00 +0545	శుక్ర, 1 జన 2027 00:00:00 +0000
+te	EEEE, MMMM d, y 'at' h:mm a zzzz	శనివారం, డిసెంబర్ 5, 2026 at 3:04 PM GMT-03:30	సోమవారం, జనవరి 4, 2027 at 12:08 AM GMT+01:00	ఆదివారం, జూన్ 7, 2026 at 12:00 PM GMT+05:45	శుక్రవారం, జనవరి 1, 2027 at 12:00 AM GMT+00:00
+te	QQQ yyyy, 'week' w 'of' Y	త్రై4 2026, week 49 of 2026	త్రై1 2027, week 2 of 2027	త్రై2 2026, week 24 of 2026	త్రై1 2027, week 1 of 2027
+th	G GG GGG GGGG GGGGG GGGGGG	ค.ศ. ค.ศ. ค.ศ. คริสต์ศักราช ค.ศ. ค.ศ.	ค.ศ. ค.ศ. ค.ศ. คริสต์ศักราช ค.ศ. ค.ศ.	ค.ศ. ค.ศ. ค.ศ. คริสต์ศักราช ค.ศ. ค.ศ.	ค.ศ. ค.ศ. ค.ศ. คริสต์ศักราช ค.ศ. ค.ศ.
+th	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 ไตรมาส 4 ไตรมาส 4 4 4	1 01 ไตรมาส 1 ไตรมาส 1 1 1	2 02 ไตรมาส 2 ไตรมาส 2 2 2	1 01 ไตรมาส 1 ไตรมาส 1 1 1
+th	q qq qqq qqqq qqqqq qqqqqq	4 04 ไตรมาส 4 ไตรมาส 4 4 4	1 01 ไตรมาส 1 ไตรมาส 1 1 1	2 02 ไตรมาส 2 ไตรมาส 2 2 2	1 01 ไตรมาส 1 ไตรมาส 1 1 1
+th	M MM MMM MMMM MMMMM MMMMMM	12 12 ธ.ค. ธันวาคม ธ.ค. 000012	1 01 ม.ค. มกราคม ม.ค. 000001	6 06 มิ.ย. มิถุนายน มิ.ย. 000006	1 01 ม.ค. มกราคม ม.ค. 000001
+th	L LL LLL LLLL LLLLL LLLLLL	12 12 ธ.ค. ธันวาคม ธ.ค. 000012	1 01 ม.ค. มกราคม ม.ค. 000001	6 06 มิ.ย. มิถุนายน มิ.ย. 000006	1 01 ม.ค. มกราคม ม.ค. 000001
+th	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	เสาร์ เสาร์ เสาร์ วันเสาร์ ส ส. เสาร์	จันทร์ จันทร์ จันทร์ วันจันทร์ จ จ. จันทร์	อาทิตย์ อาทิตย์ อาทิตย์ วันอาทิตย์ อา อา. อาทิตย์	ศุกร์ ศุกร์ ศุกร์ วันศุกร์ ศ ศ. ศุกร์
+th	e ee eee eeee eeeee eeeeee eeeeeee	7 07 เสาร์ วันเสาร์ ส ส. เสาร์	2 02 จันทร์ วันจันทร์ จ จ. จันทร์	1 01 อาทิตย์ วันอาทิตย์ อา อา. อาทิตย์	6 06 ศุกร์ วันศุกร์ ศ ศ. ศุกร์
+th	c cc ccc cccc ccccc cccccc ccccccc	7 7 เสาร์ วันเสาร์ ส ส. เสาร์	2 2 จันทร์ วันจันทร์ จ จ. จันทร์	1 1 อาทิตย์ วันอาทิตย์ อา อา. อาทิตย์	6 6 ศุกร์ วันศุกร์ ศ ศ. ศุกร์
+th	a aa aaa aaaa aaaaa aaaaaa	PM PM PM หลังเที่ยง p PM	AM AM AM ก่อนเที่ยง a AM	PM PM PM หลังเที่ยง p PM	AM AM AM ก่อนเที่ยง a AM
+th	b bb bbb bbbb bbbbb bbbbbb	PM PM PM หลังเที่ยง p PM	AM AM AM ก่อนเที่ยง a AM	เที่ยง เที่ยง เที่ยง เที่ยง เที่ยง เที่ยง	AM AM AM ก่อนเที่ยง a AM
+th	B BB BBB BBBB BBBBB BBBBBB	บ่าย บ่าย บ่าย บ่าย บ่าย บ่าย	กลางคืน กลางคืน กลางคืน กลางคืน กลางคืน กลางคืน	เที่ยง เที่ยง เที่ยง เที่ยง เที่ยง เที่ยง	กลางคืน กลางคืน กลางคืน กลางคืน กลางคืน กลางคืน
+th	EEE, d MMM yyyy HH:mm:ss Z	เสาร์, 5 ธ.ค. 2026 15:04:05 -0330	จันทร์, 4 ม.ค. 2027 00:08:07 +0100	อาทิตย์, 7 มิ.ย. 2026 12:00:00 +0545	ศุกร์, 1 ม.ค. 2027 00:00:00 +0000
+th	EEEE, MMMM d, y 'at' h:mm a zzzz	วันเสาร์, ธันวาคม 5, 2026 at 3:04 PM GMT-03:30	วันจันทร์, มกราคม 4, 2027 at 12:08 AM GMT+01:00	วันอาทิตย์, มิถุนายน 7, 2026 at 12:00 PM GMT+05:45	วันศุกร์, มกราคม 1, 2027 at 12:00 AM GMT+00:00
+th	QQQ yyyy, 'week' w 'of' Y	ไตรมาส 4 2026, week 49 of 2026	ไตรมาส 1 2027, week 2 of 2027	ไตรมาส 2 2026, week 24 of 2026	ไตรมาส 1 2027, week 1 of 2027
+tr	G GG GGG GGGG GGGGG GGGGGG	MS MS MS Milattan Sonra MS MS	MS MS MS Milattan Sonra MS MS	MS MS MS Milattan Sonra MS MS	MS MS MS Milattan Sonra MS MS
+tr	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 Ç4 4. çeyrek 4. 4.	1 01 Ç1 1. çeyrek 1. 1.	2 02 Ç2 2. çeyrek 2. 2.	1 01 Ç1 1. çeyrek 1. 1.
+tr	q qq qqq qqqq qqqqq qqqqqq	4 04 Ç4 4. çeyrek 4. 4.	1 01 Ç1 1. çeyrek 1. 1.	2 02 Ç2 2. çeyrek 2. 2.	1 01 Ç1 1. çeyrek 1. 1.
+tr	M MM MMM MMMM MMMMM MMMMMM	12 12 Ara Aralık A 000012	1 01 Oca Ocak O 000001	6 06 Haz Haziran H 000006	1 01 Oca Ocak O 000001
+tr	L LL LLL LLLL LLLLL LLLLLL	12 12 Ara Aralık A 000012	1 01 Oca Ocak O 000001	6 06 Haz Haziran H 000006	1 01 Oca Ocak O 000001
+tr	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+tr	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Cmt Cmt Cmt Cumartesi C Ct Cmt	Pzt Pzt Pzt Pazartesi P Pt Pzt	Paz Paz Paz Pazar P Pa Paz	Cum Cum Cum Cuma C Cu Cum
+tr	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Cmt Cumartesi C Ct Cmt	1 01 Pzt Pazartesi P Pt Pzt	7 07 Paz Pazar P Pa Paz	5 05 Cum Cuma C Cu Cum
+tr	c cc ccc cccc ccccc cccccc ccccccc	6 6 Cmt Cumartesi C Ct Cmt	1 1 Pzt Pazartesi P Pt Pzt	7 7 Paz Pazar P Pa Paz	5 5 Cum Cuma C Cu Cum
+tr	a aa aaa aaaa aaaaa aaaaaa	ÖS ÖS ÖS ÖS ös ÖS	ÖÖ ÖÖ ÖÖ ÖÖ öö ÖÖ	ÖS ÖS ÖS ÖS ös ÖS	ÖÖ ÖÖ ÖÖ ÖÖ öö ÖÖ
+tr	b bb bbb bbbb bbbbb bbbbbb	ÖS ÖS ÖS ÖS ös ÖS	ÖÖ ÖÖ ÖÖ ÖÖ öö ÖÖ	öğle öğle öğle öğle ö öğle	ÖÖ ÖÖ ÖÖ ÖÖ öö ÖÖ
+tr	B BB BBB BBBB BBBBB BBBBBB	öğleden sonra öğleden sonra öğleden sonra öğleden sonra öğleden sonra öğleden sonra	gece gece gece gece gece gece	öğle öğle öğle öğle ö öğle	gece gece gece gece gece gece
+tr	EEE, d MMM yyyy HH:mm:ss Z	Cmt, 5 Ara 2026 15:04:05 -0330	Pzt, 4 Oca 2027 00:08:07 +0100	Paz, 7 Haz 2026 12:00:00 +0545	Cum, 1 Oca 2027 00:00:00 +0000
+tr	h:mm a	3:04 ÖS	12:08 ÖÖ	12:00 ÖS	12:00 ÖÖ
+tr	EEEE, MMMM d, y 'at' h:mm a zzzz	Cumartesi, Aralık 5, 2026 at 3:04 ÖS GMT-03:30	Pazartesi, Ocak 4, 2027 at 12:08 ÖÖ GMT+01:00	Pazar, Haziran 7, 2026 at 12:00 ÖS GMT+05:45	Cuma, Ocak 1, 2027 at 12:00 ÖÖ GMT+00:00
+tr	QQQ yyyy, 'week' w 'of' Y	Ç4 2026, week 49 of 2026	Ç1 2027, week 2 of 2027	Ç2 2026, week 23 of 2026	Ç1 2027, week 1 of 2027
+uk	G GG GGG GGGG GGGGG GGGGGG	н. е. н. е. н. е. нашої ери н.е. н. е.	н. е. н. е. н. е. нашої ери н.е. н. е.	н. е. н. е. н. е. нашої ери н.е. н. е.	н. е. н. е. н. е. нашої ери н.е. н. е.
+uk	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4-й кв. 4-й квартал 4 4	1 01 1-й кв. 1-й квартал 1 1	2 02 2-й кв. 2-й квартал 2 2	1 01 1-й кв. 1-й квартал 1 1
+uk	q qq qqq qqqq qqqqq qqqqqq	4 04 4-й кв. 4-й квартал 4 4	1 01 1-й кв. 1-й квартал 1 1	2 02 2-й кв. 2-й квартал 2 2	1 01 1-й кв. 1-й квартал 1 1
+uk	M MM MMM MMMM MMMMM MMMMMM	12 12 груд. грудня г 000012	1 01 січ. січня с 000001	6 06 черв. червня ч 000006	1 01 січ. січня с 000001
+uk	L LL LLL LLLL LLLLL LLLLLL	12 12 груд. грудень Г 000012	1 01 січ. січень С 000001	6 06 черв. червень Ч 000006	1 01 січ. січень С 000001
+uk	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+uk	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	сб сб сб субота С сб сб	пн пн пн понеділок П пн пн	нд нд нд неділя Н нд нд	пт пт пт пʼятниця П пт пт
+uk	e ee eee eeee eeeee eeeeee eeeeeee	6 06 сб субота С сб сб	1 01 пн понеділок П пн пн	7 07 нд неділя Н нд нд	5 05 пт пʼятниця П пт пт
+uk	c cc ccc cccc ccccc cccccc ccccccc	6 6 сб субота С сб сб	1 1 пн понеділок П пн пн	7 7 нд неділя Н нд нд	5 5 пт пʼятниця П пт пт
+uk	a aa aaa aaaa aaaaa aaaaaa	пп пп пп пп пп пп	дп дп дп дп дп дп	пп пп пп пп пп пп	дп дп дп дп дп дп
+uk	b bb bbb bbbb bbbbb bbbbbb	пп пп пп пп пп пп	дп дп дп дп дп дп	дня дня дня дня дня дня	дп дп дп дп дп дп
+uk	B BB BBB BBBB BBBBB BBBBBB	дня дня дня дня дня дня	ночі ночі ночі ночі ночі ночі	дня дня дня дня дня дня	ночі ночі ночі ночі ночі ночі
+uk	EEE, d MMM yyyy HH:mm:ss Z	сб, 5 груд. 2026 15:04:05 -0330	пн, 4 січ. 2027 00:08:07 +0100	нд, 7 черв. 2026 12:00:00 +0545	пт, 1 січ. 2027 00:00:00 +0000
+uk	h:mm a	3:04 пп	12:08 дп	12:00 пп	12:00 дп
+uk	EEEE, MMMM d, y 'at' h:mm a zzzz	субота, грудня 5, 2026 at 3:04 пп GMT-03:30	понеділок, січня 4, 2027 at 12:08 дп GMT+01:00	неділя, червня 7, 2026 at 12:00 пп GMT+05:45	пʼятниця, січня 1, 2027 at 12:00 дп GMT+00:00
+uk	QQQ yyyy, 'week' w 'of' Y	4-й кв. 2026, week 49 of 2026	1-й кв. 2027, week 2 of 2027	2-й кв. 2026, week 23 of 2026	1-й кв. 2027, week 1 of 2027
+ur	G GG GGG GGGG GGGGG GGGGGG	عیسوی عیسوی عیسوی عیسوی عیسوی عیسوی	عیسوی عیسوی عیسوی عیسوی عیسوی عیسوی	عیسوی عیسوی عیسوی عیسوی عیسوی عیسوی	عیسوی عیسوی عیسوی عیسوی عیسوی عیسوی
+ur	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 چوتهی سہ ماہی چوتهی سہ ماہی 4 4	1 01 پہلی سہ ماہی پہلی سہ ماہی 1 1	2 02 دوسری سہ ماہی دوسری سہ ماہی 2 2	1 01 پہلی سہ ماہی پہلی سہ ماہی 1 1
+ur	q qq qqq qqqq qqqqq qqqqqq	4 04 چوتهی سہ ماہی چوتهی سہ ماہی 4 4	1 01 پہلی سہ ماہی پہلی سہ ماہی 1 1	2 02 دوسری سہ ماہی دوسری سہ ماہی 2 2	1 01 پہلی سہ ماہی پہلی سہ ماہی 1 1
+ur	M MM MMM MMMM MMMMM MMMMMM	12 12 دسمبر دسمبر د 000012	1 01 جنوری جنوری ج 000001	6 06 جون جون ج 000006	1 01 جنوری جنوری ج 000001
+ur	L LL LLL LLLL LLLLL LLLLLL	12 12 دسمبر دسمبر د 000012	1 01 جنوری جنوری ج 000001	6 06 جون جون ج 000006	1 01 جنوری جنوری ج 000001
+ur	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	ہفتہ ہفتہ ہفتہ ہفتہ ہ ہفتہ ہفتہ	پیر پیر پیر پیر پ پیر پیر	اتوار اتوار اتوار اتوار ا اتوار اتوار	جمعہ جمعہ جمعہ جمعہ ج جمعہ جمعہ
+ur	e ee eee eeee eeeee eeeeee eeeeeee	7 07 ہفتہ ہفتہ ہ ہفتہ ہفتہ	2 02 پیر پیر پ پیر پیر	1 01 اتوار اتوار ا اتوار اتوار	6 06 جمعہ جمعہ ج جمعہ جمعہ
+ur	c cc ccc cccc ccccc cccccc ccccccc	7 7 ہفتہ ہفتہ ہ ہفتہ ہفتہ	2 2 پیر پیر پ پیر پیر	1 1 اتوار اتوار ا اتوار اتوار	6 6 جمعہ جمعہ ج جمعہ جمعہ
+ur	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
+ur	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
+ur	B BB BBB BBBB BBBBB BBBBBB	دوپہر دوپہر دوپہر دوپہر میں دوپہر دوپہر میں	رات رات رات رات میں رات رات میں	دوپہر دوپہر دوپہر دوپہر میں دوپہر دوپہر میں	رات رات رات رات میں رات رات میں
+ur	z zz zzz zzzz zzzzz	GMT -3:30 GMT -3:30 GMT -3:30 GMT -03:30 GMT -03:30	GMT +1 GMT +1 GMT +1 GMT +01:00 GMT +01:00	GMT +5:45 GMT +5:45 GMT +5:45 GMT +05:45 GMT +05:45	GMT +0 GMT +0 GMT +0 GMT +00:00 GMT +00:00
+ur	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT -03:30 -03:30 GMT -03:30	+0100 +0100 +0100 GMT +01:00 +01:00 GMT +01:00	+0545 +0545 +0545 GMT +05:45 +05:45 GMT +05:45	+0000 +0000 +0000 GMT +00:00 Z GMT +00:00
+ur	O OOOO v vvvv	GMT -3:30 GMT -03:30 GMT -3:30 GMT -03:30	GMT +1 GMT +01:00 GMT +1 GMT +01:00	GMT +5:45 GMT +05:45 GMT +5:45 GMT +05:45	GMT +0 GMT +00:00 GMT +0 GMT +00:00
+ur	EEE, d MMM yyyy HH:mm:ss Z	ہفتہ, 5 دسمبر 2026 15:04:05 -0330	پیر, 4 جنوری 2027 00:08:07 +0100	اتوار, 7 جون 2026 12:00:00 +0545	جمعہ, 1 جنوری 2027 00:00:00 +0000
+ur	EEEE, MMMM d, y 'at' h:mm a zzzz	ہفتہ, دسمبر 5, 2026 at 3:04 PM GMT -03:30	پیر, جنوری 4, 2027 at 12:08 AM GMT +01:00	اتوار, جون 7, 2026 at 12:00 PM GMT +05:45	جمعہ, جنوری 1, 2027 at 12:00 AM GMT +00:00
+ur	QQQ yyyy, 'week' w 'of' Y	چوتهی سہ ماہی 2026, week 49 of 2026	پہلی سہ ماہی 2027, week 2 of 2027	دوسری سہ ماہی 2026, week 24 of 2026	پہلی سہ ماہی 2027, week 1 of 2027
+uz	G GG GGG GGGG GGGGG GGGGGG	milodiy milodiy milodiy milodiy milodiy milodiy	milodiy milodiy milodiy milodiy milodiy milodiy	milodiy milodiy milodiy milodiy milodiy milodiy	milodiy milodiy milodiy milodiy milodiy milodiy
+uz	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4-ch 4-chorak 4 4	1 01 1-ch 1-chorak 1 1	2 02 2-ch 2-chorak 2 2	1 01 1-ch 1-chorak 1 1
+uz	q qq qqq qqqq qqqqq qqqqqq	4 04 4-ch 4-chorak 4 4	1 01 1-ch 1-chorak 1 1	2 02 2-ch 2-chorak 2 2	1 01 1-ch 1-chorak 1 1
+uz	M MM MMM MMMM MMMMM MMMMMM	12 12 dek dekabr D 000012	1 01 yan yanvar Y 000001	6 06 iyn iyun I 000006	1 01 yan yanvar Y 000001
+uz	L LL LLL LLLL LLLLL LLLLLL	12 12 Dek Dekabr D 000012	1 01 Yan Yanvar Y 000001	6 06 Iyn Iyun I 000006	1 01 Yan Yanvar Y 000001
+uz	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+uz	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Shan Shan Shan shanba S Sh Shan	Dush Dush Dush dushanba D Du Dush	Yak Yak Yak yakshanba Y Ya Yak	Jum Jum Jum juma J Ju Jum
+uz	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Shan shanba S Sh Shan	1 01 Dush dushanba D Du Dush	7 07 Yak yakshanba Y Ya Yak	5 05 Jum juma J Ju Jum
+uz	c cc ccc cccc ccccc cccccc ccccccc	6 6 Shan shanba S Sh Shan	1 1 Dush dushanba D Du Dush	7 7 Yak yakshanba Y Ya Yak	5 5 Jum juma J Ju Jum
+uz	a aa aaa aaaa aaaaa aaaaaa	TK TK TK TK TK TK	TO TO TO TO TO TO	TK TK TK TK TK TK	TO TO TO TO TO TO
+uz	b bb bbb bbbb bbbbb bbbbbb	TK TK TK TK TK TK	TO TO TO TO TO TO	tush payti tush payti tush payti tush payti tush payti tush payti	TO TO TO TO TO TO
+uz	B BB BBB BBBB BBBBB BBBBBB	kunduzi kunduzi kunduzi kunduzi kunduzi kunduzi	kechasi kechasi kechasi kechasi kechasi kechasi	tush payti tush payti tush payti tush payti tush payti tush payti	kechasi kechasi kechasi kechasi kechasi kechasi
+uz	EEE, d MMM yyyy HH:mm:ss Z	Shan, 5 dek 2026 15:04:05 -0330	Dush, 4 yan 2027 00:08:07 +0100	Yak, 7 iyn 2026 12:00:00 +0545	Jum, 1 yan 2027 00:00:00 +0000
+uz	h:mm a	3:04 TK	12:08 TO	12:00 TK	12:00 TO
+uz	EEEE, MMMM d, y 'at' h:mm a zzzz	shanba, dekabr 5, 2026 at 3:04 TK GMT-03:30	dushanba, yanvar 4, 2027 at 12:08 TO GMT+01:00	yakshanba, iyun 7, 2026 at 12:00 TK GMT+05:45	juma, yanvar 1, 2027 at 12:00 TO GMT+00:00
+uz	QQQ yyyy, 'week' w 'of' Y	4-ch 2026, week 49 of 2026	1-ch 2027, week 2 of 2027	2-ch 2026, week 23 of 2026	1-ch 2027, week 1 of 2027
+uz-Arab	G GG GGG GGGG GGGGG GGGGGG	CE CE CE CE CE CE	CE CE CE CE CE CE	CE CE CE CE CE CE	CE CE CE CE CE CE
+uz-Arab	y yy yyy yyyy yyyyy yyyyyyyyyy yyyyyyyyyyyy	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶ ۰۰۰۰۰۰۲۰۲۶ ۰۰۰۰۰۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷ ۰۰۰۰۰۰۲۰۲۷ ۰۰۰۰۰۰۲۰۲۷	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶ ۰۰۰۰۰۰۲۰۲۶ ۰۰۰۰۰۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷ ۰۰۰۰۰۰۲۰۲۷ ۰۰۰۰۰۰۲۰۲۷
+uz-Arab	Y YY YYY YYYY YYYYY	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷
+uz-Arab	u uu uuu uuuu uuuuu	۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷	۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷
+uz-Arab	U UU UUU UUUU UUUUU	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷	۲۰۲۶ ۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷
+uz-Arab	r rr rrr rrrr rrrrr	۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷	۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۲۰۲۶ ۰۲۰۲۶	۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۲۰۲۷ ۰۲۰۲۷
+uz-Arab	Q QQ QQQ QQQQ QQQQQ QQQQQQ	۴ ۰۴ Q4 Q4 4 4	۱ ۰۱ Q1 Q1 1 1	۲ ۰۲ Q2 Q2 2 2	۱ ۰۱ Q1 Q1 1 1
+uz-Arab	q qq qqq qqqq qqqqq qqqqqq	۴ ۰۴ Q4 Q4 4 4	۱ ۰۱ Q1 Q1 1 1	۲ ۰۲ Q2 Q2 2 2	۱ ۰۱ Q1 Q1 1 1
+uz-Arab	M MM MMM MMMM MMMMM MMMMMM	۱۲ ۱۲ دسم دسمبر 12 ۰۰۰۰۱۲	۱ ۰۱ جنو جنوری 1 ۰۰۰۰۰۱	۶ ۰۶ جون جون 6 ۰۰۰۰۰۶	۱ ۰۱ جنو جنوری 1 ۰۰۰۰۰۱
+uz-Arab	L LL LLL LLLL LLLLL LLLLLL	۱۲ ۱۲ دسم دسمبر 12 ۰۰۰۰۱۲	۱ ۰۱ جنو جنوری 1 ۰۰۰۰۰۱	۶ ۰۶ جون جون 6 ۰۰۰۰۰۶	۱ ۰۱ جنو جنوری 1 ۰۰۰۰۰۱
+uz-Arab	w ww www W WW	۵۰ ۵۰ ۰۵۰ ۲ ۰۲	۲ ۰۲ ۰۰۲ ۲ ۰۲	۲۴ ۲۴ ۰۲۴ ۲ ۰۲	۱ ۰۱ ۰۰۱ ۱ ۰۱
+uz-Arab	d dd D DD DDD DDDD F FF	۵ ۰۵ ۳۳۹ ۳۳۹ ۳۳۹ ۰۳۳۹ ۱ ۰۱	۴ ۰۴ ۴ ۰۴ ۰۰۴ ۰۰۰۴ ۱ ۰۱	۷ ۰۷ ۱۵۸ ۱۵۸ ۱۵۸ ۰۱۵۸ ۱ ۰۱	۱ ۰۱ ۱ ۰۱ ۰۰۱ ۰۰۰۱ ۱ ۰۱
+uz-Arab	g gg ggggggggggggg	۲۴۶۱۳۸۰ ۲۴۶۱۳۸۰ ۰۰۰۲۴۶۱۳۸۰	۲۴۶۱۴۱۰ ۲۴۶۱۴۱۰ ۰۰۰۲۴۶۱۴۱۰	۲۴۶۱۱۹۹ ۲۴۶۱۱۹۹ ۰۰۰۲۴۶۱۱۹۹	۲۴۶۱۴۰۷ ۲۴۶۱۴۰۷ ۰۰۰۲۴۶۱۴۰۷
+uz-Arab	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	ش. ش. ش. شنبه S ش. ش.	د. د. د. دوشنبه M د. د.	ی. ی. ی. یکشنبه S ی. ی.	ج. ج. ج. جمعه F ج. ج.
+uz-Arab	e ee eee eeee eeeee eeeeee eeeeeee	۱ ۰۱ ش. شنبه S ش. ش.	۳ ۰۳ د. دوشنبه M د. د.	۲ ۰۲ ی. یکشنبه S ی. ی.	۷ ۰۷ ج. جمعه F ج. ج.
+uz-Arab	c cc ccc cccc ccccc cccccc ccccccc	۱ ۱ ش. شنبه S ش. ش.	۳ ۳ د. دوشنبه M د. د.	۲ ۲ ی. یکشنبه S ی. ی.	۷ ۷ ج. جمعه F ج. ج.
+uz-Arab	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM PM PM	AM AM AM AM AM AM	PM PM PM PM PM PM	AM AM AM AM AM AM
+uz-Arab	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	PM PM PM PM PM PM	AM AM AM AM AM AM
+uz-Arab	B BB BBB BBBB BBBBB BBBBBB	PM PM PM PM PM PM	AM AM AM AM AM AM	PM PM PM PM PM PM	AM AM AM AM AM AM
+uz-Arab	h hh hhh H HH HHH K KK k kk	۳ ۰۳ ۰۰۳ ۱۵ ۱۵ ۰۱۵ ۳ ۰۳ ۱۵ ۱۵	۱۲ ۱۲ ۰۱۲ ۰ ۰۰ ۰۰۰ ۰ ۰۰ ۲۴ ۲۴	۱۲ ۱۲ ۰۱۲ ۱۲ ۱۲ ۰۱۲ ۰ ۰۰ ۱۲ ۱۲	۱۲ ۱۲ ۰۱۲ ۰ ۰۰ ۰۰۰ ۰ ۰۰ ۲۴ ۲۴
+uz-Arab	m mm mmm s ss sss	۴ ۰۴ ۰۰۴ ۵ ۰۵ ۰۰۵	۸ ۰۸ ۰۰۸ ۷ ۰۷ ۰۰۷	۰ ۰۰ ۰۰۰ ۰ ۰۰ ۰۰۰	۰ ۰۰ ۰۰۰ ۰ ۰۰ ۰۰۰
+uz-Arab	S SS SSS SSSS SSSSSSSSSS SSSSSSSSSSSSSSSS	۶ ۶۷ ۶۷۸ ۶۷۸۰ ۶۷۸۰۰۰۰۰۰۰ ۶۷۸۰۰۰۰۰۰۰۰۰۰	۰ ۰۰ ۰۰۹ ۰۰۹۰ ۰۰۹۰۰۰۰۰۰۰ ۰۰۹۰۰۰۰۰۰۰۰۰۰	۰ ۰۰ ۰۰۰ ۰۰۰۰ ۰۰۰۰۰۰۰۰۰۰ ۰۰۰۰۰۰۰۰۰۰۰۰۰	۰ ۰۰ ۰۰۰ ۰۰۰۰ ۰۰۰۰۰۰۰۰۰۰ ۰۰۰۰۰۰۰۰۰۰۰۰۰
+uz-Arab	A AAAAAAAAAAAA	۵۴۲۴۵۶۷۸ ۰۰۵۴۲۴۵۶۷۸	۴۸۷۰۰۹ ۰۰۰۰۴۸۷۰۰۹	۴۳۲۰۰۰۰۰ ۰۰۴۳۲۰۰۰۰۰	۰ ۰۰۰۰۰۰۰۰۰۰
+uz-Arab	z zz zzz zzzz zzzzz	GMT-۳:۳۰ GMT-۳:۳۰ GMT-۳:۳۰ GMT-۰۳:۳۰ GMT-۰۳:۳۰	GMT+۱ GMT+۱ GMT+۱ GMT+۰۱:۰۰ GMT+۰۱:۰۰	GMT+۵:۴۵ GMT+۵:۴۵ GMT+۵:۴۵ GMT+۰۵:۴۵ GMT+۰۵:۴۵	GMT+۰ GMT+۰ GMT+۰ GMT+۰۰:۰۰ GMT+۰۰:۰۰
+uz-Arab	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-۰۳:۳۰ -03:30 GMT-۰۳:۳۰	+0100 +0100 +0100 GMT+۰۱:۰۰ +01:00 GMT+۰۱:۰۰	+0545 +0545 +0545 GMT+۰۵:۴۵ +05:45 GMT+۰۵:۴۵	+0000 +0000 +0000 GMT+۰۰:۰۰ Z GMT+۰۰:۰۰
+uz-Arab	O OOOO v vvvv	GMT-۳:۳۰ GMT-۰۳:۳۰ GMT-۳:۳۰ GMT-۰۳:۳۰	GMT+۱ GMT+۰۱:۰۰ GMT+۱ GMT+۰۱:۰۰	GMT+۵:۴۵ GMT+۰۵:۴۵ GMT+۵:۴۵ GMT+۰۵:۴۵	GMT+۰ GMT+۰۰:۰۰ GMT+۰ GMT+۰۰:۰۰
+uz-Arab	l yl	 ۲۰۲۶	 ۲۰۲۷	 ۲۰۲۶	 ۲۰۲۷
+uz-Arab	yyyy-MM-dd	۲۰۲۶-۱۲-۰۵	۲۰۲۷-۰۱-۰۴	۲۰۲۶-۰۶-۰۷	۲۰۲۷-۰۱-۰۱
+uz-Arab	dd.MM.yyyy HH:mm	۰۵.۱۲.۲۰۲۶ ۱۵:۰۴	۰۴.۰۱.۲۰۲۷ ۰۰:۰۸	۰۷.۰۶.۲۰۲۶ ۱۲:۰۰	۰۱.۰۱.۲۰۲۷ ۰۰:۰۰
+uz-Arab	EEE, d MMM yyyy HH:mm:ss Z	ش., ۵ دسم ۲۰۲۶ ۱۵:۰۴:۰۵ -0330	د., ۴ جنو ۲۰۲۷ ۰۰:۰۸:۰۷ +0100	ی., ۷ جون ۲۰۲۶ ۱۲:۰۰:۰۰ +0545	ج., ۱ جنو ۲۰۲۷ ۰۰:۰۰:۰۰ +0000
+uz-Arab	yyyy-MM-dd'T'HH:mm:ss.SSSXXX	۲۰۲۶-۱۲-۰۵T۱۵:۰۴:۰۵.۶۷۸-03:30	۲۰۲۷-۰۱-۰۴T۰۰:۰۸:۰۷.۰۰۹+01:00	۲۰۲۶-۰۶-۰۷T۱۲:۰۰:۰۰.۰۰۰+05:45	۲۰۲۷-۰۱-۰۱T۰۰:۰۰:۰۰.۰۰۰Z
+uz-Arab	h:mm a	۳:۰۴ PM	۱۲:۰۸ AM	۱۲:۰۰ PM	۱۲:۰۰ AM
+uz-Arab	EEEE, MMMM d, y 'at' h:mm a zzzz	شنبه, دسمبر ۵, ۲۰۲۶ at ۳:۰۴ PM GMT-۰۳:۳۰	دوشنبه, جنوری ۴, ۲۰۲۷ at ۱۲:۰۸ AM GMT+۰۱:۰۰	یکشنبه, جون ۷, ۲۰۲۶ at ۱۲:۰۰ PM GMT+۰۵:۴۵	جمعه, جنوری ۱, ۲۰۲۷ at ۱۲:۰۰ AM GMT+۰۰:۰۰
+uz-Arab	QQQ yyyy, 'week' w 'of' Y	Q4 ۲۰۲۶, week ۵۰ of ۲۰۲۶	Q1 ۲۰۲۷, week ۲ of ۲۰۲۷	Q2 ۲۰۲۶, week ۲۴ of ۲۰۲۶	Q1 ۲۰۲۷, week ۱ of ۲۰۲۷
+uz-Arab	'o''clock' h, '''' ''	o'clock ۳, '' '	o'clock ۱۲, '' '	o'clock ۱۲, '' '	o'clock ۱۲, '' '
+uz-Arab	h 'unterminated	۳ unterminated	۱۲ unterminated	۱۲ unterminated	۱۲ unterminated
+uz-Cyrl	G GG GGG GGGG GGGGG GGGGGG	милодий милодий милодий милодий милодий милодий	милодий милодий милодий милодий милодий милодий	милодий милодий милодий милодий милодий милодий	милодий милодий милодий милодий милодий милодий
+uz-Cyrl	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4-ч 4-чорак 4 4	1 01 1-ч 1-чорак 1 1	2 02 2-ч 2-чорак 2 2	1 01 1-ч 1-чорак 1 1
+uz-Cyrl	q qq qqq qqqq qqqqq qqqqqq	4 04 4-ч 4-чорак 4 4	1 01 1-ч 1-чорак 1 1	2 02 2-ч 2-чорак 2 2	1 01 1-ч 1-чорак 1 1
+uz-Cyrl	M MM MMM MMMM MMMMM MMMMMM	12 12 дек декабр Д 000012	1 01 янв январ Я 000001	6 06 июн июн И 000006	1 01 янв январ Я 000001
+uz-Cyrl	L LL LLL LLLL LLLLL LLLLLL	12 12 дек декабр Д 000012	1 01 янв январ Я 000001	6 06 июн июн И 000006	1 01 янв январ Я 000001
+uz-Cyrl	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	шан шан шан шанба Ш ша шан	душ душ душ душанба Д ду душ	якш якш якш якшанба Я як якш	жум жум жум жума Ж жу жум
+uz-Cyrl	e ee eee eeee eeeee eeeeee eeeeeee	6 06 шан шанба Ш ша шан	1 01 душ душанба Д ду душ	7 07 якш якшанба Я як якш	5 05 жум жума Ж жу жум
+uz-Cyrl	c cc ccc cccc ccccc cccccc ccccccc	6 6 шан шанба Ш ша шан	1 1 душ душанба Д ду душ	7 7 якш якшанба Я як якш	5 5 жум жума Ж жу жум
+uz-Cyrl	a aa aaa aaaa aaaaa aaaaaa	ТК ТК ТК ТК ТК ТК	ТО ТО ТО ТО ТО ТО	ТК ТК ТК ТК ТК ТК	ТО ТО ТО ТО ТО ТО
+uz-Cyrl	b bb bbb bbbb bbbbb bbbbbb	ТК ТК ТК ТК ТК ТК	ТО ТО ТО ТО ТО ТО	туш пайти туш пайти туш пайти туш пайти туш пайти туш пайти	ТО ТО ТО ТО ТО ТО
+uz-Cyrl	B BB BBB BBBB BBBBB BBBBBB	кундузи кундузи кундузи кундузи кундузи кундузи	кечаси кечаси кечаси кечаси кечаси кечаси	туш пайти туш пайти туш пайти туш пайти туш пайти туш пайти	кечаси кечаси кечаси кечаси кечаси кечаси
+uz-Cyrl	EEE, d MMM yyyy HH:mm:ss Z	шан, 5 дек 2026 15:04:05 -0330	душ, 4 янв 2027 00:08:07 +0100	якш, 7 июн 2026 12:00:00 +0545	жум, 1 янв 2027 00:00:00 +0000
+uz-Cyrl	h:mm a	3:04 ТК	12:08 ТО	12:00 ТК	12:00 ТО
+uz-Cyrl	EEEE, MMMM d, y 'at' h:mm a zzzz	шанба, декабр 5, 2026 at 3:04 ТК GMT-03:30	душанба, январ 4, 2027 at 12:08 ТО GMT+01:00	якшанба, июн 7, 2026 at 12:00 ТК GMT+05:45	жума, январ 1, 2027 at 12:00 ТО GMT+00:00
+uz-Cyrl	QQQ yyyy, 'week' w 'of' Y	4-ч 2026, week 49 of 2026	1-ч 2027, week 2 of 2027	2-ч 2026, week 23 of 2026	1-ч 2027, week 1 of 2027
+vi	G GG GGG GGGG GGGGG GGGGGG	SCN SCN SCN Sau Công Nguyên CN SCN	SCN SCN SCN Sau Công Nguyên CN SCN	SCN SCN SCN Sau Công Nguyên CN SCN	SCN SCN SCN Sau Công Nguyên CN SCN
+vi	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 Q4 Quý 4 4 4	1 01 Q1 Quý 1 1 1	2 02 Q2 Quý 2 2 2	1 01 Q1 Quý 1 1 1
+vi	q qq qqq qqqq qqqqq qqqqqq	4 04 Q4 quý 4 4 4	1 01 Q1 quý 1 1 1	2 02 Q2 quý 2 2 2	1 01 Q1 quý 1 1 1
+vi	M MM MMM MMMM MMMMM MMMMMM	12 12 thg 12 tháng 12 12 000012	1 01 thg 1 tháng 1 1 000001	6 06 thg 6 tháng 6 6 000006	1 01 thg 1 tháng 1 1 000001
+vi	L LL LLL LLLL LLLLL LLLLLL	12 12 Tháng 12 Tháng 12 12 000012	1 01 Tháng 1 Tháng 1 1 000001	6 06 Tháng 6 Tháng 6 6 000006	1 01 Tháng 1 Tháng 1 1 000001
+vi	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+vi	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Thứ 7 Thứ 7 Thứ 7 Thứ Bảy T7 T7 Thứ 7	Thứ 2 Thứ 2 Thứ 2 Thứ Hai T2 T2 Thứ 2	CN CN CN Chủ Nhật CN CN CN	Thứ 6 Thứ 6 Thứ 6 Thứ Sáu T6 T6 Thứ 6
+vi	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Thứ 7 Thứ Bảy T7 T7 Thứ 7	1 01 Thứ 2 Thứ Hai T2 T2 Thứ 2	7 07 CN Chủ Nhật CN CN CN	5 05 Thứ 6 Thứ Sáu T6 T6 Thứ 6
+vi	c cc ccc cccc ccccc cccccc ccccccc	6 6 Thứ 7 Thứ Bảy T7 T7 Thứ 7	1 1 Thứ 2 Thứ Hai T2 T2 Thứ 2	7 7 CN Chủ Nhật CN CN CN	5 5 Thứ 6 Thứ Sáu T6 T6 Thứ 6
+vi	a aa aaa aaaa aaaaa aaaaaa	CH CH CH CH CH CH	SA SA SA SA SA SA	CH CH CH CH CH CH	SA SA SA SA SA SA
+vi	b bb bbb bbbb bbbbb bbbbbb	CH CH CH CH CH CH	SA SA SA SA SA SA	TR TR TR trưa tr trưa	SA SA SA SA SA SA
+vi	B BB BBB BBBB BBBBB BBBBBB	chiều chiều chiều chiều chiều chiều	đêm đêm đêm đêm đêm đêm	TR TR TR trưa tr trưa	đêm đêm đêm đêm đêm đêm
+vi	EEE, d MMM yyyy HH:mm:ss Z	Thứ 7, 5 thg 12 2026 15:04:05 -0330	Thứ 2, 4 thg 1 2027 00:08:07 +0100	CN, 7 thg 6 2026 12:00:00 +0545	Thứ 6, 1 thg 1 2027 00:00:00 +0000
+vi	h:mm a	3:04 CH	12:08 SA	12:00 CH	12:00 SA
+vi	EEEE, MMMM d, y 'at' h:mm a zzzz	Thứ Bảy, tháng 12 5, 2026 at 3:04 CH GMT-03:30	Thứ Hai, tháng 1 4, 2027 at 12:08 SA GMT+01:00	Chủ Nhật, tháng 6 7, 2026 at 12:00 CH GMT+05:45	Thứ Sáu, tháng 1 1, 2027 at 12:00 SA GMT+00:00
+vi	QQQ yyyy, 'week' w 'of' Y	Q4 2026, week 49 of 2026	Q1 2027, week 2 of 2027	Q2 2026, week 23 of 2026	Q1 2027, week 1 of 2027
+yue	G GG GGG GGGG GGGGG GGGGGG	西元 西元 西元 西元 西元 西元	西元 西元 西元 西元 西元 西元	西元 西元 西元 西元 西元 西元	西元 西元 西元 西元 西元 西元
+yue	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 第4季 第4季 4 4	1 01 第1季 第1季 1 1	2 02 第2季 第2季 2 2	1 01 第1季 第1季 1 1
+yue	q qq qqq qqqq qqqqq qqqqqq	4 04 第4季 第4季 4 4	1 01 第1季 第1季 1 1	2 02 第2季 第2季 2 2	1 01 第1季 第1季 1 1
+yue	M MM MMM MMMM MMMMM MMMMMM	12 12 12月 12月 12 000012	1 01 1月 1月 1 000001	6 06 6月 6月 6 000006	1 01 1月 1月 1 000001
+yue	L LL LLL LLLL LLLLL LLLLLL	12 12 12月 12月 12 000012	1 01 1月 1月 1 000001	6 06 6月 6月 6 000006	1 01 1月 1月 1 000001
+yue	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	星期六 星期六 星期六 星期六 六 六 星期六	星期一 星期一 星期一 星期一 一 一 星期一	星期日 星期日 星期日 星期日 日 日 星期日	星期五 星期五 星期五 星期五 五 五 星期五
+yue	e ee eee eeee eeeee eeeeee eeeeeee	7 07 星期六 星期六 六 六 星期六	2 02 星期一 星期一 一 一 星期一	1 01 星期日 星期日 日 日 星期日	6 06 星期五 星期五 五 五 星期五
+yue	c cc ccc cccc ccccc cccccc ccccccc	7 7 星期六 星期六 六 六 星期六	2 2 星期一 星期一 一 一 星期一	1 1 星期日 星期日 日 日 星期日	6 6 星期五 星期五 五 五 星期五
+yue	a aa aaa aaaa aaaaa aaaaaa	下晝 下晝 下晝 下晝 下晝 下晝	上晝 上晝 上晝 上晝 上晝 上晝	下晝 下晝 下晝 下晝 下晝 下晝	上晝 上晝 上晝 上晝 上晝 上晝
+yue	b bb bbb bbbb bbbbb bbbbbb	下晝 下晝 下晝 下晝 下晝 下晝	上晝 上晝 上晝 上晝 上晝 上晝	下晝 下晝 下晝 下晝 下晝 下晝	上晝 上晝 上晝 上晝 上晝 上晝
+yue	B BB BBB BBBB BBBBB BBBBBB	下午 下午 下午 下午 下午 下午	凌晨 凌晨 凌晨 凌晨 凌晨 凌晨	中午 中午 中午 中午 中午 中午	凌晨 凌晨 凌晨 凌晨 凌晨 凌晨
+yue	EEE, d MMM yyyy HH:mm:ss Z	星期六, 5 12月 2026 15:04:05 -0330	星期一, 4 1月 2027 00:08:07 +0100	星期日, 7 6月 2026 12:00:00 +0545	星期五, 1 1月 2027 00:00:00 +0000
+yue	h:mm a	3:04 下晝	12:08 上晝	12:00 下晝	12:00 上晝
+yue	EEEE, MMMM d, y 'at' h:mm a zzzz	星期六, 12月 5, 2026 at 3:04 下晝 GMT-03:30	星期一, 1月 4, 2027 at 12:08 上晝 GMT+01:00	星期日, 6月 7, 2026 at 12:00 下晝 GMT+05:45	星期五, 1月 1, 2027 at 12:00 上晝 GMT+00:00
+yue	QQQ yyyy, 'week' w 'of' Y	第4季 2026, week 49 of 2026	第1季 2027, week 2 of 2027	第2季 2026, week 24 of 2026	第1季 2027, week 1 of 2027
+zh	G GG GGG GGGG GGGGG GGGGGG	公元 公元 公元 公元 公元 公元	公元 公元 公元 公元 公元 公元	公元 公元 公元 公元 公元 公元	公元 公元 公元 公元 公元 公元
+zh	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 4季度 第四季度 4 4	1 01 1季度 第一季度 1 1	2 02 2季度 第二季度 2 2	1 01 1季度 第一季度 1 1
+zh	q qq qqq qqqq qqqqq qqqqqq	4 04 4季度 第四季度 4 4	1 01 1季度 第一季度 1 1	2 02 2季度 第二季度 2 2	1 01 1季度 第一季度 1 1
+zh	M MM MMM MMMM MMMMM MMMMMM	12 12 12月 十二月 12 000012	1 01 1月 一月 1 000001	6 06 6月 六月 6 000006	1 01 1月 一月 1 000001
+zh	L LL LLL LLLL LLLLL LLLLLL	12 12 12月 十二月 12 000012	1 01 1月 一月 1 000001	6 06 6月 六月 6 000006	1 01 1月 一月 1 000001
+zh	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
+zh	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	周六 周六 周六 星期六 六 周六 周六	周一 周一 周一 星期一 一 周一 周一	周日 周日 周日 星期日 日 周日 周日	周五 周五 周五 星期五 五 周五 周五
+zh	e ee eee eeee eeeee eeeeee eeeeeee	6 06 周六 星期六 六 周六 周六	1 01 周一 星期一 一 周一 周一	7 07 周日 星期日 日 周日 周日	5 05 周五 星期五 五 周五 周五
+zh	c cc ccc cccc ccccc cccccc ccccccc	6 6 周六 星期六 六 周六 周六	1 1 周一 星期一 一 周一 周一	7 7 周日 星期日 日 周日 周日	5 5 周五 星期五 五 周五 周五
+zh	a aa aaa aaaa aaaaa aaaaaa	下午 下午 下午 下午 下午 下午	上午 上午 上午 上午 上午 上午	下午 下午 下午 下午 下午 下午	上午 上午 上午 上午 上午 上午
+zh	b bb bbb bbbb bbbbb bbbbbb	下午 下午 下午 下午 下午 下午	上午 上午 上午 上午 上午 上午	下午 下午 下午 下午 下午 下午	上午 上午 上午 上午 上午 上午
+zh	B BB BBB BBBB BBBBB BBBBBB	下午 下午 下午 下午 下午 下午	凌晨 凌晨 凌晨 凌晨 凌晨 凌晨	中午 中午 中午 中午 中午 中午	凌晨 凌晨 凌晨 凌晨 凌晨 凌晨
+zh	EEE, d MMM yyyy HH:mm:ss Z	周六, 5 12月 2026 15:04:05 -0330	周一, 4 1月 2027 00:08:07 +0100	周日, 7 6月 2026 12:00:00 +0545	周五, 1 1月 2027 00:00:00 +0000
+zh	h:mm a	3:04 下午	12:08 上午	12:00 下午	12:00 上午
+zh	EEEE, MMMM d, y 'at' h:mm a zzzz	星期六, 十二月 5, 2026 at 3:04 下午 GMT-03:30	星期一, 一月 4, 2027 at 12:08 上午 GMT+01:00	星期日, 六月 7, 2026 at 12:00 下午 GMT+05:45	星期五, 一月 1, 2027 at 12:00 上午 GMT+00:00
+zh	QQQ yyyy, 'week' w 'of' Y	4季度 2026, week 49 of 2026	1季度 2027, week 2 of 2027	2季度 2026, week 23 of 2026	1季度 2027, week 1 of 2027
+zh-Hant	G GG GGG GGGG GGGGG GGGGGG	西元 西元 西元 西元 西元 西元	西元 西元 西元 西元 西元 西元	西元 西元 西元 西元 西元 西元	西元 西元 西元 西元 西元 西元
+zh-Hant	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 第4季 第4季 4 4	1 01 第1季 第1季 1 1	2 02 第2季 第2季 2 2	1 01 第1季 第1季 1 1
+zh-Hant	q qq qqq qqqq qqqqq qqqqqq	4 04 第4季 第4季 4 4	1 01 第1季 第1季 1 1	2 02 第2季 第2季 2 2	1 01 第1季 第1季 1 1
+zh-Hant	M MM MMM MMMM MMMMM MMMMMM	12 12 12月 12月 12 000012	1 01 1月 1月 1 000001	6 06 6月 6月 6 000006	1 01 1月 1月 1 000001
+zh-Hant	L LL LLL LLLL LLLLL LLLLLL	12 12 12月 12月 12 000012	1 01 1月 1月 1 000001	6 06 6月 6月 6 000006	1 01 1月 1月 1 000001
+zh-Hant	w ww www W WW	49 49 049 1 01	2 02 002 2 02	24 24 024 2 02	1 01 001 1 01
+zh-Hant	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	週六 週六 週六 星期六 六 六 週六	週一 週一 週一 星期一 一 一 週一	週日 週日 週日 星期日 日 日 週日	週五 週五 週五 星期五 五 五 週五
+zh-Hant	e ee eee eeee eeeee eeeeee eeeeeee	7 07 週六 星期六 六 六 週六	2 02 週一 星期一 一 一 週一	1 01 週日 星期日 日 日 週日	6 06 週五 星期五 五 五 週五
+zh-Hant	c cc ccc cccc ccccc cccccc ccccccc	7 7 週六 星期六 六 六 週六	2 2 週一 星期一 一 一 週一	1 1 週日 星期日 日 日 週日	6 6 週五 星期五 五 五 週五
+zh-Hant	EEE, d MMM yyyy HH:mm:ss Z	週六, 5 12月 2026 15:04:05 -0330	週一, 4 1月 2027 00:08:07 +0100	週日, 7 6月 2026 12:00:00 +0545	週五, 1 1月 2027 00:00:00 +0000
+zh-Hant	EEEE, MMMM d, y 'at' h:mm a zzzz	星期六, 12月 5, 2026 at 3:04 下午 GMT-03:30	星期一, 1月 4, 2027 at 12:08 上午 GMT+01:00	星期日, 6月 7, 2026 at 12:00 下午 GMT+05:45	星期五, 1月 1, 2027 at 12:00 上午 GMT+00:00
+zh-Hant	QQQ yyyy, 'week' w 'of' Y	第4季 2026, week 49 of 2026	第1季 2027, week 2 of 2027	第2季 2026, week 24 of 2026	第1季 2027, week 1 of 2027
+zh-Hant-HK	G GG GGG GGGG GGGGG GGGGGG	公元 公元 公元 公元 公元 公元	公元 公元 公元 公元 公元 公元	公元 公元 公元 公元 公元 公元	公元 公元 公元 公元 公元 公元
+zh-Hant-HK	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 Q4 第4季 4 4	1 01 Q1 第1季 1 1	2 02 Q2 第2季 2 2	1 01 Q1 第1季 1 1
+zh-Hant-HK	q qq qqq qqqq qqqqq qqqqqq	4 04 Q4 第4季 4 4	1 01 Q1 第1季 1 1	2 02 Q2 第2季 2 2	1 01 Q1 第1季 1 1
+zh-Hant-HK	QQQ yyyy, 'week' w 'of' Y	Q4 2026, week 49 of 2026	Q1 2027, week 2 of 2027	Q2 2026, week 24 of 2026	Q1 2027, week 1 of 2027
+zu	G GG GGG GGGG GGGGG GGGGGG	AD AD AD AD AD AD	AD AD AD AD AD AD	AD AD AD AD AD AD	AD AD AD AD AD AD
+zu	Q QQ QQQ QQQQ QQQQQ QQQQQQ	4 04 Q4 ikota yesi-4 4 4	1 01 Q1 ikota yesi-1 1 1	2 02 Q2 ikota yesi-2 2 2	1 01 Q1 ikota yesi-1 1 1
+zu	q qq qqq qqqq qqqqq qqqqqq	4 04 Q4 ikota yesi-4 4 4	1 01 Q1 ikota yesi-1 1 1	2 02 Q2 ikota yesi-2 2 2	1 01 Q1 ikota yesi-1 1 1
+zu	M MM MMM MMMM MMMMM MMMMMM	12 12 Dis Disemba D 000012	1 01 Jan Januwari J 000001	6 06 Jun Juni J 000006	1 01 Jan Januwari J 000001
+zu	L LL LLL LLLL LLLLL LLLLLL	12 12 Dis Disemba D 000012	1 01 Jan Januwari J 000001	6 06 Jun Juni J 000006	1 01 Jan Januwari J 000001
+zu	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Mgq Mgq Mgq UMgqibelo M Mgq Mgq	Mso Mso Mso UMsombuluko M Mso Mso	Son Son Son ISonto S Son Son	Hla Hla Hla ULwesihlanu H Hla Hla
+zu	e ee eee eeee eeeee eeeeee eeeeeee	7 07 Mgq UMgqibelo M Mgq Mgq	2 02 Mso UMsombuluko M Mso Mso	1 01 Son ISonto S Son Son	6 06 Hla ULwesihlanu H Hla Hla
+zu	c cc ccc cccc ccccc cccccc ccccccc	7 7 Mgq UMgqibelo M Mgq Mgq	2 2 Mso UMsombuluko M Mso Mso	1 1 Son ISonto S Son Son	6 6 Hla ULwesihlanu H Hla Hla
+zu	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
+zu	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
+zu	B BB BBB BBBB BBBBB BBBBBB	ntambama ntambama ntambama ntambama ntambama ntambama	entathakusa entathakusa entathakusa entathakusa entathakusa entathakusa	emini emini emini emini emini emini	entathakusa entathakusa entathakusa entathakusa entathakusa entathakusa
+zu	EEE, d MMM yyyy HH:mm:ss Z	Mgq, 5 Dis 2026 15:04:05 -0330	Mso, 4 Jan 2027 00:08:07 +0100	Son, 7 Jun 2026 12:00:00 +0545	Hla, 1 Jan 2027 00:00:00 +0000
+zu	EEEE, MMMM d, y 'at' h:mm a zzzz	UMgqibelo, Disemba 5, 2026 at 3:04 PM GMT-03:30	UMsombuluko, Januwari 4, 2027 at 12:08 AM GMT+01:00	ISonto, Juni 7, 2026 at 12:00 PM GMT+05:45	ULwesihlanu, Januwari 1, 2027 at 12:00 AM GMT+00:00

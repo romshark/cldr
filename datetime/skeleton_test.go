@@ -14,6 +14,15 @@ import (
 	"github.com/romshark/cldr/locale"
 )
 
+// icuTimes are the times of testdata/skeletons.txt and testdata/patterns.txt.
+var icuTimes = [...]time.Time{
+	time.Date(2026, time.December, 5, 15, 4, 5, 678e6,
+		time.FixedZone("", -(3*3600+30*60))),
+	time.Date(2027, time.January, 4, 0, 8, 7, 9e6, time.FixedZone("", 3600)),
+	time.Date(2026, time.June, 7, 12, 0, 0, 0, time.FixedZone("", 5*3600+45*60)),
+	time.Date(2027, time.January, 1, 0, 0, 0, 0, time.FixedZone("", 0)),
+}
+
 // TestSkeletons ensures that [Skeleton] finds the patterns in testdata/skeletons.txt
 // and formats times with them as ICU does, and fails where they have fields
 // that package datetime doesn't support.
@@ -21,13 +30,6 @@ func TestSkeletons(t *testing.T) {
 	file, err := os.Open("testdata/skeletons.txt")
 	test.RequireNoErr(t, err)
 	defer func() { _ = file.Close() }()
-	times := [...]time.Time{
-		time.Date(2026, time.December, 5, 15, 4, 5, 678e6,
-			time.FixedZone("", -(3*3600+30*60))),
-		time.Date(2027, time.January, 4, 0, 8, 7, 9e6, time.FixedZone("", 3600)),
-		time.Date(2026, time.June, 7, 12, 0, 0, 0, time.FixedZone("", 5*3600+45*60)),
-		time.Date(2027, time.January, 1, 0, 0, 0, 0, time.FixedZone("", 0)),
-	}
 	lines, failures := 0, 0
 	s := bufio.NewScanner(file)
 	for s.Scan() {
@@ -38,7 +40,7 @@ func TestSkeletons(t *testing.T) {
 		lines++
 		// A locale, a skeleton, its pattern, and the times in it.
 		fields := strings.Split(line, "\t")
-		if len(fields) != 3+len(times) {
+		if len(fields) != 3+len(icuTimes) {
 			t.Fatalf("line %q", line)
 		}
 		tag := locale.MustParse(fields[0])
@@ -51,7 +53,7 @@ func TestSkeletons(t *testing.T) {
 		}
 		test.RequireNoErr(t, err, "%s %s", tag, fields[1])
 		test.RequireEqual(t, fields[2], f.pattern, "%s %s", tag, fields[1])
-		for i, tm := range times {
+		for i, tm := range icuTimes {
 			test.RequireEqual(t,
 				fields[3+i],
 				f.Format(tm),
@@ -228,20 +230,7 @@ var skeletonErrs = [...]struct {
 		`datetime: skeleton "yMMMi": invalid skeleton: unknown field i`,
 	},
 	{"en", "Cm", ErrUnsupported, `datetime: skeleton "Cm": unsupported field C`},
-	// Fields of the pattern of the locale, which [ValidateSkeleton] accepts.
-	{
-		"en", "Mde", ErrUnsupported,
-		`datetime: skeleton "Mde": unsupported field e in pattern "e, M/d"`,
-	},
-	{
-		"en", "yg", ErrUnsupported,
-		`datetime: skeleton "yg": unsupported field g in pattern "y ('day': g)"`,
-	},
-	// TR35 defines F only.
-	{
-		"en", "FF", ErrUnsupported,
-		`datetime: skeleton "FF": unsupported field FF in pattern "FF"`,
-	},
+	// A field of the pattern of the locale, which [ValidateSkeleton] accepts.
 	{
 		"en", "hmV", ErrUnsupported,
 		`datetime: skeleton "hmV": unsupported field V in pattern "h:mm\u202fa V"`,
@@ -459,4 +448,6 @@ func TestErrors(t *testing.T) {
 	test.RequireEqual(t, "invalid skeleton", ErrSyntax.Error())
 	test.RequireSameErr(t, fmt.Errorf("%w: no fields", ErrSyntax), errNoFields)
 	test.RequireSameErr(t, fmt.Errorf("%w: unknown field", ErrSyntax), errUnknownField)
+	test.RequireEqual(t, "invalid pattern: unknown field", errPatternField.Error())
+	test.RequireErrIs(t, ErrSyntax, errPatternField)
 }

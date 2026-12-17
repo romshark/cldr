@@ -81,6 +81,27 @@ func ExampleSkeleton() {
 	// ja jm "15:04"
 }
 
+func ExamplePattern() {
+	t := time.Date(2026, time.December, 5, 15, 4, 5, 0, time.UTC)
+	for _, tag := range []string{"en", "de", "ar-EG"} {
+		l := locale.MustParse(tag)
+		for _, pattern := range []string{"yyyy-MM-dd HH:mm", "EEEE, d MMMM y"} {
+			f, err := datetime.Pattern(l, pattern)
+			if err != nil {
+				panic(err)
+			}
+			fmt.Printf("%s %q %q\n", tag, pattern, f.Format(t))
+		}
+	}
+	// Output:
+	// en "yyyy-MM-dd HH:mm" "2026-12-05 15:04"
+	// en "EEEE, d MMMM y" "Saturday, 5 December 2026"
+	// de "yyyy-MM-dd HH:mm" "2026-12-05 15:04"
+	// de "EEEE, d MMMM y" "Samstag, 5 Dezember 2026"
+	// ar-EG "yyyy-MM-dd HH:mm" "٢٠٢٦-١٢-٠٥ ١٥:٠٤"
+	// ar-EG "EEEE, d MMMM y" "السبت, ٥ ديسمبر ٢٠٢٦"
+}
+
 func ExampleFirstDayOf() {
 	for _, tag := range []string{"en-US", "de", "ar-EG", "en-US-u-fw-mon"} {
 		fmt.Println(tag, datetime.FirstDayOf(locale.MustParse(tag)))

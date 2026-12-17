@@ -6,6 +6,12 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+### Added
+
+- Add `datetime.Pattern`, which formats times by date format patterns as ICU message arguments such as {t, date, yyyy-MM-dd} do, such as 5. Dezember 2026, 15:04 Uhr for d. MMMM y, HH:mm 'Uhr' in de, with `datetime.ValidatePattern` and `datetime.PatternValidityError`, which doesn't allocate. Patterns take about 260 KB more of a binary than `datetime.Date`.
+- Add `number.Pattern`, which formats numbers by number patterns as ICU message arguments such as {n, number, #,##0.00} do, such as 1.234,50 kg for #,##0.00 'kg' in de, with `number.ValidatePattern` and `number.PatternValidityError`, which doesn't allocate. Currency names, which ¤¤¤ writes, fail with `number.ErrUnsupported`. Patterns take about 250 KB more of a binary than `number.Decimal`.
+- Add the Julian day g, the milliseconds in the day A, the numeric days of the week e and c, and the widths DDDD, FF, MMMMMM and BBBBBB to the formats of `datetime.Skeleton`, as ICU does, such as 2026 (day: 2461380) for yg in en. These skeletons used to fail with `datetime.ErrUnsupported`.
+
 ## [0.5.0] - 2026-12-16
 
 Relative times and more skeleton fields.

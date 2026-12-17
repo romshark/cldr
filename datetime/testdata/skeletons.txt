@@ -145,6 +145,14 @@ und	yMMMEF	ccc y MMM	Sat 2026 M12	Mon 2027 M01	Sun 2026 M06	Fri 2027 M01
 und	DDDD	DDDD	0339	0004	0158	0001
 und	FF	FF	01	01	01	01
 und	yg	y ('Day': g)	2026 (Day: 2461380)	2027 (Day: 2461410)	2026 (Day: 2461199)	2027 (Day: 2461407)
+und	Mde	MM-dd, e	12-05, 7	01-04, 2	06-07, 1	01-01, 6
+und	Mc	c L	7 12	2 1	1 6	6 1
+und	A	A	54245678	487009	43200000	0
+und	jmA	h:mm:AA a	3:04:54245678 PM	12:08:487009 AM	12:00:43200000 PM	12:00:00 AM
+und	yMMMMMM	y MMMMMM	2026 000012	2027 000001	2026 000006	2027 000001
+und	BBBBBBhm	h:mm BBBBBB	3:04 PM	12:08 AM	12:00 PM	12:00 AM
+und	yu	y	2026	2027	2026	2027
+und	Gu	G y	CE 2026	CE 2027	CE 2026	CE 2027
 und	jmV	h:mm a V	3:04 PM unk	12:08 AM unk	12:00 PM unk	12:00 AM unk
 af	yM	MM-y	12-2026	01-2027	06-2026	01-2027
 af	yMEd	EEE y-MM-dd	Sa. 2026-12-05	Ma. 2027-01-04	So. 2026-06-07	Vr. 2027-01-01
@@ -250,6 +258,11 @@ af	Fd	F ('dag': d)	1 (dag: 5)	1 (dag: 4)	1 (dag: 7)	1 (dag: 1)
 af	MEF	ccc L	Sa. 12	Ma. 1	So. 6	Vr. 1
 af	yMMMEF	ccc MMM y	Sa. Des. 2026	Ma. Jan. 2027	So. Jun. 2026	Vr. Jan. 2027
 af	yg	y ('dag': g)	2026 (dag: 2461380)	2027 (dag: 2461410)	2026 (dag: 2461199)	2027 (dag: 2461407)
+af	Mde	e d/M	7 5/12	2 4/1	1 7/6	6 1/1
+af	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+af	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+af	BBBBBBhm	hh:mm BBBBBB	03:04 die middag	12:08 die nag	12:00 die middag	12:00 die nag
+af	Gu	y G	2026 n.C.	2027 n.C.	2026 n.C.	2027 n.C.
 af	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 am	yM	M/y	12/2026	1/2027	6/2026	1/2027
 am	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
@@ -356,6 +369,11 @@ am	Fd	F ('ቀን': d)	1 (ቀን: 5)	1 (ቀን: 4)	1 (ቀን: 7)	1 (ቀን: 1)
 am	MEF	ccc L	ቅዳሜ 12	ሰኞ 1	እሑድ 6	ዓርብ 1
 am	yMMMEF	ccc MMM y	ቅዳሜ ዲሴም 2026	ሰኞ ጃን 2027	እሑድ ጁን 2026	ዓርብ ጃን 2027
 am	yg	y ('ቀን': g)	2026 (ቀን: 2461380)	2027 (ቀን: 2461410)	2026 (ቀን: 2461199)	2027 (ቀን: 2461407)
+am	Mde	e፣ d/M	7፣ 5/12	2፣ 4/1	1፣ 7/6	6፣ 1/1
+am	jmA	h:mm:AA a	3:04:54245678 ከሰዓት	12:08:487009 ጥዋት	12:00:43200000 ከሰዓት	12:00:00 ጥዋት
+am	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+am	BBBBBBhm	BBBBBB h:mm	ከሰዓት 3:04	በሌሊት 12:08	ቀትር 12:00	በሌሊት 12:00
+am	Gu	y G	2026 ዓ/ም	2027 ዓ/ም	2026 ዓ/ም	2027 ዓ/ም
 am	jmV	h:mm a V	3:04 ከሰዓት unk	12:08 ጥዋት unk	12:00 ከሰዓት unk	12:00 ጥዋት unk
 ar	yM	M‏/y	12‏/2026	1‏/2027	6‏/2026	1‏/2027
 ar	yMd	d‏/M‏/y	5‏/12‏/2026	4‏/1‏/2027	7‏/6‏/2026	1‏/1‏/2027
@@ -464,6 +482,12 @@ ar	Fd	F ('يوم': d)	1 (يوم: 5)	1 (يوم: 4)	1 (يوم: 7)	1 (يوم: 1)
 ar	MEF	ccc L	السبت 12	الاثنين 1	الأحد 6	الجمعة 1
 ar	yMMMEF	ccc MMM y	السبت ديسمبر 2026	الاثنين يناير 2027	الأحد يونيو 2026	الجمعة يناير 2027
 ar	yg	y ('يوم': g)	2026 (يوم: 2461380)	2027 (يوم: 2461410)	2026 (يوم: 2461199)	2027 (يوم: 2461407)
+ar	Mde	e، d‏/M	1، 5‏/12	3، 4‏/1	2، 7‏/6	7، 1‏/1
+ar	Mc	c L	1 12	3 1	2 6	7 1
+ar	jmA	h:mm:AA a	3:04:54245678 م	12:08:487009 ص	12:00:43200000 م	12:00:00 ص
+ar	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+ar	BBBBBBhm	h:mm BBBBBB	3:04 بعد الظهر	12:08 في المساء	12:00 ظهرًا	12:00 في المساء
+ar	Gu	y G	2026 م	2027 م	2026 م	2027 م
 ar	jmV	h:mm a V	3:04 م unk	12:08 ص unk	12:00 م unk	12:00 ص unk
 ar-EG	y	y	٢٠٢٦	٢٠٢٧	٢٠٢٦	٢٠٢٧
 ar-EG	yy	yy	٢٦	٢٧	٢٦	٢٧
@@ -585,6 +609,14 @@ ar-EG	yMMMEF	ccc MMM y	السبت ديسمبر ٢٠٢٦	الاثنين يناي�
 ar-EG	DDDD	DDDD	٠٣٣٩	٠٠٠٤	٠١٥٨	٠٠٠١
 ar-EG	FF	FF	٠١	٠١	٠١	٠١
 ar-EG	yg	y ('يوم': g)	٢٠٢٦ (يوم: ٢٤٦١٣٨٠)	٢٠٢٧ (يوم: ٢٤٦١٤١٠)	٢٠٢٦ (يوم: ٢٤٦١١٩٩)	٢٠٢٧ (يوم: ٢٤٦١٤٠٧)
+ar-EG	Mde	e، d‏/M	١، ٥‏/١٢	٣، ٤‏/١	٢، ٧‏/٦	٧، ١‏/١
+ar-EG	Mc	c L	١ ١٢	٣ ١	٢ ٦	٧ ١
+ar-EG	A	A	٥٤٢٤٥٦٧٨	٤٨٧٠٠٩	٤٣٢٠٠٠٠٠	٠
+ar-EG	jmA	h:mm:AA a	٣:٠٤:٥٤٢٤٥٦٧٨ م	١٢:٠٨:٤٨٧٠٠٩ ص	١٢:٠٠:٤٣٢٠٠٠٠٠ م	١٢:٠٠:٠٠ ص
+ar-EG	yMMMMMM	MMMMMM y	٠٠٠٠١٢ ٢٠٢٦	٠٠٠٠٠١ ٢٠٢٧	٠٠٠٠٠٦ ٢٠٢٦	٠٠٠٠٠١ ٢٠٢٧
+ar-EG	BBBBBBhm	h:mm BBBBBB	٣:٠٤ بعد الظهر	١٢:٠٨ في المساء	١٢:٠٠ ظهرًا	١٢:٠٠ في المساء
+ar-EG	yu	y	٢٠٢٦	٢٠٢٧	٢٠٢٦	٢٠٢٧
+ar-EG	Gu	y G	٢٠٢٦ م	٢٠٢٧ م	٢٠٢٦ م	٢٠٢٧ م
 ar-EG	jmV	h:mm a V	٣:٠٤ م unk	١٢:٠٨ ص unk	١٢:٠٠ م unk	١٢:٠٠ ص unk
 ar-SA	y	y	٢٠٢٦	٢٠٢٧	٢٠٢٦	٢٠٢٧
 ar-SA	yy	yy	٢٦	٢٧	٢٦	٢٧
@@ -706,6 +738,14 @@ ar-SA	yMMMEF	ccc MMM y	السبت ديسمبر ٢٠٢٦	الاثنين يناي�
 ar-SA	DDDD	DDDD	٠٣٣٩	٠٠٠٤	٠١٥٨	٠٠٠١
 ar-SA	FF	FF	٠١	٠١	٠١	٠١
 ar-SA	yg	y ('يوم': g)	٢٠٢٦ (يوم: ٢٤٦١٣٨٠)	٢٠٢٧ (يوم: ٢٤٦١٤١٠)	٢٠٢٦ (يوم: ٢٤٦١١٩٩)	٢٠٢٧ (يوم: ٢٤٦١٤٠٧)
+ar-SA	Mde	e، d‏/M	٧، ٥‏/١٢	٢، ٤‏/١	١، ٧‏/٦	٦، ١‏/١
+ar-SA	Mc	c L	٧ ١٢	٢ ١	١ ٦	٦ ١
+ar-SA	A	A	٥٤٢٤٥٦٧٨	٤٨٧٠٠٩	٤٣٢٠٠٠٠٠	٠
+ar-SA	jmA	h:mm:AA a	٣:٠٤:٥٤٢٤٥٦٧٨ م	١٢:٠٨:٤٨٧٠٠٩ ص	١٢:٠٠:٤٣٢٠٠٠٠٠ م	١٢:٠٠:٠٠ ص
+ar-SA	yMMMMMM	MMMMMM y	٠٠٠٠١٢ ٢٠٢٦	٠٠٠٠٠١ ٢٠٢٧	٠٠٠٠٠٦ ٢٠٢٦	٠٠٠٠٠١ ٢٠٢٧
+ar-SA	BBBBBBhm	h:mm BBBBBB	٣:٠٤ بعد الظهر	١٢:٠٨ في المساء	١٢:٠٠ ظهرًا	١٢:٠٠ في المساء
+ar-SA	yu	y	٢٠٢٦	٢٠٢٧	٢٠٢٦	٢٠٢٧
+ar-SA	Gu	y G	٢٠٢٦ م	٢٠٢٧ م	٢٠٢٦ م	٢٠٢٧ م
 ar-SA	jmV	h:mm a V	٣:٠٤ م unk	١٢:٠٨ ص unk	١٢:٠٠ م unk	١٢:٠٠ ص unk
 bg	y	y 'г'.	2026 г.	2027 г.	2026 г.	2027 г.
 bg	yy	yy 'г'.	26 г.	27 г.	26 г.	27 г.
@@ -829,6 +869,13 @@ bg	Fd	F ('ден': d)	1 (ден: 5)	1 (ден: 4)	1 (ден: 7)	1 (ден: 1)
 bg	MEF	ccc, L	сб, 12	пн, 1	нд, 6	пт, 1
 bg	yMMMEF	ccc, MM.y 'г'.	сб, 12.2026 г.	пн, 01.2027 г.	нд, 06.2026 г.	пт, 01.2027 г.
 bg	yg	y 'г'. ('ден': g)	2026 г. (ден: 2461380)	2027 г. (ден: 2461410)	2026 г. (ден: 2461199)	2027 г. (ден: 2461407)
+bg	Mde	e, d.MM.	6, 5.12.	1, 4.01.	7, 7.06.	5, 1.01.
+bg	Mc	c, L	6, 12	1, 1	7, 6	5, 1
+bg	jmA	H:mm:AA	15:04:54245678	0:08:487009	12:00:43200000	0:00:00
+bg	yMMMMMM	MM.y 'г'.	12.2026 г.	01.2027 г.	06.2026 г.	01.2027 г.
+bg	BBBBBBhm	h:mm 'ч'. BBBBBB	3:04 ч. следобед	12:08 ч. през нощта	12:00 ч. на обяд	12:00 ч. през нощта
+bg	yu	y 'г'.	2026 г.	2027 г.	2026 г.	2027 г.
+bg	Gu	y 'г'. G	2026 г. сл.Хр.	2027 г. сл.Хр.	2026 г. сл.Хр.	2027 г. сл.Хр.
 bg	jmV	HH:mm 'ч'. V	15:04 ч. unk	00:08 ч. unk	12:00 ч. unk	00:00 ч. unk
 bn	y	y	২০২৬	২০২৭	২০২৬	২০২৭
 bn	yy	yy	২৬	২৭	২৬	২৭
@@ -966,6 +1013,14 @@ bn	yMMMEF	ccc, MMM y	শনি, ডিসে ২০২৬	সোম, জান�
 bn	DDDD	DDDD	০৩৩৯	০০০৪	০১৫৮	০০০১
 bn	FF	FF	০১	০১	০১	০১
 bn	yg	y ('দিন': g)	২০২৬ (দিন: ২৪৬১৩৮০)	২০২৭ (দিন: ২৪৬১৪১০)	২০২৬ (দিন: ২৪৬১১৯৯)	২০২৭ (দিন: ২৪৬১৪০৭)
+bn	Mde	e, d/M	৭, ৫/১২	২, ৪/১	১, ৭/৬	৬, ১/১
+bn	Mc	c, L	৭, ১২	২, ১	১, ৬	৬, ১
+bn	A	A	৫৪২৪৫৬৭৮	৪৮৭০০৯	৪৩২০০০০০	০
+bn	jmA	h:mm:AA a	৩:০৪:৫৪২৪৫৬৭৮ PM	১২:০৮:৪৮৭০০৯ AM	১২:০০:৪৩২০০০০০ PM	১২:০০:০০ AM
+bn	yMMMMMM	MMMMMM y	০০০০১২ ২০২৬	০০০০০১ ২০২৭	০০০০০৬ ২০২৬	০০০০০১ ২০২৭
+bn	BBBBBBhm	h:mm BBBBBB	৩:০৪ দুপুরবেলায়	১২:০৮ রাত্রিবেলায়	১২:০০ দুপুরবেলায়	১২:০০ রাত্রিবেলায়
+bn	yu	y	২০২৬	২০২৭	২০২৬	২০২৭
+bn	Gu	y G	২০২৬ খ্রি.	২০২৭ খ্রি.	২০২৬ খ্রি.	২০২৭ খ্রি.
 bn	jmV	h:mm a V	৩:০৪ PM unk	১২:০৮ AM unk	১২:০০ PM unk	১২:০০ AM unk
 ca	yM	M/y	12/2026	1/2027	6/2026	1/2027
 ca	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
@@ -1085,6 +1140,12 @@ ca	Fd	F ('dia': d)	1 (dia: 5)	1 (dia: 4)	1 (dia: 7)	1 (dia: 1)
 ca	MEF	ccc L	ds. 12	dl. 1	dg. 6	dv. 1
 ca	yMMMEF	ccc LLL 'del' y	ds. des. del 2026	dl. gen. del 2027	dg. juny del 2026	dv. gen. del 2027
 ca	yg	y ('dia': g)	2026 (dia: 2461380)	2027 (dia: 2461410)	2026 (dia: 2461199)	2027 (dia: 2461407)
+ca	Mde	e d/M	6 5/12	1 4/1	7 7/6	5 1/1
+ca	Mc	c L	6 12	1 1	7 6	5 1
+ca	jmA	H:mm:AA	15:04:54245678	0:08:487009	12:00:43200000	0:00:00
+ca	yMMMMMM	LLLLLL 'del' y	000012 del 2026	000001 del 2027	000006 del 2026	000001 del 2027
+ca	BBBBBBhm	h:mm BBBBBB	3:04 tarda	12:08 matinada	12:00 migdia	12:00 matinada
+ca	Gu	y G	2026 dC	2027 dC	2026 dC	2027 dC
 ca	jmV	H:mm V	15:04 unk	0:08 unk	12:00 unk	0:00 unk
 cs	yM	M/y	12/2026	1/2027	6/2026	1/2027
 cs	yMd	d. M. y	5. 12. 2026	4. 1. 2027	7. 6. 2026	1. 1. 2027
@@ -1203,6 +1264,12 @@ cs	Fd	F ('den': d.)	1 (den: 5.)	1 (den: 4.)	1 (den: 7.)	1 (den: 1.)
 cs	MEF	ccc L	so 12	po 1	ne 6	pá 1
 cs	yMMMEF	ccc LLLL y	so prosinec 2026	po leden 2027	ne červen 2026	pá leden 2027
 cs	yg	y ('den': g.)	2026 (den: 2461380.)	2027 (den: 2461410.)	2026 (den: 2461199.)	2027 (den: 2461407.)
+cs	Mde	e d. M.	6 5. 12.	1 4. 1.	7 7. 6.	5 1. 1.
+cs	Mc	c L	6 12	1 1	7 6	5 1
+cs	jmA	H:mm:AA	15:04:54245678	0:08:487009	12:00:43200000	0:00:00
+cs	yMMMMMM	LLLLLL y	000012 2026	000001 2027	000006 2026	000001 2027
+cs	BBBBBBhm	h:mm BBBBBB	3:04 odpoledne	12:08 v noci	12:00 poledne	12:00 v noci
+cs	Gu	y G	2026 n. l.	2027 n. l.	2026 n. l.	2027 n. l.
 cs	jmV	H:mm V	15:04 unk	0:08 unk	12:00 unk	0:00 unk
 da	yM	M.y	12.2026	1.2027	6.2026	1.2027
 da	yMd	d.M.y	5.12.2026	4.1.2027	7.6.2026	1.1.2027
@@ -1322,6 +1389,12 @@ da	Fd	F ('dag': d.)	1 (dag: 5.)	1 (dag: 4.)	1 (dag: 7.)	1 (dag: 1.)
 da	MEF	ccc M	lør. 12	man. 1	søn. 6	fre. 1
 da	yMMMEF	ccc MMM y	lør. dec. 2026	man. jan. 2027	søn. jun. 2026	fre. jan. 2027
 da	yg	y ('dag': g.)	2026 (dag: 2461380.)	2027 (dag: 2461410.)	2026 (dag: 2461199.)	2027 (dag: 2461407.)
+da	Mde	e d.M	6 5.12	1 4.1	7 7.6	5 1.1
+da	Mc	c M	6 12	1 1	7 6	5 1
+da	jmA	HH.mm.AA	15.04.54245678	00.08.487009	12.00.43200000	00.00.00
+da	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+da	BBBBBBhm	h.mm BBBBBB	3.04 om eftermiddagen	12.08 om natten	12.00 om eftermiddagen	12.00 om natten
+da	Gu	y G	2026 e.Kr.	2027 e.Kr.	2026 e.Kr.	2027 e.Kr.
 da	jmV	HH.mm V	15.04 unk	00.08 unk	12.00 unk	00.00 unk
 de	yM	M/y	12/2026	1/2027	6/2026	1/2027
 de	yMd	d.M.y	5.12.2026	4.1.2027	7.6.2026	1.1.2027
@@ -1432,6 +1505,12 @@ de	Fd	F ('Tag': d)	1 (Tag: 5)	1 (Tag: 4)	1 (Tag: 7)	1 (Tag: 1)
 de	MEF	ccc, L	Sa, 12	Mo, 1	So, 6	Fr, 1
 de	yMMMEF	ccc, MMM y	Sa, Dez. 2026	Mo, Jan. 2027	So, Juni 2026	Fr, Jan. 2027
 de	yg	y ('Tag': g)	2026 (Tag: 2461380)	2027 (Tag: 2461410)	2026 (Tag: 2461199)	2027 (Tag: 2461407)
+de	Mde	e, d.M.	6, 5.12.	1, 4.1.	7, 7.6.	5, 1.1.
+de	Mc	c, L	6, 12	1, 1	7, 6	5, 1
+de	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+de	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+de	BBBBBBhm	h:mm BBBBBB	3:04 nachmittags	12:08 nachts	12:00 mittags	12:00 nachts
+de	Gu	y G	2026 n. Chr.	2027 n. Chr.	2026 n. Chr.	2027 n. Chr.
 de	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 de-AT	yMMM	MMM y	Dez. 2026	Jän. 2027	Juni 2026	Jän. 2027
 de-AT	yMMMd	d. MMM y	5. Dez. 2026	4. Jän. 2027	7. Juni 2026	1. Jän. 2027
@@ -1573,6 +1652,12 @@ el	Fd	F ('ημέρα': d)	1 (ημέρα: 5)	1 (ημέρα: 4)	1 (ημέρα: 7)	
 el	MEF	ccc, L	Σάβ, 12	Δευ, 1	Κυρ, 6	Παρ, 1
 el	yMMMEF	ccc, MMM y	Σάβ, Δεκ 2026	Δευ, Ιαν 2027	Κυρ, Ιουν 2026	Παρ, Ιαν 2027
 el	yg	y ('ημέρα': g)	2026 (ημέρα: 2461380)	2027 (ημέρα: 2461410)	2026 (ημέρα: 2461199)	2027 (ημέρα: 2461407)
+el	Mde	e d/M	6 5/12	1 4/1	7 7/6	5 1/1
+el	Mc	c, L	6, 12	1, 1	7, 6	5, 1
+el	jmA	h:mm:AA a	3:04:54245678 μ.μ.	12:08:487009 π.μ.	12:00:43200000 μ.μ.	12:00:00 π.μ.
+el	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+el	BBBBBBhm	h:mm BBBBBB	3:04 το μεσημέρι	12:08 το βράδυ	12:00 το μεσημέρι	12:00 το βράδυ
+el	Gu	y G	2026 μ.Χ.	2027 μ.Χ.	2026 μ.Χ.	2027 μ.Χ.
 el	jmV	h:mm a V	3:04 μ.μ. unk	12:08 π.μ. unk	12:00 μ.μ. unk	12:00 π.μ. unk
 en	yy	’yy	’26	’27	’26	’27
 en	yM	M/y	12/2026	1/2027	6/2026	1/2027
@@ -1668,6 +1753,12 @@ en	Fd	F ('day': d)	1 (day: 5)	1 (day: 4)	1 (day: 7)	1 (day: 1)
 en	MEF	ccc, L	Sat, 12	Mon, 1	Sun, 6	Fri, 1
 en	yMMMEF	ccc, MMM y	Sat, Dec 2026	Mon, Jan 2027	Sun, Jun 2026	Fri, Jan 2027
 en	yg	y ('day': g)	2026 (day: 2461380)	2027 (day: 2461410)	2026 (day: 2461199)	2027 (day: 2461407)
+en	Mde	e, M/d	7, 12/5	2, 1/4	1, 6/7	6, 1/1
+en	Mc	c, L	7, 12	2, 1	1, 6	6, 1
+en	jmA	h:mm:AA a	3:04:54245678 PM	12:08:487009 AM	12:00:43200000 PM	12:00:00 AM
+en	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+en	BBBBBBhm	h:mm BBBBBB	3:04 in the afternoon	12:08 in the morning	12:00 noon	12:00 in the morning
+en	Gu	y G	2026 AD	2027 AD	2026 AD	2027 AD
 en	jmV	h:mm a V	3:04 PM unk	12:08 AM unk	12:00 PM unk	12:00 AM unk
 en-001	yM	MM/y	12/2026	01/2027	06/2026	01/2027
 en-001	yMd	dd/MM/y	05/12/2026	04/01/2027	07/06/2026	01/01/2027
@@ -1737,6 +1828,9 @@ en-001	yMMMMEEEEdjmz	EEEE, d MMMM y 'at' h:mm a z	Saturday, 5 December 2026 at
 en-001	yMMMEdHmsSS	EEE, d MMM y, HH:mm:ss.SS	Sat, 5 Dec 2026, 15:04:05.67	Mon, 4 Jan 2027, 00:08:07.00	Sun, 7 Jun 2026, 12:00:00.00	Fri, 1 Jan 2027, 00:00:00.00
 en-001	GyMMMEdhm	EEE, d MMM y G, h:mm a	Sat, 5 Dec 2026 AD, 3:04 pm	Mon, 4 Jan 2027 AD, 12:08 am	Sun, 7 Jun 2026 AD, 12:00 pm	Fri, 1 Jan 2027 AD, 12:00 am
 en-001	yQQQQEdjmbXXX	QQQQ y ('day': EEE d), h:mm b XXX	4th quarter 2026 (day: Sat 5), 3:04 pm -03:30	1st quarter 2027 (day: Mon 4), 12:08 am +01:00	2nd quarter 2026 (day: Sun 7), 12:00 noon +05:45	1st quarter 2027 (day: Fri 1), 12:00 am Z
+en-001	Mde	e, dd/MM	6, 05/12	1, 04/01	7, 07/06	5, 01/01
+en-001	Mc	c, L	6, 12	1, 1	7, 6	5, 1
+en-001	jmA	h:mm:AA a	3:04:54245678 pm	12:08:487009 am	12:00:43200000 pm	12:00:00 am
 en-001	jmV	h:mm a V	3:04 pm unk	12:08 am unk	12:00 pm unk	12:00 am unk
 en-AU	yM	MM/y	12/2026	01/2027	06/2026	01/2027
 en-AU	yMd	dd/MM/y	05/12/2026	04/01/2027	07/06/2026	01/01/2027
@@ -1813,6 +1907,10 @@ en-AU	yMMMMEEEEdjmz	EEEE d MMMM y 'at' h:mm a z	Saturday 5 December 2026 at 3:
 en-AU	yMMMEdHmsSS	EEE d MMM y, HH:mm:ss.SS	Sat 5 Dec 2026, 15:04:05.67	Mon 4 Jan 2027, 00:08:07.00	Sun 7 Jun 2026, 12:00:00.00	Fri 1 Jan 2027, 00:00:00.00
 en-AU	GyMMMEdhm	EEE, d MMM y G, h:mm a	Sat, 5 Dec 2026 AD, 3:04 pm	Mon, 4 Jan 2027 AD, 12:08 am	Sun, 7 Jun 2026 AD, 12:00 pm	Fri, 1 Jan 2027 AD, 12:00 am
 en-AU	yQQQQEdjmbXXX	QQQQ y ('day': EEE d), h:mm b XXX	4th quarter 2026 (day: Sat 5), 3:04 pm -03:30	1st quarter 2027 (day: Mon 4), 12:08 am +01:00	2nd quarter 2026 (day: Sun 7), 12:00 midday +05:45	1st quarter 2027 (day: Fri 1), 12:00 am Z
+en-AU	Mde	e dd/MM	6 05/12	1 04/01	7 07/06	5 01/01
+en-AU	Mc	c, L	6, 12	1, 1	7, 6	5, 1
+en-AU	jmA	h:mm:AA a	3:04:54245678 pm	12:08:487009 am	12:00:43200000 pm	12:00:00 am
+en-AU	BBBBBBhm	h:mm BBBBBB	3:04 in the afternoon	12:08 in the morning	12:00 midday	12:00 in the morning
 en-AU	jmV	h:mm a V	3:04 pm unk	12:08 am unk	12:00 pm unk	12:00 am unk
 en-CA	yM	y-MM	2026-12	2027-01	2026-06	2027-01
 en-CA	yMd	y-MM-dd	2026-12-05	2027-01-04	2026-06-07	2027-01-01
@@ -1868,6 +1966,8 @@ en-CA	yMMMMdjms	MMMM d, y 'at' h:mm:ss a	December 5, 2026 at 3:04:05 p.m.	Ja
 en-CA	yMMMMEEEEdjmz	EEEE, MMMM d, y 'at' h:mm a z	Saturday, December 5, 2026 at 3:04 p.m. GMT-3:30	Monday, January 4, 2027 at 12:08 a.m. GMT+1	Sunday, June 7, 2026 at 12:00 p.m. GMT+5:45	Friday, January 1, 2027 at 12:00 a.m. GMT+0
 en-CA	GyMMMEdhm	EEE, MMM d, y G, h:mm a	Sat, Dec 5, 2026 AD, 3:04 p.m.	Mon, Jan 4, 2027 AD, 12:08 a.m.	Sun, Jun 7, 2026 AD, 12:00 p.m.	Fri, Jan 1, 2027 AD, 12:00 a.m.
 en-CA	yQQQQEdjmbXXX	QQQQ y ('day': EEE d), h:mm b XXX	4th quarter 2026 (day: Sat 5), 3:04 p.m. -03:30	1st quarter 2027 (day: Mon 4), 12:08 a.m. +01:00	2nd quarter 2026 (day: Sun 7), 12:00 noon +05:45	1st quarter 2027 (day: Fri 1), 12:00 a.m. Z
+en-CA	Mde	e, MM-dd	7, 12-05	2, 01-04	1, 06-07	6, 01-01
+en-CA	jmA	h:mm:AA a	3:04:54245678 p.m.	12:08:487009 a.m.	12:00:43200000 p.m.	12:00:00 a.m.
 en-CA	jmV	h:mm a V	3:04 p.m. unk	12:08 a.m. unk	12:00 p.m. unk	12:00 a.m. unk
 en-GB	yM	MM/y	12/2026	01/2027	06/2026	01/2027
 en-GB	yMd	dd/MM/y	05/12/2026	04/01/2027	07/06/2026	01/01/2027
@@ -1944,6 +2044,9 @@ en-GB	yMMMMEEEEdjmz	EEEE, d MMMM y 'at' HH:mm z	Saturday, 5 December 2026 at 15:
 en-GB	yMMMEdHmsSS	EEE, d MMM y, HH:mm:ss.SS	Sat, 5 Dec 2026, 15:04:05.67	Mon, 4 Jan 2027, 00:08:07.00	Sun, 7 Jun 2026, 12:00:00.00	Fri, 1 Jan 2027, 00:00:00.00
 en-GB	GyMMMEdhm	EEE, d MMM y G, h:mm a	Sat, 5 Dec 2026 AD, 3:04 pm	Mon, 4 Jan 2027 AD, 12:08 am	Sun, 7 Jun 2026 AD, 12:00 pm	Fri, 1 Jan 2027 AD, 12:00 am
 en-GB	yQQQQEdjmbXXX	QQQQ y ('day': EEE d), HH:mm XXX	4th quarter 2026 (day: Sat 5), 15:04 -03:30	1st quarter 2027 (day: Mon 4), 00:08 +01:00	2nd quarter 2026 (day: Sun 7), 12:00 +05:45	1st quarter 2027 (day: Fri 1), 00:00 Z
+en-GB	Mde	e dd/MM	6 05/12	1 04/01	7 07/06	5 01/01
+en-GB	Mc	c, L	6, 12	1, 1	7, 6	5, 1
+en-GB	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
 en-GB	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 en-IN	yM	MM/y	12/2026	01/2027	06/2026	01/2027
 en-IN	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
@@ -1975,6 +2078,7 @@ en-IN	yMMMMEEEEdjmz	EEEE, d MMMM y 'at' h:mm a z	Saturday, 5 December 2026 at 
 en-IN	yMMMEdHmsSS	EEE, d MMM y, HH:mm:ss.SS	Sat, 5 Dec 2026, 15:04:05.67	Mon, 4 Jan 2027, 00:08:07.00	Sun, 7 Jun 2026, 12:00:00.00	Fri, 1 Jan 2027, 00:00:00.00
 en-IN	GyMMMEdhm	EEE, d MMM y G, h:mm a	Sat, 5 Dec 2026 AD, 3:04 PM	Mon, 4 Jan 2027 AD, 12:08 AM	Sun, 7 Jun 2026 AD, 12:00 PM	Fri, 1 Jan 2027 AD, 12:00 AM
 en-IN	yQQQQEdjmbXXX	QQQQ y ('day': EEE d), h:mm b XXX	4th quarter 2026 (day: Sat 5), 3:04 PM -03:30	1st quarter 2027 (day: Mon 4), 12:08 AM +01:00	2nd quarter 2026 (day: Sun 7), 12:00 noon +05:45	1st quarter 2027 (day: Fri 1), 12:00 AM Z
+en-IN	Mde	e, d/M	7, 5/12	2, 4/1	1, 7/6	6, 1/1
 es	yM	M/y	12/2026	1/2027	6/2026	1/2027
 es	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
 es	yMEd	EEE, d/M/y	sáb, 5/12/2026	lun, 4/1/2027	dom, 7/6/2026	vie, 1/1/2027
@@ -2093,6 +2197,12 @@ es	Fd	F ('día': d)	1 (día: 5)	1 (día: 4)	1 (día: 7)	1 (día: 1)
 es	MEF	ccc, L	sáb, 12	lun, 1	dom, 6	vie, 1
 es	yMMMEF	ccc, MMM y	sáb, dic 2026	lun, ene 2027	dom, jun 2026	vie, ene 2027
 es	yg	y ('día': g)	2026 (día: 2461380)	2027 (día: 2461410)	2026 (día: 2461199)	2027 (día: 2461407)
+es	Mde	e, d/M	6, 5/12	1, 4/1	7, 7/6	5, 1/1
+es	Mc	c, L	6, 12	1, 1	7, 6	5, 1
+es	jmA	H:mm:AA	15:04:54245678	0:08:487009	12:00:43200000	0:00:00
+es	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+es	BBBBBBhm	h:mm BBBBBB	3:04 de la tarde	12:08 de la madrugada	12:00 del mediodía	12:00 de la madrugada
+es	Gu	y G	2026 d. C.	2027 d. C.	2026 d. C.	2027 d. C.
 es	jmV	H:mm V	15:04 unk	0:08 unk	12:00 unk	0:00 unk
 es-419	yMEd	EEE d/M/y	sáb 5/12/2026	lun 4/1/2027	dom 7/6/2026	vie 1/1/2027
 es-419	Y	Y	2026	2027	2026	2027
@@ -2167,6 +2277,8 @@ es-419	yMMMEdHmsSS	EEE, d MMM y, HH:mm:ss.SS	sáb, 5 dic 2026, 15:04:05.67	lun, 
 es-419	GyMMMEdhm	EEE, d MMM y G, h:mm a	sáb, 5 dic 2026 d.C., 3:04 p.m.	lun, 4 ene 2027 d.C., 12:08 a.m.	dom, 7 jun 2026 d.C., 12:00 p.m.	vie, 1 ene 2027 d.C., 12:00 a.m.
 es-419	yQQQQEdjmbXXX	QQQQ 'de' y ('día': EEE d), h:mm b XXX	4.º trimestre de 2026 (día: sáb 5), 3:04 p.m. -03:30	1.º trimestre de 2027 (día: lun 4), 12:08 a.m. +01:00	2.º trimestre de 2026 (día: dom 7), 12:00 del mediodía +05:45	1.º trimestre de 2027 (día: vie 1), 12:00 a.m. Z
 es-419	EF	ccc ├'día hábil del mes': F┤	sáb ├día hábil del mes: 1┤	lun ├día hábil del mes: 1┤	dom ├día hábil del mes: 1┤	vie ├día hábil del mes: 1┤
+es-419	jmA	h:mm:AA a	3:04:54245678 p.m.	12:08:487009 a.m.	12:00:43200000 p.m.	12:00:00 a.m.
+es-419	Gu	y G	2026 d.C.	2027 d.C.	2026 d.C.	2027 d.C.
 es-419	jmV	h:mm a V	3:04 p.m. unk	12:08 a.m. unk	12:00 p.m. unk	12:00 a.m. unk
 es-MX	yMMMEd	EEE, d 'de' MMM 'de' y	sáb, 5 de dic de 2026	lun, 4 de ene de 2027	dom, 7 de jun de 2026	vie, 1 de ene de 2027
 es-MX	Y	Y	2026	2027	2026	2027
@@ -2240,6 +2352,10 @@ es-MX	yMMMEdHmsSS	EEE, d 'de' MMM 'de' y, HH:mm:ss.SS	sáb, 5 de dic de 2026, 15
 es-MX	GyMMMEdhm	EEE, d MMM y G, h:mm a	sáb, 5 dic 2026 d.C., 3:04 p.m.	lun, 4 ene 2027 d.C., 12:08 a.m.	dom, 7 jun 2026 d.C., 12:00 p.m.	vie, 1 ene 2027 d.C., 12:00 a.m.
 es-MX	yQQQQEdjmbXXX	QQQQ 'de' y ('día': EEE d), h:mm b XXX	4.º trimestre de 2026 (día: sáb 5), 3:04 p.m. -03:30	1.º trimestre de 2027 (día: lun 4), 12:08 a.m. +01:00	2.º trimestre de 2026 (día: dom 7), 12:00 del mediodía +05:45	1.º trimestre de 2027 (día: vie 1), 12:00 a.m. Z
 es-MX	EF	ccc ├'día hábil del mes': F┤	sáb ├día hábil del mes: 1┤	lun ├día hábil del mes: 1┤	dom ├día hábil del mes: 1┤	vie ├día hábil del mes: 1┤
+es-MX	Mde	e, d/M	7, 5/12	2, 4/1	1, 7/6	6, 1/1
+es-MX	Mc	c, L	7, 12	2, 1	1, 6	6, 1
+es-MX	jmA	h:mm:AA a	3:04:54245678 p.m.	12:08:487009 a.m.	12:00:43200000 p.m.	12:00:00 a.m.
+es-MX	Gu	y G	2026 d.C.	2027 d.C.	2026 d.C.	2027 d.C.
 es-MX	jmV	h:mm a V	3:04 p.m. unk	12:08 a.m. unk	12:00 p.m. unk	12:00 a.m. unk
 es-US	yMMMEd	EEE, d 'de' MMM 'de' y	sáb, 5 de dic de 2026	lun, 4 de ene de 2027	dom, 7 de jun de 2026	vie, 1 de ene de 2027
 es-US	Y	Y	2026	2027	2026	2027
@@ -2313,6 +2429,10 @@ es-US	yMMMMEEEEdjmz	EEEE, d 'de' MMMM 'de' y, h:mm a z	sábado, 5 de diciembre
 es-US	yMMMEdHmsSS	EEE, d 'de' MMM 'de' y, HH:mm:ss.SS	sáb, 5 de dic de 2026, 15:04:05.67	lun, 4 de ene de 2027, 00:08:07.00	dom, 7 de jun de 2026, 12:00:00.00	vie, 1 de ene de 2027, 00:00:00.00
 es-US	GyMMMEdhm	EEE, d MMM y G, h:mm a	sáb, 5 dic 2026 d.C., 3:04 p.m.	lun, 4 ene 2027 d.C., 12:08 a.m.	dom, 7 jun 2026 d.C., 12:00 p.m.	vie, 1 ene 2027 d.C., 12:00 a.m.
 es-US	yQQQQEdjmbXXX	QQQQ 'de' y ('día': EEE d), h:mm b XXX	4.º trimestre de 2026 (día: sáb 5), 3:04 p.m. -03:30	1er trimestre de 2027 (día: lun 4), 12:08 a.m. +01:00	2.º trimestre de 2026 (día: dom 7), 12:00 del mediodía +05:45	1er trimestre de 2027 (día: vie 1), 12:00 a.m. Z
+es-US	Mde	e, d/M	7, 5/12	2, 4/1	1, 7/6	6, 1/1
+es-US	Mc	c, L	7, 12	2, 1	1, 6	6, 1
+es-US	jmA	h:mm:AA a	3:04:54245678 p.m.	12:08:487009 a.m.	12:00:43200000 p.m.	12:00:00 a.m.
+es-US	Gu	y G	2026 d.C.	2027 d.C.	2026 d.C.	2027 d.C.
 es-US	jmV	h:mm a V	3:04 p.m. unk	12:08 a.m. unk	12:00 p.m. unk	12:00 a.m. unk
 eu	yM	y/M	2026/12	2027/1	2026/6	2027/1
 eu	yMd	y/M/d	2026/12/5	2027/1/4	2026/6/7	2027/1/1
@@ -2424,6 +2544,11 @@ eu	Fd	F ('eguna': d)	1 (eguna: 5)	1 (eguna: 4)	1 (eguna: 7)	1 (eguna: 1)
 eu	MEF	ccc, L	lr., 12	al., 1	ig., 6	or., 1
 eu	yMMMEF	ccc, y MMM	lr., 2026 abe.	al., 2027 urt.	ig., 2026 eka.	or., 2027 urt.
 eu	yg	y ('eguna': g)	2026 (eguna: 2461380)	2027 (eguna: 2461410)	2026 (eguna: 2461199)	2027 (eguna: 2461407)
+eu	Mde	M/d, e	12/5, 6	1/4, 1	6/7, 7	1/1, 5
+eu	Mc	c, L	6, 12	1, 1	7, 6	5, 1
+eu	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+eu	BBBBBBhm	BBBBBB h:mm	arratsaldeko 3:04	goizaldeko 12:08	eguerdiko 12:00	goizaldeko 12:00
+eu	Gu	G y	K.o. 2026	K.o. 2027	K.o. 2026	K.o. 2027
 eu	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 fa	y	y	۲۰۲۶	۲۰۲۷	۲۰۲۶	۲۰۲۷
 fa	yy	yy	۲۶	۲۷	۲۶	۲۷
@@ -2562,6 +2687,14 @@ fa	yMMMEF	ccc MMM y	شنبه دسامبر ۲۰۲۶	دوشنبه ژانویه ۲�
 fa	DDDD	DDDD	۰۳۳۹	۰۰۰۴	۰۱۵۸	۰۰۰۱
 fa	FF	FF	۰۱	۰۱	۰۱	۰۱
 fa	yg	y ('روز': g)	۲۰۲۶ (روز: ۲۴۶۱۳۸۰)	۲۰۲۷ (روز: ۲۴۶۱۴۱۰)	۲۰۲۶ (روز: ۲۴۶۱۱۹۹)	۲۰۲۷ (روز: ۲۴۶۱۴۰۷)
+fa	Mde	e M/d	۱ ۱۲/۵	۳ ۱/۴	۲ ۶/۷	۷ ۱/۱
+fa	Mc	c L	۱ ۱۲	۳ ۱	۲ ۶	۷ ۱
+fa	A	A	۵۴۲۴۵۶۷۸	۴۸۷۰۰۹	۴۳۲۰۰۰۰۰	۰
+fa	jmA	H:mm:AA	۱۵:۰۴:۵۴۲۴۵۶۷۸	۰:۰۸:۴۸۷۰۰۹	۱۲:۰۰:۴۳۲۰۰۰۰۰	۰:۰۰:۰۰
+fa	yMMMMMM	MMMMMM y	۰۰۰۰۱۲ ۲۰۲۶	۰۰۰۰۰۱ ۲۰۲۷	۰۰۰۰۰۶ ۲۰۲۶	۰۰۰۰۰۱ ۲۰۲۷
+fa	BBBBBBhm	h:mm BBBBBB	۳:۰۴ عصر	۱۲:۰۸ نیمه‌شب	۱۲:۰۰ بعدازظهر	۱۲:۰۰ نیمه‌شب
+fa	yu	y	۲۰۲۶	۲۰۲۷	۲۰۲۶	۲۰۲۷
+fa	Gu	y G	۲۰۲۶ م.	۲۰۲۷ م.	۲۰۲۶ م.	۲۰۲۷ م.
 fa	jmV	H:mm V	۱۵:۰۴ unk	۰:۰۸ unk	۱۲:۰۰ unk	۰:۰۰ unk
 fi	yM	L.y	12.2026	1.2027	6.2026	1.2027
 fi	yMd	d.M.y	5.12.2026	4.1.2027	7.6.2026	1.1.2027
@@ -2682,6 +2815,12 @@ fi	Fd	F ('päivä': d)	1 (päivä: 5)	1 (päivä: 4)	1 (päivä: 7)	1 (päivä: 
 fi	MEF	ccc L	la 12	ma 1	su 6	pe 1
 fi	yMMMEF	ccc LLL y	la joulu 2026	ma tammi 2027	su kesä 2026	pe tammi 2027
 fi	yg	y ('päivä': g)	2026 (päivä: 2461380)	2027 (päivä: 2461410)	2026 (päivä: 2461199)	2027 (päivä: 2461407)
+fi	Mde	e d.M.	6 5.12.	1 4.1.	7 7.6.	5 1.1.
+fi	Mc	c L	6 12	1 1	7 6	5 1
+fi	jmA	H.mm.AA	15.04.54245678	0.08.487009	12.00.43200000	0.00.00
+fi	yMMMMMM	LLLLLL y	000012 2026	000001 2027	000006 2026	000001 2027
+fi	BBBBBBhm	h.mm BBBBBB	3.04 iltapäivällä	12.08 yöllä	12.00 keskipäivällä	12.00 yöllä
+fi	Gu	y G	2026 jKr.	2027 jKr.	2026 jKr.	2027 jKr.
 fi	jmV	H.mm V	15.04 unk	0.08 unk	12.00 unk	0.00 unk
 fr	yM	MM/y	12/2026	01/2027	06/2026	01/2027
 fr	yMd	dd/MM/y	05/12/2026	04/01/2027	07/06/2026	01/01/2027
@@ -2794,6 +2933,12 @@ fr	Fd	F ('jour': d)	1 (jour: 5)	1 (jour: 4)	1 (jour: 7)	1 (jour: 1)
 fr	MEF	EEE L	sam. 12	lun. 1	dim. 6	ven. 1
 fr	yMMMEF	EEE MMM y	sam. déc. 2026	lun. janv. 2027	dim. juin 2026	ven. janv. 2027
 fr	yg	y ('jour': g)	2026 (jour: 2461380)	2027 (jour: 2461410)	2026 (jour: 2461199)	2027 (jour: 2461407)
+fr	Mde	e dd/MM	6 05/12	1 04/01	7 07/06	5 01/01
+fr	Mc	e L	6 12	1 1	7 6	5 1
+fr	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+fr	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+fr	BBBBBBhm	h:mm BBBBBB	3:04 de l’après-midi	12:08 du matin	12:00 midi	12:00 du matin
+fr	Gu	y G	2026 ap. J.-C.	2027 ap. J.-C.	2026 ap. J.-C.	2027 ap. J.-C.
 fr	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 fr-CA	yM	y-MM	2026-12	2027-01	2026-06	2027-01
 fr-CA	yMd	y-MM-dd	2026-12-05	2027-01-04	2026-06-07	2027-01-01
@@ -2871,6 +3016,10 @@ fr-CA	yQQQQEdjmbXXX	QQQQ y ('jour': EEE d) HH 'h' mm XXX	4e trimestre 2026 (jour
 fr-CA	yD	y ├'jour de l’année': D┤	2026 ├jour de l’année: 339┤	2027 ├jour de l’année: 4┤	2026 ├jour de l’année: 158┤	2027 ├jour de l’année: 1┤
 fr-CA	yDDD	y ├'jour de l’année': DDD┤	2026 ├jour de l’année: 339┤	2027 ├jour de l’année: 004┤	2026 ├jour de l’année: 158┤	2027 ├jour de l’année: 001┤
 fr-CA	EF	EEE ├'jour du mois': F┤	sam. ├jour du mois: 1┤	lun. ├jour du mois: 1┤	dim. ├jour du mois: 1┤	ven. ├jour du mois: 1┤
+fr-CA	Mde	e MM-dd	7 12-05	2 01-04	1 06-07	6 01-01
+fr-CA	Mc	e L	7 12	2 1	1 6	6 1
+fr-CA	jmA	HH 'h' mm 'min' AA 's'	15 h 04 min 54245678 s	00 h 08 min 487009 s	12 h 00 min 43200000 s	00 h 00 min 00 s
+fr-CA	BBBBBBhm	h 'h' mm BBBBBB	3 h 04 de l’après-midi	12 h 08 du matin	12 h 00 midi	12 h 00 du matin
 fr-CA	jmV	HH 'h' mm V	15 h 04 unk	00 h 08 unk	12 h 00 unk	00 h 00 unk
 fr-CH	yM	MM.y	12.2026	01.2027	06.2026	01.2027
 fr-CH	yMd	dd.MM.y	05.12.2026	04.01.2027	07.06.2026	01.01.2027
@@ -2886,6 +3035,7 @@ fr-CH	Bhms	h:mm:ss B	3:04:05 de l’ap.m.	12:08:07 du mat.	12:00:00 midi	12:00:0
 fr-CH	EBhm	EEE h:mm B	sam. 3:04 de l’ap.m.	lun. 12:08 du mat.	dim. 12:00 midi	ven. 12:00 du mat.
 fr-CH	yMdjm	dd.MM.y HH:mm	05.12.2026 15:04	04.01.2027 00:08	07.06.2026 12:00	01.01.2027 00:00
 fr-CH	yMMMMEEEEdjmz	EEEE, d MMMM y 'à' HH:mm z	samedi, 5 décembre 2026 à 15:04 UTC−3:30	lundi, 4 janvier 2027 à 00:08 UTC+1	dimanche, 7 juin 2026 à 12:00 UTC+5:45	vendredi, 1 janvier 2027 à 00:00 UTC+0
+fr-CH	Mde	e, dd.MM.	6, 05.12.	1, 04.01.	7, 07.06.	5, 01.01.
 gd	yM	L/y	12/2026	1/2027	6/2026	1/2027
 gd	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
 gd	yMEd	EEE, d/M/y	DiS, 5/12/2026	DiL, 4/1/2027	DiD, 7/6/2026	Dih, 1/1/2027
@@ -2997,6 +3147,12 @@ gd	Fd	F ('latha': d)	1 (latha: 5)	1 (latha: 4)	1 (latha: 7)	1 (latha: 1)
 gd	MEF	ccc L	DiS 12	DiL 1	DiD 6	Dih 1
 gd	yMMMEF	ccc LLL Y	DiS Dùbh 2026	DiL Faoi 2027	DiD Ògmh 2026	Dih Faoi 2026
 gd	yg	y ('latha': g)	2026 (latha: 2461380)	2027 (latha: 2461410)	2026 (latha: 2461199)	2027 (latha: 2461407)
+gd	Mde	e, d/M	6, 5/12	1, 4/1	7, 7/6	5, 1/1
+gd	Mc	c L	6 12	1 1	7 6	5 1
+gd	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+gd	yMMMMMM	LLLLLL Y	000012 2026	000001 2027	000006 2026	000001 2026
+gd	BBBBBBhm	h:mmBBBBBB	3:04f	12:08m	12:00f	12:00m
+gd	Gu	y G	2026 AD	2027 AD	2026 AD	2027 AD
 gd	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 haw	yM	M/y	12/2026	1/2027	6/2026	1/2027
 haw	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
@@ -3077,6 +3233,10 @@ haw	yQQQQEdjmbXXX	y QQQQ ('Day': EEE d) h:mm b XXX	2026 Q4 (Day: P6 5) 3:04 
 haw	EF	ccc ├'Weekday Of Month': F┤	P6 ├Weekday Of Month: 1┤	P1 ├Weekday Of Month: 1┤	LP ├Weekday Of Month: 1┤	P5 ├Weekday Of Month: 1┤
 haw	MEF	ccc L	P6 12	P1 1	LP 6	P5 1
 haw	yMMMEF	ccc MMM y	P6 Kek. 2026	P1 Ian. 2027	LP Iun. 2026	P5 Ian. 2027
+haw	Mde	e, d/M	7, 5/12	2, 4/1	1, 7/6	6, 1/1
+haw	jmA	h:mm:AA a	3:04:54245678 PM	12:08:487009 AM	12:00:43200000 PM	12:00:00 AM
+haw	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+haw	Gu	y G	2026 CE	2027 CE	2026 CE	2027 CE
 haw	jmV	h:mm a V	3:04 PM unk	12:08 AM unk	12:00 PM unk	12:00 AM unk
 he	yM	M.y	12.2026	1.2027	6.2026	1.2027
 he	yMd	d.M.y	5.12.2026	4.1.2027	7.6.2026	1.1.2027
@@ -3177,6 +3337,11 @@ he	Fd	F ('יום': d)	1 (יום: 5)	1 (יום: 4)	1 (יום: 7)	1 (יום: 1)
 he	MEF	ccc L	שבת 12	יום ב׳ 1	יום א׳ 6	יום ו׳ 1
 he	yMMMEF	ccc MMM y	שבת דצמ׳ 2026	יום ב׳ ינו׳ 2027	יום א׳ יוני 2026	יום ו׳ ינו׳ 2027
 he	yg	y ('יום': g)	2026 (יום: 2461380)	2027 (יום: 2461410)	2026 (יום: 2461199)	2027 (יום: 2461407)
+he	Mde	e, d.M	7, 5.12	2, 4.1	1, 7.6	6, 1.1
+he	jmA	H:mm:AA	15:04:54245678	0:08:487009	12:00:43200000	0:00:00
+he	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+he	BBBBBBhm	h:mm BBBBBB	3:04 בצהריים	12:08 בלילה	12:00 בצהריים	12:00 בלילה
+he	Gu	y G	2026 לספירה	2027 לספירה	2026 לספירה	2027 לספירה
 he	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 hi	yM	M/y	12/2026	1/2027	6/2026	1/2027
 hi	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
@@ -3280,6 +3445,12 @@ hi	Fd	F ('दिन': d)	1 (दिन: 5)	1 (दिन: 4)	1 (दिन: 7)	1 (�
 hi	MEF	ccc, L	शनि, 12	सोम, 1	रवि, 6	शुक्र, 1
 hi	yMMMEF	ccc, MMM y	शनि, दिस॰ 2026	सोम, जन॰ 2027	रवि, जून 2026	शुक्र, जन॰ 2027
 hi	yg	y ('दिन': g)	2026 (दिन: 2461380)	2027 (दिन: 2461410)	2026 (दिन: 2461199)	2027 (दिन: 2461407)
+hi	Mde	e, d/M	7, 5/12	2, 4/1	1, 7/6	6, 1/1
+hi	Mc	c, L	7, 12	2, 1	1, 6	6, 1
+hi	jmA	h:mm:AA a	3:04:54245678 pm	12:08:487009 am	12:00:43200000 pm	12:00:00 am
+hi	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+hi	BBBBBBhm	BBBBBB h:mm	दोपहर 3:04	रात 12:08	दोपहर 12:00	रात 12:00
+hi	Gu	y G	2026 ईस्वी	2027 ईस्वी	2026 ईस्वी	2027 ईस्वी
 hi	jmV	h:mm a V	3:04 pm unk	12:08 am unk	12:00 pm unk	12:00 am unk
 hy	y	y թ․	2026 թ․	2027 թ․	2026 թ․	2027 թ․
 hy	yy	yy թ․	26 թ․	27 թ․	26 թ․	27 թ․
@@ -3395,6 +3566,13 @@ hy	Fd	F ('օր': d)	1 (օր: 5)	1 (օր: 4)	1 (օր: 7)	1 (օր: 1)
 hy	MEF	ccc, L	շբթ, 12	երկ, 1	կիր, 6	ուր, 1
 hy	yMMMEF	ccc, y թ. LLL	շբթ, 2026 թ. դեկ	երկ, 2027 թ. հնվ	կիր, 2026 թ. հնս	ուր, 2027 թ. հնվ
 hy	yg	y թ․ ('օր': g)	2026 թ․ (օր: 2461380)	2027 թ․ (օր: 2461410)	2026 թ․ (օր: 2461199)	2027 թ․ (օր: 2461407)
+hy	Mde	dd.MM, e	05.12, 6	04.01, 1	07.06, 7	01.01, 5
+hy	Mc	c, L	6, 12	1, 1	7, 6	5, 1
+hy	jmA	H:mm:AA	15:04:54245678	0:08:487009	12:00:43200000	0:00:00
+hy	yMMMMMM	y թ. LLLLLL	2026 թ. 000012	2027 թ. 000001	2026 թ. 000006	2027 թ. 000001
+hy	BBBBBBhm	BBBBBB h:mm-ին	ցերեկվա 3:04-ին	գիշերվա 12:08-ին	կեսօրին 12:00-ին	գիշերվա 12:00-ին
+hy	yu	y թ․	2026 թ․	2027 թ․	2026 թ․	2027 թ․
+hy	Gu	G y թ.	մ.թ. 2026 թ.	մ.թ. 2027 թ.	մ.թ. 2026 թ.	մ.թ. 2027 թ.
 hy	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 id	yM	M/y	12/2026	1/2027	6/2026	1/2027
 id	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
@@ -3505,6 +3683,11 @@ id	Fd	F ('hari': d)	1 (hari: 5)	1 (hari: 4)	1 (hari: 7)	1 (hari: 1)
 id	MEF	ccc L	Sab 12	Sen 1	Min 6	Jum 1
 id	yMMMEF	ccc MMM y	Sab Des 2026	Sen Jan 2027	Min Jun 2026	Jum Jan 2027
 id	yg	y ('hari': g)	2026 (hari: 2461380)	2027 (hari: 2461410)	2026 (hari: 2461199)	2027 (hari: 2461407)
+id	Mde	e, d/M	7, 5/12	2, 4/1	1, 7/6	6, 1/1
+id	jmA	HH.mm.AA	15.04.54245678	00.08.487009	12.00.43200000	00.00.00
+id	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+id	BBBBBBhm	h.mm BBBBBB	3.04 sore	12.08 pagi	12.00 tengah hari	12.00 pagi
+id	Gu	y G	2026 M	2027 M	2026 M	2027 M
 id	jmV	HH.mm V	15.04 unk	00.08 unk	12.00 unk	00.00 unk
 it	yM	MM/y	12/2026	01/2027	06/2026	01/2027
 it	yMd	dd/MM/y	05/12/2026	04/01/2027	07/06/2026	01/01/2027
@@ -3617,6 +3800,12 @@ it	Fd	F ('giorno': d)	1 (giorno: 5)	1 (giorno: 4)	1 (giorno: 7)	1 (giorno: 1)
 it	MEF	ccc L	sab 12	lun 1	dom 6	ven 1
 it	yMMMEF	ccc MMM y	sab dic 2026	lun gen 2027	dom giu 2026	ven gen 2027
 it	yg	y ('giorno': g)	2026 (giorno: 2461380)	2027 (giorno: 2461410)	2026 (giorno: 2461199)	2027 (giorno: 2461407)
+it	Mde	e dd/MM	6 05/12	1 04/01	7 07/06	5 01/01
+it	Mc	c L	6 12	1 1	7 6	5 1
+it	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+it	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+it	BBBBBBhm	h:mm BBBBBB	3:04 del pomeriggio	12:08 di notte	12:00 mezzogiorno	12:00 di notte
+it	Gu	y G	2026 d.C.	2027 d.C.	2026 d.C.	2027 d.C.
 it	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 ja	y	y年	2026年	2027年	2026年	2027年
 ja	yy	yy年	26年	27年	26年	27年
@@ -3737,6 +3926,13 @@ ja	Fd	F ('日': d日)	1 (日: 5日)	1 (日: 4日)	1 (日: 7日)	1 (日: 1日)
 ja	MEF	M月(ccc)	12月(土)	1月(月)	6月(日)	1月(金)
 ja	yMMMEF	y年M月(ccc)	2026年12月(土)	2027年1月(月)	2026年6月(日)	2027年1月(金)
 ja	yg	y年 ('日': g日)	2026年 (日: 2461380日)	2027年 (日: 2461410日)	2026年 (日: 2461199日)	2027年 (日: 2461407日)
+ja	Mde	M/d(e)	12/5(7)	1/4(2)	6/7(1)	1/1(6)
+ja	Mc	M月(c)	12月(7)	1月(2)	6月(1)	1月(6)
+ja	jmA	H:mm:AA	15:04:54245678	0:08:487009	12:00:43200000	0:00:00
+ja	yMMMMMM	y年M月	2026年12月	2027年1月	2026年6月	2027年1月
+ja	BBBBBBhm	BBBBBBK:mm	昼3:04	夜中0:08	正午0:00	夜中0:00
+ja	yu	y年	2026年	2027年	2026年	2027年
+ja	Gu	Gy年	西暦2026年	西暦2027年	西暦2026年	西暦2027年
 ja	jmV	H:mm V	15:04 unk	0:08 unk	12:00 unk	0:00 unk
 ka	yM	M.y	12.2026	1.2027	6.2026	1.2027
 ka	yMd	d.M.y	5.12.2026	4.1.2027	7.6.2026	1.1.2027
@@ -3842,6 +4038,12 @@ ka	Fd	F ('დღე': d)	1 (დღე: 5)	1 (დღე: 4)	1 (დღე: 7)	1 (�
 ka	MEF	ccc L	შაბ 12	ორშ 1	კვი 6	პარ 1
 ka	yMMMEF	ccc MMM. y	შაბ დეკ. 2026	ორშ იან. 2027	კვი ივნ. 2026	პარ იან. 2027
 ka	yg	y ('დღე': g)	2026 (დღე: 2461380)	2027 (დღე: 2461410)	2026 (დღე: 2461199)	2027 (დღე: 2461407)
+ka	Mde	e, d.M	6, 5.12	1, 4.1	7, 7.6	5, 1.1
+ka	Mc	c L	6 12	1 1	7 6	5 1
+ka	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+ka	yMMMMMM	MMMMMM. y	000012. 2026	000001. 2027	000006. 2026	000001. 2027
+ka	BBBBBBhm	h:mm BBBBBB	3:04 ნაშუადღევს	12:08 ღამით	12:00 შუადღეს	12:00 ღამით
+ka	Gu	y G	2026 ახ. წ.	2027 ახ. წ.	2026 ახ. წ.	2027 ახ. წ.
 ka	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 kk	yM	MM.y	12.2026	01.2027	06.2026	01.2027
 kk	yMd	dd.MM.y	05.12.2026	04.01.2027	07.06.2026	01.01.2027
@@ -3953,6 +4155,12 @@ kk	Fd	F ('күн': d)	1 (күн: 5)	1 (күн: 4)	1 (күн: 7)	1 (күн: 1)
 kk	MEF	ccc L	сб 12	дс 1	жс 6	жм 1
 kk	yMMMEF	ccc y 'ж'. MMM	сб 2026 ж. жел.	дс 2027 ж. қаң.	жс 2026 ж. мау.	жм 2027 ж. қаң.
 kk	yg	y ('күн': g)	2026 (күн: 2461380)	2027 (күн: 2461410)	2026 (күн: 2461199)	2027 (күн: 2461407)
+kk	Mde	dd.MM, e	05.12, 6	04.01, 1	07.06, 7	01.01, 5
+kk	Mc	c L	6 12	1 1	7 6	5 1
+kk	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+kk	yMMMMMM	y 'ж'. MMMMMM	2026 ж. 000012	2027 ж. 000001	2026 ж. 000006	2027 ж. 000001
+kk	BBBBBBhm	BBBBBB h:mm	түстен кейінгі 3:04	түнгі 12:08	түскі 12:00	түнгі 12:00
+kk	Gu	G y 'ж'.	б.з. 2026 ж.	б.з. 2027 ж.	б.з. 2026 ж.	б.з. 2027 ж.
 kk	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 kk-Arab	yM	M-y	12-2026	1-2027	6-2026	1-2027
 kk-Arab	yMd	y-d-M	2026-5-12	2027-4-1	2026-7-6	2027-1-1
@@ -4033,6 +4241,10 @@ kk-Arab	Fd	F ('كۇن': d)	1 (كۇن: 5)	1 (كۇن: 4)	1 (كۇن: 7)	1 (كۇن: 
 kk-Arab	MEF	ccc L	سەن 12	دۇي 1	جەك 6	جۇم 1
 kk-Arab	yMMMEF	ccc y MMM	سەن 2026 جەلتوقسان	دۇي 2027 قاڭتار	جەك 2026 ماۋسىم	جۇم 2027 قاڭتار
 kk-Arab	yg	y ('كۇن': g)	2026 (كۇن: 2461380)	2027 (كۇن: 2461410)	2026 (كۇن: 2461199)	2027 (كۇن: 2461407)
+kk-Arab	Mde	d-M، e	5-12، 6	4-1، 1	7-6، 7	1-1، 5
+kk-Arab	yMMMMMM	y MMMMMM	2026 000012	2027 000001	2026 000006	2027 000001
+kk-Arab	BBBBBBhm	h:mm BBBBBB	3:04 تۇستەن كەيىنگى	12:08 تۇنگى	12:00 تۇسكى	12:00 تۇنگى
+kk-Arab	Gu	G y	ب ز 2026	ب ز 2027	ب ز 2026	ب ز 2027
 ki	yM	M/y	12/2026	1/2027	6/2026	1/2027
 ki	yMd	dd-MM-y	05-12-2026	04-01-2027	07-06-2026	01-01-2027
 ki	yMEd	EEE, M/d/y	NJU, 12/5/2026	MWA, 1/4/2027	KMA, 6/7/2026	WETO, 1/1/2027
@@ -4136,6 +4348,11 @@ ki	Fd	F ('Mũthenya': d)	1 (Mũthenya: 5)	1 (Mũthenya: 4)	1 (Mũthenya: 7)	1 (M
 ki	MEF	ccc L	MŨT 12	MWA 1	KMA 6	WETO 1
 ki	yMMMEF	ccc MMM y	MŨT GAT 2026	MWA MGA 2027	KMA GATH 2026	WETO MGA 2027
 ki	yg	y ('Mũthenya': g)	2026 (Mũthenya: 2461380)	2027 (Mũthenya: 2461410)	2026 (Mũthenya: 2461199)	2027 (Mũthenya: 2461407)
+ki	Mde	e, M/d	7, 12/5	2, 1/4	1, 6/7	6, 1/1
+ki	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+ki	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+ki	BBBBBBhm	h:mm BBBBBB	3:04 Hwaĩ-inĩ	12:08 Kiroko	12:00 Hwaĩ-inĩ	12:00 Kiroko
+ki	Gu	G y	TK 2026	TK 2027	TK 2026	TK 2027
 ki	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 km	yM	M/y	12/2026	1/2027	6/2026	1/2027
 km	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
@@ -4214,6 +4431,10 @@ km	Fd	F ('ថ្ងៃ': d)	1 (ថ្ងៃ: 5)	1 (ថ្ងៃ: 4)	1 (ថ្ង
 km	MEF	ccc L	សៅរ៍ 12	ចន្ទ 1	អាទិត្យ 6	សុក្រ 1
 km	yMMMEF	ccc MMM y	សៅរ៍ ធ្នូ 2026	ចន្ទ មករា 2027	អាទិត្យ មិថុនា 2026	សុក្រ មករា 2027
 km	yg	y ('ថ្ងៃ': g)	2026 (ថ្ងៃ: 2461380)	2027 (ថ្ងៃ: 2461410)	2026 (ថ្ងៃ: 2461199)	2027 (ថ្ងៃ: 2461407)
+km	Mde	e d/M	7 5/12	2 4/1	1 7/6	6 1/1
+km	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+km	BBBBBBhm	h:mm BBBBBB	3:04 នៅពេលរសៀល	12:08 នៅពេល​ព្រឹក	12:00 ថ្ងៃត្រង់	12:00 នៅពេល​ព្រឹក
+km	Gu	y G	2026 គ.ស.	2027 គ.ស.	2026 គ.ស.	2027 គ.ស.
 ko	y	y년	2026년	2027년	2026년	2027년
 ko	yy	yy년	26년	27년	26년	27년
 ko	yyyy	yyyy년	2026년	2027년	2026년	2027년
@@ -4329,6 +4550,13 @@ ko	Fd	F ('일': d일)	1 (일: 5일)	1 (일: 4일)	1 (일: 7일)	1 (일: 1일)
 ko	MEF	M월 (ccc)	12월 (토)	1월 (월)	6월 (일)	1월 (금)
 ko	yMMMEF	y년 MMM (ccc)	2026년 12월 (토)	2027년 1월 (월)	2026년 6월 (일)	2027년 1월 (금)
 ko	yg	y년 ('일': g일)	2026년 (일: 2461380일)	2027년 (일: 2461410일)	2026년 (일: 2461199일)	2027년 (일: 2461407일)
+ko	Mde	M. d. (e)	12. 5. (7)	1. 4. (2)	6. 7. (1)	1. 1. (6)
+ko	Mc	M월 (c)	12월 (7)	1월 (2)	6월 (1)	1월 (6)
+ko	jmA	a h:mm:AA	오후 3:04:54245678	오전 12:08:487009	오후 12:00:43200000	오전 12:00:00
+ko	yMMMMMM	y년 MMMMMM	2026년 000012	2027년 000001	2026년 000006	2027년 000001
+ko	BBBBBBhm	BBBBBB h:mm	오후 3:04	밤 12:08	정오 12:00	밤 12:00
+ko	yu	y년	2026년	2027년	2026년	2027년
+ko	Gu	G y년	AD 2026년	AD 2027년	AD 2026년	AD 2027년
 ko	jmV	a h:mm V	오후 3:04 unk	오전 12:08 unk	오후 12:00 unk	오전 12:00 unk
 ksh	yM	Y-MM	2026-12	2027-01	2026-06	2026-01
 ksh	yMEd	EEE y-MM-dd	Sa. 2026-12-05	Mo. 2027-01-04	Su. 2026-06-07	Fr. 2027-01-01
@@ -4439,6 +4667,12 @@ ksh	Fd	F ('Daach': d)	1 (Daach: 5)	1 (Daach: 4)	1 (Daach: 7)	1 (Daach: 1)
 ksh	MEF	ccc L	Sa. 12	Mo. 1	Su. 6	Fr. 1
 ksh	yMMMEF	ccc MMM y	Sa. Dez 2026	Mo. Jan 2027	Su. Jun 2026	Fr. Jan 2027
 ksh	yg	y ('Daach': g)	2026 (Daach: 2461380)	2027 (Daach: 2461410)	2026 (Daach: 2461199)	2027 (Daach: 2461407)
+ksh	Mde	e d. M.	6 5. 12.	1 4. 1.	7 7. 6.	5 1. 1.
+ksh	Mc	c L	6 12	1 1	7 6	5 1
+ksh	jmA	H:mm:AA	15:04:54245678	0:08:487009	12:00:43200000	0:00:00
+ksh	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+ksh	BBBBBBhm	h:mm BBBBBB	3:04 n.M.	12:08 v.M.	12:00 n.M.	12:00 v.M.
+ksh	Gu	G y	n. Chr. 2026	n. Chr. 2027	n. Chr. 2026	n. Chr. 2027
 ksh	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 ku	yM	MM.y	12.2026	01.2027	06.2026	01.2027
 ku	yMd	dd.MM.y	05.12.2026	04.01.2027	07.06.2026	01.01.2027
@@ -4550,6 +4784,12 @@ ku	Fd	F ('roj': d)	1 (roj: 5)	1 (roj: 4)	1 (roj: 7)	1 (roj: 1)
 ku	MEF	ccc L	şem 12	dşm 1	yşm 6	înî 1
 ku	yMMMEF	ccc MMM, y	şem brf, 2026	dşm rbn, 2027	yşm hzr, 2026	înî rbn, 2027
 ku	yg	y ('roj': g)	2026 (roj: 2461380)	2027 (roj: 2461410)	2026 (roj: 2461199)	2027 (roj: 2461407)
+ku	Mde	d/M, e	5/12, 6	4/1, 1	7/6, 7	1/1, 5
+ku	Mc	c L	6 12	1 1	7 6	5 1
+ku	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+ku	yMMMMMM	MMMMMM, y	000012, 2026	000001, 2027	000006, 2026	000001, 2027
+ku	BBBBBBhm	h:mm BBBBBB	3:04 PN	12:08 BN	12:00 PN	12:00 BN
+ku	Gu	G y	PM 2026	PM 2027	PM 2026	PM 2027
 ku	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 lt	yMEd	y-MM-dd, EEE	2026-12-05, št	2027-01-04, pr	2026-06-07, sk	2027-01-01, pn
 lt	yMMM	y-MM	2026-12	2027-01	2026-06	2027-01
@@ -4663,6 +4903,12 @@ lt	Fd	F ('diena': dd)	1 (diena: 05)	1 (diena: 04)	1 (diena: 07)	1 (diena: 01)
 lt	MEF	ccc, MM	št, 12	pr, 01	sk, 06	pn, 01
 lt	yMMMEF	ccc, y-MM	št, 2026-12	pr, 2027-01	sk, 2026-06	pn, 2027-01
 lt	yg	y ('diena': gg)	2026 (diena: 2461380)	2027 (diena: 2461410)	2026 (diena: 2461199)	2027 (diena: 2461407)
+lt	Mde	MM-dd, e	12-05, 6	01-04, 1	06-07, 7	01-01, 5
+lt	Mc	c, MM	6, 12	1, 01	7, 06	5, 01
+lt	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+lt	yMMMMMM	y-MM	2026-12	2027-01	2026-06	2027-01
+lt	BBBBBBhm	h:mm BBBBBB	3:04 popietė	12:08 naktis	12:00 perpiet	12:00 naktis
+lt	Gu	y 'm'. G	2026 m. po Kr.	2027 m. po Kr.	2026 m. po Kr.	2027 m. po Kr.
 lt	jmV	HH:mm; V	15:04; unk	00:08; unk	12:00; unk	00:00; unk
 mn	yM	y MMMMM	2026 XII	2027 I	2026 VI	2027 I
 mn	yMd	y.MM.dd	2026.12.05	2027.01.04	2026.06.07	2027.01.01
@@ -4778,6 +5024,12 @@ mn	Fd	F ('өдөр': d)	1 (өдөр: 5)	1 (өдөр: 4)	1 (өдөр: 7)	1 (өд�
 mn	MEF	LLLLL, ccc	XII, Бя	I, Да	VI, Ня	I, Ба
 mn	yMMMEF	y 'оны' MMM, ccc	2026 оны 12-р сар, Бя	2027 оны 1-р сар, Да	2026 оны 6-р сар, Ня	2027 оны 1-р сар, Ба
 mn	yg	y ('өдөр': g)	2026 (өдөр: 2461380)	2027 (өдөр: 2461410)	2026 (өдөр: 2461199)	2027 (өдөр: 2461407)
+mn	Mde	MMMMM/dd. e	XII/05. 6	I/04. 1	VI/07. 7	I/01. 5
+mn	Mc	LLLLL, c	XII, 6	I, 1	VI, 7	I, 5
+mn	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+mn	yMMMMMM	y 'оны' MMMMMM	2026 оны 000012	2027 оны 000001	2026 оны 000006	2027 оны 000001
+mn	BBBBBBhm	BBBBBB h:mm	өдөр 3:04	шөнө 12:08	үд дунд 12:00	шөнө 12:00
+mn	Gu	G y	МЭ 2026	МЭ 2027	МЭ 2026	МЭ 2027
 mn	jmV	HH:mm (V)	15:04 (unk)	00:08 (unk)	12:00 (unk)	00:00 (unk)
 mr	y	y	२०२६	२०२७	२०२६	२०२७
 mr	yy	yy	२६	२७	२६	२७
@@ -4916,6 +5168,14 @@ mr	yMMMEF	ccc MMM y	शनि डिसें २०२६	सोम जान�
 mr	DDDD	DDDD	०३३९	०००४	०१५८	०००१
 mr	FF	FF	०१	०१	०१	०१
 mr	yg	y ('दिवस': g)	२०२६ (दिवस: २४६१३८०)	२०२७ (दिवस: २४६१४१०)	२०२६ (दिवस: २४६११९९)	२०२७ (दिवस: २४६१४०७)
+mr	Mde	e, d/M	७, ५/१२	२, ४/१	१, ७/६	६, १/१
+mr	Mc	c L	७ १२	२ १	१ ६	६ १
+mr	A	A	५४२४५६७८	४८७००९	४३२०००००	०
+mr	jmA	h:mm:AA a	३:०४:५४२४५६७८ PM	१२:०८:४८७००९ AM	१२:००:४३२००००० PM	१२:००:०० AM
+mr	yMMMMMM	MMMMMM y	००००१२ २०२६	०००००१ २०२७	०००००६ २०२६	०००००१ २०२७
+mr	BBBBBBhm	BBBBBB h:mm	दुपार ३:०४	रात्र १२:०८	मध्यान्ह १२:००	रात्र १२:००
+mr	yu	y	२०२६	२०२७	२०२६	२०२७
+mr	Gu	G y	इ. स. २०२६	इ. स. २०२७	इ. स. २०२६	इ. स. २०२७
 mr	jmV	h:mm a V	३:०४ PM unk	१२:०८ AM unk	१२:०० PM unk	१२:०० AM unk
 ms	yM	M-y	12-2026	1-2027	6-2026	1-2027
 ms	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
@@ -5022,6 +5282,12 @@ ms	Fd	F ('hari': d)	1 (hari: 5)	1 (hari: 4)	1 (hari: 7)	1 (hari: 1)
 ms	MEF	ccc L	Sab 12	Isn 1	Ahd 6	Jum 1
 ms	yMMMEF	ccc MMM y	Sab Dis 2026	Isn Jan 2027	Ahd Jun 2026	Jum Jan 2027
 ms	yg	y ('hari': g)	2026 (hari: 2461380)	2027 (hari: 2461410)	2026 (hari: 2461199)	2027 (hari: 2461407)
+ms	Mde	e, d-M	6, 5-12	1, 4-1	7, 7-6	5, 1-1
+ms	Mc	c L	6 12	1 1	7 6	5 1
+ms	jmA	h:mm:AA a	3:04:54245678 PTG	12:08:487009 PG	12:00:43200000 PTG	12:00:00 PG
+ms	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+ms	BBBBBBhm	h:mm BBBBBB	3:04 petang	12:08 tengah malam	12:00 tengah hari	12:00 tengah malam
+ms	Gu	y G	2026 TM	2027 TM	2026 TM	2027 TM
 ms	jmV	h:mm a V	3:04 PTG unk	12:08 PG unk	12:00 PTG unk	12:00 PG unk
 my	y	y	၂၀၂၆	၂၀၂၇	၂၀၂၆	၂၀၂၇
 my	yy	yy	၂၆	၂၇	၂၆	၂၇
@@ -5158,6 +5424,14 @@ my	yMMMEF	ccc y MMM	စနေ ၂၀၂၆ ဒီ	တနင်္လာ ၂၀�
 my	DDDD	DDDD	၀၃၃၉	၀၀၀၄	၀၁၅၈	၀၀၀၁
 my	FF	FF	၀၁	၀၁	၀၁	၀၁
 my	yg	y ('ရက်': g)	၂၀၂၆ (ရက်: ၂၄၆၁၃၈၀)	၂၀၂၇ (ရက်: ၂၄၆၁၄၁၀)	၂၀၂၆ (ရက်: ၂၄၆၁၁၉၉)	၂၀၂၇ (ရက်: ၂၄၆၁၄၀၇)
+my	Mde	d/M e	၅/၁၂ ၇	၄/၁ ၂	၇/၆ ၁	၁/၁ ၆
+my	Mc	c L	၇ ၁၂	၂ ၁	၁ ၆	၆ ၁
+my	A	A	၅၄၂၄၅၆၇၈	၄၈၇၀၀၉	၄၃၂၀၀၀၀၀	၀
+my	jmA	H:mm:AA	၁၅:၀၄:၅၄၂၄၅၆၇၈	၀:၀၈:၄၈၇၀၀၉	၁၂:၀၀:၄၃၂၀၀၀၀၀	၀:၀၀:၀၀
+my	yMMMMMM	y MMMMMM	၂၀၂၆ ၀၀၀၀၁၂	၂၀၂၇ ၀၀၀၀၀၁	၂၀၂၆ ၀၀၀၀၀၆	၂၀၂၇ ၀၀၀၀၀၁
+my	BBBBBBhm	BBBBBB h:mm	နေ့လယ် ၃:၀၄	နံနက် ၁၂:၀၈	မွန်းတည့် ၁၂:၀၀	နံနက် ၁၂:၀၀
+my	yu	y	၂၀၂၆	၂၀၂၇	၂၀၂၆	၂၀၂၇
+my	Gu	G y	အေဒီ ၂၀၂၆	အေဒီ ၂၀၂၇	အေဒီ ၂၀၂၆	အေဒီ ၂၀၂၇
 my	jmV	V HH:mm	unk ၁၅:၀၄	unk ၀၀:၀၈	unk ၁၂:၀၀	unk ၀၀:၀၀
 nb	yM	M.y	12.2026	1.2027	6.2026	1.2027
 nb	yMd	d.M.y	5.12.2026	4.1.2027	7.6.2026	1.1.2027
@@ -5278,6 +5552,12 @@ nb	Fd	F ('dag': d.)	1 (dag: 5.)	1 (dag: 4.)	1 (dag: 7.)	1 (dag: 1.)
 nb	MEF	ccc L.	lør. 12.	man. 1.	søn. 6.	fre. 1.
 nb	yMMMEF	ccc MMM y	lør. des. 2026	man. jan. 2027	søn. juni 2026	fre. jan. 2027
 nb	yg	y ('dag': g.)	2026 (dag: 2461380.)	2027 (dag: 2461410.)	2026 (dag: 2461199.)	2027 (dag: 2461407.)
+nb	Mde	e d.M.	6 5.12.	1 4.1.	7 7.6.	5 1.1.
+nb	Mc	c L.	6 12.	1 1.	7 6.	5 1.
+nb	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+nb	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+nb	BBBBBBhm	h:mm BBBBBB	3:04 på ettermiddagen	12:08 på natten	12:00 på ettermiddagen	12:00 på natten
+nb	Gu	y G	2026 e.Kr.	2027 e.Kr.	2026 e.Kr.	2027 e.Kr.
 nb	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 nl	yM	M-y	12-2026	1-2027	6-2026	1-2027
 nl	yMd	d-M-y	5-12-2026	4-1-2027	7-6-2026	1-1-2027
@@ -5392,6 +5672,12 @@ nl	Fd	F ('dag': d)	1 (dag: 5)	1 (dag: 4)	1 (dag: 7)	1 (dag: 1)
 nl	MEF	ccc L	za 12	ma 1	zo 6	vr 1
 nl	yMMMEF	ccc MMM y	za dec 2026	ma jan 2027	zo jun 2026	vr jan 2027
 nl	yg	y ('dag': g)	2026 (dag: 2461380)	2027 (dag: 2461410)	2026 (dag: 2461199)	2027 (dag: 2461407)
+nl	Mde	e d-M	6 5-12	1 4-1	7 7-6	5 1-1
+nl	Mc	c L	6 12	1 1	7 6	5 1
+nl	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+nl	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+nl	BBBBBBhm	h:mm BBBBBB	3:04 ’s middags	12:08 ’s nachts	12:00 ’s middags	12:00 ’s nachts
+nl	Gu	y G	2026 n.Chr.	2027 n.Chr.	2026 n.Chr.	2027 n.Chr.
 nl	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 pa	yM	M/y	12/2026	1/2027	6/2026	1/2027
 pa	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
@@ -5456,6 +5742,10 @@ pa	Fd	F ('ਦਿਨ': d)	1 (ਦਿਨ: 5)	1 (ਦਿਨ: 4)	1 (ਦਿਨ: 7)	1 (�
 pa	MEF	ccc L	ਸ਼ਨੀ 12	ਸੋਮ 1	ਐਤ 6	ਸ਼ੁੱਕਰ 1
 pa	yMMMEF	ccc MMM y	ਸ਼ਨੀ ਦਸੰ 2026	ਸੋਮ ਜਨ 2027	ਐਤ ਜੂਨ 2026	ਸ਼ੁੱਕਰ ਜਨ 2027
 pa	yg	y ('ਦਿਨ': g)	2026 (ਦਿਨ: 2461380)	2027 (ਦਿਨ: 2461410)	2026 (ਦਿਨ: 2461199)	2027 (ਦਿਨ: 2461407)
+pa	Mde	e, dd-MM.	7, 05-12.	2, 04-01.	1, 07-06.	6, 01-01.
+pa	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+pa	BBBBBBhm	BBBBBB h:mm	ਦੁਪਹਿਰੇ 3:04	ਰਾਤੀਂ 12:08	ਦੁਪਹਿਰੇ 12:00	ਰਾਤੀਂ 12:00
+pa	Gu	G y	ਸੰਨ 2026	ਸੰਨ 2027	ਸੰਨ 2026	ਸੰਨ 2027
 pa-Arab	y	y	۲۰۲۶	۲۰۲۷	۲۰۲۶	۲۰۲۷
 pa-Arab	yy	yy	۲۶	۲۷	۲۶	۲۷
 pa-Arab	yyyy	yyyy	۲۰۲۶	۲۰۲۷	۲۰۲۶	۲۰۲۷
@@ -5591,6 +5881,14 @@ pa-Arab	yMMMEF	ccc MMM y	ہفتہ دسمبر ۲۰۲۶	پیر جنوری ۲۰۲۷
 pa-Arab	DDDD	DDDD	۰۳۳۹	۰۰۰۴	۰۱۵۸	۰۰۰۱
 pa-Arab	FF	FF	۰۱	۰۱	۰۱	۰۱
 pa-Arab	yg	y ('دئن': g)	۲۰۲۶ (دئن: ۲۴۶۱۳۸۰)	۲۰۲۷ (دئن: ۲۴۶۱۴۱۰)	۲۰۲۶ (دئن: ۲۴۶۱۱۹۹)	۲۰۲۷ (دئن: ۲۴۶۱۴۰۷)
+pa-Arab	Mde	MM-dd, e	۱۲-۰۵, ۷	۰۱-۰۴, ۲	۰۶-۰۷, ۱	۰۱-۰۱, ۶
+pa-Arab	Mc	c L	۷ ۱۲	۲ ۱	۱ ۶	۶ ۱
+pa-Arab	A	A	۵۴۲۴۵۶۷۸	۴۸۷۰۰۹	۴۳۲۰۰۰۰۰	۰
+pa-Arab	jmA	h:mm:AA a	۳:۰۴:۵۴۲۴۵۶۷۸ PM	۱۲:۰۸:۴۸۷۰۰۹ AM	۱۲:۰۰:۴۳۲۰۰۰۰۰ PM	۱۲:۰۰:۰۰ AM
+pa-Arab	yMMMMMM	MMMMMM y	۰۰۰۰۱۲ ۲۰۲۶	۰۰۰۰۰۱ ۲۰۲۷	۰۰۰۰۰۶ ۲۰۲۶	۰۰۰۰۰۱ ۲۰۲۷
+pa-Arab	BBBBBBhm	h:mm BBBBBB	۳:۰۴ PM	۱۲:۰۸ AM	۱۲:۰۰ PM	۱۲:۰۰ AM
+pa-Arab	yu	y	۲۰۲۶	۲۰۲۷	۲۰۲۶	۲۰۲۷
+pa-Arab	Gu	G y	سں ۲۰۲۶	سں ۲۰۲۷	سں ۲۰۲۶	سں ۲۰۲۷
 pa-Arab	jmV	h:mm a V	۳:۰۴ PM unk	۱۲:۰۸ AM unk	۱۲:۰۰ PM unk	۱۲:۰۰ AM unk
 pl	yM	MM.y	12.2026	01.2027	06.2026	01.2027
 pl	yMd	d.MM.y	5.12.2026	4.01.2027	7.06.2026	1.01.2027
@@ -5703,6 +6001,12 @@ pl	Fd	F ('dzień': d)	1 (dzień: 5)	1 (dzień: 4)	1 (dzień: 7)	1 (dzień: 1)
 pl	MEF	ccc L	sob. 12	pon. 1	niedz. 6	pt. 1
 pl	yMMMEF	ccc LLL y	sob. gru 2026	pon. sty 2027	niedz. cze 2026	pt. sty 2027
 pl	yg	y ('dzień': g)	2026 (dzień: 2461380)	2027 (dzień: 2461410)	2026 (dzień: 2461199)	2027 (dzień: 2461407)
+pl	Mde	e, d.MM	6, 5.12	1, 4.01	7, 7.06	5, 1.01
+pl	Mc	c L	6 12	1 1	7 6	5 1
+pl	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+pl	yMMMMMM	LLLLLL y	000012 2026	000001 2027	000006 2026	000001 2027
+pl	BBBBBBhm	h:mm BBBBBB	3:04 po południu	12:08 w nocy	12:00 w południe	12:00 w nocy
+pl	Gu	y G	2026 n.e.	2027 n.e.	2026 n.e.	2027 n.e.
 pl	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 pt	yM	MM/y	12/2026	01/2027	06/2026	01/2027
 pt	yMd	dd/MM/y	05/12/2026	04/01/2027	07/06/2026	01/01/2027
@@ -5809,6 +6113,12 @@ pt	Fd	F ('dia': d)	1 (dia: 5)	1 (dia: 4)	1 (dia: 7)	1 (dia: 1)
 pt	MEF	ccc, L	sáb., 12	seg., 1	dom., 6	sex., 1
 pt	yMMMEF	ccc, MMM 'de' y	sáb., dez. de 2026	seg., jan. de 2027	dom., jun. de 2026	sex., jan. de 2027
 pt	yg	y ('dia': g)	2026 (dia: 2461380)	2027 (dia: 2461410)	2026 (dia: 2461199)	2027 (dia: 2461407)
+pt	Mde	e, dd/MM	7, 05/12	2, 04/01	1, 07/06	6, 01/01
+pt	Mc	c, L	7, 12	2, 1	1, 6	6, 1
+pt	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+pt	yMMMMMM	MMMMMM 'de' y	000012 de 2026	000001 de 2027	000006 de 2026	000001 de 2027
+pt	BBBBBBhm	h:mm BBBBBB	3:04 da tarde	12:08 da madrugada	12:00 meio-dia	12:00 da madrugada
+pt	Gu	y G	2026 d.C.	2027 d.C.	2026 d.C.	2027 d.C.
 pt	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 pt-PT	yMEd	EEE, dd/MM/y	sábado, 05/12/2026	segunda, 04/01/2027	domingo, 07/06/2026	sexta, 01/01/2027
 pt-PT	yMMMd	d/MM/y	5/12/2026	4/01/2027	7/06/2026	1/01/2027
@@ -5853,6 +6163,7 @@ pt-PT	yQQQQEdjmbXXX	QQQQ 'de' y ('dia': EEE, d), HH:mm XXX	4.º trimestre de 202
 pt-PT	EF	ccc ├'dia da semana do mês': F┤	sábado ├dia da semana do mês: 1┤	segunda ├dia da semana do mês: 1┤	domingo ├dia da semana do mês: 1┤	sexta ├dia da semana do mês: 1┤
 pt-PT	MEF	ccc, MM	sábado, 12	segunda, 01	domingo, 06	sexta, 01
 pt-PT	yMMMEF	ccc, MMM 'de' y	sábado, dez. de 2026	segunda, jan. de 2027	domingo, jun. de 2026	sexta, jan. de 2027
+pt-PT	Mc	c, MM	7, 12	2, 01	1, 06	6, 01
 ro	yM	MM.y	12.2026	01.2027	06.2026	01.2027
 ro	yMd	dd.MM.y	05.12.2026	04.01.2027	07.06.2026	01.01.2027
 ro	yMEd	EEE, dd.MM.y	sâm., 05.12.2026	lun., 04.01.2027	dum., 07.06.2026	vin., 01.01.2027
@@ -5965,6 +6276,12 @@ ro	Fd	F ('zi': d)	1 (zi: 5)	1 (zi: 4)	1 (zi: 7)	1 (zi: 1)
 ro	MEF	ccc, L	sâm., 12	lun., 1	dum., 6	vin., 1
 ro	yMMMEF	ccc, MMM y	sâm., dec. 2026	lun., ian. 2027	dum., iun. 2026	vin., ian. 2027
 ro	yg	y ('zi': g)	2026 (zi: 2461380)	2027 (zi: 2461410)	2026 (zi: 2461199)	2027 (zi: 2461407)
+ro	Mde	e, dd.MM	6, 05.12	1, 04.01	7, 07.06	5, 01.01
+ro	Mc	c, L	6, 12	1, 1	7, 6	5, 1
+ro	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+ro	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+ro	BBBBBBhm	h:mm BBBBBB	3:04 după-amiaza	12:08 noaptea	12:00 la amiază	12:00 noaptea
+ro	Gu	y G	2026 d.Hr.	2027 d.Hr.	2026 d.Hr.	2027 d.Hr.
 ro	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 ru	yM	MM.y	12.2026	01.2027	06.2026	01.2027
 ru	yMd	dd.MM.y	05.12.2026	04.01.2027	07.06.2026	01.01.2027
@@ -6079,6 +6396,12 @@ ru	Fd	F ('день': d)	1 (день: 5)	1 (день: 4)	1 (день: 7)	1 (де�
 ru	MEF	ccc, L	сб, 12	пн, 1	вс, 6	пт, 1
 ru	yMMMEF	ccc, LLL y 'г'.	сб, дек. 2026 г.	пн, янв. 2027 г.	вс, июнь 2026 г.	пт, янв. 2027 г.
 ru	yg	y ('день': g)	2026 (день: 2461380)	2027 (день: 2461410)	2026 (день: 2461199)	2027 (день: 2461407)
+ru	Mde	e, dd.MM	6, 05.12	1, 04.01	7, 07.06	5, 01.01
+ru	Mc	c, L	6, 12	1, 1	7, 6	5, 1
+ru	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+ru	yMMMMMM	LLLLLL y 'г'.	000012 2026 г.	000001 2027 г.	000006 2026 г.	000001 2027 г.
+ru	BBBBBBhm	h:mm BBBBBB	3:04 дня	12:08 ночи	12:00 полдень	12:00 ночи
+ru	Gu	y 'г'. G	2026 г. н. э.	2027 г. н. э.	2026 г. н. э.	2027 г. н. э.
 ru	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 sc	yM	MM/Y	12/2026	01/2027	06/2026	01/2026
 sc	yMd	dd/MM/y	05/12/2026	04/01/2027	07/06/2026	01/01/2027
@@ -6179,6 +6502,11 @@ sc	Fd	F ('die': d)	1 (die: 5)	1 (die: 4)	1 (die: 7)	1 (die: 1)
 sc	MEF	ccc L	sàb 12	lun 1	dom 6	che 1
 sc	yMMMEF	ccc MMM y	sàb nad 2026	lun ghe 2027	dom làm 2026	che ghe 2027
 sc	yg	y ('die': g)	2026 (die: 2461380)	2027 (die: 2461410)	2026 (die: 2461199)	2027 (die: 2461407)
+sc	Mde	e dd/MM	6 05/12	1 04/01	7 07/06	5 01/01
+sc	Mc	c L	6 12	1 1	7 6	5 1
+sc	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+sc	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+sc	Gu	y G	2026 p.C.	2027 p.C.	2026 p.C.	2027 p.C.
 sc	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 sr	y	y.	2026.	2027.	2026.	2027.
 sr	yy	yy.	26.	27.	26.	27.
@@ -6298,6 +6626,13 @@ sr	Fd	F ('дан': d)	1 (дан: 5)	1 (дан: 4)	1 (дан: 7)	1 (дан: 1)
 sr	MEF	EEE L.	суб 12.	пон 1.	нед 6.	пет 1.
 sr	yMMMEF	EEE MMM y.	суб дец 2026.	пон јан 2027.	нед јун 2026.	пет јан 2027.
 sr	yg	y. ('дан': g)	2026. (дан: 2461380)	2027. (дан: 2461410)	2026. (дан: 2461199)	2027. (дан: 2461407)
+sr	Mde	e d. M.	6 5. 12.	1 4. 1.	7 7. 6.	5 1. 1.
+sr	Mc	e L.	6 12.	1 1.	7 6.	5 1.
+sr	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+sr	yMMMMMM	MMMMMM y.	000012 2026.	000001 2027.	000006 2026.	000001 2027.
+sr	BBBBBBhm	hh:mm BBBBBB	03:04 по подне	12:08 ноћу	12:00 подне	12:00 ноћу
+sr	yu	y.	2026.	2027.	2026.	2027.
+sr	Gu	y. G	2026. н. е.	2027. н. е.	2026. н. е.	2027. н. е.
 sr	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 sr-Latn	yMEd	EEE, d. M. y.	sub, 5. 12. 2026.	pon, 4. 1. 2027.	ned, 7. 6. 2026.	pet, 1. 1. 2027.
 sr-Latn	yMMM	MMM y.	dec 2026.	jan 2027.	jun 2026.	jan 2027.
@@ -6361,6 +6696,8 @@ sr-Latn	Fd	F ('dan': d)	1 (dan: 5)	1 (dan: 4)	1 (dan: 7)	1 (dan: 1)
 sr-Latn	MEF	EEE L.	sub 12.	pon 1.	ned 6.	pet 1.
 sr-Latn	yMMMEF	EEE MMM y.	sub dec 2026.	pon jan 2027.	ned jun 2026.	pet jan 2027.
 sr-Latn	yg	y. ('dan': g)	2026. (dan: 2461380)	2027. (dan: 2461410)	2026. (dan: 2461199)	2027. (dan: 2461407)
+sr-Latn	BBBBBBhm	hh:mm BBBBBB	03:04 po podne	12:08 noću	12:00 podne	12:00 noću
+sr-Latn	Gu	y. G	2026. n. e.	2027. n. e.	2026. n. e.	2027. n. e.
 sv	yMEd	EEE, y-MM-dd	lör, 2026-12-05	mån, 2027-01-04	sön, 2026-06-07	fre, 2027-01-01
 sv	yMMM	MMM y	dec. 2026	jan. 2027	juni 2026	jan. 2027
 sv	yMMMd	d MMM y	5 dec. 2026	4 jan. 2027	7 juni 2026	1 jan. 2027
@@ -6470,6 +6807,12 @@ sv	Fd	F ('dag': d)	1 (dag: 5)	1 (dag: 4)	1 (dag: 7)	1 (dag: 1)
 sv	MEF	ccc L	lör 12	mån 1	sön 6	fre 1
 sv	yMMMEF	ccc MMM y	lör dec. 2026	mån jan. 2027	sön juni 2026	fre jan. 2027
 sv	yg	y ('dag': g)	2026 (dag: 2461380)	2027 (dag: 2461410)	2026 (dag: 2461199)	2027 (dag: 2461407)
+sv	Mde	e d/M	6 5/12	1 4/1	7 7/6	5 1/1
+sv	Mc	c L	6 12	1 1	7 6	5 1
+sv	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+sv	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+sv	BBBBBBhm	h:mm BBBBBB	3:04 på eftermiddagen	12:08 på natten	12:00 på eftermiddagen	12:00 på natten
+sv	Gu	y G	2026 e.Kr.	2027 e.Kr.	2026 e.Kr.	2027 e.Kr.
 sv	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 sw	yM	M/y	12/2026	1/2027	6/2026	1/2027
 sw	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
@@ -6576,6 +6919,12 @@ sw	Fd	F ('siku': d)	1 (siku: 5)	1 (siku: 4)	1 (siku: 7)	1 (siku: 1)
 sw	MEF	ccc L	Jumamosi 12	Jumatatu 1	Jumapili 6	Ijumaa 1
 sw	yMMMEF	ccc MMM y	Jumamosi Des 2026	Jumatatu Jan 2027	Jumapili Jun 2026	Ijumaa Jan 2027
 sw	yg	y ('siku': g)	2026 (siku: 2461380)	2027 (siku: 2461410)	2026 (siku: 2461199)	2027 (siku: 2461407)
+sw	Mde	e, d/M	6, 5/12	1, 4/1	7, 7/6	5, 1/1
+sw	Mc	c L	6 12	1 1	7 6	5 1
+sw	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+sw	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+sw	BBBBBBhm	h:mm BBBBBB	3:04 mchana	12:08 usiku	12:00 saa sita za mchana	12:00 usiku
+sw	Gu	y G	2026 BK	2027 BK	2026 BK	2027 BK
 sw	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 ta	yM	M/y	12/2026	1/2027	6/2026	1/2027
 ta	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
@@ -6646,6 +6995,11 @@ ta	Fd	F ('நாள்': d)	1 (நாள்: 5)	1 (நாள்: 4)	1 (நாள
 ta	MEF	ccc, L	சனி, 12	திங்., 1	ஞாயி., 6	வெள்., 1
 ta	yMMMEF	ccc, MMM y	சனி, டிச. 2026	திங்., ஜன. 2027	ஞாயி., ஜூன் 2026	வெள்., ஜன. 2027
 ta	yg	y ('நாள்': g)	2026 (நாள்: 2461380)	2027 (நாள்: 2461410)	2026 (நாள்: 2461199)	2027 (நாள்: 2461407)
+ta	Mde	dd-MM, e	05-12, 7	04-01, 2	07-06, 1	01-01, 6
+ta	Mc	c, L	7, 12	2, 1	1, 6	6, 1
+ta	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+ta	BBBBBBhm	BBBBBB h:mm	பிற்பகல் 3:04	இரவு 12:08	நண்பகல் 12:00	இரவு 12:00
+ta	Gu	G y	கி.பி. 2026	கி.பி. 2027	கி.பி. 2026	கி.பி. 2027
 te	yM	M/y	12/2026	1/2027	6/2026	1/2027
 te	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
 te	yMEd	d/M/y, EEE	5/12/2026, శని	4/1/2027, సోమ	7/6/2026, ఆది	1/1/2027, శుక్ర
@@ -6709,6 +7063,10 @@ te	Fd	F ('రోజు': d)	1 (రోజు: 5)	1 (రోజు: 4)	1 (రోజ
 te	MEF	ccc L	శని 12	సోమ 1	ఆది 6	శుక్ర 1
 te	yMMMEF	ccc MMM y	శని డిసెం 2026	సోమ జన 2027	ఆది జూన్ 2026	శుక్ర జన 2027
 te	yg	y ('రోజు': g)	2026 (రోజు: 2461380)	2027 (రోజు: 2461410)	2026 (రోజు: 2461199)	2027 (రోజు: 2461407)
+te	Mde	d/M, e	5/12, 7	4/1, 2	7/6, 1	1/1, 6
+te	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+te	BBBBBBhm	h:mm BBBBBB	3:04 మధ్యాహ్నం	12:08 రాత్రి	12:00 మధ్యాహ్నం	12:00 రాత్రి
+te	Gu	G y	క్రీశ 2026	క్రీశ 2027	క్రీశ 2026	క్రీశ 2027
 th	yM	M/y	12/2026	1/2027	6/2026	1/2027
 th	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
 th	yMEd	EEE d/M/y	เสาร์ 5/12/2026	จันทร์ 4/1/2027	อาทิตย์ 7/6/2026	ศุกร์ 1/1/2027
@@ -6810,6 +7168,12 @@ th	Fd	F ('วัน': d)	1 (วัน: 5)	1 (วัน: 4)	1 (วัน: 7)	1 (�
 th	MEF	cccที่ L	เสาร์ที่ 12	จันทร์ที่ 1	อาทิตย์ที่ 6	ศุกร์ที่ 1
 th	yMMMEF	cccที่ MMM y	เสาร์ที่ ธ.ค. 2026	จันทร์ที่ ม.ค. 2027	อาทิตย์ที่ มิ.ย. 2026	ศุกร์ที่ ม.ค. 2027
 th	yg	y ('วัน': g)	2026 (วัน: 2461380)	2027 (วัน: 2461410)	2026 (วัน: 2461199)	2027 (วัน: 2461407)
+th	Mde	e d/M	7 5/12	2 4/1	1 7/6	6 1/1
+th	Mc	cที่ L	7ที่ 12	2ที่ 1	1ที่ 6	6ที่ 1
+th	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+th	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+th	BBBBBBhm	h:mm BBBBBB	3:04 บ่าย	12:08 กลางคืน	12:00 เที่ยง	12:00 กลางคืน
+th	Gu	G y	ค.ศ. 2026	ค.ศ. 2027	ค.ศ. 2026	ค.ศ. 2027
 th	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 tr	yM	MM/y	12/2026	01/2027	06/2026	01/2027
 tr	yMd	d.M.y	5.12.2026	4.1.2027	7.6.2026	1.1.2027
@@ -6923,6 +7287,12 @@ tr	Fd	F ('gün': d)	1 (gün: 5)	1 (gün: 4)	1 (gün: 7)	1 (gün: 1)
 tr	MEF	L ccc	12 Cmt	1 Pzt	6 Paz	1 Cum
 tr	yMMMEF	MMM y ccc	Ara 2026 Cmt	Oca 2027 Pzt	Haz 2026 Paz	Oca 2027 Cum
 tr	yg	y ('gün': g)	2026 (gün: 2461380)	2027 (gün: 2461410)	2026 (gün: 2461199)	2027 (gün: 2461407)
+tr	Mde	d/M e	5/12 6	4/1 1	7/6 7	1/1 5
+tr	Mc	L c	12 6	1 1	6 7	1 5
+tr	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+tr	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+tr	BBBBBBhm	BBBBBB h:mm	öğleden sonra 3:04	gece 12:08	öğle 12:00	gece 12:00
+tr	Gu	G y	MS 2026	MS 2027	MS 2026	MS 2027
 tr	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 uk	yM	MM.y	12.2026	01.2027	06.2026	01.2027
 uk	yMd	dd.MM.y	05.12.2026	04.01.2027	07.06.2026	01.01.2027
@@ -7035,6 +7405,12 @@ uk	Fd	F ('день': d)	1 (день: 5)	1 (день: 4)	1 (день: 7)	1 (де�
 uk	MEF	ccc, LL	сб, 12	пн, 01	нд, 06	пт, 01
 uk	yMMMEF	ccc, LLL y 'р'.	сб, груд. 2026 р.	пн, січ. 2027 р.	нд, черв. 2026 р.	пт, січ. 2027 р.
 uk	yg	y ('день': g)	2026 (день: 2461380)	2027 (день: 2461410)	2026 (день: 2461199)	2027 (день: 2461407)
+uk	Mde	e, dd.MM	6, 05.12	1, 04.01	7, 07.06	5, 01.01
+uk	Mc	c, LL	6, 12	1, 01	7, 06	5, 01
+uk	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+uk	yMMMMMM	LLLLLL y 'р'.	000012 2026 р.	000001 2027 р.	000006 2026 р.	000001 2027 р.
+uk	BBBBBBhm	h:mm BBBBBB	3:04 дня	12:08 ночі	12:00 дня	12:00 ночі
+uk	Gu	y G	2026 н. е.	2027 н. е.	2026 н. е.	2027 н. е.
 uk	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 ur	yM	M/y	12/2026	1/2027	6/2026	1/2027
 ur	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
@@ -7108,6 +7484,11 @@ ur	Fd	F ('دن': d)	1 (دن: 5)	1 (دن: 4)	1 (دن: 7)	1 (دن: 1)
 ur	MEF	ccc، L	ہفتہ، 12	پیر، 1	اتوار، 6	جمعہ، 1
 ur	yMMMEF	ccc، MMM y	ہفتہ، دسمبر 2026	پیر، جنوری 2027	اتوار، جون 2026	جمعہ، جنوری 2027
 ur	yg	y ('دن': g)	2026 (دن: 2461380)	2027 (دن: 2461410)	2026 (دن: 2461199)	2027 (دن: 2461407)
+ur	Mde	e، d/M	7، 5/12	2، 4/1	1، 7/6	6، 1/1
+ur	Mc	c، L	7، 12	2، 1	1، 6	6، 1
+ur	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+ur	BBBBBBhm	h:mm BBBBBB	3:04 دوپہر میں	12:08 رات میں	12:00 دوپہر میں	12:00 رات میں
+ur	Gu	y G	2026 عیسوی	2027 عیسوی	2026 عیسوی	2027 عیسوی
 uz	yM	MM.y	12.2026	01.2027	06.2026	01.2027
 uz	yMd	dd/MM/y	05/12/2026	04/01/2027	07/06/2026	01/01/2027
 uz	yMEd	EEE, dd/MM/y	Shan, 05/12/2026	Dush, 04/01/2027	Yak, 07/06/2026	Jum, 01/01/2027
@@ -7219,6 +7600,12 @@ uz	Fd	F ('kun': d)	1 (kun: 5)	1 (kun: 4)	1 (kun: 7)	1 (kun: 1)
 uz	MEF	ccc LL	Shan 12	Dush 01	Yak 06	Jum 01
 uz	yMMMEF	ccc MMM, y	Shan dek, 2026	Dush yan, 2027	Yak iyn, 2026	Jum yan, 2027
 uz	yg	y ('kun': g)	2026 (kun: 2461380)	2027 (kun: 2461410)	2026 (kun: 2461199)	2027 (kun: 2461407)
+uz	Mde	e, dd/MM	6, 05/12	1, 04/01	7, 07/06	5, 01/01
+uz	Mc	c LL	6 12	1 01	7 06	5 01
+uz	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+uz	yMMMMMM	MMMMMM, y	000012, 2026	000001, 2027	000006, 2026	000001, 2027
+uz	BBBBBBhm	BBBBBB h:mm	kunduzi 3:04	kechasi 12:08	tush payti 12:00	kechasi 12:00
+uz	Gu	G y	milodiy 2026	milodiy 2027	milodiy 2026	milodiy 2027
 uz	jmV	HH:mm (V)	15:04 (unk)	00:08 (unk)	12:00 (unk)	00:00 (unk)
 uz-Arab	y	y	۲۰۲۶	۲۰۲۷	۲۰۲۶	۲۰۲۷
 uz-Arab	yy	yy	۲۶	۲۷	۲۶	۲۷
@@ -7355,6 +7742,14 @@ uz-Arab	yMMMEF	ccc y MMM	ش. ۲۰۲۶ دسم	د. ۲۰۲۷ جنو	ی. ۲۰۲۶ ج
 uz-Arab	DDDD	DDDD	۰۳۳۹	۰۰۰۴	۰۱۵۸	۰۰۰۱
 uz-Arab	FF	FF	۰۱	۰۱	۰۱	۰۱
 uz-Arab	yg	y ('Day': g)	۲۰۲۶ (Day: ۲۴۶۱۳۸۰)	۲۰۲۷ (Day: ۲۴۶۱۴۱۰)	۲۰۲۶ (Day: ۲۴۶۱۱۹۹)	۲۰۲۷ (Day: ۲۴۶۱۴۰۷)
+uz-Arab	Mde	MM-dd, e	۱۲-۰۵, ۱	۰۱-۰۴, ۳	۰۶-۰۷, ۲	۰۱-۰۱, ۷
+uz-Arab	Mc	c L	۱ ۱۲	۳ ۱	۲ ۶	۷ ۱
+uz-Arab	A	A	۵۴۲۴۵۶۷۸	۴۸۷۰۰۹	۴۳۲۰۰۰۰۰	۰
+uz-Arab	jmA	HH:mm:AA	۱۵:۰۴:۵۴۲۴۵۶۷۸	۰۰:۰۸:۴۸۷۰۰۹	۱۲:۰۰:۴۳۲۰۰۰۰۰	۰۰:۰۰:۰۰
+uz-Arab	yMMMMMM	y MMMMMM	۲۰۲۶ ۰۰۰۰۱۲	۲۰۲۷ ۰۰۰۰۰۱	۲۰۲۶ ۰۰۰۰۰۶	۲۰۲۷ ۰۰۰۰۰۱
+uz-Arab	BBBBBBhm	h:mm BBBBBB	۳:۰۴ PM	۱۲:۰۸ AM	۱۲:۰۰ PM	۱۲:۰۰ AM
+uz-Arab	yu	y	۲۰۲۶	۲۰۲۷	۲۰۲۶	۲۰۲۷
+uz-Arab	Gu	G y	CE ۲۰۲۶	CE ۲۰۲۷	CE ۲۰۲۶	CE ۲۰۲۷
 uz-Arab	jmV	HH:mm V	۱۵:۰۴ unk	۰۰:۰۸ unk	۱۲:۰۰ unk	۰۰:۰۰ unk
 uz-Cyrl	yM	MM/y	12/2026	01/2027	06/2026	01/2027
 uz-Cyrl	yMEd	EEE, dd/MM/y	шан, 05/12/2026	душ, 04/01/2027	якш, 07/06/2026	жум, 01/01/2027
@@ -7427,6 +7822,8 @@ uz-Cyrl	Fd	F ('Кун': d)	1 (Кун: 5)	1 (Кун: 4)	1 (Кун: 7)	1 (Кун: 
 uz-Cyrl	MEF	ccc LL	шан 12	душ 01	якш 06	жум 01
 uz-Cyrl	yMMMEF	ccc MMM, y	шан дек, 2026	душ янв, 2027	якш июн, 2026	жум янв, 2027
 uz-Cyrl	yg	y ('Кун': g)	2026 (Кун: 2461380)	2027 (Кун: 2461410)	2026 (Кун: 2461199)	2027 (Кун: 2461407)
+uz-Cyrl	BBBBBBhm	BBBBBB h:mm	кундузи 3:04	кечаси 12:08	туш пайти 12:00	кечаси 12:00
+uz-Cyrl	Gu	G y	милодий 2026	милодий 2027	милодий 2026	милодий 2027
 vi	yM	M/y	12/2026	1/2027	6/2026	1/2027
 vi	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
 vi	yMEd	EEE, d/M/y	Thứ 7, 5/12/2026	Thứ 2, 4/1/2027	CN, 7/6/2026	Thứ 6, 1/1/2027
@@ -7537,6 +7934,12 @@ vi	Fd	F ('Ngày': d)	1 (Ngày: 5)	1 (Ngày: 4)	1 (Ngày: 7)	1 (Ngày: 1)
 vi	MEF	ccc, L	Thứ 7, 12	Thứ 2, 1	CN, 6	Thứ 6, 1
 vi	yMMMEF	ccc, MMM y	Thứ 7, thg 12 2026	Thứ 2, thg 1 2027	CN, thg 6 2026	Thứ 6, thg 1 2027
 vi	yg	y ('Ngày': g)	2026 (Ngày: 2461380)	2027 (Ngày: 2461410)	2026 (Ngày: 2461199)	2027 (Ngày: 2461407)
+vi	Mde	e, d/M	6, 5/12	1, 4/1	7, 7/6	5, 1/1
+vi	Mc	c, L	6, 12	1, 1	7, 6	5, 1
+vi	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+vi	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+vi	BBBBBBhm	h:mm BBBBBB	3:04 chiều	12:08 đêm	12:00 trưa	12:00 đêm
+vi	Gu	y G	2026 SCN	2027 SCN	2026 SCN	2027 SCN
 vi	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk
 yue	y	y年	2026年	2027年	2026年	2027年
 yue	yy	yy年	26年	27年	26年	27年
@@ -7652,6 +8055,13 @@ yue	Fd	F ('日': d日)	1 (日: 5日)	1 (日: 4日)	1 (日: 7日)	1 (日: 1日)
 yue	MEF	M月 (ccc)	12月 (星期六)	1月 (星期一)	6月 (星期日)	1月 (星期五)
 yue	yMMMEF	y年M月 (ccc)	2026年12月 (星期六)	2027年1月 (星期一)	2026年6月 (星期日)	2027年1月 (星期五)
 yue	yg	y年 ('日': g日)	2026年 (日: 2461380日)	2027年 (日: 2461410日)	2026年 (日: 2461199日)	2027年 (日: 2461407日)
+yue	Mde	M/d（e）	12/5（7）	1/4（2）	6/7（1）	1/1（6）
+yue	Mc	M月 (c)	12月 (7)	1月 (2)	6月 (1)	1月 (6)
+yue	jmA	ah:mm:AA	下晝3:04:54245678	上晝12:08:487009	下晝12:00:43200000	上晝12:00:00
+yue	yMMMMMM	y年M月	2026年12月	2027年1月	2026年6月	2027年1月
+yue	BBBBBBhm	BBBBBBh:mm	下午3:04	凌晨12:08	中午12:00	凌晨12:00
+yue	yu	y年	2026年	2027年	2026年	2027年
+yue	Gu	Gy年	西元2026年	西元2027年	西元2026年	西元2027年
 yue	jmV	ah:mm [V]	下晝3:04 [unk]	上晝12:08 [unk]	下晝12:00 [unk]	上晝12:00 [unk]
 zh	y	y年	2026年	2027年	2026年	2027年
 zh	yy	yy年	26年	27年	26年	27年
@@ -7772,6 +8182,13 @@ zh	Fd	F ('日': d日)	1 (日: 5日)	1 (日: 4日)	1 (日: 7日)	1 (日: 1日)
 zh	MEF	M月ccc	12月周六	1月周一	6月周日	1月周五
 zh	yMMMEF	y年M月ccc	2026年12月周六	2027年1月周一	2026年6月周日	2027年1月周五
 zh	yg	y年 ('日': g日)	2026年 (日: 2461380日)	2027年 (日: 2461410日)	2026年 (日: 2461199日)	2027年 (日: 2461407日)
+zh	Mde	M/de	12/56	1/41	6/77	1/15
+zh	Mc	M月c	12月6	1月1	6月7	1月5
+zh	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+zh	yMMMMMM	y年M月	2026年12月	2027年1月	2026年6月	2027年1月
+zh	BBBBBBhm	BBBBBBh:mm	下午3:04	凌晨12:08	中午12:00	凌晨12:00
+zh	yu	y年	2026年	2027年	2026年	2027年
+zh	Gu	Gy年	公元2026年	公元2027年	公元2026年	公元2027年
 zh	jmV	V HH:mm	unk 15:04	unk 00:08	unk 12:00	unk 00:00
 zh-Hant	yMEd	y/M/d（EEE）	2026/12/5（週六）	2027/1/4（週一）	2026/6/7（週日）	2027/1/1（週五）
 zh-Hant	yMMMEd	y年M月d日EEE	2026年12月5日週六	2027年1月4日週一	2026年6月7日週日	2027年1月1日週五
@@ -7848,6 +8265,10 @@ zh-Hant	yDDD	y年 ├'該年第幾天': DDD┤	2026年 ├該年第幾天: 339�
 zh-Hant	EF	ccc ├'該月第幾週': F┤	週六 ├該月第幾週: 1┤	週一 ├該月第幾週: 1┤	週日 ├該月第幾週: 1┤	週五 ├該月第幾週: 1┤
 zh-Hant	MEF	M月ccc	12月週六	1月週一	6月週日	1月週五
 zh-Hant	yMMMEF	y年M月ccc	2026年12月週六	2027年1月週一	2026年6月週日	2027年1月週五
+zh-Hant	Mde	M/d（e）	12/5（7）	1/4（2）	6/7（1）	1/1（6）
+zh-Hant	Mc	M月c	12月7	1月2	6月1	1月6
+zh-Hant	jmA	ah:mm:AA	下午3:04:54245678	上午12:08:487009	下午12:00:43200000	上午12:00:00
+zh-Hant	Gu	Gy年	西元2026年	西元2027年	西元2026年	西元2027年
 zh-Hant	jmV	ah:mm [V]	下午3:04 [unk]	上午12:08 [unk]	下午12:00 [unk]	上午12:00 [unk]
 zh-Hant-HK	yM	M/y	12/2026	1/2027	6/2026	1/2027
 zh-Hant-HK	yMd	d/M/y	5/12/2026	4/1/2027	7/6/2026	1/1/2027
@@ -7866,6 +8287,8 @@ zh-Hant-HK	GGGGGyMd	GGGGG y/M/d	公元 2026/12/5	公元 2027/1/4	公元 2026/6/7
 zh-Hant-HK	Ehm	EEE ah:mm	週六 下午3:04	週一 上午12:08	週日 下午12:00	週五 上午12:00
 zh-Hant-HK	yMdjm	d/M/y ah:mm	5/12/2026 下午3:04	4/1/2027 上午12:08	7/6/2026 下午12:00	1/1/2027 上午12:00
 zh-Hant-HK	GyMMMEdhm	Gy年M月d日EEE ah:mm	公元2026年12月5日週六 下午3:04	公元2027年1月4日週一 上午12:08	公元2026年6月7日週日 下午12:00	公元2027年1月1日週五 上午12:00
+zh-Hant-HK	Mde	d/M（e）	5/12（7）	4/1（2）	7/6（1）	1/1（6）
+zh-Hant-HK	Gu	Gy年	公元2026年	公元2027年	公元2026年	公元2027年
 zu	yMEd	y-MM-dd, EEE	2026-12-05, Mgq	2027-01-04, Mso	2026-06-07, Son	2027-01-01, Hla
 zu	yMMM	MMM y	Dis 2026	Jan 2027	Jun 2026	Jan 2027
 zu	yMMMd	MMM d, y	Dis 5, 2026	Jan 4, 2027	Jun 7, 2026	Jan 1, 2027
@@ -7959,4 +8382,8 @@ zu	Fd	F ('Usuku': d)	1 (Usuku: 5)	1 (Usuku: 4)	1 (Usuku: 7)	1 (Usuku: 1)
 zu	MEF	ccc L	Mgq 12	Mso 1	Son 6	Hla 1
 zu	yMMMEF	ccc MMM y	Mgq Dis 2026	Mso Jan 2027	Son Jun 2026	Hla Jan 2027
 zu	yg	y ('Usuku': g)	2026 (Usuku: 2461380)	2027 (Usuku: 2461410)	2026 (Usuku: 2461199)	2027 (Usuku: 2461407)
+zu	jmA	HH:mm:AA	15:04:54245678	00:08:487009	12:00:43200000	00:00:00
+zu	yMMMMMM	MMMMMM y	000012 2026	000001 2027	000006 2026	000001 2027
+zu	BBBBBBhm	h:mm BBBBBB	3:04 ntambama	12:08 entathakusa	12:00 emini	12:00 entathakusa
+zu	Gu	G y	AD 2026	AD 2027	AD 2026	AD 2027
 zu	jmV	HH:mm V	15:04 unk	00:08 unk	12:00 unk	00:00 unk

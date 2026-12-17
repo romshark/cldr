@@ -24,19 +24,28 @@ type entry struct {
 }
 
 var (
-	loadOnce sync.Once
-	parsed   *[len(skeletons)]skeleton.Skeleton
+	namesOnce, loadOnce sync.Once
+	parsed              *[len(skeletons)]skeleton.Skeleton
 )
 
-// load sets [skeletonItems] and returns the parsed [skeletons]. Only [Skeleton]
-// calls it, so that the linker drops these tables from programs without it.
-func load() *[len(skeletons)]skeleton.Skeleton {
-	loadOnce.Do(func() {
+// loadNames sets the names and locales of [skeletonItems]. Only [Skeleton]
+// and [Pattern] call it, so that the linker drops these tables from programs
+// without them.
+func loadNames() {
+	namesOnce.Do(func() {
 		skeletonItems.names = items{skeletonNames, skeletonNameOffsets, skeletonNameWraps}
+		skeletonItems.locales = skeletonLocales[:]
+	})
+}
+
+// load is loadNames for [Skeleton], which also sets the patterns
+// of [skeletonItems] and returns the parsed [skeletons].
+func load() *[len(skeletons)]skeleton.Skeleton {
+	loadNames()
+	loadOnce.Do(func() {
 		skeletonItems.patterns = items{
 			skeletonPatterns, skeletonPatternOffsets, skeletonPatternWraps,
 		}
-		skeletonItems.locales = skeletonLocales[:]
 		parsed = new([len(skeletons)]skeleton.Skeleton)
 		for i, s := range skeletons {
 			parsed[i] = skeleton.Parse(s)
@@ -46,11 +55,11 @@ func load() *[len(skeletons)]skeleton.Skeleton {
 }
 
 var (
-	// ErrSyntax is wrapped by the errors of [Skeleton] for invalid skeletons,
-	// such as y-M.
+	// ErrSyntax is wrapped by the errors of [Skeleton] and [Pattern] for invalid
+	// skeletons and patterns, such as y-M and y-ii.
 	ErrSyntax error = &syntax
-	// ErrUnsupported is wrapped by the errors of [Skeleton] for fields
-	// that package datetime doesn't support.
+	// ErrUnsupported is wrapped by the errors of [Skeleton] and [Pattern] for
+	// fields that package datetime doesn't support.
 	ErrUnsupported = errors.New("unsupported field")
 )
 
@@ -69,12 +78,11 @@ var (
 //
 // Its errors wrap [ErrSyntax] for invalid skeletons, and [ErrUnsupported]
 // for the [hour field] C and for fields of the format that package datetime
-// doesn't support, such as the [time zone] V and the [modified Julian day] g.
+// doesn't support, such as the [time zone] V.
 //
 // [skeleton]: https://www.unicode.org/reports/tr35/tr35-dates.html#Matching_Skeletons
 // [hour field]: https://www.unicode.org/reports/tr35/tr35-dates.html#Mapping_Requested_Time_Skeletons_To_Patterns
 // [time zone]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-zone
-// [modified Julian day]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-day
 func Skeleton(tag locale.Tag, s string) (Format, error) {
 	if err := SkeletonValidityError(s); !err.IsZero() {
 		return Format{}, err
@@ -89,6 +97,13 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 	if field, ok := unsupportedField(p); ok {
 		return Format{}, SkeletonError{s, ErrUnsupported, field, p}
 	}
+	return newFormat(tag, id, l, system, p), nil
+}
+
+// newFormat returns the format of pattern p by [Skeleton] or [Pattern]
+// in the locale l of tag, at index id in [localeIDs], with the digits
+// of the numbering system at index system in [numberingSystems].
+func newFormat(tag locale.Tag, id uint16, l *localeData, system uint8, p string) Format {
 	l = l.withDigits(system)
 	// ICU writes numeric months in Roman numerals only in the standard formats.
 	if l.monthNumerals != 0 {
@@ -98,11 +113,11 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 	}
 	f := Format{p, l, formatTag{id: id, region: zonehook.Region(tag.Region())}}
 	// Quoted text may match too, which only costs the lookup.
-	if strings.ContainsAny(p, "wWY") {
+	if strings.ContainsAny(p, "wWYec") {
 		first, minDays := weekRules(tag)
 		f.tag.firstDay, f.tag.minDays = uint8(first), uint8(minDays)
 	}
-	return f, nil
+	return f
 }
 
 // ValidateSkeleton returns the error of [Skeleton] for s without making a format.

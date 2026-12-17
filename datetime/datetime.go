@@ -59,7 +59,7 @@ type localeData struct {
 	months             [2][3]uint16 // Format and stand-alone.
 	weekdays           [2][4]uint16 // Likewise, from Sunday as [time.Weekday] counts.
 	dayPeriods         [3]uint16    // AM and PM.
-	flexibleDayPeriods [3]uint16    // For the hours 0 to 23 and noon.
+	flexibleDayPeriods [4]uint16    // Hours 0 to 23 and noon, by width and for BBBBBB.
 	eras               [3]uint16    // BC and AD.
 	dateTime           uint16       // By [Length].
 	appendItems        uint16       // By field.
@@ -75,7 +75,7 @@ type localeData struct {
 }
 
 // skeletonLocale holds the names of a locale that only the formats of [Skeleton]
-// write, in the order of [locales].
+// and [Pattern] write, in the order of [locales].
 type skeletonLocale struct {
 	quarters [2][3]uint16 // Format and stand-alone, by width.
 	noon     uint16       // The names of noon for b, by width, each empty if none.
@@ -351,7 +351,7 @@ func (f *Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 		v.date()
 		m := uint16(v.month) - 1
 		switch {
-		case n >= 3:
+		case 3 <= n && n <= 5:
 			return append(dst, name(l.months[standAlone(c)][width(n)]+m)...)
 		case c == 'M' && l.monthNumerals != 0:
 			return append(dst, name(l.monthNumerals+m)...)
@@ -361,6 +361,9 @@ func (f *Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 		v.date()
 		return l.appendInt(dst, v.day, n)
 	case 'E', 'e', 'c':
+		if n < 3 && c != 'E' {
+			break // A number, which appendSkeletonField writes.
+		}
 		w := uint16(v.t.Weekday())
 		return append(dst, name(l.weekdays[standAlone(c)][width(n)]+w)...)
 	case 'a':
@@ -368,12 +371,7 @@ func (f *Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 		return append(dst, name(l.amPM(v.hour, n))...)
 	case 'B':
 		v.clock()
-		h := uint16(v.hour)
-		// Locales without a name for noon use that of hour 12.
-		if f.isNoon(v) {
-			h = 24
-		}
-		return append(dst, name(l.flexibleDayPeriods[width(n)]+h)...)
+		return append(dst, name(l.flexibleDayPeriods[width(n)]+f.dayPeriod(v))...)
 	case 'h', 'K':
 		v.clock()
 		h := v.hour % 12
@@ -397,6 +395,9 @@ func (f *Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 	case 'S':
 		// Truncated, as in ICU.
 		ns := v.t.Nanosecond()
+		if n > 9 {
+			return l.appendInt(l.appendInt(dst, ns, 9), 0, n-9)
+		}
 		for range 9 - n {
 			ns /= 10
 		}
@@ -427,21 +428,36 @@ func (f *Format) appendField(dst []byte, v *values, c byte, n int) []byte {
 }
 
 // appendSkeletonField is appendField for the fields that only the formats
-// of [Skeleton] have in CLDR, such as quarters and weeks.
+// of [Skeleton] and [Pattern] have, such as quarters and weeks.
 func (f *Format) appendSkeletonField(dst []byte, v *values, c byte, n int) []byte {
 	l := f.l
 	switch c {
 	case 'Y':
 		y, _ := f.week(v.t)
-		// ICU writes the minus sign of the locale.
-		if y < 0 {
-			dst = append(dst, '-')
-			y = -y
-		}
 		if n == 2 {
 			y %= 100
 		}
-		return l.appendInt(dst, y, n)
+		return l.appendSigned(dst, y, n)
+	case 'u', 'r':
+		// The year 0 is 1 BC, and -1 is 2 BC.
+		v.date()
+		return l.appendSigned(dst, v.year, n)
+	case 'e', 'c':
+		// The day of the week, from 1 for the first day of the week.
+		d := (int(v.t.Weekday())-int(f.tag.firstDay)+7)%7 + 1
+		if c == 'c' {
+			n = 1 // As in ICU, cc writes one digit too.
+		}
+		return l.appendInt(dst, d, n)
+	case 'g':
+		// ICU writes the Julian day of the date, which starts at midnight.
+		v.date()
+		days := time.Date(v.year, v.month, v.day, 0, 0, 0, 0, time.UTC).Unix() / 86400
+		return l.appendSigned(dst, int(days)+unixJulianDay, n)
+	case 'A':
+		v.clock()
+		ms := ((v.hour*60+v.minute)*60+v.second)*1000 + v.t.Nanosecond()/1e6
+		return l.appendInt(dst, ms, n)
 	case 'Q', 'q':
 		v.date()
 		q := uint16(v.month-1) / 3
@@ -463,12 +479,21 @@ func (f *Format) appendSkeletonField(dst []byte, v *values, c byte, n int) []byt
 		return l.appendInt(dst, (v.day-1)/7+1, n)
 	case 'b':
 		v.clock()
+		// As in ICU, bbbbbb writes noon in the wide width, and else falls back
+		// to aaaaaa.
 		if f.isNoon(v) {
+			w := width(n)
+			if n == 6 {
+				w = wide
+			}
 			if s := f.skeletonLocale(); s.noon != 0 {
-				if noon := name(s.noon + uint16(width(n))); noon != "" {
+				if noon := name(s.noon + uint16(w)); noon != "" {
 					return append(dst, noon...)
 				}
 			}
+		}
+		if n == 6 {
+			n = 1
 		}
 		return append(dst, name(l.amPM(v.hour, n))...)
 	case 'Z':
@@ -487,6 +512,30 @@ func (f *Format) appendSkeletonField(dst []byte, v *values, c byte, n int) []byt
 		}.append(dst, offset)
 	}
 	return dst
+}
+
+// dayPeriod returns the index of the flexible day period of v in a list
+// of [localeData.flexibleDayPeriods]: the hour, or 24 for noon.
+func (f *Format) dayPeriod(v *values) uint16 {
+	// Locales without a name for noon have that of hour 12 there.
+	if f.isNoon(v) {
+		return 24
+	}
+	return uint16(v.hour)
+}
+
+// unixJulianDay is the Julian day of January 1, 1970.
+const unixJulianDay = 2440588
+
+// appendSigned is [localeData.appendInt] for n of either sign.
+func (l *localeData) appendSigned(dst []byte, n, width int) []byte {
+	// ICU writes the minus sign of the locale, which in some, such as ar,
+	// differs from -.
+	if n < 0 {
+		dst = append(dst, '-')
+		n = -n
+	}
+	return l.appendInt(dst, n, width)
 }
 
 // appendPattern appends p with {0} and {1} replaced by a0 and a1.
@@ -514,7 +563,7 @@ func standAlone(c byte) int {
 }
 
 // skeletonLocale returns the names of the locale of f that only formats
-// of [Skeleton] write.
+// of [Skeleton] and [Pattern] write.
 func (f *Format) skeletonLocale() *skeletonLocale {
 	return &skeletonItems.locales[localesByID[f.tag.id]]
 }
@@ -557,8 +606,9 @@ type items struct {
 var (
 	nameItems    = items{names, nameOffsets, nameWraps}
 	patternItems = items{patterns, patternOffsets, patternWraps}
-	// skeletonItems holds the names, patterns and locales that only [Skeleton] uses.
-	// Skeleton sets it, so that the linker drops them from programs without it.
+	// skeletonItems holds the names, patterns and locales that only [Skeleton]
+	// and [Pattern] use. They set it, so that the linker drops them from programs
+	// without them.
 	skeletonItems struct {
 		names, patterns items
 		locales         []skeletonLocale

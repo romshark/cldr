@@ -470,6 +470,7 @@ func TestLocaleDataNames(t *testing.T) {
 	f(t, 'c', 4, &l.weekdays[1][wide])
 	f(t, 'a', 1, &l.dayPeriods[abbreviated])
 	f(t, 'B', 5, &l.flexibleDayPeriods[narrow])
+	f(t, 'B', 6, &l.flexibleDayPeriods[3])
 	f(t, 'z', 4, &l.utc)
 	f(t, 'y', 4, nil)
 	f(t, 'O', 4, nil)
@@ -478,18 +479,19 @@ func TestLocaleDataNames(t *testing.T) {
 // TestCheckPattern ensures that [checkPattern] accepts the fields that Date
 // and Time of package datetime support and fails on the others.
 func TestCheckPattern(t *testing.T) {
-	const supported = "G GGGG GGGGG y yy yyyy yyyyyyyyy M MM MMM MMMM MMMMM " +
-		"L LL LLL LLLL LLLLL d dd D DDD F E EEE EEEE EEEEE EEEEEE eee eeeeee " +
-		"ccc cccccc a aaaa aaaaa B BBBB BBBBB h hh H HH K KK k kk m mm s ss " +
-		"S SSS SSSSSSSSS z zzzz Z ZZZZ ZZZZZ O OOOO v vvvv X XXXXX x xxxxx"
+	const supported = "G GGGG GGGGG y yy yyyy yyyyyyyyyy u r M MM MMM MMMM MMMMM " +
+		"MMMMMM L LL LLL LLLL LLLLL d dd D DDDD F FF g E EEE EEEE EEEEE EEEEEE " +
+		"eee eeeeee ccc cccccc a aaaa aaaaa B BBBB BBBBB BBBBBB h hh hhh H HH " +
+		"K KK k kk m mm s ss S SSS SSSSSSSSSSSSS A z zzzz Z ZZZZ ZZZZZ O OOOO " +
+		"v vvvv X XXXXX x xxxxx"
 	for s := range strings.FieldsSeq(supported) {
 		_, err := checkPattern(s)
 		test.RequireNoErr(t, err, s)
 	}
-	// Only the formats of skeletons may have quarters, weeks and b.
-	const unsupported = "GGGGGG yyyyyyyyyy MMMMMM LLLLLL ddd DDDD FF EEEEEEE e ee " +
-		"c cc aaaaaa b BBBBBB hhh SSSSSSSSSS zzzzz ZZZZZZ OO vv XXXXXX Y u U r " +
-		"Q q w W g V A C"
+	// Only the formats of skeletons and patterns may have quarters, weeks,
+	// numeric days of the week and b.
+	const unsupported = "GGGGGG yyyyyyyyyyy LLLLLLLLLLL ddd EEEEEEE e ee c cc " +
+		"aaaaaa b BBBBBBB SSSSSSSSSSSSSS zzzzz ZZZZZZ OO vv XXXXXX Y U Q q w W V C"
 	for s := range strings.FieldsSeq(unsupported) {
 		_, err := checkPattern("'x' " + s)
 		test.RequireErrContains(t, err, "unsupported: field "+s)

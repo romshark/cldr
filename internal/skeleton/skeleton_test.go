@@ -44,27 +44,29 @@ func TestFirstRow(t *testing.T) {
 // TestSupported ensures that [Supported] reports the fields that package datetime
 // formats.
 func TestSupported(t *testing.T) {
-	for s := range strings.FieldsSeq("G GGGGG y yyyyyyyyy Y YY YYYYYYYYY Q QQQQQ " +
-		"q qqqqq MMMMM LLLLL w ww W WW d dd D DDD F E EEEEEE eee eeeeee ccc cccccc " +
-		"a aaaaa b bbbbb B BBBBB h hh H HH K KK k kk m mm s ss S SSSSSSSSS " +
-		"z zzzz Z ZZZZZ O OOOO v vvvv X XXXXX x xxxxx") {
+	for s := range strings.FieldsSeq("G GGGGG y yyyyyyyyyy Y YY YYYYYYYYYY u uu r " +
+		"Q QQQQQ q qqqqq MMMMM MMMMMM MMMMMMMMMM LLLLL w www W WWW d dd D DDDD F FF " +
+		"g gggggggggg E EEEEEE e ee eee eeeeee c cc cccccc a aaaaa b bbbbbb B BBBBBB " +
+		"h hhh H HH K KK k kk m mm s ss S SSSSSSSSSSSSS A AAAAAAAAAA z zzzz " +
+		"Z ZZZZZ O OOOO v vvvv X XXXXX x xxxxx") {
 		test.RequireTrue(t, Supported(s[0], len(s)), s)
 	}
-	for s := range strings.FieldsSeq("GGGGGG yyyyyyyyyy YYYYYYYYYY QQQQQQ qqqqqq " +
-		"MMMMMM www WWW ddd DDDD FF EEEEEEE e ee c cc bbbbbb hhh SSSSSSSSSS " +
-		"zzzzz ZZZZZZ OO vv XXXXXX xxxxxx u U r g V A j J C") {
+	for s := range strings.FieldsSeq("GGGGGG yyyyyyyyyyy YYYYYYYYYYY QQQQQQ qqqqqq " +
+		"MMMMMMMMMMM ddd EEEEEEE eeeeeee ccccccc bbbbbbb BBBBBBB SSSSSSSSSSSSSS " +
+		"zzzzz ZZZZZZ OO vv XXXXXX xxxxxx U l V j J C") {
 		test.RequireFalse(t, Supported(s[0], len(s)), s)
 	}
 }
 
-// TestSkeletonOnly ensures that [SkeletonOnly] reports
-// the fields of quarters, weeks and b.
+// TestSkeletonOnly ensures that [SkeletonOnly] reports the fields of quarters,
+// weeks, the numeric days of the week and b.
 func TestSkeletonOnly(t *testing.T) {
-	for _, c := range []byte("QqwWYb") {
-		test.RequireTrue(t, SkeletonOnly(c), "%c", c)
+	for s := range strings.FieldsSeq("Q QQQQ q w W Y b e ee c cc") {
+		test.RequireTrue(t, SkeletonOnly(s[0], len(s)), s)
 	}
-	for _, c := range []byte("GyMLdEeacBhHKkmsSzZOvXxD") {
-		test.RequireFalse(t, SkeletonOnly(c), "%c", c)
+	const others = "G y M L d E eee cccc a B h H K k m s S z Z O v X x D"
+	for s := range strings.FieldsSeq(others) {
+		test.RequireFalse(t, SkeletonOnly(s[0], len(s)), s)
 	}
 }
 

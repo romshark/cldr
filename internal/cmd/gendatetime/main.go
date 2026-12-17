@@ -273,7 +273,7 @@ type localeData struct {
 	quarters           [2][3]int
 	dayPeriods         [3]int
 	noon               int
-	flexibleDayPeriods [3]int
+	flexibleDayPeriods [4]int // By width, then for BBBBBB.
 	eras               [3]int
 	dateTime           int
 	appendItems        int
@@ -586,8 +586,9 @@ func write(
 			l.weekdays[1][0], l.weekdays[1][1], l.weekdays[1][2], l.weekdays[1][3])
 		writef("dayPeriods: [3]uint16{%d, %d, %d}, ",
 			l.dayPeriods[0], l.dayPeriods[1], l.dayPeriods[2])
-		writef("flexibleDayPeriods: [3]uint16{%d, %d, %d},\n",
-			l.flexibleDayPeriods[0], l.flexibleDayPeriods[1], l.flexibleDayPeriods[2])
+		writef("flexibleDayPeriods: [4]uint16{%d, %d, %d, %d},\n",
+			l.flexibleDayPeriods[0], l.flexibleDayPeriods[1], l.flexibleDayPeriods[2],
+			l.flexibleDayPeriods[3])
 		writef("eras: [3]uint16{%d, %d, %d},\n", l.eras[0], l.eras[1], l.eras[2])
 		for _, f := range [...]struct {
 			name  string
@@ -1056,8 +1057,12 @@ func build(
 	if strings.Join(noon, "") != "" {
 		add(&l.noon, noon...)
 	}
+	// As in ICU, BBBBBB writes wide names but falls back to abbreviated AM or PM.
+	ampmWide := maps.Clone(d.DayPeriods.Wide)
+	ampmWide["am"], ampmWide["pm"] = d.DayPeriods.Abbreviated["am"],
+		d.DayPeriods.Abbreviated["pm"]
 	for w, names := range [...]map[string]string{
-		d.DayPeriods.Abbreviated, d.DayPeriods.Wide, d.DayPeriods.Narrow,
+		d.DayPeriods.Abbreviated, d.DayPeriods.Wide, d.DayPeriods.Narrow, ampmWide,
 	} {
 		periods, err := flexibleDayPeriods(k, names, ruleSets)
 		if err != nil {
@@ -1279,7 +1284,8 @@ func checkPattern(p string) ([]field, error) {
 		return nil, err
 	}
 	for _, f := range fields {
-		if !skeleton.Supported(f.letter, f.count) || skeleton.SkeletonOnly(f.letter) {
+		c, n := f.letter, f.count
+		if !skeleton.Supported(c, n) || skeleton.SkeletonOnly(c, n) {
 			return nil, fmt.Errorf("%w: field %s",
 				errUnsupported, strings.Repeat(string(f.letter), f.count))
 		}
