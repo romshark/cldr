@@ -63,6 +63,7 @@ var demos = []Demo{
 	spelloutDemo,
 	displayDemo,
 	codesDemo,
+	casingDemo,
 	quoteDemo,
 	listDemo,
 	collateDemo,

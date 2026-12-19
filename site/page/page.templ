@@ -274,7 +274,7 @@ templ Page(d Data) {
 			<title>cldr for Go</title>
 			<meta
 				name="description"
-				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, weeks, relative times, units and their conversion, ordinals, numbers in words, names, quotation marks, lists and collation, demonstrated live."
+				content="Locale data of Unicode CLDR 49 for Go: tags, regions, plural rules, numbers, currencies, dates, weeks, relative times, units and their conversion, ordinals, numbers in words, names, capitalization, quotation marks, lists and collation, demonstrated live."
 			/>
 			<link
 				rel="icon"
@@ -342,6 +342,7 @@ templ Page(d Data) {
 							<a href="#ordinals">Ordinals</a>
 							<a href="#spellout">Spellout</a>
 							<a href="#names">Names</a>
+							<a href="#casing">Casing</a>
 							<a href="#quotes">Quotes</a>
 							<a href="#lists">Lists</a>
 							<a href="#collation">Collation</a>
@@ -366,6 +367,7 @@ templ Page(d Data) {
 				@ordinalSection()
 				@spelloutSection()
 				@displaySection()
+				@casingSection()
 				@quoteSection()
 				@listSection()
 				@collateSection()
@@ -1089,6 +1091,32 @@ templ codesPart() {
 				@presetButton(preset("in", l), l)
 			}
 		}
+	}
+}
+
+templ casingSection() {
+	{{ s := defaults("casing") }}
+	@section(sectionInfo{ID: "casing", Demo: "casing", Title: "Capitalization in Context", Pkg: "casing"}) {
+		<div class="demo-body">
+			@controls() {
+				<p>
+					Whether a word is capitalized depends on where it appears. A French
+					language menu shows <span lang="fr">Français</span>, but
+					<span lang="fr">juin</span> stays lowercase. <code>For</code> takes care
+					of this for names, dates and numbers.
+				</p>
+				@field("Context") {
+					@segmented("context", s["context"], "Context", []option{
+						{"MidSentence", "MidSentence"}, {"SentenceStart", "SentenceStart"},
+						{"Menu", "Menu"}, {"StandAlone", "StandAlone"},
+					})
+				}
+				@field("Locales") {
+					@tagsInput("locales", s["locales"], true)
+				}
+			}
+			@out("casing")
+		</div>
 	}
 }
 

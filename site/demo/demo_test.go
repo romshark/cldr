@@ -97,6 +97,18 @@ func TestRenderJSON(t *testing.T) {
 		{"display", `{"in":"en","tags":"de-CH"}`, "Swiss High German"},
 		{"codes", `{"in":"en","codes":"Hans"}`, "Simplified Han"},
 		{"codes", `{"in":"en","codes":"BU"}`, "Myanmar (Burma)"},
+		{
+			"casing", `{"context":"Menu","locales":"fr"}`,
+			`display.In(tag).For(casing.Menu).Name(tag)<span class="ret"> // Français`,
+		},
+		{
+			"casing", `{"context":"Menu","locales":"pl"}`,
+			`display.In(tag).For(casing.Menu).Name(tag)<span class="ret"> // polski`,
+		},
+		{"casing", `{"context":"SentenceStart","locales":"pl"}`, ">Wczoraj<"},
+		{"casing", `{"context":"StandAlone","locales":"fr"}`, `class="up"`},
+		{"casing", `{"context":"Upper"}`, `class="err"`},
+		{"casing", `{"locales":"en--US"}`, `class="err"`},
 		{"region", `{"region":"MX","in":"en"}`, "Latin America"},
 		{"region", `{"region":"su"}`, "<code>RU</code>"},
 		{"region", `{"region":"Europe"}`, `isn&#39;t a region`},
