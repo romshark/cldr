@@ -17,20 +17,19 @@ import (
 // icuTimes are the times of testdata/skeletons.txt and testdata/patterns.txt.
 var icuTimes = [...]time.Time{
 	time.Date(2026, time.December, 5, 15, 4, 5, 678e6,
-		time.FixedZone("", -(3*3600+30*60))),
-	time.Date(2027, time.January, 4, 0, 8, 7, 9e6, time.FixedZone("", 3600)),
-	time.Date(2026, time.June, 7, 12, 0, 0, 0, time.FixedZone("", 5*3600+45*60)),
-	time.Date(2027, time.January, 1, 0, 0, 0, 0, time.FixedZone("", 0)),
+		time.FixedZone("Custom", -(3*3600+30*60))),
+	time.Date(2027, time.January, 4, 0, 8, 7, 9e6, time.FixedZone("Custom", 3600)),
+	time.Date(2026, time.June, 7, 12, 0, 0, 0, time.FixedZone("Custom", 5*3600+45*60)),
+	time.Date(2027, time.January, 1, 0, 0, 0, 0, time.FixedZone("Custom", 0)),
 }
 
 // TestSkeletons ensures that [Skeleton] finds the patterns in testdata/skeletons.txt
-// and formats times with them as ICU does, and fails where they have fields
-// that package datetime doesn't support.
+// and formats times with them as ICU does.
 func TestSkeletons(t *testing.T) {
 	file, err := os.Open("testdata/skeletons.txt")
 	test.RequireNoErr(t, err)
 	defer func() { _ = file.Close() }()
-	lines, failures := 0, 0
+	lines := 0
 	s := bufio.NewScanner(file)
 	for s.Scan() {
 		line := s.Text()
@@ -45,12 +44,6 @@ func TestSkeletons(t *testing.T) {
 		}
 		tag := locale.MustParse(fields[0])
 		f, err := Skeleton(tag, fields[1])
-		if field, ok := unsupportedField(fields[2]); ok {
-			test.RequireErrIs(t, ErrUnsupported, err, "%s %s", tag, fields[1])
-			test.RequireErrContains(t, err, field, "%s %s", tag, fields[1])
-			failures++
-			continue
-		}
 		test.RequireNoErr(t, err, "%s %s", tag, fields[1])
 		test.RequireEqual(t, fields[2], f.pattern, "%s %s", tag, fields[1])
 		for i, tm := range icuTimes {
@@ -61,8 +54,8 @@ func TestSkeletons(t *testing.T) {
 		}
 	}
 	test.RequireNoErr(t, s.Err())
-	if lines < 1000 || failures == 0 {
-		t.Fatalf("%d test lines, %d of failures", lines, failures)
+	if lines < 1000 {
+		t.Fatalf("only %d test lines", lines)
 	}
 }
 
@@ -232,8 +225,9 @@ var skeletonErrs = [...]struct {
 	{"en", "Cm", ErrUnsupported, `datetime: skeleton "Cm": unsupported field C`},
 	// A field of the pattern of the locale, which [ValidateSkeleton] accepts.
 	{
-		"en", "hmV", ErrUnsupported,
-		`datetime: skeleton "hmV": unsupported field V in pattern "h:mm\u202fa V"`,
+		"en", "hmVVVVV", ErrUnsupported,
+		"datetime: skeleton \"hmVVVVV\": unsupported field VVVVV " +
+			"in pattern \"h:mm\\u202fa VVVVV\"",
 	},
 }
 
@@ -378,7 +372,7 @@ func TestHourLetter(t *testing.T) {
 // TestSkeletonAllocs ensures that the formats of [Skeleton] don't allocate
 // to append times.
 func TestSkeletonAllocs(t *testing.T) {
-	tm := time.Date(2026, time.December, 5, 12, 0, 0, 0, time.FixedZone("", 3600))
+	tm := time.Date(2026, time.December, 5, 12, 0, 0, 0, time.FixedZone("Custom", 3600))
 	for _, c := range [...]struct{ tag, skeleton, expect string }{
 		{"zh-Hant", "GyMMMEdBhmsSSSz", "西元2026年12月5日 週六 中午12:00:00.000 [GMT+1]"},
 		{"en", "yQQQwhmbx", "Q4 2026 (week: 49), 12:00\u202fnoon +01"},

@@ -280,6 +280,8 @@ func testNames() map[string]ModelZoneNames {
 			Zones: map[string]ModelZoneNameSet{
 				"Europe/Berlin": {ExemplarCity: "Berlin"},
 				"Asia/Calcutta": {ExemplarCity: "Kolkata"},
+				// Package datetime holds it, so the tables needn't have the zone.
+				"Etc/Unknown": {ExemplarCity: "Unknown Location"},
 			},
 			Regions: map[string]string{"DE": "Germany"},
 		},
@@ -441,11 +443,12 @@ func TestWriteZones(t *testing.T) {
 		"regionFormatKey = 86\n",
 		"fallbackFormatKey = 87\n",
 		"1, // Asia/Kolkata\n",
-		"{id: 5, iana: 10, region: 222, regionName: 4, usages: 1, n: 1, " +
-			"primary: true}, // Asia/Calcutta\n",
-		"{id: 1, iana: 1, region: 0, regionName: 0, usages: 2, n: 0, primary: false}, " +
-			"// Etc/UTC\n",
-		"primary: false}, // Europe/Busingen\n",
+		"const shortIDs = \"\" +\n\"uslaxinccuutcdeberdebsngniedubatviechzrh\"\n",
+		"{id: 5, iana: 10, short: 5, region: 222, regionName: 4, usages: 1, n: 1, " +
+			"primary: true}, // Asia/Calcutta inccu\n",
+		"{id: 1, iana: 1, short: 10, region: 0, regionName: 0, usages: 2, n: 0, " +
+			"primary: false}, // Etc/UTC utc\n",
+		"primary: false}, // Europe/Busingen debsngn\n",
 		"{from: 962040, to: 4294967295, metazone: 3, std: 0, dst: 60, hinted: true}, " +
 			"// Europe/Dublin Irish\n",
 		"{zone: 3, region: 0}, // Europe_Central 001\n" +

@@ -192,7 +192,7 @@ func Supported(c byte, n int) bool {
 		return n <= 6
 	case 'd':
 		return n <= 2
-	case 'z':
+	case 'z', 'V':
 		return n <= 4
 	case 'v', 'O':
 		return n == 1 || n == 4
@@ -207,10 +207,10 @@ func Supported(c byte, n int) bool {
 
 // SkeletonOnly reports whether only the formats of skeletons and patterns may have
 // fields of c repeated n times, whose data Date and Time of package datetime don't
-// look up: quarters, weeks, the numeric days of the week e and c, and b.
+// look up: quarters, weeks, the numeric days of the week e and c, b and V.
 func SkeletonOnly(c byte, n int) bool {
 	switch c {
-	case 'Q', 'q', 'w', 'W', 'Y', 'b':
+	case 'Q', 'q', 'w', 'W', 'Y', 'b', 'V':
 		return true
 	case 'e', 'c':
 		return n <= 2

@@ -22,11 +22,10 @@ var errPatternField = &errs.Wrap{Msg: "invalid pattern: unknown field", Err: &sy
 // and fields longer than TR35 defines write as ICU does, such as EEEEEEE as EEE.
 //
 // Its errors wrap [ErrSyntax] for letters and lengths that are no fields, such as
-// i and OO, and [ErrUnsupported] for the [time zone] V and for ddd, which ICU
-// writes as an ordinal, such as 5th.
+// i and OO, and [ErrUnsupported] for ddd, which ICU writes as an ordinal,
+// such as 5th.
 //
 // [date format pattern]: https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Field_Symbol_Table
-// [time zone]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-zone
 func Pattern(tag locale.Tag, p string) (Format, error) {
 	if err := PatternValidityError(p); !err.IsZero() {
 		return Format{}, err
@@ -66,7 +65,7 @@ func PatternValidityError(p string) PatternError {
 		// ICU ignores l, which TR35 deprecates.
 		if c2, n2 := patternField(c, n); c != 'l' && !skeleton.Supported(c2, n2) {
 			var err error = errPatternField
-			if c == 'V' && n <= 4 || c == 'd' {
+			if c == 'd' {
 				err = ErrUnsupported
 			}
 			return PatternError{p, err, p[start:end]}

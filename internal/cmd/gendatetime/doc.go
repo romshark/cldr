@@ -74,7 +74,8 @@
 //   - locales, the indexes of the patterns, names, entries, hour cycles, decimal
 //     separators, numbering systems and zone of each locale. skeletonLocales holds,
 //     in the same order, the indexes of the names that only the formats
-//     of skeletons write, those of quarters and noon.
+//     of skeletons write, those of quarters and noon, and the exemplar city
+//     of Etc/Unknown, which VVV writes for zones without one.
 //   - localeIDs, a table of the tags of the locales, in the canonical form
 //     of package locale, and localesByID, their indexes in locales. So that common
 //     tags take one lookup, localeIDs also holds the likely region of each locale
@@ -98,6 +99,7 @@
 //     in localeIDs of datetime_gen.go.
 //   - zoneIDs, a table of the zone IDs and their aliases, and zonesByID,
 //     their indexes in zones.
+//   - shortIDs, the BCP 47 IDs of the zones, such as uslax.
 //   - zones, the zones with their regions, and usages, their metazones over
 //     time, with the offsets of standard and daylight time where tz data has
 //     negative DST, as for Europe/Dublin.
@@ -107,8 +109,8 @@
 // doesn't support:
 //
 //   - fields of the date and time formats that package datetime doesn't support,
-//     such as V, or that only the formats of skeletons may have, those of quarters,
-//     weeks and b. Available formats may have them, and Skeleton of package
+//     such as U, or that only the formats of skeletons may have, those of quarters,
+//     weeks, b and V. Available formats may have them, and Skeleton of package
 //     datetime fails on those that it doesn't support.
 //   - [numbering systems] other than romanlow for months, and those whose digits
 //     aren't consecutive, other than hanidec.

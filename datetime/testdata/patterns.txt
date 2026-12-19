@@ -33,6 +33,7 @@ und	A AAAAAAAAAAAA	54245678 0054245678	487009 0000487009	43200000 0043200000	0 0
 und	z zz zzz zzzz zzzzz	GMT-3:30 GMT-3:30 GMT-3:30 GMT-03:30 GMT-03:30	GMT+1 GMT+1 GMT+1 GMT+01:00 GMT+01:00	GMT+5:45 GMT+5:45 GMT+5:45 GMT+05:45 GMT+05:45	GMT+0 GMT+0 GMT+0 GMT+00:00 GMT+00:00
 und	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-03:30 -03:30 GMT-03:30	+0100 +0100 +0100 GMT+01:00 +01:00 GMT+01:00	+0545 +0545 +0545 GMT+05:45 +05:45 GMT+05:45	+0000 +0000 +0000 GMT+00:00 Z GMT+00:00
 und	O OOOO v vvvv	GMT-3:30 GMT-03:30 GMT-3:30 GMT-03:30	GMT+1 GMT+01:00 GMT+1 GMT+01:00	GMT+5:45 GMT+05:45 GMT+5:45 GMT+05:45	GMT+0 GMT+00:00 GMT+0 GMT+00:00
+und	V VV VVV VVVV	unk Custom Unknown GMT-03:30	unk Custom Unknown GMT+01:00	unk Custom Unknown GMT+05:45	unk Custom Unknown GMT+00:00
 und	X XX XXX XXXX XXXXX	-0330 -0330 -03:30 -0330 -03:30	+01 +0100 +01:00 +0100 +01:00	+0545 +0545 +05:45 +0545 +05:45	Z Z Z Z Z
 und	x xx xxx xxxx xxxxx	-0330 -0330 -03:30 -0330 -03:30	+01 +0100 +01:00 +0100 +01:00	+0545 +0545 +05:45 +0545 +05:45	+00 +0000 +00:00 +0000 +00:00
 und	l yl	 2026	 2027	 2026	 2027
@@ -56,6 +57,7 @@ af	c cc ccc cccc ccccc cccccc ccccccc	7 7 Sa. Saterdag S Sa. Sa.	2 2 Ma. Maandag
 af	a aa aaa aaaa aaaaa aaaaaa	nm. nm. nm. nm. n nm.	vm. vm. vm. vm. v vm.	nm. nm. nm. nm. n nm.	vm. vm. vm. vm. v vm.
 af	b bb bbb bbbb bbbbb bbbbbb	nm. nm. nm. nm. n nm.	vm. vm. vm. vm. v vm.	nm. nm. nm. nm. n nm.	vm. vm. vm. vm. v vm.
 af	B BB BBB BBBB BBBBB BBBBBB	die middag die middag die middag die middag die middag die middag	die nag die nag die nag die nag die nag die nag	die middag die middag die middag die middag die middag die middag	die nag die nag die nag die nag die nag die nag
+af	V VV VVV VVVV	unk Custom Onbekende ligging GMT-03:30	unk Custom Onbekende ligging GMT+01:00	unk Custom Onbekende ligging GMT+05:45	unk Custom Onbekende ligging GMT+00:00
 af	EEE, d MMM yyyy HH:mm:ss Z	Sa., 5 Des. 2026 15:04:05 -0330	Ma., 4 Jan. 2027 00:08:07 +0100	So., 7 Jun. 2026 12:00:00 +0545	Vr., 1 Jan. 2027 00:00:00 +0000
 af	h:mm a	3:04 nm.	12:08 vm.	12:00 nm.	12:00 vm.
 af	EEEE, MMMM d, y 'at' h:mm a zzzz	Saterdag, Desember 5, 2026 at 3:04 nm. GMT-03:30	Maandag, Januarie 4, 2027 at 12:08 vm. GMT+01:00	Sondag, Junie 7, 2026 at 12:00 nm. GMT+05:45	Vrydag, Januarie 1, 2027 at 12:00 vm. GMT+00:00
@@ -74,6 +76,7 @@ am	B BB BBB BBBB BBBBB BBBBBB	ከሰዓት ከሰዓት ከሰዓት ከሰዓ�
 am	z zz zzz zzzz zzzzz	ጂ ኤም ቲ-330 ጂ ኤም ቲ-330 ጂ ኤም ቲ-330 ጂ ኤም ቲ-0330 ጂ ኤም ቲ-0330	ጂ ኤም ቲ+1 ጂ ኤም ቲ+1 ጂ ኤም ቲ+1 ጂ ኤም ቲ+0100 ጂ ኤም ቲ+0100	ጂ ኤም ቲ+545 ጂ ኤም ቲ+545 ጂ ኤም ቲ+545 ጂ ኤም ቲ+0545 ጂ ኤም ቲ+0545	ጂ ኤም ቲ+0 ጂ ኤም ቲ+0 ጂ ኤም ቲ+0 ጂ ኤም ቲ+0000 ጂ ኤም ቲ+0000
 am	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 ጂ ኤም ቲ-0330 -03:30 ጂ ኤም ቲ-0330	+0100 +0100 +0100 ጂ ኤም ቲ+0100 +01:00 ጂ ኤም ቲ+0100	+0545 +0545 +0545 ጂ ኤም ቲ+0545 +05:45 ጂ ኤም ቲ+0545	+0000 +0000 +0000 ጂ ኤም ቲ+0000 Z ጂ ኤም ቲ+0000
 am	O OOOO v vvvv	ጂ ኤም ቲ-330 ጂ ኤም ቲ-0330 ጂ ኤም ቲ-330 ጂ ኤም ቲ-0330	ጂ ኤም ቲ+1 ጂ ኤም ቲ+0100 ጂ ኤም ቲ+1 ጂ ኤም ቲ+0100	ጂ ኤም ቲ+545 ጂ ኤም ቲ+0545 ጂ ኤም ቲ+545 ጂ ኤም ቲ+0545	ጂ ኤም ቲ+0 ጂ ኤም ቲ+0000 ጂ ኤም ቲ+0 ጂ ኤም ቲ+0000
+am	V VV VVV VVVV	unk Custom ያልታወቀ ከተማ ጂ ኤም ቲ-0330	unk Custom ያልታወቀ ከተማ ጂ ኤም ቲ+0100	unk Custom ያልታወቀ ከተማ ጂ ኤም ቲ+0545	unk Custom ያልታወቀ ከተማ ጂ ኤም ቲ+0000
 am	EEE, d MMM yyyy HH:mm:ss Z	ቅዳሜ, 5 ዲሴም 2026 15:04:05 -0330	ሰኞ, 4 ጃን 2027 00:08:07 +0100	እሑድ, 7 ጁን 2026 12:00:00 +0545	ዓርብ, 1 ጃን 2027 00:00:00 +0000
 am	h:mm a	3:04 ከሰዓት	12:08 ጥዋት	12:00 ከሰዓት	12:00 ጥዋት
 am	EEEE, MMMM d, y 'at' h:mm a zzzz	ቅዳሜ, ዲሴምበር 5, 2026 at 3:04 ከሰዓት ጂ ኤም ቲ-0330	ሰኞ, ጃንዋሪ 4, 2027 at 12:08 ጥዋት ጂ ኤም ቲ+0100	እሑድ, ጁን 7, 2026 at 12:00 ከሰዓት ጂ ኤም ቲ+0545	ዓርብ, ጃንዋሪ 1, 2027 at 12:00 ጥዋት ጂ ኤም ቲ+0000
@@ -93,6 +96,7 @@ ar	B BB BBB BBBB BBBBB BBBBBB	بعد الظهر بعد الظهر بعد الظ�
 ar	z zz zzz zzzz zzzzz	غرينتش-3:30 غرينتش-3:30 غرينتش-3:30 غرينتش-03:30 غرينتش-03:30	غرينتش+1 غرينتش+1 غرينتش+1 غرينتش+01:00 غرينتش+01:00	غرينتش+5:45 غرينتش+5:45 غرينتش+5:45 غرينتش+05:45 غرينتش+05:45	غرينتش+0 غرينتش+0 غرينتش+0 غرينتش+00:00 غرينتش+00:00
 ar	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 غرينتش-03:30 -03:30 غرينتش-03:30	+0100 +0100 +0100 غرينتش+01:00 +01:00 غرينتش+01:00	+0545 +0545 +0545 غرينتش+05:45 +05:45 غرينتش+05:45	+0000 +0000 +0000 غرينتش+00:00 Z غرينتش+00:00
 ar	O OOOO v vvvv	غرينتش-3:30 غرينتش-03:30 غرينتش-3:30 غرينتش-03:30	غرينتش+1 غرينتش+01:00 غرينتش+1 غرينتش+01:00	غرينتش+5:45 غرينتش+05:45 غرينتش+5:45 غرينتش+05:45	غرينتش+0 غرينتش+00:00 غرينتش+0 غرينتش+00:00
+ar	V VV VVV VVVV	unk Custom مدينة غير معروفة غرينتش-03:30	unk Custom مدينة غير معروفة غرينتش+01:00	unk Custom مدينة غير معروفة غرينتش+05:45	unk Custom مدينة غير معروفة غرينتش+00:00
 ar	EEE, d MMM yyyy HH:mm:ss Z	السبت, 5 ديسمبر 2026 15:04:05 -0330	الاثنين, 4 يناير 2027 00:08:07 +0100	الأحد, 7 يونيو 2026 12:00:00 +0545	الجمعة, 1 يناير 2027 00:00:00 +0000
 ar	h:mm a	3:04 م	12:08 ص	12:00 م	12:00 ص
 ar	EEEE, MMMM d, y 'at' h:mm a zzzz	السبت, ديسمبر 5, 2026 at 3:04 م غرينتش-03:30	الاثنين, يناير 4, 2027 at 12:08 ص غرينتش+01:00	الأحد, يونيو 7, 2026 at 12:00 م غرينتش+05:45	الجمعة, يناير 1, 2027 at 12:00 ص غرينتش+00:00
@@ -118,6 +122,7 @@ ar-EG	A AAAAAAAAAAAA	٥٤٢٤٥٦٧٨ ٠٠٥٤٢٤٥٦٧٨	٤٨٧٠٠٩ ٠٠٠٠
 ar-EG	z zz zzz zzzz zzzzz	غرينتش-٣:٣٠ غرينتش-٣:٣٠ غرينتش-٣:٣٠ غرينتش-٠٣:٣٠ غرينتش-٠٣:٣٠	غرينتش+١ غرينتش+١ غرينتش+١ غرينتش+٠١:٠٠ غرينتش+٠١:٠٠	غرينتش+٥:٤٥ غرينتش+٥:٤٥ غرينتش+٥:٤٥ غرينتش+٠٥:٤٥ غرينتش+٠٥:٤٥	غرينتش+٠ غرينتش+٠ غرينتش+٠ غرينتش+٠٠:٠٠ غرينتش+٠٠:٠٠
 ar-EG	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 غرينتش-٠٣:٣٠ -03:30 غرينتش-٠٣:٣٠	+0100 +0100 +0100 غرينتش+٠١:٠٠ +01:00 غرينتش+٠١:٠٠	+0545 +0545 +0545 غرينتش+٠٥:٤٥ +05:45 غرينتش+٠٥:٤٥	+0000 +0000 +0000 غرينتش+٠٠:٠٠ Z غرينتش+٠٠:٠٠
 ar-EG	O OOOO v vvvv	غرينتش-٣:٣٠ غرينتش-٠٣:٣٠ غرينتش-٣:٣٠ غرينتش-٠٣:٣٠	غرينتش+١ غرينتش+٠١:٠٠ غرينتش+١ غرينتش+٠١:٠٠	غرينتش+٥:٤٥ غرينتش+٠٥:٤٥ غرينتش+٥:٤٥ غرينتش+٠٥:٤٥	غرينتش+٠ غرينتش+٠٠:٠٠ غرينتش+٠ غرينتش+٠٠:٠٠
+ar-EG	V VV VVV VVVV	unk Custom مدينة غير معروفة غرينتش-٠٣:٣٠	unk Custom مدينة غير معروفة غرينتش+٠١:٠٠	unk Custom مدينة غير معروفة غرينتش+٠٥:٤٥	unk Custom مدينة غير معروفة غرينتش+٠٠:٠٠
 ar-EG	l yl	 ٢٠٢٦	 ٢٠٢٧	 ٢٠٢٦	 ٢٠٢٧
 ar-EG	yyyy-MM-dd	٢٠٢٦-١٢-٠٥	٢٠٢٧-٠١-٠٤	٢٠٢٦-٠٦-٠٧	٢٠٢٧-٠١-٠١
 ar-EG	dd.MM.yyyy HH:mm	٠٥.١٢.٢٠٢٦ ١٥:٠٤	٠٤.٠١.٢٠٢٧ ٠٠:٠٨	٠٧.٠٦.٢٠٢٦ ١٢:٠٠	٠١.٠١.٢٠٢٧ ٠٠:٠٠
@@ -149,6 +154,7 @@ ar-SA	A AAAAAAAAAAAA	٥٤٢٤٥٦٧٨ ٠٠٥٤٢٤٥٦٧٨	٤٨٧٠٠٩ ٠٠٠٠
 ar-SA	z zz zzz zzzz zzzzz	غرينتش-٣:٣٠ غرينتش-٣:٣٠ غرينتش-٣:٣٠ غرينتش-٠٣:٣٠ غرينتش-٠٣:٣٠	غرينتش+١ غرينتش+١ غرينتش+١ غرينتش+٠١:٠٠ غرينتش+٠١:٠٠	غرينتش+٥:٤٥ غرينتش+٥:٤٥ غرينتش+٥:٤٥ غرينتش+٠٥:٤٥ غرينتش+٠٥:٤٥	غرينتش+٠ غرينتش+٠ غرينتش+٠ غرينتش+٠٠:٠٠ غرينتش+٠٠:٠٠
 ar-SA	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 غرينتش-٠٣:٣٠ -03:30 غرينتش-٠٣:٣٠	+0100 +0100 +0100 غرينتش+٠١:٠٠ +01:00 غرينتش+٠١:٠٠	+0545 +0545 +0545 غرينتش+٠٥:٤٥ +05:45 غرينتش+٠٥:٤٥	+0000 +0000 +0000 غرينتش+٠٠:٠٠ Z غرينتش+٠٠:٠٠
 ar-SA	O OOOO v vvvv	غرينتش-٣:٣٠ غرينتش-٠٣:٣٠ غرينتش-٣:٣٠ غرينتش-٠٣:٣٠	غرينتش+١ غرينتش+٠١:٠٠ غرينتش+١ غرينتش+٠١:٠٠	غرينتش+٥:٤٥ غرينتش+٠٥:٤٥ غرينتش+٥:٤٥ غرينتش+٠٥:٤٥	غرينتش+٠ غرينتش+٠٠:٠٠ غرينتش+٠ غرينتش+٠٠:٠٠
+ar-SA	V VV VVV VVVV	unk Custom مدينة غير معروفة غرينتش-٠٣:٣٠	unk Custom مدينة غير معروفة غرينتش+٠١:٠٠	unk Custom مدينة غير معروفة غرينتش+٠٥:٤٥	unk Custom مدينة غير معروفة غرينتش+٠٠:٠٠
 ar-SA	l yl	 ٢٠٢٦	 ٢٠٢٧	 ٢٠٢٦	 ٢٠٢٧
 ar-SA	yyyy-MM-dd	٢٠٢٦-١٢-٠٥	٢٠٢٧-٠١-٠٤	٢٠٢٦-٠٦-٠٧	٢٠٢٧-٠١-٠١
 ar-SA	dd.MM.yyyy HH:mm	٠٥.١٢.٢٠٢٦ ١٥:٠٤	٠٤.٠١.٢٠٢٧ ٠٠:٠٨	٠٧.٠٦.٢٠٢٦ ١٢:٠٠	٠١.٠١.٢٠٢٧ ٠٠:٠٠
@@ -175,6 +181,7 @@ bg	B BB BBB BBBB BBBBB BBBBBB	следобед следобед следобед
 bg	z zz zzz zzzz zzzzz	Гринуич-3:30 Гринуич-3:30 Гринуич-3:30 Гринуич-03:30 Гринуич-03:30	Гринуич+1 Гринуич+1 Гринуич+1 Гринуич+01:00 Гринуич+01:00	Гринуич+5:45 Гринуич+5:45 Гринуич+5:45 Гринуич+05:45 Гринуич+05:45	Гринуич+0 Гринуич+0 Гринуич+0 Гринуич+00:00 Гринуич+00:00
 bg	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 Гринуич-03:30 -03:30 Гринуич-03:30	+0100 +0100 +0100 Гринуич+01:00 +01:00 Гринуич+01:00	+0545 +0545 +0545 Гринуич+05:45 +05:45 Гринуич+05:45	+0000 +0000 +0000 Гринуич+00:00 Z Гринуич+00:00
 bg	O OOOO v vvvv	Гринуич-3:30 Гринуич-03:30 Гринуич-3:30 Гринуич-03:30	Гринуич+1 Гринуич+01:00 Гринуич+1 Гринуич+01:00	Гринуич+5:45 Гринуич+05:45 Гринуич+5:45 Гринуич+05:45	Гринуич+0 Гринуич+00:00 Гринуич+0 Гринуич+00:00
+bg	V VV VVV VVVV	unk Custom неизвестен град Гринуич-03:30	unk Custom неизвестен град Гринуич+01:00	unk Custom неизвестен град Гринуич+05:45	unk Custom неизвестен град Гринуич+00:00
 bg	EEE, d MMM yyyy HH:mm:ss Z	сб, 5 дек 2026 15:04:05 -0330	пн, 4 яну 2027 00:08:07 +0100	нд, 7 юни 2026 12:00:00 +0545	пт, 1 яну 2027 00:00:00 +0000
 bg	h:mm a	3:04 pm	12:08 am	12:00 pm	12:00 am
 bg	EEEE, MMMM d, y 'at' h:mm a zzzz	събота, декември 5, 2026 at 3:04 pm Гринуич-03:30	понеделник, януари 4, 2027 at 12:08 am Гринуич+01:00	неделя, юни 7, 2026 at 12:00 pm Гринуич+05:45	петък, януари 1, 2027 at 12:00 am Гринуич+00:00
@@ -203,6 +210,7 @@ bn	A AAAAAAAAAAAA	৫৪২৪৫৬৭৮ ০০৫৪২৪৫৬৭৮	৪৮
 bn	z zz zzz zzzz zzzzz	GMT -৩:৩০ GMT -৩:৩০ GMT -৩:৩০ GMT -০৩:৩০ GMT -০৩:৩০	GMT +১ GMT +১ GMT +১ GMT +০১:০০ GMT +০১:০০	GMT +৫:৪৫ GMT +৫:৪৫ GMT +৫:৪৫ GMT +০৫:৪৫ GMT +০৫:৪৫	GMT +০ GMT +০ GMT +০ GMT +০০:০০ GMT +০০:০০
 bn	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT -০৩:৩০ -03:30 GMT -০৩:৩০	+0100 +0100 +0100 GMT +০১:০০ +01:00 GMT +০১:০০	+0545 +0545 +0545 GMT +০৫:৪৫ +05:45 GMT +০৫:৪৫	+0000 +0000 +0000 GMT +০০:০০ Z GMT +০০:০০
 bn	O OOOO v vvvv	GMT -৩:৩০ GMT -০৩:৩০ GMT -৩:৩০ GMT -০৩:৩০	GMT +১ GMT +০১:০০ GMT +১ GMT +০১:০০	GMT +৫:৪৫ GMT +০৫:৪৫ GMT +৫:৪৫ GMT +০৫:৪৫	GMT +০ GMT +০০:০০ GMT +০ GMT +০০:০০
+bn	V VV VVV VVVV	unk Custom অচেনা লোকেশন GMT -০৩:৩০	unk Custom অচেনা লোকেশন GMT +০১:০০	unk Custom অচেনা লোকেশন GMT +০৫:৪৫	unk Custom অচেনা লোকেশন GMT +০০:০০
 bn	l yl	 ২০২৬	 ২০২৭	 ২০২৬	 ২০২৭
 bn	yyyy-MM-dd	২০২৬-১২-০৫	২০২৭-০১-০৪	২০২৬-০৬-০৭	২০২৭-০১-০১
 bn	dd.MM.yyyy HH:mm	০৫.১২.২০২৬ ১৫:০৪	০৪.০১.২০২৭ ০০:০৮	০৭.০৬.২০২৬ ১২:০০	০১.০১.২০২৭ ০০:০০
@@ -226,6 +234,7 @@ ca	c cc ccc cccc ccccc cccccc ccccccc	6 6 ds. dissabte ds. ds. ds.	1 1 dl. dillu
 ca	a aa aaa aaaa aaaaa aaaaaa	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.
 ca	b bb bbb bbbb bbbbb bbbbbb	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.
 ca	B BB BBB BBBB BBBBB BBBBBB	tarda tarda tarda tarda tarda tarda	matinada matinada matinada matinada matinada matinada	migdia migdia migdia migdia migdia migdia	matinada matinada matinada matinada matinada matinada
+ca	V VV VVV VVVV	unk Custom Ciutat desconeguda GMT-03:30	unk Custom Ciutat desconeguda GMT+01:00	unk Custom Ciutat desconeguda GMT+05:45	unk Custom Ciutat desconeguda GMT+00:00
 ca	EEE, d MMM yyyy HH:mm:ss Z	ds., 5 de des. 2026 15:04:05 -0330	dl., 4 de gen. 2027 00:08:07 +0100	dg., 7 de juny 2026 12:00:00 +0545	dv., 1 de gen. 2027 00:00:00 +0000
 ca	h:mm a	3:04 p. m.	12:08 a. m.	12:00 p. m.	12:00 a. m.
 ca	EEEE, MMMM d, y 'at' h:mm a zzzz	dissabte, de desembre 5, 2026 at 3:04 p. m. GMT-03:30	dilluns, de gener 4, 2027 at 12:08 a. m. GMT+01:00	diumenge, de juny 7, 2026 at 12:00 p. m. GMT+05:45	divendres, de gener 1, 2027 at 12:00 a. m. GMT+00:00
@@ -243,6 +252,7 @@ cs	c cc ccc cccc ccccc cccccc ccccccc	6 6 so sobota S so so	1 1 po pondělí P p
 cs	a aa aaa aaaa aaaaa aaaaaa	odp. odp. odp. odp. odp. odp.	dop. dop. dop. dop. dop. dop.	odp. odp. odp. odp. odp. odp.	dop. dop. dop. dop. dop. dop.
 cs	b bb bbb bbbb bbbbb bbbbbb	odp. odp. odp. odp. odp. odp.	dop. dop. dop. dop. dop. dop.	pol. pol. pol. poledne pol. poledne	dop. dop. dop. dop. dop. dop.
 cs	B BB BBB BBBB BBBBB BBBBBB	odp. odp. odp. odpoledne o. odpoledne	v n. v n. v n. v noci n. v noci	pol. pol. pol. poledne pol. poledne	v n. v n. v n. v noci n. v noci
+cs	V VV VVV VVVV	unk Custom neznámé město GMT-03:30	unk Custom neznámé město GMT+01:00	unk Custom neznámé město GMT+05:45	unk Custom neznámé město GMT+00:00
 cs	EEE, d MMM yyyy HH:mm:ss Z	so, 5 pro 2026 15:04:05 -0330	po, 4 led 2027 00:08:07 +0100	ne, 7 čvn 2026 12:00:00 +0545	pá, 1 led 2027 00:00:00 +0000
 cs	h:mm a	3:04 odp.	12:08 dop.	12:00 odp.	12:00 dop.
 cs	EEEE, MMMM d, y 'at' h:mm a zzzz	sobota, prosince 5, 2026 at 3:04 odp. GMT-03:30	pondělí, ledna 4, 2027 at 12:08 dop. GMT+01:00	neděle, června 7, 2026 at 12:00 odp. GMT+05:45	pátek, ledna 1, 2027 at 12:00 dop. GMT+00:00
@@ -263,6 +273,7 @@ da	B BB BBB BBBB BBBBB BBBBBB	om eftermiddagen om eftermiddagen om eftermiddagen
 da	z zz zzz zzzz zzzzz	GMT-3.30 GMT-3.30 GMT-3.30 GMT-03.30 GMT-03.30	GMT+1 GMT+1 GMT+1 GMT+01.00 GMT+01.00	GMT+5.45 GMT+5.45 GMT+5.45 GMT+05.45 GMT+05.45	GMT+0 GMT+0 GMT+0 GMT+00.00 GMT+00.00
 da	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-03.30 -03:30 GMT-03.30	+0100 +0100 +0100 GMT+01.00 +01:00 GMT+01.00	+0545 +0545 +0545 GMT+05.45 +05:45 GMT+05.45	+0000 +0000 +0000 GMT+00.00 Z GMT+00.00
 da	O OOOO v vvvv	GMT-3.30 GMT-03.30 GMT-3.30 GMT-03.30	GMT+1 GMT+01.00 GMT+1 GMT+01.00	GMT+5.45 GMT+05.45 GMT+5.45 GMT+05.45	GMT+0 GMT+00.00 GMT+0 GMT+00.00
+da	V VV VVV VVVV	unk Custom Ukendt by GMT-03.30	unk Custom Ukendt by GMT+01.00	unk Custom Ukendt by GMT+05.45	unk Custom Ukendt by GMT+00.00
 da	EEE, d MMM yyyy HH:mm:ss Z	lør., 5 dec. 2026 15:04:05 -0330	man., 4 jan. 2027 00:08:07 +0100	søn., 7 jun. 2026 12:00:00 +0545	fre., 1 jan. 2027 00:00:00 +0000
 da	EEEE, MMMM d, y 'at' h:mm a zzzz	lørdag, december 5, 2026 at 3:04 PM GMT-03.30	mandag, januar 4, 2027 at 12:08 AM GMT+01.00	søndag, juni 7, 2026 at 12:00 PM GMT+05.45	fredag, januar 1, 2027 at 12:00 AM GMT+00.00
 da	QQQ yyyy, 'week' w 'of' Y	4. kvt. 2026, week 49 of 2026	1. kvt. 2027, week 1 of 2027	2. kvt. 2026, week 23 of 2026	1. kvt. 2027, week 53 of 2026
@@ -277,6 +288,7 @@ de	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	Sa. Sa. Sa. Samstag S Sa. Sa.	Mo. Mo. Mo. 
 de	e ee eee eeee eeeee eeeeee eeeeeee	6 06 Sa. Samstag S Sa. Sa.	1 01 Mo. Montag M Mo. Mo.	7 07 So. Sonntag S So. So.	5 05 Fr. Freitag F Fr. Fr.
 de	c cc ccc cccc ccccc cccccc ccccccc	6 6 Sa Samstag S Sa. Sa	1 1 Mo Montag M Mo. Mo	7 7 So Sonntag S So. So	5 5 Fr Freitag F Fr. Fr
 de	B BB BBB BBBB BBBBB BBBBBB	nachm. nachm. nachm. nachmittags nachm. nachmittags	nachts nachts nachts nachts nachts nachts	mittags mittags mittags mittags mittags mittags	nachts nachts nachts nachts nachts nachts
+de	V VV VVV VVVV	unk Custom Unbekannt GMT-03:30	unk Custom Unbekannt GMT+01:00	unk Custom Unbekannt GMT+05:45	unk Custom Unbekannt GMT+00:00
 de	EEE, d MMM yyyy HH:mm:ss Z	Sa., 5 Dez. 2026 15:04:05 -0330	Mo., 4 Jan. 2027 00:08:07 +0100	So., 7 Juni 2026 12:00:00 +0545	Fr., 1 Jan. 2027 00:00:00 +0000
 de	EEEE, MMMM d, y 'at' h:mm a zzzz	Samstag, Dezember 5, 2026 at 3:04 PM GMT-03:30	Montag, Januar 4, 2027 at 12:08 AM GMT+01:00	Sonntag, Juni 7, 2026 at 12:00 PM GMT+05:45	Freitag, Januar 1, 2027 at 12:00 AM GMT+00:00
 de	QQQ yyyy, 'week' w 'of' Y	Q4 2026, week 49 of 2026	Q1 2027, week 1 of 2027	Q2 2026, week 23 of 2026	Q1 2027, week 53 of 2026
@@ -300,6 +312,7 @@ el	c cc ccc cccc ccccc cccccc ccccccc	6 6 Σάβ Σάββατο Σ Σά Σάβ	1
 el	a aa aaa aaaa aaaaa aaaaaa	μ.μ. μ.μ. μ.μ. μ.μ. μμ μ.μ.	π.μ. π.μ. π.μ. π.μ. πμ π.μ.	μ.μ. μ.μ. μ.μ. μ.μ. μμ μ.μ.	π.μ. π.μ. π.μ. π.μ. πμ π.μ.
 el	b bb bbb bbbb bbbbb bbbbbb	μ.μ. μ.μ. μ.μ. μ.μ. μμ μ.μ.	π.μ. π.μ. π.μ. π.μ. πμ π.μ.	μ.μ. μ.μ. μ.μ. μ.μ. μμ μ.μ.	π.μ. π.μ. π.μ. π.μ. πμ π.μ.
 el	B BB BBB BBBB BBBBB BBBBBB	μεσημ. μεσημ. μεσημ. το μεσημέρι μεσημ. το μεσημέρι	βράδυ βράδυ βράδυ το βράδυ βράδυ το βράδυ	μεσημ. μεσημ. μεσημ. το μεσημέρι μεσημ. το μεσημέρι	βράδυ βράδυ βράδυ το βράδυ βράδυ το βράδυ
+el	V VV VVV VVVV	unk Custom Άγνωστη τοποθεσία GMT-03:30	unk Custom Άγνωστη τοποθεσία GMT+01:00	unk Custom Άγνωστη τοποθεσία GMT+05:45	unk Custom Άγνωστη τοποθεσία GMT+00:00
 el	EEE, d MMM yyyy HH:mm:ss Z	Σάβ, 5 Δεκ 2026 15:04:05 -0330	Δευ, 4 Ιαν 2027 00:08:07 +0100	Κυρ, 7 Ιουν 2026 12:00:00 +0545	Παρ, 1 Ιαν 2027 00:00:00 +0000
 el	h:mm a	3:04 μ.μ.	12:08 π.μ.	12:00 μ.μ.	12:00 π.μ.
 el	EEEE, MMMM d, y 'at' h:mm a zzzz	Σάββατο, Δεκεμβρίου 5, 2026 at 3:04 μ.μ. GMT-03:30	Δευτέρα, Ιανουαρίου 4, 2027 at 12:08 π.μ. GMT+01:00	Κυριακή, Ιουνίου 7, 2026 at 12:00 μ.μ. GMT+05:45	Παρασκευή, Ιανουαρίου 1, 2027 at 12:00 π.μ. GMT+00:00
@@ -315,6 +328,7 @@ en	c cc ccc cccc ccccc cccccc ccccccc	7 7 Sat Saturday S Sa Sat	2 2 Mon Monday M
 en	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
 en	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p PM	AM AM AM AM a AM	noon noon noon noon n noon	AM AM AM AM a AM
 en	B BB BBB BBBB BBBBB BBBBBB	in the afternoon in the afternoon in the afternoon in the afternoon in the afternoon in the afternoon	in the morning in the morning in the morning in the morning in the morning in the morning	noon noon noon noon n noon	in the morning in the morning in the morning in the morning in the morning in the morning
+en	V VV VVV VVVV	unk Custom Unknown Location GMT-03:30	unk Custom Unknown Location GMT+01:00	unk Custom Unknown Location GMT+05:45	unk Custom Unknown Location GMT+00:00
 en	EEE, d MMM yyyy HH:mm:ss Z	Sat, 5 Dec 2026 15:04:05 -0330	Mon, 4 Jan 2027 00:08:07 +0100	Sun, 7 Jun 2026 12:00:00 +0545	Fri, 1 Jan 2027 00:00:00 +0000
 en	EEEE, MMMM d, y 'at' h:mm a zzzz	Saturday, December 5, 2026 at 3:04 PM GMT-03:30	Monday, January 4, 2027 at 12:08 AM GMT+01:00	Sunday, June 7, 2026 at 12:00 PM GMT+05:45	Friday, January 1, 2027 at 12:00 AM GMT+00:00
 en-001	w ww www W WW	49 49 049 1 01	2 02 002 2 02	23 23 023 1 01	1 01 001 1 01
@@ -361,6 +375,7 @@ es	c cc ccc cccc ccccc cccccc ccccccc	6 6 sáb sábado S SA sáb	1 1 lun lunes L
 es	a aa aaa aaaa aaaaa aaaaaa	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.
 es	b bb bbb bbbb bbbbb bbbbbb	p. m. p. m. p. m. p. m. p. m. p. m.	a. m. a. m. a. m. a. m. a. m. a. m.	del mediodía del mediodía del mediodía del mediodía del mediodía del mediodía	a. m. a. m. a. m. a. m. a. m. a. m.
 es	B BB BBB BBBB BBBBB BBBBBB	de la tarde de la tarde de la tarde de la tarde de la tarde de la tarde	de la madrugada de la madrugada de la madrugada de la madrugada de la madrugada de la madrugada	del mediodía del mediodía del mediodía del mediodía del mediodía del mediodía	de la madrugada de la madrugada de la madrugada de la madrugada de la madrugada de la madrugada
+es	V VV VVV VVVV	unk Custom Ciudad desconocida GMT-03:30	unk Custom Ciudad desconocida GMT+01:00	unk Custom Ciudad desconocida GMT+05:45	unk Custom Ciudad desconocida GMT+00:00
 es	EEE, d MMM yyyy HH:mm:ss Z	sáb, 5 dic 2026 15:04:05 -0330	lun, 4 ene 2027 00:08:07 +0100	dom, 7 jun 2026 12:00:00 +0545	vie, 1 ene 2027 00:00:00 +0000
 es	h:mm a	3:04 p. m.	12:08 a. m.	12:00 p. m.	12:00 a. m.
 es	EEEE, MMMM d, y 'at' h:mm a zzzz	sábado, diciembre 5, 2026 at 3:04 p. m. GMT-03:30	lunes, enero 4, 2027 at 12:08 a. m. GMT+01:00	domingo, junio 7, 2026 at 12:00 p. m. GMT+05:45	viernes, enero 1, 2027 at 12:00 a. m. GMT+00:00
@@ -415,6 +430,7 @@ eu	B BB BBB BBBB BBBBB BBBBBB	arrats. arrats. arrats. arratsaldeko arrats. arrat
 eu	z zz zzz zzzz zzzzz	GMT–3:30 GMT–3:30 GMT–3:30 GMT–03:30 GMT–03:30	GMT+1 GMT+1 GMT+1 GMT+01:00 GMT+01:00	GMT+5:45 GMT+5:45 GMT+5:45 GMT+05:45 GMT+05:45	GMT+0 GMT+0 GMT+0 GMT+00:00 GMT+00:00
 eu	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT–03:30 -03:30 GMT–03:30	+0100 +0100 +0100 GMT+01:00 +01:00 GMT+01:00	+0545 +0545 +0545 GMT+05:45 +05:45 GMT+05:45	+0000 +0000 +0000 GMT+00:00 Z GMT+00:00
 eu	O OOOO v vvvv	GMT–3:30 GMT–03:30 GMT–3:30 GMT–03:30	GMT+1 GMT+01:00 GMT+1 GMT+01:00	GMT+5:45 GMT+05:45 GMT+5:45 GMT+05:45	GMT+0 GMT+00:00 GMT+0 GMT+00:00
+eu	V VV VVV VVVV	unk Custom Hiri ezezaguna GMT–03:30	unk Custom Hiri ezezaguna GMT+01:00	unk Custom Hiri ezezaguna GMT+05:45	unk Custom Hiri ezezaguna GMT+00:00
 eu	EEE, d MMM yyyy HH:mm:ss Z	lr., 5 abe. 2026 15:04:05 -0330	al., 4 urt. 2027 00:08:07 +0100	ig., 7 eka. 2026 12:00:00 +0545	or., 1 urt. 2027 00:00:00 +0000
 eu	EEEE, MMMM d, y 'at' h:mm a zzzz	larunbata, abendua 5, 2026 at 3:04 PM GMT–03:30	astelehena, urtarrila 4, 2027 at 12:08 AM GMT+01:00	igandea, ekaina 7, 2026 at 12:00 PM GMT+05:45	ostirala, urtarrila 1, 2027 at 12:00 AM GMT+00:00
 eu	QQQ yyyy, 'week' w 'of' Y	4Hh 2026, week 49 of 2026	1Hh 2027, week 1 of 2027	2Hh 2026, week 23 of 2026	1Hh 2027, week 53 of 2026
@@ -444,6 +460,7 @@ fa	A AAAAAAAAAAAA	۵۴۲۴۵۶۷۸ ۰۰۵۴۲۴۵۶۷۸	۴۸۷۰۰۹ ۰۰۰۰۴�
 fa	z zz zzz zzzz zzzzz	‎−۳:۳۰ گرینویچ ‎−۳:۳۰ گرینویچ ‎−۳:۳۰ گرینویچ ‎−۰۳:۳۰ گرینویچ ‎−۰۳:۳۰ گرینویچ	‎+۱ گرینویچ ‎+۱ گرینویچ ‎+۱ گرینویچ ‎+۰۱:۰۰ گرینویچ ‎+۰۱:۰۰ گرینویچ	‎+۵:۴۵ گرینویچ ‎+۵:۴۵ گرینویچ ‎+۵:۴۵ گرینویچ ‎+۰۵:۴۵ گرینویچ ‎+۰۵:۴۵ گرینویچ	‎+۰ گرینویچ ‎+۰ گرینویچ ‎+۰ گرینویچ ‎+۰۰:۰۰ گرینویچ ‎+۰۰:۰۰ گرینویچ
 fa	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 ‎−۰۳:۳۰ گرینویچ -03:30 ‎−۰۳:۳۰ گرینویچ	+0100 +0100 +0100 ‎+۰۱:۰۰ گرینویچ +01:00 ‎+۰۱:۰۰ گرینویچ	+0545 +0545 +0545 ‎+۰۵:۴۵ گرینویچ +05:45 ‎+۰۵:۴۵ گرینویچ	+0000 +0000 +0000 ‎+۰۰:۰۰ گرینویچ Z ‎+۰۰:۰۰ گرینویچ
 fa	O OOOO v vvvv	‎−۳:۳۰ گرینویچ ‎−۰۳:۳۰ گرینویچ ‎−۳:۳۰ گرینویچ ‎−۰۳:۳۰ گرینویچ	‎+۱ گرینویچ ‎+۰۱:۰۰ گرینویچ ‎+۱ گرینویچ ‎+۰۱:۰۰ گرینویچ	‎+۵:۴۵ گرینویچ ‎+۰۵:۴۵ گرینویچ ‎+۵:۴۵ گرینویچ ‎+۰۵:۴۵ گرینویچ	‎+۰ گرینویچ ‎+۰۰:۰۰ گرینویچ ‎+۰ گرینویچ ‎+۰۰:۰۰ گرینویچ
+fa	V VV VVV VVVV	unk Custom شهر نامشخص ‎−۰۳:۳۰ گرینویچ	unk Custom شهر نامشخص ‎+۰۱:۰۰ گرینویچ	unk Custom شهر نامشخص ‎+۰۵:۴۵ گرینویچ	unk Custom شهر نامشخص ‎+۰۰:۰۰ گرینویچ
 fa	l yl	 ۲۰۲۶	 ۲۰۲۷	 ۲۰۲۶	 ۲۰۲۷
 fa	yyyy-MM-dd	۲۰۲۶-۱۲-۰۵	۲۰۲۷-۰۱-۰۴	۲۰۲۶-۰۶-۰۷	۲۰۲۷-۰۱-۰۱
 fa	dd.MM.yyyy HH:mm	۰۵.۱۲.۲۰۲۶ ۱۵:۰۴	۰۴.۰۱.۲۰۲۷ ۰۰:۰۸	۰۷.۰۶.۲۰۲۶ ۱۲:۰۰	۰۱.۰۱.۲۰۲۷ ۰۰:۰۰
@@ -470,6 +487,7 @@ fi	B BB BBB BBBB BBBBB BBBBBB	iltap. iltap. iltap. iltapäivällä ip. iltapäiv
 fi	z zz zzz zzzz zzzzz	UTC-3.30 UTC-3.30 UTC-3.30 UTC-03.30 UTC-03.30	UTC+1 UTC+1 UTC+1 UTC+01.00 UTC+01.00	UTC+5.45 UTC+5.45 UTC+5.45 UTC+05.45 UTC+05.45	UTC+0 UTC+0 UTC+0 UTC+00.00 UTC+00.00
 fi	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 UTC-03.30 -03:30 UTC-03.30	+0100 +0100 +0100 UTC+01.00 +01:00 UTC+01.00	+0545 +0545 +0545 UTC+05.45 +05:45 UTC+05.45	+0000 +0000 +0000 UTC+00.00 Z UTC+00.00
 fi	O OOOO v vvvv	UTC-3.30 UTC-03.30 UTC-3.30 UTC-03.30	UTC+1 UTC+01.00 UTC+1 UTC+01.00	UTC+5.45 UTC+05.45 UTC+5.45 UTC+05.45	UTC+0 UTC+00.00 UTC+0 UTC+00.00
+fi	V VV VVV VVVV	unk Custom tuntematon UTC-03.30	unk Custom tuntematon UTC+01.00	unk Custom tuntematon UTC+05.45	unk Custom tuntematon UTC+00.00
 fi	EEE, d MMM yyyy HH:mm:ss Z	la, 5 joulu 2026 15:04:05 -0330	ma, 4 tammi 2027 00:08:07 +0100	su, 7 kesä 2026 12:00:00 +0545	pe, 1 tammi 2027 00:00:00 +0000
 fi	h:mm a	3:04 ip.	12:08 ap.	12:00 ip.	12:00 ap.
 fi	EEEE, MMMM d, y 'at' h:mm a zzzz	lauantaina, joulukuuta 5, 2026 at 3:04 ip. UTC-03.30	maanantaina, tammikuuta 4, 2027 at 12:08 ap. UTC+01.00	sunnuntaina, kesäkuuta 7, 2026 at 12:00 ip. UTC+05.45	perjantaina, tammikuuta 1, 2027 at 12:00 ap. UTC+00.00
@@ -489,6 +507,7 @@ fr	B BB BBB BBBB BBBBB BBBBBB	après-midi après-midi après-midi de l’après-
 fr	z zz zzz zzzz zzzzz	UTC−3:30 UTC−3:30 UTC−3:30 UTC−03:30 UTC−03:30	UTC+1 UTC+1 UTC+1 UTC+01:00 UTC+01:00	UTC+5:45 UTC+5:45 UTC+5:45 UTC+05:45 UTC+05:45	UTC+0 UTC+0 UTC+0 UTC+00:00 UTC+00:00
 fr	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 UTC−03:30 -03:30 UTC−03:30	+0100 +0100 +0100 UTC+01:00 +01:00 UTC+01:00	+0545 +0545 +0545 UTC+05:45 +05:45 UTC+05:45	+0000 +0000 +0000 UTC+00:00 Z UTC+00:00
 fr	O OOOO v vvvv	UTC−3:30 UTC−03:30 UTC−3:30 UTC−03:30	UTC+1 UTC+01:00 UTC+1 UTC+01:00	UTC+5:45 UTC+05:45 UTC+5:45 UTC+05:45	UTC+0 UTC+00:00 UTC+0 UTC+00:00
+fr	V VV VVV VVVV	unk Custom lieu inconnu UTC−03:30	unk Custom lieu inconnu UTC+01:00	unk Custom lieu inconnu UTC+05:45	unk Custom lieu inconnu UTC+00:00
 fr	EEE, d MMM yyyy HH:mm:ss Z	sam., 5 déc. 2026 15:04:05 -0330	lun., 4 janv. 2027 00:08:07 +0100	dim., 7 juin 2026 12:00:00 +0545	ven., 1 janv. 2027 00:00:00 +0000
 fr	EEEE, MMMM d, y 'at' h:mm a zzzz	samedi, décembre 5, 2026 at 3:04 PM UTC−03:30	lundi, janvier 4, 2027 at 12:08 AM UTC+01:00	dimanche, juin 7, 2026 at 12:00 PM UTC+05:45	vendredi, janvier 1, 2027 at 12:00 AM UTC+00:00
 fr	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 49 of 2026	T1 2027, week 1 of 2027	T2 2026, week 23 of 2026	T1 2027, week 53 of 2026
@@ -516,6 +535,7 @@ gd	c cc ccc cccc ccccc cccccc ccccccc	6 6 DiS DiSathairne S Sa DiS	1 1 DiL DiLua
 gd	a aa aaa aaaa aaaaa aaaaaa	f f f f f f	m m m m m m	f f f f f f	m m m m m m
 gd	b bb bbb bbbb bbbbb bbbbbb	f f f f f f	m m m m m m	f f f f f f	m m m m m m
 gd	B BB BBB BBBB BBBBB BBBBBB	f f f f f f	m m m m m m	f f f f f f	m m m m m m
+gd	V VV VVV VVVV	unk Custom Baile neo-aithnichte GMT-03:30	unk Custom Baile neo-aithnichte GMT+01:00	unk Custom Baile neo-aithnichte GMT+05:45	unk Custom Baile neo-aithnichte GMT+00:00
 gd	EEE, d MMM yyyy HH:mm:ss Z	DiS, 5 Dùbh 2026 15:04:05 -0330	DiL, 4 Faoi 2027 00:08:07 +0100	DiD, 7 Ògmh 2026 12:00:00 +0545	Dih, 1 Faoi 2027 00:00:00 +0000
 gd	h:mm a	3:04 f	12:08 m	12:00 f	12:00 m
 gd	EEEE, MMMM d, y 'at' h:mm a zzzz	DiSathairne, dhen Dùbhlachd 5, 2026 at 3:04 f GMT-03:30	DiLuain, dhen Fhaoilleach 4, 2027 at 12:08 m GMT+01:00	DiDòmhnaich, dhen Ògmhios 7, 2026 at 12:00 f GMT+05:45	DihAoine, dhen Fhaoilleach 1, 2027 at 12:00 m GMT+00:00
@@ -539,6 +559,7 @@ he	B BB BBB BBBB BBBBB BBBBBB	צהריים צהריים צהריים בצהרי�
 he	z zz zzz zzzz zzzzz	GMT-3:30‎‎ GMT-3:30‎‎ GMT-3:30‎‎ GMT-03:30‎‎ GMT-03:30‎‎	GMT‎+1‎ GMT‎+1‎ GMT‎+1‎ GMT‎+01:00‎ GMT‎+01:00‎	GMT‎+5:45‎ GMT‎+5:45‎ GMT‎+5:45‎ GMT‎+05:45‎ GMT‎+05:45‎	GMT‎+0‎ GMT‎+0‎ GMT‎+0‎ GMT‎+00:00‎ GMT‎+00:00‎
 he	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-03:30‎‎ -03:30 GMT-03:30‎‎	+0100 +0100 +0100 GMT‎+01:00‎ +01:00 GMT‎+01:00‎	+0545 +0545 +0545 GMT‎+05:45‎ +05:45 GMT‎+05:45‎	+0000 +0000 +0000 GMT‎+00:00‎ Z GMT‎+00:00‎
 he	O OOOO v vvvv	GMT-3:30‎‎ GMT-03:30‎‎ GMT-3:30‎‎ GMT-03:30‎‎	GMT‎+1‎ GMT‎+01:00‎ GMT‎+1‎ GMT‎+01:00‎	GMT‎+5:45‎ GMT‎+05:45‎ GMT‎+5:45‎ GMT‎+05:45‎	GMT‎+0‎ GMT‎+00:00‎ GMT‎+0‎ GMT‎+00:00‎
+he	V VV VVV VVVV	unk Custom עיר לא ידועה GMT-03:30‎‎	unk Custom עיר לא ידועה GMT‎+01:00‎	unk Custom עיר לא ידועה GMT‎+05:45‎	unk Custom עיר לא ידועה GMT‎+00:00‎
 he	EEE, d MMM yyyy HH:mm:ss Z	שבת, 5 דצמ׳ 2026 15:04:05 -0330	יום ב׳, 4 ינו׳ 2027 00:08:07 +0100	יום א׳, 7 יוני 2026 12:00:00 +0545	יום ו׳, 1 ינו׳ 2027 00:00:00 +0000
 he	EEEE, MMMM d, y 'at' h:mm a zzzz	יום שבת, דצמבר 5, 2026 at 3:04 PM GMT-03:30‎‎	יום שני, ינואר 4, 2027 at 12:08 AM GMT‎+01:00‎	יום ראשון, יוני 7, 2026 at 12:00 PM GMT‎+05:45‎	יום שישי, ינואר 1, 2027 at 12:00 AM GMT‎+00:00‎
 hi	G GG GGG GGGG GGGGG GGGGGG	ईस्वी ईस्वी ईस्वी ईसवी सन ईस्वी ईस्वी	ईस्वी ईस्वी ईस्वी ईसवी सन ईस्वी ईस्वी	ईस्वी ईस्वी ईस्वी ईसवी सन ईस्वी ईस्वी	ईस्वी ईस्वी ईस्वी ईसवी सन ईस्वी ईस्वी
@@ -552,6 +573,7 @@ hi	c cc ccc cccc ccccc cccccc ccccccc	7 7 शनि शनिवार श श �
 hi	a aa aaa aaaa aaaaa aaaaaa	pm pm pm pm pm pm	am am am am am am	pm pm pm pm pm pm	am am am am am am
 hi	b bb bbb bbbb bbbbb bbbbbb	pm pm pm pm pm pm	am am am am am am	pm pm pm pm pm pm	am am am am am am
 hi	B BB BBB BBBB BBBBB BBBBBB	दोपहर दोपहर दोपहर दोपहर दोपहर दोपहर	रात रात रात रात रात रात	दोपहर दोपहर दोपहर दोपहर दोपहर दोपहर	रात रात रात रात रात रात
+hi	V VV VVV VVVV	unk Custom अज्ञात शहर GMT-03:30	unk Custom अज्ञात शहर GMT+01:00	unk Custom अज्ञात शहर GMT+05:45	unk Custom अज्ञात शहर GMT+00:00
 hi	EEE, d MMM yyyy HH:mm:ss Z	शनि, 5 दिस॰ 2026 15:04:05 -0330	सोम, 4 जन॰ 2027 00:08:07 +0100	रवि, 7 जून 2026 12:00:00 +0545	शुक्र, 1 जन॰ 2027 00:00:00 +0000
 hi	h:mm a	3:04 pm	12:08 am	12:00 pm	12:00 am
 hi	EEEE, MMMM d, y 'at' h:mm a zzzz	शनिवार, दिसंबर 5, 2026 at 3:04 pm GMT-03:30	सोमवार, जनवरी 4, 2027 at 12:08 am GMT+01:00	रविवार, जून 7, 2026 at 12:00 pm GMT+05:45	शुक्रवार, जनवरी 1, 2027 at 12:00 am GMT+00:00
@@ -567,6 +589,7 @@ hy	e ee eee eeee eeeee eeeeee eeeeeee	6 06 շբթ շաբաթ Շ շբ շբթ	1 01
 hy	c cc ccc cccc ccccc cccccc ccccccc	6 6 շբթ շաբաթ Շ շբ շբթ	1 1 երկ երկուշաբթի Ե եկ երկ	7 7 կիր կիրակի Կ կր կիր	5 5 ուր ուրբաթ Ո ու ուր
 hy	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	կեսօր կեսօր կեսօր կեսօրին կօ․ կեսօրին	AM AM AM AM AM AM
 hy	B BB BBB BBBB BBBBB BBBBBB	ցերեկը ցերեկը ցերեկը ցերեկվա ցրկ ցերեկվա	գիշերը գիշերը գիշերը գիշերվա գշր գիշերվա	կեսօր կեսօր կեսօր կեսօրին կօ․ կեսօրին	գիշերը գիշերը գիշերը գիշերվա գշր գիշերվա
+hy	V VV VVV VVVV	unk Custom Անհայտ քաղաք GMT-03:30	unk Custom Անհայտ քաղաք GMT+01:00	unk Custom Անհայտ քաղաք GMT+05:45	unk Custom Անհայտ քաղաք GMT+00:00
 hy	EEE, d MMM yyyy HH:mm:ss Z	շբթ, 5 դեկ 2026 15:04:05 -0330	երկ, 4 հնվ 2027 00:08:07 +0100	կիր, 7 հնս 2026 12:00:00 +0545	ուր, 1 հնվ 2027 00:00:00 +0000
 hy	EEEE, MMMM d, y 'at' h:mm a zzzz	շաբաթ, դեկտեմբերի 5, 2026 at 3:04 PM GMT-03:30	երկուշաբթի, հունվարի 4, 2027 at 12:08 AM GMT+01:00	կիրակի, հունիսի 7, 2026 at 12:00 PM GMT+05:45	ուրբաթ, հունվարի 1, 2027 at 12:00 AM GMT+00:00
 hy	QQQ yyyy, 'week' w 'of' Y	4-րդ եռմս. 2026, week 49 of 2026	1-ին եռմս. 2027, week 2 of 2027	2-րդ եռմս. 2026, week 23 of 2026	1-ին եռմս. 2027, week 1 of 2027
@@ -583,6 +606,7 @@ id	B BB BBB BBBB BBBBB BBBBBB	sore sore sore sore sore sore	pagi pagi pagi pagi 
 id	z zz zzz zzzz zzzzz	GMT-3.30 GMT-3.30 GMT-3.30 GMT-03.30 GMT-03.30	GMT+1 GMT+1 GMT+1 GMT+01.00 GMT+01.00	GMT+5.45 GMT+5.45 GMT+5.45 GMT+05.45 GMT+05.45	GMT+0 GMT+0 GMT+0 GMT+00.00 GMT+00.00
 id	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-03.30 -03:30 GMT-03.30	+0100 +0100 +0100 GMT+01.00 +01:00 GMT+01.00	+0545 +0545 +0545 GMT+05.45 +05:45 GMT+05.45	+0000 +0000 +0000 GMT+00.00 Z GMT+00.00
 id	O OOOO v vvvv	GMT-3.30 GMT-03.30 GMT-3.30 GMT-03.30	GMT+1 GMT+01.00 GMT+1 GMT+01.00	GMT+5.45 GMT+05.45 GMT+5.45 GMT+05.45	GMT+0 GMT+00.00 GMT+0 GMT+00.00
+id	V VV VVV VVVV	unk Custom Lokasi Tidak Dikenal GMT-03.30	unk Custom Lokasi Tidak Dikenal GMT+01.00	unk Custom Lokasi Tidak Dikenal GMT+05.45	unk Custom Lokasi Tidak Dikenal GMT+00.00
 id	EEE, d MMM yyyy HH:mm:ss Z	Sab, 5 Des 2026 15:04:05 -0330	Sen, 4 Jan 2027 00:08:07 +0100	Min, 7 Jun 2026 12:00:00 +0545	Jum, 1 Jan 2027 00:00:00 +0000
 id	EEEE, MMMM d, y 'at' h:mm a zzzz	Sabtu, Desember 5, 2026 at 3:04 PM GMT-03.30	Senin, Januari 4, 2027 at 12:08 AM GMT+01.00	Minggu, Juni 7, 2026 at 12:00 PM GMT+05.45	Jumat, Januari 1, 2027 at 12:00 AM GMT+00.00
 id	QQQ yyyy, 'week' w 'of' Y	K4 2026, week 49 of 2026	K1 2027, week 2 of 2027	K2 2026, week 24 of 2026	K1 2027, week 1 of 2027
@@ -599,6 +623,7 @@ it	c cc ccc cccc ccccc cccccc ccccccc	6 6 sab sabato S sab sab	1 1 lun lunedì L
 it	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p. PM	AM AM AM AM m. AM	PM PM PM PM p. PM	AM AM AM AM m. AM
 it	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p. PM	AM AM AM AM m. AM	mezzogiorno mezzogiorno mezzogiorno mezzogiorno mezzogiorno mezzogiorno	AM AM AM AM m. AM
 it	B BB BBB BBBB BBBBB BBBBBB	di pomeriggio di pomeriggio di pomeriggio del pomeriggio di pomeriggio del pomeriggio	di notte di notte di notte di notte di notte di notte	mezzogiorno mezzogiorno mezzogiorno mezzogiorno mezzogiorno mezzogiorno	di notte di notte di notte di notte di notte di notte
+it	V VV VVV VVVV	unk Custom Città sconosciuta GMT-03:30	unk Custom Città sconosciuta GMT+01:00	unk Custom Città sconosciuta GMT+05:45	unk Custom Città sconosciuta GMT+00:00
 it	EEE, d MMM yyyy HH:mm:ss Z	sab, 5 dic 2026 15:04:05 -0330	lun, 4 gen 2027 00:08:07 +0100	dom, 7 giu 2026 12:00:00 +0545	ven, 1 gen 2027 00:00:00 +0000
 it	EEEE, MMMM d, y 'at' h:mm a zzzz	sabato, dicembre 5, 2026 at 3:04 PM GMT-03:30	lunedì, gennaio 4, 2027 at 12:08 AM GMT+01:00	domenica, giugno 7, 2026 at 12:00 PM GMT+05:45	venerdì, gennaio 1, 2027 at 12:00 AM GMT+00:00
 it	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 49 of 2026	T1 2027, week 1 of 2027	T2 2026, week 23 of 2026	T1 2027, week 53 of 2026
@@ -613,6 +638,7 @@ ja	c cc ccc cccc ccccc cccccc ccccccc	7 7 土 土曜日 土 土 土	2 2 月 月�
 ja	a aa aaa aaaa aaaaa aaaaaa	午後 午後 午後 午後 午後 午後	午前 午前 午前 午前 午前 午前	午後 午後 午後 午後 午後 午後	午前 午前 午前 午前 午前 午前
 ja	b bb bbb bbbb bbbbb bbbbbb	午後 午後 午後 午後 午後 午後	午前 午前 午前 午前 午前 午前	正午 正午 正午 正午 正午 正午	午前 午前 午前 午前 午前 午前
 ja	B BB BBB BBBB BBBBB BBBBBB	昼 昼 昼 昼 昼 昼	夜中 夜中 夜中 夜中 夜中 夜中	正午 正午 正午 正午 正午 正午	夜中 夜中 夜中 夜中 夜中 夜中
+ja	V VV VVV VVVV	unk Custom 地域不明 GMT-03:30	unk Custom 地域不明 GMT+01:00	unk Custom 地域不明 GMT+05:45	unk Custom 地域不明 GMT+00:00
 ja	EEE, d MMM yyyy HH:mm:ss Z	土, 5 12月 2026 15:04:05 -0330	月, 4 1月 2027 00:08:07 +0100	日, 7 6月 2026 12:00:00 +0545	金, 1 1月 2027 00:00:00 +0000
 ja	h:mm a	3:04 午後	12:08 午前	12:00 午後	12:00 午前
 ja	EEEE, MMMM d, y 'at' h:mm a zzzz	土曜日, 12月 5, 2026 at 3:04 午後 GMT-03:30	月曜日, 1月 4, 2027 at 12:08 午前 GMT+01:00	日曜日, 6月 7, 2026 at 12:00 午後 GMT+05:45	金曜日, 1月 1, 2027 at 12:00 午前 GMT+00:00
@@ -628,6 +654,7 @@ ka	c cc ccc cccc ccccc cccccc ccccccc	6 6 შაბ შაბათი შ შ�
 ka	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
 ka	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p PM	AM AM AM AM a AM	შუადღ. შუადღ. შუადღ. შუადღეს შუადღ. შუადღეს	AM AM AM AM a AM
 ka	B BB BBB BBBB BBBBB BBBBBB	ნაშუადღ. ნაშუადღ. ნაშუადღ. ნაშუადღევს ნაშუადღ. ნაშუადღევს	ღამ. ღამ. ღამ. ღამით ღამ. ღამით	შუადღ. შუადღ. შუადღ. შუადღეს შუადღ. შუადღეს	ღამ. ღამ. ღამ. ღამით ღამ. ღამით
+ka	V VV VVV VVVV	unk Custom უცნობი ქალაქი GMT-03:30	unk Custom უცნობი ქალაქი GMT+01:00	unk Custom უცნობი ქალაქი GMT+05:45	unk Custom უცნობი ქალაქი GMT+00:00
 ka	EEE, d MMM yyyy HH:mm:ss Z	შაბ, 5 დეკ 2026 15:04:05 -0330	ორშ, 4 იან 2027 00:08:07 +0100	კვი, 7 ივნ 2026 12:00:00 +0545	პარ, 1 იან 2027 00:00:00 +0000
 ka	EEEE, MMMM d, y 'at' h:mm a zzzz	შაბათი, დეკემბერი 5, 2026 at 3:04 PM GMT-03:30	ორშაბათი, იანვარი 4, 2027 at 12:08 AM GMT+01:00	კვირა, ივნისი 7, 2026 at 12:00 PM GMT+05:45	პარასკევი, იანვარი 1, 2027 at 12:00 AM GMT+00:00
 ka	QQQ yyyy, 'week' w 'of' Y	IV კვ. 2026, week 49 of 2026	I კვ. 2027, week 2 of 2027	II კვ. 2026, week 23 of 2026	I კვ. 2027, week 1 of 2027
@@ -642,6 +669,7 @@ kk	e ee eee eeee eeeee eeeeee eeeeeee	6 06 сб сенбі С сб сб	1 01 д�
 kk	c cc ccc cccc ccccc cccccc ccccccc	6 6 сб сенбі С сб сб	1 1 дс дүйсенбі Д дс дс	7 7 жс жексенбі Ж жс жс	5 5 жм жұма Ж жм жм
 kk	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	түскі түскі түскі түскі түскі түскі	AM AM AM AM AM AM
 kk	B BB BBB BBBB BBBBB BBBBBB	түстен кейінгі түстен кейінгі түстен кейінгі түстен кейінгі түстен кейінгі түстен кейінгі	түнгі түнгі түнгі түнгі түнгі түнгі	түскі түскі түскі түскі түскі түскі	түнгі түнгі түнгі түнгі түнгі түнгі
+kk	V VV VVV VVVV	unk Custom Белгісіз қала GMT-03:30	unk Custom Белгісіз қала GMT+01:00	unk Custom Белгісіз қала GMT+05:45	unk Custom Белгісіз қала GMT+00:00
 kk	EEE, d MMM yyyy HH:mm:ss Z	сб, 5 жел. 2026 15:04:05 -0330	дс, 4 қаң. 2027 00:08:07 +0100	жс, 7 мау. 2026 12:00:00 +0545	жм, 1 қаң. 2027 00:00:00 +0000
 kk	EEEE, MMMM d, y 'at' h:mm a zzzz	сенбі, желтоқсан 5, 2026 at 3:04 PM GMT-03:30	дүйсенбі, қаңтар 4, 2027 at 12:08 AM GMT+01:00	жексенбі, маусым 7, 2026 at 12:00 PM GMT+05:45	жұма, қаңтар 1, 2027 at 12:00 AM GMT+00:00
 kk	QQQ yyyy, 'week' w 'of' Y	IV тқс. 2026, week 49 of 2026	І тқс. 2027, week 2 of 2027	ІІ тқс. 2026, week 23 of 2026	І тқс. 2027, week 1 of 2027
@@ -656,6 +684,7 @@ kk-Arab	c cc ccc cccc ccccc cccccc ccccccc	6 6 سەن سەنبى س سن سەن	
 kk-Arab	a aa aaa aaaa aaaaa aaaaaa	ت ك ت ك ت ك ت ك ت ك ت ك	ت د ت د ت د ت د ت د ت د	ت ك ت ك ت ك ت ك ت ك ت ك	ت د ت د ت د ت د ت د ت د
 kk-Arab	b bb bbb bbbb bbbbb bbbbbb	ت ك ت ك ت ك ت ك ت ك ت ك	ت د ت د ت د ت د ت د ت د	تۇسكى تۇسكى تۇسكى تۇسكى تۇسكى تۇسكى	ت د ت د ت د ت د ت د ت د
 kk-Arab	B BB BBB BBBB BBBBB BBBBBB	تۇستەن كەيىنگى تۇستەن كەيىنگى تۇستەن كەيىنگى تۇستەن كەيىنگى تۇستەن كەيىنگى تۇستەن كەيىنگى	تۇنگى تۇنگى تۇنگى تۇنگى تۇنگى تۇنگى	تۇسكى تۇسكى تۇسكى تۇسكى تۇسكى تۇسكى	تۇنگى تۇنگى تۇنگى تۇنگى تۇنگى تۇنگى
+kk-Arab	V VV VVV VVVV	unk Custom بەلگىسىز ورىن GMT-03:30	unk Custom بەلگىسىز ورىن GMT+01:00	unk Custom بەلگىسىز ورىن GMT+05:45	unk Custom بەلگىسىز ورىن GMT+00:00
 kk-Arab	EEE, d MMM yyyy HH:mm:ss Z	سەن, 5 جەلتوقسان 2026 15:04:05 -0330	دۇي, 4 قاڭتار 2027 00:08:07 +0100	جەك, 7 ماۋسىم 2026 12:00:00 +0545	جۇم, 1 قاڭتار 2027 00:00:00 +0000
 kk-Arab	h:mm a	3:04 ت ك	12:08 ت د	12:00 ت ك	12:00 ت د
 kk-Arab	EEEE, MMMM d, y 'at' h:mm a zzzz	سەنبى, جەلتوقسان 5, 2026 at 3:04 ت ك GMT-03:30	دۇيسەنبى, قاڭتار 4, 2027 at 12:08 ت د GMT+01:00	جەكسەنبى, ماۋسىم 7, 2026 at 12:00 ت ك GMT+05:45	جۇما, قاڭتار 1, 2027 at 12:00 ت د GMT+00:00
@@ -689,6 +718,7 @@ km	B BB BBB BBBB BBBBB BBBBBB	នៅពេលរសៀល នៅពេលរស�
 km	z zz zzz zzzz zzzzz	ម៉ោង​សកល -3:30 ម៉ោង​សកល -3:30 ម៉ោង​សកល -3:30 ម៉ោង​សកល -03:30 ម៉ោង​សកល -03:30	ម៉ោង​សកល +1 ម៉ោង​សកល +1 ម៉ោង​សកល +1 ម៉ោង​សកល +01:00 ម៉ោង​សកល +01:00	ម៉ោង​សកល +5:45 ម៉ោង​សកល +5:45 ម៉ោង​សកល +5:45 ម៉ោង​សកល +05:45 ម៉ោង​សកល +05:45	ម៉ោង​សកល +0 ម៉ោង​សកល +0 ម៉ោង​សកល +0 ម៉ោង​សកល +00:00 ម៉ោង​សកល +00:00
 km	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 ម៉ោង​សកល -03:30 -03:30 ម៉ោង​សកល -03:30	+0100 +0100 +0100 ម៉ោង​សកល +01:00 +01:00 ម៉ោង​សកល +01:00	+0545 +0545 +0545 ម៉ោង​សកល +05:45 +05:45 ម៉ោង​សកល +05:45	+0000 +0000 +0000 ម៉ោង​សកល +00:00 Z ម៉ោង​សកល +00:00
 km	O OOOO v vvvv	ម៉ោង​សកល -3:30 ម៉ោង​សកល -03:30 ម៉ោង​សកល -3:30 ម៉ោង​សកល -03:30	ម៉ោង​សកល +1 ម៉ោង​សកល +01:00 ម៉ោង​សកល +1 ម៉ោង​សកល +01:00	ម៉ោង​សកល +5:45 ម៉ោង​សកល +05:45 ម៉ោង​សកល +5:45 ម៉ោង​សកល +05:45	ម៉ោង​សកល +0 ម៉ោង​សកល +00:00 ម៉ោង​សកល +0 ម៉ោង​សកល +00:00
+km	V VV VVV VVVV	unk Custom ទីក្រុង​មិនស្គាល់ ម៉ោង​សកល -03:30	unk Custom ទីក្រុង​មិនស្គាល់ ម៉ោង​សកល +01:00	unk Custom ទីក្រុង​មិនស្គាល់ ម៉ោង​សកល +05:45	unk Custom ទីក្រុង​មិនស្គាល់ ម៉ោង​សកល +00:00
 km	EEE, d MMM yyyy HH:mm:ss Z	សៅរ៍, 5 ធ្នូ 2026 15:04:05 -0330	ចន្ទ, 4 មករា 2027 00:08:07 +0100	អាទិត្យ, 7 មិថុនា 2026 12:00:00 +0545	សុក្រ, 1 មករា 2027 00:00:00 +0000
 km	EEEE, MMMM d, y 'at' h:mm a zzzz	សៅរ៍, ធ្នូ 5, 2026 at 3:04 PM ម៉ោង​សកល -03:30	ច័ន្ទ, មករា 4, 2027 at 12:08 AM ម៉ោង​សកល +01:00	អាទិត្យ, មិថុនា 7, 2026 at 12:00 PM ម៉ោង​សកល +05:45	សុក្រ, មករា 1, 2027 at 12:00 AM ម៉ោង​សកល +00:00
 km	QQQ yyyy, 'week' w 'of' Y	ត្រីមាសទី 4 2026, week 49 of 2026	ត្រីមាសទី 1 2027, week 2 of 2027	ត្រីមាសទី 2 2026, week 24 of 2026	ត្រីមាសទី 1 2027, week 1 of 2027
@@ -703,6 +733,7 @@ ko	c cc ccc cccc ccccc cccccc ccccccc	7 7 토 토요일 토 토 토	2 2 월 월�
 ko	a aa aaa aaaa aaaaa aaaaaa	오후 오후 오후 오후 오후 오후	오전 오전 오전 오전 오전 오전	오후 오후 오후 오후 오후 오후	오전 오전 오전 오전 오전 오전
 ko	b bb bbb bbbb bbbbb bbbbbb	오후 오후 오후 오후 오후 오후	오전 오전 오전 오전 오전 오전	정오 정오 정오 정오 정오 정오	오전 오전 오전 오전 오전 오전
 ko	B BB BBB BBBB BBBBB BBBBBB	오후 오후 오후 오후 오후 오후	밤 밤 밤 밤 밤 밤	정오 정오 정오 정오 정오 정오	밤 밤 밤 밤 밤 밤
+ko	V VV VVV VVVV	unk Custom 알 수 없는 장소 GMT-03:30	unk Custom 알 수 없는 장소 GMT+01:00	unk Custom 알 수 없는 장소 GMT+05:45	unk Custom 알 수 없는 장소 GMT+00:00
 ko	EEE, d MMM yyyy HH:mm:ss Z	토, 5 12월 2026 15:04:05 -0330	월, 4 1월 2027 00:08:07 +0100	일, 7 6월 2026 12:00:00 +0545	금, 1 1월 2027 00:00:00 +0000
 ko	h:mm a	3:04 오후	12:08 오전	12:00 오후	12:00 오전
 ko	EEEE, MMMM d, y 'at' h:mm a zzzz	토요일, 12월 5, 2026 at 3:04 오후 GMT-03:30	월요일, 1월 4, 2027 at 12:08 오전 GMT+01:00	일요일, 6월 7, 2026 at 12:00 오후 GMT+05:45	금요일, 1월 1, 2027 at 12:00 오전 GMT+00:00
@@ -720,6 +751,7 @@ ksh	c cc ccc cccc ccccc cccccc ccccccc	6 6 Sa. Samsdaach S Sa Sa.	1 1 Mo. Mohnda
 ksh	a aa aaa aaaa aaaaa aaaaaa	n.M. n.M. n.M. Uhr nommendaachs n.M. n.M.	v.M. v.M. v.M. Uhr vörmiddaachs v.M. v.M.	n.M. n.M. n.M. Uhr nommendaachs n.M. n.M.	v.M. v.M. v.M. Uhr vörmiddaachs v.M. v.M.
 ksh	b bb bbb bbbb bbbbb bbbbbb	n.M. n.M. n.M. Uhr nommendaachs n.M. n.M.	v.M. v.M. v.M. Uhr vörmiddaachs v.M. v.M.	n.M. n.M. n.M. Uhr nommendaachs n.M. n.M.	v.M. v.M. v.M. Uhr vörmiddaachs v.M. v.M.
 ksh	B BB BBB BBBB BBBBB BBBBBB	n.M. n.M. n.M. Uhr nommendaachs n.M. n.M.	v.M. v.M. v.M. Uhr vörmiddaachs v.M. v.M.	n.M. n.M. n.M. Uhr nommendaachs n.M. n.M.	v.M. v.M. v.M. Uhr vörmiddaachs v.M. v.M.
+ksh	V VV VVV VVVV	unk Custom - weße mer nit - GMT-03:30	unk Custom - weße mer nit - GMT+01:00	unk Custom - weße mer nit - GMT+05:45	unk Custom - weße mer nit - GMT+00:00
 ksh	EEE, d MMM yyyy HH:mm:ss Z	Sa., 5 Dez 2026 15:04:05 -0330	Mo., 4 Jan 2027 00:08:07 +0100	Su., 7 Jun 2026 12:00:00 +0545	Fr., 1 Jan 2027 00:00:00 +0000
 ksh	h:mm a	3:04 n.M.	12:08 v.M.	12:00 n.M.	12:00 v.M.
 ksh	EEEE, MMMM d, y 'at' h:mm a zzzz	Samsdaach, Dezämber 5, 2026 at 3:04 n.M. GMT-03:30	Mohndaach, Jannewa 4, 2027 at 12:08 v.M. GMT+01:00	Sunndaach, Juuni 7, 2026 at 12:00 n.M. GMT+05:45	Friidaach, Jannewa 1, 2027 at 12:00 v.M. GMT+00:00
@@ -736,6 +768,7 @@ ku	c cc ccc cccc ccccc cccccc ccccccc	6 6 şem şemî Ş şm şem	1 1 dşm duşe
 ku	a aa aaa aaaa aaaaa aaaaaa	PN PN PN PN pn PN	BN BN BN BN bn BN	PN PN PN PN pn PN	BN BN BN BN bn BN
 ku	b bb bbb bbbb bbbbb bbbbbb	PN PN PN PN pn PN	BN BN BN BN bn BN	PN PN PN PN pn PN	BN BN BN BN bn BN
 ku	B BB BBB BBBB BBBBB BBBBBB	PN PN PN PN pn PN	BN BN BN BN bn BN	PN PN PN PN pn PN	BN BN BN BN bn BN
+ku	V VV VVV VVVV	unk Custom Bajarê Nenas GMT-03:30	unk Custom Bajarê Nenas GMT+01:00	unk Custom Bajarê Nenas GMT+05:45	unk Custom Bajarê Nenas GMT+00:00
 ku	EEE, d MMM yyyy HH:mm:ss Z	şem, 5 brf 2026 15:04:05 -0330	dşm, 4 rbn 2027 00:08:07 +0100	yşm, 7 hzr 2026 12:00:00 +0545	înî, 1 rbn 2027 00:00:00 +0000
 ku	h:mm a	3:04 PN	12:08 BN	12:00 PN	12:00 BN
 ku	EEEE, MMMM d, y 'at' h:mm a zzzz	şemî, berfanbar 5, 2026 at 3:04 PN GMT-03:30	duşem, rêbendan 4, 2027 at 12:08 BN GMT+01:00	yekşem, hezîran 7, 2026 at 12:00 PN GMT+05:45	înî, rêbendan 1, 2027 at 12:00 BN GMT+00:00
@@ -756,6 +789,7 @@ lt	B BB BBB BBBB BBBBB BBBBBB	popietė popietė popietė popietė popietė popie
 lt	z zz zzz zzzz zzzzz	GMT−3:30 GMT−3:30 GMT−3:30 GMT−03:30 GMT−03:30	GMT+1 GMT+1 GMT+1 GMT+01:00 GMT+01:00	GMT+5:45 GMT+5:45 GMT+5:45 GMT+05:45 GMT+05:45	GMT+0 GMT+0 GMT+0 GMT+00:00 GMT+00:00
 lt	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT−03:30 -03:30 GMT−03:30	+0100 +0100 +0100 GMT+01:00 +01:00 GMT+01:00	+0545 +0545 +0545 GMT+05:45 +05:45 GMT+05:45	+0000 +0000 +0000 GMT+00:00 Z GMT+00:00
 lt	O OOOO v vvvv	GMT−3:30 GMT−03:30 GMT−3:30 GMT−03:30	GMT+1 GMT+01:00 GMT+1 GMT+01:00	GMT+5:45 GMT+05:45 GMT+5:45 GMT+05:45	GMT+0 GMT+00:00 GMT+0 GMT+00:00
+lt	V VV VVV VVVV	unk Custom nežinomas miestas GMT−03:30	unk Custom nežinomas miestas GMT+01:00	unk Custom nežinomas miestas GMT+05:45	unk Custom nežinomas miestas GMT+00:00
 lt	EEE, d MMM yyyy HH:mm:ss Z	št, 5 gruod. 2026 15:04:05 -0330	pr, 4 saus. 2027 00:08:07 +0100	sk, 7 birž. 2026 12:00:00 +0545	pn, 1 saus. 2027 00:00:00 +0000
 lt	h:mm a	3:04 popiet	12:08 priešpiet	12:00 popiet	12:00 priešpiet
 lt	EEEE, MMMM d, y 'at' h:mm a zzzz	šeštadienis, gruodžio 5, 2026 at 3:04 popiet GMT−03:30	pirmadienis, sausio 4, 2027 at 12:08 priešpiet GMT+01:00	sekmadienis, birželio 7, 2026 at 12:00 popiet GMT+05:45	penktadienis, sausio 1, 2027 at 12:00 priešpiet GMT+00:00
@@ -772,6 +806,7 @@ mn	c cc ccc cccc ccccc cccccc ccccccc	6 6 Бя Бямба Бя Бя Бя	1 1 Д�
 mn	a aa aaa aaaa aaaaa aaaaaa	ү.х. ү.х. ү.х. ү.х. ү.х. ү.х.	ү.ө. ү.ө. ү.ө. ү.ө. ү.ө. ү.ө.	ү.х. ү.х. ү.х. ү.х. ү.х. ү.х.	ү.ө. ү.ө. ү.ө. ү.ө. ү.ө. ү.ө.
 mn	b bb bbb bbbb bbbbb bbbbbb	ү.х. ү.х. ү.х. ү.х. ү.х. ү.х.	ү.ө. ү.ө. ү.ө. ү.ө. ү.ө. ү.ө.	үд дунд үд дунд үд дунд үд дунд үд дунд үд дунд	ү.ө. ү.ө. ү.ө. ү.ө. ү.ө. ү.ө.
 mn	B BB BBB BBBB BBBBB BBBBBB	өдөр өдөр өдөр өдөр өдөр өдөр	шөнө шөнө шөнө шөнө шөнө шөнө	үд дунд үд дунд үд дунд үд дунд үд дунд үд дунд	шөнө шөнө шөнө шөнө шөнө шөнө
+mn	V VV VVV VVVV	unk Custom Үл мэдэгдэх хот GMT-03:30	unk Custom Үл мэдэгдэх хот GMT+01:00	unk Custom Үл мэдэгдэх хот GMT+05:45	unk Custom Үл мэдэгдэх хот GMT+00:00
 mn	EEE, d MMM yyyy HH:mm:ss Z	Бя, 5 12-р сар 2026 15:04:05 -0330	Да, 4 1-р сар 2027 00:08:07 +0100	Ня, 7 6-р сар 2026 12:00:00 +0545	Ба, 1 1-р сар 2027 00:00:00 +0000
 mn	h:mm a	3:04 ү.х.	12:08 ү.ө.	12:00 ү.х.	12:00 ү.ө.
 mn	EEEE, MMMM d, y 'at' h:mm a zzzz	бямба, арван хоёрдугаар сар 5, 2026 at 3:04 ү.х. GMT-03:30	даваа, нэгдүгээр сар 4, 2027 at 12:08 ү.ө. GMT+01:00	ням, зургаадугаар сар 7, 2026 at 12:00 ү.х. GMT+05:45	баасан, нэгдүгээр сар 1, 2027 at 12:00 ү.ө. GMT+00:00
@@ -802,6 +837,7 @@ mr	A AAAAAAAAAAAA	५४२४५६७८ ००५४२४५६७८	४८
 mr	z zz zzz zzzz zzzzz	[GMT]-३:३० [GMT]-३:३० [GMT]-३:३० [GMT]-०३:३० [GMT]-०३:३०	[GMT]+१ [GMT]+१ [GMT]+१ [GMT]+०१:०० [GMT]+०१:००	[GMT]+५:४५ [GMT]+५:४५ [GMT]+५:४५ [GMT]+०५:४५ [GMT]+०५:४५	[GMT]+० [GMT]+० [GMT]+० [GMT]+००:०० [GMT]+००:००
 mr	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 [GMT]-०३:३० -03:30 [GMT]-०३:३०	+0100 +0100 +0100 [GMT]+०१:०० +01:00 [GMT]+०१:००	+0545 +0545 +0545 [GMT]+०५:४५ +05:45 [GMT]+०५:४५	+0000 +0000 +0000 [GMT]+००:०० Z [GMT]+००:००
 mr	O OOOO v vvvv	[GMT]-३:३० [GMT]-०३:३० [GMT]-३:३० [GMT]-०३:३०	[GMT]+१ [GMT]+०१:०० [GMT]+१ [GMT]+०१:००	[GMT]+५:४५ [GMT]+०५:४५ [GMT]+५:४५ [GMT]+०५:४५	[GMT]+० [GMT]+००:०० [GMT]+० [GMT]+००:००
+mr	V VV VVV VVVV	unk Custom अज्ञात शहर [GMT]-०३:३०	unk Custom अज्ञात शहर [GMT]+०१:००	unk Custom अज्ञात शहर [GMT]+०५:४५	unk Custom अज्ञात शहर [GMT]+००:००
 mr	l yl	 २०२६	 २०२७	 २०२६	 २०२७
 mr	yyyy-MM-dd	२०२६-१२-०५	२०२७-०१-०४	२०२६-०६-०७	२०२७-०१-०१
 mr	dd.MM.yyyy HH:mm	०५.१२.२०२६ १५:०४	०४.०१.२०२७ ००:०८	०७.०६.२०२६ १२:००	०१.०१.२०२७ ००:००
@@ -824,6 +860,7 @@ ms	c cc ccc cccc ccccc cccccc ccccccc	6 6 Sab Sabtu S Sa Sab	1 1 Isn Isnin I Is 
 ms	a aa aaa aaaa aaaaa aaaaaa	PTG PTG PTG PTG PTG PTG	PG PG PG PG PG PG	PTG PTG PTG PTG PTG PTG	PG PG PG PG PG PG
 ms	b bb bbb bbbb bbbbb bbbbbb	PTG PTG PTG PTG PTG PTG	PG PG PG PG PG PG	PTG PTG PTG PTG PTG PTG	PG PG PG PG PG PG
 ms	B BB BBB BBBB BBBBB BBBBBB	petang petang petang petang petang petang	pagi pagi pagi tengah malam pagi tengah malam	tengah hari tengah hari tengah hari tengah hari tengah hari tengah hari	pagi pagi pagi tengah malam pagi tengah malam
+ms	V VV VVV VVVV	unk Custom Bandar Tidak Diketahui GMT-03:30	unk Custom Bandar Tidak Diketahui GMT+01:00	unk Custom Bandar Tidak Diketahui GMT+05:45	unk Custom Bandar Tidak Diketahui GMT+00:00
 ms	EEE, d MMM yyyy HH:mm:ss Z	Sab, 5 Dis 2026 15:04:05 -0330	Isn, 4 Jan 2027 00:08:07 +0100	Ahd, 7 Jun 2026 12:00:00 +0545	Jum, 1 Jan 2027 00:00:00 +0000
 ms	h:mm a	3:04 PTG	12:08 PG	12:00 PTG	12:00 PG
 ms	EEEE, MMMM d, y 'at' h:mm a zzzz	Sabtu, Disember 5, 2026 at 3:04 PTG GMT-03:30	Isnin, Januari 4, 2027 at 12:08 PG GMT+01:00	Ahad, Jun 7, 2026 at 12:00 PTG GMT+05:45	Jumaat, Januari 1, 2027 at 12:00 PG GMT+00:00
@@ -854,6 +891,7 @@ my	A AAAAAAAAAAAA	၅၄၂၄၅၆၇၈ ၀၀၅၄၂၄၅၆၇၈	၄၈
 my	z zz zzz zzzz zzzzz	GMT-၃:၃၀ GMT-၃:၃၀ GMT-၃:၃၀ GMT-၀၃:၃၀ GMT-၀၃:၃၀	GMT+၁ GMT+၁ GMT+၁ GMT+၀၁:၀၀ GMT+၀၁:၀၀	GMT+၅:၄၅ GMT+၅:၄၅ GMT+၅:၄၅ GMT+၀၅:၄၅ GMT+၀၅:၄၅	GMT+၀ GMT+၀ GMT+၀ GMT+၀၀:၀၀ GMT+၀၀:၀၀
 my	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-၀၃:၃၀ -03:30 GMT-၀၃:၃၀	+0100 +0100 +0100 GMT+၀၁:၀၀ +01:00 GMT+၀၁:၀၀	+0545 +0545 +0545 GMT+၀၅:၄၅ +05:45 GMT+၀၅:၄၅	+0000 +0000 +0000 GMT+၀၀:၀၀ Z GMT+၀၀:၀၀
 my	O OOOO v vvvv	GMT-၃:၃၀ GMT-၀၃:၃၀ GMT-၃:၃၀ GMT-၀၃:၃၀	GMT+၁ GMT+၀၁:၀၀ GMT+၁ GMT+၀၁:၀၀	GMT+၅:၄၅ GMT+၀၅:၄၅ GMT+၅:၄၅ GMT+၀၅:၄၅	GMT+၀ GMT+၀၀:၀၀ GMT+၀ GMT+၀၀:၀၀
+my	V VV VVV VVVV	unk Custom အမည်မသိသောမြို့ GMT-၀၃:၃၀	unk Custom အမည်မသိသောမြို့ GMT+၀၁:၀၀	unk Custom အမည်မသိသောမြို့ GMT+၀၅:၄၅	unk Custom အမည်မသိသောမြို့ GMT+၀၀:၀၀
 my	l yl	 ၂၀၂၆	 ၂၀၂၇	 ၂၀၂၆	 ၂၀၂၇
 my	yyyy-MM-dd	၂၀၂၆-၁၂-၀၅	၂၀၂၇-၀၁-၀၄	၂၀၂၆-၀၆-၀၇	၂၀၂၇-၀၁-၀၁
 my	dd.MM.yyyy HH:mm	၀၅.၁၂.၂၀၂၆ ၁၅:၀၄	၀၄.၀၁.၂၀၂၇ ၀၀:၀၈	၀၇.၀၆.၂၀၂၆ ၁၂:၀၀	၀၁.၀၁.၂၀၂၇ ၀၀:၀၀
@@ -877,6 +915,7 @@ nb	c cc ccc cccc ccccc cccccc ccccccc	6 6 lør. lørdag L lø. lør.	1 1 man. ma
 nb	a aa aaa aaaa aaaaa aaaaaa	p.m. p.m. p.m. p.m. p p.m.	a.m. a.m. a.m. a.m. a a.m.	p.m. p.m. p.m. p.m. p p.m.	a.m. a.m. a.m. a.m. a a.m.
 nb	b bb bbb bbbb bbbbb bbbbbb	p.m. p.m. p.m. p.m. p p.m.	a.m. a.m. a.m. a.m. a a.m.	p.m. p.m. p.m. p.m. p p.m.	a.m. a.m. a.m. a.m. a a.m.
 nb	B BB BBB BBBB BBBBB BBBBBB	etterm. etterm. etterm. på ettermiddagen em. på ettermiddagen	natt natt natt på natten nt. på natten	etterm. etterm. etterm. på ettermiddagen em. på ettermiddagen	natt natt natt på natten nt. på natten
+nb	V VV VVV VVVV	unk Custom ukjent by GMT-03:30	unk Custom ukjent by GMT+01:00	unk Custom ukjent by GMT+05:45	unk Custom ukjent by GMT+00:00
 nb	EEE, d MMM yyyy HH:mm:ss Z	lør., 5 des. 2026 15:04:05 -0330	man., 4 jan. 2027 00:08:07 +0100	søn., 7 juni 2026 12:00:00 +0545	fre., 1 jan. 2027 00:00:00 +0000
 nb	h:mm a	3:04 p.m.	12:08 a.m.	12:00 p.m.	12:00 a.m.
 nb	EEEE, MMMM d, y 'at' h:mm a zzzz	lørdag, desember 5, 2026 at 3:04 p.m. GMT-03:30	mandag, januar 4, 2027 at 12:08 a.m. GMT+01:00	søndag, juni 7, 2026 at 12:00 p.m. GMT+05:45	fredag, januar 1, 2027 at 12:00 a.m. GMT+00:00
@@ -894,6 +933,7 @@ nl	c cc ccc cccc ccccc cccccc ccccccc	6 6 za zaterdag Z za za	1 1 ma maandag M m
 nl	a aa aaa aaaa aaaaa aaaaaa	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.
 nl	b bb bbb bbbb bbbbb bbbbbb	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.
 nl	B BB BBB BBBB BBBBB BBBBBB	’s middags ’s middags ’s middags ’s middags ’s middags ’s middags	’s nachts ’s nachts ’s nachts ’s nachts ’s nachts ’s nachts	’s middags ’s middags ’s middags ’s middags ’s middags ’s middags	’s nachts ’s nachts ’s nachts ’s nachts ’s nachts ’s nachts
+nl	V VV VVV VVVV	unk Custom onbekende stad GMT-03:30	unk Custom onbekende stad GMT+01:00	unk Custom onbekende stad GMT+05:45	unk Custom onbekende stad GMT+00:00
 nl	EEE, d MMM yyyy HH:mm:ss Z	za, 5 dec 2026 15:04:05 -0330	ma, 4 jan 2027 00:08:07 +0100	zo, 7 jun 2026 12:00:00 +0545	vr, 1 jan 2027 00:00:00 +0000
 nl	h:mm a	3:04 p.m.	12:08 a.m.	12:00 p.m.	12:00 a.m.
 nl	EEEE, MMMM d, y 'at' h:mm a zzzz	zaterdag, december 5, 2026 at 3:04 p.m. GMT-03:30	maandag, januari 4, 2027 at 12:08 a.m. GMT+01:00	zondag, juni 7, 2026 at 12:00 p.m. GMT+05:45	vrijdag, januari 1, 2027 at 12:00 a.m. GMT+00:00
@@ -907,6 +947,7 @@ pa	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	ਸ਼ਨੀ ਸ਼ਨੀ ਸ਼ਨੀ ਸ
 pa	e ee eee eeee eeeee eeeeee eeeeeee	7 07 ਸ਼ਨੀ ਸ਼ਨੀਵਾਰ ਸ਼ ਸ਼ਨੀ ਸ਼ਨੀ	2 02 ਸੋਮ ਸੋਮਵਾਰ ਸੋ ਸੋਮ ਸੋਮ	1 01 ਐਤ ਐਤਵਾਰ ਐ ਐਤ ਐਤ	6 06 ਸ਼ੁੱਕਰ ਸ਼ੁੱਕਰਵਾਰ ਸ਼ੁੱ ਸ਼ੁੱਕ ਸ਼ੁੱਕਰ
 pa	c cc ccc cccc ccccc cccccc ccccccc	7 7 ਸ਼ਨੀ ਸ਼ਨੀਵਾਰ ਸ਼ ਸ਼ਨੀ ਸ਼ਨੀ	2 2 ਸੋਮ ਸੋਮਵਾਰ ਸੋ ਸੋਮ ਸੋਮ	1 1 ਐਤ ਐਤਵਾਰ ਐ ਐਤ ਐਤ	6 6 ਸ਼ੁੱਕਰ ਸ਼ੁੱਕਰਵਾਰ ਸ਼ੁੱ ਸ਼ੁੱਕ ਸ਼ੁੱਕਰ
 pa	B BB BBB BBBB BBBBB BBBBBB	ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ	ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ	ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ ਦੁਪਹਿਰੇ	ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ ਰਾਤੀਂ
+pa	V VV VVV VVVV	unk Custom ਅਣਪਛਾਤਾ ਸ਼ਹਿਰ GMT-03:30	unk Custom ਅਣਪਛਾਤਾ ਸ਼ਹਿਰ GMT+01:00	unk Custom ਅਣਪਛਾਤਾ ਸ਼ਹਿਰ GMT+05:45	unk Custom ਅਣਪਛਾਤਾ ਸ਼ਹਿਰ GMT+00:00
 pa	EEE, d MMM yyyy HH:mm:ss Z	ਸ਼ਨੀ, 5 ਦਸੰ 2026 15:04:05 -0330	ਸੋਮ, 4 ਜਨ 2027 00:08:07 +0100	ਐਤ, 7 ਜੂਨ 2026 12:00:00 +0545	ਸ਼ੁੱਕਰ, 1 ਜਨ 2027 00:00:00 +0000
 pa	EEEE, MMMM d, y 'at' h:mm a zzzz	ਸ਼ਨੀਵਾਰ, ਦਸੰਬਰ 5, 2026 at 3:04 PM GMT-03:30	ਸੋਮਵਾਰ, ਜਨਵਰੀ 4, 2027 at 12:08 AM GMT+01:00	ਐਤਵਾਰ, ਜੂਨ 7, 2026 at 12:00 PM GMT+05:45	ਸ਼ੁੱਕਰਵਾਰ, ਜਨਵਰੀ 1, 2027 at 12:00 AM GMT+00:00
 pa	QQQ yyyy, 'week' w 'of' Y	ਤਿਮਾਹੀ4 2026, week 49 of 2026	ਤਿਮਾਹੀ1 2027, week 2 of 2027	ਤਿਮਾਹੀ2 2026, week 24 of 2026	ਤਿਮਾਹੀ1 2027, week 1 of 2027
@@ -934,6 +975,7 @@ pa-Arab	A AAAAAAAAAAAA	۵۴۲۴۵۶۷۸ ۰۰۵۴۲۴۵۶۷۸	۴۸۷۰۰۹ ۰۰۰
 pa-Arab	z zz zzz zzzz zzzzz	GMT-۳:۳۰ GMT-۳:۳۰ GMT-۳:۳۰ GMT-۰۳:۳۰ GMT-۰۳:۳۰	GMT+۱ GMT+۱ GMT+۱ GMT+۰۱:۰۰ GMT+۰۱:۰۰	GMT+۵:۴۵ GMT+۵:۴۵ GMT+۵:۴۵ GMT+۰۵:۴۵ GMT+۰۵:۴۵	GMT+۰ GMT+۰ GMT+۰ GMT+۰۰:۰۰ GMT+۰۰:۰۰
 pa-Arab	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-۰۳:۳۰ -03:30 GMT-۰۳:۳۰	+0100 +0100 +0100 GMT+۰۱:۰۰ +01:00 GMT+۰۱:۰۰	+0545 +0545 +0545 GMT+۰۵:۴۵ +05:45 GMT+۰۵:۴۵	+0000 +0000 +0000 GMT+۰۰:۰۰ Z GMT+۰۰:۰۰
 pa-Arab	O OOOO v vvvv	GMT-۳:۳۰ GMT-۰۳:۳۰ GMT-۳:۳۰ GMT-۰۳:۳۰	GMT+۱ GMT+۰۱:۰۰ GMT+۱ GMT+۰۱:۰۰	GMT+۵:۴۵ GMT+۰۵:۴۵ GMT+۵:۴۵ GMT+۰۵:۴۵	GMT+۰ GMT+۰۰:۰۰ GMT+۰ GMT+۰۰:۰۰
+pa-Arab	V VV VVV VVVV	unk Custom Unknown GMT-۰۳:۳۰	unk Custom Unknown GMT+۰۱:۰۰	unk Custom Unknown GMT+۰۵:۴۵	unk Custom Unknown GMT+۰۰:۰۰
 pa-Arab	l yl	 ۲۰۲۶	 ۲۰۲۷	 ۲۰۲۶	 ۲۰۲۷
 pa-Arab	yyyy-MM-dd	۲۰۲۶-۱۲-۰۵	۲۰۲۷-۰۱-۰۴	۲۰۲۶-۰۶-۰۷	۲۰۲۷-۰۱-۰۱
 pa-Arab	dd.MM.yyyy HH:mm	۰۵.۱۲.۲۰۲۶ ۱۵:۰۴	۰۴.۰۱.۲۰۲۷ ۰۰:۰۸	۰۷.۰۶.۲۰۲۶ ۱۲:۰۰	۰۱.۰۱.۲۰۲۷ ۰۰:۰۰
@@ -957,6 +999,7 @@ pl	c cc ccc cccc ccccc cccccc ccccccc	6 6 sob. sobota S sob sob.	1 1 pon. ponied
 pl	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
 pl	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p PM	AM AM AM AM a AM	w południe w południe w południe w południe w poł. w południe	AM AM AM AM a AM
 pl	B BB BBB BBBB BBBBB BBBBBB	po południu po południu po południu po południu po poł. po południu	w nocy w nocy w nocy w nocy w nocy w nocy	w południe w południe w południe w południe w poł. w południe	w nocy w nocy w nocy w nocy w nocy w nocy
+pl	V VV VVV VVVV	unk Custom Nieznane miasto GMT-03:30	unk Custom Nieznane miasto GMT+01:00	unk Custom Nieznane miasto GMT+05:45	unk Custom Nieznane miasto GMT+00:00
 pl	EEE, d MMM yyyy HH:mm:ss Z	sob., 5 gru 2026 15:04:05 -0330	pon., 4 sty 2027 00:08:07 +0100	niedz., 7 cze 2026 12:00:00 +0545	pt., 1 sty 2027 00:00:00 +0000
 pl	EEEE, MMMM d, y 'at' h:mm a zzzz	sobota, grudnia 5, 2026 at 3:04 PM GMT-03:30	poniedziałek, stycznia 4, 2027 at 12:08 AM GMT+01:00	niedziela, czerwca 7, 2026 at 12:00 PM GMT+05:45	piątek, stycznia 1, 2027 at 12:00 AM GMT+00:00
 pl	QQQ yyyy, 'week' w 'of' Y	IV kw. 2026, week 49 of 2026	I kw. 2027, week 1 of 2027	II kw. 2026, week 23 of 2026	I kw. 2027, week 53 of 2026
@@ -973,6 +1016,7 @@ pt	B BB BBB BBBB BBBBB BBBBBB	da tarde da tarde da tarde da tarde da tarde da ta
 pt	z zz zzz zzzz zzzzz	-3:30 GMT -3:30 GMT -3:30 GMT -03:30 GMT -03:30 GMT	+1 GMT +1 GMT +1 GMT +01:00 GMT +01:00 GMT	+5:45 GMT +5:45 GMT +5:45 GMT +05:45 GMT +05:45 GMT	+0 GMT +0 GMT +0 GMT +00:00 GMT +00:00 GMT
 pt	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 -03:30 GMT -03:30 -03:30 GMT	+0100 +0100 +0100 +01:00 GMT +01:00 +01:00 GMT	+0545 +0545 +0545 +05:45 GMT +05:45 +05:45 GMT	+0000 +0000 +0000 +00:00 GMT Z +00:00 GMT
 pt	O OOOO v vvvv	-3:30 GMT -03:30 GMT -3:30 GMT -03:30 GMT	+1 GMT +01:00 GMT +1 GMT +01:00 GMT	+5:45 GMT +05:45 GMT +5:45 GMT +05:45 GMT	+0 GMT +00:00 GMT +0 GMT +00:00 GMT
+pt	V VV VVV VVVV	unk Custom Cidade desconhecida -03:30 GMT	unk Custom Cidade desconhecida +01:00 GMT	unk Custom Cidade desconhecida +05:45 GMT	unk Custom Cidade desconhecida +00:00 GMT
 pt	EEE, d MMM yyyy HH:mm:ss Z	sáb., 5 dez. 2026 15:04:05 -0330	seg., 4 jan. 2027 00:08:07 +0100	dom., 7 jun. 2026 12:00:00 +0545	sex., 1 jan. 2027 00:00:00 +0000
 pt	EEEE, MMMM d, y 'at' h:mm a zzzz	sábado, dezembro 5, 2026 at 3:04 PM -03:30 GMT	segunda-feira, janeiro 4, 2027 at 12:08 AM +01:00 GMT	domingo, junho 7, 2026 at 12:00 PM +05:45 GMT	sexta-feira, janeiro 1, 2027 at 12:00 AM +00:00 GMT
 pt	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 49 of 2026	T1 2027, week 2 of 2027	T2 2026, week 24 of 2026	T1 2027, week 1 of 2027
@@ -986,6 +1030,7 @@ pt-PT	c cc ccc cccc ccccc cccccc ccccccc	7 7 sábado sábado S sáb. sábado	2 2
 pt-PT	a aa aaa aaaa aaaaa aaaaaa	p.m. p.m. p.m. da tarde p.m. p.m.	a.m. a.m. a.m. da manhã a.m. a.m.	p.m. p.m. p.m. da tarde p.m. p.m.	a.m. a.m. a.m. da manhã a.m. a.m.
 pt-PT	b bb bbb bbbb bbbbb bbbbbb	p.m. p.m. p.m. da tarde p.m. p.m.	a.m. a.m. a.m. da manhã a.m. a.m.	meio-dia meio-dia meio-dia meio-dia meio-dia meio-dia	a.m. a.m. a.m. da manhã a.m. a.m.
 pt-PT	B BB BBB BBBB BBBBB BBBBBB	da tarde da tarde da tarde da tarde tarde da tarde	da madrugada da madrugada da madrugada da madrugada madrugada da madrugada	meio-dia meio-dia meio-dia meio-dia meio-dia meio-dia	da madrugada da madrugada da madrugada da madrugada madrugada da madrugada
+pt-PT	V VV VVV VVVV	unk Custom Localização desconhecida -03:30 GMT	unk Custom Localização desconhecida +01:00 GMT	unk Custom Localização desconhecida +05:45 GMT	unk Custom Localização desconhecida +00:00 GMT
 pt-PT	EEE, d MMM yyyy HH:mm:ss Z	sábado, 5 dez. 2026 15:04:05 -0330	segunda, 4 jan. 2027 00:08:07 +0100	domingo, 7 jun. 2026 12:00:00 +0545	sexta, 1 jan. 2027 00:00:00 +0000
 pt-PT	h:mm a	3:04 p.m.	12:08 a.m.	12:00 p.m.	12:00 a.m.
 pt-PT	EEEE, MMMM d, y 'at' h:mm a zzzz	sábado, dezembro 5, 2026 at 3:04 p.m. -03:30 GMT	segunda-feira, janeiro 4, 2027 at 12:08 a.m. +01:00 GMT	domingo, junho 7, 2026 at 12:00 p.m. +05:45 GMT	sexta-feira, janeiro 1, 2027 at 12:00 a.m. +00:00 GMT
@@ -1002,6 +1047,7 @@ ro	c cc ccc cccc ccccc cccccc ccccccc	6 6 sâm. sâmbătă S sâ. sâm.	1 1 lun.
 ro	a aa aaa aaaa aaaaa aaaaaa	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.
 ro	b bb bbb bbbb bbbbb bbbbbb	p.m. p.m. p.m. p.m. p.m. p.m.	a.m. a.m. a.m. a.m. a.m. a.m.	amiază amiază amiază la amiază amiază la amiază	a.m. a.m. a.m. a.m. a.m. a.m.
 ro	B BB BBB BBBB BBBBB BBBBBB	după-amiaza după-amiaza după-amiaza după-amiaza după-amiaza după-amiaza	noaptea noaptea noaptea noaptea noaptea noaptea	amiază amiază amiază la amiază amiază la amiază	noaptea noaptea noaptea noaptea noaptea noaptea
+ro	V VV VVV VVVV	unk Custom Oraș necunoscut GMT-03:30	unk Custom Oraș necunoscut GMT+01:00	unk Custom Oraș necunoscut GMT+05:45	unk Custom Oraș necunoscut GMT+00:00
 ro	EEE, d MMM yyyy HH:mm:ss Z	sâm., 5 dec. 2026 15:04:05 -0330	lun., 4 ian. 2027 00:08:07 +0100	dum., 7 iun. 2026 12:00:00 +0545	vin., 1 ian. 2027 00:00:00 +0000
 ro	h:mm a	3:04 p.m.	12:08 a.m.	12:00 p.m.	12:00 a.m.
 ro	EEEE, MMMM d, y 'at' h:mm a zzzz	sâmbătă, decembrie 5, 2026 at 3:04 p.m. GMT-03:30	luni, ianuarie 4, 2027 at 12:08 a.m. GMT+01:00	duminică, iunie 7, 2026 at 12:00 p.m. GMT+05:45	vineri, ianuarie 1, 2027 at 12:00 a.m. GMT+00:00
@@ -1018,6 +1064,7 @@ ru	e ee eee eeee eeeee eeeeee eeeeeee	6 06 сб суббота С сб сб	1 01
 ru	c cc ccc cccc ccccc cccccc ccccccc	6 6 сб суббота С сб сб	1 1 пн понедельник П пн пн	7 7 вс воскресенье В вс вс	5 5 пт пятница П пт пт
 ru	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	полд. полд. полд. полдень полд. полдень	AM AM AM AM AM AM
 ru	B BB BBB BBBB BBBBB BBBBBB	дня дня дня дня дня дня	ночи ночи ночи ночи ночи ночи	полд. полд. полд. полдень полд. полдень	ночи ночи ночи ночи ночи ночи
+ru	V VV VVV VVVV	unk Custom Неизвестный город GMT-03:30	unk Custom Неизвестный город GMT+01:00	unk Custom Неизвестный город GMT+05:45	unk Custom Неизвестный город GMT+00:00
 ru	EEE, d MMM yyyy HH:mm:ss Z	сб, 5 дек. 2026 15:04:05 -0330	пн, 4 янв. 2027 00:08:07 +0100	вс, 7 июн. 2026 12:00:00 +0545	пт, 1 янв. 2027 00:00:00 +0000
 ru	EEEE, MMMM d, y 'at' h:mm a zzzz	суббота, декабря 5, 2026 at 3:04 PM GMT-03:30	понедельник, января 4, 2027 at 12:08 AM GMT+01:00	воскресенье, июня 7, 2026 at 12:00 PM GMT+05:45	пятница, января 1, 2027 at 12:00 AM GMT+00:00
 ru	QQQ yyyy, 'week' w 'of' Y	4-й кв. 2026, week 49 of 2026	1-й кв. 2027, week 1 of 2027	2-й кв. 2026, week 23 of 2026	1-й кв. 2027, week 53 of 2026
@@ -1034,6 +1081,7 @@ sc	c cc ccc cccc ccccc cccccc ccccccc	6 6 sàb sàbadu S sàb sàb	1 1 lun lunis
 sc	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM b. PM	AM AM AM AM m. AM	PM PM PM PM b. PM	AM AM AM AM m. AM
 sc	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM b. PM	AM AM AM AM m. AM	PM PM PM PM b. PM	AM AM AM AM m. AM
 sc	B BB BBB BBBB BBBBB BBBBBB	PM PM PM PM b. PM	AM AM AM AM m. AM	PM PM PM PM b. PM	AM AM AM AM m. AM
+sc	V VV VVV VVVV	unk Custom Tzitade disconnota GMT-03:30	unk Custom Tzitade disconnota GMT+01:00	unk Custom Tzitade disconnota GMT+05:45	unk Custom Tzitade disconnota GMT+00:00
 sc	EEE, d MMM yyyy HH:mm:ss Z	sàb, 5 nad 2026 15:04:05 -0330	lun, 4 ghe 2027 00:08:07 +0100	dom, 7 làm 2026 12:00:00 +0545	che, 1 ghe 2027 00:00:00 +0000
 sc	EEEE, MMMM d, y 'at' h:mm a zzzz	sàbadu, nadale 5, 2026 at 3:04 PM GMT-03:30	lunis, ghennàrgiu 4, 2027 at 12:08 AM GMT+01:00	domìniga, làmpadas 7, 2026 at 12:00 PM GMT+05:45	chenàbura, ghennàrgiu 1, 2027 at 12:00 AM GMT+00:00
 sc	QQQ yyyy, 'week' w 'of' Y	T4 2026, week 49 of 2026	T1 2027, week 1 of 2027	T2 2026, week 23 of 2026	T1 2027, week 53 of 2026
@@ -1048,6 +1096,7 @@ sr	e ee eee eeee eeeee eeeeee eeeeeee	6 06 суб субота с су суб	1 
 sr	c cc ccc cccc ccccc cccccc ccccccc	6 6 суб субота с су суб	1 1 пон понедељак п по пон	7 7 нед недеља н не нед	5 5 пет петак п пе пет
 sr	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	подне подне подне подне подне подне	AM AM AM AM AM AM
 sr	B BB BBB BBBB BBBBB BBBBBB	по подне по подне по подне по подне по подне по подне	ноћу ноћу ноћу ноћу ноћу ноћу	подне подне подне подне подне подне	ноћу ноћу ноћу ноћу ноћу ноћу
+sr	V VV VVV VVVV	unk Custom Непознат град GMT-03:30	unk Custom Непознат град GMT+01:00	unk Custom Непознат град GMT+05:45	unk Custom Непознат град GMT+00:00
 sr	EEE, d MMM yyyy HH:mm:ss Z	суб, 5 дец 2026 15:04:05 -0330	пон, 4 јан 2027 00:08:07 +0100	нед, 7 јун 2026 12:00:00 +0545	пет, 1 јан 2027 00:00:00 +0000
 sr	EEEE, MMMM d, y 'at' h:mm a zzzz	субота, децембар 5, 2026 at 3:04 PM GMT-03:30	понедељак, јануар 4, 2027 at 12:08 AM GMT+01:00	недеља, јун 7, 2026 at 12:00 PM GMT+05:45	петак, јануар 1, 2027 at 12:00 AM GMT+00:00
 sr	QQQ yyyy, 'week' w 'of' Y	4. кв. 2026, week 49 of 2026	1. кв. 2027, week 2 of 2027	2. кв. 2026, week 23 of 2026	1. кв. 2027, week 1 of 2027
@@ -1061,6 +1110,7 @@ sr-Latn	e ee eee eeee eeeee eeeeee eeeeeee	6 06 sub subota s su sub	1 01 pon pon
 sr-Latn	c cc ccc cccc ccccc cccccc ccccccc	6 6 sub subota s su sub	1 1 pon ponedeljak p po pon	7 7 ned nedelja n ne ned	5 5 pet petak p pe pet
 sr-Latn	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	podne podne podne podne podne podne	AM AM AM AM AM AM
 sr-Latn	B BB BBB BBBB BBBBB BBBBBB	po podne po podne po podne po podne po podne po podne	noću noću noću noću noću noću	podne podne podne podne podne podne	noću noću noću noću noću noću
+sr-Latn	V VV VVV VVVV	unk Custom Nepoznat grad GMT-03:30	unk Custom Nepoznat grad GMT+01:00	unk Custom Nepoznat grad GMT+05:45	unk Custom Nepoznat grad GMT+00:00
 sr-Latn	EEE, d MMM yyyy HH:mm:ss Z	sub, 5 dec 2026 15:04:05 -0330	pon, 4 jan 2027 00:08:07 +0100	ned, 7 jun 2026 12:00:00 +0545	pet, 1 jan 2027 00:00:00 +0000
 sr-Latn	EEEE, MMMM d, y 'at' h:mm a zzzz	subota, decembar 5, 2026 at 3:04 PM GMT-03:30	ponedeljak, januar 4, 2027 at 12:08 AM GMT+01:00	nedelja, jun 7, 2026 at 12:00 PM GMT+05:45	petak, januar 1, 2027 at 12:00 AM GMT+00:00
 sr-Latn	QQQ yyyy, 'week' w 'of' Y	4. kv. 2026, week 49 of 2026	1. kv. 2027, week 2 of 2027	2. kv. 2026, week 23 of 2026	1. kv. 2027, week 1 of 2027
@@ -1080,6 +1130,7 @@ sv	B BB BBB BBBB BBBBB BBBBBB	på efterm. på efterm. på efterm. på eftermidda
 sv	z zz zzz zzzz zzzzz	GMT−3:30 GMT−3:30 GMT−3:30 GMT−03:30 GMT−03:30	GMT+1 GMT+1 GMT+1 GMT+01:00 GMT+01:00	GMT+5:45 GMT+5:45 GMT+5:45 GMT+05:45 GMT+05:45	GMT+0 GMT+0 GMT+0 GMT+00:00 GMT+00:00
 sv	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT−03:30 -03:30 GMT−03:30	+0100 +0100 +0100 GMT+01:00 +01:00 GMT+01:00	+0545 +0545 +0545 GMT+05:45 +05:45 GMT+05:45	+0000 +0000 +0000 GMT+00:00 Z GMT+00:00
 sv	O OOOO v vvvv	GMT−3:30 GMT−03:30 GMT−3:30 GMT−03:30	GMT+1 GMT+01:00 GMT+1 GMT+01:00	GMT+5:45 GMT+05:45 GMT+5:45 GMT+05:45	GMT+0 GMT+00:00 GMT+0 GMT+00:00
+sv	V VV VVV VVVV	unk Custom okänd stad GMT−03:30	unk Custom okänd stad GMT+01:00	unk Custom okänd stad GMT+05:45	unk Custom okänd stad GMT+00:00
 sv	EEE, d MMM yyyy HH:mm:ss Z	lör, 5 dec. 2026 15:04:05 -0330	mån, 4 jan. 2027 00:08:07 +0100	sön, 7 juni 2026 12:00:00 +0545	fre, 1 jan. 2027 00:00:00 +0000
 sv	h:mm a	3:04 em	12:08 fm	12:00 em	12:00 fm
 sv	EEEE, MMMM d, y 'at' h:mm a zzzz	lördag, december 5, 2026 at 3:04 em GMT−03:30	måndag, januari 4, 2027 at 12:08 fm GMT+01:00	söndag, juni 7, 2026 at 12:00 em GMT+05:45	fredag, januari 1, 2027 at 12:00 fm GMT+00:00
@@ -1099,6 +1150,7 @@ sw	B BB BBB BBBB BBBBB BBBBBB	mchana mchana mchana mchana mchana mchana	usiku us
 sw	z zz zzz zzzz zzzzz	GMT -3:30 GMT -3:30 GMT -3:30 GMT -03:30 GMT -03:30	GMT +1 GMT +1 GMT +1 GMT +01:00 GMT +01:00	GMT +5:45 GMT +5:45 GMT +5:45 GMT +05:45 GMT +05:45	GMT +0 GMT +0 GMT +0 GMT +00:00 GMT +00:00
 sw	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT -03:30 -03:30 GMT -03:30	+0100 +0100 +0100 GMT +01:00 +01:00 GMT +01:00	+0545 +0545 +0545 GMT +05:45 +05:45 GMT +05:45	+0000 +0000 +0000 GMT +00:00 Z GMT +00:00
 sw	O OOOO v vvvv	GMT -3:30 GMT -03:30 GMT -3:30 GMT -03:30	GMT +1 GMT +01:00 GMT +1 GMT +01:00	GMT +5:45 GMT +05:45 GMT +5:45 GMT +05:45	GMT +0 GMT +00:00 GMT +0 GMT +00:00
+sw	V VV VVV VVVV	unk Custom Jiji Lisilojulikana GMT -03:30	unk Custom Jiji Lisilojulikana GMT +01:00	unk Custom Jiji Lisilojulikana GMT +05:45	unk Custom Jiji Lisilojulikana GMT +00:00
 sw	EEE, d MMM yyyy HH:mm:ss Z	Jumamosi, 5 Des 2026 15:04:05 -0330	Jumatatu, 4 Jan 2027 00:08:07 +0100	Jumapili, 7 Jun 2026 12:00:00 +0545	Ijumaa, 1 Jan 2027 00:00:00 +0000
 sw	EEEE, MMMM d, y 'at' h:mm a zzzz	Jumamosi, Desemba 5, 2026 at 3:04 PM GMT -03:30	Jumatatu, Januari 4, 2027 at 12:08 AM GMT +01:00	Jumapili, Juni 7, 2026 at 12:00 PM GMT +05:45	Ijumaa, Januari 1, 2027 at 12:00 AM GMT +00:00
 sw	QQQ yyyy, 'week' w 'of' Y	Robo ya 4 2026, week 49 of 2026	Robo ya 1 2027, week 2 of 2027	Robo ya 2 2026, week 23 of 2026	Robo ya 1 2027, week 1 of 2027
@@ -1112,6 +1164,7 @@ ta	e ee eee eeee eeeee eeeeee eeeeeee	7 07 சனி சனி ச ச சனி
 ta	c cc ccc cccc ccccc cccccc ccccccc	7 7 சனி சனி ச ச சனி	2 2 திங். திங்கள் தி தி திங்.	1 1 ஞாயி. ஞாயிறு ஞா ஞா ஞாயி.	6 6 வெள். வெள்ளி வெ வெ வெள்.
 ta	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM PM PM	AM AM AM AM AM AM	நண்பகல் நண்பகல் நண்பகல் நண்பகல் நண். நண்பகல்	AM AM AM AM AM AM
 ta	B BB BBB BBBB BBBBB BBBBBB	பிற்பகல் பிற்பகல் பிற்பகல் பிற்பகல் பிற். பிற்பகல்	இரவு இரவு இரவு இரவு இர. இரவு	நண்பகல் நண்பகல் நண்பகல் நண்பகல் நண். நண்பகல்	இரவு இரவு இரவு இரவு இர. இரவு
+ta	V VV VVV VVVV	unk Custom தெரியாத நகரம் GMT-03:30	unk Custom தெரியாத நகரம் GMT+01:00	unk Custom தெரியாத நகரம் GMT+05:45	unk Custom தெரியாத நகரம் GMT+00:00
 ta	EEE, d MMM yyyy HH:mm:ss Z	சனி, 5 டிச. 2026 15:04:05 -0330	திங்., 4 ஜன. 2027 00:08:07 +0100	ஞாயி., 7 ஜூன் 2026 12:00:00 +0545	வெள்., 1 ஜன. 2027 00:00:00 +0000
 ta	EEEE, MMMM d, y 'at' h:mm a zzzz	சனி, டிசம்பர் 5, 2026 at 3:04 PM GMT-03:30	திங்கள், ஜனவரி 4, 2027 at 12:08 AM GMT+01:00	ஞாயிறு, ஜூன் 7, 2026 at 12:00 PM GMT+05:45	வெள்ளி, ஜனவரி 1, 2027 at 12:00 AM GMT+00:00
 ta	QQQ yyyy, 'week' w 'of' Y	கா.4 2026, week 49 of 2026	கா.1 2027, week 2 of 2027	கா.2 2026, week 24 of 2026	கா.1 2027, week 1 of 2027
@@ -1124,6 +1177,7 @@ te	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	శని శని శని శనివ
 te	e ee eee eeee eeeee eeeeee eeeeeee	7 07 శని శనివారం శ శని శని	2 02 సోమ సోమవారం సో సోమ సోమ	1 01 ఆది ఆదివారం ఆ ఆది ఆది	6 06 శుక్ర శుక్రవారం శు శుక్ర శుక్ర
 te	c cc ccc cccc ccccc cccccc ccccccc	7 7 శని శనివారం శ శని శని	2 2 సోమ సోమవారం సో సోమ సోమ	1 1 ఆది ఆదివారం ఆ ఆది ఆది	6 6 శుక్ర శుక్రవారం శు శుక్ర శుక్ర
 te	B BB BBB BBBB BBBBB BBBBBB	మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం	రాత్రి రాత్రి రాత్రి రాత్రి రాత్రి రాత్రి	మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం మధ్యాహ్నం	రాత్రి రాత్రి రాత్రి రాత్రి రాత్రి రాత్రి
+te	V VV VVV VVVV	unk Custom తెలియని లొకేషన్ GMT-03:30	unk Custom తెలియని లొకేషన్ GMT+01:00	unk Custom తెలియని లొకేషన్ GMT+05:45	unk Custom తెలియని లొకేషన్ GMT+00:00
 te	EEE, d MMM yyyy HH:mm:ss Z	శని, 5 డిసెం 2026 15:04:05 -0330	సోమ, 4 జన 2027 00:08:07 +0100	ఆది, 7 జూన్ 2026 12:00:00 +0545	శుక్ర, 1 జన 2027 00:00:00 +0000
 te	EEEE, MMMM d, y 'at' h:mm a zzzz	శనివారం, డిసెంబర్ 5, 2026 at 3:04 PM GMT-03:30	సోమవారం, జనవరి 4, 2027 at 12:08 AM GMT+01:00	ఆదివారం, జూన్ 7, 2026 at 12:00 PM GMT+05:45	శుక్రవారం, జనవరి 1, 2027 at 12:00 AM GMT+00:00
 te	QQQ yyyy, 'week' w 'of' Y	త్రై4 2026, week 49 of 2026	త్రై1 2027, week 2 of 2027	త్రై2 2026, week 24 of 2026	త్రై1 2027, week 1 of 2027
@@ -1138,6 +1192,7 @@ th	c cc ccc cccc ccccc cccccc ccccccc	7 7 เสาร์ วันเสาร�
 th	a aa aaa aaaa aaaaa aaaaaa	PM PM PM หลังเที่ยง p PM	AM AM AM ก่อนเที่ยง a AM	PM PM PM หลังเที่ยง p PM	AM AM AM ก่อนเที่ยง a AM
 th	b bb bbb bbbb bbbbb bbbbbb	PM PM PM หลังเที่ยง p PM	AM AM AM ก่อนเที่ยง a AM	เที่ยง เที่ยง เที่ยง เที่ยง เที่ยง เที่ยง	AM AM AM ก่อนเที่ยง a AM
 th	B BB BBB BBBB BBBBB BBBBBB	บ่าย บ่าย บ่าย บ่าย บ่าย บ่าย	กลางคืน กลางคืน กลางคืน กลางคืน กลางคืน กลางคืน	เที่ยง เที่ยง เที่ยง เที่ยง เที่ยง เที่ยง	กลางคืน กลางคืน กลางคืน กลางคืน กลางคืน กลางคืน
+th	V VV VVV VVVV	unk Custom ไม่ทราบชื่อเมือง GMT-03:30	unk Custom ไม่ทราบชื่อเมือง GMT+01:00	unk Custom ไม่ทราบชื่อเมือง GMT+05:45	unk Custom ไม่ทราบชื่อเมือง GMT+00:00
 th	EEE, d MMM yyyy HH:mm:ss Z	เสาร์, 5 ธ.ค. 2026 15:04:05 -0330	จันทร์, 4 ม.ค. 2027 00:08:07 +0100	อาทิตย์, 7 มิ.ย. 2026 12:00:00 +0545	ศุกร์, 1 ม.ค. 2027 00:00:00 +0000
 th	EEEE, MMMM d, y 'at' h:mm a zzzz	วันเสาร์, ธันวาคม 5, 2026 at 3:04 PM GMT-03:30	วันจันทร์, มกราคม 4, 2027 at 12:08 AM GMT+01:00	วันอาทิตย์, มิถุนายน 7, 2026 at 12:00 PM GMT+05:45	วันศุกร์, มกราคม 1, 2027 at 12:00 AM GMT+00:00
 th	QQQ yyyy, 'week' w 'of' Y	ไตรมาส 4 2026, week 49 of 2026	ไตรมาส 1 2027, week 2 of 2027	ไตรมาส 2 2026, week 24 of 2026	ไตรมาส 1 2027, week 1 of 2027
@@ -1153,6 +1208,7 @@ tr	c cc ccc cccc ccccc cccccc ccccccc	6 6 Cmt Cumartesi C Ct Cmt	1 1 Pzt Pazarte
 tr	a aa aaa aaaa aaaaa aaaaaa	ÖS ÖS ÖS ÖS ös ÖS	ÖÖ ÖÖ ÖÖ ÖÖ öö ÖÖ	ÖS ÖS ÖS ÖS ös ÖS	ÖÖ ÖÖ ÖÖ ÖÖ öö ÖÖ
 tr	b bb bbb bbbb bbbbb bbbbbb	ÖS ÖS ÖS ÖS ös ÖS	ÖÖ ÖÖ ÖÖ ÖÖ öö ÖÖ	öğle öğle öğle öğle ö öğle	ÖÖ ÖÖ ÖÖ ÖÖ öö ÖÖ
 tr	B BB BBB BBBB BBBBB BBBBBB	öğleden sonra öğleden sonra öğleden sonra öğleden sonra öğleden sonra öğleden sonra	gece gece gece gece gece gece	öğle öğle öğle öğle ö öğle	gece gece gece gece gece gece
+tr	V VV VVV VVVV	unk Custom Bilinmeyen Şehir GMT-03:30	unk Custom Bilinmeyen Şehir GMT+01:00	unk Custom Bilinmeyen Şehir GMT+05:45	unk Custom Bilinmeyen Şehir GMT+00:00
 tr	EEE, d MMM yyyy HH:mm:ss Z	Cmt, 5 Ara 2026 15:04:05 -0330	Pzt, 4 Oca 2027 00:08:07 +0100	Paz, 7 Haz 2026 12:00:00 +0545	Cum, 1 Oca 2027 00:00:00 +0000
 tr	h:mm a	3:04 ÖS	12:08 ÖÖ	12:00 ÖS	12:00 ÖÖ
 tr	EEEE, MMMM d, y 'at' h:mm a zzzz	Cumartesi, Aralık 5, 2026 at 3:04 ÖS GMT-03:30	Pazartesi, Ocak 4, 2027 at 12:08 ÖÖ GMT+01:00	Pazar, Haziran 7, 2026 at 12:00 ÖS GMT+05:45	Cuma, Ocak 1, 2027 at 12:00 ÖÖ GMT+00:00
@@ -1169,6 +1225,7 @@ uk	c cc ccc cccc ccccc cccccc ccccccc	6 6 сб субота С сб сб	1 1 п�
 uk	a aa aaa aaaa aaaaa aaaaaa	пп пп пп пп пп пп	дп дп дп дп дп дп	пп пп пп пп пп пп	дп дп дп дп дп дп
 uk	b bb bbb bbbb bbbbb bbbbbb	пп пп пп пп пп пп	дп дп дп дп дп дп	дня дня дня дня дня дня	дп дп дп дп дп дп
 uk	B BB BBB BBBB BBBBB BBBBBB	дня дня дня дня дня дня	ночі ночі ночі ночі ночі ночі	дня дня дня дня дня дня	ночі ночі ночі ночі ночі ночі
+uk	V VV VVV VVVV	unk Custom Невідоме місто GMT-03:30	unk Custom Невідоме місто GMT+01:00	unk Custom Невідоме місто GMT+05:45	unk Custom Невідоме місто GMT+00:00
 uk	EEE, d MMM yyyy HH:mm:ss Z	сб, 5 груд. 2026 15:04:05 -0330	пн, 4 січ. 2027 00:08:07 +0100	нд, 7 черв. 2026 12:00:00 +0545	пт, 1 січ. 2027 00:00:00 +0000
 uk	h:mm a	3:04 пп	12:08 дп	12:00 пп	12:00 дп
 uk	EEEE, MMMM d, y 'at' h:mm a zzzz	субота, грудня 5, 2026 at 3:04 пп GMT-03:30	понеділок, січня 4, 2027 at 12:08 дп GMT+01:00	неділя, червня 7, 2026 at 12:00 пп GMT+05:45	пʼятниця, січня 1, 2027 at 12:00 дп GMT+00:00
@@ -1187,6 +1244,7 @@ ur	B BB BBB BBBB BBBBB BBBBBB	دوپہر دوپہر دوپہر دوپہر میں
 ur	z zz zzz zzzz zzzzz	GMT -3:30 GMT -3:30 GMT -3:30 GMT -03:30 GMT -03:30	GMT +1 GMT +1 GMT +1 GMT +01:00 GMT +01:00	GMT +5:45 GMT +5:45 GMT +5:45 GMT +05:45 GMT +05:45	GMT +0 GMT +0 GMT +0 GMT +00:00 GMT +00:00
 ur	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT -03:30 -03:30 GMT -03:30	+0100 +0100 +0100 GMT +01:00 +01:00 GMT +01:00	+0545 +0545 +0545 GMT +05:45 +05:45 GMT +05:45	+0000 +0000 +0000 GMT +00:00 Z GMT +00:00
 ur	O OOOO v vvvv	GMT -3:30 GMT -03:30 GMT -3:30 GMT -03:30	GMT +1 GMT +01:00 GMT +1 GMT +01:00	GMT +5:45 GMT +05:45 GMT +5:45 GMT +05:45	GMT +0 GMT +00:00 GMT +0 GMT +00:00
+ur	V VV VVV VVVV	unk Custom نامعلوم شہر GMT -03:30	unk Custom نامعلوم شہر GMT +01:00	unk Custom نامعلوم شہر GMT +05:45	unk Custom نامعلوم شہر GMT +00:00
 ur	EEE, d MMM yyyy HH:mm:ss Z	ہفتہ, 5 دسمبر 2026 15:04:05 -0330	پیر, 4 جنوری 2027 00:08:07 +0100	اتوار, 7 جون 2026 12:00:00 +0545	جمعہ, 1 جنوری 2027 00:00:00 +0000
 ur	EEEE, MMMM d, y 'at' h:mm a zzzz	ہفتہ, دسمبر 5, 2026 at 3:04 PM GMT -03:30	پیر, جنوری 4, 2027 at 12:08 AM GMT +01:00	اتوار, جون 7, 2026 at 12:00 PM GMT +05:45	جمعہ, جنوری 1, 2027 at 12:00 AM GMT +00:00
 ur	QQQ yyyy, 'week' w 'of' Y	چوتهی سہ ماہی 2026, week 49 of 2026	پہلی سہ ماہی 2027, week 2 of 2027	دوسری سہ ماہی 2026, week 24 of 2026	پہلی سہ ماہی 2027, week 1 of 2027
@@ -1202,6 +1260,7 @@ uz	c cc ccc cccc ccccc cccccc ccccccc	6 6 Shan shanba S Sh Shan	1 1 Dush dushanb
 uz	a aa aaa aaaa aaaaa aaaaaa	TK TK TK TK TK TK	TO TO TO TO TO TO	TK TK TK TK TK TK	TO TO TO TO TO TO
 uz	b bb bbb bbbb bbbbb bbbbbb	TK TK TK TK TK TK	TO TO TO TO TO TO	tush payti tush payti tush payti tush payti tush payti tush payti	TO TO TO TO TO TO
 uz	B BB BBB BBBB BBBBB BBBBBB	kunduzi kunduzi kunduzi kunduzi kunduzi kunduzi	kechasi kechasi kechasi kechasi kechasi kechasi	tush payti tush payti tush payti tush payti tush payti tush payti	kechasi kechasi kechasi kechasi kechasi kechasi
+uz	V VV VVV VVVV	unk Custom noma’lum shahar GMT-03:30	unk Custom noma’lum shahar GMT+01:00	unk Custom noma’lum shahar GMT+05:45	unk Custom noma’lum shahar GMT+00:00
 uz	EEE, d MMM yyyy HH:mm:ss Z	Shan, 5 dek 2026 15:04:05 -0330	Dush, 4 yan 2027 00:08:07 +0100	Yak, 7 iyn 2026 12:00:00 +0545	Jum, 1 yan 2027 00:00:00 +0000
 uz	h:mm a	3:04 TK	12:08 TO	12:00 TK	12:00 TO
 uz	EEEE, MMMM d, y 'at' h:mm a zzzz	shanba, dekabr 5, 2026 at 3:04 TK GMT-03:30	dushanba, yanvar 4, 2027 at 12:08 TO GMT+01:00	yakshanba, iyun 7, 2026 at 12:00 TK GMT+05:45	juma, yanvar 1, 2027 at 12:00 TO GMT+00:00
@@ -1232,6 +1291,7 @@ uz-Arab	A AAAAAAAAAAAA	۵۴۲۴۵۶۷۸ ۰۰۵۴۲۴۵۶۷۸	۴۸۷۰۰۹ ۰۰۰
 uz-Arab	z zz zzz zzzz zzzzz	GMT-۳:۳۰ GMT-۳:۳۰ GMT-۳:۳۰ GMT-۰۳:۳۰ GMT-۰۳:۳۰	GMT+۱ GMT+۱ GMT+۱ GMT+۰۱:۰۰ GMT+۰۱:۰۰	GMT+۵:۴۵ GMT+۵:۴۵ GMT+۵:۴۵ GMT+۰۵:۴۵ GMT+۰۵:۴۵	GMT+۰ GMT+۰ GMT+۰ GMT+۰۰:۰۰ GMT+۰۰:۰۰
 uz-Arab	Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ	-0330 -0330 -0330 GMT-۰۳:۳۰ -03:30 GMT-۰۳:۳۰	+0100 +0100 +0100 GMT+۰۱:۰۰ +01:00 GMT+۰۱:۰۰	+0545 +0545 +0545 GMT+۰۵:۴۵ +05:45 GMT+۰۵:۴۵	+0000 +0000 +0000 GMT+۰۰:۰۰ Z GMT+۰۰:۰۰
 uz-Arab	O OOOO v vvvv	GMT-۳:۳۰ GMT-۰۳:۳۰ GMT-۳:۳۰ GMT-۰۳:۳۰	GMT+۱ GMT+۰۱:۰۰ GMT+۱ GMT+۰۱:۰۰	GMT+۵:۴۵ GMT+۰۵:۴۵ GMT+۵:۴۵ GMT+۰۵:۴۵	GMT+۰ GMT+۰۰:۰۰ GMT+۰ GMT+۰۰:۰۰
+uz-Arab	V VV VVV VVVV	unk Custom Unknown GMT-۰۳:۳۰	unk Custom Unknown GMT+۰۱:۰۰	unk Custom Unknown GMT+۰۵:۴۵	unk Custom Unknown GMT+۰۰:۰۰
 uz-Arab	l yl	 ۲۰۲۶	 ۲۰۲۷	 ۲۰۲۶	 ۲۰۲۷
 uz-Arab	yyyy-MM-dd	۲۰۲۶-۱۲-۰۵	۲۰۲۷-۰۱-۰۴	۲۰۲۶-۰۶-۰۷	۲۰۲۷-۰۱-۰۱
 uz-Arab	dd.MM.yyyy HH:mm	۰۵.۱۲.۲۰۲۶ ۱۵:۰۴	۰۴.۰۱.۲۰۲۷ ۰۰:۰۸	۰۷.۰۶.۲۰۲۶ ۱۲:۰۰	۰۱.۰۱.۲۰۲۷ ۰۰:۰۰
@@ -1253,6 +1313,7 @@ uz-Cyrl	c cc ccc cccc ccccc cccccc ccccccc	6 6 шан шанба Ш ша шан	
 uz-Cyrl	a aa aaa aaaa aaaaa aaaaaa	ТК ТК ТК ТК ТК ТК	ТО ТО ТО ТО ТО ТО	ТК ТК ТК ТК ТК ТК	ТО ТО ТО ТО ТО ТО
 uz-Cyrl	b bb bbb bbbb bbbbb bbbbbb	ТК ТК ТК ТК ТК ТК	ТО ТО ТО ТО ТО ТО	туш пайти туш пайти туш пайти туш пайти туш пайти туш пайти	ТО ТО ТО ТО ТО ТО
 uz-Cyrl	B BB BBB BBBB BBBBB BBBBBB	кундузи кундузи кундузи кундузи кундузи кундузи	кечаси кечаси кечаси кечаси кечаси кечаси	туш пайти туш пайти туш пайти туш пайти туш пайти туш пайти	кечаси кечаси кечаси кечаси кечаси кечаси
+uz-Cyrl	V VV VVV VVVV	unk Custom Номаълум GMT-03:30	unk Custom Номаълум GMT+01:00	unk Custom Номаълум GMT+05:45	unk Custom Номаълум GMT+00:00
 uz-Cyrl	EEE, d MMM yyyy HH:mm:ss Z	шан, 5 дек 2026 15:04:05 -0330	душ, 4 янв 2027 00:08:07 +0100	якш, 7 июн 2026 12:00:00 +0545	жум, 1 янв 2027 00:00:00 +0000
 uz-Cyrl	h:mm a	3:04 ТК	12:08 ТО	12:00 ТК	12:00 ТО
 uz-Cyrl	EEEE, MMMM d, y 'at' h:mm a zzzz	шанба, декабр 5, 2026 at 3:04 ТК GMT-03:30	душанба, январ 4, 2027 at 12:08 ТО GMT+01:00	якшанба, июн 7, 2026 at 12:00 ТК GMT+05:45	жума, январ 1, 2027 at 12:00 ТО GMT+00:00
@@ -1269,6 +1330,7 @@ vi	c cc ccc cccc ccccc cccccc ccccccc	6 6 Thứ 7 Thứ Bảy T7 T7 Thứ 7	1 1 
 vi	a aa aaa aaaa aaaaa aaaaaa	CH CH CH CH CH CH	SA SA SA SA SA SA	CH CH CH CH CH CH	SA SA SA SA SA SA
 vi	b bb bbb bbbb bbbbb bbbbbb	CH CH CH CH CH CH	SA SA SA SA SA SA	TR TR TR trưa tr trưa	SA SA SA SA SA SA
 vi	B BB BBB BBBB BBBBB BBBBBB	chiều chiều chiều chiều chiều chiều	đêm đêm đêm đêm đêm đêm	TR TR TR trưa tr trưa	đêm đêm đêm đêm đêm đêm
+vi	V VV VVV VVVV	unk Custom Vị trí không xác định GMT-03:30	unk Custom Vị trí không xác định GMT+01:00	unk Custom Vị trí không xác định GMT+05:45	unk Custom Vị trí không xác định GMT+00:00
 vi	EEE, d MMM yyyy HH:mm:ss Z	Thứ 7, 5 thg 12 2026 15:04:05 -0330	Thứ 2, 4 thg 1 2027 00:08:07 +0100	CN, 7 thg 6 2026 12:00:00 +0545	Thứ 6, 1 thg 1 2027 00:00:00 +0000
 vi	h:mm a	3:04 CH	12:08 SA	12:00 CH	12:00 SA
 vi	EEEE, MMMM d, y 'at' h:mm a zzzz	Thứ Bảy, tháng 12 5, 2026 at 3:04 CH GMT-03:30	Thứ Hai, tháng 1 4, 2027 at 12:08 SA GMT+01:00	Chủ Nhật, tháng 6 7, 2026 at 12:00 CH GMT+05:45	Thứ Sáu, tháng 1 1, 2027 at 12:00 SA GMT+00:00
@@ -1284,6 +1346,7 @@ yue	c cc ccc cccc ccccc cccccc ccccccc	7 7 星期六 星期六 六 六 星期六
 yue	a aa aaa aaaa aaaaa aaaaaa	下晝 下晝 下晝 下晝 下晝 下晝	上晝 上晝 上晝 上晝 上晝 上晝	下晝 下晝 下晝 下晝 下晝 下晝	上晝 上晝 上晝 上晝 上晝 上晝
 yue	b bb bbb bbbb bbbbb bbbbbb	下晝 下晝 下晝 下晝 下晝 下晝	上晝 上晝 上晝 上晝 上晝 上晝	下晝 下晝 下晝 下晝 下晝 下晝	上晝 上晝 上晝 上晝 上晝 上晝
 yue	B BB BBB BBBB BBBBB BBBBBB	下午 下午 下午 下午 下午 下午	凌晨 凌晨 凌晨 凌晨 凌晨 凌晨	中午 中午 中午 中午 中午 中午	凌晨 凌晨 凌晨 凌晨 凌晨 凌晨
+yue	V VV VVV VVVV	unk Custom 未知城市 GMT-03:30	unk Custom 未知城市 GMT+01:00	unk Custom 未知城市 GMT+05:45	unk Custom 未知城市 GMT+00:00
 yue	EEE, d MMM yyyy HH:mm:ss Z	星期六, 5 12月 2026 15:04:05 -0330	星期一, 4 1月 2027 00:08:07 +0100	星期日, 7 6月 2026 12:00:00 +0545	星期五, 1 1月 2027 00:00:00 +0000
 yue	h:mm a	3:04 下晝	12:08 上晝	12:00 下晝	12:00 上晝
 yue	EEEE, MMMM d, y 'at' h:mm a zzzz	星期六, 12月 5, 2026 at 3:04 下晝 GMT-03:30	星期一, 1月 4, 2027 at 12:08 上晝 GMT+01:00	星期日, 6月 7, 2026 at 12:00 下晝 GMT+05:45	星期五, 1月 1, 2027 at 12:00 上晝 GMT+00:00
@@ -1300,6 +1363,7 @@ zh	c cc ccc cccc ccccc cccccc ccccccc	6 6 周六 星期六 六 周六 周六	1 1
 zh	a aa aaa aaaa aaaaa aaaaaa	下午 下午 下午 下午 下午 下午	上午 上午 上午 上午 上午 上午	下午 下午 下午 下午 下午 下午	上午 上午 上午 上午 上午 上午
 zh	b bb bbb bbbb bbbbb bbbbbb	下午 下午 下午 下午 下午 下午	上午 上午 上午 上午 上午 上午	下午 下午 下午 下午 下午 下午	上午 上午 上午 上午 上午 上午
 zh	B BB BBB BBBB BBBBB BBBBBB	下午 下午 下午 下午 下午 下午	凌晨 凌晨 凌晨 凌晨 凌晨 凌晨	中午 中午 中午 中午 中午 中午	凌晨 凌晨 凌晨 凌晨 凌晨 凌晨
+zh	V VV VVV VVVV	unk Custom 未知地点 GMT-03:30	unk Custom 未知地点 GMT+01:00	unk Custom 未知地点 GMT+05:45	unk Custom 未知地点 GMT+00:00
 zh	EEE, d MMM yyyy HH:mm:ss Z	周六, 5 12月 2026 15:04:05 -0330	周一, 4 1月 2027 00:08:07 +0100	周日, 7 6月 2026 12:00:00 +0545	周五, 1 1月 2027 00:00:00 +0000
 zh	h:mm a	3:04 下午	12:08 上午	12:00 下午	12:00 上午
 zh	EEEE, MMMM d, y 'at' h:mm a zzzz	星期六, 十二月 5, 2026 at 3:04 下午 GMT-03:30	星期一, 一月 4, 2027 at 12:08 上午 GMT+01:00	星期日, 六月 7, 2026 at 12:00 下午 GMT+05:45	星期五, 一月 1, 2027 at 12:00 上午 GMT+00:00
@@ -1313,6 +1377,7 @@ zh-Hant	w ww www W WW	49 49 049 1 01	2 02 002 2 02	24 24 024 2 02	1 01 001 1 01
 zh-Hant	E EE EEE EEEE EEEEE EEEEEE EEEEEEE	週六 週六 週六 星期六 六 六 週六	週一 週一 週一 星期一 一 一 週一	週日 週日 週日 星期日 日 日 週日	週五 週五 週五 星期五 五 五 週五
 zh-Hant	e ee eee eeee eeeee eeeeee eeeeeee	7 07 週六 星期六 六 六 週六	2 02 週一 星期一 一 一 週一	1 01 週日 星期日 日 日 週日	6 06 週五 星期五 五 五 週五
 zh-Hant	c cc ccc cccc ccccc cccccc ccccccc	7 7 週六 星期六 六 六 週六	2 2 週一 星期一 一 一 週一	1 1 週日 星期日 日 日 週日	6 6 週五 星期五 五 五 週五
+zh-Hant	V VV VVV VVVV	unk Custom 未知城市 GMT-03:30	unk Custom 未知城市 GMT+01:00	unk Custom 未知城市 GMT+05:45	unk Custom 未知城市 GMT+00:00
 zh-Hant	EEE, d MMM yyyy HH:mm:ss Z	週六, 5 12月 2026 15:04:05 -0330	週一, 4 1月 2027 00:08:07 +0100	週日, 7 6月 2026 12:00:00 +0545	週五, 1 1月 2027 00:00:00 +0000
 zh-Hant	EEEE, MMMM d, y 'at' h:mm a zzzz	星期六, 12月 5, 2026 at 3:04 下午 GMT-03:30	星期一, 1月 4, 2027 at 12:08 上午 GMT+01:00	星期日, 6月 7, 2026 at 12:00 下午 GMT+05:45	星期五, 1月 1, 2027 at 12:00 上午 GMT+00:00
 zh-Hant	QQQ yyyy, 'week' w 'of' Y	第4季 2026, week 49 of 2026	第1季 2027, week 2 of 2027	第2季 2026, week 24 of 2026	第1季 2027, week 1 of 2027
@@ -1331,5 +1396,6 @@ zu	c cc ccc cccc ccccc cccccc ccccccc	7 7 Mgq UMgqibelo M Mgq Mgq	2 2 Mso UMsomb
 zu	a aa aaa aaaa aaaaa aaaaaa	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
 zu	b bb bbb bbbb bbbbb bbbbbb	PM PM PM PM p PM	AM AM AM AM a AM	PM PM PM PM p PM	AM AM AM AM a AM
 zu	B BB BBB BBBB BBBBB BBBBBB	ntambama ntambama ntambama ntambama ntambama ntambama	entathakusa entathakusa entathakusa entathakusa entathakusa entathakusa	emini emini emini emini emini emini	entathakusa entathakusa entathakusa entathakusa entathakusa entathakusa
+zu	V VV VVV VVVV	unk Custom idolobha elingaziwa GMT-03:30	unk Custom idolobha elingaziwa GMT+01:00	unk Custom idolobha elingaziwa GMT+05:45	unk Custom idolobha elingaziwa GMT+00:00
 zu	EEE, d MMM yyyy HH:mm:ss Z	Mgq, 5 Dis 2026 15:04:05 -0330	Mso, 4 Jan 2027 00:08:07 +0100	Son, 7 Jun 2026 12:00:00 +0545	Hla, 1 Jan 2027 00:00:00 +0000
 zu	EEEE, MMMM d, y 'at' h:mm a zzzz	UMgqibelo, Disemba 5, 2026 at 3:04 PM GMT-03:30	UMsombuluko, Januwari 4, 2027 at 12:08 AM GMT+01:00	ISonto, Juni 7, 2026 at 12:00 PM GMT+05:45	ULwesihlanu, Januwari 1, 2027 at 12:00 AM GMT+00:00

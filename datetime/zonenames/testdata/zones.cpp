@@ -23,7 +23,7 @@
 
 using namespace icu;
 
-static const char* const skeletons[] = {"z", "zzzz", "v", "vvvv"};
+static const char* const skeletons[] = {"z", "zzzz", "v", "vvvv", "V", "VV", "VVV", "VVVV"};
 
 // Zones with names of metazones, short names, standard names as generic ones,
 // generic location formats by region and by city, and partial location formats
@@ -31,6 +31,11 @@ static const char* const skeletons[] = {"z", "zzzz", "v", "vvvv"};
 static const char* const commonZones[] = {
     "America/Chicago", "America/Los_Angeles", "America/Phoenix", "Asia/Calcutta",
     "Australia/Sydney", "Europe/Berlin", "Europe/London",
+};
+
+// Aliases, which VV writes as they are, and the other fields as their zones.
+static const char* const aliases[] = {
+    "Asia/Kolkata", "US/Pacific", "Europe/Kyiv", "UTC", "GMT", "EST",
 };
 
 // Locales in which to write all zones.
@@ -160,7 +165,8 @@ int main(int argc, char** argv) {
     delete ids;
 
     std::cout << "# The zones of ICU " << U_ICU_VERSION << ", with tz data "
-              << TimeZone::getTZDataVersion(status) << ", in the fields z, zzzz, v and vvvv:\n"
+              << TimeZone::getTZDataVersion(status)
+              << ", in the skeletons z, zzzz, v, vvvv, V, VV, VVV and VVVV:\n"
               << "#\n"
               << "#\t/tmp/zones $(jq -r 'keys[]' ../../../internal/cmd/gendatetime/zones.json)"
               << " > zones.txt\n"
@@ -171,6 +177,8 @@ int main(int argc, char** argv) {
         write(std::vector<std::string>(std::begin(commonZones), std::end(commonZones)), t,
               locales);
         write(zones, t, std::vector<std::string>(std::begin(zoneLocales), std::end(zoneLocales)));
+        write(std::vector<std::string>(std::begin(aliases), std::end(aliases)), t,
+              std::vector<std::string>(std::begin(zoneLocales), std::end(zoneLocales)));
         write(std::vector<std::string>(std::begin(commonZones), std::end(commonZones)), t,
               std::vector<std::string>(std::begin(regionTags), std::end(regionTags)));
     }

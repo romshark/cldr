@@ -61,6 +61,7 @@ static const char* const patterns[] = {
     "z zz zzz zzzz zzzzz",
     "Z ZZ ZZZ ZZZZ ZZZZZ ZZZZZZ",
     "O OOOO v vvvv",
+    "V VV VVV VVVV",
     "X XX XXX XXXX XXXXX",
     "x xx xxx xxxx xxxxx",
     "l yl",

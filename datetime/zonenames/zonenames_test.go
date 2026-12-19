@@ -14,7 +14,7 @@ import (
 	"github.com/romshark/cldr/locale"
 )
 
-var skeletons = [...]string{"z", "zzzz", "v", "vvvv"}
+var skeletons = [...]string{"z", "zzzz", "v", "vvvv", "V", "VV", "VVV", "VVVV"}
 
 // TestZones ensures that the zone fields write zones as ICU does
 // in testdata/zones.txt.
@@ -103,7 +103,8 @@ func TestFormats(t *testing.T) {
 }
 
 // TestUnknownZones ensures that zones whose names aren't CLDR IDs, such as
-// fixed zones, have no names.
+// fixed zones, have no names, and that V writes them as ICU writes zones
+// it doesn't know.
 func TestUnknownZones(t *testing.T) {
 	en := locale.MustParse("en")
 	f, err := datetime.Skeleton(en, "vvvv")
@@ -113,8 +114,12 @@ func TestUnknownZones(t *testing.T) {
 	test.RequireEqual(t,
 		"3:04:05 PM GMT-08:00",
 		datetime.Time(en, datetime.Full).Format(tm))
+	v, err := datetime.Pattern(en, "V VV VVV VVVV")
+	test.RequireNoErr(t, err)
+	test.RequireEqual(t, "unk PST Unknown Location GMT-08:00", v.Format(tm))
 	tm = time.Date(2026, time.December, 5, 15, 4, 5, 0, time.FixedZone("", 0))
 	test.RequireEqual(t, "GMT+00:00", f.Format(tm))
+	test.RequireEqual(t, "unk GMT Unknown Location GMT+00:00", v.Format(tm))
 }
 
 // TestPaths ensures that zones named by the paths of their tz files,
@@ -155,11 +160,17 @@ func TestAllocs(t *testing.T) {
 	f, err := datetime.Skeleton(locale.MustParse("en"), "jmvvvv")
 	test.RequireNoErr(t, err)
 	full := datetime.Time(locale.MustParse("en"), datetime.Full)
+	v, err := datetime.Pattern(locale.MustParse("en"), "V VV VVV VVVV")
+	test.RequireNoErr(t, err)
 	var buf [128]byte
+	test.RequireEqual(t,
+		"deber Europe/Berlin Berlin Germany Time",
+		string(v.Append(buf[:0], tm)))
 	test.RequireEqual(t, "3:04 PM Central European Time", string(f.Append(buf[:0], tm)))
 	allocs := testing.AllocsPerRun(100, func() {
 		_ = f.Append(buf[:0], tm)
 		_ = full.Append(buf[:0], tm)
+		_ = v.Append(buf[:0], tm)
 	})
 	test.RequireEqual(t, 0.0, allocs)
 }

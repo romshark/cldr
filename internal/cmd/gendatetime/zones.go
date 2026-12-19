@@ -155,6 +155,9 @@ type ModelTimeZoneKey struct {
 	Deprecated bool   `json:"_deprecated"`
 }
 
+// unknownZone is the zone that ICU names zones it doesn't know by.
+const unknownZone = "Etc/Unknown"
+
 // The types of names of a metazone or zone, in the order of their keys.
 const (
 	longGeneric = iota
@@ -168,6 +171,7 @@ const (
 
 // zoneData mirrors the zone of package zonenames.
 type zoneData struct {
+	key         string // The BCP 47 ID, such as uslax.
 	id, iana    string
 	ids         []string // The CLDR ID and its aliases.
 	region      string   // "" for none.
@@ -244,7 +248,7 @@ func newZoneTables(
 		if len(ids) == 0 {
 			return nil, fmt.Errorf("zone key %s without IDs", k)
 		}
-		d := zoneData{id: ids[0], iana: cmp.Or(key.IANA, ids[0]), ids: ids}
+		d := zoneData{key: k, id: ids[0], iana: cmp.Or(key.IANA, ids[0]), ids: ids}
 		// As in ICU, zones without a region have IDs of one part, or start with Etc/.
 		if strings.Contains(d.id, "/") && !strings.HasPrefix(d.id, "Etc/") {
 			d.region = cmp.Or(key.Region, strings.ToUpper(k[:min(2, len(k))]))
@@ -500,6 +504,11 @@ func (n *ModelZoneNames) flatten(k string, z *zoneTables) (map[int]string, error
 		}
 	}
 	for id, s := range n.Zones {
+		// Package datetime holds the exemplar city of Etc/Unknown, its only name,
+		// which VVV writes for zones without one.
+		if id == unknownZone {
+			continue
+		}
 		i, ok := z.zoneIndex[id]
 		if !ok || z.zones[i].id != id {
 			return nil, fmt.Errorf("names of %s, which isn't a CLDR ID", id)
@@ -814,18 +823,26 @@ func writeZones(
 	}
 	writef("}\n\n")
 
+	var shortIDs strings.Builder
+	for _, d := range z.zones {
+		shortIDs.WriteString(d.key)
+	}
+	writef("const shortIDs = %s\n\n", gen.LongString(shortIDs.String()))
+
 	writef("var zones = [...]zone{\n")
 	first = 0
+	short := 0
 	for _, d := range z.zones {
 		iana, ok := at[d.iana]
 		if !ok {
 			return fmt.Errorf("zone %s: IANA ID %s isn't an alias", d.id, d.iana)
 		}
-		writef("{id: %d, iana: %d, region: %d, regionName: %d, "+
-			"usages: %d, n: %d, primary: %t}, // %s\n",
-			at[d.id], iana, zonehook.Region(d.region), max(d.regionName, 0),
-			first, len(d.usages), d.primary, d.id)
+		writef("{id: %d, iana: %d, short: %d, region: %d, regionName: %d, "+
+			"usages: %d, n: %d, primary: %t}, // %s %s\n",
+			at[d.id], iana, short, zonehook.Region(d.region), max(d.regionName, 0),
+			first, len(d.usages), d.primary, d.id, d.key)
 		first += len(d.usages)
+		short += len(d.key)
 	}
 	writef("}\n\n")
 

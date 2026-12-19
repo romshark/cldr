@@ -28,13 +28,14 @@ var (
 	parsed              *[len(skeletons)]skeleton.Skeleton
 )
 
-// loadNames sets the names and locales of [skeletonItems]. Only [Skeleton]
-// and [Pattern] call it, so that the linker drops these tables from programs
-// without them.
+// loadNames sets the names, locales and zone IDs of [skeletonItems]. Only
+// [Skeleton] and [Pattern] call it, so that the linker drops these tables
+// from programs without them.
 func loadNames() {
 	namesOnce.Do(func() {
 		skeletonItems.names = items{skeletonNames, skeletonNameOffsets, skeletonNameWraps}
 		skeletonItems.locales = skeletonLocales[:]
+		skeletonItems.zoneID = zonehook.ID
 	})
 }
 
@@ -78,11 +79,10 @@ var (
 //
 // Its errors wrap [ErrSyntax] for invalid skeletons, and [ErrUnsupported]
 // for the [hour field] C and for fields of the format that package datetime
-// doesn't support, such as the [time zone] V.
+// doesn't support, such as VVVVV, which TR35 doesn't define.
 //
 // [skeleton]: https://www.unicode.org/reports/tr35/tr35-dates.html#Matching_Skeletons
 // [hour field]: https://www.unicode.org/reports/tr35/tr35-dates.html#Mapping_Requested_Time_Skeletons_To_Patterns
-// [time zone]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-zone
 func Skeleton(tag locale.Tag, s string) (Format, error) {
 	if err := SkeletonValidityError(s); !err.IsZero() {
 		return Format{}, err
@@ -122,7 +122,8 @@ func newFormat(tag locale.Tag, id uint16, l *localeData, system uint8, p string)
 
 // ValidateSkeleton returns the error of [Skeleton] for s without making a format.
 // Skeleton can still fail with [ErrUnsupported] on a field of the pattern that
-// the locale selects, such as e in e, M/d, which en selects for Mde.
+// the locale selects, such as VVVVV in h:mm a VVVVV, which en selects
+// for hmVVVVV.
 //
 // To avoid allocating the error, use [SkeletonValidityError].
 func ValidateSkeleton(s string) error {

@@ -50,6 +50,7 @@ static const char* const skeletons[] = {
     "yMMMMdjms", "yMMMMEEEEdjmz", "yMMMEdHmsSS", "GyMMMEdhm", "yQQQQEdjmbXXX", "D",
     "DD", "DDD", "yD", "yDDD", "F", "EF", "Fd", "MEF", "yMMMEF", "DDDD", "FF",
     "yg", "Mde", "Mc", "A", "jmA", "yMMMMMM", "BBBBBBhm", "yu", "Gu", "jmV",
+    "V", "VV", "VVV", "VVVV", "jmVVV", "yMMMdjmVVVV",
 };
 
 // An afternoon at an offset with minutes, the first hour of a day, noon,

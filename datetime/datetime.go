@@ -77,8 +77,9 @@ type localeData struct {
 // skeletonLocale holds the names of a locale that only the formats of [Skeleton]
 // and [Pattern] write, in the order of [locales].
 type skeletonLocale struct {
-	quarters [2][3]uint16 // Format and stand-alone, by width.
-	noon     uint16       // The names of noon for b, by width, each empty if none.
+	quarters    [2][3]uint16 // Format and stand-alone, by width.
+	noon        uint16       // The names of noon for b, by width, each empty if none.
+	unknownCity uint16       // The exemplar city of Etc/Unknown, for VVV.
 }
 
 // numberingSystem is a [numbering system].
@@ -510,8 +511,44 @@ func (f *Format) appendSkeletonField(dst []byte, v *values, c byte, n int) []byt
 		return isoFormat{
 			extended: n == 3 || n == 5, utc: c == 'X', short: n == 1, seconds: n >= 4,
 		}.append(dst, offset)
+	case 'V':
+		return f.appendZoneID(dst, v, n)
 	}
 	return dst
+}
+
+// appendZoneID appends the zone of v in the field V of length n. Without the names
+// of package zonenames, V, VVV and VVVV write it as ICU writes zones it doesn't know.
+func (f *Format) appendZoneID(dst []byte, v *values, n int) []byte {
+	_, offset := v.t.Zone()
+	if n == 2 {
+		if id := skeletonItems.zoneID(v.t.Location()); id != "" {
+			return append(dst, id...)
+		}
+		return appendCustomID(dst, offset)
+	}
+	if zonehook.Name != nil {
+		if p, a0, a1 := zonehook.Name(f.tag.id, f.tag.region, v.t, 'V', n); p != "" {
+			return appendPattern(dst, p, a0, a1)
+		}
+	}
+	switch n {
+	case 1:
+		return append(dst, "unk"...)
+	case 3:
+		return append(dst, name(f.skeletonLocale().unknownCity)...)
+	}
+	return f.l.appendGMT(dst, offset, false)
+}
+
+// appendCustomID appends the ID that ICU gives a zone of offset seconds
+// without one, such as GMT-03:30, or GMT for less than a minute.
+func appendCustomID(dst []byte, offset int) []byte {
+	dst = append(dst, "GMT"...)
+	if offset/60 == 0 {
+		return dst
+	}
+	return isoFormat{extended: true, seconds: true}.append(dst, offset)
 }
 
 // dayPeriod returns the index of the flexible day period of v in a list
@@ -606,12 +643,13 @@ type items struct {
 var (
 	nameItems    = items{names, nameOffsets, nameWraps}
 	patternItems = items{patterns, patternOffsets, patternWraps}
-	// skeletonItems holds the names, patterns and locales that only [Skeleton]
-	// and [Pattern] use. They set it, so that the linker drops them from programs
-	// without them.
+	// skeletonItems holds the names, patterns, locales and zone IDs that only
+	// [Skeleton] and [Pattern] use. They set it, so that the linker drops them
+	// from programs without them.
 	skeletonItems struct {
 		names, patterns items
 		locales         []skeletonLocale
+		zoneID          func(*time.Location) string // [zonehook.ID].
 	}
 )
 

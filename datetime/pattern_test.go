@@ -69,6 +69,33 @@ func TestPattern(t *testing.T) {
 	f(t, "en", "", "")
 }
 
+// TestPatternZones ensures that without package zonenames, the fields V, VVV
+// and VVVV write zones as ICU writes those it doesn't know, and that VV writes
+// the names of locations, or else the IDs that ICU gives zones by offset.
+func TestPatternZones(t *testing.T) {
+	f := func(t *testing.T, tag string, loc *time.Location, expect string) {
+		t.Helper()
+		format, err := Pattern(locale.MustParse(tag), "V|VV|VVV|VVVV")
+		test.RequireNoErr(t, err)
+		tm := time.Date(2026, time.December, 5, 15, 4, 5, 0, loc)
+		test.RequireEqual(t, expect, format.Format(tm), "%s %q", tag, loc)
+	}
+
+	la := time.FixedZone("America/Los_Angeles", -8*3600)
+	f(t, "en", la, "unk|America/Los_Angeles|Unknown Location|GMT-08:00")
+	f(t, "de", time.UTC, "unk|UTC|Unbekannt|GMT+00:00")
+	// The root locale has no exemplar city of Etc/Unknown.
+	f(t, "und", time.FixedZone("", -(3*3600+30*60)), "unk|GMT-03:30|Unknown|GMT-03:30")
+	f(t, "en", time.FixedZone("", 3630), "unk|GMT+01:00:30|Unknown Location|GMT+01:00:30")
+	// ICU leaves out seconds without hours and minutes.
+	f(t, "en", time.FixedZone("", -30), "unk|GMT|Unknown Location|GMT-00:00:30")
+	f(t, "en", time.FixedZone("", 0), "unk|GMT|Unknown Location|GMT+00:00")
+	berlin := time.FixedZone("/usr/share/zoneinfo/Europe/Berlin", 3600)
+	f(t, "en", berlin, "unk|Europe/Berlin|Unknown Location|GMT+01:00")
+	tz := time.FixedZone("/etc/tz", 3600)
+	f(t, "en", tz, "unk|GMT+01:00|Unknown Location|GMT+01:00")
+}
+
 // TestPatternCanonical ensures that [Pattern] writes fields longer than those
 // of package datetime as the fields that ICU writes the same.
 func TestPatternCanonical(t *testing.T) {
@@ -126,8 +153,6 @@ var patternErrs = [...]struct {
 		"VVVVV", ErrSyntax,
 		`datetime: pattern "VVVVV": invalid pattern: unknown field VVVVV`,
 	},
-	{"h:mm V", ErrUnsupported, `datetime: pattern "h:mm V": unsupported field V`},
-	{"VVVV", ErrUnsupported, `datetime: pattern "VVVV": unsupported field VVVV`},
 	// ICU writes ordinals, such as 5th.
 	{"MMMM ddd", ErrUnsupported, `datetime: pattern "MMMM ddd": unsupported field ddd`},
 	{
@@ -213,6 +238,7 @@ func TestPatternAllocs(t *testing.T) {
 	}{
 		{"en", "yyyy-MM-dd'T'HH:mm:ss.SSSXXX", 0},
 		{"en", "EEE, d MMM yyyy 'w' w", 0},
+		{"en", "V VV VVV VVVV", 0},
 		// The pattern with E for EEEEEEE.
 		{"en", "EEEEEEE", 1},
 		// The locale data without Roman numerals.

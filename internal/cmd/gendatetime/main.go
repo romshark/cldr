@@ -132,6 +132,8 @@ type ModelDates struct {
 	// UTC holds the long and short UTC names, each empty if none.
 	// They are inherited as a pair.
 	UTC []string `json:"utc"`
+	// UnknownCity is the exemplar city of Etc/Unknown, from zones.json.
+	UnknownCity string `json:"-"`
 }
 
 // ModelContexts holds the names for formats and those that [stand alone],
@@ -202,6 +204,18 @@ func generate(path, pkgName, zonesPath string, fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
+	names, err := gen.ReadJSON[map[string]ModelZoneNames](fsys, "zones.json")
+	if err != nil {
+		return err
+	}
+	for k, n := range names {
+		d, ok := dates[k]
+		if !ok {
+			return fmt.Errorf("zone names of %s without dates", k)
+		}
+		d.UnknownCity = n.Zones[unknownZone].ExemplarCity
+		dates[k] = d
+	}
 	var buffer, zoneBuffer bytes.Buffer
 	ids, tags, err := write(&buffer, pkgName, &periods, &timeData, &systems, dates)
 	if err != nil {
@@ -236,10 +250,6 @@ func generate(path, pkgName, zonesPath string, fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
-	names, err := gen.ReadJSON[map[string]ModelZoneNames](fsys, "zones.json")
-	if err != nil {
-		return err
-	}
 	zones, err := newZoneTables(&keys, &meta, &primary)
 	if err != nil {
 		return err
@@ -263,7 +273,7 @@ const (
 )
 
 // localeData mirrors the localeData of package datetime,
-// and its skeletonLocale in quarters and noon.
+// and its skeletonLocale in quarters, noon and unknownCity.
 type localeData struct {
 	date, time         [4]int
 	hourCycles         int // Index in tables.hourCycles.
@@ -273,6 +283,7 @@ type localeData struct {
 	quarters           [2][3]int
 	dayPeriods         [3]int
 	noon               int
+	unknownCity        int
 	flexibleDayPeriods [4]int // By width, then for BBBBBB.
 	eras               [3]int
 	dateTime           int
@@ -620,6 +631,7 @@ func write(
 		if l.noon != 0 {
 			writef(", noon: %d", l.noon)
 		}
+		writef(", unknownCity: %d", l.unknownCity)
 		writef("}, // %s\n", firstTags[i])
 	}
 	writef("}\n\n")
@@ -816,6 +828,7 @@ func (d *ModelDates) inherit(p ModelDates) {
 	if d.UTC == nil {
 		d.UTC = p.UTC
 	}
+	d.UnknownCity = cmp.Or(d.UnknownCity, p.UnknownCity)
 }
 
 func (c *ModelContexts) inherit(p ModelContexts) {
@@ -1057,6 +1070,9 @@ func build(
 	if strings.Join(noon, "") != "" {
 		add(&l.noon, noon...)
 	}
+	// As in ICU, the root locale has no exemplar city of Etc/Unknown,
+	// and VVV writes Unknown instead.
+	add(&l.unknownCity, cmp.Or(d.UnknownCity, "Unknown"))
 	// As in ICU, BBBBBB writes wide names but falls back to abbreviated AM or PM.
 	ampmWide := maps.Clone(d.DayPeriods.Wide)
 	ampmWide["am"], ampmWide["pm"] = d.DayPeriods.Abbreviated["am"],

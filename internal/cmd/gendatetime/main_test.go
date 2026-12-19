@@ -177,7 +177,7 @@ func TestWrite(t *testing.T) {
 				Narrow:      map[string]string{"noon": "n"},
 			},
 		},
-		"de-CH":   {GMTFormat: "GMT {0}"},
+		"de-CH":   {GMTFormat: "GMT {0}", UnknownCity: "Unbekannt"},
 		"sr-Latn": {UTC: []string{"", "UTC"}},
 	}
 	_, _, err := write(&b, "datetime", periods, timeData, systems, dates)
@@ -221,7 +221,8 @@ func TestWrite(t *testing.T) {
 	test.RequireEqual(t, 2, strings.Count(out, "prefix: \"GMT"))
 	// After the empty name 0 come the names that the formats of und use,
 	// the abbreviated months of en-GB and the UTC names of sr-Latn, then those
-	// that only skeletons use. Skeletons and entries come once each, entry 0 first.
+	// that only skeletons use, such as the exemplar city of Etc/Unknown, Unknown
+	// in the root locale. Skeletons and entries come once each, entry 0 first.
 	// en-GB has no wide name of noon.
 	for _, s := range [...]string{
 		"\"JanFebMarAprMayJunJulAugSepOctNovDec\" + // 1\n",
@@ -231,10 +232,14 @@ func TestWrite(t *testing.T) {
 		"\"JFMAMJJASOND\" + // 50\n",
 		"\"Q1Q2Q3Q4\" + // 83\n",
 		"\"{1} 'at' {0}{1} 'at' {0}{1}, {0}{1}, {0}\" + // 97\n",
-		"\"noonn\" // 186\n",
+		"\"Unbekannt\" + // 136\n",
+		"\"Unknown\" + // 187\n",
+		"\"noonn\" // 188\n",
 		"var skeletonLocales = [...]skeletonLocale{\n" +
-			"{quarters: [2][3]uint16{{83, 83, 87}, {83, 83, 87}}}, // de-CH\n",
-		"{quarters: [2][3]uint16{{83, 83, 87}, {83, 83, 87}}, noon: 186}, // en-GB\n",
+			"{quarters: [2][3]uint16{{83, 83, 87}, {83, 83, 87}}, unknownCity: 136}, " +
+			"// de-CH\n",
+		"{quarters: [2][3]uint16{{83, 83, 87}, {83, 83, 87}}, noon: 188, " +
+			"unknownCity: 187}, // en-GB\n",
 		"var nameOffsets = []uint16{\n0, 0,\n3,",
 		"var nameWraps = []uint16{}",
 		"var skeletonNameOffsets = []uint16{\n0,\n1,",
@@ -489,7 +494,7 @@ func TestCheckPattern(t *testing.T) {
 		test.RequireNoErr(t, err, s)
 	}
 	// Only the formats of skeletons and patterns may have quarters, weeks,
-	// numeric days of the week and b.
+	// numeric days of the week, b and V.
 	const unsupported = "GGGGGG yyyyyyyyyyy LLLLLLLLLLL ddd EEEEEEE e ee c cc " +
 		"aaaaaa b BBBBBBB SSSSSSSSSSSSSS zzzzz ZZZZZZ OO vv XXXXXX Y U Q q w W V C"
 	for s := range strings.FieldsSeq(unsupported) {
@@ -647,14 +652,21 @@ func TestGenerateErrData(t *testing.T) {
 		"dayPeriods.json": periods, "timeData.json": timeData,
 		"numberingSystems.json": systems, "dates.json": file("{"),
 	}, "dates.json: unexpected end")
-	f(t, fstest.MapFS{
+	fsys := fstest.MapFS{
 		"dayPeriods.json": periods, "timeData.json": timeData,
 		"numberingSystems.json": systems, "dates.json": file("{}"),
-	}, "no dates of the root locale und")
+	}
+	f(t, fsys, "open zones.json")
+	fsys["zones.json"] = file("{")
+	f(t, fsys, "zones.json: unexpected end")
+	fsys["zones.json"] = file(`{"und": {}}`)
+	f(t, fsys, "zone names of und without dates")
+	fsys["zones.json"] = file("{}")
+	f(t, fsys, "no dates of the root locale und")
 
 	dates, err := json.Marshal(map[string]ModelDates{"und": root()})
 	test.RequireNoErr(t, err)
-	fsys := fstest.MapFS{"dates.json": file(string(dates))}
+	fsys = fstest.MapFS{"dates.json": file(string(dates)), "zones.json": file("{}")}
 	for _, name := range [...]string{
 		"dayPeriods.json", "timeData.json", "numberingSystems.json",
 	} {
@@ -684,7 +696,6 @@ func TestGenerateErrData(t *testing.T) {
 			`"metazones": [` + testZones.goldens + `]}}}`},
 		{"primaryZones.json", `{"supplemental": {` +
 			`"primaryZones": {"DE": "Europe/Zurich"}}}`},
-		{"zones.json", `{}`},
 	} {
 		f(t, fsys, "open "+x.name)
 		fsys[x.name] = file("{")

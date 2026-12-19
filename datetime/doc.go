@@ -30,9 +30,14 @@
 // by name, such as Coordinated Universal Time in English, if the zone abbreviation
 // of a time is UTC, as with [time.Time.UTC]. Otherwise they write
 // the [localized GMT format], such as GMT-08:00, as CLDR does for zones without
-// a name. So do the fields O, v and ZZZZ, always. Importing package
-// [github.com/romshark/cldr/datetime/zonenames] gives z and v [zone names],
-// such as Pacific Standard Time.
+// a name. So do the fields O, v, VVVV and ZZZZ, always. VV writes the name of
+// the [time.Location] of a time as its zone ID, such as America/Los_Angeles.
+// For [time.Local], it writes the zone that /etc/localtime links to, and for
+// a fixed zone without a name, an ID by offset, such as GMT-08:00. V and VVV
+// write unk and the unknown location, such as Unknown Location in English,
+// as ICU does for zones it doesn't know. Importing package
+// [github.com/romshark/cldr/datetime/zonenames] gives z, v and V [zone names],
+// such as Pacific Standard Time, uslax and Los Angeles.
 //
 // [FirstDayOf], [MinDaysOf] and [IsWeekend] return the [week data] of the region
 // of a tag, such as weeks from Sunday in the US. [WeekOf] numbers weeks by it,
