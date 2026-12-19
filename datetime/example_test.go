@@ -102,6 +102,41 @@ func ExamplePattern() {
 	// ar-EG "EEEE, d MMMM y" "السبت, ٥ ديسمبر ٢٠٢٦"
 }
 
+func ExampleInterval() {
+	start := time.Date(2026, time.December, 3, 15, 4, 0, 0, time.UTC)
+	for _, tag := range []string{"en", "de", "ja"} {
+		l := locale.MustParse(tag)
+		for _, c := range []struct {
+			skeleton string
+			end      time.Time
+		}{
+			{"yMMMd", start.AddDate(0, 0, 2)},
+			{"yMMMd", start.AddDate(0, 1, 0)},
+			{"jm", start.Add(2 * time.Hour)},
+			{"yMMMdjm", start.Add(2 * time.Hour)},
+		} {
+			f, err := datetime.Interval(l, c.skeleton)
+			if err != nil {
+				panic(err)
+			}
+			fmt.Printf("%s %s %q\n", tag, c.skeleton, f.Format(start, c.end))
+		}
+	}
+	// Output:
+	// en yMMMd "Dec 3\u2009–\u20095, 2026"
+	// en yMMMd "Dec 3, 2026\u2009–\u2009Jan 3, 2027"
+	// en jm "3:04\u2009–\u20095:04\u202fPM"
+	// en yMMMdjm "Dec 3, 2026, 3:04\u2009–\u20095:04\u202fPM"
+	// de yMMMd "3.–5. Dez. 2026"
+	// de yMMMd "3. Dez. 2026\u2009–\u20093. Jan. 2027"
+	// de jm "15:04–17:04 Uhr"
+	// de yMMMdjm "3. Dez. 2026, 15:04–17:04 Uhr"
+	// ja yMMMd "2026年12月3日～5日"
+	// ja yMMMd "2026年12月3日～2027年1月3日"
+	// ja jm "15時04分～17時04分"
+	// ja yMMMdjm "2026年12月3日 15時04分～17時04分"
+}
+
 func ExampleFirstDayOf() {
 	for _, tag := range []string{"en-US", "de", "ar-EG", "en-US-u-fw-mon"} {
 		fmt.Println(tag, datetime.FirstDayOf(locale.MustParse(tag)))

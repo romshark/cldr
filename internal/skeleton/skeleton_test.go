@@ -173,6 +173,25 @@ func TestParse(t *testing.T) {
 	test.RequireEqual(t, numeric+2, s.Types[Month])
 }
 
+// TestCanonical ensures that [Canonical] returns the fields of [Parse] in order
+// without the day period that Parse adds.
+func TestCanonical(t *testing.T) {
+	for p, expect := range map[string]string{
+		"":          "",
+		"dMMMy":     "yMMMd",
+		"MdM":       "Md",
+		"mSSS":      "msSSS",
+		"hm":        "hm",
+		"Kmb":       "bKm",
+		"jmB":       "jm",
+		"JmB":       "Jm",
+		"yMMMEdjmB": "yMMMEdjm",
+		"h 'h' a":   "ah",
+	} {
+		test.RequireEqual(t, expect, Canonical(p), "%q", p)
+	}
+}
+
 // TestFirstLetter ensures that [Skeleton.FirstLetter] returns the letter
 // of the first base field, or 0.
 func TestFirstLetter(t *testing.T) {

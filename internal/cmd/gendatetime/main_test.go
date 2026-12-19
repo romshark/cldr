@@ -89,6 +89,16 @@ func root() ModelDates {
 		},
 		AvailableFormats: map[string]string{"yMMMd": "MMM d, y", "Hm": "HH:mm"},
 		AppendItems:      map[string]string{"Day": "{0} ({2}: {1})"},
+		StandardDateTime: "{1} {0}",
+		IntervalFormats: map[string]map[string]string{
+			"yMMMd": {
+				"d": "MMM d – d, y",
+				"M": "MMM d – MMM d, y",
+				"y": "MMM d, y – MMM d, y",
+			},
+			"h": {"a": "h a – h a", "h": "h – h a"},
+		},
+		IntervalFallback: "{0} – {1}",
 		Fields:           map[string]string{"day": "Day"},
 		HourFormat:       "+HH:mm;-HH:mm",
 		GMTFormat:        "GMT{0}",
@@ -176,8 +186,13 @@ func TestWrite(t *testing.T) {
 				Abbreviated: map[string]string{"noon": "noon"},
 				Narrow:      map[string]string{"noon": "n"},
 			},
+			IntervalFormats: map[string]map[string]string{"yMMMd": {"d": "d–d MMM y"}},
 		},
-		"de-CH":   {GMTFormat: "GMT {0}", UnknownCity: "Unbekannt"},
+		"de-CH": {
+			GMTFormat:        "GMT {0}",
+			UnknownCity:      "Unbekannt",
+			IntervalFallback: "{0}-{1}",
+		},
 		"sr-Latn": {UTC: []string{"", "UTC"}},
 	}
 	_, _, err := write(&b, "datetime", periods, timeData, systems, dates)
@@ -258,6 +273,18 @@ func TestWrite(t *testing.T) {
 		"var entries = [...]entry{\n{0, 0, false},\n",
 		"var entryLists = [...]uint16{\n0,\n",
 		"// hour12Regions holds",
+		// en-GB has a pattern of its own for ranges over days, and those of und
+		// for the other fields.
+		"\"d–d MMM y\" // 11\n",
+		"var intervalEntries = [...]intervalEntry{\n" +
+			"{0, [7]uint16{0, 0, 0, 0, 0, 0, 0}},\n" +
+			"{1, [7]uint16{0, 0, 0, 0, 2, 3, 0}},\n" +
+			"{4, [7]uint16{0, 5, 6, 7, 0, 0, 0}},\n" +
+			"{4, [7]uint16{0, 5, 6, 11, 0, 0, 0}},\n}",
+		"var intervalLists = [...]uint16{\n0,\n1, 2, 0, // 1\n1, 3, 0, // 4\n}",
+		"{1, 8, 9}, // de-CH\n",
+		"{1, 10, 9}, // en\n",
+		"{4, 10, 9}, // en-GB\n",
 	} {
 		test.RequireTrue(t, strings.Contains(out, s), "%q", s)
 	}
@@ -334,6 +361,31 @@ func TestWriteErr(t *testing.T) {
 	bad.AvailableFormats = map[string]string{"''": "'at'"}
 	f(t, map[string]ModelDates{"und": bad},
 		`und: available format '': invalid pattern: pattern "'at'" without fields`)
+
+	bad = root()
+	bad.IntervalFormats = map[string]map[string]string{"yMd": {"s": "s–s"}}
+	f(t, map[string]ModelDates{"und": bad}, "und: interval format yMd: unknown field s")
+	bad = root()
+	bad.IntervalFormats = map[string]map[string]string{"y-M": {"y": "y–y"}}
+	f(t, map[string]ModelDates{"und": bad}, "und: interval format y-M: invalid skeleton")
+	bad = root()
+	bad.IntervalFormats = map[string]map[string]string{"Md": {"d": "M/ddd – ddd"}}
+	f(t, map[string]ModelDates{"und": bad},
+		`und: interval format Md of d "M/ddd – ddd": unsupported: field ddd`)
+	bad = root()
+	bad.IntervalFormats = map[string]map[string]string{"h": {"h": "h – h 'h"}}
+	f(t, map[string]ModelDates{"und": bad},
+		`und: interval format h of h "h – h 'h": invalid pattern: unterminated quote`)
+	for _, p := range [...]string{"{0}", "{0} – {1} – {1}", "{0} 'à' {1}"} {
+		bad = root()
+		bad.IntervalFallback = p
+		f(t, map[string]ModelDates{"und": bad},
+			"und: unsupported: interval fallback "+strconv.Quote(p))
+	}
+	bad = root()
+	bad.StandardDateTime = "{1} 'at' {0}"
+	f(t, map[string]ModelDates{"und": bad},
+		`und: unsupported: standard date-time format "{1} 'at' {0}"`)
 
 	bad = root()
 	bad.GMTFormat = "GMT"
@@ -419,6 +471,43 @@ func TestResolve(t *testing.T) {
 	test.RequireDeepEqual(t, und.UTC, resolved["sr-Latn"].UTC)
 	// The root locale keeps its own maps.
 	test.RequireEqual(t, "January", resolved["und"].Months.Format.Wide["1"])
+}
+
+// TestIntervalsOf ensures that [intervalsOf] keeps the first pattern of a field
+// in the ASCII order of the keys, so B wins over a and H over h.
+func TestIntervalsOf(t *testing.T) {
+	m, err := intervalsOf(map[string]map[string]string{
+		"Bh": {"a": "h a – h a", "B": "h B – h B", "h": "h – h B"},
+		"Hm": {"h": "h:mm – h:mm", "H": "HH:mm – HH:mm", "m": "HH:mm – HH:mm"},
+	})
+	test.RequireNoErr(t, err)
+	test.RequireEqual(t, intervalPatterns{4: "h B – h B", 5: "h – h B"}, m["Bh"])
+	test.RequireEqual(t,
+		intervalPatterns{5: "HH:mm – HH:mm", 6: "HH:mm – HH:mm"},
+		m["Hm"])
+
+	_, err = intervalsOf(map[string]map[string]string{"yMd": {"yy": "y–y"}})
+	test.RequireErrContains(t, err, "interval format yMd: unknown field yy")
+}
+
+// TestInheritIntervals ensures that [inheritIntervals] adds the patterns of
+// the parent by skeleton and field, without changing the parent.
+func TestInheritIntervals(t *testing.T) {
+	parent := map[string]intervalPatterns{
+		"yMd": {2: "M/d – M/d/y", 3: "d – d/M/y"},
+		"Hm":  {5: "HH:mm – HH:mm"},
+	}
+	m := map[string]intervalPatterns{"yMd": {3: "M/d – d/y"}}
+	inheritIntervals(&m, parent)
+	test.RequireDeepEqual(t, map[string]intervalPatterns{
+		"yMd": {2: "M/d – M/d/y", 3: "M/d – d/y"},
+		"Hm":  {5: "HH:mm – HH:mm"},
+	}, m)
+	test.RequireEqual(t, "d – d/M/y", parent["yMd"][3])
+
+	m = nil
+	inheritIntervals(&m, parent)
+	test.RequireDeepEqual(t, parent, m)
 }
 
 // TestUnmarshalPattern ensures that a [ModelPattern] decodes from a string

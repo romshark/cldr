@@ -88,8 +88,8 @@ type ModelNumberingSystems struct {
 
 // ModelDates holds the data of a locale that differs from its [parent locale],
 // such as de for de-CH. That of the root locale und is complete. The patterns
-// are [date and time formats], [date-time formats], [available formats]
-// and [append items]. Fields holds the names of [calendar fields],
+// are [date and time formats], [date-time formats], [available formats],
+// [append items] and [interval formats]. Fields holds the names of [calendar fields],
 // and HourFormat and GMTFormat make up the [localized GMT format].
 //
 // [parent locale]: https://www.unicode.org/reports/tr35/#Parent_Locales
@@ -99,6 +99,7 @@ type ModelNumberingSystems struct {
 // [append items]: https://www.unicode.org/reports/tr35/tr35-dates.html#Missing_Skeleton_Fields
 // [calendar fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Fields
 // [localized GMT format]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology
+// [interval formats]: https://www.unicode.org/reports/tr35/tr35-dates.html#intervalFormats
 type ModelDates struct {
 	// NumberingSystems maps default, native, traditional and finance
 	// to numbering systems, such as arab.
@@ -125,6 +126,18 @@ type ModelDates struct {
 	// AppendItems append a field, {1}, to a pattern, {0}, by kind of field,
 	// such as {0} ({2}: {1}) for Day, where {2} is the name of the field.
 	AppendItems map[string]string `json:"appendItems"`
+	// StandardDateTime is the medium date-time format without at, which joins
+	// a date, {1}, and a range of times, {0}.
+	StandardDateTime string `json:"standardDateTime"`
+	// IntervalFormats maps skeletons, such as yMMMd, to the interval formats
+	// by the greatest different field, such as d for Dec 3 – 5, 2026.
+	IntervalFormats map[string]map[string]string `json:"intervalFormats"`
+	// IntervalFallback joins the start, {0}, and end, {1}, of a range that
+	// no interval format covers.
+	IntervalFallback string `json:"intervalFallback"`
+	// Intervals holds the patterns of IntervalFormats by skeleton and
+	// in the order of intervalFields, which intervalsOf takes from them.
+	Intervals map[string]intervalPatterns `json:"-"`
 	// Fields maps kinds of fields, such as day, to their names.
 	Fields     map[string]string `json:"fields"`
 	HourFormat string            `json:"hourFormat"`
@@ -272,8 +285,9 @@ const (
 	short
 )
 
-// localeData mirrors the localeData of package datetime,
-// and its skeletonLocale in quarters, noon and unknownCity.
+// localeData mirrors the localeData of package datetime, its skeletonLocale
+// in quarters, noon and unknownCity, and its intervalLocale in intervals,
+// intervalFallback and intervalDateTime.
 type localeData struct {
 	date, time         [4]int
 	hourCycles         int // Index in tables.hourCycles.
@@ -295,6 +309,9 @@ type localeData struct {
 	zero               rune
 	systems            [4]int // Indexes in numberingSystems.
 	decimals           int    // By numberingSystems.symbols.
+	intervals          int    // Index in tables.intervalLists.
+	intervalFallback   int
+	intervalDateTime   int
 }
 
 // names returns the index of the names that appendField of package datetime
@@ -367,6 +384,11 @@ type tables struct {
 	hourCycles set[[4][4]int]
 	zones      set[zone]
 	locales    set[localeData]
+	// The skeletons, patterns and fallbacks of the interval formats,
+	// and the standard date-time formats.
+	intervalNames   nameTable
+	intervalEntries set[intervalEntry]
+	intervalLists   nameTable // Of interval entries, as decimal strings.
 }
 
 // set lists items once each, in the order added.
@@ -469,10 +491,17 @@ func write(
 		}
 		tags[tag.String()] = k
 	}
+	for k, d := range dates {
+		if d.Intervals, err = intervalsOf(d.IntervalFormats); err != nil {
+			return nil, nil, fmt.Errorf("%s: %w", k, err)
+		}
+		dates[k] = d
+	}
 	resolved := resolve(dates, tags)
 	var t tables
-	// Entry 0 ends the lists of entries.
+	// Entry 0 ends the lists of entries, as interval entry 0 those of interval entries.
 	t.entries.add(entry{})
+	t.intervalEntries.add(intervalEntry{})
 	sorted := slices.Sorted(maps.Keys(tags))
 	ruleSets := periods.Supplemental.RuleSets
 	// The patterns and names of the date and time formats come first,
@@ -495,9 +524,10 @@ func write(
 	if t.names.n > 1<<16 || t.patterns.n > 1<<16 || len(t.skeletons.items) > 1<<16 ||
 		len(t.entries.items) > 1<<16 || t.entryLists.n > 1<<16 ||
 		len(t.hourCycles.items) > 1<<16 || len(t.zones.items) > 1<<16 ||
-		len(t.locales.items) > 1<<16 {
-		return nil, nil, errors.New(
-			"too many names, patterns, entries, hour cycles, zones or locales for uint16")
+		len(t.locales.items) > 1<<16 || t.intervalNames.n > 1<<16 ||
+		len(t.intervalEntries.items) > 1<<16 || t.intervalLists.n > 1<<16 {
+		return nil, nil, errors.New("too many names, patterns, entries, hour cycles, " +
+			"zones, locales or interval formats for uint16")
 	}
 	hour12, err := hour12Regions(timeData)
 	if err != nil {
@@ -543,15 +573,7 @@ func write(
 	}
 	writef("}\n\n")
 
-	// Each line holds a list of entries, ended by entry 0, with the index
-	// of its first entry.
-	writef("var entryLists = [...]uint16{\n0,\n")
-	first := 1
-	for _, list := range t.entryLists.lists {
-		writef("%s, // %d\n", strings.Join(list, ", "), first)
-		first += len(list)
-	}
-	writef("}\n\n")
+	writeLists(b, "entryLists", &t.entryLists)
 
 	writef("var numberingSystems = [...]numberingSystem{\n")
 	for _, s := range systems.list {
@@ -623,6 +645,24 @@ func write(
 	}
 	writef("}\n\n")
 
+	if err := writeItems(b, "intervalNames", t.intervalNames.lists, 0); err != nil {
+		return nil, nil, err
+	}
+	writef("var intervalEntries = [...]intervalEntry{\n")
+	for _, e := range t.intervalEntries.items {
+		p := e.patterns
+		writef("{%d, [%d]uint16{%d, %d, %d, %d, %d, %d, %d}},\n",
+			e.skeleton, len(p), p[0], p[1], p[2], p[3], p[4], p[5], p[6])
+	}
+	writef("}\n\n")
+	writeLists(b, "intervalLists", &t.intervalLists)
+	writef("var intervalLocales = [...]intervalLocale{\n")
+	for i, l := range t.locales.items {
+		writef("{%d, %d, %d}, // %s\n",
+			l.intervals, l.intervalFallback, l.intervalDateTime, firstTags[i])
+	}
+	writef("}\n\n")
+
 	writef("var skeletonLocales = [...]skeletonLocale{\n")
 	for i, l := range t.locales.items {
 		q := l.quarters
@@ -688,6 +728,18 @@ func writeNames(b *bytes.Buffer, t *nameTable, name, skeletonName string) error 
 	fmt.Fprintf(b, "const first%s%s = %d\n\n", strings.ToUpper(skeletonName[:1]),
 		strings.TrimSuffix(skeletonName[1:], "s"), first)
 	return nil
+}
+
+// writeLists writes the lists of t, each a list of indexes ended by index 0,
+// as the array name, a list per line with the index of its first item.
+func writeLists(b *bytes.Buffer, name string, t *nameTable) {
+	fmt.Fprintf(b, "var %s = [...]uint16{\n0,\n", name)
+	first := 1
+	for _, list := range t.lists {
+		fmt.Fprintf(b, "%s, // %d\n", strings.Join(list, ", "), first)
+		first += len(list)
+	}
+	fmt.Fprintf(b, "}\n\n")
 }
 
 // writeItems writes lists as the constant name, a list per line with the index
@@ -822,6 +874,9 @@ func (d *ModelDates) inherit(p ModelDates) {
 	inherit(&d.DateTimeFormats, p.DateTimeFormats)
 	inherit(&d.AvailableFormats, p.AvailableFormats)
 	inherit(&d.AppendItems, p.AppendItems)
+	d.StandardDateTime = cmp.Or(d.StandardDateTime, p.StandardDateTime)
+	inheritIntervals(&d.Intervals, p.Intervals)
+	d.IntervalFallback = cmp.Or(d.IntervalFallback, p.IntervalFallback)
 	inherit(&d.Fields, p.Fields)
 	d.HourFormat = cmp.Or(d.HourFormat, p.HourFormat)
 	d.GMTFormat = cmp.Or(d.GMTFormat, p.GMTFormat)
@@ -1103,6 +1158,9 @@ func build(
 		})))
 	}
 	l.entries = t.entryLists.add(append(list, "0")...)
+	if err := addIntervals(&d, t, &l); err != nil {
+		return localeData{}, err
+	}
 
 	z, err := zoneOf(d.GMTFormat, d.HourFormat)
 	if err != nil {

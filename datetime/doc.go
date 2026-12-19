@@ -16,6 +16,12 @@
 //	f, _ = datetime.Pattern(de, "d. MMMM y, HH:mm 'Uhr'")
 //	f.Format(t) // 5. Dezember 2026, 15:04 Uhr
 //
+// [Interval] formats ranges of times by skeleton, writing once what the start
+// and end share:
+//
+//	r, _ := datetime.Interval(de, "yMMMd")
+//	r.Format(t, t.AddDate(0, 0, 2)) // 5.–7. Dez. 2026
+//
 // Formats use the digits of the [default numbering system] of a locale, such as
 // Arabic-Indic digits in ar-EG, or those of the keyword [nu] of a tag, such as Latin
 // digits in ar-EG-u-nu-latn. With algorithmic numbering systems, such as roman,

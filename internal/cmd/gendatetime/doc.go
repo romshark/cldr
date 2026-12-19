@@ -33,7 +33,9 @@
 //   - region.xml, from common/validity of [CLDR], lists the regular regions,
 //     the only ones that ICU takes from the keywords rg and sd.
 //   - dates.json holds, for each locale, the Gregorian [date and time formats],
-//     [available formats], [date-time formats] and [append items], the [names]
+//     [available formats], [date-time formats] and [append items], the [interval
+//     formats] and their fallback, the medium date-time format without "at",
+//     which joins a date and a range of times, the [names]
 //     of months, weekdays, quarters, day periods and eras, the names
 //     of [calendar fields], the [default numbering system] and those of the keyword
 //     [nu], such as native, the decimal separators of numbering systems,
@@ -50,7 +52,8 @@
 // of metazones that the CLDR XML marks absent in a locale with ∅∅∅, such as
 // PST in en-001, which cldr-json lets the locale inherit. It also rounds
 // the times at which zones change metazones up to a minute, as ICU does
-// for 1972-01-07 00:44:30 in Africa/Monrovia.
+// for 1972-01-07 00:44:30 in Africa/Monrovia. Where an interval format has
+// patterns for B and a, or H and h, it takes those of B and H, as ICU does.
 //
 // # Output
 //
@@ -65,6 +68,13 @@
 //   - skeletons, entries and entryLists, the pattern maps of the
 //     DateTimePatternGenerator of ICU, which [matches skeletons].
 //     Each list holds the entries of a locale in the order that ICU tries them.
+//   - intervalNames, with intervalNameOffsets and intervalNameWraps, the skeletons
+//     and patterns of interval formats, the fallbacks and the date-time formats
+//     that join a date and a range of times. intervalEntries holds the patterns
+//     of a skeleton by the field that differs, intervalLists the entries of each
+//     locale, and intervalLocales, in the order of locales, the indexes of their
+//     list, fallback and date-time format, so that programs without Interval
+//     of package datetime leave them out.
 //   - hourCycleTimes, the time formats for each value of the keyword [hc],
 //     such as HH:mm for h23 in en, which ICU picks by skeleton.
 //   - numberingSystems, the numbering systems by name, with their digit 0 and
@@ -120,6 +130,10 @@
 //   - zone names with braces, region and fallback formats without {0} or {1},
 //     and zones of metaZones.json that timezone.json lacks.
 //   - week data of regions of digits other than 001.
+//   - interval formats with skeletons of other than letters, patterns for fields
+//     other than G, y, M, d, a, B, h, H and m, or fields that the formats
+//     of skeletons don't support, and their fallbacks and date-time formats
+//     with apostrophes or without one {0} and one {1}.
 //
 // # Tests
 //
@@ -170,6 +184,10 @@
 //	          | if .key | test("-count-")
 //	            then {key: .key | sub("-count-.*"; ""), value: ""} else . end),
 //	      appendItems: $g.dateTimeFormats.appendItems,
+//	      standardDateTime: $g.dateTimeFormats.medium,
+//	      intervalFormats: $g.dateTimeFormats.intervalFormats
+//	        | del(.intervalFormatFallback, .intervalFormatRanges) | map_values(names),
+//	      intervalFallback: $g.dateTimeFormats.intervalFormats.intervalFormatFallback,
 //	      fields: .dates.fields | with_entries(select(.key | IN("era", "year",
 //	        "quarter", "month", "week", "weekOfMonth", "weekday", "dayOfYear",
 //	        "weekdayOfMonth", "day", "dayperiod", "hour", "minute", "second",
@@ -246,7 +264,7 @@
 // Then run go generate ./datetime. Update the CLDR version in README.md
 // and datetime/doc.go. With a Node.js whose ICU has the same CLDR release,
 // and with that ICU4C, regenerate the test data as formats.js, skeletons.cpp,
-// keywords.cpp and weeks.cpp in datetime/testdata and zones.cpp in
+// intervals.cpp, keywords.cpp and weeks.cpp in datetime/testdata and zones.cpp in
 // datetime/zonenames/testdata tell. Where TestNumberingSystems fails
 // on decimal separators, update icuDecimals. Where TestZones fails on names,
 // compare icuAbsentNames and icuMissingStandard with the CLDR XML and ICU.
@@ -260,6 +278,7 @@
 // [available formats]: https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems
 // [date-time formats]: https://www.unicode.org/reports/tr35/tr35-dates.html#dateTimeFormat
 // [append items]: https://www.unicode.org/reports/tr35/tr35-dates.html#Missing_Skeleton_Fields
+// [interval formats]: https://www.unicode.org/reports/tr35/tr35-dates.html#intervalFormats
 // [names]: https://www.unicode.org/reports/tr35/tr35-dates.html#months_days_quarters_eras
 // [calendar fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Fields
 // [default numbering system]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Default_Numbering_System

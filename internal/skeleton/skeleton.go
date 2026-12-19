@@ -326,7 +326,23 @@ type Skeleton struct {
 // which keeps the last field of each kind, adds s to m with S, adds a to h
 // and K, and drops day periods with H and k.
 func Parse(p string) Skeleton {
-	var s Skeleton
+	s, _ := parse(p)
+	return s
+}
+
+// Canonical returns the skeleton of the skeleton or pattern p as
+// DateTimePatternGenerator::staticGetSkeleton does: the fields of [Parse]
+// in order, but without the a that it adds.
+func Canonical(p string) string {
+	s, added := parse(p)
+	if added {
+		s.Fields[DayPeriod] = Field{}
+	}
+	return s.String()
+}
+
+// parse is [Parse], which also reports whether it added a.
+func parse(p string) (s Skeleton, added bool) {
 	var t Tokens
 	t.Split(p)
 	for i := 0; i < t.N; i++ {
@@ -352,13 +368,14 @@ func Parse(p string) Skeleton {
 		if s.Fields[DayPeriod].Len == 0 {
 			r := FirstRow(DayPeriod)
 			s.set(r, Field{r.Letter, r.MinLen})
+			added = true
 		}
 	default:
 		s.Types[DayPeriod] = 0
 		s.Fields[DayPeriod] = Field{}
 		s.Base[DayPeriod] = Field{}
 	}
-	return s
+	return s, added
 }
 
 func (s *Skeleton) set(r Row, f Field) {

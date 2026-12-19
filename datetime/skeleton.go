@@ -77,9 +77,11 @@ var (
 //	f, _ := datetime.Skeleton(locale.MustParse("de"), "yMMMdjm")
 //	f.Format(t) // 5. Dez. 2026, 15:04
 //
+// Fields longer than TR35 defines write as ICU does, such as EEEEEEE as EEE.
+//
 // Its errors wrap [ErrSyntax] for invalid skeletons, and [ErrUnsupported]
-// for the [hour field] C and for fields of the format that package datetime
-// doesn't support, such as VVVVV, which TR35 doesn't define.
+// for the [hour field] C and for fields of the format that ICU writes
+// as ordinals, such as ddd for yMMMddd, or not at all, such as VVVVV.
 //
 // [skeleton]: https://www.unicode.org/reports/tr35/tr35-dates.html#Matching_Skeletons
 // [hour field]: https://www.unicode.org/reports/tr35/tr35-dates.html#Mapping_Requested_Time_Skeletons_To_Patterns
@@ -97,7 +99,7 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 	if field, ok := unsupportedField(p); ok {
 		return Format{}, SkeletonError{s, ErrUnsupported, field, p}
 	}
-	return newFormat(tag, id, l, system, p), nil
+	return newFormat(tag, id, l, system, canonical(p)), nil
 }
 
 // newFormat returns the format of pattern p by [Skeleton] or [Pattern]
@@ -206,30 +208,18 @@ func (e SkeletonError) Error() string {
 func (e SkeletonError) Unwrap() error { return e.err }
 
 // unsupportedField returns the first field of pattern p that package datetime
-// doesn't support, if any.
+// doesn't support as [patternField] maps it, if any.
 func unsupportedField(p string) (string, bool) {
-	for i := 0; i < len(p); {
-		switch c := p[i]; {
-		case c == '\'':
-			j := strings.IndexByte(p[i+1:], '\'')
-			if j < 0 {
-				return "", false
-			}
-			i += j + 2
-		case isLetter(c):
-			j := i + 1
-			for j < len(p) && p[j] == c {
-				j++
-			}
-			if !skeleton.Supported(c, j-i) {
-				return p[i:j], true
-			}
-			i = j
-		default:
-			i++
+	for i := 0; ; {
+		start, end := nextField(p, i)
+		if start == len(p) {
+			return "", false
 		}
+		if c, n := patternField(p[start], end-start); !skeleton.Supported(c, n) {
+			return p[start:end], true
+		}
+		i = end
 	}
-	return "", false
 }
 
 // hourLetter returns the hour field of the keyword hc of tag, or else

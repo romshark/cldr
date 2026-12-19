@@ -13,7 +13,7 @@ This Go module provides locale data generated from the [Unicode CLDR](https://cl
 |:-|:-|
 | [collate](https://pkg.go.dev/github.com/romshark/cldr/collate) | Comparison and sort keys of strings in the [collation order](https://www.unicode.org/reports/tr35/tr35-collation.html) of locales, as ICU sorts them, with their collation types, such as the phonebook order of German, and settings, such as numeric order. |
 | [currency](https://pkg.go.dev/github.com/romshark/cldr/currency) | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency codes, with their fraction digits and their symbols and names in locales, and the currencies that regions use or used. |
-| [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, those that [skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) such as yMMMd select as ICU does, and [patterns](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Field_Symbol_Table) such as yyyy-MM-dd, with UTC by name and other time zones as [offsets from GMT](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology), or with the package [datetime/zonenames](https://pkg.go.dev/github.com/romshark/cldr/datetime/zonenames), which takes about 3 MB, by [name](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names) and city, such as Pacific Standard Time and Los Angeles Time. The [week data](https://www.unicode.org/reports/tr35/tr35-dates.html#Week_Data) of regions, such as weeks from Sunday in the US, and week numbers by it. |
+| [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, those that [skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) such as yMMMd select as ICU does, [patterns](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Field_Symbol_Table) such as yyyy-MM-dd and [ranges](https://www.unicode.org/reports/tr35/tr35-dates.html#intervalFormats) such as Dec 3–5, 2026, with UTC by name and other time zones as [offsets from GMT](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology), or with the package [datetime/zonenames](https://pkg.go.dev/github.com/romshark/cldr/datetime/zonenames), which takes about 3 MB, by [name](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names) and city, such as Pacific Standard Time and Los Angeles Time. The [week data](https://www.unicode.org/reports/tr35/tr35-dates.html#Week_Data) of regions, such as weeks from Sunday in the US, and week numbers by it. |
 | [display](https://pkg.go.dev/github.com/romshark/cldr/display) | Locale names, such as Swiss High German for de-CH in English and Schweizer Hochdeutsch in German, following the [locale display name algorithm](https://www.unicode.org/reports/tr35/tr35-general.html#locale_display_name_algorithm), and the names of regions and scripts. |
 | [locale](https://pkg.go.dev/github.com/romshark/cldr/locale) | The [Unicode locale identifiers](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier): parsing of BCP 47 language tags and Unicode CLDR locale identifiers into canonical tags, with the aliases of CLDR replaced, validation of their subtags against the data of CLDR, their [parent locales](https://www.unicode.org/reports/tr35/#Parent_Locales), [likely subtags](https://www.unicode.org/reports/tr35/#Likely_Subtags) and text direction, [language matching](https://www.unicode.org/reports/tr35/#LanguageMatching), such as for HTTP Accept-Language headers, and the [regions that contain others](https://www.unicode.org/reports/tr35/tr35-info.html#Supplemental_Territory_Containment), such as continents. |
 | [list](https://pkg.go.dev/github.com/romshark/cldr/list) | Lists of all items, of alternatives or of measurements by the [list patterns](https://www.unicode.org/reports/tr35/tr35-general.html#ListPatterns) of locales, such as A, B, and C in English and Pedro e Inés in Spanish, in wide, short and narrow forms. |
@@ -109,6 +109,8 @@ f, _ := datetime.Skeleton(de, "yMMMdjm")
 fmt.Println(f.Format(t)) // 5. Dez. 2026, 15:04
 f, _ = datetime.Pattern(de, "d. MMMM y, HH:mm 'Uhr'")
 fmt.Println(f.Format(t)) // 5. Dezember 2026, 15:04 Uhr
+r, _ := datetime.Interval(de, "yMMMd")
+fmt.Println(r.Format(t, t.AddDate(0, 0, 2))) // 5.–7. Dez. 2026
 
 fmt.Println(datetime.FirstDayOf(locale.MustParse("en-US")))         // Sunday
 fmt.Println(datetime.IsWeekend(locale.MustParse("he"), time.Friday)) // true
@@ -175,7 +177,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Hour cycles](https://www.unicode.org/reports/tr35/#UnicodeHourCycleIdentifier) of the keyword hc | ❌ | ❌ | ✅ |
 | [Skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) | ❌ | ❌ | partial* |
 | [Date format patterns](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Field_Symbol_Table) | ❌ | ❌ | partial* |
-| [Date intervals](https://www.unicode.org/reports/tr35/tr35-dates.html#intervalFormats) | ❌ | ❌ | ❌ |
+| [Date intervals](https://www.unicode.org/reports/tr35/tr35-dates.html#intervalFormats) | ❌ | ❌ | partial* |
 | [Relative times](https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Fields) | ❌ | ❌ | partial* |
 | [Time zone names](https://www.unicode.org/reports/tr35/tr35-dates.html#Using_Time_Zone_Names) | ❌ | partial* | ✅ |
 | [Date parsing](https://www.unicode.org/reports/tr35/tr35-dates.html#Parsing_Dates_Times) | ❌ | ❌ | ❌ |
@@ -208,7 +210,8 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 - x/text puts the currency symbol first in every locale, as in € 1.234,50 in German.
 - cldr fails on number patterns that mix currency signs of different lengths, such as ¤¤¤ 0 ¤.
 - x/text writes numbers in the digits of nu, as in en-u-nu-arab, but ignores native, as in hi-u-nu-native, and hanidec.
-- cldr fails on the skeleton field C and the pattern field ddd, which ICU writes as an ordinal, such as 5th.
+- cldr fails on the skeleton field C, the hours that the region allows first, such as h:mm a for Cm in en, in skeletons and date intervals.
+- cldr fails on the day of the month ddd, which ICU writes as an ordinal, such as 5th, in patterns, and in skeletons and date intervals whose pattern has it, such as yMMMddd.
 - cldr writes relative times in years to seconds, but not relative weekdays, such as last Sunday.
 - go-playground names a time zone by its abbreviation in Go, so it writes Eastern Standard Time for EST in New York, but CET in Berlin and UTC in every locale.
 

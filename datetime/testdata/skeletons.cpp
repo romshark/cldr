@@ -32,8 +32,8 @@ static const char* const locales[] = {
     "zu",
 };
 
-// Each width of each supported field, alone and combined, and fields and widths
-// that package datetime doesn't support, such as V.
+// Each width of each supported field, alone and combined, and fields longer
+// than TR35 defines, such as EEEEEEE.
 static const char* const skeletons[] = {
     "y", "yy", "yyyy", "yM", "yMd", "yMEd", "yMMM", "yMMMd", "yMMMEd", "yMMMM",
     "yMMMMd", "yMMMMEEEEd", "yyMd", "yyMMMd", "yyyyMMdd", "yd", "Y", "YY", "YYYY",
@@ -50,7 +50,10 @@ static const char* const skeletons[] = {
     "yMMMMdjms", "yMMMMEEEEdjmz", "yMMMEdHmsSS", "GyMMMEdhm", "yQQQQEdjmbXXX", "D",
     "DD", "DDD", "yD", "yDDD", "F", "EF", "Fd", "MEF", "yMMMEF", "DDDD", "FF",
     "yg", "Mde", "Mc", "A", "jmA", "yMMMMMM", "BBBBBBhm", "yu", "Gu", "jmV",
-    "V", "VV", "VVV", "VVVV", "jmVVV", "yMMMdjmVVVV",
+    "V", "VV", "VVV", "VVVV", "jmVVV", "yMMMdjmVVVV", "EEEEEEE", "ccccccc",
+    "Meeeeeee", "GGGGGGy", "hmaaaaaa", "jjjjjjjm", "hmbbbbbbb", "BBBBBBBhm", "QQQQQQ",
+    "qqqqqq", "yyyyyyyyyyy", "MMMMMMMMMMM", "DDDDDDDDDDD", "jmzzzzz", "jmZZZZZZ",
+    "hmsSSSSSSSSSSSSSS",
 };
 
 // An afternoon at an offset with minutes, the first hour of a day, noon,

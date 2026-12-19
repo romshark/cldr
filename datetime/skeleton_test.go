@@ -45,7 +45,7 @@ func TestSkeletons(t *testing.T) {
 		tag := locale.MustParse(fields[0])
 		f, err := Skeleton(tag, fields[1])
 		test.RequireNoErr(t, err, "%s %s", tag, fields[1])
-		test.RequireEqual(t, fields[2], f.pattern, "%s %s", tag, fields[1])
+		test.RequireEqual(t, canonical(fields[2]), f.pattern, "%s %s", tag, fields[1])
 		for i, tm := range icuTimes {
 			test.RequireEqual(t,
 				fields[3+i],
@@ -228,6 +228,10 @@ var skeletonErrs = [...]struct {
 		"en", "hmVVVVV", ErrUnsupported,
 		"datetime: skeleton \"hmVVVVV\": unsupported field VVVVV " +
 			"in pattern \"h:mm\\u202fa VVVVV\"",
+	},
+	{
+		"en", "yMMMddd", ErrUnsupported,
+		`datetime: skeleton "yMMMddd": unsupported field ddd in pattern "MMM ddd, y"`,
 	},
 }
 

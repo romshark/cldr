@@ -13,6 +13,11 @@ workflow publishes the section of a version as its GitHub release notes.
 - Add the zone fields V, VV, VVV and VVVV to the formats of `datetime.Skeleton` and `datetime.Pattern`, as ICU does. VV writes the name of the `time.Location`, such as America/Los_Angeles. With the package `datetime/zonenames`, V writes the BCP 47 ID of the zone, such as uslax, VVV its exemplar city, such as Los Angeles, and VVVV its generic location format, such as Los Angeles Time. Without it, they write zones as ICU writes those it doesn't know, such as unk. Skeletons with V used to fail with `datetime.ErrUnsupported`. The fields add about 11 KB to binaries that call `datetime.Skeleton` or `datetime.Pattern` and 1 KB to others.
 - Add the Julian day g, the milliseconds in the day A, the numeric days of the week e and c, and the widths DDDD, FF, MMMMMM and BBBBBB to the formats of `datetime.Skeleton`, as ICU does, such as 2026 (day: 2461380) for yg in en. These skeletons used to fail with `datetime.ErrUnsupported`.
 - Add `currency.Code.Name` and `currency.Code.PluralName`, which return currency names as ICU does, such as US Dollar, and US dollar and US dollars for amounts in en. They take about 1.6 MB of a binary, shared with `unit.Skeleton`, whose own currency names took 1.4 MB.
+- Add `datetime.Interval`, which formats ranges of times by skeleton as ICU's DateIntervalFormat does, writing once what the start and end share, such as Dec 3–5, 2026 for yMMMd and 3:04–5:04 PM for jm in en. `datetime.IntervalFormat.Append` doesn't allocate, and intervals take about 170 KB more of a binary than `datetime.Skeleton`.
+
+### Fixed
+
+- Write fields longer than TR35 defines, such as EEEEEEE and GGGGGG, in the formats of `datetime.Skeleton` as ICU and `datetime.Pattern` do, such as Sat and AD in en, instead of failing with `datetime.ErrUnsupported`.
 
 ## [0.5.0] - 2026-12-16
 
