@@ -449,9 +449,9 @@ templ tagSection() {
 		<div class="demo-body">
 			@controls() {
 				<p>
-					<code>locale.Parse</code> reads BCP 47 tags and CLDR locale IDs and replaces
-					deprecated codes and aliases, as CLDR says. <code>Validate</code> checks every
-					subtag against the data of CLDR.
+					<code>locale.Parse</code> reads BCP 47 tags and CLDR locale IDs and updates
+					outdated codes, so iw_IL comes back as he-IL. <code>Validate</code> checks that
+					every subtag actually exists.
 				</p>
 				@field("Tag") {
 					@localeInput("tag", s["tag"])
@@ -473,9 +473,9 @@ templ matchSection() {
 		<div class="demo-body">
 			@controls() {
 				<p>
-					<code>locale.Matcher</code> weighs the languages of a header by their
-					q-values and by the language distances of CLDR, so es-AR finds es-419
-					and pt-PT finds pt-BR.
+					<code>locale.Matcher</code> picks the best of your locales for an Accept-Language
+					header. It weighs the q-values and how close the languages are, so es-AR falls
+					back to es-419 and pt-PT to pt-BR.
 				</p>
 				@field("Supported locales") {
 					@tagsInput("supported", s["supported"], true)
@@ -500,10 +500,10 @@ templ regionSection() {
 		<div class="demo-body">
 			@controls() {
 				<p>
-					<code>locale.Subregions</code> lists the regions that a region contains
-					directly, from the World through continents and subcontinents to
-					countries. <code>locale.RegionContains</code> also knows groupings, such
-					as the EU and Latin America.
+					<code>locale.Subregions</code> lists what a region directly contains, from the
+					World down through continents and subcontinents to countries.
+					<code>locale.RegionContains</code> also knows groupings like the EU and Latin
+					America.
 				</p>
 				@field("Region") {
 					@regionInput("region", s["region"])
@@ -537,9 +537,9 @@ templ pluralPart() {
 	{{ s := defaults("plural") }}
 	@part("plurals-numbers", "plural", "Numbers") {
 		<p>
-			Russian takes one for 21 but many for 11. Digits after the point, as in 1.0,
-			and the exponent of compact notation, as in 1.2 million in French, can change
-			the category.
+			Russian uses one for 21 but many for 11. How a number is written matters too:
+			English says 1 day but 1.0 days, and French treats 1,2 million differently
+			from 1 200 000.
 		</p>
 		@field("Locale") {
 			@localeInput("locale", s["locale"])
@@ -567,9 +567,9 @@ templ pluralGridPart() {
 	{{ s := defaults("pluralgrid") }}
 	@part("plurals-integers", "pluralgrid", "Integers 0 to 119") {
 		<p>
-			<code>plural.LocaleCategories</code> reports the categories of a locale. Welsh
-			uses all 6 and Japanese only other. English ordinals tell 1st, 2nd and 3rd
-			from 11th, 12th and 13th.
+			Japanese gets by with a single plural form, while Welsh uses all six.
+			<code>plural.LocaleCategories</code> tells you which ones a locale has. English
+			ordinals set 1st, 2nd and 3rd apart from 11th, 12th and 13th.
 		</p>
 		@field("Locale") {
 			@localeInput("locale", s["locale"])
@@ -593,9 +593,9 @@ templ pluralRangePart() {
 	{{ s := defaults("pluralrange") }}
 	@part("plurals-ranges", "pluralrange", "Ranges") {
 		<p>
-			<code>plural.LocaleRangeFunc</code> selects the category of a range from those
-			of its ends. Ranges mostly take that of the end, but 0–1 takes other in
-			English, as in 0–1 days, and 1–5 takes one in Georgian.
+			A range usually takes the plural form of its end, but not always: English says
+			0–1 days, not 0–1 day, and Georgian uses one for 1–5.
+			<code>plural.LocaleRangeFunc</code> picks the form from those of both ends.
 		</p>
 		@field("Locale") {
 			@localeInput("locale", s["locale"])
@@ -622,9 +622,10 @@ templ numberSection() {
 		<div class="demo-body">
 			@controls() {
 				<p>
-					Indian English groups by lakh and crore. The keyword nu switches the
-					digits, and ICU number skeletons select compact, scientific and other
-					notations. Package currency supplies the symbols, names and fraction digits.
+					Numbers follow local habits, such as grouping by lakh and crore in Indian
+					English: 12,34,567. The keyword nu switches to other digits, and ICU number
+					skeletons turn on compact, scientific and other notations. Currency symbols,
+					names and fraction digits come from package currency.
 				</p>
 				@field("Locale") {
 					@localeInput("locale", s["locale"])
@@ -664,11 +665,10 @@ templ currencySection() {
 		<div class="demo-body">
 			@controls() {
 				<p>
-					<code>currency.ForLocale</code> returns the legal tender of the region of
-					a locale at a time, unless the keyword cu names a currency. The keyword
-					rg sets the region. <code>currency.Uses</code> lists the currencies of a
-					region, such as the lev of Bulgaria until 2026, and <code>Code.Name</code>
-					names them in the locale.
+					<code>currency.ForLocale</code> tells you which currency a locale's region used
+					on a given date. The keyword cu picks a currency outright, and rg overrides the
+					region. <code>currency.Uses</code> lists a region's currencies over time, such as
+					Bulgaria's lev until 2026, and <code>Code.Name</code> names them in the locale.
 				</p>
 				@field("Locale") {
 					@localeInput("locale", s["locale"])
@@ -719,10 +719,11 @@ templ datePart() {
 	{{ s := defaults("datetime") }}
 	@part("dates-lengths", "datetime", "Lengths") {
 		<p>
-			<code>datetime.Date</code> and <code>datetime.Time</code> format in the full,
-			long, medium and short formats of a locale. The keyword hc sets the hour cycle.
-			Imported here, <code>datetime/zonenames</code> names zones, such as Pacific
-			Standard Time, which are otherwise offsets such as GMT-08:00.
+			<code>datetime.Date</code> and <code>datetime.Time</code> give you a locale's full,
+			long, medium and short formats. The keyword hc switches between 12- and 24-hour
+			clocks. Zones show as offsets like GMT-08:00 unless you import
+			<code>datetime/zonenames</code>, as this page does, for names like Pacific
+			Standard Time.
 		</p>
 		@field("Locale") {
 			@localeInput("locale", s["locale"])
@@ -740,9 +741,10 @@ templ dateSkeletonPart() {
 	{{ s := defaults("dateskeleton") }}
 	@part("dates-skeletons", "dateskeleton", "Skeletons") {
 		<p>
-			<code>datetime.Skeleton</code> picks the pattern that ICU picks for a skeleton
-			such as yMMMEdjm. Fields the package lacks, such as the hour field C, fail
-			with an error.
+			A skeleton such as yMMMEdjm lists the fields you want, and
+			<code>datetime.Skeleton</code> finds the locale's pattern for them, the same one
+			ICU picks. Fields the package doesn't support, such as the hour field C,
+			return an error.
 		</p>
 		@field("Locale") {
 			@localeInput("locale", s["locale"])
@@ -766,11 +768,11 @@ templ weekPart() {
 	{{ s := defaults("week") }}
 	@part("dates-weeks", "week", "Weeks") {
 		<p>
-			<code>datetime.FirstDayOf</code>, <code>datetime.MinDaysOf</code> and
-			<code>datetime.IsWeekend</code> return the week data of the region of a locale.
-			<code>datetime.WeekOf</code> numbers weeks by it, so January 1, 2027 is in
-			week 1 in the US and in week 53 of 2026 in Germany. The keyword fw sets the
-			first day.
+			Countries disagree on which day starts the week and which week is the first of
+			the year. <code>datetime.FirstDayOf</code>, <code>datetime.MinDaysOf</code> and
+			<code>datetime.IsWeekend</code> return the week data of a locale's region, and
+			<code>datetime.WeekOf</code> numbers weeks by it: January 1, 2027 falls in week 1
+			in the US, but in week 53 of 2026 in Germany. The keyword fw sets the first day.
 		</p>
 		<div class="pair">
 			@field("Date") {
@@ -803,9 +805,9 @@ templ relTimeSection() {
 			@controls() {
 				<p>
 					<code>reltime.Long</code>, <code>reltime.Short</code> and
-					<code>reltime.Narrow</code> format times relative to now, such as 3 days ago.
-					As in ICU, <code>Format.Format</code> writes the phrases of a locale, such as
-					yesterday and <span lang="de">übermorgen</span>, and
+					<code>reltime.Narrow</code> write times like 3 days ago. <code>Format.Format</code>
+					uses words where the language has them, such as yesterday or German
+					<span lang="de">übermorgen</span>, the day after tomorrow, while
 					<code>Format.FormatNumeric</code> always writes the number.
 				</p>
 				<div class="pair">
@@ -849,8 +851,9 @@ templ unitPart() {
 	{{ s := defaults("unit") }}
 	@part("units-widths", "unit", "Widths & Skeletons") {
 		<p>
-			The long, short and narrow names of the units of CLDR, also of compound units
-			such as gigabyte-per-second, in the plural form the amount takes.
+			Every unit in CLDR has long, short and narrow names, and compound units like
+			gigabyte-per-second work too. The name always agrees with the plural form
+			of the amount.
 		</p>
 		@field("Locale") {
 			@localeInput("locale", s["locale"])
@@ -880,10 +883,10 @@ templ unitPluralPart() {
 	{{ s := defaults("unitplural") }}
 	@part("units-plurals", "unitplural", "Plural Forms") {
 		<p>
-			Long names take the plural form of each amount, such as
+			Long names change with the amount: Russian writes
 			<span lang="ru">1 час</span>, <span lang="ru">2 часа</span> and
-			<span lang="ru">5 часов</span> in Russian. <code>Format.Name</code> names
-			the unit without an amount.
+			<span lang="ru">5 часов</span>. <code>Format.Name</code> gives the name of the
+			unit alone, without a number.
 		</p>
 		@field("Locale") {
 			@localeInput("locale", s["locale"])
@@ -912,8 +915,9 @@ templ preferPart() {
 	{{ s := defaults("prefer") }}
 	@part("conversion-preferences", "prefer", "Preferred Units") {
 		<p>
-			With a usage, <code>unit.Skeleton</code> converts amounts to the units that the
-			locale prefers for it, such as feet and inches for heights in en-US.
+			Give <code>unit.Skeleton</code> a usage, and it converts the amount to the units
+			people in the locale expect, such as feet and inches for a person's height
+			in the US.
 		</p>
 		<div class="pair">
 			@field("Amount") {
@@ -943,9 +947,9 @@ templ systemPart() {
 	@part("conversion-systems", "system", "Systems & Paper Sizes") {
 		<p>
 			<code>unit.SystemOf</code>, <code>unit.TemperatureSystemOf</code> and
-			<code>unit.PaperSizeOf</code> return the measurement systems and paper size of
-			a locale. Puerto Rico measures temperatures in °F and the rest in metric
-			units. The keyword ms sets the systems.
+			<code>unit.PaperSizeOf</code> tell you how a locale measures and what paper it
+			prints on. Puerto Rico, for one, uses °F for temperatures but metric units for
+			everything else. The keyword ms overrides the systems.
 		</p>
 		@field("Locales") {
 			@tagsInput("locales", s["locales"], true)
@@ -957,9 +961,9 @@ templ convertPart() {
 	{{ s := defaults("convert") }}
 	@part("conversion-units", "convert", "Unit to Unit") {
 		<p>
-			<code>unit.Convert</code> converts amounts between the units of a quantity,
-			also between reciprocal ones, such as liter-per-100-kilometer and
-			mile-per-gallon. <code>Unit.ConvertibleTo</code> reports whether it can.
+			<code>unit.Convert</code> converts amounts between units of the same quantity,
+			even reciprocal ones like liters per 100 km and miles per gallon.
+			<code>Unit.ConvertibleTo</code> tells you whether a conversion is possible.
 		</p>
 		<div class="pair">
 			@field("Amount") {
@@ -984,9 +988,9 @@ templ ordinalSection() {
 		<div class="demo-body">
 			@controls() {
 				<p>
-					<code>ordinal.New</code> takes the default rule set of a locale, such as
-					1er and 2e in French. <code>ordinal.NewRuleSet</code> takes the others,
-					such as the feminine 1re.
+					<code>ordinal.New</code> writes ordinals in digits the way a locale does, such as
+					1er and 2e in French. <code>ordinal.NewRuleSet</code> picks other forms, such as
+					the feminine 1re.
 				</p>
 				@field("Locale") {
 					@localeInput("locale", s["locale"])
@@ -1011,10 +1015,10 @@ templ spelloutSection() {
 		<div class="demo-body">
 			@controls() {
 				<p>
-					<code>spellout.New</code> spells out numbers by the default rule set of
-					a locale, as ICU does for { "{" }n, spellout{ "}" }. The other rule sets
-					write ordinals, years, and grammatical genders and cases.
-					<code>spellout.Duration</code> formats seconds.
+					<code>spellout.New</code> writes numbers out in words, as ICU does for
+					{ "{" }n, spellout{ "}" }. Other rule sets cover ordinals, years, and grammatical
+					genders and cases, and <code>spellout.Duration</code> turns seconds into
+					durations such as 1:01:01.
 				</p>
 				@field("Locale") {
 					@localeInput("locale", s["locale"])
@@ -1049,9 +1053,9 @@ templ displayPart() {
 	{{ s := defaults("display") }}
 	@part("names-locales", "display", "Locales") {
 		<p>
-			<code>display.In</code> names locales in another language and
-			<code>display.Self</code> in their own, by the locale display name
-			algorithm of TR35.
+			<code>display.In</code> names locales in the language you choose, and
+			<code>display.Self</code> names each in its own, following the TR35 rules for
+			names like French (Belgium).
 		</p>
 		@field("Name in") {
 			@localeInput("in", s["in"])
@@ -1071,10 +1075,9 @@ templ codesPart() {
 	{{ s := defaults("codes") }}
 	@part("names-regions", "codes", "Regions & Scripts") {
 		<p>
-			The <code>Region</code> and <code>Script</code> methods of a namer name codes
-			on their own, such as Simplified Han for Hans, which locale names shorten to
-			Simplified. Like <code>locale.Parse</code>, they replace deprecated codes,
-			such as BU.
+			A namer's <code>Region</code> and <code>Script</code> methods name codes on their
+			own: Hans is Simplified Han, though a locale name shortens it to Simplified.
+			Deprecated codes such as BU get replaced, as in <code>locale.Parse</code>.
 		</p>
 		@field("Name in") {
 			@localeInput("in", s["in"])
@@ -1126,9 +1129,9 @@ templ quoteSection() {
 		<div class="demo-body">
 			@controls() {
 				<p>
-					<code>quote.MarksOf</code> returns the quotation marks of a locale.
-					<code>Marks.Alternate</code> swaps in those for quotations within
-					quotations, such as ‚…‘ inside „…“ in German.
+					<code>quote.MarksOf</code> gives you a locale's quotation marks, and
+					<code>Marks.Alternate</code> the ones for a quote inside a quote, like ‚…‘
+					within „…“ in German.
 				</p>
 				@field("Text") {
 					@textInput("text", s["text"], "CLDR")
@@ -1148,9 +1151,10 @@ templ listSection() {
 		<div class="demo-body">
 			@controls() {
 				<p>
-					<code>list.And</code>, <code>list.Or</code> and <code>list.Unit</code>
-					join items into lists of all items, of alternatives and of measurements.
-					As in ICU, Spanish y becomes e before an /i/ sound, as in Pedro e Inés.
+					<code>list.And</code>, <code>list.Or</code> and <code>list.Unit</code> join items
+					the way each language does, for lists with and, with or, and of measurements
+					such as 5 ft, 11 in. In Spanish, y even turns into e before an /i/ sound, as in
+					Pedro e Inés.
 				</p>
 				@field("Items") {
 					@itemsInput("items", s["items"])
@@ -1178,9 +1182,9 @@ templ collateSection() {
 		<div class="demo-body">
 			@controls() {
 				<p>
-					<code>collate.New</code> compares strings as ICU does, with the collation
-					types and settings of the keywords co, kn, ka and kf. The lines join the
-					place of each word in byte order to its place in the locale.
+					<code>collate.New</code> sorts strings the way ICU does for a locale, with the
+					options of the keywords co, kn, ka and kf, such as numeric order. The lines
+					connect the place of each word in byte order to its place in the locale.
 				</p>
 				@field("Locale") {
 					@localeInput("locale", s["locale"])
@@ -1212,12 +1216,12 @@ templ performance() {
 			<div class="demo-body">
 				<div class="controls">
 					<p>
-						romshark/cldr is built to be fast, to avoid allocations,
-						and to add little to the size of the binary executable.
+						romshark/cldr is built to be fast, to avoid allocations, and to keep your
+						binaries small.
 					</p>
 					<p>
-						Each Format method returns a new string and has an Append
-						counterpart, which writes into a buffer you reuse without allocating.
+						Every Format method returns a new string and has an Append twin, which writes
+						into a buffer you can reuse and doesn't allocate.
 					</p>
 					@appendExample()
 				</div>
