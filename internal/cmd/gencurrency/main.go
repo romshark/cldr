@@ -17,14 +17,14 @@ import (
 	"github.com/romshark/cldr/locale"
 )
 
-// cldrFS holds currencies.json, which the package doc tells how to extract,
-// and the files of CLDR:
+// cldrFS holds currencies.json and names.json, which the package doc tells how
+// to extract, and the files of CLDR:
 //
 // https://github.com/unicode-org/cldr/blob/main/common/validity/currency.xml
 // https://github.com/unicode-org/cldr/blob/main/common/validity/region.xml
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/currencyData.json
 //
-//go:embed currency.xml region.xml currencyData.json currencies.json
+//go:embed currency.xml region.xml currencyData.json currencies.json names.json
 var cldrFS embed.FS
 
 // ModelVersion omits _unicodeVersion, which cldr-json doesn't keep current.
@@ -55,10 +55,9 @@ type ModelFraction struct {
 	CashRounding string `json:"_cashRounding,omitempty"`
 }
 
-// ModelCurrencies holds the English names of the currencies, and the symbols
-// of each locale that differ from those of its parent by truncation.
+// ModelCurrencies holds the symbols of each locale that differ from those
+// of its parent by truncation.
 type ModelCurrencies struct {
-	Names   map[string]string                  `json:"names"`
 	Symbols map[string]map[string]ModelSymbols `json:"symbols"`
 }
 
@@ -105,8 +104,16 @@ func generate(path, pkgName string, fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
+	names, err := gen.ReadJSON[ModelNames](fsys, "names.json")
+	if err != nil {
+		return err
+	}
+	if v := data.Supplemental.Version; names.Version != v {
+		return fmt.Errorf("names.json is of CLDR %s, currencyData.json of %s",
+			names.Version.CLDRVersion, v.CLDRVersion)
+	}
 	var buffer bytes.Buffer
-	err = write(&buffer, pkgName, &validity, &regions, &data, &currencies)
+	err = write(&buffer, pkgName, &validity, &regions, &data, &currencies, names.Locales)
 	if err != nil {
 		return err
 	}
@@ -144,6 +151,7 @@ type symbol struct {
 func write(
 	b *bytes.Buffer, pkgName string, validity, regions *gen.ModelValidity,
 	data *ModelCurrencyData, currencies *ModelCurrencies,
+	ownNames map[string]map[string]map[string]string,
 ) error {
 	codes, err := buildCodes(validity)
 	if err != nil {
@@ -155,6 +163,15 @@ func write(
 	symbols, err := buildSymbols(codes, currencies.Symbols)
 	if err != nil {
 		return err
+	}
+	localeNames, err := buildNames(codes, ownNames)
+	if err != nil {
+		return err
+	}
+	for k := range localeNames {
+		if _, ok := symbols[k]; !ok {
+			return fmt.Errorf("%s: names, but no symbols", k)
+		}
 	}
 	uses, err := buildUses(codes, data.Supplemental.CurrencyData.Regions)
 	if err != nil {
@@ -178,10 +195,15 @@ func write(
 	byCode := slices.SortedFunc(slices.Values(codes), func(a, b code) int {
 		return strings.Compare(a.code, b.code)
 	})
+	en := "en"
+	if _, ok := ownNames[en]; !ok {
+		en = truncate(en, ownNames)
+	}
+	english := resolveNames(ownNames)[en]
 	for _, c := range byCode {
 		if c.inUse {
 			i := slices.IndexFunc(codes, func(d code) bool { return d.code == c.code })
-			writef("%s = Code{%d} // %s\n", c.code, i, currencies.Names[c.code])
+			writef("%s = Code{%d} // %s\n", c.code, i, english[c.code]["name"])
 		}
 	}
 	writef(")\n\n")
@@ -205,13 +227,13 @@ func write(
 	}
 	writef("\"\n\n")
 
-	// locales lists the other locales with symbols of their own.
+	// locales lists the other locales with symbols or names of their own.
 	var locales []string
 	index := make(map[string]int)
 	for _, k := range slices.Sorted(maps.Keys(symbols)) {
 		s := symbols[k]
 		if k != "und" && (s.symbols != nil || s.narrow != nil ||
-			s.formal != nil || s.variant != nil) {
+			s.formal != nil || s.variant != nil || localeNames[k] != nil) {
 			index[k] = len(locales)
 			locales = append(locales, k)
 		}
@@ -291,6 +313,9 @@ func write(
 	writeAlt("variantSymbols", func(s localeSymbols) []symbol { return s.variant })
 	writef("const symbolNames = %q\n\n", names.String())
 	writef("%s", tables.String())
+	if err := writeNames(writef, locales, localeNames); err != nil {
+		return err
+	}
 
 	writef("var locales = [...]localeSymbols{\n")
 	var n, nn int
@@ -566,9 +591,9 @@ func resolve(
 }
 
 // truncate returns the parent of the locale l by truncation, as the extraction
-// of currencies.json does: l without its last subtags, down to a locale of own,
-// or und.
-func truncate(l string, own map[string]map[string]ModelSymbols) string {
+// of currencies.json and names.json does: l without its last subtags, down to
+// a locale of own, or und.
+func truncate[V any](l string, own map[string]V) string {
 	for {
 		i := strings.LastIndexByte(l, '-')
 		if i < 0 {

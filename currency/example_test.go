@@ -6,6 +6,7 @@ import (
 
 	"github.com/romshark/cldr/currency"
 	"github.com/romshark/cldr/locale"
+	"github.com/romshark/cldr/plural"
 )
 
 func ExampleParse() {
@@ -34,6 +35,29 @@ func ExampleCode_Symbol() {
 	// en-CA US$ $
 	// fr $US $
 	// ja $ $
+}
+
+func ExampleCode_Name() {
+	for _, tag := range []string{"en", "de", "ja"} {
+		l := locale.MustParse(tag)
+		fmt.Println(tag, currency.USD.Name(l), currency.EUR.Name(l))
+	}
+	// Output:
+	// en US Dollar Euro
+	// de US-Dollar Euro
+	// ja 米ドル ユーロ
+}
+
+func ExampleCode_PluralName() {
+	ru := locale.MustParse("ru")
+	cardinal, _ := plural.LocaleFuncs(ru)
+	for _, n := range []uint64{1, 2, 5} {
+		fmt.Println(n, currency.RUB.PluralName(ru, cardinal(plural.Operands{I: n})))
+	}
+	// Output:
+	// 1 российский рубль
+	// 2 российских рубля
+	// 5 российских рублей
 }
 
 func ExampleForRegion() {

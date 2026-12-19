@@ -12,6 +12,7 @@ import (
 	"github.com/romshark/cldr/internal/errs"
 	"github.com/romshark/cldr/internal/numskel"
 	"github.com/romshark/cldr/locale"
+	"github.com/romshark/cldr/plural"
 )
 
 var (
@@ -33,9 +34,6 @@ var (
 	errPatternGrouping = &errs.Wrap{
 		Msg: "invalid pattern: misplaced grouping separator", Err: &numskel.Syntax,
 	}
-	errPatternNames = &errs.Wrap{
-		Msg: "unsupported: currency names", Err: &numskel.Unsupported,
-	}
 	errPatternSigns = &errs.Wrap{
 		Msg: "unsupported: mixed currency signs", Err: &numskel.Unsupported,
 	}
@@ -50,12 +48,18 @@ var (
 // As in ICU, the locale gives the symbols and digits, and p the rest, so that
 // #,##0 groups 1234 as 1.234 also in es. ¤ stands for the currency of the keyword cu
 // or the region of tag, or else for the unknown currency XXX, such as € in de-DE
-// and XXX in de. ¤¤ writes its code and ¤¤¤¤ U+FFFD.
-// [Format.WithFractionDigits] and [Format.WithGrouping] don't change its formats.
+// and XXX in de. ¤¤ writes its code, ¤¤¤ its [currency.Code.PluralName]
+// for the number, and ¤¤¤¤ U+FFFD:
+//
+//	f, _ = number.Pattern(locale.MustParse("en-US"), "#,##0 ¤¤¤")
+//	s, _ = f.Format(1) // 1 US dollar
+//	s, _ = f.Format(5) // 5 US dollars
+//
+// [Format.WithFractionDigits] and [Format.WithGrouping] don't change its formats,
+// and [Format.WithSymbol] doesn't change ¤¤¤.
 //
 // Its errors wrap [ErrSyntax] for the patterns that ICU rejects, such as 0#, and
-// [ErrUnsupported] for currency names, which ¤¤¤ writes, and patterns that mix ¤
-// of different lengths.
+// [ErrUnsupported] for patterns that mix ¤ of different lengths.
 //
 // [number pattern]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Patterns
 func Pattern(tag locale.Tag, p string) (Format, error) {
@@ -193,8 +197,6 @@ func (info *patternInfo) currencySigns() (int, error) {
 				switch {
 				case inQuotes:
 					quoted = true
-				case n == 3:
-					return 0, errPatternNames
 				case found || signs != 0 && min(n, 4) != signs:
 					return 0, errPatternSigns
 				default:
@@ -451,6 +453,17 @@ func newPattern(tag locale.Tag, info *patternInfo, signs int) Format {
 			f.symbol = code.Symbol(tag)
 		case 2:
 			f.symbol = code.String()
+		case 3:
+			x.names = &[pluralOther + 1]string{
+				code.PluralName(tag, plural.Zero),
+				code.PluralName(tag, plural.One),
+				code.PluralName(tag, plural.Two),
+				code.PluralName(tag, plural.Few),
+				code.PluralName(tag, plural.Many),
+				code.PluralName(tag, plural.Other),
+			}
+			x.cardinal, _ = plural.LocaleFuncs(tag)
+			f.symbol = x.names[pluralOther]
 		case 4:
 			f.symbol = "\ufffd"
 		}

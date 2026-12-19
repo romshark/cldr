@@ -40,10 +40,12 @@ func TestPatterns(t *testing.T) {
 		}
 		lines++
 		// A locale and a pattern, then the format and plural category of each number,
-		// or the error. cldr-json lacks the data of en-US-u-va-posix.
+		// or the error. cldr-json lacks the data of en-US-u-va-posix, and ICU takes
+		// the currency names of sr-Cyrl-ME from sr-Latn.
 		fields := strings.Split(line, "\t")
 		tag := locale.MustParse(fields[0])
-		if tag.String() == "en-US-u-va-posix" {
+		if tag.String() == "en-US-u-va-posix" ||
+			tag.String() == "sr-Cyrl-ME" && strings.Contains(fields[1], "¤¤¤") {
 			deviations++
 			continue
 		}
@@ -60,6 +62,11 @@ func TestPatterns(t *testing.T) {
 		cardinal, _ := plural.LocaleFuncs(tag)
 		for i, x := range numbers {
 			s, o := f.FormatFloat(x)
+			// Above 2⁵³, ICU picks the name of ¤¤¤ by n as a float64 and i cut
+			// to 18 digits.
+			if o.I >= 1<<53 && strings.Contains(fields[1], "¤¤¤") {
+				continue
+			}
 			test.RequireEqual(t, fields[2+2*i], s, "%s %q %v", tag, fields[1], x)
 			// The operands of NaN and infinity are those of 0. Above 2⁵³, ICU takes
 			// the operand n from a float64 of the number, whose last digits differ.
@@ -85,8 +92,9 @@ func TestPatterns(t *testing.T) {
 	}
 }
 
-// TestPattern ensures that formats by [Pattern] take their currencies and numbering
-// systems as ICU does, and work with the methods of [Format] as its documentation says.
+// TestPattern ensures that formats by [Pattern] take their currencies, currency names
+// and numbering systems as ICU does, and work with the methods of [Format] as its
+// documentation says.
 func TestPattern(t *testing.T) {
 	f := func(t *testing.T, tag, pattern string, x float64, expect string) {
 		t.Helper()
@@ -107,9 +115,24 @@ func TestPattern(t *testing.T) {
 	// Exponents of more digits than an int64 has.
 	f(t, "en", "0E"+strings.Repeat("0", 22), 1234, "1E"+strings.Repeat("0", 21)+"3")
 
+	// The example of the documentation; 1.4 takes the name of 1.
+	f(t, "en-US", "#,##0 ¤¤¤", 1, "1 US dollar")
+	f(t, "en-US", "#,##0 ¤¤¤", 5, "5 US dollars")
+	f(t, "en-US", "#,##0 ¤¤¤", 1.4, "1 US dollar")
+	f(t, "en-US", "#,##0.00 ¤¤¤", 1, "1.00 US dollars")
+	f(t, "ru-RU", "#,##0 ¤¤¤", 22, "22 российских рубля")
+	f(t, "ru-RU", "#,##0 ¤¤¤", math.Inf(1), "∞ российского рубля")
+	// The name of XXX in a locale without a region.
+	f(t, "en", "#,##0 ¤¤¤", 1, "1 (unknown unit of currency)")
+
 	p, err := Pattern(locale.MustParse("en-US"), "¤#,##0.00")
 	test.RequireNoErr(t, err)
 	test.RequireEqual(t, "€5.00", str(p.WithSymbol("€").FormatFloat(5)))
+	p, err = Pattern(locale.MustParse("en-US"), "#,##0 ¤¤¤")
+	test.RequireNoErr(t, err)
+	test.RequireEqual(t, "5 US dollars", str(p.WithSymbol("€").FormatFloat(5)))
+	p, err = Pattern(locale.MustParse("en-US"), "¤#,##0.00")
+	test.RequireNoErr(t, err)
 	test.RequireEqual(t, "$5.00", str(p.WithFractionDigits(0, 0).FormatFloat(5)))
 	test.RequireEqual(t, "$1,234.00", str(p.WithGrouping(0, 0, 0).FormatFloat(1234)))
 	s, o := p.Format(float32(0.1))
@@ -156,7 +179,6 @@ var patternErrs = []struct {
 		"0;0;0", ErrSyntax,
 		`number: pattern "0;0;0": invalid pattern: unquoted special character`,
 	},
-	{"¤¤¤ 0", ErrUnsupported, `number: pattern "¤¤¤ 0": unsupported: currency names`},
 	{
 		"¤ 0 ¤¤", ErrUnsupported,
 		`number: pattern "¤ 0 ¤¤": unsupported: mixed currency signs`,
@@ -199,7 +221,8 @@ func TestPatternErr(t *testing.T) {
 // accept valid patterns, also those with quoted ¤ and without a currency.
 func TestPatternValid(t *testing.T) {
 	for _, p := range [...]string{
-		"", "#,##0.00", "'¤'0", "¤¤¤¤0;¤¤¤¤¤0", "0¤00", "'¤'0¤00", "*¤0", "0 'o''clock'",
+		"", "#,##0.00", "'¤'0", "¤¤¤0;¤¤¤0", "¤¤¤¤0;¤¤¤¤¤0", "0¤00", "'¤'0¤00", "*¤0",
+		"0 'o''clock'",
 	} {
 		test.RequireNoErr(t, ValidatePattern(p), "%q", p)
 		test.RequireTrue(t, PatternValidityError(p).IsZero(), "%q", p)
@@ -216,9 +239,6 @@ func TestPatternErrors(t *testing.T) {
 		test.RequireTrue(t, strings.HasPrefix(err.Error(), "invalid pattern: "), err)
 		test.RequireErrIs(t, ErrSyntax, err)
 	}
-	test.RequireSameErr(t,
-		fmt.Errorf("%w: currency names", ErrUnsupported),
-		errPatternNames)
 	test.RequireSameErr(t,
 		fmt.Errorf("%w: mixed currency signs", ErrUnsupported),
 		errPatternSigns)
@@ -286,7 +306,7 @@ func TestPatternAllocs(t *testing.T) {
 	var formats []Format
 	for _, p := range [...]string{
 		"#,##0.00", "#,##0.00;(#,##0.00)", "¤#,##0.00", "##0.##E+00", "*x#,##0.00 ¤",
-		"0.05", "@@#",
+		"0.05", "@@#", "*x#,##0 ¤¤¤",
 	} {
 		f, err := Pattern(tag, p)
 		test.RequireNoErr(t, err, "%q", p)

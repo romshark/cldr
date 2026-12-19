@@ -3,11 +3,10 @@ package unit
 import (
 	"errors"
 	"fmt"
-	"slices"
-	"sort"
 	"strings"
 	"unsafe"
 
+	"github.com/romshark/cldr/currency"
 	"github.com/romshark/cldr/internal/errs"
 	"github.com/romshark/cldr/internal/numberhook"
 	"github.com/romshark/cldr/internal/numskel"
@@ -88,7 +87,8 @@ func newSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 	case !errors.Is(err, number.ErrUnit):
 		return Format{}, err
 	case sk.Unit == numskel.Currency:
-		f := newCurrencyFormat(tag, strings.ToUpper(sk.Currency))
+		// number.Skeleton has checked the code.
+		f := newCurrencyFormat(tag, currency.MustParse(sk.Currency))
 		return withNumbers(tag, sk, f, num)
 	}
 	u, err := skeletonUnit(sk)
@@ -275,11 +275,13 @@ type currencyFormat struct {
 
 // newCurrencyFormat returns the format of amounts of the currency code in the locale
 // of tag, with its names, as ICU's LongNameHandler::forCurrencyLongNames makes it.
-func newCurrencyFormat(tag locale.Tag, code string) Format {
+func newCurrencyFormat(tag locale.Tag, code currency.Code) Format {
 	l := lookup(tag)
 	c := &currencyFormat{patterns: &currencyPatterns[currencyPatternsOf[l]]}
-	for i := range c.names {
-		c.names[i] = currencyName(l, code, i)
+	for i, category := range [...]string{
+		plural.Zero, plural.One, plural.Two, plural.Few, plural.Many, plural.Other,
+	} {
+		c.names[i] = code.PluralName(tag, category)
 	}
 	f := Format{currency: c}
 	f.cardinal, _ = plural.LocaleFuncs(tag)
@@ -296,38 +298,4 @@ func appendCurrency(dst []byte, p string, num []byte, name string) []byte {
 	dst = appendArg(dst, before, num)
 	dst = append(dst, name...)
 	return appendArg(dst, after, num)
-}
-
-// currencyName returns the name of the currency code in locale l in plural
-// category i, from zero to other, as ICU's ucurr_getPluralName does: that in i,
-// or else in other, each from l or its nearest parent with one, or else the code.
-func currencyName(l uint16, code string, i int) string {
-	// The codes are sorted, 3 letters each.
-	c, ok := sort.Find(len(currencyCodes)/3, func(j int) int {
-		return strings.Compare(code, currencyCodes[3*j:3*j+3])
-	})
-	if !ok {
-		return code
-	}
-	for _, k := range [...]int{i, otherField - zeroField} {
-		key := uint16(c*8 + k)
-		for j := l; ; j = locales[j].parent {
-			start, end := currencyStarts[j], currencyStarts[j+1]
-			if n, ok := slices.BinarySearch(currencyKeys[start:end], key); ok {
-				return currencyNames[start+uint32(n)].String()
-			}
-			if j == 0 {
-				break
-			}
-		}
-	}
-	return code
-}
-
-// currencyText is the offset of a name in [currencyTexts],
-// with its length in the low textLengthBits bits.
-type currencyText uint32
-
-func (t currencyText) String() string {
-	return currencyTexts[t>>textLengthBits : t>>textLengthBits+t&(1<<textLengthBits-1)]
 }

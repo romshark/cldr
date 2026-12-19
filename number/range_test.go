@@ -139,6 +139,26 @@ func TestFormatRange(t *testing.T) {
 	test.RequireNoErr(t, err)
 	f(t, sk, 3000, 3000, "~3E3")
 
+	// Both ends need the same name of ¤¤¤ to share it.
+	pattern := func(tag, pattern string) Format {
+		f, err := Pattern(locale.MustParse(tag), pattern)
+		test.RequireNoErr(t, err)
+		return f
+	}
+	names := pattern("en-US", "#,##0 ¤¤¤")
+	f(t, names, 1, 2, "1 US dollar – 2 US dollars")
+	f(t, names, 0, 1, "0 US dollars – 1 US dollar")
+	f(t, names, 1, 1, "~1 US dollar")
+	f(t, names, 2, 5, "2–5 US dollars")
+	f(t, names, -1, 1, "-1 US dollar – 1 US dollar")
+	f(t, pattern("en-US", "¤¤¤ #,##0"), 1, 5, "US dollar 1 – US dollars 5")
+	accounting := pattern("en-US", "#,##0 ¤¤¤;(#,##0 ¤¤¤)")
+	f(t, accounting, -1, -5, "(1 US dollar) – (5 US dollars)")
+	ru := pattern("ru-RU", "#,##0 ¤¤¤")
+	f(t, ru, 1, 2, "1 российский рубль – 2 российских рубля")
+	f(t, ru, 2, 5, "2 российских рубля – 5 российских рублей")
+	f(t, ru, 5, 1, "5 российских рублей – 1 российский рубль")
+
 	test.RequireEqual(t, "{0}–{1}", Decimal(en).RangePattern())
 	test.RequireEqual(t, "{0} – {1}", Decimal(locale.MustParse("hr")).RangePattern())
 	test.RequireEqual(t, "{0}–{1}", Format{}.RangePattern())
@@ -198,8 +218,12 @@ func TestRangeAllocs(t *testing.T) {
 	en, nl := locale.MustParse("en"), locale.MustParse("nl")
 	sk, err := Skeleton(en, "currency/EUR compact-short")
 	test.RequireNoErr(t, err)
+	names, err := Pattern(locale.MustParse("en-US"), "#,##0 ¤¤¤")
+	test.RequireNoErr(t, err)
 	var buf [128]byte
 	allocs := testing.AllocsPerRun(100, func() {
+		_, _, _ = names.AppendRange(buf[:0], 1, 2)
+		_, _, _ = names.AppendRange(buf[:0], 2, 5)
 		_, _, _ = Decimal(en).AppendRange(buf[:0], -5, -3)
 		_, _, _ = Decimal(en).AppendRange(buf[:0], 4.9999999, 5.0000001)
 		_, _, _ = Currency(nl, currency.EUR).AppendRange(buf[:0], -5, -5)

@@ -17,6 +17,7 @@ type ranges struct{ pattern, approx, minus string }
 // can write them once for both. The affixes hold ¤ for the currency symbol.
 type side struct {
 	prefix, suffix string
+	symbol         string // The currency symbol, or the name for ¤¤¤.
 	// The affixes with the approximately sign, if hasApprox;
 	// otherwise [Format.approxAffixes] derives them.
 	approxPrefix, approxSuffix string
@@ -104,7 +105,7 @@ func appendSide[T Value](f Format, dst []byte, x T, s *side) ([]byte, plural.Ope
 	if ff.x != nil {
 		return appendSkeleton(ff.x, f, dst, neg, d, special, s)
 	}
-	*s = side{prefix: ff.posPrefix, suffix: ff.posSuffix, neg: neg}
+	*s = side{prefix: ff.posPrefix, suffix: ff.posSuffix, symbol: f.symbol, neg: neg}
 	if neg {
 		s.prefix, s.suffix = ff.negPrefix, ff.negSuffix
 	}
@@ -127,7 +128,9 @@ func appendSide[T Value](f Format, dst []byte, x T, s *side) ([]byte, plural.Ope
 // the numbers are equal before rounding, as 0 and -0 are.
 func (f Format) appendRange(dst, b1, b2 []byte, s1, s2 *side, equal bool) []byte {
 	r := &rangeData[f.layout.ranges()]
-	sameAffixes := s1.prefix == s2.prefix && s1.suffix == s2.suffix
+	sameAffixes := s1.prefix == s2.prefix && s1.suffix == s2.suffix &&
+		s1.symbol == s2.symbol
+	f.symbol = s1.symbol
 	if sameAffixes && (equal || s1.neg == s2.neg && string(b1) == string(b2)) {
 		var buf [64]byte
 		prefix, suffix := f.approxAffixes(buf[:0], s1, r)
@@ -144,6 +147,7 @@ func (f Format) appendRange(dst, b1, b2 []byte, s1, s2 *side, equal bool) []byte
 		dst = f.appendAffix(dst, s1.suffix, false, s1.last)
 	}
 	dst = appendInfix(dst, infix, s1.exponent || !once && n > 0)
+	f.symbol = s2.symbol
 	if !once {
 		dst = f.appendAffix(dst, s2.prefix, true, s2.first)
 	}

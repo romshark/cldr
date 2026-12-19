@@ -165,8 +165,10 @@ type skeletonFormat struct {
 	multipliers     [maxMagnitude]int8
 	largest         int
 	cardinal        func(plural.Operands) string
-	minExponent     int
-	exponentSign    numskel.SignDisplay
+	// names holds the currency names by plural form for ¤¤¤ of [Pattern], or nil.
+	names        *[pluralOther + 1]string
+	minExponent  int
+	exponentSign numskel.SignDisplay
 	// interval is the period of the exponents of [Pattern], such as 3 for ##0.##E0,
 	// and requireMinInt tells whether every mantissa has that many integer digits,
 	// as in 00.###E0.
@@ -927,6 +929,14 @@ func (x *skeletonFormat) append(
 	}
 	v := max(q.n-q.point, q.minFrac, 0)
 	dot := v > 0 || x.alwaysDot
+	if x.names != nil {
+		// As in ICU, NaN and the infinities take the name in other.
+		form := pluralOther
+		if special == "" {
+			form = pluralForm(x.cardinal(q.operands(v)))
+		}
+		f.symbol = x.names[form]
+	}
 	firstDigit := special == "" && !a.noBody && (width > 0 || !dot)
 	lastDigit := special == "" && !a.noBody && (v > 0 || !dot ||
 		x.notation == numskel.Scientific || x.notation == numskel.Engineering)
@@ -935,7 +945,7 @@ func (x *skeletonFormat) append(
 	switch {
 	case s != nil:
 		*s = side{
-			prefix: prefix, suffix: suffix,
+			prefix: prefix, suffix: suffix, symbol: f.symbol,
 			approxPrefix: a.prefix[t+signApprox], approxSuffix: a.suffix[t+signApprox],
 			hasApprox: true, neg: q.neg, first: firstDigit, last: lastDigit,
 			exponent: special == "" &&
@@ -1222,24 +1232,30 @@ func (x *skeletonFormat) compactPattern(mag int, q *quantity) int {
 	}
 	form := pluralOther
 	if x.cardinal != nil {
-		switch x.cardinal(q.operands(max(q.n-q.point, q.minFrac, 0))) {
-		case plural.Zero:
-			form = 0
-		case plural.One:
-			form = 1
-		case plural.Two:
-			form = 2
-		case plural.Few:
-			form = 3
-		case plural.Many:
-			form = 4
-		}
+		form = pluralForm(x.cardinal(q.operands(max(q.n-q.point, q.minFrac, 0))))
 	}
 	i := patterns[form]
 	if i == noPattern {
 		i = patterns[pluralOther]
 	}
 	return int(i)
+}
+
+// pluralForm returns the plural form of the category c.
+func pluralForm(c string) int {
+	switch c {
+	case plural.Zero:
+		return 0
+	case plural.One:
+		return 1
+	case plural.Two:
+		return 2
+	case plural.Few:
+		return 3
+	case plural.Many:
+		return 4
+	}
+	return pluralOther
 }
 
 // precisionDigits is the precision of the products and quotients of ICU's DecNum.

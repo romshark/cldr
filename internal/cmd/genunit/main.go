@@ -165,13 +165,10 @@ type tables struct {
 	// of a unit in a case that differ from the nominative ones.
 	caseRecords []record
 
-	currencyCodes []string // The codes of the currencies with names, sorted.
 	// currencyPatterns holds each distinct set of the unit patterns of currencies
 	// by plural category, and currencyPatternsOf the index of that of each locale.
 	currencyPatterns   [][len(categories)]string
 	currencyPatternsOf []int
-	// currencyNames holds the names by which each locale differs, sorted by key.
-	currencyNames [][]currencyName
 
 	// listPatterns holds each distinct set of the list patterns of two units
 	// by width, and listsOf the index of that of each locale.
@@ -671,9 +668,7 @@ func write(b *bytes.Buffer, pkgName, cldrVersion string, t *tables) error {
 	if err := writeLocaleIDs(writef, t); err != nil {
 		return err
 	}
-	if err := writeCurrencies(writef, t); err != nil {
-		return err
-	}
+	writeCurrencies(writef, t)
 	if err := writeLists(writef, t, offsets); err != nil {
 		return err
 	}

@@ -1,5 +1,5 @@
 // Genunit generates the units of package unit from the [units] of CLDR,
-// with the names of currencies for skeletons, the conversions and
+// with the unit patterns of currencies for skeletons, the conversions and
 // preferences of units, and the measurement systems and paper sizes of regions.
 //
 // Package unit runs it with go generate:
@@ -27,9 +27,9 @@
 // year-person, as its target in the same width instead, gender and cases included.
 //
 // currencies.json holds, for each locale, the unit patterns of currencies by plural
-// category in the numbering system latn, such as {0} {1}, and the names of
-// currencies by plural category, with the display name as name. A locale holds only
-// what differs from its truncation parent, with null for texts that it drops.
+// category in the numbering system latn, such as {0} {1} for 5 US dollars.
+// A locale holds only what differs from its truncation parent,
+// with null for patterns that it drops.
 //
 // lists.json holds, for each locale and width, the list pattern of two units,
 // such as {0}, {1}, which joins the parts of mixed units, as in 5 ft, 11 in.
@@ -70,16 +70,8 @@
 //     equal to those in the nominative, and the empty record drops an inherited one.
 //   - localeIDs and localesByID, the locales by tag. So that common tags take
 //     one lookup, they also hold likely regions, such as en-US for en.
-//   - currencyCodes, the codes of the currencies with names, and
-//     currencyPatterns and currencyPatternsOf, the distinct unit patterns
+//   - currencyPatterns and currencyPatternsOf, the distinct unit patterns
 //     of currencies and those of each locale.
-//   - currencyTexts, currencyStarts, currencyKeys and currencyNames, the names
-//     of currencies that each locale keeps, keyed by code and plural category.
-//     As ICU's ucurr_getPluralName does, a locale names a currency in a category
-//     by its name there, or else in other, or else by its display name, or else
-//     by its code. Package unit looks the name up in the category and then in
-//     other, each through [Tag.Parent], so a locale keeps the names by which
-//     that lookup would differ.
 //   - listPatterns, the distinct list patterns of two units by width,
 //     and listsOf, the index of those of each locale.
 //   - conversions, by unit, the factor to its base unit as a numerator and
@@ -99,13 +91,12 @@
 //     of 001 and of each region that differs from it, sorted by region.
 //
 // Genunit fails on inconsistent data and on texts that package unit can't format,
-// such as patterns with quoting, in the names of currencies too. It also fails
-// on conversions and preferences that package unit can't handle, such as special
-// conversions other than beaufort, mixed units of more than two units, and
-// precisions other than precision-increment. It fails on unknown measurement
-// data too, such as categories other than temperature, and on cases, genders and
-// derivations that package unit lacks, such as a unit per another with the gender
-// of the second.
+// such as patterns with quoting. It also fails on conversions and preferences that
+// package unit can't handle, such as special conversions other than beaufort,
+// mixed units of more than two units, and precisions other than precision-increment.
+// It fails on unknown measurement data too, such as categories other than temperature,
+// and on cases, genders and derivations that package unit lacks,
+// such as a unit per another with the gender of the second.
 //
 // # Tests
 //
@@ -149,12 +140,7 @@
 //	  reduce (inputs.main | map_values(.numbers
 //	    | {patterns: (.["currencyFormats-numberSystem-latn"] // {}
 //	        | with_entries(select(.key | startswith("unitPattern-count-"))
-//	          | .key |= ltrimstr("unitPattern-count-"))),
-//	       names: (.currencies // {} | map_values(with_entries(
-//	          select(.key | startswith("displayName"))
-//	          | .key |= (ltrimstr("displayName-count-")
-//	            | sub("^displayName$"; "name"))))
-//	        | with_entries(select(.value != {})))}))
+//	          | .key |= ltrimstr("unitPattern-count-")))}))
 //	    as $m ({}; . * $m)
 //	  | . as $all
 //	  | def parent: (if test("-") then sub("-[^-]*$"; "") else "und" end)
@@ -167,8 +153,7 @@
 //	    {version: {_cldrVersion: $core[0].supplemental.version._cldrVersion},
 //	     locales: with_entries(.key as $l
 //	      | .value |= diff(if $l == "und" then {} else $all[$l | parent] end))}
-//	' cldr-numbers-full/main/*/currencies.json cldr-numbers-full/main/*/numbers.json \
-//	  > currencies.json
+//	' cldr-numbers-full/main/*/numbers.json > currencies.json
 //
 // Extract lists.json in the same folder, which also holds cldr-misc-full:
 //

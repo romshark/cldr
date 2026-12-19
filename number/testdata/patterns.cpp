@@ -52,6 +52,10 @@ static const std::vector<std::string> features = {
     "¤#,##0.00", "#,##0.00 ¤", "¤ #,##0.00", "¤¤#,##0.00", "#,##0.00 ¤¤", "¤¤¤¤#,##0.00",
     "¤¤¤¤¤¤0", "¤#,##0", "¤#,##0.00;(¤#,##0.00)", "#,##0.00 ¤;-#,##0.00 ¤", "0¤00",
     "#,##0¤00", "0¤", "0;¤0", "'¤'0", "¤@@", "¤0.00E0",
+    // Currency names, by the plural category of the number as written.
+    "#,##0 ¤¤¤", "¤¤¤ #,##0.00", "¤¤¤#,##0", "#,##0¤¤¤", "#,##0 ¤¤¤;(#,##0 ¤¤¤)",
+    "#,##0 ¤¤¤;(#,##0)", "¤¤¤ 0 ¤¤¤", "0¤00 ¤¤¤", "0E0 ¤¤¤", "0.00E0 ¤¤¤", "0% ¤¤¤",
+    "@@ ¤¤¤", "#,##0.05 ¤¤¤", "'¤¤¤' 0",
     // Negative subpatterns.
     "#,##0.00;(#,##0.00)", "#,##0;#,##0-", "0;0", "#;-#", "0;x0x", "-0;0", "0;--0",
     "0;+0", "#,##0.##;#", "#,##0.##;# 'neg'", "0;-0", "0;0.000E0",
@@ -83,12 +87,13 @@ static const std::vector<std::string> features = {
 // The patterns whose formats differ by locale.
 static const std::vector<std::string> patterns = {
     "", "#,##0.###", "#,##0.00;(#,##0.00)", "0%", "#,##0‰", "¤#,##0.00", "#,##0.00 ¤",
-    "¤¤ #,##0.00", "0.###E0", "+0", "~0", "0¤00", "*x¤#,##0",
+    "¤¤ #,##0.00", "0.###E0", "+0", "~0", "0¤00", "*x¤#,##0", "#,##0.00 ¤¤¤",
+    "*x#,##0 ¤¤¤",
 };
 
 // The patterns whose data is most specific to each locale: the currency with its
-// symbol and separators, and the plural rules.
-static const std::vector<std::string> sweep = {"#,##0.00 ¤"};
+// symbol, name and separators, and the plural rules.
+static const std::vector<std::string> sweep = {"#,##0.00 ¤", "#,##0 ¤¤¤"};
 
 // Zeros, negatives, rounding ties, a large number, and the special values.
 static const char* const numbers[] = {
