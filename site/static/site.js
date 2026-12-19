@@ -11,8 +11,10 @@
 		"neo-textinput-select",
 	];
 	let render = null;
+	// loud tells whether the status shows the loading, which a cached module skips.
+	let loud = false;
 
-	// The status shows only while the playgrounds load or once they fail.
+	// The status shows only while the module downloads or once the playgrounds fail.
 	const setStatus = (state, text) => {
 		status.hidden = false;
 		status.dataset.s = state;
@@ -138,6 +140,18 @@
 		});
 	}
 
+	// cached reports whether the HTTP cache holds url. Browsers that can't
+	// tell report false.
+	const cached = async (url) => {
+		try {
+			const res = await fetch(url, { cache: "only-if-cached", mode: "same-origin" });
+			res.body?.cancel();
+			return res.ok;
+		} catch {
+			return false;
+		}
+	};
+
 	// GitHub Pages serves the gzip file as is, but another server may
 	// decompress it on the way.
 	const fetchModule = async (url) => {
@@ -146,12 +160,17 @@
 		const total = Number(res.headers.get("content-length")) || 0;
 		const reader = res.body.getReader();
 		const chunks = [];
+		const start = performance.now();
 		let got = 0;
 		for (;;) {
 			const { done, value } = await reader.read();
 			if (done) break;
 			chunks.push(value);
 			got += value.byteLength;
+			// After a deploy, a stale cached module downloads anew, which takes
+			// longer than a cache read.
+			loud ||= performance.now() - start > 1000;
+			if (!loud) continue;
 			setStatus("loading", total ? `Loading playgrounds: ${mb(got)} of ${mb(total)} MB` : `Loading playgrounds: ${mb(got)} MB`);
 		}
 		let blob = new Blob(chunks);
@@ -164,8 +183,11 @@
 
 	const boot = async () => {
 		try {
-			const bytes = await fetchModule("cldr.wasm.gz");
-			setStatus("loading", "Starting playgrounds");
+			const url = "cldr.wasm.gz";
+			loud = !(await cached(url));
+			if (loud) setStatus("loading", "Loading playgrounds…");
+			const bytes = await fetchModule(url);
+			if (loud) setStatus("loading", "Starting playgrounds");
 			const go = new Go();
 			const ready = new Promise((resolve) => {
 				globalThis.cldrReady = resolve;
