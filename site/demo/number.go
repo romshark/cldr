@@ -94,6 +94,7 @@ func renderNumber(s State) templ.Component {
 	row("number.Scientific(tag)", number.Scientific(tag), nil)
 	row("number.Percent(tag)", number.Percent(tag), nil)
 	row("number.Currency(tag, "+cc+")", number.Currency(tag, cur), nil)
+	amountCat := v.Rows[len(v.Rows)-1].Cat
 	row("number.Accounting(tag, "+cc+")", number.Accounting(tag, cur), nil)
 	sk := strings.TrimSpace(s["skeleton"])
 	f, err := number.Skeleton(tag, sk)
@@ -106,6 +107,11 @@ func renderNumber(s State) templ.Component {
 		{cc + ".Symbol(tag)", quote(cur.Symbol(tag))},
 		{cc + ".NarrowSymbol(tag)", quote(cur.NarrowSymbol(tag))},
 		{cc + ".FormalSymbol(tag)", quote(cur.FormalSymbol(tag))},
+		{cc + ".Name(tag)", quote(cur.Name(tag))},
+		{
+			cc + ".PluralName(tag, " + quote(amountCat) + ")",
+			quote(cur.PluralName(tag, amountCat)),
+		},
 		{cc + ".Digits()", strconv.Itoa(cur.Digits())},
 		{
 			cc + ".CashRounding()",

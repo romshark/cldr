@@ -624,7 +624,7 @@ templ numberSection() {
 				<p>
 					Indian English groups by lakh and crore. The keyword nu switches the
 					digits, and ICU number skeletons select compact, scientific and other
-					notations. Package currency supplies the symbols and fraction digits.
+					notations. Package currency supplies the symbols, names and fraction digits.
 				</p>
 				@field("Locale") {
 					@localeInput("locale", s["locale"])
@@ -667,7 +667,8 @@ templ currencySection() {
 					<code>currency.ForLocale</code> returns the legal tender of the region of
 					a locale at a time, unless the keyword cu names a currency. The keyword
 					rg sets the region. <code>currency.Uses</code> lists the currencies of a
-					region, such as the lev of Bulgaria until 2026.
+					region, such as the lev of Bulgaria until 2026, and <code>Code.Name</code>
+					names them in the locale.
 				</p>
 				@field("Locale") {
 					@localeInput("locale", s["locale"])

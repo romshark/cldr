@@ -56,6 +56,11 @@ func TestRenderJSON(t *testing.T) {
 		{"number", `{"locale":"de","value":"1234.5","skeleton":""}`, "1.234,5"},
 		{"number", `{"locale":"en","nu":"thai","value":"7"}`, "en-u-nu-thai"},
 		{
+			"number", `{"locale":"ru","value":"5","currency":"RUB","digits":"0"}`,
+			`currency.RUB.PluralName(tag, &#34;many&#34;)<span class="ret"> // ` +
+				`&#34;российских рублей&#34;`,
+		},
+		{
 			"datetime", `{"locale":"de","time":"2026-12-05T15:04:05"}`,
 			"Samstag, 5. Dezember 2026",
 		},
@@ -99,6 +104,11 @@ func TestRenderJSON(t *testing.T) {
 			"currency", `{"locale":"de","time":"1995-06-01T12:00"}`,
 			`currency.ForLocale(tag, t)<span class="ret"> // DEM, true`,
 		},
+		{
+			"currency", `{"locale":"de","time":"1995-06-01T12:00"}`,
+			`c.Name(tag)<span class="ret"> // &#34;Deutsche Mark&#34;`,
+		},
+		{"currency", `{"locale":"bg"}`, `<span lang="bg" dir="ltr">Български лев</span>`},
 		{
 			"currency", `{"locale":"hr","time":"2022-12-31T23:00"}`,
 			`currency.ForLocale(tag, t)<span class="ret"> // EUR, true`,
