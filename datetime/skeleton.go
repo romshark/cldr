@@ -117,7 +117,7 @@ func newFormat(tag locale.Tag, id uint16, l *localeData, system uint8, p string)
 	// Quoted text may match too, which only costs the lookup.
 	if strings.ContainsAny(p, "wWYec") {
 		first, minDays := weekRules(tag)
-		f.tag.firstDay, f.tag.minDays = uint8(first), uint8(minDays)
+		f.tag.week = uint8(first) | uint8(minDays)<<3
 	}
 	return f
 }

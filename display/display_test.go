@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/romshark/cldr/casing"
 	"github.com/romshark/cldr/internal/test"
 	"github.com/romshark/cldr/locale"
 )
@@ -48,6 +49,104 @@ func TestNames(t *testing.T) {
 	if count < 10000 {
 		t.Fatalf("only %d names", count)
 	}
+}
+
+// contexts holds the contexts in the order of the names of testdata/casing.txt.
+var contexts = [...]casing.Context{
+	casing.MidSentence, casing.Menu, casing.StandAlone, casing.SentenceStart,
+}
+
+// TestCasing ensures that each locale that ICU has capitalizes names by context
+// as in testdata/casing.txt.
+func TestCasing(t *testing.T) {
+	file, err := os.Open("testdata/casing.txt")
+	test.RequireNoErr(t, err)
+	defer func() { _ = file.Close() }()
+	var codes []string
+	count := 0
+	s := bufio.NewScanner(file)
+	for s.Scan() {
+		line := s.Text()
+		if strings.HasPrefix(line, "#") {
+			continue
+		}
+		fields := strings.Split(line, "\t")
+		if fields[0] == "codes" {
+			codes = fields[1:]
+			continue
+		}
+		// The locale, then each code whose names differ by context and its names.
+		if len(fields)%(1+len(contexts)) != 1 {
+			t.Fatalf("line %q", line)
+		}
+		tag := locale.MustParse(fields[0])
+		n := In(tag)
+		expect := make(map[string][]string)
+		for i := 1; i < len(fields); i += 1 + len(contexts) {
+			expect[fields[i]] = fields[i+1 : i+1+len(contexts)]
+		}
+		for _, code := range codes {
+			names := expect[code]
+			for i, c := range contexts {
+				actual := name(n.For(c), tag, code)
+				if names == nil {
+					names = []string{actual, actual, actual, actual}
+				}
+				test.RequireEqual(t, names[i], actual, "%s in %s for %d", code, tag, c)
+				count++
+			}
+		}
+	}
+	test.RequireNoErr(t, s.Err())
+	if count < 20000 {
+		t.Fatalf("only %d names", count)
+	}
+}
+
+// name returns the name of code in n, where self is tag.
+func name(n Namer, tag locale.Tag, code string) string {
+	switch {
+	case code == "self":
+		return n.Name(tag)
+	case code[0] >= 'a' && code[0] <= 'z':
+		return n.Name(locale.MustParse(code))
+	case len(code) == 4:
+		return n.Script(code)
+	}
+	return n.Region(code)
+}
+
+// TestFor ensures that [Namer.For] capitalizes names by the context transforms
+// of their kind, ORs those of a locale with those of its parents as ICU does,
+// and leaves names without a lowercase first letter.
+func TestFor(t *testing.T) {
+	f := func(t *testing.T, in string, c casing.Context, tag, expect string) {
+		t.Helper()
+		actual := In(locale.MustParse(in)).For(c).Name(locale.MustParse(tag))
+		test.RequireEqual(t, expect, actual, "%s in %s for %d", tag, in, c)
+	}
+
+	f(t, "fr", casing.MidSentence, "fr", "français")
+	f(t, "fr", casing.Menu, "fr", "Français")
+	f(t, "fr", casing.StandAlone, "fr", "français")
+	f(t, "fr", casing.SentenceStart, "fr", "Français")
+	f(t, "fr", casing.Menu, "fr-BE", "Français (Belgique)")
+	f(t, "fr", casing.Context(9), "fr", "français")
+	f(t, "pl", casing.Menu, "pl", "polski")
+	f(t, "pl", casing.SentenceStart, "pl", "Polski")
+	// pt-PT turns off what pt capitalizes in menus, which ICU ignores.
+	f(t, "pt-PT", casing.Menu, "de", "Alemão")
+	f(t, "tr", casing.SentenceStart, "nl", "Felemenkçe")
+	f(t, "und", casing.SentenceStart, "de", "")
+	de := locale.MustParse("de")
+	test.RequireEqual(t, "", Namer{}.For(casing.SentenceStart).Name(de))
+	ru := In(locale.MustParse("ru"))
+	test.RequireEqual(t, "Кириллица", ru.For(casing.Menu).Script("Cyrl"))
+	test.RequireEqual(t, "кириллица", ru.Script("Cyrl"))
+	fr := In(locale.MustParse("fr"))
+	test.RequireEqual(t, "cyrillique", fr.For(casing.Menu).Script("Cyrl"))
+	test.RequireEqual(t, "Cyrillique", fr.For(casing.SentenceStart).Script("Cyrl"))
+	test.RequireEqual(t, "Allemagne", fr.For(casing.Menu).Region("DE"))
 }
 
 // TestName ensures that [Namer.Name] prefers names such as Swiss High German
@@ -202,7 +301,8 @@ func TestSelf(t *testing.T) {
 }
 
 // TestAllocs ensures that [In] and [Namer.Name] allocate only the names
-// they compose, and [Namer.Region] and [Namer.Script] only for codes without names.
+// they compose or capitalize, and [Namer.Region] and [Namer.Script] only
+// for codes without names.
 func TestAllocs(t *testing.T) {
 	en := locale.MustParse("en")
 	for tag, allocs := range map[string]float64{
@@ -220,6 +320,22 @@ func TestAllocs(t *testing.T) {
 	}
 	// Codes without names, such as the deprecated BU and Qaai, go through
 	// locale.ParseTag, which keeps its input.
+	// Capitalizing allocates a name, once for composed ones.
+	for in, allocs := range map[string]float64{
+		"fr":    1,
+		"fr-BE": 1,
+		"de":    0,
+	} {
+		n := In(locale.MustParse(in)).For(casing.Menu)
+		de := locale.MustParse("de")
+		test.RequireEqual(t,
+			allocs,
+			testing.AllocsPerRun(100, func() { _ = n.Name(de) }),
+			"%s", in)
+	}
+	fr := In(locale.MustParse("fr")).For(casing.Menu)
+	frBE := locale.MustParse("fr-BE")
+	test.RequireEqual(t, 1.0, testing.AllocsPerRun(100, func() { _ = fr.Name(frBE) }))
 	for code, allocs := range map[string]float64{
 		"CH": 0,
 		"ch": 0,

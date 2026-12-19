@@ -4,6 +4,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/romshark/cldr/casing"
 	"github.com/romshark/cldr/internal/skeleton"
 	"github.com/romshark/cldr/locale"
 )
@@ -102,14 +103,14 @@ func Interval(tag locale.Tag, s string) (IntervalFormat, error) {
 	b.init()
 
 	f := newFormat(tag, id, l, system, canonical(single))
-	weeks := f.tag.minDays != 0
+	weeks := f.tag.minDays() != 0
 	for _, p := range b.p.patterns(single) {
 		if field, ok := unsupportedField(p); ok {
 			return IntervalFormat{}, SkeletonError{s, ErrUnsupported, field, p}
 		}
 		if !weeks && strings.ContainsAny(p, "wWYec") {
 			first, minDays := weekRules(tag)
-			f.tag.firstDay, f.tag.minDays = uint8(first), uint8(minDays)
+			f.tag.week = uint8(first) | uint8(minDays)<<3
 			weeks = true
 		}
 	}
@@ -133,6 +134,17 @@ func (p *intervalPatterns) canonicalize() {
 		part := &p.parts[i]
 		part.first, part.second = canonical(part.first), canonical(part.second)
 	}
+}
+
+// For returns f with the first field of the range capitalized for c,
+// as [Format.For] does:
+//
+//	f, _ := datetime.Interval(locale.MustParse("fr"), "yMMMM")
+//	start := time.Date(2026, time.June, 3, 0, 0, 0, 0, time.UTC)
+//	f.For(casing.StandAlone).Format(start, start.AddDate(0, 2, 0)) // Juin – août 2026
+func (f IntervalFormat) For(c casing.Context) IntervalFormat {
+	f.f = f.f.For(c)
+	return f
 }
 
 // Format returns the range of times from start to end in format f.
@@ -178,11 +190,19 @@ func (f IntervalFormat) Append(dst []byte, start, end time.Time) []byte {
 		first, second = end, start
 	}
 	g.pattern = part.first
-	dst = g.Append(dst, first)
+	dst = appendTime(dst, &g, first)
 	if part.second != "" {
 		g.pattern = part.second
 		dst = g.Append(dst, second)
 	}
+	return dst
+}
+
+// appendTime appends t in format g, and then sets g to capitalize no more,
+// as ICU capitalizes only the first time of a range.
+func appendTime(dst []byte, g *Format, t time.Time) []byte {
+	dst = g.Append(dst, t)
+	g.tag.context = casing.MidSentence
 	return dst
 }
 
@@ -238,7 +258,7 @@ func (p *intervalPatterns) appendFallback(
 		return append(dst, dt[i1+3:]...)
 	}
 	g.pattern = p.date
-	dst = g.Append(append(dst, dt[:i1]...), start)
+	dst = appendTime(append(dst, dt[:i1]...), &g, start)
 	g.pattern = p.time
 	dst = appendRange(append(dst, dt[i1+3:i0]...), p.fallback, &g, start, end)
 	return append(dst, dt[i0+3:]...)
@@ -252,7 +272,7 @@ func appendRange(dst []byte, p string, g *Format, start, end time.Time) []byte {
 		i0, i1 = i1, i0
 		start, end = end, start
 	}
-	dst = g.Append(append(dst, p[:i0]...), start)
+	dst = appendTime(append(dst, p[:i0]...), g, start)
 	dst = g.Append(append(dst, p[i0+3:i1]...), end)
 	return append(dst, p[i1+3:]...)
 }

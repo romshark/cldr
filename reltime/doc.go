@@ -12,6 +12,10 @@
 // and [Format.FormatNumeric] always writes numbers. Numbers are written as by
 // [number.Decimal]. Weekdays, as in last Sunday, aren't supported.
 //
+// [Format.For] capitalizes relative times at the start of a sentence:
+//
+//	reltime.Long(de, reltime.Day).For(casing.SentenceStart).Format(-1) // Gestern
+//
 // Tags without relative times of their own inherit those of their [locale.Tag.Parent].
 //
 // The package takes about 300 KB of a binary.

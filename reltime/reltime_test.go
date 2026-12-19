@@ -8,6 +8,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/romshark/cldr/casing"
 	"github.com/romshark/cldr/internal/test"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
@@ -172,10 +173,9 @@ func TestZero(t *testing.T) {
 func TestLookup(t *testing.T) {
 	f := func(t *testing.T, tag, expect string) {
 		t.Helper()
-		test.RequireEqual(t,
-			lookup(locale.MustParse(expect)),
-			lookup(locale.MustParse(tag)),
-			"%s", tag)
+		l, _ := lookup(locale.MustParse(tag))
+		expectL, _ := lookup(locale.MustParse(expect))
+		test.RequireEqual(t, expectL, l, "%s", tag)
 	}
 	f(t, "en-US", "en")
 	f(t, "es-JP", "es-419")
@@ -212,6 +212,7 @@ func TestAllocs(t *testing.T) {
 			buf = f.Append(buf[:0], -1)
 			buf = f.Append(buf[:0], 1.5)
 			buf = f.AppendNumeric(buf[:0], int64(-3))
+			buf = f.For(casing.SentenceStart).Append(buf[:0], -1)
 		}
 	})
 	test.RequireEqual(t, 0.0, allocs)

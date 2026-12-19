@@ -3,6 +3,7 @@ package reltime_test
 import (
 	"fmt"
 
+	"github.com/romshark/cldr/casing"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/reltime"
 )
@@ -62,4 +63,13 @@ func ExampleFormat_Append() {
 	fmt.Println(string(b))
 	// Output:
 	// Geliefert: vorgestern
+}
+
+func ExampleFormat_For() {
+	f := reltime.Long(locale.MustParse("de"), reltime.Day).For(casing.SentenceStart)
+	fmt.Println(f.Format(-1) + " war es kalt.")
+	fmt.Println(f.Format(3) + " wird es warm.")
+	// Output:
+	// Gestern war es kalt.
+	// In 3 Tagen wird es warm.
 }

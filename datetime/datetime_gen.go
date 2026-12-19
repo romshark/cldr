@@ -14631,7 +14631,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{11413, 1208, 11420, 11413}, {11413, 1208, 11420, 11413}},
 		dayPeriods: [3]uint16{1215, 1215, 1215}, flexibleDayPeriods: [4]uint16{11461, 11486, 11511, 11486},
 		eras:       [3]uint16{11431, 11433, 11435},
-		hourCycles: 8, entries: 3080, dateTime: 11437, appendItems: 7984, fieldNames: 11441, decimals: 7960, utc: 1217,
+		hourCycles: 8, entries: 3080, dateTime: 11437, appendItems: 7984, fieldNames: 11441, decimals: 7960, utc: 1217, casing: 0x550,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // csw
@@ -15090,7 +15090,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13384, 13391}, {13377, 1826, 13384, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13406, 13408, 13406},
-		hourCycles: 8, entries: 6875, dateTime: 13410, appendItems: 10112, fieldNames: 13414, decimals: 7960, utc: 1833,
+		hourCycles: 8, entries: 6875, dateTime: 13410, appendItems: 10112, fieldNames: 13414, decimals: 7960, utc: 1833, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-419
@@ -15099,7 +15099,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{1765, 1765, 1765}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 6957, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847,
+		hourCycles: 1, entries: 6957, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-AR
@@ -15108,7 +15108,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13507, 13507, 13507, 13507},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 17, entries: 7040, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 7960, utc: 1847,
+		hourCycles: 17, entries: 7040, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 7960, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-BO
@@ -15117,7 +15117,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 6957, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 7960, utc: 1847,
+		hourCycles: 1, entries: 6957, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 7960, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-BR
@@ -15126,7 +15126,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{1765, 1765, 1765}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 7123, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847,
+		hourCycles: 1, entries: 7123, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-CL
@@ -15135,7 +15135,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13532}, {13377, 1826, 13459, 13532}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 7206, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 7960, utc: 1847,
+		hourCycles: 1, entries: 7206, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 7960, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-CO
@@ -15144,7 +15144,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13543, 13391}, {13377, 1826, 13550, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13560, 13560, 13560, 13560},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 16, entries: 7289, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 7960, utc: 1847,
+		hourCycles: 16, entries: 7289, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 7960, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-CR
@@ -15153,7 +15153,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 6957, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 7960, utc: 1847,
+		hourCycles: 1, entries: 6957, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 7960, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-DO
@@ -15162,7 +15162,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13604, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 7372, dateTime: 13410, appendItems: 10112, fieldNames: 13585, decimals: 8275, utc: 1847,
+		hourCycles: 1, entries: 7372, dateTime: 13410, appendItems: 10112, fieldNames: 13585, decimals: 8275, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-GT
@@ -15171,7 +15171,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 7455, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 8275, utc: 1847,
+		hourCycles: 1, entries: 7455, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 8275, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-HN
@@ -15180,7 +15180,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 7538, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847,
+		hourCycles: 1, entries: 7538, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-MX
@@ -15189,7 +15189,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{1765, 1765, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 7622, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847,
+		hourCycles: 1, entries: 7622, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-NI
@@ -15198,7 +15198,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 6957, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847,
+		hourCycles: 1, entries: 6957, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-PA
@@ -15207,7 +15207,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13633, 13633, 13633, 13633},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 7705, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847,
+		hourCycles: 1, entries: 7705, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-PE
@@ -15216,7 +15216,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 7788, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847,
+		hourCycles: 1, entries: 7788, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-PH
@@ -15225,7 +15225,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13384, 13391}, {13377, 1826, 13384, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13406, 13408, 13406},
-		hourCycles: 8, entries: 7871, dateTime: 13410, appendItems: 10112, fieldNames: 13414, decimals: 7960, utc: 1833,
+		hourCycles: 8, entries: 7871, dateTime: 13410, appendItems: 10112, fieldNames: 13414, decimals: 7960, utc: 1833, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-PR
@@ -15234,7 +15234,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 7705, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847,
+		hourCycles: 1, entries: 7705, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 8275, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-PY
@@ -15243,7 +15243,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13670}, {13377, 1826, 13459, 13677}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 7123, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 7960, utc: 1847,
+		hourCycles: 1, entries: 7123, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 7960, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-SV
@@ -15252,7 +15252,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 6957, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 8275, utc: 1847,
+		hourCycles: 1, entries: 6957, dateTime: 13410, appendItems: 10112, fieldNames: 13488, decimals: 8275, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-US
@@ -15261,7 +15261,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{1765, 1765, 1765}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 7953, dateTime: 13410, appendItems: 10112, fieldNames: 13414, decimals: 8275, utc: 1847,
+		hourCycles: 1, entries: 7953, dateTime: 13410, appendItems: 10112, fieldNames: 13414, decimals: 8275, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-UY
@@ -15270,7 +15270,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13391}, {13377, 1826, 13459, 13391}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 7123, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 7960, utc: 1847,
+		hourCycles: 1, entries: 7123, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 7960, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // es-VE
@@ -15279,7 +15279,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{13377, 1826, 13459, 13677}, {13377, 1826, 13459, 13677}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{13434, 13434, 13434, 13434},
 		eras:       [3]uint16{13470, 13408, 13470},
-		hourCycles: 1, entries: 6957, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 7960, utc: 1847,
+		hourCycles: 1, entries: 6957, dateTime: 13410, appendItems: 10112, fieldNames: 13472, decimals: 7960, utc: 1847, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // et
@@ -15396,7 +15396,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{14682, 2186, 13459, 14689}, {14682, 2186, 13459, 14689}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{14728, 14753, 14778, 14753},
 		eras:       [3]uint16{14700, 14702, 14700},
-		hourCycles: 1, entries: 8884, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193,
+		hourCycles: 1, entries: 8884, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193, casing: 0xaa0,
 		zone: 19, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // fr-BE
@@ -15405,7 +15405,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{14682, 2186, 13459, 14689}, {14682, 2186, 13459, 14689}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{14728, 14753, 14778, 14753},
 		eras:       [3]uint16{14700, 14702, 14700},
-		hourCycles: 1, entries: 8973, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193,
+		hourCycles: 1, entries: 8973, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193, casing: 0xaa0,
 		zone: 19, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // fr-CA
@@ -15414,7 +15414,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{14682, 2186, 13459, 14689}, {14682, 2186, 13459, 14689}},
 		dayPeriods: [3]uint16{1765, 1765, 8913}, flexibleDayPeriods: [4]uint16{14819, 14753, 14844, 14753},
 		eras:       [3]uint16{14700, 14702, 14700},
-		hourCycles: 20, entries: 9062, dateTime: 14704, appendItems: 8086, fieldNames: 14803, decimals: 7960, utc: 2207,
+		hourCycles: 20, entries: 9062, dateTime: 14704, appendItems: 8086, fieldNames: 14803, decimals: 7960, utc: 2207, casing: 0xaa0,
 		zone: 19, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // fr-CD
@@ -15423,7 +15423,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{14682, 2186, 13459, 14689}, {14682, 2186, 13459, 14689}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{14728, 14753, 14778, 14753},
 		eras:       [3]uint16{14700, 14702, 14700},
-		hourCycles: 1, entries: 8884, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193,
+		hourCycles: 1, entries: 8884, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193, casing: 0xaa0,
 		zone: 19, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // fr-CH
@@ -15432,7 +15432,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{14682, 2186, 13459, 14689}, {14682, 2186, 13459, 14689}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{14869, 14753, 14869, 14753},
 		eras:       [3]uint16{14700, 14702, 14700},
-		hourCycles: 1, entries: 9154, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193,
+		hourCycles: 1, entries: 9154, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193, casing: 0xaa0,
 		zone: 19, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // fr-CM
@@ -15441,7 +15441,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{14682, 2186, 13459, 14689}, {14682, 2186, 13459, 14689}},
 		dayPeriods: [3]uint16{14894, 14896, 14894}, flexibleDayPeriods: [4]uint16{14728, 14753, 14778, 14753},
 		eras:       [3]uint16{14700, 14702, 14700},
-		hourCycles: 21, entries: 9244, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193,
+		hourCycles: 21, entries: 9244, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193, casing: 0xaa0,
 		zone: 19, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // fr-DJ
@@ -15450,7 +15450,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{14682, 2186, 13459, 14689}, {14682, 2186, 13459, 14689}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{14728, 14753, 14778, 14753},
 		eras:       [3]uint16{14700, 14702, 14700},
-		hourCycles: 1, entries: 9333, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193,
+		hourCycles: 1, entries: 9333, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193, casing: 0xaa0,
 		zone: 19, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // fr-HT
@@ -15459,7 +15459,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{14682, 2186, 13459, 14689}, {14682, 2186, 13459, 14689}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{14728, 14898, 14778, 14898},
 		eras:       [3]uint16{14700, 14702, 14700},
-		hourCycles: 1, entries: 8884, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193,
+		hourCycles: 1, entries: 8884, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193, casing: 0xaa0,
 		zone: 19, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // fr-MA
@@ -15468,7 +15468,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{14682, 2186, 13459, 14689}, {14682, 2186, 13459, 14689}},
 		dayPeriods: [3]uint16{20, 1765, 20}, flexibleDayPeriods: [4]uint16{14728, 14753, 14778, 14753},
 		eras:       [3]uint16{14700, 14702, 14700},
-		hourCycles: 1, entries: 8884, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193,
+		hourCycles: 1, entries: 8884, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193, casing: 0xaa0,
 		zone: 19, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // fr-ML
@@ -15477,7 +15477,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{14682, 2186, 13459, 14689}, {14682, 2186, 13459, 14689}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{14728, 14753, 14778, 14753},
 		eras:       [3]uint16{14700, 14702, 14700},
-		hourCycles: 1, entries: 8884, dateTime: 14931, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193,
+		hourCycles: 1, entries: 8884, dateTime: 14931, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193, casing: 0xaa0,
 		zone: 19, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // fr-RE
@@ -15486,7 +15486,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{14682, 2186, 13459, 14689}, {14682, 2186, 13459, 14689}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{14778, 14753, 14778, 14753},
 		eras:       [3]uint16{14700, 14702, 14700},
-		hourCycles: 1, entries: 8884, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193,
+		hourCycles: 1, entries: 8884, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 7960, utc: 2193, casing: 0xaa0,
 		zone: 19, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // fr-RW
@@ -15495,7 +15495,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{14682, 2186, 13459, 14689}, {14682, 2186, 13459, 14689}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{14728, 14753, 14778, 14753},
 		eras:       [3]uint16{14700, 14702, 14700},
-		hourCycles: 1, entries: 8884, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 8275, utc: 2193,
+		hourCycles: 1, entries: 8884, dateTime: 14704, appendItems: 8086, fieldNames: 14708, decimals: 8275, utc: 2193, casing: 0xaa0,
 		zone: 19, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // fur
@@ -15513,7 +15513,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{15014, 2266, 7939, 15014}, {15014, 2266, 7939, 15014}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{8017, 8017, 8017, 8017},
 		eras:       [3]uint16{15025, 15027, 15029},
-		hourCycles: 1, entries: 9499, dateTime: 8082, appendItems: 7984, fieldNames: 15031, decimals: 7960, utc: 2273,
+		hourCycles: 1, entries: 9499, dateTime: 8082, appendItems: 7984, fieldNames: 15031, decimals: 7960, utc: 2273, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // ga
@@ -15648,7 +15648,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{10570, 891, 10577, 10570}, {10570, 891, 10584, 10570}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{16142, 16167, 16142, 16167},
 		eras:       [3]uint16{16116, 16118, 16120},
-		hourCycles: 26, entries: 10608, dateTime: 16122, appendItems: 11650, fieldNames: 16126, decimals: 7960, utc: 2690,
+		hourCycles: 26, entries: 10608, dateTime: 16122, appendItems: 11650, fieldNames: 16126, decimals: 7960, utc: 2690, casing: 0x550,
 		zone: 22, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // hr-BA
@@ -15657,7 +15657,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{10570, 891, 10577, 10570}, {10570, 891, 10577, 10570}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{16142, 16167, 16142, 16167},
 		eras:       [3]uint16{16116, 16118, 16120},
-		hourCycles: 26, entries: 10687, dateTime: 16122, appendItems: 11650, fieldNames: 16126, decimals: 7960, utc: 2690,
+		hourCycles: 26, entries: 10687, dateTime: 16122, appendItems: 11650, fieldNames: 16126, decimals: 7960, utc: 2690, casing: 0x550,
 		zone: 22, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // hsb
@@ -15747,7 +15747,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{17125, 2995, 17132, 17125}, {17125, 2995, 17132, 17125}},
 		dayPeriods: [3]uint16{20, 20, 17143}, flexibleDayPeriods: [4]uint16{17171, 17196, 17171, 17196},
 		eras:       [3]uint16{13470, 17145, 10815},
-		hourCycles: 1, entries: 11456, dateTime: 17147, appendItems: 8086, fieldNames: 17151, decimals: 7960, utc: 3002,
+		hourCycles: 1, entries: 11456, dateTime: 17147, appendItems: 8086, fieldNames: 17151, decimals: 7960, utc: 3002, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // it-CH
@@ -15756,7 +15756,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{17125, 2995, 17132, 17125}, {17125, 2995, 17132, 17125}},
 		dayPeriods: [3]uint16{20, 20, 17143}, flexibleDayPeriods: [4]uint16{17171, 17196, 17171, 17196},
 		eras:       [3]uint16{13470, 17145, 10815},
-		hourCycles: 1, entries: 11533, dateTime: 17147, appendItems: 8086, fieldNames: 17151, decimals: 8275, utc: 3002,
+		hourCycles: 1, entries: 11533, dateTime: 17147, appendItems: 8086, fieldNames: 17151, decimals: 8275, utc: 3002, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // ja
@@ -15873,7 +15873,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{18016, 3311, 18023, 18030}, {18016, 3311, 18023, 18030}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{18065, 18065, 18065, 18065},
 		eras:       [3]uint16{18041, 18043, 18041},
-		hourCycles: 1, entries: 12167, dateTime: 7956, appendItems: 7984, fieldNames: 18045, decimals: 7960, utc: 3318,
+		hourCycles: 1, entries: 12167, dateTime: 7956, appendItems: 7984, fieldNames: 18045, decimals: 7960, utc: 3318, casing: 0xf00,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // khq
@@ -16485,7 +16485,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{23110, 5130, 23117, 23110}, {23110, 5130, 23117, 23110}},
 		dayPeriods: [3]uint16{1765, 1765, 1765}, flexibleDayPeriods: [4]uint16{23153, 23153, 23153, 23153},
 		eras:    [3]uint16{23128, 23130, 8078},
-		entries: 15816, dateTime: 23132, appendItems: 8086, fieldNames: 23136, decimals: 7960, utc: 5137,
+		entries: 15816, dateTime: 23132, appendItems: 8086, fieldNames: 23136, decimals: 7960, utc: 5137, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // nl-BE
@@ -16494,7 +16494,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{23110, 5130, 23117, 23110}, {23110, 5130, 23117, 23110}},
 		dayPeriods: [3]uint16{1765, 1765, 1765}, flexibleDayPeriods: [4]uint16{23153, 23153, 23153, 23153},
 		eras:    [3]uint16{23128, 23130, 8078},
-		entries: 15893, dateTime: 23132, appendItems: 8086, fieldNames: 23136, decimals: 7960, utc: 5137,
+		entries: 15893, dateTime: 23132, appendItems: 8086, fieldNames: 23136, decimals: 7960, utc: 5137, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // nmg
@@ -16647,7 +16647,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{24142, 5520, 24149, 24156}, {24142, 5520, 24163, 24156}},
 		dayPeriods: [3]uint16{20, 20, 8913}, flexibleDayPeriods: [4]uint16{24202, 24202, 24227, 24202},
 		eras:       [3]uint16{24178, 24180, 24178},
-		hourCycles: 1, entries: 16979, dateTime: 8733, appendItems: 8086, fieldNames: 24182, decimals: 7960, utc: 5527,
+		hourCycles: 1, entries: 16979, dateTime: 8733, appendItems: 8086, fieldNames: 24182, decimals: 7960, utc: 5527, casing: 0xaa0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // pms
@@ -16692,7 +16692,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{24447, 5616, 24454, 24447}, {24447, 5616, 24454, 24447}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{24487, 24487, 24487, 24487},
 		eras:       [3]uint16{13470, 24461, 13470},
-		hourCycles: 1, entries: 17361, dateTime: 24463, appendItems: 10112, fieldNames: 24467, decimals: 7960, utc: 5623,
+		hourCycles: 1, entries: 17361, dateTime: 24463, appendItems: 10112, fieldNames: 24467, decimals: 7960, utc: 5623, casing: 0xf00,
 		zone: 13, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // pt-AO
@@ -16800,7 +16800,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{25053, 5823, 25060, 25053}, {25053, 5823, 25060, 25053}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{25105, 25130, 25155, 25130},
 		eras:       [3]uint16{25075, 25077, 25079},
-		hourCycles: 1, entries: 17910, dateTime: 25081, appendItems: 10112, fieldNames: 25085, decimals: 7960, utc: 5830,
+		hourCycles: 1, entries: 17910, dateTime: 25081, appendItems: 10112, fieldNames: 25085, decimals: 7960, utc: 5830, casing: 0xfff,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // ru-UA
@@ -16809,7 +16809,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{25053, 5823, 25060, 25053}, {25053, 5823, 25060, 25053}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{25105, 25130, 25155, 25130},
 		eras:       [3]uint16{25075, 25077, 25079},
-		hourCycles: 1, entries: 17989, dateTime: 25081, appendItems: 10112, fieldNames: 25085, decimals: 7960, utc: 5830,
+		hourCycles: 1, entries: 17989, dateTime: 25081, appendItems: 10112, fieldNames: 25085, decimals: 7960, utc: 5830, casing: 0xfff,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // rw
@@ -16989,7 +16989,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{26665, 6401, 26672, 26665}, {26665, 6401, 26672, 26665}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{26711, 26736, 26761, 26736},
 		eras:       [3]uint16{26683, 26685, 26683},
-		hourCycles: 8, entries: 19217, dateTime: 26687, appendItems: 10112, fieldNames: 26691, decimals: 7960, utc: 6408,
+		hourCycles: 8, entries: 19217, dateTime: 26687, appendItems: 10112, fieldNames: 26691, decimals: 7960, utc: 6408, casing: 0x550,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // sl
@@ -17412,7 +17412,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{9755, 7311, 29498, 9755}, {9755, 7311, 29498, 9755}},
 		dayPeriods: [3]uint16{7318, 7318, 7318}, flexibleDayPeriods: [4]uint16{29535, 29535, 29535, 29535},
 		eras:       [3]uint16{29505, 29507, 29509},
-		hourCycles: 1, entries: 21796, dateTime: 29511, appendItems: 10112, fieldNames: 29515, decimals: 7960, utc: 7320,
+		hourCycles: 1, entries: 21796, dateTime: 29511, appendItems: 10112, fieldNames: 29515, decimals: 7960, utc: 7320, casing: 0xff0,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // und
@@ -17601,7 +17601,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{30756, 7801, 30763, 30756}, {30756, 7801, 30763, 30756}},
 		dayPeriods: [3]uint16{20, 20, 20}, flexibleDayPeriods: [4]uint16{30798, 30798, 30798, 30798},
 		eras:       [3]uint16{30774, 30776, 30774},
-		hourCycles: 1, entries: 22957, dateTime: 7956, appendItems: 7984, fieldNames: 30778, decimals: 7960, utc: 7808,
+		hourCycles: 1, entries: 22957, dateTime: 7956, appendItems: 7984, fieldNames: 30778, decimals: 7960, utc: 7808, casing: 0xf00,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // yrl-CO
@@ -17610,7 +17610,7 @@ var locales = [...]localeData{
 		weekdays:   [2][4]uint16{{30756, 7801, 30763, 30756}, {30756, 7801, 30763, 30756}},
 		dayPeriods: [3]uint16{898, 10813, 898}, flexibleDayPeriods: [4]uint16{30798, 30798, 30798, 30798},
 		eras:       [3]uint16{30774, 30776, 30774},
-		hourCycles: 1, entries: 23036, dateTime: 7956, appendItems: 7984, fieldNames: 30823, decimals: 7960, utc: 7808,
+		hourCycles: 1, entries: 23036, dateTime: 7956, appendItems: 7984, fieldNames: 30823, decimals: 7960, utc: 7808, casing: 0xf00,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
 	{ // yue

@@ -10983,7 +10983,13 @@
         "utc": [
             "Temps universal coordinat",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "ccp-IN": {},
     "ccp": {
@@ -13679,7 +13685,33 @@
         "utc": [
             "koordinovaný světový čas",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "day-format-except-narrow": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "languages": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-format-except-narrow": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-standalone-except-narrow": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "csw": {
         "months": {
@@ -15214,7 +15246,16 @@
         "utc": [
             "Koordineret universaltid",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "languages": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "dav": {
         "months": {
@@ -16021,7 +16062,13 @@
         "utc": [
             "Koordinierte Weltzeit",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "dje": {
         "months": {
@@ -19107,7 +19154,13 @@
         "utc": [
             "Συντονισμένη Παγκόσμια Ώρα",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "en-001": {
         "months": {
@@ -21016,7 +21069,29 @@
         "utc": [
             "Coordinated Universal Time",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "calendar-field": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "keyValue": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "number-spellout": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "eo": {
         "decimals": {
@@ -23440,7 +23515,33 @@
         "utc": [
             "tiempo universal coordinado",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "day-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "languages": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "et": {
         "decimals": {
@@ -26494,7 +26595,19 @@
         "utc": [
             "UTC-yleisaika",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "languages": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "relative": {
+                "stand-alone": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "fil": {
         "months": {
@@ -28255,7 +28368,28 @@
         "utc": [
             "temps universel coordonné",
             "TU"
-        ]
+        ],
+        "contextTransforms": {
+            "day-format-except-narrow": {
+                "stand-alone": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword"
+            },
+            "languages": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-format-except-narrow": {
+                "stand-alone": "titlecase-firstword"
+            },
+            "month-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "fur": {
         "decimals": {
@@ -28904,7 +29038,29 @@
         "utc": [
             "Koördinearre Wrâldtiid",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "day-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "ga-GB": {},
     "ga": {
@@ -33508,7 +33664,29 @@
         "utc": [
             "koordinirano svjetsko vrijeme",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "day-format-except-narrow": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "languages": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-format-except-narrow": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-standalone-except-narrow": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "hsb": {
         "decimals": {
@@ -34403,7 +34581,13 @@
         "utc": [
             "koordinált világidő",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "hy": {
         "numberingSystems": {
@@ -35695,7 +35879,17 @@
         "utc": [
             "Waktu Universal Terkoordinasi",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "ie": {
         "decimals": {
@@ -37395,7 +37589,29 @@
         "utc": [
             "Tempo coordinato universale",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "day-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "languages": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "ja": {
         "numberingSystems": {
@@ -41310,7 +41526,29 @@
         "utc": [
             "Ga-kar Óra Vẽnh-krén-ja",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "day-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "languages": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "khq": {
         "months": {
@@ -60513,7 +60751,33 @@
         "utc": [
             "gecoördineerde wereldtijd",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "day-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "nmg": {
         "decimals": {
@@ -61473,7 +61737,16 @@
         "utc": [
             "koordinert universaltid",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "relative": {
+                "stand-alone": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "nqo": {
         "numberingSystems": {
@@ -65110,7 +65383,29 @@
         "utc": [
             "uniwersalny czas koordynowany",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "day-format-except-narrow": {
+                "stand-alone": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword"
+            },
+            "month-format-except-narrow": {
+                "stand-alone": "titlecase-firstword"
+            },
+            "month-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword"
+            },
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "pms": {
         "decimals": {
@@ -65951,7 +66246,12 @@
         "utc": [
             "Hora Coordenada Universal",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "languages": {
+                "uiListOrMenu": "no-change"
+            }
+        }
     },
     "pt-ST": {},
     "pt-TL": {},
@@ -66416,7 +66716,29 @@
         "utc": [
             "Horário Universal Coordenado",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "day-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "languages": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "qu-BO": {
         "decimals": {
@@ -68265,7 +68587,13 @@
         "utc": [
             "Timpul universal coordonat",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "rof": {
         "months": {
@@ -69018,7 +69346,57 @@
         "utc": [
             "Всемирное координированное время",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "currencyName": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "day-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "era-abbr": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "era-name": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "keyValue": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "languages": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "script": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "rw": {
         "decimals": {
@@ -75149,7 +75527,25 @@
         "utc": [
             "koordinovaný svetový čas",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "day-format-except-narrow": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "languages": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-format-except-narrow": {
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-standalone-except-narrow": {
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "sl": {
         "decimals": {
@@ -79402,7 +79798,21 @@
         "utc": [
             "koordinerad universell tid",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "currencyName": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "languages": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "sw-CD": {
         "decimals": {
@@ -83187,7 +83597,12 @@
         "utc": [
             "Utgaşdyrylýan ähliumumy wagt",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "languages": {
+                "stand-alone": "titlecase-firstword"
+            }
+        }
     },
     "tn-BW": {},
     "tn": {
@@ -84457,7 +84872,17 @@
         "utc": [
             "Eş Güdümlü Evrensel Zaman",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "tt": {
         "decimals": {
@@ -86432,7 +86857,37 @@
         "utc": [
             "за всесвітнім координованим часом",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "day-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "languages": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "month-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "und": {
         "numberingSystems": {
@@ -89459,7 +89914,13 @@
         "utc": [
             "Giờ Phối hợp Quốc tế",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "vmw": {
         "decimals": {
@@ -92953,7 +93414,29 @@
         "utc": [
             "Hurariyu Mũdi turususawa Kurdenadu",
             "UTC"
-        ]
+        ],
+        "contextTransforms": {
+            "day-format-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "day-standalone-except-narrow": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "languages": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "relative": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            },
+            "typographicNames": {
+                "stand-alone": "titlecase-firstword",
+                "uiListOrMenu": "titlecase-firstword"
+            }
+        }
     },
     "yue-Hans": {
         "numberingSystems": {

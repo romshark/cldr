@@ -22,6 +22,12 @@
 //	r, _ := datetime.Interval(de, "yMMMd")
 //	r.Format(t, t.AddDate(0, 0, 2)) // 5.–7. Dez. 2026
 //
+// [Format.For] and [IntervalFormat.For] capitalize names that locales write
+// in lowercase, such as French months and weekdays, for where a time goes:
+//
+//	f, _ = datetime.Pattern(locale.MustParse("fr"), "EEEE d MMMM")
+//	f.For(casing.SentenceStart).Format(t) // Samedi 5 décembre
+//
 // Formats use the digits of the [default numbering system] of a locale, such as
 // Arabic-Indic digits in ar-EG, or those of the keyword [nu] of a tag, such as Latin
 // digits in ar-EG-u-nu-latn. With algorithmic numbering systems, such as roman,

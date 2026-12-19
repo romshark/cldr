@@ -147,6 +147,9 @@ type ModelDates struct {
 	UTC []string `json:"utc"`
 	// UnknownCity is the exemplar city of Etc/Unknown, from zones.json.
 	UnknownCity string `json:"-"`
+	// ContextTransforms holds the context transforms of all usages,
+	// as ICU takes the whole table of the nearest locale that has one.
+	ContextTransforms gen.ModelTransforms `json:"contextTransforms"`
 }
 
 // ModelContexts holds the names for formats and those that [stand alone],
@@ -312,6 +315,7 @@ type localeData struct {
 	intervals          int    // Index in tables.intervalLists.
 	intervalFallback   int
 	intervalDateTime   int
+	casing             int // The bits of dateUsages.
 }
 
 // names returns the index of the names that appendField of package datetime
@@ -519,6 +523,9 @@ func write(
 		if err != nil {
 			return nil, nil, fmt.Errorf("%s: %w", tags[tag], err)
 		}
+		if l.casing, err = casingOf(tags[tag], dates, resolved, tags); err != nil {
+			return nil, nil, fmt.Errorf("%s: %w", tags[tag], err)
+		}
 		ids[tag] = t.locales.add(l)
 	}
 	if t.names.n > 1<<16 || t.patterns.n > 1<<16 || len(t.skeletons.items) > 1<<16 ||
@@ -639,6 +646,9 @@ func write(
 			if f.index != 0 {
 				writef("%s: %d, ", f.name, f.index)
 			}
+		}
+		if l.casing != 0 {
+			writef("casing: %#x, ", l.casing)
 		}
 		writef("\nzone: %d, zero: %+q, systems: [4]uint8{%d, %d, %d, %d},\n},\n",
 			l.zone, l.zero, l.systems[0], l.systems[1], l.systems[2], l.systems[3])
@@ -884,6 +894,7 @@ func (d *ModelDates) inherit(p ModelDates) {
 		d.UTC = p.UTC
 	}
 	d.UnknownCity = cmp.Or(d.UnknownCity, p.UnknownCity)
+	d.ContextTransforms = d.ContextTransforms.Inherit(p.ContextTransforms)
 }
 
 func (c *ModelContexts) inherit(p ModelContexts) {
@@ -904,6 +915,45 @@ func inherit[V any](m *map[string]V, parent map[string]V) {
 	maps.Copy(merged, parent)
 	maps.Copy(merged, *m)
 	*m = merged
+}
+
+// dateUsages holds the usages of the context transforms of names in formats,
+// in the order of their bits in package datetime, and unsupportedUsages those
+// of ICU's DateFormatSymbols that it doesn't support.
+var (
+	dateUsages = [...]string{
+		"era-abbr", "era-name", "month-format-except-narrow",
+		"month-standalone-except-narrow", "day-format-except-narrow",
+		"day-standalone-except-narrow",
+	}
+	unsupportedUsages = [...]string{
+		"era-narrow", "month-narrow", "day-narrow", "zone-long", "zone-short",
+		"metazone-long", "metazone-short",
+	}
+)
+
+// casingOf returns the bits of dateUsages in the context transforms of the locale k
+// as ICU's DateFormatSymbols takes them: all those of the nearest of k
+// and its parents that has transforms of its own in own, with none inherited.
+func casingOf(
+	k string, own, resolved map[string]ModelDates, tags map[string]string,
+) (int, error) {
+	for _, p := range parents(k, tags) {
+		t := own[p].ContextTransforms
+		if len(t) == 0 {
+			continue
+		}
+		table := make(gen.ModelTransforms, len(t))
+		for usage := range t {
+			if slices.Contains(unsupportedUsages[:], usage) {
+				return 0, fmt.Errorf("%w: context transforms of %s",
+					errUnsupported, usage)
+			}
+			table[usage] = resolved[p].ContextTransforms[usage]
+		}
+		return table.Bits(dateUsages[:]...)
+	}
+	return 0, nil
 }
 
 // likelyRegion returns tag with the region that [locale.Tag.Maximize] adds,

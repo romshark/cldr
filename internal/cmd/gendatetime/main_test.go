@@ -11,6 +11,7 @@ import (
 	"testing"
 	"testing/fstest"
 
+	"github.com/romshark/cldr/internal/gen"
 	"github.com/romshark/cldr/internal/test"
 )
 
@@ -508,6 +509,48 @@ func TestInheritIntervals(t *testing.T) {
 	m = nil
 	inheritIntervals(&m, parent)
 	test.RequireDeepEqual(t, parent, m)
+}
+
+// TestCasingOf ensures that [casingOf] takes the context transforms of names
+// from the nearest locale with transforms of its own, as ICU does, resolved
+// for its usages only, and fails on usages that package datetime doesn't support.
+func TestCasingOf(t *testing.T) {
+	const tc = "titlecase-firstword"
+	pt := gen.ModelTransforms{
+		"day-format-except-narrow":       {"uiListOrMenu": tc, "stand-alone": tc},
+		"month-standalone-except-narrow": {"stand-alone": tc},
+	}
+	ptPT := gen.ModelTransforms{"languages": {"uiListOrMenu": "no-change"}}
+	ptBR := gen.ModelTransforms{"day-format-except-narrow": {"stand-alone": "no-change"}}
+	own := map[string]ModelDates{
+		"pt": {ContextTransforms: pt}, "pt-PT": {ContextTransforms: ptPT},
+		"pt-BR": {ContextTransforms: ptBR},
+	}
+	resolved := map[string]ModelDates{
+		"pt":    {ContextTransforms: pt},
+		"pt-PT": {ContextTransforms: ptPT.Inherit(pt)},
+		"pt-BR": {ContextTransforms: ptBR.Inherit(pt)},
+	}
+	tags := map[string]string{}
+	for _, k := range []string{"und", "pt", "pt-PT", "pt-AO", "pt-BR", "fr"} {
+		tags[k] = k
+	}
+	f := func(t *testing.T, k string, expect int) {
+		t.Helper()
+		bits, err := casingOf(k, own, resolved, tags)
+		test.RequireNoErr(t, err)
+		test.RequireEqual(t, expect, bits, "%s", k)
+	}
+	f(t, "pt", 0b11_1000_0000)
+	// pt-PT has transforms of its own, though none of names, and pt-AO takes them.
+	f(t, "pt-PT", 0)
+	f(t, "pt-AO", 0)
+	f(t, "pt-BR", 0b1_0000_0000)
+	f(t, "fr", 0)
+
+	own["pt"] = ModelDates{ContextTransforms: gen.ModelTransforms{"zone-long": {}}}
+	_, err := casingOf("pt", own, resolved, tags)
+	test.RequireErrContains(t, err, "unsupported: context transforms of zone-long")
 }
 
 // TestUnmarshalPattern ensures that a [ModelPattern] decodes from a string

@@ -4,7 +4,9 @@ import (
 	"math"
 	"strings"
 
+	"github.com/romshark/cldr/casing"
 	"github.com/romshark/cldr/internal/phash"
+	"github.com/romshark/cldr/internal/title"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
 	"github.com/romshark/cldr/plural"
@@ -49,6 +51,8 @@ type Format struct {
 	num      number.Format
 	cardinal func(plural.Operands) string
 	set      uint16 // The index in [sets].
+	context  casing.Context
+	rules    title.Rules
 }
 
 // Long returns the format of relative times in u in the locale of tag
@@ -70,16 +74,33 @@ func Short(tag locale.Tag, u Unit) Format { return newFormat(tag, u, short) }
 func Narrow(tag locale.Tag, u Unit) Format { return newFormat(tag, u, narrow) }
 
 func newFormat(tag locale.Tag, u Unit, width int) Format {
-	f := Format{num: number.Decimal(tag), set: locales[lookup(tag)][u][width]}
+	l, rules := lookup(tag)
+	f := Format{num: number.Decimal(tag), set: locales[l][u][width], rules: rules}
 	f.cardinal, _ = plural.LocaleFuncs(tag)
 	return f
 }
 
-// lookup returns the index in [locales] of tag or its nearest parent there.
-func lookup(tag locale.Tag) uint16 {
+// For returns f with relative times capitalized for c, the context of
+// a [CLDR context transform], as ICU's RelativeDateTimeFormatter does,
+// which capitalizes them only at the start of a sentence:
+//
+//	f := reltime.Long(locale.MustParse("fr"), reltime.Day)
+//	f.Format(-1)                           // hier
+//	f.For(casing.SentenceStart).Format(-1) // Hier
+//
+// [CLDR context transform]: https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements
+func (f Format) For(c casing.Context) Format {
+	f.context = c
+	return f
+}
+
+// lookup returns the index in [locales] of tag or its nearest parent there,
+// and the casing rules of the language of tag, which ICU capitalizes by.
+func lookup(tag locale.Tag) (uint16, title.Rules) {
+	var buf [64]byte
+	key, _ := tag.AppendText(buf[:0])
+	rules := title.RulesOf(key)
 	for {
-		var buf [64]byte
-		key, _ := tag.AppendText(buf[:0])
 		// Drop the extensions and private use, which start with a singleton.
 		for i := 0; i+2 < len(key); i++ {
 			if key[i] == '-' && key[i+2] == '-' {
@@ -88,9 +109,10 @@ func lookup(tag locale.Tag) uint16 {
 			}
 		}
 		if i, ok := phash.Find(&localeIDs, key); ok {
-			return localesByID[i]
+			return localesByID[i], rules
 		}
 		tag = tag.Parent()
+		key, _ = tag.AppendText(buf[:0])
 	}
 }
 
@@ -113,7 +135,7 @@ func (f Format) Format[T number.Value](x T) string {
 // Append is like [Format.Format], but appends to dst and returns the extended buffer.
 func (f Format) Append[T number.Value](dst []byte, x T) []byte {
 	if p := f.phrase(float64(x)); p != "" {
-		return append(dst, p...)
+		return f.capitalize(append(dst, p...), len(dst))
 	}
 	return f.AppendNumeric(dst, x)
 }
@@ -162,7 +184,15 @@ func (f Format) AppendNumeric[T number.Value](dst []byte, x T) []byte {
 	if f.cardinal != nil && !special {
 		c = f.cardinal(o)
 	}
-	return appendArg(dst, f.pattern(isPast, c), num)
+	return f.capitalize(appendArg(dst, f.pattern(isPast, c), num), len(dst))
+}
+
+// capitalize capitalizes dst[start:] in the context of f.
+func (f *Format) capitalize(dst []byte, start int) []byte {
+	if f.context != casing.SentenceStart {
+		return dst
+	}
+	return title.Bytes(dst, start, f.rules)
 }
 
 // phrase returns the phrase of f for x, such as yesterday, or "" if none.

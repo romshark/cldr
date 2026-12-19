@@ -3,6 +3,7 @@ package display_test
 import (
 	"fmt"
 
+	"github.com/romshark/cldr/casing"
 	"github.com/romshark/cldr/display"
 	"github.com/romshark/cldr/locale"
 )
@@ -60,4 +61,17 @@ func ExampleSelf() {
 	// ja 日本語
 	// ru русский
 	// sr-Latn srpski (latinica)
+}
+
+func ExampleNamer_For() {
+	de := locale.MustParse("de")
+	for _, tag := range []string{"en", "fr", "pl", "ru"} {
+		n := display.In(locale.MustParse(tag))
+		fmt.Printf("%s %q %q\n", tag, n.Name(de), n.For(casing.Menu).Name(de))
+	}
+	// Output:
+	// en "German" "German"
+	// fr "allemand" "Allemand"
+	// pl "niemiecki" "niemiecki"
+	// ru "немецкий" "Немецкий"
 }

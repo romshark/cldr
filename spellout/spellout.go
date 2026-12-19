@@ -10,7 +10,9 @@ import (
 	"unicode/utf8"
 	"unsafe"
 
+	"github.com/romshark/cldr/casing"
 	"github.com/romshark/cldr/internal/phash"
+	"github.com/romshark/cldr/internal/title"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
 	"github.com/romshark/cldr/plural"
@@ -24,6 +26,9 @@ type Format struct {
 	num               number.Format // The decimal format of the locale.
 	cardinal, ordinal func(plural.Operands) string
 	set               uint16 // Index in [ruleSets].
+	context           casing.Context
+	casing            uint8 // That of localeData.
+	rules             title.Rules
 }
 
 // ruleSet is a rule set, whose normal rules are rules[first:first+n] by base value.
@@ -119,7 +124,14 @@ type setName struct {
 
 // localeData holds the n public rule sets of a locale from [setNames][first],
 // the default first, and the index in [durations] of its duration rule sets.
-type localeData struct{ first, n, duration uint16 }
+// casing has two bits from the [context transforms] of number-spellout:
+// whether the locale capitalizes numbers in menus, and on their own.
+//
+// [context transforms]: https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements
+type localeData struct {
+	first, n, duration uint16
+	casing             uint8
+}
 
 // durationData holds the n public duration rule sets of a locale from
 // [setNames][first], the default first.
@@ -138,7 +150,8 @@ var (
 //	en := locale.MustParse("en")
 //	spellout.New(en).Format(1234) // one thousand two hundred thirty-four
 func New(tag locale.Tag) Format {
-	return newFormat(tag, spelloutSets(tag)[0].set)
+	l, rules := lookup(tag)
+	return newFormat(tag, l, rules, spelloutSets(l)[0].set)
 }
 
 // WithRuleSet is like [New], but formats by the rule set name, one of [RuleSets]:
@@ -149,7 +162,8 @@ func New(tag locale.Tag) Format {
 // Unlike ICU messages, which write it as %spellout-ordinal and fall back to the default,
 // it fails if tag lacks the rule set.
 func WithRuleSet(tag locale.Tag, name string) (Format, error) {
-	return withRuleSet(tag, spelloutSets(tag), name, errNoRuleSet)
+	l, rules := lookup(tag)
+	return withRuleSet(tag, l, rules, spelloutSets(l), name, errNoRuleSet)
 }
 
 // RuleSets returns the names of the rule sets of tag for [WithRuleSet],
@@ -160,7 +174,8 @@ func WithRuleSet(tag locale.Tag, name string) (Format, error) {
 //	//  spellout-cardinal spellout-cardinal-verbose
 //	//  spellout-ordinal spellout-ordinal-verbose]
 func RuleSets(tag locale.Tag) []string {
-	return names(spelloutSets(tag))
+	l, _ := lookup(tag)
+	return names(spelloutSets(l))
 }
 
 // HasRuleSet reports whether [WithRuleSet] accepts name for tag:
@@ -169,7 +184,8 @@ func RuleSets(tag locale.Tag) []string {
 //	spellout.HasRuleSet(en, "spellout-ordinal")           // true
 //	spellout.HasRuleSet(en, "spellout-cardinal-feminine") // false
 func HasRuleSet(tag locale.Tag, name string) bool {
-	_, ok := findSet(spelloutSets(tag), name)
+	l, _ := lookup(tag)
+	_, ok := findSet(spelloutSets(l), name)
 	return ok
 }
 
@@ -180,7 +196,8 @@ func HasRuleSet(tag locale.Tag, name string) bool {
 //	d.Format(62)   // 1:02
 //	d.Format(3661) // 1:01:01
 func Duration(tag locale.Tag) Format {
-	return newFormat(tag, durationSets(tag)[0].set)
+	l, rules := lookup(tag)
+	return newFormat(tag, l, rules, durationSets(l)[0].set)
 }
 
 // DurationWithRuleSet is like [Duration], but formats by the rule set name,
@@ -191,7 +208,8 @@ func Duration(tag locale.Tag) Format {
 //
 // Like [WithRuleSet], it fails if tag lacks the rule set.
 func DurationWithRuleSet(tag locale.Tag, name string) (Format, error) {
-	return withRuleSet(tag, durationSets(tag), name, errNoDurationRuleSet)
+	l, rules := lookup(tag)
+	return withRuleSet(tag, l, rules, durationSets(l), name, errNoDurationRuleSet)
 }
 
 // DurationRuleSets returns the names of the duration rule sets of tag for
@@ -200,7 +218,8 @@ func DurationWithRuleSet(tag locale.Tag, name string) (Format, error) {
 //	spellout.DurationRuleSets(locale.MustParse("en"))
 //	// [duration with-words in-numerals]
 func DurationRuleSets(tag locale.Tag) []string {
-	return names(durationSets(tag))
+	l, _ := lookup(tag)
+	return names(durationSets(l))
 }
 
 // HasDurationRuleSet reports whether [DurationWithRuleSet] accepts name for tag:
@@ -208,25 +227,30 @@ func DurationRuleSets(tag locale.Tag) []string {
 //	spellout.HasDurationRuleSet(locale.MustParse("en"), "with-words") // true
 //	spellout.HasDurationRuleSet(locale.MustParse("de"), "with-words") // false
 func HasDurationRuleSet(tag locale.Tag, name string) bool {
-	_, ok := findSet(durationSets(tag), name)
+	l, _ := lookup(tag)
+	_, ok := findSet(durationSets(l), name)
 	return ok
 }
 
-// spelloutSets returns the public rule sets of tag, the default first.
-func spelloutSets(tag locale.Tag) []setName {
-	l := locales[lookup(tag)]
-	return setNames[l.first : l.first+l.n]
-}
-
-// durationSets returns the public duration rule sets of tag, the default first.
-func durationSets(tag locale.Tag) []setName {
-	d := durations[locales[lookup(tag)].duration]
+// spelloutSets returns the public rule sets of the locale at index l
+// in [locales], the default first.
+func spelloutSets(l uint16) []setName {
+	d := locales[l]
 	return setNames[d.first : d.first+d.n]
 }
 
-func withRuleSet(tag locale.Tag, sets []setName, name string, err error) (Format, error) {
+// durationSets returns the public duration rule sets of the locale at index l
+// in [locales], the default first.
+func durationSets(l uint16) []setName {
+	d := durations[locales[l].duration]
+	return setNames[d.first : d.first+d.n]
+}
+
+func withRuleSet(
+	tag locale.Tag, l uint16, rules title.Rules, sets []setName, name string, err error,
+) (Format, error) {
 	if set, ok := findSet(sets, name); ok {
-		return newFormat(tag, set), nil
+		return newFormat(tag, l, rules, set), nil
 	}
 	return Format{}, fmt.Errorf("spellout: %s has %w %q", tag, err, name)
 }
@@ -248,17 +272,58 @@ func names(sets []setName) []string {
 	return names
 }
 
-func newFormat(tag locale.Tag, set uint16) Format {
-	f := Format{num: number.Decimal(tag), set: set}
+// newFormat returns the format of tag by the rule set set of the locale
+// at index l in [locales], capitalizing by rules.
+func newFormat(tag locale.Tag, l uint16, rules title.Rules, set uint16) Format {
+	f := Format{
+		num:    number.Decimal(tag),
+		set:    set,
+		casing: locales[l].casing,
+		rules:  rules,
+	}
 	f.cardinal, f.ordinal = plural.LocaleFuncs(tag)
 	return f
 }
 
-// lookup returns the index in [locales] of tag or its nearest parent there.
-func lookup(tag locale.Tag) uint16 {
+// For returns f with numbers capitalized for c, the context of
+// a [CLDR context transform], as ICU's RuleBasedNumberFormat does:
+//
+//	f := spellout.New(locale.MustParse("en"))
+//	f.Format(22)                           // twenty-two
+//	f.For(casing.Menu).Format(22)          // Twenty-two
+//	f = spellout.New(locale.MustParse("fr"))
+//	f.For(casing.Menu).Format(22)          // vingt-deux
+//	f.For(casing.SentenceStart).Format(22) // Vingt-deux
+//
+// The zero [casing.Context], [casing.MidSentence], writes numbers as they are.
+//
+// [CLDR context transform]: https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements
+func (f Format) For(c casing.Context) Format {
+	f.context = c
+	return f
+}
+
+// capitalize capitalizes dst[start:] in the context of f.
+func (f *Format) capitalize(dst []byte, start int) []byte {
+	switch f.context {
+	case casing.Menu, casing.StandAlone:
+		if f.casing>>(f.context-casing.Menu)&1 == 0 {
+			return dst
+		}
+	case casing.SentenceStart:
+	default:
+		return dst
+	}
+	return title.Bytes(dst, start, f.rules)
+}
+
+// lookup returns the index in [locales] of tag or its nearest parent there,
+// and the casing rules of the language of tag, which ICU capitalizes by.
+func lookup(tag locale.Tag) (uint16, title.Rules) {
+	var buf [64]byte
+	key, _ := tag.AppendText(buf[:0])
+	rules := title.RulesOf(key)
 	for {
-		var buf [64]byte
-		key, _ := tag.AppendText(buf[:0])
 		// Drop the extensions and private use, which start with a singleton.
 		for i := 0; i+2 < len(key); i++ {
 			if key[i] == '-' && key[i+2] == '-' {
@@ -267,9 +332,10 @@ func lookup(tag locale.Tag) uint16 {
 			}
 		}
 		if i, ok := phash.Find(&localeIDs, key); ok {
-			return localesByID[i]
+			return localesByID[i], rules
 		}
 		tag = tag.Parent()
+		key, _ = tag.AppendText(buf[:0])
 	}
 }
 
@@ -307,7 +373,7 @@ func (f Format) AppendInt(dst []byte, x int64) []byte {
 	// As in ICU, which can't negate it.
 	if x != math.MinInt64 {
 		if b, ok := f.appendRules(dst, 0, x, true); ok {
-			return b
+			return f.capitalize(b, len(dst))
 		}
 	}
 	dst, _ = f.num.AppendInt(dst, x)
@@ -329,7 +395,7 @@ func (f Format) AppendUint(dst []byte, x uint64) []byte {
 // but appends to dst and returns the extended buffer.
 func (f Format) AppendFloat(dst []byte, x float64) []byte {
 	if b, ok := f.appendRules(dst, x, 0, false); ok {
-		return b
+		return f.capitalize(b, len(dst))
 	}
 	dst, _ = f.num.AppendFloat(dst, x)
 	return dst

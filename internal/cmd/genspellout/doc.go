@@ -10,7 +10,7 @@
 //
 // # Input
 //
-// Genspellout embeds two files. rules.json, extracted from [cldr-json], holds the
+// Genspellout embeds three files. rules.json, extracted from [cldr-json], holds the
 // rules of each locale that has them in the syntax of ICU, such as those of en:
 //
 //	%%2d-year:
@@ -27,6 +27,10 @@
 // icu.json, extracted from the [ICU] sources, holds what ICU adds to those rules:
 // locale aliases, such as yue for zh-Hant-HK, and duration rules, which CLDR lacks.
 //
+// transforms.json, extracted from cldr-json, holds the context transforms
+// of number-spellout of the locales whose transforms differ from those of their
+// parents, such as en, which capitalizes numbers in menus and on their own.
+//
 // # Output
 //
 // spellout_gen.go holds:
@@ -41,12 +45,14 @@
 //   - bases, divisors, subs, patterns and plurals, which the rules refer to.
 //   - setNames, locales and durations, the public rule sets of each locale by
 //     name, the default first, and those of the locales with duration rules.
+//     locales also holds the capitalization contexts of each locale.
 //   - localeIDs and localesByID, the locales by tag, with the aliases of ICU.
 //     So that common tags take one lookup, they also hold likely regions,
 //     such as en-US for en.
 //
 // Genspellout fails on rules that package spellout can't format, such as those
-// with lenient-parse rules or decimal patterns other than digits and separators.
+// with lenient-parse rules or decimal patterns other than digits and separators,
+// and on context transforms that differ from those of the locale whose rules a tag takes.
 //
 // # Tests
 //
@@ -75,6 +81,26 @@
 //	    jq -s --arg l $l '{($l): add}'
 //	done | jq -s --indent 4 --argjson a "$a" \
 //	  '{version: {icu: "79.1"}, aliases: $a, durations: add}' > icu.json
+//
+// Extract transforms.json in the folder of cldr-json, with cldr-misc-full:
+//
+//	jq -n --indent 4 \
+//	  --slurpfile pl cldr-core/supplemental/parentLocales.json \
+//	  --slurpfile ls cldr-core/supplemental/likelySubtags.json '
+//	  [inputs.main | to_entries[] |
+//	    {key, value: .value.contextTransforms["number-spellout"]}] | from_entries
+//	  | . as $all | $pl[0].supplemental.parentLocales.parentLocale as $parents
+//	  | $ls[0].supplemental.likelySubtags as $likely
+//	  | def parent: (if $parents[.] then $parents[.] | sub("^root$"; "und")
+//	      else split("-") as $s
+//	      | if ($s | length) == 1 then "und"
+//	        elif ($s | length) == 2 and ($s[1] | test("^[A-Z][a-z]{3}$")) and
+//	          (($likely[$s[0]] // "") | split("-")[1]) != $s[1] then "und"
+//	        else $s[:-1] | join("-") end end)
+//	      | . as $l | if $l == "und" or ($all | has($l)) then . else parent end;
+//	    with_entries(select(.value != $all[.key | parent]) |
+//	      .value |= {"number-spellout": .})
+//	' cldr-misc-full/main/*/contextTransforms.json > transforms.json
 //
 // Then run go generate ./spellout. Update the CLDR version in README.md and
 // spellout/doc.go, and, with the [ICU4J] jar of the same release, the test data:

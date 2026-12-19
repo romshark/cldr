@@ -5,7 +5,9 @@ import (
 	"slices"
 	"unicode/utf8"
 
+	"github.com/romshark/cldr/casing"
 	"github.com/romshark/cldr/internal/phash"
+	"github.com/romshark/cldr/internal/title"
 	"github.com/romshark/cldr/locale"
 )
 
@@ -13,7 +15,10 @@ import (
 
 // Namer names locales in the language of the locale that [In] selects.
 // The zero Namer is that of [locale.Root], which names nothing.
-type Namer struct{ l uint16 }
+type Namer struct {
+	l uint16
+	c casing.Context
+}
 
 // localeData is a locale in the tables of display_gen.go. It holds only the names
 // that differ from its parent's, from index first of [entries], sorted by key.
@@ -30,7 +35,21 @@ type localeData struct {
 	parent  uint16 // Index in [locales]. The root locale is at 0.
 	pattern uint8  // Index in [patterns].
 	dense   bool
+	// casing has two bits for each usage, such as languageUsage: whether
+	// the locale capitalizes the names in menus, and on their own.
+	casing uint8
+	rules  title.Rules // Those of the language of the locale.
 }
+
+// The usages of names in the [context transforms] of CLDR, which give
+// languageUsage to locale names.
+//
+// [context transforms]: https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements
+const (
+	languageUsage = iota
+	scriptUsage
+	regionUsage
+)
 
 // An entry holds the offset of a name in [names] and its length,
 // as offset<<entryLengthBits | length.
@@ -48,14 +67,40 @@ type pattern struct {
 }
 
 // In returns the Namer of the locale that tag identifies.
-func In(tag locale.Tag) Namer { return Namer{lookup(tag)} }
+func In(tag locale.Tag) Namer { return Namer{l: lookup(tag)} }
 
 // Self returns the name of the locale that tag identifies in its own language,
-// as a language picker lists it:
+// cased for running text:
 //
 //	display.Self(locale.MustParse("de"))    // Deutsch
 //	display.Self(locale.MustParse("de-CH")) // Schweizer Hochdeutsch
+//	display.Self(locale.MustParse("fr"))    // français
+//
+// A language picker lists names cased for a menu, as [Namer.For] does:
+//
+//	fr := locale.MustParse("fr")
+//	display.In(fr).For(casing.Menu).Name(fr) // Français
 func Self(tag locale.Tag) string { return In(tag).Name(tag) }
+
+// For returns n with names capitalized for c, the context of a [CLDR context transform].
+// A locale capitalizes names in its own way: French capitalizes the names of languages
+// in menus, but not of regions, which it writes in capitals, and Polish
+// capitalizes none:
+//
+//	fr := display.In(locale.MustParse("fr")).For(casing.Menu)
+//	fr.Name(locale.MustParse("de")) // Allemand
+//	pl := display.In(locale.MustParse("pl")).For(casing.Menu)
+//	pl.Name(locale.MustParse("de")) // niemiecki
+//
+// As in ICU, a locale also capitalizes names where its parents do, so pt-PT
+// capitalizes languages in menus as pt does, though its own data says not to.
+// The zero [casing.Context], [casing.MidSentence], writes names as they are.
+//
+// [CLDR context transform]: https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements
+func (n Namer) For(c casing.Context) Namer {
+	n.c = c
+	return n
+}
 
 // Name returns the name of the locale that tag identifies:
 //
@@ -96,7 +141,7 @@ func (n Namer) Name(tag locale.Tag) string {
 	}
 	variants := tag.Variants()
 	if script == "" && region == "" && len(variants) == 0 {
-		return name
+		return n.cased(name, languageUsage)
 	}
 	p := &patterns[locales[n.l].pattern]
 	var buf [128]byte
@@ -113,6 +158,9 @@ func (n Namer) Name(tag locale.Tag) string {
 	}
 	if !ok {
 		return ""
+	}
+	if n.capitalizes(languageUsage) {
+		b = title.Bytes(b, 0, locales[n.l].rules)
 	}
 	return string(append(b, p.close...))
 }
@@ -168,7 +216,7 @@ func (n Namer) Region(code string) string {
 	if !ok {
 		return ""
 	}
-	return n.byKey(uint16(k))
+	return n.cased(n.byKey(uint16(k)), regionUsage)
 }
 
 // Script returns the name of a script on its own, such as Simplified Han for Hans
@@ -204,10 +252,37 @@ func (n Namer) Script(code string) string {
 	alone := append(append(b[:0], replaced...), standAlone...)
 	if a, ok := phash.Find(&codes, alone); ok {
 		if s := n.byKey(uint16(a)); s != "" {
-			return s
+			return n.cased(s, scriptUsage)
 		}
 	}
-	return n.byKey(uint16(k))
+	return n.cased(n.byKey(uint16(k)), scriptUsage)
+}
+
+// capitalizes reports whether n capitalizes names of usage u.
+func (n Namer) capitalizes(u int) bool {
+	switch n.c {
+	case casing.SentenceStart:
+		return true
+	case casing.Menu, casing.StandAlone:
+		return locales[n.l].casing>>(2*u+int(n.c-casing.Menu))&1 != 0
+	}
+	return false
+}
+
+// cased returns name, a name of usage u, capitalized as n does.
+func (n Namer) cased(name string, u int) string {
+	if n.c == casing.MidSentence {
+		return name
+	}
+	return n.capitalize(name, u)
+}
+
+// capitalize returns name, a name of usage u, capitalized if n capitalizes it.
+func (n Namer) capitalize(name string, u int) string {
+	if !n.capitalizes(u) {
+		return name
+	}
+	return title.String(name, locales[n.l].rules)
 }
 
 // find returns the index in [codes] of code, a region or script in canonical case

@@ -24,6 +24,11 @@
 //	w, _ := spellout.DurationWithRuleSet(en, "with-words")
 //	w.Format(62) // 1 minute, 2 seconds
 //
+// [Format.For] capitalizes numbers for where they go, such as the start
+// of a sentence:
+//
+//	s.For(casing.SentenceStart).Format(22) // Twenty-two
+//
 // The rules write large numbers in digits, such as from 10^18 in en.
 // Numbers that ICU fails on, such as the duration 59.5, format in digits too.
 //

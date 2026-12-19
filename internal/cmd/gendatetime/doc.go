@@ -39,7 +39,8 @@
 //     of months, weekdays, quarters, day periods and eras, the names
 //     of [calendar fields], the [default numbering system] and those of the keyword
 //     [nu], such as native, the decimal separators of numbering systems,
-//     the [localized GMT format], and the UTC names. A locale holds only what
+//     the [localized GMT format], the UTC names and the [context transforms].
+//     A locale holds only what
 //     differs from its [parent locale], such as de for de-CH. As in ICU,
 //     the available formats with plural forms, such as yw, have empty patterns.
 //   - zones.json holds, for each locale, the [zone names] of metazones and zones,
@@ -82,10 +83,12 @@
 //     such as roman, have the digits of latn.
 //   - zones, the localized GMT formats.
 //   - locales, the indexes of the patterns, names, entries, hour cycles, decimal
-//     separators, numbering systems and zone of each locale. skeletonLocales holds,
-//     in the same order, the indexes of the names that only the formats
-//     of skeletons write, those of quarters and noon, and the exemplar city
-//     of Etc/Unknown, which VVV writes for zones without one.
+//     separators, numbering systems and zone of each locale, and the contexts
+//     in which it capitalizes names. As in ICU, those are the context transforms
+//     of the nearest locale that has its own, without those of its parents.
+//     skeletonLocales holds, in the same order, the indexes of the names that
+//     only the formats of skeletons write, those of quarters and noon,
+//     and the exemplar city of Etc/Unknown, which VVV writes for zones without one.
 //   - localeIDs, a table of the tags of the locales, in the canonical form
 //     of package locale, and localesByID, their indexes in locales. So that common
 //     tags take one lookup, localeIDs also holds the likely region of each locale
@@ -134,6 +137,7 @@
 //     other than G, y, M, d, a, B, h, H and m, or fields that the formats
 //     of skeletons don't support, and their fallbacks and date-time formats
 //     with apostrophes or without one {0} and one {1}.
+//   - context transforms of narrow names and zone names.
 //
 // # Tests
 //
@@ -150,7 +154,7 @@
 // Replace region.xml with that of the same release of CLDR.
 //
 // Extract dates.json in the folder of the same release that holds cldr-core,
-// cldr-dates-full and cldr-numbers-full:
+// cldr-dates-full, cldr-numbers-full and cldr-misc-full:
 //
 //	jq -n --indent 4 \
 //	  --slurpfile pl cldr-core/supplemental/parentLocales.json \
@@ -195,7 +199,8 @@
 //	      hourFormat: .dates.timeZoneNames.hourFormat,
 //	      gmtFormat: .dates.timeZoneNames.gmtFormat,
 //	      utc: .dates.timeZoneNames.utc
-//	        | [.long.standard // "", .short.standard // ""]
+//	        | [.long.standard // "", .short.standard // ""],
+//	      contextTransforms
 //	    } | del(..|nulls) | del(..|select(. == {})))
 //	  | . as $all
 //	  | $pl[0].supplemental.parentLocales.parentLocale as $parents
@@ -217,7 +222,8 @@
 //	' cldr-dates-full/main/*/ca-gregorian.json \
 //	  cldr-dates-full/main/*/timeZoneNames.json \
 //	  cldr-dates-full/main/*/dateFields.json \
-//	  cldr-numbers-full/main/*/numbers.json > dates.json
+//	  cldr-numbers-full/main/*/numbers.json \
+//	  cldr-misc-full/main/*/contextTransforms.json > dates.json
 //
 // Extract zones.json in the same folder, which also holds cldr-bcp47
 // and cldr-localenames-full:
@@ -264,8 +270,8 @@
 // Then run go generate ./datetime. Update the CLDR version in README.md
 // and datetime/doc.go. With a Node.js whose ICU has the same CLDR release,
 // and with that ICU4C, regenerate the test data as formats.js, skeletons.cpp,
-// intervals.cpp, keywords.cpp and weeks.cpp in datetime/testdata and zones.cpp in
-// datetime/zonenames/testdata tell. Where TestNumberingSystems fails
+// intervals.cpp, keywords.cpp, weeks.cpp and casing.cpp in datetime/testdata
+// and zones.cpp in datetime/zonenames/testdata tell. Where TestNumberingSystems fails
 // on decimal separators, update icuDecimals. Where TestZones fails on names,
 // compare icuAbsentNames and icuMissingStandard with the CLDR XML and ICU.
 //
@@ -283,6 +289,7 @@
 // [calendar fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Fields
 // [default numbering system]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Default_Numbering_System
 // [localized GMT format]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology
+// [context transforms]: https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements
 // [metazones]: https://www.unicode.org/reports/tr35/tr35-dates.html#Metazone_Names
 // [generic location format]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology
 // [zone names]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names

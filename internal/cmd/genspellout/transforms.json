@@ -1,0 +1,8 @@
+{
+    "en": {
+        "number-spellout": {
+            "stand-alone": "titlecase-firstword",
+            "uiListOrMenu": "titlecase-firstword"
+        }
+    }
+}

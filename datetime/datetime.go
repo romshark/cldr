@@ -7,7 +7,9 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/romshark/cldr/casing"
 	"github.com/romshark/cldr/internal/phash"
+	"github.com/romshark/cldr/internal/title"
 	"github.com/romshark/cldr/internal/zonehook"
 	"github.com/romshark/cldr/locale"
 )
@@ -37,9 +39,17 @@ type Format struct {
 type formatTag struct {
 	// The index of the tag in [localeIDs] and its region, for [zonehook.Name].
 	id, region uint16
-	// The first day of the week and the days that week 1 needs, for w, W and Y.
-	firstDay, minDays uint8
+	// The first day of the week and, from bit 3, the days that week 1 needs,
+	// for w, W and Y, in one byte so that a Format takes one register less.
+	week    uint8
+	context casing.Context // For [Format.For].
 }
+
+// firstDay returns the first day of the week.
+func (t formatTag) firstDay() time.Weekday { return time.Weekday(t.week & 7) }
+
+// minDays returns the days that week 1 needs, or 0 for formats without weeks.
+func (t formatTag) minDays() int { return int(t.week >> 3) }
 
 // localeData is a locale in the tables of datetime_gen.go.
 // A list of names is the index of its first name for [name], or 0 if none.
@@ -72,7 +82,23 @@ type localeData struct {
 	// The default, native, traditional and finance numbering systems,
 	// as indexes in [numberingSystems].
 	systems [4]uint8
+	// casing has two bits for each usage of names, such as eraAbbrUsage:
+	// whether the locale capitalizes them in menus, and on their own.
+	casing uint16
 }
+
+// The usages of names in the [context transforms] of CLDR.
+//
+// [context transforms]: https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements
+const (
+	eraAbbrUsage = iota
+	eraNameUsage
+	monthFormatUsage
+	monthStandAloneUsage
+	dayFormatUsage
+	dayStandAloneUsage
+	noUsage = -1
+)
 
 // skeletonLocale holds the names of a locale that only the formats of [Skeleton]
 // and [Pattern] write, in the order of [locales].
@@ -239,6 +265,28 @@ func hourCycle(hc string) int {
 	return -1
 }
 
+// For returns f with its first field capitalized for c, the context of
+// a [CLDR context transform], as ICU's SimpleDateFormat does. Only the start
+// of a sentence capitalizes fields other than names, such as the day period:
+//
+//	t := time.Date(2026, time.June, 3, 0, 0, 0, 0, time.UTC)
+//	f, _ := datetime.Pattern(locale.MustParse("fr"), "LLLL y")
+//	f.Format(t)                           // juin 2026
+//	f.For(casing.StandAlone).Format(t)    // Juin 2026
+//	f.For(casing.Menu).Format(t)          // juin 2026
+//	f.For(casing.SentenceStart).Format(t) // Juin 2026
+//
+// The zero [casing.Context], [casing.MidSentence], writes fields as they are.
+//
+// [CLDR context transform]: https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements
+func (f Format) For(c casing.Context) Format {
+	if f.l == nil {
+		f = root
+	}
+	f.tag.context = c
+	return f
+}
+
 // Format returns t in format f.
 func (f Format) Format(t time.Time) string {
 	var buf [128]byte
@@ -252,6 +300,9 @@ func (f Format) Append(dst []byte, t time.Time) []byte {
 	}
 	v := values{t: t}
 	p := f.pattern
+	if f.tag.context != casing.MidSentence {
+		dst, p = f.appendFirst(dst, &v, p)
+	}
 	for i := 0; i < len(p); {
 		switch c := p[i]; {
 		case isLetter(c):
@@ -297,6 +348,72 @@ func (f Format) Append(dst []byte, t time.Time) []byte {
 		}
 	}
 	return dst
+}
+
+// appendFirst appends p up to its first field and the field, capitalized,
+// and returns the rest of p.
+func (f *Format) appendFirst(dst []byte, v *values, p string) ([]byte, string) {
+	quoted := false
+	for i := 0; i < len(p); i++ {
+		switch c := p[i]; {
+		case c == '\'':
+			// Two quotes stand for one, in quoted text too.
+			if i+1 < len(p) && p[i+1] == '\'' {
+				dst = append(dst, c)
+				i++
+			} else {
+				quoted = !quoted
+			}
+		case quoted || !isLetter(c):
+			dst = append(dst, c)
+		default:
+			j := i + 1
+			for j < len(p) && p[j] == c {
+				j++
+			}
+			start := len(dst)
+			dst = f.appendField(dst, v, c, j-i)
+			return f.capitalize(dst, start, c, j-i), p[j:]
+		}
+	}
+	return dst, ""
+}
+
+// capitalize capitalizes dst[start:], the field of the letter c repeated n times,
+// in the context of f.
+func (f *Format) capitalize(dst []byte, start int, c byte, n int) []byte {
+	switch f.tag.context {
+	case casing.Menu, casing.StandAlone:
+		u := usage(c, n)
+		if u == noUsage || f.l.casing>>(2*u+int(f.tag.context-casing.Menu))&1 == 0 {
+			return dst
+		}
+	case casing.SentenceStart:
+	default:
+		return dst
+	}
+	return title.Bytes(dst, start, title.RulesOf(localeIDs.Key(int(f.tag.id))))
+}
+
+// usage returns the usage of the names of the field of the letter c repeated
+// n times, as ICU's SimpleDateFormat picks it, or noUsage if none.
+// Narrow names have usages of their own, which CLDR doesn't transform.
+func usage(c byte, n int) int {
+	switch {
+	case c == 'G' && n == 4:
+		return eraNameUsage
+	case c == 'G' && n != 5:
+		return eraAbbrUsage
+	case c == 'M' && (n == 3 || n == 4):
+		return monthFormatUsage
+	case c == 'L' && (n == 3 || n == 4):
+		return monthStandAloneUsage
+	case (c == 'E' || c == 'e' && n >= 3) && n != 5:
+		return dayFormatUsage
+	case c == 'c' && n >= 3 && n != 5:
+		return dayStandAloneUsage
+	}
+	return noUsage
 }
 
 // isLetter reports whether c is an ASCII letter. Setting bit 0x20 lowercases one.
@@ -445,7 +562,7 @@ func (f *Format) appendSkeletonField(dst []byte, v *values, c byte, n int) []byt
 		return l.appendSigned(dst, v.year, n)
 	case 'e', 'c':
 		// The day of the week, from 1 for the first day of the week.
-		d := (int(v.t.Weekday())-int(f.tag.firstDay)+7)%7 + 1
+		d := (int(v.t.Weekday())-int(f.tag.firstDay())+7)%7 + 1
 		if c == 'c' {
 			n = 1 // As in ICU, cc writes one digit too.
 		}
@@ -471,7 +588,7 @@ func (f *Format) appendSkeletonField(dst []byte, v *values, c byte, n int) []byt
 		_, w := f.week(v.t)
 		return l.appendInt(dst, w, n)
 	case 'W':
-		w := weekOfMonth(v.t, time.Weekday(f.tag.firstDay), int(f.tag.minDays))
+		w := weekOfMonth(v.t, f.tag.firstDay(), f.tag.minDays())
 		return l.appendInt(dst, w, n)
 	case 'D':
 		return l.appendInt(dst, v.t.YearDay(), n)
@@ -607,7 +724,7 @@ func (f *Format) skeletonLocale() *skeletonLocale {
 
 // week returns the week of the year of t and its year by the week data of f.
 func (f *Format) week(t time.Time) (year, week int) {
-	return weekNumber(t, time.Weekday(f.tag.firstDay), int(f.tag.minDays))
+	return weekNumber(t, f.tag.firstDay(), f.tag.minDays())
 }
 
 // isNoon reports whether v is noon for b and B. As in ICU, that is 12:00:00,

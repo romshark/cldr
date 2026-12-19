@@ -1,0 +1,917 @@
+# Relative times of ICU 79.1, from CLDR 49.0, by capitalization context:
+#
+#	/tmp/casing > casing.txt
+#
+# The first line holds the relative times of casing.cpp. Each other line
+# holds a locale, then = and an earlier locale with the same results,
+# or each relative time whose results differ by context and its results
+# in the middle of a sentence, in a menu, on its own and at the start
+# of a sentence.
+times	f:day:-2	f:day:-1	f:day:0	f:day:1	f:day:2	f:hour:-3	f:hour:3	n:day:1
+af	f:day:-2	eergister	eergister	eergister	Eergister	f:day:-1	gister	gister	gister	Gister	f:day:0	vandag	vandag	vandag	Vandag	f:day:1	môre	môre	môre	Môre	f:day:2	oormôre	oormôre	oormôre	Oormôre	f:hour:3	oor 3 uur	oor 3 uur	oor 3 uur	Oor 3 uur	n:day:1	oor 1 dag	oor 1 dag	oor 1 dag	Oor 1 dag
+af-NA	=	af
+af-ZA	=	af
+agq	f:day:-1	ā zūɛɛ	ā zūɛɛ	ā zūɛɛ	Ā zūɛɛ	f:day:0	nɛ	nɛ	nɛ	Nɛ	f:day:1	tsʉtsʉ	tsʉtsʉ	tsʉtsʉ	Tsʉtsʉ
+agq-CM	=	agq
+ak	f:day:-2	nna2 a atwam	nna2 a atwam	nna2 a atwam	Nna2 a atwam	f:day:-1	nnora	nnora	nnora	Nnora	f:day:0	ɛnnɛ	ɛnnɛ	ɛnnɛ	Ɛnnɛ	f:day:2	nna 2 mu	nna 2 mu	nna 2 mu	Nna 2 mu	f:hour:-3	nnɔnhwere 3 a atwam	nnɔnhwere 3 a atwam	nnɔnhwere 3 a atwam	Nnɔnhwere 3 a atwam	f:hour:3	nnɔnhwere 3 mu	nnɔnhwere 3 mu	nnɔnhwere 3 mu	Nnɔnhwere 3 mu	n:day:1	da 1 mu	da 1 mu	da 1 mu	Da 1 mu
+ak-GH	=	ak
+am
+am-ET	=	am
+ar	=	am
+ar-001	=	am
+ar-AE	=	am
+ar-BH	=	am
+ar-DJ	=	am
+ar-DZ	=	am
+ar-EG	=	am
+ar-EH	=	am
+ar-ER	=	am
+ar-IL	=	am
+ar-IQ	=	am
+ar-JO	=	am
+ar-KM	=	am
+ar-KW	=	am
+ar-LB	=	am
+ar-LY	=	am
+ar-MA	=	am
+ar-MR	=	am
+ar-OM	=	am
+ar-PS	=	am
+ar-QA	=	am
+ar-SA	=	am
+ar-SD	=	am
+ar-SO	=	am
+ar-SS	=	am
+ar-SY	=	am
+ar-TD	=	am
+ar-TN	=	am
+ar-YE	=	am
+as	=	am
+as-IN	=	am
+asa	=	am
+asa-TZ	=	am
+ast	f:day:-2	antayeri	antayeri	antayeri	Antayeri	f:day:-1	ayeri	ayeri	ayeri	Ayeri	f:day:0	güei	güei	güei	Güei	f:day:1	mañana	mañana	mañana	Mañana	f:day:2	pasao mañana	pasao mañana	pasao mañana	Pasao mañana	f:hour:-3	hai 3 hores	hai 3 hores	hai 3 hores	Hai 3 hores	f:hour:3	en 3 hores	en 3 hores	en 3 hores	En 3 hores	n:day:1	en 1 día	en 1 día	en 1 día	En 1 día
+ast-ES	=	ast
+az	f:day:-1	dünən	dünən	dünən	Dünən	f:day:0	bu gün	bu gün	bu gün	Bu gün	f:day:1	sabah	sabah	sabah	Sabah
+az-Cyrl	f:day:-1	yesterday	yesterday	yesterday	Yesterday	f:day:0	today	today	today	Today	f:day:1	tomorrow	tomorrow	tomorrow	Tomorrow
+az-Cyrl-AZ	=	az-Cyrl
+az-Latn	=	az
+az-Latn-AZ	=	az
+ba	f:day:-1	кисә	кисә	кисә	Кисә	f:day:0	бөгөн	бөгөн	бөгөн	Бөгөн	f:day:1	иртәгә	иртәгә	иртәгә	Иртәгә
+ba-RU	=	ba
+bas	f:day:-1	yààni	yààni	yààni	Yààni	f:day:0	lɛ̀n	lɛ̀n	lɛ̀n	Lɛ̀n	f:day:1	yàni	yàni	yàni	Yàni
+bas-CM	=	bas
+be	f:day:-2	пазаўчора	пазаўчора	пазаўчора	Пазаўчора	f:day:-1	учора	учора	учора	Учора	f:day:0	сёння	сёння	сёння	Сёння	f:day:1	заўтра	заўтра	заўтра	Заўтра	f:day:2	паслязаўтра	паслязаўтра	паслязаўтра	Паслязаўтра	f:hour:3	праз 3 гадзіны	праз 3 гадзіны	праз 3 гадзіны	Праз 3 гадзіны	n:day:1	праз 1 дзень	праз 1 дзень	праз 1 дзень	Праз 1 дзень
+be-BY	=	be
+bem	f:day:-1	yesterday	yesterday	yesterday	Yesterday	f:day:1	tomorrow	tomorrow	tomorrow	Tomorrow
+bem-ZM	=	bem
+bez	=	am
+bez-TZ	=	am
+bg	f:day:-2	онзи ден	онзи ден	онзи ден	Онзи ден	f:day:-1	вчера	вчера	вчера	Вчера	f:day:0	днес	днес	днес	Днес	f:day:1	утре	утре	утре	Утре	f:day:2	вдругиден	вдругиден	вдругиден	Вдругиден	f:hour:-3	преди 3 часа	преди 3 часа	преди 3 часа	Преди 3 часа	f:hour:3	след 3 часа	след 3 часа	след 3 часа	След 3 часа	n:day:1	след 1 ден	след 1 ден	след 1 ден	След 1 ден
+bg-BG	=	bg
+bgc	=	am
+bgc-IN	=	am
+bho	=	az-Cyrl
+bho-IN	=	az-Cyrl
+blo	f:day:-2	ɩ ɖoo ɩshilé 2	ɩ ɖoo ɩshilé 2	ɩ ɖoo ɩshilé 2	Ɩ ɖoo ɩshilé 2	f:day:-1	galaɩ	galaɩ	galaɩ	Galaɩ	f:day:0	ʊrɔŋ	ʊrɔŋ	ʊrɔŋ	Ʊrɔŋ	f:day:1	gacǝŋ	gacǝŋ	gacǝŋ	Gacǝŋ	f:day:2	na ce ɩshilé 2 nɩ	na ce ɩshilé 2 nɩ	na ce ɩshilé 2 nɩ	Na ce ɩshilé 2 nɩ	f:hour:-3	ɩ ɖoo bʊkɔŋkɔŋɔ̀ 3	ɩ ɖoo bʊkɔŋkɔŋɔ̀ 3	ɩ ɖoo bʊkɔŋkɔŋɔ̀ 3	Ɩ ɖoo bʊkɔŋkɔŋɔ̀ 3	f:hour:3	na ce bʊkɔŋɔkɔŋɔ̀ 3 nɩ	na ce bʊkɔŋɔkɔŋɔ̀ 3 nɩ	na ce bʊkɔŋɔkɔŋɔ̀ 3 nɩ	Na ce bʊkɔŋɔkɔŋɔ̀ 3 nɩ	n:day:1	na ce ʊshilé 1 nɩ	na ce ʊshilé 1 nɩ	na ce ʊshilé 1 nɩ	Na ce ʊshilé 1 nɩ
+blo-BJ	=	blo
+bm	f:day:-1	kunu	kunu	kunu	Kunu	f:day:0	bi	bi	bi	Bi	f:day:1	sini	sini	sini	Sini
+bm-ML	=	bm
+bn	=	am
+bn-BD	=	am
+bn-IN	=	am
+bo	=	am
+bo-CN	=	am
+bo-IN	=	am
+br	f:day:-2	dercʼhent-decʼh	dercʼhent-decʼh	dercʼhent-decʼh	Dercʼhent-decʼh	f:day:-1	decʼh	decʼh	decʼh	Decʼh	f:day:0	hiziv	hiziv	hiziv	Hiziv	f:day:1	warcʼhoazh	warcʼhoazh	warcʼhoazh	Warcʼhoazh	f:day:2	a-benn 2 zeiz	a-benn 2 zeiz	a-benn 2 zeiz	A-benn 2 zeiz	f:hour:3	a-benn 3 eur	a-benn 3 eur	a-benn 3 eur	A-benn 3 eur	n:day:1	a-benn 1 deiz	a-benn 1 deiz	a-benn 1 deiz	A-benn 1 deiz
+br-FR	=	br
+brx	=	am
+brx-IN	=	am
+bs	f:day:-2	prekjučer	prekjučer	prekjučer	Prekjučer	f:day:-1	jučer	jučer	jučer	Jučer	f:day:0	danas	danas	danas	Danas	f:day:1	sutra	sutra	sutra	Sutra	f:day:2	prekosutra	prekosutra	prekosutra	Prekosutra	f:hour:-3	prije 3 sata	prije 3 sata	prije 3 sata	Prije 3 sata	f:hour:3	za 3 sata	za 3 sata	za 3 sata	Za 3 sata	n:day:1	za 1 dan	za 1 dan	za 1 dan	Za 1 dan
+bs-Cyrl	f:day:-2	прекјуче	прекјуче	прекјуче	Прекјуче	f:day:-1	јуче	јуче	јуче	Јуче	f:day:0	данас	данас	данас	Данас	f:day:1	сутра	сутра	сутра	Сутра	f:day:2	прекосутра	прекосутра	прекосутра	Прекосутра	f:hour:-3	прије 3 сата	прије 3 сата	прије 3 сата	Прије 3 сата	f:hour:3	за 3 сата	за 3 сата	за 3 сата	За 3 сата	n:day:1	за 1 дан	за 1 дан	за 1 дан	За 1 дан
+bs-Cyrl-BA	=	bs-Cyrl
+bs-Latn	=	bs
+bs-Latn-BA	=	bs
+bua	f:day:-1	үсэгэлдэр	үсэгэлдэр	үсэгэлдэр	Үсэгэлдэр	f:day:0	мүнөө	мүнөө	мүнөө	Мүнөө	f:day:1	үглөөдэр	үглөөдэр	үглөөдэр	Үглөөдэр
+bua-RU	=	bua
+ca	f:day:-2	abans-d’ahir	abans-d’ahir	abans-d’ahir	Abans-d’ahir	f:day:-1	ahir	ahir	ahir	Ahir	f:day:0	avui	avui	avui	Avui	f:day:1	demà	demà	demà	Demà	f:day:2	demà passat	demà passat	demà passat	Demà passat	f:hour:-3	fa 3 hores	fa 3 hores	fa 3 hores	Fa 3 hores	f:hour:3	d’aquí a 3 hores	d’aquí a 3 hores	d’aquí a 3 hores	D’aquí a 3 hores	n:day:1	d’aquí a 1 dia	d’aquí a 1 dia	d’aquí a 1 dia	D’aquí a 1 dia
+ca-AD	=	ca
+ca-ES	=	ca
+ca-FR	=	ca
+ca-IT	=	ca
+ccp	=	am
+ccp-BD	=	am
+ccp-IN	=	am
+ce	f:day:-1	селхана	селхана	селхана	Селхана	f:day:0	тахана	тахана	тахана	Тахана	f:day:1	кхана	кхана	кхана	Кхана
+ce-RU	=	ce
+ceb	f:day:-1	gahapon	gahapon	gahapon	Gahapon	f:day:0	karong adlawa	karong adlawa	karong adlawa	Karong adlawa	f:day:1	ugma	ugma	ugma	Ugma
+ceb-PH	=	ceb
+cgg	=	am
+cgg-UG	=	am
+chr	=	am
+chr-US	=	am
+ckb	=	az-Cyrl
+ckb-IQ	=	az-Cyrl
+ckb-IR	=	az-Cyrl
+cs	f:day:-2	předevčírem	předevčírem	předevčírem	Předevčírem	f:day:-1	včera	včera	včera	Včera	f:day:0	dnes	dnes	dnes	Dnes	f:day:1	zítra	zítra	zítra	Zítra	f:day:2	pozítří	pozítří	pozítří	Pozítří	f:hour:-3	před 3 hodinami	před 3 hodinami	před 3 hodinami	Před 3 hodinami	f:hour:3	za 3 hodiny	za 3 hodiny	za 3 hodiny	Za 3 hodiny	n:day:1	za 1 den	za 1 den	za 1 den	Za 1 den
+cs-CZ	=	cs
+csw	=	am
+csw-CA	=	am
+cv	f:day:-1	ӗнер	ӗнер	ӗнер	Ӗнер	f:day:0	паян	паян	паян	Паян	f:day:1	ыран	ыран	ыран	Ыран
+cv-RU	=	cv
+cy	f:day:-2	echdoe	echdoe	echdoe	Echdoe	f:day:-1	ddoe	ddoe	ddoe	Ddoe	f:day:0	heddiw	heddiw	heddiw	Heddiw	f:day:1	yfory	yfory	yfory	Yfory	f:day:2	drennydd	drennydd	drennydd	Drennydd	f:hour:3	ymhen 3 awr	ymhen 3 awr	ymhen 3 awr	Ymhen 3 awr	n:day:1	ymhen diwrnod	ymhen diwrnod	ymhen diwrnod	Ymhen diwrnod
+cy-GB	=	cy
+da	f:day:-2	i forgårs	i forgårs	i forgårs	I forgårs	f:day:-1	i går	i går	i går	I går	f:day:0	i dag	i dag	i dag	I dag	f:day:1	i morgen	i morgen	i morgen	I morgen	f:day:2	i overmorgen	i overmorgen	i overmorgen	I overmorgen	f:hour:-3	for 3 timer siden	for 3 timer siden	for 3 timer siden	For 3 timer siden	f:hour:3	om 3 timer	om 3 timer	om 3 timer	Om 3 timer	n:day:1	om 1 dag	om 1 dag	om 1 dag	Om 1 dag
+da-DK	=	da
+da-GL	=	da
+dav	=	am
+dav-KE	=	am
+de	f:day:-2	vorgestern	vorgestern	vorgestern	Vorgestern	f:day:-1	gestern	gestern	gestern	Gestern	f:day:0	heute	heute	heute	Heute	f:day:1	morgen	morgen	morgen	Morgen	f:day:2	übermorgen	übermorgen	übermorgen	Übermorgen	f:hour:-3	vor 3 Stunden	vor 3 Stunden	vor 3 Stunden	Vor 3 Stunden	f:hour:3	in 3 Stunden	in 3 Stunden	in 3 Stunden	In 3 Stunden	n:day:1	in 1 Tag	in 1 Tag	in 1 Tag	In 1 Tag
+de-AT	=	de
+de-BE	=	de
+de-CH	=	de
+de-DE	=	de
+de-IT	=	de
+de-LI	=	de
+de-LU	=	de
+dje	=	am
+dje-NE	=	am
+doi	=	am
+doi-IN	=	am
+dsb	f:day:-2	pśed 2 dnjoma	pśed 2 dnjoma	pśed 2 dnjoma	Pśed 2 dnjoma	f:day:-1	cora	cora	cora	Cora	f:day:0	źinsa	źinsa	źinsa	Źinsa	f:day:1	witśe	witśe	witśe	Witśe	f:day:2	za 2 dnja	za 2 dnja	za 2 dnja	Za 2 dnja	f:hour:-3	pśed 3 góźinami	pśed 3 góźinami	pśed 3 góźinami	Pśed 3 góźinami	f:hour:3	za 3 góźiny	za 3 góźiny	za 3 góźiny	Za 3 góźiny	n:day:1	za 1 źeń	za 1 źeń	za 1 źeń	Za 1 źeń
+dsb-DE	=	dsb
+dua	f:day:-1	kíɛlɛ nítómb́í	kíɛlɛ nítómb́í	kíɛlɛ nítómb́í	Kíɛlɛ nítómb́í	f:day:0	wɛ́ŋgɛ̄	wɛ́ŋgɛ̄	wɛ́ŋgɛ̄	Wɛ́ŋgɛ̄	f:day:1	kíɛlɛ	kíɛlɛ	kíɛlɛ	Kíɛlɛ
+dua-CM	=	dua
+dyo	=	am
+dyo-SN	=	am
+dz	=	am
+dz-BT	=	am
+ebu	=	am
+ebu-KE	=	am
+ee	f:day:-2	nyitsɔ si va yi	nyitsɔ si va yi	nyitsɔ si va yi	Nyitsɔ si va yi	f:day:-1	etsɔ si va yi	etsɔ si va yi	etsɔ si va yi	Etsɔ si va yi	f:day:0	egbe	egbe	egbe	Egbe	f:day:1	etsɔ si gbɔna	etsɔ si gbɔna	etsɔ si gbɔna	Etsɔ si gbɔna	f:day:2	nyitsɔ si gbɔna	nyitsɔ si gbɔna	nyitsɔ si gbɔna	Nyitsɔ si gbɔna	f:hour:-3	gaƒoƒo 3 si wo va yi	gaƒoƒo 3 si wo va yi	gaƒoƒo 3 si wo va yi	Gaƒoƒo 3 si wo va yi	f:hour:3	le gaƒoƒo 3 wo me	le gaƒoƒo 3 wo me	le gaƒoƒo 3 wo me	Le gaƒoƒo 3 wo me	n:day:1	le ŋkeke 1 me	le ŋkeke 1 me	le ŋkeke 1 me	Le ŋkeke 1 me
+ee-GH	=	ee
+ee-TG	=	ee
+el	f:day:-2	προχθές	προχθές	προχθές	Προχθές	f:day:-1	χθες	χθες	χθες	Χθες	f:day:0	σήμερα	σήμερα	σήμερα	Σήμερα	f:day:1	αύριο	αύριο	αύριο	Αύριο	f:day:2	μεθαύριο	μεθαύριο	μεθαύριο	Μεθαύριο	f:hour:-3	πριν από 3 ώρες	πριν από 3 ώρες	πριν από 3 ώρες	Πριν από 3 ώρες	f:hour:3	σε 3 ώρες	σε 3 ώρες	σε 3 ώρες	Σε 3 ώρες	n:day:1	σε 1 ημέρα	σε 1 ημέρα	σε 1 ημέρα	Σε 1 ημέρα
+el-CY	=	el
+el-GR	=	el
+en	f:day:-1	yesterday	yesterday	yesterday	Yesterday	f:day:0	today	today	today	Today	f:day:1	tomorrow	tomorrow	tomorrow	Tomorrow	f:day:2	in 2 days	in 2 days	in 2 days	In 2 days	f:hour:3	in 3 hours	in 3 hours	in 3 hours	In 3 hours	n:day:1	in 1 day	in 1 day	in 1 day	In 1 day
+en-001	=	en
+en-150	=	en
+en-AE	=	en
+en-AG	=	en
+en-AI	=	en
+en-AS	=	en
+en-AT	=	en
+en-AU	=	en
+en-BB	=	en
+en-BE	=	en
+en-BI	=	en
+en-BM	=	en
+en-BS	=	en
+en-BW	=	en
+en-BZ	=	en
+en-CA	=	en
+en-CC	=	en
+en-CH	=	en
+en-CK	=	en
+en-CM	=	en
+en-CX	=	en
+en-CY	=	en
+en-CZ	=	en
+en-DE	=	en
+en-DG	=	en
+en-DK	=	en
+en-DM	=	en
+en-EE	=	en
+en-ER	=	en
+en-ES	=	en
+en-FI	=	en
+en-FJ	=	en
+en-FK	=	en
+en-FM	=	en
+en-FR	=	en
+en-GB	=	en
+en-GD	=	en
+en-GE	=	en
+en-GG	=	en
+en-GH	=	en
+en-GI	=	en
+en-GM	=	en
+en-GS	=	en
+en-GU	=	en
+en-GY	=	en
+en-HK	=	en
+en-HU	=	en
+en-ID	=	en
+en-IE	=	en
+en-IL	=	en
+en-IM	=	en
+en-IN	=	en
+en-IO	=	en
+en-IT	=	en
+en-JE	=	en
+en-JM	=	en
+en-JP	=	en
+en-KE	=	en
+en-KI	=	en
+en-KN	=	en
+en-KY	=	en
+en-LC	=	en
+en-LR	=	en
+en-LS	=	en
+en-LT	=	en
+en-LV	=	en
+en-MG	=	en
+en-MH	=	en
+en-MO	=	en
+en-MP	=	en
+en-MS	=	en
+en-MT	=	en
+en-MU	=	en
+en-MV	=	en
+en-MW	=	en
+en-MY	=	en
+en-NA	=	en
+en-NF	=	en
+en-NG	=	en
+en-NL	=	en
+en-NO	=	en
+en-NR	=	en
+en-NU	=	en
+en-NZ	=	en
+en-PG	=	en
+en-PH	=	en
+en-PK	=	en
+en-PL	=	en
+en-PN	=	en
+en-PR	=	en
+en-PT	=	en
+en-PW	=	en
+en-RO	=	en
+en-RW	=	en
+en-SB	=	en
+en-SC	=	en
+en-SD	=	en
+en-SE	=	en
+en-SG	=	en
+en-SH	=	en
+en-SI	=	en
+en-SK	=	en
+en-SL	=	en
+en-SS	=	en
+en-SX	=	en
+en-SZ	=	en
+en-TC	=	en
+en-TK	=	en
+en-TO	=	en
+en-TT	=	en
+en-TV	=	en
+en-TZ	=	en
+en-UA	=	en
+en-UG	=	en
+en-UM	=	en
+en-US	=	en
+en-US-u-va-posix	=	en
+en-VC	=	en
+en-VG	=	en
+en-VI	=	en
+en-VU	=	en
+en-WS	=	en
+en-ZA	=	en
+en-ZM	=	en
+en-ZW	=	en
+eo	f:day:-2	antaŭ 2 tagoj	antaŭ 2 tagoj	antaŭ 2 tagoj	Antaŭ 2 tagoj	f:day:-1	hieraŭ	hieraŭ	hieraŭ	Hieraŭ	f:day:0	hodiaŭ	hodiaŭ	hodiaŭ	Hodiaŭ	f:day:1	morgaŭ	morgaŭ	morgaŭ	Morgaŭ	f:day:2	post 2 tagoj	post 2 tagoj	post 2 tagoj	Post 2 tagoj	f:hour:-3	antaŭ 3 horoj	antaŭ 3 horoj	antaŭ 3 horoj	Antaŭ 3 horoj	f:hour:3	post 3 horoj	post 3 horoj	post 3 horoj	Post 3 horoj	n:day:1	post 1 tago	post 1 tago	post 1 tago	Post 1 tago
+eo-001	=	eo
+es	f:day:-2	anteayer	anteayer	anteayer	Anteayer	f:day:-1	ayer	ayer	ayer	Ayer	f:day:0	hoy	hoy	hoy	Hoy	f:day:1	mañana	mañana	mañana	Mañana	f:day:2	pasado mañana	pasado mañana	pasado mañana	Pasado mañana	f:hour:-3	hace 3 horas	hace 3 horas	hace 3 horas	Hace 3 horas	f:hour:3	dentro de 3 horas	dentro de 3 horas	dentro de 3 horas	Dentro de 3 horas	n:day:1	dentro de 1 día	dentro de 1 día	dentro de 1 día	Dentro de 1 día
+es-419	=	es
+es-AR	=	es
+es-BO	=	es
+es-BR	=	es
+es-BZ	=	es
+es-CL	=	es
+es-CO	=	es
+es-CR	=	es
+es-CU	=	es
+es-DO	=	es
+es-EA	=	es
+es-EC	=	es
+es-ES	=	es
+es-GQ	=	es
+es-GT	=	es
+es-HN	=	es
+es-IC	=	es
+es-MX	=	es
+es-NI	=	es
+es-PA	=	es
+es-PE	=	es
+es-PH	=	es
+es-PR	=	es
+es-PY	=	es
+es-SV	f:day:-2	antier	antier	antier	Antier	f:day:-1	ayer	ayer	ayer	Ayer	f:day:0	hoy	hoy	hoy	Hoy	f:day:1	mañana	mañana	mañana	Mañana	f:day:2	pasado mañana	pasado mañana	pasado mañana	Pasado mañana	f:hour:-3	hace 3 horas	hace 3 horas	hace 3 horas	Hace 3 horas	f:hour:3	dentro de 3 horas	dentro de 3 horas	dentro de 3 horas	Dentro de 3 horas	n:day:1	dentro de 1 día	dentro de 1 día	dentro de 1 día	Dentro de 1 día
+es-US	=	es
+es-UY	=	es
+es-VE	=	es
+et	f:day:-2	üleeile	üleeile	üleeile	Üleeile	f:day:-1	eile	eile	eile	Eile	f:day:0	täna	täna	täna	Täna	f:day:1	homme	homme	homme	Homme	f:day:2	ülehomme	ülehomme	ülehomme	Ülehomme
+et-EE	=	et
+eu	f:day:-2	herenegun	herenegun	herenegun	Herenegun	f:day:-1	atzo	atzo	atzo	Atzo	f:day:0	gaur	gaur	gaur	Gaur	f:day:1	bihar	bihar	bihar	Bihar	f:day:2	etzi	etzi	etzi	Etzi	f:hour:-3	duela 3 ordu	duela 3 ordu	duela 3 ordu	Duela 3 ordu
+eu-ES	=	eu
+ewo	=	am
+ewo-CM	=	am
+fa	=	am
+fa-AF	=	am
+fa-IR	=	am
+ff	=	am
+ff-Adlm	f:day:-1	𞤸𞤢𞤲𞤳𞤭	𞤸𞤢𞤲𞤳𞤭	𞤸𞤢𞤲𞤳𞤭	𞤖𞤢𞤲𞤳𞤭	f:day:0	𞤸𞤢𞤲𞤣𞤫	𞤸𞤢𞤲𞤣𞤫	𞤸𞤢𞤲𞤣𞤫	𞤖𞤢𞤲𞤣𞤫	f:day:1	𞤶𞤢𞤲𞤺𞤮	𞤶𞤢𞤲𞤺𞤮	𞤶𞤢𞤲𞤺𞤮	𞤔𞤢𞤲𞤺𞤮	f:day:2	𞤲𞥋𞤣𞤫𞤪 𞥒 𞤻𞤢𞤤𞥆𞤫	𞤲𞥋𞤣𞤫𞤪 𞥒 𞤻𞤢𞤤𞥆𞤫	𞤲𞥋𞤣𞤫𞤪 𞥒 𞤻𞤢𞤤𞥆𞤫	𞤐𞥋𞤣𞤫𞤪 𞥒 𞤻𞤢𞤤𞥆𞤫	f:hour:3	𞤲𞥋𞤣𞤫𞤪 𞥓 𞤲𞥋𞤶𞤢𞤥𞤤𞤭	𞤲𞥋𞤣𞤫𞤪 𞥓 𞤲𞥋𞤶𞤢𞤥𞤤𞤭	𞤲𞥋𞤣𞤫𞤪 𞥓 𞤲𞥋𞤶𞤢𞤥𞤤𞤭	𞤐𞥋𞤣𞤫𞤪 𞥓 𞤲𞥋𞤶𞤢𞤥𞤤𞤭	n:day:1	𞤲𞥋𞤣𞤫𞤪 𞥑 𞤻𞤢𞤤𞥆𞤢𞤤	𞤲𞥋𞤣𞤫𞤪 𞥑 𞤻𞤢𞤤𞥆𞤢𞤤	𞤲𞥋𞤣𞤫𞤪 𞥑 𞤻𞤢𞤤𞥆𞤢𞤤	𞤐𞥋𞤣𞤫𞤪 𞥑 𞤻𞤢𞤤𞥆𞤢𞤤
+ff-Adlm-BF	=	ff-Adlm
+ff-Adlm-CM	=	ff-Adlm
+ff-Adlm-GH	=	ff-Adlm
+ff-Adlm-GM	=	ff-Adlm
+ff-Adlm-GN	=	ff-Adlm
+ff-Adlm-GW	=	ff-Adlm
+ff-Adlm-LR	=	ff-Adlm
+ff-Adlm-MR	=	ff-Adlm
+ff-Adlm-NE	=	ff-Adlm
+ff-Adlm-NG	=	ff-Adlm
+ff-Adlm-SL	=	ff-Adlm
+ff-Adlm-SN	=	ff-Adlm
+ff-Latn	=	am
+ff-Latn-BF	=	am
+ff-Latn-CM	=	am
+ff-Latn-GH	=	am
+ff-Latn-GM	=	am
+ff-Latn-GN	=	am
+ff-Latn-GW	=	am
+ff-Latn-LR	=	am
+ff-Latn-MR	=	am
+ff-Latn-NE	=	am
+ff-Latn-NG	=	am
+ff-Latn-SL	=	am
+ff-Latn-SN	=	am
+fi	f:day:-2	toissa päivänä	toissa päivänä	toissa päivänä	Toissa päivänä	f:day:-1	eilen	eilen	eilen	Eilen	f:day:0	tänään	tänään	tänään	Tänään	f:day:1	huomenna	huomenna	huomenna	Huomenna	f:day:2	ylihuomenna	ylihuomenna	ylihuomenna	Ylihuomenna
+fi-FI	=	fi
+fil	f:day:-1	kahapon	kahapon	kahapon	Kahapon	f:day:0	ngayong araw	ngayong araw	ngayong araw	Ngayong araw	f:day:1	bukas	bukas	bukas	Bukas	f:hour:3	sa 3 oras	sa 3 oras	sa 3 oras	Sa 3 oras	n:day:1	sa 1 araw	sa 1 araw	sa 1 araw	Sa 1 araw
+fil-PH	=	fil
+fo	f:day:-2	fyrradagin	fyrradagin	fyrradagin	Fyrradagin	f:day:-1	í gjár	í gjár	í gjár	Í gjár	f:day:0	í dag	í dag	í dag	Í dag	f:day:1	í morgin	í morgin	í morgin	Í morgin	f:day:2	í ovurmorgin	í ovurmorgin	í ovurmorgin	Í ovurmorgin	f:hour:3	um 3 tímar	um 3 tímar	um 3 tímar	Um 3 tímar	n:day:1	um 1 dag	um 1 dag	um 1 dag	Um 1 dag
+fo-DK	=	fo
+fo-FO	=	fo
+fr	f:day:-2	avant-hier	avant-hier	avant-hier	Avant-hier	f:day:-1	hier	hier	hier	Hier	f:day:0	aujourd’hui	aujourd’hui	aujourd’hui	Aujourd’hui	f:day:1	demain	demain	demain	Demain	f:day:2	après-demain	après-demain	après-demain	Après-demain	f:hour:-3	il y a 3 heures	il y a 3 heures	il y a 3 heures	Il y a 3 heures	f:hour:3	dans 3 heures	dans 3 heures	dans 3 heures	Dans 3 heures	n:day:1	dans 1 jour	dans 1 jour	dans 1 jour	Dans 1 jour
+fr-BE	=	fr
+fr-BF	=	fr
+fr-BI	=	fr
+fr-BJ	=	fr
+fr-BL	=	fr
+fr-CA	=	fr
+fr-CD	=	fr
+fr-CF	=	fr
+fr-CG	=	fr
+fr-CH	=	fr
+fr-CI	=	fr
+fr-CM	=	fr
+fr-DJ	=	fr
+fr-DZ	=	fr
+fr-FR	=	fr
+fr-GA	=	fr
+fr-GF	=	fr
+fr-GN	=	fr
+fr-GP	=	fr
+fr-GQ	=	fr
+fr-HT	=	fr
+fr-KM	=	fr
+fr-LU	=	fr
+fr-MA	=	fr
+fr-MC	=	fr
+fr-MF	=	fr
+fr-MG	=	fr
+fr-ML	=	fr
+fr-MQ	=	fr
+fr-MR	=	fr
+fr-MU	=	fr
+fr-NC	=	fr
+fr-NE	=	fr
+fr-PF	=	fr
+fr-PM	=	fr
+fr-RE	=	fr
+fr-RW	=	fr
+fr-SC	=	fr
+fr-SN	=	fr
+fr-SY	=	fr
+fr-TD	=	fr
+fr-TG	=	fr
+fr-TN	=	fr
+fr-VU	=	fr
+fr-WF	=	fr
+fr-YT	=	fr
+fur	f:day:-2	îr l’altri	îr l’altri	îr l’altri	Îr l’altri	f:day:-1	îr	îr	îr	Îr	f:day:0	vuê	vuê	vuê	Vuê	f:day:1	doman	doman	doman	Doman	f:day:2	passantdoman	passantdoman	passantdoman	Passantdoman	f:hour:3	ca di 3 oris	ca di 3 oris	ca di 3 oris	Ca di 3 oris	n:day:1	ca di 1 zornade	ca di 1 zornade	ca di 1 zornade	Ca di 1 zornade
+fur-IT	=	fur
+fy	f:day:-2	eergisteren	eergisteren	eergisteren	Eergisteren	f:day:-1	gisteren	gisteren	gisteren	Gisteren	f:day:0	vandaag	vandaag	vandaag	Vandaag	f:day:1	morgen	morgen	morgen	Morgen
+fy-NL	=	fy
+ga	f:day:-2	arú inné	arú inné	arú inné	Arú inné	f:day:-1	inné	inné	inné	Inné	f:day:0	inniu	inniu	inniu	Inniu	f:day:1	amárach	amárach	amárach	Amárach	f:day:2	arú amárach	arú amárach	arú amárach	Arú amárach	f:hour:3	i gceann 3 uair an chloig	i gceann 3 uair an chloig	i gceann 3 uair an chloig	I gceann 3 uair an chloig	n:day:1	i gceann 1 lá	i gceann 1 lá	i gceann 1 lá	I gceann 1 lá
+ga-GB	=	ga
+ga-IE	=	ga
+gaa	=	az-Cyrl
+gaa-GH	=	az-Cyrl
+gd	f:day:-2	a-bhòin-dè	a-bhòin-dè	a-bhòin-dè	A-bhòin-dè	f:day:-1	an-dè	an-dè	an-dè	An-dè	f:day:0	an-diugh	an-diugh	an-diugh	An-diugh	f:day:1	a-màireach	a-màireach	a-màireach	A-màireach	f:day:2	an-earar	an-earar	an-earar	An-earar	f:hour:3	an ceann 3 uairean a thìde	an ceann 3 uairean a thìde	an ceann 3 uairean a thìde	An ceann 3 uairean a thìde	n:day:1	an ceann 1 latha	an ceann 1 latha	an ceann 1 latha	An ceann 1 latha
+gd-GB	=	gd
+gl	f:day:-2	antonte	antonte	antonte	Antonte	f:day:-1	onte	onte	onte	Onte	f:day:0	hoxe	hoxe	hoxe	Hoxe	f:day:1	mañá	mañá	mañá	Mañá	f:day:2	pasadomañá	pasadomañá	pasadomañá	Pasadomañá	f:hour:-3	hai 3 horas	hai 3 horas	hai 3 horas	Hai 3 horas	f:hour:3	en 3 horas	en 3 horas	en 3 horas	En 3 horas	n:day:1	en 1 día	en 1 día	en 1 día	En 1 día
+gl-ES	=	gl
+gsw	f:day:-2	vorgeschter	vorgeschter	vorgeschter	Vorgeschter	f:day:-1	geschter	geschter	geschter	Geschter	f:day:0	hüt	hüt	hüt	Hüt	f:day:1	moorn	moorn	moorn	Moorn	f:day:2	übermoorn	übermoorn	übermoorn	Übermoorn
+gsw-CH	=	gsw
+gsw-FR	=	gsw
+gsw-LI	=	gsw
+gu	=	am
+gu-IN	=	am
+guz	=	am
+guz-KE	=	am
+gv	=	az-Cyrl
+gv-IM	=	az-Cyrl
+ha	f:day:-2	kwanaki 2 da suka gabata	kwanaki 2 da suka gabata	kwanaki 2 da suka gabata	Kwanaki 2 da suka gabata	f:day:-1	jiya	jiya	jiya	Jiya	f:day:0	yau	yau	yau	Yau	f:day:1	gobe	gobe	gobe	Gobe	f:day:2	a cikin kwanaki 2	a cikin kwanaki 2	a cikin kwanaki 2	A cikin kwanaki 2	f:hour:-3	awanni 3 da suka gabata	awanni 3 da suka gabata	awanni 3 da suka gabata	Awanni 3 da suka gabata	f:hour:3	cikin awanni 3	cikin awanni 3	cikin awanni 3	Cikin awanni 3	n:day:1	a cikin kwanaki 1	a cikin kwanaki 1	a cikin kwanaki 1	A cikin kwanaki 1
+ha-GH	=	ha
+ha-NE	=	ha
+ha-NG	=	ha
+haw	=	az-Cyrl
+haw-US	=	az-Cyrl
+he	=	am
+he-IL	=	am
+hi	=	am
+hi-IN	=	am
+hi-Latn	f:day:-2	parson	parson	parson	Parson	f:day:-1	kal	kal	kal	Kal	f:day:0	aaj	aaj	aaj	Aaj	f:day:1	aane wala kal	aane wala kal	aane wala kal	Aane wala kal	f:day:2	aane wala parson	aane wala parson	aane wala parson	Aane wala parson
+hi-Latn-IN	=	hi-Latn
+hr	=	bs
+hr-BA	=	bs
+hr-HR	=	bs
+hsb	f:day:-2	před 2 dnjomaj	před 2 dnjomaj	před 2 dnjomaj	Před 2 dnjomaj	f:day:-1	wčera	wčera	wčera	Wčera	f:day:0	dźensa	dźensa	dźensa	Dźensa	f:day:1	jutře	jutře	jutře	Jutře	f:day:2	za 2 dnjej	za 2 dnjej	za 2 dnjej	Za 2 dnjej	f:hour:-3	před 3 hodźinami	před 3 hodźinami	před 3 hodźinami	Před 3 hodźinami	f:hour:3	za 3 hodźiny	za 3 hodźiny	za 3 hodźiny	Za 3 hodźiny	n:day:1	za 1 dźeń	za 1 dźeń	za 1 dźeń	Za 1 dźeń
+hsb-DE	=	hsb
+hu	f:day:-2	tegnapelőtt	tegnapelőtt	tegnapelőtt	Tegnapelőtt	f:day:-1	tegnap	tegnap	tegnap	Tegnap	f:day:0	ma	ma	ma	Ma	f:day:1	holnap	holnap	holnap	Holnap	f:day:2	holnapután	holnapután	holnapután	Holnapután
+hu-HU	=	hu
+hy	f:day:-2	նախանցյալ օրը	նախանցյալ օրը	նախանցյալ օրը	Նախանցյալ օրը	f:day:-1	երեկ	երեկ	երեկ	Երեկ	f:day:0	այսօր	այսօր	այսօր	Այսօր	f:day:1	վաղը	վաղը	վաղը	Վաղը	f:day:2	վաղը չէ մյուս օրը	վաղը չէ մյուս օրը	վաղը չէ մյուս օրը	Վաղը չէ մյուս օրը
+hy-AM	=	hy
+ia	f:day:-1	heri	heri	heri	Heri	f:day:0	hodie	hodie	hodie	Hodie	f:day:1	deman	deman	deman	Deman	f:day:2	in 2 dies	in 2 dies	in 2 dies	In 2 dies	f:hour:3	in 3 horas	in 3 horas	in 3 horas	In 3 horas	n:day:1	in 1 die	in 1 die	in 1 die	In 1 die
+ia-001	=	ia
+id	f:day:-2	kemarin dulu	kemarin dulu	kemarin dulu	Kemarin dulu	f:day:-1	kemarin	kemarin	kemarin	Kemarin	f:day:0	hari ini	hari ini	hari ini	Hari ini	f:day:1	besok	besok	besok	Besok	f:day:2	lusa	lusa	lusa	Lusa	f:hour:3	dalam 3 jam	dalam 3 jam	dalam 3 jam	Dalam 3 jam	n:day:1	dalam 1 hari	dalam 1 hari	dalam 1 hari	Dalam 1 hari
+id-ID	=	id
+ie	f:day:-2	anteyer	anteyer	anteyer	Anteyer	f:day:-1	yer	yer	yer	Yer	f:day:0	hodie	hodie	hodie	Hodie	f:day:1	deman	deman	deman	Deman	f:day:2	posdeman	posdeman	posdeman	Posdeman
+ie-EE	=	ie
+ig	f:day:-2	ụbọchị 2 gara aga	ụbọchị 2 gara aga	ụbọchị 2 gara aga	Ụbọchị 2 gara aga	f:day:-1	ụnyaahụ	ụnyaahụ	ụnyaahụ	Ụnyaahụ	f:day:0	taa	taa	taa	Taa	f:day:1	echi	echi	echi	Echi	f:day:2	n’ụbọchị 2	n’ụbọchị 2	n’ụbọchị 2	N’ụbọchị 2	f:hour:-3	n’ime awa 3 gara aga	n’ime awa 3 gara aga	n’ime awa 3 gara aga	N’ime awa 3 gara aga	f:hour:3	n’ime awa 3	n’ime awa 3	n’ime awa 3	N’ime awa 3	n:day:1	n’ụbọchị 1	n’ụbọchị 1	n’ụbọchị 1	N’ụbọchị 1
+ig-NG	=	ig
+ii	=	am
+ii-CN	=	am
+is	f:day:-2	í fyrradag	í fyrradag	í fyrradag	Í fyrradag	f:day:-1	í gær	í gær	í gær	Í gær	f:day:0	í dag	í dag	í dag	Í dag	f:day:1	á morgun	á morgun	á morgun	Á morgun	f:day:2	eftir tvo daga	eftir tvo daga	eftir tvo daga	Eftir tvo daga	f:hour:-3	fyrir 3 klukkustundum	fyrir 3 klukkustundum	fyrir 3 klukkustundum	Fyrir 3 klukkustundum	f:hour:3	eftir 3 klukkustundir	eftir 3 klukkustundir	eftir 3 klukkustundir	Eftir 3 klukkustundir	n:day:1	eftir 1 dag	eftir 1 dag	eftir 1 dag	Eftir 1 dag
+is-IS	=	is
+it	f:day:-2	l’altro ieri	l’altro ieri	l’altro ieri	L’altro ieri	f:day:-1	ieri	ieri	ieri	Ieri	f:day:0	oggi	oggi	oggi	Oggi	f:day:1	domani	domani	domani	Domani	f:day:2	dopodomani	dopodomani	dopodomani	Dopodomani	f:hour:3	tra 3 ore	tra 3 ore	tra 3 ore	Tra 3 ore	n:day:1	tra 1 giorno	tra 1 giorno	tra 1 giorno	Tra 1 giorno
+it-CH	=	it
+it-IT	=	it
+it-SM	=	it
+it-VA	=	it
+ja	=	am
+ja-JP	=	am
+jgo	f:day:-1	yesterday	yesterday	yesterday	Yesterday	f:day:0	lɔꞋɔ	lɔꞋɔ	lɔꞋɔ	LɔꞋɔ	f:day:1	tomorrow	tomorrow	tomorrow	Tomorrow	f:hour:-3	ɛ́ gɛ mɔ́ 3 háwa	ɛ́ gɛ mɔ́ 3 háwa	ɛ́ gɛ mɔ́ 3 háwa	Ɛ́ gɛ mɔ́ 3 háwa	f:hour:3	nǔu háwa 3	nǔu háwa 3	nǔu háwa 3	Nǔu háwa 3
+jgo-CM	=	jgo
+jmc	=	am
+jmc-TZ	=	am
+jv	f:day:-1	wingi	wingi	wingi	Wingi	f:day:0	dina iki	dina iki	dina iki	Dina iki	f:day:1	sesuk	sesuk	sesuk	Sesuk	f:day:2	ing 2 dina	ing 2 dina	ing 2 dina	Ing 2 dina	f:hour:3	ing 3 jam	ing 3 jam	ing 3 jam	Ing 3 jam	n:day:1	ing 1 dina	ing 1 dina	ing 1 dina	Ing 1 dina
+jv-ID	=	jv
+ka	=	am
+ka-GE	=	am
+kab	=	am
+kab-DZ	=	am
+kam	=	am
+kam-KE	=	am
+kde	=	am
+kde-TZ	=	am
+kea	f:day:-2	a ten 2 dia	a ten 2 dia	a ten 2 dia	A ten 2 dia	f:day:-1	onti	onti	onti	Onti	f:day:0	oji	oji	oji	Oji	f:day:1	manhan	manhan	manhan	Manhan	f:day:2	di li 2 dia	di li 2 dia	di li 2 dia	Di li 2 dia	f:hour:-3	a ten 3 ora	a ten 3 ora	a ten 3 ora	A ten 3 ora	f:hour:3	di li 3 ora	di li 3 ora	di li 3 ora	Di li 3 ora	n:day:1	di li 1 dia	di li 1 dia	di li 1 dia	Di li 1 dia
+kea-CV	=	kea
+kgp	f:day:-2	rãké ũn tá	rãké ũn tá	rãké ũn tá	Rãké ũn tá	f:day:-1	rãketá	rãketá	rãketá	Rãketá	f:day:0	uri	uri	uri	Uri	f:day:1	vajkỹ	vajkỹ	vajkỹ	Vajkỹ	f:day:2	vaj ũn ka	vaj ũn ka	vaj ũn ka	Vaj ũn ka	f:hour:-3	óra 3 si ser	óra 3 si ser	óra 3 si ser	Óra 3 si ser	f:hour:3	óra 3 kar kỹ	óra 3 kar kỹ	óra 3 kar kỹ	Óra 3 kar kỹ	n:day:1	kurã 1 kar kỹ	kurã 1 kar kỹ	kurã 1 kar kỹ	Kurã 1 kar kỹ
+kgp-BR	=	kgp
+khq	=	am
+khq-ML	=	am
+ki	=	am
+ki-KE	=	am
+kk	f:day:-2	алдыңгүні	алдыңгүні	алдыңгүні	Алдыңгүні	f:day:-1	кеше	кеше	кеше	Кеше	f:day:0	бүгін	бүгін	бүгін	Бүгін	f:day:1	ертең	ертең	ертең	Ертең	f:day:2	бүрсігүні	бүрсігүні	бүрсігүні	Бүрсігүні
+kk-Arab	=	am
+kk-Arab-CN	=	am
+kk-Cyrl	=	kk
+kk-Cyrl-KZ	=	kk
+kk-KZ	=	kk
+kkj	f:day:-1	kwey	kwey	kwey	Kwey	f:day:0	muka	muka	muka	Muka	f:day:1	nɛmɛnɔ	nɛmɛnɔ	nɛmɛnɔ	Nɛmɛnɔ
+kkj-CM	=	kkj
+kl	f:day:-2	for 2 ulloq unnuarlu siden	for 2 ulloq unnuarlu siden	for 2 ulloq unnuarlu siden	For 2 ulloq unnuarlu siden	f:day:-1	yesterday	yesterday	yesterday	Yesterday	f:day:0	today	today	today	Today	f:day:1	tomorrow	tomorrow	tomorrow	Tomorrow	f:day:2	om 2 ulloq unnuarlu	om 2 ulloq unnuarlu	om 2 ulloq unnuarlu	Om 2 ulloq unnuarlu	f:hour:-3	for 3 nalunaaquttap-akunnera siden	for 3 nalunaaquttap-akunnera siden	for 3 nalunaaquttap-akunnera siden	For 3 nalunaaquttap-akunnera siden	f:hour:3	om 3 nalunaaquttap-akunnera	om 3 nalunaaquttap-akunnera	om 3 nalunaaquttap-akunnera	Om 3 nalunaaquttap-akunnera	n:day:1	om 1 ulloq unnuarlu	om 1 ulloq unnuarlu	om 1 ulloq unnuarlu	Om 1 ulloq unnuarlu
+kl-GL	=	kl
+kln	=	am
+kln-KE	=	am
+km	=	am
+km-KH	=	am
+kn	=	am
+kn-IN	=	am
+ko	=	am
+ko-CN	=	am
+ko-KP	=	am
+ko-KR	=	am
+kok	=	am
+kok-Deva	=	am
+kok-Deva-IN	=	am
+kok-Latn	f:day:-1	kal	kal	kal	Kal	f:day:0	aiz	aiz	aiz	Aiz	f:day:1	faleam	faleam	faleam	Faleam
+kok-Latn-IN	=	kok-Latn
+ks	=	am
+ks-Arab	=	am
+ks-Arab-IN	=	am
+ks-Deva	=	am
+ks-Deva-IN	=	am
+ksb	=	am
+ksb-TZ	=	am
+ksf	=	am
+ksf-CM	=	am
+ksh	f:day:-2	vörjestere	vörjestere	vörjestere	Vörjestere	f:day:-1	jestere	jestere	jestere	Jestere	f:day:0	hück	hück	hück	Hück	f:day:1	morje	morje	morje	Morje	f:day:2	övvermorje	övvermorje	övvermorje	Övvermorje
+ksh-DE	=	ksh
+ku	f:day:-2	berî 2 rojan	berî 2 rojan	berî 2 rojan	Berî 2 rojan	f:day:-1	duh	duh	duh	Duh	f:day:0	îro	îro	îro	Îro	f:day:1	sibê	sibê	sibê	Sibê	f:day:2	piştî 2 rojan	piştî 2 rojan	piştî 2 rojan	Piştî 2 rojan	f:hour:-3	berî 3 saetan	berî 3 saetan	berî 3 saetan	Berî 3 saetan	f:hour:3	piştî 3 saetan	piştî 3 saetan	piştî 3 saetan	Piştî 3 saetan	n:day:1	piştî 1 rojê	piştî 1 rojê	piştî 1 rojê	Piştî 1 rojê
+ku-Latn	=	ku
+ku-Latn-IQ	=	ku
+ku-Latn-SY	=	ku
+ku-Latn-TR	=	ku
+ku-TR	=	ku
+kw	=	az-Cyrl
+kw-GB	=	az-Cyrl
+kxv	f:day:-1	raaala	raaala	raaala	Raaala	f:day:0	inju	inju	inju	Inju	f:day:1	vie	vie	vie	Vie
+kxv-Deva	=	am
+kxv-Deva-IN	=	am
+kxv-Latn	=	kxv
+kxv-Latn-IN	=	kxv
+kxv-Orya	=	am
+kxv-Orya-IN	=	am
+kxv-Telu	=	am
+kxv-Telu-IN	=	am
+ky	f:day:-2	мурдагы күнү	мурдагы күнү	мурдагы күнү	Мурдагы күнү	f:day:-1	кечээ	кечээ	кечээ	Кечээ	f:day:0	бүгүн	бүгүн	бүгүн	Бүгүн	f:day:1	эртең	эртең	эртең	Эртең	f:day:2	бүрсүгүнү	бүрсүгүнү	бүрсүгүнү	Бүрсүгүнү
+ky-KG	=	ky
+lag	=	am
+lag-TZ	=	am
+lb	f:day:-2	viru(n) 2 Deeg	viru(n) 2 Deeg	viru(n) 2 Deeg	Viru(n) 2 Deeg	f:day:-1	gëschter	gëschter	gëschter	Gëschter	f:day:0	haut	haut	haut	Haut	f:day:1	muer	muer	muer	Muer	f:day:2	a(n) 2 Deeg	a(n) 2 Deeg	a(n) 2 Deeg	A(n) 2 Deeg	f:hour:-3	viru(n) 3 Stonnen	viru(n) 3 Stonnen	viru(n) 3 Stonnen	Viru(n) 3 Stonnen	f:hour:3	a(n) 3 Stonnen	a(n) 3 Stonnen	a(n) 3 Stonnen	A(n) 3 Stonnen	n:day:1	an 1 Dag	an 1 Dag	an 1 Dag	An 1 Dag
+lb-LU	=	lb
+lg	=	am
+lg-UG	=	am
+lij	=	az-Cyrl
+lij-IT	=	az-Cyrl
+lkt	=	am
+lkt-US	=	am
+lmo	=	az-Cyrl
+lmo-IT	=	az-Cyrl
+ln	=	am
+ln-AO	=	am
+ln-CD	=	am
+ln-CF	=	am
+ln-CG	=	am
+lo	=	am
+lo-LA	=	am
+lrc	=	am
+lrc-IQ	=	am
+lrc-IR	=	am
+lt	f:day:-2	užvakar	užvakar	užvakar	Užvakar	f:day:-1	vakar	vakar	vakar	Vakar	f:day:0	šiandien	šiandien	šiandien	Šiandien	f:day:1	rytoj	rytoj	rytoj	Rytoj	f:day:2	poryt	poryt	poryt	Poryt	f:hour:-3	prieš 3 valandas	prieš 3 valandas	prieš 3 valandas	Prieš 3 valandas	f:hour:3	po 3 valandų	po 3 valandų	po 3 valandų	Po 3 valandų	n:day:1	po 1 dienos	po 1 dienos	po 1 dienos	Po 1 dienos
+lt-LT	=	lt
+lu	=	am
+lu-CD	=	am
+luo	f:day:-1	nyoro	nyoro	nyoro	Nyoro	f:day:0	kawuono	kawuono	kawuono	Kawuono	f:day:1	kiny	kiny	kiny	Kiny
+luo-KE	=	luo
+luy	=	am
+luy-KE	=	am
+lv	f:day:-2	aizvakar	aizvakar	aizvakar	Aizvakar	f:day:-1	vakar	vakar	vakar	Vakar	f:day:0	šodien	šodien	šodien	Šodien	f:day:1	rīt	rīt	rīt	Rīt	f:day:2	parīt	parīt	parīt	Parīt	f:hour:-3	pirms 3 stundām	pirms 3 stundām	pirms 3 stundām	Pirms 3 stundām	f:hour:3	pēc 3 stundām	pēc 3 stundām	pēc 3 stundām	Pēc 3 stundām	n:day:1	pēc 1 dienas	pēc 1 dienas	pēc 1 dienas	Pēc 1 dienas
+lv-LV	=	lv
+mai	=	am
+mai-IN	=	am
+mas	=	am
+mas-KE	=	am
+mas-TZ	=	am
+mer	=	am
+mer-KE	=	am
+mfe	=	am
+mfe-MU	=	am
+mg	=	am
+mg-MG	=	am
+mgh	f:day:-1	n’chana	n’chana	n’chana	N’chana	f:day:0	lel’lo	lel’lo	lel’lo	Lel’lo	f:day:1	me’llo	me’llo	me’llo	Me’llo
+mgh-MZ	=	mgh
+mgo	f:day:-1	ikwiri	ikwiri	ikwiri	Ikwiri	f:day:0	tèchɔ̀ŋ	tèchɔ̀ŋ	tèchɔ̀ŋ	Tèchɔ̀ŋ	f:day:1	isu	isu	isu	Isu	f:day:2	isu ywi	isu ywi	isu ywi	Isu ywi
+mgo-CM	=	mgo
+mi	f:day:-1	inanahi	inanahi	inanahi	Inanahi	f:day:0	i tēnei rā	i tēnei rā	i tēnei rā	I tēnei rā	f:day:1	āpōpō	āpōpō	āpōpō	Āpōpō
+mi-NZ	=	mi
+mk	f:day:-2	завчера	завчера	завчера	Завчера	f:day:-1	вчера	вчера	вчера	Вчера	f:day:0	денес	денес	денес	Денес	f:day:1	утре	утре	утре	Утре	f:day:2	задутре	задутре	задутре	Задутре	f:hour:-3	пред 3 часа	пред 3 часа	пред 3 часа	Пред 3 часа	f:hour:3	за 3 часа	за 3 часа	за 3 часа	За 3 часа	n:day:1	за 1 ден	за 1 ден	за 1 ден	За 1 ден
+mk-MK	=	mk
+ml	=	am
+ml-IN	=	am
+mn	f:day:-2	уржигдар	уржигдар	уржигдар	Уржигдар	f:day:-1	өчигдөр	өчигдөр	өчигдөр	Өчигдөр	f:day:0	өнөөдөр	өнөөдөр	өнөөдөр	Өнөөдөр	f:day:1	маргааш	маргааш	маргааш	Маргааш	f:day:2	нөгөөдөр	нөгөөдөр	нөгөөдөр	Нөгөөдөр
+mn-MN	=	mn
+mni	=	am
+mni-Beng	=	am
+mni-Beng-IN	=	am
+mr	=	am
+mr-IN	=	am
+ms	f:day:-2	kelmarin	kelmarin	kelmarin	Kelmarin	f:day:-1	semalam	semalam	semalam	Semalam	f:day:0	hari ini	hari ini	hari ini	Hari ini	f:day:1	esok	esok	esok	Esok	f:day:2	lusa	lusa	lusa	Lusa	f:hour:3	dalam 3 jam	dalam 3 jam	dalam 3 jam	Dalam 3 jam	n:day:1	dalam 1 hari	dalam 1 hari	dalam 1 hari	Dalam 1 hari
+ms-BN	=	ms
+ms-ID	=	ms
+ms-MY	=	ms
+ms-SG	=	ms
+mt	f:day:-2	jumejn ilu	jumejn ilu	jumejn ilu	Jumejn ilu	f:day:-1	lbieraħ	lbieraħ	lbieraħ	Lbieraħ	f:day:0	illum	illum	illum	Illum	f:day:1	għada	għada	għada	Għada	f:day:2	fi żmien jumejn oħra	fi żmien jumejn oħra	fi żmien jumejn oħra	Fi żmien jumejn oħra	f:hour:3	fi żmien 3 sigħat	fi żmien 3 sigħat	fi żmien 3 sigħat	Fi żmien 3 sigħat	n:day:1	fi żmien ġurnata	fi żmien ġurnata	fi żmien ġurnata	Fi żmien ġurnata
+mt-MT	=	mt
+mua	=	am
+mua-CM	=	am
+my	=	am
+my-MM	=	am
+mzn	=	am
+mzn-IR	=	am
+naq	=	bem
+naq-NA	=	bem
+nb	f:day:-2	i forgårs	i forgårs	i forgårs	I forgårs	f:day:-1	i går	i går	i går	I går	f:day:0	i dag	i dag	i dag	I dag	f:day:1	i morgen	i morgen	i morgen	I morgen	f:day:2	i overmorgen	i overmorgen	i overmorgen	I overmorgen	f:hour:-3	for 3 timer siden	for 3 timer siden	for 3 timer siden	For 3 timer siden	f:hour:3	om 3 timer	om 3 timer	om 3 timer	Om 3 timer	n:day:1	om 1 døgn	om 1 døgn	om 1 døgn	Om 1 døgn
+nb-NO	=	nb
+nb-SJ	=	nb
+nd	=	am
+nd-ZW	=	am
+nds	=	az-Cyrl
+nds-DE	=	az-Cyrl
+nds-NL	=	az-Cyrl
+ne	=	am
+ne-IN	=	am
+ne-NP	=	am
+nl	f:day:-2	eergisteren	eergisteren	eergisteren	Eergisteren	f:day:-1	gisteren	gisteren	gisteren	Gisteren	f:day:0	vandaag	vandaag	vandaag	Vandaag	f:day:1	morgen	morgen	morgen	Morgen	f:day:2	overmorgen	overmorgen	overmorgen	Overmorgen	f:hour:3	over 3 uur	over 3 uur	over 3 uur	Over 3 uur	n:day:1	over 1 dag	over 1 dag	over 1 dag	Over 1 dag
+nl-AW	=	nl
+nl-BE	=	nl
+nl-BQ	=	nl
+nl-CW	=	nl
+nl-NL	=	nl
+nl-SR	=	nl
+nl-SX	=	nl
+nmg	=	am
+nmg-CM	=	am
+nn	f:day:-2	i førgår	i førgår	i førgår	I førgår	f:day:-1	i går	i går	i går	I går	f:day:0	i dag	i dag	i dag	I dag	f:day:1	i morgon	i morgon	i morgon	I morgon	f:day:2	i overmorgon	i overmorgon	i overmorgon	I overmorgon	f:hour:-3	for 3 timar sidan	for 3 timar sidan	for 3 timar sidan	For 3 timar sidan	f:hour:3	om 3 timar	om 3 timar	om 3 timar	Om 3 timar	n:day:1	om 1 døgn	om 1 døgn	om 1 døgn	Om 1 døgn
+nn-NO	=	nn
+nnh	f:day:-1	jǔɔ gẅie à ka tɔ̌g	jǔɔ gẅie à ka tɔ̌g	jǔɔ gẅie à ka tɔ̌g	Jǔɔ gẅie à ka tɔ̌g	f:day:0	lyɛ̌ʼɔɔn	lyɛ̌ʼɔɔn	lyɛ̌ʼɔɔn	Lyɛ̌ʼɔɔn	f:day:1	jǔɔ gẅie à ne ntóo	jǔɔ gẅie à ne ntóo	jǔɔ gẅie à ne ntóo	Jǔɔ gẅie à ne ntóo
+nnh-CM	=	nnh
+no	=	nb
+nqo	=	am
+nqo-GN	=	am
+nso	f:day:-1	maabane	maabane	maabane	Maabane	f:day:0	lehono	lehono	lehono	Lehono	f:day:1	gosasa	gosasa	gosasa	Gosasa
+nso-ZA	=	nso
+nus	=	am
+nus-SS	=	am
+nyn	=	am
+nyn-UG	=	am
+oc	=	az-Cyrl
+oc-ES	=	az-Cyrl
+oc-FR	=	az-Cyrl
+om	f:day:-2	guyyoota 2 darban	guyyoota 2 darban	guyyoota 2 darban	Guyyoota 2 darban	f:day:-1	kaleessa	kaleessa	kaleessa	Kaleessa	f:day:0	har’a	har’a	har’a	Har’a	f:day:1	boru	boru	boru	Boru	f:day:2	guyyoota 2 keessatti	guyyoota 2 keessatti	guyyoota 2 keessatti	Guyyoota 2 keessatti	f:hour:-3	sa’aatiiwwan 3 darban	sa’aatiiwwan 3 darban	sa’aatiiwwan 3 darban	Sa’aatiiwwan 3 darban	f:hour:3	sa’aatiiwwan 3 keessatti	sa’aatiiwwan 3 keessatti	sa’aatiiwwan 3 keessatti	Sa’aatiiwwan 3 keessatti	n:day:1	guyyaa 1 keessatti	guyyaa 1 keessatti	guyyaa 1 keessatti	Guyyaa 1 keessatti
+om-ET	=	om
+om-KE	=	om
+or	=	am
+or-IN	=	am
+os	=	am
+os-GE	=	am
+os-RU	=	am
+pa	=	am
+pa-Arab	=	az-Cyrl
+pa-Arab-PK	=	az-Cyrl
+pa-Guru	=	am
+pa-Guru-IN	=	am
+pcm	=	am
+pcm-NG	=	am
+pl	f:day:-2	przedwczoraj	przedwczoraj	przedwczoraj	Przedwczoraj	f:day:-1	wczoraj	wczoraj	wczoraj	Wczoraj	f:day:0	dzisiaj	dzisiaj	dzisiaj	Dzisiaj	f:day:1	jutro	jutro	jutro	Jutro	f:day:2	pojutrze	pojutrze	pojutrze	Pojutrze	f:hour:3	za 3 godziny	za 3 godziny	za 3 godziny	Za 3 godziny	n:day:1	za 1 dzień	za 1 dzień	za 1 dzień	Za 1 dzień
+pl-PL	=	pl
+pms	=	az-Cyrl
+pms-IT	=	az-Cyrl
+prg	=	az-Cyrl
+prg-PL	=	az-Cyrl
+ps	=	am
+ps-AF	=	am
+ps-PK	=	am
+pt	f:day:-2	anteontem	anteontem	anteontem	Anteontem	f:day:-1	ontem	ontem	ontem	Ontem	f:day:0	hoje	hoje	hoje	Hoje	f:day:1	amanhã	amanhã	amanhã	Amanhã	f:day:2	depois de amanhã	depois de amanhã	depois de amanhã	Depois de amanhã	f:hour:-3	há 3 horas	há 3 horas	há 3 horas	Há 3 horas	f:hour:3	em 3 horas	em 3 horas	em 3 horas	Em 3 horas	n:day:1	em 1 dia	em 1 dia	em 1 dia	Em 1 dia
+pt-AO	f:day:-2	anteontem	anteontem	anteontem	Anteontem	f:day:-1	ontem	ontem	ontem	Ontem	f:day:0	hoje	hoje	hoje	Hoje	f:day:1	amanhã	amanhã	amanhã	Amanhã	f:day:2	depois de amanhã	depois de amanhã	depois de amanhã	Depois de amanhã	f:hour:-3	há 3 horas	há 3 horas	há 3 horas	Há 3 horas	f:hour:3	dentro de 3 horas	dentro de 3 horas	dentro de 3 horas	Dentro de 3 horas	n:day:1	dentro de 1 dia	dentro de 1 dia	dentro de 1 dia	Dentro de 1 dia
+pt-BR	=	pt
+pt-CH	=	pt-AO
+pt-CV	=	pt-AO
+pt-GQ	=	pt-AO
+pt-GW	=	pt-AO
+pt-LU	=	pt-AO
+pt-MO	=	pt-AO
+pt-MZ	=	pt-AO
+pt-PT	=	pt-AO
+pt-ST	=	pt-AO
+pt-TL	=	pt-AO
+qu	f:day:-1	qayna punchaw	qayna punchaw	qayna punchaw	Qayna punchaw	f:day:0	kunan punchaw	kunan punchaw	kunan punchaw	Kunan punchaw	f:day:1	paqarin	paqarin	paqarin	Paqarin
+qu-BO	=	qu
+qu-EC	=	qu
+qu-PE	=	qu
+raj	=	am
+raj-IN	=	am
+rm	f:day:-2	stersas	stersas	stersas	Stersas	f:day:-1	ier	ier	ier	Ier	f:day:0	oz	oz	oz	Oz	f:day:1	damaun	damaun	damaun	Damaun	f:day:2	puschmaun	puschmaun	puschmaun	Puschmaun	f:hour:-3	avant 3 uras	avant 3 uras	avant 3 uras	Avant 3 uras	f:hour:3	en 3 uras	en 3 uras	en 3 uras	En 3 uras	n:day:1	en 1 di	en 1 di	en 1 di	En 1 di
+rm-CH	=	rm
+rn	=	am
+rn-BI	=	am
+ro	f:day:-2	alaltăieri	alaltăieri	alaltăieri	Alaltăieri	f:day:-1	ieri	ieri	ieri	Ieri	f:day:0	azi	azi	azi	Azi	f:day:1	mâine	mâine	mâine	Mâine	f:day:2	poimâine	poimâine	poimâine	Poimâine	f:hour:-3	acum 3 ore	acum 3 ore	acum 3 ore	Acum 3 ore	f:hour:3	peste 3 ore	peste 3 ore	peste 3 ore	Peste 3 ore	n:day:1	peste 1 zi	peste 1 zi	peste 1 zi	Peste 1 zi
+ro-MD	=	ro
+ro-RO	=	ro
+rof	=	am
+rof-TZ	=	am
+ru	f:day:-2	позавчера	позавчера	позавчера	Позавчера	f:day:-1	вчера	вчера	вчера	Вчера	f:day:0	сегодня	сегодня	сегодня	Сегодня	f:day:1	завтра	завтра	завтра	Завтра	f:day:2	послезавтра	послезавтра	послезавтра	Послезавтра	f:hour:3	через 3 часа	через 3 часа	через 3 часа	Через 3 часа	n:day:1	через 1 день	через 1 день	через 1 день	Через 1 день
+ru-BY	=	ru
+ru-KG	=	ru
+ru-KZ	=	ru
+ru-MD	=	ru
+ru-RU	=	ru
+ru-UA	=	ru
+rw	f:day:-1	ejo	ejo	ejo	Ejo	f:day:0	uyu munsi	uyu munsi	uyu munsi	Uyu munsi	f:day:1	ejo	ejo	ejo	Ejo
+rw-RW	=	rw
+rwk	=	am
+rwk-TZ	=	am
+sa	=	am
+sa-IN	=	am
+sah	=	am
+sah-RU	=	am
+saq	=	am
+saq-KE	=	am
+sat	=	am
+sat-Olck	=	am
+sat-Olck-IN	=	am
+sbp	=	am
+sbp-TZ	=	am
+sc	f:day:-1	eris	eris	eris	Eris	f:day:0	oe	oe	oe	Oe	f:day:1	cras	cras	cras	Cras	f:day:2	intro de 2 dies	intro de 2 dies	intro de 2 dies	Intro de 2 dies	f:hour:3	intro de 3 oras	intro de 3 oras	intro de 3 oras	Intro de 3 oras	n:day:1	intro de 1 die	intro de 1 die	intro de 1 die	Intro de 1 die
+sc-IT	=	sc
+scn	f:day:-1	ajeri	ajeri	ajeri	Ajeri	f:day:0	oji	oji	oji	Oji	f:day:1	dumani	dumani	dumani	Dumani	f:day:2	ntra 2 jorna	ntra 2 jorna	ntra 2 jorna	Ntra 2 jorna	n:day:1	ntra un jornu	ntra un jornu	ntra un jornu	Ntra un jornu
+scn-IT	=	scn
+sd	=	am
+sd-Arab	=	am
+sd-Arab-PK	=	am
+sd-Deva	=	am
+sd-Deva-IN	=	am
+se	f:day:-2	oovdebpeivvi	oovdebpeivvi	oovdebpeivvi	Oovdebpeivvi	f:day:-1	ikte	ikte	ikte	Ikte	f:day:0	odne	odne	odne	Odne	f:day:1	ihttin	ihttin	ihttin	Ihttin	f:day:2	paijeelittáá	paijeelittáá	paijeelittáá	Paijeelittáá
+se-FI	f:day:-2	ovddet beaivvi	ovddet beaivvi	ovddet beaivvi	Ovddet beaivvi	f:day:-1	ikte	ikte	ikte	Ikte	f:day:0	odne	odne	odne	Odne	f:day:1	ihttin	ihttin	ihttin	Ihttin	f:day:2	don beaivve	don beaivve	don beaivve	Don beaivve
+se-NO	=	se
+se-SE	=	se
+seh	=	am
+seh-MZ	=	am
+ses	=	am
+ses-ML	=	am
+sg	=	am
+sg-CF	=	am
+shi	=	am
+shi-Latn	f:day:-1	iḍlli	iḍlli	iḍlli	Iḍlli	f:day:0	assa	assa	assa	Assa	f:day:1	askka	askka	askka	Askka
+shi-Latn-MA	=	shi-Latn
+shi-Tfng	=	am
+shi-Tfng-MA	=	am
+shn	=	am
+shn-MM	=	am
+shn-TH	=	am
+si	=	am
+si-LK	=	am
+sk	f:day:-2	predvčerom	predvčerom	predvčerom	Predvčerom	f:day:-1	včera	včera	včera	Včera	f:day:0	dnes	dnes	dnes	Dnes	f:day:1	zajtra	zajtra	zajtra	Zajtra	f:day:2	pozajtra	pozajtra	pozajtra	Pozajtra	f:hour:-3	pred 3 hodinami	pred 3 hodinami	pred 3 hodinami	Pred 3 hodinami	f:hour:3	o 3 hodiny	o 3 hodiny	o 3 hodiny	O 3 hodiny	n:day:1	o 1 deň	o 1 deň	o 1 deň	O 1 deň
+sk-SK	=	sk
+sl	f:day:-2	predvčerajšnjim	predvčerajšnjim	predvčerajšnjim	Predvčerajšnjim	f:day:-1	včeraj	včeraj	včeraj	Včeraj	f:day:0	danes	danes	danes	Danes	f:day:1	jutri	jutri	jutri	Jutri	f:day:2	pojutrišnjem	pojutrišnjem	pojutrišnjem	Pojutrišnjem	f:hour:-3	pred 3 urami	pred 3 urami	pred 3 urami	Pred 3 urami	f:hour:3	čez 3 ure	čez 3 ure	čez 3 ure	Čez 3 ure	n:day:1	čez 1 dan	čez 1 dan	čez 1 dan	Čez 1 dan
+sl-SI	=	sl
+smn	=	az-Cyrl
+smn-FI	=	az-Cyrl
+sn	=	am
+sn-ZW	=	am
+so	=	am
+so-DJ	=	am
+so-ET	=	am
+so-KE	=	am
+so-SO	=	am
+sq	f:day:-1	dje	dje	dje	Dje	f:day:0	sot	sot	sot	Sot	f:day:1	nesër	nesër	nesër	Nesër	f:day:2	pas 2 ditësh	pas 2 ditësh	pas 2 ditësh	Pas 2 ditësh	f:hour:3	pas 3 orësh	pas 3 orësh	pas 3 orësh	Pas 3 orësh	n:day:1	pas 1 dite	pas 1 dite	pas 1 dite	Pas 1 dite
+sq-AL	=	sq
+sq-MK	=	sq
+sq-XK	=	sq
+sr	f:day:-2	прекјуче	прекјуче	прекјуче	Прекјуче	f:day:-1	јуче	јуче	јуче	Јуче	f:day:0	данас	данас	данас	Данас	f:day:1	сутра	сутра	сутра	Сутра	f:day:2	прекосутра	прекосутра	прекосутра	Прекосутра	f:hour:-3	пре 3 сата	пре 3 сата	пре 3 сата	Пре 3 сата	f:hour:3	за 3 сата	за 3 сата	за 3 сата	За 3 сата	n:day:1	за 1 дан	за 1 дан	за 1 дан	За 1 дан
+sr-Cyrl	=	sr
+sr-Cyrl-BA	=	bs-Cyrl
+sr-Cyrl-ME	=	sr
+sr-Cyrl-RS	=	sr
+sr-Cyrl-XK	=	sr
+sr-Latn	f:day:-2	prekjuče	prekjuče	prekjuče	Prekjuče	f:day:-1	juče	juče	juče	Juče	f:day:0	danas	danas	danas	Danas	f:day:1	sutra	sutra	sutra	Sutra	f:day:2	prekosutra	prekosutra	prekosutra	Prekosutra	f:hour:-3	pre 3 sata	pre 3 sata	pre 3 sata	Pre 3 sata	f:hour:3	za 3 sata	za 3 sata	za 3 sata	Za 3 sata	n:day:1	za 1 dan	za 1 dan	za 1 dan	Za 1 dan
+sr-Latn-BA	f:day:-2	prekjuče	prekjuče	prekjuče	Prekjuče	f:day:-1	juče	juče	juče	Juče	f:day:0	danas	danas	danas	Danas	f:day:1	sutra	sutra	sutra	Sutra	f:day:2	prekosutra	prekosutra	prekosutra	Prekosutra	f:hour:-3	prije 3 sata	prije 3 sata	prije 3 sata	Prije 3 sata	f:hour:3	za 3 sata	za 3 sata	za 3 sata	Za 3 sata	n:day:1	za 1 dan	za 1 dan	za 1 dan	Za 1 dan
+sr-Latn-ME	=	sr-Latn
+sr-Latn-RS	=	sr-Latn
+sr-Latn-XK	=	sr-Latn
+st	=	az-Cyrl
+st-LS	=	az-Cyrl
+st-ZA	=	az-Cyrl
+su	f:day:-1	kamari	kamari	kamari	Kamari	f:day:0	dinten ieu	dinten ieu	dinten ieu	Dinten ieu	f:day:1	énjing	énjing	énjing	Énjing
+su-Latn	=	su
+su-Latn-ID	=	su
+sv	f:day:-2	i förrgår	i förrgår	i förrgår	I förrgår	f:day:-1	i går	i går	i går	I går	f:day:0	i dag	i dag	i dag	I dag	f:day:1	i morgon	i morgon	i morgon	I morgon	f:day:2	i övermorgon	i övermorgon	i övermorgon	I övermorgon	f:hour:-3	för 3 timmar sedan	för 3 timmar sedan	för 3 timmar sedan	För 3 timmar sedan	f:hour:3	om 3 timmar	om 3 timmar	om 3 timmar	Om 3 timmar	n:day:1	om 1 dag	om 1 dag	om 1 dag	Om 1 dag
+sv-AX	=	sv
+sv-FI	=	sv
+sv-SE	=	sv
+sw	f:day:-2	juzi	juzi	juzi	Juzi	f:day:-1	jana	jana	jana	Jana	f:day:0	leo	leo	leo	Leo	f:day:1	kesho	kesho	kesho	Kesho	f:day:2	kesho kutwa	kesho kutwa	kesho kutwa	Kesho kutwa	f:hour:-3	saa 3 zilizopita	saa 3 zilizopita	saa 3 zilizopita	Saa 3 zilizopita	f:hour:3	baada ya saa 3	baada ya saa 3	baada ya saa 3	Baada ya saa 3	n:day:1	baada ya siku 1	baada ya siku 1	baada ya siku 1	Baada ya siku 1
+sw-CD	=	sw
+sw-KE	=	sw
+sw-TZ	=	sw
+sw-UG	=	sw
+syr	=	am
+syr-IQ	=	am
+syr-SY	=	am
+szl	=	az-Cyrl
+szl-PL	=	az-Cyrl
+ta	=	am
+ta-IN	=	am
+ta-LK	=	am
+ta-MY	=	am
+ta-SG	=	am
+te	=	am
+te-IN	=	am
+teo	=	am
+teo-KE	=	am
+teo-UG	=	am
+tg	f:day:-1	дирӯз	дирӯз	дирӯз	Дирӯз	f:day:0	имрӯз	имрӯз	имрӯз	Имрӯз	f:day:1	фардо	фардо	фардо	Фардо	f:day:2	пас аз 2 рӯз	пас аз 2 рӯз	пас аз 2 рӯз	Пас аз 2 рӯз	f:hour:3	пас аз 3 соат	пас аз 3 соат	пас аз 3 соат	Пас аз 3 соат	n:day:1	пас аз 1 рӯз	пас аз 1 рӯз	пас аз 1 рӯз	Пас аз 1 рӯз
+tg-TJ	=	tg
+th	=	am
+th-TH	=	am
+ti	=	am
+ti-ER	=	am
+ti-ET	=	am
+tk	f:day:-1	düýn	düýn	düýn	Düýn	f:day:0	şu gün	şu gün	şu gün	Şu gün	f:day:1	ertir	ertir	ertir	Ertir
+tk-TM	=	tk
+tn	f:day:-1	maabane	maabane	maabane	Maabane	f:day:0	gompieno	gompieno	gompieno	Gompieno	f:day:1	kamoso	kamoso	kamoso	Kamoso
+tn-BW	=	tn
+tn-ZA	=	tn
+to	f:hour:-3	houa ʻe 3 kuoʻosi	houa ʻe 3 kuoʻosi	houa ʻe 3 kuoʻosi	Houa ʻe 3 kuoʻosi
+to-TO	=	to
+tok	f:day:-2	tenpo suno pini 2	tenpo suno pini 2	tenpo suno pini 2	Tenpo suno pini 2	f:day:-1	tenpo suno pini	tenpo suno pini	tenpo suno pini	Tenpo suno pini	f:day:0	tenpo suno ni	tenpo suno ni	tenpo suno ni	Tenpo suno ni	f:day:1	tenpo suno kama	tenpo suno kama	tenpo suno kama	Tenpo suno kama	f:day:2	tenpo suno kama 2	tenpo suno kama 2	tenpo suno kama 2	Tenpo suno kama 2	f:hour:-3	tenpo ilo pini 3	tenpo ilo pini 3	tenpo ilo pini 3	Tenpo ilo pini 3	f:hour:3	tenpo ilo kama 3	tenpo ilo kama 3	tenpo ilo kama 3	Tenpo ilo kama 3	n:day:1	tenpo suno kama 1	tenpo suno kama 1	tenpo suno kama 1	Tenpo suno kama 1
+tok-001	=	tok
+tr	f:day:-2	evvelsi gün	evvelsi gün	evvelsi gün	Evvelsi gün	f:day:-1	dün	dün	dün	Dün	f:day:0	bugün	bugün	bugün	Bugün	f:day:1	yarın	yarın	yarın	Yarın	f:day:2	öbür gün	öbür gün	öbür gün	Öbür gün
+tr-CY	=	tr
+tr-TR	=	tr
+tt	f:day:-1	кичә	кичә	кичә	Кичә	f:day:0	бүген	бүген	бүген	Бүген	f:day:1	иртәгә	иртәгә	иртәгә	Иртәгә
+tt-RU	=	tt
+twq	=	am
+twq-NE	=	am
+tyv	=	az-Cyrl
+tyv-RU	=	az-Cyrl
+tzm	=	am
+tzm-MA	=	am
+ug	=	am
+ug-CN	=	am
+uk	f:day:-2	позавчора	позавчора	позавчора	Позавчора	f:day:-1	учора	учора	учора	Учора	f:day:0	сьогодні	сьогодні	сьогодні	Сьогодні	f:day:1	завтра	завтра	завтра	Завтра	f:day:2	післязавтра	післязавтра	післязавтра	Післязавтра	f:hour:3	через 3 години	через 3 години	через 3 години	Через 3 години	n:day:1	через 1 день	через 1 день	через 1 день	Через 1 день
+uk-UA	=	uk
+und	=	az-Cyrl
+ur	=	am
+ur-IN	=	am
+ur-PK	=	am
+uz	f:day:-1	kecha	kecha	kecha	Kecha	f:day:0	bugun	bugun	bugun	Bugun	f:day:1	ertaga	ertaga	ertaga	Ertaga
+uz-Arab	=	az-Cyrl
+uz-Arab-AF	=	az-Cyrl
+uz-Cyrl	f:day:-1	кеча	кеча	кеча	Кеча	f:day:0	бугун	бугун	бугун	Бугун	f:day:1	эртага	эртага	эртага	Эртага
+uz-Cyrl-UZ	=	uz-Cyrl
+uz-Latn	=	uz
+uz-Latn-UZ	=	uz
+vai	=	am
+vai-Latn	f:day:-1	kunu	kunu	kunu	Kunu	f:day:0	wɛlɛ	wɛlɛ	wɛlɛ	Wɛlɛ	f:day:1	sina	sina	sina	Sina
+vai-Latn-LR	=	vai-Latn
+vai-Vaii	=	am
+vai-Vaii-LR	=	am
+vec	f:day:-2	che i ze 2 dì	che i ze 2 dì	che i ze 2 dì	Che i ze 2 dì	f:day:-1	jeri	jeri	jeri	Jeri	f:day:0	uncó	uncó	uncó	Uncó	f:day:1	doman	doman	doman	Doman	f:day:2	tenpo 2 dì	tenpo 2 dì	tenpo 2 dì	Tenpo 2 dì	f:hour:-3	che le ze 3 ore	che le ze 3 ore	che le ze 3 ore	Che le ze 3 ore	f:hour:3	tenpo 3 ore	tenpo 3 ore	tenpo 3 ore	Tenpo 3 ore	n:day:1	tenpo 1 dì	tenpo 1 dì	tenpo 1 dì	Tenpo 1 dì
+vec-IT	=	vec
+vi	f:day:-2	hôm kia	hôm kia	hôm kia	Hôm kia	f:day:-1	hôm qua	hôm qua	hôm qua	Hôm qua	f:day:0	hôm nay	hôm nay	hôm nay	Hôm nay	f:day:1	ngày mai	ngày mai	ngày mai	Ngày mai	f:day:2	ngày kia	ngày kia	ngày kia	Ngày kia	f:hour:3	sau 3 giờ nữa	sau 3 giờ nữa	sau 3 giờ nữa	Sau 3 giờ nữa	n:day:1	sau 1 ngày nữa	sau 1 ngày nữa	sau 1 ngày nữa	Sau 1 ngày nữa
+vi-VN	=	vi
+vmw	=	az-Cyrl
+vmw-MZ	=	az-Cyrl
+vun	=	am
+vun-TZ	=	am
+wae	f:hour:-3	vor 3 stunde	vor 3 stunde	vor 3 stunde	Vor 3 stunde	f:hour:3	i 3 stunde	i 3 stunde	i 3 stunde	I 3 stunde	n:day:1	i 1 tag	i 1 tag	i 1 tag	I 1 tag
+wae-CH	=	wae
+wo	f:day:-1	démb	démb	démb	Démb	f:day:0	tay	tay	tay	Tay	f:day:1	suba	suba	suba	Suba	f:day:2	fileek 2 fan	fileek 2 fan	fileek 2 fan	Fileek 2 fan	f:hour:3	fileek 3 waxtu	fileek 3 waxtu	fileek 3 waxtu	Fileek 3 waxtu	n:day:1	fileek 1 fan	fileek 1 fan	fileek 1 fan	Fileek 1 fan
+wo-SN	=	wo
+xh	f:day:-1	izolo	izolo	izolo	Izolo	f:day:0	namhlanje	namhlanje	namhlanje	Namhlanje	f:day:1	ngomso	ngomso	ngomso	Ngomso
+xh-ZA	=	xh
+xnr	=	am
+xnr-IN	=	am
+xog	=	am
+xog-UG	=	am
+yav	f:day:-1	púyoó	púyoó	púyoó	Púyoó	f:day:0	ínaan	ínaan	ínaan	Ínaan	f:day:1	nakinyám	nakinyám	nakinyám	Nakinyám
+yav-CM	=	yav
+yi	=	am
+yi-UA	=	am
+yo	f:day:-2	íjẹta	íjẹta	íjẹta	Íjẹta	f:day:2	òtúùnla	òtúùnla	òtúùnla	Òtúùnla
+yo-BJ	f:day:-2	íjɛta	íjɛta	íjɛta	Íjɛta	f:day:2	òtúùnla	òtúùnla	òtúùnla	Òtúùnla
+yo-NG	=	yo
+yrl	f:day:-2	amũ kuesê	amũ kuesê	amũ kuesê	Amũ kuesê	f:day:-1	kuesê	kuesê	kuesê	Kuesê	f:day:0	wií	wií	wií	Wií	f:day:1	wirãdé	wirãdé	wirãdé	Wirãdé	f:day:2	wirãdé ariré	wirãdé ariré	wirãdé ariré	Wirãdé ariré	f:hour:-3	aikué 3 hura itá	aikué 3 hura itá	aikué 3 hura itá	Aikué 3 hura itá
+yrl-BR	=	yrl
+yrl-CO	=	yrl
+yrl-VE	=	yrl
+yue	=	am
+yue-Hans	=	am
+yue-Hans-CN	=	am
+yue-Hant	=	am
+yue-Hant-CN	=	am
+yue-Hant-HK	=	am
+yue-Hant-MO	=	am
+za	=	az-Cyrl
+za-CN	=	az-Cyrl
+zgh	=	am
+zgh-MA	=	am
+zh	=	am
+zh-Hans	=	am
+zh-Hans-CN	=	am
+zh-Hans-HK	=	am
+zh-Hans-MO	=	am
+zh-Hans-MY	=	am
+zh-Hans-SG	=	am
+zh-Hant	=	am
+zh-Hant-HK	=	am
+zh-Hant-MO	=	am
+zh-Hant-MY	=	am
+zh-Hant-TW	=	am
+zu	f:day:-2	usuku olwandulela olwayizolo	usuku olwandulela olwayizolo	usuku olwandulela olwayizolo	Usuku olwandulela olwayizolo	f:day:-1	izolo	izolo	izolo	Izolo	f:day:0	namhlanje	namhlanje	namhlanje	Namhlanje	f:day:1	kusasa	kusasa	kusasa	Kusasa	f:day:2	usuku olulandela olwakusasa	usuku olulandela olwakusasa	usuku olulandela olwakusasa	Usuku olulandela olwakusasa	f:hour:-3	emahoreni angu-3 edlule	emahoreni angu-3 edlule	emahoreni angu-3 edlule	Emahoreni angu-3 edlule	f:hour:3	emahoreni angu-3 ezayo	emahoreni angu-3 ezayo	emahoreni angu-3 ezayo	Emahoreni angu-3 ezayo	n:day:1	ezinsukwini ezingu-1 ezizayo	ezinsukwini ezingu-1 ezizayo	ezinsukwini ezingu-1 ezizayo	Ezinsukwini ezingu-1 ezizayo
+zu-ZA	=	zu

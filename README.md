@@ -11,6 +11,7 @@ This Go module provides locale data generated from the [Unicode CLDR](https://cl
 
 | Package | Provides |
 |:-|:-|
+| [casing](https://pkg.go.dev/github.com/romshark/cldr/casing) | The [capitalization contexts](https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements) that display, datetime, spellout and reltime take, such as menus, where French capitalizes français, and the start of a sentence, as ICU capitalizes them. |
 | [collate](https://pkg.go.dev/github.com/romshark/cldr/collate) | Comparison and sort keys of strings in the [collation order](https://www.unicode.org/reports/tr35/tr35-collation.html) of locales, as ICU sorts them, with their collation types, such as the phonebook order of German, and settings, such as numeric order. |
 | [currency](https://pkg.go.dev/github.com/romshark/cldr/currency) | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency codes, with their fraction digits and their symbols and names in locales, and the currencies that regions use or used. |
 | [datetime](https://pkg.go.dev/github.com/romshark/cldr/datetime) | The full, long, medium and short [date and time formats](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) of locales in the Gregorian calendar, those that [skeletons](https://www.unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems) such as yMMMd select as ICU does, [patterns](https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Field_Symbol_Table) such as yyyy-MM-dd and [ranges](https://www.unicode.org/reports/tr35/tr35-dates.html#intervalFormats) such as Dec 3–5, 2026, with UTC by name and other time zones as [offsets from GMT](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology), or with the package [datetime/zonenames](https://pkg.go.dev/github.com/romshark/cldr/datetime/zonenames), which takes about 3 MB, by [name](https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Names) and city, such as Pacific Standard Time and Los Angeles Time. The [week data](https://www.unicode.org/reports/tr35/tr35-dates.html#Week_Data) of regions, such as weeks from Sunday in the US, and week numbers by it. |
@@ -132,6 +133,10 @@ fmt.Println(en.Name(locale.MustParse("fr-BE")))      // French (Belgium)
 fmt.Println(en.Region("CH"))                         // Switzerland
 fmt.Println(display.Self(locale.MustParse("de-CH"))) // Schweizer Hochdeutsch
 
+fr := locale.MustParse("fr")
+fmt.Println(display.Self(fr))                         // français
+fmt.Println(display.In(fr).For(casing.Menu).Name(fr)) // Français
+
 fmt.Println(quote.MarksOf(de).Quote("Hallo")) // „Hallo“
 
 fmt.Println(list.And(de, list.Wide).Format("Anna", "Ben", "Carl")) // Anna, Ben und Carl
@@ -195,7 +200,7 @@ and [go-playground/locales](https://github.com/go-playground/locales):
 | [Lists](https://www.unicode.org/reports/tr35/tr35-general.html#ListPatterns) | ❌ | ❌ | ✅ |
 | [Exemplar characters](https://www.unicode.org/reports/tr35/tr35-general.html#Exemplars) | ❌ | ❌ | ❌ |
 | [Quotation marks](https://www.unicode.org/reports/tr35/tr35-general.html#Delimiter_Elements) | ❌ | ❌ | ✅ |
-| [Capitalization in context](https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements) | ❌ | ❌ | ❌ |
+| [Capitalization in context](https://www.unicode.org/reports/tr35/tr35-general.html#Context_Transform_Elements) | ❌ | ❌ | ✅ |
 | [Segmentation](https://www.unicode.org/reports/tr35/tr35-general.html#Segmentations) | ❌ | ❌ | ❌ |
 | [Transliteration](https://www.unicode.org/reports/tr35/tr35-general.html#Transforms) | ❌ | ❌ | ❌ |
 | [Emoji names and keywords](https://www.unicode.org/reports/tr35/tr35-general.html#Annotations) | ❌ | ❌ | ❌ |

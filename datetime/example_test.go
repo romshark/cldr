@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/romshark/cldr/casing"
 	"github.com/romshark/cldr/datetime"
 	"github.com/romshark/cldr/locale"
 )
@@ -175,4 +176,21 @@ func ExampleWeekOf() {
 	// en-US 2027-W01
 	// de 2026-W53
 	// pt-PT 2026-W52
+}
+
+func ExampleFormat_For() {
+	t := time.Date(2026, time.December, 5, 0, 0, 0, 0, time.UTC)
+	fr := locale.MustParse("fr")
+	full := datetime.Date(fr, datetime.Full)
+	month, _ := datetime.Pattern(fr, "LLLL y")
+	for _, c := range []casing.Context{
+		casing.MidSentence, casing.SentenceStart, casing.Menu, casing.StandAlone,
+	} {
+		fmt.Printf("%q %q\n", full.For(c).Format(t), month.For(c).Format(t))
+	}
+	// Output:
+	// "samedi 5 décembre 2026" "décembre 2026"
+	// "Samedi 5 décembre 2026" "Décembre 2026"
+	// "samedi 5 décembre 2026" "décembre 2026"
+	// "Samedi 5 décembre 2026" "Décembre 2026"
 }

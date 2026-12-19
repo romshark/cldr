@@ -8,7 +8,9 @@ import (
 	"testing"
 	"testing/fstest"
 
+	"github.com/romshark/cldr/internal/gen"
 	"github.com/romshark/cldr/internal/test"
+	"github.com/romshark/cldr/internal/title"
 )
 
 // TestGenerate ensures that display_gen.go is up to date.
@@ -32,7 +34,8 @@ func root() ModelLocale {
 
 // TestWrite ensures that [write] lists the names of each locale by code,
 // in bitmaps for dense locales, registers each locale and its likely region,
-// and writes each name and pattern once.
+// writes each name and pattern once, and the context transforms and title
+// rules of locales that have them.
 func TestWrite(t *testing.T) {
 	var b bytes.Buffer
 	test.RequireNoErr(t, write(&b, "display", &ModelNames{
@@ -57,6 +60,9 @@ func TestWrite(t *testing.T) {
 					"zh":    "chinois",
 				},
 				Territories: map[string]string{"CH": "Suisse", "FR": "France"},
+				ContextTransforms: gen.ModelTransforms{
+					"languages": {"uiListOrMenu": "titlecase-firstword"},
+				},
 			},
 			"zh": {
 				Pattern:   ModelPattern{Locale: "{0}（{1}）", Separator: "{0}，{1}"},
@@ -68,7 +74,7 @@ func TestWrite(t *testing.T) {
 	for _, s := range [...]string{
 		"// CLDR Version: 49\n",
 		"package display\n",
-		"import \"github.com/romshark/cldr/internal/phash\"\n",
+		"import (\n\"github.com/romshark/cldr/internal/phash\"\n)\n",
 		// The keys of the codes, their indexes in codes, are 0 for fr, then de,
 		// de-CH, zh, FR and CH, and the names of each locale follow them.
 		"var codes = phash.Table{\nKeys: \"\" +\n\"frdede-CHzhFRCH\",\n",
@@ -93,7 +99,7 @@ func TestWrite(t *testing.T) {
 		"{first: 0, keys: 0, n: 3, parent: 0, pattern: 0}, // en\n",
 		"{first: 3, keys: 3, n: 1, parent: 1, pattern: 0}, // en-AU\n",
 		"{first: 4, keys: 4, n: 1, parent: 1, pattern: 0}, // en-NZ\n",
-		"{first: 5, keys: 0, dense: true, parent: 0, pattern: 0}, // fr\n",
+		"{first: 5, keys: 0, dense: true, parent: 0, pattern: 0, casing: 0x1}, // fr\n",
 		"{first: 11, keys: 5, n: 1, parent: 0, pattern: 1}, // zh\n",
 		// The locales by tag, in the order of localeIDs, with their likely regions.
 		"var localesByID = [...]uint16{\n",
@@ -106,6 +112,19 @@ func TestWrite(t *testing.T) {
 	}
 	test.RequireFalse(t, strings.Contains(out, "// und-US\n"))
 	test.RequireFalse(t, strings.Contains(out, "// en-AU-"))
+
+	b.Reset()
+	test.RequireNoErr(t, write(&b, "display", &ModelNames{
+		Locales: map[string]ModelLocale{"und": root(), "nl": {}},
+	}))
+	out = b.String()
+	for _, s := range [...]string{
+		"import (\n\"github.com/romshark/cldr/internal/phash\"\n" +
+			"\"github.com/romshark/cldr/internal/title\"\n)\n",
+		"{first: 0, keys: 0, n: 0, parent: 0, pattern: 0, rules: title.Dutch}, // nl\n",
+	} {
+		test.RequireTrue(t, strings.Contains(out, s), "%q", s)
+	}
 }
 
 // TestWriteErr ensures that [write] fails on invalid data and on data
@@ -151,10 +170,24 @@ func TestWriteErr(t *testing.T) {
 		"und": root(),
 		"en":  {Territories: map[string]string{"CH-alt-stand-alone": "Switzerland"}},
 	}, `en: invalid region "CH-alt-stand-alone"`)
+	f(t, map[string]ModelLocale{
+		"und": root(),
+		"en": {ContextTransforms: gen.ModelTransforms{
+			"relative": {"uiListOrMenu": "titlecase-firstword"},
+		}},
+	}, `en: unsupported: context transforms of relative`)
+	f(t, map[string]ModelLocale{
+		"und": root(),
+		"en": {ContextTransforms: gen.ModelTransforms{
+			"languages": {"uiListOrMenu": "lowercase-words"},
+		}},
+	}, `en: languages: unknown transform "lowercase-words"`)
 }
 
 // TestBuild ensures that [build] keeps the names that differ from those
-// a locale inherits through its parent in CLDR, and hides the others.
+// a locale inherits through its parent in CLDR, and hides the others,
+// resolves context transforms by truncation and ORs them with those of its
+// parents in CLDR, and sets the title rules of languages that have them.
 func TestBuild(t *testing.T) {
 	locales, patterns, err := build(map[string]ModelLocale{
 		"und": root(),
@@ -175,6 +208,24 @@ func TestBuild(t *testing.T) {
 		"en-IN":  {Territories: map[string]string{"US": "US", "GB": "Britain"}},
 		// en-CA hides the name of GB, which it lacks.
 		"en-CA": {Territories: map[string]string{"GB": ""}},
+		"pt": {ContextTransforms: gen.ModelTransforms{
+			"languages": {
+				"uiListOrMenu": "titlecase-firstword",
+				"stand-alone":  "titlecase-firstword",
+			},
+			"script": {"stand-alone": "titlecase-firstword"},
+		}},
+		"pt-PT": {ContextTransforms: gen.ModelTransforms{
+			"languages": {"uiListOrMenu": "no-change"},
+			"territory": {"uiListOrMenu": "titlecase-firstword"},
+		}},
+		// pt-AO inherits from pt-PT by truncation and from pt-PT in CLDR.
+		"pt-AO": {ContextTransforms: gen.ModelTransforms{
+			"languages": {"uiListOrMenu": "no-change"},
+			"territory": {"uiListOrMenu": "titlecase-firstword"},
+		}},
+		"pt-BR": {},
+		"tr":    {},
 	})
 	test.RequireNoErr(t, err)
 	test.RequireEqual(t, 1, len(patterns))
@@ -193,6 +244,14 @@ func TestBuild(t *testing.T) {
 	test.RequireEqual(t, "en-001", locales[byTag["en-IN"].parent].tag)
 	test.RequireDeepEqual(t, []string{"GB"}, byTag["en-CA"].codes)
 	test.RequireDeepEqual(t, []string{""}, byTag["en-CA"].names)
+	test.RequireEqual(t, 0b1011, byTag["pt"].casing)
+	// As in ICU, pt-PT can't turn off what pt capitalizes.
+	test.RequireEqual(t, 0b011011, byTag["pt-PT"].casing)
+	test.RequireEqual(t, 0b011011, byTag["pt-AO"].casing)
+	test.RequireEqual(t, 0b1011, byTag["pt-BR"].casing)
+	test.RequireEqual(t, 0, byTag["en"].casing)
+	test.RequireEqual(t, title.Turkic, byTag["tr"].rules)
+	test.RequireEqual(t, title.Default, byTag["pt"].rules)
 }
 
 // TestFlatten ensures that [flatten] keys names by the canonical codes

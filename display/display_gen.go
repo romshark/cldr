@@ -3,7 +3,10 @@
 
 package display
 
-import "github.com/romshark/cldr/internal/phash"
+import (
+	"github.com/romshark/cldr/internal/phash"
+	"github.com/romshark/cldr/internal/title"
+)
 
 const names = "" +
 	"ИорданиеУрысыеТыркуеAmhariesPiëmonteesuãgiHongaryeJakoetiesSuid-SoedanmarkTurkmeensSentraal-Ojibwa Sisih KulonWes-Ojibwa ShiarachSardiniesSuider-AfrikamyreVerenigde Arabiese EmiratelûgûyîKroasiëViëtnameesuásiZoeloeWallis en FutunaGambiëKwak’walamoJiddisjeverozapadni odžibvalensianegyptisk arabiskachoubegNeapolitaansɛcɛl-UżbekistanFenisiesNoordoos-Cree nam Machairlandés antiguor sikiLiberiëBelgiëMianmar (Birma)SisiliaansWes-Saharabe najdiSentraal-Afrikaanse Republieklasická nevárčinaMongoliëKaribiese NederlandeneOekraïneGaboenEstlandSingapoerOos-Timor LesteIerlandSerwiëFaroëesEkwatoriaal-Guineea EcuatorialăNoord-SothorvaadiTradisioneelea fakalesikiaEtiopiesHakka-SjineesỹmuruvoBoeknoorsEthiopiëAntieke Egiptiestreicsaliština (z úžin)NoorweëTradisionele Han nganggo BopomofornnordarabiskaraibskiVerenigde Kanadese Inheemse LettergreepskriffianskaSuid-Tutchone ThuathachOos-AsiëMikronesiese streeklingonskaWu-SjineesSandaweesTadjikistanKasjmiriVerenigde NasiesrednjeirskiLetlandLibiëNuwe Noors - Bokmålea fakasumeliaSaoedi-ArabiëIbaneesMadureesAntigua en BarbudaAromaniesMoldowaAlgeriëNoord-Tutchone gogleddolnolužická srbčinaZambiëMalabaarsTsjeggiesSão Tomé en PríncipensylwańskiSlowaaksGan-SjineesumarinẽjSpitsbergen en Jan Mayenɔlfɛ́ɛsbanyaSuidoos-Cree Dataranesiska (occitanska)ArmeniëPapoea-Nieu-Guinee ecuatoriâlea fakafulilāni-PAHAWH3 локализациTibettaansSloweniëPseudotweerigtinglitovasoAlgemeenSiriëK’iche’RussiesKokoseilande Ensel Zint-LutschagataicygańskiHan met BopomofonspråketMirandeesFidjiaansLitaustrijski njemačkitxerokiarraKerseilandIndonesiëWalliesVenesiaansOnbekende taalea fakavenitāMalteesEiland MansuáluisenjoSentraal-AsiëOnbekende skryfstelselkupagiellaBirmaansNieu-SeelandVereenvoudigde Han pɛ̀lú BopomófòGalisiesMongoolsMeitei-MajekStandaard Marokkaanse Tamazight (Sintraal-Marokko)KongoleesOppersorbieswêdîNoord-AmerikarimeCeuta en MelillatnesktKoeweituniyanuLibanonOostenrykHeardeiland en McDonaldeilandebelîy" +
@@ -1706,663 +1709,663 @@ var patterns = [...]pattern{
 }
 
 var locales = [...]localeData{
-	{first: 0, keys: 0, n: 0, parent: 0, pattern: 0},                  // und
-	{first: 0, keys: 0, n: 10, parent: 0, pattern: 0},                 // ady
-	{first: 10, keys: 10, n: 0, parent: 1, pattern: 0},                // ady-JO
-	{first: 10, keys: 10, n: 0, parent: 1, pattern: 0},                // ady-TR
-	{first: 10, keys: 0, dense: true, parent: 0, pattern: 0},          // af
-	{first: 816, keys: 10, n: 0, parent: 4, pattern: 0},               // af-NA
-	{first: 816, keys: 21, dense: true, parent: 0, pattern: 0},        // agq
-	{first: 1083, keys: 42, dense: true, parent: 0, pattern: 0},       // ak
-	{first: 1615, keys: 63, dense: true, parent: 0, pattern: 1},       // am
-	{first: 2502, keys: 84, dense: true, parent: 0, pattern: 2},       // ar
-	{first: 3503, keys: 10, n: 0, parent: 9, pattern: 2},              // ar-AE
-	{first: 3503, keys: 10, n: 0, parent: 9, pattern: 2},              // ar-BH
-	{first: 3503, keys: 10, n: 0, parent: 9, pattern: 2},              // ar-DJ
-	{first: 3503, keys: 10, n: 0, parent: 9, pattern: 2},              // ar-DZ
-	{first: 3503, keys: 10, n: 1, parent: 9, pattern: 2},              // ar-EG
-	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},              // ar-EH
-	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},              // ar-ER
-	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},              // ar-IL
-	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},              // ar-IQ
-	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},              // ar-JO
-	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},              // ar-KM
-	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},              // ar-KW
-	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},              // ar-LB
-	{first: 3504, keys: 11, n: 11, parent: 9, pattern: 2},             // ar-LY
-	{first: 3515, keys: 22, n: 0, parent: 9, pattern: 2},              // ar-MA
-	{first: 3515, keys: 22, n: 0, parent: 9, pattern: 2},              // ar-MR
-	{first: 3515, keys: 22, n: 0, parent: 9, pattern: 2},              // ar-OM
-	{first: 3515, keys: 22, n: 0, parent: 9, pattern: 2},              // ar-PS
-	{first: 3515, keys: 22, n: 0, parent: 9, pattern: 2},              // ar-QA
-	{first: 3515, keys: 22, n: 15, parent: 9, pattern: 2},             // ar-SA
-	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},              // ar-SD
-	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},              // ar-SO
-	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},              // ar-SS
-	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},              // ar-SY
-	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},              // ar-TD
-	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},              // ar-TN
-	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},              // ar-YE
-	{first: 3530, keys: 105, dense: true, parent: 0, pattern: 0},      // as
-	{first: 4335, keys: 126, dense: true, parent: 0, pattern: 0},      // asa
-	{first: 4600, keys: 147, dense: true, parent: 0, pattern: 0},      // ast
-	{first: 5726, keys: 168, dense: true, parent: 0, pattern: 0},      // az
-	{first: 6712, keys: 189, dense: true, parent: 0, pattern: 0},      // az-Cyrl
-	{first: 7384, keys: 37, n: 0, parent: 40, pattern: 0},             // az-Latn
-	{first: 7384, keys: 210, dense: true, parent: 0, pattern: 0},      // ba
-	{first: 8256, keys: 231, dense: true, parent: 0, pattern: 0},      // bal-Latn
-	{first: 9184, keys: 252, dense: true, parent: 0, pattern: 0},      // bas
-	{first: 9448, keys: 273, dense: true, parent: 0, pattern: 0},      // be
-	{first: 10278, keys: 37, n: 0, parent: 46, pattern: 0},            // be-tarask
-	{first: 10278, keys: 37, n: 46, parent: 0, pattern: 0},            // bem
-	{first: 10324, keys: 294, dense: true, parent: 0, pattern: 0},     // bez
-	{first: 10591, keys: 315, dense: true, parent: 0, pattern: 0},     // bg
-	{first: 11583, keys: 83, n: 5, parent: 0, pattern: 0},             // bgc
-	{first: 11588, keys: 88, n: 5, parent: 0, pattern: 0},             // bho
-	{first: 11593, keys: 336, dense: true, parent: 0, pattern: 0},     // blo
-	{first: 12301, keys: 357, dense: true, parent: 0, pattern: 0},     // bm
-	{first: 12568, keys: 378, dense: true, parent: 0, pattern: 0},     // bn
-	{first: 13561, keys: 93, n: 4, parent: 55, pattern: 0},            // bn-IN
-	{first: 13565, keys: 97, n: 28, parent: 0, pattern: 0},            // bo
-	{first: 13593, keys: 125, n: 1, parent: 57, pattern: 0},           // bo-IN
-	{first: 13594, keys: 399, dense: true, parent: 0, pattern: 0},     // br
-	{first: 14670, keys: 420, dense: true, parent: 0, pattern: 3},     // brx
-	{first: 15653, keys: 441, dense: true, parent: 0, pattern: 0},     // bs
-	{first: 16813, keys: 462, dense: true, parent: 0, pattern: 0},     // bs-Cyrl
-	{first: 17879, keys: 126, n: 0, parent: 61, pattern: 0},           // bs-Latn
-	{first: 17879, keys: 126, n: 4, parent: 0, pattern: 0},            // bua
-	{first: 17883, keys: 483, dense: true, parent: 0, pattern: 0},     // ca
-	{first: 19013, keys: 130, n: 0, parent: 65, pattern: 0},           // ca-AD
-	{first: 19013, keys: 130, n: 0, parent: 65, pattern: 0},           // ca-ES-valencia
-	{first: 19013, keys: 130, n: 0, parent: 65, pattern: 0},           // ca-FR
-	{first: 19013, keys: 130, n: 0, parent: 65, pattern: 0},           // ca-IT
-	{first: 19013, keys: 504, dense: true, parent: 0, pattern: 0},     // ccp
-	{first: 19948, keys: 130, n: 0, parent: 70, pattern: 0},           // ccp-IN
-	{first: 19948, keys: 525, dense: true, parent: 0, pattern: 0},     // ce
-	{first: 20675, keys: 546, dense: true, parent: 0, pattern: 0},     // ceb
-	{first: 21012, keys: 567, dense: true, parent: 0, pattern: 0},     // cgg
-	{first: 21278, keys: 588, dense: true, parent: 0, pattern: 0},     // chr
-	{first: 22085, keys: 609, dense: true, parent: 0, pattern: 2},     // ckb
-	{first: 22808, keys: 130, n: 0, parent: 76, pattern: 2},           // ckb-IR
-	{first: 22808, keys: 630, dense: true, parent: 0, pattern: 0},     // cop
-	{first: 23345, keys: 651, dense: true, parent: 0, pattern: 0},     // cs
-	{first: 24459, keys: 130, n: 26, parent: 0, pattern: 0},           // csw
-	{first: 24485, keys: 672, dense: true, parent: 0, pattern: 0},     // cv
-	{first: 25475, keys: 693, dense: true, parent: 0, pattern: 0},     // cy
-	{first: 26425, keys: 714, dense: true, parent: 0, pattern: 0},     // da
-	{first: 27512, keys: 156, n: 0, parent: 83, pattern: 0},           // da-GL
-	{first: 27512, keys: 735, dense: true, parent: 0, pattern: 0},     // dav
-	{first: 27779, keys: 756, dense: true, parent: 0, pattern: 0},     // de
-	{first: 28912, keys: 156, n: 13, parent: 86, pattern: 0},          // de-AT
-	{first: 28925, keys: 169, n: 0, parent: 86, pattern: 0},           // de-BE
-	{first: 28925, keys: 169, n: 16, parent: 86, pattern: 0},          // de-CH
-	{first: 28941, keys: 185, n: 0, parent: 86, pattern: 0},           // de-IT
-	{first: 28941, keys: 185, n: 0, parent: 86, pattern: 0},           // de-LI
-	{first: 28941, keys: 185, n: 0, parent: 86, pattern: 0},           // de-LU
-	{first: 28941, keys: 777, dense: true, parent: 0, pattern: 0},     // dje
-	{first: 29207, keys: 185, n: 46, parent: 0, pattern: 0},           // doi
-	{first: 29253, keys: 798, dense: true, parent: 0, pattern: 0},     // dsb
-	{first: 30061, keys: 231, n: 2, parent: 0, pattern: 0},            // dua
-	{first: 30063, keys: 819, dense: true, parent: 0, pattern: 0},     // dyo
-	{first: 30216, keys: 840, dense: true, parent: 0, pattern: 4},     // dz
-	{first: 30679, keys: 861, dense: true, parent: 0, pattern: 0},     // ebu
-	{first: 30946, keys: 882, dense: true, parent: 0, pattern: 0},     // ee
-	{first: 31439, keys: 233, n: 0, parent: 100, pattern: 0},          // ee-TG
-	{first: 31439, keys: 903, dense: true, parent: 0, pattern: 0},     // el
-	{first: 32472, keys: 233, n: 0, parent: 102, pattern: 0},          // el-CY
-	{first: 32472, keys: 924, dense: true, parent: 102, pattern: 0},   // el-polyton
-	{first: 32599, keys: 945, dense: true, parent: 0, pattern: 0},     // en
-	{first: 33828, keys: 233, n: 13, parent: 105, pattern: 0},         // en-001
-	{first: 33841, keys: 246, n: 0, parent: 106, pattern: 0},          // en-150
-	{first: 33841, keys: 246, n: 0, parent: 105, pattern: 0},          // en-AE
-	{first: 33841, keys: 246, n: 0, parent: 106, pattern: 0},          // en-AG
-	{first: 33841, keys: 246, n: 0, parent: 106, pattern: 0},          // en-AI
-	{first: 33841, keys: 246, n: 0, parent: 105, pattern: 0},          // en-AS
-	{first: 33841, keys: 246, n: 0, parent: 107, pattern: 0},          // en-AT
-	{first: 33841, keys: 246, n: 19, parent: 106, pattern: 0},         // en-AU
-	{first: 33860, keys: 265, n: 0, parent: 106, pattern: 0},          // en-BB
-	{first: 33860, keys: 265, n: 0, parent: 107, pattern: 0},          // en-BE
-	{first: 33860, keys: 265, n: 0, parent: 105, pattern: 0},          // en-BI
-	{first: 33860, keys: 265, n: 0, parent: 106, pattern: 0},          // en-BM
-	{first: 33860, keys: 265, n: 0, parent: 106, pattern: 0},          // en-BS
-	{first: 33860, keys: 265, n: 0, parent: 106, pattern: 0},          // en-BW
-	{first: 33860, keys: 265, n: 0, parent: 106, pattern: 0},          // en-BZ
-	{first: 33860, keys: 265, n: 26, parent: 105, pattern: 0},         // en-CA
-	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},          // en-CC
-	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},          // en-CH
-	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},          // en-CK
-	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},          // en-CM
-	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},          // en-CX
-	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},          // en-CY
-	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},          // en-CZ
-	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},          // en-DE
-	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},          // en-DG
-	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},          // en-DK
-	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},          // en-DM
-	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},          // en-EE
-	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},          // en-ER
-	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},          // en-ES
-	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},          // en-FI
-	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},          // en-FJ
-	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},          // en-FK
-	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},          // en-FM
-	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},          // en-FR
-	{first: 33886, keys: 291, n: 1, parent: 106, pattern: 0},          // en-GB
-	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},          // en-GD
-	{first: 33887, keys: 292, n: 0, parent: 107, pattern: 0},          // en-GE
-	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},          // en-GG
-	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},          // en-GH
-	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},          // en-GI
-	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},          // en-GM
-	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},          // en-GS
-	{first: 33887, keys: 292, n: 0, parent: 105, pattern: 0},          // en-GU
-	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},          // en-GY
-	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},          // en-HK
-	{first: 33887, keys: 292, n: 0, parent: 107, pattern: 0},          // en-HU
-	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},          // en-ID
-	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},          // en-IE
-	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},          // en-IL
-	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},          // en-IM
-	{first: 33887, keys: 292, n: 1, parent: 106, pattern: 0},          // en-IN
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-IO
-	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},          // en-IT
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-JE
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-JM
-	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},          // en-JP
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-KE
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-KI
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-KN
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-KY
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-LC
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-LR
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-LS
-	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},          // en-LT
-	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},          // en-LV
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-MG
-	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},          // en-MH
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-MO
-	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},          // en-MP
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-MS
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-MT
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-MU
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-MV
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-MW
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-MY
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-NA
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-NF
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-NG
-	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},          // en-NL
-	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},          // en-NO
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-NR
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-NU
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-NZ
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-PG
-	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},          // en-PH
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-PK
-	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},          // en-PL
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-PN
-	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},          // en-PR
-	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},          // en-PT
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-PW
-	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},          // en-RO
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-RW
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-SB
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-SC
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-SD
-	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},          // en-SE
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-SG
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-SH
-	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},          // en-SI
-	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},          // en-SK
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-SL
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-SS
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-SX
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-SZ
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-TC
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-TK
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-TO
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-TT
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-TV
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-TZ
-	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},          // en-UA
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-UG
-	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},          // en-UM
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-VC
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-VG
-	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},          // en-VI
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-VU
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-WS
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-ZA
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-ZM
-	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},          // en-ZW
-	{first: 33888, keys: 966, dense: true, parent: 0, pattern: 0},     // eo
-	{first: 34691, keys: 987, dense: true, parent: 0, pattern: 0},     // es
-	{first: 35698, keys: 293, n: 61, parent: 230, pattern: 0},         // es-419
-	{first: 35759, keys: 354, n: 14, parent: 231, pattern: 0},         // es-AR
-	{first: 35773, keys: 368, n: 14, parent: 231, pattern: 0},         // es-BO
-	{first: 35787, keys: 382, n: 0, parent: 231, pattern: 0},          // es-BR
-	{first: 35787, keys: 382, n: 0, parent: 231, pattern: 0},          // es-BZ
-	{first: 35787, keys: 382, n: 15, parent: 231, pattern: 0},         // es-CL
-	{first: 35802, keys: 397, n: 14, parent: 231, pattern: 0},         // es-CO
-	{first: 35816, keys: 411, n: 14, parent: 231, pattern: 0},         // es-CR
-	{first: 35830, keys: 425, n: 0, parent: 231, pattern: 0},          // es-CU
-	{first: 35830, keys: 425, n: 14, parent: 231, pattern: 0},         // es-DO
-	{first: 35844, keys: 439, n: 0, parent: 230, pattern: 0},          // es-EA
-	{first: 35844, keys: 439, n: 14, parent: 231, pattern: 0},         // es-EC
-	{first: 35858, keys: 453, n: 0, parent: 230, pattern: 0},          // es-GQ
-	{first: 35858, keys: 453, n: 14, parent: 231, pattern: 0},         // es-GT
-	{first: 35872, keys: 467, n: 14, parent: 231, pattern: 0},         // es-HN
-	{first: 35886, keys: 481, n: 0, parent: 230, pattern: 0},          // es-IC
-	{first: 35886, keys: 481, n: 61, parent: 231, pattern: 0},         // es-MX
-	{first: 35947, keys: 542, n: 14, parent: 231, pattern: 0},         // es-NI
-	{first: 35961, keys: 556, n: 14, parent: 231, pattern: 0},         // es-PA
-	{first: 35975, keys: 570, n: 14, parent: 231, pattern: 0},         // es-PE
-	{first: 35989, keys: 584, n: 0, parent: 230, pattern: 0},          // es-PH
-	{first: 35989, keys: 584, n: 8, parent: 231, pattern: 0},          // es-PR
-	{first: 35997, keys: 592, n: 14, parent: 231, pattern: 0},         // es-PY
-	{first: 36011, keys: 606, n: 8, parent: 231, pattern: 0},          // es-SV
-	{first: 36019, keys: 614, n: 78, parent: 231, pattern: 0},         // es-US
-	{first: 36097, keys: 692, n: 0, parent: 231, pattern: 0},          // es-UY
-	{first: 36097, keys: 692, n: 14, parent: 231, pattern: 0},         // es-VE
-	{first: 36111, keys: 1008, dense: true, parent: 0, pattern: 0},    // et
-	{first: 37316, keys: 1029, dense: true, parent: 0, pattern: 0},    // eu
-	{first: 38352, keys: 1050, dense: true, parent: 0, pattern: 0},    // ewo
-	{first: 38619, keys: 1071, dense: true, parent: 0, pattern: 2},    // fa
-	{first: 39626, keys: 1092, dense: true, parent: 261, pattern: 2},  // fa-AF
-	{first: 39752, keys: 1113, dense: true, parent: 0, pattern: 0},    // ff
-	{first: 40019, keys: 1134, dense: true, parent: 0, pattern: 5},    // ff-Adlm
-	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},          // ff-Adlm-BF
-	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},          // ff-Adlm-CM
-	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},          // ff-Adlm-GH
-	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},          // ff-Adlm-GM
-	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},          // ff-Adlm-GW
-	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},          // ff-Adlm-LR
-	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},          // ff-Adlm-MR
-	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},          // ff-Adlm-NE
-	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},          // ff-Adlm-NG
-	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},          // ff-Adlm-SL
-	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},          // ff-Adlm-SN
-	{first: 40938, keys: 706, n: 0, parent: 263, pattern: 0},          // ff-Latn
-	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},          // ff-Latn-BF
-	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},          // ff-Latn-CM
-	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},          // ff-Latn-GH
-	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},          // ff-Latn-GM
-	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},          // ff-Latn-GN
-	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},          // ff-Latn-GW
-	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},          // ff-Latn-LR
-	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},          // ff-Latn-MR
-	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},          // ff-Latn-NE
-	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},          // ff-Latn-NG
-	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},          // ff-Latn-SL
-	{first: 40938, keys: 1155, dense: true, parent: 0, pattern: 0},    // fi
-	{first: 42210, keys: 1176, dense: true, parent: 0, pattern: 0},    // fil
-	{first: 43022, keys: 1197, dense: true, parent: 0, pattern: 0},    // fo
-	{first: 43946, keys: 706, n: 0, parent: 290, pattern: 0},          // fo-DK
-	{first: 43946, keys: 1218, dense: true, parent: 0, pattern: 0},    // fr
-	{first: 45058, keys: 706, n: 4, parent: 292, pattern: 0},          // fr-BE
-	{first: 45062, keys: 710, n: 0, parent: 292, pattern: 0},          // fr-BF
-	{first: 45062, keys: 710, n: 0, parent: 292, pattern: 0},          // fr-BI
-	{first: 45062, keys: 710, n: 0, parent: 292, pattern: 0},          // fr-BJ
-	{first: 45062, keys: 710, n: 0, parent: 292, pattern: 0},          // fr-BL
-	{first: 45062, keys: 1239, dense: true, parent: 292, pattern: 0},  // fr-CA
-	{first: 45173, keys: 710, n: 0, parent: 292, pattern: 0},          // fr-CD
-	{first: 45173, keys: 710, n: 0, parent: 292, pattern: 0},          // fr-CF
-	{first: 45173, keys: 710, n: 0, parent: 292, pattern: 0},          // fr-CG
-	{first: 45173, keys: 710, n: 3, parent: 292, pattern: 0},          // fr-CH
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-CI
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-CM
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-DJ
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-DZ
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-GA
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-GF
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-GN
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-GP
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-GQ
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-HT
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-KM
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-LU
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-MA
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-MC
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-MF
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-MG
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-ML
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-MQ
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-MR
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-MU
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-NC
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-NE
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-PF
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-PM
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-RE
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-RW
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-SC
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-SN
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-SY
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-TD
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-TG
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-TN
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-VU
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-WF
-	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0},          // fr-YT
-	{first: 45176, keys: 1260, dense: true, parent: 0, pattern: 0},    // fur
-	{first: 45715, keys: 1281, dense: true, parent: 0, pattern: 0},    // fy
-	{first: 46728, keys: 1302, dense: true, parent: 0, pattern: 0},    // ga
-	{first: 47756, keys: 713, n: 0, parent: 340, pattern: 0},          // ga-GB
-	{first: 47756, keys: 713, n: 4, parent: 0, pattern: 0},            // gaa
-	{first: 47760, keys: 1323, dense: true, parent: 0, pattern: 0},    // gd
-	{first: 49007, keys: 1344, dense: true, parent: 0, pattern: 0},    // gl
-	{first: 49822, keys: 1365, dense: true, parent: 0, pattern: 0},    // gsw
-	{first: 50674, keys: 717, n: 0, parent: 345, pattern: 0},          // gsw-FR
-	{first: 50674, keys: 717, n: 0, parent: 345, pattern: 0},          // gsw-LI
-	{first: 50674, keys: 1386, dense: true, parent: 0, pattern: 0},    // gu
-	{first: 51677, keys: 1407, dense: true, parent: 0, pattern: 0},    // guz
-	{first: 51944, keys: 717, n: 3, parent: 0, pattern: 0},            // gv
-	{first: 51947, keys: 1428, dense: true, parent: 0, pattern: 0},    // ha
-	{first: 52739, keys: 720, n: 0, parent: 351, pattern: 0},          // ha-GH
-	{first: 52739, keys: 720, n: 0, parent: 351, pattern: 0},          // ha-NE
-	{first: 52739, keys: 720, n: 57, parent: 0, pattern: 0},           // haw
-	{first: 52796, keys: 1449, dense: true, parent: 0, pattern: 0},    // he
-	{first: 53940, keys: 1470, dense: true, parent: 0, pattern: 0},    // hi
-	{first: 54946, keys: 777, n: 36, parent: 157, pattern: 0},         // hi-Latn
-	{first: 54982, keys: 1491, dense: true, parent: 0, pattern: 0},    // hr
-	{first: 56051, keys: 813, n: 0, parent: 358, pattern: 0},          // hr-BA
-	{first: 56051, keys: 1512, dense: true, parent: 0, pattern: 0},    // hsb
-	{first: 56859, keys: 1533, dense: true, parent: 0, pattern: 0},    // hu
-	{first: 57933, keys: 1554, dense: true, parent: 0, pattern: 0},    // hy
-	{first: 58810, keys: 1575, dense: true, parent: 0, pattern: 0},    // ia
-	{first: 59619, keys: 1596, dense: true, parent: 0, pattern: 0},    // id
-	{first: 60744, keys: 1617, dense: true, parent: 0, pattern: 0},    // ie
-	{first: 60936, keys: 1638, dense: true, parent: 0, pattern: 0},    // ig
-	{first: 61887, keys: 813, n: 47, parent: 0, pattern: 6},           // ii
-	{first: 61934, keys: 1659, dense: true, parent: 0, pattern: 0},    // is
-	{first: 62855, keys: 1680, dense: true, parent: 0, pattern: 0},    // it
-	{first: 64002, keys: 860, n: 0, parent: 369, pattern: 0},          // it-CH
-	{first: 64002, keys: 860, n: 0, parent: 369, pattern: 0},          // it-SM
-	{first: 64002, keys: 860, n: 0, parent: 369, pattern: 0},          // it-VA
-	{first: 64002, keys: 1701, dense: true, parent: 0, pattern: 7},    // ja
-	{first: 65168, keys: 860, n: 93, parent: 0, pattern: 0},           // jgo
-	{first: 65261, keys: 1722, dense: true, parent: 0, pattern: 0},    // jmc
-	{first: 65528, keys: 1743, dense: true, parent: 0, pattern: 0},    // jv
-	{first: 66322, keys: 1764, dense: true, parent: 0, pattern: 0},    // ka
-	{first: 67298, keys: 1785, dense: true, parent: 0, pattern: 0},    // kab
-	{first: 67565, keys: 1806, dense: true, parent: 0, pattern: 0},    // kam
-	{first: 67832, keys: 953, n: 5, parent: 0, pattern: 0},            // kbd
-	{first: 67837, keys: 958, n: 0, parent: 380, pattern: 0},          // kbd-TR
-	{first: 67837, keys: 1827, dense: true, parent: 0, pattern: 0},    // kde
-	{first: 68104, keys: 1848, dense: true, parent: 0, pattern: 0},    // kea
-	{first: 68655, keys: 958, n: 63, parent: 0, pattern: 0},           // kek
-	{first: 68718, keys: 1869, dense: true, parent: 0, pattern: 0},    // kgp
-	{first: 69706, keys: 1890, dense: true, parent: 0, pattern: 0},    // khq
-	{first: 69973, keys: 1911, dense: true, parent: 0, pattern: 0},    // ki
-	{first: 70243, keys: 1932, dense: true, parent: 0, pattern: 0},    // kk
-	{first: 71294, keys: 1953, dense: true, parent: 0, pattern: 2},    // kk-Arab
-	{first: 72238, keys: 1021, n: 0, parent: 388, pattern: 0},         // kk-Cyrl
-	{first: 72238, keys: 1021, n: 0, parent: 388, pattern: 0},         // kk-KZ
-	{first: 72238, keys: 1021, n: 4, parent: 0, pattern: 0},           // kkj
-	{first: 72242, keys: 1025, n: 2, parent: 0, pattern: 0},           // kl
-	{first: 72244, keys: 1974, dense: true, parent: 0, pattern: 0},    // kln
-	{first: 72511, keys: 1995, dense: true, parent: 0, pattern: 0},    // km
-	{first: 73350, keys: 2016, dense: true, parent: 0, pattern: 0},    // kn
-	{first: 74346, keys: 2037, dense: true, parent: 0, pattern: 8},    // ko
-	{first: 75411, keys: 1027, n: 0, parent: 397, pattern: 8},         // ko-CN
-	{first: 75411, keys: 1027, n: 1, parent: 397, pattern: 8},         // ko-KP
-	{first: 75412, keys: 2058, dense: true, parent: 0, pattern: 0},    // kok
-	{first: 76219, keys: 1028, n: 0, parent: 400, pattern: 0},         // kok-Deva
-	{first: 76219, keys: 2079, dense: true, parent: 0, pattern: 0},    // kok-Latn
-	{first: 76696, keys: 2100, dense: true, parent: 0, pattern: 0},    // ks
-	{first: 77566, keys: 1028, n: 0, parent: 403, pattern: 0},         // ks-Arab
-	{first: 77566, keys: 1028, n: 47, parent: 0, pattern: 0},          // ks-Deva
-	{first: 77613, keys: 2121, dense: true, parent: 0, pattern: 0},    // ksb
-	{first: 77879, keys: 2142, dense: true, parent: 0, pattern: 0},    // ksf
-	{first: 78146, keys: 2163, dense: true, parent: 0, pattern: 9},    // ksh
-	{first: 78852, keys: 2184, dense: true, parent: 0, pattern: 0},    // ku
-	{first: 79815, keys: 1075, n: 0, parent: 409, pattern: 0},         // ku-Latn
-	{first: 79815, keys: 1075, n: 0, parent: 410, pattern: 0},         // ku-Latn-IQ
-	{first: 79815, keys: 1075, n: 0, parent: 410, pattern: 0},         // ku-Latn-SY
-	{first: 79815, keys: 1075, n: 0, parent: 409, pattern: 0},         // ku-TR
-	{first: 79815, keys: 1075, n: 2, parent: 0, pattern: 0},           // kw
-	{first: 79817, keys: 2205, dense: true, parent: 0, pattern: 0},    // kxv
-	{first: 80198, keys: 2226, dense: true, parent: 0, pattern: 0},    // kxv-Deva
-	{first: 80579, keys: 1077, n: 0, parent: 415, pattern: 0},         // kxv-Latn
-	{first: 80579, keys: 2247, dense: true, parent: 0, pattern: 0},    // kxv-Orya
-	{first: 80956, keys: 2268, dense: true, parent: 0, pattern: 0},    // kxv-Telu
-	{first: 81336, keys: 2289, dense: true, parent: 0, pattern: 0},    // ky
-	{first: 82141, keys: 2310, dense: true, parent: 0, pattern: 0},    // lag
-	{first: 82408, keys: 2331, dense: true, parent: 0, pattern: 0},    // lb
-	{first: 83466, keys: 2352, dense: true, parent: 0, pattern: 0},    // lg
-	{first: 83733, keys: 1077, n: 44, parent: 0, pattern: 0},          // lij
-	{first: 83777, keys: 2373, dense: true, parent: 0, pattern: 0},    // lkt
-	{first: 83938, keys: 2394, dense: true, parent: 0, pattern: 0},    // lld
-	{first: 84499, keys: 1121, n: 4, parent: 0, pattern: 0},           // lmo
-	{first: 84503, keys: 2415, dense: true, parent: 0, pattern: 0},    // ln
-	{first: 84777, keys: 1125, n: 0, parent: 428, pattern: 0},         // ln-AO
-	{first: 84777, keys: 1125, n: 0, parent: 428, pattern: 0},         // ln-CF
-	{first: 84777, keys: 1125, n: 0, parent: 428, pattern: 0},         // ln-CG
-	{first: 84777, keys: 2436, dense: true, parent: 0, pattern: 0},    // lo
-	{first: 85855, keys: 2457, dense: true, parent: 0, pattern: 0},    // lrc
-	{first: 86150, keys: 1125, n: 0, parent: 433, pattern: 0},         // lrc-IQ
-	{first: 86150, keys: 2478, dense: true, parent: 0, pattern: 0},    // lt
-	{first: 87287, keys: 2499, dense: true, parent: 0, pattern: 0},    // lu
-	{first: 87552, keys: 2520, dense: true, parent: 0, pattern: 0},    // luo
-	{first: 87819, keys: 2541, dense: true, parent: 0, pattern: 0},    // luy
-	{first: 88086, keys: 2562, dense: true, parent: 0, pattern: 0},    // lv
-	{first: 89044, keys: 2583, dense: true, parent: 0, pattern: 0},    // mai
-	{first: 89824, keys: 2604, dense: true, parent: 0, pattern: 0},    // mas
-	{first: 90091, keys: 1125, n: 0, parent: 441, pattern: 0},         // mas-TZ
-	{first: 90091, keys: 2625, dense: true, parent: 0, pattern: 0},    // mer
-	{first: 90358, keys: 2646, dense: true, parent: 0, pattern: 0},    // mfe
-	{first: 90625, keys: 2667, dense: true, parent: 0, pattern: 0},    // mg
-	{first: 90892, keys: 2688, dense: true, parent: 0, pattern: 0},    // mgh
-	{first: 91072, keys: 1125, n: 7, parent: 0, pattern: 0},           // mgo
-	{first: 91079, keys: 2709, dense: true, parent: 0, pattern: 0},    // mi
-	{first: 91861, keys: 2730, dense: true, parent: 0, pattern: 0},    // mk
-	{first: 92979, keys: 2751, dense: true, parent: 0, pattern: 0},    // ml
-	{first: 93994, keys: 2772, dense: true, parent: 0, pattern: 0},    // mn
-	{first: 94915, keys: 1132, n: 65, parent: 0, pattern: 0},          // mni
-	{first: 94980, keys: 1197, n: 0, parent: 452, pattern: 0},         // mni-Beng
-	{first: 94980, keys: 2793, dense: true, parent: 0, pattern: 0},    // mr
-	{first: 95976, keys: 2814, dense: true, parent: 0, pattern: 0},    // ms
-	{first: 97025, keys: 1197, n: 0, parent: 455, pattern: 0},         // ms-BN
-	{first: 97025, keys: 1197, n: 0, parent: 455, pattern: 0},         // ms-ID
-	{first: 97025, keys: 1197, n: 0, parent: 455, pattern: 0},         // ms-SG
-	{first: 97025, keys: 2835, dense: true, parent: 0, pattern: 0},    // mt
-	{first: 97822, keys: 2856, dense: true, parent: 0, pattern: 0},    // mua
-	{first: 98088, keys: 2877, dense: true, parent: 0, pattern: 10},   // my
-	{first: 98930, keys: 2898, dense: true, parent: 0, pattern: 0},    // mzn
-	{first: 99469, keys: 2919, dense: true, parent: 0, pattern: 0},    // naq
-	{first: 99736, keys: 1197, n: 0, parent: 481, pattern: 0},         // nb
-	{first: 99736, keys: 1197, n: 0, parent: 464, pattern: 0},         // nb-SJ
-	{first: 99736, keys: 2940, dense: true, parent: 0, pattern: 0},    // nd
-	{first: 100003, keys: 1197, n: 5, parent: 0, pattern: 0},          // nds
-	{first: 100008, keys: 1202, n: 0, parent: 467, pattern: 0},        // nds-NL
-	{first: 100008, keys: 2961, dense: true, parent: 0, pattern: 0},   // ne
-	{first: 101039, keys: 1202, n: 0, parent: 469, pattern: 0},        // ne-IN
-	{first: 101039, keys: 2982, dense: true, parent: 0, pattern: 0},   // nl
-	{first: 102289, keys: 1202, n: 0, parent: 471, pattern: 0},        // nl-AW
-	{first: 102289, keys: 1202, n: 0, parent: 471, pattern: 0},        // nl-BE
-	{first: 102289, keys: 1202, n: 0, parent: 471, pattern: 0},        // nl-BQ
-	{first: 102289, keys: 1202, n: 0, parent: 471, pattern: 0},        // nl-CW
-	{first: 102289, keys: 1202, n: 0, parent: 471, pattern: 0},        // nl-SR
-	{first: 102289, keys: 1202, n: 0, parent: 471, pattern: 0},        // nl-SX
-	{first: 102289, keys: 3003, dense: true, parent: 0, pattern: 0},   // nmg
-	{first: 102555, keys: 3024, dense: true, parent: 481, pattern: 0}, // nn
-	{first: 102718, keys: 1202, n: 18, parent: 0, pattern: 0},         // nnh
-	{first: 102736, keys: 3045, dense: true, parent: 0, pattern: 0},   // no
-	{first: 103907, keys: 3066, dense: true, parent: 0, pattern: 2},   // nqo
-	{first: 104637, keys: 1220, n: 4, parent: 0, pattern: 0},          // nso
-	{first: 104641, keys: 1224, n: 95, parent: 0, pattern: 0},         // nus
-	{first: 104736, keys: 3087, dense: true, parent: 0, pattern: 0},   // nyn
-	{first: 105003, keys: 1319, n: 6, parent: 0, pattern: 0},          // oc
-	{first: 105009, keys: 1325, n: 0, parent: 486, pattern: 0},        // oc-ES
-	{first: 105009, keys: 3108, dense: true, parent: 0, pattern: 0},   // om
-	{first: 105431, keys: 1325, n: 0, parent: 488, pattern: 0},        // om-KE
-	{first: 105431, keys: 3129, dense: true, parent: 0, pattern: 0},   // or
-	{first: 106423, keys: 1325, n: 95, parent: 0, pattern: 0},         // os
-	{first: 106518, keys: 1420, n: 0, parent: 491, pattern: 0},        // os-RU
-	{first: 106518, keys: 3150, dense: true, parent: 0, pattern: 0},   // pa
-	{first: 107333, keys: 1420, n: 5, parent: 0, pattern: 0},          // pa-Arab
-	{first: 107338, keys: 1425, n: 0, parent: 493, pattern: 0},        // pa-Guru
-	{first: 107338, keys: 3171, dense: true, parent: 0, pattern: 0},   // pcm
-	{first: 108133, keys: 3192, dense: true, parent: 0, pattern: 0},   // pl
-	{first: 109245, keys: 1425, n: 11, parent: 0, pattern: 0},         // pms
-	{first: 109256, keys: 1436, n: 6, parent: 0, pattern: 0},          // prg
-	{first: 109262, keys: 3213, dense: true, parent: 0, pattern: 0},   // ps
-	{first: 110062, keys: 1442, n: 9, parent: 500, pattern: 0},        // ps-PK
-	{first: 110071, keys: 3234, dense: true, parent: 0, pattern: 0},   // pt
-	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0},        // pt-AO
-	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0},        // pt-CH
-	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0},        // pt-CV
-	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0},        // pt-GQ
-	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0},        // pt-GW
-	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0},        // pt-LU
-	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0},        // pt-MO
-	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0},        // pt-MZ
-	{first: 111106, keys: 3255, dense: true, parent: 502, pattern: 0}, // pt-PT
-	{first: 111299, keys: 1451, n: 0, parent: 511, pattern: 0},        // pt-ST
-	{first: 111299, keys: 1451, n: 0, parent: 511, pattern: 0},        // pt-TL
-	{first: 111299, keys: 3276, dense: true, parent: 0, pattern: 0},   // qu
-	{first: 112087, keys: 1451, n: 0, parent: 514, pattern: 0},        // qu-BO
-	{first: 112087, keys: 1451, n: 0, parent: 514, pattern: 0},        // qu-EC
-	{first: 112087, keys: 1451, n: 5, parent: 0, pattern: 0},          // quc
-	{first: 112092, keys: 1456, n: 5, parent: 0, pattern: 0},          // raj
-	{first: 112097, keys: 3297, dense: true, parent: 0, pattern: 0},   // rm
-	{first: 113063, keys: 3318, dense: true, parent: 0, pattern: 0},   // rn
-	{first: 113330, keys: 3339, dense: true, parent: 0, pattern: 0},   // ro
-	{first: 114481, keys: 1461, n: 3, parent: 521, pattern: 0},        // ro-MD
-	{first: 114484, keys: 3360, dense: true, parent: 0, pattern: 0},   // rof
-	{first: 114751, keys: 3381, dense: true, parent: 0, pattern: 0},   // ru
-	{first: 115803, keys: 1464, n: 0, parent: 524, pattern: 0},        // ru-BY
-	{first: 115803, keys: 1464, n: 0, parent: 524, pattern: 0},        // ru-KG
-	{first: 115803, keys: 1464, n: 0, parent: 524, pattern: 0},        // ru-KZ
-	{first: 115803, keys: 1464, n: 0, parent: 524, pattern: 0},        // ru-MD
-	{first: 115803, keys: 1464, n: 10, parent: 524, pattern: 0},       // ru-UA
-	{first: 115813, keys: 3402, dense: true, parent: 0, pattern: 0},   // rw
-	{first: 115920, keys: 3423, dense: true, parent: 0, pattern: 0},   // rwk
-	{first: 116187, keys: 1474, n: 49, parent: 0, pattern: 0},         // sa
-	{first: 116236, keys: 1523, n: 92, parent: 0, pattern: 0},         // sah
-	{first: 116328, keys: 3444, dense: true, parent: 0, pattern: 0},   // saq
-	{first: 116595, keys: 1615, n: 67, parent: 0, pattern: 0},         // sat
-	{first: 116662, keys: 1682, n: 0, parent: 535, pattern: 0},        // sat-Olck
-	{first: 116662, keys: 3465, dense: true, parent: 0, pattern: 0},   // sbp
-	{first: 116929, keys: 3486, dense: true, parent: 0, pattern: 0},   // sc
-	{first: 117991, keys: 3507, dense: true, parent: 0, pattern: 0},   // scn
-	{first: 118617, keys: 3528, dense: true, parent: 0, pattern: 0},   // sd
-	{first: 119427, keys: 1682, n: 0, parent: 540, pattern: 0},        // sd-Arab
-	{first: 119427, keys: 1682, n: 46, parent: 0, pattern: 0},         // sd-Deva
-	{first: 119473, keys: 3549, dense: true, parent: 0, pattern: 0},   // se
-	{first: 119881, keys: 1728, n: 55, parent: 543, pattern: 0},       // se-FI
-	{first: 119936, keys: 1783, n: 0, parent: 543, pattern: 0},        // se-SE
-	{first: 119936, keys: 3570, dense: true, parent: 0, pattern: 0},   // seh
-	{first: 120202, keys: 3591, dense: true, parent: 0, pattern: 0},   // ses
-	{first: 120469, keys: 3612, dense: true, parent: 0, pattern: 0},   // sg
-	{first: 120736, keys: 3633, dense: true, parent: 0, pattern: 0},   // shi
-	{first: 121003, keys: 3654, dense: true, parent: 0, pattern: 0},   // shi-Latn
-	{first: 121270, keys: 1783, n: 0, parent: 549, pattern: 0},        // shi-Tfng
-	{first: 121270, keys: 3675, dense: true, parent: 0, pattern: 11},  // shn
-	{first: 122166, keys: 1783, n: 0, parent: 552, pattern: 11},       // shn-TH
-	{first: 122166, keys: 3696, dense: true, parent: 0, pattern: 0},   // si
-	{first: 122982, keys: 3717, dense: true, parent: 0, pattern: 0},   // sk
-	{first: 123916, keys: 3738, dense: true, parent: 0, pattern: 0},   // sl
-	{first: 124919, keys: 3759, dense: true, parent: 0, pattern: 0},   // smn
-	{first: 125563, keys: 3780, dense: true, parent: 0, pattern: 0},   // sn
-	{first: 125829, keys: 3801, dense: true, parent: 0, pattern: 0},   // so
-	{first: 126784, keys: 1783, n: 0, parent: 559, pattern: 0},        // so-DJ
-	{first: 126784, keys: 1783, n: 0, parent: 559, pattern: 0},        // so-ET
-	{first: 126784, keys: 1783, n: 0, parent: 559, pattern: 0},        // so-KE
-	{first: 126784, keys: 3822, dense: true, parent: 0, pattern: 0},   // sq
-	{first: 127715, keys: 1783, n: 0, parent: 563, pattern: 0},        // sq-MK
-	{first: 127715, keys: 1783, n: 0, parent: 563, pattern: 0},        // sq-XK
-	{first: 127715, keys: 3843, dense: true, parent: 0, pattern: 0},   // sr
-	{first: 128728, keys: 1783, n: 0, parent: 566, pattern: 0},        // sr-Cyrl
-	{first: 128728, keys: 1783, n: 53, parent: 567, pattern: 0},       // sr-Cyrl-BA
-	{first: 128781, keys: 1836, n: 24, parent: 567, pattern: 0},       // sr-Cyrl-ME
-	{first: 128805, keys: 1860, n: 23, parent: 567, pattern: 0},       // sr-Cyrl-XK
-	{first: 128828, keys: 3864, dense: true, parent: 0, pattern: 0},   // sr-Latn
-	{first: 129841, keys: 1883, n: 53, parent: 571, pattern: 0},       // sr-Latn-BA
-	{first: 129894, keys: 1936, n: 24, parent: 571, pattern: 0},       // sr-Latn-ME
-	{first: 129918, keys: 1960, n: 23, parent: 571, pattern: 0},       // sr-Latn-XK
-	{first: 129941, keys: 1983, n: 6, parent: 0, pattern: 0},          // st
-	{first: 129947, keys: 1989, n: 0, parent: 575, pattern: 0},        // st-LS
-	{first: 129947, keys: 1989, n: 45, parent: 0, pattern: 0},         // su
-	{first: 129992, keys: 2034, n: 0, parent: 577, pattern: 0},        // su-Latn
-	{first: 129992, keys: 2034, n: 5, parent: 0, pattern: 0},          // suz-Sunu
-	{first: 129997, keys: 3885, dense: true, parent: 0, pattern: 0},   // sv
-	{first: 131239, keys: 2039, n: 0, parent: 580, pattern: 0},        // sv-AX
-	{first: 131239, keys: 2039, n: 0, parent: 580, pattern: 0},        // sv-FI
-	{first: 131239, keys: 3906, dense: true, parent: 0, pattern: 0},   // sw
-	{first: 132075, keys: 2039, n: 48, parent: 583, pattern: 0},       // sw-CD
-	{first: 132123, keys: 3927, dense: true, parent: 583, pattern: 0}, // sw-KE
-	{first: 132349, keys: 2087, n: 0, parent: 583, pattern: 0},        // sw-UG
-	{first: 132349, keys: 3948, dense: true, parent: 0, pattern: 2},   // syr
-	{first: 132720, keys: 2087, n: 0, parent: 587, pattern: 2},        // syr-SY
-	{first: 132720, keys: 2087, n: 4, parent: 0, pattern: 0},          // szl
-	{first: 132724, keys: 3969, dense: true, parent: 0, pattern: 0},   // ta
-	{first: 133727, keys: 2091, n: 0, parent: 590, pattern: 0},        // ta-LK
-	{first: 133727, keys: 2091, n: 0, parent: 590, pattern: 0},        // ta-MY
-	{first: 133727, keys: 2091, n: 0, parent: 590, pattern: 0},        // ta-SG
-	{first: 133727, keys: 3990, dense: true, parent: 0, pattern: 0},   // te
-	{first: 134730, keys: 4011, dense: true, parent: 0, pattern: 0},   // teo
-	{first: 134997, keys: 2091, n: 0, parent: 595, pattern: 0},        // teo-KE
-	{first: 134997, keys: 4032, dense: true, parent: 0, pattern: 0},   // tg
-	{first: 135637, keys: 4053, dense: true, parent: 0, pattern: 0},   // th
-	{first: 136813, keys: 4074, dense: true, parent: 0, pattern: 1},   // ti
-	{first: 137643, keys: 2091, n: 0, parent: 599, pattern: 1},        // ti-ER
-	{first: 137643, keys: 4095, dense: true, parent: 0, pattern: 0},   // tk
-	{first: 138440, keys: 2091, n: 5, parent: 0, pattern: 0},          // tn
-	{first: 138445, keys: 2096, n: 0, parent: 602, pattern: 0},        // tn-BW
-	{first: 138445, keys: 4116, dense: true, parent: 0, pattern: 0},   // to
-	{first: 139541, keys: 4137, dense: true, parent: 0, pattern: 0},   // tok
-	{first: 139732, keys: 4158, dense: true, parent: 0, pattern: 0},   // tr
-	{first: 140877, keys: 2096, n: 0, parent: 606, pattern: 0},        // tr-CY
-	{first: 140877, keys: 4179, dense: true, parent: 0, pattern: 0},   // tt
-	{first: 141340, keys: 4200, dense: true, parent: 0, pattern: 0},   // twq
-	{first: 141607, keys: 4221, dense: true, parent: 0, pattern: 0},   // tyv
-	{first: 141808, keys: 4242, dense: true, parent: 0, pattern: 0},   // tzm
-	{first: 142075, keys: 4263, dense: true, parent: 0, pattern: 2},   // ug
-	{first: 143065, keys: 4284, dense: true, parent: 0, pattern: 0},   // uk
-	{first: 144110, keys: 4305, dense: true, parent: 0, pattern: 12},  // ur
-	{first: 144925, keys: 2096, n: 35, parent: 614, pattern: 12},      // ur-IN
-	{first: 144960, keys: 4326, dense: true, parent: 0, pattern: 0},   // uz
-	{first: 145769, keys: 2131, n: 5, parent: 0, pattern: 0},          // uz-Arab
-	{first: 145774, keys: 4347, dense: true, parent: 0, pattern: 0},   // uz-Cyrl
-	{first: 146401, keys: 2136, n: 0, parent: 616, pattern: 0},        // uz-Latn
-	{first: 146401, keys: 4368, dense: true, parent: 0, pattern: 0},   // vai
-	{first: 146699, keys: 4389, dense: true, parent: 0, pattern: 0},   // vai-Latn
-	{first: 146965, keys: 2136, n: 0, parent: 620, pattern: 0},        // vai-Vaii
-	{first: 146965, keys: 4410, dense: true, parent: 0, pattern: 0},   // vec
-	{first: 147933, keys: 4431, dense: true, parent: 0, pattern: 0},   // vi
-	{first: 149030, keys: 2136, n: 4, parent: 0, pattern: 0},          // vmw
-	{first: 149034, keys: 4452, dense: true, parent: 0, pattern: 0},   // vun
-	{first: 149301, keys: 4473, dense: true, parent: 0, pattern: 0},   // wae
-	{first: 149759, keys: 4494, dense: true, parent: 0, pattern: 0},   // wo
-	{first: 150229, keys: 4515, dense: true, parent: 0, pattern: 0},   // xh
-	{first: 150766, keys: 4536, dense: true, parent: 0, pattern: 0},   // xnr
-	{first: 151592, keys: 4557, dense: true, parent: 0, pattern: 0},   // xog
-	{first: 151858, keys: 4578, dense: true, parent: 0, pattern: 0},   // yav
-	{first: 152124, keys: 4599, dense: true, parent: 0, pattern: 0},   // yi
-	{first: 152497, keys: 4620, dense: true, parent: 0, pattern: 0},   // yo
-	{first: 153304, keys: 4641, dense: true, parent: 634, pattern: 0}, // yo-BJ
-	{first: 153499, keys: 4662, dense: true, parent: 0, pattern: 0},   // yrl
-	{first: 154487, keys: 2140, n: 33, parent: 636, pattern: 0},       // yrl-CO
-	{first: 154520, keys: 2173, n: 33, parent: 636, pattern: 0},       // yrl-VE
-	{first: 154553, keys: 4683, dense: true, parent: 0, pattern: 13},  // yue
-	{first: 155708, keys: 4704, dense: true, parent: 0, pattern: 13},  // yue-Hans
-	{first: 156863, keys: 2206, n: 0, parent: 639, pattern: 13},       // yue-Hant
-	{first: 156863, keys: 2206, n: 0, parent: 641, pattern: 13},       // yue-Hant-CN
-	{first: 156863, keys: 2206, n: 0, parent: 641, pattern: 13},       // yue-Hant-MO
-	{first: 156863, keys: 2206, n: 4, parent: 0, pattern: 0},          // za
-	{first: 156867, keys: 4725, dense: true, parent: 0, pattern: 0},   // zgh
-	{first: 157137, keys: 4746, dense: true, parent: 0, pattern: 6},   // zh
-	{first: 158318, keys: 2210, n: 0, parent: 646, pattern: 6},        // zh-Hans
-	{first: 158318, keys: 2210, n: 0, parent: 647, pattern: 6},        // zh-Hans-HK
-	{first: 158318, keys: 2210, n: 0, parent: 647, pattern: 6},        // zh-Hans-MO
-	{first: 158318, keys: 2210, n: 0, parent: 647, pattern: 6},        // zh-Hans-MY
-	{first: 158318, keys: 2210, n: 0, parent: 647, pattern: 6},        // zh-Hans-SG
-	{first: 158318, keys: 4767, dense: true, parent: 0, pattern: 6},   // zh-Hant
-	{first: 159507, keys: 4788, dense: true, parent: 652, pattern: 6}, // zh-Hant-HK
-	{first: 159678, keys: 2210, n: 0, parent: 653, pattern: 6},        // zh-Hant-MO
-	{first: 159678, keys: 2210, n: 0, parent: 652, pattern: 6},        // zh-Hant-MY
-	{first: 159678, keys: 4809, dense: true, parent: 0, pattern: 0},   // zu
+	{first: 0, keys: 0, n: 0, parent: 0, pattern: 0},                                      // und
+	{first: 0, keys: 0, n: 10, parent: 0, pattern: 0},                                     // ady
+	{first: 10, keys: 10, n: 0, parent: 1, pattern: 0},                                    // ady-JO
+	{first: 10, keys: 10, n: 0, parent: 1, pattern: 0},                                    // ady-TR
+	{first: 10, keys: 0, dense: true, parent: 0, pattern: 0},                              // af
+	{first: 816, keys: 10, n: 0, parent: 4, pattern: 0},                                   // af-NA
+	{first: 816, keys: 21, dense: true, parent: 0, pattern: 0},                            // agq
+	{first: 1083, keys: 42, dense: true, parent: 0, pattern: 0},                           // ak
+	{first: 1615, keys: 63, dense: true, parent: 0, pattern: 1},                           // am
+	{first: 2502, keys: 84, dense: true, parent: 0, pattern: 2},                           // ar
+	{first: 3503, keys: 10, n: 0, parent: 9, pattern: 2},                                  // ar-AE
+	{first: 3503, keys: 10, n: 0, parent: 9, pattern: 2},                                  // ar-BH
+	{first: 3503, keys: 10, n: 0, parent: 9, pattern: 2},                                  // ar-DJ
+	{first: 3503, keys: 10, n: 0, parent: 9, pattern: 2},                                  // ar-DZ
+	{first: 3503, keys: 10, n: 1, parent: 9, pattern: 2},                                  // ar-EG
+	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},                                  // ar-EH
+	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},                                  // ar-ER
+	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},                                  // ar-IL
+	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},                                  // ar-IQ
+	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},                                  // ar-JO
+	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},                                  // ar-KM
+	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},                                  // ar-KW
+	{first: 3504, keys: 11, n: 0, parent: 9, pattern: 2},                                  // ar-LB
+	{first: 3504, keys: 11, n: 11, parent: 9, pattern: 2},                                 // ar-LY
+	{first: 3515, keys: 22, n: 0, parent: 9, pattern: 2},                                  // ar-MA
+	{first: 3515, keys: 22, n: 0, parent: 9, pattern: 2},                                  // ar-MR
+	{first: 3515, keys: 22, n: 0, parent: 9, pattern: 2},                                  // ar-OM
+	{first: 3515, keys: 22, n: 0, parent: 9, pattern: 2},                                  // ar-PS
+	{first: 3515, keys: 22, n: 0, parent: 9, pattern: 2},                                  // ar-QA
+	{first: 3515, keys: 22, n: 15, parent: 9, pattern: 2},                                 // ar-SA
+	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},                                  // ar-SD
+	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},                                  // ar-SO
+	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},                                  // ar-SS
+	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},                                  // ar-SY
+	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},                                  // ar-TD
+	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},                                  // ar-TN
+	{first: 3530, keys: 37, n: 0, parent: 9, pattern: 2},                                  // ar-YE
+	{first: 3530, keys: 105, dense: true, parent: 0, pattern: 0},                          // as
+	{first: 4335, keys: 126, dense: true, parent: 0, pattern: 0},                          // asa
+	{first: 4600, keys: 147, dense: true, parent: 0, pattern: 0},                          // ast
+	{first: 5726, keys: 168, dense: true, parent: 0, pattern: 0, rules: title.Turkic},     // az
+	{first: 6712, keys: 189, dense: true, parent: 0, pattern: 0, rules: title.Turkic},     // az-Cyrl
+	{first: 7384, keys: 37, n: 0, parent: 40, pattern: 0, rules: title.Turkic},            // az-Latn
+	{first: 7384, keys: 210, dense: true, parent: 0, pattern: 0},                          // ba
+	{first: 8256, keys: 231, dense: true, parent: 0, pattern: 0},                          // bal-Latn
+	{first: 9184, keys: 252, dense: true, parent: 0, pattern: 0},                          // bas
+	{first: 9448, keys: 273, dense: true, parent: 0, pattern: 0},                          // be
+	{first: 10278, keys: 37, n: 0, parent: 46, pattern: 0},                                // be-tarask
+	{first: 10278, keys: 37, n: 46, parent: 0, pattern: 0},                                // bem
+	{first: 10324, keys: 294, dense: true, parent: 0, pattern: 0},                         // bez
+	{first: 10591, keys: 315, dense: true, parent: 0, pattern: 0},                         // bg
+	{first: 11583, keys: 83, n: 5, parent: 0, pattern: 0},                                 // bgc
+	{first: 11588, keys: 88, n: 5, parent: 0, pattern: 0},                                 // bho
+	{first: 11593, keys: 336, dense: true, parent: 0, pattern: 0},                         // blo
+	{first: 12301, keys: 357, dense: true, parent: 0, pattern: 0},                         // bm
+	{first: 12568, keys: 378, dense: true, parent: 0, pattern: 0},                         // bn
+	{first: 13561, keys: 93, n: 4, parent: 55, pattern: 0},                                // bn-IN
+	{first: 13565, keys: 97, n: 28, parent: 0, pattern: 0},                                // bo
+	{first: 13593, keys: 125, n: 1, parent: 57, pattern: 0},                               // bo-IN
+	{first: 13594, keys: 399, dense: true, parent: 0, pattern: 0},                         // br
+	{first: 14670, keys: 420, dense: true, parent: 0, pattern: 3},                         // brx
+	{first: 15653, keys: 441, dense: true, parent: 0, pattern: 0},                         // bs
+	{first: 16813, keys: 462, dense: true, parent: 0, pattern: 0},                         // bs-Cyrl
+	{first: 17879, keys: 126, n: 0, parent: 61, pattern: 0},                               // bs-Latn
+	{first: 17879, keys: 126, n: 4, parent: 0, pattern: 0},                                // bua
+	{first: 17883, keys: 483, dense: true, parent: 0, pattern: 0},                         // ca
+	{first: 19013, keys: 130, n: 0, parent: 65, pattern: 0},                               // ca-AD
+	{first: 19013, keys: 130, n: 0, parent: 65, pattern: 0},                               // ca-ES-valencia
+	{first: 19013, keys: 130, n: 0, parent: 65, pattern: 0},                               // ca-FR
+	{first: 19013, keys: 130, n: 0, parent: 65, pattern: 0},                               // ca-IT
+	{first: 19013, keys: 504, dense: true, parent: 0, pattern: 0},                         // ccp
+	{first: 19948, keys: 130, n: 0, parent: 70, pattern: 0},                               // ccp-IN
+	{first: 19948, keys: 525, dense: true, parent: 0, pattern: 0},                         // ce
+	{first: 20675, keys: 546, dense: true, parent: 0, pattern: 0},                         // ceb
+	{first: 21012, keys: 567, dense: true, parent: 0, pattern: 0},                         // cgg
+	{first: 21278, keys: 588, dense: true, parent: 0, pattern: 0},                         // chr
+	{first: 22085, keys: 609, dense: true, parent: 0, pattern: 2},                         // ckb
+	{first: 22808, keys: 130, n: 0, parent: 76, pattern: 2},                               // ckb-IR
+	{first: 22808, keys: 630, dense: true, parent: 0, pattern: 0},                         // cop
+	{first: 23345, keys: 651, dense: true, parent: 0, pattern: 0, casing: 0x3},            // cs
+	{first: 24459, keys: 130, n: 26, parent: 0, pattern: 0},                               // csw
+	{first: 24485, keys: 672, dense: true, parent: 0, pattern: 0},                         // cv
+	{first: 25475, keys: 693, dense: true, parent: 0, pattern: 0},                         // cy
+	{first: 26425, keys: 714, dense: true, parent: 0, pattern: 0, casing: 0x1},            // da
+	{first: 27512, keys: 156, n: 0, parent: 83, pattern: 0, casing: 0x1},                  // da-GL
+	{first: 27512, keys: 735, dense: true, parent: 0, pattern: 0},                         // dav
+	{first: 27779, keys: 756, dense: true, parent: 0, pattern: 0},                         // de
+	{first: 28912, keys: 156, n: 13, parent: 86, pattern: 0},                              // de-AT
+	{first: 28925, keys: 169, n: 0, parent: 86, pattern: 0},                               // de-BE
+	{first: 28925, keys: 169, n: 16, parent: 86, pattern: 0},                              // de-CH
+	{first: 28941, keys: 185, n: 0, parent: 86, pattern: 0},                               // de-IT
+	{first: 28941, keys: 185, n: 0, parent: 86, pattern: 0},                               // de-LI
+	{first: 28941, keys: 185, n: 0, parent: 86, pattern: 0},                               // de-LU
+	{first: 28941, keys: 777, dense: true, parent: 0, pattern: 0},                         // dje
+	{first: 29207, keys: 185, n: 46, parent: 0, pattern: 0},                               // doi
+	{first: 29253, keys: 798, dense: true, parent: 0, pattern: 0},                         // dsb
+	{first: 30061, keys: 231, n: 2, parent: 0, pattern: 0},                                // dua
+	{first: 30063, keys: 819, dense: true, parent: 0, pattern: 0},                         // dyo
+	{first: 30216, keys: 840, dense: true, parent: 0, pattern: 4},                         // dz
+	{first: 30679, keys: 861, dense: true, parent: 0, pattern: 0},                         // ebu
+	{first: 30946, keys: 882, dense: true, parent: 0, pattern: 0},                         // ee
+	{first: 31439, keys: 233, n: 0, parent: 100, pattern: 0},                              // ee-TG
+	{first: 31439, keys: 903, dense: true, parent: 0, pattern: 0},                         // el
+	{first: 32472, keys: 233, n: 0, parent: 102, pattern: 0},                              // el-CY
+	{first: 32472, keys: 924, dense: true, parent: 102, pattern: 0},                       // el-polyton
+	{first: 32599, keys: 945, dense: true, parent: 0, pattern: 0},                         // en
+	{first: 33828, keys: 233, n: 13, parent: 105, pattern: 0},                             // en-001
+	{first: 33841, keys: 246, n: 0, parent: 106, pattern: 0},                              // en-150
+	{first: 33841, keys: 246, n: 0, parent: 105, pattern: 0},                              // en-AE
+	{first: 33841, keys: 246, n: 0, parent: 106, pattern: 0},                              // en-AG
+	{first: 33841, keys: 246, n: 0, parent: 106, pattern: 0},                              // en-AI
+	{first: 33841, keys: 246, n: 0, parent: 105, pattern: 0},                              // en-AS
+	{first: 33841, keys: 246, n: 0, parent: 107, pattern: 0},                              // en-AT
+	{first: 33841, keys: 246, n: 19, parent: 106, pattern: 0},                             // en-AU
+	{first: 33860, keys: 265, n: 0, parent: 106, pattern: 0},                              // en-BB
+	{first: 33860, keys: 265, n: 0, parent: 107, pattern: 0},                              // en-BE
+	{first: 33860, keys: 265, n: 0, parent: 105, pattern: 0},                              // en-BI
+	{first: 33860, keys: 265, n: 0, parent: 106, pattern: 0},                              // en-BM
+	{first: 33860, keys: 265, n: 0, parent: 106, pattern: 0},                              // en-BS
+	{first: 33860, keys: 265, n: 0, parent: 106, pattern: 0},                              // en-BW
+	{first: 33860, keys: 265, n: 0, parent: 106, pattern: 0},                              // en-BZ
+	{first: 33860, keys: 265, n: 26, parent: 105, pattern: 0},                             // en-CA
+	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},                              // en-CC
+	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},                              // en-CH
+	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},                              // en-CK
+	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},                              // en-CM
+	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},                              // en-CX
+	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},                              // en-CY
+	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},                              // en-CZ
+	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},                              // en-DE
+	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},                              // en-DG
+	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},                              // en-DK
+	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},                              // en-DM
+	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},                              // en-EE
+	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},                              // en-ER
+	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},                              // en-ES
+	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},                              // en-FI
+	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},                              // en-FJ
+	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},                              // en-FK
+	{first: 33886, keys: 291, n: 0, parent: 106, pattern: 0},                              // en-FM
+	{first: 33886, keys: 291, n: 0, parent: 107, pattern: 0},                              // en-FR
+	{first: 33886, keys: 291, n: 1, parent: 106, pattern: 0},                              // en-GB
+	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},                              // en-GD
+	{first: 33887, keys: 292, n: 0, parent: 107, pattern: 0},                              // en-GE
+	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},                              // en-GG
+	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},                              // en-GH
+	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},                              // en-GI
+	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},                              // en-GM
+	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},                              // en-GS
+	{first: 33887, keys: 292, n: 0, parent: 105, pattern: 0},                              // en-GU
+	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},                              // en-GY
+	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},                              // en-HK
+	{first: 33887, keys: 292, n: 0, parent: 107, pattern: 0},                              // en-HU
+	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},                              // en-ID
+	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},                              // en-IE
+	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},                              // en-IL
+	{first: 33887, keys: 292, n: 0, parent: 106, pattern: 0},                              // en-IM
+	{first: 33887, keys: 292, n: 1, parent: 106, pattern: 0},                              // en-IN
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-IO
+	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},                              // en-IT
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-JE
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-JM
+	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},                              // en-JP
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-KE
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-KI
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-KN
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-KY
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-LC
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-LR
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-LS
+	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},                              // en-LT
+	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},                              // en-LV
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-MG
+	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},                              // en-MH
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-MO
+	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},                              // en-MP
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-MS
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-MT
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-MU
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-MV
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-MW
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-MY
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-NA
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-NF
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-NG
+	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},                              // en-NL
+	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},                              // en-NO
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-NR
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-NU
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-NZ
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-PG
+	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},                              // en-PH
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-PK
+	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},                              // en-PL
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-PN
+	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},                              // en-PR
+	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},                              // en-PT
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-PW
+	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},                              // en-RO
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-RW
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-SB
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-SC
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-SD
+	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},                              // en-SE
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-SG
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-SH
+	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},                              // en-SI
+	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},                              // en-SK
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-SL
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-SS
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-SX
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-SZ
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-TC
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-TK
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-TO
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-TT
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-TV
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-TZ
+	{first: 33888, keys: 293, n: 0, parent: 107, pattern: 0},                              // en-UA
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-UG
+	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},                              // en-UM
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-VC
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-VG
+	{first: 33888, keys: 293, n: 0, parent: 105, pattern: 0},                              // en-VI
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-VU
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-WS
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-ZA
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-ZM
+	{first: 33888, keys: 293, n: 0, parent: 106, pattern: 0},                              // en-ZW
+	{first: 33888, keys: 966, dense: true, parent: 0, pattern: 0},                         // eo
+	{first: 34691, keys: 987, dense: true, parent: 0, pattern: 0, casing: 0x3},            // es
+	{first: 35698, keys: 293, n: 61, parent: 230, pattern: 0, casing: 0x3},                // es-419
+	{first: 35759, keys: 354, n: 14, parent: 231, pattern: 0, casing: 0x3},                // es-AR
+	{first: 35773, keys: 368, n: 14, parent: 231, pattern: 0, casing: 0x3},                // es-BO
+	{first: 35787, keys: 382, n: 0, parent: 231, pattern: 0, casing: 0x3},                 // es-BR
+	{first: 35787, keys: 382, n: 0, parent: 231, pattern: 0, casing: 0x3},                 // es-BZ
+	{first: 35787, keys: 382, n: 15, parent: 231, pattern: 0, casing: 0x3},                // es-CL
+	{first: 35802, keys: 397, n: 14, parent: 231, pattern: 0, casing: 0x3},                // es-CO
+	{first: 35816, keys: 411, n: 14, parent: 231, pattern: 0, casing: 0x3},                // es-CR
+	{first: 35830, keys: 425, n: 0, parent: 231, pattern: 0, casing: 0x3},                 // es-CU
+	{first: 35830, keys: 425, n: 14, parent: 231, pattern: 0, casing: 0x3},                // es-DO
+	{first: 35844, keys: 439, n: 0, parent: 230, pattern: 0, casing: 0x3},                 // es-EA
+	{first: 35844, keys: 439, n: 14, parent: 231, pattern: 0, casing: 0x3},                // es-EC
+	{first: 35858, keys: 453, n: 0, parent: 230, pattern: 0, casing: 0x3},                 // es-GQ
+	{first: 35858, keys: 453, n: 14, parent: 231, pattern: 0, casing: 0x3},                // es-GT
+	{first: 35872, keys: 467, n: 14, parent: 231, pattern: 0, casing: 0x3},                // es-HN
+	{first: 35886, keys: 481, n: 0, parent: 230, pattern: 0, casing: 0x3},                 // es-IC
+	{first: 35886, keys: 481, n: 61, parent: 231, pattern: 0, casing: 0x3},                // es-MX
+	{first: 35947, keys: 542, n: 14, parent: 231, pattern: 0, casing: 0x3},                // es-NI
+	{first: 35961, keys: 556, n: 14, parent: 231, pattern: 0, casing: 0x3},                // es-PA
+	{first: 35975, keys: 570, n: 14, parent: 231, pattern: 0, casing: 0x3},                // es-PE
+	{first: 35989, keys: 584, n: 0, parent: 230, pattern: 0, casing: 0x3},                 // es-PH
+	{first: 35989, keys: 584, n: 8, parent: 231, pattern: 0, casing: 0x3},                 // es-PR
+	{first: 35997, keys: 592, n: 14, parent: 231, pattern: 0, casing: 0x3},                // es-PY
+	{first: 36011, keys: 606, n: 8, parent: 231, pattern: 0, casing: 0x3},                 // es-SV
+	{first: 36019, keys: 614, n: 78, parent: 231, pattern: 0, casing: 0x3},                // es-US
+	{first: 36097, keys: 692, n: 0, parent: 231, pattern: 0, casing: 0x3},                 // es-UY
+	{first: 36097, keys: 692, n: 14, parent: 231, pattern: 0, casing: 0x3},                // es-VE
+	{first: 36111, keys: 1008, dense: true, parent: 0, pattern: 0},                        // et
+	{first: 37316, keys: 1029, dense: true, parent: 0, pattern: 0},                        // eu
+	{first: 38352, keys: 1050, dense: true, parent: 0, pattern: 0},                        // ewo
+	{first: 38619, keys: 1071, dense: true, parent: 0, pattern: 2},                        // fa
+	{first: 39626, keys: 1092, dense: true, parent: 261, pattern: 2},                      // fa-AF
+	{first: 39752, keys: 1113, dense: true, parent: 0, pattern: 0},                        // ff
+	{first: 40019, keys: 1134, dense: true, parent: 0, pattern: 5},                        // ff-Adlm
+	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},                              // ff-Adlm-BF
+	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},                              // ff-Adlm-CM
+	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},                              // ff-Adlm-GH
+	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},                              // ff-Adlm-GM
+	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},                              // ff-Adlm-GW
+	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},                              // ff-Adlm-LR
+	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},                              // ff-Adlm-MR
+	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},                              // ff-Adlm-NE
+	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},                              // ff-Adlm-NG
+	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},                              // ff-Adlm-SL
+	{first: 40938, keys: 706, n: 0, parent: 264, pattern: 5},                              // ff-Adlm-SN
+	{first: 40938, keys: 706, n: 0, parent: 263, pattern: 0},                              // ff-Latn
+	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},                              // ff-Latn-BF
+	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},                              // ff-Latn-CM
+	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},                              // ff-Latn-GH
+	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},                              // ff-Latn-GM
+	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},                              // ff-Latn-GN
+	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},                              // ff-Latn-GW
+	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},                              // ff-Latn-LR
+	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},                              // ff-Latn-MR
+	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},                              // ff-Latn-NE
+	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},                              // ff-Latn-NG
+	{first: 40938, keys: 706, n: 0, parent: 276, pattern: 0},                              // ff-Latn-SL
+	{first: 40938, keys: 1155, dense: true, parent: 0, pattern: 0, casing: 0x1},           // fi
+	{first: 42210, keys: 1176, dense: true, parent: 0, pattern: 0},                        // fil
+	{first: 43022, keys: 1197, dense: true, parent: 0, pattern: 0},                        // fo
+	{first: 43946, keys: 706, n: 0, parent: 290, pattern: 0},                              // fo-DK
+	{first: 43946, keys: 1218, dense: true, parent: 0, pattern: 0, casing: 0x1},           // fr
+	{first: 45058, keys: 706, n: 4, parent: 292, pattern: 0, casing: 0x1},                 // fr-BE
+	{first: 45062, keys: 710, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-BF
+	{first: 45062, keys: 710, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-BI
+	{first: 45062, keys: 710, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-BJ
+	{first: 45062, keys: 710, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-BL
+	{first: 45062, keys: 1239, dense: true, parent: 292, pattern: 0, casing: 0x1},         // fr-CA
+	{first: 45173, keys: 710, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-CD
+	{first: 45173, keys: 710, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-CF
+	{first: 45173, keys: 710, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-CG
+	{first: 45173, keys: 710, n: 3, parent: 292, pattern: 0, casing: 0x1},                 // fr-CH
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-CI
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-CM
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-DJ
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-DZ
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-GA
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-GF
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-GN
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-GP
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-GQ
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-HT
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-KM
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-LU
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-MA
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-MC
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-MF
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-MG
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-ML
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-MQ
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-MR
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-MU
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-NC
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-NE
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-PF
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-PM
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-RE
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-RW
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-SC
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-SN
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-SY
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-TD
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-TG
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-TN
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-VU
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-WF
+	{first: 45176, keys: 713, n: 0, parent: 292, pattern: 0, casing: 0x1},                 // fr-YT
+	{first: 45176, keys: 1260, dense: true, parent: 0, pattern: 0},                        // fur
+	{first: 45715, keys: 1281, dense: true, parent: 0, pattern: 0},                        // fy
+	{first: 46728, keys: 1302, dense: true, parent: 0, pattern: 0},                        // ga
+	{first: 47756, keys: 713, n: 0, parent: 340, pattern: 0},                              // ga-GB
+	{first: 47756, keys: 713, n: 4, parent: 0, pattern: 0},                                // gaa
+	{first: 47760, keys: 1323, dense: true, parent: 0, pattern: 0},                        // gd
+	{first: 49007, keys: 1344, dense: true, parent: 0, pattern: 0},                        // gl
+	{first: 49822, keys: 1365, dense: true, parent: 0, pattern: 0},                        // gsw
+	{first: 50674, keys: 717, n: 0, parent: 345, pattern: 0},                              // gsw-FR
+	{first: 50674, keys: 717, n: 0, parent: 345, pattern: 0},                              // gsw-LI
+	{first: 50674, keys: 1386, dense: true, parent: 0, pattern: 0},                        // gu
+	{first: 51677, keys: 1407, dense: true, parent: 0, pattern: 0},                        // guz
+	{first: 51944, keys: 717, n: 3, parent: 0, pattern: 0},                                // gv
+	{first: 51947, keys: 1428, dense: true, parent: 0, pattern: 0},                        // ha
+	{first: 52739, keys: 720, n: 0, parent: 351, pattern: 0},                              // ha-GH
+	{first: 52739, keys: 720, n: 0, parent: 351, pattern: 0},                              // ha-NE
+	{first: 52739, keys: 720, n: 57, parent: 0, pattern: 0},                               // haw
+	{first: 52796, keys: 1449, dense: true, parent: 0, pattern: 0},                        // he
+	{first: 53940, keys: 1470, dense: true, parent: 0, pattern: 0},                        // hi
+	{first: 54946, keys: 777, n: 36, parent: 157, pattern: 0},                             // hi-Latn
+	{first: 54982, keys: 1491, dense: true, parent: 0, pattern: 0, casing: 0x3},           // hr
+	{first: 56051, keys: 813, n: 0, parent: 358, pattern: 0, casing: 0x3},                 // hr-BA
+	{first: 56051, keys: 1512, dense: true, parent: 0, pattern: 0},                        // hsb
+	{first: 56859, keys: 1533, dense: true, parent: 0, pattern: 0},                        // hu
+	{first: 57933, keys: 1554, dense: true, parent: 0, pattern: 0, rules: title.Armenian}, // hy
+	{first: 58810, keys: 1575, dense: true, parent: 0, pattern: 0},                        // ia
+	{first: 59619, keys: 1596, dense: true, parent: 0, pattern: 0},                        // id
+	{first: 60744, keys: 1617, dense: true, parent: 0, pattern: 0},                        // ie
+	{first: 60936, keys: 1638, dense: true, parent: 0, pattern: 0},                        // ig
+	{first: 61887, keys: 813, n: 47, parent: 0, pattern: 6},                               // ii
+	{first: 61934, keys: 1659, dense: true, parent: 0, pattern: 0},                        // is
+	{first: 62855, keys: 1680, dense: true, parent: 0, pattern: 0, casing: 0x3},           // it
+	{first: 64002, keys: 860, n: 0, parent: 369, pattern: 0, casing: 0x3},                 // it-CH
+	{first: 64002, keys: 860, n: 0, parent: 369, pattern: 0, casing: 0x3},                 // it-SM
+	{first: 64002, keys: 860, n: 0, parent: 369, pattern: 0, casing: 0x3},                 // it-VA
+	{first: 64002, keys: 1701, dense: true, parent: 0, pattern: 7},                        // ja
+	{first: 65168, keys: 860, n: 93, parent: 0, pattern: 0},                               // jgo
+	{first: 65261, keys: 1722, dense: true, parent: 0, pattern: 0},                        // jmc
+	{first: 65528, keys: 1743, dense: true, parent: 0, pattern: 0},                        // jv
+	{first: 66322, keys: 1764, dense: true, parent: 0, pattern: 0},                        // ka
+	{first: 67298, keys: 1785, dense: true, parent: 0, pattern: 0},                        // kab
+	{first: 67565, keys: 1806, dense: true, parent: 0, pattern: 0},                        // kam
+	{first: 67832, keys: 953, n: 5, parent: 0, pattern: 0},                                // kbd
+	{first: 67837, keys: 958, n: 0, parent: 380, pattern: 0},                              // kbd-TR
+	{first: 67837, keys: 1827, dense: true, parent: 0, pattern: 0},                        // kde
+	{first: 68104, keys: 1848, dense: true, parent: 0, pattern: 0},                        // kea
+	{first: 68655, keys: 958, n: 63, parent: 0, pattern: 0},                               // kek
+	{first: 68718, keys: 1869, dense: true, parent: 0, pattern: 0, casing: 0x3},           // kgp
+	{first: 69706, keys: 1890, dense: true, parent: 0, pattern: 0},                        // khq
+	{first: 69973, keys: 1911, dense: true, parent: 0, pattern: 0},                        // ki
+	{first: 70243, keys: 1932, dense: true, parent: 0, pattern: 0},                        // kk
+	{first: 71294, keys: 1953, dense: true, parent: 0, pattern: 2},                        // kk-Arab
+	{first: 72238, keys: 1021, n: 0, parent: 388, pattern: 0},                             // kk-Cyrl
+	{first: 72238, keys: 1021, n: 0, parent: 388, pattern: 0},                             // kk-KZ
+	{first: 72238, keys: 1021, n: 4, parent: 0, pattern: 0},                               // kkj
+	{first: 72242, keys: 1025, n: 2, parent: 0, pattern: 0},                               // kl
+	{first: 72244, keys: 1974, dense: true, parent: 0, pattern: 0},                        // kln
+	{first: 72511, keys: 1995, dense: true, parent: 0, pattern: 0},                        // km
+	{first: 73350, keys: 2016, dense: true, parent: 0, pattern: 0},                        // kn
+	{first: 74346, keys: 2037, dense: true, parent: 0, pattern: 8},                        // ko
+	{first: 75411, keys: 1027, n: 0, parent: 397, pattern: 8},                             // ko-CN
+	{first: 75411, keys: 1027, n: 1, parent: 397, pattern: 8},                             // ko-KP
+	{first: 75412, keys: 2058, dense: true, parent: 0, pattern: 0},                        // kok
+	{first: 76219, keys: 1028, n: 0, parent: 400, pattern: 0},                             // kok-Deva
+	{first: 76219, keys: 2079, dense: true, parent: 0, pattern: 0},                        // kok-Latn
+	{first: 76696, keys: 2100, dense: true, parent: 0, pattern: 0},                        // ks
+	{first: 77566, keys: 1028, n: 0, parent: 403, pattern: 0},                             // ks-Arab
+	{first: 77566, keys: 1028, n: 47, parent: 0, pattern: 0},                              // ks-Deva
+	{first: 77613, keys: 2121, dense: true, parent: 0, pattern: 0},                        // ksb
+	{first: 77879, keys: 2142, dense: true, parent: 0, pattern: 0},                        // ksf
+	{first: 78146, keys: 2163, dense: true, parent: 0, pattern: 9},                        // ksh
+	{first: 78852, keys: 2184, dense: true, parent: 0, pattern: 0},                        // ku
+	{first: 79815, keys: 1075, n: 0, parent: 409, pattern: 0},                             // ku-Latn
+	{first: 79815, keys: 1075, n: 0, parent: 410, pattern: 0},                             // ku-Latn-IQ
+	{first: 79815, keys: 1075, n: 0, parent: 410, pattern: 0},                             // ku-Latn-SY
+	{first: 79815, keys: 1075, n: 0, parent: 409, pattern: 0},                             // ku-TR
+	{first: 79815, keys: 1075, n: 2, parent: 0, pattern: 0},                               // kw
+	{first: 79817, keys: 2205, dense: true, parent: 0, pattern: 0},                        // kxv
+	{first: 80198, keys: 2226, dense: true, parent: 0, pattern: 0},                        // kxv-Deva
+	{first: 80579, keys: 1077, n: 0, parent: 415, pattern: 0},                             // kxv-Latn
+	{first: 80579, keys: 2247, dense: true, parent: 0, pattern: 0},                        // kxv-Orya
+	{first: 80956, keys: 2268, dense: true, parent: 0, pattern: 0},                        // kxv-Telu
+	{first: 81336, keys: 2289, dense: true, parent: 0, pattern: 0},                        // ky
+	{first: 82141, keys: 2310, dense: true, parent: 0, pattern: 0},                        // lag
+	{first: 82408, keys: 2331, dense: true, parent: 0, pattern: 0},                        // lb
+	{first: 83466, keys: 2352, dense: true, parent: 0, pattern: 0},                        // lg
+	{first: 83733, keys: 1077, n: 44, parent: 0, pattern: 0},                              // lij
+	{first: 83777, keys: 2373, dense: true, parent: 0, pattern: 0},                        // lkt
+	{first: 83938, keys: 2394, dense: true, parent: 0, pattern: 0},                        // lld
+	{first: 84499, keys: 1121, n: 4, parent: 0, pattern: 0},                               // lmo
+	{first: 84503, keys: 2415, dense: true, parent: 0, pattern: 0},                        // ln
+	{first: 84777, keys: 1125, n: 0, parent: 428, pattern: 0},                             // ln-AO
+	{first: 84777, keys: 1125, n: 0, parent: 428, pattern: 0},                             // ln-CF
+	{first: 84777, keys: 1125, n: 0, parent: 428, pattern: 0},                             // ln-CG
+	{first: 84777, keys: 2436, dense: true, parent: 0, pattern: 0},                        // lo
+	{first: 85855, keys: 2457, dense: true, parent: 0, pattern: 0},                        // lrc
+	{first: 86150, keys: 1125, n: 0, parent: 433, pattern: 0},                             // lrc-IQ
+	{first: 86150, keys: 2478, dense: true, parent: 0, pattern: 0},                        // lt
+	{first: 87287, keys: 2499, dense: true, parent: 0, pattern: 0},                        // lu
+	{first: 87552, keys: 2520, dense: true, parent: 0, pattern: 0},                        // luo
+	{first: 87819, keys: 2541, dense: true, parent: 0, pattern: 0},                        // luy
+	{first: 88086, keys: 2562, dense: true, parent: 0, pattern: 0},                        // lv
+	{first: 89044, keys: 2583, dense: true, parent: 0, pattern: 0},                        // mai
+	{first: 89824, keys: 2604, dense: true, parent: 0, pattern: 0},                        // mas
+	{first: 90091, keys: 1125, n: 0, parent: 441, pattern: 0},                             // mas-TZ
+	{first: 90091, keys: 2625, dense: true, parent: 0, pattern: 0},                        // mer
+	{first: 90358, keys: 2646, dense: true, parent: 0, pattern: 0},                        // mfe
+	{first: 90625, keys: 2667, dense: true, parent: 0, pattern: 0},                        // mg
+	{first: 90892, keys: 2688, dense: true, parent: 0, pattern: 0},                        // mgh
+	{first: 91072, keys: 1125, n: 7, parent: 0, pattern: 0},                               // mgo
+	{first: 91079, keys: 2709, dense: true, parent: 0, pattern: 0},                        // mi
+	{first: 91861, keys: 2730, dense: true, parent: 0, pattern: 0},                        // mk
+	{first: 92979, keys: 2751, dense: true, parent: 0, pattern: 0},                        // ml
+	{first: 93994, keys: 2772, dense: true, parent: 0, pattern: 0},                        // mn
+	{first: 94915, keys: 1132, n: 65, parent: 0, pattern: 0},                              // mni
+	{first: 94980, keys: 1197, n: 0, parent: 452, pattern: 0},                             // mni-Beng
+	{first: 94980, keys: 2793, dense: true, parent: 0, pattern: 0},                        // mr
+	{first: 95976, keys: 2814, dense: true, parent: 0, pattern: 0},                        // ms
+	{first: 97025, keys: 1197, n: 0, parent: 455, pattern: 0},                             // ms-BN
+	{first: 97025, keys: 1197, n: 0, parent: 455, pattern: 0},                             // ms-ID
+	{first: 97025, keys: 1197, n: 0, parent: 455, pattern: 0},                             // ms-SG
+	{first: 97025, keys: 2835, dense: true, parent: 0, pattern: 0},                        // mt
+	{first: 97822, keys: 2856, dense: true, parent: 0, pattern: 0},                        // mua
+	{first: 98088, keys: 2877, dense: true, parent: 0, pattern: 10},                       // my
+	{first: 98930, keys: 2898, dense: true, parent: 0, pattern: 0},                        // mzn
+	{first: 99469, keys: 2919, dense: true, parent: 0, pattern: 0},                        // naq
+	{first: 99736, keys: 1197, n: 0, parent: 481, pattern: 0},                             // nb
+	{first: 99736, keys: 1197, n: 0, parent: 464, pattern: 0},                             // nb-SJ
+	{first: 99736, keys: 2940, dense: true, parent: 0, pattern: 0},                        // nd
+	{first: 100003, keys: 1197, n: 5, parent: 0, pattern: 0},                              // nds
+	{first: 100008, keys: 1202, n: 0, parent: 467, pattern: 0},                            // nds-NL
+	{first: 100008, keys: 2961, dense: true, parent: 0, pattern: 0},                       // ne
+	{first: 101039, keys: 1202, n: 0, parent: 469, pattern: 0},                            // ne-IN
+	{first: 101039, keys: 2982, dense: true, parent: 0, pattern: 0, rules: title.Dutch},   // nl
+	{first: 102289, keys: 1202, n: 0, parent: 471, pattern: 0, rules: title.Dutch},        // nl-AW
+	{first: 102289, keys: 1202, n: 0, parent: 471, pattern: 0, rules: title.Dutch},        // nl-BE
+	{first: 102289, keys: 1202, n: 0, parent: 471, pattern: 0, rules: title.Dutch},        // nl-BQ
+	{first: 102289, keys: 1202, n: 0, parent: 471, pattern: 0, rules: title.Dutch},        // nl-CW
+	{first: 102289, keys: 1202, n: 0, parent: 471, pattern: 0, rules: title.Dutch},        // nl-SR
+	{first: 102289, keys: 1202, n: 0, parent: 471, pattern: 0, rules: title.Dutch},        // nl-SX
+	{first: 102289, keys: 3003, dense: true, parent: 0, pattern: 0},                       // nmg
+	{first: 102555, keys: 3024, dense: true, parent: 481, pattern: 0},                     // nn
+	{first: 102718, keys: 1202, n: 18, parent: 0, pattern: 0},                             // nnh
+	{first: 102736, keys: 3045, dense: true, parent: 0, pattern: 0},                       // no
+	{first: 103907, keys: 3066, dense: true, parent: 0, pattern: 2},                       // nqo
+	{first: 104637, keys: 1220, n: 4, parent: 0, pattern: 0},                              // nso
+	{first: 104641, keys: 1224, n: 95, parent: 0, pattern: 0},                             // nus
+	{first: 104736, keys: 3087, dense: true, parent: 0, pattern: 0},                       // nyn
+	{first: 105003, keys: 1319, n: 6, parent: 0, pattern: 0},                              // oc
+	{first: 105009, keys: 1325, n: 0, parent: 486, pattern: 0},                            // oc-ES
+	{first: 105009, keys: 3108, dense: true, parent: 0, pattern: 0},                       // om
+	{first: 105431, keys: 1325, n: 0, parent: 488, pattern: 0},                            // om-KE
+	{first: 105431, keys: 3129, dense: true, parent: 0, pattern: 0},                       // or
+	{first: 106423, keys: 1325, n: 95, parent: 0, pattern: 0},                             // os
+	{first: 106518, keys: 1420, n: 0, parent: 491, pattern: 0},                            // os-RU
+	{first: 106518, keys: 3150, dense: true, parent: 0, pattern: 0},                       // pa
+	{first: 107333, keys: 1420, n: 5, parent: 0, pattern: 0},                              // pa-Arab
+	{first: 107338, keys: 1425, n: 0, parent: 493, pattern: 0},                            // pa-Guru
+	{first: 107338, keys: 3171, dense: true, parent: 0, pattern: 0},                       // pcm
+	{first: 108133, keys: 3192, dense: true, parent: 0, pattern: 0},                       // pl
+	{first: 109245, keys: 1425, n: 11, parent: 0, pattern: 0},                             // pms
+	{first: 109256, keys: 1436, n: 6, parent: 0, pattern: 0},                              // prg
+	{first: 109262, keys: 3213, dense: true, parent: 0, pattern: 0},                       // ps
+	{first: 110062, keys: 1442, n: 9, parent: 500, pattern: 0},                            // ps-PK
+	{first: 110071, keys: 3234, dense: true, parent: 0, pattern: 0, casing: 0x3},          // pt
+	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0, casing: 0x3},               // pt-AO
+	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0, casing: 0x3},               // pt-CH
+	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0, casing: 0x3},               // pt-CV
+	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0, casing: 0x3},               // pt-GQ
+	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0, casing: 0x3},               // pt-GW
+	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0, casing: 0x3},               // pt-LU
+	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0, casing: 0x3},               // pt-MO
+	{first: 111106, keys: 1451, n: 0, parent: 511, pattern: 0, casing: 0x3},               // pt-MZ
+	{first: 111106, keys: 3255, dense: true, parent: 502, pattern: 0, casing: 0x3},        // pt-PT
+	{first: 111299, keys: 1451, n: 0, parent: 511, pattern: 0, casing: 0x3},               // pt-ST
+	{first: 111299, keys: 1451, n: 0, parent: 511, pattern: 0, casing: 0x3},               // pt-TL
+	{first: 111299, keys: 3276, dense: true, parent: 0, pattern: 0},                       // qu
+	{first: 112087, keys: 1451, n: 0, parent: 514, pattern: 0},                            // qu-BO
+	{first: 112087, keys: 1451, n: 0, parent: 514, pattern: 0},                            // qu-EC
+	{first: 112087, keys: 1451, n: 5, parent: 0, pattern: 0},                              // quc
+	{first: 112092, keys: 1456, n: 5, parent: 0, pattern: 0},                              // raj
+	{first: 112097, keys: 3297, dense: true, parent: 0, pattern: 0},                       // rm
+	{first: 113063, keys: 3318, dense: true, parent: 0, pattern: 0},                       // rn
+	{first: 113330, keys: 3339, dense: true, parent: 0, pattern: 0},                       // ro
+	{first: 114481, keys: 1461, n: 3, parent: 521, pattern: 0},                            // ro-MD
+	{first: 114484, keys: 3360, dense: true, parent: 0, pattern: 0},                       // rof
+	{first: 114751, keys: 3381, dense: true, parent: 0, pattern: 0, casing: 0xf},          // ru
+	{first: 115803, keys: 1464, n: 0, parent: 524, pattern: 0, casing: 0xf},               // ru-BY
+	{first: 115803, keys: 1464, n: 0, parent: 524, pattern: 0, casing: 0xf},               // ru-KG
+	{first: 115803, keys: 1464, n: 0, parent: 524, pattern: 0, casing: 0xf},               // ru-KZ
+	{first: 115803, keys: 1464, n: 0, parent: 524, pattern: 0, casing: 0xf},               // ru-MD
+	{first: 115803, keys: 1464, n: 10, parent: 524, pattern: 0, casing: 0xf},              // ru-UA
+	{first: 115813, keys: 3402, dense: true, parent: 0, pattern: 0},                       // rw
+	{first: 115920, keys: 3423, dense: true, parent: 0, pattern: 0},                       // rwk
+	{first: 116187, keys: 1474, n: 49, parent: 0, pattern: 0},                             // sa
+	{first: 116236, keys: 1523, n: 92, parent: 0, pattern: 0},                             // sah
+	{first: 116328, keys: 3444, dense: true, parent: 0, pattern: 0},                       // saq
+	{first: 116595, keys: 1615, n: 67, parent: 0, pattern: 0},                             // sat
+	{first: 116662, keys: 1682, n: 0, parent: 535, pattern: 0},                            // sat-Olck
+	{first: 116662, keys: 3465, dense: true, parent: 0, pattern: 0},                       // sbp
+	{first: 116929, keys: 3486, dense: true, parent: 0, pattern: 0},                       // sc
+	{first: 117991, keys: 3507, dense: true, parent: 0, pattern: 0},                       // scn
+	{first: 118617, keys: 3528, dense: true, parent: 0, pattern: 0},                       // sd
+	{first: 119427, keys: 1682, n: 0, parent: 540, pattern: 0},                            // sd-Arab
+	{first: 119427, keys: 1682, n: 46, parent: 0, pattern: 0},                             // sd-Deva
+	{first: 119473, keys: 3549, dense: true, parent: 0, pattern: 0},                       // se
+	{first: 119881, keys: 1728, n: 55, parent: 543, pattern: 0},                           // se-FI
+	{first: 119936, keys: 1783, n: 0, parent: 543, pattern: 0},                            // se-SE
+	{first: 119936, keys: 3570, dense: true, parent: 0, pattern: 0},                       // seh
+	{first: 120202, keys: 3591, dense: true, parent: 0, pattern: 0},                       // ses
+	{first: 120469, keys: 3612, dense: true, parent: 0, pattern: 0},                       // sg
+	{first: 120736, keys: 3633, dense: true, parent: 0, pattern: 0},                       // shi
+	{first: 121003, keys: 3654, dense: true, parent: 0, pattern: 0},                       // shi-Latn
+	{first: 121270, keys: 1783, n: 0, parent: 549, pattern: 0},                            // shi-Tfng
+	{first: 121270, keys: 3675, dense: true, parent: 0, pattern: 11},                      // shn
+	{first: 122166, keys: 1783, n: 0, parent: 552, pattern: 11},                           // shn-TH
+	{first: 122166, keys: 3696, dense: true, parent: 0, pattern: 0},                       // si
+	{first: 122982, keys: 3717, dense: true, parent: 0, pattern: 0, casing: 0x3},          // sk
+	{first: 123916, keys: 3738, dense: true, parent: 0, pattern: 0},                       // sl
+	{first: 124919, keys: 3759, dense: true, parent: 0, pattern: 0},                       // smn
+	{first: 125563, keys: 3780, dense: true, parent: 0, pattern: 0},                       // sn
+	{first: 125829, keys: 3801, dense: true, parent: 0, pattern: 0},                       // so
+	{first: 126784, keys: 1783, n: 0, parent: 559, pattern: 0},                            // so-DJ
+	{first: 126784, keys: 1783, n: 0, parent: 559, pattern: 0},                            // so-ET
+	{first: 126784, keys: 1783, n: 0, parent: 559, pattern: 0},                            // so-KE
+	{first: 126784, keys: 3822, dense: true, parent: 0, pattern: 0},                       // sq
+	{first: 127715, keys: 1783, n: 0, parent: 563, pattern: 0},                            // sq-MK
+	{first: 127715, keys: 1783, n: 0, parent: 563, pattern: 0},                            // sq-XK
+	{first: 127715, keys: 3843, dense: true, parent: 0, pattern: 0},                       // sr
+	{first: 128728, keys: 1783, n: 0, parent: 566, pattern: 0},                            // sr-Cyrl
+	{first: 128728, keys: 1783, n: 53, parent: 567, pattern: 0},                           // sr-Cyrl-BA
+	{first: 128781, keys: 1836, n: 24, parent: 567, pattern: 0},                           // sr-Cyrl-ME
+	{first: 128805, keys: 1860, n: 23, parent: 567, pattern: 0},                           // sr-Cyrl-XK
+	{first: 128828, keys: 3864, dense: true, parent: 0, pattern: 0},                       // sr-Latn
+	{first: 129841, keys: 1883, n: 53, parent: 571, pattern: 0},                           // sr-Latn-BA
+	{first: 129894, keys: 1936, n: 24, parent: 571, pattern: 0},                           // sr-Latn-ME
+	{first: 129918, keys: 1960, n: 23, parent: 571, pattern: 0},                           // sr-Latn-XK
+	{first: 129941, keys: 1983, n: 6, parent: 0, pattern: 0},                              // st
+	{first: 129947, keys: 1989, n: 0, parent: 575, pattern: 0},                            // st-LS
+	{first: 129947, keys: 1989, n: 45, parent: 0, pattern: 0},                             // su
+	{first: 129992, keys: 2034, n: 0, parent: 577, pattern: 0},                            // su-Latn
+	{first: 129992, keys: 2034, n: 5, parent: 0, pattern: 0},                              // suz-Sunu
+	{first: 129997, keys: 3885, dense: true, parent: 0, pattern: 0, casing: 0x3},          // sv
+	{first: 131239, keys: 2039, n: 0, parent: 580, pattern: 0, casing: 0x3},               // sv-AX
+	{first: 131239, keys: 2039, n: 0, parent: 580, pattern: 0, casing: 0x3},               // sv-FI
+	{first: 131239, keys: 3906, dense: true, parent: 0, pattern: 0},                       // sw
+	{first: 132075, keys: 2039, n: 48, parent: 583, pattern: 0},                           // sw-CD
+	{first: 132123, keys: 3927, dense: true, parent: 583, pattern: 0},                     // sw-KE
+	{first: 132349, keys: 2087, n: 0, parent: 583, pattern: 0},                            // sw-UG
+	{first: 132349, keys: 3948, dense: true, parent: 0, pattern: 2},                       // syr
+	{first: 132720, keys: 2087, n: 0, parent: 587, pattern: 2},                            // syr-SY
+	{first: 132720, keys: 2087, n: 4, parent: 0, pattern: 0},                              // szl
+	{first: 132724, keys: 3969, dense: true, parent: 0, pattern: 0},                       // ta
+	{first: 133727, keys: 2091, n: 0, parent: 590, pattern: 0},                            // ta-LK
+	{first: 133727, keys: 2091, n: 0, parent: 590, pattern: 0},                            // ta-MY
+	{first: 133727, keys: 2091, n: 0, parent: 590, pattern: 0},                            // ta-SG
+	{first: 133727, keys: 3990, dense: true, parent: 0, pattern: 0},                       // te
+	{first: 134730, keys: 4011, dense: true, parent: 0, pattern: 0},                       // teo
+	{first: 134997, keys: 2091, n: 0, parent: 595, pattern: 0},                            // teo-KE
+	{first: 134997, keys: 4032, dense: true, parent: 0, pattern: 0},                       // tg
+	{first: 135637, keys: 4053, dense: true, parent: 0, pattern: 0},                       // th
+	{first: 136813, keys: 4074, dense: true, parent: 0, pattern: 1},                       // ti
+	{first: 137643, keys: 2091, n: 0, parent: 599, pattern: 1},                            // ti-ER
+	{first: 137643, keys: 4095, dense: true, parent: 0, pattern: 0, casing: 0x2},          // tk
+	{first: 138440, keys: 2091, n: 5, parent: 0, pattern: 0},                              // tn
+	{first: 138445, keys: 2096, n: 0, parent: 602, pattern: 0},                            // tn-BW
+	{first: 138445, keys: 4116, dense: true, parent: 0, pattern: 0},                       // to
+	{first: 139541, keys: 4137, dense: true, parent: 0, pattern: 0},                       // tok
+	{first: 139732, keys: 4158, dense: true, parent: 0, pattern: 0, rules: title.Turkic},  // tr
+	{first: 140877, keys: 2096, n: 0, parent: 606, pattern: 0, rules: title.Turkic},       // tr-CY
+	{first: 140877, keys: 4179, dense: true, parent: 0, pattern: 0},                       // tt
+	{first: 141340, keys: 4200, dense: true, parent: 0, pattern: 0},                       // twq
+	{first: 141607, keys: 4221, dense: true, parent: 0, pattern: 0},                       // tyv
+	{first: 141808, keys: 4242, dense: true, parent: 0, pattern: 0},                       // tzm
+	{first: 142075, keys: 4263, dense: true, parent: 0, pattern: 2},                       // ug
+	{first: 143065, keys: 4284, dense: true, parent: 0, pattern: 0, casing: 0x3},          // uk
+	{first: 144110, keys: 4305, dense: true, parent: 0, pattern: 12},                      // ur
+	{first: 144925, keys: 2096, n: 35, parent: 614, pattern: 12},                          // ur-IN
+	{first: 144960, keys: 4326, dense: true, parent: 0, pattern: 0},                       // uz
+	{first: 145769, keys: 2131, n: 5, parent: 0, pattern: 0},                              // uz-Arab
+	{first: 145774, keys: 4347, dense: true, parent: 0, pattern: 0},                       // uz-Cyrl
+	{first: 146401, keys: 2136, n: 0, parent: 616, pattern: 0},                            // uz-Latn
+	{first: 146401, keys: 4368, dense: true, parent: 0, pattern: 0},                       // vai
+	{first: 146699, keys: 4389, dense: true, parent: 0, pattern: 0},                       // vai-Latn
+	{first: 146965, keys: 2136, n: 0, parent: 620, pattern: 0},                            // vai-Vaii
+	{first: 146965, keys: 4410, dense: true, parent: 0, pattern: 0},                       // vec
+	{first: 147933, keys: 4431, dense: true, parent: 0, pattern: 0},                       // vi
+	{first: 149030, keys: 2136, n: 4, parent: 0, pattern: 0},                              // vmw
+	{first: 149034, keys: 4452, dense: true, parent: 0, pattern: 0},                       // vun
+	{first: 149301, keys: 4473, dense: true, parent: 0, pattern: 0},                       // wae
+	{first: 149759, keys: 4494, dense: true, parent: 0, pattern: 0},                       // wo
+	{first: 150229, keys: 4515, dense: true, parent: 0, pattern: 0},                       // xh
+	{first: 150766, keys: 4536, dense: true, parent: 0, pattern: 0},                       // xnr
+	{first: 151592, keys: 4557, dense: true, parent: 0, pattern: 0},                       // xog
+	{first: 151858, keys: 4578, dense: true, parent: 0, pattern: 0},                       // yav
+	{first: 152124, keys: 4599, dense: true, parent: 0, pattern: 0},                       // yi
+	{first: 152497, keys: 4620, dense: true, parent: 0, pattern: 0},                       // yo
+	{first: 153304, keys: 4641, dense: true, parent: 634, pattern: 0},                     // yo-BJ
+	{first: 153499, keys: 4662, dense: true, parent: 0, pattern: 0, casing: 0x3},          // yrl
+	{first: 154487, keys: 2140, n: 33, parent: 636, pattern: 0, casing: 0x3},              // yrl-CO
+	{first: 154520, keys: 2173, n: 33, parent: 636, pattern: 0, casing: 0x3},              // yrl-VE
+	{first: 154553, keys: 4683, dense: true, parent: 0, pattern: 13},                      // yue
+	{first: 155708, keys: 4704, dense: true, parent: 0, pattern: 13},                      // yue-Hans
+	{first: 156863, keys: 2206, n: 0, parent: 639, pattern: 13},                           // yue-Hant
+	{first: 156863, keys: 2206, n: 0, parent: 641, pattern: 13},                           // yue-Hant-CN
+	{first: 156863, keys: 2206, n: 0, parent: 641, pattern: 13},                           // yue-Hant-MO
+	{first: 156863, keys: 2206, n: 4, parent: 0, pattern: 0},                              // za
+	{first: 156867, keys: 4725, dense: true, parent: 0, pattern: 0},                       // zgh
+	{first: 157137, keys: 4746, dense: true, parent: 0, pattern: 6},                       // zh
+	{first: 158318, keys: 2210, n: 0, parent: 646, pattern: 6},                            // zh-Hans
+	{first: 158318, keys: 2210, n: 0, parent: 647, pattern: 6},                            // zh-Hans-HK
+	{first: 158318, keys: 2210, n: 0, parent: 647, pattern: 6},                            // zh-Hans-MO
+	{first: 158318, keys: 2210, n: 0, parent: 647, pattern: 6},                            // zh-Hans-MY
+	{first: 158318, keys: 2210, n: 0, parent: 647, pattern: 6},                            // zh-Hans-SG
+	{first: 158318, keys: 4767, dense: true, parent: 0, pattern: 6},                       // zh-Hant
+	{first: 159507, keys: 4788, dense: true, parent: 652, pattern: 6},                     // zh-Hant-HK
+	{first: 159678, keys: 2210, n: 0, parent: 653, pattern: 6},                            // zh-Hant-MO
+	{first: 159678, keys: 2210, n: 0, parent: 652, pattern: 6},                            // zh-Hant-MY
+	{first: 159678, keys: 4809, dense: true, parent: 0, pattern: 0},                       // zu
 }
 
 var codes = phash.Table{
