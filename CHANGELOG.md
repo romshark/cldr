@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-20
+
+Patterns, intervals, currency names and capitalization.
+
 ### Added
 
 - Add `datetime.Pattern`, which formats times by date format patterns as ICU message arguments such as {t, date, yyyy-MM-dd} do, such as 5. Dezember 2026, 15:04 Uhr for d. MMMM y, HH:mm 'Uhr' in de, with `datetime.ValidatePattern` and `datetime.PatternValidityError`, which doesn't allocate. Patterns take about 260 KB more of a binary than `datetime.Date`.
@@ -98,7 +102,8 @@ First release, with locale data generated from CLDR 49.
 
 - Add the packages `collate`, `currency`, `datetime`, `display`, `locale`, `number`, `ordinal`, `plural` and `unit`, generated from CLDR 49.
 
-[Unreleased]: https://github.com/romshark/cldr/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/romshark/cldr/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/romshark/cldr/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/romshark/cldr/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/romshark/cldr/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/romshark/cldr/compare/v0.3.0...v0.3.1
