@@ -257,7 +257,7 @@ table.conversions td { font-variant-numeric: tabular-nums; }
 	--neo-tabs-tab-padding: 12px 8px;
 	--neo-tabs-tab-active-bg: transparent;
 	--neo-tabs-tab-active-shadow: inset 0 -2px var(--brick);
-	--neo-tabs-focus-outline-offset: -2px;
+	--neo-tabs-focus-outline-offset: calc(-1 * var(--neo-focus-ring-width));
 	--neo-tabs-panel-padding: 16px;
 	background: light-dark(#ffffff, #0d1117);
 }
