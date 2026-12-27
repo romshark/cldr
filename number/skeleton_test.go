@@ -154,6 +154,14 @@ func TestSkeletonArithmetic(t *testing.T) {
 		{"scale/-2.5E-2", 1234.5, "-30.8625"},
 		{"scale/0", 5, "0"},
 		{"scale/0", -5, "-0"},
+		{"scale/0E9999999", 5, "0"},
+		// The largest and the smallest power of 10.
+		{"scale/1E999 group-off", 2, "2" + strings.Repeat("0", 999)},
+		{"scale/9.5E999 group-off", 2, "19" + strings.Repeat("0", 999)},
+		{
+			"scale/1E-999 precision-unlimited", 2,
+			"0." + strings.Repeat("0", 998) + "2",
+		},
 		// A product of more than 34 digits leaves the number as it is.
 		{"scale/1.23456789012345678901234567891", 12345678.9, "12,345,678.9"},
 		{"scale/1.23456789012345678901234567891", 0.1, "0.123457"},
@@ -264,6 +272,14 @@ var skeletonErrs = [...]struct {
 	{"currency/XYZ", ErrUnsupported},
 	// The products of ICU keep 34 digits.
 	{"scale/1." + strings.Repeat("1", 34), ErrUnsupported},
+	// ICU formats by these, except by exponents of about a million and more.
+	{"scale/1E1000", ErrUnsupported},
+	{"scale/-2.5E1000", ErrUnsupported},
+	{"scale/10E999", ErrUnsupported},
+	{"scale/9E-1000", ErrUnsupported},
+	{"scale/0." + strings.Repeat("0", 999) + "1", ErrUnsupported},
+	{"scale/1E9999999", ErrUnsupported},
+	{"scale/1E-99999999999999999999", ErrUnsupported},
 }
 
 // TestSkeletonErr ensures that [Skeleton] rejects invalid skeletons, and those
@@ -491,6 +507,8 @@ func TestErrors(t *testing.T) {
 		{errCurrency, fmt.Errorf("%w: unknown currency", ErrUnsupported)},
 		{errScale, fmt.Errorf("%w: scale of more than %d digits",
 			ErrUnsupported, precisionDigits)},
+		{errScalePower, fmt.Errorf("%w: scale with a power of 10 over %d or under -%d",
+			ErrUnsupported, maxDigits, maxDigits)},
 	} {
 		test.RequireSameErr(t, c.expect, c.err)
 	}

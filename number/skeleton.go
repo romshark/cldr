@@ -44,6 +44,10 @@ var (
 	errScale = &errs.Wrap{
 		Msg: "unsupported: scale of more than 34 digits", Err: &numskel.Unsupported,
 	}
+	errScalePower = &errs.Wrap{
+		Msg: "unsupported: scale with a power of 10 over 999 or under -999",
+		Err: &numskel.Unsupported,
+	}
 )
 
 // Skeleton returns the format of the locale that tag identifies by the
@@ -62,7 +66,8 @@ var (
 // permille with unit-width-full-name or in compact notation.
 //
 // Skeleton doesn't support rounding-mode-unnecessary, currencies that
-// [currency.Parse] rejects, or a usage without a unit of measure.
+// [currency.Parse] rejects, a usage without a unit of measure, or a scale with
+// a power of 10 over 999 or under -999, such as scale/1E1000.
 // [Format.WithFractionDigits] and [Format.WithGrouping] don't change its formats.
 //
 // [number skeleton]: https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html
@@ -282,11 +287,15 @@ func parseCurrency(s string) (currency.Code, bool) {
 	return currencyhook.Parse.(func(string) (currency.Code, bool))(s)
 }
 
-// parseScale returns the multiplier of scale/s.
+// parseScale returns the multiplier of scale/s. ICU takes larger powers of 10,
+// but then a short skeleton writes megabytes of digits.
 func parseScale(s string) (quantity, error) {
 	m := parseQuantity(s)
 	if m.n > precisionDigits {
 		return m, errScale
+	}
+	if p := m.magnitude(); p > maxDigits || p < -maxDigits {
+		return m, errScalePower
 	}
 	return m, nil
 }

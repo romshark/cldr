@@ -10,6 +10,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 - Write tags whose region has another likely script than their language in that script: subota, 5. decembar 2026. instead of субота, 5. децембар 2026. in sr-ME, and Traditional instead of Simplified Chinese in zh-TW and zh-HK. This changes `currency`, `datetime`, `display`, `list`, `number`, `quote`, `reltime`, `spellout` and `unit` for 36 tags of a language and a region, such as uz-AF, pa-PK, kk-CN and zh-US, and also gives sr-BA, zh-SG and ff-GM the data of their region. For the old texts, use sr-Cyrl instead of sr-ME and zh-Hans instead of zh-TW.
 
+### Security
+
+- Limit the power of 10 of a scale in the skeletons of `number.Skeleton` and `unit.Skeleton` to -999 through 999, and fail with `number.ErrUnsupported` beyond. The short skeleton scale/1E9999999 made every call of `number.Format.Format` or `unit.Format.Format` write 13 MB of text. This affects v0.1.0 through v0.6.0 in applications that take skeletons from untrusted text, such as {n, number, ::scale/1E9999999} in the translations of ICU messages. Upgrade to this version, or reject skeletons with an exponent after scale/ before passing them on.
+
 ## [0.6.0] - 2026-12-20
 
 Patterns, intervals, currency names and capitalization.

@@ -409,7 +409,8 @@ func (s *patternParser) exponent(sp *subpattern) error {
 	return nil
 }
 
-// maxDigits bounds the integer and significant digits, as kMaxIntFracSig.
+// maxDigits bounds the integer and significant digits, as kMaxIntFracSig,
+// and the power of 10 of a scale.
 const maxDigits = 999
 
 // newPattern is [Pattern] for the parsed pattern info, whose currency signs have
