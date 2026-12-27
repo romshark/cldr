@@ -20,8 +20,9 @@
 //
 //   - marks, each distinct set of quotation marks.
 //   - localeIDs and marksByID, the index in marks of each locale by tag.
-//     So that common tags take one lookup, they also hold likely regions,
-//     such as en-US for en.
+//     They also hold the tags of gen.LikelyTags: likely regions, such as en-US
+//     for en, so that common tags take one lookup, and tags such as sr-ME,
+//     which takes the data of sr-Latn.
 //
 // Genquote fails on unknown or missing quotation marks.
 //

@@ -540,16 +540,12 @@ func write(
 	if err != nil {
 		return nil, nil, err
 	}
-	// Package datetime looks up a tag and then its parents. The tags with the likely
-	// region of a locale, such as en-US for en, are common but aren't in the data:
-	// registering them with the data they inherit saves the lookups of their parents.
+	// Package datetime looks up a tag and then its parents. Registering the likely
+	// tags saves common tags, such as en-US, the lookups of their parents, and gives
+	// tags such as sr-ME the data of their likely script.
 	likely := make(map[string]int)
-	for k := range ids {
-		if tag, ok := likelyRegion(locale.MustParse(k)); ok {
-			if _, ok := ids[tag.String()]; !ok {
-				likely[tag.String()] = inherited(tag, ids)
-			}
-		}
+	for s, tag := range gen.LikelyTags(maps.Keys(ids)) {
+		likely[s] = nearest(tag, ids)
 	}
 	maps.Copy(ids, likely)
 
@@ -956,29 +952,13 @@ func casingOf(
 	return 0, nil
 }
 
-// likelyRegion returns tag with the region that [locale.Tag.Maximize] adds,
-// such as en-US for en and zh-Hant-TW for zh-Hant. It reports false for the root
-// locale, a tag with subtags other than a language and a script,
-// or a tag without a likely region.
-func likelyRegion(tag locale.Tag) (locale.Tag, bool) {
-	base := tag.Language()
-	if s := tag.Script(); s != "" {
-		base += "-" + s
-	}
-	r := tag.Maximize().Region()
-	if tag == locale.Root || r == "" || locale.MustParse(base) != tag {
-		return locale.Tag{}, false
-	}
-	return locale.MustParse(base + "-" + r), true
-}
-
-// inherited returns the index of the nearest parent of tag in ids.
-func inherited(tag locale.Tag, ids map[string]int) int {
+// nearest returns the index in ids of tag or its nearest parent there.
+func nearest(tag locale.Tag, ids map[string]int) int {
 	for {
-		tag = tag.Parent()
 		if i, ok := ids[tag.String()]; ok {
 			return i
 		}
+		tag = tag.Parent()
 	}
 }
 

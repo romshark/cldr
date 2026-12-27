@@ -103,9 +103,8 @@ type tables struct {
 	ids     map[string]int                 // The index in locales of each tag.
 }
 
-// build resolves the relative times of each locale in own, and adds the likely
-// region of each locale without one, such as en-US for en, so that common tags
-// take one lookup. The root locale und comes first in each table, and its long
+// build resolves the relative times of each locale in own, and adds the tags
+// of [gen.LikelyTags]. The root locale und comes first in each table, and its long
 // years first in sets, so that the zero reltime.Format is reltime.Long of years
 // in und.
 func build(own map[string]ModelLocale) (*tables, error) {
@@ -200,12 +199,8 @@ func build(own map[string]ModelLocale) (*tables, error) {
 		return nil, errors.New("too many relative times")
 	}
 	data := maps.Clone(t.ids)
-	for s := range data {
-		if tag, ok := gen.LikelyRegion(locale.MustParse(s)); ok {
-			if _, ok := t.ids[tag.String()]; !ok {
-				t.ids[tag.String()] = nearest(tag, data)
-			}
-		}
+	for s, tag := range gen.LikelyTags(maps.Keys(data)) {
+		t.ids[s] = nearest(tag, data)
 	}
 	return t, nil
 }

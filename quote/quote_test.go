@@ -55,8 +55,8 @@ func TestMarksOf(t *testing.T) {
 	f(t, "fr-BE", "fr")
 	f(t, "pt-AO", "pt-PT")
 	f(t, "es-MX", "es")
-	// The parent of zh-TW is zh, and that of zh-Hant und.
-	f(t, "zh-TW", "zh")
+	f(t, "zh-TW", "zh-Hant")
+	f(t, "sr-ME", "sr-Latn")
 	f(t, "zh-Hant-TW", "zh-Hant")
 	f(t, "zh-Hant-HK", "zh-Hant")
 	f(t, "sr-Latn-BA", "sr-Latn")

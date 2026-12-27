@@ -27,8 +27,10 @@
 //   - setNames and locales, the rule sets of each locale by name, %digits-ordinal
 //     first. Rule sets that only format with another, such as
 //     0: =%digits-ordinal-feminine=;, take its index.
-//   - localeIDs and localesByID, the locales by tag. So that common tags take
-//     one lookup, they also hold likely regions, such as en-US for en.
+//   - localeIDs and localesByID, the locales by tag. They also hold
+//     the tags of gen.LikelyTags: likely regions, such as en-US for en, so that
+//     common tags take one lookup, and tags such as sr-ME, which takes the data
+//     of sr-Latn.
 //
 // Genordinal fails on rules that package ordinal can't format, such as those
 // with base values over 255 or with patterns other than #,##0 and #,##,##0.

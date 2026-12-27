@@ -90,9 +90,10 @@
 //     only the formats of skeletons write, those of quarters and noon,
 //     and the exemplar city of Etc/Unknown, which VVV writes for zones without one.
 //   - localeIDs, a table of the tags of the locales, in the canonical form
-//     of package locale, and localesByID, their indexes in locales. So that common
-//     tags take one lookup, localeIDs also holds the likely region of each locale
-//     without one, such as en-US for en.
+//     of package locale, and localesByID, their indexes in locales. localeIDs also holds
+//     the tags of gen.LikelyTags: likely regions, such as en-US for en, so that
+//     common tags take one lookup, and tags such as sr-ME, which takes the data
+//     of sr-Latn.
 //   - root, the format of the zero Format, so that package datetime has
 //     nothing to run at init.
 //   - hour12Regions, a table of the regions that prefer the hours 1 to 12,

@@ -272,20 +272,16 @@ func write(b *bytes.Buffer, pkgName string, data *ModelNames) error {
 
 	writef("var codes = %#v\n\n", codeTable)
 
-	// Package display looks up a tag and then its parents. The tags with the likely
-	// region of a locale, such as en-US for en, are common but aren't in the data:
-	// registering them with the data they inherit saves the lookups of their parents.
+	// Package display looks up a tag and then its parents. Registering the likely
+	// tags saves common tags, such as en-US, the lookups of their parents, and gives
+	// tags such as sr-ME the data of their likely script.
 	ids := make(map[string]int, len(locales))
 	for i, l := range locales {
 		ids[l.tag] = i
 	}
 	byID := maps.Clone(ids)
-	for _, l := range locales {
-		if tag, ok := likelyRegion(locale.MustParse(l.tag)); ok {
-			if _, ok := byID[tag.String()]; !ok {
-				byID[tag.String()] = nearest(tag, ids)
-			}
-		}
+	for s, tag := range gen.LikelyTags(maps.Keys(ids)) {
+		byID[s] = nearest(tag, ids)
 	}
 	table, err := phash.New(slices.Collect(maps.Keys(byID)))
 	if err != nil {
@@ -577,20 +573,4 @@ func inherit(m *map[string]string, parent map[string]string) {
 	maps.Copy(merged, parent)
 	maps.Copy(merged, *m)
 	*m = merged
-}
-
-// likelyRegion returns tag with the region that [locale.Tag.Maximize] adds,
-// such as en-US for en and zh-Hant-TW for zh-Hant. It reports false for the root
-// locale, a tag with subtags other than a language and a script,
-// or a tag without a likely region.
-func likelyRegion(tag locale.Tag) (locale.Tag, bool) {
-	base := tag.Language()
-	if s := tag.Script(); s != "" {
-		base += "-" + s
-	}
-	r := tag.Maximize().Region()
-	if tag == locale.Root || r == "" || locale.MustParse(base) != tag {
-		return locale.Tag{}, false
-	}
-	return locale.MustParse(base + "-" + r), true
 }

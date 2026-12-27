@@ -45,9 +45,10 @@
 //     of scripts on their own, such as Hans-stand-alone. It lacks codes
 //     that package locale replaces, such as sh with sr-Latn.
 //   - localeIDs, a table of the tags of the locales, in the canonical form
-//     of package locale, and localesByID, their indexes in locales. So that common
-//     tags take one lookup, localeIDs also holds the likely region of each locale
-//     without one, such as en-US for en.
+//     of package locale, and localesByID, their indexes in locales. localeIDs also holds
+//     the tags of gen.LikelyTags: likely regions, such as en-US for en, so that
+//     common tags take one lookup, and tags such as sr-ME, which takes the data
+//     of sr-Latn.
 //
 // Gendisplay fails on invalid or inconsistent data, and on what package display
 // doesn't support: names in the root locale, language names with variants,

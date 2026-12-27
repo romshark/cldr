@@ -135,6 +135,8 @@ func TestName(t *testing.T) {
 	f(t, Long(en, MustParse("gigabyte-per-second")), "gigabytes per second")
 	f(t, Short(en, MustParse("gigabyte-per-second")), "GByte/s")
 	f(t, Long(ru, MustParse("liter-per-megabyte")), "литры/мегабайт")
+	f(t, Long(locale.MustParse("sr-ME"), Kilometer), "kilometri")
+	f(t, Long(locale.MustParse("sr-RS"), Kilometer), "километри")
 	f(t, Long(en, Unit{}), "")
 	f(t, Format{}, "")
 }

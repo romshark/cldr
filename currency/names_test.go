@@ -74,6 +74,10 @@ func TestName(t *testing.T) {
 	// en-IN inherits from its parent en-001, not from en.
 	f(t, RUB, "en", plural.One, "Russian Ruble", "Russian ruble")
 	f(t, RUB, "en-IN", plural.One, "Russian Rouble", "Russian rouble")
+	// The likely script of sr-ME is Latn.
+	f(t, EUR, "sr-ME", plural.One, "evro", "evro")
+	f(t, EUR, "sr-RS", plural.One, "евро", "евро")
+	f(t, EUR, "zh-TW", plural.Other, "歐元", "歐元")
 	// The root and unknown locales give the code.
 	f(t, USD, "und", plural.One, "USD", "USD")
 	f(t, USD, "qaa", plural.One, "USD", "USD")

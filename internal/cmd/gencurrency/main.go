@@ -329,18 +329,14 @@ func write(
 	writef("}\n\n")
 
 	// Package currency looks up a tag and then its parents. Registering every
-	// locale, and the likely region of each locale without one, such as en-US
-	// for en, saves common tags the lookups of their parents.
+	// locale and the likely tags saves common tags the lookups of their parents,
+	// and gives tags such as sr-ME the data of their likely script.
 	byID := make(map[string]string, len(symbols))
 	for k := range symbols {
 		byID[k] = nearest(locale.MustParse(k))
 	}
-	for k := range symbols {
-		if tag, ok := likelyRegion(locale.MustParse(k)); ok {
-			if _, ok := byID[tag.String()]; !ok {
-				byID[tag.String()] = nearest(tag)
-			}
-		}
+	for s, tag := range gen.LikelyTags(maps.Keys(symbols)) {
+		byID[s] = nearest(tag)
 	}
 	ids, err := phash.New(slices.Collect(maps.Keys(byID)))
 	if err != nil {
@@ -378,22 +374,6 @@ func write(
 	}
 	writef("}\n")
 	return nil
-}
-
-// likelyRegion returns tag with the region that [locale.Tag.Maximize] adds,
-// such as en-US for en and zh-Hant-TW for zh-Hant. It reports false for the root
-// locale, a tag with subtags other than a language and a script,
-// or a tag without a likely region.
-func likelyRegion(tag locale.Tag) (locale.Tag, bool) {
-	base := tag.Language()
-	if s := tag.Script(); s != "" {
-		base += "-" + s
-	}
-	r := tag.Maximize().Region()
-	if tag == locale.Root || r == "" || locale.MustParse(base) != tag {
-		return locale.Tag{}, false
-	}
-	return locale.MustParse(base + "-" + r), true
 }
 
 // buildCodes returns the currency codes of v with every status:

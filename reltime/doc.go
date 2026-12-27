@@ -16,7 +16,8 @@
 //
 //	reltime.Long(de, reltime.Day).For(casing.SentenceStart).Format(-1) // Gestern
 //
-// Tags without relative times of their own inherit those of their [locale.Tag.Parent].
+// Tags without relative times of their own inherit those of their likely script or
+// their [locale.Tag.Parent], such as za 3 dana of sr-Latn for sr-ME.
 //
 // The package takes about 300 KB of a binary.
 //

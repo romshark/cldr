@@ -181,7 +181,8 @@ func TestLookup(t *testing.T) {
 	f(t, "es-JP", "es-419")
 	f(t, "pt-FR", "pt-PT")
 	f(t, "de-CH-1996", "de")
-	f(t, "zh-HK", "zh")
+	f(t, "zh-HK", "zh-Hant-HK")
+	f(t, "sr-ME", "sr-Latn-ME")
 	f(t, "zh-Hant-HK-u-nu-hanidec", "zh-Hant-HK")
 	f(t, "sr-Latn-RS", "sr-Latn")
 	f(t, "xyz", "und")
@@ -191,8 +192,8 @@ func TestLookup(t *testing.T) {
 	f(t, "fr-CA-x-private", "fr-CA")
 	f(t, "es-u-va-posix", "es")
 
-	// The parent of zh-HK is zh, and that of zh-Hant und.
-	requireFormat(t, Long(locale.MustParse("zh-HK"), Day), int64(-3), "3天前")
+	requireFormat(t, Long(locale.MustParse("sr-ME"), Day), int64(3), "za 3 dana")
+	requireFormat(t, Long(locale.MustParse("zh-HK"), Day), int64(-3), "3 日前")
 	requireFormat(t, Long(locale.MustParse("zh-Hant-HK"), Day), int64(-3), "3 日前")
 	requireFormat(t, Long(locale.MustParse("pt-FR"), Day), int64(3), "dentro de 3 dias")
 	requireFormat(t, Long(locale.MustParse("pt"), Day), int64(3), "em 3 dias")

@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+### Fixed
+
+- Write tags whose region has another likely script than their language in that script: subota, 5. decembar 2026. instead of субота, 5. децембар 2026. in sr-ME, and Traditional instead of Simplified Chinese in zh-TW and zh-HK. This changes `currency`, `datetime`, `display`, `list`, `number`, `quote`, `reltime`, `spellout` and `unit` for 36 tags of a language and a region, such as uz-AF, pa-PK, kk-CN and zh-US, and also gives sr-BA, zh-SG and ff-GM the data of their region. For the old texts, use sr-Cyrl instead of sr-ME and zh-Hans instead of zh-TW.
+
 ## [0.6.0] - 2026-12-20
 
 Patterns, intervals, currency names and capitalization.

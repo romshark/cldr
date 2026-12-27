@@ -201,6 +201,8 @@ func TestNew(t *testing.T) {
 	f(t, "zh-HK", "spellout-cardinal-financial", 3, "\u53c1")
 	f(t, "zh-Hant-HK-u-nu-hanidec", "spellout-cardinal-financial", 3, "\u53c1")
 	f(t, "zh-TW", "spellout-cardinal-financial", 3, "\u53c3")
+	// ICU writes Cyrillic, though the likely script of sr-ME is Latn.
+	f(t, "sr-ME", "", 21, "dvadeset jedan")
 	f(t, "de-CH-1996", "", 1234,
 		"ein\u00adtausend\u00adzwei\u00adhundert\u00advier\u00adund\u00addreissig")
 	f(t, "es-MX", "", 1.5, "uno punto cinco")

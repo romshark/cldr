@@ -56,9 +56,10 @@
 //     its own in symbols and narrowSymbols, and the index of its nearest
 //     parent there.
 //   - localeIDs, a table of the tags of the locales, in the canonical form
-//     of package locale, and localesByID, their indexes in locales. So that common
-//     tags take one lookup, localeIDs also holds the likely region of each locale
-//     without one, such as en-US for en.
+//     of package locale, and localesByID, their indexes in locales. localeIDs also holds
+//     the tags of gen.LikelyTags: likely regions, such as en-US for en, so that
+//     common tags take one lookup, and tags such as sr-ME, which takes the data
+//     of sr-Latn.
 //   - uses, the currencies of each region in the order of CLDR, which puts
 //     the primary legal tender first, with the minutes in UTC when their use
 //     starts and ends. A date starts and ends at midnight in UTC,

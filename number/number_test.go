@@ -44,6 +44,10 @@ func TestDecimal(t *testing.T) {
 	f(t, "es-MX", 1234, "1,234")
 	f(t, "en-IN", 1234567.891, "12,34,567.891")
 	f(t, "tok", 1234567, "1\u00a023\u00a045\u00a067")
+	// The likely script of uz-AF is Arab, and that of uz Latn.
+	f(t, "uz-AF", 1234.5, "۱٬۲۳۴٫۵")
+	f(t, "uz-AF-u-nu-latn", 1234.5, "1.234,5")
+	f(t, "uz", 1234.5, "1\u00a0234,5")
 	f(t, "ar", 1234567.891, "1,234,567.891")
 	f(t, "ar", -1, "\u200e-1")
 	f(t, "ar-EG", 1234567.891, "١٬٢٣٤٬٥٦٧٫٨٩١")

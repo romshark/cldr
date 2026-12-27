@@ -781,9 +781,14 @@ func writeZones(
 
 	// The names and region of each tag of package datetime.
 	writef("var localesByID = [...]uint16{\n")
+	likely := gen.LikelyTags(maps.Keys(tags))
 	for _, tag := range ids {
-		k := tags[tag]
-		for t := locale.MustParse(tag); k == ""; {
+		t, ok := likely[tag]
+		if !ok {
+			t = locale.MustParse(tag)
+		}
+		k := tags[t.String()]
+		for k == "" {
 			t = t.Parent()
 			k = tags[t.String()]
 		}

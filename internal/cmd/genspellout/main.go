@@ -713,9 +713,8 @@ func (t *tables) ids() map[string]int {
 	return ids
 }
 
-// writeLocaleIDs writes the hash table of the locales and aliases.
-// So that common tags take one lookup, it adds the locales with their likely region,
-// such as en-US for en.
+// writeLocaleIDs writes the hash table of the locales, the aliases and the tags
+// of [gen.LikelyTags].
 func writeLocaleIDs(writef func(string, ...any), t *tables) error {
 	ids := make(map[string]int, len(t.locales))
 	for i, l := range t.locales {
@@ -723,14 +722,12 @@ func writeLocaleIDs(writef func(string, ...any), t *tables) error {
 	}
 	byID := maps.Clone(ids)
 	maps.Copy(byID, t.aliases)
-	for _, l := range t.locales {
-		if tag, ok := gen.LikelyRegion(locale.MustParse(l.tag)); ok {
-			if _, ok := byID[tag.String()]; !ok {
-				byID[tag.String()] = ids[nearest(tag, func(s string) bool {
-					_, ok := ids[s]
-					return ok
-				})]
-			}
+	for s, tag := range gen.LikelyTags(maps.Keys(ids)) {
+		if _, ok := byID[s]; !ok {
+			byID[s] = ids[nearest(tag, func(s string) bool {
+				_, ok := ids[s]
+				return ok
+			})]
 		}
 	}
 	table, err := phash.New(slices.Collect(maps.Keys(byID)))

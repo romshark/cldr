@@ -47,8 +47,9 @@
 //     name, the default first, and those of the locales with duration rules.
 //     locales also holds the capitalization contexts of each locale.
 //   - localeIDs and localesByID, the locales by tag, with the aliases of ICU.
-//     So that common tags take one lookup, they also hold likely regions,
-//     such as en-US for en.
+//     They also hold the tags of gen.LikelyTags: likely regions, such as en-US
+//     for en, so that common tags take one lookup, and tags such as sr-ME,
+//     which takes the data of sr-Latn.
 //
 // Genspellout fails on rules that package spellout can't format, such as those
 // with lenient-parse rules or decimal patterns other than digits and separators,

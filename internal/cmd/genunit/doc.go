@@ -68,8 +68,10 @@
 //     units in cases by which each locale differs from its [Tag.Parent], sorted by
 //     key. Their fields follow those of records. A record leaves out the patterns
 //     equal to those in the nominative, and the empty record drops an inherited one.
-//   - localeIDs and localesByID, the locales by tag. So that common tags take
-//     one lookup, they also hold likely regions, such as en-US for en.
+//   - localeIDs and localesByID, the locales by tag. They also hold
+//     the tags of gen.LikelyTags: likely regions, such as en-US for en, so that
+//     common tags take one lookup, and tags such as sr-ME, which takes the data
+//     of sr-Latn.
 //   - currencyPatterns and currencyPatternsOf, the distinct unit patterns
 //     of currencies and those of each locale.
 //   - listPatterns, the distinct list patterns of two units by width,

@@ -98,11 +98,13 @@ func TestDate(t *testing.T) {
 	f(t, "und", Short, dec5, "2026-12-05")
 	f(t, "ady", Full, dec5, "2026 тыгъэгъазэм 5, шэмбэт")
 	f(t, "be-tarask", Full, dec5, "субота, 5 снежня 2026\u202fг.")
-	// Tags without data take that of their parents, which for zh-TW is zh.
+	// Tags without data inherit it, zh-TW from zh-Hant-TW and sr-ME from sr-Latn-ME.
 	f(t, "de-CH-1996", Full, dec5, "Samstag, 5. Dezember 2026")
 	f(t, "en-150-u-hc-h12", Short, dec5, "05/12/2026")
-	f(t, "zh-TW", Full, dec5, "2026年12月5日星期六")
+	f(t, "zh-TW", Full, dec5, "2026年12月5日 星期六")
 	f(t, "zh-Hant-TW", Full, dec5, "2026年12月5日 星期六")
+	f(t, "sr-ME", Full, dec5, "subota, 5. decembar 2026.")
+	f(t, "sr-RS", Full, dec5, "субота, 5. децембар 2026.")
 	// Year 0 is 1 BC.
 	f(t, "en", Full, day(0, time.January, 2), "Sunday, January 2, 1")
 	f(t, "en", Full, day(-1, time.January, 2), "Saturday, January 2, 2")

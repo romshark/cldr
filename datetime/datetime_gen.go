@@ -15354,7 +15354,7 @@ var locales = [...]localeData{
 		entries: 8499, dateTime: 14283, appendItems: 7984, fieldNames: 14287, decimals: 8275, utc: 2085,
 		zone: 17, zero: '\U0001e950', systems: [4]uint8{0, 0, 0, 0},
 	},
-	{ // ff-Latn-GH
+	{ // ff-GH
 		date: [4]uint16{32, 33, 34, 35}, time: [4]uint16{28, 29, 30, 31},
 		months:     [2][3]uint16{{2031, 2043, 14152}, {2031, 2043, 14152}},
 		weekdays:   [2][4]uint16{{14164, 2055, 14171, 14164}, {14164, 2055, 14171, 14164}},
@@ -15903,7 +15903,7 @@ var locales = [...]localeData{
 		hourCycles: 1, entries: 12323, dateTime: 9296, appendItems: 7984, fieldNames: 18327, decimals: 7960, utc: 3395,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
-	{ // kk-Arab
+	{ // kk-AF
 		date: [4]uint16{357, 358, 359, 112}, time: [4]uint16{5, 6, 7, 8},
 		months:     [2][3]uint16{{3397, 3397, 7915}, {3397, 3397, 7915}},
 		weekdays:   [2][4]uint16{{18372, 3409, 18379, 18386}, {18372, 3409, 18379, 18386}},
@@ -17064,7 +17064,7 @@ var locales = [...]localeData{
 		hourCycles: 1, entries: 19833, dateTime: 7956, appendItems: 7984, fieldNames: 27303, decimals: 7960, utc: 6596,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
-	{ // sr-Cyrl-BA
+	{ // sr-BA
 		date: [4]uint16{114, 115, 117, 117}, time: [4]uint16{5, 6, 7, 8},
 		months:     [2][3]uint16{{27267, 6577, 10672}, {27267, 6577, 10672}},
 		weekdays:   [2][4]uint16{{10684, 914, 10691, 27286}, {10684, 914, 10691, 27286}},
@@ -17451,7 +17451,7 @@ var locales = [...]localeData{
 		hourCycles: 32, entries: 21962, dateTime: 9296, appendItems: 7984, fieldNames: 29777, decimals: 7960, utc: 7388,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
 	},
-	{ // uz-Arab
+	{ // uz-AF
 		date: [4]uint16{1, 2, 3, 4}, time: [4]uint16{5, 6, 7, 8},
 		months:     [2][3]uint16{{7390, 2019, 7915}, {7390, 2019, 7915}},
 		weekdays:   [2][4]uint16{{29822, 1996, 7939, 29822}, {29822, 1996, 7939, 29822}},
@@ -17460,7 +17460,7 @@ var locales = [...]localeData{
 		entries: 2622, dateTime: 7956, appendItems: 7984, fieldNames: 9182, decimals: 7960, utc: 99,
 		zone: 1, zero: '\u06f0', systems: [4]uint8{3, 3, 3, 3},
 	},
-	{ // uz-Cyrl
+	{ // uz-CN
 		date: [4]uint16{332, 53, 34, 154}, time: [4]uint16{142, 143, 7, 8},
 		months:     [2][3]uint16{{1010, 7402, 10955}, {1010, 7402, 10955}},
 		weekdays:   [2][4]uint16{{29829, 7414, 29836, 29843}, {29829, 7414, 29836, 29843}},
@@ -17622,7 +17622,7 @@ var locales = [...]localeData{
 		hourCycles: 50, entries: 23115, dateTime: 30852, appendItems: 30856, fieldNames: 30872, decimals: 8275, utc: 7819,
 		zone: 1, zero: '0', systems: [4]uint8{47, 27, 30, 31},
 	},
-	{ // yue-Hans
+	{ // yue-CN
 		date: [4]uint16{534, 325, 325, 239}, time: [4]uint16{539, 540, 7, 8},
 		months:     [2][3]uint16{{17221, 17221, 7915}, {17221, 17221, 7915}},
 		weekdays:   [2][4]uint16{{7810, 7810, 30839, 30839}, {7810, 7810, 30839, 30839}},
@@ -17703,7 +17703,7 @@ var locales = [...]localeData{
 		hourCycles: 52, entries: 23815, dateTime: 7956, appendItems: 31027, fieldNames: 31043, decimals: 8275, utc: 7853,
 		zone: 1, zero: '0', systems: [4]uint8{47, 27, 28, 29},
 	},
-	{ // zh-Hant
+	{ // zh-AU
 		date: [4]uint16{534, 325, 325, 239}, time: [4]uint16{555, 556, 557, 558},
 		months:     [2][3]uint16{{17221, 17221, 7915}, {17221, 17221, 7915}},
 		weekdays:   [2][4]uint16{{31085, 7810, 30839, 30839}, {31085, 7810, 30839, 30839}},
@@ -17712,7 +17712,7 @@ var locales = [...]localeData{
 		hourCycles: 50, entries: 23894, dateTime: 30852, appendItems: 31092, fieldNames: 31108, decimals: 8275, utc: 7855,
 		zone: 1, zero: '0', systems: [4]uint8{47, 27, 30, 31},
 	},
-	{ // zh-Hant-HK
+	{ // zh-HK
 		date: [4]uint16{324, 325, 325, 35}, time: [4]uint16{535, 536, 314, 315},
 		months:     [2][3]uint16{{17221, 17221, 7915}, {17221, 17221, 7915}},
 		weekdays:   [2][4]uint16{{31085, 7810, 30839, 30839}, {31085, 7810, 30839, 30839}},
@@ -25231,7 +25231,7 @@ var intervalLocales = [...]intervalLocale{
 	{1, 91, 92},        // ff
 	{2181, 91, 92},     // ff-Adlm
 	{2181, 91, 92},     // ff-Adlm-GH
-	{1, 91, 92},        // ff-Latn-GH
+	{1, 91, 92},        // ff-GH
 	{2215, 955, 92},    // fi
 	{2256, 91, 163},    // fil
 	{2290, 91, 163},    // fo
@@ -25292,7 +25292,7 @@ var intervalLocales = [...]intervalLocale{
 	{1, 91, 92},        // khq
 	{3489, 91, 92},     // ki
 	{3523, 908, 163},   // kk
-	{3557, 91, 163},    // kk-Arab
+	{3557, 91, 163},    // kk-AF
 	{1, 91, 92},        // kkj
 	{1, 91, 92},        // kl
 	{1, 91, 92},        // kln
@@ -25421,7 +25421,7 @@ var intervalLocales = [...]intervalLocale{
 	{5584, 91, 163},    // sq
 	{5584, 91, 163},    // sq-MK
 	{5618, 202, 92},    // sr
-	{5618, 202, 92},    // sr-Cyrl-BA
+	{5618, 202, 92},    // sr-BA
 	{5618, 202, 92},    // sr-Cyrl-ME
 	{5618, 202, 92},    // sr-Cyrl-XK
 	{5652, 91, 92},     // sr-Latn
@@ -25464,8 +25464,8 @@ var intervalLocales = [...]intervalLocale{
 	{6269, 202, 92},    // ur
 	{6269, 202, 92},    // ur-IN
 	{6303, 91, 163},    // uz
-	{1, 91, 92},        // uz-Arab
-	{6337, 202, 92},    // uz-Cyrl
+	{1, 91, 92},        // uz-AF
+	{6337, 202, 92},    // uz-CN
 	{1, 91, 92},        // vai
 	{1, 91, 92},        // vai-Latn
 	{6371, 91, 163},    // vec
@@ -25483,7 +25483,7 @@ var intervalLocales = [...]intervalLocale{
 	{6610, 91, 92},     // yrl
 	{6610, 91, 92},     // yrl-CO
 	{6644, 2631, 92},   // yue
-	{6679, 2631, 92},   // yue-Hans
+	{6679, 2631, 92},   // yue-CN
 	{6644, 2631, 92},   // yue-Hant-CN
 	{1, 91, 92},        // za
 	{1, 202, 92},       // zgh
@@ -25492,8 +25492,8 @@ var intervalLocales = [...]intervalLocale{
 	{6782, 955, 92},    // zh-Hans-MO
 	{6714, 202, 92},    // zh-Hans-MY
 	{6816, 2631, 92},   // zh-Hans-SG
-	{6850, 91, 92},     // zh-Hant
-	{6885, 91, 92},     // zh-Hant-HK
+	{6850, 91, 92},     // zh-AU
+	{6885, 91, 92},     // zh-HK
 	{6850, 91, 92},     // zh-Hant-MY
 	{6920, 91, 92},     // zu
 }
@@ -25633,7 +25633,7 @@ var skeletonLocales = [...]skeletonLocale{
 	{quarters: [2][3]uint16{{13398, 14178, 7950}, {13398, 14178, 7950}}, unknownCity: 8016},                 // ff
 	{quarters: [2][3]uint16{{14265, 14265, 14269}, {14265, 14273, 14269}}, unknownCity: 14303},              // ff-Adlm
 	{quarters: [2][3]uint16{{14265, 14265, 14269}, {14265, 14273, 14269}}, unknownCity: 14303},              // ff-Adlm-GH
-	{quarters: [2][3]uint16{{13398, 14178, 7950}, {13398, 14178, 7950}}, unknownCity: 8016},                 // ff-Latn-GH
+	{quarters: [2][3]uint16{{13398, 14178, 7950}, {13398, 14178, 7950}}, unknownCity: 8016},                 // ff-GH
 	{quarters: [2][3]uint16{{14411, 14415, 7950}, {14411, 14415, 7950}}, noon: 14445, unknownCity: 14448},   // fi
 	{quarters: [2][3]uint16{{7946, 14543, 7950}, {7946, 14543, 7950}}, noon: 14567, unknownCity: 14570},     // fil
 	{quarters: [2][3]uint16{{14655, 14659, 7950}, {14655, 14659, 7950}}, unknownCity: 14681},                // fo
@@ -25694,7 +25694,7 @@ var skeletonLocales = [...]skeletonLocale{
 	{quarters: [2][3]uint16{{12223, 12227, 7950}, {12223, 12227, 7950}}, unknownCity: 8016},                 // khq
 	{quarters: [2][3]uint16{{8793, 18199, 7950}, {8793, 18199, 7950}}, unknownCity: 8016},                   // ki
 	{quarters: [2][3]uint16{{18311, 18315, 18319}, {18311, 18315, 18319}}, noon: 18343, unknownCity: 18346}, // kk
-	{quarters: [2][3]uint16{{18393, 18397, 7950}, {18393, 18397, 7950}}, noon: 18423, unknownCity: 18426},   // kk-Arab
+	{quarters: [2][3]uint16{{18393, 18397, 7950}, {18393, 18397, 7950}}, noon: 18423, unknownCity: 18426},   // kk-AF
 	{quarters: [2][3]uint16{{7946, 7946, 7950}, {7946, 7946, 7950}}, unknownCity: 8016},                     // kkj
 	{quarters: [2][3]uint16{{7946, 7946, 7950}, {7946, 7946, 7950}}, unknownCity: 8016},                     // kl
 	{quarters: [2][3]uint16{{8793, 18529, 7950}, {8793, 18529, 7950}}, unknownCity: 8016},                   // kln
@@ -25823,7 +25823,7 @@ var skeletonLocales = [...]skeletonLocale{
 	{quarters: [2][3]uint16{{27184, 27188, 7950}, {27192, 27196, 7950}}, noon: 27238, unknownCity: 27241},   // sq
 	{quarters: [2][3]uint16{{27184, 27188, 7950}, {27192, 27196, 7950}}, noon: 27238, unknownCity: 27241},   // sq-MK
 	{quarters: [2][3]uint16{{27293, 27297, 10599}, {27293, 27297, 10599}}, noon: 10730, unknownCity: 21866}, // sr
-	{quarters: [2][3]uint16{{27293, 27297, 10599}, {27293, 27297, 10599}}, noon: 10730, unknownCity: 21866}, // sr-Cyrl-BA
+	{quarters: [2][3]uint16{{27293, 27297, 10599}, {27293, 27297, 10599}}, noon: 10730, unknownCity: 21866}, // sr-BA
 	{quarters: [2][3]uint16{{27293, 27297, 10599}, {27293, 27297, 10599}}, noon: 10730, unknownCity: 21866}, // sr-Cyrl-ME
 	{quarters: [2][3]uint16{{27293, 27297, 10599}, {27293, 27297, 10599}}, noon: 10730, unknownCity: 21866}, // sr-Cyrl-XK
 	{quarters: [2][3]uint16{{16112, 27500, 10599}, {16112, 27500, 10599}}, noon: 10631, unknownCity: 27522}, // sr-Latn
@@ -25866,8 +25866,8 @@ var skeletonLocales = [...]skeletonLocale{
 	{quarters: [2][3]uint16{{29579, 29579, 7950}, {29579, 29579, 7950}}, unknownCity: 29641},                // ur
 	{quarters: [2][3]uint16{{29579, 29579, 7950}, {29579, 29579, 7950}}, unknownCity: 29641},                // ur-IN
 	{quarters: [2][3]uint16{{29765, 29769, 7950}, {29765, 29769, 7950}}, noon: 29793, unknownCity: 29796},   // uz
-	{quarters: [2][3]uint16{{7946, 7946, 7950}, {7946, 7946, 7950}}, unknownCity: 8016},                     // uz-Arab
-	{quarters: [2][3]uint16{{29850, 29854, 7950}, {29850, 29854, 7950}}, noon: 29878, unknownCity: 29881},   // uz-Cyrl
+	{quarters: [2][3]uint16{{7946, 7946, 7950}, {7946, 7946, 7950}}, unknownCity: 8016},                     // uz-AF
+	{quarters: [2][3]uint16{{29850, 29854, 7950}, {29850, 29854, 7950}}, noon: 29878, unknownCity: 29881},   // uz-CN
 	{quarters: [2][3]uint16{{7946, 7946, 7950}, {7946, 7946, 7950}}, unknownCity: 8016},                     // vai
 	{quarters: [2][3]uint16{{7946, 7946, 7950}, {7946, 7946, 7950}}, unknownCity: 8016},                     // vai-Latn
 	{quarters: [2][3]uint16{{13398, 17139, 7950}, {13398, 17139, 7950}}, unknownCity: 29978},                // vec
@@ -25885,7 +25885,7 @@ var skeletonLocales = [...]skeletonLocale{
 	{quarters: [2][3]uint16{{21111, 30770, 7950}, {21111, 30770, 7950}}, noon: 30794, unknownCity: 30797},   // yrl
 	{quarters: [2][3]uint16{{21111, 30770, 7950}, {21111, 30770, 7950}}, noon: 30794, unknownCity: 30797},   // yrl-CO
 	{quarters: [2][3]uint16{{30846, 30846, 7950}, {30846, 30846, 7950}}, unknownCity: 30888},                // yue
-	{quarters: [2][3]uint16{{30846, 30846, 7950}, {30846, 30846, 7950}}, unknownCity: 30888},                // yue-Hans
+	{quarters: [2][3]uint16{{30846, 30846, 7950}, {30846, 30846, 7950}}, unknownCity: 30888},                // yue-CN
 	{quarters: [2][3]uint16{{30846, 30846, 7950}, {30846, 30846, 7950}}, unknownCity: 30888},                // yue-Hant-CN
 	{quarters: [2][3]uint16{{7946, 7946, 7950}, {7946, 7946, 7950}}, unknownCity: 8016},                     // za
 	{quarters: [2][3]uint16{{26261, 26265, 7950}, {26261, 26265, 7950}}, unknownCity: 8016},                 // zgh
@@ -25894,1103 +25894,1153 @@ var skeletonLocales = [...]skeletonLocale{
 	{quarters: [2][3]uint16{{31017, 31021, 7950}, {31017, 31021, 7950}}, unknownCity: 31059},                // zh-Hans-MO
 	{quarters: [2][3]uint16{{31017, 31021, 7950}, {31017, 31021, 7950}}, unknownCity: 31059},                // zh-Hans-MY
 	{quarters: [2][3]uint16{{31017, 31021, 7950}, {31017, 31021, 7950}}, unknownCity: 31059},                // zh-Hans-SG
-	{quarters: [2][3]uint16{{30846, 30846, 7950}, {30846, 30846, 7950}}, unknownCity: 30888},                // zh-Hant
-	{quarters: [2][3]uint16{{7946, 30846, 7950}, {7946, 30846, 7950}}, unknownCity: 30888},                  // zh-Hant-HK
+	{quarters: [2][3]uint16{{30846, 30846, 7950}, {30846, 30846, 7950}}, unknownCity: 30888},                // zh-AU
+	{quarters: [2][3]uint16{{7946, 30846, 7950}, {7946, 30846, 7950}}, unknownCity: 30888},                  // zh-HK
 	{quarters: [2][3]uint16{{30846, 30846, 7950}, {30846, 30846, 7950}}, unknownCity: 30888},                // zh-Hant-MY
 	{quarters: [2][3]uint16{{7946, 31166, 7950}, {7946, 31166, 7950}}, unknownCity: 31186},                  // zu
 }
 
 var localeIDs = phash.Table{
 	Keys: "" +
-		"saqkdefr-MLfonl-CWprg-PLru-UAtnen-IDmixog-UGlv-LVbnso-DJff-Adlm-SLtr-CY" +
-		"hr-HRazshn-MMsmnagqde-LUks-INka-GEsyrbgc-INmren-TZfr-DZgdhi-INhu" +
-		"ne-NProen-FKen-SDeeks-Arab-INxnr-INbo-CNzaaren-SHks-Devagsw-FRfikhqen-IM" +
-		"qucsv-FIgsw-LIsr-Latn-MEsaq-KElmo-ITpl-PLis-ISkxv-Oryami-NZfa-AFquc-GTfr-NEda-DKceb-PHfo-DK" +
-		"nnhen-ZMsyr-SYen-GMen-FRuz-Cyrlady-JOsn-ZWguz-KEuguz-Arab-AFyrl-COblo-BJzuseen-US" +
-		"ar-ILza-CNsten-BBen-MOgv-IMgaa-GHdua-CMhyff-Adlm-GHbasit-VAshnasamasja-JP" +
-		"ff-Latn-GMel-GRkyen-KNlg-UGkm-KHen-KYen-ASes-VEsifr-BLwaehsben-IOen-TTes-NI" +
-		"ar-TDku-Latn-SYnlen-JMen-CXnds-DEguzshi-Latndzbs-BAbemast-ESkxv-Devaen-TKdsb-DEtok-001" +
-		"zh-Hans-MOyueprgbua-RUsd-PKfur-ITnqo-GNms-BNen-ESes-BZsi-LKtekkjen-VUsat-INsn" +
-		"amhapt-CVfr-GNhreoksfar-DJseh-MZkln-KEos-RUqu-PEha-GHmuaom-KEshi" +
-		"en-JEqurmlgff-Latn-LRse-FIvien-MTen-PLen-GGklnes-GTen-MHmnittte-IN" +
-		"en-SXslzh-Hantccp-INff-Adlm-GWcgg-UGsr-Cyrl-RSpa-Guru-INff-Latn-GWfr-BJen-SEkk-Cyrlmlen-150en-001kkj-CM" +
-		"nenbaz-Latn-AZkokff-SNkekseskok-INksb-TZen-SKluyccpvai-LRzh-Hans-SGbo-INcy-GB" +
-		"tg-TJde-ATzh-Hant-HKfr-LUshi-Latn-MAsqde-CHlrc-IQff-Adlm-NEde-BErn-BIsa-INbgen-KEhaw-USko" +
-		"shn-THltsgfr-YTmer-KEru-BYthen-UGgsw-CHbal-Latnswbg-BGen-GEsk-SKen-PRku-Latn" +
-		"tkto-TOar-ERba-RUsr-Latn-XKaklld-ITpt-MOkxv-Orya-INar-QAie-EEady-TRsuz-Sunu-NPen-BSyo-BJbua" +
-		"nl-BEuzmgoen-AUen-MVml-INvmwen-WSes-EApa-Arabee-TGites-UYkbd-RUar-TNvun" +
-		"ff-Adlm-LRen-BZtn-BWkk-KZtrpt-GWid-IDxogen-IExh-ZAes-MXyav-CMen-VInb-SJvai-Latn-LRie" +
-		"nds-NLdavzh-Hanskamkshln-AOms-MYtosmn-FIen-BMro-ROsr-Cyrl-BAundwo-SNmni-INko-KR" +
-		"en-BIen-LTen-SBks-Arabfr-MFhawbgcndfrkxv-Latn-INpt-AOde-ITsahyue-Hant-HKen-GIbal-Latn-PK" +
-		"gl-ESvaica-FRes-CRyue-Hansckbcs-CZar-OMcop-EGar-KWmy-MMbr-FRkbdtyvko-KPkbd-TR" +
-		"lmobezszlit-SMlurm-CHmua-CMel-CYfaen-LRor-INen-CChsb-DEen-GYsr-Cyrl-MEksf-CM" +
-		"en-UMbm-MLse-SEkw-GBfr-WFfr-GQso-KEdyoen-GBvai-Vaiirajoczh-Hans-MYky-KGsdady-RU" +
-		"deduafr-GPyrl-BRtt-RUnsoes-PRfr-RWtzmen-NApt-LUen-PWde-LIgu-INnd-ZWfr-MR" +
-		"en-ZAen-CYit-ITes-PYtgjv-IDoc-ESbslldff-Adlm-NGkxv-INff-Latn-GNlij-ITshi-MAdoinaq" +
-		"ar-KMen-TCbs-Cyrl-BAff-Adlm-GNfa-IRhegaace-RUpa-Arab-PKvec-ITkhq-MLen-NGak-GHfr-PMlag-TZes-ES" +
-		"bn-BDcsen-PGckb-IRbonmgwolo-LArwk-TZen-AIyrl-VEkxv-Deva-INsajmcfo-FObs-Latn-BA" +
-		"su-IDar-BHaslb-LUaz-Cyrl-AZsr-Latn-BAen-AEes-419ff-Latn-SNfr-CMszl-PLfr-NCmsoc-FRes-BOyue-Hant-CN" +
-		"isaf-NAbasq-ALmznen-MYfr-TDnoen-TOar-MRen-SZit-CHdav-KEar-IQen-NLscn" +
-		"ur-PKen-UAffar-LBkgp-BRlagbe-taraskbas-CMkea-CVen-AGeu-ESvecga-IEar-SYsd-Deva-INen-LC" +
-		"kxv-Latnom-ETes-PHtaso-ETkmfr-VUar-JOafku-TRewo-CMhi-Latn-INff-Latn-GHksh-DEfr-MGst-ZA" +
-		"oskues-PAkok-Devade-DEen-GDzh-Hans-HKskeo-001brxchr-USfurkk-Arabblotr-TRar-LY" +
-		"ln-CGes-COet-EEen-NZfy-NLbrx-INscn-ITen-MSfr-GAfr-MUmgh-MZaz-Cyrlfr-SYmtfr-CIcv-RU" +
-		"es-HNsr-RSccp-BDca-ES-valenciavun-TZps-AFsw-TZkearu-MDmai-INda-GLkl-GLen-DEeltifr-SN" +
-		"en-CKteo-UGen-FMtn-ZAff-Latn-BFcswnn-NOta-MYyue-HKff-Latn-NEsres-ARmg-MGst-LSsr-Latn-RSzu-ZA" +
-		"ig-NGlrciden-ITfyteo-KEur-INsu-Latn-IDpt-TLtwqlnyickb-IQmfejgoar-SA" +
-		"ha-NGuz-Latn-UZmas-KEru-KGln-CFdafr-FRkaen-SLvai-Latnbhoen-GHmr-INsd-Arab-PKglta-SG" +
-		"pssuz-Sunukde-TZtzm-MAff-Adlm-MRnmg-CMen-KIen-DGro-MDar-SOsyr-IQzh-Hant-MOrnta-INes-GQfil-PH" +
-		"ewoyrlpt-PTso-SOfr-BEnus-SSnl-BQnso-ZAjmc-TZar-SSff-Latn-SLchrfr-DJkabloko-CN" +
-		"cyen-EEen-DMff-Latn-MRca-ITes-CLsumfe-MUen-PTkok-Latn-INshi-Tfng-MAti-ERen-PNgd-GBen-INsr-Cyrl" +
-		"cvel-polytonnnmnfr-PFnb-NOen-NFsw-KEmghen-BWnyn-UGkek-GTha-NEas-INki-KEsc-IT" +
-		"ff-Latn-CMmni-Beng-INga-GBkwzh-Hans-CNkxv-Telurwkksbfr-BFkxv-Telu-INscff-Latn-NGkok-Deva-INluosg-CFdyo-SN" +
-		"kam-KEmgo-CMtoken-CAes-USdjeen-SIen-ZWdsbcggbs-Cyrletlt-LTsq-XKmas-TZpcm" +
-		"astnaq-NAmkes-PEar-AEen-NOen-CMks-Deva-INlvfilqu-ECuk-UAen-FJyaven-CZfr-HT" +
-		"csw-CAlijwae-CHaz-Latnen-SSen-GSruuz-UZne-INtwq-NEjgo-CMpcm-NGluy-KEnussr-Cyrl-XKsu-Latn" +
-		"no-NObn-INsokgpen-PHfr-MQaf-ZAyue-Hantcopeslben-HUadysbpfr-GFdoi-IN" +
-		"en-VCsbp-TZguxnrff-Adlm-CMshi-Tfnges-CUmt-MTpt-BRsat-Olckasa-TZklgaen-GUfr-TNru-KZ" +
-		"pt-MZee-GHpt-SToren-FIdz-BTam-ETuz-Latnnnh-CMursr-Latnes-SVbrtk-TMlkt-USms-ID" +
-		"jabeyi-UAes-DOzhfr-CHtyv-RUff-Adlm-SNln-CDes-ECbho-INen-NUnqoagq-CMxhar-PS" +
-		"vmw-MZnl-SXhi-Latnenpa-Guruen-ROar-DZpa-INmaibe-BYsv-SEff-Adlm-BFukhr-BAnl-AWkk-Arab-CN" +
-		"fr-CAteoiien-ILses-MLyue-Hans-CNsd-Devaen-MUia-001satmn-MNsw-CDen-LVth-THfr-CDvai-Vaii-LR" +
-		"ebukkar-MApt-CHfr-CFkab-DZar-EGqu-BOen-JPmeren-MGlktar-YErofen-HKta-LK" +
-		"fr-REraj-INbez-TZen-VGii-CNsat-Olck-INkn-INnynen-MWms-SGen-TVrof-TZlu-CDzgh-MAfr-MCbem-ZM" +
-		"se-NOku-Latn-IQmyfr-KMaz-AZpmsar-EHpahu-HUknsehpten-RWps-PKzghru-RU" +
-		"ndsigff-Adlmvi-VNca-ADbs-Latnzh-Hant-MYmni-Bengen-LSksyue-Hant-MOen-NRhe-ILpms-IThy-AMyo-NG" +
-		"en-BEluo-KEdje-NEsven-PKplceku-Latn-TRiazh-CNti-ETfi-FIsv-AXuz-Arabrw-RWfr-TG" +
-		"zh-Hant-TWfr-SCgvbmpt-GQcaen-SCmk-MKes-ICgswar-SDkk-Cyrl-KZug-CNen-MPca-ESlrc-IR" +
-		"nl-SRen-SGos-GEmgcebsw-UGyosl-SIff-Adlm-GMhifr-CGrwen-DKjvkifr-MA" +
-		"sd-Araben-CHes-BRsah-RUkxveusq-MKnl-NLff-Latnuz-Cyrl-UZomen-ERebu-KEfr-BIkok-Latnen-AT" +
-		"mzn-IR",
+		"vai-Vaii-LRhaisfr-MLbm-MLzh-Hant-MOckb-IRlmo-ITdeff-Adlm-NGbho-INen-ZMoc-FRrwpa-Guru-INnyn-UG" +
+		"azar-EHff-Adlmshi-Latn-MAsw-KEkien-SSsw-CDen-PNzh-SRen-BEyi-UAmer-KEtn-ZAie-EEsd-PK" +
+		"ksh-DEes-BZen-LRen-BWca-ADen-ERks-Arab-INen-TZjmcrwk-TZbua-RUsknaqbemfrfi" +
+		"khqagqmasksheu-ESgsw-LIes-SVcequ-PEmas-KEes-CLmi-NZen-TCar-BHquc-GTen-BB" +
+		"fr-BEyaven-BSfr-PFen-GUzuen-MVca-ES-valenciaku-Latn-IQyue-HKko-KRse-NOes-GTug-CNcy-GByue" +
+		"blo-BJbrxsear-EGlo-LAza-CNff-GMes-COmgh-MZtennh-CMfr-FRsg-CFen-IMunduz-Cyrl-UZ" +
+		"zh-PAen-FJaf-ZAkkj-CMtok-001ff-Latn-GMsuz-Sunuen-NGcgg-UGguen-ROen-NLbg-BGgswff-Adlm-CMwae-CH" +
+		"or-INkok-Latnen-IOagq-CMzh-Hans-HKhi-INnmg-CMpt-AOzgh-MAlg-UGnsost-ZAkea-CVen-LSdznn" +
+		"yue-Hant-MOde-LUkxv-Devaen-TKff-Adlm-GMff-Latn-GWff-GNff-SNhifr-HTnnhfur-ITen-VUso-KEen-BIbez-TZ" +
+		"ff-Latn-CMgvii-CNelen-ZAvun-TZsnrajen-ATen-PRas-INen-CMast-ESsc-ITkoken-EE" +
+		"noen-FRzh-Hant-TWen-SHkxv-Orya-INkab-DZur-PKshilv-LVsu-Latn-IDff-Latn-GHbgcen-MSen-AIkyff-Adlm-MR" +
+		"chr-USmn-MNcswfo-DKomen-GMes-ARbn-INtkvai-Latn-LRslff-NEccp-INzh-Hans-SGpa-Guruyue-MO" +
+		"ff-SLfr-BJdyo-SNshi-Latnbskhq-MLes-PHkn-INkekfr-MUfr-MQff-NGraj-INsr-Latn-BAzh-VNses" +
+		"euid-IDar-YEos-RUkbd-RUes-PAaf-NAkamvailnzh-HKde-ATzh-Hantkkcsw-CAml" +
+		"lumzn-IRsw-UGga-GBrn-BIig-NGjv-IDet-EEaz-RUpmsca-FRnl-AWar-OMsr-BAen-LVzh-GF" +
+		"ks-INbaen-UGlbszl-PLnd-ZWes-NIbs-BAen-LCtzmuz-Arab-AFha-NEscmzngaa-GHady-JO" +
+		"sd-Arabady-RUlld-ITen-SEdavshn-MMde-BEyue-Hantnb-NOzh-Hant-MYkk-IRmg-MGdz-BTsi-LKhawen-150" +
+		"cyessuvecsyres-EAkxv-Telude-DEen-MHru-BYfr-CGen-DMen-TVmuaar-KMtn-BW" +
+		"ff-Latn-BFtrzh-Hans-MOar-DJrw-RWaz-Latn-AZmfe-MUvai-Latncop-EGen-EStonb-SJfr-RWbe-taraskbaspt-LU" +
+		"bs-Latnnds-DEshnhsbms-MYkm-KHmguz-AFkbdff-Latnmgo-CMuren-DEpt-MZklnfr-TN" +
+		"ff-CMaz-AZdsbfr-MFfr-CFms-SGbo-INks-Devait-SMsat-INnl-CWsahscnlij-IThuvec-IT" +
+		"nmgruar-JOnept-CVzh-Hant-HKtauzth-THsr-RSsl-SIyisd-Devaos-GEnqo-GNlld" +
+		"yrlbezen-VCkeafaff-Adlm-BFocplprgtk-TMgden-CCsatsyr-SYso-SOen-KN" +
+		"zh-GBen-MPru-KZen-MYmt-MTes-GQluo-KEfr-GQqu-BOlrcsah-RUen-SCkk-AFaz-Cyrlky-KGur-IN" +
+		"kxv-Deva-INmni-INen-VIduauggsw-FRko-KPes-PRblomas-TZtnnl-BQen-ILtt-RUen-INen-GE" +
+		"sqksf-CMcs-CZen-HKit-ITen-RWen-LTkok-INukshn-THsuz-Sunu-NPseh-MZuz-Cyrlkxv-INen-CYar-SO" +
+		"sv-SEyrl-BRuz-Latn-UZen-AGebuit-VAgl-ESar-LBthsv-AXzh-PFmua-CMpcm-NGdyocebvmw" +
+		"chrkalag-TZen-FMamnl-NLkok-Latn-INhaw-USboszlar-TDkxv-Oryaen-UAltwo-SNit-CH" +
+		"sabrnso-ZAen-MWsu-IDsr-Cyrl-XKfi-FIlb-LUccpshi-Tfngel-CYen-NAar-QAis-ISdoi-INid" +
+		"fr-NCmsja-JPteo-UGen-NZbgc-INps-AFar-MAbs-Latn-BAar-AEar-KWfr-MAafmfeen-NOen-PH" +
+		"nds-NLzh-TWfr-YTar-IQmerso-DJnn-NOen-GGff-Adlm-LRee-TGxnrtg-TJlages-USen-IDsr-RO" +
+		"fr-SCes-PYfr-GNsaqady-TRnlnl-SRcggkmen-MOsr-Cyrl-RSsr-XKkk-Arab-CNcopsres-MX" +
+		"filasa-TZluofr-CDprg-PLen-IEaken-USfr-LUen-PGar-LYpa-Arab-PKen-GIen-SGdav-KEfr-GF" +
+		"br-FRkxv-Telu-INsmnen-UMks-Deva-INttndndstr-TRde-CHzh-Hans-MYyue-Hant-CNzhkok-Deva-INluyru-KG" +
+		"pt-STam-ETsitoken-ASpamtbeta-LKkxv-Latn-INen-SIhi-Latnln-AOsbp-TZlves-ES" +
+		"yav-CMsbpen-SBta-MYda-GLyrl-COaz-Latntien-BMen-WSen-KYen-AEasfr-KMgaaff-Adlm-NE" +
+		"ar-DZtwqen-SKff-Latn-NEbhoko-CNff-Latn-NGdsb-DElrc-IQastzu-ZAwosr-Latn-MEen-PLzh-MOfy" +
+		"teo-KElt-LTsr-Latn-RSpt-TLiasr-Latn-XKel-GRar-PSen-PWuz-CNar-MRpt-MOln-CFfr-SYfr-MRen-JP" +
+		"daff-GWia-001ta-INen-SLen-CKfy-NLen-GHmr-INzh-CNsat-Olck-INglpl-PLfr-CMde-LItzm-MA" +
+		"kuen-SZxhro-MDen-DGto-TOsyr-IQguzksbml-INdje-NEkwkk-KZff-GHnl-BEzh-PH" +
+		"ff-MRsat-Olcknus-SSes-BOsq-XKjmc-TZno-NOar-SSguz-KEtgen-AUkabbal-Latnff-Latn-MRzh-USkk-CN" +
+		"gahe-ILiiha-GHyo-BJfokkjfil-PHbo-CNti-ERfr-REsq-MKsq-ALsr-Cyrlfa-AFsk-SK" +
+		"en-BZes-DOsw-TZiear-SDen-NFmykok-Devakln-KEpa-PKes-ICfureenaq-NAps-PKfr-BL" +
+		"fo-FOku-TRff-Adlm-SLsd-Deva-INrwkpt-PTbas-CMlu-CDkde-TZca-ESeworm-CHccp-BDso-ETzaceb-PH" +
+		"kam-KEbal-Latn-PKpa-Arabkoen-JEdjejvzghak-GHkxv-Latnxogms-IDbnuk-UAom-KEru-UA" +
+		"en-PKorms-BNmken-MGkgp-BRff-Latn-SLpt-GWne-NPkskgpbn-BDbem-ZMzh-MYkl-GLkk-Cyrl" +
+		"el-polytonfr-PMen-HUbs-Cyrlosbmsv-FIen-GSro-ROuz-UZyue-Hansen-ZWjgo-CMte-INswsa-IN" +
+		"kek-GTteockb-IQjasogv-IMeolijfr-GAen-KIes-419ku-Latn-SYsmn-FIff-BFkdeady" +
+		"ff-Adlm-GWsr-Cyrl-BAheen-DKen-FKzh-BNcssr-TRmai-INen-NUklhsb-DEen-NRca-ITvi-VNfr-MC" +
+		"rof-TZff-Latn-SNpssr-Cyrl-MEff-Adlm-GHsn-ZWen-GDmnien-FIen-ITom-ETshi-MAka-GEff-Adlm-GNes-ECckb" +
+		"fr-NEvmw-MZitlrc-IRfr-WFfr-SNce-RUxh-ZAqucmgomaityv-RUrngsw-CHigfr-TG" +
+		"dua-CMnqodoiluy-KEki-KEvunfr-CArose-SEenlkt-USpt-GQyo-NGpa-INpt-CHmi" +
+		"az-Cyrl-AZar-SAha-NGhr-BAstfr-BFgd-GBes-PEes-HNfr-TDviyue-Hans-CNzh-THqugu-INen-001" +
+		"ptlmoen-TObgen-CXen-KEvai-Vaiien-MTsd-INbs-Cyrl-BAba-RUhy-AMmrkxvknen-GB" +
+		"yue-Hant-HKda-DKlktar-TNrofwaesaq-KEasaff-Latn-GNen-CZes-CUff-Latn-LRku-SYen-SXsd-Arab-PKen-VG" +
+		"sgnynfa-IRsehen-CAen-CHkw-GBkbd-TRbrx-INscn-ITff-Adlm-SNses-MLpms-IThrru-MDzh-AU" +
+		"fr-GPhu-HUxnr-INes-UYne-INde-ITzh-IDtr-CYkk-Arabqu-ECta-SGar-ILffes-VEeo-001kk-MN" +
+		"es-CRmni-Benghycase-FIfr-BIen-TTbuaks-Arabkk-Cyrl-KZln-CDrmshi-Tfng-MAsvmnar-SY" +
+		"fr-CIku-Latn-TRoc-ESmk-MKti-ETzh-SGsdst-LSmy-MMpcmtyvyrl-VEfr-DJku-Latnhr-HRebu-KE" +
+		"pt-BRga-IEfr-VUfr-CHxog-UGnl-SXmghuz-Araben-SDvai-LRtwq-NElozh-Hanssr-MElgcv" +
+		"ln-CGbe-BYen-JMar-ERfr-DZen-MUksb-TZff-LRru-RUuz-Latnsu-Latnewo-CMnbnuses-BRksf" +
+		"yue-CNen-PThi-Latn-INarmni-Beng-INcv-RUeten-GYzh-Hans-CNsr-Latnee-GHjgoyofr-MG",
 	Ends: "" +
-		"\x00\x00\x03\x00\x06\x00\v\x00\r\x00\x12\x00\x18\x00\x1d\x00\x1f\x00$\x00&\x00,\x001\x003\x008\x00B\x00" +
-		"G\x00L\x00N\x00T\x00W\x00Z\x00_\x00d\x00i\x00l\x00r\x00t\x00y\x00~\x00\x80\x00\x85\x00" +
-		"\x87\x00\x8c\x00\x8e\x00\x93\x00\x98\x00\x9a\x00\xa4\x00\xaa\x00\xaf\x00\xb1\x00\xb3\x00\xb8\x00\xbf\x00\xc5\x00\xc7\x00\xca\x00" +
-		"\xcf\x00\xd2\x00\xd7\x00\xdd\x00\xe7\x00\xed\x00\xf3\x00\xf8\x00\xfd\x00\x05\x01\n\x01\x0f\x01\x15\x01\x1a\x01\x1f\x01%\x01" +
-		"*\x01-\x012\x018\x01=\x01B\x01I\x01O\x01T\x01Z\x01\\\x01f\x01l\x01r\x01t\x01v\x01" +
-		"{\x01\x80\x01\x85\x01\x87\x01\x8c\x01\x91\x01\x96\x01\x9c\x01\xa2\x01\xa4\x01\xae\x01\xb1\x01\xb6\x01\xb9\x01\xbc\x01\xbf\x01" +
-		"\xc4\x01\xce\x01\xd3\x01\xd5\x01\xda\x01\xdf\x01\xe4\x01\xe9\x01\xee\x01\xf3\x01\xf5\x01\xfa\x01\xfd\x01\x00\x02\x05\x02\n\x02" +
-		"\x0f\x02\x14\x02\x1e\x02 \x02%\x02*\x020\x023\x02;\x02=\x02B\x02E\x02K\x02S\x02X\x02^\x02" +
-		"e\x02o\x02r\x02u\x02{\x02\x80\x02\x86\x02\x8c\x02\x91\x02\x96\x02\x9b\x02\xa0\x02\xa2\x02\xa5\x02\xaa\x02\xb0\x02" +
-		"\xb2\x02\xb4\x02\xb6\x02\xbb\x02\xc0\x02\xc2\x02\xc4\x02\xc7\x02\xcc\x02\xd2\x02\xd8\x02\xdd\x02\xe2\x02\xe7\x02\xea\x02\xef\x02" +
-		"\xf2\x02\xf7\x02\xf9\x02\xfb\x02\xfd\x02\a\x03\f\x03\x0e\x03\x13\x03\x18\x03\x1d\x03 \x03%\x03*\x03-\x03/\x03" +
-		"4\x039\x03;\x03B\x03H\x03R\x03X\x03b\x03l\x03v\x03{\x03\x80\x03\x87\x03\x89\x03\x8f\x03\x95\x03" +
-		"\x9b\x03\x9d\x03\x9f\x03\xa9\x03\xac\x03\xb1\x03\xb4\x03\xb7\x03\xbd\x03\xc3\x03\xc8\x03\xcb\x03\xce\x03\xd4\x03\xde\x03\xe3\x03" +
-		"\xe8\x03\xed\x03\xf2\x03\xfc\x03\x01\x04\f\x04\x0e\x04\x13\x04\x19\x04#\x04(\x04-\x042\x044\x049\x04?\x04" +
-		"A\x04G\x04I\x04K\x04P\x04V\x04[\x04]\x04b\x04h\x04p\x04r\x04w\x04|\x04\x81\x04\x86\x04" +
-		"\x8d\x04\x8f\x04\x94\x04\x99\x04\x9e\x04\xa8\x04\xaa\x04\xb0\x04\xb5\x04\xc0\x04\xc5\x04\xca\x04\xd0\x04\xdb\x04\xe0\x04\xe5\x04" +
-		"\xe8\x04\xed\x04\xef\x04\xf2\x04\xf7\x04\xfc\x04\x01\x05\x04\x05\t\x05\x0e\x05\x15\x05\x1a\x05\x1c\x05!\x05'\x05,\x05" +
-		"/\x059\x05>\x05C\x05H\x05J\x05O\x05T\x05W\x05\\\x05a\x05f\x05l\x05q\x05v\x05\x81\x05" +
-		"\x83\x05\x89\x05\x8c\x05\x93\x05\x96\x05\x99\x05\x9e\x05\xa3\x05\xa5\x05\xab\x05\xb0\x05\xb5\x05\xbf\x05\xc2\x05\xc7\x05\xcd\x05" +
-		"\xd2\x05\xd7\x05\xdc\x05\xe1\x05\xe8\x05\xed\x05\xf0\x05\xf3\x05\xf5\x05\xf7\x05\x02\x06\a\x06\f\x06\x0f\x06\x1a\x06\x1f\x06" +
-		"*\x06/\x062\x067\x06<\x06D\x06G\x06L\x06Q\x06W\x06\\\x06a\x06f\x06i\x06l\x06q\x06" +
-		"w\x06z\x06}\x06\x80\x06\x85\x06\x87\x06\x8c\x06\x92\x06\x97\x06\x99\x06\x9e\x06\xa3\x06\xa8\x06\xae\x06\xb3\x06\xbd\x06" +
-		"\xc3\x06\xc8\x06\xcd\x06\xd2\x06\xd7\x06\xdc\x06\xe1\x06\xe6\x06\xe9\x06\xee\x06\xf6\x06\xf9\x06\xfb\x06\x05\a\n\a\f\a" +
-		"\x12\a\x14\a\x17\a\x1c\a\"\a'\a*\a/\a4\a7\a<\aA\aF\aK\aP\aU\a" +
-		"Z\a_\ad\ai\an\ap\au\az\a|\a\x7f\a\x89\a\x8f\a\x99\a\x9f\a\xa5\a\xa8\a" +
-		"\xab\a\xb0\a\xb5\a\xbf\a\xc9\a\xce\a\xd0\a\xd3\a\xd8\a\xe2\a\xe8\a\xee\a\xf3\a\xf8\a\xfd\a\x03\b" +
-		"\b\b\r\b\x0f\b\x14\b\x1a\b\x1c\b\x1f\b!\b&\b,\b1\b7\bB\bD\bG\bL\b" +
-		"V\b[\b`\bb\bg\bq\b{\b\x80\b\x86\b\x90\b\x95\b\x9b\b\xa0\b\xa2\b\xa7\b\xac\b" +
-		"\xb7\b\xb9\b\xbe\b\xc0\b\xc5\b\xc8\b\xcd\b\xd2\b\xd4\b\xd9\b\xde\b\xe3\b\xe8\b\xee\b\xf3\b\xf8\b" +
-		"\xfb\b\x00\t\x05\t\a\t\f\t\x12\t\x15\t\x1e\t$\t*\t/\t4\t7\t<\tA\tK\t" +
-		"P\tX\t]\tb\td\ti\tk\tp\tu\tw\t|\t\x82\t\x8c\t\x96\t\x9c\t\xa1\t" +
-		"\xa6\t\xa8\t\xaa\t\xaf\t\xb7\t\xbc\t\xc1\t\xcb\t\xcd\t\xd3\t\xd6\t\xdc\t\xdf\t\xe6\t\xe9\t\xee\t" +
-		"\xf3\t\xf8\t\xfd\t\x02\n\a\n\f\n\x12\n\x18\n\x1d\n\"\n'\n-\n4\n9\n;\n@\n" +
-		"E\nJ\nO\nU\nc\ni\nn\ns\nv\n{\n\x81\n\x86\n\x8b\n\x90\n\x92\n\x94\n" +
-		"\x99\n\x9e\n\xa4\n\xa9\n\xae\n\xb8\n\xbb\n\xc0\n\xc5\n\xcb\n\xd5\n\xd7\n\xdc\n\xe1\n\xe6\n\xf0\n" +
-		"\xf5\n\xfa\n\xfd\n\xff\n\x04\v\x06\v\f\v\x11\v\x1b\v \v#\v%\v'\v-\v0\v3\v" +
-		"8\v=\vG\vM\vR\vW\vY\v^\v`\ve\vm\vp\vu\vz\v\x84\v\x86\v" +
-		"\x8b\v\x8d\v\x95\v\x9b\v\xa1\v\xab\v\xb1\v\xb6\v\xbb\v\xc0\v\xc5\v\xcb\v\xd5\v\xd7\v\xdc\v\xe1\v" +
-		"\xe7\v\xea\v\xed\v\xf2\v\xf7\v\xfc\v\x02\f\a\f\r\f\x13\f\x18\f\"\f%\f*\f-\f/\f" +
-		"4\f6\f;\f@\fJ\fO\fT\fV\f\\\fa\fl\fw\f|\f\x81\f\x86\f\x8b\f" +
-		"\x92\f\x94\f\x9e\f\xa0\f\xa2\f\xa7\f\xac\f\xb1\f\xb6\f\xb9\f\xbe\f\xc4\f\xca\f\xcf\f\xd4\f\xd9\f" +
-		"\xde\f\xe8\f\xf3\f\xf8\f\xfa\f\x04\r\f\r\x0f\r\x12\r\x17\r\"\r$\r.\r9\r<\rA\r" +
-		"G\rM\rS\rV\r[\r`\rc\rh\rm\rp\rs\rz\r|\r\x81\r\x86\r\x8c\r" +
-		"\x8f\r\x92\r\x98\r\x9a\r\x9f\r\xa4\r\xa9\r\xae\r\xb8\r\xba\r\xbd\r\xc2\r\xc7\r\xcc\r\xcf\r\xd4\r" +
-		"\xd9\r\xdf\r\xe2\r\xe8\r\xef\r\xf4\r\xf9\r\xfb\r\x00\x0e\x05\x0e\v\x0e\x11\x0e\x17\x0e\x1d\x0e \x0e*\x0e" +
-		"1\x0e6\x0e;\x0e=\x0e@\x0eE\x0eJ\x0eO\x0eW\x0eZ\x0e\\\x0e^\x0ec\x0ef\x0ei\x0en\x0e" +
-		"t\x0ey\x0e\x7f\x0e\x81\x0e\x84\x0e\x8e\x0e\x96\x0e\x9b\x0e\xa0\x0e\xa5\x0e\xad\x0e\xb3\x0e\xb5\x0e\xb7\x0e\xbc\x0e\xc1\x0e" +
-		"\xc6\x0e\xcb\x0e\xd0\x0e\xd5\x0e\xd7\x0e\xdc\x0e\xe1\x0e\xe6\x0e\xed\x0e\xf3\x0e\xf5\x0e\xfc\x0e\x01\x0f\x03\x0f\b\x0f\x0e\x0f" +
-		"\x13\x0f\x15\x0f\x17\x0f\x1c\x0f!\x0f#\x0f(\x0f.\x0f8\x0f=\x0fB\x0fH\x0fM\x0fP\x0fV\x0fX\x0f" +
-		"]\x0fc\x0fh\x0fo\x0fq\x0fx\x0f}\x0f\x82\x0f\x87\x0f\x8a\x0f\x8f\x0f\x94\x0f\x9e\x0f\xa0\x0f\xa5\x0f\xaa\x0f" +
-		"\xb4\x0f\xb9\x0f\xbc\x0f\xbe\x0f\xc3\x0f\xc9\x0f\xd4\x0f\xdb\x0f\xe0\x0f\xe6\x0f\xe9\x0f\xee\x0f\xf3\x0f\xf8\x0f\xfd\x0f\x02\x10" +
-		"\r\x10\x10\x10\x12\x10\x17\x10\x1c\x10!\x10'\x10,\x101\x106\x109\x10>\x10A\x10F\x10I\x10N\x10" +
-		"S\x10X\x10^\x10d\x10i\x10n\x10y\x10~\x10\x81\x10\x86\x10\x8b\x10\x90\x10\x96\x10\x9b\x10\xa1\x10\xa6\x10" +
-		"\xac\x10\xb1\x10\xbb\x10\xbd\x10\xc2\x10\xc7\x10\xca\x10\xcf\x10\xd1\x10\xd6\x10\xd8\x10\xdb\x10\xdd\x10\xe2\x10\xe7\x10\xea\x10" +
-		"\xef\x10\xf2\x10\xf4\x10\xfb\x10\x00\x11\x05\x11\f\x11\x16\x11\x1e\x11#\x11%\x110\x115\x11:\x11@\x11E\x11" +
-		"J\x11O\x11U\x11[\x11]\x11b\x11d\x11f\x11p\x11r\x11w\x11|\x11\x81\x11\x86\x11\x8d\x11\x92\x11" +
-		"\x97\x11\xa1\x11\xa6\x11\xa8\x11\xaa\x11\xaf\x11\xb1\x11\xb6\x11\xbb\x11\xc0\x11\xc3\x11\xc8\x11\xd2\x11\xd7\x11\xdc\x11\xe1\x11" +
-		"\xe7\x11\xec\x11\xf1\x11\xf6\x11\xf8\x11\xfb\x11\x00\x12\x02\x12\a\x12\x11\x12\x13\x12\x18\x12\x1a\x12\x1f\x12!\x12#\x12" +
-		"(\x12/\x124\x129\x12?\x12B\x12D\x12I\x12N\x12U\x12_\x12a\x12f\x12l\x12q\x12y\x12" +
-		"~\x12\x84\x12",
+		"\x00\x00\v\x00\r\x00\x0f\x00\x14\x00\x19\x00#\x00)\x00/\x001\x00;\x00A\x00F\x00K\x00M\x00W\x00" +
+		"]\x00_\x00d\x00k\x00v\x00{\x00}\x00\x82\x00\x87\x00\x8c\x00\x91\x00\x96\x00\x9b\x00\xa1\x00\xa6\x00\xab\x00" +
+		"\xb0\x00\xb6\x00\xbb\x00\xc0\x00\xc5\x00\xca\x00\xcf\x00\xd9\x00\xde\x00\xe1\x00\xe7\x00\xed\x00\xef\x00\xf2\x00\xf5\x00\xf7\x00" +
+		"\xf9\x00\xfc\x00\xff\x00\x02\x01\x05\x01\n\x01\x10\x01\x15\x01\x17\x01\x1c\x01\"\x01'\x01,\x011\x016\x01<\x01" +
+		"A\x01F\x01I\x01N\x01S\x01X\x01Z\x01_\x01m\x01w\x01}\x01\x82\x01\x87\x01\x8c\x01\x91\x01\x96\x01" +
+		"\x99\x01\x9f\x01\xa2\x01\xa4\x01\xa9\x01\xae\x01\xb3\x01\xb8\x01\xbd\x01\xc3\x01\xc5\x01\xcb\x01\xd0\x01\xd5\x01\xda\x01\xdd\x01" +
+		"\xe7\x01\xec\x01\xf1\x01\xf6\x01\xfc\x01\x03\x02\r\x02\x15\x02\x1a\x02 \x02\"\x02'\x02,\x021\x024\x02>\x02" +
+		"D\x02I\x02Q\x02V\x02\\\x02f\x02k\x02q\x02v\x02|\x02\x81\x02\x84\x02\x89\x02\x8f\x02\x94\x02\x96\x02" +
+		"\x98\x02\xa3\x02\xa8\x02\xb0\x02\xb5\x02\xbf\x02\xc9\x02\xce\x02\xd3\x02\xd5\x02\xda\x02\xdd\x02\xe3\x02\xe8\x02\xed\x02\xf2\x02" +
+		"\xf8\x02\x02\x03\x04\x03\t\x03\v\x03\x10\x03\x16\x03\x18\x03\x1b\x03 \x03%\x03*\x03/\x035\x03:\x03=\x03" +
+		"B\x03D\x03I\x03S\x03X\x03c\x03i\x03n\x03q\x03v\x03\x80\x03\x8a\x03\x8d\x03\x92\x03\x97\x03\x99\x03" +
+		"\xa3\x03\xa9\x03\xae\x03\xb1\x03\xb6\x03\xb8\x03\xbd\x03\xc2\x03\xc7\x03\xc9\x03\xd4\x03\xd6\x03\xdb\x03\xe1\x03\xeb\x03\xf2\x03" +
+		"\xf8\x03\xfd\x03\x02\x04\b\x04\x10\x04\x12\x04\x18\x04\x1d\x04\"\x04%\x04*\x04/\x044\x04:\x04D\x04I\x04" +
+		"L\x04N\x04S\x04X\x04]\x04c\x04h\x04m\x04p\x04s\x04u\x04z\x04\x7f\x04\x86\x04\x88\x04\x8e\x04" +
+		"\x90\x04\x92\x04\x98\x04\x9d\x04\xa2\x04\xa7\x04\xac\x04\xb1\x04\xb6\x04\xbb\x04\xbe\x04\xc3\x04\xc8\x04\xcd\x04\xd2\x04\xd7\x04" +
+		"\xdc\x04\xe1\x04\xe3\x04\xe8\x04\xea\x04\xf0\x04\xf5\x04\xfa\x04\xff\x04\x04\x05\a\x05\x11\x05\x16\x05\x18\x05\x1b\x05!\x05" +
+		"'\x05.\x054\x05:\x05?\x05B\x05H\x05M\x05U\x05Z\x05d\x05i\x05n\x05s\x05x\x05{\x05" +
+		"\x81\x05\x83\x05\x85\x05\x87\x05\x8a\x05\x8d\x05\x92\x05\x9a\x05\x9f\x05\xa4\x05\xa9\x05\xae\x05\xb3\x05\xb8\x05\xbb\x05\xc0\x05" +
+		"\xc5\x05\xcf\x05\xd1\x05\xdb\x05\xe0\x05\xe5\x05\xef\x05\xf5\x05\xfd\x05\x03\x06\b\x06\n\x06\x0f\x06\x14\x06\x1d\x06 \x06" +
+		"%\x06,\x062\x065\x068\x06=\x06B\x06D\x06I\x06L\x06S\x06Y\x06[\x06`\x06e\x06h\x06" +
+		"m\x06r\x06w\x06z\x06\x7f\x06\x84\x06\x89\x06\x8e\x06\x95\x06\x9a\x06\xa0\x06\xa5\x06\xa8\x06\xab\x06\xb1\x06\xb3\x06" +
+		"\xb9\x06\xbc\x06\xbe\x06\xc3\x06\xc5\x06\xca\x06\xd4\x06\xd6\x06\xd8\x06\xdd\x06\xe2\x06\xe7\x06\xe9\x06\xf0\x06\xf5\x06\xfb\x06" +
+		"\xfe\x06\x01\a\x04\a\t\a\f\a\x0e\a\x18\a\x1a\a\x1c\a\x1f\a$\a&\a+\a.\a4\a9\a" +
+		">\aC\aH\aM\aR\aW\a\\\ab\ag\al\ao\au\az\a\x7f\a\x86\a\x8b\a" +
+		"\x90\a\x9b\a\xa1\a\xa6\a\xa9\a\xab\a\xb1\a\xb6\a\xbb\a\xbe\a\xc4\a\xc6\a\xcb\a\xd0\a\xd5\a\xda\a" +
+		"\xdf\a\xe1\a\xe7\a\xec\a\xf1\a\xf6\a\xfb\a\x00\b\x06\b\b\b\x0e\b\x19\b\x1f\b&\b,\b1\b" +
+		"6\b;\bA\bK\bP\bS\bX\b]\bb\bd\bi\bn\bt\bz\b}\b\x80\b" +
+		"\x83\b\x86\b\x88\b\x8e\b\x93\b\x95\b\x9a\b\xa5\b\xab\b\xad\b\xb0\b\xb5\b\xbd\b\xc2\b\xc4\b\xc9\b" +
+		"\xce\b\xd0\b\xd2\b\xd8\b\xdd\b\xe2\b\xec\b\xf1\b\xf6\b\xf9\b\x01\t\x06\t\v\t\x10\t\x15\t\x1b\t" +
+		"\x1d\t\"\t$\t)\t/\t4\t:\t?\tD\tN\tS\tX\t]\t_\tb\tg\t" +
+		"l\tr\tw\t|\t\x81\t\x84\t\x89\t\x8e\t\x93\t\x9d\t\xa2\t\xa5\t\xaa\t\xad\t\xb2\t\xb7\t" +
+		"\xbc\t\xc1\t\xc6\t\xcb\t\xce\t\xd4\t\xd6\t\xdb\t\xde\t\xe0\t\xe5\t\xef\t\xf4\t\xfe\t\x01\n\x03\n" +
+		"\b\n\v\n\x11\n\x14\n\x19\n\x1f\n$\n&\n+\n0\n5\n:\nD\nI\nN\nT\n" +
+		"Y\n^\ni\nl\nq\n{\n}\n\x7f\n\x82\n\x87\n\x8c\n\x96\n\xa1\n\xa3\n\xae\n\xb1\n" +
+		"\xb6\n\xbb\n\xc0\n\xc2\n\xc5\n\xca\n\xcc\n\xce\n\xd0\n\xd5\n\xe0\n\xe5\n\xec\n\xf1\n\xf7\n\xf9\n" +
+		"\xfe\n\x04\v\a\v\f\v\x11\v\x16\v\x1c\v#\v%\v*\v/\v4\v9\v;\v@\vC\v" +
+		"M\vR\vU\vZ\vd\vg\vl\vv\v|\v\x82\v\x85\v\x8a\v\x8c\v\x96\v\x9b\v\xa0\v" +
+		"\xa2\v\xa8\v\xad\v\xb7\v\xbc\v\xbe\v\xc8\v\xcd\v\xd2\v\xd7\v\xdc\v\xe1\v\xe6\v\xeb\v\xf0\v\xf5\v" +
+		"\xfa\v\xfc\v\x01\f\a\f\f\f\x11\f\x16\f\x1b\f \f%\f*\f5\f7\f<\fA\fF\f" +
+		"L\fN\fS\fU\fZ\f_\fd\fj\fm\fp\fu\f{\f}\f\x82\f\x87\f\x8c\f" +
+		"\x91\f\x96\f\x9e\f\xa4\f\xa9\f\xae\f\xb4\f\xb9\f\xbe\f\xc4\f\xc6\f\xcb\f\xce\f\xd6\f\xe0\f\xe5\f" +
+		"\xea\f\xec\f\xf1\f\xf3\f\xf8\f\xfd\f\xff\f\x02\r\b\r\r\r\x12\r\x17\r\x1c\r!\r(\r-\r" +
+		"2\r7\r<\rA\rC\rH\rM\rO\rW\r]\rb\rg\rj\rl\rr\rw\r" +
+		"|\r\x81\r\x86\r\x90\r\x9a\r\x9d\r\xa2\r\xa8\r\xad\r\xb3\r\xb8\r\xbb\r\xc0\r\xc6\r\xcb\r\xcd\r" +
+		"\xd3\r\xd9\r\xe4\r\xeb\r\xed\r\xf2\r\xf5\r\xf7\r\xfa\r\xff\r\a\x0e\n\x0e\x0f\x0e\x11\x0e\x16\x0e\x1b\x0e" +
+		" \x0e%\x0e'\x0e,\x0e.\x0e3\x0e9\x0eC\x0eH\x0eM\x0eO\x0eR\x0eW\x0e]\x0eb\x0eg\x0e" +
+		"n\x0ex\x0e}\x0e\x82\x0e\x89\x0e\x8b\x0e\x8d\x0e\x92\x0e\x97\x0e\x9c\x0e\xa1\x0e\xa9\x0e\xae\x0e\xb4\x0e\xb9\x0e\xbb\x0e" +
+		"\xc0\x0e\xc6\x0e\xc9\x0e\xcf\x0e\xd1\x0e\xd3\x0e\xd8\x0e\xda\x0e\xdd\x0e\xe2\x0e\xe7\x0e\xed\x0e\xf7\x0e\xfd\x0e\x02\x0f\x05\x0f" +
+		"\b\x0f\x12\x0f\x1c\x0f\x1e\x0f#\x0f(\x0f-\x0f/\x0f4\x0f:\x0f?\x0fA\x0fG\x0fL\x0fQ\x0fV\x0f" +
+		"[\x0fa\x0fk\x0fm\x0fw\x0f\x81\x0f\x86\x0f\x8b\x0f\x8e\x0f\x93\x0f\x98\x0f\x9d\x0f\xa3\x0f\xa8\x0f\xb2\x0f\xb7\x0f" +
+		"\xba\x0f\xbf\x0f\xc5\x0f\xc7\x0f\xcd\x0f\xd2\x0f\xd7\x0f\xdc\x0f\xe1\x0f\xe4\x0f\xe7\x0f\xea\x0f\xf0\x0f\xf2\x0f\xf8\x0f\xfa\x0f" +
+		"\xff\x0f\x05\x10\b\x10\v\x10\x11\x10\x16\x10\x19\x10\x1e\x10 \x10%\x10'\x10-\x102\x107\x10<\x10A\x10" +
+		"C\x10M\x10R\x10W\x10\\\x10^\x10c\x10h\x10m\x10r\x10w\x10y\x10\x84\x10\x89\x10\x8b\x10\x90\x10" +
+		"\x96\x10\x98\x10\x9b\x10\xa0\x10\xa2\x10\xa7\x10\xac\x10\xb4\x10\xb9\x10\xbe\x10\xc8\x10\xcd\x10\xd2\x10\xd4\x10\xd7\x10\xd9\x10" +
+		"\xde\x10\xe9\x10\xee\x10\xf1\x10\xf6\x10\xf9\x10\xfc\x10\x02\x11\x05\x11\x0f\x11\x14\x11\x19\x11#\x11(\x11-\x117\x11" +
+		"<\x11>\x11A\x11F\x11I\x11N\x11S\x11X\x11^\x11d\x11j\x11t\x11z\x11\x80\x11\x82\x11\x87\x11" +
+		"\x8c\x11\x91\x11\x96\x11\x9c\x11\xa1\x11\xa6\x11\xab\x11\xb0\x11\xb5\x11\xbc\x11\xc1\x11\xc6\x11\xcb\x11\xcd\x11\xd2\x11\xd8\x11" +
+		"\xdd\x11\xe2\x11\xea\x11\xec\x11\xee\x11\xf3\x11\xf8\x11\xfd\x11\x00\x12\a\x12\x11\x12\x16\x12\x18\x12#\x12%\x12'\x12" +
+		",\x121\x12;\x12@\x12E\x12J\x12O\x12Q\x12V\x12[\x12^\x12a\x12g\x12l\x12s\x12x\x12" +
+		"~\x12\x83\x12\x88\x12\x8d\x12\x92\x12\x98\x12\x9d\x12\xa0\x12\xa7\x12\xac\x12\xb2\x12\xb8\x12\xba\x12\xc1\x12\xc6\x12\xc8\x12" +
+		"\xca\x12\xcf\x12\xd4\x12\xd9\x12\xde\x12\xe3\x12\xe8\x12\xee\x12\xf3\x12\xf8\x12\xff\x12\x06\x13\f\x13\x0e\x13\x11\x13\x16\x13" +
+		"\x19\x13\x1f\x13$\x13.\x130\x13;\x13@\x13B\x13G\x13Q\x13X\x13]\x13`\x13b\x13g\x13",
 	Seeds: "" +
-		"\x05\x00\x12\x00\r\x00\x00\x002\x006\x00\x1a\x00)\x00<\x00u\x00@\x00\x06\x00D\x00\x02\x00\x00\x00\x1f\x00" +
-		"\x82\x00\x00\x00\x00\x00\v\x00>\x00\x00\x01+\x00\"\x00\x9f\x00\x14\x00\x03\x00,\x00\x01\x00\x00\x00\x90\x00\x0e\x00" +
-		"\x01\x00\x02\x00\\\x00\t\x00y\x00)\x00\x1b\x00\x06\x00\x0f\x00\x00\x00/\x00\x06\x00\x13\x00N\x01\x14\x00\x1a\x00" +
-		"\x14\x00\x06\x00\x06\x00\x10\x00\x18\x00/\x00*\x00\x02\x00\xe5\x00\x9b\x00\x00\x00\f\x00\x16\x00\x86\x00\t\x00\x84\x00" +
-		"\xfc\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\xd9\x00\a\x00\x12\x00\x06\x00\x8f\x02\a\x00*\x00\t\x00-\x00\x04\x00" +
-		"\v\x00\x10\x00\x06\x00\x10\x00e\x00\x03\x00,\x00B\x00\x0e\x00*\x00\x89\x01{\x00G\x00\xe5\x00\x19\x00\xc4\x00" +
-		"$\x00\a\x00\x94\x00'\x00`\x00\x1a\x00\x93\x00\r\x01\xdc\x02\x85\x00j\x01H\x00\x05\x01\x1c\x00\x02\x00\n\x00" +
-		"\x04\x00\x03\x00\x00\x00\x11\x00\n\x00\x00\x00\xc8\x00\x04\x00\a\x00\b\x00\x00\x00\x04\x00V\x00'\x03\b\x00]\x00" +
-		"\x8f\x00\x15\x00\x87\x00G\x00 \x00\x91\x00\b\x00`\b\x80\x01\x8b\x00%\x00\x01\x00\x82\x00\f\x00U\x01\x92\x00" +
-		"\x1e\x00\b\x00\x15\x00\x03\x00P\x00\t\x00^\x00&\x01\x10\x00\xba\a.\x00\x15\x00m\x00\x02\x00\x94\x00\x00\x00" +
-		"#\x00&\x01\b\x00\x03\x00\x00\x00\x06\x00;\x00\xee\x00\x04\x00\x11\x00'\x00\x01\x00\x00\x00F\x00j\x008\x00" +
-		"\t\x00\a\x00\xd0\x01\x00\x00\xf3\x00y\x01\xb7\x01\x18\x00\t\x00_\x03J\x00\xb1\x02\x00\x00(\x01\x8e\x00$\x00" +
-		"\x8a\x02\n\x00\xe8\x03\xe6\x04\x1c\x00[\x00\x01\x00\x1a\x00\t\x00B\x00'\x00\x06\x00C\v\x11\x00\x14\x00\x14\x00" +
-		"\xcf\b\x03\x00\x00\x00\x16\x00\x84\x00\x00\x000\x03\n\x00Q\x00L\b{\x02\x13\x00n\x00f\x01X\x00\x82\x0f" +
-		"\xa1\vs\x025\x00\x12\x00\x00\x004\x16\x9e\x00\xc4\x00\x19\x00\x0e\x00\x1d\r\xb5\x03\x10\x00",
+		"\x02\x00\x11\x00\x16\x00\x0e\x00(\x00\x16\x00\x00\x00\x00\x00\b\x00>\x00\xd5\x00\x05\x002\x00\x17\x00W\x00\t\x00" +
+		"\x1c\x00\x1e\x00\x00\x00\x00\x00q\x00\x06\x00\x1a\x00\x19\x00\x04\x00\t\x00\x1a\x001\x00;\x00\x06\x00l\x00\x03\x00" +
+		"_\x00\x01\x00\x03\x00\r\x00\x17\x00^\x00\x02\x00)\x00q\x00\x01\x00M\x00\x00\x00\xc6\x00%\x00\x00\x00 \x00" +
+		"\x98\x00\xed\x00\x01\x00\b\x00\x16\x00\x10\x00\x04\x00\a\x00\x02\x01\x00\x00\x01\x00\x1a\x02\x04\x00\x01\x00\x03\x00\x01\x00" +
+		"=\x00\x18\x00u\x00\x00\x00\x00\x00\x00\x00\n\x00\x01\x00\x01\x00\xe1\x02'\x00\x12\x00\x03\x00\x04\x00\b\x00N\x00" +
+		"\x17\x00\x02\x00\x01\x00`\x00\x06\x00\x00\x00\x02\x00\x05\x00\x1c\x00\x13\x00\xcd\x01b\x00\t\x00\x1c\x00\xe1\x01\x05\x00" +
+		"J\x02A\x03\v\x01\x04\x00\x02\x00\x04\x00\x17\x00\x06\x02\x10\x00\x03\x00\x14\x00f\x00\x19\x00\xb5\x00(\x00\x01\x00" +
+		"B\x00\a\x00\v\x00\x81\x00\x04\x00D\x03\x1e\x00>\x01m\x00\x00\x00\x01\x00\a\x00\x03\x00\t\x00\x15\x00{\x00" +
+		"\xaa\x00+\x00\x1e\x03\x02\x00\x1f\x00G\x00\xba\x00?\x00\f\x00\x02\x00\xd3\x02|\x02c\x00\t\x00,\x00\x00\x00" +
+		"'\x00\x81\x01\x15\x00\xa8\x00\x01\x00\x0f\x06\xff\x04\x10\x01\x01\x00\x03\x00_\x00\a\x00\x01\x00?\x00\xe9\x00\x05\x00" +
+		"\xb0\x00F\x00\x06\x00\x16\x00&\x00\x10\x00F\x00\x1f\x00\x05\x00\r\x00\t\x00\x00\x00B\x00\x10\x00z\x01\x19\x00" +
+		"\xaf\x01\xeb\x04\x19\x00\x0e\x00\b\x00\x00\x00I\x00\x1e\x00\f\x00\x05\x00\t\x00\x00\x009\x01\x9f\x00\x0e\x00\xd3\x03" +
+		"\a\x00\b\x00\a\x04N\x00\x80\x05\x00\x00\xb1\x05\x96\x02\x05\x005\x00\x13\x00\xc9\x01\x88\r<\x00\xcc\x00\x01\x00" +
+		"-\x02\x13\x00!\x00\x01\x00\x02\x00a\x01/\x03\x02\x00\x88\b1\x00\xb4\x0f\x02\x00'\x00\xb3\x04\xcb\a\x00\x00" +
+		"\xe4\x01\a\x002\x01R\x00\x03\x03\x04\x00\xe7\x02c\r\x81\x11\x00\x00l\a\xe2\x00\xf8\x025\x00\x01\x00\x00\x00" +
+		"s\x00\x80\x03\xf6\a\x90\x00\x01\x00\xfe\x00V\x04\x0f\x00",
 }
 
 var localesByID = [...]uint16{
-	299, // saq
-	188, // kde
+	369, // vai-Vaii-LR
+	160, // ha
+	176, // is
 	147, // fr-ML
-	137, // fo
-	259, // nl-CW
-	279, // prg-PL
-	295, // ru-UA
-	352, // tn
-	90,  // en-ID
-	240, // mi
-	378, // xog-UG
-	232, // lv-LV
-	35,  // bn
-	319, // so-DJ
-	133, // ff-Adlm-SL
-	356, // tr-CY
-	166, // hr-HR
+	34,  // bm-ML
+	396, // zh-Hant-MO
+	51,  // ckb-IR
+	223, // lmo-IT
+	59,  // de
+	132, // ff-Adlm-NG
+	32,  // bho-IN
+	76,  // en-ZM
+	268, // oc-FR
+	296, // rw
+	274, // pa-Guru-IN
+	267, // nyn-UG
 	22,  // az
-	313, // shn-MM
-	317, // smn
-	4,   // agq
-	59,  // de-LU
-	205, // ks-IN
-	183, // ka-GE
-	341, // syr
-	31,  // bgc-IN
-	245, // mr
-	76,  // en-TZ
-	144, // fr-DZ
-	154, // gd
-	164, // hi-IN
-	169, // hu
-	257, // ne-NP
-	291, // ro
-	76,  // en-FK
-	75,  // en-SD
-	70,  // ee
+	7,   // ar-EH
+	132, // ff-Adlm
+	312, // shi-Latn-MA
+	340, // sw-KE
+	193, // ki
+	75,  // en-SS
+	339, // sw-CD
+	76,  // en-PN
+	395, // zh-SR
+	80,  // en-BE
+	380, // yi-UA
+	235, // mer-KE
+	352, // tn-ZA
+	173, // ie-EE
+	304, // sd-PK
+	209, // ksh-DE
+	108, // es-BZ
+	75,  // en-LR
+	82,  // en-BW
+	44,  // ca-AD
+	75,  // en-ER
 	205, // ks-Arab-IN
-	377, // xnr-IN
-	37,  // bo-CN
-	388, // za
-	7,   // ar
-	76,  // en-SH
-	206, // ks-Deva
-	156, // gsw-FR
+	76,  // en-TZ
+	181, // jmc
+	181, // rwk-TZ
+	43,  // bua-RU
+	315, // sk
+	253, // naq
+	28,  // bem
+	138, // fr
 	135, // fi
 	192, // khq
-	76,  // en-IM
-	287, // quc
-	337, // sv-FI
-	156, // gsw-LI
-	329, // sr-Latn-ME
-	299, // saq-KE
-	223, // lmo-IT
-	277, // pl-PL
-	176, // is-IS
-	214, // kxv-Orya
-	240, // mi-NZ
-	130, // fa-AF
-	287, // quc-GT
-	138, // fr-NE
-	57,  // da-DK
-	47,  // ceb-PH
-	137, // fo-DK
-	263, // nnh
-	76,  // en-ZM
-	341, // syr-SY
-	75,  // en-GM
-	78,  // en-FR
-	368, // uz-Cyrl
-	0,   // ady-JO
-	318, // sn-ZW
-	158, // guz-KE
-	361, // ug
-	367, // uz-Arab-AF
-	384, // yrl-CO
-	33,  // blo-BJ
-	398, // zu
-	306, // se
-	74,  // en-US
-	10,  // ar-IL
-	388, // za-CN
-	331, // st
-	75,  // en-BB
-	75,  // en-MO
-	159, // gv-IM
-	153, // gaa-GH
-	66,  // dua-CM
-	170, // hy
-	133, // ff-Adlm-GH
-	26,  // bas
-	177, // it-VA
-	313, // shn
-	20,  // asa
+	4,   // agq
 	234, // mas
-	179, // ja-JP
+	209, // ksh
+	127, // eu-ES
+	156, // gsw-LI
+	122, // es-SV
+	46,  // ce
+	285, // qu-PE
+	234, // mas-KE
+	109, // es-CL
+	240, // mi-NZ
+	75,  // en-TC
+	8,   // ar-BH
+	287, // quc-GT
+	75,  // en-BB
+	139, // fr-BE
+	379, // yav
+	75,  // en-BS
+	138, // fr-PF
+	74,  // en-GU
+	398, // zu
+	96,  // en-MV
+	44,  // ca-ES-valencia
+	210, // ku-Latn-IQ
+	385, // yue-HK
+	201, // ko-KR
+	306, // se-NO
+	113, // es-GT
+	361, // ug-CN
+	56,  // cy-GB
+	385, // yue
+	33,  // blo-BJ
+	40,  // brx
+	306, // se
+	8,   // ar-EG
+	225, // lo-LA
+	388, // za-CN
+	134, // ff-GM
+	110, // es-CO
+	238, // mgh-MZ
+	345, // te
+	263, // nnh-CM
+	138, // fr-FR
+	310, // sg-CF
+	76,  // en-IM
+	363, // und
+	368, // uz-Cyrl-UZ
+	395, // zh-PA
+	75,  // en-FJ
+	2,   // af-ZA
+	196, // kkj-CM
+	354, // tok-001
 	134, // ff-Latn-GM
-	72,  // el-GR
-	216, // ky
-	75,  // en-KN
-	219, // lg-UG
-	199, // km-KH
-	75,  // en-KY
-	74,  // en-AS
-	125, // es-VE
-	314, // si
-	138, // fr-BL
-	374, // wae
-	168, // hsb
+	334, // suz-Sunu
+	76,  // en-NG
+	48,  // cgg-UG
+	157, // gu
+	78,  // en-RO
+	78,  // en-NL
+	30,  // bg-BG
+	156, // gsw
+	132, // ff-Adlm-CM
+	374, // wae-CH
+	272, // or-IN
+	204, // kok-Latn
 	76,  // en-IO
-	75,  // en-TT
-	116, // es-NI
-	8,   // ar-TD
-	210, // ku-Latn-SY
-	259, // nl
-	75,  // en-JM
-	76,  // en-CX
-	256, // nds-DE
-	158, // guz
-	312, // shi-Latn
+	4,   // agq-CM
+	391, // zh-Hans-HK
+	164, // hi-IN
+	261, // nmg-CM
+	283, // pt-AO
+	389, // zgh-MA
+	219, // lg-UG
+	265, // nso
+	331, // st-ZA
+	189, // kea-CV
+	75,  // en-LS
 	68,  // dz
-	41,  // bs-BA
-	28,  // bem
-	21,  // ast-ES
+	262, // nn
+	385, // yue-Hant-MO
+	59,  // de-LU
 	213, // kxv-Deva
 	76,  // en-TK
-	65,  // dsb-DE
-	354, // tok-001
-	392, // zh-Hans-MO
-	385, // yue
-	279, // prg
-	43,  // bua-RU
-	304, // sd-PK
-	150, // fur-IT
-	264, // nqo-GN
-	247, // ms-BN
-	78,  // en-ES
-	108, // es-BZ
-	314, // si-LK
-	345, // te
-	196, // kkj
-	75,  // en-VU
-	300, // sat-IN
-	318, // sn
-	6,   // am
-	160, // ha
-	283, // pt-CV
-	138, // fr-GN
-	166, // hr
-	103, // eo
-	208, // ksf
-	8,   // ar-DJ
-	308, // seh-MZ
-	198, // kln-KE
-	273, // os-RU
-	285, // qu-PE
-	161, // ha-GH
-	250, // mua
-	271, // om-KE
-	311, // shi
-	76,  // en-JE
-	285, // qu
-	289, // rm
-	219, // lg
-	134, // ff-Latn-LR
-	307, // se-FI
-	372, // vi
-	95,  // en-MT
-	78,  // en-PL
-	76,  // en-GG
-	198, // kln
-	113, // es-GT
-	74,  // en-MH
-	244, // mni
-	357, // tt
-	345, // te-IN
-	76,  // en-SX
-	316, // sl
-	395, // zh-Hant
-	45,  // ccp-IN
-	132, // ff-Adlm-GW
-	48,  // cgg-UG
-	323, // sr-Cyrl-RS
-	274, // pa-Guru-IN
+	133, // ff-Adlm-GM
 	131, // ff-Latn-GW
-	138, // fr-BJ
-	99,  // en-SE
-	194, // kk-Cyrl
-	242, // ml
-	76,  // en-150
-	75,  // en-001
-	196, // kkj-CM
-	257, // ne
-	254, // nb
-	22,  // az-Latn-AZ
-	203, // kok
+	131, // ff-GN
 	131, // ff-SN
-	190, // kek
-	309, // ses
-	203, // kok-IN
-	207, // ksb-TZ
-	78,  // en-SK
-	231, // luy
-	45,  // ccp
-	369, // vai-LR
-	394, // zh-Hans-SG
-	38,  // bo-IN
-	56,  // cy-GB
-	347, // tg-TJ
-	60,  // de-AT
-	396, // zh-Hant-HK
-	138, // fr-LU
-	312, // shi-Latn-MA
-	321, // sq
-	61,  // de-CH
-	227, // lrc-IQ
-	132, // ff-Adlm-NE
-	59,  // de-BE
-	290, // rn-BI
-	297, // sa-IN
-	30,  // bg
-	76,  // en-KE
-	162, // haw-US
-	201, // ko
-	313, // shn-TH
-	228, // lt
-	310, // sg
-	138, // fr-YT
-	235, // mer-KE
-	294, // ru-BY
-	348, // th
-	76,  // en-UG
-	156, // gsw-CH
-	25,  // bal-Latn
-	338, // sw
-	30,  // bg-BG
-	78,  // en-GE
-	315, // sk-SK
-	74,  // en-PR
-	210, // ku-Latn
-	351, // tk
-	353, // to-TO
-	8,   // ar-ER
-	24,  // ba-RU
-	330, // sr-Latn-XK
-	5,   // ak
-	222, // lld-IT
-	284, // pt-MO
-	214, // kxv-Orya-IN
-	8,   // ar-QA
-	173, // ie-EE
-	1,   // ady-TR
-	334, // suz-Sunu-NP
-	75,  // en-BS
-	382, // yo-BJ
-	43,  // bua
-	260, // nl-BE
-	366, // uz
-	239, // mgo
-	79,  // en-AU
-	96,  // en-MV
-	242, // ml-IN
-	373, // vmw
-	75,  // en-WS
-	104, // es-EA
-	275, // pa-Arab
-	71,  // ee-TG
-	177, // it
-	124, // es-UY
-	186, // kbd-RU
-	9,   // ar-TN
-	181, // vun
-	133, // ff-Adlm-LR
-	83,  // en-BZ
-	352, // tn-BW
-	194, // kk-KZ
-	355, // tr
-	283, // pt-GW
-	172, // id-ID
-	378, // xog
-	91,  // en-IE
-	376, // xh-ZA
-	115, // es-MX
-	379, // yav-CM
-	74,  // en-VI
-	254, // nb-SJ
-	370, // vai-Latn-LR
-	173, // ie
-	256, // nds-NL
-	58,  // dav
-	390, // zh-Hans
-	185, // kam
-	209, // ksh
-	224, // ln-AO
-	246, // ms-MY
-	353, // to
-	317, // smn-FI
-	75,  // en-BM
-	291, // ro-RO
-	324, // sr-Cyrl-BA
-	363, // und
-	375, // wo-SN
-	244, // mni-IN
-	201, // ko-KR
-	81,  // en-BI
-	78,  // en-LT
-	75,  // en-SB
-	205, // ks-Arab
-	138, // fr-MF
-	162, // haw
-	31,  // bgc
-	255, // nd
-	138, // fr
-	212, // kxv-Latn-IN
-	283, // pt-AO
-	60,  // de-IT
-	298, // sah
-	385, // yue-Hant-HK
-	76,  // en-GI
-	25,  // bal-Latn-PK
-	155, // gl-ES
-	369, // vai
-	44,  // ca-FR
-	111, // es-CR
-	386, // yue-Hans
-	50,  // ckb
-	53,  // cs-CZ
-	8,   // ar-OM
-	52,  // cop-EG
-	8,   // ar-KW
-	251, // my-MM
-	39,  // br-FR
-	186, // kbd
-	359, // tyv
-	201, // ko-KP
-	187, // kbd-TR
-	223, // lmo
-	29,  // bez
-	342, // szl
-	177, // it-SM
-	229, // lu
-	289, // rm-CH
-	250, // mua-CM
-	72,  // el-CY
-	129, // fa
-	75,  // en-LR
-	272, // or-IN
-	76,  // en-CC
-	168, // hsb-DE
-	75,  // en-GY
-	325, // sr-Cyrl-ME
-	208, // ksf-CM
-	74,  // en-UM
-	34,  // bm-ML
-	306, // se-SE
-	211, // kw-GB
-	138, // fr-WF
-	138, // fr-GQ
+	164, // hi
+	145, // fr-HT
+	263, // nnh
+	150, // fur-IT
+	75,  // en-VU
 	320, // so-KE
-	67,  // dyo
-	88,  // en-GB
-	369, // vai-Vaii
-	288, // raj
-	268, // oc
-	393, // zh-Hans-MY
-	216, // ky-KG
-	304, // sd
-	0,   // ady-RU
-	59,  // de
-	66,  // dua
-	138, // fr-GP
-	383, // yrl-BR
-	357, // tt-RU
-	265, // nso
-	120, // es-PR
-	149, // fr-RW
-	360, // tzm
-	75,  // en-NA
-	283, // pt-LU
-	75,  // en-PW
-	62,  // de-LI
-	157, // gu-IN
-	255, // nd-ZW
-	144, // fr-MR
+	81,  // en-BI
+	29,  // bez-TZ
+	131, // ff-Latn-CM
+	159, // gv
+	175, // ii-CN
+	72,  // el
 	101, // en-ZA
-	75,  // en-CY
-	177, // it-IT
-	121, // es-PY
-	347, // tg
-	182, // jv-ID
-	269, // oc-ES
-	41,  // bs
-	222, // lld
-	132, // ff-Adlm-NG
-	212, // kxv-IN
-	131, // ff-Latn-GN
-	220, // lij-IT
-	311, // shi-MA
-	64,  // doi
-	253, // naq
-	13,  // ar-KM
-	75,  // en-TC
-	42,  // bs-Cyrl-BA
-	132, // ff-Adlm-GN
-	129, // fa-IR
-	163, // he
-	153, // gaa
-	46,  // ce-RU
-	275, // pa-Arab-PK
-	371, // vec-IT
-	192, // khq-ML
-	76,  // en-NG
-	5,   // ak-GH
-	138, // fr-PM
-	217, // lag-TZ
-	104, // es-ES
-	35,  // bn-BD
-	53,  // cs
-	75,  // en-PG
-	51,  // ckb-IR
-	37,  // bo
-	261, // nmg
-	375, // wo
-	225, // lo-LA
-	181, // rwk-TZ
+	181, // vun-TZ
+	318, // sn
+	288, // raj
+	78,  // en-AT
+	74,  // en-PR
+	19,  // as-IN
+	76,  // en-CM
+	21,  // ast-ES
+	302, // sc-IT
+	203, // kok
+	78,  // en-EE
+	254, // no
+	78,  // en-FR
+	395, // zh-Hant-TW
+	76,  // en-SH
+	214, // kxv-Orya-IN
+	184, // kab-DZ
+	364, // ur-PK
+	311, // shi
+	232, // lv-LV
+	333, // su-Latn-ID
+	134, // ff-Latn-GH
+	31,  // bgc
+	76,  // en-MS
 	76,  // en-AI
-	384, // yrl-VE
-	213, // kxv-Deva-IN
-	297, // sa
-	181, // jmc
-	137, // fo-FO
-	41,  // bs-Latn-BA
-	333, // su-ID
-	8,   // ar-BH
-	19,  // as
-	218, // lb-LU
-	23,  // az-Cyrl-AZ
+	216, // ky
+	133, // ff-Adlm-MR
+	49,  // chr-US
+	243, // mn-MN
+	54,  // csw
+	137, // fo-DK
+	270, // om
+	75,  // en-GM
+	106, // es-AR
+	36,  // bn-IN
+	351, // tk
+	370, // vai-Latn-LR
+	316, // sl
+	131, // ff-NE
+	45,  // ccp-IN
+	394, // zh-Hans-SG
+	274, // pa-Guru
+	385, // yue-MO
+	134, // ff-SL
+	138, // fr-BJ
+	67,  // dyo-SN
+	312, // shi-Latn
+	41,  // bs
+	192, // khq-ML
+	119, // es-PH
+	200, // kn-IN
+	190, // kek
+	138, // fr-MU
+	138, // fr-MQ
+	131, // ff-NG
+	288, // raj-IN
 	328, // sr-Latn-BA
-	77,  // en-AE
-	105, // es-419
-	131, // ff-Latn-SN
-	143, // fr-CM
+	395, // zh-VN
+	309, // ses
+	127, // eu
+	172, // id-ID
+	8,   // ar-YE
+	273, // os-RU
+	186, // kbd-RU
+	117, // es-PA
+	3,   // af-NA
+	185, // kam
+	369, // vai
+	224, // ln
+	396, // zh-HK
+	60,  // de-AT
+	395, // zh-Hant
+	194, // kk
+	54,  // csw-CA
+	242, // ml
+	229, // lu
+	252, // mzn-IR
+	338, // sw-UG
+	152, // ga-GB
+	290, // rn-BI
+	174, // ig-NG
+	182, // jv-ID
+	126, // et-EE
+	23,  // az-RU
+	278, // pms
+	44,  // ca-FR
+	259, // nl-AW
+	8,   // ar-OM
+	324, // sr-BA
+	78,  // en-LV
+	395, // zh-GF
+	205, // ks-IN
+	24,  // ba
+	76,  // en-UG
+	218, // lb
 	342, // szl-PL
+	255, // nd-ZW
+	116, // es-NI
+	41,  // bs-BA
+	75,  // en-LC
+	360, // tzm
+	367, // uz-Arab-AF
+	160, // ha-NE
+	302, // sc
+	252, // mzn
+	153, // gaa-GH
+	0,   // ady-JO
+	304, // sd-Arab
+	0,   // ady-RU
+	222, // lld-IT
+	99,  // en-SE
+	58,  // dav
+	313, // shn-MM
+	59,  // de-BE
+	385, // yue-Hant
+	254, // nb-NO
+	397, // zh-Hant-MY
+	195, // kk-IR
+	237, // mg-MG
+	68,  // dz-BT
+	314, // si-LK
+	162, // haw
+	76,  // en-150
+	56,  // cy
+	104, // es
+	333, // su
+	371, // vec
+	341, // syr
+	104, // es-EA
+	215, // kxv-Telu
+	59,  // de-DE
+	74,  // en-MH
+	294, // ru-BY
+	138, // fr-CG
+	75,  // en-DM
+	76,  // en-TV
+	250, // mua
+	13,  // ar-KM
+	352, // tn-BW
+	131, // ff-Latn-BF
+	355, // tr
+	392, // zh-Hans-MO
+	8,   // ar-DJ
+	296, // rw-RW
+	22,  // az-Latn-AZ
+	236, // mfe-MU
+	370, // vai-Latn
+	52,  // cop-EG
+	78,  // en-ES
+	353, // to
+	254, // nb-SJ
+	149, // fr-RW
+	27,  // be-tarask
+	26,  // bas
+	283, // pt-LU
+	41,  // bs-Latn
+	256, // nds-DE
+	313, // shn
+	168, // hsb
+	246, // ms-MY
+	199, // km-KH
+	237, // mg
+	367, // uz-AF
+	186, // kbd
+	131, // ff-Latn
+	239, // mgo-CM
+	364, // ur
+	78,  // en-DE
+	283, // pt-MZ
+	198, // kln
+	144, // fr-TN
+	131, // ff-CM
+	22,  // az-AZ
+	65,  // dsb
+	138, // fr-MF
+	138, // fr-CF
+	246, // ms-SG
+	38,  // bo-IN
+	206, // ks-Deva
+	177, // it-SM
+	300, // sat-IN
+	259, // nl-CW
+	298, // sah
+	303, // scn
+	220, // lij-IT
+	169, // hu
+	371, // vec-IT
+	261, // nmg
+	294, // ru
+	12,  // ar-JO
+	257, // ne
+	283, // pt-CV
+	396, // zh-Hant-HK
+	343, // ta
+	366, // uz
+	348, // th-TH
+	323, // sr-RS
+	316, // sl-SI
+	380, // yi
+	305, // sd-Deva
+	273, // os-GE
+	264, // nqo-GN
+	222, // lld
+	383, // yrl
+	29,  // bez
+	75,  // en-VC
+	189, // kea
+	129, // fa
+	132, // ff-Adlm-BF
+	268, // oc
+	277, // pl
+	279, // prg
+	351, // tk-TM
+	154, // gd
+	76,  // en-CC
+	300, // sat
+	341, // syr-SY
+	319, // so-SO
+	75,  // en-KN
+	395, // zh-GB
+	74,  // en-MP
+	294, // ru-KZ
+	75,  // en-MY
+	249, // mt-MT
+	104, // es-GQ
+	230, // luo-KE
+	138, // fr-GQ
+	286, // qu-BO
+	226, // lrc
+	298, // sah-RU
+	76,  // en-SC
+	195, // kk-AF
+	23,  // az-Cyrl
+	216, // ky-KG
+	365, // ur-IN
+	213, // kxv-Deva-IN
+	244, // mni-IN
+	74,  // en-VI
+	66,  // dua
+	361, // ug
+	156, // gsw-FR
+	201, // ko-KP
+	120, // es-PR
+	33,  // blo
+	234, // mas-TZ
+	352, // tn
+	259, // nl-BQ
+	92,  // en-IL
+	357, // tt-RU
+	93,  // en-IN
+	78,  // en-GE
+	321, // sq
+	208, // ksf-CM
+	53,  // cs-CZ
+	89,  // en-HK
+	177, // it-IT
+	76,  // en-RW
+	78,  // en-LT
+	203, // kok-IN
+	362, // uk
+	313, // shn-TH
+	334, // suz-Sunu-NP
+	308, // seh-MZ
+	368, // uz-Cyrl
+	212, // kxv-IN
+	75,  // en-CY
+	8,   // ar-SO
+	335, // sv-SE
+	383, // yrl-BR
+	366, // uz-Latn-UZ
+	75,  // en-AG
+	69,  // ebu
+	177, // it-VA
+	155, // gl-ES
+	14,  // ar-LB
+	348, // th
+	336, // sv-AX
+	395, // zh-PF
+	250, // mua-CM
+	276, // pcm-NG
+	67,  // dyo
+	47,  // ceb
+	373, // vmw
+	49,  // chr
+	183, // ka
+	217, // lag-TZ
+	75,  // en-FM
+	6,   // am
+	259, // nl-NL
+	204, // kok-Latn-IN
+	162, // haw-US
+	37,  // bo
+	342, // szl
+	8,   // ar-TD
+	214, // kxv-Orya
+	78,  // en-UA
+	228, // lt
+	375, // wo-SN
+	178, // it-CH
+	297, // sa
+	39,  // br
+	265, // nso-ZA
+	75,  // en-MW
+	333, // su-ID
+	326, // sr-Cyrl-XK
+	135, // fi-FI
+	218, // lb-LU
+	45,  // ccp
+	311, // shi-Tfng
+	72,  // el-CY
+	75,  // en-NA
+	8,   // ar-QA
+	176, // is-IS
+	64,  // doi-IN
+	172, // id
 	138, // fr-NC
 	246, // ms
-	268, // oc-FR
-	107, // es-BO
-	387, // yue-Hant-CN
-	176, // is
-	3,   // af-NA
-	24,  // ba
-	321, // sq-AL
-	252, // mzn
-	75,  // en-MY
-	144, // fr-TD
-	254, // no
-	75,  // en-TO
-	17,  // ar-MR
-	75,  // en-SZ
-	178, // it-CH
-	58,  // dav-KE
-	11,  // ar-IQ
-	78,  // en-NL
-	303, // scn
-	364, // ur-PK
-	78,  // en-UA
-	131, // ff
-	14,  // ar-LB
-	191, // kgp-BR
-	217, // lag
-	27,  // be-tarask
-	26,  // bas-CM
-	189, // kea-CV
-	75,  // en-AG
-	127, // eu-ES
-	371, // vec
-	152, // ga-IE
-	12,  // ar-SY
-	305, // sd-Deva-IN
-	75,  // en-LC
-	212, // kxv-Latn
-	270, // om-ET
-	119, // es-PH
-	343, // ta
-	319, // so-ET
-	199, // km
-	144, // fr-VU
-	12,  // ar-JO
-	2,   // af
-	210, // ku-TR
-	128, // ewo-CM
-	165, // hi-Latn-IN
-	134, // ff-Latn-GH
-	209, // ksh-DE
-	138, // fr-MG
-	331, // st-ZA
-	273, // os
-	210, // ku
-	117, // es-PA
-	203, // kok-Deva
-	59,  // de-DE
-	75,  // en-GD
-	391, // zh-Hans-HK
-	315, // sk
-	103, // eo-001
-	40,  // brx
-	49,  // chr-US
-	150, // fur
-	195, // kk-Arab
-	33,  // blo
-	355, // tr-TR
-	15,  // ar-LY
-	224, // ln-CG
-	110, // es-CO
-	126, // et-EE
-	97,  // en-NZ
-	151, // fy-NL
-	40,  // brx-IN
-	303, // scn-IT
-	76,  // en-MS
-	138, // fr-GA
-	138, // fr-MU
-	238, // mgh-MZ
-	23,  // az-Cyrl
-	144, // fr-SY
-	249, // mt
-	138, // fr-CI
-	55,  // cv-RU
-	114, // es-HN
-	323, // sr-RS
-	45,  // ccp-BD
-	44,  // ca-ES-valencia
-	181, // vun-TZ
-	280, // ps-AF
-	338, // sw-TZ
-	189, // kea
-	294, // ru-MD
-	233, // mai-IN
-	57,  // da-GL
-	197, // kl-GL
-	78,  // en-DE
-	72,  // el
-	349, // ti
-	148, // fr-SN
-	76,  // en-CK
+	179, // ja-JP
 	346, // teo-UG
-	75,  // en-FM
-	352, // tn-ZA
-	131, // ff-Latn-BF
-	54,  // csw
+	97,  // en-NZ
+	31,  // bgc-IN
+	280, // ps-AF
+	16,  // ar-MA
+	41,  // bs-Latn-BA
+	7,   // ar-AE
+	8,   // ar-KW
+	146, // fr-MA
+	2,   // af
+	236, // mfe
+	78,  // en-NO
+	74,  // en-PH
+	256, // nds-NL
+	395, // zh-TW
+	138, // fr-YT
+	11,  // ar-IQ
+	235, // mer
+	319, // so-DJ
 	262, // nn-NO
-	343, // ta-MY
-	385, // yue-HK
-	131, // ff-Latn-NE
+	76,  // en-GG
+	133, // ff-Adlm-LR
+	71,  // ee-TG
+	377, // xnr
+	347, // tg-TJ
+	217, // lag
+	123, // es-US
+	90,  // en-ID
+	327, // sr-RO
+	138, // fr-SC
+	121, // es-PY
+	138, // fr-GN
+	299, // saq
+	1,   // ady-TR
+	259, // nl
+	259, // nl-SR
+	48,  // cgg
+	199, // km
+	75,  // en-MO
+	323, // sr-Cyrl-RS
+	326, // sr-XK
+	195, // kk-Arab-CN
+	52,  // cop
 	323, // sr
-	106, // es-AR
-	237, // mg-MG
-	332, // st-LS
-	327, // sr-Latn-RS
+	115, // es-MX
+	136, // fil
+	20,  // asa-TZ
+	230, // luo
+	141, // fr-CD
+	279, // prg-PL
+	91,  // en-IE
+	5,   // ak
+	74,  // en-US
+	138, // fr-LU
+	75,  // en-PG
+	15,  // ar-LY
+	275, // pa-Arab-PK
+	76,  // en-GI
+	100, // en-SG
+	58,  // dav-KE
+	138, // fr-GF
+	39,  // br-FR
+	215, // kxv-Telu-IN
+	317, // smn
+	74,  // en-UM
+	206, // ks-Deva-IN
+	357, // tt
+	255, // nd
+	256, // nds
+	355, // tr-TR
+	61,  // de-CH
+	393, // zh-Hans-MY
+	387, // yue-Hant-CN
+	390, // zh
+	203, // kok-Deva-IN
+	231, // luy
+	294, // ru-KG
+	283, // pt-ST
+	6,   // am-ET
+	314, // si
+	354, // tok
+	74,  // en-AS
+	274, // pa
+	249, // mt
+	27,  // be
+	344, // ta-LK
+	212, // kxv-Latn-IN
+	78,  // en-SI
+	165, // hi-Latn
+	224, // ln-AO
+	301, // sbp-TZ
+	232, // lv
+	104, // es-ES
+	379, // yav-CM
+	301, // sbp
+	75,  // en-SB
+	343, // ta-MY
+	57,  // da-GL
+	384, // yrl-CO
+	22,  // az-Latn
+	349, // ti
+	75,  // en-BM
+	75,  // en-WS
+	75,  // en-KY
+	77,  // en-AE
+	19,  // as
+	138, // fr-KM
+	153, // gaa
+	132, // ff-Adlm-NE
+	9,   // ar-DZ
+	358, // twq
+	78,  // en-SK
+	131, // ff-Latn-NE
+	32,  // bho
+	202, // ko-CN
+	131, // ff-Latn-NG
+	65,  // dsb-DE
+	227, // lrc-IQ
+	21,  // ast
 	398, // zu-ZA
-	174, // ig-NG
-	226, // lrc
-	172, // id
-	78,  // en-IT
+	375, // wo
+	329, // sr-Latn-ME
+	78,  // en-PL
+	396, // zh-MO
 	151, // fy
 	346, // teo-KE
-	365, // ur-IN
-	333, // su-Latn-ID
+	228, // lt-LT
+	327, // sr-Latn-RS
 	283, // pt-TL
-	358, // twq
-	224, // ln
-	380, // yi
-	50,  // ckb-IQ
-	236, // mfe
-	180, // jgo
-	18,  // ar-SA
-	160, // ha-NG
-	366, // uz-Latn-UZ
-	234, // mas-KE
-	294, // ru-KG
+	171, // ia
+	330, // sr-Latn-XK
+	72,  // el-GR
+	12,  // ar-PS
+	75,  // en-PW
+	368, // uz-CN
+	17,  // ar-MR
+	284, // pt-MO
 	224, // ln-CF
+	144, // fr-SY
+	144, // fr-MR
+	94,  // en-JP
 	57,  // da
-	138, // fr-FR
-	183, // ka
+	131, // ff-GW
+	171, // ia-001
+	343, // ta-IN
 	75,  // en-SL
-	370, // vai-Latn
-	32,  // bho
+	76,  // en-CK
+	151, // fy-NL
 	75,  // en-GH
 	245, // mr-IN
-	304, // sd-Arab-PK
-	155, // gl
-	343, // ta-SG
-	280, // ps
-	334, // suz-Sunu
-	188, // kde-TZ
-	360, // tzm-MA
-	133, // ff-Adlm-MR
-	261, // nmg-CM
-	75,  // en-KI
-	76,  // en-DG
-	292, // ro-MD
-	8,   // ar-SO
-	341, // syr-IQ
-	396, // zh-Hant-MO
-	290, // rn
-	343, // ta-IN
-	104, // es-GQ
-	136, // fil-PH
-	128, // ewo
-	383, // yrl
-	283, // pt-PT
-	319, // so-SO
-	139, // fr-BE
-	266, // nus-SS
-	259, // nl-BQ
-	265, // nso-ZA
-	181, // jmc-TZ
-	8,   // ar-SS
-	134, // ff-Latn-SL
-	49,  // chr
-	144, // fr-DJ
-	184, // kab
-	225, // lo
-	202, // ko-CN
-	56,  // cy
-	78,  // en-EE
-	75,  // en-DM
-	134, // ff-Latn-MR
-	44,  // ca-IT
-	109, // es-CL
-	333, // su
-	236, // mfe-MU
-	78,  // en-PT
-	204, // kok-Latn-IN
-	311, // shi-Tfng-MA
-	350, // ti-ER
-	76,  // en-PN
-	154, // gd-GB
-	93,  // en-IN
-	323, // sr-Cyrl
-	55,  // cv
-	73,  // el-polyton
-	262, // nn
-	243, // mn
-	138, // fr-PF
-	254, // nb-NO
-	76,  // en-NF
-	340, // sw-KE
-	238, // mgh
-	82,  // en-BW
-	267, // nyn-UG
-	190, // kek-GT
-	160, // ha-NE
-	19,  // as-IN
-	193, // ki-KE
-	302, // sc-IT
-	131, // ff-Latn-CM
-	244, // mni-Beng-IN
-	152, // ga-GB
-	211, // kw
-	390, // zh-Hans-CN
-	215, // kxv-Telu
-	181, // rwk
-	207, // ksb
-	138, // fr-BF
-	215, // kxv-Telu-IN
-	302, // sc
-	131, // ff-Latn-NG
-	203, // kok-Deva-IN
-	230, // luo
-	310, // sg-CF
-	67,  // dyo-SN
-	185, // kam-KE
-	239, // mgo-CM
-	354, // tok
-	84,  // en-CA
-	123, // es-US
-	63,  // dje
-	78,  // en-SI
-	102, // en-ZW
-	65,  // dsb
-	48,  // cgg
-	42,  // bs-Cyrl
-	126, // et
-	228, // lt-LT
-	322, // sq-XK
-	234, // mas-TZ
-	276, // pcm
-	21,  // ast
-	253, // naq-NA
-	241, // mk
-	118, // es-PE
-	7,   // ar-AE
-	78,  // en-NO
-	76,  // en-CM
-	206, // ks-Deva-IN
-	232, // lv
-	136, // fil
-	285, // qu-EC
-	362, // uk-UA
-	75,  // en-FJ
-	379, // yav
-	78,  // en-CZ
-	145, // fr-HT
-	54,  // csw-CA
-	220, // lij
-	374, // wae-CH
-	22,  // az-Latn
-	75,  // en-SS
-	76,  // en-GS
-	294, // ru
-	366, // uz-UZ
-	258, // ne-IN
-	358, // twq-NE
-	180, // jgo-CM
-	276, // pcm-NG
-	231, // luy-KE
-	266, // nus
-	326, // sr-Cyrl-XK
-	333, // su-Latn
-	254, // no-NO
-	36,  // bn-IN
-	319, // so
-	191, // kgp
-	74,  // en-PH
-	138, // fr-MQ
-	2,   // af-ZA
-	385, // yue-Hant
-	52,  // cop
-	104, // es
-	218, // lb
-	78,  // en-HU
-	0,   // ady
-	301, // sbp
-	138, // fr-GF
-	64,  // doi-IN
-	75,  // en-VC
-	301, // sbp-TZ
-	157, // gu
-	377, // xnr
-	132, // ff-Adlm-CM
-	311, // shi-Tfng
-	105, // es-CU
-	249, // mt-MT
-	282, // pt-BR
-	300, // sat-Olck
-	20,  // asa-TZ
-	197, // kl
-	152, // ga
-	74,  // en-GU
-	144, // fr-TN
-	294, // ru-KZ
-	283, // pt-MZ
-	70,  // ee-GH
-	283, // pt-ST
-	272, // or
-	87,  // en-FI
-	68,  // dz-BT
-	6,   // am-ET
-	366, // uz-Latn
-	263, // nnh-CM
-	364, // ur
-	327, // sr-Latn
-	122, // es-SV
-	39,  // br
-	351, // tk-TM
-	221, // lkt-US
-	248, // ms-ID
-	179, // ja
-	27,  // be
-	380, // yi-UA
-	112, // es-DO
-	390, // zh
-	142, // fr-CH
-	359, // tyv-RU
-	132, // ff-Adlm-SN
-	224, // ln-CD
-	111, // es-EC
-	32,  // bho-IN
-	76,  // en-NU
-	264, // nqo
-	4,   // agq-CM
-	376, // xh
-	12,  // ar-PS
-	373, // vmw-MZ
-	259, // nl-SX
-	165, // hi-Latn
-	74,  // en
-	274, // pa-Guru
-	78,  // en-RO
-	9,   // ar-DZ
-	274, // pa-IN
-	233, // mai
-	27,  // be-BY
-	335, // sv-SE
-	132, // ff-Adlm-BF
-	362, // uk
-	167, // hr-BA
-	259, // nl-AW
-	195, // kk-Arab-CN
-	140, // fr-CA
-	346, // teo
-	175, // ii
-	92,  // en-IL
-	309, // ses-ML
-	386, // yue-Hans-CN
-	305, // sd-Deva
-	76,  // en-MU
-	171, // ia-001
-	300, // sat
-	243, // mn-MN
-	339, // sw-CD
-	78,  // en-LV
-	348, // th-TH
-	141, // fr-CD
-	369, // vai-Vaii-LR
-	69,  // ebu
-	194, // kk
-	16,  // ar-MA
-	283, // pt-CH
-	138, // fr-CF
-	184, // kab-DZ
-	8,   // ar-EG
-	286, // qu-BO
-	94,  // en-JP
-	235, // mer
-	76,  // en-MG
-	221, // lkt
-	8,   // ar-YE
-	293, // rof
-	89,  // en-HK
-	344, // ta-LK
-	148, // fr-RE
-	288, // raj-IN
-	29,  // bez-TZ
-	75,  // en-VG
-	175, // ii-CN
-	300, // sat-Olck-IN
-	200, // kn-IN
-	267, // nyn
-	75,  // en-MW
-	246, // ms-SG
-	76,  // en-TV
-	293, // rof-TZ
-	229, // lu-CD
-	389, // zgh-MA
-	138, // fr-MC
-	28,  // bem-ZM
-	306, // se-NO
-	210, // ku-Latn-IQ
-	251, // my
-	138, // fr-KM
-	22,  // az-AZ
-	278, // pms
-	7,   // ar-EH
-	274, // pa
-	169, // hu-HU
-	200, // kn
-	308, // seh
-	282, // pt
-	76,  // en-RW
-	281, // ps-PK
-	389, // zgh
-	294, // ru-RU
-	256, // nds
-	174, // ig
-	132, // ff-Adlm
-	372, // vi-VN
-	44,  // ca-AD
-	41,  // bs-Latn
-	397, // zh-Hant-MY
-	244, // mni-Beng
-	75,  // en-LS
-	205, // ks
-	385, // yue-Hant-MO
-	76,  // en-NR
-	163, // he-IL
-	278, // pms-IT
-	170, // hy-AM
-	381, // yo-NG
-	80,  // en-BE
-	230, // luo-KE
-	63,  // dje-NE
-	335, // sv
-	98,  // en-PK
-	277, // pl
-	46,  // ce
-	210, // ku-Latn-TR
-	171, // ia
 	390, // zh-CN
-	349, // ti-ET
-	135, // fi-FI
-	336, // sv-AX
-	367, // uz-Arab
-	296, // rw-RW
-	138, // fr-TG
-	395, // zh-Hant-TW
-	138, // fr-SC
-	159, // gv
-	34,  // bm
-	283, // pt-GQ
-	44,  // ca
-	76,  // en-SC
-	241, // mk-MK
-	104, // es-IC
-	156, // gsw
-	8,   // ar-SD
-	194, // kk-Cyrl-KZ
-	361, // ug-CN
-	74,  // en-MP
-	44,  // ca-ES
-	226, // lrc-IR
-	259, // nl-SR
-	100, // en-SG
-	273, // os-GE
-	237, // mg
-	47,  // ceb
-	338, // sw-UG
-	381, // yo
-	316, // sl-SI
-	133, // ff-Adlm-GM
-	164, // hi
-	138, // fr-CG
-	296, // rw
-	86,  // en-DK
-	182, // jv
-	193, // ki
-	146, // fr-MA
-	304, // sd-Arab
-	85,  // en-CH
-	108, // es-BR
-	298, // sah-RU
-	212, // kxv
-	127, // eu
+	300, // sat-Olck-IN
+	155, // gl
+	277, // pl-PL
+	143, // fr-CM
+	62,  // de-LI
+	360, // tzm-MA
+	210, // ku
+	75,  // en-SZ
+	376, // xh
+	292, // ro-MD
+	76,  // en-DG
+	353, // to-TO
+	341, // syr-IQ
+	158, // guz
+	207, // ksb
+	242, // ml-IN
+	63,  // dje-NE
+	211, // kw
+	194, // kk-KZ
+	134, // ff-GH
+	260, // nl-BE
+	395, // zh-PH
+	134, // ff-MR
+	300, // sat-Olck
+	266, // nus-SS
+	107, // es-BO
+	322, // sq-XK
+	181, // jmc-TZ
+	254, // no-NO
+	8,   // ar-SS
+	158, // guz-KE
+	347, // tg
+	79,  // en-AU
+	184, // kab
+	25,  // bal-Latn
+	134, // ff-Latn-MR
+	395, // zh-US
+	195, // kk-CN
+	152, // ga
+	163, // he-IL
+	175, // ii
+	161, // ha-GH
+	382, // yo-BJ
+	137, // fo
+	196, // kkj
+	136, // fil-PH
+	37,  // bo-CN
+	350, // ti-ER
+	148, // fr-RE
 	322, // sq-MK
-	259, // nl-NL
-	131, // ff-Latn
-	368, // uz-Cyrl-UZ
-	270, // om
-	75,  // en-ER
-	69,  // ebu-KE
+	321, // sq-AL
+	323, // sr-Cyrl
+	130, // fa-AF
+	315, // sk-SK
+	83,  // en-BZ
+	112, // es-DO
+	338, // sw-TZ
+	173, // ie
+	8,   // ar-SD
+	76,  // en-NF
+	251, // my
+	203, // kok-Deva
+	198, // kln-KE
+	275, // pa-PK
+	104, // es-IC
+	150, // fur
+	70,  // ee
+	253, // naq-NA
+	281, // ps-PK
+	138, // fr-BL
+	137, // fo-FO
+	210, // ku-TR
+	133, // ff-Adlm-SL
+	305, // sd-Deva-IN
+	181, // rwk
+	283, // pt-PT
+	26,  // bas-CM
+	229, // lu-CD
+	188, // kde-TZ
+	44,  // ca-ES
+	128, // ewo
+	289, // rm-CH
+	45,  // ccp-BD
+	319, // so-ET
+	388, // za
+	47,  // ceb-PH
+	185, // kam-KE
+	25,  // bal-Latn-PK
+	275, // pa-Arab
+	201, // ko
+	76,  // en-JE
+	63,  // dje
+	182, // jv
+	389, // zgh
+	5,   // ak-GH
+	212, // kxv-Latn
+	378, // xog
+	248, // ms-ID
+	35,  // bn
+	362, // uk-UA
+	271, // om-KE
+	295, // ru-UA
+	98,  // en-PK
+	272, // or
+	247, // ms-BN
+	241, // mk
+	76,  // en-MG
+	191, // kgp-BR
+	134, // ff-Latn-SL
+	283, // pt-GW
+	257, // ne-NP
+	205, // ks
+	191, // kgp
+	35,  // bn-BD
+	28,  // bem-ZM
+	393, // zh-MY
+	197, // kl-GL
+	194, // kk-Cyrl
+	73,  // el-polyton
+	138, // fr-PM
+	78,  // en-HU
+	42,  // bs-Cyrl
+	273, // os
+	34,  // bm
+	337, // sv-FI
+	76,  // en-GS
+	291, // ro-RO
+	366, // uz-UZ
+	386, // yue-Hans
+	102, // en-ZW
+	180, // jgo-CM
+	345, // te-IN
+	338, // sw
+	297, // sa-IN
+	190, // kek-GT
+	346, // teo
+	50,  // ckb-IQ
+	179, // ja
+	319, // so
+	159, // gv-IM
+	103, // eo
+	220, // lij
+	138, // fr-GA
+	75,  // en-KI
+	105, // es-419
+	210, // ku-Latn-SY
+	317, // smn-FI
+	131, // ff-BF
+	188, // kde
+	0,   // ady
+	132, // ff-Adlm-GW
+	324, // sr-Cyrl-BA
+	163, // he
+	86,  // en-DK
+	76,  // en-FK
+	395, // zh-BN
+	53,  // cs
+	327, // sr-TR
+	233, // mai-IN
+	76,  // en-NU
+	197, // kl
+	168, // hsb-DE
+	76,  // en-NR
+	44,  // ca-IT
+	372, // vi-VN
+	138, // fr-MC
+	293, // rof-TZ
+	131, // ff-Latn-SN
+	280, // ps
+	325, // sr-Cyrl-ME
+	133, // ff-Adlm-GH
+	318, // sn-ZW
+	75,  // en-GD
+	244, // mni
+	87,  // en-FI
+	78,  // en-IT
+	270, // om-ET
+	311, // shi-MA
+	183, // ka-GE
+	132, // ff-Adlm-GN
+	111, // es-EC
+	50,  // ckb
+	138, // fr-NE
+	373, // vmw-MZ
+	177, // it
+	226, // lrc-IR
+	138, // fr-WF
+	148, // fr-SN
+	46,  // ce-RU
+	376, // xh-ZA
+	287, // quc
+	239, // mgo
+	233, // mai
+	359, // tyv-RU
+	290, // rn
+	156, // gsw-CH
+	174, // ig
+	138, // fr-TG
+	66,  // dua-CM
+	264, // nqo
+	64,  // doi
+	231, // luy-KE
+	193, // ki-KE
+	181, // vun
+	140, // fr-CA
+	291, // ro
+	306, // se-SE
+	74,  // en
+	221, // lkt-US
+	283, // pt-GQ
+	381, // yo-NG
+	274, // pa-IN
+	283, // pt-CH
+	240, // mi
+	23,  // az-Cyrl-AZ
+	18,  // ar-SA
+	160, // ha-NG
+	167, // hr-BA
+	331, // st
+	138, // fr-BF
+	154, // gd-GB
+	118, // es-PE
+	114, // es-HN
+	144, // fr-TD
+	372, // vi
+	386, // yue-Hans-CN
+	395, // zh-TH
+	285, // qu
+	157, // gu-IN
+	75,  // en-001
+	282, // pt
+	223, // lmo
+	75,  // en-TO
+	30,  // bg
+	76,  // en-CX
+	76,  // en-KE
+	369, // vai-Vaii
+	95,  // en-MT
+	305, // sd-IN
+	42,  // bs-Cyrl-BA
+	24,  // ba-RU
+	170, // hy-AM
+	245, // mr
+	212, // kxv
+	200, // kn
+	88,  // en-GB
+	385, // yue-Hant-HK
+	57,  // da-DK
+	221, // lkt
+	9,   // ar-TN
+	293, // rof
+	374, // wae
+	299, // saq-KE
+	20,  // asa
+	131, // ff-Latn-GN
+	78,  // en-CZ
+	105, // es-CU
+	134, // ff-Latn-LR
+	210, // ku-SY
+	76,  // en-SX
+	304, // sd-Arab-PK
+	75,  // en-VG
+	310, // sg
+	267, // nyn
+	129, // fa-IR
+	308, // seh
+	84,  // en-CA
+	85,  // en-CH
+	211, // kw-GB
+	187, // kbd-TR
+	40,  // brx-IN
+	303, // scn-IT
+	132, // ff-Adlm-SN
+	309, // ses-ML
+	278, // pms-IT
+	166, // hr
+	294, // ru-MD
+	395, // zh-AU
+	138, // fr-GP
+	169, // hu-HU
+	377, // xnr-IN
+	124, // es-UY
+	258, // ne-IN
+	60,  // de-IT
+	395, // zh-ID
+	356, // tr-CY
+	195, // kk-Arab
+	285, // qu-EC
+	343, // ta-SG
+	10,  // ar-IL
+	131, // ff
+	125, // es-VE
+	103, // eo-001
+	195, // kk-MN
+	111, // es-CR
+	244, // mni-Beng
+	170, // hy
+	44,  // ca
+	307, // se-FI
 	138, // fr-BI
-	204, // kok-Latn
-	78,  // en-AT
-	252, // mzn-IR
+	75,  // en-TT
+	43,  // bua
+	205, // ks-Arab
+	194, // kk-Cyrl-KZ
+	224, // ln-CD
+	289, // rm
+	311, // shi-Tfng-MA
+	335, // sv
+	243, // mn
+	12,  // ar-SY
+	138, // fr-CI
+	210, // ku-Latn-TR
+	269, // oc-ES
+	241, // mk-MK
+	349, // ti-ET
+	394, // zh-SG
+	304, // sd
+	332, // st-LS
+	251, // my-MM
+	276, // pcm
+	359, // tyv
+	384, // yrl-VE
+	144, // fr-DJ
+	210, // ku-Latn
+	166, // hr-HR
+	69,  // ebu-KE
+	282, // pt-BR
+	152, // ga-IE
+	144, // fr-VU
+	142, // fr-CH
+	378, // xog-UG
+	259, // nl-SX
+	238, // mgh
+	367, // uz-Arab
+	75,  // en-SD
+	369, // vai-LR
+	358, // twq-NE
+	225, // lo
+	390, // zh-Hans
+	329, // sr-ME
+	219, // lg
+	55,  // cv
+	224, // ln-CG
+	27,  // be-BY
+	75,  // en-JM
+	8,   // ar-ER
+	144, // fr-DZ
+	76,  // en-MU
+	207, // ksb-TZ
+	134, // ff-LR
+	294, // ru-RU
+	366, // uz-Latn
+	333, // su-Latn
+	128, // ewo-CM
+	254, // nb
+	266, // nus
+	108, // es-BR
+	208, // ksf
+	386, // yue-CN
+	78,  // en-PT
+	165, // hi-Latn-IN
+	7,   // ar
+	244, // mni-Beng-IN
+	55,  // cv-RU
+	126, // et
+	75,  // en-GY
+	390, // zh-Hans-CN
+	327, // sr-Latn
+	70,  // ee-GH
+	180, // jgo
+	381, // yo
+	138, // fr-MG
 }
 
 // root is the format of the zero Format, Date(locale.Root, Full).
-var root = Format{pattern: "y MMMM d, EEEE", l: &locales[363], tag: formatTag{id: 300}}
+var root = Format{pattern: "y MMMM d, EEEE", l: &locales[363], tag: formatTag{id: 94}}
 
 // hour12Regions holds the regions that prefer the hours 1 to 12, and the languages
 // that prefer other hours than their region, such as fr-CA, in the [time data].
