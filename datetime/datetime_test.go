@@ -231,6 +231,13 @@ func TestTime(t *testing.T) {
 	f(t, "ja-u-hc-h11", Short, at(15, 4, 0), "午後3:04")
 	f(t, "ja-u-hc-h23", Full, at(15, 4, 3600), "15:04:05 GMT+01:00")
 	f(t, "en-u-hc-h25", Short, at(15, 4, 0), "3:04\u202fPM")
+	// So does the region of the keyword rg.
+	f(t, "en-US-u-rg-gbzzzz", Short, at(15, 4, 0), "15:04")
+	f(t, "en-US-u-rg-gbzzzz", Full, utc, "15:04:05 Coordinated Universal Time")
+	f(t, "de-u-rg-uszzzz", Short, at(15, 4, 0), "3:04\u202fPM")
+	f(t, "fr-u-rg-cazzzz", Short, at(15, 4, 0), "15:04")
+	f(t, "en-u-hc-h12-rg-gbzzzz", Short, at(15, 4, 0), "3:04\u202fPM")
+	f(t, "en-US-u-rg-gb", Short, at(15, 4, 0), "3:04\u202fPM")
 }
 
 // TestFlexibleDayPeriods ensures that [Time] writes the flexible day period

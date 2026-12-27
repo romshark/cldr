@@ -32,7 +32,7 @@
 // Arabic-Indic digits in ar-EG, or those of the keyword [nu] of a tag, such as Latin
 // digits in ar-EG-u-nu-latn. With algorithmic numbering systems, such as roman,
 // they write Latin digits. The keyword [hc] sets the hour cycle, such as 15:04
-// in en-u-hc-h23.
+// in en-u-hc-h23, or else the region of the keyword [rg], as in en-US-u-rg-gbzzzz.
 //
 // Formats use the Gregorian calendar. They ignore the keyword [ca] of a tag and
 // the [calendars that regions prefer], such as Buddhist in th-TH and en-u-rg-thzzzz.
@@ -71,6 +71,7 @@
 // [ca]: https://www.unicode.org/reports/tr35/#Unicode_Calendar_Identifier
 // [hc]: https://www.unicode.org/reports/tr35/#UnicodeHourCycleIdentifier
 // [nu]: https://www.unicode.org/reports/tr35/tr35-numbers.html#Numbering_Systems
+// [rg]: https://www.unicode.org/reports/tr35/#RegionOverride
 // [calendars that regions prefer]: https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Preference_Data
 // [Fractions of seconds]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-second
 // [zone fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-zone

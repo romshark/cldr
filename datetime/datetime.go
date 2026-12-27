@@ -170,13 +170,21 @@ func Date(tag locale.Tag, length Length) Format {
 //	datetime.Time(en, datetime.Full).Format(t)  // 3:04:05 PM GMT-08:00
 //	datetime.Time(en, datetime.Short).Format(t) // 3:04 PM
 //
-// As in ICU, with the keyword hc, Time returns the format that [Skeleton] picks
-// for the fields, such as HH:mm for en-u-hc-h23.
+// As in ICU, with the keyword hc or the region of the keyword rg, Time returns
+// the format that [Skeleton] picks for the fields, such as HH:mm for en-u-hc-h23
+// and en-US-u-rg-gbzzzz.
 func Time(tag locale.Tag, length Length) Format {
 	id := lookup(tag)
 	l := &locales[localesByID[id]]
 	p := l.time[length]
-	if c := hourCycle(tag.Keyword("hc")); c >= 0 {
+	c := hourCycle(tag.Keyword("hc"))
+	if c < 0 {
+		if r, ok := keywordRegion(tag.Keyword("rg")); ok {
+			// hourLetter would link the data of [locale.Tag.Maximize].
+			c = strings.IndexByte(hourCycleLetters, preferredHour(tag, string(r[:])))
+		}
+	}
+	if c >= 0 {
 		p = hourCycleTimes[l.hourCycles][c][length]
 	}
 	return Format{

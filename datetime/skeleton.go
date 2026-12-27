@@ -1,6 +1,7 @@
 package datetime
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"strings"
@@ -223,25 +224,41 @@ func unsupportedField(p string) (string, bool) {
 }
 
 // hourLetter returns the hour field of the keyword hc of tag, or else
-// the [hour field that the locale of tag prefers], h or H, as
-// DateTimePatternGenerator::getAllowedHourFormats does.
-//
-// [hour field that the locale of tag prefers]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Data
+// the one that the locale of tag prefers, as
+// DateTimePatternGenerator::getAllowedHourFormats does: without a language,
+// it ignores the keyword rg.
 func hourLetter(tag locale.Tag) byte {
 	if c := hourCycle(tag.Keyword("hc")); c >= 0 {
 		return hourCycleLetters[c]
 	}
-	lang, region := tag.Language(), tag.Region()
-	if lang == "und" || region == "" {
-		m := tag.Maximize()
-		lang, region = m.Language(), m.Region()
+	region := tag.Region()
+	if r, ok := keywordRegion(tag.Keyword("rg")); ok {
+		region = string(r[:])
+	}
+	if region == "" || tag.Language() == "und" {
+		tag = tag.Maximize()
+		region = tag.Region()
 	}
 	if region == "" {
 		region = "001"
 	}
+	return preferredHour(tag, region)
+}
+
+// preferredHour returns the [hour field that the language of tag prefers in region],
+// h or H.
+//
+// [hour field that the language of tag prefers in region]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Data
+func preferredHour(tag locale.Tag, region string) byte {
 	_, hour12 := phash.Find(&hour12Regions, region)
-	var buf [16]byte
-	key := append(append(append(buf[:0], lang...), '-'), region...)
+	// [locale.Tag.Language] would link the codes of all languages into programs
+	// that only use [Time].
+	var buf [64]byte
+	key, _ := tag.AppendText(buf[:0])
+	if i := bytes.IndexByte(key, '-'); i >= 0 {
+		key = key[:i]
+	}
+	key = append(append(key, '-'), region...)
 	if _, ok := phash.Find(&hour12Regions, key); ok {
 		hour12 = !hour12
 	}

@@ -365,7 +365,19 @@ func TestHourLetter(t *testing.T) {
 	f(t, "zh-Hant", 'h')
 	f(t, "es-419", 'h')
 	f(t, "es-ES", 'H')
+	// The region of the keyword rg replaces that of the tag, but not its language.
+	f(t, "en-US-u-rg-gbzzzz", 'H')
+	f(t, "de-u-rg-uszzzz", 'h')
+	f(t, "en-GB-u-rg-cazzzz", 'h')
+	f(t, "fr-FR-u-rg-cazzzz", 'H')
+	// EZ isn't a regular region, and the keywords rg and gb have no values.
+	f(t, "en-US-u-rg-ezzzzz", 'h')
+	f(t, "en-US-u-rg-gb", 'h')
+	// ICU ignores sd, and rg without a language.
+	f(t, "en-u-sd-gbsct", 'h')
+	f(t, "und-u-rg-gbzzzz", 'h')
 	// The keyword hc overrides the region, and invalid values are ignored.
+	f(t, "en-GB-u-hc-h23-rg-uszzzz", 'H')
 	f(t, "en-u-hc-h23", 'H')
 	f(t, "en-GB-u-hc-h12", 'h')
 	f(t, "ja-u-hc-h11", 'K')
