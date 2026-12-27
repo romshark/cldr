@@ -170,7 +170,8 @@ func TestCompareUTF8(t *testing.T) {
 }
 
 // TestNew ensures that [New] takes the collation of the parent locale, the
-// likely script, and the keywords co and va, and ignores invalid keywords.
+// likely script, and the keywords co and va, and ignores invalid keywords
+// and private use subtags.
 func TestNew(t *testing.T) {
 	f := func(t *testing.T, tag, same string) {
 		t.Helper()
@@ -191,6 +192,9 @@ func TestNew(t *testing.T) {
 	f(t, "de-u-co-unknown", "de")
 	f(t, "en-u-ks-level9-ka-other-kf-no-kr-latn-latn", "en")
 	f(t, "en-u-kn", "en-u-kn-true")
+	f(t, "de-x-u-co-phonebk", "de")
+	f(t, "en-x-u-kn", "en")
+	f(t, "en-u-kn-x-u-ks-level1", "en-u-kn")
 	f(t, "und", "en")
 }
 

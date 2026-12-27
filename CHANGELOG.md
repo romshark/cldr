@@ -12,6 +12,7 @@ workflow publishes the section of a version as its GitHub release notes.
 - Ignore the keywords rg (region override) and sd (regional subdivision) without a value, as in en-US-u-rg-gb, a slip for en-US-u-rg-gbzzzz. They used to stand for Turkey, so that `currency.ForLocale` returned TRY instead of USD, `datetime.FirstDayOf` Monday instead of Sunday, `unit.PaperSizeOf` A4 instead of US-Letter, and `unit.Skeleton` with a usage wrote kilometers instead of miles.
 - Take the 12 or 24 hours of `datetime.Time`, `datetime.Interval` and skeletons with j from the region of the keyword rg (region override), as ICU does, such as 15:04 instead of 3:04 PM in en-US-u-rg-gbzzzz and 3:04 PM instead of 15:04 in de-u-rg-uszzzz. The keyword hc (hour cycle) still comes first.
 - Write the same digits in the ranges of `unit.Format.FormatRange` and `unit.Format.AppendRange` as in single amounts for skeletons with both a usage and a precision, such as 4.685–29.207 ft instead of 4.6850000000000005–29.207 ft with unit/foot usage/road precision-unlimited in en-US. With 20 fraction digits or more, ranges used to show other numbers, such as 5.05–20.05 ft for 5.5–20.5 ft.
+- Ignore private use subtags in `collate.New`, as `locale.Tag.Keyword` does: de-x-u-co-phonebk now sorts as de, not as de-u-co-phonebk.
 
 ### Security
 

@@ -383,6 +383,14 @@ func TestWithKeyword(t *testing.T) {
 		{"en-IN", "nu", "deva", "en-IN-u-nu-deva"},
 		{"de-u-co-phonebk", "nu", "thai", "de-u-nu-thai-co-phonebk"},
 		{"en-x-foo", "nu", "arab", "en-u-nu-arab-x-foo"},
+		{"en-x-u-kn", "nu", "arab", "en-u-nu-arab-x-u-kn"},
+		{"en_U_kn_X_u_foo", "nu", "arab", "en_U_nu-arab-kn_X_u_foo"},
+		{"x-u-kn", "nu", "arab", "und-u-nu-arab-x-u-kn"},
+		// Lower case changes the length of invalid tags.
+		{
+			"\u0130\u0130\u0130\u0130\u0130-u-kn", "nu", "arab",
+			"\u0130\u0130\u0130\u0130\u0130-u-nu-arab-kn",
+		},
 		{"ar-u-nu-latn", "nu", "arab", "ar-u-nu-latn"},
 		{" fr ", "hc", "", "fr"},
 	} {
