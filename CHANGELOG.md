@@ -16,6 +16,7 @@ workflow publishes the section of a version as its GitHub release notes.
 - Take the shortest decimal of a float32 in formats of `unit.Skeleton` with a usage, as all other formats do: float32(0.9) is now 0,9 km instead of 900 m, and float32(1.15) is 1,2 km instead of 1,1 km, with unit/kilometer usage/road in de.
 - Ignore an invalid keyword cu (currency) or rg (region override) in the currency of `number.Pattern`: ¤#,##0.00 now writes ¤5.00 in en-u-cu-zzz and en-u-rg-zzzzzz, as in en, instead of $5.00.
 - Ignore the keyword kr (script order) with an unknown script or without a value in `collate.New`: ru-u-kr-xxxx and ru-u-kr now sort я before z, as ru does. They used to drop the script order of the locale.
+- Stop `datetime/zonenames` from naming a `time.FixedZone` after a zone with another offset whose ID is the same abbreviation: EST at UTC+10 (Australia) is now GMT+10:00 instead of Eastern Standard Time. This affects EST, MST, HST, CET, MET, EET, WET, GMT, UTC and UCT, also in times from `time.Parse`, which puts abbreviations that it doesn't know at UTC+0.
 
 ### Security
 

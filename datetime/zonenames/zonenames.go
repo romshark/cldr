@@ -20,12 +20,13 @@
 // and VVVV its generic location format.
 //
 // A zone is found by the name of its [time.Location], a CLDR ID or alias such
-// as Asia/Kolkata. Other zones, such as fixed ones, have no names, and the
-// fields write them as package datetime does without zonenames. For
-// [time.Local], whose name is Local unless the TZ environment variable names
-// a zone, zonenames takes the zone that /etc/localtime links to. As in ICU,
-// the summer time of Europe/Dublin is daylight time, though Go's tz data has
-// negative DST in winter.
+// as Asia/Kolkata. Some abbreviations are IDs too, such as EST and CET.
+// They name a [time.FixedZone] only at their standard offset, which is UTC-5 for EST.
+// Other zones have no names, and the fields write them as package datetime does
+// without zonenames. For [time.Local], whose name is Local unless the TZ
+// environment variable names a zone, zonenames takes the zone that /etc/localtime
+// links to. As in ICU, the summer time of Europe/Dublin is daylight time,
+// though Go's tz data has negative DST in winter.
 //
 // The names add about 3 MB to a binary.
 //
@@ -111,7 +112,7 @@ type golden struct {
 
 // name is [zonehook.Name].
 func name(id, region uint16, t time.Time, c byte, n int) (pattern, a0, a1 string) {
-	z, ok := zoneOf(t.Location())
+	z, ok := zoneOf(t)
 	if !ok {
 		return "", "", ""
 	}
@@ -136,13 +137,42 @@ func name(id, region uint16, t time.Time, c byte, n int) (pattern, a0, a1 string
 	return l.genericLocation(z)
 }
 
-// zoneOf returns the index in [zones] of the zone of loc.
-func zoneOf(loc *time.Location) (uint16, bool) {
-	i, ok := phash.Find(&zoneIDs, zonehook.ID(loc))
-	if !ok {
+// zoneOf returns the index in [zones] of the zone of t.
+func zoneOf(t time.Time) (uint16, bool) {
+	id := zonehook.ID(t.Location())
+	i, ok := phash.Find(&zoneIDs, id)
+	if !ok || isAbbreviation(id, t) {
 		return 0, false
 	}
 	return zonesByID[i], true
+}
+
+// isAbbreviation reports whether t is in a fixed zone whose name id is the
+// abbreviation of another zone than the one with that ID, such as EST
+// for Eastern Standard Time in Australia.
+func isAbbreviation(id string, t time.Time) bool {
+	var hours int // The standard offset of the zone with the ID.
+	switch id {
+	case "GMT", "UCT", "UTC", "WET":
+	case "CET", "MET":
+		hours = 1
+	case "EET":
+		hours = 2
+	case "EST":
+		hours = -5
+	case "MST":
+		hours = -7
+	case "HST":
+		hours = -10
+	default:
+		return false
+	}
+	if _, offset := t.Zone(); offset == hours*3600 {
+		return false
+	}
+	// Zones of the tz database with other offsets have transitions.
+	start, end := t.ZoneBounds()
+	return start.IsZero() && end.IsZero()
 }
 
 // shortID returns the BCP 47 ID of zone z, such as uslax.
