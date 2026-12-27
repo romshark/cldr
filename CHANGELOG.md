@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-27
+
+Traditional Chinese for zh-TW, fixes for locale keywords and units, and a security fix for skeletons.
+
 ### Fixed
 
 - Write tags whose region has another likely script than their language in that script: subota, 5. decembar 2026. instead of субота, 5. децембар 2026. in sr-ME, and Traditional instead of Simplified Chinese in zh-TW and zh-HK. This changes `currency`, `datetime`, `display`, `list`, `number`, `quote`, `reltime`, `spellout` and `unit` for 36 tags of a language and a region, such as uz-AF, pa-PK, kk-CN and zh-US, and also gives sr-BA, zh-SG and ff-GM the data of their region. For the old texts, use sr-Cyrl instead of sr-ME and zh-Hans instead of zh-TW.
@@ -20,7 +24,7 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ### Security
 
-- Limit the power of 10 of a scale in the skeletons of `number.Skeleton` and `unit.Skeleton` to -999 through 999, and fail with `number.ErrUnsupported` beyond. The short skeleton scale/1E9999999 made every call of `number.Format.Format` or `unit.Format.Format` write 13 MB of text. This affects v0.1.0 through v0.6.0 in applications that take skeletons from untrusted text, such as {n, number, ::scale/1E9999999} in the translations of ICU messages. Upgrade to this version, or reject skeletons with an exponent after scale/ before passing them on.
+- Limit the power of 10 of a scale in the skeletons of `number.Skeleton` and `unit.Skeleton` to -999 through 999, and fail with `number.ErrUnsupported` beyond. The short skeleton scale/1E9999999 made every call of `number.Format.Format` or `unit.Format.Format` write 13 MB of text. This affects v0.1.0 through v0.6.0 in applications that take skeletons from untrusted text, such as {n, number, ::scale/1E9999999} in the translations of ICU messages. Upgrade to v0.6.1, or reject skeletons with an exponent after scale/ before passing them on.
 
 ## [0.6.0] - 2026-12-20
 
@@ -118,7 +122,8 @@ First release, with locale data generated from CLDR 49.
 
 - Add the packages `collate`, `currency`, `datetime`, `display`, `locale`, `number`, `ordinal`, `plural` and `unit`, generated from CLDR 49.
 
-[Unreleased]: https://github.com/romshark/cldr/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/romshark/cldr/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/romshark/cldr/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/romshark/cldr/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/romshark/cldr/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/romshark/cldr/compare/v0.3.1...v0.4.0
