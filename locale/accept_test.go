@@ -41,6 +41,7 @@ func TestParseAcceptLanguage(t *testing.T) {
 	f(t, "en;q=2, de;q=1.001, fr;q=0.5555, it;q=.5, es;q=a, pt;q=0.5x, ru;q=-1, zh", "zh")
 	f(t, "en;level=1, de;q=0.5;x=1, fr;q, it;q=, es;=0.5, pt; q = 0.5, zh;q=0.5", "zh")
 	f(t, "en US, e, -, en-*, ;q=0.5, zh", "zh")
+	f(t, "en"+manyVariants(33)+", zh", "zh")
 }
 
 // TestParseAcceptLanguageMany ensures that ParseAcceptLanguage sorts more

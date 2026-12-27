@@ -117,6 +117,10 @@ func TestParse(t *testing.T) {
 	// The private use subtags remain as they are, after the extensions.
 	f(t, "sh-x-sh", "sr-Latn-x-sh")
 	f(t, "en-x-1-a", "en-x-1-a")
+
+	// As many variants as Parse allows.
+	f(t, "en"+manyVariants(32), "en"+manyVariants(32))
+	f(t, "en-t-en"+manyVariants(32), "en-t-en"+manyVariants(32))
 }
 
 // TestParseErr ensures that Parse and ParseTag reject ill-formed identifiers
@@ -176,6 +180,17 @@ func TestParseErr(t *testing.T) {
 	f(t, "en-u-CA-gregory-CA-buddhist", `repeated key "ca"`)
 	f(t, "en-T-0M-NAMES", `t extension key "0m"`)
 	f(t, "en-T-M0", `key "m0" without value`)
+	f(t, "en"+manyVariants(33), "more than 32 variants")
+	f(t, "en-t-en"+manyVariants(33), "more than 32 variants")
+}
+
+// manyVariants returns n variants to append to a tag, such as -10000-10001.
+func manyVariants(n int) string {
+	var b strings.Builder
+	for i := range n {
+		fmt.Fprintf(&b, "-%d", 10000+i)
+	}
+	return b.String()
 }
 
 // TestSyntaxErrorZero ensures that a well-formed string has a zero SyntaxError

@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+### Security
+
+- Reject tags with more than 32 variants in `locale.Parse`, `locale.ParseTag` and `locale.MustParse`, and skip them in `locale.ParseAcceptLanguage` and `locale.AppendAcceptLanguage`. A long Accept-Language header, still within the default limit of `net/http`, kept `locale.ParseAcceptLanguage` busy for 7.7 seconds. Creating formats and collators for tags with many variants, as with `datetime.Time`, `unit.Skeleton` or `collate.New`, was slow too. This affects v0.1.0 through v0.6.2 in applications that parse Accept-Language headers, or tags from URLs, cookies and other untrusted text. Upgrade to v0.6.3, or ignore headers and tags of more than 1000 bytes before parsing them.
+
 ## [0.6.2] - 2026-12-28
 
 The 12 or 24 hours of the region in times of tags such as de-US and en-RU.

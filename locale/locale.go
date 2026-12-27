@@ -224,6 +224,8 @@ func keyword(rest, key string) string {
 // s may also be a Unicode CLDR locale identifier: root is und,
 // and en_US_POSIX, with the legacy variant POSIX, is en-US-u-va-posix.
 // Parse doesn't accept the old syntax with "@", such as de@collation=phonebook.
+// To bound the time that untrusted identifiers take, it rejects those with more
+// than 32 variants.
 //
 // To avoid allocating the error, use [ParseTag].
 func Parse(s string) (Tag, error) {
@@ -287,6 +289,7 @@ const (
 	syntaxSubtag
 	syntaxLanguage
 	syntaxRepeatedVariant
+	syntaxTooManyVariants
 	syntaxRepeatedExtension
 	syntaxEmptyExtension
 	syntaxUKey
@@ -301,6 +304,7 @@ var syntaxKinds = [...]string{
 	syntaxSubtag:            "subtag",
 	syntaxLanguage:          "language",
 	syntaxRepeatedVariant:   "repeated variant",
+	syntaxTooManyVariants:   "too many variants",
 	syntaxRepeatedExtension: "repeated extension",
 	syntaxEmptyExtension:    "empty extension",
 	syntaxUKey:              "u extension key",
@@ -326,6 +330,8 @@ func (e SyntaxError) Error() string {
 	switch e.kind {
 	case syntaxCharacter:
 		fmt.Fprintf(&b, "character %q", subtag[0])
+	case syntaxTooManyVariants:
+		fmt.Fprintf(&b, "more than %d variants", maxVariants)
 	case syntaxKeyWithoutValue:
 		fmt.Fprintf(&b, "key %q without value", subtag)
 	default:
@@ -522,12 +528,20 @@ func (p *parser) packedID(id *packedID) SyntaxError {
 	return err
 }
 
+// maxVariants limits the variants of a language identifier, as RFC 5646 allows
+// in section 4.4.1. Looking up a tag takes a [Tag.Parent] for each variant,
+// which would be quadratic time without a limit.
+const maxVariants = 32
+
 // variants parses the variant subtags and returns them in lowercase,
 // sorted and joined by "-".
 func (p *parser) variants() (string, SyntaxError) {
 	var buf [8]string
 	list := buf[:0]
 	for isVariant(p.peek()) {
+		if len(list) == maxVariants {
+			return "", SyntaxError{kind: syntaxTooManyVariants, subtag: p.peek()}
+		}
 		// The validity data lacks the legacy variant posix, which parse replaces.
 		v := "posix"
 		if !strings.EqualFold(p.peek(), v) {
