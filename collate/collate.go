@@ -6,6 +6,7 @@ import (
 	"sync"
 
 	"github.com/romshark/cldr/internal/collation"
+	"github.com/romshark/cldr/internal/localehook"
 	"github.com/romshark/cldr/locale"
 )
 
@@ -290,8 +291,9 @@ func (c *Collator) setKeywords(tag locale.Tag) {
 	}
 }
 
-// reorderCodes returns the codes of the value of the keyword kr, such as
-// latn-digit, as [collation.Settings.SetReordering] takes them.
+// reorderCodes returns the codes of the value of the keyword kr, such as latn-digit,
+// as [collation.Settings.SetReordering] takes them, and reports whether all of them
+// are valid. Scripts without characters in the root collation, such as Latf, are.
 func reorderCodes(kr string) ([]string, bool) {
 	if kr == "" {
 		return nil, false
@@ -303,7 +305,7 @@ func reorderCodes(kr string) ([]string, bool) {
 			code = "others"
 		case "space", "punct", "symbol", "currency", "digit":
 		default:
-			if len(code) != 4 {
+			if !localehook.IsScript(code) {
 				return nil, false
 			}
 			code = strings.ToUpper(code[:1]) + code[1:]

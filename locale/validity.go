@@ -5,8 +5,14 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/romshark/cldr/internal/localehook"
 	"github.com/romshark/cldr/internal/phash"
 )
+
+func init() { localehook.IsScript = isScript }
+
+// isScript reports whether CLDR lists the script code, ignoring case.
+func isScript(code string) bool { return scripts.contains(code) }
 
 // Validate returns an error if t isn't a [valid] Unicode locale identifier.
 // [Parse] checks only that it is well-formed. The error names the invalid subtag:

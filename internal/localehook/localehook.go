@@ -1,5 +1,5 @@
-// Package localehook lets packages such as plural look up a locale.Tag
-// by its language, script and region, packed in a uint64.
+// Package localehook lets packages such as plural look up a locale.Tag by its language,
+// script and region, packed in a uint64, and package collate check script codes.
 package localehook
 
 import "unsafe"
@@ -15,6 +15,10 @@ const (
 	// LongLanguage marks a language that doesn't fit, whose slots are then 0.
 	LongLanguage uint64 = 1 << 50
 )
+
+// IsScript, which package locale sets, reports whether CLDR lists the script code,
+// such as Latn, ignoring case.
+var IsScript func(code string) bool
 
 // Pack returns the packed language, script and region of the locale.Tag
 // that t points to, and reports whether the language fits,

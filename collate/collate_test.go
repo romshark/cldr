@@ -198,6 +198,29 @@ func TestNew(t *testing.T) {
 	f(t, "und", "en")
 }
 
+// TestReorder ensures that the keyword kr of [New] orders the scripts as ICU does,
+// skips scripts without characters in the root collation, and leaves the order
+// of the locale if ICU rejects a script.
+func TestReorder(t *testing.T) {
+	f := func(t *testing.T, tag, expect string) {
+		t.Helper()
+		letters := []string{"z", "я", "λ"}
+		slices.SortFunc(letters, New(locale.MustParse(tag)).Compare)
+		test.RequireEqual(t, expect, strings.Join(letters, " "), tag)
+	}
+	f(t, "ru", "я z λ")
+	f(t, "ru-u-kr-latn", "z λ я")
+	f(t, "ru-u-kr-grek", "λ z я")
+	f(t, "ru-u-kr-grek-jpan", "λ z я")
+	f(t, "ru-u-kr-latf", "z λ я")
+
+	f(t, "ru-u-kr", "я z λ")
+	f(t, "ru-u-kr-xxxx", "я z λ")
+	f(t, "ru-u-kr-1234", "я z λ")
+	f(t, "ru-u-kr-grek-xxxx", "я z λ")
+	f(t, "ru-u-kr-grek-grek", "я z λ")
+}
+
 // TestZero ensures that the zero [Collator] is that of [locale.Root].
 func TestZero(t *testing.T) {
 	var zero Collator
