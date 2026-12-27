@@ -14,6 +14,7 @@ workflow publishes the section of a version as its GitHub release notes.
 - Write the same digits in the ranges of `unit.Format.FormatRange` and `unit.Format.AppendRange` as in single amounts for skeletons with both a usage and a precision, such as 4.685–29.207 ft instead of 4.6850000000000005–29.207 ft with unit/foot usage/road precision-unlimited in en-US. With 20 fraction digits or more, ranges used to show other numbers, such as 5.05–20.05 ft for 5.5–20.5 ft.
 - Ignore private use subtags in `collate.New`, as `locale.Tag.Keyword` does: de-x-u-co-phonebk now sorts as de, not as de-u-co-phonebk.
 - Take the shortest decimal of a float32 in formats of `unit.Skeleton` with a usage, as all other formats do: float32(0.9) is now 0,9 km instead of 900 m, and float32(1.15) is 1,2 km instead of 1,1 km, with unit/kilometer usage/road in de.
+- Ignore an invalid keyword cu (currency) or rg (region override) in the currency of `number.Pattern`: ¤#,##0.00 now writes ¤5.00 in en-u-cu-zzz and en-u-rg-zzzzzz, as in en, instead of $5.00.
 
 ### Security
 

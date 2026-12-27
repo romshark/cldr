@@ -110,6 +110,8 @@ func TestPattern(t *testing.T) {
 	f(t, "de-CH", "¤ #,##0.00", 5, "CHF 5.00")
 	f(t, "en-GB-u-rg-uszzzz", "¤#,##0.00", 5, "US$5.00")
 	f(t, "en", "¤¤ #,##0.00", 5, "XXX 5.00")
+	f(t, "en-u-cu-zzz", "¤#,##0.00", 5, "¤5.00")
+	f(t, "en-u-rg-zzzzzz", "¤#,##0.00", 5, "¤5.00")
 	f(t, "en-u-nu-arab", "#,##0.00", 1234.5, "١٬٢٣٤٫٥٠")
 	f(t, "en-u-nu-roman", "#,##0.00", 1234.5, "1,234.50")
 	// Exponents of more digits than an int64 has.
@@ -141,7 +143,8 @@ func TestPattern(t *testing.T) {
 }
 
 // TestPatternXXX ensures that ¤ of [Pattern] stands for the unknown currency XXX
-// in locales without a region, as ICU's ucurr_forLocale has it.
+// in locales without a region, as ICU's ucurr_forLocale has it, and that an invalid
+// cu or rg doesn't change the currency.
 func TestPatternXXX(t *testing.T) {
 	f := func(t *testing.T, tag, expect string) {
 		t.Helper()
@@ -153,6 +156,20 @@ func TestPatternXXX(t *testing.T) {
 	f(t, "de-DE", "EUR")
 	f(t, "en-u-cu-eur", "EUR")
 	f(t, "en-GB-u-rg-uszzzz", "USD")
+	f(t, "en-u-rg-gbzzzz", "GBP")
+	f(t, "en-u-rg-aqzzzz", "XXX")
+	f(t, "en-u-sd-gbsct", "XXX")
+
+	f(t, "en-u-cu-zzz", "XXX")
+	f(t, "en-u-cu", "XXX")
+	f(t, "en-u-rg-zzzzzz", "XXX")
+	f(t, "de-u-rg-euzzzz", "XXX")
+	f(t, "en-u-rg", "XXX")
+	f(t, "en-u-cu-zzz-sd-gbsct", "XXX")
+	f(t, "en-US-u-cu-zzz", "USD")
+	f(t, "en-US-u-rg-zzzzzz", "USD")
+	f(t, "en-u-cu-zzz-rg-gbzzzz", "GBP")
+	f(t, "en-u-cu-eur-rg-zzzzzz", "EUR")
 }
 
 // patternErrs are invalid and unsupported patterns with their errors.

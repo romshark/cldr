@@ -9,6 +9,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/romshark/cldr/currency"
+	"github.com/romshark/cldr/internal/currencyhook"
 	"github.com/romshark/cldr/internal/errs"
 	"github.com/romshark/cldr/internal/numskel"
 	"github.com/romshark/cldr/locale"
@@ -683,10 +684,13 @@ func padRune(s string) rune {
 	return r
 }
 
-// localeCurrency returns the currency of tag as ICU's ucurr_forLocale finds it, which
-// unlike [currency.ForLocale] doesn't infer the region, and else XXX.
+// localeCurrency returns the currency of tag as ICU's ucurr_forLocale finds it,
+// which unlike [currency.ForLocale] doesn't infer the region, and else XXX.
+// It ignores an invalid cu, which ICU takes for a currency.
 func localeCurrency(tag locale.Tag) currency.Code {
-	if tag.Region() != "" || tag.Keyword("rg") != "" || tag.Keyword("cu") != "" {
+	_, cu := parseCurrency(tag.Keyword("cu"))
+	_, rg := currencyhook.KeywordRegion(tag.Keyword("rg"))
+	if cu || rg || tag.Region() != "" {
 		if c, ok := currency.ForLocale(tag, time.Now()); ok {
 			return c
 		}
