@@ -169,6 +169,41 @@ func TestCompareUTF8(t *testing.T) {
 	}
 }
 
+// TestLongMarks ensures that long runs of combining marks sort in canonical order
+// and in linear time. In quadratic time, it would exceed the timeout of go test.
+func TestLongMarks(t *testing.T) {
+	const n = 1 << 18
+	f := func(t *testing.T, tag, a, b string) {
+		t.Helper()
+		c := New(locale.MustParse(tag))
+		test.RequireEqual(t, 0, c.Compare(a, b), tag)
+		test.RequireEqual(t, true, bytes.Equal(c.Key(nil, a), c.Key(nil, b)), tag)
+	}
+	// Acute and circumflex, of the same combining class, come after dot below.
+	mixed := "a" + strings.Repeat("\u0301\u0323\u0302", n)
+	sorted := "a" + strings.Repeat("\u0323", n) + strings.Repeat("\u0301\u0302", n)
+	f(t, "vi-u-ks-identic", mixed, sorted)
+
+	// Each Tibetan vowel sign AA looks for a sign I after it to contract with.
+	// The combining grapheme joiner U+034F has no weight.
+	vowels := strings.Repeat("\u0f71", n)
+	f(t, "en", vowels, "\u034f"+vowels)
+}
+
+// TestSkippedMarks ensures that contractions skip up to 30 combining marks.
+func TestSkippedMarks(t *testing.T) {
+	c := New(locale.Root)
+	f := func(t *testing.T, a, b string) {
+		t.Helper()
+		test.RequireEqual(t, 0, c.Compare(a, b), "%+q and %+q", a, b)
+	}
+	// U+0F71 and U+0F72 contract.
+	// The combining grapheme joiner U+034F has no weight and separates marks.
+	marks := strings.Repeat("\u0f71", 30)
+	f(t, "\u0f71"+marks+"\u0f72", "\u0f71\u0f72\u034f"+marks)
+	f(t, "\u0f71\u0f71"+marks+"\u0f72", "\u0f71\u034f\u0f71\u0f72\u034f"+marks)
+}
+
 // TestNew ensures that [New] takes the collation of the parent locale, the
 // likely script, and the keywords co and va, and ignores invalid keywords
 // and private use subtags.

@@ -12,8 +12,8 @@
 //
 // [Collator.Key] returns sort keys, which compare with [bytes.Compare] as their
 // strings do, for sorting the same strings many times or in a database.
-// They are the sort keys of ICU. Both read each ill-formed sequence of UTF-8
-// as U+FFFD, as ICU does.
+// They are the sort keys of ICU, unless a string has more than 30 combining marks
+// in a row. Both read each ill-formed sequence of UTF-8 as U+FFFD, as ICU does.
 //
 // Based on [CLDR 49].
 //

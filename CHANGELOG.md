@@ -9,6 +9,7 @@ workflow publishes the section of a version as its GitHub release notes.
 ### Security
 
 - Reject tags with more than 32 variants in `locale.Parse`, `locale.ParseTag` and `locale.MustParse`, and skip them in `locale.ParseAcceptLanguage` and `locale.AppendAcceptLanguage`. A long Accept-Language header, still within the default limit of `net/http`, kept `locale.ParseAcceptLanguage` busy for 7.7 seconds. Creating formats and collators for tags with many variants, as with `datetime.Time`, `unit.Skeleton` or `collate.New`, was slow too. This affects v0.1.0 through v0.6.2 in applications that parse Accept-Language headers, or tags from URLs, cookies and other untrusted text. Upgrade to v0.6.3, or ignore headers and tags of more than 1000 bytes before parsing them.
+- Avoid quadratic time in `collate.Collator.Compare` and `collate.Collator.Key` for texts with long runs of combining marks. 48 KB of the Tibetan vowel sign U+0F71 kept `collate.Collator.Key` busy for 1 second in every locale. 58 KB of mixed accents took 0.2 seconds in locales that normalize by default, such as vi, th, hi, he, el and fa, or with the keyword kk or the strength ks-identic, and twice the length took 4 times as long. This affects v0.1.0 through v0.6.2 in applications that sort untrusted texts, such as the names of users or files. Upgrade to v0.6.3, or reject texts of more than 1000 bytes before sorting. Contractions now skip at most 30 combining marks, which only changes the order of texts with more in a row.
 
 ## [0.6.2] - 2026-12-28
 

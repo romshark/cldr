@@ -423,8 +423,13 @@ func (it *Iterator) afterMismatch(d *Data, contractionCE32 uint32, suffixes *Con
 	return ce32
 }
 
+// maxSkipped limits the marks that a discontiguous contraction skips. Skipped marks
+// can start contractions too, which would be quadratic time without a limit.
+// In the Stream-Safe Text Format of UAX #15, no text has more than 30 in a row.
+const maxSkipped = 30
+
 // ce32FromDiscontiguousContraction follows UCA S2.1.1 to S2.1.3: it extends
-// the match with the non-starters after it that aren't blocked.
+// the match with the non-starters after it that aren't blocked, up to maxSkipped.
 func (it *Iterator) ce32FromDiscontiguousContraction(d *Data, suffixes *ContextTrie,
 	ce32 uint32, lookAhead int, c rune,
 ) uint32 {
@@ -483,6 +488,9 @@ func (it *Iterator) ce32FromDiscontiguousContraction(d *Data, suffixes *ContextT
 			}
 		}
 		if !matched {
+			if len(it.skipped.new) == maxSkipped {
+				break
+			}
 			it.skipped.skip(c)
 			it.skipped.resetToState(suffixes)
 			prevCC = uint8(fcd16)
