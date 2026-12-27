@@ -168,7 +168,9 @@ func regionOf(tag locale.Tag) ([2]byte, bool) {
 // keywordRegion returns the region of a value of the keyword rg or sd,
 // such as US for usca. Like ICU, it rejects regions that aren't regular.
 func keywordRegion(v string) ([2]byte, bool) {
-	if len(v) < 3 || len(v) > 6 || !isLetter(v[0]) || !isLetter(v[1]) {
+	// Keywords without a value are true. ICU reads them as yes, the region YE.
+	if v == "true" ||
+		len(v) < 3 || len(v) > 6 || !isLetter(v[0]) || !isLetter(v[1]) {
 		return [2]byte{}, false
 	}
 	r := [2]byte{v[0] &^ 0x20, v[1] &^ 0x20}

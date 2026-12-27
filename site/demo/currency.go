@@ -127,7 +127,8 @@ func currencyRegion(tag locale.Tag) string {
 // such as US for uszzzz, if it is regular, as ICU requires. Groupings,
 // deprecated codes and ZZ aren't.
 func keywordRegion(v string) (string, bool) {
-	if len(v) < 3 || len(v) > 6 {
+	// Keywords without a value are true. ICU reads them as yes, the region YE.
+	if v == "true" || len(v) < 3 || len(v) > 6 {
 		return "", false
 	}
 	r := strings.ToUpper(v[:2])

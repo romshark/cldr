@@ -59,6 +59,22 @@ func TestWeeksICU(t *testing.T) {
 	}
 }
 
+// TestWeekRegion ensures that [FirstDayOf] takes the region of the keywords rg and sd,
+// unless they lack a value.
+func TestWeekRegion(t *testing.T) {
+	f := func(t *testing.T, tag string, expect time.Weekday) {
+		t.Helper()
+		test.RequireEqual(t, expect, FirstDayOf(locale.MustParse(tag)), "%s", tag)
+	}
+
+	f(t, "en-US-u-rg-gbzzzz", time.Monday)
+	f(t, "en-US-u-rg-trzzzz", time.Monday)
+	f(t, "en-u-sd-gbsct", time.Monday)
+	// The keywords rg and gb.
+	f(t, "en-US-u-rg-gb", time.Sunday)
+	f(t, "en-u-sd", time.Sunday)
+}
+
 // TestWeekNumberICU ensures that [weekNumber] matches ICU in testdata/weeks.txt.
 func TestWeekNumberICU(t *testing.T) {
 	lines := weekLines(t, "week")

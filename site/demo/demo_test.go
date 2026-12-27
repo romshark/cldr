@@ -360,6 +360,8 @@ func TestCurrencyRegion(t *testing.T) {
 		{"en-GB-u-rg-zzzzzz", "GB"},
 		{"en-GB-u-rg-euzzzz", "GB"},
 		{"en-u-rg-aqzzzz", "AQ"},
+		{"en-US-u-rg-gb", "US"},
+		{"en-u-sd", "US"},
 		{"fr-u-sd-caqc", "CA"},
 		{"es-419", "419"},
 	} {

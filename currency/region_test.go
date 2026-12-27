@@ -79,6 +79,10 @@ func TestForLocale(t *testing.T) {
 	f(t, "en-GB-u-rg-uszzzz", USD, true)
 	// EZ isn't a regular region.
 	f(t, "de-CH-u-rg-ezzzzz", CHF, true)
+	// Keywords without a value name no region: rg-gb is the keywords rg and gb.
+	f(t, "en-US-u-rg-gb", USD, true)
+	f(t, "de-u-sd", EUR, true)
+	f(t, "en-US-u-rg-trzzzz", MustParse("TRY"), true)
 	// The keyword sd counts only without a region.
 	f(t, "de-u-sd-chzh", CHF, true)
 	f(t, "de-AT-u-sd-chzh", EUR, true)

@@ -107,6 +107,9 @@ func TestUsage(t *testing.T) {
 		{"en-u-sd-dezzzz", "unit/meter usage/road", 1000, "1 km"},
 		{"en-US-u-sd-dezzzz", "unit/meter usage/road", 1000, "0.62 mi"},
 		{"en-u-rg-001zzz", "unit/meter usage/road", 1000, "0.62 mi"},
+		// Keywords without a value name no region.
+		{"en-US-u-rg-gb", "unit/meter usage/road", 1000, "0.62 mi"},
+		{"en-u-sd", "unit/meter usage/road", 1000, "0.62 mi"},
 		{"en-DE", "unit/meter usage/road", 1000, "1 km"},
 		{"en-150", "unit/meter usage/road", 1000, "1 km"},
 		// Special values take the last preference, or else the first.

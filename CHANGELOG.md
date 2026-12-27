@@ -9,6 +9,7 @@ workflow publishes the section of a version as its GitHub release notes.
 ### Fixed
 
 - Write tags whose region has another likely script than their language in that script: subota, 5. decembar 2026. instead of субота, 5. децембар 2026. in sr-ME, and Traditional instead of Simplified Chinese in zh-TW and zh-HK. This changes `currency`, `datetime`, `display`, `list`, `number`, `quote`, `reltime`, `spellout` and `unit` for 36 tags of a language and a region, such as uz-AF, pa-PK, kk-CN and zh-US, and also gives sr-BA, zh-SG and ff-GM the data of their region. For the old texts, use sr-Cyrl instead of sr-ME and zh-Hans instead of zh-TW.
+- Ignore the keywords rg (region override) and sd (regional subdivision) without a value, as in en-US-u-rg-gb, a slip for en-US-u-rg-gbzzzz. They used to stand for Turkey, so that `currency.ForLocale` returned TRY instead of USD, `datetime.FirstDayOf` Monday instead of Sunday, `unit.PaperSizeOf` A4 instead of US-Letter, and `unit.Skeleton` with a usage wrote kilometers instead of miles.
 
 ### Security
 

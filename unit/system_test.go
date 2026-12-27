@@ -83,6 +83,7 @@ func TestPaperSizeOf(t *testing.T) {
 	f(t, "en-US-u-ms-metric", USLetter)
 	f(t, "de-u-ms-ussystem", A4)
 	f(t, "en-GB-u-rg-cazzzz", USLetter)
+	f(t, "en-US-u-rg-gb", USLetter)
 }
 
 // TestSystemString ensures that [System.String] returns the values of the keyword ms.
