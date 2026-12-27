@@ -81,6 +81,9 @@ type preferenceList struct {
 type usageFormat struct {
 	candidates []candidate // By preference.
 	list       text        // The list pattern of two units, such as {0}, {1}.
+	// ownPrecision tells whether the skeleton sets the precision of all candidates,
+	// instead of their preferences.
+	ownPrecision bool
 	// split is [split], which only usageSkeleton refers to, so that programs
 	// without Skeleton don't link the conversions.
 	split func(*usageFormat, float64) (*candidate, float64, float64)
@@ -151,9 +154,10 @@ func usageSkeleton(tag locale.Tag, sk *numskel.Skeleton) (Format, error) {
 	ownPrecision := sk.Precision.Type != numskel.DefaultPrecision ||
 		sk.Notation == numskel.CompactShort || sk.Notation == numskel.CompactLong
 	uf := &usageFormat{
-		candidates: make([]candidate, len(prefs)),
-		list:       listPatterns[listsOf[lookup(tag)]][width],
-		split:      split,
+		candidates:   make([]candidate, len(prefs)),
+		list:         listPatterns[listsOf[lookup(tag)]][width],
+		ownPrecision: ownPrecision,
+		split:        split,
 	}
 	for i, p := range prefs {
 		c := &uf.candidates[i]
@@ -376,10 +380,10 @@ func (u *usageFormat) appendRange(
 ) ([]byte, plural.Operands, plural.Operands) {
 	c1, first1, last1 := u.split(u, x1)
 	c2, first2, last2 := u.split(u, x2)
-	switch {
-	case c1 == c2 && !c1.mixed:
-		return appendRange(c1.last, dst, last1, last2)
-	case !c1.mixed && !c2.mixed && c1.last.unit == c2.last.unit:
+	if !c1.mixed && !c2.mixed && c1.last.unit == c2.last.unit {
+		if c1 == c2 || u.ownPrecision {
+			return appendRange(c1.last, dst, last1, last2)
+		}
 		// Preferences for one unit can round differently: US roads round to 1 ft
 		// below 10 ft and to 10 ft below 100 ft, as in 7–20 ft. Each amount rounds
 		// by its own preference. The format for the smaller amounts, whose precision
