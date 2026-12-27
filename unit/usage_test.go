@@ -198,6 +198,28 @@ func TestUsageErr(t *testing.T) {
 		err.Error())
 }
 
+// TestUsageFloat32 ensures that formats with a usage take the shortest decimal
+// of a float32, as those without one do.
+func TestUsageFloat32(t *testing.T) {
+	f := func(t *testing.T, skeleton string, x float32, expect string) {
+		t.Helper()
+		f, err := Skeleton(locale.MustParse("de"), skeleton)
+		test.RequireNoErr(t, err, "%q", skeleton)
+		test.RequireEqual(t, expect, str(f.Format(x)), "%q %v", skeleton, x)
+	}
+
+	f(t, "unit/kilometer usage/road", 0.9, "0,9 km")
+	f(t, "unit/kilometer usage/road", 1.15, "1,2 km")
+	f(t, "unit/meter usage/default .##########", 0.1, "10 cm")
+	f(t, "unit/meter usage/default", float32(math.Inf(-1)), "-∞ km")
+
+	road, err := Skeleton(locale.MustParse("de"), "unit/kilometer usage/road")
+	test.RequireNoErr(t, err)
+	test.RequireEqual(t,
+		"0,9–1,2 km",
+		str3(road.FormatRange(float32(0.9), float32(1.15))))
+}
+
 // TestPrecisions ensures that of the preferences for a unit, those for smaller
 // amounts round more finely, as usageFormat.appendRange assumes.
 func TestPrecisions(t *testing.T) {

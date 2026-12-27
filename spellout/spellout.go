@@ -11,6 +11,7 @@ import (
 	"unsafe"
 
 	"github.com/romshark/cldr/casing"
+	"github.com/romshark/cldr/internal/float"
 	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/internal/title"
 	"github.com/romshark/cldr/locale"
@@ -344,27 +345,13 @@ func (f Format) Append[T number.Value](dst []byte, x T) []byte {
 	// Only floats keep 1/2, and only unsigned integers wrap 0-1 around.
 	var zero, one T = 0, 1
 	switch {
-	case one/2 != 0 && unsafe.Sizeof(x) == 4:
-		return f.AppendFloat(dst, float32To64(float32(x)))
 	case one/2 != 0:
-		return f.AppendFloat(dst, float64(x))
+		return f.AppendFloat(dst, float.To64(x))
 	case zero-one < zero:
 		return f.AppendInt(dst, int64(x))
 	default:
 		return f.AppendUint(dst, uint64(x))
 	}
-}
-
-// float32To64 returns the float64 nearest to the shortest decimal of x,
-// so that float32(0.1) spells out as 0.1.
-func float32To64(x float32) float64 {
-	var buf [32]byte
-	b := strconv.AppendFloat(buf[:0], float64(x), 'g', -1, 32)
-	y, err := strconv.ParseFloat(unsafe.String(&b[0], len(b)), 64)
-	if err != nil {
-		return float64(x)
-	}
-	return y
 }
 
 // AppendInt is like [Format.FormatInt],
