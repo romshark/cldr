@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-28
+
+The 12 or 24 hours of the region in times of tags such as de-US and en-RU.
+
 ### Fixed
 
 - Take the 12 or 24 hours of `datetime.Time` from the region of tags that CLDR has no locale for, as ICU and skeletons with j do, such as 3:04 PM instead of 15:04 in de-US and ru-US, and 15:04 instead of 3:04 PM in en-RU. In zh-US and zh-GB, times also lose the time of day of Traditional Chinese, such as 清晨 (early morning). For the old hours, use the keyword hc (hour cycle), as in de-US-u-hc-h23.
@@ -126,7 +130,8 @@ First release, with locale data generated from CLDR 49.
 
 - Add the packages `collate`, `currency`, `datetime`, `display`, `locale`, `number`, `ordinal`, `plural` and `unit`, generated from CLDR 49.
 
-[Unreleased]: https://github.com/romshark/cldr/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/romshark/cldr/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/romshark/cldr/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/romshark/cldr/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/romshark/cldr/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/romshark/cldr/compare/v0.4.0...v0.5.0
