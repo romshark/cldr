@@ -93,7 +93,8 @@
 //     of package locale, and localesByID, their indexes in locales. localeIDs also holds
 //     the tags of gen.LikelyTags: likely regions, such as en-US for en, so that
 //     common tags take one lookup, and tags such as sr-ME, which takes the data
-//     of sr-Latn.
+//     of sr-Latn. As in ICU, those without a locale for their region, such as zh-US,
+//     have time formats with the hours that the region prefers.
 //   - root, the format of the zero Format, so that package datetime has
 //     nothing to run at init.
 //   - hour12Regions, a table of the regions that prefer the hours 1 to 12,

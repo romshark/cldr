@@ -170,18 +170,25 @@ func Date(tag locale.Tag, length Length) Format {
 //	datetime.Time(en, datetime.Full).Format(t)  // 3:04:05 PM GMT-08:00
 //	datetime.Time(en, datetime.Short).Format(t) // 3:04 PM
 //
-// As in ICU, with the keyword hc or the region of the keyword rg, Time returns
-// the format that [Skeleton] picks for the fields, such as HH:mm for en-u-hc-h23
-// and en-US-u-rg-gbzzzz.
+// As in ICU, with the keyword hc, the region of the keyword rg or a region that CLDR
+// has no locale for, Time returns the format that [Skeleton] picks for the fields,
+// such as HH:mm for en-u-hc-h23, en-US-u-rg-gbzzzz and en-RU.
 func Time(tag locale.Tag, length Length) Format {
 	id := lookup(tag)
 	l := &locales[localesByID[id]]
 	p := l.time[length]
+	region := tag.Region()
 	c := hourCycle(tag.Keyword("hc"))
 	if c < 0 {
+		hours := region
 		if r, ok := keywordRegion(tag.Keyword("rg")); ok {
+			hours = string(r[:])
+		} else if strings.Contains(localeIDs.Key(int(id)), region) {
+			hours = "" // The formats of l are those of the region, if any.
+		}
+		if hours != "" {
 			// hourLetter would link the data of [locale.Tag.Maximize].
-			c = strings.IndexByte(hourCycleLetters, preferredHour(tag, string(r[:])))
+			c = strings.IndexByte(hourCycleLetters, preferredHour(tag, hours))
 		}
 	}
 	if c >= 0 {
@@ -190,7 +197,7 @@ func Time(tag locale.Tag, length Length) Format {
 	return Format{
 		pattern: pattern(p),
 		l:       l.withDigits(l.numberingSystem(tag.Keyword("nu"))),
-		tag:     formatTag{id: id, region: zonehook.Region(tag.Region())},
+		tag:     formatTag{id: id, region: zonehook.Region(region)},
 	}
 }
 

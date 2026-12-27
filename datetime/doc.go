@@ -32,7 +32,8 @@
 // Arabic-Indic digits in ar-EG, or those of the keyword [nu] of a tag, such as Latin
 // digits in ar-EG-u-nu-latn. With algorithmic numbering systems, such as roman,
 // they write Latin digits. The keyword [hc] sets the hour cycle, such as 15:04
-// in en-u-hc-h23, or else the region of the keyword [rg], as in en-US-u-rg-gbzzzz.
+// in en-u-hc-h23, or else the region of the keyword [rg], as in en-US-u-rg-gbzzzz,
+// or a region that CLDR has no locale for, as in en-RU.
 //
 // Formats use the Gregorian calendar. They ignore the keyword [ca] of a tag and
 // the [calendars that regions prefer], such as Buddhist in th-TH and en-u-rg-thzzzz.

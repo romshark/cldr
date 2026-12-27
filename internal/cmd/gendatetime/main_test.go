@@ -219,10 +219,13 @@ func TestWrite(t *testing.T) {
 	test.RequireEqual(t, id("sr-Latn"), id("sr-Latn-RS"))
 	test.RequireFalse(t, id("en") == id("en-GB"))
 	test.RequireFalse(t, id("en") == id("de-CH"))
+	// Without a locale sr-Latn-ME, the times of sr-ME have the hours of ME.
+	test.RequireTrue(t, id("sr-ME") != "")
+	test.RequireFalse(t, id("sr-Latn") == id("sr-ME"))
 	// The root locale has no likely region.
 	test.RequireEqual(t, "", id("und-US"))
-	// The locales of und, en-GB, de-CH and sr-Latn.
-	test.RequireEqual(t, 4, strings.Count(out, "date: [4]uint16"))
+	// The locales of und, en-GB, de-CH, sr-Latn and sr-ME.
+	test.RequireEqual(t, 5, strings.Count(out, "date: [4]uint16"))
 	// lists counts the lists in the constant name.
 	lists := func(name string) int {
 		_, s, _ := strings.Cut(out, "const "+name+" = ")

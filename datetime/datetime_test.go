@@ -238,6 +238,25 @@ func TestTime(t *testing.T) {
 	f(t, "fr-u-rg-cazzzz", Short, at(15, 4, 0), "15:04")
 	f(t, "en-u-hc-h12-rg-gbzzzz", Short, at(15, 4, 0), "3:04\u202fPM")
 	f(t, "en-US-u-rg-gb", Short, at(15, 4, 0), "3:04\u202fPM")
+	// So does a region that CLDR has no locale for.
+	f(t, "de-US", Short, at(15, 4, 0), "3:04\u202fPM")
+	f(t, "de-US", Full, utc, "3:04:05\u202fPM Koordinierte Weltzeit")
+	f(t, "ru-US", Short, at(15, 4, 0), "3:04\u202fPM")
+	f(t, "en-RU", Short, at(15, 4, 0), "15:04")
+	f(t, "en-RU", Medium, at(15, 4, 0), "15:04:05")
+	f(t, "en-Latn-RU", Short, at(15, 4, 0), "15:04")
+	f(t, "en-RU-u-hc-h12", Short, at(15, 4, 0), "3:04\u202fPM")
+	f(t, "en-RU-u-rg-uszzzz", Short, at(15, 4, 0), "3:04\u202fPM")
+	f(t, "en-RU-u-rg-ru", Short, at(15, 4, 0), "15:04")
+	f(t, "de-DE", Short, at(15, 4, 0), "15:04")
+	f(t, "de-CH", Short, at(15, 4, 0), "15:04")
+	f(t, "en-GB", Short, at(15, 4, 0), "15:04")
+	f(t, "en-DE", Short, at(15, 4, 0), "15:04")
+	f(t, "en-CA", Short, at(15, 4, 0), "3:04\u202fp.m.")
+	f(t, "zh-TW", Short, at(15, 4, 0), "下午3:04")
+	f(t, "zh-TW", Short, at(5, 4, 0), "清晨5:04")
+	f(t, "zh-US", Short, at(5, 4, 0), "上午5:04")
+	f(t, "zh-GB", Short, at(15, 4, 0), "15:04")
 }
 
 // TestFlexibleDayPeriods ensures that [Time] writes the flexible day period

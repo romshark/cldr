@@ -17703,7 +17703,7 @@ var locales = [...]localeData{
 		hourCycles: 52, entries: 23815, dateTime: 7956, appendItems: 31027, fieldNames: 31043, decimals: 8275, utc: 7853,
 		zone: 1, zero: '0', systems: [4]uint8{47, 27, 28, 29},
 	},
-	{ // zh-AU
+	{ // zh-Hant
 		date: [4]uint16{534, 325, 325, 239}, time: [4]uint16{555, 556, 557, 558},
 		months:     [2][3]uint16{{17221, 17221, 7915}, {17221, 17221, 7915}},
 		weekdays:   [2][4]uint16{{31085, 7810, 30839, 30839}, {31085, 7810, 30839, 30839}},
@@ -17738,6 +17738,24 @@ var locales = [...]localeData{
 		eras:       [3]uint16{9609, 9609, 9609},
 		hourCycles: 1, entries: 24128, dateTime: 7956, appendItems: 7984, fieldNames: 31170, decimals: 8275, utc: 7913,
 		zone: 1, zero: '0', systems: [4]uint8{47, 47, 47, 47},
+	},
+	{ // zh-AU
+		date: [4]uint16{534, 325, 325, 239}, time: [4]uint16{535, 536, 314, 315},
+		months:     [2][3]uint16{{17221, 17221, 7915}, {17221, 17221, 7915}},
+		weekdays:   [2][4]uint16{{31085, 7810, 30839, 30839}, {31085, 7810, 30839, 30839}},
+		dayPeriods: [3]uint16{7825, 7825, 7825}, flexibleDayPeriods: [4]uint16{7857, 7857, 7857, 7857},
+		eras:       [3]uint16{30850, 30850, 30850},
+		hourCycles: 50, entries: 23894, dateTime: 30852, appendItems: 31092, fieldNames: 31108, decimals: 8275, utc: 7855,
+		zone: 1, zero: '0', systems: [4]uint8{47, 27, 30, 31},
+	},
+	{ // zh-GB
+		date: [4]uint16{534, 325, 325, 239}, time: [4]uint16{539, 540, 7, 8},
+		months:     [2][3]uint16{{17221, 17221, 7915}, {17221, 17221, 7915}},
+		weekdays:   [2][4]uint16{{31085, 7810, 30839, 30839}, {31085, 7810, 30839, 30839}},
+		dayPeriods: [3]uint16{7825, 7825, 7825}, flexibleDayPeriods: [4]uint16{7857, 7857, 7857, 7857},
+		eras:       [3]uint16{30850, 30850, 30850},
+		hourCycles: 50, entries: 23894, dateTime: 30852, appendItems: 31092, fieldNames: 31108, decimals: 8275, utc: 7855,
+		zone: 1, zero: '0', systems: [4]uint8{47, 27, 30, 31},
 	},
 }
 
@@ -25492,10 +25510,12 @@ var intervalLocales = [...]intervalLocale{
 	{6782, 955, 92},    // zh-Hans-MO
 	{6714, 202, 92},    // zh-Hans-MY
 	{6816, 2631, 92},   // zh-Hans-SG
-	{6850, 91, 92},     // zh-AU
+	{6850, 91, 92},     // zh-Hant
 	{6885, 91, 92},     // zh-HK
 	{6850, 91, 92},     // zh-Hant-MY
 	{6920, 91, 92},     // zu
+	{6850, 91, 92},     // zh-AU
+	{6850, 91, 92},     // zh-GB
 }
 
 var skeletonLocales = [...]skeletonLocale{
@@ -25894,10 +25914,12 @@ var skeletonLocales = [...]skeletonLocale{
 	{quarters: [2][3]uint16{{31017, 31021, 7950}, {31017, 31021, 7950}}, unknownCity: 31059},                // zh-Hans-MO
 	{quarters: [2][3]uint16{{31017, 31021, 7950}, {31017, 31021, 7950}}, unknownCity: 31059},                // zh-Hans-MY
 	{quarters: [2][3]uint16{{31017, 31021, 7950}, {31017, 31021, 7950}}, unknownCity: 31059},                // zh-Hans-SG
-	{quarters: [2][3]uint16{{30846, 30846, 7950}, {30846, 30846, 7950}}, unknownCity: 30888},                // zh-AU
+	{quarters: [2][3]uint16{{30846, 30846, 7950}, {30846, 30846, 7950}}, unknownCity: 30888},                // zh-Hant
 	{quarters: [2][3]uint16{{7946, 30846, 7950}, {7946, 30846, 7950}}, unknownCity: 30888},                  // zh-HK
 	{quarters: [2][3]uint16{{30846, 30846, 7950}, {30846, 30846, 7950}}, unknownCity: 30888},                // zh-Hant-MY
 	{quarters: [2][3]uint16{{7946, 31166, 7950}, {7946, 31166, 7950}}, unknownCity: 31186},                  // zu
+	{quarters: [2][3]uint16{{30846, 30846, 7950}, {30846, 30846, 7950}}, unknownCity: 30888},                // zh-AU
+	{quarters: [2][3]uint16{{30846, 30846, 7950}, {30846, 30846, 7950}}, unknownCity: 30888},                // zh-GB
 }
 
 var localeIDs = phash.Table{
@@ -26072,7 +26094,7 @@ var localesByID = [...]uint16{
 	75,  // en-SS
 	339, // sw-CD
 	76,  // en-PN
-	395, // zh-SR
+	400, // zh-SR
 	80,  // en-BE
 	380, // yi-UA
 	235, // mer-KE
@@ -26143,7 +26165,7 @@ var localesByID = [...]uint16{
 	76,  // en-IM
 	363, // und
 	368, // uz-Cyrl-UZ
-	395, // zh-PA
+	399, // zh-PA
 	75,  // en-FJ
 	2,   // af-ZA
 	196, // kkj-CM
@@ -26253,7 +26275,7 @@ var localesByID = [...]uint16{
 	131, // ff-NG
 	288, // raj-IN
 	328, // sr-Latn-BA
-	395, // zh-VN
+	400, // zh-VN
 	309, // ses
 	127, // eu
 	172, // id-ID
@@ -26286,7 +26308,7 @@ var localesByID = [...]uint16{
 	8,   // ar-OM
 	324, // sr-BA
 	78,  // en-LV
-	395, // zh-GF
+	400, // zh-GF
 	205, // ks-IN
 	24,  // ba
 	76,  // en-UG
@@ -26415,7 +26437,7 @@ var localesByID = [...]uint16{
 	341, // syr-SY
 	319, // so-SO
 	75,  // en-KN
-	395, // zh-GB
+	400, // zh-GB
 	74,  // en-MP
 	294, // ru-KZ
 	75,  // en-MY
@@ -26473,7 +26495,7 @@ var localesByID = [...]uint16{
 	14,  // ar-LB
 	348, // th
 	336, // sv-AX
-	395, // zh-PF
+	400, // zh-PF
 	250, // mua-CM
 	276, // pcm-NG
 	67,  // dyo
@@ -26686,7 +26708,7 @@ var localesByID = [...]uint16{
 	194, // kk-KZ
 	134, // ff-GH
 	260, // nl-BE
-	395, // zh-PH
+	399, // zh-PH
 	134, // ff-MR
 	300, // sat-Olck
 	266, // nus-SS
@@ -26701,7 +26723,7 @@ var localesByID = [...]uint16{
 	184, // kab
 	25,  // bal-Latn
 	134, // ff-Latn-MR
-	395, // zh-US
+	399, // zh-US
 	195, // kk-CN
 	152, // ga
 	163, // he-IL
@@ -26820,7 +26842,7 @@ var localesByID = [...]uint16{
 	163, // he
 	86,  // en-DK
 	76,  // en-FK
-	395, // zh-BN
+	399, // zh-BN
 	53,  // cs
 	327, // sr-TR
 	233, // mai-IN
@@ -26891,7 +26913,7 @@ var localesByID = [...]uint16{
 	144, // fr-TD
 	372, // vi
 	386, // yue-Hans-CN
-	395, // zh-TH
+	400, // zh-TH
 	285, // qu
 	157, // gu-IN
 	75,  // en-001
@@ -26942,14 +26964,14 @@ var localesByID = [...]uint16{
 	278, // pms-IT
 	166, // hr
 	294, // ru-MD
-	395, // zh-AU
+	399, // zh-AU
 	138, // fr-GP
 	169, // hu-HU
 	377, // xnr-IN
 	124, // es-UY
 	258, // ne-IN
 	60,  // de-IT
-	395, // zh-ID
+	400, // zh-ID
 	356, // tr-CY
 	195, // kk-Arab
 	285, // qu-EC

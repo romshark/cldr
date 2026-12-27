@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+### Fixed
+
+- Take the 12 or 24 hours of `datetime.Time` from the region of tags that CLDR has no locale for, as ICU and skeletons with j do, such as 3:04 PM instead of 15:04 in de-US and ru-US, and 15:04 instead of 3:04 PM in en-RU. In zh-US and zh-GB, times also lose the time of day of Traditional Chinese, such as 清晨 (early morning). For the old hours, use the keyword hc (hour cycle), as in de-US-u-hc-h23.
+
 ## [0.6.1] - 2026-12-27
 
 Traditional Chinese for zh-TW, fixes for locale keywords and units, and a security fix for skeletons.

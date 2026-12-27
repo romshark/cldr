@@ -544,8 +544,24 @@ func write(
 	// tags saves common tags, such as en-US, the lookups of their parents, and gives
 	// tags such as sr-ME the data of their likely script.
 	likely := make(map[string]int)
-	for s, tag := range gen.LikelyTags(maps.Keys(ids)) {
+	likelyTags := gen.LikelyTags(maps.Keys(ids))
+	for _, s := range slices.Sorted(maps.Keys(likelyTags)) {
+		tag := likelyTags[s]
 		likely[s] = nearest(tag, ids)
+		_, isLocale := ids[tag.String()]
+		if _, ok := likelyTags[tag.String()]; ok || isLocale {
+			continue
+		}
+		// Without a locale for the region, as for zh-US, ICU takes the hours
+		// that the region prefers instead of the standard time formats.
+		l, region := t.locales.items[likely[s]], tag.Region()
+		letter := "H"
+		if slices.Contains(hour12, region) !=
+			slices.Contains(hour12, tag.Language()+"-"+region) {
+			letter = "h"
+		}
+		l.time = t.hourCycles.items[l.hourCycles][strings.Index(hourCycles, letter)]
+		likely[s] = t.locales.add(l)
 	}
 	maps.Copy(ids, likely)
 
