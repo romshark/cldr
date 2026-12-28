@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-28
+
+Security fixes for long language tags and long runs of combining marks, and fixes for sort keys.
+
 ### Fixed
 
 - Make `collate.Collator.Compare` agree with the sort keys of `collate.Collator.Key` for strings with a common prefix in th and fr-CA, and in tags with the keyword ka-shifted (ignore punctuation) or kb (compare accents from the end). In en-u-ka-shifted, * sorted before the keycap *️⃣, though both have the same key, so that the result of sorting could depend on the order of the input. With the strength ks-identic, `collate.Collator.Compare` now also treats combining marks in different but equivalent orders as equal, as the keys do.
@@ -140,7 +144,8 @@ First release, with locale data generated from CLDR 49.
 
 - Add the packages `collate`, `currency`, `datetime`, `display`, `locale`, `number`, `ordinal`, `plural` and `unit`, generated from CLDR 49.
 
-[Unreleased]: https://github.com/romshark/cldr/compare/v0.6.2...HEAD
+[Unreleased]: https://github.com/romshark/cldr/compare/v0.6.3...HEAD
+[0.6.3]: https://github.com/romshark/cldr/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/romshark/cldr/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/romshark/cldr/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/romshark/cldr/compare/v0.5.0...v0.6.0
