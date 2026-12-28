@@ -288,11 +288,12 @@ func appendKeyUpToQuaternary(dst []byte, it *Iterator, s *Settings) []byte {
 					} else {
 						// Compress common weights to nibbles 3..15, with mixed 2 and
 						// upper 1. They only go up from the low value, as the common
-						// weight is the highest.
+						// weight is the highest. ICU repeats the low value instead of
+						// the high one, which sorts runs of 14 and more too low.
 						if commonCases != 0 {
 							commonCases--
 							for commonCases >= caseUpperFirstCommonMaxCount {
-								cases = append(cases, caseUpperFirstCommonLow<<4)
+								cases = append(cases, caseUpperFirstCommonHigh<<4)
 								commonCases -= caseUpperFirstCommonMaxCount
 							}
 							cases = append(cases,

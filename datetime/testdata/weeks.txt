@@ -1,0 +1,1665 @@
+# The week data of ICU 79.1, from CLDR 49.0:
+#
+#	/tmp/weeks > weeks.txt
+#
+# Lines of kind locale hold a locale and the first day of the week,
+# the days that week 1 needs and the weekend of its Calendar.
+#
+# Lines of kind week hold a first day of the week, the days that
+# week 1 needs, a year, and the weeks of January 1 to 7 and
+# December 25 to 31, with - for a week of the previous year
+# and + for one of the next.
+locale	und	sun	1	sun sat
+locale	en	sun	1	sun sat
+locale	de	mon	4	sun sat
+locale	ar	sat	1	fri sat
+locale	fa	sat	1	fri
+locale	he	sun	1	fri sat
+locale	hi	sun	1	sun
+locale	pt	sun	1	sun sat
+locale	zh-Hant	sun	1	sun sat
+locale	qaa	mon	1	sun sat
+locale	en-001	mon	1	sun sat
+locale	en-150	mon	1	sun sat
+locale	es-419	mon	1	sun sat
+locale	en-US-u-fw-mon	mon	1	sun sat
+locale	de-u-fw-sun	sun	4	sun sat
+locale	ar-EG-u-fw-mon	mon	1	fri sat
+locale	en-u-fw-xyz	sun	1	sun sat
+locale	en-u-rg-gbzzzz	mon	4	sun sat
+locale	en-GB-u-rg-uszzzz	sun	1	sun sat
+locale	de-u-rg-mxzzzz	sun	1	sun sat
+locale	en-u-rg-ezzzzz	sun	1	sun sat
+locale	en-u-rg-zzzzzz	sun	1	sun sat
+locale	und-u-sd-gbsct	mon	4	sun sat
+locale	en-US-u-sd-gbsct	sun	1	sun sat
+locale	en-US-u-fw-sat-rg-dezzzz	sat	4	sun sat
+locale	und-AC	mon	1	sun sat
+locale	und-AD	mon	4	sun sat
+locale	und-AE	mon	1	sun sat
+locale	und-AF	sat	1	thu fri
+locale	und-AG	sun	1	sun sat
+locale	und-AI	mon	1	sun sat
+locale	und-AL	mon	1	sun sat
+locale	und-AM	mon	1	sun sat
+locale	und-AO	mon	1	sun sat
+locale	und-AQ	mon	1	sun sat
+locale	und-AR	mon	1	sun sat
+locale	und-AS	sun	1	sun sat
+locale	und-AT	mon	4	sun sat
+locale	und-AU	mon	1	sun sat
+locale	und-AW	mon	1	sun sat
+locale	und-AX	mon	4	sun sat
+locale	und-AZ	mon	1	sun sat
+locale	und-BA	mon	1	sun sat
+locale	und-BB	mon	1	sun sat
+locale	und-BD	sun	1	sun sat
+locale	und-BE	mon	4	sun sat
+locale	und-BF	mon	1	sun sat
+locale	und-BG	mon	4	sun sat
+locale	und-BH	sat	1	fri sat
+locale	und-BI	mon	1	sun sat
+locale	und-BJ	mon	1	sun sat
+locale	und-BL	mon	1	sun sat
+locale	und-BM	mon	1	sun sat
+locale	und-BN	mon	1	sun sat
+locale	und-BO	mon	1	sun sat
+locale	und-BQ	mon	1	sun sat
+locale	und-BR	sun	1	sun sat
+locale	und-BS	sun	1	sun sat
+locale	und-BT	sun	1	sun sat
+locale	und-BV	mon	1	sun sat
+locale	und-BW	sun	1	sun sat
+locale	und-BY	mon	1	sun sat
+locale	und-BZ	sun	1	sun sat
+locale	und-CA	sun	1	sun sat
+locale	und-CC	mon	1	sun sat
+locale	und-CD	mon	1	sun sat
+locale	und-CF	mon	1	sun sat
+locale	und-CG	mon	1	sun sat
+locale	und-CH	mon	4	sun sat
+locale	und-CI	mon	1	sun sat
+locale	und-CK	mon	1	sun sat
+locale	und-CL	mon	1	sun sat
+locale	und-CM	mon	1	sun sat
+locale	und-CN	mon	1	sun sat
+locale	und-CO	sun	1	sun sat
+locale	und-CP	mon	1	sun sat
+locale	und-CQ	mon	1	sun sat
+locale	und-CR	mon	1	sun sat
+locale	und-CU	mon	1	sun sat
+locale	und-CV	mon	1	sun sat
+locale	und-CW	mon	1	sun sat
+locale	und-CX	mon	1	sun sat
+locale	und-CY	mon	1	sun sat
+locale	und-CZ	mon	4	sun sat
+locale	und-DE	mon	4	sun sat
+locale	und-DG	mon	1	sun sat
+locale	und-DJ	sat	1	sun sat
+locale	und-DK	mon	4	sun sat
+locale	und-DM	sun	1	sun sat
+locale	und-DO	sun	1	sun sat
+locale	und-DZ	sat	1	fri sat
+locale	und-EA	mon	1	sun sat
+locale	und-EC	mon	1	sun sat
+locale	und-EE	mon	4	sun sat
+locale	und-EG	sat	1	fri sat
+locale	und-EH	mon	1	sun sat
+locale	und-ER	mon	1	sun sat
+locale	und-ES	mon	4	sun sat
+locale	und-ET	sun	1	sun sat
+locale	und-FI	mon	4	sun sat
+locale	und-FJ	mon	4	sun sat
+locale	und-FK	mon	1	sun sat
+locale	und-FM	mon	1	sun sat
+locale	und-FO	mon	4	sun sat
+locale	und-FR	mon	4	sun sat
+locale	und-GA	mon	1	sun sat
+locale	und-GB	mon	4	sun sat
+locale	und-GD	mon	1	sun sat
+locale	und-GE	mon	1	sun sat
+locale	und-GF	mon	4	sun sat
+locale	und-GG	mon	4	sun sat
+locale	und-GH	mon	1	sun sat
+locale	und-GI	mon	4	sun sat
+locale	und-GL	mon	1	sun sat
+locale	und-GM	mon	1	sun sat
+locale	und-GN	mon	1	sun sat
+locale	und-GP	mon	4	sun sat
+locale	und-GQ	mon	1	sun sat
+locale	und-GR	mon	4	sun sat
+locale	und-GS	mon	1	sun sat
+locale	und-GT	sun	1	sun sat
+locale	und-GU	sun	1	sun sat
+locale	und-GW	mon	1	sun sat
+locale	und-GY	mon	1	sun sat
+locale	und-HK	sun	1	sun sat
+locale	und-HM	mon	1	sun sat
+locale	und-HN	sun	1	sun sat
+locale	und-HR	mon	1	sun sat
+locale	und-HT	mon	1	sun sat
+locale	und-HU	mon	4	sun sat
+locale	und-IC	mon	1	sun sat
+locale	und-ID	sun	1	sun sat
+locale	und-IE	mon	4	sun sat
+locale	und-IL	sun	1	fri sat
+locale	und-IM	mon	4	sun sat
+locale	und-IN	sun	1	sun
+locale	und-IO	mon	1	sun sat
+locale	und-IQ	sat	1	fri sat
+locale	und-IR	sat	1	fri
+locale	und-IS	sun	4	sun sat
+locale	und-IT	mon	4	sun sat
+locale	und-JE	mon	4	sun sat
+locale	und-JM	sun	1	sun sat
+locale	und-JO	sat	1	fri sat
+locale	und-JP	sun	1	sun sat
+locale	und-KE	sun	1	sun sat
+locale	und-KG	mon	1	sun sat
+locale	und-KH	sun	1	sun sat
+locale	und-KI	mon	1	sun sat
+locale	und-KM	mon	1	sun sat
+locale	und-KN	mon	1	sun sat
+locale	und-KP	mon	1	sun sat
+locale	und-KR	sun	1	sun sat
+locale	und-KW	sat	1	fri sat
+locale	und-KY	mon	1	sun sat
+locale	und-KZ	mon	1	sun sat
+locale	und-LA	sun	1	sun sat
+locale	und-LB	mon	1	sun sat
+locale	und-LC	mon	1	sun sat
+locale	und-LI	mon	4	sun sat
+locale	und-LK	mon	1	sun sat
+locale	und-LR	mon	1	sun sat
+locale	und-LS	mon	1	sun sat
+locale	und-LT	mon	4	sun sat
+locale	und-LU	mon	4	sun sat
+locale	und-LV	mon	1	sun sat
+locale	und-LY	sat	1	fri sat
+locale	und-MA	mon	1	sun sat
+locale	und-MC	mon	4	sun sat
+locale	und-MD	mon	1	sun sat
+locale	und-ME	mon	1	sun sat
+locale	und-MF	mon	1	sun sat
+locale	und-MG	mon	1	sun sat
+locale	und-MH	sun	1	sun sat
+locale	und-MK	mon	1	sun sat
+locale	und-ML	mon	1	sun sat
+locale	und-MM	sun	1	sun sat
+locale	und-MN	mon	1	sun sat
+locale	und-MO	sun	1	sun sat
+locale	und-MP	mon	1	sun sat
+locale	und-MQ	mon	4	sun sat
+locale	und-MR	mon	1	sun sat
+locale	und-MS	mon	1	sun sat
+locale	und-MT	sun	1	sun sat
+locale	und-MU	mon	1	sun sat
+locale	und-MV	fri	1	sun sat
+locale	und-MW	mon	1	sun sat
+locale	und-MX	sun	1	sun sat
+locale	und-MY	mon	1	sun sat
+locale	und-MZ	sun	1	sun sat
+locale	und-NA	mon	1	sun sat
+locale	und-NC	mon	1	sun sat
+locale	und-NE	mon	1	sun sat
+locale	und-NF	mon	1	sun sat
+locale	und-NG	mon	1	sun sat
+locale	und-NI	sun	1	sun sat
+locale	und-NL	mon	4	sun sat
+locale	und-NO	mon	4	sun sat
+locale	und-NP	sun	1	sun sat
+locale	und-NR	mon	1	sun sat
+locale	und-NU	mon	1	sun sat
+locale	und-NZ	mon	1	sun sat
+locale	und-OM	sat	1	fri sat
+locale	und-PA	sun	1	sun sat
+locale	und-PE	sun	1	sun sat
+locale	und-PF	mon	1	sun sat
+locale	und-PG	mon	1	sun sat
+locale	und-PH	sun	1	sun sat
+locale	und-PK	sun	1	sun sat
+locale	und-PL	mon	4	sun sat
+locale	und-PM	mon	1	sun sat
+locale	und-PN	mon	1	sun sat
+locale	und-PR	sun	1	sun sat
+locale	und-PS	mon	1	sun sat
+locale	und-PT	sun	4	sun sat
+locale	und-PW	mon	1	sun sat
+locale	und-PY	sun	1	sun sat
+locale	und-QA	sat	1	fri sat
+locale	und-RE	mon	4	sun sat
+locale	und-RO	mon	1	sun sat
+locale	und-RS	mon	1	sun sat
+locale	und-RU	mon	4	sun sat
+locale	und-RW	mon	1	sun sat
+locale	und-SA	sun	1	fri sat
+locale	und-SB	mon	1	sun sat
+locale	und-SC	mon	1	sun sat
+locale	und-SD	sat	1	fri sat
+locale	und-SE	mon	4	sun sat
+locale	und-SG	sun	1	sun sat
+locale	und-SH	mon	1	sun sat
+locale	und-SI	mon	1	sun sat
+locale	und-SJ	mon	4	sun sat
+locale	und-SK	mon	4	sun sat
+locale	und-SL	mon	1	sun sat
+locale	und-SM	mon	4	sun sat
+locale	und-SN	mon	1	sun sat
+locale	und-SO	mon	1	sun sat
+locale	und-SR	mon	1	sun sat
+locale	und-SS	mon	1	sun sat
+locale	und-ST	mon	1	sun sat
+locale	und-SV	sun	1	sun sat
+locale	und-SX	mon	1	sun sat
+locale	und-SY	sat	1	fri sat
+locale	und-SZ	mon	1	sun sat
+locale	und-TA	mon	1	sun sat
+locale	und-TC	mon	1	sun sat
+locale	und-TD	mon	1	sun sat
+locale	und-TF	mon	1	sun sat
+locale	und-TG	mon	1	sun sat
+locale	und-TH	sun	1	sun sat
+locale	und-TJ	mon	1	sun sat
+locale	und-TK	mon	1	sun sat
+locale	und-TL	mon	1	sun sat
+locale	und-TM	mon	1	sun sat
+locale	und-TN	mon	1	sun sat
+locale	und-TO	mon	1	sun sat
+locale	und-TR	mon	1	sun sat
+locale	und-TT	sun	1	sun sat
+locale	und-TV	mon	1	sun sat
+locale	und-TW	sun	1	sun sat
+locale	und-TZ	mon	1	sun sat
+locale	und-UA	mon	1	sun sat
+locale	und-UG	mon	1	sun
+locale	und-UM	sun	1	sun sat
+locale	und-US	sun	1	sun sat
+locale	und-UY	mon	1	sun sat
+locale	und-UZ	mon	1	sun sat
+locale	und-VA	mon	4	sun sat
+locale	und-VC	mon	1	sun sat
+locale	und-VE	sun	1	sun sat
+locale	und-VG	mon	1	sun sat
+locale	und-VI	sun	1	sun sat
+locale	und-VN	mon	1	sun sat
+locale	und-VU	mon	1	sun sat
+locale	und-WF	mon	1	sun sat
+locale	und-WS	sun	1	sun sat
+locale	und-XK	mon	1	sun sat
+locale	und-YE	sun	1	fri sat
+locale	und-YT	mon	1	sun sat
+locale	und-ZA	sun	1	sun sat
+locale	und-ZM	mon	1	sun sat
+locale	und-ZW	sun	1	sun sat
+week	sun	1	2000	1 2 2 2 2 2 2 53 53 53 53 53 53 1+
+week	sun	1	2001	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	1	2002	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sun	1	2003	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sun	1	2004	1 1 1 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	sun	1	2005	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	sun	1	2006	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	1	2007	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	1	2008	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sun	1	2009	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sun	1	2010	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	sun	1	2011	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	sun	1	2012	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	sun	1	2013	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sun	1	2014	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sun	1	2015	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sun	1	2016	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	sun	1	2017	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	1	2018	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	1	2019	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sun	1	2020	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sun	1	2021	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	sun	1	2022	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	sun	1	2023	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	1	2024	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	sun	1	2025	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sun	1	2026	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sun	1	2027	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	sun	2	2000	53- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	2	2001	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	2	2002	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sun	2	2003	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sun	2	2004	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	sun	2	2005	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	2	2006	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	2	2007	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	2	2008	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sun	2	2009	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sun	2	2010	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	sun	2	2011	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	2	2012	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	sun	2	2013	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sun	2	2014	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sun	2	2015	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sun	2	2016	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	sun	2	2017	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	2	2018	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	2	2019	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sun	2	2020	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sun	2	2021	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	sun	2	2022	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	2	2023	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	2	2024	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	sun	2	2025	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sun	2	2026	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sun	2	2027	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	sun	3	2000	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	3	2001	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	3	2002	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sun	3	2003	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sun	3	2004	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	sun	3	2005	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	3	2006	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	3	2007	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	3	2008	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sun	3	2009	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	sun	3	2010	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	3	2011	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	3	2012	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	sun	3	2013	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sun	3	2014	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sun	3	2015	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	sun	3	2016	53- 53- 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	3	2017	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	3	2018	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	3	2019	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sun	3	2020	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	sun	3	2021	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	3	2022	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	3	2023	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	3	2024	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	sun	3	2025	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sun	3	2026	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	sun	3	2027	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	4	2000	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	4	2001	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	4	2002	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sun	4	2003	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	sun	4	2004	53- 53- 53- 1 1 1 1 51 52 52 52 52 52 52
+week	sun	4	2005	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	4	2006	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	4	2007	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	4	2008	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	sun	4	2009	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	sun	4	2010	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	4	2011	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	4	2012	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	sun	4	2013	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sun	4	2014	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	sun	4	2015	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	sun	4	2016	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	4	2017	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	4	2018	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	4	2019	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sun	4	2020	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	sun	4	2021	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	4	2022	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	4	2023	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	4	2024	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	sun	4	2025	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	sun	4	2026	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	sun	4	2027	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	5	2000	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	5	2001	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	5	2002	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	sun	5	2003	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	sun	5	2004	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	sun	5	2005	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	5	2006	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	5	2007	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	5	2008	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	sun	5	2009	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	sun	5	2010	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	5	2011	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	5	2012	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	sun	5	2013	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	sun	5	2014	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	sun	5	2015	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sun	5	2016	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	5	2017	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	5	2018	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sun	5	2019	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	sun	5	2020	53- 53- 53- 53- 1 1 1 51 51 52 52 52 52 52
+week	sun	5	2021	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	5	2022	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	5	2023	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	5	2024	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	sun	5	2025	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	sun	5	2026	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sun	5	2027	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	6	2000	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	6	2001	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	sun	6	2002	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	sun	6	2003	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	sun	6	2004	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	sun	6	2005	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	6	2006	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	6	2007	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	sun	6	2008	53- 53- 53- 53- 53- 1 1 51 51 51 52 52 52 52
+week	sun	6	2009	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sun	6	2010	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	6	2011	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	6	2012	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	sun	6	2013	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	sun	6	2014	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	sun	6	2015	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sun	6	2016	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	6	2017	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	6	2018	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	sun	6	2019	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	sun	6	2020	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	sun	6	2021	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	6	2022	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	6	2023	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sun	6	2024	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	sun	6	2025	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	sun	6	2026	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sun	6	2027	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	7	2000	52- 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	sun	7	2001	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	sun	7	2002	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	sun	7	2003	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	sun	7	2004	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	sun	7	2005	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	7	2006	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	sun	7	2007	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	sun	7	2008	52- 52- 52- 52- 52- 1 1 51 51 51 52 52 52 52
+week	sun	7	2009	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sun	7	2010	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	7	2011	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	7	2012	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	sun	7	2013	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	sun	7	2014	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	sun	7	2015	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sun	7	2016	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	7	2017	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	sun	7	2018	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	sun	7	2019	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	sun	7	2020	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	sun	7	2021	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sun	7	2022	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sun	7	2023	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	sun	7	2024	53- 53- 53- 53- 53- 53- 1 51 51 51 51 52 52 52
+week	sun	7	2025	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	sun	7	2026	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sun	7	2027	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	1	2000	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	mon	1	2001	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	1	2002	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	1	2003	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	mon	1	2004	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	mon	1	2005	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	mon	1	2006	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	mon	1	2007	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	1	2008	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	mon	1	2009	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	mon	1	2010	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	mon	1	2011	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	mon	1	2012	1 2 2 2 2 2 2 53 53 53 53 53 53 1+
+week	mon	1	2013	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	1	2014	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	mon	1	2015	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	mon	1	2016	1 1 1 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	mon	1	2017	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	mon	1	2018	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	1	2019	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	1	2020	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	mon	1	2021	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	mon	1	2022	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	mon	1	2023	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	mon	1	2024	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	mon	1	2025	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	mon	1	2026	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	mon	1	2027	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	mon	2	2000	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	mon	2	2001	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	2	2002	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	2	2003	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	mon	2	2004	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	mon	2	2005	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	mon	2	2006	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	2	2007	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	2	2008	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	mon	2	2009	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	mon	2	2010	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	mon	2	2011	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	mon	2	2012	53- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	2	2013	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	2	2014	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	mon	2	2015	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	mon	2	2016	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	mon	2	2017	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	2	2018	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	2	2019	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	2	2020	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	mon	2	2021	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	mon	2	2022	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	mon	2	2023	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	2	2024	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	mon	2	2025	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	mon	2	2026	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	mon	2	2027	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	mon	3	2000	53- 53- 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	3	2001	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	3	2002	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	3	2003	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	mon	3	2004	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	mon	3	2005	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	3	2006	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	3	2007	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	3	2008	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	mon	3	2009	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	mon	3	2010	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	mon	3	2011	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	3	2012	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	3	2013	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	3	2014	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	mon	3	2015	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	mon	3	2016	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	mon	3	2017	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	3	2018	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	3	2019	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	3	2020	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	mon	3	2021	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	mon	3	2022	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	3	2023	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	3	2024	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	mon	3	2025	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	mon	3	2026	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	mon	3	2027	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	mon	4	2000	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	4	2001	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	4	2002	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	4	2003	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	mon	4	2004	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	mon	4	2005	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	4	2006	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	4	2007	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	4	2008	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	mon	4	2009	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	mon	4	2010	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	mon	4	2011	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	4	2012	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	4	2013	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	4	2014	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	mon	4	2015	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	mon	4	2016	53- 53- 53- 1 1 1 1 51 52 52 52 52 52 52
+week	mon	4	2017	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	4	2018	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	4	2019	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	4	2020	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	mon	4	2021	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	mon	4	2022	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	4	2023	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	4	2024	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	mon	4	2025	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	mon	4	2026	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	mon	4	2027	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	mon	5	2000	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	5	2001	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	5	2002	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	5	2003	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	mon	5	2004	53- 53- 53- 53- 1 1 1 51 51 52 52 52 52 52
+week	mon	5	2005	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	5	2006	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	5	2007	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	5	2008	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	mon	5	2009	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	mon	5	2010	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	mon	5	2011	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	5	2012	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	5	2013	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	5	2014	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	mon	5	2015	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	mon	5	2016	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	mon	5	2017	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	5	2018	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	5	2019	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	mon	5	2020	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	mon	5	2021	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	mon	5	2022	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	5	2023	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	5	2024	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	mon	5	2025	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	mon	5	2026	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	mon	5	2027	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	mon	6	2000	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	6	2001	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	6	2002	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	mon	6	2003	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	mon	6	2004	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	mon	6	2005	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	6	2006	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	6	2007	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	6	2008	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	mon	6	2009	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	mon	6	2010	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	mon	6	2011	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	6	2012	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	6	2013	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	mon	6	2014	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	mon	6	2015	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	mon	6	2016	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	mon	6	2017	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	6	2018	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	mon	6	2019	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	mon	6	2020	53- 53- 53- 53- 53- 1 1 51 51 51 52 52 52 52
+week	mon	6	2021	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	mon	6	2022	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	6	2023	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	6	2024	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	mon	6	2025	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	mon	6	2026	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	mon	6	2027	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	mon	7	2000	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	7	2001	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	mon	7	2002	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	mon	7	2003	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	mon	7	2004	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	mon	7	2005	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	7	2006	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	7	2007	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	mon	7	2008	53- 53- 53- 53- 53- 53- 1 51 51 51 51 52 52 52
+week	mon	7	2009	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	mon	7	2010	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	mon	7	2011	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	7	2012	52- 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	mon	7	2013	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	mon	7	2014	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	mon	7	2015	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	mon	7	2016	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	mon	7	2017	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	7	2018	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	mon	7	2019	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	mon	7	2020	52- 52- 52- 52- 52- 1 1 51 51 51 52 52 52 52
+week	mon	7	2021	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	mon	7	2022	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	mon	7	2023	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	mon	7	2024	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	mon	7	2025	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	mon	7	2026	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	mon	7	2027	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	tue	1	2000	1 1 1 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	tue	1	2001	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	tue	1	2002	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	1	2003	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	1	2004	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	tue	1	2005	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	tue	1	2006	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	tue	1	2007	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	tue	1	2008	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	tue	1	2009	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	tue	1	2010	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	tue	1	2011	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	tue	1	2012	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	tue	1	2013	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	1	2014	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	1	2015	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	tue	1	2016	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	tue	1	2017	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	tue	1	2018	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	tue	1	2019	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	1	2020	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	tue	1	2021	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	tue	1	2022	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	tue	1	2023	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	tue	1	2024	1 2 2 2 2 2 2 53 53 53 53 53 53 1+
+week	tue	1	2025	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	1	2026	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	tue	1	2027	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	tue	2	2000	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	tue	2	2001	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	2	2002	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	2	2003	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	2	2004	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	tue	2	2005	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	tue	2	2006	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	tue	2	2007	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	2	2008	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	tue	2	2009	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	tue	2	2010	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	tue	2	2011	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	tue	2	2012	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	tue	2	2013	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	2	2014	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	2	2015	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	tue	2	2016	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	tue	2	2017	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	tue	2	2018	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	2	2019	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	2	2020	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	tue	2	2021	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	tue	2	2022	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	tue	2	2023	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	tue	2	2024	53- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	2	2025	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	2	2026	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	tue	2	2027	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	tue	3	2000	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	tue	3	2001	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	3	2002	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	3	2003	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	3	2004	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	tue	3	2005	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	tue	3	2006	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	3	2007	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	3	2008	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	tue	3	2009	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	tue	3	2010	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	tue	3	2011	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	tue	3	2012	53- 53- 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	3	2013	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	3	2014	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	3	2015	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	tue	3	2016	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	tue	3	2017	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	3	2018	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	3	2019	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	3	2020	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	tue	3	2021	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	tue	3	2022	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	tue	3	2023	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	3	2024	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	3	2025	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	3	2026	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	tue	3	2027	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	tue	4	2000	53- 53- 53- 1 1 1 1 51 52 52 52 52 52 52
+week	tue	4	2001	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	4	2002	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	4	2003	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	4	2004	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	tue	4	2005	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	tue	4	2006	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	4	2007	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	4	2008	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	tue	4	2009	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	tue	4	2010	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	tue	4	2011	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	tue	4	2012	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	4	2013	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	4	2014	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	4	2015	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	tue	4	2016	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	tue	4	2017	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	4	2018	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	4	2019	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	4	2020	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	tue	4	2021	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	tue	4	2022	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	tue	4	2023	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	4	2024	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	4	2025	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	4	2026	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	tue	4	2027	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	tue	5	2000	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	tue	5	2001	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	5	2002	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	5	2003	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	5	2004	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	tue	5	2005	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	tue	5	2006	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	5	2007	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	5	2008	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	tue	5	2009	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	tue	5	2010	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	tue	5	2011	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	tue	5	2012	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	5	2013	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	5	2014	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	5	2015	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	tue	5	2016	53- 53- 53- 53- 1 1 1 51 51 52 52 52 52 52
+week	tue	5	2017	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	5	2018	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	5	2019	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	5	2020	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	tue	5	2021	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	tue	5	2022	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	tue	5	2023	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	5	2024	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	5	2025	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	tue	5	2026	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	tue	5	2027	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	tue	6	2000	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	tue	6	2001	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	6	2002	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	6	2003	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	tue	6	2004	53- 53- 53- 53- 53- 1 1 51 51 51 52 52 52 52
+week	tue	6	2005	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	tue	6	2006	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	6	2007	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	6	2008	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	tue	6	2009	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	tue	6	2010	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	tue	6	2011	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	tue	6	2012	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	6	2013	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	6	2014	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	tue	6	2015	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	tue	6	2016	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	tue	6	2017	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	6	2018	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	6	2019	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	6	2020	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	tue	6	2021	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	tue	6	2022	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	tue	6	2023	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	6	2024	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	tue	6	2025	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	tue	6	2026	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	tue	6	2027	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	tue	7	2000	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	tue	7	2001	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	7	2002	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	tue	7	2003	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	tue	7	2004	52- 52- 52- 52- 52- 1 1 51 51 51 52 52 52 52
+week	tue	7	2005	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	tue	7	2006	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	7	2007	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	7	2008	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	tue	7	2009	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	tue	7	2010	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	tue	7	2011	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	tue	7	2012	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	7	2013	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	tue	7	2014	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	tue	7	2015	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	tue	7	2016	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	tue	7	2017	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	7	2018	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	tue	7	2019	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	tue	7	2020	53- 53- 53- 53- 53- 53- 1 51 51 51 51 52 52 52
+week	tue	7	2021	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	tue	7	2022	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	tue	7	2023	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	tue	7	2024	52- 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	tue	7	2025	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	tue	7	2026	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	tue	7	2027	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	wed	1	2000	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	wed	1	2001	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	wed	1	2002	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	wed	1	2003	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	1	2004	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	wed	1	2005	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	wed	1	2006	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	wed	1	2007	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	wed	1	2008	1 2 2 2 2 2 2 53 53 53 53 53 53 1+
+week	wed	1	2009	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	1	2010	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	wed	1	2011	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	wed	1	2012	1 1 1 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	wed	1	2013	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	wed	1	2014	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	1	2015	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	1	2016	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	wed	1	2017	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	wed	1	2018	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	wed	1	2019	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	wed	1	2020	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	wed	1	2021	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	wed	1	2022	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	wed	1	2023	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	wed	1	2024	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	wed	1	2025	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	1	2026	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	1	2027	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	wed	2	2000	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	wed	2	2001	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	wed	2	2002	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	2	2003	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	2	2004	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	wed	2	2005	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	wed	2	2006	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	wed	2	2007	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	wed	2	2008	53- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	2	2009	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	2	2010	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	wed	2	2011	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	wed	2	2012	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	wed	2	2013	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	2	2014	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	2	2015	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	2	2016	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	wed	2	2017	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	wed	2	2018	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	wed	2	2019	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	2	2020	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	wed	2	2021	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	wed	2	2022	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	wed	2	2023	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	wed	2	2024	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	wed	2	2025	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	2	2026	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	2	2027	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	wed	3	2000	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	wed	3	2001	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	3	2002	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	3	2003	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	3	2004	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	wed	3	2005	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	wed	3	2006	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	wed	3	2007	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	3	2008	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	3	2009	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	3	2010	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	wed	3	2011	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	wed	3	2012	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	wed	3	2013	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	3	2014	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	3	2015	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	3	2016	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	wed	3	2017	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	wed	3	2018	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	3	2019	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	3	2020	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	wed	3	2021	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	wed	3	2022	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	wed	3	2023	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	wed	3	2024	53- 53- 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	3	2025	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	3	2026	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	3	2027	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	wed	4	2000	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	wed	4	2001	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	4	2002	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	4	2003	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	4	2004	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	wed	4	2005	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	wed	4	2006	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	wed	4	2007	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	4	2008	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	4	2009	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	4	2010	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	wed	4	2011	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	wed	4	2012	53- 53- 53- 1 1 1 1 51 52 52 52 52 52 52
+week	wed	4	2013	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	4	2014	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	4	2015	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	4	2016	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	wed	4	2017	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	wed	4	2018	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	4	2019	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	4	2020	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	wed	4	2021	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	wed	4	2022	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	wed	4	2023	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	wed	4	2024	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	4	2025	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	4	2026	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	4	2027	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	wed	5	2000	53- 53- 53- 53- 1 1 1 51 51 52 52 52 52 52
+week	wed	5	2001	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	5	2002	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	5	2003	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	5	2004	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	wed	5	2005	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	wed	5	2006	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	wed	5	2007	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	5	2008	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	5	2009	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	5	2010	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	wed	5	2011	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	wed	5	2012	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	wed	5	2013	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	5	2014	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	5	2015	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	5	2016	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	wed	5	2017	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	wed	5	2018	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	5	2019	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	5	2020	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	wed	5	2021	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	wed	5	2022	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	wed	5	2023	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	wed	5	2024	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	5	2025	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	5	2026	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	wed	5	2027	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	wed	6	2000	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	wed	6	2001	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	6	2002	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	6	2003	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	6	2004	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	wed	6	2005	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	wed	6	2006	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	wed	6	2007	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	6	2008	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	6	2009	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	wed	6	2010	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	wed	6	2011	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	wed	6	2012	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	wed	6	2013	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	6	2014	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	6	2015	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	wed	6	2016	53- 53- 53- 53- 53- 1 1 51 51 51 52 52 52 52
+week	wed	6	2017	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	wed	6	2018	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	6	2019	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	6	2020	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	wed	6	2021	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	wed	6	2022	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	wed	6	2023	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	wed	6	2024	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	6	2025	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	wed	6	2026	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	wed	6	2027	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	wed	7	2000	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	wed	7	2001	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	7	2002	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	7	2003	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	wed	7	2004	53- 53- 53- 53- 53- 53- 1 51 51 51 51 52 52 52
+week	wed	7	2005	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	wed	7	2006	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	wed	7	2007	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	7	2008	52- 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	wed	7	2009	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	wed	7	2010	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	wed	7	2011	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	wed	7	2012	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	wed	7	2013	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	7	2014	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	wed	7	2015	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	wed	7	2016	52- 52- 52- 52- 52- 1 1 51 51 51 52 52 52 52
+week	wed	7	2017	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	wed	7	2018	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	wed	7	2019	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	7	2020	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	wed	7	2021	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	wed	7	2022	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	wed	7	2023	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	wed	7	2024	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	wed	7	2025	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	wed	7	2026	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	wed	7	2027	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	thu	1	2000	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	thu	1	2001	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	thu	1	2002	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	thu	1	2003	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	thu	1	2004	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	thu	1	2005	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	thu	1	2006	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	thu	1	2007	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	thu	1	2008	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	thu	1	2009	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	1	2010	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	1	2011	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	thu	1	2012	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	thu	1	2013	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	thu	1	2014	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	thu	1	2015	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	1	2016	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	thu	1	2017	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	thu	1	2018	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	thu	1	2019	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	thu	1	2020	1 2 2 2 2 2 2 53 53 53 53 53 53 1+
+week	thu	1	2021	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	1	2022	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	thu	1	2023	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	thu	1	2024	1 1 1 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	thu	1	2025	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	thu	1	2026	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	1	2027	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	2	2000	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	thu	2	2001	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	thu	2	2002	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	thu	2	2003	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	2	2004	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	thu	2	2005	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	thu	2	2006	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	thu	2	2007	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	thu	2	2008	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	thu	2	2009	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	2	2010	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	2	2011	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	thu	2	2012	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	thu	2	2013	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	thu	2	2014	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	2	2015	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	2	2016	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	thu	2	2017	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	thu	2	2018	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	thu	2	2019	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	thu	2	2020	53- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	2	2021	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	2	2022	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	thu	2	2023	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	thu	2	2024	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	thu	2	2025	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	2	2026	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	2	2027	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	3	2000	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	thu	3	2001	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	thu	3	2002	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	3	2003	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	3	2004	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	thu	3	2005	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	thu	3	2006	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	thu	3	2007	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	thu	3	2008	53- 53- 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	3	2009	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	3	2010	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	3	2011	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	thu	3	2012	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	thu	3	2013	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	3	2014	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	3	2015	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	3	2016	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	thu	3	2017	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	thu	3	2018	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	thu	3	2019	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	3	2020	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	3	2021	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	3	2022	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	thu	3	2023	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	thu	3	2024	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	thu	3	2025	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	3	2026	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	3	2027	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	4	2000	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	thu	4	2001	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	thu	4	2002	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	4	2003	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	4	2004	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	thu	4	2005	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	thu	4	2006	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	thu	4	2007	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	thu	4	2008	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	4	2009	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	4	2010	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	4	2011	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	thu	4	2012	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	thu	4	2013	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	4	2014	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	4	2015	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	4	2016	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	thu	4	2017	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	thu	4	2018	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	thu	4	2019	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	4	2020	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	4	2021	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	4	2022	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	thu	4	2023	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	thu	4	2024	53- 53- 53- 1 1 1 1 51 52 52 52 52 52 52
+week	thu	4	2025	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	4	2026	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	4	2027	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	5	2000	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	thu	5	2001	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	thu	5	2002	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	5	2003	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	5	2004	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	thu	5	2005	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	thu	5	2006	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	thu	5	2007	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	thu	5	2008	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	5	2009	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	5	2010	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	5	2011	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	thu	5	2012	53- 53- 53- 53- 1 1 1 51 51 52 52 52 52 52
+week	thu	5	2013	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	5	2014	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	5	2015	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	5	2016	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	thu	5	2017	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	thu	5	2018	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	thu	5	2019	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	5	2020	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	5	2021	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	5	2022	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	thu	5	2023	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	thu	5	2024	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	thu	5	2025	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	5	2026	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	5	2027	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	thu	6	2000	53- 53- 53- 53- 53- 1 1 51 51 51 52 52 52 52
+week	thu	6	2001	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	thu	6	2002	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	6	2003	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	6	2004	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	thu	6	2005	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	thu	6	2006	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	thu	6	2007	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	thu	6	2008	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	6	2009	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	6	2010	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	thu	6	2011	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	thu	6	2012	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	thu	6	2013	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	6	2014	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	6	2015	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	6	2016	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	thu	6	2017	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	thu	6	2018	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	thu	6	2019	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	6	2020	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	6	2021	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	thu	6	2022	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	thu	6	2023	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	thu	6	2024	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	thu	6	2025	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	6	2026	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	thu	6	2027	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	thu	7	2000	52- 52- 52- 52- 52- 1 1 51 51 51 52 52 52 52
+week	thu	7	2001	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	thu	7	2002	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	7	2003	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	7	2004	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	thu	7	2005	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	thu	7	2006	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	thu	7	2007	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	thu	7	2008	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	7	2009	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	thu	7	2010	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	thu	7	2011	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	thu	7	2012	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	thu	7	2013	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	7	2014	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	7	2015	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	thu	7	2016	53- 53- 53- 53- 53- 53- 1 51 51 51 51 52 52 52
+week	thu	7	2017	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	thu	7	2018	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	thu	7	2019	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	thu	7	2020	52- 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	thu	7	2021	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	thu	7	2022	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	thu	7	2023	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	thu	7	2024	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	thu	7	2025	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	thu	7	2026	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	thu	7	2027	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	fri	1	2000	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	fri	1	2001	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	fri	1	2002	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	fri	1	2003	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	fri	1	2004	1 2 2 2 2 2 2 53 53 53 53 53 53 1+
+week	fri	1	2005	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	1	2006	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	fri	1	2007	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	fri	1	2008	1 1 1 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	fri	1	2009	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	fri	1	2010	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	1	2011	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	1	2012	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	fri	1	2013	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	fri	1	2014	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	fri	1	2015	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	fri	1	2016	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	fri	1	2017	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	fri	1	2018	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	fri	1	2019	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	fri	1	2020	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	fri	1	2021	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	1	2022	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	1	2023	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	fri	1	2024	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	fri	1	2025	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	fri	1	2026	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	fri	1	2027	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	2	2000	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	fri	2	2001	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	fri	2	2002	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	fri	2	2003	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	fri	2	2004	53- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	2	2005	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	2	2006	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	fri	2	2007	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	fri	2	2008	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	fri	2	2009	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	2	2010	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	2	2011	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	2	2012	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	fri	2	2013	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	fri	2	2014	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	fri	2	2015	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	2	2016	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	fri	2	2017	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	fri	2	2018	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	fri	2	2019	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	fri	2	2020	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	fri	2	2021	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	2	2022	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	2	2023	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	fri	2	2024	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	fri	2	2025	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	fri	2	2026	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	2	2027	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	3	2000	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	fri	3	2001	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	fri	3	2002	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	fri	3	2003	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	3	2004	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	3	2005	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	3	2006	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	fri	3	2007	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	fri	3	2008	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	fri	3	2009	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	3	2010	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	3	2011	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	3	2012	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	fri	3	2013	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	fri	3	2014	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	3	2015	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	3	2016	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	fri	3	2017	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	fri	3	2018	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	fri	3	2019	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	fri	3	2020	53- 53- 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	3	2021	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	3	2022	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	3	2023	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	fri	3	2024	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	fri	3	2025	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	3	2026	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	3	2027	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	4	2000	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	fri	4	2001	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	fri	4	2002	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	fri	4	2003	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	4	2004	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	4	2005	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	4	2006	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	fri	4	2007	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	fri	4	2008	53- 53- 53- 1 1 1 1 51 52 52 52 52 52 52
+week	fri	4	2009	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	4	2010	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	4	2011	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	4	2012	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	fri	4	2013	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	fri	4	2014	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	4	2015	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	4	2016	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	fri	4	2017	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	fri	4	2018	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	fri	4	2019	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	fri	4	2020	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	4	2021	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	4	2022	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	4	2023	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	fri	4	2024	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	fri	4	2025	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	4	2026	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	4	2027	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	5	2000	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	fri	5	2001	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	fri	5	2002	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	fri	5	2003	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	5	2004	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	5	2005	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	5	2006	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	fri	5	2007	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	fri	5	2008	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	fri	5	2009	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	5	2010	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	5	2011	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	5	2012	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	fri	5	2013	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	fri	5	2014	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	5	2015	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	5	2016	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	fri	5	2017	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	fri	5	2018	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	fri	5	2019	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	fri	5	2020	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	5	2021	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	5	2022	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	fri	5	2023	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	fri	5	2024	53- 53- 53- 53- 1 1 1 51 51 52 52 52 52 52
+week	fri	5	2025	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	5	2026	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	5	2027	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	6	2000	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	fri	6	2001	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	fri	6	2002	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	fri	6	2003	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	6	2004	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	6	2005	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	fri	6	2006	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	fri	6	2007	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	fri	6	2008	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	fri	6	2009	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	6	2010	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	6	2011	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	fri	6	2012	53- 53- 53- 53- 53- 1 1 51 51 51 52 52 52 52
+week	fri	6	2013	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	fri	6	2014	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	6	2015	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	6	2016	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	fri	6	2017	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	fri	6	2018	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	fri	6	2019	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	fri	6	2020	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	6	2021	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	6	2022	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	fri	6	2023	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	fri	6	2024	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	fri	6	2025	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	6	2026	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	6	2027	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	fri	7	2000	53- 53- 53- 53- 53- 53- 1 51 51 51 51 52 52 52
+week	fri	7	2001	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	fri	7	2002	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	fri	7	2003	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	7	2004	52- 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	fri	7	2005	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	fri	7	2006	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	fri	7	2007	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	fri	7	2008	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	fri	7	2009	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	7	2010	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	fri	7	2011	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	fri	7	2012	52- 52- 52- 52- 52- 1 1 51 51 51 52 52 52 52
+week	fri	7	2013	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	fri	7	2014	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	7	2015	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	7	2016	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	fri	7	2017	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	fri	7	2018	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	fri	7	2019	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	fri	7	2020	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	7	2021	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	fri	7	2022	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	fri	7	2023	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	fri	7	2024	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	fri	7	2025	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	fri	7	2026	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	fri	7	2027	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	sat	1	2000	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	sat	1	2001	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sat	1	2002	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sat	1	2003	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sat	1	2004	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	sat	1	2005	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	1	2006	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	1	2007	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sat	1	2008	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sat	1	2009	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	sat	1	2010	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	sat	1	2011	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	1	2012	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	sat	1	2013	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sat	1	2014	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sat	1	2015	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	sat	1	2016	1 2 2 2 2 2 2 53 53 53 53 53 53 1+
+week	sat	1	2017	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	1	2018	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sat	1	2019	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sat	1	2020	1 1 1 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	sat	1	2021	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	sat	1	2022	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	1	2023	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	1	2024	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sat	1	2025	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sat	1	2026	1 1 2 2 2 2 2 52 1+ 1+ 1+ 1+ 1+ 1+
+week	sat	1	2027	1 2 2 2 2 2 2 53 53 53 53 53 53 53
+week	sat	2	2000	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	sat	2	2001	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sat	2	2002	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sat	2	2003	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sat	2	2004	1 1 2 2 2 2 2 53 53 53 53 53 53 53
+week	sat	2	2005	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	2	2006	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	2	2007	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sat	2	2008	1 1 1 1 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sat	2	2009	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	sat	2	2010	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	2	2011	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	2	2012	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	sat	2	2013	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sat	2	2014	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sat	2	2015	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	sat	2	2016	53- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	2	2017	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	2	2018	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sat	2	2019	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sat	2	2020	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	sat	2	2021	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	2	2022	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	2	2023	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	2	2024	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sat	2	2025	1 1 1 2 2 2 2 52 52 1+ 1+ 1+ 1+ 1+
+week	sat	2	2026	1 1 2 2 2 2 2 52 53 53 53 53 53 53
+week	sat	2	2027	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	3	2000	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	sat	3	2001	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sat	3	2002	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sat	3	2003	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	sat	3	2004	53- 53- 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	3	2005	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	3	2006	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	3	2007	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sat	3	2008	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	sat	3	2009	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	3	2010	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	3	2011	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	3	2012	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	sat	3	2013	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sat	3	2014	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	sat	3	2015	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	3	2016	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	3	2017	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	3	2018	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sat	3	2019	1 1 1 1 2 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sat	3	2020	1 1 1 2 2 2 2 52 53 53 53 53 53 53
+week	sat	3	2021	53- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	3	2022	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	3	2023	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	3	2024	1 1 1 1 1 2 2 52 52 52 1+ 1+ 1+ 1+
+week	sat	3	2025	1 1 1 2 2 2 2 52 52 53 53 53 53 53
+week	sat	3	2026	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	3	2027	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	4	2000	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	sat	4	2001	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sat	4	2002	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	sat	4	2003	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	sat	4	2004	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	4	2005	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	4	2006	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	4	2007	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sat	4	2008	1 1 1 1 2 2 2 52 52 53 53 53 53 53
+week	sat	4	2009	53- 53- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	4	2010	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	4	2011	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	4	2012	1 1 1 1 1 1 2 52 52 52 52 1+ 1+ 1+
+week	sat	4	2013	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	sat	4	2014	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	sat	4	2015	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	4	2016	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	4	2017	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	4	2018	1 1 1 1 1 2 2 52 52 52 52 1+ 1+ 1+
+week	sat	4	2019	1 1 1 1 2 2 2 52 52 52 53 53 53 53
+week	sat	4	2020	53- 53- 53- 1 1 1 1 51 52 52 52 52 52 52
+week	sat	4	2021	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	4	2022	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	4	2023	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	4	2024	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	sat	4	2025	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	sat	4	2026	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	4	2027	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	5	2000	1 1 1 1 1 1 1 52 52 52 52 52 1+ 1+
+week	sat	5	2001	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	sat	5	2002	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	sat	5	2003	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sat	5	2004	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	5	2005	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	5	2006	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	5	2007	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	sat	5	2008	53- 53- 53- 53- 1 1 1 51 51 52 52 52 52 52
+week	sat	5	2009	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	5	2010	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	5	2011	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	5	2012	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	sat	5	2013	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	sat	5	2014	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sat	5	2015	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	5	2016	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	5	2017	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	5	2018	1 1 1 1 1 2 2 52 52 52 52 53 53 53
+week	sat	5	2019	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	sat	5	2020	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	sat	5	2021	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	5	2022	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	5	2023	1 1 1 1 1 1 2 52 52 52 52 52 1+ 1+
+week	sat	5	2024	1 1 1 1 1 2 2 52 52 52 53 53 53 53
+week	sat	5	2025	53- 53- 53- 1 1 1 1 51 51 52 52 52 52 52
+week	sat	5	2026	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	5	2027	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	6	2000	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	sat	6	2001	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	sat	6	2002	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	sat	6	2003	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sat	6	2004	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	6	2005	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	6	2006	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	sat	6	2007	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	sat	6	2008	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	sat	6	2009	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	6	2010	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	6	2011	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	6	2012	1 1 1 1 1 1 2 52 52 52 52 53 53 53
+week	sat	6	2013	53- 53- 53- 53- 1 1 1 51 51 51 52 52 52 52
+week	sat	6	2014	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sat	6	2015	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	6	2016	52- 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	6	2017	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	sat	6	2018	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	sat	6	2019	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	sat	6	2020	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	sat	6	2021	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	6	2022	1 1 1 1 1 1 1 52 52 52 52 52 52 1+
+week	sat	6	2023	1 1 1 1 1 1 2 52 52 52 52 52 53 53
+week	sat	6	2024	53- 53- 53- 53- 53- 1 1 51 51 51 52 52 52 52
+week	sat	6	2025	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sat	6	2026	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	6	2027	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	7	2000	1 1 1 1 1 1 1 52 52 52 52 52 53 53
+week	sat	7	2001	53- 53- 53- 53- 53- 1 1 51 51 51 51 52 52 52
+week	sat	7	2002	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	sat	7	2003	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sat	7	2004	52- 52- 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	7	2005	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	sat	7	2006	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	sat	7	2007	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	sat	7	2008	52- 52- 52- 52- 1 1 1 51 51 52 52 52 52 52
+week	sat	7	2009	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	7	2010	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	7	2011	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	sat	7	2012	53- 53- 53- 53- 53- 53- 1 51 51 51 51 52 52 52
+week	sat	7	2013	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	sat	7	2014	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sat	7	2015	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	7	2016	52- 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	sat	7	2017	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	sat	7	2018	52- 52- 52- 52- 52- 1 1 51 51 51 51 52 52 52
+week	sat	7	2019	52- 52- 52- 52- 1 1 1 51 51 51 52 52 52 52
+week	sat	7	2020	52- 52- 52- 1 1 1 1 51 52 52 52 52 52 52
+week	sat	7	2021	52- 1 1 1 1 1 1 52 52 52 52 52 52 52
+week	sat	7	2022	1 1 1 1 1 1 1 52 52 52 52 52 52 53
+week	sat	7	2023	53- 53- 53- 53- 53- 53- 1 51 51 51 51 51 52 52
+week	sat	7	2024	52- 52- 52- 52- 52- 1 1 51 51 51 52 52 52 52
+week	sat	7	2025	52- 52- 52- 1 1 1 1 51 51 52 52 52 52 52
+week	sat	7	2026	52- 52- 1 1 1 1 1 51 52 52 52 52 52 52
+week	sat	7	2027	52- 1 1 1 1 1 1 52 52 52 52 52 52 52

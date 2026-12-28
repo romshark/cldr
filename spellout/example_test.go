@@ -3,6 +3,7 @@ package spellout_test
 import (
 	"fmt"
 
+	"github.com/romshark/cldr/casing"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/spellout"
 )
@@ -82,4 +83,15 @@ func ExampleFormat_Append() {
 	b := f.Append([]byte("Answer: "), 42)
 	fmt.Println(string(b))
 	// Output: Answer: forty-two
+}
+
+func ExampleFormat_For() {
+	for _, tag := range []string{"en", "fr"} {
+		f := spellout.New(locale.MustParse(tag))
+		fmt.Printf("%s %q %q %q\n", tag, f.Format(22),
+			f.For(casing.Menu).Format(22), f.For(casing.SentenceStart).Format(22))
+	}
+	// Output:
+	// en "twenty-two" "Twenty-two" "Twenty-two"
+	// fr "vingt-deux" "vingt-deux" "Vingt-deux"
 }

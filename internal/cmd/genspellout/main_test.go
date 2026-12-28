@@ -9,6 +9,7 @@ import (
 	"testing"
 	"testing/fstest"
 
+	"github.com/romshark/cldr/internal/gen"
 	"github.com/romshark/cldr/internal/test"
 )
 
@@ -36,26 +37,43 @@ func TestGenerateErrData(t *testing.T) {
 	file := func(s string) *fstest.MapFile { return &fstest.MapFile{Data: []byte(s)} }
 	rules := file(`{"locales": {"und": "%spellout-numbering: 0: =#,##0=;"}}`)
 	icu := file(`{"durations": {"und": "%duration: 0: =#,##0=;"}}`)
+	transforms := file("{}")
 
 	f(t, fstest.MapFS{}, "open rules.json")
 	f(t, fstest.MapFS{"rules.json": file("{")}, "rules.json: unexpected end")
 	f(t, fstest.MapFS{"rules.json": rules}, "open icu.json")
-	f(t, fstest.MapFS{"rules.json": file("{}"), "icu.json": icu},
-		"no rules of the root locale und")
-	f(t, fstest.MapFS{"rules.json": rules, "icu.json": file(`{"durations": {}}`)},
-		"durations: no rules of the root locale und")
+	f(t, fstest.MapFS{"rules.json": rules, "icu.json": icu}, "open transforms.json")
+	f(t, fstest.MapFS{"rules.json": rules, "icu.json": icu, "transforms.json": file("[")},
+		"transforms.json: unexpected end")
 	f(t, fstest.MapFS{
-		"rules.json": rules,
-		"icu.json":   file(`{"durations": {"und": "%in-numerals: 0: =#,##0=;"}}`),
+		"rules.json":      file("{}"),
+		"icu.json":        icu,
+		"transforms.json": transforms,
+	}, "no rules of the root locale und")
+	f(t, fstest.MapFS{
+		"rules.json":      rules,
+		"icu.json":        file(`{"durations": {}}`),
+		"transforms.json": transforms,
+	}, "durations: no rules of the root locale und")
+	f(t, fstest.MapFS{
+		"rules.json":      rules,
+		"icu.json":        file(`{"durations": {"und": "%in-numerals: 0: =#,##0=;"}}`),
+		"transforms.json": transforms,
 	}, "durations of und: no rule set %duration")
 	f(t, fstest.MapFS{
 		"rules.json": file(`{"locales": {
 			"und": "%spellout-numbering: 0: =#,##0=;",
 			"en": "%spellout-numbering: 0: =#,##0%=;"
 		}}`),
-		"icu.json": icu,
+		"icu.json":        icu,
+		"transforms.json": transforms,
 	}, `en: rule set %spellout-numbering: rule "0: =#,##0%=": `+
 		`substitution =#,##0%=: unsupported: pattern "#,##0%"`)
+	f(t, fstest.MapFS{
+		"rules.json":      rules,
+		"icu.json":        icu,
+		"transforms.json": file(`{"en": {"number-spellout": {"menu": "no-change"}}}`),
+	}, `en: number-spellout: unknown context "menu"`)
 }
 
 // TestWrite ensures that [write] lays out rules, substitutions, rule sets
@@ -165,6 +183,53 @@ func TestBuild(t *testing.T) {
 	// The default of und, three each of en and de, the year of fr, and two
 	// durations of en.
 	test.RequireEqual(t, 10, len(tables.sets))
+}
+
+// TestSetCasing ensures that [tables.setCasing] gives each locale the context
+// transforms of number-spellout of its nearest parent with them, and fails
+// where a tag would take other transforms than its rules.
+func TestSetCasing(t *testing.T) {
+	newTables := func(t *testing.T, aliases map[string]string) *tables {
+		t.Helper()
+		und := "%spellout-numbering: 0: =#,##0=;"
+		rules := map[string]string{"und": und, "en": und, "en-IN": und, "fr": und}
+		durations := map[string]string{"und": "%duration: 0: =#,##0=;"}
+		tables, err := build(rules, durations, aliases)
+		test.RequireNoErr(t, err)
+		return tables
+	}
+	titlecase := gen.ModelTransforms{"number-spellout": {
+		"uiListOrMenu": "titlecase-firstword", "stand-alone": "titlecase-firstword",
+	}}
+
+	tables := newTables(t, nil)
+	test.RequireNoErr(t, tables.setCasing(map[string]gen.ModelTransforms{
+		"en": titlecase,
+		// hi-Latn takes the rules of en-IN, its parent in CLDR.
+		"hi-Latn": titlecase,
+		"fr": {"number-spellout": {
+			"uiListOrMenu": "no-change", "stand-alone": "titlecase-firstword",
+		}},
+	}))
+	casings := map[string]int{}
+	for _, l := range tables.locales {
+		casings[l.tag] = l.casing
+	}
+	test.RequireDeepEqual(t,
+		map[string]int{"und": 0, "en": 3, "en-IN": 3, "fr": 2},
+		casings)
+
+	// en-GB takes the rules of en.
+	err := newTables(t, nil).setCasing(map[string]gen.ModelTransforms{
+		"en": titlecase, "en-GB": {"number-spellout": nil},
+	})
+	test.RequireErrContains(t, err,
+		"unsupported: context transforms of en-GB, which takes the rules of en")
+	// Aliases take the rules of their targets.
+	err = newTables(t, map[string]string{"xx": "en"}).setCasing(
+		map[string]gen.ModelTransforms{"en": titlecase})
+	test.RequireErrContains(t, err,
+		"unsupported: context transforms of xx, which takes the rules of en")
 }
 
 // TestResolve ensures that [resolve] follows aliases and truncates tags as ICU.

@@ -32,6 +32,24 @@ func TestPackHook(t *testing.T) {
 	}
 }
 
+// TestIsScriptHook ensures that [localehook.IsScript] knows
+// the scripts of CLDR in any case.
+func TestIsScriptHook(t *testing.T) {
+	f := func(t *testing.T, code string, expect bool) {
+		t.Helper()
+		test.RequireEqual(t, expect, localehook.IsScript(code), "%q", code)
+	}
+	f(t, "Latn", true)
+	f(t, "latn", true)
+	f(t, "Latf", true)
+	f(t, "Xxxx", false)
+	f(t, "true", false)
+	f(t, "1234", false)
+	f(t, "lat", false)
+	f(t, "latin", false)
+	f(t, "", false)
+}
+
 // TestLongLanguage ensures that a tag with a language of 5 to 8 letters,
 // which doesn't pack, keeps it before its variants and extensions.
 func TestLongLanguage(t *testing.T) {

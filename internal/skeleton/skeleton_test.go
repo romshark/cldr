@@ -44,14 +44,29 @@ func TestFirstRow(t *testing.T) {
 // TestSupported ensures that [Supported] reports the fields that package datetime
 // formats.
 func TestSupported(t *testing.T) {
-	for s := range strings.FieldsSeq("G GGGGG y yyyyyyyyy MMMMM LLLLL d dd E EEEEEE " +
-		"eee eeeeee ccc cccccc a aaaaa B BBBBB h hh H HH K KK k kk m mm s ss " +
-		"S SSSSSSSSS z zzzz O OOOO v vvvv") {
+	for s := range strings.FieldsSeq("G GGGGG y yyyyyyyyyy Y YY YYYYYYYYYY u uu r " +
+		"Q QQQQQ q qqqqq MMMMM MMMMMM MMMMMMMMMM LLLLL w www W WWW d dd D DDDD F FF " +
+		"g gggggggggg E EEEEEE e ee eee eeeeee c cc cccccc a aaaaa b bbbbbb B BBBBBB " +
+		"h hhh H HH K KK k kk m mm s ss S SSSSSSSSSSSSS A AAAAAAAAAA z zzzz " +
+		"Z ZZZZZ O OOOO v vvvv V VVVV X XXXXX x xxxxx") {
 		test.RequireTrue(t, Supported(s[0], len(s)), s)
 	}
-	for s := range strings.FieldsSeq("GGGGGG yyyyyyyyyy MMMMMM ddd EEEEEEE e ee c cc " +
-		"b hhh SSSSSSSSSS zzzzz OO vv Y u U r Q q w W D F g Z V X x A j J C") {
+	for s := range strings.FieldsSeq("GGGGGG yyyyyyyyyyy YYYYYYYYYYY QQQQQQ qqqqqq " +
+		"MMMMMMMMMMM ddd EEEEEEE eeeeeee ccccccc bbbbbbb BBBBBBB SSSSSSSSSSSSSS " +
+		"zzzzz ZZZZZZ OO vv VVVVV XXXXXX xxxxxx U l j J C") {
 		test.RequireFalse(t, Supported(s[0], len(s)), s)
+	}
+}
+
+// TestSkeletonOnly ensures that [SkeletonOnly] reports the fields of quarters,
+// weeks, the numeric days of the week, b and V.
+func TestSkeletonOnly(t *testing.T) {
+	for s := range strings.FieldsSeq("Q QQQQ q w W Y b e ee c cc V VVVV") {
+		test.RequireTrue(t, SkeletonOnly(s[0], len(s)), s)
+	}
+	const others = "G y M L d E eee cccc a B h H K k m s S z Z O v X x D"
+	for s := range strings.FieldsSeq(others) {
+		test.RequireFalse(t, SkeletonOnly(s[0], len(s)), s)
 	}
 }
 
@@ -156,6 +171,25 @@ func TestParse(t *testing.T) {
 	test.RequireEqual(t, short, s.Types[Month])
 	s = Parse("MM")
 	test.RequireEqual(t, numeric+2, s.Types[Month])
+}
+
+// TestCanonical ensures that [Canonical] returns the fields of [Parse] in order
+// without the day period that Parse adds.
+func TestCanonical(t *testing.T) {
+	for p, expect := range map[string]string{
+		"":          "",
+		"dMMMy":     "yMMMd",
+		"MdM":       "Md",
+		"mSSS":      "msSSS",
+		"hm":        "hm",
+		"Kmb":       "bKm",
+		"jmB":       "jm",
+		"JmB":       "Jm",
+		"yMMMEdjmB": "yMMMEdjm",
+		"h 'h' a":   "ah",
+	} {
+		test.RequireEqual(t, expect, Canonical(p), "%q", p)
+	}
 }
 
 // TestFirstLetter ensures that [Skeleton.FirstLetter] returns the letter

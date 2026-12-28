@@ -577,10 +577,10 @@ func TestWithZero(t *testing.T) {
 	test.RequireEqual(t, '0', n.currencies[0].format.zero)
 }
 
-// TestWrite ensures that [write] registers every locale, each locale without
-// a region with its likely region and the formats it inherits, and the locales
-// with the keyword nu whose data the lookup of package number wouldn't find,
-// and lists each format and each list of currency formats once.
+// TestWrite ensures that [write] registers every locale, the likely tags with
+// the formats they inherit, and the locales with the keyword nu whose data
+// the lookup of package number wouldn't find, and lists each format and each list
+// of currency formats once.
 func TestWrite(t *testing.T) {
 	eur := map[string]ModelCurrencyFormat{"EUR": {Pattern: "¤ #,##0.00"}}
 	en, enUS := localeOf("#,##0.###"), localeOf("0.###")
@@ -624,7 +624,8 @@ func TestWrite(t *testing.T) {
 	}
 	for _, s := range [...]string{
 		"und", "en", "en-US", "de-CH", "es", "es-ES", "sr-Latn", "sr-Latn-RS",
-		"ar", "ar-EG", "ar-u-nu-latn", "th", "th-TH", "th-u-nu-native",
+		"sr-ME", "sr-RO", "sr-TR", "ar", "ar-EG", "ar-u-nu-latn",
+		"th", "th-TH", "th-u-nu-native",
 		// traditio falls back to native.
 		"th-u-nu-traditio",
 	} {
@@ -632,11 +633,12 @@ func TestWrite(t *testing.T) {
 	}
 	// ar-EG inherits the key ar-u-nu-latn from ar, and th-TH th-u-nu-native from th.
 	// The data of th in thai is that of und, which the lookup finds.
-	test.RequireEqual(t, 15, strings.Count(byID, "\n"), byID)
+	test.RequireEqual(t, 18, strings.Count(byID, "\n"), byID)
 	// en-US keeps its own formats.
 	test.RequireFalse(t, ids("en") == ids("en-US"))
 	test.RequireEqual(t, ids("es"), ids("es-ES"))
 	test.RequireEqual(t, ids("sr-Latn"), ids("sr-Latn-RS"))
+	test.RequireEqual(t, ids("sr-Latn"), ids("sr-ME"))
 	test.RequireEqual(t, ids("ar"), ids("ar-EG"))
 	test.RequireFalse(t, ids("ar") == ids("ar-u-nu-latn"))
 	// The root locale has no likely region.

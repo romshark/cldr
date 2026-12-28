@@ -61,10 +61,17 @@ func TestGenerateErrData(t *testing.T) {
 		"currency.xml": validity, "region.xml": regions,
 		"currencyData.json": file("{}"), "currencies.json": file("{"),
 	}, "currencies.json: unexpected end")
-	f(t, fstest.MapFS{
+	fsys := fstest.MapFS{
 		"currency.xml": validity, "region.xml": regions,
 		"currencyData.json": file("{}"), "currencies.json": file("{}"),
-	}, "no default fractions")
+	}
+	f(t, fsys, "open names.json")
+	fsys["names.json"] = file("{")
+	f(t, fsys, "names.json: unexpected end")
+	fsys["names.json"] = file(`{"version": {"_cldrVersion": "48"}}`)
+	f(t, fsys, "names.json is of CLDR 48, currencyData.json of ")
+	fsys["names.json"] = file("{}")
+	f(t, fsys, "no default fractions")
 }
 
 // regular holds the regular regions US and DE.
@@ -73,7 +80,7 @@ var regular = gen.ModelValidity{IDs: []gen.ModelID{
 }}
 
 // TestWrite ensures that [write] declares the codes in use and writes the tables
-// of codes, digits, cash roundings, symbols, uses and regular regions.
+// of codes, digits, cash roundings, symbols, names, uses and regular regions.
 func TestWrite(t *testing.T) {
 	validity := gen.ModelValidity{IDs: []gen.ModelID{
 		{Type: "currency", IDStatus: "regular", Codes: "EUR JPY"},
@@ -94,10 +101,15 @@ func TestWrite(t *testing.T) {
 		},
 		"ZZ": {{"XXX": {"_tender": "false"}}},
 	}
-	currencies := ModelCurrencies{
-		Names: map[string]string{
-			"EUR": "Euro", "JPY": "Japanese Yen", "XXX": "Unknown Currency",
+	// The variables take the English names, here those of und.
+	names := map[string]map[string]map[string]string{
+		"und": {
+			"EUR": {"name": "Euro"}, "JPY": {"name": "Japanese Yen"},
+			"XXX": {"name": "Unknown Currency"},
 		},
+		"ja": {"JPY": {"name": "日本円", "other": "円"}},
+	}
+	currencies := ModelCurrencies{
 		Symbols: map[string]map[string]ModelSymbols{
 			"und": {"EUR": {Symbol: new("€"), Variant: new("EU")}},
 			"en":  {},
@@ -109,7 +121,8 @@ func TestWrite(t *testing.T) {
 		},
 	}
 	var b bytes.Buffer
-	test.RequireNoErr(t, write(&b, "currency", &validity, &regular, &data, &currencies))
+	test.RequireNoErr(t,
+		write(&b, "currency", &validity, &regular, &data, &currencies, names))
 	out := b.String()
 	for _, s := range [...]string{
 		"// CLDR Version: 49\n",
@@ -139,6 +152,13 @@ func TestWrite(t *testing.T) {
 {2, 3, 0, 1, root}, // ja
 {3, 3, 1, 1, root}, // ko
 }`,
+		// ja keeps its JPY names in other and the display name, und only those
+		// in other, to which the other kinds fall back.
+		"var nameStarts = [...]uint32{\n0,0,0,2,2,5,\n}",
+		"var nameKeys = [...]uint16{\n29,30, // ja\n5,21,29, // und\n}",
+		"const nameTexts = \"\" +\n\"日本円Unknown CurrencyEuroJapanese Yen\"\n",
+		// Offsets above 8 bits of length, such as 6<<8|3 for 円 inside 日本円.
+		"var names = [...]nameText{\n1539,9,\n2320,6404,7436,\n}",
 		"import \"github.com/romshark/cldr/internal/phash\"\n",
 		"var localeIDs = phash.Table{\n",
 		// localesByID follows the order of localeIDs.
@@ -165,10 +185,12 @@ func TestWrite(t *testing.T) {
 	test.RequireFalse(t, strings.Contains(out, "DEM ="))
 }
 
-// TestWriteErr ensures that [write] fails on invalid codes, digits or symbols.
+// TestWriteErr ensures that [write] fails on invalid codes, digits, symbols
+// or names.
 func TestWriteErr(t *testing.T) {
 	f := func(t *testing.T, codes string, fractions map[string]ModelFraction,
-		symbols map[string]map[string]ModelSymbols, expect string,
+		symbols map[string]map[string]ModelSymbols,
+		names map[string]map[string]map[string]string, expect string,
 	) {
 		t.Helper()
 		validity := gen.ModelValidity{IDs: []gen.ModelID{
@@ -178,15 +200,23 @@ func TestWriteErr(t *testing.T) {
 		data.Supplemental.CurrencyData.Fractions = fractions
 		currencies := ModelCurrencies{Symbols: symbols}
 		err := write(new(bytes.Buffer), "currency", &validity, &regular,
-			&data, &currencies)
+			&data, &currencies, names)
 		test.RequireErrContains(t, err, expect)
 	}
 	fractions := map[string]ModelFraction{"DEFAULT": {Digits: "2", Rounding: "0"}}
 	und := map[string]map[string]ModelSymbols{"und": {}}
+	noNames := map[string]map[string]map[string]string{"und": {}}
 
-	f(t, "EUR", fractions, nil, "no currency code XXX")
-	f(t, "XXX", nil, nil, "no default fractions")
-	f(t, "XXX", fractions, nil, "no symbols of the root locale und")
+	f(t, "EUR", fractions, nil, nil, "no currency code XXX")
+	f(t, "XXX", nil, nil, nil, "no default fractions")
+	f(t, "XXX", fractions, nil, nil, "no symbols of the root locale und")
+	f(t, "XXX", fractions, und, nil, "no names of the root locale und")
+	f(t, "XXX", fractions, und, map[string]map[string]map[string]string{
+		"und": {}, "en": {},
+	}, "en: names, but no symbols")
+	f(t, "XXX", fractions, und, map[string]map[string]map[string]string{
+		"und": {"XXX": {"name": strings.Repeat("x", 256)}},
+	}, "too long")
 
 	// The regular regions come last.
 	validity := gen.ModelValidity{IDs: []gen.ModelID{
@@ -196,12 +226,13 @@ func TestWriteErr(t *testing.T) {
 	data.Supplemental.CurrencyData.Fractions = fractions
 	currencies := ModelCurrencies{Symbols: und}
 	err := write(new(bytes.Buffer), "currency", &validity, &gen.ModelValidity{},
-		&data, &currencies)
+		&data, &currencies, noNames)
 	test.RequireErrContains(t, err, "no regular regions")
 	data.Supplemental.CurrencyData.Regions = map[string][]ModelUse{
 		"DE": {{"EUR": {}}},
 	}
-	err = write(new(bytes.Buffer), "currency", &validity, &regular, &data, &currencies)
+	err = write(new(bytes.Buffer), "currency", &validity, &regular, &data,
+		&currencies, noNames)
 	test.RequireErrContains(t, err, `DE EUR: unknown currency`)
 }
 
@@ -357,4 +388,92 @@ func TestBuildSymbolsErr(t *testing.T) {
 		"und": {"USD": {Variant: new("US$")}},
 		"en":  {"USD": {Variant: new("")}},
 	}, "en: no variant symbol of USD, which und has")
+}
+
+// TestBuildNames ensures that [buildNames] keeps only the names that a lookup
+// through [locale.Tag.Parent] wouldn't find.
+func TestBuildNames(t *testing.T) {
+	codes := []code{{code: "XXX"}, {code: "EUR"}, {code: "RUB"}, {code: "USD"}}
+	actual, err := buildNames(codes, map[string]map[string]map[string]string{
+		"und": {},
+		"en": {
+			"EUR": {"name": "Euro", "one": "euro", "other": "euros"},
+			"USD": {"name": "US Dollar", "one": "US dollar", "other": "US dollars"},
+		},
+		"en-001": {"USD": {"other": "US dollars!"}},
+		// The parent of en-IN is en-001, so en-IN keeps the US dollars of en.
+		"en-IN": {},
+		// Without plural names, other is the display name.
+		"de": {"EUR": {"name": "Euro"}},
+		// fr doesn't keep the display name of EUR, which is its name in one.
+		"fr": {
+			"EUR": {"name": "euro", "one": "euro", "other": "euros"},
+			"XXX": {"name": "devise inconnue"},
+		},
+		// fr-CA drops the name of XXX, which falls back to the code.
+		"fr-CA": {"XXX": {"name": ""}},
+		"ru": {"RUB": {
+			"name": "российский рубль", "one": "российский рубль",
+			"few": "российских рубля", "many": "российских рублей",
+			"other": "российского рубля",
+		}},
+	})
+	test.RequireNoErr(t, err)
+	// The keys are code*8 + kind, with one 1, few 3, many 4, other 5 and display 6.
+	test.RequireDeepEqual(t, map[string][]name{
+		"und": nil,
+		"en": {
+			{9, "euro"},
+			{13, "euros"},
+			{14, "Euro"},
+			{25, "US dollar"},
+			{29, "US dollars"},
+			{30, "US Dollar"},
+		},
+		"en-001": {{29, "US dollars!"}},
+		"en-IN":  {{29, "US dollars"}},
+		"de":     {{13, "Euro"}},
+		"fr":     {{5, "devise inconnue"}, {9, "euro"}, {13, "euros"}},
+		"fr-CA":  {{5, "XXX"}},
+		"ru": {
+			{17, "российский рубль"},
+			{19, "российских рубля"},
+			{20, "российских рублей"},
+			{21, "российского рубля"},
+		},
+	}, actual)
+}
+
+// TestBuildNamesErr ensures that [buildNames] fails without und, on unknown
+// codes, kinds and locales, on invalid names and on too many codes.
+func TestBuildNamesErr(t *testing.T) {
+	f := func(t *testing.T, codes []code, names map[string]map[string]map[string]string,
+		expect string,
+	) {
+		t.Helper()
+		_, err := buildNames(codes, names)
+		test.RequireErrContains(t, err, expect)
+	}
+	und := map[string]map[string]string{}
+
+	f(t, codes, map[string]map[string]map[string]string{"en": und},
+		"no names of the root locale und")
+	f(t, codes, map[string]map[string]map[string]string{
+		"und": und, "en": {"ABC": {"name": "ABC"}},
+	}, `en: names of unknown currency "ABC"`)
+	f(t, codes, map[string]map[string]map[string]string{
+		"und": und, "en": {"USD": {"displayName": "US Dollar"}},
+	}, `en: unknown name "displayName" of USD`)
+	f(t, codes, map[string]map[string]map[string]string{
+		"und": und, "en": {"USD": {"other": "US {dollars}"}},
+	}, `en: invalid name "US {dollars}" of USD`)
+	f(t, codes, map[string]map[string]map[string]string{
+		"und": und, "en": {"USD": {"one": "dollar's"}},
+	}, `en: invalid name "dollar's" of USD`)
+	// A language subtag has at least 2 letters.
+	f(t, codes, map[string]map[string]map[string]string{"und": und, "e": und}, `"e"`)
+	f(t, codes, map[string]map[string]map[string]string{"und": und, "he": und, "iw": und},
+		`locales "he" and "iw" have the same tag`)
+	f(t, make([]code, 1<<13+1), map[string]map[string]map[string]string{"und": und},
+		"too many currencies for the keys of their names")
 }

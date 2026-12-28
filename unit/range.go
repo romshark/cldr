@@ -5,6 +5,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/romshark/cldr/internal/float"
 	"github.com/romshark/cldr/number"
 	"github.com/romshark/cldr/plural"
 )
@@ -15,7 +16,7 @@ func (f Format) AppendRange[T number.Value](
 	dst []byte, start, end T,
 ) ([]byte, plural.Operands, plural.Operands) {
 	if f.usage != nil {
-		return f.usage.appendRange(dst, float64(start), float64(end))
+		return f.usage.appendRange(dst, float.To64(start), float.To64(end))
 	}
 	return appendRange(f, dst, start, end)
 }

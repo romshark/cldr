@@ -24217,6 +24217,12 @@
             }
         },
         "cs": {
+            "contextTransforms": {
+                "languages": {
+                    "stand-alone": "titlecase-firstword",
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "afarština",
                 "ab": "abcházština",
@@ -27347,6 +27353,11 @@
         },
         "da-GL": {},
         "da": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "afar",
                 "ab": "abkhasisk",
@@ -39709,6 +39720,12 @@
             }
         },
         "es": {
+            "contextTransforms": {
+                "languages": {
+                    "stand-alone": "titlecase-firstword",
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "afar",
                 "ab": "abjasio",
@@ -45666,6 +45683,11 @@
             }
         },
         "fi": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "afar",
                 "ab": "abhaasi",
@@ -48898,6 +48920,11 @@
         "fr-WF": {},
         "fr-YT": {},
         "fr": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "afar",
                 "ab": "abkhaze",
@@ -61222,6 +61249,12 @@
         },
         "hr-BA": {},
         "hr": {
+            "contextTransforms": {
+                "languages": {
+                    "stand-alone": "titlecase-firstword",
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "afarski",
                 "ab": "abhaski",
@@ -69224,6 +69257,12 @@
         "it-SM": {},
         "it-VA": {},
         "it": {
+            "contextTransforms": {
+                "languages": {
+                    "stand-alone": "titlecase-firstword",
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "afar",
                 "ab": "abcaso",
@@ -75199,6 +75238,12 @@
             }
         },
         "kgp": {
+            "contextTransforms": {
+                "languages": {
+                    "stand-alone": "titlecase-firstword",
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "afar",
                 "ab": "amekaso",
@@ -121704,6 +121749,11 @@
             }
         },
         "pt-AO": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "no-change"
+                }
+            },
             "languages": {
                 "af": "africanês",
                 "alt": "altai do sul",
@@ -121909,6 +121959,11 @@
             }
         },
         "pt-CH": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "no-change"
+                }
+            },
             "languages": {
                 "af": "africanês",
                 "alt": "altai do sul",
@@ -122114,6 +122169,11 @@
             }
         },
         "pt-CV": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "no-change"
+                }
+            },
             "languages": {
                 "af": "africanês",
                 "alt": "altai do sul",
@@ -122319,6 +122379,11 @@
             }
         },
         "pt-GQ": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "no-change"
+                }
+            },
             "languages": {
                 "af": "africanês",
                 "alt": "altai do sul",
@@ -122524,6 +122589,11 @@
             }
         },
         "pt-GW": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "no-change"
+                }
+            },
             "languages": {
                 "af": "africanês",
                 "alt": "altai do sul",
@@ -122729,6 +122799,11 @@
             }
         },
         "pt-LU": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "no-change"
+                }
+            },
             "languages": {
                 "af": "africanês",
                 "alt": "altai do sul",
@@ -122934,6 +123009,11 @@
             }
         },
         "pt-MO": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "no-change"
+                }
+            },
             "languages": {
                 "af": "africanês",
                 "alt": "altai do sul",
@@ -123139,6 +123219,11 @@
             }
         },
         "pt-MZ": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "no-change"
+                }
+            },
             "languages": {
                 "af": "africanês",
                 "alt": "altai do sul",
@@ -123344,6 +123429,11 @@
             }
         },
         "pt-PT": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "no-change"
+                }
+            },
             "languages": {
                 "af": "africanês",
                 "alt": "altai do sul",
@@ -123549,6 +123639,11 @@
             }
         },
         "pt-ST": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "no-change"
+                }
+            },
             "languages": {
                 "af": "africanês",
                 "alt": "altai do sul",
@@ -123754,6 +123849,11 @@
             }
         },
         "pt-TL": {
+            "contextTransforms": {
+                "languages": {
+                    "uiListOrMenu": "no-change"
+                }
+            },
             "languages": {
                 "af": "africanês",
                 "alt": "altai do sul",
@@ -123959,6 +124059,12 @@
             }
         },
         "pt": {
+            "contextTransforms": {
+                "languages": {
+                    "stand-alone": "titlecase-firstword",
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "afar",
                 "ab": "abcázio",
@@ -128559,6 +128665,16 @@
             }
         },
         "ru": {
+            "contextTransforms": {
+                "languages": {
+                    "stand-alone": "titlecase-firstword",
+                    "uiListOrMenu": "titlecase-firstword"
+                },
+                "script": {
+                    "stand-alone": "titlecase-firstword",
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "афарский",
                 "ab": "абхазский",
@@ -137732,6 +137848,12 @@
             }
         },
         "sk": {
+            "contextTransforms": {
+                "languages": {
+                    "stand-alone": "titlecase-firstword",
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "afarčina",
                 "ab": "abcházčina",
@@ -144914,6 +145036,12 @@
         "sv-AX": {},
         "sv-FI": {},
         "sv": {
+            "contextTransforms": {
+                "languages": {
+                    "stand-alone": "titlecase-firstword",
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "afar",
                 "ab": "abchaziska",
@@ -152699,6 +152827,11 @@
             }
         },
         "tk": {
+            "contextTransforms": {
+                "languages": {
+                    "stand-alone": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "afar dili",
                 "ab": "abhaz dili",
@@ -158225,6 +158358,12 @@
             }
         },
         "uk": {
+            "contextTransforms": {
+                "languages": {
+                    "stand-alone": "titlecase-firstword",
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "афарська",
                 "ab": "абхазька",
@@ -169962,6 +170101,12 @@
             }
         },
         "yrl": {
+            "contextTransforms": {
+                "languages": {
+                    "stand-alone": "titlecase-firstword",
+                    "uiListOrMenu": "titlecase-firstword"
+                }
+            },
             "languages": {
                 "aa": "afari",
                 "ab": "abikasiyu",

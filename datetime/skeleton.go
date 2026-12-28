@@ -1,6 +1,7 @@
 package datetime
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"strings"
@@ -24,15 +25,26 @@ type entry struct {
 }
 
 var (
-	loadOnce sync.Once
-	parsed   *[len(skeletons)]skeleton.Skeleton
+	namesOnce, loadOnce sync.Once
+	parsed              *[len(skeletons)]skeleton.Skeleton
 )
 
-// load sets [skeletonItems] and returns the parsed [skeletons]. Only [Skeleton]
-// calls it, so that the linker drops these tables from programs without it.
-func load() *[len(skeletons)]skeleton.Skeleton {
-	loadOnce.Do(func() {
+// loadNames sets the names, locales and zone IDs of [skeletonItems]. Only
+// [Skeleton] and [Pattern] call it, so that the linker drops these tables
+// from programs without them.
+func loadNames() {
+	namesOnce.Do(func() {
 		skeletonItems.names = items{skeletonNames, skeletonNameOffsets, skeletonNameWraps}
+		skeletonItems.locales = skeletonLocales[:]
+		skeletonItems.zoneID = zonehook.ID
+	})
+}
+
+// load is loadNames for [Skeleton], which also sets the patterns
+// of [skeletonItems] and returns the parsed [skeletons].
+func load() *[len(skeletons)]skeleton.Skeleton {
+	loadNames()
+	loadOnce.Do(func() {
 		skeletonItems.patterns = items{
 			skeletonPatterns, skeletonPatternOffsets, skeletonPatternWraps,
 		}
@@ -45,11 +57,11 @@ func load() *[len(skeletons)]skeleton.Skeleton {
 }
 
 var (
-	// ErrSyntax is wrapped by the errors of [Skeleton] for invalid skeletons,
-	// such as y-M.
+	// ErrSyntax is wrapped by the errors of [Skeleton] and [Pattern] for invalid
+	// skeletons and patterns, such as y-M and y-ii.
 	ErrSyntax error = &syntax
-	// ErrUnsupported is wrapped by the errors of [Skeleton] for fields
-	// that package datetime doesn't support.
+	// ErrUnsupported is wrapped by the errors of [Skeleton] and [Pattern] for
+	// fields that package datetime doesn't support.
 	ErrUnsupported = errors.New("unsupported field")
 )
 
@@ -66,15 +78,14 @@ var (
 //	f, _ := datetime.Skeleton(locale.MustParse("de"), "yMMMdjm")
 //	f.Format(t) // 5. Dez. 2026, 15:04
 //
+// Fields longer than TR35 defines write as ICU does, such as EEEEEEE as EEE.
+//
 // Its errors wrap [ErrSyntax] for invalid skeletons, and [ErrUnsupported]
-// for the [hour field] C and for fields of s or of the format that package
-// datetime doesn't support, such as [weeks], [quarters] and the [day period] b.
+// for the [hour field] C and for fields of the format that ICU writes
+// as ordinals, such as ddd for yMMMddd, or not at all, such as VVVVV.
 //
 // [skeleton]: https://www.unicode.org/reports/tr35/tr35-dates.html#Matching_Skeletons
 // [hour field]: https://www.unicode.org/reports/tr35/tr35-dates.html#Mapping_Requested_Time_Skeletons_To_Patterns
-// [weeks]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-week
-// [quarters]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-quarter
-// [day period]: https://www.unicode.org/reports/tr35/tr35-dates.html#dfst-period
 func Skeleton(tag locale.Tag, s string) (Format, error) {
 	if err := SkeletonValidityError(s); !err.IsZero() {
 		return Format{}, err
@@ -89,6 +100,13 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 	if field, ok := unsupportedField(p); ok {
 		return Format{}, SkeletonError{s, ErrUnsupported, field, p}
 	}
+	return newFormat(tag, id, l, system, canonical(p)), nil
+}
+
+// newFormat returns the format of pattern p by [Skeleton] or [Pattern]
+// in the locale l of tag, at index id in [localeIDs], with the digits
+// of the numbering system at index system in [numberingSystems].
+func newFormat(tag locale.Tag, id uint16, l *localeData, system uint8, p string) Format {
 	l = l.withDigits(system)
 	// ICU writes numeric months in Roman numerals only in the standard formats.
 	if l.monthNumerals != 0 {
@@ -96,12 +114,19 @@ func Skeleton(tag locale.Tag, s string) (Format, error) {
 		c.monthNumerals = 0
 		l = &c
 	}
-	return Format{p, l, id, zonehook.Region(tag.Region())}, nil
+	f := Format{p, l, formatTag{id: id, region: zonehook.Region(tag.Region())}}
+	// Quoted text may match too, which only costs the lookup.
+	if strings.ContainsAny(p, "wWYec") {
+		first, minDays := weekRules(tag)
+		f.tag.week = uint8(first) | uint8(minDays)<<3
+	}
+	return f
 }
 
 // ValidateSkeleton returns the error of [Skeleton] for s without making a format.
 // Skeleton can still fail with [ErrUnsupported] on a field of the pattern that
-// the locale selects, such as b in h:mm b, which en selects for hmb.
+// the locale selects, such as VVVVV in h:mm a VVVVV, which en selects
+// for hmVVVVV.
 //
 // To avoid allocating the error, use [SkeletonValidityError].
 func ValidateSkeleton(s string) error {
@@ -115,7 +140,7 @@ func ValidateSkeleton(s string) error {
 // It returns the zero [SkeletonError] if s is valid:
 //
 //	if err := datetime.SkeletonValidityError(s); !err.IsZero() {
-//		fmt.Println(err) // datetime: skeleton "yQQQ": unsupported field Q
+//		fmt.Println(err) // datetime: skeleton "y-M": invalid skeleton: '-'
 //	}
 //
 // Don't return it as an error without checking [SkeletonError.IsZero],
@@ -134,7 +159,7 @@ func SkeletonValidityError(s string) SkeletonError {
 		for j < len(s) && s[j] == c {
 			j++
 		}
-		switch row, ok := skeleton.RowOf(c, j-i); {
+		switch _, ok := skeleton.RowOf(c, j-i); {
 		case c == 'j' || c == 'J':
 		case !isLetter(c):
 			_, n := utf8.DecodeRuneInString(s[i:])
@@ -143,8 +168,6 @@ func SkeletonValidityError(s string) SkeletonError {
 			return SkeletonError{s, ErrUnsupported, s[i : i+1], ""}
 		case !ok:
 			return SkeletonError{s, errUnknownField, s[i:j], ""}
-		case unsupportedFields&(1<<row.Field) != 0:
-			return SkeletonError{s, ErrUnsupported, s[i : i+1], ""}
 		}
 		i = j
 	}
@@ -185,58 +208,57 @@ func (e SkeletonError) Error() string {
 // doesn't allocate.
 func (e SkeletonError) Unwrap() error { return e.err }
 
-// unsupportedFields holds the fields that package datetime writes
-// with no letter, such as weeks.
-const unsupportedFields = 1<<skeleton.Quarter | 1<<skeleton.WeekOfYear |
-	1<<skeleton.WeekOfMonth | 1<<skeleton.DayOfYear | 1<<skeleton.DayOfWeekInMonth
-
 // unsupportedField returns the first field of pattern p that package datetime
-// doesn't support, if any.
+// doesn't support as [patternField] maps it, if any.
 func unsupportedField(p string) (string, bool) {
-	for i := 0; i < len(p); {
-		switch c := p[i]; {
-		case c == '\'':
-			j := strings.IndexByte(p[i+1:], '\'')
-			if j < 0 {
-				return "", false
-			}
-			i += j + 2
-		case isLetter(c):
-			j := i + 1
-			for j < len(p) && p[j] == c {
-				j++
-			}
-			if !skeleton.Supported(c, j-i) {
-				return p[i:j], true
-			}
-			i = j
-		default:
-			i++
+	for i := 0; ; {
+		start, end := nextField(p, i)
+		if start == len(p) {
+			return "", false
 		}
+		if c, n := patternField(p[start], end-start); !skeleton.Supported(c, n) {
+			return p[start:end], true
+		}
+		i = end
 	}
-	return "", false
 }
 
 // hourLetter returns the hour field of the keyword hc of tag, or else
-// the [hour field that the locale of tag prefers], h or H, as
-// DateTimePatternGenerator::getAllowedHourFormats does.
-//
-// [hour field that the locale of tag prefers]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Data
+// the one that the locale of tag prefers, as
+// DateTimePatternGenerator::getAllowedHourFormats does: without a language,
+// it ignores the keyword rg.
 func hourLetter(tag locale.Tag) byte {
 	if c := hourCycle(tag.Keyword("hc")); c >= 0 {
 		return hourCycleLetters[c]
 	}
-	lang, region := tag.Language(), tag.Region()
-	if lang == "und" || region == "" {
-		m := tag.Maximize()
-		lang, region = m.Language(), m.Region()
+	region := tag.Region()
+	if r, ok := keywordRegion(tag.Keyword("rg")); ok {
+		region = string(r[:])
+	}
+	if region == "" || tag.Language() == "und" {
+		tag = tag.Maximize()
+		region = tag.Region()
 	}
 	if region == "" {
 		region = "001"
 	}
+	return preferredHour(tag, region)
+}
+
+// preferredHour returns the [hour field that the language of tag prefers in region],
+// h or H.
+//
+// [hour field that the language of tag prefers in region]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Data
+func preferredHour(tag locale.Tag, region string) byte {
 	_, hour12 := phash.Find(&hour12Regions, region)
-	var buf [16]byte
-	key := append(append(append(buf[:0], lang...), '-'), region...)
+	// [locale.Tag.Language] would link the codes of all languages into programs
+	// that only use [Time].
+	var buf [64]byte
+	key, _ := tag.AppendText(buf[:0])
+	if i := bytes.IndexByte(key, '-'); i >= 0 {
+		key = key[:i]
+	}
+	key = append(append(key, '-'), region...)
 	if _, ok := phash.Find(&hour12Regions, key); ok {
 		hour12 = !hour12
 	}

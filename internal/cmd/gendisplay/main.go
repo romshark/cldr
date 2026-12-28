@@ -15,6 +15,7 @@ import (
 
 	"github.com/romshark/cldr/internal/gen"
 	"github.com/romshark/cldr/internal/phash"
+	"github.com/romshark/cldr/internal/title"
 	"github.com/romshark/cldr/locale"
 )
 
@@ -33,15 +34,17 @@ type ModelNames struct {
 	Locales map[string]ModelLocale `json:"locales"`
 }
 
-// ModelLocale holds the names of a locale, by code, that differ from those
-// of its parent by truncation, such as de for de-CH. An empty name, null
-// in names.json, means none. pa-Arab has many, as its parent in CLDR is und.
+// ModelLocale holds the names of a locale, by code, and the context transforms
+// of their usages, that differ from those of its parent by truncation, such as de
+// for de-CH. An empty name, null in names.json, means none. pa-Arab has many,
+// as its parent in CLDR is und.
 type ModelLocale struct {
-	Pattern     ModelPattern      `json:"localeDisplayPattern"`
-	Languages   map[string]string `json:"languages"`
-	Scripts     map[string]string `json:"scripts"`
-	Territories map[string]string `json:"territories"`
-	Variants    map[string]string `json:"variants"`
+	Pattern           ModelPattern        `json:"localeDisplayPattern"`
+	Languages         map[string]string   `json:"languages"`
+	Scripts           map[string]string   `json:"scripts"`
+	Territories       map[string]string   `json:"territories"`
+	Variants          map[string]string   `json:"variants"`
+	ContextTransforms gen.ModelTransforms `json:"contextTransforms"`
 }
 
 // ModelPattern holds the pattern that joins a language name with the names
@@ -96,6 +99,19 @@ type localeNames struct {
 	pattern int
 	codes   []string
 	names   []string
+	casing  int // The bits of transformUsages in its context transforms.
+	rules   title.Rules
+}
+
+// transformUsages holds the usages of the context transforms of names,
+// in the order of their bits in package display.
+var transformUsages = [...]string{"languages", "script", "territory", "variant"}
+
+// ruleNames holds the names of the title rules in package display.
+var ruleNames = [...]string{
+	title.Turkic:   "title.Turkic",
+	title.Dutch:    "title.Dutch",
+	title.Armenian: "title.Armenian",
 }
 
 func write(b *bytes.Buffer, pkgName string, data *ModelNames) error {
@@ -132,7 +148,11 @@ func write(b *bytes.Buffer, pkgName string, data *ModelNames) error {
 		"DO NOT EDIT.\n")
 	writef("// CLDR Version: %s\n\n", data.Version.CLDRVersion)
 	writef("package %s\n\n", pkgName)
-	writef("import \"github.com/romshark/cldr/internal/phash\"\n\n")
+	writef("import (\n\"github.com/romshark/cldr/internal/phash\"\n")
+	if slices.ContainsFunc(locales, func(l localeNames) bool { return l.rules != 0 }) {
+		writef("\"github.com/romshark/cldr/internal/title\"\n")
+	}
+	writef(")\n\n")
 
 	// Many locales share names, such as those of countries, and many names
 	// are inside others, such as German in Swiss High German.
@@ -238,27 +258,30 @@ func write(b *bytes.Buffer, pkgName string, data *ModelNames) error {
 			writef("{first: %d, keys: %d, n: %d, ", first, key, len(l.codes))
 			key += len(l.codes)
 		}
-		writef("parent: %d, pattern: %d}, // %s\n", l.parent, l.pattern, l.tag)
+		writef("parent: %d, pattern: %d", l.parent, l.pattern)
+		if l.casing != 0 {
+			writef(", casing: %#x", l.casing)
+		}
+		if l.rules != 0 {
+			writef(", rules: %s", ruleNames[l.rules])
+		}
+		writef("}, // %s\n", l.tag)
 		first += len(l.codes)
 	}
 	writef("}\n\n")
 
 	writef("var codes = %#v\n\n", codeTable)
 
-	// Package display looks up a tag and then its parents. The tags with the likely
-	// region of a locale, such as en-US for en, are common but aren't in the data:
-	// registering them with the data they inherit saves the lookups of their parents.
+	// Package display looks up a tag and then its parents. Registering the likely
+	// tags saves common tags, such as en-US, the lookups of their parents, and gives
+	// tags such as sr-ME the data of their likely script.
 	ids := make(map[string]int, len(locales))
 	for i, l := range locales {
 		ids[l.tag] = i
 	}
 	byID := maps.Clone(ids)
-	for _, l := range locales {
-		if tag, ok := likelyRegion(locale.MustParse(l.tag)); ok {
-			if _, ok := byID[tag.String()]; !ok {
-				byID[tag.String()] = nearest(tag, ids)
-			}
-		}
+	for s, tag := range gen.LikelyTags(maps.Keys(ids)) {
+		byID[s] = nearest(tag, ids)
 	}
 	table, err := phash.New(slices.Collect(maps.Keys(byID)))
 	if err != nil {
@@ -335,7 +358,14 @@ func build(own map[string]ModelLocale) ([]localeNames, []pattern, error) {
 		if err != nil {
 			return nil, nil, fmt.Errorf("%s: %w", k, err)
 		}
-		l := localeNames{tag: tag, pattern: slices.Index(patterns, p)}
+		l := localeNames{
+			tag:     tag,
+			pattern: slices.Index(patterns, p),
+			rules:   title.RulesOf(tag),
+		}
+		if l.casing, err = casingOf(resolved[k].ContextTransforms); err != nil {
+			return nil, nil, fmt.Errorf("%s: %w", k, err)
+		}
 		if l.pattern < 0 {
 			l.pattern = len(patterns)
 			patterns = append(patterns, p)
@@ -365,7 +395,28 @@ func build(own map[string]ModelLocale) ([]localeNames, []pattern, error) {
 		}
 		locales[i] = l
 	}
+	// As in ICU, a locale capitalizes names where a parent does, even if it
+	// turns that off, as ICU ORs the context transforms of a locale and its parents.
+	casings := make([]int, len(locales))
+	for i := range locales {
+		casings[i] = locales[i].casing
+	}
+	for i := range locales {
+		for j := i; j != 0; j = locales[j].parent {
+			locales[i].casing |= casings[j]
+		}
+	}
 	return locales, patterns, nil
+}
+
+// casingOf returns the bits of transformUsages in t.
+func casingOf(t gen.ModelTransforms) (int, error) {
+	for usage := range t {
+		if !slices.Contains(transformUsages[:], usage) {
+			return 0, fmt.Errorf("%w: context transforms of %s", errUnsupported, usage)
+		}
+	}
+	return t.Bits(transformUsages[:]...)
 }
 
 // nearest returns the index in ids of tag or its nearest parent there.
@@ -513,6 +564,7 @@ func (l *ModelLocale) inherit(p ModelLocale) {
 	inherit(&l.Scripts, p.Scripts)
 	inherit(&l.Territories, p.Territories)
 	inherit(&l.Variants, p.Variants)
+	l.ContextTransforms = l.ContextTransforms.Inherit(p.ContextTransforms)
 }
 
 // inherit sets *m to a new map, with the entries of parent that *m lacks.
@@ -521,20 +573,4 @@ func inherit(m *map[string]string, parent map[string]string) {
 	maps.Copy(merged, parent)
 	maps.Copy(merged, *m)
 	*m = merged
-}
-
-// likelyRegion returns tag with the region that [locale.Tag.Maximize] adds,
-// such as en-US for en and zh-Hant-TW for zh-Hant. It reports false for the root
-// locale, a tag with subtags other than a language and a script,
-// or a tag without a likely region.
-func likelyRegion(tag locale.Tag) (locale.Tag, bool) {
-	base := tag.Language()
-	if s := tag.Script(); s != "" {
-		base += "-" + s
-	}
-	r := tag.Maximize().Region()
-	if tag == locale.Root || r == "" || locale.MustParse(base) != tag {
-		return locale.Tag{}, false
-	}
-	return locale.MustParse(base + "-" + r), true
 }

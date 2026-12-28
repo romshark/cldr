@@ -1,0 +1,1262 @@
+# The names of quarters and noon in ICU 79.1, from CLDR 49.0:
+#
+#	/tmp/names > names.txt
+#
+# Each line holds a locale, a pattern, and noon on February 15,
+# May 15, August 15 and November 15, 2026 in UTC in the pattern.
+# A locale leaves out the lines of its parent by truncation.
+und	QQQ b	Q1 PM	Q2 PM	Q3 PM	Q4 PM
+und	QQQQ bbbb	Q1 PM	Q2 PM	Q3 PM	Q4 PM
+und	QQQQQ bbbbb	1 PM	2 PM	3 PM	4 PM
+und	qqq	Q1	Q2	Q3	Q4
+und	qqqq	Q1	Q2	Q3	Q4
+und	qqqqq	1	2	3	4
+af	QQQ b	K1 nm.	K2 nm.	K3 nm.	K4 nm.
+af	QQQQ bbbb	1ste kwartaal nm.	2de kwartaal nm.	3de kwartaal nm.	4de kwartaal nm.
+af	QQQQQ bbbbb	1 n	2 n	3 n	4 n
+af	qqq	K1	K2	K3	K4
+af	qqqq	1ste kwartaal	2de kwartaal	3de kwartaal	4de kwartaal
+agq	QQQ b	kɨbâ kɨ 1 a.k	ugbâ u 2 a.k	ugbâ u 3 a.k	ugbâ u 4 a.k
+agq	QQQQ bbbb	kɨbâ kɨ 1 a.k	ugbâ u 2 a.k	ugbâ u 3 a.k	ugbâ u 4 a.k
+agq	QQQQQ bbbbb	1 a.k	2 a.k	3 a.k	4 a.k
+agq	qqq	kɨbâ kɨ 1	ugbâ u 2	ugbâ u 3	ugbâ u 4
+agq	qqqq	kɨbâ kɨ 1	ugbâ u 2	ugbâ u 3	ugbâ u 4
+ak	QQQ b	Kɔta1 ANW	Kɔta2 ANW	Kɔta3 ANW	Kɔta4 ANW
+ak	QQQQ bbbb	Kɔta a ɛdi kan ANW	kɔta a ɛtɔ so mmienu ANW	Kɔta a ɛtɔ so mmiɛnsa ANW	Kɔta a ɛtɔ so nnan ANW
+ak	QQQQQ bbbbb	1 anw	2 anw	3 anw	4 anw
+ak	qqq	Kɔta1	Kɔta2	Kɔta3	Kɔta4
+ak	qqqq	Kɔta a ɛdi kan	kɔta a ɛtɔ so mmienu	Kɔta a ɛtɔ so mmiɛnsa	Kɔta a ɛtɔ so nnan
+am	QQQ b	ሩብ1 ቀትር	ሩብ2 ቀትር	ሩብ3 ቀትር	ሩብ4 ቀትር
+am	QQQQ bbbb	1ኛው ሩብ ቀትር	2ኛው ሩብ ቀትር	3ኛው ሩብ ቀትር	4ኛው ሩብ ቀትር
+am	QQQQQ bbbbb	1 ቀ	2 ቀ	3 ቀ	4 ቀ
+am	qqq	ሩብ1	ሩብ2	ሩብ3	ሩብ4
+am	qqqq	1ኛው ሩብ	2ኛው ሩብ	3ኛው ሩብ	4ኛው ሩብ
+ar	QQQ b	الربع الأول م	الربع الثاني م	الربع الثالث م	الربع الرابع م
+ar	QQQQ bbbb	الربع الأول م	الربع الثاني م	الربع الثالث م	الربع الرابع م
+ar	QQQQQ bbbbb	١ م	٢ م	٣ م	٤ م
+ar	qqq	الربع الأول	الربع الثاني	الربع الثالث	الربع الرابع
+ar	qqqq	الربع الأول	الربع الثاني	الربع الثالث	الربع الرابع
+ar	qqqqq	١	٢	٣	٤
+as	QQQ b	প্ৰথম তিনিমাহ অপৰাহ্ন	দ্বিতীয় তিনিমাহ অপৰাহ্ন	তৃতীয় তিনিমাহ অপৰাহ্ন	চতুৰ্থ তিনিমাহ অপৰাহ্ন
+as	QQQQ bbbb	প্ৰথম তিনিমাহ অপৰাহ্ন	দ্বিতীয় তিনিমাহ অপৰাহ্ন	তৃতীয় তিনিমাহ অপৰাহ্ন	চতুৰ্থ তিনিমাহ অপৰাহ্ন
+as	QQQQQ bbbbb	১ অপৰাহ্ন	২ অপৰাহ্ন	৩ অপৰাহ্ন	৪ অপৰাহ্ন
+as	qqq	প্ৰথম তিনিমাহ	দ্বিতীয় তিনিমাহ	তৃতীয় তিনিমাহ	চতুৰ্থ তিনিমাহ
+as	qqqq	প্ৰথম তিনিমাহ	দ্বিতীয় তিনিমাহ	তৃতীয় তিনিমাহ	চতুৰ্থ তিনিমাহ
+as	qqqqq	১	২	৩	৪
+asa	QQQ b	R1 ichamthi	R2 ichamthi	R3 ichamthi	R4 ichamthi
+asa	QQQQ bbbb	Robo 1 ichamthi	Robo 2 ichamthi	Robo 3 ichamthi	Robo 4 ichamthi
+asa	QQQQQ bbbbb	1 ichamthi	2 ichamthi	3 ichamthi	4 ichamthi
+asa	qqq	R1	R2	R3	R4
+asa	qqqq	Robo 1	Robo 2	Robo 3	Robo 4
+ast	QQQ b	1T PM	2T PM	3T PM	4T PM
+ast	QQQQ bbbb	1er trimestre de la tarde	2u trimestre de la tarde	3er trimestre de la tarde	4u trimestre de la tarde
+ast	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+ast	qqq	1T	2T	3T	4T
+ast	qqqq	1er trimestre	2u trimestre	3er trimestre	4u trimestre
+az	QQQ b	1-ci kv. günorta	2-ci kv. günorta	3-cü kv. günorta	4-cü kv. günorta
+az	QQQQ bbbb	1-ci rüb günorta	2-ci rüb günorta	3-cü rüb günorta	4-cü rüb günorta
+az	QQQQQ bbbbb	1 g	2 g	3 g	4 g
+az	qqq	1-ci rüb	2-ci rüb	3-cü kv.	4-cü kv.
+az	qqqq	1-ci rüb	2-ci rüb	3-cü rüb	4-cü rüb
+az-Cyrl	QQQ b	1-ҹи кв. ҝүнорта	2-ҹи кв. ҝүнорта	3-ҹү кв. ҝүнорта	4-ҹү кв. ҝүнорта
+az-Cyrl	QQQQ bbbb	1-ҹи квартал ҝүнорта	2-ҹи квартал ҝүнорта	3-ҹү квартал ҝүнорта	4-ҹү квартал ҝүнорта
+az-Cyrl	QQQQQ bbbbb	1 ҝ	2 ҝ	3 ҝ	4 ҝ
+az-Cyrl	qqq	1-ҹи кв.	2-ҹи кв.	3-ҹү кв.	4-ҹү кв.
+az-Cyrl	qqqq	1-ҹи квартал	2-ҹи квартал	3-ҹү квартал	4-ҹү квартал
+ba	QQQ b	1-се кв. PM	2-се кв. PM	3-сө кв. PM	4-се кв. PM
+ba	QQQQ bbbb	1-се квартал PM	2-се квартал PM	3-сө квартал PM	4-се квартал PM
+ba	qqq	1-се кв.	2-се кв.	3-сө кв.	4-се кв.
+ba	qqqq	1-се квартал	2-се квартал	3-сө квартал	4-се квартал
+bas	QQQ b	K1s3 I ɓugajɔp	K2s3 I ɓugajɔp	K3s3 I ɓugajɔp	K4s3 I ɓugajɔp
+bas	QQQQ bbbb	Kèk bisu i soŋ iaâ I ɓugajɔp	Kèk i ńyonos biɓaà i soŋ iaâ I ɓugajɔp	Kèk i ńyonos biaâ i soŋ iaâ I ɓugajɔp	Kèk i ńyonos binâ i soŋ iaâ I ɓugajɔp
+bas	QQQQQ bbbbb	1 I ɓugajɔp	2 I ɓugajɔp	3 I ɓugajɔp	4 I ɓugajɔp
+bas	qqq	K1s3	K2s3	K3s3	K4s3
+bas	qqqq	Kèk bisu i soŋ iaâ	Kèk i ńyonos biɓaà i soŋ iaâ	Kèk i ńyonos biaâ i soŋ iaâ	Kèk i ńyonos binâ i soŋ iaâ
+be	QQQ b	1-шы кв. PM	2-гі кв. PM	3-ці кв. PM	4-ты кв. PM
+be	QQQQ bbbb	1-шы квартал PM	2-гі квартал PM	3-ці квартал PM	4-ты квартал PM
+be	QQQQQ bbbbb	1 pm	2 pm	3 pm	4 pm
+be	qqq	1-шы кв.	2-гі кв.	3-ці кв.	4-ты кв.
+be	qqqq	1-шы квартал	2-гі квартал	3-ці квартал	4-ты квартал
+bem	QQQ b	Q1 akasuba	Q2 akasuba	Q3 akasuba	Q4 akasuba
+bem	QQQQ bbbb	Q1 akasuba	Q2 akasuba	Q3 akasuba	Q4 akasuba
+bem	QQQQQ bbbbb	1 akasuba	2 akasuba	3 akasuba	4 akasuba
+bez	QQQ b	L1 pamunyi	L2 pamunyi	L3 pamunyi	L4 pamunyi
+bez	QQQQ bbbb	Lobo 1 pamunyi	Lobo 2 pamunyi	Lobo 3 pamunyi	Lobo 4 pamunyi
+bez	QQQQQ bbbbb	1 pamunyi	2 pamunyi	3 pamunyi	4 pamunyi
+bez	qqq	L1	L2	L3	L4
+bez	qqqq	Lobo 1	Lobo 2	Lobo 3	Lobo 4
+bg	QQQ b	1. трим. pm	2. трим. pm	3. трим. pm	4. трим. pm
+bg	QQQQ bbbb	1. тримесечие pm	2. тримесечие pm	3. тримесечие pm	4. тримесечие pm
+bg	QQQQQ bbbbb	1 pm	2 pm	3 pm	4 pm
+bg	qqq	1. трим.	2. трим.	3. трим.	4. трим.
+bg	qqqq	1. тримесечие	2. тримесечие	3. тримесечие	4. тримесечие
+bgc	QQQQ bbbb	Q1 सांझ	Q2 सांझ	Q3 सांझ	Q4 सांझ
+bho	QQQQ bbbb	Q1 सांझ	Q2 सांझ	Q3 सांझ	Q4 सांझ
+blo	QQQ b	ɩ1 2ja	ɩ2 2ja	ɩ3 2ja	ɩ4 2ja
+blo	QQQQ bbbb	ɩŋɔrɩriu ɩsǝbaka ʊshilè kʊsasʊ	ɩŋɔrɩriu ɩnyɩʊtaja ʊshilè kʊsasʊ	ɩŋɔrɩriu ɩriutaja ʊshilè kʊsasʊ	ɩŋɔrɩriu ɩnantaja ʊshilè kʊsasʊ
+blo	QQQQQ bbbbb	1 2ja	2 2ja	3 2ja	4 2ja
+blo	qqq	ɩ1	ɩ2	ɩ3	ɩ4
+blo	qqqq	ɩŋɔrɩriu 1ka	ɩŋɔrɩriu 2ja	ɩŋɔrɩriu 3ja	ɩŋɔrɩriu 4ja
+bm	QQQ b	KS1 PM	KS2 PM	KS3 PM	KS4 PM
+bm	QQQQ bbbb	kalo saba fɔlɔ PM	kalo saba filanan PM	kalo saba sabanan PM	kalo saba naaninan PM
+bm	qqq	KS1	KS2	KS3	KS4
+bm	qqqq	kalo saba fɔlɔ	kalo saba filanan	kalo saba sabanan	kalo saba naaninan
+bn	QQQ b	১ম ত্রৈমাসিক PM	২য় ত্রৈমাসিক PM	৩য় ত্রৈমাসিক PM	৪র্থ ত্রৈমাসিক PM
+bn	QQQQ bbbb	১ম ত্রৈমাসিক PM	২য় ত্রৈমাসিক PM	৩য় ত্রৈমাসিক PM	৪র্থ ত্রৈমাসিক PM
+bn	QQQQQ bbbbb	১ PM	২ PM	৩ PM	৪ PM
+bn	qqqq	১ম ত্রৈমাসিক	২য় ত্রৈমাসিক	৩য় ত্রৈমাসিক	৪র্থ ত্রৈমাসিক
+bn	qqqqq	১	২	৩	৪
+bo	QQQ b	དུས་ཚིགས་དང་པོ། ཕྱི་དྲོ་	དུས་ཚིགས་གཉིས་པ། ཕྱི་དྲོ་	དུས་ཚིགས་གསུམ་པ། ཕྱི་དྲོ་	དུས་ཚིགས་བཞི་པ། ཕྱི་དྲོ་
+bo	QQQQ bbbb	དུས་ཚིགས་དང་པོ། ཕྱི་དྲོ་	དུས་ཚིགས་གཉིས་པ། ཕྱི་དྲོ་	དུས་ཚིགས་གསུམ་པ། ཕྱི་དྲོ་	དུས་ཚིགས་བཞི་པ། ཕྱི་དྲོ་
+bo	QQQQQ bbbbb	1 ཕྱི་དྲོ་	2 ཕྱི་དྲོ་	3 ཕྱི་དྲོ་	4 ཕྱི་དྲོ་
+bo	qqq	དུས་ཚིགས་དང་པོ།	དུས་ཚིགས་གཉིས་པ།	དུས་ཚིགས་གསུམ་པ།	དུས་ཚིགས་བཞི་པ།
+bo	qqqq	དུས་ཚིགས་དང་པོ།	དུས་ཚིགས་གཉིས་པ།	དུས་ཚིགས་གསུམ་པ།	དུས་ཚིགས་བཞི་པ།
+br	QQQ b	1añ trim. G.M.	2l trim. G.M.	3e trim. G.M.	4e trim. G.M.
+br	QQQQ bbbb	1añ trimiziad G.M.	2l trimiziad G.M.	3e trimiziad G.M.	4e trimiziad G.M.
+br	QQQQQ bbbbb	1 gm	2 gm	3 gm	4 gm
+br	qqq	1añ trim.	2l trim.	3e trim.	4e trim.
+br	qqqq	1añ trimiziad	2l trimiziad	3e trimiziad	4e trimiziad
+brx	QQQ b	किउ 1 बेलासे	किउ 2 बेलासे	किउ 3 बेलासे	किउ 4 बेलासे
+brx	QQQQ bbbb	ब्रै बाहागोनि सेथि खोन्दो बेलासे	ब्रै बाहागोनि नैथि खोन्दो बेलासे	ब्रै बाहागोनि थामथि खोन्दो बेलासे	ब्रै बाहागोनि ब्रैथि खोन्दो बेलासे
+brx	QQQQQ bbbbb	1 बे	2 बे	3 बे	4 बे
+brx	qqq	किउ 1	किउ 2	किउ 3	किउ 4
+brx	qqqq	ब्रै बाहागोनि सेथि खोन्दो	ब्रै बाहागोनि नैथि खोन्दो	ब्रै बाहागोनि थामथि खोन्दो	ब्रै बाहागोनि ब्रैथि खोन्दो
+bs	QQQ b	KV1 podne	KV2 podne	KV3 podne	KV4 podne
+bs	QQQQ bbbb	Prvi kvartal podne	Drugi kvartal podne	Treći kvartal podne	Četvrti kvartal podne
+bs	QQQQQ bbbbb	1. podne	2. podne	3. podne	4. podne
+bs	qqq	KV1	KV2	KV3	KV4
+bs	qqqq	Prvi kvartal	Drugi kvartal	Treći kvartal	Četvrti kvartal
+bs	qqqqq	1.	2.	3.	4.
+bs-Cyrl	QQQ b	К1 подне	К2 подне	К3 подне	К4 подне
+bs-Cyrl	QQQQ bbbb	Прво тромесечје подне	Друго тромесечје подне	Треће тромесечје подне	Четврто тромесечје подне
+bs-Cyrl	QQQQQ bbbbb	1. подне	2. подне	3. подне	4. подне
+bs-Cyrl	qqq	К1	К2	К3	К4
+bs-Cyrl	qqqq	Прво тромесечје	Друго тромесечје	Треће тромесечје	Четврто тромесечје
+ca	QQQ b	1T p. m.	2T p. m.	3T p. m.	4T p. m.
+ca	QQQQ bbbb	1r trimestre p. m.	2n trimestre p. m.	3r trimestre p. m.	4t trimestre p. m.
+ca	QQQQQ bbbbb	1 p. m.	2 p. m.	3 p. m.	4 p. m.
+ca	qqq	1T	2T	3T	4T
+ca	qqqq	1r trimestre	2n trimestre	3r trimestre	4t trimestre
+ccp	QQQQ bbbb	𑄖𑄨𑄚𑄴𑄟𑄎𑄧𑄢𑄴 PM	𑄘𑄨 𑄛𑄳𑄆𑄘𑄳𑄠𑄬 𑄖𑄨𑄚𑄴𑄟𑄎𑄧𑄢𑄴 PM	𑄖𑄨𑄚𑄴 𑄛𑄳𑄆𑄘𑄳𑄠𑄬 𑄖𑄨𑄚𑄴𑄟𑄎𑄧𑄢𑄴 PM	𑄌𑄳𑄆𑄬𑄢𑄴 𑄛𑄳𑄆𑄘𑄳𑄠𑄬 𑄖𑄨𑄚𑄴𑄟𑄎𑄧𑄢𑄴 PM
+ccp	QQQQQ bbbbb	𑄷 PM	𑄸 PM	𑄹 PM	𑄺 PM
+ccp	qqqq	𑄖𑄨𑄚𑄴𑄟𑄎𑄧𑄢𑄴	𑄘𑄨 𑄛𑄳𑄆𑄘𑄳𑄠𑄬 𑄖𑄨𑄚𑄴𑄟𑄎𑄧𑄢𑄴	𑄖𑄨𑄚𑄴 𑄛𑄳𑄆𑄘𑄳𑄠𑄬 𑄖𑄨𑄚𑄴𑄟𑄎𑄧𑄢𑄴	𑄌𑄳𑄆𑄬𑄢𑄴 𑄛𑄳𑄆𑄘𑄳𑄠𑄬 𑄖𑄨𑄚𑄴𑄟𑄎𑄧𑄢𑄴
+ccp	qqqqq	𑄷	𑄸	𑄹	𑄺
+ce	QQQ b	1-гӀа кв. PM	2-гӀа кв. PM	3-гӀа кв. PM	4-гӀа кв. PM
+ce	QQQQ bbbb	1-гӀа квартал PM	2-гӀа квартал PM	3-гӀа квартал PM	4-гӀа квартал PM
+ce	qqq	1-гӀа кв.	2-гӀа кв.	3-гӀа кв.	4-гӀа кв.
+ce	qqqq	1-гӀа квартал	2-гӀа квартал	3-гӀа квартал	4-гӀа квартал
+ceb	QQQQ bbbb	ika-1 nga quarter PM	ika-2 nga quarter PM	ika-3 nga quarter PM	ika-4 nga quarter PM
+ceb	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+ceb	qqqq	ika-1 nga quarter	ika-2 nga quarter	ika-3 nga quarter	ika-4 nga quarter
+cgg	QQQ b	K1 PM	K2 PM	K3 PM	K4 PM
+cgg	QQQQ bbbb	KWOTA 1 PM	KWOTA 2 PM	KWOTA 3 PM	KWOTA 4 PM
+cgg	qqq	K1	K2	K3	K4
+cgg	qqqq	KWOTA 1	KWOTA 2	KWOTA 3	KWOTA 4
+chr	QQQ b	Q1 ᎢᎦ	Q2 ᎢᎦ	Q3 ᎢᎦ	Q4 ᎢᎦ
+chr	QQQQ bbbb	1st ᎩᏄᏙᏗ ᎢᎦ	2nd ᎩᏄᏙᏗ ᎢᎦ	3rd ᎩᏄᏙᏗ ᎢᎦ	4th ᎩᏄᏙᏗ ᎢᎦ
+chr	QQQQQ bbbbb	1 Ꭲ	2 Ꭲ	3 Ꭲ	4 Ꭲ
+chr	qqqq	1st ᎩᏄᏙᏗ	2nd ᎩᏄᏙᏗ	3rd ᎩᏄᏙᏗ	4th ᎩᏄᏙᏗ
+ckb	QQQ b	چ١ د.ن	چ٢ د.ن	چ٣ د.ن	چ٤ د.ن
+ckb	QQQQ bbbb	چارەکی یەکەم د.ن	چارەکی دووەم د.ن	چارەکی سێەم د.ن	چارەکی چوارەم د.ن
+ckb	QQQQQ bbbbb	١ د.ن	٢ د.ن	٣ د.ن	٤ د.ن
+ckb	qqq	چ١	چ٢	چ٣	چ٤
+ckb	qqqq	چارەکی یەکەم	چارەکی دووەم	چارەکی سێەم	چارەکی چوارەم
+ckb	qqqqq	١	٢	٣	٤
+cs	QQQ b	Q1 pol.	Q2 pol.	Q3 pol.	Q4 pol.
+cs	QQQQ bbbb	1. čtvrtletí poledne	2. čtvrtletí poledne	3. čtvrtletí poledne	4. čtvrtletí poledne
+cs	QQQQQ bbbbb	1 pol.	2 pol.	3 pol.	4 pol.
+cs	qqqq	1. čtvrtletí	2. čtvrtletí	3. čtvrtletí	4. čtvrtletí
+csw	QQQ b	Q1 ᐲᒼ	Q2 ᐲᒼ	Q3 ᐲᒼ	Q4 ᐲᒼ
+csw	QQQQ bbbb	Q1 ᐲᒼ	Q2 ᐲᒼ	Q3 ᐲᒼ	Q4 ᐲᒼ
+csw	QQQQQ bbbbb	1 ᐲᒼ	2 ᐲᒼ	3 ᐲᒼ	4 ᐲᒼ
+cv	QQQ b	1-мӗш чӗр. к. х.	2-мӗш чӗр. к. х.	3-мӗш чӗр. к. х.	4-мӗш чӗр. к. х.
+cv	QQQQ bbbb	1-мӗш чӗрӗк к. х.	2-мӗш чӗрӗк к. х.	3-мӗш чӗрӗк к. х.	4-мӗш чӗрӗк к. х.
+cv	QQQQQ bbbbb	1 к. х.	2 к. х.	3 к. х.	4 к. х.
+cv	qqq	1-мӗш чӗр.	2-мӗш чӗр.	3-мӗш чӗр.	4-мӗш чӗр.
+cv	qqqq	1-мӗш чӗрӗк	2-мӗш чӗрӗк	3-мӗш чӗрӗк	4-мӗш чӗрӗк
+cy	QQQ b	Ch1 canol dydd	Ch2 canol dydd	Ch3 canol dydd	Ch4 canol dydd
+cy	QQQQ bbbb	chwarter 1af canol dydd	2il chwarter canol dydd	3ydd chwarter canol dydd	4ydd chwarter canol dydd
+cy	QQQQQ bbbbb	1 canol dydd	2 canol dydd	3 canol dydd	4 canol dydd
+cy	qqq	Ch1	Ch2	Ch3	Ch4
+cy	qqqq	chwarter 1af	2il chwarter	3ydd chwarter	4ydd chwarter
+da	QQQ b	1. kvt. PM	2. kvt. PM	3. kvt. PM	4. kvt. PM
+da	QQQQ bbbb	1. kvartal PM	2. kvartal PM	3. kvartal PM	4. kvartal PM
+da	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+da	qqq	1. kvt.	2. kvt.	3. kvt.	4. kvt.
+da	qqqq	1. kvartal	2. kvartal	3. kvartal	4. kvartal
+dav	QQQ b	K1 luma lwa p	K2 luma lwa p	K3 luma lwa p	K4 luma lwa p
+dav	QQQQ bbbb	Kimu cha imbiri luma lwa p	Kimu cha kawi luma lwa p	Kimu cha kadadu luma lwa p	Kimu cha kana luma lwa p
+dav	QQQQQ bbbbb	1 luma lwa p	2 luma lwa p	3 luma lwa p	4 luma lwa p
+dav	qqq	K1	K2	K3	K4
+dav	qqqq	Kimu cha imbiri	Kimu cha kawi	Kimu cha kadadu	Kimu cha kana
+de	QQQQ bbbb	1. Quartal PM	2. Quartal PM	3. Quartal PM	4. Quartal PM
+de	qqqq	1. Quartal	2. Quartal	3. Quartal	4. Quartal
+dje	QQQ b	A1 Zaarikay b	A2 Zaarikay b	A3 Zaarikay b	A4 Zaarikay b
+dje	QQQQ bbbb	Arrubu 1 Zaarikay b	Arrubu 2 Zaarikay b	Arrubu 3 Zaarikay b	Arrubu 4 Zaarikay b
+dje	QQQQQ bbbbb	1 Zaarikay b	2 Zaarikay b	3 Zaarikay b	4 Zaarikay b
+dje	qqq	A1	A2	A3	A4
+dje	qqqq	Arrubu 1	Arrubu 2	Arrubu 3	Arrubu 4
+doi	QQQ b	त्र.1 स’ञ	त्र.2 स’ञ	त्र.3 स’ञ	त्र.4 स’ञ
+doi	QQQQ bbbb	पैहली त्रमाही दपैहर बाद	दूई त्रमाही दपैहर बाद	त्री त्रमाही दपैहर बाद	चौथी त्रमाही दपैहर बाद
+doi	QQQQQ bbbbb	1 स’ञ	2 स’ञ	3 स’ञ	4 स’ञ
+doi	qqq	त्र.1	त्र.2	त्र.3	त्र.4
+doi	qqqq	पैहली त्रमाही	दूई त्रमाही	त्री त्रमाही	चौथी त्रमाही
+dsb	QQQ b	kw1 wótp.	kw2 wótp.	kw3 wótp.	kw4 wótp.
+dsb	QQQQ bbbb	1. kwartal wótpołdnja	2. kwartal wótpołdnja	3. kwartal wótpołdnja	4. kwartal wótpołdnja
+dsb	QQQQQ bbbbb	1 wótp.	2 wótp.	3 wótp.	4 wótp.
+dsb	qqq	kw1	kw2	kw3	kw4
+dsb	qqqq	1. kwartal	2. kwartal	3. kwartal	4. kwartal
+dua	QQQ b	ndu1 ebyámu	ndu2 ebyámu	ndu3 ebyámu	ndu4 ebyámu
+dua	QQQQ bbbb	ndúmbū nyá ɓosó ebyámu	ndúmbū ní lóndɛ́ íɓaá ebyámu	ndúmbū ní lóndɛ́ ílálo ebyámu	ndúmbū ní lóndɛ́ ínɛ́y ebyámu
+dua	QQQQQ bbbbb	1 ebyámu	2 ebyámu	3 ebyámu	4 ebyámu
+dua	qqq	ndu1	ndu2	ndu3	ndu4
+dua	qqqq	ndúmbū nyá ɓosó	ndúmbū ní lóndɛ́ íɓaá	ndúmbū ní lóndɛ́ ílálo	ndúmbū ní lóndɛ́ ínɛ́y
+dz	QQQ b	བཞི་དཔྱ་༡ ཕྱི་ཆ་	བཞི་དཔྱ་༢ ཕྱི་ཆ་	བཞི་དཔྱ་༣ ཕྱི་ཆ་	བཞི་དཔྱ་༤ ཕྱི་ཆ་
+dz	QQQQ bbbb	བཞི་དཔྱ་དང་པ་ ཕྱི་ཆ་	བཞི་དཔྱ་གཉིས་པ་ ཕྱི་ཆ་	བཞི་དཔྱ་གསུམ་པ་ ཕྱི་ཆ་	བཞི་དཔྱ་བཞི་པ་ ཕྱི་ཆ་
+dz	QQQQQ bbbbb	༡ ཕྱི་ཆ་	༢ ཕྱི་ཆ་	༣ ཕྱི་ཆ་	༤ ཕྱི་ཆ་
+dz	qqq	བཞི་དཔྱ་༡	བཞི་དཔྱ་༢	བཞི་དཔྱ་༣	བཞི་དཔྱ་༤
+dz	qqqq	བཞི་དཔྱ་དང་པ་	བཞི་དཔྱ་གཉིས་པ་	བཞི་དཔྱ་གསུམ་པ་	བཞི་དཔྱ་བཞི་པ་
+dz	qqqqq	༡	༢	༣	༤
+ebu	QQQ b	K1 UT	K2 UT	K3 UT	K4 UT
+ebu	QQQQ bbbb	Kuota ya mbere UT	Kuota ya Kaĩrĩ UT	Kuota ya kathatu UT	Kuota ya kana UT
+ebu	QQQQQ bbbbb	1 UT	2 UT	3 UT	4 UT
+ebu	qqq	K1	K2	K3	K4
+ebu	qqqq	Kuota ya mbere	Kuota ya Kaĩrĩ	Kuota ya kathatu	Kuota ya kana
+ee	QQQ b	k1 ɣetrɔ	k2 ɣetrɔ	k3 ɣetrɔ	k4 ɣetrɔ
+ee	QQQQ bbbb	kɔta gbãtɔ ɣetrɔ	kɔta evelia ɣetrɔ	kɔta etɔ̃lia ɣetrɔ	kɔta enelia ɣetrɔ
+ee	QQQQQ bbbbb	1 ɣ	2 ɣ	3 ɣ	4 ɣ
+ee	qqq	k1	k2	k3	k4
+ee	qqqq	kɔta gbãtɔ	kɔta evelia	kɔta etɔ̃lia	kɔta enelia
+el	QQQ b	Τ1 μ.μ.	Τ2 μ.μ.	Τ3 μ.μ.	Τ4 μ.μ.
+el	QQQQ bbbb	1ο τρίμηνο μ.μ.	2ο τρίμηνο μ.μ.	3ο τρίμηνο μ.μ.	4ο τρίμηνο μ.μ.
+el	QQQQQ bbbbb	1 μμ	2 μμ	3 μμ	4 μμ
+el	qqq	Τ1	Τ2	Τ3	Τ4
+el	qqqq	1ο τρίμηνο	2ο τρίμηνο	3ο τρίμηνο	4ο τρίμηνο
+en	QQQ b	Q1 noon	Q2 noon	Q3 noon	Q4 noon
+en	QQQQ bbbb	1st quarter noon	2nd quarter noon	3rd quarter noon	4th quarter noon
+en	QQQQQ bbbbb	1 n	2 n	3 n	4 n
+en	qqqq	1st quarter	2nd quarter	3rd quarter	4th quarter
+en-AU	QQQ b	Q1 midday	Q2 midday	Q3 midday	Q4 midday
+en-AU	QQQQ bbbb	1st quarter midday	2nd quarter midday	3rd quarter midday	4th quarter midday
+en-AU	QQQQQ bbbbb	1 midday	2 midday	3 midday	4 midday
+eo	QQQ b	1. jk. ptm	2. jk. ptm	3. jk. ptm	4. jk. ptm
+eo	QQQQ bbbb	1-a jarkvarono ptm	2-a jarkvarono ptm	3-a jarkvarono ptm	4-a jarkvarono ptm
+eo	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+eo	qqq	1. jk.	2. jk.	3. jk.	4. jk.
+eo	qqqq	1-a jarkvarono	2-a jarkvarono	3-a jarkvarono	4-a jarkvarono
+es	QQQ b	T1 del mediodía	T2 del mediodía	T3 del mediodía	T4 del mediodía
+es	QQQQ bbbb	1.er trimestre del mediodía	2.º trimestre del mediodía	3.er trimestre del mediodía	4.º trimestre del mediodía
+es	QQQQQ bbbbb	1 del mediodía	2 del mediodía	3 del mediodía	4 del mediodía
+es	qqq	T1	T2	T3	T4
+es	qqqq	1.er trimestre	2.º trimestre	3.er trimestre	4.º trimestre
+es-419	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-419	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-AR	QQQ b	T1 mediodía	T2 mediodía	T3 mediodía	T4 mediodía
+es-AR	QQQQ bbbb	1.er trimestre mediodía	2.º trimestre mediodía	3.er trimestre mediodía	4.º trimestre mediodía
+es-AR	QQQQQ bbbbb	1 mediodía	2 mediodía	3 mediodía	4 mediodía
+es-BO	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-BO	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-BR	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-BR	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-BZ	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-BZ	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-CL	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-CL	qqqq	1.° trimestre	2.° trimestre	3.° trimestre	4.º trimestre
+es-CO	QQQ b	T1 m.	T2 m.	T3 m.	T4 m.
+es-CO	QQQQ bbbb	1.º trimestre m.	2.º trimestre m.	3.º trimestre m.	4.º trimestre m.
+es-CO	QQQQQ bbbbb	1 m.	2 m.	3 m.	4 m.
+es-CO	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-CR	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-CR	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-CU	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-CU	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-DO	QQQ b	Q1 del mediodía	Q2 del mediodía	Q3 del mediodía	Q4 del mediodía
+es-DO	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-DO	QQQQQ bbbbb	1 mediodía	2 mediodía	3 mediodía	4 mediodía
+es-DO	qqq	Q1	Q2	Q3	Q4
+es-DO	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-EC	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-EC	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-GT	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-GT	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-HN	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-HN	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-MX	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-MX	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-NI	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-NI	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-PA	QQQ b	T1 mediodía	T2 mediodía	T3 mediodía	T4 mediodía
+es-PA	QQQQ bbbb	1er. trimestre mediodía	2do. trimestre mediodía	3er. trimestre mediodía	4.º trimestre mediodía
+es-PA	QQQQQ bbbbb	1 mediodía	2 mediodía	3 mediodía	4 mediodía
+es-PA	qqqq	1er. trimestre	2do. trimestre	3er. trimestre	4.º trimestre
+es-PE	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-PE	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-PR	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-PR	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-PY	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-PY	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-SV	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-SV	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-US	QQQQ bbbb	1er trimestre del mediodía	2.º trimestre del mediodía	3er trimestre del mediodía	4.º trimestre del mediodía
+es-US	qqqq	1er trimestre	2.º trimestre	3er trimestre	4.º trimestre
+es-UY	QQQQ bbbb	1.º trimestre del mediodía	2.º trimestre del mediodía	3.º trimestre del mediodía	4.º trimestre del mediodía
+es-UY	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+es-VE	QQQQ bbbb	1er trimestre del mediodía	2do trimestre del mediodía	3er trimestre del mediodía	4to trimestre del mediodía
+es-VE	qqqq	1er trimestre	2do trimestre	3er trimestre	4to trimestre
+et	QQQ b	K1 keskpäeval	K2 keskpäeval	K3 keskpäeval	K4 keskpäeval
+et	QQQQ bbbb	1. kvartal keskpäeval	2. kvartal keskpäeval	3. kvartal keskpäeval	4. kvartal keskpäeval
+et	QQQQQ bbbbb	1 keskpäeval	2 keskpäeval	3 keskpäeval	4 keskpäeval
+et	qqq	K1	K2	K3	K4
+et	qqqq	1. kvartal	2. kvartal	3. kvartal	4. kvartal
+et	qqqqq	1.	2.	3.	4.
+eu	QQQ b	1Hh PM	2Hh PM	3Hh PM	4Hh PM
+eu	QQQQ bbbb	1. hiruhilekoa PM	2. hiruhilekoa PM	3. hiruhilekoa PM	4. hiruhilekoa PM
+eu	QQQQQ bbbbb	1 a	2 a	3 a	4 a
+eu	qqq	1Hh	2Hh	3Hh	4Hh
+eu	qqqq	1. hiruhilekoa	2. hiruhilekoa	3. hiruhilekoa	4. hiruhilekoa
+ewo	QQQ b	nno ngəgógəle	nnb ngəgógəle	nnl ngəgógəle	nnny ngəgógəle
+ewo	QQQQ bbbb	nsámbá ngɔn asú ngəgógəle	nsámbá ngɔn bɛ̌ ngəgógəle	nsámbá ngɔn lála ngəgógəle	nsámbá ngɔn nyina ngəgógəle
+ewo	QQQQQ bbbbb	1 ngəgógəle	2 ngəgógəle	3 ngəgógəle	4 ngəgógəle
+ewo	qqq	nno	nnb	nnl	nnny
+ewo	qqqq	nsámbá ngɔn asú	nsámbá ngɔn bɛ̌	nsámbá ngɔn lála	nsámbá ngɔn nyina
+fa	QQQ b	س‌م۱ ب.ظ.	س‌م۲ ب.ظ.	س‌م۳ ب.ظ.	س‌م۴ ب.ظ.
+fa	QQQQ bbbb	سه‌ماههٔ اول بعدازظهر	سه‌ماههٔ دوم بعدازظهر	سه‌ماههٔ سوم بعدازظهر	سه‌ماههٔ چهارم بعدازظهر
+fa	QQQQQ bbbbb	۱ ب	۲ ب	۳ ب	۴ ب
+fa	qqq	س‌م۱	س‌م۲	س‌م۳	س‌م۴
+fa	qqqq	سه‌ماههٔ اول	سه‌ماههٔ دوم	سه‌ماههٔ سوم	سه‌ماههٔ چهارم
+fa	qqqqq	۱	۲	۳	۴
+fa-AF	QQQ b	ر۱ ب.ظ.	ر۲ ب.ظ.	ر۳ ب.ظ.	ر۴ ب.ظ.
+fa-AF	QQQQ bbbb	ربع اول بعدازظهر	ربع دوم بعدازظهر	ربع سوم بعدازظهر	ربع چهارم بعدازظهر
+fa-AF	qqq	ر۱	ر۲	ر۳	ر۴
+fa-AF	qqqq	ربع اول	ربع دوم	ربع سوم	ربع چهارم
+ff	QQQ b	T1 kikiiɗe	T2 kikiiɗe	T3 kikiiɗe	T4 kikiiɗe
+ff	QQQQ bbbb	Termes 1 kikiiɗe	Termes 2 kikiiɗe	Termes 3 kikiiɗe	Termes 4 kikiiɗe
+ff	QQQQQ bbbbb	1 kikiiɗe	2 kikiiɗe	3 kikiiɗe	4 kikiiɗe
+ff	qqq	T1	T2	T3	T4
+ff	qqqq	Termes 1	Termes 2	Termes 3	Termes 4
+ff-Adlm	QQQ b	𞤐𞥑 𞤇𞤎	𞤐𞥒 𞤇𞤎	𞤐𞥓 𞤇𞤎	𞤐𞥔 𞤇𞤎
+ff-Adlm	QQQQ bbbb	𞤐𞥑 𞤇𞤎	𞤐𞥒 𞤇𞤎	𞤐𞥓 𞤇𞤎	𞤐𞥔 𞤇𞤎
+ff-Adlm	QQQQQ bbbbb	𞥑 𞤩	𞥒 𞤩	𞥓 𞤩	𞥔 𞤩
+ff-Adlm	qqq	𞤐𞥑	𞤐𞥒	𞤐𞥓	𞤐𞥔
+ff-Adlm	qqqq	𞤐𞤢𞤴𞤩𞤭𞥅𞤪𞤫 𞥑𞤪𞤫	𞤐𞤢𞤴𞤩𞤭𞥅𞤪𞤫 𞥒𞤪𞤫	𞤐𞤢𞤴𞤩𞤭𞥅𞤪𞤫 𞥓𞤪𞤫	𞤐𞤢𞤴𞤩𞤭𞥅𞤪𞤫 𞥔𞤪𞤫
+ff-Adlm	qqqqq	𞥑	𞥒	𞥓	𞥔
+fi	QQQ b	1. nelj. keskip.	2. nelj. keskip.	3. nelj. keskip.	4. nelj. keskip.
+fi	QQQQ bbbb	1. neljännes keskipäivällä	2. neljännes keskipäivällä	3. neljännes keskipäivällä	4. neljännes keskipäivällä
+fi	QQQQQ bbbbb	1 kp.	2 kp.	3 kp.	4 kp.
+fi	qqq	1. nelj.	2. nelj.	3. nelj.	4. nelj.
+fi	qqqq	1. neljännes	2. neljännes	3. neljännes	4. neljännes
+fil	QQQ b	Q1 tanghaling-tapat	Q2 tanghaling-tapat	Q3 tanghaling-tapat	Q4 tanghaling-tapat
+fil	QQQQ bbbb	ika-1 quarter tanghaling-tapat	ika-2 quarter tanghaling-tapat	ika-3 quarter tanghaling-tapat	ika-4 na quarter tanghaling-tapat
+fil	QQQQQ bbbbb	1 tanghaling-tapat	2 tanghaling-tapat	3 tanghaling-tapat	4 tanghaling-tapat
+fil	qqqq	ika-1 quarter	ika-2 quarter	ika-3 quarter	ika-4 na quarter
+fo	QQQ b	1. ársfj. PM	2. ársfj. PM	3. ársfj. PM	4. ársfj. PM
+fo	QQQQ bbbb	1. ársfjórðingur PM	2. ársfjórðingur PM	3. ársfjórðingur PM	4. ársfjórðingur PM
+fo	qqq	1. ársfj.	2. ársfj.	3. ársfj.	4. ársfj.
+fo	qqqq	1. ársfjórðingur	2. ársfjórðingur	3. ársfjórðingur	4. ársfjórðingur
+fr	QQQ b	T1 midi	T2 midi	T3 midi	T4 midi
+fr	QQQQ bbbb	1er trimestre midi	2e trimestre midi	3e trimestre midi	4e trimestre midi
+fr	QQQQQ bbbbb	1 midi	2 midi	3 midi	4 midi
+fr	qqq	T1	T2	T3	T4
+fr	qqqq	1er trimestre	2e trimestre	3e trimestre	4e trimestre
+fr-ML	QQQQ bbbb	le 1er trimestre midi	le 2ème trimestre midi	le 3ème trimestre midi	le 4ème trimestre midi
+fr-ML	qqqq	1er trimestre	2ème trimestre	3ème trimestre	4ème trimestre
+fur	QQQ b	T1 p.	T2 p.	T3 p.	T4 p.
+fur	QQQQ bbbb	Prin trimestri p.	Secont trimestri p.	Tierç trimestri p.	Cuart trimestri p.
+fur	QQQQQ bbbbb	1 p.	2 p.	3 p.	4 p.
+fur	qqq	T1	T2	T3	T4
+fur	qqqq	Prin trimestri	Secont trimestri	Tierç trimestri	Cuart trimestri
+fy	QQQ b	K1 PM	K2 PM	K3 PM	K4 PM
+fy	QQQQ bbbb	1e fearnsjier PM	2e fearnsjier PM	3e fearnsjier PM	4e fearnsjier PM
+fy	qqq	K1	K2	K3	K4
+fy	qqqq	1e fearnsjier	2e fearnsjier	3e fearnsjier	4e fearnsjier
+ga	QQQ b	R1 i.n.	R2 i.n.	R3 i.n.	R4 i.n.
+ga	QQQQ bbbb	1ú ráithe i.n.	2ú ráithe i.n.	3ú ráithe i.n.	4ú ráithe i.n.
+ga	QQQQQ bbbbb	1 i.n.	2 i.n.	3 i.n.	4 i.n.
+ga	qqq	R1	R2	R3	R4
+ga	qqqq	1ú ráithe	2ú ráithe	3ú ráithe	4ú ráithe
+gaa	QQQQ bbbb	Q1 SHWANE	Q2 SHWANE	Q3 SHWANE	Q4 SHWANE
+gd	QQQ b	C1 f	C2 f	C3 f	C4 f
+gd	QQQQ bbbb	1d chairteal f	2na cairteal f	3s cairteal f	4mh cairteal f
+gd	QQQQQ bbbbb	1 f	2 f	3 f	4 f
+gd	qqq	C1	C2	C3	C4
+gd	qqqq	1d chairteal	2na cairteal	3s cairteal	4mh cairteal
+gl	QQQ b	T1 p.m.	T2 p.m.	T3 p.m.	T4 p.m.
+gl	QQQQ bbbb	1.º trimestre p.m.	2.º trimestre p.m.	3.º trimestre p.m.	4.º trimestre p.m.
+gl	QQQQQ bbbbb	1 p.m.	2 p.m.	3 p.m.	4 p.m.
+gl	qqq	T1	T2	T3	T4
+gl	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+gsw	QQQ b	Q1 nam.	Q2 nam.	Q3 nam.	Q4 nam.
+gsw	QQQQ bbbb	1. Quartal am Namittag	2. Quartal am Namittag	3. Quartal am Namittag	4. Quartal am Namittag
+gsw	QQQQQ bbbbb	1 nam.	2 nam.	3 nam.	4 nam.
+gsw	qqqq	1. Quartal	2. Quartal	3. Quartal	4. Quartal
+gu	QQQQ bbbb	1લો ત્રિમાસ PM	2જો ત્રિમાસ PM	3જો ત્રિમાસ PM	4થો ત્રિમાસ PM
+gu	qqqq	1લો ત્રિમાસ	2જો ત્રિમાસ	3જો ત્રિમાસ	4થો ત્રિમાસ
+guz	QQQ b	E1 Mo	E2 Mo	E3 Mo	E4 Mo
+guz	QQQQ bbbb	Erobo entang’ani Mog	Erobo yakabere Mog	Erobo yagatato Mog	Erobo yakane Mog
+guz	QQQQQ bbbbb	1 Mo	2 Mo	3 Mo	4 Mo
+guz	qqq	E1	E2	E3	E4
+guz	qqqq	Erobo entang’ani	Erobo yakabere	Erobo yagatato	Erobo yakane
+gv	QQQ b	Q1 p.m.	Q2 p.m.	Q3 p.m.	Q4 p.m.
+gv	QQQQ bbbb	Q1 p.m.	Q2 p.m.	Q3 p.m.	Q4 p.m.
+gv	QQQQQ bbbbb	1 p.m.	2 p.m.	3 p.m.	4 p.m.
+ha	QQQ b	K1 YM	K2 YM	K3 YM	K4 YM
+ha	QQQQ bbbb	Kwata na ɗaya Yamma	Kwata na biyu Yamma	Kwata na uku Yamma	Kwata na huɗu Yamma
+ha	QQQQQ bbbbb	1 YM	2 YM	3 YM	4 YM
+ha	qqq	K1	K2	K3	K4
+ha	qqqq	Kwata na ɗaya	Kwata na biyu	Kwata na uku	Kwata na huɗu
+he	QQQQ bbbb	רבעון 1 PM	רבעון 2 PM	רבעון 3 PM	רבעון 4 PM
+he	qqqq	רבעון 1	רבעון 2	רבעון 3	רבעון 4
+hi	QQQ b	ति1 pm	ति2 pm	ति3 pm	ति4 pm
+hi	QQQQ bbbb	पहली तिमाही pm	दूसरी तिमाही pm	तीसरी तिमाही pm	चौथी तिमाही pm
+hi	QQQQQ bbbbb	1 pm	2 pm	3 pm	4 pm
+hi	qqq	ति1	ति2	ति3	ति4
+hi	qqqq	पहली तिमाही	दूसरी तिमाही	तीसरी तिमाही	चौथी तिमाही
+hi-Latn	QQQ b	Q1 noon	Q2 noon	Q3 noon	Q4 noon
+hi-Latn	QQQQ bbbb	1st quarter Madhyanh	2nd quarter Madhyanh	3rd quarter Madhyanh	4th quarter Madhyanh
+hi-Latn	QQQQQ bbbbb	1 n	2 n	3 n	4 n
+hi-Latn	qqq	Q1	Q2	Q3	Q4
+hi-Latn	qqqq	1st quarter	2nd quarter	3rd quarter	4th quarter
+hr	QQQ b	1kv podne	2kv podne	3kv podne	4kv podne
+hr	QQQQ bbbb	1. kvartal podne	2. kvartal podne	3. kvartal podne	4. kvartal podne
+hr	QQQQQ bbbbb	1. podne	2. podne	3. podne	4. podne
+hr	qqq	1. kv.	2. kv.	3. kv.	4. kv.
+hr	qqqq	1. kvartal	2. kvartal	3. kvartal	4. kvartal
+hr	qqqqq	1.	2.	3.	4.
+hr-BA	QQQ b	1. kv. podne	2. kv. podne	3. kv. podne	4. kv. podne
+hsb	QQQ b	kw1 pop.	kw2 pop.	kw3 pop.	kw4 pop.
+hsb	QQQQ bbbb	1. kwartal popołdnju	2. kwartal popołdnju	3. kwartal popołdnju	4. kwartal popołdnju
+hsb	QQQQQ bbbbb	1 pop.	2 pop.	3 pop.	4 pop.
+hsb	qqq	kw1	kw2	kw3	kw4
+hsb	qqqq	1. kwartal	2. kwartal	3. kwartal	4. kwartal
+hu	QQQ b	I. n.év dél	II. n.év dél	III. n.év dél	IV. n.év dél
+hu	QQQQ bbbb	I. negyedév dél	II. negyedév dél	III. negyedév dél	IV. negyedév dél
+hu	QQQQQ bbbbb	I. dél	II. dél	III. dél	IV. dél
+hu	qqq	1. n.év	2. n.év	3. n.év	4. n.év
+hu	qqqq	1. negyedév	2. negyedév	3. negyedév	4. negyedév
+hu	qqqqq	1.	2.	3.	4.
+hy	QQQ b	1-ին եռմս. կեսօր	2-րդ եռմս. կեսօր	3-րդ եռմս. կեսօր	4-րդ եռմս. կեսօր
+hy	QQQQ bbbb	1-ին եռամսյակ կեսօրին	2-րդ եռամսյակ կեսօրին	3-րդ եռամսյակ կեսօրին	4-րդ եռամսյակ կեսօրին
+hy	QQQQQ bbbbb	1 կօ․	2 կօ․	3 կօ․	4 կօ․
+hy	qqq	1-ին եռմս.	2-րդ եռմս.	3-րդ եռմս.	4-րդ եռմս.
+hy	qqqq	1-ին եռամսյակ	2-րդ եռամսյակ	3-րդ եռամսյակ	4-րդ եռամսյակ
+ia	QQQ b	T1 PM	T2 PM	T3 PM	T4 PM
+ia	QQQQ bbbb	1me trimestre PM	2nde trimestre PM	3tie trimestre PM	4te trimestre PM
+ia	qqq	T1	T2	T3	T4
+ia	qqqq	1me trimestre	2nde trimestre	3tie trimestre	4te trimestre
+id	QQQ b	K1 tengah hari	K2 tengah hari	K3 tengah hari	K4 tengah hari
+id	QQQQ bbbb	Kuartal ke-1 tengah hari	Kuartal ke-2 tengah hari	Kuartal ke-3 tengah hari	Kuartal ke-4 tengah hari
+id	QQQQQ bbbbb	1 tengah hari	2 tengah hari	3 tengah hari	4 tengah hari
+id	qqq	K1	K2	K3	K4
+id	qqqq	Kuartal ke-1	Kuartal ke-2	Kuartal ke-3	Kuartal ke-4
+ie	QQQ b	1-m trimestre p.m.	2-m trimestre p.m.	3-m trimestre p.m.	4-m trimestre p.m.
+ie	QQQQ bbbb	1-m trimestre pos midí	2-m trimestre pos midí	3-m trimestre pos midí	4-m trimestre pos midí
+ie	QQQQQ bbbbb	1 p.m.	2 p.m.	3 p.m.	4 p.m.
+ie	qqq	1-m trimestre	2-m trimestre	3-m trimestre	4-m trimestre
+ie	qqqq	1-m trimestre	2-m trimestre	3-m trimestre	4-m trimestre
+ig	QQQ b	Q1 N’abalị	Q2 N’abalị	Q3 N’abalị	Q4 N’abalị
+ig	QQQQ bbbb	Ọkara 1 N’abali	Ọkara 2 N’abali	Ọkara 3 N’abali	Ọkara 4 N’abali
+ig	QQQQQ bbbbb	1 N’abalị	2 N’abalị	3 N’abalị	4 N’abalị
+ig	qqqq	Ọkara 1	Ọkara 2	Ọkara 3	Ọkara 4
+ii	QQQ b	1ꄮꐰ ꁯꋒ	2ꄮꐰ ꁯꋒ	3ꄮꐰ ꁯꋒ	4ꄮꐰ ꁯꋒ
+ii	QQQQ bbbb	ꄮꐰꋍꂷꂶꌠ ꁯꋒ	ꄮꐰꑍꂷꂶꌠ ꁯꋒ	ꄮꐰꌕꂷꂶꌠ ꁯꋒ	ꄮꐰꇖꂷꂶꌠ ꁯꋒ
+ii	QQQQQ bbbbb	1 ꁯꋒ	2 ꁯꋒ	3 ꁯꋒ	4 ꁯꋒ
+ii	qqq	1	2	3	4
+ii	qqqq	ꄮꐰꋍꂷꂶꌠ	ꄮꐰꑍꂷꂶꌠ	ꄮꐰꌕꂷꂶꌠ	ꄮꐰꇖꂷꂶꌠ
+is	QQQ b	F1 hádegi	F2 hádegi	F3 hádegi	F4 hádegi
+is	QQQQ bbbb	1. fjórðungur hádegi	2. fjórðungur hádegi	3. fjórðungur hádegi	4. fjórðungur hádegi
+is	QQQQQ bbbbb	1 h.	2 h.	3 h.	4 h.
+is	qqq	F1	F2	F3	F4
+is	qqqq	1. fjórðungur	2. fjórðungur	3. fjórðungur	4. fjórðungur
+it	QQQ b	T1 mezzogiorno	T2 mezzogiorno	T3 mezzogiorno	T4 mezzogiorno
+it	QQQQ bbbb	1º trimestre mezzogiorno	2º trimestre mezzogiorno	3º trimestre mezzogiorno	4º trimestre mezzogiorno
+it	QQQQQ bbbbb	1 mezzogiorno	2 mezzogiorno	3 mezzogiorno	4 mezzogiorno
+it	qqq	T1	T2	T3	T4
+it	qqqq	1º trimestre	2º trimestre	3º trimestre	4º trimestre
+ja	QQQ b	Q1 正午	Q2 正午	Q3 正午	Q4 正午
+ja	QQQQ bbbb	第1四半期 正午	第2四半期 正午	第3四半期 正午	第4四半期 正午
+ja	QQQQQ bbbbb	1 正午	2 正午	3 正午	4 正午
+ja	qqqq	第1四半期	第2四半期	第3四半期	第4四半期
+jgo	QQQ b	Q1 ŋka mbɔ́t nji	Q2 ŋka mbɔ́t nji	Q3 ŋka mbɔ́t nji	Q4 ŋka mbɔ́t nji
+jgo	QQQQ bbbb	Q1 ŋka mbɔ́t nji	Q2 ŋka mbɔ́t nji	Q3 ŋka mbɔ́t nji	Q4 ŋka mbɔ́t nji
+jgo	QQQQQ bbbbb	1 ŋka mbɔ́t nji	2 ŋka mbɔ́t nji	3 ŋka mbɔ́t nji	4 ŋka mbɔ́t nji
+jmc	QQQ b	R1 kyiukonyi	R2 kyiukonyi	R3 kyiukonyi	R4 kyiukonyi
+jmc	QQQQ bbbb	Robo 1 kyiukonyi	Robo 2 kyiukonyi	Robo 3 kyiukonyi	Robo 4 kyiukonyi
+jmc	QQQQQ bbbbb	1 kyiukonyi	2 kyiukonyi	3 kyiukonyi	4 kyiukonyi
+jmc	qqq	R1	R2	R3	R4
+jmc	qqqq	Robo 1	Robo 2	Robo 3	Robo 4
+jv	QQQ b	TW1 PM	TW2 PM	TW3 PM	TW4 PM
+jv	QQQQ bbbb	triwulan kaping pisan PM	triwulan kaping loro PM	triwulan kaping telu PM	triwulan kaping papat PM
+jv	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+jv	qqq	TW1	TW2	TW3	TW4
+jv	qqqq	triwulan kaping pisan	triwulan kaping loro	triwulan kaping telu	triwulan kaping papat
+ka	QQQ b	I კვ. შუადღ.	II კვ. შუადღ.	III კვ. შუადღ.	IV კვ. შუადღ.
+ka	QQQQ bbbb	I კვარტალი შუადღეს	II კვარტალი შუადღეს	III კვარტალი შუადღეს	IV კვარტალი შუადღეს
+ka	QQQQQ bbbbb	1 შუადღ.	2 შუადღ.	3 შუადღ.	4 შუადღ.
+ka	qqq	I კვ.	II კვ.	III კვ.	IV კვ.
+ka	qqqq	I კვარტალი	II კვარტალი	III კვარტალი	IV კვარტალი
+kab	QQQ b	Kḍg1 n tmeddit	Kḍg2 n tmeddit	Kḍg3 n tmeddit	Kḍg4 n tmeddit
+kab	QQQQ bbbb	akraḍaggur amenzu n tmeddit	akraḍaggur wis-sin n tmeddit	akraḍaggur wis-kraḍ n tmeddit	akraḍaggur wis-kuẓ n tmeddit
+kab	QQQQQ bbbbb	1 n tmeddit	2 n tmeddit	3 n tmeddit	4 n tmeddit
+kab	qqq	Kḍg1	Kḍg2	Kḍg3	Kḍg4
+kab	qqqq	akraḍaggur amenzu	akraḍaggur wis-sin	akraḍaggur wis-kraḍ	akraḍaggur wis-kuẓ
+kam	QQQ b	L1 Ĩyawĩoo	L2 Ĩyawĩoo	L3 Ĩyawĩoo	L4 Ĩyawĩoo
+kam	QQQQ bbbb	Lovo ya mbee Ĩyawĩoo	Lovo ya kelĩ Ĩyawĩoo	Lovo ya katatũ Ĩyawĩoo	Lovo ya kana Ĩyawĩoo
+kam	QQQQQ bbbbb	1 Ĩyawĩoo	2 Ĩyawĩoo	3 Ĩyawĩoo	4 Ĩyawĩoo
+kam	qqq	L1	L2	L3	L4
+kam	qqqq	Lovo ya mbee	Lovo ya kelĩ	Lovo ya katatũ	Lovo ya kana
+kde	QQQ b	L1 Chilo	L2 Chilo	L3 Chilo	L4 Chilo
+kde	QQQQ bbbb	Lobo 1 Chilo	Lobo 2 Chilo	Lobo 3 Chilo	Lobo 4 Chilo
+kde	QQQQQ bbbbb	1 Chilo	2 Chilo	3 Chilo	4 Chilo
+kde	qqq	L1	L2	L3	L4
+kde	qqqq	Lobo 1	Lobo 2	Lobo 3	Lobo 4
+kea	QQQ b	T1 pm	T2 pm	T3 pm	T4 pm
+kea	QQQQ bbbb	1º trimestri pm	2º trimestri pm	3º trimestri pm	4º trimestri pm
+kea	QQQQQ bbbbb	1 pm	2 pm	3 pm	4 pm
+kea	qqq	T1	T2	T3	T4
+kea	qqqq	1º trimestri	2º trimestri	3º trimestri	4º trimestri
+kgp	QQQ b	T1 kurã-kuju	T2 kurã-kuju	T3 kurã-kuju	T4 kurã-kuju
+kgp	QQQQ bbbb	1ⁿ kysã-tẽgtũ kurã-kuju	2ᵍᵉ kysã-tẽgtũ kurã-kuju	3ⁿʰ kysã-tẽgtũ kurã-kuju	4ⁿ kysã-tẽgtũ kurã-kuju
+kgp	QQQQQ bbbbb	1 kurã-kuju	2 kurã-kuju	3 kurã-kuju	4 kurã-kuju
+kgp	qqq	T1	T2	T3	T4
+kgp	qqqq	1ⁿ kysã-tẽgtũ	2ᵍᵉ kysã-tẽgtũ	3ⁿʰ kysã-tẽgtũ	4ⁿ kysã-tẽgtũ
+khq	QQQ b	A1 Aluula	A2 Aluula	A3 Aluula	A4 Aluula
+khq	QQQQ bbbb	Arrubu 1 Aluula	Arrubu 2 Aluula	Arrubu 3 Aluula	Arrubu 4 Aluula
+khq	QQQQQ bbbbb	1 Aluula	2 Aluula	3 Aluula	4 Aluula
+khq	qqq	A1	A2	A3	A4
+khq	qqqq	Arrubu 1	Arrubu 2	Arrubu 3	Arrubu 4
+ki	QQQ b	R1 Hwaĩ-inĩ	R2 Hwaĩ-inĩ	R3 Hwaĩ-inĩ	R4 Hwaĩ-inĩ
+ki	QQQQ bbbb	Robo ya mbere Hwaĩ-inĩ	Robo ya kerĩ Hwaĩ-inĩ	Robo ya gatatũ Hwaĩ-inĩ	Robo ya kana Hwaĩ-inĩ
+ki	QQQQQ bbbbb	1 Hwaĩ-inĩ	2 Hwaĩ-inĩ	3 Hwaĩ-inĩ	4 Hwaĩ-inĩ
+ki	qqq	R1	R2	R3	R4
+ki	qqqq	Robo ya mbere	Robo ya kerĩ	Robo ya gatatũ	Robo ya kana
+kk	QQQ b	І тқс. түскі	ІІ тқс. түскі	ІІІ тқс. түскі	IV тқс. түскі
+kk	QQQQ bbbb	І тоқсан түскі	ІІ тоқсан түскі	ІІІ тоқсан түскі	IV тоқсан түскі
+kk	QQQQQ bbbbb	I түскі	II түскі	III түскі	IV түскі
+kk	qqq	І тқс.	ІІ тқс.	ІІІ тқс.	IV тқс.
+kk	qqqq	І тоқсан	ІІ тоқсан	ІІІ тоқсан	IV тоқсан
+kk	qqqqq	I	II	III	IV
+kk-Arab	QQQ b	1-توقسان تۇسكى	2-توقسان تۇسكى	3-توقسان تۇسكى	4-توقسان تۇسكى
+kk-Arab	QQQQ bbbb	ءبىرىنشى توقسان تۇسكى	ەكىنشى توقسان تۇسكى	ءۇشىنشى توقسان تۇسكى	ءتورتىنشى توقسان تۇسكى
+kk-Arab	QQQQQ bbbbb	1 تۇسكى	2 تۇسكى	3 تۇسكى	4 تۇسكى
+kk-Arab	qqq	1-توقسان	2-توقسان	3-توقسان	4-توقسان
+kk-Arab	qqqq	ءبىرىنشى توقسان	ەكىنشى توقسان	ءۇشىنشى توقسان	ءتورتىنشى توقسان
+kk-Arab	qqqqq	1	2	3	4
+kln	QQQ b	R1 koosk	R2 koosk	R3 koosk	R4 koosk
+kln	QQQQ bbbb	Robo netai kooskoliny	Robo nebo aeng’ kooskoliny	Robo nebo somok kooskoliny	Robo nebo ang’wan kooskoliny
+kln	QQQQQ bbbbb	1 koosk	2 koosk	3 koosk	4 koosk
+kln	qqq	R1	R2	R3	R4
+kln	qqqq	Robo netai	Robo nebo aeng’	Robo nebo somok	Robo nebo ang’wan
+km	QQQ b	ត្រីមាសទី 1 ថ្ងៃត្រង់	ត្រីមាសទី 2 ថ្ងៃត្រង់	ត្រីមាសទី 3 ថ្ងៃត្រង់	ត្រីមាសទី 4 ថ្ងៃត្រង់
+km	QQQQ bbbb	ត្រីមាសទី 1 ថ្ងៃត្រង់	ត្រីមាសទី 2 ថ្ងៃត្រង់	ត្រីមាសទី 3 ថ្ងៃត្រង់	ត្រីមាសទី 4 ថ្ងៃត្រង់
+km	QQQQQ bbbbb	1 ថ្ងៃត្រង់	2 ថ្ងៃត្រង់	3 ថ្ងៃត្រង់	4 ថ្ងៃត្រង់
+km	qqq	ត្រីមាសទី 1	ត្រីមាសទី 2	ត្រីមាសទី 3	ត្រីមាសទី 4
+km	qqqq	ត្រីមាសទី 1	ត្រីមាសទី 2	ត្រីមាសទី 3	ត្រីមាសទី 4
+kn	QQQ b	ತ್ರೈ 1 PM	ತ್ರೈ 2 PM	ತ್ರೈ 3 PM	ತ್ರೈ 4 PM
+kn	QQQQ bbbb	1ನೇ ತ್ರೈಮಾಸಿಕ PM	2ನೇ ತ್ರೈಮಾಸಿಕ PM	3ನೇ ತ್ರೈಮಾಸಿಕ PM	4ನೇ ತ್ರೈಮಾಸಿಕ PM
+kn	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+kn	qqq	ತ್ರೈ 1	ತ್ರೈ 2	ತ್ರೈ 3	ತ್ರೈ 4
+kn	qqqq	1ನೇ ತ್ರೈಮಾಸಿಕ	2ನೇ ತ್ರೈಮಾಸಿಕ	3ನೇ ತ್ರೈಮಾಸಿಕ	4ನೇ ತ್ರೈಮಾಸಿಕ
+ko	QQQ b	1분기 정오	2분기 정오	3분기 정오	4분기 정오
+ko	QQQQ bbbb	제 1/4분기 정오	제 2/4분기 정오	제 3/4분기 정오	제 4/4분기 정오
+ko	QQQQQ bbbbb	1 정오	2 정오	3 정오	4 정오
+ko	qqq	1분기	2분기	3분기	4분기
+ko	qqqq	제 1/4분기	제 2/4분기	제 3/4분기	제 4/4분기
+kok	QQQQ bbbb	1लें त्रैमासीक सांजे	2रें त्रैमासीक सांजे	3रें त्रैमासीक सांजे	4थें त्रैमासीक सांजे
+kok	qqq	तिम्ह1	तिम्ह2	तिम्ह3	तिम्ह4
+kok	qqqq	1लें त्रैमासीक	2रें त्रैमासीक	3रें त्रैमासीक	4थें त्रैमासीक
+kok-Latn	QQQ b	Timh1 PM	Timh2 PM	Timh3 PM	Timh4 PM
+kok-Latn	QQQQ bbbb	1lem timhoinallem sanje	2rem timhoinallem sanje	3rem timhoinallem sanje	4them timhoinallem sanje
+kok-Latn	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+kok-Latn	qqq	Timh1	Timh2	Timh3	Timh4
+kok-Latn	qqqq	1lem timhoinallem	2rem timhoinallem	3rem timhoinallem	4them timhoinallem
+ks	QQQ b	کیو 1 PM	کیو 2 PM	کیو 3 PM	کیو 4 PM
+ks	QQQQ bbbb	گۄڑنیُک ژۄباگ پی ایم	دۆیِم ژۄباگ پی ایم	تریِم ژۄباگ پی ایم	ژوٗرِم ژۄباگ پی ایم
+ks	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+ks	qqq	کیو 1	کیو 2	کیو 3	کیو 4
+ks	qqqq	گۄڑنیُک ژۄباگ	دۆیِم ژۄباگ	تریِم ژۄباگ	ژوٗرِم ژۄباگ
+ks-Deva	QQQ b	Q1 PM	Q2 PM	Q3 PM	Q4 PM
+ks-Deva	QQQQ bbbb	1st सह माह पी एम	2nd सह माह पी एम	3rd सह माह पी एम	4th सह माह पी एम
+ks-Deva	QQQQQ bbbbb	1 PM	2 PM	3 PM	4 PM
+ks-Deva	qqq	Q1	Q2	Q3	Q4
+ks-Deva	qqqq	1st सह माह	2nd सह माह	3rd सह माह	4th सह माह
+ksb	QQQ b	L1 nyiaghuo	L2 nyiaghuo	L3 nyiaghuo	L4 nyiaghuo
+ksb	QQQQ bbbb	Lobo ya bosi nyiaghuo	Lobo ya mbii nyiaghuo	Lobo ya nnd’atu nyiaghuo	Lobo ya nne nyiaghuo
+ksb	QQQQQ bbbbb	1 nyiaghuo	2 nyiaghuo	3 nyiaghuo	4 nyiaghuo
+ksb	qqq	L1	L2	L3	L4
+ksb	qqqq	Lobo ya bosi	Lobo ya mbii	Lobo ya nnd’atu	Lobo ya nne
+ksf	QQQ b	i1 cɛɛ́nko	i2 cɛɛ́nko	i3 cɛɛ́nko	i4 cɛɛ́nko
+ksf	QQQQ bbbb	id́ɛ́n kǝbǝk kǝ ntɔ́ntɔ́ cɛɛ́nko	idɛ́n kǝbǝk kǝ kǝbɛ́ɛ cɛɛ́nko	idɛ́n kǝbǝk kǝ kǝráá cɛɛ́nko	idɛ́n kǝbǝk kǝ kǝnin cɛɛ́nko
+ksf	QQQQQ bbbbb	1 cɛɛ́nko	2 cɛɛ́nko	3 cɛɛ́nko	4 cɛɛ́nko
+ksf	qqq	i1	i2	i3	i4
+ksf	qqqq	id́ɛ́n kǝbǝk kǝ ntɔ́ntɔ́	idɛ́n kǝbǝk kǝ kǝbɛ́ɛ	idɛ́n kǝbǝk kǝ kǝráá	idɛ́n kǝbǝk kǝ kǝnin
+ksh	QQQ b	1.Q. n.M.	2.Q. n.M.	3.Q. n.M.	4.Q. n.M.
+ksh	QQQQ bbbb	1. Quattahl Uhr nommendaachs	2. Quattahl Uhr nommendaachs	3. Quattahl Uhr nommendaachs	4. Quattahl Uhr nommendaachs
+ksh	QQQQQ bbbbb	1 n.M.	2 n.M.	3 n.M.	4 n.M.
+ksh	qqq	1.Q.	2.Q.	3.Q.	4.Q.
+ksh	qqqq	1. Quattahl	2. Quattahl	3. Quattahl	4. Quattahl
+ksh	qqqqq	1Q	2Q	3Q	4Q
+ku	QQQ b	Ç1 PN	Ç2 PN	Ç3 PN	Ç4 PN
+ku	QQQQ bbbb	çaryeka 1ê PN	çaryeka 2an PN	çaryeka 3an PN	çaryeka 4an PN
+ku	QQQQQ bbbbb	1 pn	2 pn	3 pn	4 pn
+ku	qqq	Ç1	Ç2	Ç3	Ç4
+ku	qqqq	çaryeka 1ê	çaryeka 2an	çaryeka 3an	çaryeka 4an
+kw	QQQ b	Q1 p.m.	Q2 p.m.	Q3 p.m.	Q4 p.m.
+kw	QQQQ bbbb	Q1 p.m.	Q2 p.m.	Q3 p.m.	Q4 p.m.
+kw	QQQQQ bbbbb	1 p.m.	2 p.m.	3 p.m.	4 p.m.
+kxv	QQQ b	Q1 pm	Q2 pm	Q3 pm	Q4 pm
+kxv	QQQQ bbbb	1sṭ kuarṭr pm	2nḍ kuarṭr pm	3rḍ kuarṭr pm	4th kuarṭr pm
+kxv	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+kxv	qqqq	1sṭ kuarṭr	2nḍ kuarṭr	3rḍ kuarṭr	4th kuarṭr
+kxv-Deva	QQQ b	क १ पी एम	क २ पी एम	क ३ पी एम	क ४ पी एम
+kxv-Deva	QQQQ bbbb	१स्ट क्वाटर पी एम	२ क्वाटर पी एम	३र्ड क्वाटर पी एम	४थ क्वाटर पी एम
+kxv-Deva	QQQQQ bbbbb	1 पी एम	2 पी एम	3 पी एम	4 पी एम
+kxv-Deva	qqq	क १	क २	क ३	क ४
+kxv-Deva	qqqq	१स्ट क्वाटर	२ क्वाटर	३र्ड क्वाटर	४थ क्वाटर
+kxv-Orya	QQQ b	କ ୧ ପି ଏମ	କ ୨ ପି ଏମ	କ ୩ ପି ଏମ	କ ୪ ପି ଏମ
+kxv-Orya	QQQQ bbbb	୧ମ କ୍ୱାଟର ପି ଏମ	୨ୟ କ୍ୱାଟର ପି ଏମ	୩ୟ କ୍ୱାଟର ପି ଏମ	୪ର୍ଥ କ୍ୱାଟର ପି ଏମ
+kxv-Orya	QQQQQ bbbbb	1 ପି	2 ପି	3 ପି	4 ପି
+kxv-Orya	qqq	କ ୧	କ ୨	କ ୩	କ ୪
+kxv-Orya	qqqq	୧ମ କ୍ୱାଟର	୨ୟ କ୍ୱାଟର	୩ୟ କ୍ୱାଟର	୪ର୍ଥ କ୍ୱାଟର
+kxv-Telu	QQQ b	త్రై౧ పి ఎమ్	త్రై౨ పి ఎమ్	త్రై౩ పి ఎమ్	త్రై౪ పి ఎమ్
+kxv-Telu	QQQQ bbbb	౧వ త్రైమాసికం పి ఎమ్	౨వ త్రైమాసికర పి ఎమ్	౩వ త్రైమాసికర పి ఎమ్	౪వ త్రైమాసికర పి ఎమ్
+kxv-Telu	QQQQQ bbbbb	1 పి	2 పి	3 పి	4 పి
+kxv-Telu	qqq	త్రై౧	త్రై౨	త్రై౩	త్రై౪
+kxv-Telu	qqqq	౧వ త్రైమాసికం	౨వ త్రైమాసికర	౩వ త్రైమాసికర	౪వ త్రైమాసికర
+ky	QQQ b	1-чей. чак түш	2-чей. чак түш	3-чей. чак түш	4-чей. чак түш
+ky	QQQQ bbbb	1-чейрек чак түш	2-чейрек чак түш	3-чейрек чак түш	4-чейрек чак түш
+ky	QQQQQ bbbbb	1 чт	2 чт	3 чт	4 чт
+ky	qqq	1-ч.	2-ч.	3-ч.	4-ч.
+ky	qqqq	1-чейрек	2-чейрек	3-чейрек	4-чейрек
+lag	QQQ b	Ncho 1 MUU	Ncho 2 MUU	Ncho 3 MUU	Ncho 4 MUU
+lag	QQQQ bbbb	Ncholo ya 1 MUU	Ncholo ya 2 MUU	Ncholo ya 3 MUU	Ncholo ya 4 MUU
+lag	QQQQQ bbbbb	1 MUU	2 MUU	3 MUU	4 MUU
+lag	qqq	Ncho 1	Ncho 2	Ncho 3	Ncho 4
+lag	qqqq	Ncholo ya 1	Ncholo ya 2	Ncholo ya 3	Ncholo ya 4
+lb	QQQ b	Q1 nomëttes	Q2 nomëttes	Q3 nomëttes	Q4 nomëttes
+lb	QQQQ bbbb	1. Quartal nomëttes	2. Quartal nomëttes	3. Quartal nomëttes	4. Quartal nomëttes
+lb	QQQQQ bbbbb	1 nomë.	2 nomë.	3 nomë.	4 nomë.
+lb	qqqq	1. Quartal	2. Quartal	3. Quartal	4. Quartal
+lg	QQQ b	Kya1 PM	Kya2 PM	Kya3 PM	Kya4 PM
+lg	QQQQ bbbb	Kyakuna 1 PM	Kyakuna 2 PM	Kyakuna 3 PM	Kyakuna 4 PM
+lg	qqq	Kya1	Kya2	Kya3	Kya4
+lg	qqqq	Kyakuna 1	Kyakuna 2	Kyakuna 3	Kyakuna 4
+lij	QQQ b	Q1 mëzogiorno	Q2 mëzogiorno	Q3 mëzogiorno	Q4 mëzogiorno
+lij	QQQQ bbbb	1º quadrimestre mëzogiorno	2º quadrimestre mëzogiorno	3º quadrimestre mëzogiorno	4º quadrimestre mëzogiorno
+lij	QQQQQ bbbbb	1 mëzogiorno	2 mëzogiorno	3 mëzogiorno	4 mëzogiorno
+lij	qqqq	1º quadrimestre	2º quadrimestre	3º quadrimestre	4º quadrimestre
+lmo	QQQQ bbbb	Q1 de sira	Q2 de sira	Q3 de sira	Q4 de sira
+ln	QQQ b	SM1 mpókwa	SM2 mpókwa	SM3 mpókwa	SM4 mpókwa
+ln	QQQQ bbbb	sánzá mísáto ya yambo mpókwa	sánzá mísáto ya míbalé mpókwa	sánzá mísáto ya mísáto mpókwa	sánzá mísáto ya mínei mpókwa
+ln	QQQQQ bbbbb	1 mpókwa	2 mpókwa	3 mpókwa	4 mpókwa
+ln	qqq	SM1	SM2	SM3	SM4
+ln	qqqq	sánzá mísáto ya yambo	sánzá mísáto ya míbalé	sánzá mísáto ya mísáto	sánzá mísáto ya mínei
+lo	QQQ b	ຕມ1 ຕອນທ່ຽງ	ຕມ2 ຕອນທ່ຽງ	ຕມ3 ຕອນທ່ຽງ	ຕມ4 ຕອນທ່ຽງ
+lo	QQQQ bbbb	ໄຕຣມາດ 1 ຕອນທ່ຽງ	ໄຕຣມາດ 2 ຕອນທ່ຽງ	ໄຕຣມາດ 3 ຕອນທ່ຽງ	ໄຕຣມາດ 4 ຕອນທ່ຽງ
+lo	QQQQQ bbbbb	1 ຕອນທ່ຽງ	2 ຕອນທ່ຽງ	3 ຕອນທ່ຽງ	4 ຕອນທ່ຽງ
+lo	qqq	ຕ1	ຕ2	ຕ3	ຕ4
+lo	qqqq	ໄຕຣມາດ 1	ໄຕຣມາດ 2	ໄຕຣມາດ 3	ໄຕຣມາດ 4
+lrc	qqq	چارأک أڤأل	Q2	Q3	Q4
+lrc	qqqq	چارأک أڤأل	چارأک دویوم	چارأک سئیوم	چارأک چاروم
+lt	QQQ b	I k. perpiet	II k. perpiet	III k. perpiet	IV k. perpiet
+lt	QQQQ bbbb	I ketvirtis perpiet	II ketvirtis perpiet	III ketvirtis perpiet	IV ketvirtis perpiet
+lt	QQQQQ bbbbb	1 perpiet	2 perpiet	3 perpiet	4 perpiet
+lt	qqq	I ketv.	II ketv.	III ketv.	IV ketv.
+lt	qqqq	I ketvirtis	II ketvirtis	III ketvirtis	IV ketvirtis
+lu	QQQ b	M1 Dilolo	M2 Dilolo	M3 Dilolo	M4 Dilolo
+lu	QQQQ bbbb	Mueji 1 Dilolo	Mueji 2 Dilolo	Mueji 3 Dilolo	Mueji 4 Dilolo
+lu	QQQQQ bbbbb	1 Dilolo	2 Dilolo	3 Dilolo	4 Dilolo
+lu	qqq	M1	M2	M3	M4
+lu	qqqq	Mueji 1	Mueji 2	Mueji 3	Mueji 4
+luo	QQQ b	NMN1 OT	NMN2 OT	NMN3 OT	NMN4 OT
+luo	QQQQ bbbb	nus mar nus 1 OT	nus mar nus 2 OT	nus mar nus 3 OT	nus mar nus 4 OT
+luo	QQQQQ bbbbb	1 OT	2 OT	3 OT	4 OT
+luo	qqq	NMN1	NMN2	NMN3	NMN4
+luo	qqqq	nus mar nus 1	nus mar nus 2	nus mar nus 3	nus mar nus 4
+luy	QQQ b	Q1 p.m.	Q2 p.m.	Q3 p.m.	Q4 p.m.
+luy	QQQQ bbbb	Robo ya Kala p.m.	Robo ya Kaviri p.m.	Robo ya Kavaga p.m.	Robo ya Kanne p.m.
+luy	QQQQQ bbbbb	1 p.m.	2 p.m.	3 p.m.	4 p.m.
+luy	qqqq	Robo ya Kala	Robo ya Kaviri	Robo ya Kavaga	Robo ya Kanne
+lv	QQQ b	1. cet. pusd.	2. cet. pusd.	3. cet. pusd.	4. cet. pusd.
+lv	QQQQ bbbb	1. ceturksnis pusdienlaikā	2. ceturksnis pusdienlaikā	3. ceturksnis pusdienlaikā	4. ceturksnis pusdienlaikā
+lv	QQQQQ bbbbb	1. pusd.	2. pusd.	3. pusd.	4. pusd.
+lv	qqq	1. cet.	2. cet.	3. cet.	4. cet.
+lv	qqqq	1. ceturksnis	2. ceturksnis	3. ceturksnis	4. ceturksnis
+lv	qqqqq	1.	2.	3.	4.
+mai	QQQ b	ति1 सांझ	ति2 सांझ	ति3 सांझ	ति4 सांझ
+mai	QQQQ bbbb	पहिल तिमाही सांझ	दोसर तिमाही सांझ	तेसर तिमाही सांझ	चारिम तिमाही सांझ
+mai	QQQQQ bbbbb	1 सांझ	2 सांझ	3 सांझ	4 सांझ
+mai	qqq	ति1	ति2	ति3	ति4
+mai	qqqq	पहिल तिमाही	दोसर तिमाही	तेसर तिमाही	चारिम तिमाही
+mas	QQQ b	E1 Ɛndámâ	E2 Ɛndámâ	E3 Ɛndámâ	E4 Ɛndámâ
+mas	QQQQ bbbb	Erobo 1 Ɛndámâ	Erobo 2 Ɛndámâ	Erobo 3 Ɛndámâ	Erobo 4 Ɛndámâ
+mas	QQQQQ bbbbb	1 Ɛndámâ	2 Ɛndámâ	3 Ɛndámâ	4 Ɛndámâ
+mas	qqq	E1	E2	E3	E4
+mas	qqqq	Erobo 1	Erobo 2	Erobo 3	Erobo 4
+mer	QQQ b	Ĩmwe kĩrĩ inya ŨG	Ijĩrĩ kĩrĩ inya ŨG	Ithatũ kĩrĩ inya ŨG	Inya kĩrĩ inya ŨG
+mer	QQQQ bbbb	Ĩmwe kĩrĩ inya ŨG	Ijĩrĩ kĩrĩ inya ŨG	Ithatũ kĩrĩ inya ŨG	Inya kĩrĩ inya ŨG
+mer	QQQQQ bbbbb	1 ŨG	2 ŨG	3 ŨG	4 ŨG
+mer	qqq	Ĩmwe kĩrĩ inya	Ijĩrĩ kĩrĩ inya	Ithatũ kĩrĩ inya	Inya kĩrĩ inya
+mer	qqqq	Ĩmwe kĩrĩ inya	Ijĩrĩ kĩrĩ inya	Ithatũ kĩrĩ inya	Inya kĩrĩ inya
+mfe	QQQ b	T1 PM	T2 PM	T3 PM	T4 PM
+mfe	QQQQ bbbb	1e trimes PM	2em trimes PM	3em trimes PM	4em trimes PM
+mfe	qqq	T1	T2	T3	T4
+mfe	qqqq	1e trimes	2em trimes	3em trimes	4em trimes
+mg	QQQ b	T1 PM	T2 PM	T3 PM	T4 PM
+mg	QQQQ bbbb	Telovolana voalohany PM	Telovolana faharoa PM	Telovolana fahatelo PM	Telovolana fahefatra PM
+mg	qqq	T1	T2	T3	T4
+mg	qqqq	Telovolana voalohany	Telovolana faharoa	Telovolana fahatelo	Telovolana fahefatra
+mgh	QQQ b	Q1 mchochil’l	Q2 mchochil’l	Q3 mchochil’l	Q4 mchochil’l
+mgh	QQQQ bbbb	Q1 mchochil’l	Q2 mchochil’l	Q3 mchochil’l	Q4 mchochil’l
+mgh	QQQQQ bbbbb	1 mchochil’l	2 mchochil’l	3 mchochil’l	4 mchochil’l
+mi	QQQ b	HW1 PM	HW2 PM	HW3 PM	HW4 PM
+mi	QQQQ bbbb	Hauwhā tuatahi PM	Hauwhā tuarua PM	Hauwhā tuatoru PM	Hauwhā tuawhā PM
+mi	qqq	HW1	HW2	HW3	HW4
+mi	qqqq	Hauwhā tuatahi	Hauwhā tuarua	Hauwhā tuatoru	Hauwhā tuawhā
+mk	QQQ b	јан. – мар. напладне	апр. – јун. напладне	јул. – сеп. напладне	окт. – дек. напладне
+mk	QQQQ bbbb	прво тримесечје напладне	второ тримесечје напладне	трето тримесечје напладне	четврто тримесечје напладне
+mk	QQQQQ bbbbb	1 напл.	2 напл.	3 напл.	4 напл.
+mk	qqq	јан. – мар.	апр. – јун.	јул. – сеп.	окт. – дек.
+mk	qqqq	прво тримесечје	второ тримесечје	трето тримесечје	четврто тримесечје
+ml	QQQ b	ഒന്നാം പാദം ഉച്ച	രണ്ടാം പാദം ഉച്ച	മൂന്നാം പാദം ഉച്ച	നാലാം പാദം ഉച്ച
+ml	QQQQ bbbb	ഒന്നാം പാദം ഉച്ച	രണ്ടാം പാദം ഉച്ച	മൂന്നാം പാദം ഉച്ച	നാലാം പാദം ഉച്ച
+ml	QQQQQ bbbbb	1 ഉച്ച	2 ഉച്ച	3 ഉച്ച	4 ഉച്ച
+ml	qqq	ഒന്നാം പാദം	രണ്ടാം പാദം	മൂന്നാം പാദം	നാലാം പാദം
+ml	qqqq	ഒന്നാം പാദം	രണ്ടാം പാദം	മൂന്നാം പാദം	നാലാം പാദം
+mn	QQQ b	I улирал үд дунд	II улирал үд дунд	III улирал үд дунд	IV улирал үд дунд
+mn	QQQQ bbbb	1-р улирал үд дунд	2-р улирал үд дунд	3-р улирал үд дунд	4-р улирал үд дунд
+mn	QQQQQ bbbbb	I үд дунд	II үд дунд	III үд дунд	IV үд дунд
+mn	qqq	I улирал	II улирал	III улирал	IV улирал
+mn	qqqq	1-р улирал	2-р улирал	3-р улирал	4-р улирал
+mn	qqqqq	I	II	III	IV
+mni	QQQ b	অহানবা মসুং PM	অনীশুবা মসুং PM	অহুমশুবা মসুং PM	মরীশুবা মসুং PM
+mni	QQQQ bbbb	অহানবা মসুং পি এম	অনীশুবা মসুং পি এম	অহুমশুবা মসুং পি এম	মরীশুবা মসুং পি এম
+mni	qqq	অহানবা মসুং	অনীশুবা মসুং	অহুমশুবা মসুং	মরীশুবা মসুং
+mni	qqqq	অহানবা মসুং	অনীশুবা মসুং	অহুমশুবা মসুং	মরীশুবা মসুং
+mr	QQQ b	ति१ मध्यान्ह	ति२ मध्यान्ह	ति३ मध्यान्ह	ति४ मध्यान्ह
+mr	QQQQ bbbb	प्रथम तिमाही मध्यान्ह	द्वितीय तिमाही मध्यान्ह	तृतीय तिमाही मध्यान्ह	चतुर्थ तिमाही मध्यान्ह
+mr	QQQQQ bbbbb	१ दु	२ दु	३ दु	४ दु
+mr	qqq	ति१	ति२	ति३	ति४
+mr	qqqq	प्रथम तिमाही	द्वितीय तिमाही	तृतीय तिमाही	चतुर्थ तिमाही
+mr	qqqqq	१	२	३	४
+ms	QQQ b	S1 PTG	S2 PTG	S3 PTG	S4 PTG
+ms	QQQQ bbbb	Suku pertama PTG	Suku Ke-2 PTG	Suku Ke-3 PTG	Suku Ke-4 PTG
+ms	QQQQQ bbbbb	1 PTG	2 PTG	3 PTG	4 PTG
+ms	qqq	S1	S2	S3	S4
+ms	qqqq	Suku pertama	Suku Ke-2	Suku Ke-3	Suku Ke-4
+mt	QQQ b	K1 PM	K2 PM	K3 PM	K4 PM
+mt	QQQQ bbbb	1el kwart PM	2ni kwart PM	3et kwart PM	4ba’ kwart PM
+mt	QQQQQ bbbbb	1 pm	2 pm	3 pm	4 pm
+mt	qqq	K1	K2	K3	K4
+mt	qqqq	1el kwart	2ni kwart	3et kwart	4ba’ kwart
+mua	QQQ b	F1 lilli	F2 lilli	F3 lilli	F4 lilli
+mua	QQQQ bbbb	Tai fĩi sai ma tǝn kee zah lilli	Tai fĩi sai zah lǝn gwa ma kee lilli	Tai fĩi sai zah lǝn sai ma kee lilli	Tai fĩi sai ma coo kee zah ‘na lilli
+mua	QQQQQ bbbbb	1 lilli	2 lilli	3 lilli	4 lilli
+mua	qqq	F1	F2	F3	F4
+mua	qqqq	Tai fĩi sai ma tǝn kee zah	Tai fĩi sai zah lǝn gwa ma kee	Tai fĩi sai zah lǝn sai ma kee	Tai fĩi sai ma coo kee zah ‘na
+my	QQQ b	Q1 မွန်းတည့်	Q2 မွန်းတည့်	Q3 မွန်းတည့်	Q4 မွန်းတည့်
+my	QQQQ bbbb	ပထမ သုံးလပတ် မွန်းတည့်	ဒုတိယ သုံးလပတ် မွန်းတည့်	တတိယ သုံးလပတ် မွန်းတည့်	စတုတ္ထ သုံးလပတ် မွန်းတည့်
+my	QQQQQ bbbbb	ပ မွန်းတည့်	ဒု မွန်းတည့်	တ မွန်းတည့်	စ မွန်းတည့်
+my	qqqq	ပထမ သုံးလပတ်	ဒုတိယ သုံးလပတ်	တတိယ သုံးလပတ်	စတုတ္ထ သုံးလပတ်
+my	qqqqq	ပ	ဒု	တ	စ
+naq	QQQ b	KW1 ǃuias	KW2 ǃuias	KW3 ǃuias	KW4 ǃuias
+naq	QQQQ bbbb	1ro kwartals ǃuias	2ǁî kwartals ǃuias	3ǁî kwartals ǃuias	4ǁî kwartals ǃuias
+naq	QQQQQ bbbbb	1 ǃuias	2 ǃuias	3 ǃuias	4 ǃuias
+naq	qqq	KW1	KW2	KW3	KW4
+naq	qqqq	1ro kwartals	2ǁî kwartals	3ǁî kwartals	4ǁî kwartals
+nb	QQQ b	K1 p.m.	K2 p.m.	K3 p.m.	K4 p.m.
+nb	QQQQ bbbb	1. kvartal p.m.	2. kvartal p.m.	3. kvartal p.m.	4. kvartal p.m.
+nb	QQQQQ bbbbb	1. p	2. p	3. p	4. p
+nb	qqq	K1	K2	K3	K4
+nb	qqqq	1. kvartal	2. kvartal	3. kvartal	4. kvartal
+nb	qqqqq	1.	2.	3.	4.
+nd	QQQ b	K1 PM	K2 PM	K3 PM	K4 PM
+nd	QQQQ bbbb	Kota 1 PM	Kota 2 PM	Kota 3 PM	Kota 4 PM
+nd	qqq	K1	K2	K3	K4
+nd	qqqq	Kota 1	Kota 2	Kota 3	Kota 4
+ne	QQQ b	पहिलो त्रैमासिक मध्यान्ह	दोस्रो त्रैमासिक मध्यान्ह	तेस्रो त्रैमासिक मध्यान्ह	चौथो त्रैमासिक मध्यान्ह
+ne	QQQQ bbbb	पहिलो त्रैमासिक मध्यान्ह	दोस्रो त्रैमासिक मध्यान्ह	तेस्रो त्रैमासिक मध्यान्ह	चौथो त्रैमासिक मध्यान्ह
+ne	QQQQQ bbbbb	१ मध्यान्ह	२ मध्यान्ह	३ मध्यान्ह	४ मध्यान्ह
+ne	qqq	पहिलो त्रैमासिक	दोस्रो त्रैमासिक	तेस्रो त्रैमासिक	चौथो त्रैमासिक
+ne	qqqq	प्रथम त्रैमासिक	द्वितीय त्रैमासिक	तृतीय त्रैमासिक	चतुर्थ त्रैमासिक
+ne	qqqqq	१	२	३	४
+nl	QQQ b	K1 p.m.	K2 p.m.	K3 p.m.	K4 p.m.
+nl	QQQQ bbbb	1e kwartaal p.m.	2e kwartaal p.m.	3e kwartaal p.m.	4e kwartaal p.m.
+nl	QQQQQ bbbbb	1 p.m.	2 p.m.	3 p.m.	4 p.m.
+nl	qqq	K1	K2	K3	K4
+nl	qqqq	1e kwartaal	2e kwartaal	3e kwartaal	4e kwartaal
+nmg	QQQ b	T1 kugú	T2 kugú	T3 kugú	T4 kugú
+nmg	QQQQ bbbb	Tindɛ nvúr kugú	Tindɛ ńmba kugú	Tindɛ ńlal kugú	Tindɛ ńna kugú
+nmg	QQQQQ bbbbb	1 kugú	2 kugú	3 kugú	4 kugú
+nmg	qqq	T1	T2	T3	T4
+nmg	qqqq	Tindɛ nvúr	Tindɛ ńmba	Tindɛ ńlal	Tindɛ ńna
+nn	QQQ b	K1 e.m.	K2 e.m.	K3 e.m.	K4 e.m.
+nn	QQQQ bbbb	1. kvartal e.m.	2. kvartal e.m.	3. kvartal e.m.	4. kvartal e.m.
+nn	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+nn	qqq	K1	K2	K3	K4
+nn	qqqq	1. kvartal	2. kvartal	3. kvartal	4. kvartal
+nnh	QQQ b	Q1 ncwònzém	Q2 ncwònzém	Q3 ncwònzém	Q4 ncwònzém
+nnh	QQQQ bbbb	Q1 ncwònzém	Q2 ncwònzém	Q3 ncwònzém	Q4 ncwònzém
+nnh	QQQQQ bbbbb	1 ncwònzém	2 ncwònzém	3 ncwònzém	4 ncwònzém
+no	QQQ b	K1 p.m.	K2 p.m.	K3 p.m.	K4 p.m.
+no	QQQQ bbbb	1. kvartal p.m.	2. kvartal p.m.	3. kvartal p.m.	4. kvartal p.m.
+no	QQQQQ bbbbb	1. p	2. p	3. p	4. p
+no	qqq	K1	K2	K3	K4
+no	qqqq	1. kvartal	2. kvartal	3. kvartal	4. kvartal
+no	qqqqq	1.	2.	3.	4.
+nqo	QQQ b	ߞߛ߁ ߥ	ߞߛ߂ ߥ	ߞߛ߃ ߥ	ߞߛ߄ ߥ
+nqo	QQQQ bbbb	ߞߊߙߏߛߓߊ߫ ߁߭ ߥ	ߞߊߙߏߛߓߊ߫ ߂߲ ߥ	ߞߊߙߏߛߓߊ߫ ߃߲ ߥ	ߞߊߙߏߛߓߊ߫ ߄߲ ߥ
+nqo	QQQQQ bbbbb	߁ ߥ	߂ ߥ	߃ ߥ	߄ ߥ
+nqo	qqq	ߞߛ߁	ߞߛ߂	ߞߛ߃	ߞߛ߄
+nqo	qqqq	ߞߊߙߏߛߓߊ߫ ߁߭	ߞߊߙߏߛߓߊ߫ ߂߲	ߞߊߙߏߛߓߊ߫ ߃߲	ߞߊߙߏߛߓߊ߫ ߄߲
+nqo	qqqqq	߁	߂	߃	߄
+nso	QQQ b	Kotara 1 PM	Kotara 2 PM	Kotara 3 PM	Kotara 4 PM
+nso	QQQQ bbbb	1st Kotara thapama	2nd Kotara thapama	3rd Kotara thapama	4th Kotara thapama
+nso	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+nso	qqq	Kotara 1	Kotara 2	Kotara 3	Kotara 4
+nso	qqqq	1st Kotara	2nd Kotara	3rd Kotara	4th Kotara
+nus	QQQ b	P1 TŊ	P2 TŊ	P3 TŊ	P4 TŊ
+nus	QQQQ bbbb	Päth diɔk tin nhiam TŊ	Päth diɔk tin guurɛ TŊ	Päth diɔk tin wä kɔɔriɛn TŊ	Päth diɔk tin jiɔakdiɛn TŊ
+nus	QQQQQ bbbbb	1 TŊ	2 TŊ	3 TŊ	4 TŊ
+nus	qqq	P1	P2	P3	P4
+nus	qqqq	Päth diɔk tin nhiam	Päth diɔk tin guurɛ	Päth diɔk tin wä kɔɔriɛn	Päth diɔk tin jiɔakdiɛn
+nyn	QQQ b	K1 PM	K2 PM	K3 PM	K4 PM
+nyn	QQQQ bbbb	KWOTA 1 PM	KWOTA 2 PM	KWOTA 3 PM	KWOTA 4 PM
+nyn	qqq	K1	K2	K3	K4
+nyn	qqqq	KWOTA 1	KWOTA 2	KWOTA 3	KWOTA 4
+om	QQQ b	K1 WB	K2 WB	K3 WB	K4 WB
+om	QQQQ bbbb	Kurmaana 1ffaa WB	Kurmaana 2ffaa WB	Kurmaana 3ffaa WB	Kurmaana 4ffaa WB
+om	QQQQQ bbbbb	1 WB	2 WB	3 WB	4 WB
+om	qqq	K1	K2	K3	K4
+om	qqqq	Kurmaana 1ffaa	Kurmaana 2ffaa	Kurmaana 3ffaa	Kurmaana 4ffaa
+or	QQQQ bbbb	1ମ ତ୍ରୟମାସ PM	2ୟ ତ୍ରୟମାସ PM	3ୟ ତ୍ରୟମାସ PM	4ର୍ଥ ତ୍ରୟମାସ PM
+or	qqqq	1ମ ତ୍ରୟମାସ	2ୟ ତ୍ରୟମାସ	3ୟ ତ୍ରୟମାସ	4ର୍ଥ ତ୍ରୟମାସ
+os	QQQ b	1-аг кв. PM	2-аг кв. PM	3-аг кв. PM	4-ӕм кв. PM
+os	QQQQ bbbb	1-аг квартал ӕмбисбоны фӕстӕ	2-аг квартал ӕмбисбоны фӕстӕ	3-аг квартал ӕмбисбоны фӕстӕ	4-ӕм квартал ӕмбисбоны фӕстӕ
+os	qqq	1-аг кв.	2-аг кв.	3-аг кв.	4-ӕм кв.
+os	qqqq	1-аг квартал	2-аг квартал	3-аг квартал	4-ӕм квартал
+pa	QQQ b	ਤਿਮਾਹੀ1 PM	ਤਿਮਾਹੀ2 PM	ਤਿਮਾਹੀ3 PM	ਤਿਮਾਹੀ4 PM
+pa	QQQQ bbbb	ਪਹਿਲੀ ਤਿਮਾਹੀ PM	ਦੂਜੀ ਤਿਮਾਹੀ PM	ਤੀਜੀ ਤਿਮਾਹੀ PM	ਚੌਥੀ ਤਿਮਾਹੀ PM
+pa	qqq	ਤਿਮਾਹੀ1	ਤਿਮਾਹੀ2	ਤਿਮਾਹੀ3	ਤਿਮਾਹੀ4
+pa	qqqq	ਪਹਿਲੀ ਤਿਮਾਹੀ	ਦੂਜੀ ਤਿਮਾਹੀ	ਤੀਜੀ ਤਿਮਾਹੀ	ਚੌਥੀ ਤਿਮਾਹੀ
+pa-Arab	QQQ b	چوتھاي پہلاں PM	چوتھاي دوجا PM	چوتھاي تيجا PM	چوتھاي چوتھا PM
+pa-Arab	QQQQ bbbb	چوتھاي پہلاں PM	چوتھاي دوجا PM	چوتھاي تيجا PM	چوتھاي چوتھا PM
+pa-Arab	qqq	چوتھاي پہلاں	چوتھاي دوجا	چوتھاي تيجا	چوتھاي چوتھا
+pa-Arab	qqqq	چوتھاي پہلاں	چوتھاي دوجا	چوتھاي تيجا	چوتھاي چوتھا
+pcm	QQQ b	K1 FI	K2 FI	K3 FI	K4 FI
+pcm	QQQQ bbbb	Fẹ́st Kwọ́ta Fọ ívnin	Sẹ́kọ́n Kwọ́ta Fọ ívnin	Tọ́d Kwọ́ta Fọ ívnin	Fọ́t Kwọ́ta Fọ ívnin
+pcm	QQQQQ bbbbb	1 FI	2 FI	3 FI	4 FI
+pcm	qqq	K1	K2	K3	K4
+pcm	qqqq	Fẹ́st Kwọ́ta	Sẹ́kọ́n Kwọ́ta	Tọ́d Kwọ́ta	Fọ́t Kwọ́ta
+pl	QQQ b	I kw. w południe	II kw. w południe	III kw. w południe	IV kw. w południe
+pl	QQQQ bbbb	I kwartał w południe	II kwartał w południe	III kwartał w południe	IV kwartał w południe
+pl	QQQQQ bbbbb	1 w poł.	2 w poł.	3 w poł.	4 w poł.
+pl	qqq	I kw.	II kw.	III kw.	IV kw.
+pl	qqqq	I kwartał	II kwartał	III kwartał	IV kwartał
+prg	QQQQ bbbb	Q1 pa pussideinan	Q2 pa pussideinan	Q3 pa pussideinan	Q4 pa pussideinan
+ps	QQQ b	لومړۍ ربعه غ.و.	۲مه ربعه غ.و.	۳مه ربعه غ.و.	۴مه ربعه غ.و.
+ps	QQQQ bbbb	لومړۍ ربعه غ.و.	۲مه ربعه غ.و.	۳مه ربعه غ.و.	۴مه ربعه غ.و.
+ps	QQQQQ bbbbb	1 غ.و.	2 غ.و.	3 غ.و.	4 غ.و.
+ps	qqq	لومړۍ ربعه	۲مه ربعه	۳مه ربعه	۴مه ربعه
+ps	qqqq	لومړۍ ربعه	۲مه ربعه	۳مه ربعه	۴مه ربعه
+pt	QQQ b	T1 meio-dia	T2 meio-dia	T3 meio-dia	T4 meio-dia
+pt	QQQQ bbbb	1º trimestre meio-dia	2º trimestre meio-dia	3º trimestre meio-dia	4º trimestre meio-dia
+pt	QQQQQ bbbbb	1 meio-dia	2 meio-dia	3 meio-dia	4 meio-dia
+pt	qqq	T1	T2	T3	T4
+pt	qqqq	1º trimestre	2º trimestre	3º trimestre	4º trimestre
+pt-AO	QQQQ bbbb	1.º trimestre meio-dia	2.º trimestre meio-dia	3.º trimestre meio-dia	4.º trimestre meio-dia
+pt-AO	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+pt-CH	QQQQ bbbb	1.º trimestre meio-dia	2.º trimestre meio-dia	3.º trimestre meio-dia	4.º trimestre meio-dia
+pt-CH	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+pt-CV	QQQQ bbbb	1.º trimestre meio-dia	2.º trimestre meio-dia	3.º trimestre meio-dia	4.º trimestre meio-dia
+pt-CV	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+pt-GQ	QQQQ bbbb	1.º trimestre meio-dia	2.º trimestre meio-dia	3.º trimestre meio-dia	4.º trimestre meio-dia
+pt-GQ	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+pt-GW	QQQQ bbbb	1.º trimestre meio-dia	2.º trimestre meio-dia	3.º trimestre meio-dia	4.º trimestre meio-dia
+pt-GW	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+pt-LU	QQQQ bbbb	1.º trimestre meio-dia	2.º trimestre meio-dia	3.º trimestre meio-dia	4.º trimestre meio-dia
+pt-LU	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+pt-MO	QQQQ bbbb	1.º trimestre meio-dia	2.º trimestre meio-dia	3.º trimestre meio-dia	4.º trimestre meio-dia
+pt-MO	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+pt-MZ	QQQQ bbbb	1.º trimestre meio-dia	2.º trimestre meio-dia	3.º trimestre meio-dia	4.º trimestre meio-dia
+pt-MZ	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+pt-PT	QQQQ bbbb	1.º trimestre meio-dia	2.º trimestre meio-dia	3.º trimestre meio-dia	4.º trimestre meio-dia
+pt-PT	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+pt-ST	QQQQ bbbb	1.º trimestre meio-dia	2.º trimestre meio-dia	3.º trimestre meio-dia	4.º trimestre meio-dia
+pt-ST	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+pt-TL	QQQQ bbbb	1.º trimestre meio-dia	2.º trimestre meio-dia	3.º trimestre meio-dia	4.º trimestre meio-dia
+pt-TL	qqqq	1.º trimestre	2.º trimestre	3.º trimestre	4.º trimestre
+qu	QQQ b	Q1 p.m.	Q2 p.m.	Q3 p.m.	Q4 p.m.
+qu	QQQQ bbbb	Q1 p.m.	Q2 p.m.	Q3 p.m.	Q4 p.m.
+qu	QQQQQ bbbbb	1 p.m.	2 p.m.	3 p.m.	4 p.m.
+raj	QQQQ bbbb	Q1 सांम	Q2 सांम	Q3 सांम	Q4 सांम
+rm	QQQQ bbbb	1. quartal PM	2. quartal PM	3. quartal PM	4. quartal PM
+rm	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+rm	qqqq	1. quartal	2. quartal	3. quartal	4. quartal
+rn	QQQ b	I1 Z.MW.	I2 Z.MW.	I3 Z.MW.	I4 Z.MW.
+rn	QQQQ bbbb	Igice ca mbere c’umwaka Z.MW.	Igice ca kabiri c’umwaka Z.MW.	Igice ca gatatu c’umwaka Z.MW.	Igice ca kane c’umwaka Z.MW.
+rn	QQQQQ bbbbb	1 Z.MW.	2 Z.MW.	3 Z.MW.	4 Z.MW.
+rn	qqq	I1	I2	I3	I4
+rn	qqqq	Igice ca mbere c’umwaka	Igice ca kabiri c’umwaka	Igice ca gatatu c’umwaka	Igice ca kane c’umwaka
+ro	QQQ b	trim. I amiază	trim. II amiază	trim. III amiază	trim. IV amiază
+ro	QQQQ bbbb	trimestrul I la amiază	trimestrul al II-lea la amiază	trimestrul al III-lea la amiază	trimestrul al IV-lea la amiază
+ro	QQQQQ bbbbb	I amiază	II amiază	III amiază	IV amiază
+ro	qqq	trim. I	trim. II	trim. III	trim. IV
+ro	qqqq	trimestrul I	trimestrul al II-lea	trimestrul al III-lea	trimestrul al IV-lea
+ro	qqqqq	I	II	III	IV
+ro-MD	QQQ b	trim. 1 amiază	trim. 2 amiază	trim. 3 amiază	trim. 4 amiază
+ro-MD	QQQQ bbbb	trimestrul 1 amiază	trimestrul 2 amiază	trimestrul 3 amiază	trimestrul 4 amiază
+ro-MD	qqq	Trim. 1	Trim. 2	Trim. 3	Trim. 4
+ro-MD	qqqq	Trimestrul 1	Trimestrul 2	Trimestrul 3	Trimestrul 4
+rof	QQQ b	R1 kingoto	R2 kingoto	R3 kingoto	R4 kingoto
+rof	QQQQ bbbb	Robo ya kwanza kingoto	Robo ya kaili kingoto	Robo ya katatu kingoto	Robo ya kaana kingoto
+rof	QQQQQ bbbbb	1 kingoto	2 kingoto	3 kingoto	4 kingoto
+rof	qqq	R1	R2	R3	R4
+rof	qqqq	Robo ya kwanza	Robo ya kaili	Robo ya katatu	Robo ya kaana
+ru	QQQ b	1-й кв. полд.	2-й кв. полд.	3-й кв. полд.	4-й кв. полд.
+ru	QQQQ bbbb	1-й квартал полдень	2-й квартал полдень	3-й квартал полдень	4-й квартал полдень
+ru	QQQQQ bbbbb	1 полд.	2 полд.	3 полд.	4 полд.
+ru	qqq	1-й кв.	2-й кв.	3-й кв.	4-й кв.
+ru	qqqq	1-й квартал	2-й квартал	3-й квартал	4-й квартал
+rw	QQQ b	I1 PM	I2 PM	I3 PM	I4 PM
+rw	QQQQ bbbb	igihembwe cya mbere PM	igihembwe cya kabiri PM	igihembwe cya gatatu PM	igihembwe cya kane PM
+rw	qqq	I1	I2	I3	I4
+rw	qqqq	igihembwe cya mbere	igihembwe cya kabiri	igihembwe cya gatatu	igihembwe cya kane
+rwk	QQQ b	R1 kyiukonyi	R2 kyiukonyi	R3 kyiukonyi	R4 kyiukonyi
+rwk	QQQQ bbbb	Robo 1 kyiukonyi	Robo 2 kyiukonyi	Robo 3 kyiukonyi	Robo 4 kyiukonyi
+rwk	QQQQQ bbbbb	1 kyiukonyi	2 kyiukonyi	3 kyiukonyi	4 kyiukonyi
+rwk	qqq	R1	R2	R3	R4
+rwk	qqqq	Robo 1	Robo 2	Robo 3	Robo 4
+sa	QQQ b	त्रैमासिक1 PM	त्रैमासिक2 PM	त्रैमासिक3 PM	त्रैमासिक4 PM
+sa	QQQQ bbbb	प्रथम त्रैमासिक अपराह्न	द्वितीय त्रैमासिक अपराह्न	तृतीय त्रैमासिक अपराह्न	चतुर्थ त्रैमासिक अपराह्न
+sa	qqq	त्रैमासिक1	त्रैमासिक2	त्रैमासिक3	त्रैमासिक4
+sa	qqqq	प्रथम त्रैमासिक	द्वितीय त्रैमासिक	तृतीय त्रैमासिक	चतुर्थ त्रैमासिक
+sah	QQQ b	1-кы кб ЭК	2-с кб ЭК	3-с кб ЭК	4-с кб ЭК
+sah	QQQQ bbbb	1-кы кыбаартал ЭК	2-с кыбаартал ЭК	3-с кыбаартал ЭК	4-с кыбаартал ЭК
+sah	QQQQQ bbbbb	1 ЭК	2 ЭК	3 ЭК	4 ЭК
+sah	qqq	1-кы кб	2-с кб	3-с кб	4-с кб
+sah	qqqq	1-кы кыбаартал	2-с кыбаартал	3-с кыбаартал	4-с кыбаартал
+saq	QQQ b	R1 Teipa	R2 Teipa	R3 Teipa	R4 Teipa
+saq	QQQQ bbbb	Robo 1 Teipa	Robo 2 Teipa	Robo 3 Teipa	Robo 4 Teipa
+saq	QQQQQ bbbbb	1 Teipa	2 Teipa	3 Teipa	4 Teipa
+saq	qqq	R1	R2	R3	R4
+saq	qqqq	Robo 1	Robo 2	Robo 3	Robo 4
+sat	QQQ b	᱑ᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ PM	᱒ᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ PM	᱓ᱭᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ PM	᱔ᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ PM
+sat	QQQQ bbbb	᱑ᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱧᱤᱫᱟᱹ	᱒ᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱧᱤᱫᱟᱹ	᱓ᱭᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱧᱤᱫᱟᱹ	᱔ᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱧᱤᱫᱟᱹ
+sat	QQQQQ bbbbb	᱑ PM	᱒ PM	᱓ PM	᱔ PM
+sat	qqq	᱑ᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ	᱒ᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ	᱓ᱭᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ	᱔ᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ
+sat	qqqq	᱑ᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ	᱒ᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ	᱓ᱭᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ	᱔ᱟᱜ ᱯᱮ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ
+sat	qqqqq	᱑	᱒	᱓	᱔
+sbp	QQQ b	L1 Pashamihe	L2 Pashamihe	L3 Pashamihe	L4 Pashamihe
+sbp	QQQQ bbbb	Lobo 1 Pashamihe	Lobo 2 Pashamihe	Lobo 3 Pashamihe	Lobo 4 Pashamihe
+sbp	QQQQQ bbbbb	1 Pashamihe	2 Pashamihe	3 Pashamihe	4 Pashamihe
+sbp	qqq	L1	L2	L3	L4
+sbp	qqqq	Lobo 1	Lobo 2	Lobo 3	Lobo 4
+sc	QQQ b	T1 PM	T2 PM	T3 PM	T4 PM
+sc	QQQQ bbbb	1u trimestre PM	2u trimestre PM	3u trimestre PM	4u trimestre PM
+sc	QQQQQ bbbbb	1 b.	2 b.	3 b.	4 b.
+sc	qqq	T1	T2	T3	T4
+sc	qqqq	1u trimestre	2u trimestre	3u trimestre	4u trimestre
+scn	QQQ b	1T PM	2T PM	3T PM	4T PM
+scn	QQQQ bbbb	1ᵘ trimestri PM	2ᵘ trimestri PM	3ᵘ trimestri PM	4ᵘ trimestri PM
+scn	qqq	1T	2T	3T	4T
+scn	qqqq	1ᵘ trimestri	2ᵘ trimestri	3ᵘ trimestri	4ᵘ trimestri
+sd	QQQ b	پهرين ٽماهي شام	ٻين ٽماهي شام	ٽين ٽماهي شام	چوٿين ٽماهي شام
+sd	QQQQ bbbb	پهرين ٽي ماهي منجهند، شام	ٻين ٽي ماهي منجهند، شام	ٽين ٽي ماهي منجهند، شام	چوٿين ٽي ماهي منجهند، شام
+sd	QQQQQ bbbbb	1 شام	2 شام	3 شام	4 شام
+sd	qqq	پهرين ٽماهي	ٻين ٽماهي	ٽين ٽماهي	چوٿين ٽماهي
+sd	qqqq	پهرين ٽي ماهي	ٻين ٽي ماهي	ٽين ٽي ماهي	چوٿين ٽي ماهي
+sd-Deva	QQQ b	पहिंरी टिमाही PM	बीं॒ टिमाही PM	टीं टिमाही PM	चोथीं टिमाही PM
+sd-Deva	QQQQ bbbb	पहिंरी टिमाही शाम जा	बीं॒ टिमाही शाम जा	टीं टिमाही शाम जा	चोथीं टिमाही शाम जा
+sd-Deva	QQQQQ bbbbb	1 PM	2 PM	3 PM	4 PM
+sd-Deva	qqq	पहिरीं टिमाही	बीं॒ टिमाही	टीं टिमाही	चोथीं टिमाही
+sd-Deva	qqqq	पहिंरी टिमाही	बीं॒ टिमाही	टीं टिमाही	चोथीं टिमाही
+se	QQQ b	Q1 e.b.	Q2 e.b.	Q3 e.b.	Q4 e.b.
+se	QQQQ bbbb	Q1 eahketbeaivet	Q2 eahketbeaivet	Q3 eahketbeaivet	Q4 eahketbeaivet
+se	QQQQQ bbbbb	1 e.b.	2 e.b.	3 e.b.	4 e.b.
+se-FI	QQQ b	1Q eb	2Q eb	3Q eb	4Q eb
+se-FI	QQQQ bbbb	1. njealjádas eb	2. njealjádas eb	3. njealjádas eb	4. njealjádas eb
+se-FI	QQQQQ bbbbb	1 e	2 e	3 e	4 e
+se-FI	qqq	1Q	2Q	3Q	4Q
+se-FI	qqqq	1. njealjádas	2. njealjádas	3. njealjádas	4. njealjádas
+ses	QQQ b	A1 Aluula	A2 Aluula	A3 Aluula	A4 Aluula
+ses	QQQQ bbbb	Arrubu 1 Aluula	Arrubu 2 Aluula	Arrubu 3 Aluula	Arrubu 4 Aluula
+ses	QQQQQ bbbbb	1 Aluula	2 Aluula	3 Aluula	4 Aluula
+ses	qqq	A1	A2	A3	A4
+ses	qqqq	Arrubu 1	Arrubu 2	Arrubu 3	Arrubu 4
+sg	QQQ b	F4–1 LK	F4–2 LK	F4–3 LK	F4–4 LK
+sg	QQQQ bbbb	Fângbisïö ôko LK	Fângbisïö ûse LK	Fângbisïö otâ LK	Fângbisïö usïö LK
+sg	QQQQQ bbbbb	1 LK	2 LK	3 LK	4 LK
+sg	qqq	F4–1	F4–2	F4–3	F4–4
+sg	qqqq	Fângbisïö ôko	Fângbisïö ûse	Fângbisïö otâ	Fângbisïö usïö
+shi	QQQ b	ⴰⴽ 1 ⵜⴰⴷⴳⴳⵯⴰⵜ	ⴰⴽ 2 ⵜⴰⴷⴳⴳⵯⴰⵜ	ⴰⴽ 3 ⵜⴰⴷⴳⴳⵯⴰⵜ	ⴰⴽ 4 ⵜⴰⴷⴳⴳⵯⴰⵜ
+shi	QQQQ bbbb	ⴰⴽⵕⴰⴹⵢⵓⵔ 1 ⵜⴰⴷⴳⴳⵯⴰⵜ	ⴰⴽⵕⴰⴹⵢⵓⵔ 2 ⵜⴰⴷⴳⴳⵯⴰⵜ	ⴰⴽⵕⴰⴹⵢⵓⵔ 3 ⵜⴰⴷⴳⴳⵯⴰⵜ	ⴰⴽⵕⴰⴹⵢⵓⵔ 4 ⵜⴰⴷⴳⴳⵯⴰⵜ
+shi	QQQQQ bbbbb	1 ⵜⴰⴷⴳⴳⵯⴰⵜ	2 ⵜⴰⴷⴳⴳⵯⴰⵜ	3 ⵜⴰⴷⴳⴳⵯⴰⵜ	4 ⵜⴰⴷⴳⴳⵯⴰⵜ
+shi	qqq	ⴰⴽ 1	ⴰⴽ 2	ⴰⴽ 3	ⴰⴽ 4
+shi	qqqq	ⴰⴽⵕⴰⴹⵢⵓⵔ 1	ⴰⴽⵕⴰⴹⵢⵓⵔ 2	ⴰⴽⵕⴰⴹⵢⵓⵔ 3	ⴰⴽⵕⴰⴹⵢⵓⵔ 4
+shi-Latn	QQQ b	ak 1 tadggʷat	ak 2 tadggʷat	ak 3 tadggʷat	ak 4 tadggʷat
+shi-Latn	QQQQ bbbb	akṛaḍyur 1 tadggʷat	akṛaḍyur 2 tadggʷat	akṛaḍyur 3 tadggʷat	akṛaḍyur 4 tadggʷat
+shi-Latn	QQQQQ bbbbb	1 tadggʷat	2 tadggʷat	3 tadggʷat	4 tadggʷat
+shi-Latn	qqq	ak 1	ak 2	ak 3	ak 4
+shi-Latn	qqqq	akṛaḍyur 1	akṛaḍyur 2	akṛaḍyur 3	akṛaḍyur 4
+shn	QQQ b	သၢမ်လိူၼ်ႁွပ်ႈ 1 တလ.	သၢမ်လိူၼ်ႁွပ်ႈ 2 တလ.	သၢမ်လိူၼ်ႁွပ်ႈ 3 တလ.	သၢမ်လိူၼ်ႁွပ်ႈ 4 တလ.
+shn	QQQQ bbbb	သၢမ်လိူၼ်ႁွပ်ႈ 1 တွၼ်ႈလႃႈ	သၢမ်လိူၼ်ႁွပ်ႈ 2 တွၼ်ႈလႃႈ	သၢမ်လိူၼ်ႁွပ်ႈ 3 တွၼ်ႈလႃႈ	သၢမ်လိူၼ်ႁွပ်ႈ 4 တွၼ်ႈလႃႈ
+shn	QQQQQ bbbbb	1 လ.	2 လ.	3 လ.	4 လ.
+shn	qqq	ႁွပ်ႈ1	ႁွပ်ႈ2	ႁွပ်ႈ3	ႁွပ်ႈ4
+shn	qqqq	သၢမ်လိူၼ်ႁွပ်ႈ 1	သၢမ်လိူၼ်ႁွပ်ႈ 2	သၢမ်လိူၼ်ႁွပ်ႈ 3	သၢမ်လိူၼ်ႁွပ်ႈ 4
+si	QQQ b	කාර්:1 මධ්‍යාහ්නය	කාර්:2 මධ්‍යාහ්නය	කාර්:3 මධ්‍යාහ්නය	කාර්:4 මධ්‍යාහ්නය
+si	QQQQ bbbb	1 වන කාර්තුව මධ්‍යාහ්නය	2 වන කාර්තුව මධ්‍යාහ්නය	3 වන කාර්තුව මධ්‍යාහ්නය	4 වන කාර්තුව මධ්‍යාහ්නය
+si	QQQQQ bbbbb	1 ම	2 ම	3 ම	4 ම
+si	qqq	කාර්:1	කාර්:2	කාර්:3	කාර්:4
+si	qqqq	1 වන කාර්තුව	2 වන කාර්තුව	3 වන කාර්තුව	4 වන කාර්තුව
+sk	QQQ b	Q1 napol.	Q2 napol.	Q3 napol.	Q4 napol.
+sk	QQQQ bbbb	1. štvrťrok napoludnie	2. štvrťrok napoludnie	3. štvrťrok napoludnie	4. štvrťrok napoludnie
+sk	QQQQQ bbbbb	1 nap.	2 nap.	3 nap.	4 nap.
+sk	qqqq	1. štvrťrok	2. štvrťrok	3. štvrťrok	4. štvrťrok
+sl	QQQ b	1. čet. opold.	2. čet. opold.	3. čet. opold.	4. čet. opold.
+sl	QQQQ bbbb	1. četrtletje opoldne	2. četrtletje opoldne	3. četrtletje opoldne	4. četrtletje opoldne
+sl	QQQQQ bbbbb	1. 12.00	2. 12.00	3. 12.00	4. 12.00
+sl	qqq	1. čet.	2. čet.	3. čet.	4. čet.
+sl	qqqq	1. četrtletje	2. četrtletje	3. četrtletje	4. četrtletje
+sl	qqqqq	1.	2.	3.	4.
+smn	QQQ b	1. niälj. ep.	2. niälj. ep.	3. niälj. ep.	4. niälj. ep.
+smn	QQQQ bbbb	1. niäljádâs ep.	2. niäljádâs ep.	3. niäljádâs ep.	4. niäljádâs ep.
+smn	QQQQQ bbbbb	1 ep.	2 ep.	3 ep.	4 ep.
+smn	qqq	1. niälj.	2. niälj.	3. niälj.	4. niälj.
+smn	qqqq	1. niäljádâs	2. niäljádâs	3. niäljádâs	4. niäljádâs
+sn	QQQ b	K1 PM	K2 PM	K3 PM	K4 PM
+sn	QQQQ bbbb	Kota 1 PM	Kota 2 PM	Kota 3 PM	Kota 4 PM
+sn	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+sn	qqq	K1	K2	K3	K4
+sn	qqqq	Kota 1	Kota 2	Kota 3	Kota 4
+so	QQQ b	R1 GD	R2 GD	R3 GD	R4 GD
+so	QQQQ bbbb	Rubaca 1aad GD	Rubaca 2aad GD	Rubaca 3aad GD	Rubaca 4aad GD
+so	QQQQQ bbbbb	1 d	2 d	3 d	4 d
+so	qqq	R1	R2	R3	R4
+so	qqqq	Rubaca 1aad	Rubaca 2aad	Rubaca 3aad	Rubaca 4aad
+sq	QQQ b	tremujori I e mesditës	tremujori II e mesditës	tremujori III e mesditës	tremujori IV e mesditës
+sq	QQQQ bbbb	tremujori i parë e mesditës	tremujori i dytë e mesditës	tremujori i tretë e mesditës	tremujori i katërt e mesditës
+sq	QQQQQ bbbbb	1 e mesditës	2 e mesditës	3 e mesditës	4 e mesditës
+sq	qqq	Tremujori I	Tremujori II	Tremujori III	Tremujori IV
+sq	qqqq	Tremujori i 1-rë	Tremujori i 2-të	Tremujori i 3-të	Tremujori i 4-t
+sr	QQQ b	1. кв. подне	2. кв. подне	3. кв. подне	4. кв. подне
+sr	QQQQ bbbb	први квартал подне	други квартал подне	трећи квартал подне	четврти квартал подне
+sr	QQQQQ bbbbb	1. подне	2. подне	3. подне	4. подне
+sr	qqq	1. кв.	2. кв.	3. кв.	4. кв.
+sr	qqqq	први квартал	други квартал	трећи квартал	четврти квартал
+sr	qqqqq	1.	2.	3.	4.
+sr-Latn	QQQ b	1. kv. podne	2. kv. podne	3. kv. podne	4. kv. podne
+sr-Latn	QQQQ bbbb	prvi kvartal podne	drugi kvartal podne	treći kvartal podne	četvrti kvartal podne
+sr-Latn	QQQQQ bbbbb	1. podne	2. podne	3. podne	4. podne
+sr-Latn	qqq	1. kv.	2. kv.	3. kv.	4. kv.
+sr-Latn	qqqq	prvi kvartal	drugi kvartal	treći kvartal	četvrti kvartal
+st	QQQQ bbbb	Q1 Thapama	Q2 Thapama	Q3 Thapama	Q4 Thapama
+su	QQQ b	K1 PM	K2 PM	K3 PM	K4 PM
+su	QQQQ bbbb	kuartal ka-1 PM	kuartal ka-2 PM	kuartal ka-3 PM	kuartal ka-4 PM
+su	qqq	K1	K2	K3	K4
+su	qqqq	kuartal ka-1	kuartal ka-2	kuartal ka-3	kuartal-ka 4
+sv	QQQ b	K1 em	K2 em	K3 em	K4 em
+sv	QQQQ bbbb	1:a kvartalet em	2:a kvartalet em	3:e kvartalet em	4:e kvartalet em
+sv	QQQQQ bbbbb	1 em	2 em	3 em	4 em
+sv	qqq	K1	K2	K3	K4
+sv	qqqq	1:a kvartalet	2:a kvartalet	3:e kvartalet	4:e kvartalet
+sv-FI	QQQ b	K1 em.	K2 em.	K3 em.	K4 em.
+sv-FI	QQQQ bbbb	1:a kvartalet em.	2:a kvartalet em.	3:e kvartalet em.	4:e kvartalet em.
+sv-FI	QQQQQ bbbbb	1 em.	2 em.	3 em.	4 em.
+sw	QQQ b	Robo ya 1 adhuhuri	Robo ya 2 adhuhuri	Robo ya 3 adhuhuri	Robo ya 4 adhuhuri
+sw	QQQQ bbbb	Robo ya 1 saa sita za mchana	Robo ya 2 saa sita za mchana	Robo ya 3 saa sita za mchana	Robo ya 4 saa sita za mchana
+sw	QQQQQ bbbbb	1 mchana	2 mchana	3 mchana	4 mchana
+sw	qqq	Robo ya 1	Robo ya 2	Robo ya 3	Robo ya 4
+sw	qqqq	Robo ya 1	Robo ya 2	Robo ya 3	Robo ya 4
+syr	QQQ b	܏ܪ ܐ ܏ܒܛ‌	܏ܪ ܒ ܏ܒܛ‌	܏ܪ ܓ ܏ܒܛ‌	܏ܪ ܕ ܏ܒܛ‌
+syr	QQQQ bbbb	ܪܘܒܥܐ ܩܕܡܝܐ ܏ܒܛ‌	ܪܘܒܥܐ ܬܪܝܢܐ ܏ܒܛ‌	ܪܘܒܥܐ ܬܠܝܬܝܐ ܏ܒܛ‌	ܪܘܒܥܐ ܪܒܝܥܝܐ ܏ܒܛ‌
+syr	QQQQQ bbbbb	1 ܏ܒ‌	2 ܏ܒ‌	3 ܏ܒ‌	4 ܏ܒ‌
+syr	qqq	܏ܪ ܐ	܏ܪ ܒ	܏ܪ ܓ	܏ܪ ܕ
+syr	qqqq	ܪܘܒܥܐ ܩܕܡܝܐ	ܪܘܒܥܐ ܬܪܝܢܐ	ܪܘܒܥܐ ܬܠܝܬܝܐ	ܪܘܒܥܐ ܪܒܝܥܝܐ
+szl	QQQ b	Q1 po połedniu	Q2 po połedniu	Q3 po połedniu	Q4 po połedniu
+szl	QQQQ bbbb	Q1 po połedniu	Q2 po połedniu	Q3 po połedniu	Q4 po połedniu
+szl	QQQQQ bbbbb	1 po połedniu	2 po połedniu	3 po połedniu	4 po połedniu
+ta	QQQ b	கா.1 நண்பகல்	கா.2 நண்பகல்	கா.3 நண்பகல்	கா.4 நண்பகல்
+ta	QQQQ bbbb	முதல் காலாண்டு நண்பகல்	இரண்டாம் காலாண்டு நண்பகல்	மூன்றாம் காலாண்டு நண்பகல்	நான்காம் காலாண்டு நண்பகல்
+ta	QQQQQ bbbbb	1 நண்.	2 நண்.	3 நண்.	4 நண்.
+ta	qqq	கா.1	கா.2	கா.3	கா.4
+ta	qqqq	முதல் காலாண்டு	இரண்டாம் காலாண்டு	மூன்றாம் காலாண்டு	நான்காம் காலாண்டு
+te	QQQ b	త్రై1 PM	త్రై2 PM	త్రై3 PM	త్రై4 PM
+te	QQQQ bbbb	1వ త్రైమాసికం PM	2వ త్రైమాసికం PM	3వ త్రైమాసికం PM	4వ త్రైమాసికం PM
+te	qqq	త్రై1	త్రై2	త్రై3	త్రై4
+te	qqqq	1వ త్రైమాసికం	2వ త్రైమాసికం	3వ త్రైమాసికం	4వ త్రైమాసికం
+teo	QQQ b	K1 Ebongi	K2 Ebongi	K3 Ebongi	K4 Ebongi
+teo	QQQQ bbbb	Akwota abe Ebongi	Akwota Aane Ebongi	Akwota auni Ebongi	Akwota Aung’on Ebongi
+teo	QQQQQ bbbbb	1 Ebongi	2 Ebongi	3 Ebongi	4 Ebongi
+teo	qqq	K1	K2	K3	K4
+teo	qqqq	Akwota abe	Akwota Aane	Akwota auni	Akwota Aung’on
+tg	QQQ b	Ч1 PM	Ч2 PM	Ч3 PM	Ч4 PM
+tg	QQQQ bbbb	Ч1 PM	Ч2 PM	Ч3 PM	Ч4 PM
+tg	qqq	Ч1	Ч2	Ч3	Ч4
+tg	qqqq	Ч1	Ч2	Ч3	Ч4
+th	QQQ b	ไตรมาส 1 เที่ยง	ไตรมาส 2 เที่ยง	ไตรมาส 3 เที่ยง	ไตรมาส 4 เที่ยง
+th	QQQQ bbbb	ไตรมาส 1 เที่ยง	ไตรมาส 2 เที่ยง	ไตรมาส 3 เที่ยง	ไตรมาส 4 เที่ยง
+th	QQQQQ bbbbb	1 เที่ยง	2 เที่ยง	3 เที่ยง	4 เที่ยง
+th	qqq	ไตรมาส 1	ไตรมาส 2	ไตรมาส 3	ไตรมาส 4
+th	qqqq	ไตรมาส 1	ไตรมาส 2	ไตรมาส 3	ไตรมาส 4
+ti	QQQ b	ር1 ድ.ቀ.	ር2 ድ.ቀ.	ር3 ድ.ቀ.	ር4 ድ.ቀ.
+ti	QQQQ bbbb	1ይ ርብዒ ድ.ቀ.	2ይ ርብዒ ድ.ቀ.	3ይ ርብዒ ድ.ቀ.	4ይ ርብዒ ድ.ቀ.
+ti	QQQQQ bbbbb	1 ድ.ቀ.	2 ድ.ቀ.	3 ድ.ቀ.	4 ድ.ቀ.
+ti	qqq	ር1	ር2	ር3	ር4
+ti	qqqq	1ይ ርብዒ	2ይ ርብዒ	3ይ ርብዒ	4ይ ርብዒ
+tk	QQQ b	1Ç go.soň	2Ç go.soň	3Ç go.soň	4Ç go.soň
+tk	QQQQ bbbb	1-nji çärýek günortadan soň	2-nji çärýek günortadan soň	3-nji çärýek günortadan soň	4-nji çärýek günortadan soň
+tk	QQQQQ bbbbb	1 soň	2 soň	3 soň	4 soň
+tk	qqq	1Ç	2Ç	3Ç	4Ç
+tk	qqqq	1-nji çärýek	2-nji çärýek	3-nji çärýek	4-nji çärýek
+tn	QQQQ bbbb	Sephatlho sa ntlha sa ngwaga PM	Sephatlho sa bobedi PM	Sephatlho sa boraro PM	Sephatlho sa bone PM
+tn	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+tn	qqqq	Sephatlho sa ntlha sa ngwaga	Sephatlho sa bobedi	Sephatlho sa boraro	Sephatlho sa bone
+to	QQQ b	K1 EA	K2 EA	K3 EA	K4 EA
+to	QQQQ bbbb	kuata ʻuluaki efiafi	kuata ua efiafi	kuata tolu efiafi	kuata fā efiafi
+to	QQQQQ bbbbb	1 EA	2 EA	3 EA	4 EA
+to	qqq	K1	K2	K3	K4
+to	qqqq	kuata 1	kuata 2	kuata 3	kuata 4
+tok	QQQQ bbbb	Q1 pi pini suno	Q2 pi pini suno	Q3 pi pini suno	Q4 pi pini suno
+tr	QQQ b	Ç1 öğle	Ç2 öğle	Ç3 öğle	Ç4 öğle
+tr	QQQQ bbbb	1. çeyrek öğle	2. çeyrek öğle	3. çeyrek öğle	4. çeyrek öğle
+tr	QQQQQ bbbbb	1. ö	2. ö	3. ö	4. ö
+tr	qqq	Ç1	Ç2	Ç3	Ç4
+tr	qqqq	1. çeyrek	2. çeyrek	3. çeyrek	4. çeyrek
+tr	qqqqq	1.	2.	3.	4.
+tt	QQQ b	1 нче кв. PM	2 нче кв. PM	3 нче кв. PM	4 нче кв. PM
+tt	QQQQ bbbb	1 нче квартал PM	2 нче квартал PM	3 нче квартал PM	4 нче квартал PM
+tt	qqq	1 нче кв.	2 нче кв.	3 нче кв.	4 нче кв.
+tt	qqqq	1 нче квартал	2 нче квартал	3 нче квартал	4 нче квартал
+twq	QQQ b	A1 Zaarikay b	A2 Zaarikay b	A3 Zaarikay b	A4 Zaarikay b
+twq	QQQQ bbbb	Arrubu 1 Zaarikay b	Arrubu 2 Zaarikay b	Arrubu 3 Zaarikay b	Arrubu 4 Zaarikay b
+twq	QQQQQ bbbbb	1 Zaarikay b	2 Zaarikay b	3 Zaarikay b	4 Zaarikay b
+twq	qqq	A1	A2	A3	A4
+twq	qqqq	Arrubu 1	Arrubu 2	Arrubu 3	Arrubu 4
+tyv	QQQ b	1ги кв. PM	2ги кв. PM	3кү кв. PM	4кү кв. PM
+tyv	QQQQ bbbb	1ги квартал PM	2ги квартал PM	3кү квартал PM	4кү квартал PM
+tyv	qqq	1ги кв.	2ги кв.	3кү кв.	4кү кв.
+tyv	qqqq	1ги квартал	2ги квартал	3кү квартал	4кү квартал
+tzm	QQQ b	IA1 Ḍeffir aza	IA2 Ḍeffir aza	IA3 Ḍeffir aza	IA4 Ḍeffir aza
+tzm	QQQQ bbbb	Imir adamsan 1 Ḍeffir aza	Imir adamsan 2 Ḍeffir aza	Imir adamsan 3 Ḍeffir aza	Imir adamsan 4 Ḍeffir aza
+tzm	QQQQQ bbbbb	1 Ḍeffir aza	2 Ḍeffir aza	3 Ḍeffir aza	4 Ḍeffir aza
+tzm	qqq	IA1	IA2	IA3	IA4
+tzm	qqqq	Imir adamsan 1	Imir adamsan 2	Imir adamsan 3	Imir adamsan 4
+ug	QQQ b	1-پەسىل چ.ك	2-پەسىل چ.ك	3-پەسىل چ.ك	4-پەسىل چ.ك
+ug	QQQQ bbbb	بىرىنچى پەسىل چۈشتىن كېيىن	ئىككىنچى پەسىل چۈشتىن كېيىن	ئۈچىنچى پەسىل چۈشتىن كېيىن	تۆتىنچى پەسىل چۈشتىن كېيىن
+ug	QQQQQ bbbbb	1 ك	2 ك	3 ك	4 ك
+ug	qqq	1-پەسىل	2-پەسىل	3-پەسىل	4-پەسىل
+ug	qqqq	بىرىنچى پەسىل	ئىككىنچى پەسىل	ئۈچىنچى پەسىل	تۆتىنچى پەسىل
+uk	QQQ b	1-й кв. дня	2-й кв. дня	3-й кв. дня	4-й кв. дня
+uk	QQQQ bbbb	1-й квартал дня	2-й квартал дня	3-й квартал дня	4-й квартал дня
+uk	QQQQQ bbbbb	1 дня	2 дня	3 дня	4 дня
+uk	qqq	1-й кв.	2-й кв.	3-й кв.	4-й кв.
+uk	qqqq	1-й квартал	2-й квартал	3-й квартал	4-й квартал
+ur	QQQ b	پہلی سہ ماہی PM	دوسری سہ ماہی PM	تیسری سہ ماہی PM	چوتهی سہ ماہی PM
+ur	QQQQ bbbb	پہلی سہ ماہی PM	دوسری سہ ماہی PM	تیسری سہ ماہی PM	چوتهی سہ ماہی PM
+ur	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+ur	qqq	پہلی سہ ماہی	دوسری سہ ماہی	تیسری سہ ماہی	چوتهی سہ ماہی
+ur	qqqq	پہلی سہ ماہی	دوسری سہ ماہی	تیسری سہ ماہی	چوتهی سہ ماہی
+uz	QQQ b	1-ch tush payti	2-ch tush payti	3-ch tush payti	4-ch tush payti
+uz	QQQQ bbbb	1-chorak tush payti	2-chorak tush payti	3-chorak tush payti	4-chorak tush payti
+uz	QQQQQ bbbbb	1 tush payti	2 tush payti	3 tush payti	4 tush payti
+uz	qqq	1-ch	2-ch	3-ch	4-ch
+uz	qqqq	1-chorak	2-chorak	3-chorak	4-chorak
+uz-Arab	QQQ b	Q1 PM	Q2 PM	Q3 PM	Q4 PM
+uz-Arab	QQQQ bbbb	Q1 PM	Q2 PM	Q3 PM	Q4 PM
+uz-Arab	QQQQQ bbbbb	1 PM	2 PM	3 PM	4 PM
+uz-Arab	qqq	Q1	Q2	Q3	Q4
+uz-Arab	qqqq	Q1	Q2	Q3	Q4
+uz-Cyrl	QQQ b	1-ч туш пайти	2-ч туш пайти	3-ч туш пайти	4-ч туш пайти
+uz-Cyrl	QQQQ bbbb	1-чорак туш пайти	2-чорак туш пайти	3-чорак туш пайти	4-чорак туш пайти
+uz-Cyrl	QQQQQ bbbbb	1 туш пайти	2 туш пайти	3 туш пайти	4 туш пайти
+uz-Cyrl	qqq	1-ч	2-ч	3-ч	4-ч
+uz-Cyrl	qqqq	1-чорак	2-чорак	3-чорак	4-чорак
+vec	QQQ b	T1 PM	T2 PM	T3 PM	T4 PM
+vec	QQQQ bbbb	1º trimestre PM	2º trimestre PM	3º trimestre PM	4º trimestre PM
+vec	qqq	T1	T2	T3	T4
+vec	qqqq	1º trimestre	2º trimestre	3º trimestre	4º trimestre
+vi	QQQ b	Q1 TR	Q2 TR	Q3 TR	Q4 TR
+vi	QQQQ bbbb	Quý 1 trưa	Quý 2 trưa	Quý 3 trưa	Quý 4 trưa
+vi	QQQQQ bbbbb	1 tr	2 tr	3 tr	4 tr
+vi	qqqq	quý 1	quý 2	quý 3	quý 4
+vmw	QQQQ bbbb	Q1 makaaripi	Q2 makaaripi	Q3 makaaripi	Q4 makaaripi
+vun	QQQ b	R1 kyiukonyi	R2 kyiukonyi	R3 kyiukonyi	R4 kyiukonyi
+vun	QQQQ bbbb	Robo 1 kyiukonyi	Robo 2 kyiukonyi	Robo 3 kyiukonyi	Robo 4 kyiukonyi
+vun	QQQQQ bbbbb	1 kyiukonyi	2 kyiukonyi	3 kyiukonyi	4 kyiukonyi
+vun	qqq	R1	R2	R3	R4
+vun	qqqq	Robo 1	Robo 2	Robo 3	Robo 4
+wae	QQQQ bbbb	1. quartal PM	2. quartal PM	3. quartal PM	4. quartal PM
+wae	qqqq	1. quartal	2. quartal	3. quartal	4. quartal
+wo	QQQ b	1er Tri Ngo	2e Tri Ngo	3e Tri Ngo	4e Tri Ngo
+wo	QQQQ bbbb	1er Trimestar Ngo	2e Trimestar Ngo	3e Trimestar Ngo	4e Trimestar Ngo
+wo	QQQQQ bbbbb	1 Ngo	2 Ngo	3 Ngo	4 Ngo
+wo	qqq	1er Tri	2e Tri	3e Tri	4e Tri
+wo	qqqq	1er Trimestar	2e Trimestar	3e Trimestar	4e Trimestar
+xh	QQQ b	Kota 1 PM	Kota 2 PM	Kota 3 PM	Kota 4 PM
+xh	QQQQ bbbb	ikota yoku-1 PM	ikota yesi-2 PM	ikota yesi-3 PM	ikota yesi-4 PM
+xh	qqq	Kota 1	Kota 2	Kota 3	Kota 4
+xh	qqqq	ikota yoku-1	ikota yesi-2	ikota yesi-3	ikota yesi-4
+xnr	QQQ b	ति1 दपेहरा/संजा	ति2 दपेहरा/संजा	ति3 दपेहरा/संजा	ति4 दपेहरा/संजा
+xnr	QQQQ bbbb	पैले तिन मीन्ने दपेहरा/संजा	दूजे तिन मीन्ने दपेहरा/संजा	तीजे तिन मीन्ने दपेहरा/संजा	चौथे तिन मीन्ने दपेहरा/संजा
+xnr	QQQQQ bbbbb	1 दपेहरा/संजा	2 दपेहरा/संजा	3 दपेहरा/संजा	4 दपेहरा/संजा
+xnr	qqq	ति1	ति2	ति3	ति4
+xnr	qqqq	पैले तिन मीन्ने	दूजे तिन मीन्ने	तीजे तिन मीन्ने	चौथे तिन मीन्ने
+xog	QQQ b	Q1 Eigulo	Q2 Eigulo	Q3 Eigulo	Q4 Eigulo
+xog	QQQQ bbbb	Ebisera ebyomwaka ebisoka Eigulo	Ebisera ebyomwaka ebyokubiri Eigulo	Ebisera ebyomwaka ebyokusatu Eigulo	Ebisera ebyomwaka ebyokuna Eigulo
+xog	QQQQQ bbbbb	1 Eigulo	2 Eigulo	3 Eigulo	4 Eigulo
+xog	qqqq	Ebisera ebyomwaka ebisoka	Ebisera ebyomwaka ebyokubiri	Ebisera ebyomwaka ebyokusatu	Ebisera ebyomwaka ebyokuna
+yav	QQQ b	Q1 kisɛ́ndɛ	Q2 kisɛ́ndɛ	Q3 kisɛ́ndɛ	Q4 kisɛ́ndɛ
+yav	QQQQ bbbb	ndátúɛ 1 kisɛ́ndɛ	ndátúɛ 2 kisɛ́ndɛ	ndátúɛ 3 kisɛ́ndɛ	ndátúɛ 4 kisɛ́ndɛ
+yav	QQQQQ bbbbb	1 kisɛ́ndɛ	2 kisɛ́ndɛ	3 kisɛ́ndɛ	4 kisɛ́ndɛ
+yav	qqqq	ndátúɛ 1	ndátúɛ 2	ndátúɛ 3	ndátúɛ 4
+yi	QQQ b	Q1 נאָכמיטאָג	Q2 נאָכמיטאָג	Q3 נאָכמיטאָג	Q4 נאָכמיטאָג
+yi	QQQQ bbbb	Q1 נאָכמיטאָג	Q2 נאָכמיטאָג	Q3 נאָכמיטאָג	Q4 נאָכמיטאָג
+yi	QQQQQ bbbbb	1 נאָכמיטאָג	2 נאָכמיטאָג	3 נאָכמיטאָג	4 נאָכמיטאָג
+yo	QQQ b	Ìdámẹ́rin kíní Ọ̀sán	Ìdámẹ́rin Kejì Ọ̀sán	Ìdámẹ́rin Kẹta Ọ̀sán	Ìdámẹ́rin Kẹrin Ọ̀sán
+yo	QQQQ bbbb	Ìdámẹ́rin kíní Ọ̀sán	Ìdámẹ́rin Kejì Ọ̀sán	Ìdámẹ́rin Kẹta Ọ̀sán	Ìdámẹ́rin Kẹrin Ọ̀sán
+yo	QQQQQ bbbbb	kíní Ọ̀sán	Kejì Ọ̀sán	Kẹta Ọ̀sán	Kẹin Ọ̀sán
+yo	qqq	Ìdámẹ́rin kíní	Ìdámẹ́rin Kejì	Ìdámẹ́rin Kẹta	Ìdámẹ́rin Kẹrin
+yo	qqqq	Ìdámẹ́rin kíní	Ìdámẹ́rin Kejì	Ìdámẹ́rin Kẹta	Ìdámẹ́rin Kẹrin
+yo-BJ	QQQ b	Ìdámɛ́rin kíní Ɔ̀sán	Ìdámɛ́rin Kejì Ɔ̀sán	Ìdámɛ́rin Kɛta Ɔ̀sán	Ìdámɛ́rin Kɛrin Ɔ̀sán
+yo-BJ	QQQQ bbbb	Ìdámɛ́rin kíní Ɔ̀sán	Ìdámɛ́rin Kejì Ɔ̀sán	Ìdámɛ́rin Kɛta Ɔ̀sán	Ìdámɛ́rin Kɛrin Ɔ̀sán
+yo-BJ	QQQQQ bbbbb	kíní Ɔ̀sán	Kejì Ɔ̀sán	Kɛta Ɔ̀sán	Kɛin Ɔ̀sán
+yo-BJ	qqq	Ìdámɛ́rin kíní	Ìdámɛ́rin Kejì	Ìdámɛ́rin Kɛta	Ìdámɛ́rin Kɛrin
+yo-BJ	qqqq	Ìdámɛ́rin kíní	Ìdámɛ́rin Kejì	Ìdámɛ́rin Kɛta	Ìdámɛ́rin Kɛrin
+yrl	QQQ b	M1 iandé-ara-pyturepé	M2 iandé-ara-pyturepé	M3 iandé-ara-pyturepé	M4 iandé-ara-pyturepé
+yrl	QQQQ bbbb	yepésáwa musapíri-yasí iandé-ara-pyturepé	mukũisawa musapíri-yasí iandé-ara-pyturepé	musapírisawa musapíri-yasí iandé-ara-pyturepé	irũdisawa musapíri-yasí iandé-ara-pyturepé
+yrl	QQQQQ bbbbb	1 iandé-ara-pyturepé	2 iandé-ara-pyturepé	3 iandé-ara-pyturepé	4 iandé-ara-pyturepé
+yrl	qqq	M1	M2	M3	M4
+yrl	qqqq	yepésáwa musapíri-yasí	mukũisawa musapíri-yasí	musapírisawa musapíri-yasí	irũdisawa musapíri-yasí
+yue	QQQ b	第1季 下晝	第2季 下晝	第3季 下晝	第4季 下晝
+yue	QQQQ bbbb	第1季 下晝	第2季 下晝	第3季 下晝	第4季 下晝
+yue	QQQQQ bbbbb	1 下晝	2 下晝	3 下晝	4 下晝
+yue	qqq	第1季	第2季	第3季	第4季
+yue	qqqq	第1季	第2季	第3季	第4季
+yue-Hans	QQQ b	第1季 下昼	第2季 下昼	第3季 下昼	第4季 下昼
+yue-Hans	QQQQ bbbb	第1季 下昼	第2季 下昼	第3季 下昼	第4季 下昼
+yue-Hans	QQQQQ bbbbb	1 下昼	2 下昼	3 下昼	4 下昼
+yue-Hant-CN	QQQ b	第1季 下午	第2季 下午	第3季 下午	第4季 下午
+yue-Hant-CN	QQQQ bbbb	第1季 下午	第2季 下午	第3季 下午	第4季 下午
+yue-Hant-CN	QQQQQ bbbbb	1 下午	2 下午	3 下午	4 下午
+za	QQQQ bbbb	Q1 banringzgvaq	Q2 banringzgvaq	Q3 banringzgvaq	Q4 banringzgvaq
+zgh	QQQ b	ⴰⴽ 1 ⵜⴰⴷⴳⴳⵯⴰⵜ	ⴰⴽ 2 ⵜⴰⴷⴳⴳⵯⴰⵜ	ⴰⴽ 3 ⵜⴰⴷⴳⴳⵯⴰⵜ	ⴰⴽ 4 ⵜⴰⴷⴳⴳⵯⴰⵜ
+zgh	QQQQ bbbb	ⴰⴽⵕⴰⴹⵢⵓⵔ 1 ⵜⴰⴷⴳⴳⵯⴰⵜ	ⴰⴽⵕⴰⴹⵢⵓⵔ 2 ⵜⴰⴷⴳⴳⵯⴰⵜ	ⴰⴽⵕⴰⴹⵢⵓⵔ 3 ⵜⴰⴷⴳⴳⵯⴰⵜ	ⴰⴽⵕⴰⴹⵢⵓⵔ 4 ⵜⴰⴷⴳⴳⵯⴰⵜ
+zgh	QQQQQ bbbbb	1 ⵜⴰⴷⴳⴳⵯⴰⵜ	2 ⵜⴰⴷⴳⴳⵯⴰⵜ	3 ⵜⴰⴷⴳⴳⵯⴰⵜ	4 ⵜⴰⴷⴳⴳⵯⴰⵜ
+zgh	qqq	ⴰⴽ 1	ⴰⴽ 2	ⴰⴽ 3	ⴰⴽ 4
+zgh	qqqq	ⴰⴽⵕⴰⴹⵢⵓⵔ 1	ⴰⴽⵕⴰⴹⵢⵓⵔ 2	ⴰⴽⵕⴰⴹⵢⵓⵔ 3	ⴰⴽⵕⴰⴹⵢⵓⵔ 4
+zh	QQQ b	1季度 下午	2季度 下午	3季度 下午	4季度 下午
+zh	QQQQ bbbb	第一季度 下午	第二季度 下午	第三季度 下午	第四季度 下午
+zh	QQQQQ bbbbb	1 下午	2 下午	3 下午	4 下午
+zh	qqq	1季度	2季度	3季度	4季度
+zh	qqqq	第一季度	第二季度	第三季度	第四季度
+zh-Hant	QQQ b	第1季 下午	第2季 下午	第3季 下午	第4季 下午
+zh-Hant	QQQQ bbbb	第1季 下午	第2季 下午	第3季 下午	第4季 下午
+zh-Hant	qqq	第1季	第2季	第3季	第4季
+zh-Hant	qqqq	第1季	第2季	第3季	第4季
+zh-Hant-HK	QQQ b	Q1 下午	Q2 下午	Q3 下午	Q4 下午
+zh-Hant-HK	qqq	Q1	Q2	Q3	Q4
+zh-Hant-MO	QQQ b	Q1 下午	Q2 下午	Q3 下午	Q4 下午
+zh-Hant-MO	qqq	Q1	Q2	Q3	Q4
+zu	QQQQ bbbb	ikota yesi-1 PM	ikota yesi-2 PM	ikota yesi-3 PM	ikota yesi-4 PM
+zu	QQQQQ bbbbb	1 p	2 p	3 p	4 p
+zu	qqqq	ikota yesi-1	ikota yesi-2	ikota yesi-3	ikota yesi-4

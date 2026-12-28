@@ -107,6 +107,9 @@ func TestUsage(t *testing.T) {
 		{"en-u-sd-dezzzz", "unit/meter usage/road", 1000, "1 km"},
 		{"en-US-u-sd-dezzzz", "unit/meter usage/road", 1000, "0.62 mi"},
 		{"en-u-rg-001zzz", "unit/meter usage/road", 1000, "0.62 mi"},
+		// Keywords without a value name no region.
+		{"en-US-u-rg-gb", "unit/meter usage/road", 1000, "0.62 mi"},
+		{"en-u-sd", "unit/meter usage/road", 1000, "0.62 mi"},
 		{"en-DE", "unit/meter usage/road", 1000, "1 km"},
 		{"en-150", "unit/meter usage/road", 1000, "1 km"},
 		// Special values take the last preference, or else the first.
@@ -193,6 +196,28 @@ func TestUsageErr(t *testing.T) {
 	test.RequireEqual(t,
 		`unit: skeleton "unit/bit usage/default": unsupported: no unit preferences`,
 		err.Error())
+}
+
+// TestUsageFloat32 ensures that formats with a usage take the shortest decimal
+// of a float32, as those without one do.
+func TestUsageFloat32(t *testing.T) {
+	f := func(t *testing.T, skeleton string, x float32, expect string) {
+		t.Helper()
+		f, err := Skeleton(locale.MustParse("de"), skeleton)
+		test.RequireNoErr(t, err, "%q", skeleton)
+		test.RequireEqual(t, expect, str(f.Format(x)), "%q %v", skeleton, x)
+	}
+
+	f(t, "unit/kilometer usage/road", 0.9, "0,9 km")
+	f(t, "unit/kilometer usage/road", 1.15, "1,2 km")
+	f(t, "unit/meter usage/default .##########", 0.1, "10 cm")
+	f(t, "unit/meter usage/default", float32(math.Inf(-1)), "-∞ km")
+
+	road, err := Skeleton(locale.MustParse("de"), "unit/kilometer usage/road")
+	test.RequireNoErr(t, err)
+	test.RequireEqual(t,
+		"0,9–1,2 km",
+		str3(road.FormatRange(float32(0.9), float32(1.15))))
 }
 
 // TestPrecisions ensures that of the preferences for a unit, those for smaller

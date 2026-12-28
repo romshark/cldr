@@ -44,7 +44,7 @@ type Generator[L Locale] struct {
 // without options, with hour, which is h, H, K or k, for j. s must not have
 // the field C.
 func (g *Generator[L]) BestPattern(s string, hour byte) string {
-	g.hour = hour
+	g.hour, g.capJ = hour, false
 	var buf [64]byte
 	g.req = Parse(string(g.appendMetacharacters(buf[:0], s)))
 	p, specified := g.bestRaw(math.MaxUint32)

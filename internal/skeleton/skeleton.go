@@ -182,23 +182,38 @@ func FirstRow(f int) Row {
 	panic("no row of field")
 }
 
-// Supported reports whether package datetime writes c repeated n times.
+// Supported reports whether package datetime writes c repeated n times as ICU does.
+// ICU writes numbers in at most 10 digits, and fractions of seconds in 13.
 func Supported(c byte, n int) bool {
 	switch c {
-	case 'y', 'S':
-		return n <= 9
-	case 'G', 'M', 'L', 'a', 'B':
+	case 'G', 'Q', 'q', 'a', 'Z', 'X', 'x':
 		return n <= 5
-	case 'E':
+	case 'b', 'B', 'E', 'e', 'c':
 		return n <= 6
-	case 'c', 'e':
-		return 3 <= n && n <= 6
-	case 'd', 'h', 'H', 'K', 'k', 'm', 's':
+	case 'd':
 		return n <= 2
-	case 'z':
+	case 'z', 'V':
 		return n <= 4
 	case 'v', 'O':
 		return n == 1 || n == 4
+	case 'S':
+		return n <= 13
+	case 'y', 'Y', 'u', 'r', 'M', 'L', 'w', 'W', 'D', 'F', 'g', 'h', 'H', 'K', 'k',
+		'm', 's', 'A':
+		return n <= 10
+	}
+	return false
+}
+
+// SkeletonOnly reports whether only the formats of skeletons and patterns may have
+// fields of c repeated n times, whose data Date and Time of package datetime don't
+// look up: quarters, weeks, the numeric days of the week e and c, b and V.
+func SkeletonOnly(c byte, n int) bool {
+	switch c {
+	case 'Q', 'q', 'w', 'W', 'Y', 'b', 'V':
+		return true
+	case 'e', 'c':
+		return n <= 2
 	}
 	return false
 }
@@ -311,7 +326,23 @@ type Skeleton struct {
 // which keeps the last field of each kind, adds s to m with S, adds a to h
 // and K, and drops day periods with H and k.
 func Parse(p string) Skeleton {
-	var s Skeleton
+	s, _ := parse(p)
+	return s
+}
+
+// Canonical returns the skeleton of the skeleton or pattern p as
+// DateTimePatternGenerator::staticGetSkeleton does: the fields of [Parse]
+// in order, but without the a that it adds.
+func Canonical(p string) string {
+	s, added := parse(p)
+	if added {
+		s.Fields[DayPeriod] = Field{}
+	}
+	return s.String()
+}
+
+// parse is [Parse], which also reports whether it added a.
+func parse(p string) (s Skeleton, added bool) {
 	var t Tokens
 	t.Split(p)
 	for i := 0; i < t.N; i++ {
@@ -337,13 +368,14 @@ func Parse(p string) Skeleton {
 		if s.Fields[DayPeriod].Len == 0 {
 			r := FirstRow(DayPeriod)
 			s.set(r, Field{r.Letter, r.MinLen})
+			added = true
 		}
 	default:
 		s.Types[DayPeriod] = 0
 		s.Fields[DayPeriod] = Field{}
 		s.Base[DayPeriod] = Field{}
 	}
-	return s
+	return s, added
 }
 
 func (s *Skeleton) set(r Row, f Field) {

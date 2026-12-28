@@ -370,21 +370,15 @@ func (n *Norm) AppendNFD(b []rune, s string) []rune {
 	}
 	// Sort each run of non-starters by combining class, keeping the order of
 	// equal classes.
-	r := b[start:]
-	for i := 1; i < len(r); i++ {
-		cc := n.CCC(r[i])
-		if cc == 0 {
+	byCCC := func(a, b rune) int { return int(n.CCC(a)) - int(n.CCC(b)) }
+	for i := start; i <= len(b); i++ {
+		if i < len(b) && n.CCC(b[i]) != 0 {
 			continue
 		}
-		j := i
-		for j > 0 {
-			prev := n.CCC(r[j-1])
-			if prev <= cc {
-				break
-			}
-			r[j-1], r[j] = r[j], r[j-1]
-			j--
+		if i-start > 1 {
+			slices.SortStableFunc(b[start:i], byCCC)
 		}
+		start = i + 1
 	}
 	return b
 }

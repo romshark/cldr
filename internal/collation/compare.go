@@ -139,14 +139,27 @@ func Compare(d *Data, s *Settings, a, b string) int {
 	var left, right Iterator
 	left.Reset(d, a, start, numeric)
 	right.Reset(d, b, start, numeric)
-	if r := compareUpToQuaternary(&left, &right, s); r != 0 || s.Strength() < Identical {
+	r, anyVariable := comparePrimary(&left, &right, s)
+	if r != 0 {
 		return r
 	}
-	return compareNFD(d.Norm, a[start:], b[start:])
+	if start > 0 && s.Options&(AlternateMask|BackwardSecondary) != 0 {
+		// Below the primary level, the prefix matters: a variable CE at its end
+		// shifts the ignorables after it, and backward secondary weights end with
+		// those of the prefix.
+		left.Reset(d, a, 0, numeric)
+		right.Reset(d, b, 0, numeric)
+		_, anyVariable = comparePrimary(&left, &right, s)
+	}
+	r = compareSecondaryToQuaternary(&left, &right, s, anyVariable)
+	if r != 0 || s.Strength() < Identical {
+		return r
+	}
+	return compareNFD(d.Norm, d.Norm.fcd(a[start:]), d.Norm.fcd(b[start:]))
 }
 
-// equalPrefix returns the length of the prefix of a and b that collates
-// the same in both, whatever follows it.
+// equalPrefix returns the length of the prefix of a and b that has the same CEs
+// in both, whatever follows it.
 func equalPrefix(d *Data, a, b string, numeric bool) int {
 	n := min(len(a), len(b))
 	i := 0
@@ -188,8 +201,8 @@ func (n *Norm) fcd(s string) string {
 	return string(n.AppendNFD(nil, s))
 }
 
-// compareNFD compares the code points of the NFD of a and b, with U+FFFE
-// first, as compareNFDIter does.
+// compareNFD compares the code points of the NFD of a and b, which must be FCD,
+// with U+FFFE first, as compareNFDIter does.
 func compareNFD(n *Norm, a, b string) int {
 	var left, right nfdIter
 	left.s, right.s = a, b
@@ -250,16 +263,14 @@ func (it *nfdIter) decomposed(n *Norm, c rune) rune {
 	return c
 }
 
-// compareUpToQuaternary compares the CEs of left and right,
-// as CollationCompare does.
-func compareUpToQuaternary(left, right *Iterator, s *Settings) int {
-	options := s.Options
+// comparePrimary compares the primary weights of left and right, as
+// CollationCompare does, and reports whether any CE up to the difference is variable.
+func comparePrimary(left, right *Iterator, s *Settings) (r int, anyVariable bool) {
 	var variableTop uint32
-	if options&AlternateMask != 0 {
+	if s.Options&AlternateMask != 0 {
 		// Plus 1, so that "<" works and primary ignorables are out early.
 		variableTop = s.VariableTop + 1
 	}
-	anyVariable := false
 	for {
 		lp := nextPrimary(left, variableTop, &anyVariable)
 		rp := nextPrimary(right, variableTop, &anyVariable)
@@ -267,13 +278,20 @@ func compareUpToQuaternary(left, right *Iterator, s *Settings) int {
 			if s.ReorderTable != nil {
 				lp, rp = s.reorder(lp), s.reorder(rp)
 			}
-			return cmp32(lp, rp)
+			return cmp32(lp, rp), anyVariable
 		}
 		if lp == NoCEPrimary {
-			break
+			return 0, anyVariable
 		}
 	}
-	strength := s.Strength()
+}
+
+// compareSecondaryToQuaternary compares the other weights of left and right,
+// whose CEs [comparePrimary] has read, as CollationCompare does.
+func compareSecondaryToQuaternary(
+	left, right *Iterator, s *Settings, anyVariable bool,
+) int {
+	options, strength := s.Options, s.Strength()
 	if strength >= Secondary {
 		if options&BackwardSecondary == 0 {
 			if r := compareSecondary(left, right); r != 0 {

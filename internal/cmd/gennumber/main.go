@@ -378,15 +378,16 @@ func (g *generator) register() error {
 		}
 		g.keys[t] = n
 	}
-	// Package number looks up a tag and then its parents. The tags with the likely
-	// region of a locale, such as en-US for en, are common but aren't in the data:
-	// registering them with the data they inherit saves the lookups of their parents.
-	for t := range g.tags {
-		if tag, ok := gen.LikelyRegion(locale.MustParse(t)); ok {
-			if _, ok := g.tags[tag.String()]; !ok {
-				g.keys[tag.String()] = g.keys[g.nearest(tag)]
-			}
+	// Package number looks up a tag and then its parents. Registering the likely
+	// tags saves common tags, such as en-US, the lookups of their parents, and gives
+	// tags such as sr-ME the data of their likely script.
+	scripted := make(map[string]locale.Tag)
+	for t, tag := range gen.LikelyTags(maps.Keys(g.tags)) {
+		if tag.String() != t {
+			scripted[t] = tag
+			continue
 		}
+		g.keys[t] = g.keys[g.nearest(tag)]
 	}
 	// The parents of a tag come before it, so that the keys with nu
 	// that a tag registers are known to the tags that inherit them.
@@ -421,6 +422,9 @@ func (g *generator) register() error {
 			}
 		}
 	}
+	if err := g.registerScripted(scripted); err != nil {
+		return err
+	}
 	// Package number sets the digits of keys with a numbering system, so these can
 	// have the digits of latn and share formats, as ba-u-nu-thai and ba-u-nu-tibt
 	// do. A key with the data of a key without one, such as gu-u-nu-gujr with that
@@ -445,6 +449,41 @@ func isSystemKey(t string) bool {
 	_, ns, ok := strings.Cut(t, "-u-nu-")
 	_, isKeyword := keywords[ns]
 	return ok && !isKeyword
+}
+
+// registerScripted sets the keys of the tags that take the data of others,
+// such as sr-ME of sr-Latn-ME, and those with the keyword nu whose data
+// their parents, such as sr, don't have.
+func (g *generator) registerScripted(tags map[string]locale.Tag) error {
+	systems := make(map[string]bool)
+	for _, l := range g.locales {
+		for ns := range l.Systems {
+			systems[ns] = true
+		}
+	}
+	for ns := range keywords {
+		systems[ns] = true
+	}
+	// Numbering systems without data take that of latn, so it comes first.
+	delete(systems, "latn")
+	sorted := slices.Insert(slices.Sorted(maps.Keys(systems)), 0, "latn")
+	for _, t := range slices.Sorted(maps.Keys(tags)) {
+		g.keys[t] = g.keys[g.nearest(tags[t])]
+		for _, ns := range sorted {
+			n, err := g.find(tags[t].String(), ns)
+			if err != nil {
+				return fmt.Errorf("%s-u-nu-%s: %w", tags[t], ns, err)
+			}
+			found, err := g.find(t, ns)
+			if err != nil {
+				return fmt.Errorf("%s-u-nu-%s: %w", t, ns, err)
+			}
+			if !reflect.DeepEqual(n, found) {
+				g.keys[t+"-u-nu-"+ns] = n
+			}
+		}
+	}
+	return nil
 }
 
 // depth returns the number of parents of the tag t.

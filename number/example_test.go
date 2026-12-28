@@ -126,6 +126,28 @@ func ExampleSkeleton() {
 	// precision-increment/0.05         "-1,234.55"
 }
 
+func ExamplePattern() {
+	us := locale.MustParse("en-US")
+	for _, p := range []string{
+		"#,##0.00", "0.###", "#,##0 'kg'", "0.0%", "¤#,##0.00;(¤#,##0.00)",
+		"¤¤ #,##0.00", "##0.##E0", "#,##0.05", "*_#,###,##0.00",
+	} {
+		f, _ := number.Pattern(us, p)
+		x, _ := f.Format(-1234.567)
+		fmt.Printf("%-22s %q\n", p, x)
+	}
+	// Output:
+	// #,##0.00               "-1,234.57"
+	// 0.###                  "-1234.567"
+	// #,##0 'kg'             "-1,235 kg"
+	// 0.0%                   "-123456.7%"
+	// ¤#,##0.00;(¤#,##0.00)  "($1,234.57)"
+	// ¤¤ #,##0.00            "-USD 1,234.57"
+	// ##0.##E0               "-1.23E3"
+	// #,##0.05               "-1,234.55"
+	// *_#,###,##0.00         "___-1,234.57"
+}
+
 func ExampleFormat_WithFractionDigits() {
 	f := number.Decimal(locale.MustParse("en")).WithFractionDigits(2, 2)
 	for _, x := range []float64{1.5, 1.005, 1.015, 1234.5678} {

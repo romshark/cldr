@@ -21,8 +21,8 @@ type Marks struct {
 //	quote.MarksOf(locale.MustParse("de")) // „ “ ‚ ‘
 //	quote.MarksOf(locale.MustParse("fr")) // « » « »
 //
-// Tags without marks of their own inherit those of their [locale.Tag.Parent],
-// so zh-TW has the marks of zh, “ ”, not those of zh-Hant, 「 」.
+// Tags without marks of their own inherit those of their likely script or their
+// [locale.Tag.Parent], such as 「 」 of zh-Hant for zh-TW.
 func MarksOf(tag locale.Tag) Marks { return marks[lookup(tag)] }
 
 // lookup returns the index of the marks of tag in [marks].

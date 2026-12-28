@@ -467,20 +467,15 @@ func write(b *bytes.Buffer, pkgName, cldrVersion string, t *tables) error {
 	return writeLocaleIDs(writef, t)
 }
 
-// writeLocaleIDs writes the locales by tag. So that common tags take one lookup,
-// it adds the likely region to locales without one, such as en-US for en.
+// writeLocaleIDs writes the locales by tag, with the tags of [gen.LikelyTags].
 func writeLocaleIDs(writef func(string, ...any), t *tables) error {
 	ids := make(map[string]int, len(t.locales))
 	for i, l := range t.locales {
 		ids[l.tag] = i
 	}
 	byID := maps.Clone(ids)
-	for _, l := range t.locales {
-		if tag, ok := gen.LikelyRegion(locale.MustParse(l.tag)); ok {
-			if _, ok := byID[tag.String()]; !ok {
-				byID[tag.String()] = nearest(tag, ids)
-			}
-		}
+	for s, tag := range gen.LikelyTags(maps.Keys(ids)) {
+		byID[s] = nearest(tag, ids)
 	}
 	table, err := phash.New(slices.Collect(maps.Keys(byID)))
 	if err != nil {

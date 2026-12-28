@@ -52,6 +52,8 @@ var demos = []Demo{
 	currencyDemo,
 	dateDemo,
 	dateSkeletonDemo,
+	weekDemo,
+	relTimeDemo,
 	unitDemo,
 	unitPluralDemo,
 	preferDemo,
@@ -61,6 +63,7 @@ var demos = []Demo{
 	spelloutDemo,
 	displayDemo,
 	codesDemo,
+	casingDemo,
 	quoteDemo,
 	listDemo,
 	collateDemo,
@@ -111,15 +114,23 @@ func withKeyword(s, key, value string) string {
 		return s
 	}
 	kv := key + "-" + value
-	lower := strings.ToLower(strings.ReplaceAll(s, "_", "-"))
-	if i := strings.Index(lower, "-u-"); i >= 0 {
+	lower := singletons.Replace(s)
+	if strings.HasPrefix(lower, "x-") {
+		s, lower = "und-"+s, "und-"+lower
+	}
+	private := strings.Index(lower, "-x-")
+	if private < 0 {
+		private = len(s)
+	}
+	if i := strings.Index(lower[:private], "-u-"); i >= 0 {
 		return s[:i+3] + kv + "-" + s[i+3:]
 	}
-	if i := strings.Index(lower, "-x-"); i >= 0 {
-		return s[:i] + "-u-" + kv + s[i:]
-	}
-	return s + "-u-" + kv
+	return s[:private] + "-u-" + kv + s[private:]
 }
+
+// singletons puts the separators and singletons that withKeyword looks for
+// in canonical form. Unlike [strings.ToLower], it keeps the length of any text.
+var singletons = strings.NewReplacer("_", "-", "U", "u", "X", "x")
 
 // splitList splits s at commas and line breaks, dropping blank items.
 func splitList(s string) []string {

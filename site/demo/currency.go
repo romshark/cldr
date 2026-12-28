@@ -41,8 +41,8 @@ var CurrencyMoments = []CurrencyMoment{
 }
 
 type currencyUse struct {
-	Code, Symbol, From, To string
-	Tender, Current        bool
+	Code, Symbol, Name, From, To string
+	Tender, Current              bool
 }
 
 type currencyView struct {
@@ -87,21 +87,22 @@ func renderCurrency(s State) templ.Component {
 	}
 	if ok {
 		amount, _ := number.Currency(tag, c).FormatFloat(1234.5)
-		v.Lines = append(v.Lines, CodeLine{
-			Code: "number.Currency(tag, c).FormatFloat(1234.5)", Result: amount,
-		})
+		v.Lines = append(v.Lines,
+			CodeLine{Code: "c.Name(tag)", Result: quote(c.Name(tag))},
+			CodeLine{Code: "number.Currency(tag, c).FormatFloat(1234.5)", Result: amount},
+		)
 	}
 	for _, u := range currency.Uses(v.Region) {
-		r := currencyUse{
+		v.Uses = append(v.Uses, currencyUse{
 			Code:   u.Code.String(),
 			Symbol: u.Code.Symbol(tag),
+			Name:   u.Code.Name(tag),
 			From:   formatUse(u.From),
 			To:     formatUse(u.To),
 			Tender: u.Tender,
-		}
-		r.Current = ok && !v.Keyword && u.Code == c && u.Tender &&
-			!u.From.After(t) && (u.To.IsZero() || t.Before(u.To))
-		v.Uses = append(v.Uses, r)
+			Current: ok && !v.Keyword && u.Code == c && u.Tender &&
+				!u.From.After(t) && (u.To.IsZero() || t.Before(u.To)),
+		})
 	}
 	return currencyResult(v)
 }
@@ -126,7 +127,8 @@ func currencyRegion(tag locale.Tag) string {
 // such as US for uszzzz, if it is regular, as ICU requires. Groupings,
 // deprecated codes and ZZ aren't.
 func keywordRegion(v string) (string, bool) {
-	if len(v) < 3 || len(v) > 6 {
+	// Keywords without a value are true. ICU reads them as yes, the region YE.
+	if v == "true" || len(v) < 3 || len(v) > 6 {
 		return "", false
 	}
 	r := strings.ToUpper(v[:2])

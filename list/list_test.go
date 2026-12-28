@@ -97,8 +97,8 @@ func TestLookup(t *testing.T) {
 	f(t, "en-IN", "en-001")
 	f(t, "de-CH-1996", "de")
 	f(t, "es-AR", "es-419")
-	// The parent of zh-HK is zh, and that of zh-Hant und.
-	f(t, "zh-HK", "zh")
+	f(t, "zh-HK", "zh-Hant-HK")
+	f(t, "sr-ME", "sr-Latn")
 	f(t, "zh-Hant-HK-u-nu-hanidec", "zh-Hant-HK")
 	f(t, "xyz", "und")
 	f(t, "de-XY", "de")

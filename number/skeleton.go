@@ -8,6 +8,7 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/romshark/cldr/currency"
@@ -20,11 +21,11 @@ import (
 )
 
 var (
-	// ErrSyntax is wrapped by the errors of [Skeleton] for skeletons that ICU
-	// rejects or fails to format by.
+	// ErrSyntax is wrapped by the errors of [Skeleton] and [Pattern] for skeletons
+	// and patterns that ICU rejects or fails to format by.
 	ErrSyntax error = &numskel.Syntax
-	// ErrUnsupported is wrapped by the errors of [Skeleton] for skeletons that
-	// it doesn't support, which ICU may.
+	// ErrUnsupported is wrapped by the errors of [Skeleton] and [Pattern] for
+	// skeletons and patterns that they don't support, which ICU may.
 	ErrUnsupported error = &numskel.Unsupported
 	// ErrUnit is wrapped by the errors of [Skeleton] for skeletons that name a unit.
 	ErrUnit = errors.New("names a unit")
@@ -42,6 +43,10 @@ var (
 	}
 	errScale = &errs.Wrap{
 		Msg: "unsupported: scale of more than 34 digits", Err: &numskel.Unsupported,
+	}
+	errScalePower = &errs.Wrap{
+		Msg: "unsupported: scale with a power of 10 over 999 or under -999",
+		Err: &numskel.Unsupported,
 	}
 )
 
@@ -61,7 +66,8 @@ var (
 // permille with unit-width-full-name or in compact notation.
 //
 // Skeleton doesn't support rounding-mode-unnecessary, currencies that
-// [currency.Parse] rejects, or a usage without a unit of measure.
+// [currency.Parse] rejects, a usage without a unit of measure, or a scale with
+// a power of 10 over 999 or under -999, such as scale/1E1000.
 // [Format.WithFractionDigits] and [Format.WithGrouping] don't change its formats.
 //
 // [number skeleton]: https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html
@@ -164,8 +170,15 @@ type skeletonFormat struct {
 	multipliers     [maxMagnitude]int8
 	largest         int
 	cardinal        func(plural.Operands) string
-	minExponent     int
-	exponentSign    numskel.SignDisplay
+	// names holds the currency names by plural form for ¤¤¤ of [Pattern], or nil.
+	names        *[pluralOther + 1]string
+	minExponent  int
+	exponentSign numskel.SignDisplay
+	// interval is the period of the exponents of [Pattern], such as 3 for ##0.##E0,
+	// and requireMinInt tells whether every mantissa has that many integer digits,
+	// as in 00.###E0.
+	interval      int
+	requireMinInt bool
 
 	precision numskel.Precision
 	// layoutPrecision tells whether the fraction digits of [Format.WithFractionDigits]
@@ -187,7 +200,22 @@ type skeletonFormat struct {
 	plus       string
 	minus      string
 	exp        string
+	// padWidth is the code points to which pad fills numbers with their affixes
+	// at padPos, as in *x#,##0.
+	padWidth int
+	pad      rune
+	padPos   padPosition
 }
+
+// padPosition is where padding goes, as UNumberFormatPadPosition.
+type padPosition uint8
+
+const (
+	padBeforePrefix padPosition = iota
+	padAfterPrefix
+	padBeforeSuffix
+	padAfterSuffix
+)
 
 // maxMagnitude bounds the powers of 10 of compact patterns, as in ICU.
 const maxMagnitude = 20
@@ -259,11 +287,15 @@ func parseCurrency(s string) (currency.Code, bool) {
 	return currencyhook.Parse.(func(string) (currency.Code, bool))(s)
 }
 
-// parseScale returns the multiplier of scale/s.
+// parseScale returns the multiplier of scale/s. ICU takes larger powers of 10,
+// but then a short skeleton writes megabytes of digits.
 func parseScale(s string) (quantity, error) {
 	m := parseQuantity(s)
 	if m.n > precisionDigits {
 		return m, errScale
+	}
+	if p := m.magnitude(); p > maxDigits || p < -maxDigits {
+		return m, errScalePower
 	}
 	return m, nil
 }
@@ -879,9 +911,13 @@ func (x *skeletonFormat) append(
 			}
 			q.exponent = -mult
 		case numskel.Scientific, numskel.Engineering:
-			if q.n == 0 {
+			switch {
+			case q.n == 0 && x.requireMinInt && p.Type == numskel.Significant:
+				// As ICU writes 00.000E0 for 0 by the pattern 00.000E0.
+				q.minFrac = max(p.MinSig-x.interval, 0)
+			case q.n == 0:
 				x.round(&q, p)
-			} else {
+			default:
 				q.exponent = -x.chooseMultiplier(&q, p, x.scientificMultiplier)
 			}
 		default:
@@ -902,20 +938,33 @@ func (x *skeletonFormat) append(
 	}
 	v := max(q.n-q.point, q.minFrac, 0)
 	dot := v > 0 || x.alwaysDot
+	if x.names != nil {
+		// As in ICU, NaN and the infinities take the name in other.
+		form := pluralOther
+		if special == "" {
+			form = pluralForm(x.cardinal(q.operands(v)))
+		}
+		f.symbol = x.names[form]
+	}
 	firstDigit := special == "" && !a.noBody && (width > 0 || !dot)
 	lastDigit := special == "" && !a.noBody && (v > 0 || !dot ||
 		x.notation == numskel.Scientific || x.notation == numskel.Engineering)
 
 	prefix, suffix := a.prefix[t], a.suffix[t]
-	if s != nil {
+	switch {
+	case s != nil:
 		*s = side{
-			prefix: prefix, suffix: suffix,
+			prefix: prefix, suffix: suffix, symbol: f.symbol,
 			approxPrefix: a.prefix[t+signApprox], approxSuffix: a.suffix[t+signApprox],
 			hasApprox: true, neg: q.neg, first: firstDigit, last: lastDigit,
 			exponent: special == "" &&
 				(x.notation == numskel.Scientific || x.notation == numskel.Engineering),
 		}
 		prefix, suffix = "", ""
+	case x.padWidth > 0:
+		b := body{q: &q, width: width, v: v, dot: dot, special: special, none: a.noBody}
+		dst = x.appendPadded(f, dst, prefix, suffix, firstDigit, lastDigit, &b)
+		return dst, q.operands(v)
 	}
 	dst = f.appendAffix(dst, prefix, true, firstDigit)
 	switch {
@@ -926,6 +975,84 @@ func (x *skeletonFormat) append(
 		dst = x.appendDigits(f, dst, &q, width, v, dot)
 	}
 	return f.appendAffix(dst, suffix, false, lastDigit), q.operands(v)
+}
+
+// body is the number between the affixes, as [skeletonFormat.appendDigits] writes it.
+type body struct {
+	q        *quantity
+	width, v int
+	dot      bool
+	special  string // Written instead of q.
+	none     bool   // Nothing is written.
+}
+
+// appendPadded appends the affixes and b padded to the width of the pattern.
+func (x *skeletonFormat) appendPadded(
+	f Format, dst []byte, prefix, suffix string, firstDigit, lastDigit bool, b *body,
+) []byte {
+	// As ICU, which counts the affixes without currency spacing.
+	start := len(dst)
+	dst = x.appendBody(f, dst, b)
+	pad := x.padWidth - runeCount(dst[start:]) -
+		f.affixRunes(prefix) - f.affixRunes(suffix)
+	dst = dst[:start]
+	// Currency spacing looks at the padding next to the affixes.
+	switch padDigit := unicode.IsDigit(x.pad); {
+	case pad > 0 && x.padPos == padAfterPrefix:
+		firstDigit = padDigit
+	case pad > 0 && x.padPos == padBeforeSuffix:
+		lastDigit = padDigit
+	}
+	dst = x.appendPad(dst, pad, padBeforePrefix)
+	dst = f.appendAffix(dst, prefix, true, firstDigit)
+	dst = x.appendPad(dst, pad, padAfterPrefix)
+	dst = x.appendBody(f, dst, b)
+	dst = x.appendPad(dst, pad, padBeforeSuffix)
+	dst = f.appendAffix(dst, suffix, false, lastDigit)
+	return x.appendPad(dst, pad, padAfterSuffix)
+}
+
+// appendBody appends b.
+func (x *skeletonFormat) appendBody(f Format, dst []byte, b *body) []byte {
+	switch {
+	case b.special != "":
+		return append(dst, b.special...)
+	case !b.none:
+		return x.appendDigits(f, dst, b.q, b.width, b.v, b.dot)
+	}
+	return dst
+}
+
+// appendPad appends n pad characters if pos is the position of the padding.
+func (x *skeletonFormat) appendPad(dst []byte, n int, pos padPosition) []byte {
+	if x.padPos != pos {
+		return dst
+	}
+	for range n {
+		dst = utf8.AppendRune(dst, x.pad)
+	}
+	return dst
+}
+
+// runeCount returns the number of code points of the UTF-8 text b.
+func runeCount(b []byte) int {
+	n := 0
+	for _, c := range b {
+		if c&0xc0 != 0x80 {
+			n++
+		}
+	}
+	return n
+}
+
+// affixRunes returns the number of code points of the affix a with the currency
+// symbol of f.
+func (f Format) affixRunes(a string) int {
+	n := utf8.RuneCountInString(a)
+	if f.f.currency && strings.Contains(a, "¤") {
+		n += utf8.RuneCountInString(f.symbol) - 1
+	}
+	return n
 }
 
 // appendDigits appends q with width integer digits, v fraction digits,
@@ -972,10 +1099,12 @@ func (x *skeletonFormat) appendDigits(
 		e = max(e, -e)
 		var buf [20]byte
 		i := len(buf)
-		for j := 0; j < x.minExponent || e > 0; j++ {
+		for ; e > 0; e /= 10 {
 			i--
 			buf[i] = byte('0' + e%10)
-			e /= 10
+		}
+		for range x.minExponent - (len(buf) - i) {
+			dst = appendDigit(dst, zero, '0')
 		}
 		for _, c := range buf[i:] {
 			dst = appendDigit(dst, zero, c)
@@ -1037,7 +1166,7 @@ func (x *skeletonFormat) round(q *quantity, p *numskel.Precision) {
 		minFrac = max(0, -display)
 	case numskel.Increment:
 		q.roundIncrement(p.IncrementMantissa, p.IncrementMagnitude, x.mode)
-		minFrac = max(0, -p.IncrementMagnitude)
+		minFrac = max(0, -p.IncrementMagnitude, p.MinFrac)
 	}
 	if !p.HideIfWhole || q.n > q.point {
 		q.minFrac = minFrac
@@ -1078,9 +1207,16 @@ func (x *skeletonFormat) compactMultiplier(mag int) int {
 // scientificMultiplier returns the power of 10 that multiplies a number of the
 // magnitude in scientific notation, as ScientificHandler::getMultiplier.
 func (x *skeletonFormat) scientificMultiplier(mag int) int {
-	shown := 1
+	interval := x.interval
 	if x.notation == numskel.Engineering {
-		shown = (mag%3+3)%3 + 1
+		interval = 3
+	}
+	shown := 1
+	switch {
+	case x.requireMinInt:
+		shown = interval
+	case interval > 1:
+		shown = (mag%interval+interval)%interval + 1
 	}
 	return shown - mag - 1
 }
@@ -1105,24 +1241,30 @@ func (x *skeletonFormat) compactPattern(mag int, q *quantity) int {
 	}
 	form := pluralOther
 	if x.cardinal != nil {
-		switch x.cardinal(q.operands(max(q.n-q.point, q.minFrac, 0))) {
-		case plural.Zero:
-			form = 0
-		case plural.One:
-			form = 1
-		case plural.Two:
-			form = 2
-		case plural.Few:
-			form = 3
-		case plural.Many:
-			form = 4
-		}
+		form = pluralForm(x.cardinal(q.operands(max(q.n-q.point, q.minFrac, 0))))
 	}
 	i := patterns[form]
 	if i == noPattern {
 		i = patterns[pluralOther]
 	}
 	return int(i)
+}
+
+// pluralForm returns the plural form of the category c.
+func pluralForm(c string) int {
+	switch c {
+	case plural.Zero:
+		return 0
+	case plural.One:
+		return 1
+	case plural.Two:
+		return 2
+	case plural.Few:
+		return 3
+	case plural.Many:
+		return 4
+	}
+	return pluralOther
 }
 
 // precisionDigits is the precision of the products and quotients of ICU's DecNum.
