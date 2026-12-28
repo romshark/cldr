@@ -154,6 +154,57 @@ func TestCompare(t *testing.T) {
 	}
 }
 
+// TestComparePrefix ensures that [Collator.Compare] agrees with the sort keys for
+// strings with a common prefix, which it skips, and ignores the order of
+// combining marks at the identical level.
+func TestComparePrefix(t *testing.T) {
+	f := func(t *testing.T, tag, a, b string, expect int) {
+		t.Helper()
+		c := New(locale.MustParse(tag))
+		keys := bytes.Compare(c.Key(nil, a), c.Key(nil, b))
+		test.RequireEqual(t, expect, keys, "%s: keys of %+q and %+q", tag, a, b)
+		test.RequireEqual(t, expect, c.Compare(a, b), "%s: %+q and %+q", tag, a, b)
+	}
+	// Shifted punctuation takes the weight of the marks after it.
+	f(t, "en-u-ka-shifted", "*", "*\ufe0f\u20e3", 0)
+	f(t, "en-u-ka-shifted", "a", "a\u20e3", -1)
+	f(t, "en-u-ka-shifted", "a-b", "a-c", -1)
+
+	// Accents compare from the end.
+	f(t, "fr-CA", "\u01a1", "\u01a1\u20dd", 1)
+	f(t, "fr-CA", "le côté", "le coté", 1)
+	f(t, "fr-CA", "le côte", "le coté", -1)
+	f(t, "fr", "le côte", "le coté", 1)
+
+	// The marks are out of canonical order.
+	f(t, "en-u-ka-shifted-ks-identic", "-\u0302\u0327", "-\u0327", 1)
+	f(t, "en-u-ka-shifted-ks-identic", "-\u0302\u0327", "-\u0327\u0302", 0)
+
+	// Letters, punctuation, accents and marks that no letter takes.
+	alphabet := []rune("aAé\u01a1-*'\u0301\u0302\u0327\u20dd\u20e3\ufe0f")
+	rnd := rand.New(rand.NewPCG(1, 2))
+	random := func() string {
+		s := make([]rune, rnd.IntN(4))
+		for i := range s {
+			s[i] = alphabet[rnd.IntN(len(alphabet))]
+		}
+		return string(s)
+	}
+	for _, tag := range []string{
+		"en", "en-u-ka-shifted", "fr-CA", "en-u-ka-shifted-kb-ks-identic",
+	} {
+		c := New(locale.MustParse(tag))
+		for range 10_000 {
+			prefix := random()
+			a, b := prefix+random(), prefix+random()
+			test.RequireEqual(t,
+				bytes.Compare(c.Key(nil, a), c.Key(nil, b)),
+				c.Compare(a, b),
+				"%s: Compare(%+q, %+q)", tag, a, b)
+		}
+	}
+}
+
 // TestCompareUTF8 ensures that [Collator.Compare] decodes ill-formed UTF-8 as
 // ICU does in testdata/keys.txt.
 func TestCompareUTF8(t *testing.T) {

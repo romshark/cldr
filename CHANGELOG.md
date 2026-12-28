@@ -6,6 +6,10 @@ workflow publishes the section of a version as its GitHub release notes.
 
 ## [Unreleased]
 
+### Fixed
+
+- Make `collate.Collator.Compare` agree with the sort keys of `collate.Collator.Key` for strings with a common prefix in th and fr-CA, and in tags with the keyword ka-shifted (ignore punctuation) or kb (compare accents from the end). In en-u-ka-shifted, * sorted before the keycap *️⃣, though both have the same key, so that the result of sorting could depend on the order of the input. With the strength ks-identic, `collate.Collator.Compare` now also treats combining marks in different but equivalent orders as equal, as the keys do.
+
 ### Security
 
 - Reject tags with more than 32 variants in `locale.Parse`, `locale.ParseTag` and `locale.MustParse`, and skip them in `locale.ParseAcceptLanguage` and `locale.AppendAcceptLanguage`. A long Accept-Language header, still within the default limit of `net/http`, kept `locale.ParseAcceptLanguage` busy for 7.7 seconds. Creating formats and collators for tags with many variants, as with `datetime.Time`, `unit.Skeleton` or `collate.New`, was slow too. This affects v0.1.0 through v0.6.2 in applications that parse Accept-Language headers, or tags from URLs, cookies and other untrusted text. Upgrade to v0.6.3, or ignore headers and tags of more than 1000 bytes before parsing them.
