@@ -205,6 +205,27 @@ func TestComparePrefix(t *testing.T) {
 	}
 }
 
+// TestKeyUppercaseFirst ensures that sort keys with a case level put uppercase
+// first between lowercase letters of any number, as [Collator.Compare] does.
+func TestKeyUppercaseFirst(t *testing.T) {
+	f := func(t *testing.T, tag string) {
+		t.Helper()
+		c := New(locale.MustParse(tag))
+		for before := range 30 {
+			for after := range 30 {
+				a := strings.Repeat("a", before) + "A" + strings.Repeat("a", after)
+				b := strings.ToLower(a)
+				keys := bytes.Compare(c.Key(nil, a), c.Key(nil, b))
+				test.RequireEqual(t, -1, keys, "%s: keys of %s and %s", tag, a, b)
+				test.RequireEqual(t, -1, c.Compare(a, b), "%s: %s and %s", tag, a, b)
+			}
+		}
+	}
+	f(t, "de-u-kc-kf-upper")
+	f(t, "de-u-kc-kf-upper-ks-level1")
+	f(t, "mt-u-kc")
+}
+
 // TestCompareUTF8 ensures that [Collator.Compare] decodes ill-formed UTF-8 as
 // ICU does in testdata/keys.txt.
 func TestCompareUTF8(t *testing.T) {

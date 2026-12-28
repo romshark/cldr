@@ -9,6 +9,7 @@ workflow publishes the section of a version as its GitHub release notes.
 ### Fixed
 
 - Make `collate.Collator.Compare` agree with the sort keys of `collate.Collator.Key` for strings with a common prefix in th and fr-CA, and in tags with the keyword ka-shifted (ignore punctuation) or kb (compare accents from the end). In en-u-ka-shifted, * sorted before the keycap *️⃣, though both have the same key, so that the result of sorting could depend on the order of the input. With the strength ks-identic, `collate.Collator.Compare` now also treats combining marks in different but equivalent orders as equal, as the keys do.
+- Put uppercase first in the sort keys of `collate.Collator.Key` with the keyword kc (case level) after or before more than 13 characters without an uppercase letter, if uppercase sorts first, as with kf-upper and in da and mt. In de-u-kc-kf-upper, the key of InterCityverbindung sorted after that of Intercityverbindung, unlike in `collate.Collator.Compare`. ICU has the same bug, so these keys now differ from those of ICU. Write stored keys of such tags again.
 
 ### Security
 
