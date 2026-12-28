@@ -65,6 +65,7 @@ type parser struct {
 	segStandins  []rune
 	segObjects   []*matcherV
 	undefinedVar string
+	depth        int // The nesting of parseSection.
 
 	idBlocks [][]SingleID
 	ruleSets [][]pRule
@@ -76,6 +77,13 @@ const (
 	// The stand-ins for variables, as ICU's default variable range.
 	varRangeStart = 0xF000
 	varRangeEnd   = 0xF8FF
+
+	// maxDepth limits the nesting of sets, segments, quantifiers and functions,
+	// and maxPattern the elements of a pattern with its references written out.
+	// ICU has no limits, but recurses endlessly on some references. The rules of
+	// CLDR have at most 2 levels and 20 elements.
+	maxDepth   = 100
+	maxPattern = 1000
 )
 
 // Parse parses rules in the direction dir, as ICU's TransliteratorParser
@@ -396,6 +404,11 @@ func (p *parser) parseSection(
 ) (int, error) {
 	text := p.rule
 	start := pos
+	if p.depth > maxDepth {
+		return pos, p.errorf(start, "nested too deeply")
+	}
+	p.depth++
+	defer func() { p.depth-- }()
 	quoteStart, quoteLimit := -1, -1
 	varStart, varLimit := -1, -1
 	bufStart := len(*buf)
@@ -556,6 +569,9 @@ func (p *parser) parseSection(
 			varStart = len(*buf)
 			if value, ok := p.varNames[name]; ok {
 				*buf = append(*buf, value...)
+				if len(*buf) > maxPattern {
+					return pos, p.errorf(start, "pattern too long")
+				}
 			} else {
 				if p.undefinedVar != "" || p.nextVar >= p.varLimit {
 					return pos, p.errorf(start, "undefined variable $%s", name)
@@ -711,7 +727,8 @@ func (p *parser) parseRule(pos int) (int, error) {
 			right.text = right.text[:right.post]
 		}
 		if right.ante >= 0 {
-			right.text = right.text[right.ante:]
+			// The contexts may be in the wrong order, as in a <> } b {.
+			right.text = right.text[min(right.ante, len(right.text)):]
 		}
 		right.ante, right.post = -1, -1
 		right.anchorStart, right.anchorEnd = false, false
@@ -729,6 +746,10 @@ func (p *parser) parseRule(pos int) (int, error) {
 		!p.isValid(right.text, false) || left.ante > left.post {
 		return pos, p.errorf(start, "malformed rule")
 	}
+	size := 0
+	if err := p.checkPattern(left.text, 0, &size); err != nil {
+		return pos, p.errorf(start, "%v", err)
+	}
 	cursor := right.cursor
 	if cursor < 0 {
 		cursor = len(right.text)
@@ -745,6 +766,33 @@ func (p *parser) parseRule(pos int) (int, error) {
 		segs:        len(p.segObjects),
 	})
 	return pos, nil
+}
+
+// checkPattern fails if text exceeds maxDepth, as segments that refer to
+// themselves do, such as (a $1), or adds more than maxPattern elements to size.
+func (p *parser) checkPattern(text []rune, depth int, size *int) error {
+	if depth > maxDepth {
+		return errors.New("circular or too deeply nested segments")
+	}
+	if *size += len(text); *size > maxPattern {
+		return errors.New("pattern too long")
+	}
+	for _, c := range text {
+		v, _ := p.lookupVar(c)
+		var m *matcherV
+		switch v := v.(type) {
+		case *matcherV:
+			m = v
+		case *quantV:
+			m = v.m
+		default:
+			continue
+		}
+		if err := p.checkPattern(m.pattern, depth+1, size); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // isValid reports whether the stand-ins of text match, for input, or

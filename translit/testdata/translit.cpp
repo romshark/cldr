@@ -241,6 +241,8 @@ static const char *rules[] = {
     "(a) (b) > $2 | $1;",
     "x (a) > | $1 y;",
     "a > x; ::Upper; X > y; ::Lower; Y > z;",
+    "a <> } b {;",
+    "a <> x } b { y;",
 };
 
 // Inputs of the rules.

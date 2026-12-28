@@ -1,6 +1,8 @@
 package rbt
 
 import (
+	"fmt"
+	"strings"
 	"testing"
 
 	"github.com/romshark/cldr/internal/test"
@@ -145,6 +147,53 @@ func TestUnescape(t *testing.T) {
 			test.RequireEqual(t, c.next, next, "%q", c.s)
 		}
 	}
+}
+
+// TestParseLimits ensures that [Parse] fails on circular references and on
+// rules that take exponential memory or a deep stack.
+func TestParseLimits(t *testing.T) {
+	f := func(t *testing.T, rules, err string) {
+		t.Helper()
+		_, actual := Parse(rules, Forward, testProps{})
+		if err == "" {
+			test.RequireNoErr(t, actual, "%.40q", rules)
+			return
+		}
+		test.RequireErrContains(t, actual, err, "%.40q", rules)
+	}
+	const circular = "circular or too deeply nested segments at offset 0"
+	f(t, "($1) > b;", circular)
+	f(t, "(a $1) > b;", circular)
+	f(t, "(a $1?) > b;", circular)
+	f(t, "(a $2) ($1 b) > c;", circular)
+	f(t, "a } (b $1) > c;", circular)
+	f(t, "(a) $1 > b;", "")
+
+	// Each segment and variable doubles the one before it.
+	segments, variables := "(a)", "$v = ab;"
+	name := "$v"
+	for i := 1; i < 64; i++ {
+		segments += fmt.Sprintf("($%d$%d)", i, i)
+		next := name + "v"
+		variables += next + "=" + name + name + ";"
+		name = next
+		if i == 6 {
+			f(t, segments+" > b;", "")
+			f(t, variables+name+" > b;", "")
+		}
+	}
+	f(t, segments+" > b;", "pattern too long at offset 0")
+	f(t, variables, "pattern too long")
+
+	nest := func(open, end string, n int) string {
+		return strings.Repeat(open, n) + "a" + strings.Repeat(end, n)
+	}
+	f(t, nest("(", ")", 100)+" > b;", "")
+	f(t, nest("(", ")", 101)+" > b;", "nested too deeply")
+	f(t, nest("(", ")", 5_000_000)+" > b;", "nested too deeply")
+	f(t, nest("(", ")*", 51)+" > b;", circular)
+	f(t, "b > "+nest("&Any-Lower(", ")", 100)+";", "")
+	f(t, "b > "+nest("&Any-Lower(", ")", 1_000_000)+";", "nested too deeply")
 }
 
 // TestParseErr ensures that [Parse] reports the offset and start of the

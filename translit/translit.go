@@ -31,7 +31,8 @@ func New(id string) (Transform, error) {
 // Compile returns the transform of rules in the [syntax] of ICU, as ICU's
 // Transliterator::createFromRules. Sets may use the general category, the
 // script, the canonical combining class and the binary properties of
-// Unicode.
+// Unicode. Unlike ICU, Compile fails on segments that refer to themselves,
+// as in (a $1) > b, and on patterns of more than 1000 elements or 100 levels.
 //
 // [syntax]: https://www.unicode.org/reports/tr35/tr35-general.html#Transform_Rules_Syntax
 func Compile(rules string) (Transform, error) {

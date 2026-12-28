@@ -16083,3 +16083,15 @@ R	a > x; ::Upper; X > y; ::Lower; Y > z;
 3	hello world, ελλάδα 123
 4	y y z y
 5	ý̈ b
+R	a <> } b {;
+0	bc
+1	b cb
+2	bcd bbb
+4	x y z 
+5	́̈ b
+R	a <> x } b { y;
+0	bc
+1	b cb
+2	bcd bbb
+4	x y z 
+5	́̈ b

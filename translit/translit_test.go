@@ -147,6 +147,7 @@ func TestCompileErr(t *testing.T) {
 		{"[", `translit: unquoted special '[' at offset 0`},
 		{":: Greek-Klingon;", `translit: unknown ID "Greek-Klingon"`},
 		{"a > &Any-Name(b);", `translit: unsupported ID "Any-Name"`},
+		{"(a $1) > b;", `translit: circular or too deeply nested segments at offset 0`},
 	} {
 		_, err := Compile(c.rules)
 		test.RequireErrContains(t, err, c.err, "%q", c.rules)

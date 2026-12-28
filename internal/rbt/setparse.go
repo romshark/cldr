@@ -104,8 +104,6 @@ type lexer struct {
 	depth   int
 }
 
-const maxSetDepth = 100
-
 func (lx *lexer) lookahead() (*token, error) {
 	if lx.ahead[0] == nil {
 		t, err := lx.next(lx.pos)
@@ -386,7 +384,7 @@ func AppendLooseName(b []byte, name string) []byte {
 }
 
 func (lx *lexer) parseSet(depth int) (*Set, error) {
-	if depth > maxSetDepth {
+	if depth > maxDepth {
 		return nil, lx.errorf("sets nested too deeply")
 	}
 	t, err := lx.lookahead()
