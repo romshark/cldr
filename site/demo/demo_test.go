@@ -56,13 +56,24 @@ func TestRenderJSON(t *testing.T) {
 		{"number", `{"locale":"de","value":"1234.5","skeleton":""}`, "1.234,5"},
 		{"number", `{"locale":"en","nu":"thai","value":"7"}`, "en-u-nu-thai"},
 		{
+			"number", `{"locale":"ru","value":"5","currency":"RUB","digits":"0"}`,
+			`currency.RUB.PluralName(tag, &#34;many&#34;)<span class="ret"> // ` +
+				`&#34;российских рублей&#34;`,
+		},
+		{
 			"datetime", `{"locale":"de","time":"2026-12-05T15:04:05"}`,
 			"Samstag, 5. Dezember 2026",
 		},
 		{"datetime", `{"locale":"en"}`, "Central European Standard Time"},
 		{"datetime", `{"locale":"en","zone":"+01:00"}`, "GMT+01:00"},
 		{"datetime", `{"zone":"Mars/Olympus"}`, `class="err"`},
-		{"dateskeleton", `{"locale":"de","skeleton":"yQQQ"}`, "unsupported field Q"},
+		{"dateskeleton", `{"locale":"de","skeleton":"yQQQQ"}`, "4. Quartal 2026"},
+		{"dateskeleton", `{"locale":"de","skeleton":"yD"}`, "Tag des Jahres: 339"},
+		{
+			"dateskeleton", `{"locale":"de","skeleton":"jmVVVV"}`,
+			"15:04 Frankreich (Ortszeit)",
+		},
+		{"dateskeleton", `{"locale":"de","skeleton":"Cm"}`, "unsupported field C"},
 		{
 			"dateskeleton",
 			`{"locale":"de","zone":"America/Los_Angeles","skeleton":"jmv"}`,
@@ -86,6 +97,18 @@ func TestRenderJSON(t *testing.T) {
 		{"display", `{"in":"en","tags":"de-CH"}`, "Swiss High German"},
 		{"codes", `{"in":"en","codes":"Hans"}`, "Simplified Han"},
 		{"codes", `{"in":"en","codes":"BU"}`, "Myanmar (Burma)"},
+		{
+			"casing", `{"context":"Menu","locales":"fr"}`,
+			`display.In(tag).For(casing.Menu).Name(tag)<span class="ret"> // Français`,
+		},
+		{
+			"casing", `{"context":"Menu","locales":"pl"}`,
+			`display.In(tag).For(casing.Menu).Name(tag)<span class="ret"> // polski`,
+		},
+		{"casing", `{"context":"SentenceStart","locales":"pl"}`, ">Wczoraj<"},
+		{"casing", `{"context":"StandAlone","locales":"fr"}`, `class="up"`},
+		{"casing", `{"context":"Upper"}`, `class="err"`},
+		{"casing", `{"locales":"en--US"}`, `class="err"`},
 		{"region", `{"region":"MX","in":"en"}`, "Latin America"},
 		{"region", `{"region":"su"}`, "<code>RU</code>"},
 		{"region", `{"region":"Europe"}`, `isn&#39;t a region`},
@@ -93,6 +116,11 @@ func TestRenderJSON(t *testing.T) {
 			"currency", `{"locale":"de","time":"1995-06-01T12:00"}`,
 			`currency.ForLocale(tag, t)<span class="ret"> // DEM, true`,
 		},
+		{
+			"currency", `{"locale":"de","time":"1995-06-01T12:00"}`,
+			`c.Name(tag)<span class="ret"> // &#34;Deutsche Mark&#34;`,
+		},
+		{"currency", `{"locale":"bg"}`, `<span lang="bg" dir="ltr">Български лев</span>`},
 		{
 			"currency", `{"locale":"hr","time":"2022-12-31T23:00"}`,
 			`currency.ForLocale(tag, t)<span class="ret"> // EUR, true`,
@@ -132,6 +160,35 @@ func TestRenderJSON(t *testing.T) {
 		{"list", `{"type":"xor"}`, `class="err"`},
 		{"list", `{"locales":"en--US"}`, `class="err"`},
 		{
+			"week", `{"locales":"en-US","date":"2027-01-01"}`,
+			`datetime.WeekOf(tag, t)<span class="ret"> // 2027, 1`,
+		},
+		{"week", `{"locales":"de","date":"2027-01-01"}`, "<code>2026-W53</code>"},
+		{
+			"week", `{"locales":"de","fw":"sun"}`,
+			`datetime.FirstDayOf(tag)<span class="ret"> // Sunday`,
+		},
+		{
+			"week", `{"locales":"he-IL"}`,
+			`<li class="we">ו׳</li><li class="we">ש׳</li></ol>`,
+		},
+		{"week", `{"date":"x"}`, `class="err"`},
+		{"week", `{"locales":"en--US"}`, `class="err"`},
+		{
+			"reltime", `{"locales":"de","offset":"2","unit":"day"}`,
+			`reltime.Long(tag, reltime.Day).Format(2)<span class="ret"> // übermorgen`,
+		},
+		{
+			"reltime", `{"locales":"de","offset":"2","method":"FormatNumeric"}`,
+			`<span lang="de" dir="ltr">in 2 Tagen</span>`,
+		},
+		{"reltime", `{"locales":"en","offset":"-1.5","unit":"hour"}`, ">1.5 hours ago<"},
+		{"reltime", `{"locales":"en","offset":"3","unit":"month"}`, ">in 3mo<"},
+		{"reltime", `{"offset":"x"}`, `class="err"`},
+		{"reltime", `{"unit":"days"}`, `class="err"`},
+		{"reltime", `{"method":"Numeric"}`, `class="err"`},
+		{"reltime", `{"locales":"en--US"}`, `class="err"`},
+		{
 			"collate", `{"locale":"sv","words":"ö, z"}`,
 			`<li><b>1</b>z</li><li><b>2</b>ö</li>`,
 		},
@@ -151,6 +208,36 @@ func TestListPresets(t *testing.T) {
 		var b strings.Builder
 		test.RequireNoErr(t, listDemo.Render(s).Render(context.Background(), &b), p.Label)
 		test.RequireFalse(t, strings.Contains(b.String(), `class="err"`), p.Label)
+	}
+}
+
+// TestRelTimePresets ensures that each of RelTimePresets renders without errors
+// with each method.
+func TestRelTimePresets(t *testing.T) {
+	for _, p := range RelTimePresets {
+		for _, m := range []string{"Format", "FormatNumeric"} {
+			s := State{
+				"offset": p.Offset, "unit": p.Unit, "method": m, "locales": p.Locales,
+			}
+			var b strings.Builder
+			err := relTimeDemo.Render(s).Render(context.Background(), &b)
+			test.RequireNoErr(t, err, p.Label)
+			test.RequireFalse(t, strings.Contains(b.String(), `class="err"`), p.Label, m)
+		}
+	}
+}
+
+// TestWeekPresets ensures that each of WeekPresets renders without errors
+// on each of WeekDates.
+func TestWeekPresets(t *testing.T) {
+	for _, p := range WeekPresets {
+		for _, d := range WeekDates {
+			s := State{"locales": p.Locales, "date": d}
+			var b strings.Builder
+			err := weekDemo.Render(s).Render(context.Background(), &b)
+			test.RequireNoErr(t, err, p.Label)
+			test.RequireFalse(t, strings.Contains(b.String(), `class="err"`), p.Label, d)
+		}
 	}
 }
 
@@ -273,6 +360,8 @@ func TestCurrencyRegion(t *testing.T) {
 		{"en-GB-u-rg-zzzzzz", "GB"},
 		{"en-GB-u-rg-euzzzz", "GB"},
 		{"en-u-rg-aqzzzz", "AQ"},
+		{"en-US-u-rg-gb", "US"},
+		{"en-u-sd", "US"},
 		{"fr-u-sd-caqc", "CA"},
 		{"es-419", "419"},
 	} {
@@ -294,6 +383,14 @@ func TestWithKeyword(t *testing.T) {
 		{"en-IN", "nu", "deva", "en-IN-u-nu-deva"},
 		{"de-u-co-phonebk", "nu", "thai", "de-u-nu-thai-co-phonebk"},
 		{"en-x-foo", "nu", "arab", "en-u-nu-arab-x-foo"},
+		{"en-x-u-kn", "nu", "arab", "en-u-nu-arab-x-u-kn"},
+		{"en_U_kn_X_u_foo", "nu", "arab", "en_U_nu-arab-kn_X_u_foo"},
+		{"x-u-kn", "nu", "arab", "und-u-nu-arab-x-u-kn"},
+		// Lower case changes the length of invalid tags.
+		{
+			"\u0130\u0130\u0130\u0130\u0130-u-kn", "nu", "arab",
+			"\u0130\u0130\u0130\u0130\u0130-u-nu-arab-kn",
+		},
 		{"ar-u-nu-latn", "nu", "arab", "ar-u-nu-latn"},
 		{" fr ", "hc", "", "fr"},
 	} {

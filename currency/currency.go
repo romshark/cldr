@@ -78,6 +78,7 @@ func init() {
 		c, err := parse(s)
 		return c, err == nil
 	}
+	currencyhook.KeywordRegion = keywordRegion
 }
 
 // parse is [Parse] without s in its errors.

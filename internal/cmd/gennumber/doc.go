@@ -40,9 +40,10 @@
 //
 // Gennumber registers each locale under its tag in the canonical form of package
 // locale, with the indexes of its formats in formatsByID. Package number finds
-// the formats of other tags through their parent locales. So that common tags
-// take one lookup, gennumber also registers each locale without a region
-// with its likely region, such as en-US for en, and the formats it inherits.
+// the formats of other tags through their parent locales. Gennumber also registers
+// the tags of gen.LikelyTags with the formats they inherit: likely regions, such as
+// en-US for en, so that common tags take one lookup, and tags such as sr-ME,
+// which takes the formats of sr-Latn.
 // It writes root, the format of the zero Format, so that package number has
 // nothing to run at init.
 //

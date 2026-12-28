@@ -423,117 +423,135 @@ var locales = [...]localeData{
 
 var localeIDs = phash.Table{
 	Keys: "" +
-		"es-419msyueazkmfrga-IEtham-ETguknartaaf-ZAronl-NL" +
-		"jaruuk-UAurmlpa-INlobg-BGgayue-Hansaz-AZidhe-ILundyue-HKhi" +
-		"zh-CNel-GRky-KGee-GHkokk-KZro-ROtegu-INmrko-KRcakykm-KHzhar-EG" +
-		"or-INamyue-Hans-CNesenit-ITfilsvta-INfr-FRid-IDsv-SEmr-INkkth-THkn-IN" +
-		"ms-MYorhi-INlo-LAitpt-BRfil-PHvi-VNbnja-JPbn-BDte-INen-USparu-RUel" +
-		"ur-PKzh-Hantbgnlukml-INeeafvies-ESptheca-ESzh-Hant-TW",
+		"pt-BRzhzh-GBzh-USnl-NLesfryue-HKthkkgukyitzh-PHyuega-IE" +
+		"zh-TWroelzh-PFzh-THzh-Hantkn-INmlhiro-ROlobg-BGgayue-Hanses-419ms" +
+		"he-ILko-KRundaz-AZurth-THur-PKkm-KHml-INamee-GHidkmnljazh-AU" +
+		"mrbgcaukru-RUpaknkk-KZor-INid-IDyue-CNit-IThi-INenzh-CNzh-ID" +
+		"svkoen-USfr-FRzh-SRtaca-ESmr-INzh-GFms-MYky-KGfilorviuk-UAzh-PA" +
+		"zh-MOzh-VNfil-PHrubnzh-BNja-JPzh-HKte-INarar-EGlo-LApa-INyue-Hans-CNsv-SEbn-BD" +
+		"vi-VNam-ETgu-INta-INteeeafel-GRes-ESptazheaf-ZAzh-Hant-TW",
 	Ends: "" +
-		"\x00\x00\x06\x00\b\x00\v\x00\r\x00\x0f\x00\x11\x00\x16\x00\x18\x00\x1d\x00\x1f\x00!\x00#\x00%\x00*\x00,\x00" +
-		"1\x003\x005\x00:\x00<\x00>\x00C\x00E\x00J\x00L\x00T\x00Y\x00[\x00`\x00c\x00i\x00" +
-		"k\x00p\x00u\x00z\x00\x7f\x00\x81\x00\x86\x00\x8b\x00\x8d\x00\x92\x00\x94\x00\x99\x00\x9b\x00\x9d\x00\xa2\x00\xa4\x00" +
-		"\xa9\x00\xae\x00\xb0\x00\xbb\x00\xbd\x00\xbf\x00\xc4\x00\xc7\x00\xc9\x00\xce\x00\xd3\x00\xd8\x00\xdd\x00\xe2\x00\xe4\x00\xe9\x00" +
-		"\xee\x00\xf3\x00\xf5\x00\xfa\x00\xff\x00\x01\x01\x06\x01\f\x01\x11\x01\x13\x01\x18\x01\x1d\x01\"\x01'\x01)\x01.\x01" +
-		"0\x015\x01<\x01>\x01@\x01B\x01G\x01I\x01K\x01M\x01R\x01T\x01V\x01[\x01e\x01",
+		"\x00\x00\x05\x00\a\x00\f\x00\x11\x00\x16\x00\x18\x00\x1a\x00 \x00\"\x00$\x00&\x00(\x00*\x00/\x002\x00" +
+		"7\x00<\x00>\x00@\x00E\x00J\x00Q\x00V\x00X\x00Z\x00_\x00a\x00f\x00h\x00p\x00v\x00" +
+		"x\x00}\x00\x82\x00\x85\x00\x8a\x00\x8c\x00\x91\x00\x96\x00\x9b\x00\xa0\x00\xa2\x00\xa7\x00\xa9\x00\xab\x00\xad\x00\xaf\x00" +
+		"\xb4\x00\xb6\x00\xb8\x00\xba\x00\xbc\x00\xc1\x00\xc3\x00\xc5\x00\xca\x00\xcf\x00\xd4\x00\xda\x00\xdf\x00\xe4\x00\xe6\x00\xeb\x00" +
+		"\xf0\x00\xf2\x00\xf4\x00\xf9\x00\xfe\x00\x03\x01\x05\x01\n\x01\x0f\x01\x14\x01\x19\x01\x1e\x01!\x01#\x01%\x01*\x01" +
+		"/\x014\x019\x01?\x01A\x01C\x01H\x01M\x01R\x01W\x01Y\x01^\x01c\x01h\x01s\x01x\x01" +
+		"}\x01\x82\x01\x87\x01\x8c\x01\x91\x01\x93\x01\x95\x01\x97\x01\x9c\x01\xa1\x01\xa3\x01\xa5\x01\xa7\x01\xac\x01\xb6\x01",
 	Seeds: "" +
-		"\x04\x00\x02\x00G\x00\x00\x00\x01\x00\x13\x00\n\x00\x15\x00\x01\x00\x00\x00\x1d\x01p\x00{\x031\x00W\x01-\x00" +
-		"\xa2\x00\x00\x00\x00\x00=\x00\x8c\x06\x10\x00x\x04{\x00",
+		"#\x01\x02\x00\x02\x00\x00\x006\x00\x8e\x00\xdd\x00!\x00:\x00\x01\x00\x9a\x03\x02\x00\x00\x00\x03\x00)\x04|\x02" +
+		"\xe3\x03\x02\x00\x13\x00\n\x00\x00\x00\x00\x00\x00\x00>\x00\xee\x01\f\x00*\x02;\x00",
 }
 
 var localesByID = [...]uint16{
-	12, // es-419
-	30, // ms
-	44, // yue
-	4,  // az
-	23, // km
-	14, // fr
-	15, // ga-IE
-	40, // th
-	2,  // am-ET
-	16, // gu
-	24, // kn
-	3,  // ar
-	38, // ta
-	1,  // af-ZA
-	35, // ro
+	34, // pt-BR
+	46, // zh
+	47, // zh-GB
+	47, // zh-US
 	31, // nl-NL
-	21, // ja
-	36, // ru
-	41, // uk-UA
-	42, // ur
+	11, // es
+	14, // fr
+	44, // yue-HK
+	40, // th
+	22, // kk
+	16, // gu
+	26, // ky
+	20, // it
+	47, // zh-PH
+	44, // yue
+	15, // ga-IE
+	47, // zh-TW
+	35, // ro
+	9,  // el
+	47, // zh-PF
+	47, // zh-TH
+	47, // zh-Hant
+	24, // kn-IN
 	28, // ml
-	33, // pa-IN
+	18, // hi
+	35, // ro-RO
 	27, // lo
 	5,  // bg-BG
 	15, // ga
 	45, // yue-Hans
-	4,  // az-AZ
-	19, // id
+	12, // es-419
+	30, // ms
 	17, // he-IL
-	0,  // und
-	44, // yue-HK
-	18, // hi
-	46, // zh-CN
-	9,  // el-GR
-	26, // ky-KG
-	8,  // ee-GH
-	25, // ko
-	22, // kk-KZ
-	35, // ro-RO
-	39, // te
-	16, // gu-IN
-	29, // mr
 	25, // ko-KR
-	7,  // ca
-	26, // ky
-	23, // km-KH
-	46, // zh
-	3,  // ar-EG
-	32, // or-IN
-	2,  // am
-	45, // yue-Hans-CN
-	11, // es
-	10, // en
-	20, // it-IT
-	13, // fil
-	37, // sv
-	38, // ta-IN
-	14, // fr-FR
-	19, // id-ID
-	37, // sv-SE
-	29, // mr-IN
-	22, // kk
+	0,  // und
+	4,  // az-AZ
+	42, // ur
 	40, // th-TH
-	24, // kn-IN
-	30, // ms-MY
-	32, // or
-	18, // hi-IN
-	27, // lo-LA
-	20, // it
-	34, // pt-BR
-	13, // fil-PH
-	43, // vi-VN
-	6,  // bn
-	21, // ja-JP
-	6,  // bn-BD
-	39, // te-IN
-	10, // en-US
-	33, // pa
-	36, // ru-RU
-	9,  // el
 	42, // ur-PK
-	47, // zh-Hant
-	5,  // bg
-	31, // nl
-	41, // uk
+	23, // km-KH
 	28, // ml-IN
+	2,  // am
+	8,  // ee-GH
+	19, // id
+	23, // km
+	31, // nl
+	21, // ja
+	47, // zh-AU
+	29, // mr
+	5,  // bg
+	7,  // ca
+	41, // uk
+	36, // ru-RU
+	33, // pa
+	24, // kn
+	22, // kk-KZ
+	32, // or-IN
+	19, // id-ID
+	45, // yue-CN
+	20, // it-IT
+	18, // hi-IN
+	10, // en
+	46, // zh-CN
+	47, // zh-ID
+	37, // sv
+	25, // ko
+	10, // en-US
+	14, // fr-FR
+	47, // zh-SR
+	38, // ta
+	7,  // ca-ES
+	29, // mr-IN
+	47, // zh-GF
+	30, // ms-MY
+	26, // ky-KG
+	13, // fil
+	32, // or
+	43, // vi
+	41, // uk-UA
+	47, // zh-PA
+	47, // zh-MO
+	47, // zh-VN
+	13, // fil-PH
+	36, // ru
+	6,  // bn
+	47, // zh-BN
+	21, // ja-JP
+	47, // zh-HK
+	39, // te-IN
+	3,  // ar
+	3,  // ar-EG
+	27, // lo-LA
+	33, // pa-IN
+	45, // yue-Hans-CN
+	37, // sv-SE
+	6,  // bn-BD
+	43, // vi-VN
+	2,  // am-ET
+	16, // gu-IN
+	38, // ta-IN
+	39, // te
 	8,  // ee
 	1,  // af
-	43, // vi
+	9,  // el-GR
 	11, // es-ES
 	34, // pt
+	4,  // az
 	17, // he
-	7,  // ca-ES
+	1,  // af-ZA
 	47, // zh-Hant-TW
 }

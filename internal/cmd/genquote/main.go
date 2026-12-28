@@ -76,9 +76,8 @@ type tables struct {
 	ids   map[string]int // The index in marks of each tag.
 }
 
-// build resolves the marks of each locale in own, and adds the likely region
-// of each locale without one, such as en-US for en, so that common tags take
-// one lookup.
+// build resolves the marks of each locale in own, and adds the tags of
+// [gen.LikelyTags].
 func build(own map[string]ModelMarks) (*tables, error) {
 	if _, ok := own["und"]; !ok {
 		return nil, errors.New("no quotation marks of the root locale und")
@@ -143,12 +142,8 @@ func build(own map[string]ModelMarks) (*tables, error) {
 		return nil, errors.New("too many quotation marks")
 	}
 	data := maps.Clone(t.ids)
-	for s := range data {
-		if tag, ok := gen.LikelyRegion(locale.MustParse(s)); ok {
-			if _, ok := t.ids[tag.String()]; !ok {
-				t.ids[tag.String()] = nearest(tag, data)
-			}
-		}
+	for s, tag := range gen.LikelyTags(maps.Keys(data)) {
+		t.ids[s] = nearest(tag, data)
 	}
 	return t, nil
 }

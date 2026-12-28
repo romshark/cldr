@@ -1,0 +1,915 @@
+# The locale names of ICU 79.1, from CLDR 49.0, by capitalization context:
+#
+#	/tmp/casing > casing.txt
+#
+# The first line holds the codes that each locale names, where self
+# is the locale. Each other line holds a locale, then each code
+# whose names differ by context and its names in the middle
+# of a sentence, in a menu, on its own and at the start of a sentence.
+codes	self	de	fr-CA	sr-Latn	Cyrl	Arab	DE	419
+af
+af-NA
+af-ZA
+agq
+agq-CM
+ak
+ak-GH
+am
+am-ET
+ar
+ar-001
+ar-AE
+ar-BH
+ar-DJ
+ar-DZ
+ar-EG
+ar-EH
+ar-ER
+ar-IL
+ar-IQ
+ar-JO
+ar-KM
+ar-KW
+ar-LB
+ar-LY
+ar-MA
+ar-MR
+ar-OM
+ar-PS
+ar-QA
+ar-SA
+ar-SD
+ar-SO
+ar-SS
+ar-SY
+ar-TD
+ar-TN
+ar-YE
+as
+as-IN
+asa
+asa-TZ
+ast	self	asturianu	asturianu	asturianu	Asturianu	de	alemán	alemán	alemán	Alemán	fr-CA	francés de Canadá	francés de Canadá	francés de Canadá	Francés de Canadá	sr-Latn	serbiu (llatín)	serbiu (llatín)	serbiu (llatín)	Serbiu (llatín)	Cyrl	cirílicu	cirílicu	cirílicu	Cirílicu	Arab	árabe	árabe	árabe	Árabe
+ast-ES	self	asturianu (España)	asturianu (España)	asturianu (España)	Asturianu (España)	de	alemán	alemán	alemán	Alemán	fr-CA	francés de Canadá	francés de Canadá	francés de Canadá	Francés de Canadá	sr-Latn	serbiu (llatín)	serbiu (llatín)	serbiu (llatín)	Serbiu (llatín)	Cyrl	cirílicu	cirílicu	cirílicu	Cirílicu	Arab	árabe	árabe	árabe	Árabe
+az	self	azərbaycan	azərbaycan	azərbaycan	Azərbaycan	de	alman	alman	alman	Alman	sr-Latn	serb (latın)	serb (latın)	serb (latın)	Serb (latın)	Cyrl	kiril	kiril	kiril	Kiril	Arab	ərəb	ərəb	ərəb	Ərəb
+az-Cyrl	self	азәрбајҹан (Кирил)	азәрбајҹан (Кирил)	азәрбајҹан (Кирил)	Азәрбајҹан (Кирил)	de	алман	алман	алман	Алман
+az-Cyrl-AZ	self	азәрбајҹан (Кирил, Азәрбајҹан)	азәрбајҹан (Кирил, Азәрбајҹан)	азәрбајҹан (Кирил, Азәрбајҹан)	Азәрбајҹан (Кирил, Азәрбајҹан)	de	алман	алман	алман	Алман
+az-Latn	self	azərbaycan (latın)	azərbaycan (latın)	azərbaycan (latın)	Azərbaycan (latın)	de	alman	alman	alman	Alman	sr-Latn	serb (latın)	serb (latın)	serb (latın)	Serb (latın)	Cyrl	kiril	kiril	kiril	Kiril	Arab	ərəb	ərəb	ərəb	Ərəb
+az-Latn-AZ	self	azərbaycan (latın, Azərbaycan)	azərbaycan (latın, Azərbaycan)	azərbaycan (latın, Azərbaycan)	Azərbaycan (latın, Azərbaycan)	de	alman	alman	alman	Alman	sr-Latn	serb (latın)	serb (latın)	serb (latın)	Serb (latın)	Cyrl	kiril	kiril	kiril	Kiril	Arab	ərəb	ərəb	ərəb	Ərəb
+ba	self	башҡорт	башҡорт	башҡорт	Башҡорт	de	немец	немец	немец	Немец	fr-CA	француз (Канада)	француз (Канада)	француз (Канада)	Француз (Канада)	sr-Latn	серб (латиница)	серб (латиница)	серб (латиница)	Серб (латиница)	Cyrl	кириллица	кириллица	кириллица	Кириллица	Arab	ғәрәп	ғәрәп	ғәрәп	Ғәрәп
+ba-RU	self	башҡорт (Рәсәй)	башҡорт (Рәсәй)	башҡорт (Рәсәй)	Башҡорт (Рәсәй)	de	немец	немец	немец	Немец	fr-CA	француз (Канада)	француз (Канада)	француз (Канада)	Француз (Канада)	sr-Latn	серб (латиница)	серб (латиница)	серб (латиница)	Серб (латиница)	Cyrl	кириллица	кириллица	кириллица	Кириллица	Arab	ғәрәп	ғәрәп	ғәрәп	Ғәрәп
+bas
+bas-CM
+be	self	беларуская	беларуская	беларуская	Беларуская	de	нямецкая	нямецкая	нямецкая	Нямецкая	fr-CA	канадская французская	канадская французская	канадская французская	Канадская французская	sr-Latn	сербская (лацініца)	сербская (лацініца)	сербская (лацініца)	Сербская (лацініца)	Cyrl	кірыліца	кірыліца	кірыліца	Кірыліца	Arab	арабскае	арабскае	арабскае	Арабскае
+be-BY	self	беларуская (Беларусь)	беларуская (Беларусь)	беларуская (Беларусь)	Беларуская (Беларусь)	de	нямецкая	нямецкая	нямецкая	Нямецкая	fr-CA	канадская французская	канадская французская	канадская французская	Канадская французская	sr-Latn	сербская (лацініца)	сербская (лацініца)	сербская (лацініца)	Сербская (лацініца)	Cyrl	кірыліца	кірыліца	кірыліца	Кірыліца	Arab	арабскае	арабскае	арабскае	Арабскае
+bem
+bem-ZM
+bez
+bez-TZ
+bg	self	български	български	български	Български	de	немски	немски	немски	Немски	fr-CA	френски (Канада)	френски (Канада)	френски (Канада)	Френски (Канада)	sr-Latn	сръбски (латиница)	сръбски (латиница)	сръбски (латиница)	Сръбски (латиница)	Cyrl	кирилица	кирилица	кирилица	Кирилица	Arab	арабска	арабска	арабска	Арабска
+bg-BG	self	български (България)	български (България)	български (България)	Български (България)	de	немски	немски	немски	Немски	fr-CA	френски (Канада)	френски (Канада)	френски (Канада)	Френски (Канада)	sr-Latn	сръбски (латиница)	сръбски (латиница)	сръбски (латиница)	Сръбски (латиница)	Cyrl	кирилица	кирилица	кирилица	Кирилица	Arab	арабска	арабска	арабска	Арабска
+bgc
+bgc-IN
+bho
+bho-IN
+blo	self	anii kagɩja	anii kagɩja	anii kagɩja	Anii kagɩja	de	gɩjaamaja	gɩjaamaja	gɩjaamaja	Gɩjaamaja	fr-CA	gɩfɔnɔ (Kanaɖaa)	gɩfɔnɔ (Kanaɖaa)	gɩfɔnɔ (Kanaɖaa)	Gɩfɔnɔ (Kanaɖaa)	Arab	laaribu kʊja	laaribu kʊja	laaribu kʊja	Laaribu kʊja
+blo-BJ	self	anii kagɩja (Benɛɛ)	anii kagɩja (Benɛɛ)	anii kagɩja (Benɛɛ)	Anii kagɩja (Benɛɛ)	de	gɩjaamaja	gɩjaamaja	gɩjaamaja	Gɩjaamaja	fr-CA	gɩfɔnɔ (Kanaɖaa)	gɩfɔnɔ (Kanaɖaa)	gɩfɔnɔ (Kanaɖaa)	Gɩfɔnɔ (Kanaɖaa)	Arab	laaribu kʊja	laaribu kʊja	laaribu kʊja	Laaribu kʊja
+bm	self	bamanakan	bamanakan	bamanakan	Bamanakan	de	alimaɲikan	alimaɲikan	alimaɲikan	Alimaɲikan	fr-CA	tubabukan (Kanada)	tubabukan (Kanada)	tubabukan (Kanada)	Tubabukan (Kanada)
+bm-ML	self	bamanakan (Mali)	bamanakan (Mali)	bamanakan (Mali)	Bamanakan (Mali)	de	alimaɲikan	alimaɲikan	alimaɲikan	Alimaɲikan	fr-CA	tubabukan (Kanada)	tubabukan (Kanada)	tubabukan (Kanada)	Tubabukan (Kanada)
+bn
+bn-BD
+bn-IN
+bo
+bo-CN
+bo-IN
+br	self	brezhoneg	brezhoneg	brezhoneg	Brezhoneg	de	alamaneg	alamaneg	alamaneg	Alamaneg	fr-CA	galleg Kanada	galleg Kanada	galleg Kanada	Galleg Kanada	sr-Latn	serbeg (latin)	serbeg (latin)	serbeg (latin)	Serbeg (latin)	Cyrl	kirillek	kirillek	kirillek	Kirillek	Arab	arabek	arabek	arabek	Arabek
+br-FR	self	brezhoneg (Frañs)	brezhoneg (Frañs)	brezhoneg (Frañs)	Brezhoneg (Frañs)	de	alamaneg	alamaneg	alamaneg	Alamaneg	fr-CA	galleg Kanada	galleg Kanada	galleg Kanada	Galleg Kanada	sr-Latn	serbeg (latin)	serbeg (latin)	serbeg (latin)	Serbeg (latin)	Cyrl	kirillek	kirillek	kirillek	Kirillek	Arab	arabek	arabek	arabek	Arabek
+brx
+brx-IN
+bs	self	bosanski	bosanski	bosanski	Bosanski	de	njemački	njemački	njemački	Njemački	fr-CA	francuski (Kanada)	francuski (Kanada)	francuski (Kanada)	Francuski (Kanada)	sr-Latn	srpski (latinica)	srpski (latinica)	srpski (latinica)	Srpski (latinica)	Cyrl	ćirilica	ćirilica	ćirilica	Ćirilica	Arab	arapsko pismo	arapsko pismo	arapsko pismo	Arapsko pismo
+bs-Cyrl	self	босански (ћирилица)	босански (ћирилица)	босански (ћирилица)	Босански (ћирилица)	de	њемачки	њемачки	њемачки	Њемачки	fr-CA	француски (Канада)	француски (Канада)	француски (Канада)	Француски (Канада)	sr-Latn	српски (латиница)	српски (латиница)	српски (латиница)	Српски (латиница)	Cyrl	ћирилица	ћирилица	ћирилица	Ћирилица	Arab	арапско писмо	арапско писмо	арапско писмо	Арапско писмо
+bs-Cyrl-BA	self	босански (ћирилица, Босна и Херцеговина)	босански (ћирилица, Босна и Херцеговина)	босански (ћирилица, Босна и Херцеговина)	Босански (ћирилица, Босна и Херцеговина)	de	њемачки	њемачки	њемачки	Њемачки	fr-CA	француски (Канада)	француски (Канада)	француски (Канада)	Француски (Канада)	sr-Latn	српски (латиница)	српски (латиница)	српски (латиница)	Српски (латиница)	Cyrl	ћирилица	ћирилица	ћирилица	Ћирилица	Arab	арапско писмо	арапско писмо	арапско писмо	Арапско писмо
+bs-Latn	self	bosanski (latinica)	bosanski (latinica)	bosanski (latinica)	Bosanski (latinica)	de	njemački	njemački	njemački	Njemački	fr-CA	francuski (Kanada)	francuski (Kanada)	francuski (Kanada)	Francuski (Kanada)	sr-Latn	srpski (latinica)	srpski (latinica)	srpski (latinica)	Srpski (latinica)	Cyrl	ćirilica	ćirilica	ćirilica	Ćirilica	Arab	arapsko pismo	arapsko pismo	arapsko pismo	Arapsko pismo
+bs-Latn-BA	self	bosanski (latinica, Bosna i Hercegovina)	bosanski (latinica, Bosna i Hercegovina)	bosanski (latinica, Bosna i Hercegovina)	Bosanski (latinica, Bosna i Hercegovina)	de	njemački	njemački	njemački	Njemački	fr-CA	francuski (Kanada)	francuski (Kanada)	francuski (Kanada)	Francuski (Kanada)	sr-Latn	srpski (latinica)	srpski (latinica)	srpski (latinica)	Srpski (latinica)	Cyrl	ćirilica	ćirilica	ćirilica	Ćirilica	Arab	arapsko pismo	arapsko pismo	arapsko pismo	Arapsko pismo
+bua	self	буряад	буряад	буряад	Буряад	Cyrl	кирил	кирил	кирил	Кирил
+bua-RU	self	буряад (Ород Улас)	буряад (Ород Улас)	буряад (Ород Улас)	Буряад (Ород Улас)	Cyrl	кирил	кирил	кирил	Кирил
+ca	self	català	català	català	Català	de	alemany	alemany	alemany	Alemany	fr-CA	francès canadenc	francès canadenc	francès canadenc	Francès canadenc	sr-Latn	serbi (llatí)	serbi (llatí)	serbi (llatí)	Serbi (llatí)	Cyrl	ciríl·lic	ciríl·lic	ciríl·lic	Ciríl·lic	Arab	àrab	àrab	àrab	Àrab
+ca-AD	self	català (Andorra)	català (Andorra)	català (Andorra)	Català (Andorra)	de	alemany	alemany	alemany	Alemany	fr-CA	francès canadenc	francès canadenc	francès canadenc	Francès canadenc	sr-Latn	serbi (llatí)	serbi (llatí)	serbi (llatí)	Serbi (llatí)	Cyrl	ciríl·lic	ciríl·lic	ciríl·lic	Ciríl·lic	Arab	àrab	àrab	àrab	Àrab
+ca-ES	self	català (Espanya)	català (Espanya)	català (Espanya)	Català (Espanya)	de	alemany	alemany	alemany	Alemany	fr-CA	francès canadenc	francès canadenc	francès canadenc	Francès canadenc	sr-Latn	serbi (llatí)	serbi (llatí)	serbi (llatí)	Serbi (llatí)	Cyrl	ciríl·lic	ciríl·lic	ciríl·lic	Ciríl·lic	Arab	àrab	àrab	àrab	Àrab
+ca-FR	self	català (França)	català (França)	català (França)	Català (França)	de	alemany	alemany	alemany	Alemany	fr-CA	francès canadenc	francès canadenc	francès canadenc	Francès canadenc	sr-Latn	serbi (llatí)	serbi (llatí)	serbi (llatí)	Serbi (llatí)	Cyrl	ciríl·lic	ciríl·lic	ciríl·lic	Ciríl·lic	Arab	àrab	àrab	àrab	Àrab
+ca-IT	self	català (Itàlia)	català (Itàlia)	català (Itàlia)	Català (Itàlia)	de	alemany	alemany	alemany	Alemany	fr-CA	francès canadenc	francès canadenc	francès canadenc	Francès canadenc	sr-Latn	serbi (llatí)	serbi (llatí)	serbi (llatí)	Serbi (llatí)	Cyrl	ciríl·lic	ciríl·lic	ciríl·lic	Ciríl·lic	Arab	àrab	àrab	àrab	Àrab
+ccp
+ccp-BD
+ccp-IN
+ce	self	нохчийн	нохчийн	нохчийн	Нохчийн	de	немцойн	немцойн	немцойн	Немцойн	fr-CA	канадан французийн	канадан французийн	канадан французийн	Канадан французийн	sr-Latn	сербийн (латинан)	сербийн (латинан)	сербийн (латинан)	Сербийн (латинан)	Cyrl	кириллица	кириллица	кириллица	Кириллица
+ce-RU	self	нохчийн (Росси)	нохчийн (Росси)	нохчийн (Росси)	Нохчийн (Росси)	de	немцойн	немцойн	немцойн	Немцойн	fr-CA	канадан французийн	канадан французийн	канадан французийн	Канадан французийн	sr-Latn	сербийн (латинан)	сербийн (латинан)	сербийн (латинан)	Сербийн (латинан)	Cyrl	кириллица	кириллица	кириллица	Кириллица
+ceb
+ceb-PH
+cgg
+cgg-UG
+chr
+chr-US
+ckb
+ckb-IQ
+ckb-IR
+cs	self	čeština	Čeština	Čeština	Čeština	de	němčina	Němčina	Němčina	Němčina	fr-CA	francouzština (Kanada)	Francouzština (Kanada)	Francouzština (Kanada)	Francouzština (Kanada)	sr-Latn	srbština (latinka)	Srbština (latinka)	Srbština (latinka)	Srbština (latinka)	Cyrl	cyrilice	cyrilice	cyrilice	Cyrilice	Arab	arabské	arabské	arabské	Arabské
+cs-CZ	self	čeština (Česko)	Čeština (Česko)	Čeština (Česko)	Čeština (Česko)	de	němčina	Němčina	Němčina	Němčina	fr-CA	francouzština (Kanada)	Francouzština (Kanada)	Francouzština (Kanada)	Francouzština (Kanada)	sr-Latn	srbština (latinka)	Srbština (latinka)	Srbština (latinka)	Srbština (latinka)	Cyrl	cyrilice	cyrilice	cyrilice	Cyrilice	Arab	arabské	arabské	arabské	Arabské
+csw
+csw-CA
+cv	self	чӑваш чӗлхи	чӑваш чӗлхи	чӑваш чӗлхи	Чӑваш чӗлхи	de	нимӗҫ чӗлхи	нимӗҫ чӗлхи	нимӗҫ чӗлхи	Нимӗҫ чӗлхи	fr-CA	канада француз чӗлхи	канада француз чӗлхи	канада француз чӗлхи	Канада француз чӗлхи	sr-Latn	серб чӗлхи (латин ҫырулӑхӗ)	серб чӗлхи (латин ҫырулӑхӗ)	серб чӗлхи (латин ҫырулӑхӗ)	Серб чӗлхи (латин ҫырулӑхӗ)	Cyrl	кирилл ҫырулӑхӗ	кирилл ҫырулӑхӗ	кирилл ҫырулӑхӗ	Кирилл ҫырулӑхӗ	Arab	араб ҫырулӑхӗ	араб ҫырулӑхӗ	араб ҫырулӑхӗ	Араб ҫырулӑхӗ
+cv-RU	self	чӑваш чӗлхи (Раҫҫей)	чӑваш чӗлхи (Раҫҫей)	чӑваш чӗлхи (Раҫҫей)	Чӑваш чӗлхи (Раҫҫей)	de	нимӗҫ чӗлхи	нимӗҫ чӗлхи	нимӗҫ чӗлхи	Нимӗҫ чӗлхи	fr-CA	канада француз чӗлхи	канада француз чӗлхи	канада француз чӗлхи	Канада француз чӗлхи	sr-Latn	серб чӗлхи (латин ҫырулӑхӗ)	серб чӗлхи (латин ҫырулӑхӗ)	серб чӗлхи (латин ҫырулӑхӗ)	Серб чӗлхи (латин ҫырулӑхӗ)	Cyrl	кирилл ҫырулӑхӗ	кирилл ҫырулӑхӗ	кирилл ҫырулӑхӗ	Кирилл ҫырулӑхӗ	Arab	араб ҫырулӑхӗ	араб ҫырулӑхӗ	араб ҫырулӑхӗ	Араб ҫырулӑхӗ
+cy
+cy-GB
+da	self	dansk	Dansk	dansk	Dansk	de	tysk	Tysk	tysk	Tysk	fr-CA	canadisk fransk	Canadisk fransk	canadisk fransk	Canadisk fransk	sr-Latn	serbisk (latinsk)	Serbisk (latinsk)	serbisk (latinsk)	Serbisk (latinsk)	Cyrl	kyrillisk	kyrillisk	kyrillisk	Kyrillisk	Arab	arabisk	arabisk	arabisk	Arabisk
+da-DK	self	dansk (Danmark)	Dansk (Danmark)	dansk (Danmark)	Dansk (Danmark)	de	tysk	Tysk	tysk	Tysk	fr-CA	canadisk fransk	Canadisk fransk	canadisk fransk	Canadisk fransk	sr-Latn	serbisk (latinsk)	Serbisk (latinsk)	serbisk (latinsk)	Serbisk (latinsk)	Cyrl	kyrillisk	kyrillisk	kyrillisk	Kyrillisk	Arab	arabisk	arabisk	arabisk	Arabisk
+da-GL	self	dansk (Grønland)	Dansk (Grønland)	dansk (Grønland)	Dansk (Grønland)	de	tysk	Tysk	tysk	Tysk	fr-CA	canadisk fransk	Canadisk fransk	canadisk fransk	Canadisk fransk	sr-Latn	serbisk (latinsk)	Serbisk (latinsk)	serbisk (latinsk)	Serbisk (latinsk)	Cyrl	kyrillisk	kyrillisk	kyrillisk	Kyrillisk	Arab	arabisk	arabisk	arabisk	Arabisk
+dav
+dav-KE
+de
+de-AT
+de-BE
+de-CH
+de-DE
+de-IT
+de-LI
+de-LU
+dje
+dje-NE
+doi
+doi-IN
+dsb	self	dolnoserbšćina	dolnoserbšćina	dolnoserbšćina	Dolnoserbšćina	de	nimšćina	nimšćina	nimšćina	Nimšćina	fr-CA	kanadiska francojšćina	kanadiska francojšćina	kanadiska francojšćina	Kanadiska francojšćina	sr-Latn	serbišćina (łatyński)	serbišćina (łatyński)	serbišćina (łatyński)	Serbišćina (łatyński)	Cyrl	kyriliski	kyriliski	kyriliski	Kyriliski	Arab	arabski	arabski	arabski	Arabski
+dsb-DE	self	dolnoserbšćina (Nimska)	dolnoserbšćina (Nimska)	dolnoserbšćina (Nimska)	Dolnoserbšćina (Nimska)	de	nimšćina	nimšćina	nimšćina	Nimšćina	fr-CA	kanadiska francojšćina	kanadiska francojšćina	kanadiska francojšćina	Kanadiska francojšćina	sr-Latn	serbišćina (łatyński)	serbišćina (łatyński)	serbišćina (łatyński)	Serbišćina (łatyński)	Cyrl	kyriliski	kyriliski	kyriliski	Kyriliski	Arab	arabski	arabski	arabski	Arabski
+dua	self	duálá	duálá	duálá	Duálá
+dua-CM	self	duálá (Cameroun)	duálá (Cameroun)	duálá (Cameroun)	Duálá (Cameroun)
+dyo	self	joola	joola	joola	Joola	de	alman	alman	alman	Alman	fr-CA	franse (Kanada)	franse (Kanada)	franse (Kanada)	Franse (Kanada)
+dyo-SN	self	joola (Senegal)	joola (Senegal)	joola (Senegal)	Joola (Senegal)	de	alman	alman	alman	Alman	fr-CA	franse (Kanada)	franse (Kanada)	franse (Kanada)	Franse (Kanada)
+dz
+dz-BT
+ebu
+ebu-KE
+ee	self	eʋegbe	eʋegbe	eʋegbe	Eʋegbe	sr-Latn	serbiagbe (latingbeŋɔŋlɔ)	serbiagbe (latingbeŋɔŋlɔ)	serbiagbe (latingbeŋɔŋlɔ)	Serbiagbe (latingbeŋɔŋlɔ)
+ee-GH	self	eʋegbe (Ghana nutome)	eʋegbe (Ghana nutome)	eʋegbe (Ghana nutome)	Eʋegbe (Ghana nutome)	sr-Latn	serbiagbe (latingbeŋɔŋlɔ)	serbiagbe (latingbeŋɔŋlɔ)	serbiagbe (latingbeŋɔŋlɔ)	Serbiagbe (latingbeŋɔŋlɔ)
+ee-TG	self	eʋegbe (Togo nutome)	eʋegbe (Togo nutome)	eʋegbe (Togo nutome)	Eʋegbe (Togo nutome)	sr-Latn	serbiagbe (latingbeŋɔŋlɔ)	serbiagbe (latingbeŋɔŋlɔ)	serbiagbe (latingbeŋɔŋlɔ)	Serbiagbe (latingbeŋɔŋlɔ)
+el
+el-CY
+el-GR
+en
+en-001
+en-150
+en-AE
+en-AG
+en-AI
+en-AS
+en-AT
+en-AU
+en-BB
+en-BE
+en-BI
+en-BM
+en-BS
+en-BW
+en-BZ
+en-CA
+en-CC
+en-CH
+en-CK
+en-CM
+en-CX
+en-CY
+en-CZ
+en-DE
+en-DG
+en-DK
+en-DM
+en-EE
+en-ER
+en-ES
+en-FI
+en-FJ
+en-FK
+en-FM
+en-FR
+en-GB
+en-GD
+en-GE
+en-GG
+en-GH
+en-GI
+en-GM
+en-GS
+en-GU
+en-GY
+en-HK
+en-HU
+en-ID
+en-IE
+en-IL
+en-IM
+en-IN
+en-IO
+en-IT
+en-JE
+en-JM
+en-JP
+en-KE
+en-KI
+en-KN
+en-KY
+en-LC
+en-LR
+en-LS
+en-LT
+en-LV
+en-MG
+en-MH
+en-MO
+en-MP
+en-MS
+en-MT
+en-MU
+en-MV
+en-MW
+en-MY
+en-NA
+en-NF
+en-NG
+en-NL
+en-NO
+en-NR
+en-NU
+en-NZ
+en-PG
+en-PH
+en-PK
+en-PL
+en-PN
+en-PR
+en-PT
+en-PW
+en-RO
+en-RW
+en-SB
+en-SC
+en-SD
+en-SE
+en-SG
+en-SH
+en-SI
+en-SK
+en-SL
+en-SS
+en-SX
+en-SZ
+en-TC
+en-TK
+en-TO
+en-TT
+en-TV
+en-TZ
+en-UA
+en-UG
+en-UM
+en-US
+en-US-u-va-posix
+en-VC
+en-VG
+en-VI
+en-VU
+en-WS
+en-ZA
+en-ZM
+en-ZW
+eo	de	germana	germana	germana	Germana	fr-CA	franca kanada	franca kanada	franca kanada	Franca kanada	sr-Latn	serba (latina)	serba (latina)	serba (latina)	Serba (latina)	Cyrl	cirila	cirila	cirila	Cirila	Arab	araba	araba	araba	Araba
+eo-001	de	germana	germana	germana	Germana	fr-CA	franca kanada	franca kanada	franca kanada	Franca kanada	sr-Latn	serba (latina)	serba (latina)	serba (latina)	Serba (latina)	Cyrl	cirila	cirila	cirila	Cirila	Arab	araba	araba	araba	Araba
+es	self	español	Español	Español	Español	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latino)	Serbio (latino)	Serbio (latino)	Serbio (latino)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-419	self	español latinoamericano	Español latinoamericano	Español latinoamericano	Español latinoamericano	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-AR	self	español (Argentina)	Español (Argentina)	Español (Argentina)	Español (Argentina)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-BO	self	español (Bolivia)	Español (Bolivia)	Español (Bolivia)	Español (Bolivia)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-BR	self	español (Brasil)	Español (Brasil)	Español (Brasil)	Español (Brasil)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-BZ	self	español (Belice)	Español (Belice)	Español (Belice)	Español (Belice)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-CL	self	español (Chile)	Español (Chile)	Español (Chile)	Español (Chile)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-CO	self	español (Colombia)	Español (Colombia)	Español (Colombia)	Español (Colombia)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-CR	self	español (Costa Rica)	Español (Costa Rica)	Español (Costa Rica)	Español (Costa Rica)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-CU	self	español (Cuba)	Español (Cuba)	Español (Cuba)	Español (Cuba)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-DO	self	español (República Dominicana)	Español (República Dominicana)	Español (República Dominicana)	Español (República Dominicana)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-EA	self	español (Ceuta y Melilla)	Español (Ceuta y Melilla)	Español (Ceuta y Melilla)	Español (Ceuta y Melilla)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latino)	Serbio (latino)	Serbio (latino)	Serbio (latino)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-EC	self	español (Ecuador)	Español (Ecuador)	Español (Ecuador)	Español (Ecuador)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-ES	self	español de España	Español de España	Español de España	Español de España	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latino)	Serbio (latino)	Serbio (latino)	Serbio (latino)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-GQ	self	español (Guinea Ecuatorial)	Español (Guinea Ecuatorial)	Español (Guinea Ecuatorial)	Español (Guinea Ecuatorial)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latino)	Serbio (latino)	Serbio (latino)	Serbio (latino)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-GT	self	español (Guatemala)	Español (Guatemala)	Español (Guatemala)	Español (Guatemala)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-HN	self	español (Honduras)	Español (Honduras)	Español (Honduras)	Español (Honduras)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-IC	self	español (Canarias)	Español (Canarias)	Español (Canarias)	Español (Canarias)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latino)	Serbio (latino)	Serbio (latino)	Serbio (latino)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-MX	self	español de México	Español de México	Español de México	Español de México	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-NI	self	español (Nicaragua)	Español (Nicaragua)	Español (Nicaragua)	Español (Nicaragua)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-PA	self	español (Panamá)	Español (Panamá)	Español (Panamá)	Español (Panamá)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-PE	self	español (Perú)	Español (Perú)	Español (Perú)	Español (Perú)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-PH	self	español (Filipinas)	Español (Filipinas)	Español (Filipinas)	Español (Filipinas)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latino)	Serbio (latino)	Serbio (latino)	Serbio (latino)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-PR	self	español (Puerto Rico)	Español (Puerto Rico)	Español (Puerto Rico)	Español (Puerto Rico)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-PY	self	español (Paraguay)	Español (Paraguay)	Español (Paraguay)	Español (Paraguay)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-SV	self	español (El Salvador)	Español (El Salvador)	Español (El Salvador)	Español (El Salvador)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-US	self	español (Estados Unidos)	Español (Estados Unidos)	Español (Estados Unidos)	Español (Estados Unidos)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-UY	self	español (Uruguay)	Español (Uruguay)	Español (Uruguay)	Español (Uruguay)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+es-VE	self	español (Venezuela)	Español (Venezuela)	Español (Venezuela)	Español (Venezuela)	de	alemán	Alemán	Alemán	Alemán	fr-CA	francés canadiense	Francés canadiense	Francés canadiense	Francés canadiense	sr-Latn	serbio (latín)	Serbio (latín)	Serbio (latín)	Serbio (latín)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+et	self	eesti	eesti	eesti	Eesti	de	saksa	saksa	saksa	Saksa	sr-Latn	serbia (ladina)	serbia (ladina)	serbia (ladina)	Serbia (ladina)	Cyrl	kirillitsa	kirillitsa	kirillitsa	Kirillitsa	Arab	araabia	araabia	araabia	Araabia
+et-EE	self	eesti (Eesti)	eesti (Eesti)	eesti (Eesti)	Eesti (Eesti)	de	saksa	saksa	saksa	Saksa	sr-Latn	serbia (ladina)	serbia (ladina)	serbia (ladina)	Serbia (ladina)	Cyrl	kirillitsa	kirillitsa	kirillitsa	Kirillitsa	Arab	araabia	araabia	araabia	Araabia
+eu	self	euskara	euskara	euskara	Euskara	de	alemana	alemana	alemana	Alemana	sr-Latn	serbiera (latinoa)	serbiera (latinoa)	serbiera (latinoa)	Serbiera (latinoa)	Cyrl	zirilikoa	zirilikoa	zirilikoa	Zirilikoa	Arab	arabiarra	arabiarra	arabiarra	Arabiarra
+eu-ES	self	euskara (Espainia)	euskara (Espainia)	euskara (Espainia)	Euskara (Espainia)	de	alemana	alemana	alemana	Alemana	sr-Latn	serbiera (latinoa)	serbiera (latinoa)	serbiera (latinoa)	Serbiera (latinoa)	Cyrl	zirilikoa	zirilikoa	zirilikoa	Zirilikoa	Arab	arabiarra	arabiarra	arabiarra	Arabiarra
+ewo	self	ewondo	ewondo	ewondo	Ewondo
+ewo-CM	self	ewondo (Kamərún)	ewondo (Kamərún)	ewondo (Kamərún)	Ewondo (Kamərún)
+fa
+fa-AF
+fa-IR
+ff
+ff-Adlm
+ff-Adlm-BF
+ff-Adlm-CM
+ff-Adlm-GH
+ff-Adlm-GM
+ff-Adlm-GN
+ff-Adlm-GW
+ff-Adlm-LR
+ff-Adlm-MR
+ff-Adlm-NE
+ff-Adlm-NG
+ff-Adlm-SL
+ff-Adlm-SN
+ff-Latn
+ff-Latn-BF
+ff-Latn-CM
+ff-Latn-GH
+ff-Latn-GM
+ff-Latn-GN
+ff-Latn-GW
+ff-Latn-LR
+ff-Latn-MR
+ff-Latn-NE
+ff-Latn-NG
+ff-Latn-SL
+ff-Latn-SN
+fi	self	suomi	Suomi	suomi	Suomi	de	saksa	Saksa	saksa	Saksa	fr-CA	kanadanranska	Kanadanranska	kanadanranska	Kanadanranska	sr-Latn	serbia (latinalainen)	Serbia (latinalainen)	serbia (latinalainen)	Serbia (latinalainen)	Cyrl	kyrillinen	kyrillinen	kyrillinen	Kyrillinen	Arab	arabialainen	arabialainen	arabialainen	Arabialainen
+fi-FI	self	suomi (Suomi)	Suomi (Suomi)	suomi (Suomi)	Suomi (Suomi)	de	saksa	Saksa	saksa	Saksa	fr-CA	kanadanranska	Kanadanranska	kanadanranska	Kanadanranska	sr-Latn	serbia (latinalainen)	Serbia (latinalainen)	serbia (latinalainen)	Serbia (latinalainen)	Cyrl	kyrillinen	kyrillinen	kyrillinen	Kyrillinen	Arab	arabialainen	arabialainen	arabialainen	Arabialainen
+fil
+fil-PH
+fo	self	føroyskt	føroyskt	føroyskt	Føroyskt	de	týskt	týskt	týskt	Týskt	fr-CA	franskt (Kanada)	franskt (Kanada)	franskt (Kanada)	Franskt (Kanada)	sr-Latn	serbiskt (latínskt)	serbiskt (latínskt)	serbiskt (latínskt)	Serbiskt (latínskt)	Cyrl	kyrilliskt	kyrilliskt	kyrilliskt	Kyrilliskt	Arab	arabisk	arabisk	arabisk	Arabisk
+fo-DK	self	føroyskt (Danmark)	føroyskt (Danmark)	føroyskt (Danmark)	Føroyskt (Danmark)	de	týskt	týskt	týskt	Týskt	fr-CA	franskt (Kanada)	franskt (Kanada)	franskt (Kanada)	Franskt (Kanada)	sr-Latn	serbiskt (latínskt)	serbiskt (latínskt)	serbiskt (latínskt)	Serbiskt (latínskt)	Cyrl	kyrilliskt	kyrilliskt	kyrilliskt	Kyrilliskt	Arab	arabisk	arabisk	arabisk	Arabisk
+fo-FO	self	føroyskt (Føroyar)	føroyskt (Føroyar)	føroyskt (Føroyar)	Føroyskt (Føroyar)	de	týskt	týskt	týskt	Týskt	fr-CA	franskt (Kanada)	franskt (Kanada)	franskt (Kanada)	Franskt (Kanada)	sr-Latn	serbiskt (latínskt)	serbiskt (latínskt)	serbiskt (latínskt)	Serbiskt (latínskt)	Cyrl	kyrilliskt	kyrilliskt	kyrilliskt	Kyrilliskt	Arab	arabisk	arabisk	arabisk	Arabisk
+fr	self	français	Français	français	Français	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-BE	self	français (Belgique)	Français (Belgique)	français (Belgique)	Français (Belgique)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-BF	self	français (Burkina Faso)	Français (Burkina Faso)	français (Burkina Faso)	Français (Burkina Faso)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-BI	self	français (Burundi)	Français (Burundi)	français (Burundi)	Français (Burundi)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-BJ	self	français (Bénin)	Français (Bénin)	français (Bénin)	Français (Bénin)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-BL	self	français (Saint-Barthélemy)	Français (Saint-Barthélemy)	français (Saint-Barthélemy)	Français (Saint-Barthélemy)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-CA	self	français canadien	Français canadien	français canadien	Français canadien	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-CD	self	français (Congo-Kinshasa)	Français (Congo-Kinshasa)	français (Congo-Kinshasa)	Français (Congo-Kinshasa)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-CF	self	français (République centrafricaine)	Français (République centrafricaine)	français (République centrafricaine)	Français (République centrafricaine)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-CG	self	français (Congo-Brazzaville)	Français (Congo-Brazzaville)	français (Congo-Brazzaville)	Français (Congo-Brazzaville)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-CH	self	français suisse	Français suisse	français suisse	Français suisse	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-CI	self	français (Côte d’Ivoire)	Français (Côte d’Ivoire)	français (Côte d’Ivoire)	Français (Côte d’Ivoire)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-CM	self	français (Cameroun)	Français (Cameroun)	français (Cameroun)	Français (Cameroun)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-DJ	self	français (Djibouti)	Français (Djibouti)	français (Djibouti)	Français (Djibouti)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-DZ	self	français (Algérie)	Français (Algérie)	français (Algérie)	Français (Algérie)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-FR	self	français (France)	Français (France)	français (France)	Français (France)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-GA	self	français (Gabon)	Français (Gabon)	français (Gabon)	Français (Gabon)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-GF	self	français (Guyane française)	Français (Guyane française)	français (Guyane française)	Français (Guyane française)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-GN	self	français (Guinée)	Français (Guinée)	français (Guinée)	Français (Guinée)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-GP	self	français (Guadeloupe)	Français (Guadeloupe)	français (Guadeloupe)	Français (Guadeloupe)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-GQ	self	français (Guinée équatoriale)	Français (Guinée équatoriale)	français (Guinée équatoriale)	Français (Guinée équatoriale)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-HT	self	français (Haïti)	Français (Haïti)	français (Haïti)	Français (Haïti)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-KM	self	français (Comores)	Français (Comores)	français (Comores)	Français (Comores)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-LU	self	français (Luxembourg)	Français (Luxembourg)	français (Luxembourg)	Français (Luxembourg)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-MA	self	français (Maroc)	Français (Maroc)	français (Maroc)	Français (Maroc)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-MC	self	français (Monaco)	Français (Monaco)	français (Monaco)	Français (Monaco)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-MF	self	français (Saint-Martin)	Français (Saint-Martin)	français (Saint-Martin)	Français (Saint-Martin)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-MG	self	français (Madagascar)	Français (Madagascar)	français (Madagascar)	Français (Madagascar)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-ML	self	français (Mali)	Français (Mali)	français (Mali)	Français (Mali)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-MQ	self	français (Martinique)	Français (Martinique)	français (Martinique)	Français (Martinique)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-MR	self	français (Mauritanie)	Français (Mauritanie)	français (Mauritanie)	Français (Mauritanie)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-MU	self	français (Maurice)	Français (Maurice)	français (Maurice)	Français (Maurice)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-NC	self	français (Nouvelle-Calédonie)	Français (Nouvelle-Calédonie)	français (Nouvelle-Calédonie)	Français (Nouvelle-Calédonie)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-NE	self	français (Niger)	Français (Niger)	français (Niger)	Français (Niger)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-PF	self	français (Polynésie française)	Français (Polynésie française)	français (Polynésie française)	Français (Polynésie française)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-PM	self	français (Saint-Pierre-et-Miquelon)	Français (Saint-Pierre-et-Miquelon)	français (Saint-Pierre-et-Miquelon)	Français (Saint-Pierre-et-Miquelon)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-RE	self	français (La Réunion)	Français (La Réunion)	français (La Réunion)	Français (La Réunion)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-RW	self	français (Rwanda)	Français (Rwanda)	français (Rwanda)	Français (Rwanda)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-SC	self	français (Seychelles)	Français (Seychelles)	français (Seychelles)	Français (Seychelles)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-SN	self	français (Sénégal)	Français (Sénégal)	français (Sénégal)	Français (Sénégal)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-SY	self	français (Syrie)	Français (Syrie)	français (Syrie)	Français (Syrie)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-TD	self	français (Tchad)	Français (Tchad)	français (Tchad)	Français (Tchad)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-TG	self	français (Togo)	Français (Togo)	français (Togo)	Français (Togo)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-TN	self	français (Tunisie)	Français (Tunisie)	français (Tunisie)	Français (Tunisie)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-VU	self	français (Vanuatu)	Français (Vanuatu)	français (Vanuatu)	Français (Vanuatu)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-WF	self	français (Wallis-et-Futuna)	Français (Wallis-et-Futuna)	français (Wallis-et-Futuna)	Français (Wallis-et-Futuna)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fr-YT	self	français (Mayotte)	Français (Mayotte)	français (Mayotte)	Français (Mayotte)	de	allemand	Allemand	allemand	Allemand	fr-CA	français canadien	Français canadien	français canadien	Français canadien	sr-Latn	serbe (latin)	Serbe (latin)	serbe (latin)	Serbe (latin)	Cyrl	cyrillique	cyrillique	cyrillique	Cyrillique	Arab	arabe	arabe	arabe	Arabe
+fur	self	furlan	furlan	furlan	Furlan	de	todesc	todesc	todesc	Todesc	fr-CA	francês dal Canade	francês dal Canade	francês dal Canade	Francês dal Canade	sr-Latn	serp (latin)	serp (latin)	serp (latin)	Serp (latin)	Cyrl	cirilic	cirilic	cirilic	Cirilic	Arab	arap	arap	arap	Arap
+fur-IT	self	furlan (Italie)	furlan (Italie)	furlan (Italie)	Furlan (Italie)	de	todesc	todesc	todesc	Todesc	fr-CA	francês dal Canade	francês dal Canade	francês dal Canade	Francês dal Canade	sr-Latn	serp (latin)	serp (latin)	serp (latin)	Serp (latin)	Cyrl	cirilic	cirilic	cirilic	Cirilic	Arab	arap	arap	arap	Arap
+fy
+fy-NL
+ga	DE	an Ghearmáin	an Ghearmáin	an Ghearmáin	An Ghearmáin
+ga-GB	DE	an Ghearmáin	an Ghearmáin	an Ghearmáin	An Ghearmáin
+ga-IE	DE	an Ghearmáin	an Ghearmáin	an Ghearmáin	An Ghearmáin
+gaa
+gaa-GH
+gd
+gd-GB
+gl	self	galego	galego	galego	Galego	de	alemán	alemán	alemán	Alemán	fr-CA	francés canadense	francés canadense	francés canadense	Francés canadense	sr-Latn	serbio (latino)	serbio (latino)	serbio (latino)	Serbio (latino)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+gl-ES	self	galego (España)	galego (España)	galego (España)	Galego (España)	de	alemán	alemán	alemán	Alemán	fr-CA	francés canadense	francés canadense	francés canadense	Francés canadense	sr-Latn	serbio (latino)	serbio (latino)	serbio (latino)	Serbio (latino)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+gsw
+gsw-CH
+gsw-FR
+gsw-LI
+gu
+gu-IN
+guz
+guz-KE
+gv
+gv-IM
+ha
+ha-GH
+ha-NE
+ha-NG
+haw
+haw-US
+he
+he-IL
+hi
+hi-IN
+hi-Latn
+hi-Latn-IN
+hr	self	hrvatski	Hrvatski	Hrvatski	Hrvatski	de	njemački	Njemački	Njemački	Njemački	fr-CA	kanadski francuski	Kanadski francuski	Kanadski francuski	Kanadski francuski	sr-Latn	srpski (latinica)	Srpski (latinica)	Srpski (latinica)	Srpski (latinica)	Cyrl	ćirilica	ćirilica	ćirilica	Ćirilica	Arab	arapsko pismo	arapsko pismo	arapsko pismo	Arapsko pismo
+hr-BA	self	hrvatski (Bosna i Hercegovina)	Hrvatski (Bosna i Hercegovina)	Hrvatski (Bosna i Hercegovina)	Hrvatski (Bosna i Hercegovina)	de	njemački	Njemački	Njemački	Njemački	fr-CA	kanadski francuski	Kanadski francuski	Kanadski francuski	Kanadski francuski	sr-Latn	srpski (latinica)	Srpski (latinica)	Srpski (latinica)	Srpski (latinica)	Cyrl	ćirilica	ćirilica	ćirilica	Ćirilica	Arab	arapsko pismo	arapsko pismo	arapsko pismo	Arapsko pismo
+hr-HR	self	hrvatski (Hrvatska)	Hrvatski (Hrvatska)	Hrvatski (Hrvatska)	Hrvatski (Hrvatska)	de	njemački	Njemački	Njemački	Njemački	fr-CA	kanadski francuski	Kanadski francuski	Kanadski francuski	Kanadski francuski	sr-Latn	srpski (latinica)	Srpski (latinica)	Srpski (latinica)	Srpski (latinica)	Cyrl	ćirilica	ćirilica	ćirilica	Ćirilica	Arab	arapsko pismo	arapsko pismo	arapsko pismo	Arapsko pismo
+hsb	self	hornjoserbšćina	hornjoserbšćina	hornjoserbšćina	Hornjoserbšćina	de	němčina	němčina	němčina	Němčina	fr-CA	kanadiska francošćina	kanadiska francošćina	kanadiska francošćina	Kanadiska francošćina	sr-Latn	serbišćina (łaćonsce)	serbišćina (łaćonsce)	serbišćina (łaćonsce)	Serbišćina (łaćonsce)	Cyrl	kyrilisce	kyrilisce	kyrilisce	Kyrilisce	Arab	arabsce	arabsce	arabsce	Arabsce
+hsb-DE	self	hornjoserbšćina (Němska)	hornjoserbšćina (Němska)	hornjoserbšćina (Němska)	Hornjoserbšćina (Němska)	de	němčina	němčina	němčina	Němčina	fr-CA	kanadiska francošćina	kanadiska francošćina	kanadiska francošćina	Kanadiska francošćina	sr-Latn	serbišćina (łaćonsce)	serbišćina (łaćonsce)	serbišćina (łaćonsce)	Serbišćina (łaćonsce)	Cyrl	kyrilisce	kyrilisce	kyrilisce	Kyrilisce	Arab	arabsce	arabsce	arabsce	Arabsce
+hu	self	magyar	magyar	magyar	Magyar	de	német	német	német	Német	fr-CA	kanadai francia	kanadai francia	kanadai francia	Kanadai francia	sr-Latn	szerb (latin)	szerb (latin)	szerb (latin)	Szerb (latin)	Cyrl	cirill	cirill	cirill	Cirill	Arab	arab	arab	arab	Arab
+hu-HU	self	magyar (Magyarország)	magyar (Magyarország)	magyar (Magyarország)	Magyar (Magyarország)	de	német	német	német	Német	fr-CA	kanadai francia	kanadai francia	kanadai francia	Kanadai francia	sr-Latn	szerb (latin)	szerb (latin)	szerb (latin)	Szerb (latin)	Cyrl	cirill	cirill	cirill	Cirill	Arab	arab	arab	arab	Arab
+hy	self	հայերեն	հայերեն	հայերեն	Հայերեն	de	գերմաներեն	գերմաներեն	գերմաներեն	Գերմաներեն	fr-CA	կանադական ֆրանսերեն	կանադական ֆրանսերեն	կանադական ֆրանսերեն	Կանադական ֆրանսերեն	sr-Latn	սերբերեն (լատինական)	սերբերեն (լատինական)	սերբերեն (լատինական)	Սերբերեն (լատինական)	Cyrl	կյուրեղագիր	կյուրեղագիր	կյուրեղագիր	Կյուրեղագիր	Arab	արաբական	արաբական	արաբական	Արաբական
+hy-AM	self	հայերեն (Հայաստան)	հայերեն (Հայաստան)	հայերեն (Հայաստան)	Հայերեն (Հայաստան)	de	գերմաներեն	գերմաներեն	գերմաներեն	Գերմաներեն	fr-CA	կանադական ֆրանսերեն	կանադական ֆրանսերեն	կանադական ֆրանսերեն	Կանադական ֆրանսերեն	sr-Latn	սերբերեն (լատինական)	սերբերեն (լատինական)	սերբերեն (լատինական)	Սերբերեն (լատինական)	Cyrl	կյուրեղագիր	կյուրեղագիր	կյուրեղագիր	Կյուրեղագիր	Arab	արաբական	արաբական	արաբական	Արաբական
+ia	self	interlingua	interlingua	interlingua	Interlingua	de	germano	germano	germano	Germano	fr-CA	francese (Canada)	francese (Canada)	francese (Canada)	Francese (Canada)	sr-Latn	serbo (latin)	serbo (latin)	serbo (latin)	Serbo (latin)	Cyrl	cyrillic	cyrillic	cyrillic	Cyrillic	Arab	arabe	arabe	arabe	Arabe
+ia-001	self	interlingua (mundo)	interlingua (mundo)	interlingua (mundo)	Interlingua (mundo)	de	germano	germano	germano	Germano	fr-CA	francese (Canada)	francese (Canada)	francese (Canada)	Francese (Canada)	sr-Latn	serbo (latin)	serbo (latin)	serbo (latin)	Serbo (latin)	Cyrl	cyrillic	cyrillic	cyrillic	Cyrillic	Arab	arabe	arabe	arabe	Arabe
+id
+id-ID
+ie	de	german	german	german	German	fr-CA	canadian francesi	canadian francesi	canadian francesi	Canadian francesi	Cyrl	cirillic	cirillic	cirillic	Cirillic	Arab	arabic	arabic	arabic	Arabic	419	latin America	latin America	latin America	Latin America
+ie-EE	de	german	german	german	German	fr-CA	canadian francesi	canadian francesi	canadian francesi	Canadian francesi	Cyrl	cirillic	cirillic	cirillic	Cirillic	Arab	arabic	arabic	arabic	Arabic	419	latin America	latin America	latin America	Latin America
+ig
+ig-NG
+ii
+ii-CN
+is	self	íslenska	íslenska	íslenska	Íslenska	de	þýska	þýska	þýska	Þýska	fr-CA	kanadísk franska	kanadísk franska	kanadísk franska	Kanadísk franska	sr-Latn	serbneska (latneskt)	serbneska (latneskt)	serbneska (latneskt)	Serbneska (latneskt)	Cyrl	kyrillískt	kyrillískt	kyrillískt	Kyrillískt	Arab	arabískt	arabískt	arabískt	Arabískt
+is-IS	self	íslenska (Ísland)	íslenska (Ísland)	íslenska (Ísland)	Íslenska (Ísland)	de	þýska	þýska	þýska	Þýska	fr-CA	kanadísk franska	kanadísk franska	kanadísk franska	Kanadísk franska	sr-Latn	serbneska (latneskt)	serbneska (latneskt)	serbneska (latneskt)	Serbneska (latneskt)	Cyrl	kyrillískt	kyrillískt	kyrillískt	Kyrillískt	Arab	arabískt	arabískt	arabískt	Arabískt
+it	self	italiano	Italiano	Italiano	Italiano	de	tedesco	Tedesco	Tedesco	Tedesco	fr-CA	francese canadese	Francese canadese	Francese canadese	Francese canadese	sr-Latn	serbo (latino)	Serbo (latino)	Serbo (latino)	Serbo (latino)	Cyrl	cirillico	cirillico	cirillico	Cirillico	Arab	arabo	arabo	arabo	Arabo
+it-CH	self	italiano (Svizzera)	Italiano (Svizzera)	Italiano (Svizzera)	Italiano (Svizzera)	de	tedesco	Tedesco	Tedesco	Tedesco	fr-CA	francese canadese	Francese canadese	Francese canadese	Francese canadese	sr-Latn	serbo (latino)	Serbo (latino)	Serbo (latino)	Serbo (latino)	Cyrl	cirillico	cirillico	cirillico	Cirillico	Arab	arabo	arabo	arabo	Arabo
+it-IT	self	italiano (Italia)	Italiano (Italia)	Italiano (Italia)	Italiano (Italia)	de	tedesco	Tedesco	Tedesco	Tedesco	fr-CA	francese canadese	Francese canadese	Francese canadese	Francese canadese	sr-Latn	serbo (latino)	Serbo (latino)	Serbo (latino)	Serbo (latino)	Cyrl	cirillico	cirillico	cirillico	Cirillico	Arab	arabo	arabo	arabo	Arabo
+it-SM	self	italiano (San Marino)	Italiano (San Marino)	Italiano (San Marino)	Italiano (San Marino)	de	tedesco	Tedesco	Tedesco	Tedesco	fr-CA	francese canadese	Francese canadese	Francese canadese	Francese canadese	sr-Latn	serbo (latino)	Serbo (latino)	Serbo (latino)	Serbo (latino)	Cyrl	cirillico	cirillico	cirillico	Cirillico	Arab	arabo	arabo	arabo	Arabo
+it-VA	self	italiano (Città del Vaticano)	Italiano (Città del Vaticano)	Italiano (Città del Vaticano)	Italiano (Città del Vaticano)	de	tedesco	Tedesco	Tedesco	Tedesco	fr-CA	francese canadese	Francese canadese	Francese canadese	Francese canadese	sr-Latn	serbo (latino)	Serbo (latino)	Serbo (latino)	Serbo (latino)	Cyrl	cirillico	cirillico	cirillico	Cirillico	Arab	arabo	arabo	arabo	Arabo
+ja
+ja-JP
+jgo
+jgo-CM
+jmc
+jmc-TZ
+jv
+jv-ID
+ka
+ka-GE
+kab
+kab-DZ
+kam
+kam-KE
+kde
+kde-TZ
+kea	self	kabuverdianu	kabuverdianu	kabuverdianu	Kabuverdianu	de	alemon	alemon	alemon	Alemon	fr-CA	franses kanadianu	franses kanadianu	franses kanadianu	Franses kanadianu	sr-Latn	sérviu (latinu)	sérviu (latinu)	sérviu (latinu)	Sérviu (latinu)	Cyrl	siríliku	siríliku	siríliku	Siríliku	Arab	arábiku	arábiku	arábiku	Arábiku
+kea-CV	self	kabuverdianu (Kabu Verdi)	kabuverdianu (Kabu Verdi)	kabuverdianu (Kabu Verdi)	Kabuverdianu (Kabu Verdi)	de	alemon	alemon	alemon	Alemon	fr-CA	franses kanadianu	franses kanadianu	franses kanadianu	Franses kanadianu	sr-Latn	sérviu (latinu)	sérviu (latinu)	sérviu (latinu)	Sérviu (latinu)	Cyrl	siríliku	siríliku	siríliku	Siríliku	Arab	arábiku	arábiku	arábiku	Arábiku
+kgp	self	kanhgág	Kanhgág	Kanhgág	Kanhgág	de	arimỹv	Arimỹv	Arimỹv	Arimỹv	fr-CA	frỹsej (Kanỹna)	Frỹsej (Kanỹna)	Frỹsej (Kanỹna)	Frỹsej (Kanỹna)	sr-Latn	sérvijo (ratĩnh)	Sérvijo (ratĩnh)	Sérvijo (ratĩnh)	Sérvijo (ratĩnh)	Cyrl	siririko	siririko	siririko	Siririko	Arab	arame	arame	arame	Arame
+kgp-BR	self	kanhgág (Mrasir)	Kanhgág (Mrasir)	Kanhgág (Mrasir)	Kanhgág (Mrasir)	de	arimỹv	Arimỹv	Arimỹv	Arimỹv	fr-CA	frỹsej (Kanỹna)	Frỹsej (Kanỹna)	Frỹsej (Kanỹna)	Frỹsej (Kanỹna)	sr-Latn	sérvijo (ratĩnh)	Sérvijo (ratĩnh)	Sérvijo (ratĩnh)	Sérvijo (ratĩnh)	Cyrl	siririko	siririko	siririko	Siririko	Arab	arame	arame	arame	Arame
+khq
+khq-ML
+ki
+ki-KE
+kk	self	қазақ тілі	қазақ тілі	қазақ тілі	Қазақ тілі	de	неміс тілі	неміс тілі	неміс тілі	Неміс тілі	fr-CA	француз тілі (Канада)	француз тілі (Канада)	француз тілі (Канада)	Француз тілі (Канада)	sr-Latn	серб тілі (латын жазуы)	серб тілі (латын жазуы)	серб тілі (латын жазуы)	Серб тілі (латын жазуы)	Cyrl	кирилл жазуы	кирилл жазуы	кирилл жазуы	Кирилл жазуы	Arab	араб жазуы	араб жазуы	араб жазуы	Араб жазуы
+kk-Arab
+kk-Arab-CN
+kk-Cyrl	self	қазақ тілі (кирилл жазуы)	қазақ тілі (кирилл жазуы)	қазақ тілі (кирилл жазуы)	Қазақ тілі (кирилл жазуы)	de	неміс тілі	неміс тілі	неміс тілі	Неміс тілі	fr-CA	француз тілі (Канада)	француз тілі (Канада)	француз тілі (Канада)	Француз тілі (Канада)	sr-Latn	серб тілі (латын жазуы)	серб тілі (латын жазуы)	серб тілі (латын жазуы)	Серб тілі (латын жазуы)	Cyrl	кирилл жазуы	кирилл жазуы	кирилл жазуы	Кирилл жазуы	Arab	араб жазуы	араб жазуы	араб жазуы	Араб жазуы
+kk-Cyrl-KZ	self	қазақ тілі (кирилл жазуы, Қазақстан)	қазақ тілі (кирилл жазуы, Қазақстан)	қазақ тілі (кирилл жазуы, Қазақстан)	Қазақ тілі (кирилл жазуы, Қазақстан)	de	неміс тілі	неміс тілі	неміс тілі	Неміс тілі	fr-CA	француз тілі (Канада)	француз тілі (Канада)	француз тілі (Канада)	Француз тілі (Канада)	sr-Latn	серб тілі (латын жазуы)	серб тілі (латын жазуы)	серб тілі (латын жазуы)	Серб тілі (латын жазуы)	Cyrl	кирилл жазуы	кирилл жазуы	кирилл жазуы	Кирилл жазуы	Arab	араб жазуы	араб жазуы	араб жазуы	Араб жазуы
+kk-KZ	self	қазақ тілі (Қазақстан)	қазақ тілі (Қазақстан)	қазақ тілі (Қазақстан)	Қазақ тілі (Қазақстан)	de	неміс тілі	неміс тілі	неміс тілі	Неміс тілі	fr-CA	француз тілі (Канада)	француз тілі (Канада)	француз тілі (Канада)	Француз тілі (Канада)	sr-Latn	серб тілі (латын жазуы)	серб тілі (латын жазуы)	серб тілі (латын жазуы)	Серб тілі (латын жазуы)	Cyrl	кирилл жазуы	кирилл жазуы	кирилл жазуы	Кирилл жазуы	Arab	араб жазуы	араб жазуы	араб жазуы	Араб жазуы
+kkj	self	kakɔ	kakɔ	kakɔ	Kakɔ
+kkj-CM	self	kakɔ (Kamɛrun)	kakɔ (Kamɛrun)	kakɔ (Kamɛrun)	Kakɔ (Kamɛrun)
+kl	self	kalaallisut	kalaallisut	kalaallisut	Kalaallisut
+kl-GL	self	kalaallisut (Kalaallit Nunaat)	kalaallisut (Kalaallit Nunaat)	kalaallisut (Kalaallit Nunaat)	Kalaallisut (Kalaallit Nunaat)
+kln	de	kutitab Chermani	kutitab Chermani	kutitab Chermani	Kutitab Chermani	fr-CA	kutitab Kifaransa (Emetab Canada)	kutitab Kifaransa (Emetab Canada)	kutitab Kifaransa (Emetab Canada)	Kutitab Kifaransa (Emetab Canada)
+kln-KE	de	kutitab Chermani	kutitab Chermani	kutitab Chermani	Kutitab Chermani	fr-CA	kutitab Kifaransa (Emetab Canada)	kutitab Kifaransa (Emetab Canada)	kutitab Kifaransa (Emetab Canada)	Kutitab Kifaransa (Emetab Canada)
+km
+km-KH
+kn
+kn-IN
+ko
+ko-CN
+ko-KP
+ko-KR
+kok
+kok-Deva
+kok-Deva-IN
+kok-Latn
+kok-Latn-IN
+ks
+ks-Arab
+ks-Arab-IN
+ks-Deva
+ks-Deva-IN
+ksb
+ksb-TZ
+ksf	self	rikpa	rikpa	rikpa	Rikpa	de	ridjɛrman	ridjɛrman	ridjɛrman	Ridjɛrman	fr-CA	ripɛrɛsǝ́ (kanada)	ripɛrɛsǝ́ (kanada)	ripɛrɛsǝ́ (kanada)	Ripɛrɛsǝ́ (kanada)	DE	djɛrman	djɛrman	djɛrman	Djɛrman
+ksf-CM	self	rikpa (kamɛrún)	rikpa (kamɛrún)	rikpa (kamɛrún)	Rikpa (kamɛrún)	de	ridjɛrman	ridjɛrman	ridjɛrman	Ridjɛrman	fr-CA	ripɛrɛsǝ́ (kanada)	ripɛrɛsǝ́ (kanada)	ripɛrɛsǝ́ (kanada)	Ripɛrɛsǝ́ (kanada)	DE	djɛrman	djɛrman	djɛrman	Djɛrman
+ksh	Cyrl	kürrellesche Schreff	kürrellesche Schreff	kürrellesche Schreff	Kürrellesche Schreff	Arab	arraabesche Schreff	arraabesche Schreff	arraabesche Schreff	Arraabesche Schreff
+ksh-DE	Cyrl	kürrellesche Schreff	kürrellesche Schreff	kürrellesche Schreff	Kürrellesche Schreff	Arab	arraabesche Schreff	arraabesche Schreff	arraabesche Schreff	Arraabesche Schreff
+ku	self	kurdî (kurmancî)	kurdî (kurmancî)	kurdî (kurmancî)	Kurdî (kurmancî)	de	almanî	almanî	almanî	Almanî	fr-CA	fransizî (Kanada)	fransizî (Kanada)	fransizî (Kanada)	Fransizî (Kanada)	sr-Latn	sirbî (latînî)	sirbî (latînî)	sirbî (latînî)	Sirbî (latînî)	Cyrl	kirîlî	kirîlî	kirîlî	Kirîlî	Arab	erebî	erebî	erebî	Erebî
+ku-Latn	self	kurdî (kurmancî) (latînî)	kurdî (kurmancî) (latînî)	kurdî (kurmancî) (latînî)	Kurdî (kurmancî) (latînî)	de	almanî	almanî	almanî	Almanî	fr-CA	fransizî (Kanada)	fransizî (Kanada)	fransizî (Kanada)	Fransizî (Kanada)	sr-Latn	sirbî (latînî)	sirbî (latînî)	sirbî (latînî)	Sirbî (latînî)	Cyrl	kirîlî	kirîlî	kirîlî	Kirîlî	Arab	erebî	erebî	erebî	Erebî
+ku-Latn-IQ	self	kurdî (kurmancî) (latînî, Îraq)	kurdî (kurmancî) (latînî, Îraq)	kurdî (kurmancî) (latînî, Îraq)	Kurdî (kurmancî) (latînî, Îraq)	de	almanî	almanî	almanî	Almanî	fr-CA	fransizî (Kanada)	fransizî (Kanada)	fransizî (Kanada)	Fransizî (Kanada)	sr-Latn	sirbî (latînî)	sirbî (latînî)	sirbî (latînî)	Sirbî (latînî)	Cyrl	kirîlî	kirîlî	kirîlî	Kirîlî	Arab	erebî	erebî	erebî	Erebî
+ku-Latn-SY	self	kurdî (kurmancî) (latînî, Sûrîye)	kurdî (kurmancî) (latînî, Sûrîye)	kurdî (kurmancî) (latînî, Sûrîye)	Kurdî (kurmancî) (latînî, Sûrîye)	de	almanî	almanî	almanî	Almanî	fr-CA	fransizî (Kanada)	fransizî (Kanada)	fransizî (Kanada)	Fransizî (Kanada)	sr-Latn	sirbî (latînî)	sirbî (latînî)	sirbî (latînî)	Sirbî (latînî)	Cyrl	kirîlî	kirîlî	kirîlî	Kirîlî	Arab	erebî	erebî	erebî	Erebî
+ku-Latn-TR	self	kurdî (kurmancî) (latînî, Türkiye)	kurdî (kurmancî) (latînî, Türkiye)	kurdî (kurmancî) (latînî, Türkiye)	Kurdî (kurmancî) (latînî, Türkiye)	de	almanî	almanî	almanî	Almanî	fr-CA	fransizî (Kanada)	fransizî (Kanada)	fransizî (Kanada)	Fransizî (Kanada)	sr-Latn	sirbî (latînî)	sirbî (latînî)	sirbî (latînî)	Sirbî (latînî)	Cyrl	kirîlî	kirîlî	kirîlî	Kirîlî	Arab	erebî	erebî	erebî	Erebî
+ku-TR	self	kurdî (kurmancî) (Türkiye)	kurdî (kurmancî) (Türkiye)	kurdî (kurmancî) (Türkiye)	Kurdî (kurmancî) (Türkiye)	de	almanî	almanî	almanî	Almanî	fr-CA	fransizî (Kanada)	fransizî (Kanada)	fransizî (Kanada)	Fransizî (Kanada)	sr-Latn	sirbî (latînî)	sirbî (latînî)	sirbî (latînî)	Sirbî (latînî)	Cyrl	kirîlî	kirîlî	kirîlî	Kirîlî	Arab	erebî	erebî	erebî	Erebî
+kw	self	kernewek	kernewek	kernewek	Kernewek
+kw-GB	self	kernewek (Rywvaneth Unys)	kernewek (Rywvaneth Unys)	kernewek (Rywvaneth Unys)	Kernewek (Rywvaneth Unys)
+kxv	self	kuvi	kuvi	kuvi	Kuvi	de	jerman	jerman	jerman	Jerman	fr-CA	kanaḍati prenc	kanaḍati prenc	kanaḍati prenc	Kanaḍati prenc	sr-Latn	sarbiyati (laṭin)	sarbiyati (laṭin)	sarbiyati (laṭin)	Sarbiyati (laṭin)	Cyrl	sirilik	sirilik	sirilik	Sirilik	Arab	aarabic	aarabic	aarabic	Aarabic	DE	jermanī	jermanī	jermanī	Jermanī	419	laṭin amerika	laṭin amerika	laṭin amerika	Laṭin amerika
+kxv-Deva
+kxv-Deva-IN
+kxv-Latn	self	kuvi (laṭin)	kuvi (laṭin)	kuvi (laṭin)	Kuvi (laṭin)	de	jerman	jerman	jerman	Jerman	fr-CA	kanaḍati prenc	kanaḍati prenc	kanaḍati prenc	Kanaḍati prenc	sr-Latn	sarbiyati (laṭin)	sarbiyati (laṭin)	sarbiyati (laṭin)	Sarbiyati (laṭin)	Cyrl	sirilik	sirilik	sirilik	Sirilik	Arab	aarabic	aarabic	aarabic	Aarabic	DE	jermanī	jermanī	jermanī	Jermanī	419	laṭin amerika	laṭin amerika	laṭin amerika	Laṭin amerika
+kxv-Latn-IN	self	kuvi (laṭin, inḍiā)	kuvi (laṭin, inḍiā)	kuvi (laṭin, inḍiā)	Kuvi (laṭin, inḍiā)	de	jerman	jerman	jerman	Jerman	fr-CA	kanaḍati prenc	kanaḍati prenc	kanaḍati prenc	Kanaḍati prenc	sr-Latn	sarbiyati (laṭin)	sarbiyati (laṭin)	sarbiyati (laṭin)	Sarbiyati (laṭin)	Cyrl	sirilik	sirilik	sirilik	Sirilik	Arab	aarabic	aarabic	aarabic	Aarabic	DE	jermanī	jermanī	jermanī	Jermanī	419	laṭin amerika	laṭin amerika	laṭin amerika	Laṭin amerika
+kxv-Orya
+kxv-Orya-IN
+kxv-Telu
+kxv-Telu-IN
+ky	self	кыргызча	кыргызча	кыргызча	Кыргызча	de	немисче	немисче	немисче	Немисче	fr-CA	французча (Канада)	французча (Канада)	французча (Канада)	Французча (Канада)	sr-Latn	сербче (Латын)	сербче (Латын)	сербче (Латын)	Сербче (Латын)
+ky-KG	self	кыргызча (Кыргызстан)	кыргызча (Кыргызстан)	кыргызча (Кыргызстан)	Кыргызча (Кыргызстан)	de	немисче	немисче	немисче	Немисче	fr-CA	французча (Канада)	французча (Канада)	французча (Канада)	Французча (Канада)	sr-Latn	сербче (Латын)	сербче (Латын)	сербче (Латын)	Сербче (Латын)
+lag
+lag-TZ
+lb
+lb-LU
+lg
+lg-UG
+lij	self	ligure	ligure	ligure	Ligure	sr-Latn	serbo (latin)	serbo (latin)	serbo (latin)	Serbo (latin)
+lij-IT	self	ligure (Italia)	ligure (Italia)	ligure (Italia)	Ligure (Italia)	sr-Latn	serbo (latin)	serbo (latin)	serbo (latin)	Serbo (latin)
+lkt
+lkt-US
+lmo
+lmo-IT
+ln	self	lingála	lingála	lingála	Lingála	de	lialemá	lialemá	lialemá	Lialemá	fr-CA	lifalansɛ́ (Kanada)	lifalansɛ́ (Kanada)	lifalansɛ́ (Kanada)	Lifalansɛ́ (Kanada)
+ln-AO	self	lingála (Angóla)	lingála (Angóla)	lingála (Angóla)	Lingála (Angóla)	de	lialemá	lialemá	lialemá	Lialemá	fr-CA	lifalansɛ́ (Kanada)	lifalansɛ́ (Kanada)	lifalansɛ́ (Kanada)	Lifalansɛ́ (Kanada)
+ln-CD	self	lingála (Republíki ya Kongó Demokratíki)	lingála (Republíki ya Kongó Demokratíki)	lingála (Republíki ya Kongó Demokratíki)	Lingála (Republíki ya Kongó Demokratíki)	de	lialemá	lialemá	lialemá	Lialemá	fr-CA	lifalansɛ́ (Kanada)	lifalansɛ́ (Kanada)	lifalansɛ́ (Kanada)	Lifalansɛ́ (Kanada)
+ln-CF	self	lingála (Repibiki ya Afríka ya Káti)	lingála (Repibiki ya Afríka ya Káti)	lingála (Repibiki ya Afríka ya Káti)	Lingála (Repibiki ya Afríka ya Káti)	de	lialemá	lialemá	lialemá	Lialemá	fr-CA	lifalansɛ́ (Kanada)	lifalansɛ́ (Kanada)	lifalansɛ́ (Kanada)	Lifalansɛ́ (Kanada)
+ln-CG	self	lingála (Kongo)	lingála (Kongo)	lingála (Kongo)	Lingála (Kongo)	de	lialemá	lialemá	lialemá	Lialemá	fr-CA	lifalansɛ́ (Kanada)	lifalansɛ́ (Kanada)	lifalansɛ́ (Kanada)	Lifalansɛ́ (Kanada)
+lo
+lo-LA
+lrc
+lrc-IQ
+lrc-IR
+lt	self	lietuvių	lietuvių	lietuvių	Lietuvių	de	vokiečių	vokiečių	vokiečių	Vokiečių	sr-Latn	serbų (lotynų)	serbų (lotynų)	serbų (lotynų)	Serbų (lotynų)	Cyrl	kirilica	kirilica	kirilica	Kirilica	Arab	arabų	arabų	arabų	Arabų
+lt-LT	self	lietuvių (Lietuva)	lietuvių (Lietuva)	lietuvių (Lietuva)	Lietuvių (Lietuva)	de	vokiečių	vokiečių	vokiečių	Vokiečių	sr-Latn	serbų (lotynų)	serbų (lotynų)	serbų (lotynų)	Serbų (lotynų)	Cyrl	kirilica	kirilica	kirilica	Kirilica	Arab	arabų	arabų	arabų	Arabų
+lu
+lu-CD
+luo
+luo-KE
+luy
+luy-KE
+lv	self	latviešu	latviešu	latviešu	Latviešu	de	vācu	vācu	vācu	Vācu	fr-CA	franču (Kanāda)	franču (Kanāda)	franču (Kanāda)	Franču (Kanāda)	sr-Latn	serbu (latīņu)	serbu (latīņu)	serbu (latīņu)	Serbu (latīņu)	Cyrl	kirilica	kirilica	kirilica	Kirilica	Arab	arābu	arābu	arābu	Arābu
+lv-LV	self	latviešu (Latvija)	latviešu (Latvija)	latviešu (Latvija)	Latviešu (Latvija)	de	vācu	vācu	vācu	Vācu	fr-CA	franču (Kanāda)	franču (Kanāda)	franču (Kanāda)	Franču (Kanāda)	sr-Latn	serbu (latīņu)	serbu (latīņu)	serbu (latīņu)	Serbu (latīņu)	Cyrl	kirilica	kirilica	kirilica	Kirilica	Arab	arābu	arābu	arābu	Arābu
+mai
+mai-IN
+mas	de	nkʉtʉ́k ɔ́ɔ̄ ljerumani	nkʉtʉ́k ɔ́ɔ̄ ljerumani	nkʉtʉ́k ɔ́ɔ̄ ljerumani	Nkʉtʉ́k ɔ́ɔ̄ ljerumani	fr-CA	nkʉtʉ́k ɔ́ɔ̄ faransa (Kanada)	nkʉtʉ́k ɔ́ɔ̄ faransa (Kanada)	nkʉtʉ́k ɔ́ɔ̄ faransa (Kanada)	Nkʉtʉ́k ɔ́ɔ̄ faransa (Kanada)
+mas-KE	de	nkʉtʉ́k ɔ́ɔ̄ ljerumani	nkʉtʉ́k ɔ́ɔ̄ ljerumani	nkʉtʉ́k ɔ́ɔ̄ ljerumani	Nkʉtʉ́k ɔ́ɔ̄ ljerumani	fr-CA	nkʉtʉ́k ɔ́ɔ̄ faransa (Kanada)	nkʉtʉ́k ɔ́ɔ̄ faransa (Kanada)	nkʉtʉ́k ɔ́ɔ̄ faransa (Kanada)	Nkʉtʉ́k ɔ́ɔ̄ faransa (Kanada)
+mas-TZ	de	nkʉtʉ́k ɔ́ɔ̄ ljerumani	nkʉtʉ́k ɔ́ɔ̄ ljerumani	nkʉtʉ́k ɔ́ɔ̄ ljerumani	Nkʉtʉ́k ɔ́ɔ̄ ljerumani	fr-CA	nkʉtʉ́k ɔ́ɔ̄ faransa (Kanada)	nkʉtʉ́k ɔ́ɔ̄ faransa (Kanada)	nkʉtʉ́k ɔ́ɔ̄ faransa (Kanada)	Nkʉtʉ́k ɔ́ɔ̄ faransa (Kanada)
+mer
+mer-KE
+mfe	self	kreol morisien	kreol morisien	kreol morisien	Kreol morisien	de	alman	alman	alman	Alman	fr-CA	franse (Kanada)	franse (Kanada)	franse (Kanada)	Franse (Kanada)
+mfe-MU	self	kreol morisien (Moris)	kreol morisien (Moris)	kreol morisien (Moris)	Kreol morisien (Moris)	de	alman	alman	alman	Alman	fr-CA	franse (Kanada)	franse (Kanada)	franse (Kanada)	Franse (Kanada)
+mg
+mg-MG
+mgh
+mgh-MZ
+mgo	self	metaʼ	metaʼ	metaʼ	Metaʼ
+mgo-CM	self	metaʼ (Kamalun)	metaʼ (Kamalun)	metaʼ (Kamalun)	Metaʼ (Kamalun)
+mi
+mi-NZ
+mk	self	македонски	македонски	македонски	Македонски	de	германски	германски	германски	Германски	fr-CA	канадски француски	канадски француски	канадски француски	Канадски француски	sr-Latn	српски (латинично писмо)	српски (латинично писмо)	српски (латинично писмо)	Српски (латинично писмо)	Cyrl	кирилско писмо	кирилско писмо	кирилско писмо	Кирилско писмо	Arab	арапско писмо	арапско писмо	арапско писмо	Арапско писмо
+mk-MK	self	македонски (Северна Македонија)	македонски (Северна Македонија)	македонски (Северна Македонија)	Македонски (Северна Македонија)	de	германски	германски	германски	Германски	fr-CA	канадски француски	канадски француски	канадски француски	Канадски француски	sr-Latn	српски (латинично писмо)	српски (латинично писмо)	српски (латинично писмо)	Српски (латинично писмо)	Cyrl	кирилско писмо	кирилско писмо	кирилско писмо	Кирилско писмо	Arab	арапско писмо	арапско писмо	арапско писмо	Арапско писмо
+ml
+ml-IN
+mn	self	монгол	монгол	монгол	Монгол	de	герман	герман	герман	Герман	fr-CA	франц (Канад)	франц (Канад)	франц (Канад)	Франц (Канад)	sr-Latn	серб (латин)	серб (латин)	серб (латин)	Серб (латин)	Cyrl	кирилл	кирилл	кирилл	Кирилл	Arab	араб	араб	араб	Араб
+mn-MN	self	монгол (Монгол)	монгол (Монгол)	монгол (Монгол)	Монгол (Монгол)	de	герман	герман	герман	Герман	fr-CA	франц (Канад)	франц (Канад)	франц (Канад)	Франц (Канад)	sr-Latn	серб (латин)	серб (латин)	серб (латин)	Серб (латин)	Cyrl	кирилл	кирилл	кирилл	Кирилл	Arab	араб	араб	араб	Араб
+mni
+mni-Beng
+mni-Beng-IN
+mr
+mr-IN
+ms
+ms-BN
+ms-ID
+ms-MY
+ms-SG
+mt	DE	il-Ġermanja	il-Ġermanja	il-Ġermanja	Il-Ġermanja
+mt-MT	DE	il-Ġermanja	il-Ġermanja	il-Ġermanja	Il-Ġermanja
+mua	de	germaŋ	germaŋ	germaŋ	Germaŋ	fr-CA	zah sǝr Franssǝ (kanada)	zah sǝr Franssǝ (kanada)	zah sǝr Franssǝ (kanada)	Zah sǝr Franssǝ (kanada)
+mua-CM	de	germaŋ	germaŋ	germaŋ	Germaŋ	fr-CA	zah sǝr Franssǝ (kanada)	zah sǝr Franssǝ (kanada)	zah sǝr Franssǝ (kanada)	Zah sǝr Franssǝ (kanada)
+my
+my-MM
+mzn
+mzn-IR
+naq
+naq-NA
+nb	self	norsk bokmål	norsk bokmål	norsk bokmål	Norsk bokmål	de	tysk	tysk	tysk	Tysk	fr-CA	fransk (Canada)	fransk (Canada)	fransk (Canada)	Fransk (Canada)	sr-Latn	serbisk (latinsk)	serbisk (latinsk)	serbisk (latinsk)	Serbisk (latinsk)	Cyrl	kyrillisk	kyrillisk	kyrillisk	Kyrillisk	Arab	arabisk	arabisk	arabisk	Arabisk
+nb-NO	self	norsk bokmål (Norge)	norsk bokmål (Norge)	norsk bokmål (Norge)	Norsk bokmål (Norge)	de	tysk	tysk	tysk	Tysk	fr-CA	fransk (Canada)	fransk (Canada)	fransk (Canada)	Fransk (Canada)	sr-Latn	serbisk (latinsk)	serbisk (latinsk)	serbisk (latinsk)	Serbisk (latinsk)	Cyrl	kyrillisk	kyrillisk	kyrillisk	Kyrillisk	Arab	arabisk	arabisk	arabisk	Arabisk
+nb-SJ	self	norsk bokmål (Svalbard og Jan Mayen)	norsk bokmål (Svalbard og Jan Mayen)	norsk bokmål (Svalbard og Jan Mayen)	Norsk bokmål (Svalbard og Jan Mayen)	de	tysk	tysk	tysk	Tysk	fr-CA	fransk (Canada)	fransk (Canada)	fransk (Canada)	Fransk (Canada)	sr-Latn	serbisk (latinsk)	serbisk (latinsk)	serbisk (latinsk)	Serbisk (latinsk)	Cyrl	kyrillisk	kyrillisk	kyrillisk	Kyrillisk	Arab	arabisk	arabisk	arabisk	Arabisk
+nd	self	isiNdebele	isiNdebele	isiNdebele	IsiNdebele	de	isi-Jalimani	isi-Jalimani	isi-Jalimani	Isi-Jalimani	fr-CA	isi-Fulentshi (Khanada)	isi-Fulentshi (Khanada)	isi-Fulentshi (Khanada)	Isi-Fulentshi (Khanada)
+nd-ZW	self	isiNdebele (Zimbabwe)	isiNdebele (Zimbabwe)	isiNdebele (Zimbabwe)	IsiNdebele (Zimbabwe)	de	isi-Jalimani	isi-Jalimani	isi-Jalimani	Isi-Jalimani	fr-CA	isi-Fulentshi (Khanada)	isi-Fulentshi (Khanada)	isi-Fulentshi (Khanada)	Isi-Fulentshi (Khanada)
+nds
+nds-DE
+nds-NL
+ne
+ne-IN
+ne-NP
+nl
+nl-AW
+nl-BE
+nl-BQ
+nl-CW
+nl-NL
+nl-SR
+nl-SX
+nmg
+nmg-CM
+nn	self	norsk nynorsk	norsk nynorsk	norsk nynorsk	Norsk nynorsk	de	tysk	tysk	tysk	Tysk	fr-CA	fransk (Canada)	fransk (Canada)	fransk (Canada)	Fransk (Canada)	sr-Latn	serbisk (latinsk)	serbisk (latinsk)	serbisk (latinsk)	Serbisk (latinsk)	Cyrl	kyrillisk	kyrillisk	kyrillisk	Kyrillisk	Arab	arabisk	arabisk	arabisk	Arabisk
+nn-NO	self	norsk nynorsk (Noreg)	norsk nynorsk (Noreg)	norsk nynorsk (Noreg)	Norsk nynorsk (Noreg)	de	tysk	tysk	tysk	Tysk	fr-CA	fransk (Canada)	fransk (Canada)	fransk (Canada)	Fransk (Canada)	sr-Latn	serbisk (latinsk)	serbisk (latinsk)	serbisk (latinsk)	Serbisk (latinsk)	Cyrl	kyrillisk	kyrillisk	kyrillisk	Kyrillisk	Arab	arabisk	arabisk	arabisk	Arabisk
+nnh	de	nzǎmɔ̂ɔn	nzǎmɔ̂ɔn	nzǎmɔ̂ɔn	Nzǎmɔ̂ɔn
+nnh-CM	de	nzǎmɔ̂ɔn	nzǎmɔ̂ɔn	nzǎmɔ̂ɔn	Nzǎmɔ̂ɔn
+no	self	norsk	norsk	norsk	Norsk	de	tysk	tysk	tysk	Tysk	fr-CA	fransk (Canada)	fransk (Canada)	fransk (Canada)	Fransk (Canada)	sr-Latn	serbisk (latinsk)	serbisk (latinsk)	serbisk (latinsk)	Serbisk (latinsk)	Cyrl	kyrillisk	kyrillisk	kyrillisk	Kyrillisk	Arab	arabisk	arabisk	arabisk	Arabisk
+nqo
+nqo-GN
+nso
+nso-ZA
+nus
+nus-SS
+nyn
+nyn-UG
+oc	self	occitan	occitan	occitan	Occitan
+oc-ES	self	occitan (Espanha)	occitan (Espanha)	occitan (Espanha)	Occitan (Espanha)
+oc-FR	self	occitan (França)	occitan (França)	occitan (França)	Occitan (França)
+om
+om-ET
+om-KE
+or
+or-IN
+os	self	ирон	ирон	ирон	Ирон	de	немыцаг	немыцаг	немыцаг	Немыцаг	fr-CA	канадӕйаг францаг	канадӕйаг францаг	канадӕйаг францаг	Канадӕйаг францаг
+os-GE	self	ирон (Гуырдзыстон)	ирон (Гуырдзыстон)	ирон (Гуырдзыстон)	Ирон (Гуырдзыстон)	de	немыцаг	немыцаг	немыцаг	Немыцаг	fr-CA	канадӕйаг францаг	канадӕйаг францаг	канадӕйаг францаг	Канадӕйаг францаг
+os-RU	self	ирон (Уӕрӕсе)	ирон (Уӕрӕсе)	ирон (Уӕрӕсе)	Ирон (Уӕрӕсе)	de	немыцаг	немыцаг	немыцаг	Немыцаг	fr-CA	канадӕйаг францаг	канадӕйаг францаг	канадӕйаг францаг	Канадӕйаг францаг
+pa
+pa-Arab
+pa-Arab-PK
+pa-Guru
+pa-Guru-IN
+pcm
+pcm-NG
+pl	self	polski	polski	polski	Polski	de	niemiecki	niemiecki	niemiecki	Niemiecki	fr-CA	francuski kanadyjski	francuski kanadyjski	francuski kanadyjski	Francuski kanadyjski	sr-Latn	serbski (łacińskie)	serbski (łacińskie)	serbski (łacińskie)	Serbski (łacińskie)	Cyrl	cyrylica	cyrylica	cyrylica	Cyrylica	Arab	arabskie	arabskie	arabskie	Arabskie
+pl-PL	self	polski (Polska)	polski (Polska)	polski (Polska)	Polski (Polska)	de	niemiecki	niemiecki	niemiecki	Niemiecki	fr-CA	francuski kanadyjski	francuski kanadyjski	francuski kanadyjski	Francuski kanadyjski	sr-Latn	serbski (łacińskie)	serbski (łacińskie)	serbski (łacińskie)	Serbski (łacińskie)	Cyrl	cyrylica	cyrylica	cyrylica	Cyrylica	Arab	arabskie	arabskie	arabskie	Arabskie
+pms	self	piemontèis	piemontèis	piemontèis	Piemontèis
+pms-IT	self	piemontèis (Italia)	piemontèis (Italia)	piemontèis (Italia)	Piemontèis (Italia)
+prg	self	prūsiskan	prūsiskan	prūsiskan	Prūsiskan
+prg-PL	self	prūsiskan (Pōli)	prūsiskan (Pōli)	prūsiskan (Pōli)	Prūsiskan (Pōli)
+ps
+ps-AF
+ps-PK
+pt	self	português	Português	Português	Português	de	alemão	Alemão	Alemão	Alemão	fr-CA	francês (Canadá)	Francês (Canadá)	Francês (Canadá)	Francês (Canadá)	sr-Latn	sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+pt-AO	self	português (Angola)	Português (Angola)	Português (Angola)	Português (Angola)	de	alemão	Alemão	Alemão	Alemão	fr-CA	francês canadiano	Francês canadiano	Francês canadiano	Francês canadiano	sr-Latn	sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+pt-BR	self	português (Brasil)	Português (Brasil)	Português (Brasil)	Português (Brasil)	de	alemão	Alemão	Alemão	Alemão	fr-CA	francês (Canadá)	Francês (Canadá)	Francês (Canadá)	Francês (Canadá)	sr-Latn	sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+pt-CH	self	português (Suíça)	Português (Suíça)	Português (Suíça)	Português (Suíça)	de	alemão	Alemão	Alemão	Alemão	fr-CA	francês canadiano	Francês canadiano	Francês canadiano	Francês canadiano	sr-Latn	sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+pt-CV	self	português (Cabo Verde)	Português (Cabo Verde)	Português (Cabo Verde)	Português (Cabo Verde)	de	alemão	Alemão	Alemão	Alemão	fr-CA	francês canadiano	Francês canadiano	Francês canadiano	Francês canadiano	sr-Latn	sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+pt-GQ	self	português (Guiné Equatorial)	Português (Guiné Equatorial)	Português (Guiné Equatorial)	Português (Guiné Equatorial)	de	alemão	Alemão	Alemão	Alemão	fr-CA	francês canadiano	Francês canadiano	Francês canadiano	Francês canadiano	sr-Latn	sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+pt-GW	self	português (Guiné-Bissau)	Português (Guiné-Bissau)	Português (Guiné-Bissau)	Português (Guiné-Bissau)	de	alemão	Alemão	Alemão	Alemão	fr-CA	francês canadiano	Francês canadiano	Francês canadiano	Francês canadiano	sr-Latn	sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+pt-LU	self	português (Luxemburgo)	Português (Luxemburgo)	Português (Luxemburgo)	Português (Luxemburgo)	de	alemão	Alemão	Alemão	Alemão	fr-CA	francês canadiano	Francês canadiano	Francês canadiano	Francês canadiano	sr-Latn	sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+pt-MO	self	português (Macau, RAE da China)	Português (Macau, RAE da China)	Português (Macau, RAE da China)	Português (Macau, RAE da China)	de	alemão	Alemão	Alemão	Alemão	fr-CA	francês canadiano	Francês canadiano	Francês canadiano	Francês canadiano	sr-Latn	sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+pt-MZ	self	português (Moçambique)	Português (Moçambique)	Português (Moçambique)	Português (Moçambique)	de	alemão	Alemão	Alemão	Alemão	fr-CA	francês canadiano	Francês canadiano	Francês canadiano	Francês canadiano	sr-Latn	sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+pt-PT	self	português europeu	Português europeu	Português europeu	Português europeu	de	alemão	Alemão	Alemão	Alemão	fr-CA	francês canadiano	Francês canadiano	Francês canadiano	Francês canadiano	sr-Latn	sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+pt-ST	self	português (São Tomé e Príncipe)	Português (São Tomé e Príncipe)	Português (São Tomé e Príncipe)	Português (São Tomé e Príncipe)	de	alemão	Alemão	Alemão	Alemão	fr-CA	francês canadiano	Francês canadiano	Francês canadiano	Francês canadiano	sr-Latn	sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+pt-TL	self	português (Timor-Leste)	Português (Timor-Leste)	Português (Timor-Leste)	Português (Timor-Leste)	de	alemão	Alemão	Alemão	Alemão	fr-CA	francês canadiano	Francês canadiano	Francês canadiano	Francês canadiano	sr-Latn	sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Sérvio (latim)	Cyrl	cirílico	cirílico	cirílico	Cirílico	Arab	árabe	árabe	árabe	Árabe
+qu
+qu-BO
+qu-EC
+qu-PE
+raj
+raj-IN
+rm	self	rumantsch	rumantsch	rumantsch	Rumantsch	de	tudestg	tudestg	tudestg	Tudestg	fr-CA	franzos canadais	franzos canadais	franzos canadais	Franzos canadais	sr-Latn	serb (latin)	serb (latin)	serb (latin)	Serb (latin)	Cyrl	cirillic	cirillic	cirillic	Cirillic	Arab	arab	arab	arab	Arab
+rm-CH	self	rumantsch (Svizra)	rumantsch (Svizra)	rumantsch (Svizra)	Rumantsch (Svizra)	de	tudestg	tudestg	tudestg	Tudestg	fr-CA	franzos canadais	franzos canadais	franzos canadais	Franzos canadais	sr-Latn	serb (latin)	serb (latin)	serb (latin)	Serb (latin)	Cyrl	cirillic	cirillic	cirillic	Cirillic	Arab	arab	arab	arab	Arab
+rn
+rn-BI
+ro	self	română	română	română	Română	de	germană	germană	germană	Germană	fr-CA	franceză (Canada)	franceză (Canada)	franceză (Canada)	Franceză (Canada)	sr-Latn	sârbă (latină)	sârbă (latină)	sârbă (latină)	Sârbă (latină)	Cyrl	chirilică	chirilică	chirilică	Chirilică	Arab	arabă	arabă	arabă	Arabă
+ro-MD	self	română (Republica Moldova)	română (Republica Moldova)	română (Republica Moldova)	Română (Republica Moldova)	de	germană	germană	germană	Germană	fr-CA	franceză (Canada)	franceză (Canada)	franceză (Canada)	Franceză (Canada)	sr-Latn	sârbă (latină)	sârbă (latină)	sârbă (latină)	Sârbă (latină)	Cyrl	chirilică	chirilică	chirilică	Chirilică	Arab	arabă	arabă	arabă	Arabă
+ro-RO	self	română (România)	română (România)	română (România)	Română (România)	de	germană	germană	germană	Germană	fr-CA	franceză (Canada)	franceză (Canada)	franceză (Canada)	Franceză (Canada)	sr-Latn	sârbă (latină)	sârbă (latină)	sârbă (latină)	Sârbă (latină)	Cyrl	chirilică	chirilică	chirilică	Chirilică	Arab	arabă	arabă	arabă	Arabă
+rof
+rof-TZ
+ru	self	русский	Русский	Русский	Русский	de	немецкий	Немецкий	Немецкий	Немецкий	fr-CA	канадский французский	Канадский французский	Канадский французский	Канадский французский	sr-Latn	сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Cyrl	кириллица	Кириллица	Кириллица	Кириллица	Arab	арабица	Арабица	Арабица	Арабица
+ru-BY	self	русский (Беларусь)	Русский (Беларусь)	Русский (Беларусь)	Русский (Беларусь)	de	немецкий	Немецкий	Немецкий	Немецкий	fr-CA	канадский французский	Канадский французский	Канадский французский	Канадский французский	sr-Latn	сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Cyrl	кириллица	Кириллица	Кириллица	Кириллица	Arab	арабица	Арабица	Арабица	Арабица
+ru-KG	self	русский (Киргизия)	Русский (Киргизия)	Русский (Киргизия)	Русский (Киргизия)	de	немецкий	Немецкий	Немецкий	Немецкий	fr-CA	канадский французский	Канадский французский	Канадский французский	Канадский французский	sr-Latn	сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Cyrl	кириллица	Кириллица	Кириллица	Кириллица	Arab	арабица	Арабица	Арабица	Арабица
+ru-KZ	self	русский (Казахстан)	Русский (Казахстан)	Русский (Казахстан)	Русский (Казахстан)	de	немецкий	Немецкий	Немецкий	Немецкий	fr-CA	канадский французский	Канадский французский	Канадский французский	Канадский французский	sr-Latn	сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Cyrl	кириллица	Кириллица	Кириллица	Кириллица	Arab	арабица	Арабица	Арабица	Арабица
+ru-MD	self	русский (Молдова)	Русский (Молдова)	Русский (Молдова)	Русский (Молдова)	de	немецкий	Немецкий	Немецкий	Немецкий	fr-CA	канадский французский	Канадский французский	Канадский французский	Канадский французский	sr-Latn	сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Cyrl	кириллица	Кириллица	Кириллица	Кириллица	Arab	арабица	Арабица	Арабица	Арабица
+ru-RU	self	русский (Россия)	Русский (Россия)	Русский (Россия)	Русский (Россия)	de	немецкий	Немецкий	Немецкий	Немецкий	fr-CA	канадский французский	Канадский французский	Канадский французский	Канадский французский	sr-Latn	сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Cyrl	кириллица	Кириллица	Кириллица	Кириллица	Arab	арабица	Арабица	Арабица	Арабица
+ru-UA	self	русский (Украина)	Русский (Украина)	Русский (Украина)	Русский (Украина)	de	немецкий	Немецкий	Немецкий	Немецкий	fr-CA	канадский французский	Канадский французский	Канадский французский	Канадский французский	sr-Latn	сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Сербский (латиница)	Cyrl	кириллица	Кириллица	Кириллица	Кириллица	Arab	арабица	Арабица	Арабица	Арабица
+rw
+rw-RW
+rwk
+rwk-TZ
+sa
+sa-IN
+sah	self	саха тыла	саха тыла	саха тыла	Саха тыла
+sah-RU	self	саха тыла (Арассыыйа)	саха тыла (Арассыыйа)	саха тыла (Арассыыйа)	Саха тыла (Арассыыйа)
+saq
+saq-KE
+sat
+sat-Olck
+sat-Olck-IN
+sbp
+sbp-TZ
+sc	self	sardu	sardu	sardu	Sardu	de	tedescu	tedescu	tedescu	Tedescu	fr-CA	frantzesu canadesu	frantzesu canadesu	frantzesu canadesu	Frantzesu canadesu	sr-Latn	serbu (latinu)	serbu (latinu)	serbu (latinu)	Serbu (latinu)	Cyrl	tzirìllicu	tzirìllicu	tzirìllicu	Tzirìllicu	Arab	àrabu	àrabu	àrabu	Àrabu
+sc-IT	self	sardu (Itàlia)	sardu (Itàlia)	sardu (Itàlia)	Sardu (Itàlia)	de	tedescu	tedescu	tedescu	Tedescu	fr-CA	frantzesu canadesu	frantzesu canadesu	frantzesu canadesu	Frantzesu canadesu	sr-Latn	serbu (latinu)	serbu (latinu)	serbu (latinu)	Serbu (latinu)	Cyrl	tzirìllicu	tzirìllicu	tzirìllicu	Tzirìllicu	Arab	àrabu	àrabu	àrabu	Àrabu
+scn	self	sicilianu	sicilianu	sicilianu	Sicilianu	de	tidiscu	tidiscu	tidiscu	Tidiscu	fr-CA	francisi canadisi	francisi canadisi	francisi canadisi	Francisi canadisi	sr-Latn	serbu (latinu)	serbu (latinu)	serbu (latinu)	Serbu (latinu)	Cyrl	cirìllicu	cirìllicu	cirìllicu	Cirìllicu	Arab	àrabbu	àrabbu	àrabbu	Àrabbu
+scn-IT	self	sicilianu (Italia)	sicilianu (Italia)	sicilianu (Italia)	Sicilianu (Italia)	de	tidiscu	tidiscu	tidiscu	Tidiscu	fr-CA	francisi canadisi	francisi canadisi	francisi canadisi	Francisi canadisi	sr-Latn	serbu (latinu)	serbu (latinu)	serbu (latinu)	Serbu (latinu)	Cyrl	cirìllicu	cirìllicu	cirìllicu	Cirìllicu	Arab	àrabbu	àrabbu	àrabbu	Àrabbu
+sd
+sd-Arab
+sd-Arab-PK
+sd-Deva
+sd-Deva-IN
+se	self	davvisámegiella	davvisámegiella	davvisámegiella	Davvisámegiella	de	duiskkagiella	duiskkagiella	duiskkagiella	Duiskkagiella	fr-CA	fránskkagiella (Kanáda)	fránskkagiella (Kanáda)	fránskkagiella (Kanáda)	Fránskkagiella (Kanáda)	sr-Latn	serbiagiella (láhtenaš)	serbiagiella (láhtenaš)	serbiagiella (láhtenaš)	Serbiagiella (láhtenaš)	Cyrl	kyrillalaš	kyrillalaš	kyrillalaš	Kyrillalaš	Arab	arába	arába	arába	Arába	419	lulli-Amerihkká	lulli-Amerihkká	lulli-Amerihkká	Lulli-Amerihkká
+se-FI	self	davvisámegiella (Suopma)	davvisámegiella (Suopma)	davvisámegiella (Suopma)	Davvisámegiella (Suopma)	de	duiskkagiella	duiskkagiella	duiskkagiella	Duiskkagiella	fr-CA	kanádalaš fránskkagiella	kanádalaš fránskkagiella	kanádalaš fránskkagiella	Kanádalaš fránskkagiella	sr-Latn	serbiagiella (láhtenaš)	serbiagiella (láhtenaš)	serbiagiella (láhtenaš)	Serbiagiella (láhtenaš)	Cyrl	kyrillalaš	kyrillalaš	kyrillalaš	Kyrillalaš	Arab	arábalaš	arábalaš	arábalaš	Arábalaš
+se-NO	self	davvisámegiella (Norga)	davvisámegiella (Norga)	davvisámegiella (Norga)	Davvisámegiella (Norga)	de	duiskkagiella	duiskkagiella	duiskkagiella	Duiskkagiella	fr-CA	fránskkagiella (Kanáda)	fránskkagiella (Kanáda)	fránskkagiella (Kanáda)	Fránskkagiella (Kanáda)	sr-Latn	serbiagiella (láhtenaš)	serbiagiella (láhtenaš)	serbiagiella (láhtenaš)	Serbiagiella (láhtenaš)	Cyrl	kyrillalaš	kyrillalaš	kyrillalaš	Kyrillalaš	Arab	arába	arába	arába	Arába	419	lulli-Amerihkká	lulli-Amerihkká	lulli-Amerihkká	Lulli-Amerihkká
+se-SE	self	davvisámegiella (Ruoŧŧa)	davvisámegiella (Ruoŧŧa)	davvisámegiella (Ruoŧŧa)	Davvisámegiella (Ruoŧŧa)	de	duiskkagiella	duiskkagiella	duiskkagiella	Duiskkagiella	fr-CA	fránskkagiella (Kanáda)	fránskkagiella (Kanáda)	fránskkagiella (Kanáda)	Fránskkagiella (Kanáda)	sr-Latn	serbiagiella (láhtenaš)	serbiagiella (láhtenaš)	serbiagiella (láhtenaš)	Serbiagiella (láhtenaš)	Cyrl	kyrillalaš	kyrillalaš	kyrillalaš	Kyrillalaš	Arab	arába	arába	arába	Arába	419	lulli-Amerihkká	lulli-Amerihkká	lulli-Amerihkká	Lulli-Amerihkká
+seh	self	sena	sena	sena	Sena	de	alemão	alemão	alemão	Alemão	fr-CA	francês (Canadá)	francês (Canadá)	francês (Canadá)	Francês (Canadá)
+seh-MZ	self	sena (Moçambique)	sena (Moçambique)	sena (Moçambique)	Sena (Moçambique)	de	alemão	alemão	alemão	Alemão	fr-CA	francês (Canadá)	francês (Canadá)	francês (Canadá)	Francês (Canadá)
+ses
+ses-ML
+sg
+sg-CF
+shi
+shi-Latn	DE	almanya	almanya	almanya	Almanya
+shi-Latn-MA	DE	almanya	almanya	almanya	Almanya
+shi-Tfng
+shi-Tfng-MA
+shn
+shn-MM
+shn-TH
+si
+si-LK
+sk	self	slovenčina	Slovenčina	Slovenčina	Slovenčina	de	nemčina	Nemčina	Nemčina	Nemčina	fr-CA	francúzština (kanadská)	Francúzština (kanadská)	Francúzština (kanadská)	Francúzština (kanadská)	sr-Latn	srbčina (latinka)	Srbčina (latinka)	Srbčina (latinka)	Srbčina (latinka)	Cyrl	cyrilika	cyrilika	cyrilika	Cyrilika	Arab	arabské	arabské	arabské	Arabské
+sk-SK	self	slovenčina (Slovensko)	Slovenčina (Slovensko)	Slovenčina (Slovensko)	Slovenčina (Slovensko)	de	nemčina	Nemčina	Nemčina	Nemčina	fr-CA	francúzština (kanadská)	Francúzština (kanadská)	Francúzština (kanadská)	Francúzština (kanadská)	sr-Latn	srbčina (latinka)	Srbčina (latinka)	Srbčina (latinka)	Srbčina (latinka)	Cyrl	cyrilika	cyrilika	cyrilika	Cyrilika	Arab	arabské	arabské	arabské	Arabské
+sl	self	slovenščina	slovenščina	slovenščina	Slovenščina	de	nemščina	nemščina	nemščina	Nemščina	fr-CA	kanadska francoščina	kanadska francoščina	kanadska francoščina	Kanadska francoščina	sr-Latn	srbščina (latinica)	srbščina (latinica)	srbščina (latinica)	Srbščina (latinica)	Cyrl	cirilica	cirilica	cirilica	Cirilica	Arab	arabska	arabska	arabska	Arabska
+sl-SI	self	slovenščina (Slovenija)	slovenščina (Slovenija)	slovenščina (Slovenija)	Slovenščina (Slovenija)	de	nemščina	nemščina	nemščina	Nemščina	fr-CA	kanadska francoščina	kanadska francoščina	kanadska francoščina	Kanadska francoščina	sr-Latn	srbščina (latinica)	srbščina (latinica)	srbščina (latinica)	Srbščina (latinica)	Cyrl	cirilica	cirilica	cirilica	Cirilica	Arab	arabska	arabska	arabska	Arabska
+smn	self	anarâškielâ	anarâškielâ	anarâškielâ	Anarâškielâ	de	saksakielâ	saksakielâ	saksakielâ	Saksakielâ
+smn-FI	self	anarâškielâ (Suomâ)	anarâškielâ (Suomâ)	anarâškielâ (Suomâ)	Anarâškielâ (Suomâ)	de	saksakielâ	saksakielâ	saksakielâ	Saksakielâ
+sn	self	chiShona	chiShona	chiShona	ChiShona	de	chiJerimani	chiJerimani	chiJerimani	ChiJerimani	fr-CA	chiFurenchi (Kanada)	chiFurenchi (Kanada)	chiFurenchi (Kanada)	ChiFurenchi (Kanada)
+sn-ZW	self	chiShona (Zimbabwe)	chiShona (Zimbabwe)	chiShona (Zimbabwe)	ChiShona (Zimbabwe)	de	chiJerimani	chiJerimani	chiJerimani	ChiJerimani	fr-CA	chiFurenchi (Kanada)	chiFurenchi (Kanada)	chiFurenchi (Kanada)	ChiFurenchi (Kanada)
+so
+so-DJ
+so-ET
+so-KE
+so-SO
+sq	self	shqip	shqip	shqip	Shqip	de	gjermanisht	gjermanisht	gjermanisht	Gjermanisht	fr-CA	frëngjishte kanadeze	frëngjishte kanadeze	frëngjishte kanadeze	Frëngjishte kanadeze	sr-Latn	serbisht (latin)	serbisht (latin)	serbisht (latin)	Serbisht (latin)	Cyrl	cirilik	cirilik	cirilik	Cirilik	Arab	arabik	arabik	arabik	Arabik
+sq-AL	self	shqip (Shqipëri)	shqip (Shqipëri)	shqip (Shqipëri)	Shqip (Shqipëri)	de	gjermanisht	gjermanisht	gjermanisht	Gjermanisht	fr-CA	frëngjishte kanadeze	frëngjishte kanadeze	frëngjishte kanadeze	Frëngjishte kanadeze	sr-Latn	serbisht (latin)	serbisht (latin)	serbisht (latin)	Serbisht (latin)	Cyrl	cirilik	cirilik	cirilik	Cirilik	Arab	arabik	arabik	arabik	Arabik
+sq-MK	self	shqip (Maqedonia e Veriut)	shqip (Maqedonia e Veriut)	shqip (Maqedonia e Veriut)	Shqip (Maqedonia e Veriut)	de	gjermanisht	gjermanisht	gjermanisht	Gjermanisht	fr-CA	frëngjishte kanadeze	frëngjishte kanadeze	frëngjishte kanadeze	Frëngjishte kanadeze	sr-Latn	serbisht (latin)	serbisht (latin)	serbisht (latin)	Serbisht (latin)	Cyrl	cirilik	cirilik	cirilik	Cirilik	Arab	arabik	arabik	arabik	Arabik
+sq-XK	self	shqip (Kosovë)	shqip (Kosovë)	shqip (Kosovë)	Shqip (Kosovë)	de	gjermanisht	gjermanisht	gjermanisht	Gjermanisht	fr-CA	frëngjishte kanadeze	frëngjishte kanadeze	frëngjishte kanadeze	Frëngjishte kanadeze	sr-Latn	serbisht (latin)	serbisht (latin)	serbisht (latin)	Serbisht (latin)	Cyrl	cirilik	cirilik	cirilik	Cirilik	Arab	arabik	arabik	arabik	Arabik
+sr	self	српски	српски	српски	Српски	de	немачки	немачки	немачки	Немачки	fr-CA	француски (Канада)	француски (Канада)	француски (Канада)	Француски (Канада)	sr-Latn	српски (латиница)	српски (латиница)	српски (латиница)	Српски (латиница)	Cyrl	ћирилица	ћирилица	ћирилица	Ћирилица	Arab	арапско писмо	арапско писмо	арапско писмо	Арапско писмо
+sr-Cyrl	self	српски (ћирилица)	српски (ћирилица)	српски (ћирилица)	Српски (ћирилица)	de	немачки	немачки	немачки	Немачки	fr-CA	француски (Канада)	француски (Канада)	француски (Канада)	Француски (Канада)	sr-Latn	српски (латиница)	српски (латиница)	српски (латиница)	Српски (латиница)	Cyrl	ћирилица	ћирилица	ћирилица	Ћирилица	Arab	арапско писмо	арапско писмо	арапско писмо	Арапско писмо
+sr-Cyrl-BA	self	српски (ћирилица, Босна и Херцеговина)	српски (ћирилица, Босна и Херцеговина)	српски (ћирилица, Босна и Херцеговина)	Српски (ћирилица, Босна и Херцеговина)	de	њемачки	њемачки	њемачки	Њемачки	fr-CA	француски (Канада)	француски (Канада)	француски (Канада)	Француски (Канада)	sr-Latn	српски (латиница)	српски (латиница)	српски (латиница)	Српски (латиница)	Cyrl	ћирилица	ћирилица	ћирилица	Ћирилица	Arab	арапско писмо	арапско писмо	арапско писмо	Арапско писмо
+sr-Cyrl-ME	self	српски (ћирилица, Црна Гора)	српски (ћирилица, Црна Гора)	српски (ћирилица, Црна Гора)	Српски (ћирилица, Црна Гора)	de	немачки	немачки	немачки	Немачки	fr-CA	француски (Канада)	француски (Канада)	француски (Канада)	Француски (Канада)	sr-Latn	српски (латиница)	српски (латиница)	српски (латиница)	Српски (латиница)	Cyrl	ћирилица	ћирилица	ћирилица	Ћирилица	Arab	арапско писмо	арапско писмо	арапско писмо	Арапско писмо
+sr-Cyrl-RS	self	српски (ћирилица, Србија)	српски (ћирилица, Србија)	српски (ћирилица, Србија)	Српски (ћирилица, Србија)	de	немачки	немачки	немачки	Немачки	fr-CA	француски (Канада)	француски (Канада)	француски (Канада)	Француски (Канада)	sr-Latn	српски (латиница)	српски (латиница)	српски (латиница)	Српски (латиница)	Cyrl	ћирилица	ћирилица	ћирилица	Ћирилица	Arab	арапско писмо	арапско писмо	арапско писмо	Арапско писмо
+sr-Cyrl-XK	self	српски (ћирилица, Косово)	српски (ћирилица, Косово)	српски (ћирилица, Косово)	Српски (ћирилица, Косово)	de	немачки	немачки	немачки	Немачки	fr-CA	француски (Канада)	француски (Канада)	француски (Канада)	Француски (Канада)	sr-Latn	српски (латиница)	српски (латиница)	српски (латиница)	Српски (латиница)	Cyrl	ћирилица	ћирилица	ћирилица	Ћирилица	Arab	арапско писмо	арапско писмо	арапско писмо	Арапско писмо
+sr-Latn	self	srpski (latinica)	srpski (latinica)	srpski (latinica)	Srpski (latinica)	de	nemački	nemački	nemački	Nemački	fr-CA	francuski (Kanada)	francuski (Kanada)	francuski (Kanada)	Francuski (Kanada)	sr-Latn	srpski (latinica)	srpski (latinica)	srpski (latinica)	Srpski (latinica)	Cyrl	ćirilica	ćirilica	ćirilica	Ćirilica	Arab	arapsko pismo	arapsko pismo	arapsko pismo	Arapsko pismo
+sr-Latn-BA	self	srpski (latinica, Bosna i Hercegovina)	srpski (latinica, Bosna i Hercegovina)	srpski (latinica, Bosna i Hercegovina)	Srpski (latinica, Bosna i Hercegovina)	de	njemački	njemački	njemački	Njemački	fr-CA	francuski (Kanada)	francuski (Kanada)	francuski (Kanada)	Francuski (Kanada)	sr-Latn	srpski (latinica)	srpski (latinica)	srpski (latinica)	Srpski (latinica)	Cyrl	ćirilica	ćirilica	ćirilica	Ćirilica	Arab	arapsko pismo	arapsko pismo	arapsko pismo	Arapsko pismo
+sr-Latn-ME	self	srpski (latinica, Crna Gora)	srpski (latinica, Crna Gora)	srpski (latinica, Crna Gora)	Srpski (latinica, Crna Gora)	de	nemački	nemački	nemački	Nemački	fr-CA	francuski (Kanada)	francuski (Kanada)	francuski (Kanada)	Francuski (Kanada)	sr-Latn	srpski (latinica)	srpski (latinica)	srpski (latinica)	Srpski (latinica)	Cyrl	ćirilica	ćirilica	ćirilica	Ćirilica	Arab	arapsko pismo	arapsko pismo	arapsko pismo	Arapsko pismo
+sr-Latn-RS	self	srpski (latinica, Srbija)	srpski (latinica, Srbija)	srpski (latinica, Srbija)	Srpski (latinica, Srbija)	de	nemački	nemački	nemački	Nemački	fr-CA	francuski (Kanada)	francuski (Kanada)	francuski (Kanada)	Francuski (Kanada)	sr-Latn	srpski (latinica)	srpski (latinica)	srpski (latinica)	Srpski (latinica)	Cyrl	ćirilica	ćirilica	ćirilica	Ćirilica	Arab	arapsko pismo	arapsko pismo	arapsko pismo	Arapsko pismo
+sr-Latn-XK	self	srpski (latinica, Kosovo)	srpski (latinica, Kosovo)	srpski (latinica, Kosovo)	Srpski (latinica, Kosovo)	de	nemački	nemački	nemački	Nemački	fr-CA	francuski (Kanada)	francuski (Kanada)	francuski (Kanada)	Francuski (Kanada)	sr-Latn	srpski (latinica)	srpski (latinica)	srpski (latinica)	Srpski (latinica)	Cyrl	ćirilica	ćirilica	ćirilica	Ćirilica	Arab	arapsko pismo	arapsko pismo	arapsko pismo	Arapsko pismo
+st
+st-LS
+st-ZA
+su
+su-Latn
+su-Latn-ID
+sv	self	svenska	Svenska	Svenska	Svenska	de	tyska	Tyska	Tyska	Tyska	fr-CA	kanadensisk franska	Kanadensisk franska	Kanadensisk franska	Kanadensisk franska	sr-Latn	serbiska (latinska)	Serbiska (latinska)	Serbiska (latinska)	Serbiska (latinska)	Cyrl	kyrilliska	kyrilliska	kyrilliska	Kyrilliska	Arab	arabiska	arabiska	arabiska	Arabiska
+sv-AX	self	svenska (Åland)	Svenska (Åland)	Svenska (Åland)	Svenska (Åland)	de	tyska	Tyska	Tyska	Tyska	fr-CA	kanadensisk franska	Kanadensisk franska	Kanadensisk franska	Kanadensisk franska	sr-Latn	serbiska (latinska)	Serbiska (latinska)	Serbiska (latinska)	Serbiska (latinska)	Cyrl	kyrilliska	kyrilliska	kyrilliska	Kyrilliska	Arab	arabiska	arabiska	arabiska	Arabiska
+sv-FI	self	svenska (Finland)	Svenska (Finland)	Svenska (Finland)	Svenska (Finland)	de	tyska	Tyska	Tyska	Tyska	fr-CA	kanadensisk franska	Kanadensisk franska	Kanadensisk franska	Kanadensisk franska	sr-Latn	serbiska (latinska)	Serbiska (latinska)	Serbiska (latinska)	Serbiska (latinska)	Cyrl	kyrilliska	kyrilliska	kyrilliska	Kyrilliska	Arab	arabiska	arabiska	arabiska	Arabiska
+sv-SE	self	svenska (Sverige)	Svenska (Sverige)	Svenska (Sverige)	Svenska (Sverige)	de	tyska	Tyska	Tyska	Tyska	fr-CA	kanadensisk franska	Kanadensisk franska	Kanadensisk franska	Kanadensisk franska	sr-Latn	serbiska (latinska)	Serbiska (latinska)	Serbiska (latinska)	Serbiska (latinska)	Cyrl	kyrilliska	kyrilliska	kyrilliska	Kyrilliska	Arab	arabiska	arabiska	arabiska	Arabiska
+sw
+sw-CD
+sw-KE
+sw-TZ
+sw-UG
+syr
+syr-IQ
+syr-SY
+szl	self	ślōnski	ślōnski	ślōnski	Ślōnski
+szl-PL	self	ślōnski (Polska)	ślōnski (Polska)	ślōnski (Polska)	Ślōnski (Polska)
+ta
+ta-IN
+ta-LK
+ta-MY
+ta-SG
+te
+te-IN
+teo
+teo-KE
+teo-UG
+tg	self	тоҷикӣ	тоҷикӣ	тоҷикӣ	Тоҷикӣ	de	немисӣ	немисӣ	немисӣ	Немисӣ	fr-CA	франсузии канадагӣ	франсузии канадагӣ	франсузии канадагӣ	Франсузии канадагӣ	sr-Latn	сербӣ (Лотинӣ)	сербӣ (Лотинӣ)	сербӣ (Лотинӣ)	Сербӣ (Лотинӣ)
+tg-TJ	self	тоҷикӣ (Тоҷикистон)	тоҷикӣ (Тоҷикистон)	тоҷикӣ (Тоҷикистон)	Тоҷикӣ (Тоҷикистон)	de	немисӣ	немисӣ	немисӣ	Немисӣ	fr-CA	франсузии канадагӣ	франсузии канадагӣ	франсузии канадагӣ	Франсузии канадагӣ	sr-Latn	сербӣ (Лотинӣ)	сербӣ (Лотинӣ)	сербӣ (Лотинӣ)	Сербӣ (Лотинӣ)
+th
+th-TH
+ti
+ti-ER
+ti-ET
+tk	self	türkmen dili	türkmen dili	Türkmen dili	Türkmen dili	de	nemes dili	nemes dili	Nemes dili	Nemes dili	fr-CA	fransuz dili (Kanada)	fransuz dili (Kanada)	Fransuz dili (Kanada)	Fransuz dili (Kanada)	sr-Latn	serb dili (Latyn elipbiýi)	serb dili (Latyn elipbiýi)	Serb dili (Latyn elipbiýi)	Serb dili (Latyn elipbiýi)
+tk-TM	self	türkmen dili (Türkmenistan)	türkmen dili (Türkmenistan)	Türkmen dili (Türkmenistan)	Türkmen dili (Türkmenistan)	de	nemes dili	nemes dili	Nemes dili	Nemes dili	fr-CA	fransuz dili (Kanada)	fransuz dili (Kanada)	Fransuz dili (Kanada)	Fransuz dili (Kanada)	sr-Latn	serb dili (Latyn elipbiýi)	serb dili (Latyn elipbiýi)	Serb dili (Latyn elipbiýi)	Serb dili (Latyn elipbiýi)
+tn
+tn-BW
+tn-ZA
+to	self	lea fakatonga	lea fakatonga	lea fakatonga	Lea fakatonga	de	lea fakasiamane	lea fakasiamane	lea fakasiamane	Lea fakasiamane	fr-CA	lea fakafalanisē (Kānata)	lea fakafalanisē (Kānata)	lea fakafalanisē (Kānata)	Lea fakafalanisē (Kānata)	sr-Latn	lea fakasēpia (tohinima fakalatina)	lea fakasēpia (tohinima fakalatina)	lea fakasēpia (tohinima fakalatina)	Lea fakasēpia (tohinima fakalatina)	Cyrl	tohinima fakalūsia	tohinima fakalūsia	tohinima fakalūsia	Tohinima fakalūsia	Arab	tohinima fakaʻalepea	tohinima fakaʻalepea	tohinima fakaʻalepea	Tohinima fakaʻalepea
+to-TO	self	lea fakatonga (Tonga)	lea fakatonga (Tonga)	lea fakatonga (Tonga)	Lea fakatonga (Tonga)	de	lea fakasiamane	lea fakasiamane	lea fakasiamane	Lea fakasiamane	fr-CA	lea fakafalanisē (Kānata)	lea fakafalanisē (Kānata)	lea fakafalanisē (Kānata)	Lea fakafalanisē (Kānata)	sr-Latn	lea fakasēpia (tohinima fakalatina)	lea fakasēpia (tohinima fakalatina)	lea fakasēpia (tohinima fakalatina)	Lea fakasēpia (tohinima fakalatina)	Cyrl	tohinima fakalūsia	tohinima fakalūsia	tohinima fakalūsia	Tohinima fakalūsia	Arab	tohinima fakaʻalepea	tohinima fakaʻalepea	tohinima fakaʻalepea	Tohinima fakaʻalepea
+tok	self	toki pona	toki pona	toki pona	Toki pona	de	toki Tosi	toki Tosi	toki Tosi	Toki Tosi	fr-CA	toki Kanse pi ma Kanata	toki Kanse pi ma Kanata	toki Kanse pi ma Kanata	Toki Kanse pi ma Kanata	sr-Latn	toki Sepi (sitelen Lasina)	toki Sepi (sitelen Lasina)	toki Sepi (sitelen Lasina)	Toki Sepi (sitelen Lasina)	Cyrl	sitelen Kililisa	sitelen Kililisa	sitelen Kililisa	Sitelen Kililisa	Arab	sitelen Alapi	sitelen Alapi	sitelen Alapi	Sitelen Alapi	DE	ma Tosi	ma Tosi	ma Tosi	Ma Tosi
+tok-001	self	toki pona (ma ale)	toki pona (ma ale)	toki pona (ma ale)	Toki pona (ma ale)	de	toki Tosi	toki Tosi	toki Tosi	Toki Tosi	fr-CA	toki Kanse pi ma Kanata	toki Kanse pi ma Kanata	toki Kanse pi ma Kanata	Toki Kanse pi ma Kanata	sr-Latn	toki Sepi (sitelen Lasina)	toki Sepi (sitelen Lasina)	toki Sepi (sitelen Lasina)	Toki Sepi (sitelen Lasina)	Cyrl	sitelen Kililisa	sitelen Kililisa	sitelen Kililisa	Sitelen Kililisa	Arab	sitelen Alapi	sitelen Alapi	sitelen Alapi	Sitelen Alapi	DE	ma Tosi	ma Tosi	ma Tosi	Ma Tosi
+tr
+tr-CY
+tr-TR
+tt	self	татар	татар	татар	Татар	de	алман	алман	алман	Алман	fr-CA	француз (Канада)	француз (Канада)	француз (Канада)	Француз (Канада)	sr-Latn	серб (латин)	серб (латин)	серб (латин)	Серб (латин)	Cyrl	кирилл	кирилл	кирилл	Кирилл	Arab	гарәп	гарәп	гарәп	Гарәп
+tt-RU	self	татар (Россия)	татар (Россия)	татар (Россия)	Татар (Россия)	de	алман	алман	алман	Алман	fr-CA	француз (Канада)	француз (Канада)	француз (Канада)	Француз (Канада)	sr-Latn	серб (латин)	серб (латин)	серб (латин)	Серб (латин)	Cyrl	кирилл	кирилл	кирилл	Кирилл	Arab	гарәп	гарәп	гарәп	Гарәп
+twq
+twq-NE
+tyv
+tyv-RU
+tzm
+tzm-MA
+ug
+ug-CN
+uk	self	українська	Українська	Українська	Українська	de	німецька	Німецька	Німецька	Німецька	fr-CA	французька (Канада)	Французька (Канада)	Французька (Канада)	Французька (Канада)	sr-Latn	сербська (латиниця)	Сербська (латиниця)	Сербська (латиниця)	Сербська (латиниця)	Cyrl	кирилиця	кирилиця	кирилиця	Кирилиця	Arab	арабиця	арабиця	арабиця	Арабиця
+uk-UA	self	українська (Україна)	Українська (Україна)	Українська (Україна)	Українська (Україна)	de	німецька	Німецька	Німецька	Німецька	fr-CA	французька (Канада)	Французька (Канада)	Французька (Канада)	Французька (Канада)	sr-Latn	сербська (латиниця)	Сербська (латиниця)	Сербська (латиниця)	Сербська (латиниця)	Cyrl	кирилиця	кирилиця	кирилиця	Кирилиця	Arab	арабиця	арабиця	арабиця	Арабиця
+ur
+ur-IN
+ur-PK
+uz	self	o‘zbek	o‘zbek	o‘zbek	O‘zbek	de	nemischa	nemischa	nemischa	Nemischa	fr-CA	fransuz (Kanada)	fransuz (Kanada)	fransuz (Kanada)	Fransuz (Kanada)	sr-Latn	serbcha (lotin)	serbcha (lotin)	serbcha (lotin)	Serbcha (lotin)	Cyrl	kirill	kirill	kirill	Kirill	Arab	arab	arab	arab	Arab
+uz-Arab
+uz-Arab-AF
+uz-Cyrl	self	ўзбекча (Кирил)	ўзбекча (Кирил)	ўзбекча (Кирил)	Ўзбекча (Кирил)	de	немисча	немисча	немисча	Немисча	fr-CA	французча (Канада)	французча (Канада)	французча (Канада)	Французча (Канада)	sr-Latn	сербча (Лотин)	сербча (Лотин)	сербча (Лотин)	Сербча (Лотин)
+uz-Cyrl-UZ	self	ўзбекча (Кирил, Ўзбекистон)	ўзбекча (Кирил, Ўзбекистон)	ўзбекча (Кирил, Ўзбекистон)	Ўзбекча (Кирил, Ўзбекистон)	de	немисча	немисча	немисча	Немисча	fr-CA	французча (Канада)	французча (Канада)	французча (Канада)	Французча (Канада)	sr-Latn	сербча (Лотин)	сербча (Лотин)	сербча (Лотин)	Сербча (Лотин)
+uz-Latn	self	o‘zbek (lotin)	o‘zbek (lotin)	o‘zbek (lotin)	O‘zbek (lotin)	de	nemischa	nemischa	nemischa	Nemischa	fr-CA	fransuz (Kanada)	fransuz (Kanada)	fransuz (Kanada)	Fransuz (Kanada)	sr-Latn	serbcha (lotin)	serbcha (lotin)	serbcha (lotin)	Serbcha (lotin)	Cyrl	kirill	kirill	kirill	Kirill	Arab	arab	arab	arab	Arab
+uz-Latn-UZ	self	o‘zbek (lotin, Oʻzbekiston)	o‘zbek (lotin, Oʻzbekiston)	o‘zbek (lotin, Oʻzbekiston)	O‘zbek (lotin, Oʻzbekiston)	de	nemischa	nemischa	nemischa	Nemischa	fr-CA	fransuz (Kanada)	fransuz (Kanada)	fransuz (Kanada)	Fransuz (Kanada)	sr-Latn	serbcha (lotin)	serbcha (lotin)	serbcha (lotin)	Serbcha (lotin)	Cyrl	kirill	kirill	kirill	Kirill	Arab	arab	arab	arab	Arab
+vai
+vai-Latn
+vai-Latn-LR
+vai-Vaii
+vai-Vaii-LR
+vec	self	veneto	veneto	veneto	Veneto	de	todesco	todesco	todesco	Todesco	fr-CA	franseze canadeze	franseze canadeze	franseze canadeze	Franseze canadeze	sr-Latn	serbo (latin)	serbo (latin)	serbo (latin)	Serbo (latin)	Cyrl	sirìlego	sirìlego	sirìlego	Sirìlego	Arab	àrabo	àrabo	àrabo	Àrabo
+vec-IT	self	veneto (Italia)	veneto (Italia)	veneto (Italia)	Veneto (Italia)	de	todesco	todesco	todesco	Todesco	fr-CA	franseze canadeze	franseze canadeze	franseze canadeze	Franseze canadeze	sr-Latn	serbo (latin)	serbo (latin)	serbo (latin)	Serbo (latin)	Cyrl	sirìlego	sirìlego	sirìlego	Sirìlego	Arab	àrabo	àrabo	àrabo	Àrabo
+vi
+vi-VN
+vmw	self	emakhuwa	emakhuwa	emakhuwa	Emakhuwa
+vmw-MZ	self	emakhuwa (oMosambikhi)	emakhuwa (oMosambikhi)	emakhuwa (oMosambikhi)	Emakhuwa (oMosambikhi)
+vun
+vun-TZ
+wae
+wae-CH
+wo
+wo-SN
+xh
+xh-ZA
+xnr
+xnr-IN
+xog
+xog-UG
+yav	self	nuasue	nuasue	nuasue	Nuasue	de	ŋndiáman	ŋndiáman	ŋndiáman	Ŋndiáman	fr-CA	feleŋsí (Kánáta)	feleŋsí (Kánáta)	feleŋsí (Kánáta)	Feleŋsí (Kánáta)	DE	nsáman	nsáman	nsáman	Nsáman
+yav-CM	self	nuasue (Kemelún)	nuasue (Kemelún)	nuasue (Kemelún)	Nuasue (Kemelún)	de	ŋndiáman	ŋndiáman	ŋndiáman	Ŋndiáman	fr-CA	feleŋsí (Kánáta)	feleŋsí (Kánáta)	feleŋsí (Kánáta)	Feleŋsí (Kánáta)	DE	nsáman	nsáman	nsáman	Nsáman
+yi
+yi-UA
+yo	Cyrl	èdè ilẹ̀ Rọ́ṣíà	èdè ilẹ̀ Rọ́ṣíà	èdè ilẹ̀ Rọ́ṣíà	Èdè ilẹ̀ Rọ́ṣíà	Arab	èdè Lárúbáwá	èdè Lárúbáwá	èdè Lárúbáwá	Èdè Lárúbáwá
+yo-BJ	Cyrl	èdè ilɛ̀ Rɔ́shíà	èdè ilɛ̀ Rɔ́shíà	èdè ilɛ̀ Rɔ́shíà	Èdè ilɛ̀ Rɔ́shíà	Arab	èdè Lárúbáwá	èdè Lárúbáwá	èdè Lárúbáwá	Èdè Lárúbáwá
+yo-NG	Cyrl	èdè ilẹ̀ Rọ́ṣíà	èdè ilẹ̀ Rọ́ṣíà	èdè ilẹ̀ Rọ́ṣíà	Èdè ilẹ̀ Rọ́ṣíà	Arab	èdè Lárúbáwá	èdè Lárúbáwá	èdè Lárúbáwá	Èdè Lárúbáwá
+yrl	self	nheẽgatu	Nheẽgatu	Nheẽgatu	Nheẽgatu	de	aremãu	Aremãu	Aremãu	Aremãu	fr-CA	frãsei (Kanadá)	Frãsei (Kanadá)	Frãsei (Kanadá)	Frãsei (Kanadá)	sr-Latn	sériwiu (ratĩ)	Sériwiu (ratĩ)	Sériwiu (ratĩ)	Sériwiu (ratĩ)	Cyrl	siríriku	siríriku	siríriku	Siríriku	Arab	arabika	arabika	arabika	Arabika
+yrl-BR	self	nheẽgatu (Brasiu)	Nheẽgatu (Brasiu)	Nheẽgatu (Brasiu)	Nheẽgatu (Brasiu)	de	aremãu	Aremãu	Aremãu	Aremãu	fr-CA	frãsei (Kanadá)	Frãsei (Kanadá)	Frãsei (Kanadá)	Frãsei (Kanadá)	sr-Latn	sériwiu (ratĩ)	Sériwiu (ratĩ)	Sériwiu (ratĩ)	Sériwiu (ratĩ)	Cyrl	siríriku	siríriku	siríriku	Siríriku	Arab	arabika	arabika	arabika	Arabika
+yrl-CO	self	ñengatú (Kurũbiya)	Ñengatú (Kurũbiya)	Ñengatú (Kurũbiya)	Ñengatú (Kurũbiya)	de	areman	Areman	Areman	Areman	fr-CA	frãsei (Kanadá)	Frãsei (Kanadá)	Frãsei (Kanadá)	Frãsei (Kanadá)	sr-Latn	sériwiu (ratĩ)	Sériwiu (ratĩ)	Sériwiu (ratĩ)	Sériwiu (ratĩ)	Cyrl	siríriku	siríriku	siríriku	Siríriku	Arab	arabika	arabika	arabika	Arabika
+yrl-VE	self	ñengatú (Wenesuera)	Ñengatú (Wenesuera)	Ñengatú (Wenesuera)	Ñengatú (Wenesuera)	de	areman	Areman	Areman	Areman	fr-CA	frãsei (Kanadá)	Frãsei (Kanadá)	Frãsei (Kanadá)	Frãsei (Kanadá)	sr-Latn	sériwiu (ratĩ)	Sériwiu (ratĩ)	Sériwiu (ratĩ)	Sériwiu (ratĩ)	Cyrl	siríriku	siríriku	siríriku	Siríriku	Arab	arabika	arabika	arabika	Arabika
+yue
+yue-Hans
+yue-Hans-CN
+yue-Hant
+yue-Hant-CN
+yue-Hant-HK
+yue-Hant-MO
+za
+za-CN
+zgh
+zgh-MA
+zh
+zh-Hans
+zh-Hans-CN
+zh-Hans-HK
+zh-Hans-MO
+zh-Hans-MY
+zh-Hans-SG
+zh-Hant
+zh-Hant-HK
+zh-Hant-MO
+zh-Hant-MY
+zh-Hant-TW
+zu	self	isiZulu	isiZulu	isiZulu	IsiZulu	de	isi-German	isi-German	isi-German	Isi-German	fr-CA	isi-Canadian French	isi-Canadian French	isi-Canadian French	Isi-Canadian French	sr-Latn	isi-Serbian (isi-Latin)	isi-Serbian (isi-Latin)	isi-Serbian (isi-Latin)	Isi-Serbian (isi-Latin)	Cyrl	isi-Cyrillic	isi-Cyrillic	isi-Cyrillic	Isi-Cyrillic	Arab	isi-Arabic	isi-Arabic	isi-Arabic	Isi-Arabic	DE	i-Germany	i-Germany	i-Germany	I-Germany	419	i-Latin America	i-Latin America	i-Latin America	I-Latin America
+zu-ZA	self	isiZulu (iNingizimu Afrika)	isiZulu (iNingizimu Afrika)	isiZulu (iNingizimu Afrika)	IsiZulu (iNingizimu Afrika)	de	isi-German	isi-German	isi-German	Isi-German	fr-CA	isi-Canadian French	isi-Canadian French	isi-Canadian French	Isi-Canadian French	sr-Latn	isi-Serbian (isi-Latin)	isi-Serbian (isi-Latin)	isi-Serbian (isi-Latin)	Isi-Serbian (isi-Latin)	Cyrl	isi-Cyrillic	isi-Cyrillic	isi-Cyrillic	Isi-Cyrillic	Arab	isi-Arabic	isi-Arabic	isi-Arabic	Isi-Arabic	DE	i-Germany	i-Germany	i-Germany	I-Germany	419	i-Latin America	i-Latin America	i-Latin America	I-Latin America

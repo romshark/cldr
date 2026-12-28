@@ -28,3 +28,31 @@ func TestFormat(t *testing.T) {
 	f(t, "{", "{")
 	f(t, "'", "'")
 }
+
+// TestBestPatternReuse ensures that a [Generator] doesn't carry the J
+// of one skeleton over to the next.
+func TestBestPatternReuse(t *testing.T) {
+	g := Generator[testLocale]{Locale: testLocale{
+		{"Hm", "HH:mm"},
+		{"hm", "h:mm a"},
+	}}
+	test.RequireEqual(t, "hh:mm", g.BestPattern("Jm", 'h'))
+	test.RequireEqual(t, "HH:mm", g.BestPattern("Hm", 'h'))
+}
+
+// testLocale is a pattern map of skeletons and their patterns.
+type testLocale [][2]string
+
+func (l testLocale) Skeleton(i int) *Skeleton {
+	if i >= len(l) {
+		return nil
+	}
+	s := Parse(l[i][0])
+	return &s
+}
+
+func (l testLocale) Pattern(i int) (string, bool) { return l[i][1], true }
+func (testLocale) DateTime(int) string            { return "{1} {0}" }
+func (testLocale) AppendItem(int) string          { return "{0} ├{2}: {1}┤" }
+func (testLocale) FieldName(int) string           { return "" }
+func (testLocale) Decimal() string                { return "." }

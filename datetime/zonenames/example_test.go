@@ -49,3 +49,24 @@ func Example() {
 	// Europe/Berlin ja "15:04:05 GMT+1"
 	// Europe/Berlin ja "15:04 ドイツ時間"
 }
+
+// The fields V write the IDs of zones, their exemplar cities and their generic
+// location formats.
+func Example_zoneIDs() {
+	loc, err := time.LoadLocation("Asia/Kolkata")
+	if err != nil {
+		panic(err)
+	}
+	t := time.Date(2026, time.December, 5, 15, 4, 5, 0, loc)
+	for _, tag := range []string{"en", "de", "ja"} {
+		f, err := datetime.Pattern(locale.MustParse(tag), "V | VV | VVV | VVVV")
+		if err != nil {
+			panic(err)
+		}
+		fmt.Println(tag, f.Format(t))
+	}
+	// Output:
+	// en inccu | Asia/Kolkata | Kolkata | India Time
+	// de inccu | Asia/Kolkata | Kalkutta | Indien (Ortszeit)
+	// ja inccu | Asia/Kolkata | コルカタ | インド時間
+}

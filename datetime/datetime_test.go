@@ -98,11 +98,13 @@ func TestDate(t *testing.T) {
 	f(t, "und", Short, dec5, "2026-12-05")
 	f(t, "ady", Full, dec5, "2026 тыгъэгъазэм 5, шэмбэт")
 	f(t, "be-tarask", Full, dec5, "субота, 5 снежня 2026\u202fг.")
-	// Tags without data take that of their parents, which for zh-TW is zh.
+	// Tags without data inherit it, zh-TW from zh-Hant-TW and sr-ME from sr-Latn-ME.
 	f(t, "de-CH-1996", Full, dec5, "Samstag, 5. Dezember 2026")
 	f(t, "en-150-u-hc-h12", Short, dec5, "05/12/2026")
-	f(t, "zh-TW", Full, dec5, "2026年12月5日星期六")
+	f(t, "zh-TW", Full, dec5, "2026年12月5日 星期六")
 	f(t, "zh-Hant-TW", Full, dec5, "2026年12月5日 星期六")
+	f(t, "sr-ME", Full, dec5, "subota, 5. decembar 2026.")
+	f(t, "sr-RS", Full, dec5, "субота, 5. децембар 2026.")
 	// Year 0 is 1 BC.
 	f(t, "en", Full, day(0, time.January, 2), "Sunday, January 2, 1")
 	f(t, "en", Full, day(-1, time.January, 2), "Saturday, January 2, 2")
@@ -121,6 +123,7 @@ func TestWithoutSkeletons(t *testing.T) {
 	saved := skeletonItems
 	defer func() { skeletonItems = saved }()
 	skeletonItems.names, skeletonItems.patterns = items{}, items{}
+	skeletonItems.locales = nil
 	// Year 0 is 1 BC, and noon and UTC have names of their own.
 	tm := time.Date(0, time.December, 5, 12, 0, 0, 0, time.UTC)
 	for i := range locales {
@@ -228,6 +231,32 @@ func TestTime(t *testing.T) {
 	f(t, "ja-u-hc-h11", Short, at(15, 4, 0), "午後3:04")
 	f(t, "ja-u-hc-h23", Full, at(15, 4, 3600), "15:04:05 GMT+01:00")
 	f(t, "en-u-hc-h25", Short, at(15, 4, 0), "3:04\u202fPM")
+	// So does the region of the keyword rg.
+	f(t, "en-US-u-rg-gbzzzz", Short, at(15, 4, 0), "15:04")
+	f(t, "en-US-u-rg-gbzzzz", Full, utc, "15:04:05 Coordinated Universal Time")
+	f(t, "de-u-rg-uszzzz", Short, at(15, 4, 0), "3:04\u202fPM")
+	f(t, "fr-u-rg-cazzzz", Short, at(15, 4, 0), "15:04")
+	f(t, "en-u-hc-h12-rg-gbzzzz", Short, at(15, 4, 0), "3:04\u202fPM")
+	f(t, "en-US-u-rg-gb", Short, at(15, 4, 0), "3:04\u202fPM")
+	// So does a region that CLDR has no locale for.
+	f(t, "de-US", Short, at(15, 4, 0), "3:04\u202fPM")
+	f(t, "de-US", Full, utc, "3:04:05\u202fPM Koordinierte Weltzeit")
+	f(t, "ru-US", Short, at(15, 4, 0), "3:04\u202fPM")
+	f(t, "en-RU", Short, at(15, 4, 0), "15:04")
+	f(t, "en-RU", Medium, at(15, 4, 0), "15:04:05")
+	f(t, "en-Latn-RU", Short, at(15, 4, 0), "15:04")
+	f(t, "en-RU-u-hc-h12", Short, at(15, 4, 0), "3:04\u202fPM")
+	f(t, "en-RU-u-rg-uszzzz", Short, at(15, 4, 0), "3:04\u202fPM")
+	f(t, "en-RU-u-rg-ru", Short, at(15, 4, 0), "15:04")
+	f(t, "de-DE", Short, at(15, 4, 0), "15:04")
+	f(t, "de-CH", Short, at(15, 4, 0), "15:04")
+	f(t, "en-GB", Short, at(15, 4, 0), "15:04")
+	f(t, "en-DE", Short, at(15, 4, 0), "15:04")
+	f(t, "en-CA", Short, at(15, 4, 0), "3:04\u202fp.m.")
+	f(t, "zh-TW", Short, at(15, 4, 0), "下午3:04")
+	f(t, "zh-TW", Short, at(5, 4, 0), "清晨5:04")
+	f(t, "zh-US", Short, at(5, 4, 0), "上午5:04")
+	f(t, "zh-GB", Short, at(15, 4, 0), "15:04")
 }
 
 // TestFlexibleDayPeriods ensures that [Time] writes the flexible day period
@@ -275,6 +304,30 @@ func TestAppendPattern(t *testing.T) {
 	f(t, "HH'h'mm", "15h04")
 	f(t, "'de' MMMM", "de March")
 	f(t, "MMMM 'de'", "March de")
+}
+
+// TestISOZones ensures that the zone fields Z, X and x write offsets as ICU does.
+func TestISOZones(t *testing.T) {
+	f := func(t *testing.T, tag string, offset int, pattern, expect string) {
+		t.Helper()
+		l := &locales[localesByID[lookup(locale.MustParse(tag))]]
+		tm := time.Date(2026, time.December, 5, 15, 4, 5, 0, time.FixedZone("", offset))
+		test.RequireEqual(t,
+			expect,
+			Format{pattern: pattern, l: l}.Format(tm),
+			"%s %d %q", tag, offset, pattern)
+	}
+
+	f(t, "en", 0, "Z ZZZZ ZZZZZ", "+0000 GMT+00:00 Z")
+	f(t, "en", 0, "X XXX x xxx", "Z Z +00 +00:00")
+	f(t, "en", 19800, "Z XX XXX", "+0530 +0530 +05:30")
+	f(t, "en", 3601, "Z ZZZZ ZZZZZ", "+010001 GMT+01:00:01 +01:00:01")
+	f(t, "en", 3601, "X XX XXX XXXX XXXXX", "+01 +0100 +01:00 +010001 +01:00:01")
+	// Without seconds, offsets lose them, and X writes Z for those under a minute.
+	f(t, "en", -28378, "Z X XXX XXXX XXXXX", "-075258 -0752 -07:52 -075258 -07:52:58")
+	f(t, "en", -30, "Z ZZZZZ X XXXX x xxx", "-000030 -00:00:30 Z -000030 +00 +00:00")
+	// Only ZZZZ writes the digits of the locale.
+	f(t, "ar-EG", -28378, "Z ZZZZ XXX x", "-075258 غرينتش-٠٧:٥٢:٥٨ -07:52 -0752")
 }
 
 // TestZero ensures that the zero [Format] is the full date format

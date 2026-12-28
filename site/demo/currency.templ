@@ -39,6 +39,7 @@ templ currencyResult(v currencyView) {
 						<tr>
 							<th scope="col">Code</th>
 							<th scope="col">{ "Symbol in " + v.Tag }</th>
+							<th scope="col">{ "Name in " + v.Tag }</th>
 							<th scope="col">From</th>
 							<th scope="col">Until</th>
 						</tr>
@@ -57,6 +58,13 @@ templ currencyResult(v currencyView) {
 										<span class="muted">none</span>
 									} else {
 										@localized(v.Tag, v.Dir, u.Symbol)
+									}
+								</td>
+								<td data-l={ "Name in " + v.Tag }>
+									if u.Name == u.Code {
+										<span class="muted">none</span>
+									} else {
+										@localized(v.Tag, v.Dir, u.Name)
 									}
 								</td>
 								<td data-l="From" class="nw">{ u.From }</td>

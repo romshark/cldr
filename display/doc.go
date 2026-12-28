@@ -8,8 +8,11 @@
 //	display.Self(locale.MustParse("de-CH")) // Schweizer Hochdeutsch
 //
 // Locale names follow the [locale display name algorithm] of TR35. Names are cased
-// for running text, such as немецкий for de in Russian, so a language picker may
-// need to capitalize them.
+// for running text, such as немецкий for de in Russian, and [Namer.For] cases them
+// for other contexts, such as a language picker:
+//
+//	ru := display.In(locale.MustParse("ru"))
+//	ru.For(casing.Menu).Name(locale.MustParse("de")) // Немецкий
 //
 // The names take about 2.4 MB in a binary.
 //

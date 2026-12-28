@@ -1,12 +1,12 @@
 package collate
 
 import (
-	"bytes"
 	"slices"
 	"strings"
 	"sync"
 
 	"github.com/romshark/cldr/internal/collation"
+	"github.com/romshark/cldr/internal/localehook"
 	"github.com/romshark/cldr/locale"
 )
 
@@ -106,11 +106,9 @@ func initData() {
 // [collation settings]: https://www.unicode.org/reports/tr35/tr35-collation.html#Setting_Options
 func New(tag locale.Tag) Collator {
 	initOnce.Do(initData)
-	var buf [64]byte
-	key, _ := tag.AppendText(buf[:0])
-	l := lookup(tag, keyword(key, "va") == "posix")
+	l := lookup(tag, tag.Keyword("va") == "posix")
 	i := l.def
-	if co := keyword(key, "co"); co != "" {
+	if co := tag.Keyword("co"); co != "" {
 		if j, ok := findType(l, collationType(co)); ok {
 			i = j
 		}
@@ -125,7 +123,7 @@ func New(tag locale.Tag) Collator {
 		c.settings.ReorderRanges = r.ranges
 		c.settings.MinHighNoReorder = r.minHighNoReorder
 	}
-	c.setKeywords(key)
+	c.setKeywords(tag)
 	return c
 }
 
@@ -236,10 +234,10 @@ func findID(id string) int {
 	return -1
 }
 
-// setKeywords applies the collation keywords of the locale identifier key.
-func (c *Collator) setKeywords(key []byte) {
+// setKeywords applies the collation keywords of tag.
+func (c *Collator) setKeywords(tag locale.Tag) {
 	s := &c.settings
-	switch keyword(key, "ks") {
+	switch tag.Keyword("ks") {
 	case "level1":
 		s.SetStrength(collation.Primary)
 	case "level2":
@@ -251,13 +249,13 @@ func (c *Collator) setKeywords(key []byte) {
 	case "identic":
 		s.SetStrength(collation.Identical)
 	}
-	switch keyword(key, "ka") {
+	switch tag.Keyword("ka") {
 	case "noignore":
 		s.SetFlag(collation.Shifted, false)
 	case "shifted":
 		s.SetFlag(collation.Shifted, true)
 	}
-	switch keyword(key, "kf") {
+	switch tag.Keyword("kf") {
 	case "upper":
 		s.SetCaseFirst(collation.CaseFirstAndUpper)
 	case "lower":
@@ -274,27 +272,28 @@ func (c *Collator) setKeywords(key []byte) {
 		{"kk", collation.CheckFCD},
 		{"kn", collation.Numeric},
 	} {
-		switch keyword(key, f.key) {
+		switch tag.Keyword(f.key) {
 		case "true":
 			s.SetFlag(f.bit, true)
 		case "false":
 			s.SetFlag(f.bit, false)
 		}
 	}
-	if codes, ok := reorderCodes(keyword(key, "kr")); ok {
+	if codes, ok := reorderCodes(tag.Keyword("kr")); ok {
 		saved := *s
 		if s.SetReordering(&root, codes) != nil {
 			*s = saved
 		}
 	}
-	kv := keyword(key, "kv")
+	kv := tag.Keyword("kv")
 	if g := slices.Index([]string{"space", "punct", "symbol", "currency"}, kv); g >= 0 {
 		s.SetMaxVariable(&root, collation.GroupSpace+g)
 	}
 }
 
-// reorderCodes returns the codes of the value of the keyword kr, such as
-// latn-digit, as [collation.Settings.SetReordering] takes them.
+// reorderCodes returns the codes of the value of the keyword kr, such as latn-digit,
+// as [collation.Settings.SetReordering] takes them, and reports whether all of them
+// are valid. Scripts without characters in the root collation, such as Latf, are.
 func reorderCodes(kr string) ([]string, bool) {
 	if kr == "" {
 		return nil, false
@@ -306,7 +305,7 @@ func reorderCodes(kr string) ([]string, bool) {
 			code = "others"
 		case "space", "punct", "symbol", "currency", "digit":
 		default:
-			if len(code) != 4 {
+			if !localehook.IsScript(code) {
 				return nil, false
 			}
 			code = strings.ToUpper(code[:1]) + code[1:]
@@ -314,47 +313,6 @@ func reorderCodes(kr string) ([]string, bool) {
 		codes = append(codes, code)
 	}
 	return codes, true
-}
-
-// keyword returns the value of the keyword k of the u extension of the locale
-// identifier key, with its subtags joined by '-', true if it has none, or "".
-func keyword(key []byte, k string) string {
-	_, rest, ok := bytes.Cut(key, []byte("-u-"))
-	if !ok {
-		return ""
-	}
-	start := -1
-	for pos := 0; pos < len(rest); {
-		j := bytes.IndexByte(rest[pos:], '-')
-		if j < 0 {
-			j = len(rest) - pos
-		}
-		// A key or a singleton ends the value.
-		if subtag := rest[pos : pos+j]; len(subtag) <= 2 {
-			if start >= 0 {
-				return value(rest[start:max(pos-1, start)])
-			}
-			if len(subtag) == 1 {
-				return ""
-			}
-			if string(subtag) == k {
-				start = min(pos+j+1, len(rest))
-			}
-		}
-		pos += j + 1
-	}
-	if start < 0 {
-		return ""
-	}
-	return value(rest[start:])
-}
-
-// value returns the value of a keyword, where none means true.
-func value(v []byte) string {
-	if len(v) == 0 {
-		return "true"
-	}
-	return string(v)
 }
 
 // Compare returns -1, 0 or 1 as a sorts before, equal to or after b.

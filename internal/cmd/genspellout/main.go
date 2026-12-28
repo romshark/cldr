@@ -16,9 +16,10 @@ import (
 	"github.com/romshark/cldr/locale"
 )
 
-// cldrFS holds rules.json and icu.json, made as the package doc says.
+// cldrFS holds rules.json, icu.json and transforms.json, made as the package
+// doc says.
 //
-//go:embed rules.json icu.json
+//go:embed rules.json icu.json transforms.json
 var cldrFS embed.FS
 
 type ModelVersion struct {
@@ -60,8 +61,18 @@ func generate(path, pkgName string, fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
+	// The context transforms of number-spellout of the locales whose transforms
+	// differ from those of their parents.
+	transforms, err := gen.ReadJSON[map[string]gen.ModelTransforms](
+		fsys, "transforms.json")
+	if err != nil {
+		return err
+	}
 	t, err := build(spellout.Locales, icu.Durations, icu.Aliases)
 	if err != nil {
+		return err
+	}
+	if err := t.setCasing(transforms); err != nil {
 		return err
 	}
 	var buffer bytes.Buffer
@@ -89,6 +100,7 @@ type localeSets struct {
 	names    []string
 	sets     []int
 	duration int
+	casing   int // The bits of number-spellout in its context transforms.
 }
 
 // build parses the rules of each locale into tables.
@@ -536,8 +548,11 @@ func write(b *bytes.Buffer, pkgName, cldrVersion, icuVersion string, t *tables) 
 	writef("var locales = [...]localeData{\n")
 	first := 0
 	for _, l := range t.locales {
-		writef("{first: %d, n: %d, duration: %d}, // %s\n",
-			first, len(l.names), l.duration, l.tag)
+		writef("{first: %d, n: %d, duration: %d", first, len(l.names), l.duration)
+		if l.casing != 0 {
+			writef(", casing: %#x", l.casing)
+		}
+		writef("}, // %s\n", l.tag)
 		first += len(l.names)
 	}
 	writef("}\n\n")
@@ -649,9 +664,57 @@ func index(table *[]int64, x int64) int {
 	return len(*table) - 1
 }
 
-// writeLocaleIDs writes the hash table of the locales and aliases.
-// So that common tags take one lookup, it adds the locales with their likely region,
-// such as en-US for en.
+// setCasing sets the casing of each locale of t to the bits of number-spellout
+// in transforms, those of the locales whose transforms differ from those
+// of their parents. As package spellout keeps them with the rules, it fails
+// where a tag, such as an alias, would take other transforms than its rules.
+func (t *tables) setCasing(transforms map[string]gen.ModelTransforms) error {
+	bitsOf := func(tag string) (int, error) {
+		k := nearest(locale.MustParse(tag), func(s string) bool {
+			_, ok := transforms[s]
+			return ok || s == "und"
+		})
+		return transforms[k].Bits("number-spellout")
+	}
+	for i := range t.locales {
+		bits, err := bitsOf(t.locales[i].tag)
+		if err != nil {
+			return fmt.Errorf("%s: %w", t.locales[i].tag, err)
+		}
+		t.locales[i].casing = bits
+	}
+	ids := t.ids()
+	tags := slices.Concat(
+		slices.Collect(maps.Keys(ids)), slices.Collect(maps.Keys(transforms)))
+	for _, tag := range tags {
+		bits, err := bitsOf(tag)
+		if err != nil {
+			return fmt.Errorf("%s: %w", tag, err)
+		}
+		l := &t.locales[ids[nearest(locale.MustParse(tag), func(s string) bool {
+			_, ok := ids[s]
+			return ok
+		})]]
+		if bits != l.casing {
+			return fmt.Errorf("%w: context transforms of %s, which takes the rules of %s",
+				errUnsupported, tag, l.tag)
+		}
+	}
+	return nil
+}
+
+// ids returns the index in t.locales of each locale and alias.
+func (t *tables) ids() map[string]int {
+	ids := make(map[string]int, len(t.locales)+len(t.aliases))
+	for i, l := range t.locales {
+		ids[l.tag] = i
+	}
+	maps.Copy(ids, t.aliases)
+	return ids
+}
+
+// writeLocaleIDs writes the hash table of the locales, the aliases and the tags
+// of [gen.LikelyTags].
 func writeLocaleIDs(writef func(string, ...any), t *tables) error {
 	ids := make(map[string]int, len(t.locales))
 	for i, l := range t.locales {
@@ -659,14 +722,12 @@ func writeLocaleIDs(writef func(string, ...any), t *tables) error {
 	}
 	byID := maps.Clone(ids)
 	maps.Copy(byID, t.aliases)
-	for _, l := range t.locales {
-		if tag, ok := gen.LikelyRegion(locale.MustParse(l.tag)); ok {
-			if _, ok := byID[tag.String()]; !ok {
-				byID[tag.String()] = ids[nearest(tag, func(s string) bool {
-					_, ok := ids[s]
-					return ok
-				})]
-			}
+	for s, tag := range gen.LikelyTags(maps.Keys(ids)) {
+		if _, ok := byID[s]; !ok {
+			byID[s] = ids[nearest(tag, func(s string) bool {
+				_, ok := ids[s]
+				return ok
+			})]
 		}
 	}
 	table, err := phash.New(slices.Collect(maps.Keys(byID)))

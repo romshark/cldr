@@ -160,6 +160,20 @@ func TestFormatRange(t *testing.T) {
 	// and 16.4 ft to 20 ft, and both 98.4 ft and 101.7 ft to 100 ft.
 	f(t, road, 2, 5, "7–20 ft")
 	f(t, road, 30, 31, "~100 ft")
+	// With a precision of the skeleton, ranges have the digits of single amounts.
+	for _, c := range [...]struct{ precision, expect string }{
+		{"precision-unlimited", "4.685–29.207 ft"},
+		{".00", "4.68–29.21 ft"},
+		{"." + strings.Repeat("0", 16), "4.6850000000000000–29.2070000000000000 ft"},
+		{
+			"." + strings.Repeat("0", 20),
+			"4.68500000000000000000–29.20700000000000000000 ft",
+		},
+	} {
+		feet, err := Skeleton(enUS, "unit/foot usage/road "+c.precision)
+		test.RequireNoErr(t, err)
+		f(t, feet, 4.685, 29.207, c.expect)
+	}
 	height, err := Skeleton(enUS, "unit/meter usage/person-height")
 	test.RequireNoErr(t, err)
 	f(t, height, 1.78, 1.88, "5 ft, 10 in – 6 ft, 2 in")

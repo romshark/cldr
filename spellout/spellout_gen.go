@@ -31350,104 +31350,104 @@ var setNames = [...]setName{
 }
 
 var locales = [...]localeData{
-	{first: 0, n: 4, duration: 3},     // und
-	{first: 4, n: 4, duration: 3},     // af
-	{first: 8, n: 4, duration: 3},     // ak
-	{first: 12, n: 4, duration: 3},    // am
-	{first: 16, n: 6, duration: 3},    // ar
-	{first: 22, n: 4, duration: 3},    // az
-	{first: 26, n: 4, duration: 3},    // ba
-	{first: 30, n: 8, duration: 3},    // be
-	{first: 38, n: 13, duration: 3},   // bg
-	{first: 51, n: 4, duration: 3},    // bn
-	{first: 55, n: 5, duration: 3},    // bs
-	{first: 60, n: 8, duration: 3},    // ca
-	{first: 68, n: 4, duration: 3},    // ccp
-	{first: 72, n: 3, duration: 3},    // chr
-	{first: 75, n: 51, duration: 3},   // cs
-	{first: 126, n: 4, duration: 3},   // cv
-	{first: 130, n: 6, duration: 3},   // cy
-	{first: 136, n: 6, duration: 3},   // da
-	{first: 142, n: 50, duration: 3},  // de
-	{first: 192, n: 50, duration: 3},  // de-CH
-	{first: 242, n: 4, duration: 3},   // ee
-	{first: 246, n: 20, duration: 3},  // el
-	{first: 266, n: 7, duration: 0},   // en
-	{first: 273, n: 7, duration: 0},   // en-IN
-	{first: 280, n: 4, duration: 3},   // eo
-	{first: 284, n: 9, duration: 3},   // es
-	{first: 293, n: 3, duration: 3},   // et
-	{first: 296, n: 3, duration: 3},   // fa
-	{first: 299, n: 3, duration: 3},   // fa-AF
-	{first: 302, n: 5, duration: 3},   // ff
-	{first: 307, n: 46, duration: 3},  // fi
-	{first: 353, n: 4, duration: 3},   // fil
-	{first: 357, n: 5, duration: 3},   // fo
-	{first: 362, n: 8, duration: 3},   // fr
-	{first: 370, n: 8, duration: 3},   // fr-BE
-	{first: 378, n: 8, duration: 3},   // fr-CH
-	{first: 386, n: 3, duration: 1},   // ga
-	{first: 389, n: 6, duration: 3},   // gu
-	{first: 395, n: 10, duration: 3},  // he
-	{first: 405, n: 6, duration: 3},   // hi
-	{first: 411, n: 40, duration: 3},  // hr
-	{first: 451, n: 6, duration: 3},   // hu
-	{first: 457, n: 3, duration: 3},   // hy
-	{first: 460, n: 4, duration: 3},   // id
-	{first: 464, n: 5, duration: 3},   // is
-	{first: 469, n: 8, duration: 3},   // it
-	{first: 477, n: 6, duration: 3},   // ja
-	{first: 483, n: 3, duration: 3},   // ka
-	{first: 486, n: 4, duration: 3},   // kk
-	{first: 490, n: 3, duration: 3},   // kl
-	{first: 493, n: 4, duration: 3},   // km
-	{first: 497, n: 4, duration: 3},   // kn
-	{first: 501, n: 10, duration: 3},  // ko
-	{first: 511, n: 5, duration: 3},   // ky
-	{first: 516, n: 8, duration: 3},   // lb
-	{first: 524, n: 4, duration: 3},   // lo
-	{first: 528, n: 3, duration: 3},   // lrc
-	{first: 531, n: 39, duration: 3},  // lt
-	{first: 570, n: 4, duration: 3},   // lv
-	{first: 574, n: 5, duration: 3},   // mk
-	{first: 579, n: 4, duration: 3},   // ml
-	{first: 583, n: 6, duration: 3},   // mr
-	{first: 589, n: 4, duration: 3},   // ms
-	{first: 593, n: 7, duration: 2},   // mt
-	{first: 600, n: 4, duration: 3},   // my
-	{first: 604, n: 5, duration: 3},   // ne
-	{first: 609, n: 5, duration: 3},   // nl
-	{first: 614, n: 6, duration: 3},   // nn
-	{first: 620, n: 9, duration: 3},   // no
-	{first: 629, n: 4, duration: 3},   // or
-	{first: 633, n: 8, duration: 3},   // pa
-	{first: 641, n: 50, duration: 3},  // pl
-	{first: 691, n: 6, duration: 3},   // pt
-	{first: 697, n: 6, duration: 3},   // pt-PT
-	{first: 703, n: 4, duration: 3},   // qu
-	{first: 707, n: 7, duration: 3},   // ro
-	{first: 714, n: 66, duration: 3},  // ru
-	{first: 780, n: 3, duration: 3},   // se
-	{first: 783, n: 50, duration: 3},  // sk
-	{first: 833, n: 53, duration: 3},  // sl
-	{first: 886, n: 4, duration: 3},   // sq
-	{first: 890, n: 40, duration: 3},  // sr
-	{first: 930, n: 40, duration: 3},  // sr-Latn
-	{first: 970, n: 4, duration: 3},   // su
-	{first: 974, n: 10, duration: 3},  // sv
-	{first: 984, n: 4, duration: 3},   // sw
-	{first: 988, n: 4, duration: 3},   // ta
-	{first: 992, n: 4, duration: 3},   // te
-	{first: 996, n: 4, duration: 3},   // th
-	{first: 1000, n: 4, duration: 3},  // tr
-	{first: 1004, n: 47, duration: 3}, // uk
-	{first: 1051, n: 6, duration: 3},  // ur
-	{first: 1057, n: 6, duration: 3},  // vec
-	{first: 1063, n: 4, duration: 3},  // vi
-	{first: 1067, n: 6, duration: 3},  // yue
-	{first: 1073, n: 6, duration: 3},  // yue-Hans
-	{first: 1079, n: 7, duration: 3},  // zh
-	{first: 1086, n: 6, duration: 3},  // zh-Hant
+	{first: 0, n: 4, duration: 3},                // und
+	{first: 4, n: 4, duration: 3},                // af
+	{first: 8, n: 4, duration: 3},                // ak
+	{first: 12, n: 4, duration: 3},               // am
+	{first: 16, n: 6, duration: 3},               // ar
+	{first: 22, n: 4, duration: 3},               // az
+	{first: 26, n: 4, duration: 3},               // ba
+	{first: 30, n: 8, duration: 3},               // be
+	{first: 38, n: 13, duration: 3},              // bg
+	{first: 51, n: 4, duration: 3},               // bn
+	{first: 55, n: 5, duration: 3},               // bs
+	{first: 60, n: 8, duration: 3},               // ca
+	{first: 68, n: 4, duration: 3},               // ccp
+	{first: 72, n: 3, duration: 3},               // chr
+	{first: 75, n: 51, duration: 3},              // cs
+	{first: 126, n: 4, duration: 3},              // cv
+	{first: 130, n: 6, duration: 3},              // cy
+	{first: 136, n: 6, duration: 3},              // da
+	{first: 142, n: 50, duration: 3},             // de
+	{first: 192, n: 50, duration: 3},             // de-CH
+	{first: 242, n: 4, duration: 3},              // ee
+	{first: 246, n: 20, duration: 3},             // el
+	{first: 266, n: 7, duration: 0, casing: 0x3}, // en
+	{first: 273, n: 7, duration: 0, casing: 0x3}, // en-IN
+	{first: 280, n: 4, duration: 3},              // eo
+	{first: 284, n: 9, duration: 3},              // es
+	{first: 293, n: 3, duration: 3},              // et
+	{first: 296, n: 3, duration: 3},              // fa
+	{first: 299, n: 3, duration: 3},              // fa-AF
+	{first: 302, n: 5, duration: 3},              // ff
+	{first: 307, n: 46, duration: 3},             // fi
+	{first: 353, n: 4, duration: 3},              // fil
+	{first: 357, n: 5, duration: 3},              // fo
+	{first: 362, n: 8, duration: 3},              // fr
+	{first: 370, n: 8, duration: 3},              // fr-BE
+	{first: 378, n: 8, duration: 3},              // fr-CH
+	{first: 386, n: 3, duration: 1},              // ga
+	{first: 389, n: 6, duration: 3},              // gu
+	{first: 395, n: 10, duration: 3},             // he
+	{first: 405, n: 6, duration: 3},              // hi
+	{first: 411, n: 40, duration: 3},             // hr
+	{first: 451, n: 6, duration: 3},              // hu
+	{first: 457, n: 3, duration: 3},              // hy
+	{first: 460, n: 4, duration: 3},              // id
+	{first: 464, n: 5, duration: 3},              // is
+	{first: 469, n: 8, duration: 3},              // it
+	{first: 477, n: 6, duration: 3},              // ja
+	{first: 483, n: 3, duration: 3},              // ka
+	{first: 486, n: 4, duration: 3},              // kk
+	{first: 490, n: 3, duration: 3},              // kl
+	{first: 493, n: 4, duration: 3},              // km
+	{first: 497, n: 4, duration: 3},              // kn
+	{first: 501, n: 10, duration: 3},             // ko
+	{first: 511, n: 5, duration: 3},              // ky
+	{first: 516, n: 8, duration: 3},              // lb
+	{first: 524, n: 4, duration: 3},              // lo
+	{first: 528, n: 3, duration: 3},              // lrc
+	{first: 531, n: 39, duration: 3},             // lt
+	{first: 570, n: 4, duration: 3},              // lv
+	{first: 574, n: 5, duration: 3},              // mk
+	{first: 579, n: 4, duration: 3},              // ml
+	{first: 583, n: 6, duration: 3},              // mr
+	{first: 589, n: 4, duration: 3},              // ms
+	{first: 593, n: 7, duration: 2},              // mt
+	{first: 600, n: 4, duration: 3},              // my
+	{first: 604, n: 5, duration: 3},              // ne
+	{first: 609, n: 5, duration: 3},              // nl
+	{first: 614, n: 6, duration: 3},              // nn
+	{first: 620, n: 9, duration: 3},              // no
+	{first: 629, n: 4, duration: 3},              // or
+	{first: 633, n: 8, duration: 3},              // pa
+	{first: 641, n: 50, duration: 3},             // pl
+	{first: 691, n: 6, duration: 3},              // pt
+	{first: 697, n: 6, duration: 3},              // pt-PT
+	{first: 703, n: 4, duration: 3},              // qu
+	{first: 707, n: 7, duration: 3},              // ro
+	{first: 714, n: 66, duration: 3},             // ru
+	{first: 780, n: 3, duration: 3},              // se
+	{first: 783, n: 50, duration: 3},             // sk
+	{first: 833, n: 53, duration: 3},             // sl
+	{first: 886, n: 4, duration: 3},              // sq
+	{first: 890, n: 40, duration: 3},             // sr
+	{first: 930, n: 40, duration: 3},             // sr-Latn
+	{first: 970, n: 4, duration: 3},              // su
+	{first: 974, n: 10, duration: 3},             // sv
+	{first: 984, n: 4, duration: 3},              // sw
+	{first: 988, n: 4, duration: 3},              // ta
+	{first: 992, n: 4, duration: 3},              // te
+	{first: 996, n: 4, duration: 3},              // th
+	{first: 1000, n: 4, duration: 3},             // tr
+	{first: 1004, n: 47, duration: 3},            // uk
+	{first: 1051, n: 6, duration: 3},             // ur
+	{first: 1057, n: 6, duration: 3},             // vec
+	{first: 1063, n: 4, duration: 3},             // vi
+	{first: 1067, n: 6, duration: 3},             // yue
+	{first: 1073, n: 6, duration: 3},             // yue-Hans
+	{first: 1079, n: 7, duration: 3},             // zh
+	{first: 1086, n: 6, duration: 3},             // zh-Hant
 }
 
 var durations = [...]durationData{
@@ -31459,235 +31459,253 @@ var durations = [...]durationData{
 
 var localeIDs = phash.Table{
 	Keys: "" +
-		"akuk-UAheafka-GEpt-BRhi-INar-EGyue-Hansga-IEpl-PLen-INmy-MMmleoth" +
-		"escyhyja-JPdehrccpzh-Hant-TWptruyue-HKisjazh-CNzh-TWhy-AM" +
-		"ccp-BDet-EEpa-INcy-GBseda-DKmt-MTbs-BAfa-IRkm-KHltte-INbe-BYzhfil-PHmt" +
-		"bg-BGetca-ESzh-HKmkteee-GHmk-MKlv-LVsq-ALms-MYmyqu-PEtrundfr-BE" +
-		"frid-IDkn-INlo-LAvecffbahe-ILvibsvec-ITpt-PTfilyueba-RUgu-IN" +
-		"nlsk-SKsrkosvelmrguko-KRhu-HUsqne-NPlrc-IRhilvfi-FI" +
-		"pagasuky-KGor-INsu-IDsl-SInelt-LTcs-CZar-SAhurobgenkm" +
-		"de-DEml-INchris-ISlrcfr-FRcvtr-TRfo-FOen-USyue-Hans-CNklkkro-ROukzh-Hant-MO" +
-		"zh-Hantit-ITkyta-INnl-NLth-THsr-RSfa-AForcv-RUfazh-Hant-HKamkk-KZswlo" +
-		"zh-MOlbkl-GLru-RUak-GHel-GRbnskmssleo-001vi-VNam-ETbn-BDhr-HRit" +
-		"arsw-TZfr-CHde-CHaz-AZnnno-NOur-PKarsmr-INaf-ZAurcses-EStalb-LU" +
-		"chr-USff-SNfobeeesv-SEdafiplsr-Latnse-NOkaaznocasr-Latn-RS" +
-		"idquknnn-NO",
+		"azltamse-NOffpl-PLyue-HKel-GRne-NPfa-IRfipa-INnl-NLcasusr-ME" +
+		"thsequ-PErohylotequknet-EEhu-HUml-INsk-SKff-SNit-ITno" +
+		"zh-THcy-GBfotr-TRlv-LVsw-TZam-EThigu-INnnakzh-BNzh-PAmlpabe-BY" +
+		"heur-PKyue-Hans-CNga-IEbg-BGsr-TRcsklms-MYurzh-Hant-TWkymk-MKno-NOsq-ALsv-SE" +
+		"dann-NOtrundmyeezh-HKzh-Hantte-INca-ESvechrko-KRetyuebs" +
+		"ptfo-FOlbvies-ESis-ISsrlb-LUsr-ROja-JPba-RUzh-AUafmrzh-VNid-ID" +
+		"chrsqda-DKlrc-IRitsr-RSlvfa-AFzh-MOzh-CNruccpor-INidaz-AZsk" +
+		"lrceolt-LTar-EGkkbaswenzh-Hant-MOen-USsr-Latnhusvsr-Latn-RSzh-PFcv" +
+		"mkfakmta-INeo-001bgnehe-ILmr-INka-GEee-GHvec-ITvi-VNuk-UAzh-TWak-GH" +
+		"th-THplfilorpt-PTkohr-HRfi-FIkk-KZchr-USzh-SRru-RUbn-BDkl-GLhy-AMro-RO" +
+		"mtzhbneshi-INde-CHzh-GBaf-ZAcyarscv-RUky-KGfr-FRyue-CNde-DEfr-CH" +
+		"cs-CZmsdesl-SIfr-BEfrzh-GFzh-PHnlar-SAgugakaispt-BRzh-US" +
+		"zh-Hant-HKelbeen-INfil-PHarmy-MMsu-IDslkn-INzh-IDbs-BAtalo-LAjauk" +
+		"km-KHccp-BDyue-Hansmt-MT",
 	Ends: "" +
-		"\x00\x00\x02\x00\a\x00\t\x00\v\x00\x10\x00\x15\x00\x1a\x00\x1f\x00'\x00,\x001\x006\x00;\x00=\x00?\x00" +
-		"A\x00C\x00E\x00G\x00L\x00N\x00P\x00S\x00]\x00_\x00a\x00g\x00i\x00k\x00p\x00u\x00" +
-		"z\x00\x80\x00\x85\x00\x8a\x00\x8f\x00\x91\x00\x96\x00\x9b\x00\xa0\x00\xa5\x00\xaa\x00\xac\x00\xb1\x00\xb6\x00\xb8\x00\xbe\x00" +
-		"\xc0\x00\xc5\x00\xc7\x00\xcc\x00\xd1\x00\xd3\x00\xd5\x00\xda\x00\xdf\x00\xe4\x00\xe9\x00\xee\x00\xf0\x00\xf5\x00\xf7\x00\xfa\x00" +
-		"\xff\x00\x01\x01\x06\x01\v\x01\x10\x01\x13\x01\x15\x01\x17\x01\x1c\x01\x1e\x01 \x01&\x01+\x01.\x011\x016\x01" +
-		";\x01=\x01B\x01D\x01F\x01H\x01J\x01L\x01N\x01S\x01X\x01Z\x01_\x01e\x01g\x01i\x01" +
-		"n\x01p\x01r\x01t\x01y\x01~\x01\x83\x01\x88\x01\x8a\x01\x8f\x01\x94\x01\x99\x01\x9b\x01\x9d\x01\x9f\x01\xa1\x01" +
-		"\xa3\x01\xa8\x01\xad\x01\xb0\x01\xb5\x01\xb8\x01\xbd\x01\xbf\x01\xc4\x01\xc9\x01\xce\x01\xd9\x01\xdb\x01\xdd\x01\xe2\x01\xe4\x01" +
-		"\xee\x01\xf5\x01\xfa\x01\xfc\x01\x01\x02\x06\x02\v\x02\x10\x02\x15\x02\x17\x02\x1c\x02\x1e\x02(\x02*\x02/\x021\x02" +
-		"3\x028\x02:\x02?\x02D\x02I\x02N\x02P\x02R\x02T\x02V\x02\\\x02a\x02f\x02k\x02p\x02" +
-		"r\x02t\x02y\x02~\x02\x83\x02\x88\x02\x8a\x02\x8f\x02\x94\x02\x97\x02\x9c\x02\xa1\x02\xa3\x02\xa5\x02\xaa\x02\xac\x02" +
-		"\xb1\x02\xb7\x02\xbc\x02\xbe\x02\xc0\x02\xc2\x02\xc7\x02\xc9\x02\xcb\x02\xcd\x02\xd4\x02\xd9\x02\xdb\x02\xdd\x02\xdf\x02\xe1\x02" +
-		"\xeb\x02\xed\x02\xef\x02\xf1\x02\xf6\x02",
+		"\x00\x00\x02\x00\x04\x00\x06\x00\v\x00\r\x00\x12\x00\x18\x00\x1d\x00\"\x00'\x00)\x00.\x003\x005\x007\x00" +
+		"<\x00>\x00@\x00E\x00G\x00I\x00K\x00M\x00O\x00Q\x00V\x00[\x00`\x00e\x00j\x00o\x00" +
+		"q\x00v\x00{\x00}\x00\x82\x00\x87\x00\x8c\x00\x91\x00\x93\x00\x98\x00\x9a\x00\x9c\x00\xa1\x00\xa6\x00\xa8\x00\xaa\x00" +
+		"\xaf\x00\xb1\x00\xb6\x00\xc1\x00\xc6\x00\xcb\x00\xd0\x00\xd2\x00\xd4\x00\xd9\x00\xdb\x00\xe5\x00\xe7\x00\xec\x00\xf1\x00\xf6\x00" +
+		"\xfb\x00\xfd\x00\x02\x01\x04\x01\a\x01\t\x01\v\x01\x10\x01\x17\x01\x1c\x01!\x01$\x01&\x01+\x01-\x010\x01" +
+		"2\x014\x019\x01;\x01=\x01B\x01G\x01I\x01N\x01S\x01X\x01]\x01b\x01d\x01f\x01k\x01" +
+		"p\x01s\x01u\x01z\x01\x80\x01\x82\x01\x87\x01\x89\x01\x8e\x01\x93\x01\x98\x01\x9a\x01\x9d\x01\xa2\x01\xa4\x01\xa9\x01" +
+		"\xab\x01\xae\x01\xb0\x01\xb5\x01\xba\x01\xbc\x01\xbe\x01\xc0\x01\xc2\x01\xcc\x01\xd1\x01\xd8\x01\xda\x01\xdc\x01\xe6\x01\xeb\x01" +
+		"\xed\x01\xef\x01\xf1\x01\xf3\x01\xf8\x01\xfe\x01\x00\x02\x02\x02\a\x02\f\x02\x11\x02\x16\x02\x1c\x02!\x02&\x02+\x02" +
+		"0\x025\x027\x02:\x02<\x02A\x02C\x02H\x02M\x02R\x02X\x02]\x02b\x02g\x02l\x02q\x02" +
+		"v\x02x\x02z\x02|\x02~\x02\x83\x02\x88\x02\x8d\x02\x92\x02\x94\x02\x97\x02\x9c\x02\xa1\x02\xa6\x02\xac\x02\xb1\x02" +
+		"\xb6\x02\xbb\x02\xbd\x02\xbf\x02\xc4\x02\xc9\x02\xcb\x02\xd0\x02\xd5\x02\xd7\x02\xdc\x02\xde\x02\xe0\x02\xe2\x02\xe4\x02\xe9\x02" +
+		"\xee\x02\xf8\x02\xfa\x02\xfc\x02\x01\x03\a\x03\t\x03\x0e\x03\x13\x03\x15\x03\x1a\x03\x1f\x03$\x03&\x03+\x03-\x03" +
+		"/\x034\x03:\x03B\x03G\x03",
 	Seeds: "" +
-		"\x97\x00\x11\x01\x06\x00\x01\x006\x00\x19\x00\x00\x00N\x00\x01\x00[\x00\xb9\x00-\x00_\x00\xce\x00\x0f\x004\x00" +
-		"m\x00\x03\x00\x8b\x00\x00\x00m\x00\x00\x00\x05\x00c\x00&\x01=\x00B\x00\xbe\x01\xd1\x006\x01%\x00\b\x00" +
-		"\x02\x00.\x00\x9a\x00\x00\x00I\x00&\x00\x11\x00\n\x00\x12\x00T\x06\x88\x00$\n\t\x00r\x00\xbc\x00[\x01" +
-		"\x00\x00",
+		"\\\x001\x00\"\x00\x02\x00\xa5\x00\x16\x00q\x00\x00\x00!\x00\x00\x00\xbc\x00\xba\x00J\x00~\x01*\x00\x11\x00" +
+		"\x03\x00]\x00\t\x00\x0e\x00\x82\x00'\x00\x00\x00\x03\x00\x01\x00S\x00M\x003\x00\x04\x00G\x00\xb7\x00\x80\x00" +
+		"\x0f\x01\x05\x00\x01\x00\x00\x00y\x00\xc8\x00\x00\x00=\x01y\x00\x0e\x00\x13\x00\x81\x00\xad\x00\xf6\x001\x004\x02" +
+		"\x02\x00^\x06J\x01]\x01\x00\x00",
 }
 
 var localesByID = [...]uint16{
-	2,  // ak
-	90, // uk-UA
-	38, // he
-	1,  // af
-	47, // ka-GE
-	72, // pt-BR
-	39, // hi-IN
-	4,  // ar-EG
-	95, // yue-Hans
-	36, // ga-IE
-	71, // pl-PL
-	23, // en-IN
-	64, // my-MM
-	60, // ml
-	24, // eo
-	88, // th
-	25, // es
-	16, // cy
-	42, // hy
-	46, // ja-JP
-	18, // de
-	40, // hr
-	12, // ccp
-	97, // zh-Hant-TW
-	72, // pt
-	76, // ru
-	94, // yue-HK
-	44, // is
-	46, // ja
-	96, // zh-CN
-	97, // zh-TW
-	42, // hy-AM
-	12, // ccp-BD
-	26, // et-EE
-	70, // pa-IN
-	16, // cy-GB
-	77, // se
-	17, // da-DK
-	63, // mt-MT
-	10, // bs-BA
-	27, // fa-IR
-	50, // km-KH
-	57, // lt
-	87, // te-IN
-	7,  // be-BY
-	96, // zh
-	31, // fil-PH
-	63, // mt
-	8,  // bg-BG
-	26, // et
-	11, // ca-ES
-	94, // zh-HK
-	59, // mk
-	87, // te
-	20, // ee-GH
-	59, // mk-MK
-	58, // lv-LV
-	80, // sq-AL
-	62, // ms-MY
-	64, // my
-	74, // qu-PE
-	89, // tr
-	0,  // und
-	34, // fr-BE
-	33, // fr
-	43, // id-ID
-	51, // kn-IN
-	55, // lo-LA
-	92, // vec
-	29, // ff
-	6,  // ba
-	38, // he-IL
-	93, // vi
-	10, // bs
-	92, // vec-IT
-	73, // pt-PT
-	31, // fil
-	94, // yue
-	6,  // ba-RU
-	37, // gu-IN
-	66, // nl
-	78, // sk-SK
-	81, // sr
-	52, // ko
-	84, // sv
-	21, // el
-	61, // mr
-	37, // gu
-	52, // ko-KR
-	41, // hu-HU
-	80, // sq
-	65, // ne-NP
-	56, // lrc-IR
-	39, // hi
-	58, // lv
-	30, // fi-FI
-	70, // pa
-	36, // ga
-	83, // su
-	53, // ky-KG
-	69, // or-IN
-	83, // su-ID
-	79, // sl-SI
-	65, // ne
-	57, // lt-LT
-	14, // cs-CZ
-	4,  // ar-SA
-	41, // hu
-	75, // ro
-	8,  // bg
-	22, // en
-	50, // km
-	18, // de-DE
-	60, // ml-IN
-	13, // chr
-	44, // is-IS
-	56, // lrc
-	33, // fr-FR
-	15, // cv
-	89, // tr-TR
-	32, // fo-FO
-	22, // en-US
-	95, // yue-Hans-CN
-	49, // kl
-	48, // kk
-	75, // ro-RO
-	90, // uk
-	97, // zh-Hant-MO
-	97, // zh-Hant
-	45, // it-IT
-	53, // ky
-	86, // ta-IN
-	66, // nl-NL
-	88, // th-TH
-	81, // sr-RS
-	28, // fa-AF
-	69, // or
-	15, // cv-RU
-	27, // fa
-	94, // zh-Hant-HK
-	3,  // am
-	48, // kk-KZ
-	85, // sw
-	55, // lo
-	97, // zh-MO
-	54, // lb
-	49, // kl-GL
-	76, // ru-RU
-	2,  // ak-GH
-	21, // el-GR
-	9,  // bn
-	78, // sk
-	62, // ms
-	79, // sl
-	24, // eo-001
-	93, // vi-VN
-	3,  // am-ET
-	9,  // bn-BD
-	40, // hr-HR
-	45, // it
-	4,  // ar
-	85, // sw-TZ
-	35, // fr-CH
-	19, // de-CH
-	5,  // az-AZ
-	67, // nn
-	68, // no-NO
-	91, // ur-PK
-	4,  // ars
-	61, // mr-IN
-	1,  // af-ZA
-	91, // ur
-	14, // cs
-	25, // es-ES
-	86, // ta
-	54, // lb-LU
-	13, // chr-US
-	29, // ff-SN
-	32, // fo
-	7,  // be
-	20, // ee
-	84, // sv-SE
-	17, // da
-	30, // fi
-	71, // pl
-	82, // sr-Latn
-	77, // se-NO
-	47, // ka
 	5,  // az
-	68, // no
+	57, // lt
+	3,  // am
+	77, // se-NO
+	29, // ff
+	71, // pl-PL
+	94, // yue-HK
+	21, // el-GR
+	65, // ne-NP
+	27, // fa-IR
+	30, // fi
+	70, // pa-IN
+	66, // nl-NL
 	11, // ca
-	82, // sr-Latn-RS
-	43, // id
+	83, // su
+	82, // sr-ME
+	88, // th
+	77, // se
+	74, // qu-PE
+	75, // ro
+	42, // hy
+	55, // lo
+	87, // te
 	74, // qu
 	51, // kn
+	26, // et-EE
+	41, // hu-HU
+	60, // ml-IN
+	78, // sk-SK
+	29, // ff-SN
+	45, // it-IT
+	68, // no
+	97, // zh-TH
+	16, // cy-GB
+	32, // fo
+	89, // tr-TR
+	58, // lv-LV
+	85, // sw-TZ
+	3,  // am-ET
+	39, // hi
+	37, // gu-IN
+	67, // nn
+	2,  // ak
+	97, // zh-BN
+	97, // zh-PA
+	60, // ml
+	70, // pa
+	7,  // be-BY
+	38, // he
+	91, // ur-PK
+	95, // yue-Hans-CN
+	36, // ga-IE
+	8,  // bg-BG
+	82, // sr-TR
+	14, // cs
+	49, // kl
+	62, // ms-MY
+	91, // ur
+	97, // zh-Hant-TW
+	53, // ky
+	59, // mk-MK
+	68, // no-NO
+	80, // sq-AL
+	84, // sv-SE
+	17, // da
 	67, // nn-NO
+	89, // tr
+	0,  // und
+	64, // my
+	20, // ee
+	94, // zh-HK
+	97, // zh-Hant
+	87, // te-IN
+	11, // ca-ES
+	92, // vec
+	40, // hr
+	52, // ko-KR
+	26, // et
+	94, // yue
+	10, // bs
+	72, // pt
+	32, // fo-FO
+	54, // lb
+	93, // vi
+	25, // es-ES
+	44, // is-IS
+	81, // sr
+	54, // lb-LU
+	82, // sr-RO
+	46, // ja-JP
+	6,  // ba-RU
+	97, // zh-AU
+	1,  // af
+	61, // mr
+	97, // zh-VN
+	43, // id-ID
+	13, // chr
+	80, // sq
+	17, // da-DK
+	56, // lrc-IR
+	45, // it
+	81, // sr-RS
+	58, // lv
+	28, // fa-AF
+	97, // zh-MO
+	96, // zh-CN
+	76, // ru
+	12, // ccp
+	69, // or-IN
+	43, // id
+	5,  // az-AZ
+	78, // sk
+	56, // lrc
+	24, // eo
+	57, // lt-LT
+	4,  // ar-EG
+	48, // kk
+	6,  // ba
+	85, // sw
+	22, // en
+	97, // zh-Hant-MO
+	22, // en-US
+	82, // sr-Latn
+	41, // hu
+	84, // sv
+	82, // sr-Latn-RS
+	97, // zh-PF
+	15, // cv
+	59, // mk
+	27, // fa
+	50, // km
+	86, // ta-IN
+	24, // eo-001
+	8,  // bg
+	65, // ne
+	38, // he-IL
+	61, // mr-IN
+	47, // ka-GE
+	20, // ee-GH
+	92, // vec-IT
+	93, // vi-VN
+	90, // uk-UA
+	97, // zh-TW
+	2,  // ak-GH
+	88, // th-TH
+	71, // pl
+	31, // fil
+	69, // or
+	73, // pt-PT
+	52, // ko
+	40, // hr-HR
+	30, // fi-FI
+	48, // kk-KZ
+	13, // chr-US
+	97, // zh-SR
+	76, // ru-RU
+	9,  // bn-BD
+	49, // kl-GL
+	42, // hy-AM
+	75, // ro-RO
+	63, // mt
+	96, // zh
+	9,  // bn
+	25, // es
+	39, // hi-IN
+	19, // de-CH
+	97, // zh-GB
+	1,  // af-ZA
+	16, // cy
+	4,  // ars
+	15, // cv-RU
+	53, // ky-KG
+	33, // fr-FR
+	95, // yue-CN
+	18, // de-DE
+	35, // fr-CH
+	14, // cs-CZ
+	62, // ms
+	18, // de
+	79, // sl-SI
+	34, // fr-BE
+	33, // fr
+	97, // zh-GF
+	97, // zh-PH
+	66, // nl
+	4,  // ar-SA
+	37, // gu
+	36, // ga
+	47, // ka
+	44, // is
+	72, // pt-BR
+	97, // zh-US
+	94, // zh-Hant-HK
+	21, // el
+	7,  // be
+	23, // en-IN
+	31, // fil-PH
+	4,  // ar
+	64, // my-MM
+	83, // su-ID
+	79, // sl
+	51, // kn-IN
+	97, // zh-ID
+	10, // bs-BA
+	86, // ta
+	55, // lo-LA
+	46, // ja
+	90, // uk
+	50, // km-KH
+	12, // ccp-BD
+	95, // yue-Hans
+	63, // mt-MT
 }

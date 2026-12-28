@@ -1,17 +1,54 @@
 // Package zonehook lets package datetime/zonenames add zone names
-// to the formats of package datetime.
+// to the formats of package datetime, and finds the IDs of zones for both.
 package zonehook
 
-import "time"
+import (
+	"os"
+	"strings"
+	"sync"
+	"time"
+)
 
-// Name returns the name of the zone of t for the field c, z or v, of length n,
-// in the locale at index id in localeIDs of package datetime. region codes
-// the region of the tag with [Region], or is 0 if it has none. So that Name
-// needn't allocate, the name is pattern with {0} and {1} replaced by a0 and a1.
-// pattern is "" if the zone has no name.
+// Name returns the name of the zone of t for the field c of length n, z, v, V,
+// VVV or VVVV, in the locale at index id in localeIDs of package datetime.
+// region codes the region of the tag with [Region], or is 0 if it has none.
+// So that Name needn't allocate, the name is pattern with {0} and {1} replaced
+// by a0 and a1. pattern is "" if the zone has no name.
 //
 // Package datetime/zonenames sets Name.
 var Name func(id, region uint16, t time.Time, c byte, n int) (pattern, a0, a1 string)
+
+// ID returns the ID of the zone of loc, which VV writes as ICU does: its name,
+// such as US/Pacific, or for [time.Local] named Local, the zone that
+// /etc/localtime links to, from which Go reads it on Linux and macOS.
+// The name of a tz file, as with TZ=/usr/share/zoneinfo/Europe/Berlin, gives
+// the ID after zoneinfo/. ID returns "" if loc has no ID, as for a fixed zone
+// without a name.
+func ID(loc *time.Location) string {
+	id := loc.String()
+	if id == "Local" {
+		id = localZone()
+	}
+	if i := strings.LastIndex(id, "zoneinfo/"); i >= 0 {
+		return id[i+len("zoneinfo/"):]
+	}
+	if strings.HasPrefix(id, "/") {
+		return ""
+	}
+	return id
+}
+
+// localZone returns the file that /etc/localtime links to, or "" if none.
+func localZone() string {
+	localZoneOnce.Do(func() { localZoneFile, _ = os.Readlink("/etc/localtime") })
+	return localZoneFile
+}
+
+// sync.OnceValue would take code at init.
+var (
+	localZoneOnce sync.Once
+	localZoneFile string
+)
 
 // Region returns a number from 1 to 1999 for the region r, two letters such
 // as DE or three digits such as 419, or 0 if r is neither.

@@ -14,7 +14,7 @@ import (
 	"github.com/romshark/cldr/locale"
 )
 
-var skeletons = [...]string{"z", "zzzz", "v", "vvvv"}
+var skeletons = [...]string{"z", "zzzz", "v", "vvvv", "V", "VV", "VVV", "VVVV"}
 
 // TestZones ensures that the zone fields write zones as ICU does
 // in testdata/zones.txt.
@@ -103,7 +103,8 @@ func TestFormats(t *testing.T) {
 }
 
 // TestUnknownZones ensures that zones whose names aren't CLDR IDs, such as
-// fixed zones, have no names.
+// fixed zones, have no names, and that V writes them as ICU writes zones
+// it doesn't know.
 func TestUnknownZones(t *testing.T) {
 	en := locale.MustParse("en")
 	f, err := datetime.Skeleton(en, "vvvv")
@@ -113,8 +114,63 @@ func TestUnknownZones(t *testing.T) {
 	test.RequireEqual(t,
 		"3:04:05 PM GMT-08:00",
 		datetime.Time(en, datetime.Full).Format(tm))
+	v, err := datetime.Pattern(en, "V VV VVV VVVV")
+	test.RequireNoErr(t, err)
+	test.RequireEqual(t, "unk PST Unknown Location GMT-08:00", v.Format(tm))
 	tm = time.Date(2026, time.December, 5, 15, 4, 5, 0, time.FixedZone("", 0))
 	test.RequireEqual(t, "GMT+00:00", f.Format(tm))
+	test.RequireEqual(t, "unk GMT Unknown Location GMT+00:00", v.Format(tm))
+}
+
+// TestFixedZones ensures that a fixed zone named by an abbreviation that is also
+// a CLDR ID, such as EST, has the names of that ID only at its standard offset,
+// and that zones of the tz database keep them at any offset.
+func TestFixedZones(t *testing.T) {
+	at := func(name string, hours int) time.Time {
+		loc := time.FixedZone(name, hours*3600)
+		return time.Date(2026, time.July, 5, 15, 4, 5, 0, loc)
+	}
+	p, err := datetime.Pattern(locale.MustParse("en"), "zzzz|z|v|V|VVV|VVVV")
+	test.RequireNoErr(t, err)
+	fixed := func(t *testing.T, name string, hours int, expect string) {
+		t.Helper()
+		test.RequireEqual(t, expect, p.Format(at(name, hours)), "%s %d", name, hours)
+	}
+	fixed(t, "EST", 10, "GMT+10:00|GMT+10|GMT+10|unk|Unknown Location|GMT+10:00")
+	fixed(t, "EST", 0, "GMT+00:00|GMT+0|GMT+0|unk|Unknown Location|GMT+00:00")
+	fixed(t, "MST", 8, "GMT+08:00|GMT+8|GMT+8|unk|Unknown Location|GMT+08:00")
+	fixed(t, "HST", 10, "GMT+10:00|GMT+10|GMT+10|unk|Unknown Location|GMT+10:00")
+	fixed(t, "CET", 2, "GMT+02:00|GMT+2|GMT+2|unk|Unknown Location|GMT+02:00")
+	fixed(t, "MET", 2, "GMT+02:00|GMT+2|GMT+2|unk|Unknown Location|GMT+02:00")
+	fixed(t, "EET", 3, "GMT+03:00|GMT+3|GMT+3|unk|Unknown Location|GMT+03:00")
+	fixed(t, "WET", 1, "GMT+01:00|GMT+1|GMT+1|unk|Unknown Location|GMT+01:00")
+	fixed(t, "GMT", 1, "GMT+01:00|GMT+1|GMT+1|unk|Unknown Location|GMT+01:00")
+	fixed(t, "UTC", 1, "GMT+01:00|GMT+1|GMT+1|unk|Unknown Location|GMT+01:00")
+
+	names, err := datetime.Pattern(locale.MustParse("en"), "zzzz|VVVV")
+	test.RequireNoErr(t, err)
+	f := func(t *testing.T, tm time.Time, expect string) {
+		t.Helper()
+		test.RequireEqual(t, expect, names.Format(tm), "%s", tm)
+	}
+	f(t, at("EST", -5), "Eastern Standard Time|Panama Time")
+	f(t, at("MST", -7), "Mountain Standard Time|Phoenix Time")
+	f(t, at("HST", -10), "Hawaii Time|Honolulu Time")
+	f(t, at("CET", 1), "Central European Standard Time|Belgium Time")
+	f(t, at("MET", 1), "Central European Standard Time|Belgium Time")
+	f(t, at("EET", 2), "Eastern European Standard Time|Greece Time")
+	f(t, at("WET", 0), "Western European Standard Time|Portugal Time")
+	f(t, at("GMT", 0), "Greenwich Mean Time|GMT+00:00")
+	f(t, at("UTC", 0), "Coordinated Universal Time|GMT+00:00")
+
+	load := func(name string, year int) time.Time {
+		loc, err := time.LoadLocation(name)
+		test.RequireNoErr(t, err)
+		return time.Date(year, time.July, 5, 15, 4, 5, 0, loc)
+	}
+	f(t, load("CET", 2026), "Central European Summer Time|Belgium Time")
+	// Honolulu was at UTC-10:30. ICU has no names of metazones before 1970.
+	f(t, load("HST", 1946), "GMT-10:30|Honolulu Time")
 }
 
 // TestPaths ensures that zones named by the paths of their tz files,
@@ -155,11 +211,17 @@ func TestAllocs(t *testing.T) {
 	f, err := datetime.Skeleton(locale.MustParse("en"), "jmvvvv")
 	test.RequireNoErr(t, err)
 	full := datetime.Time(locale.MustParse("en"), datetime.Full)
+	v, err := datetime.Pattern(locale.MustParse("en"), "V VV VVV VVVV")
+	test.RequireNoErr(t, err)
 	var buf [128]byte
+	test.RequireEqual(t,
+		"deber Europe/Berlin Berlin Germany Time",
+		string(v.Append(buf[:0], tm)))
 	test.RequireEqual(t, "3:04 PM Central European Time", string(f.Append(buf[:0], tm)))
 	allocs := testing.AllocsPerRun(100, func() {
 		_ = f.Append(buf[:0], tm)
 		_ = full.Append(buf[:0], tm)
+		_ = v.Append(buf[:0], tm)
 	})
 	test.RequireEqual(t, 0.0, allocs)
 }

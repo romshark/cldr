@@ -29,10 +29,13 @@ import (
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/numberingSystems.json
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/primaryZones.json
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/timeData.json
+// https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/weekData.json
 // https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-bcp47/bcp47/timezone.json
+// https://github.com/unicode-org/cldr/blob/main/common/validity/region.xml
 //
 //go:embed dates.json dayPeriods.json metaZones.json numberingSystems.json
-//go:embed primaryZones.json timeData.json timezone.json zones.json
+//go:embed primaryZones.json region.xml timeData.json timezone.json weekData.json
+//go:embed zones.json
 var cldrFS embed.FS
 
 // ModelVersion omits _unicodeVersion, which cldr-json doesn't keep current.
@@ -85,8 +88,8 @@ type ModelNumberingSystems struct {
 
 // ModelDates holds the data of a locale that differs from its [parent locale],
 // such as de for de-CH. That of the root locale und is complete. The patterns
-// are [date and time formats], [date-time formats], [available formats]
-// and [append items]. Fields holds the names of [calendar fields],
+// are [date and time formats], [date-time formats], [available formats],
+// [append items] and [interval formats]. Fields holds the names of [calendar fields],
 // and HourFormat and GMTFormat make up the [localized GMT format].
 //
 // [parent locale]: https://www.unicode.org/reports/tr35/#Parent_Locales
@@ -96,6 +99,7 @@ type ModelNumberingSystems struct {
 // [append items]: https://www.unicode.org/reports/tr35/tr35-dates.html#Missing_Skeleton_Fields
 // [calendar fields]: https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Fields
 // [localized GMT format]: https://www.unicode.org/reports/tr35/tr35-dates.html#Time_Zone_Format_Terminology
+// [interval formats]: https://www.unicode.org/reports/tr35/tr35-dates.html#intervalFormats
 type ModelDates struct {
 	// NumberingSystems maps default, native, traditional and finance
 	// to numbering systems, such as arab.
@@ -106,6 +110,8 @@ type ModelDates struct {
 	Months ModelContexts `json:"months"`
 	// Days holds the names of the weekdays under sun to sat.
 	Days ModelContexts `json:"days"`
+	// Quarters holds the names of the quarters under 1 to 4.
+	Quarters ModelContexts `json:"quarters"`
 	// DayPeriods holds the names of the day periods, such as am and morning1.
 	DayPeriods ModelWidths `json:"dayPeriods"`
 	// Eras holds the names of BC under 0 and of AD under 1.
@@ -120,6 +126,18 @@ type ModelDates struct {
 	// AppendItems append a field, {1}, to a pattern, {0}, by kind of field,
 	// such as {0} ({2}: {1}) for Day, where {2} is the name of the field.
 	AppendItems map[string]string `json:"appendItems"`
+	// StandardDateTime is the medium date-time format without at, which joins
+	// a date, {1}, and a range of times, {0}.
+	StandardDateTime string `json:"standardDateTime"`
+	// IntervalFormats maps skeletons, such as yMMMd, to the interval formats
+	// by the greatest different field, such as d for Dec 3 – 5, 2026.
+	IntervalFormats map[string]map[string]string `json:"intervalFormats"`
+	// IntervalFallback joins the start, {0}, and end, {1}, of a range that
+	// no interval format covers.
+	IntervalFallback string `json:"intervalFallback"`
+	// Intervals holds the patterns of IntervalFormats by skeleton and
+	// in the order of intervalFields, which intervalsOf takes from them.
+	Intervals map[string]intervalPatterns `json:"-"`
 	// Fields maps kinds of fields, such as day, to their names.
 	Fields     map[string]string `json:"fields"`
 	HourFormat string            `json:"hourFormat"`
@@ -127,6 +145,11 @@ type ModelDates struct {
 	// UTC holds the long and short UTC names, each empty if none.
 	// They are inherited as a pair.
 	UTC []string `json:"utc"`
+	// UnknownCity is the exemplar city of Etc/Unknown, from zones.json.
+	UnknownCity string `json:"-"`
+	// ContextTransforms holds the context transforms of all usages,
+	// as ICU takes the whole table of the nearest locale that has one.
+	ContextTransforms gen.ModelTransforms `json:"contextTransforms"`
 }
 
 // ModelContexts holds the names for formats and those that [stand alone],
@@ -197,11 +220,40 @@ func generate(path, pkgName, zonesPath string, fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
+	names, err := gen.ReadJSON[map[string]ModelZoneNames](fsys, "zones.json")
+	if err != nil {
+		return err
+	}
+	for k, n := range names {
+		d, ok := dates[k]
+		if !ok {
+			return fmt.Errorf("zone names of %s without dates", k)
+		}
+		d.UnknownCity = n.Zones[unknownZone].ExemplarCity
+		dates[k] = d
+	}
 	var buffer, zoneBuffer bytes.Buffer
 	ids, tags, err := write(&buffer, pkgName, &periods, &timeData, &systems, dates)
 	if err != nil {
 		return err
 	}
+	weekData, err := gen.ReadJSON[ModelWeekData](fsys, "weekData.json")
+	if err != nil {
+		return err
+	}
+	weeks, regionWeeks, err := weekTables(&weekData)
+	if err != nil {
+		return err
+	}
+	validity, err := gen.ReadXML[gen.ModelValidity](fsys, "region.xml")
+	if err != nil {
+		return err
+	}
+	regular, err := gen.RegularRegions(validity)
+	if err != nil {
+		return err
+	}
+	writeWeeks(&buffer, weeks, regionWeeks, regular[:])
 	keys, err := gen.ReadJSON[ModelTimeZoneKeys](fsys, "timezone.json")
 	if err != nil {
 		return err
@@ -211,10 +263,6 @@ func generate(path, pkgName, zonesPath string, fsys fs.FS) error {
 		return err
 	}
 	primary, err := gen.ReadJSON[ModelPrimaryZones](fsys, "primaryZones.json")
-	if err != nil {
-		return err
-	}
-	names, err := gen.ReadJSON[map[string]ModelZoneNames](fsys, "zones.json")
 	if err != nil {
 		return err
 	}
@@ -240,15 +288,20 @@ const (
 	short
 )
 
-// localeData mirrors the localeData of package datetime.
+// localeData mirrors the localeData of package datetime, its skeletonLocale
+// in quarters, noon and unknownCity, and its intervalLocale in intervals,
+// intervalFallback and intervalDateTime.
 type localeData struct {
 	date, time         [4]int
 	hourCycles         int // Index in tables.hourCycles.
 	entries            int
 	months             [2][3]int // Format and stand-alone, by width.
 	weekdays           [2][4]int
+	quarters           [2][3]int
 	dayPeriods         [3]int
-	flexibleDayPeriods [3]int
+	noon               int
+	unknownCity        int
+	flexibleDayPeriods [4]int // By width, then for BBBBBB.
 	eras               [3]int
 	dateTime           int
 	appendItems        int
@@ -259,6 +312,10 @@ type localeData struct {
 	zero               rune
 	systems            [4]int // Indexes in numberingSystems.
 	decimals           int    // By numberingSystems.symbols.
+	intervals          int    // Index in tables.intervalLists.
+	intervalFallback   int
+	intervalDateTime   int
+	casing             int // The bits of dateUsages.
 }
 
 // names returns the index of the names that appendField of package datetime
@@ -284,9 +341,9 @@ func (l *localeData) names(f field) *int {
 	return nil
 }
 
-// standAlone returns 1 for L and c, whose names stand alone, or else 0.
+// standAlone returns 1 for L, c and q, whose names stand alone, or else 0.
 func standAlone(c byte) int {
-	if c == 'L' || c == 'c' {
+	if c == 'L' || c == 'c' || c == 'q' {
 		return 1
 	}
 	return 0
@@ -331,6 +388,11 @@ type tables struct {
 	hourCycles set[[4][4]int]
 	zones      set[zone]
 	locales    set[localeData]
+	// The skeletons, patterns and fallbacks of the interval formats,
+	// and the standard date-time formats.
+	intervalNames   nameTable
+	intervalEntries set[intervalEntry]
+	intervalLists   nameTable // Of interval entries, as decimal strings.
 }
 
 // set lists items once each, in the order added.
@@ -433,10 +495,17 @@ func write(
 		}
 		tags[tag.String()] = k
 	}
+	for k, d := range dates {
+		if d.Intervals, err = intervalsOf(d.IntervalFormats); err != nil {
+			return nil, nil, fmt.Errorf("%s: %w", k, err)
+		}
+		dates[k] = d
+	}
 	resolved := resolve(dates, tags)
 	var t tables
-	// Entry 0 ends the lists of entries.
+	// Entry 0 ends the lists of entries, as interval entry 0 those of interval entries.
 	t.entries.add(entry{})
+	t.intervalEntries.add(intervalEntry{})
 	sorted := slices.Sorted(maps.Keys(tags))
 	ruleSets := periods.Supplemental.RuleSets
 	// The patterns and names of the date and time formats come first,
@@ -454,29 +523,45 @@ func write(
 		if err != nil {
 			return nil, nil, fmt.Errorf("%s: %w", tags[tag], err)
 		}
+		if l.casing, err = casingOf(tags[tag], dates, resolved, tags); err != nil {
+			return nil, nil, fmt.Errorf("%s: %w", tags[tag], err)
+		}
 		ids[tag] = t.locales.add(l)
 	}
 	if t.names.n > 1<<16 || t.patterns.n > 1<<16 || len(t.skeletons.items) > 1<<16 ||
 		len(t.entries.items) > 1<<16 || t.entryLists.n > 1<<16 ||
 		len(t.hourCycles.items) > 1<<16 || len(t.zones.items) > 1<<16 ||
-		len(t.locales.items) > 1<<16 {
-		return nil, nil, errors.New(
-			"too many names, patterns, entries, hour cycles, zones or locales for uint16")
+		len(t.locales.items) > 1<<16 || t.intervalNames.n > 1<<16 ||
+		len(t.intervalEntries.items) > 1<<16 || t.intervalLists.n > 1<<16 {
+		return nil, nil, errors.New("too many names, patterns, entries, hour cycles, " +
+			"zones, locales or interval formats for uint16")
 	}
 	hour12, err := hour12Regions(timeData)
 	if err != nil {
 		return nil, nil, err
 	}
-	// Package datetime looks up a tag and then its parents. The tags with the likely
-	// region of a locale, such as en-US for en, are common but aren't in the data:
-	// registering them with the data they inherit saves the lookups of their parents.
+	// Package datetime looks up a tag and then its parents. Registering the likely
+	// tags saves common tags, such as en-US, the lookups of their parents, and gives
+	// tags such as sr-ME the data of their likely script.
 	likely := make(map[string]int)
-	for k := range ids {
-		if tag, ok := likelyRegion(locale.MustParse(k)); ok {
-			if _, ok := ids[tag.String()]; !ok {
-				likely[tag.String()] = inherited(tag, ids)
-			}
+	likelyTags := gen.LikelyTags(maps.Keys(ids))
+	for _, s := range slices.Sorted(maps.Keys(likelyTags)) {
+		tag := likelyTags[s]
+		likely[s] = nearest(tag, ids)
+		_, isLocale := ids[tag.String()]
+		if _, ok := likelyTags[tag.String()]; ok || isLocale {
+			continue
 		}
+		// Without a locale for the region, as for zh-US, ICU takes the hours
+		// that the region prefers instead of the standard time formats.
+		l, region := t.locales.items[likely[s]], tag.Region()
+		letter := "H"
+		if slices.Contains(hour12, region) !=
+			slices.Contains(hour12, tag.Language()+"-"+region) {
+			letter = "h"
+		}
+		l.time = t.hourCycles.items[l.hourCycles][strings.Index(hourCycles, letter)]
+		likely[s] = t.locales.add(l)
 	}
 	maps.Copy(ids, likely)
 
@@ -507,15 +592,7 @@ func write(
 	}
 	writef("}\n\n")
 
-	// Each line holds a list of entries, ended by entry 0, with the index
-	// of its first entry.
-	writef("var entryLists = [...]uint16{\n0,\n")
-	first := 1
-	for _, list := range t.entryLists.lists {
-		writef("%s, // %d\n", strings.Join(list, ", "), first)
-		first += len(list)
-	}
-	writef("}\n\n")
+	writeLists(b, "entryLists", &t.entryLists)
 
 	writef("var numberingSystems = [...]numberingSystem{\n")
 	for _, s := range systems.list {
@@ -561,8 +638,9 @@ func write(
 			l.weekdays[1][0], l.weekdays[1][1], l.weekdays[1][2], l.weekdays[1][3])
 		writef("dayPeriods: [3]uint16{%d, %d, %d}, ",
 			l.dayPeriods[0], l.dayPeriods[1], l.dayPeriods[2])
-		writef("flexibleDayPeriods: [3]uint16{%d, %d, %d},\n",
-			l.flexibleDayPeriods[0], l.flexibleDayPeriods[1], l.flexibleDayPeriods[2])
+		writef("flexibleDayPeriods: [4]uint16{%d, %d, %d, %d},\n",
+			l.flexibleDayPeriods[0], l.flexibleDayPeriods[1], l.flexibleDayPeriods[2],
+			l.flexibleDayPeriods[3])
 		writef("eras: [3]uint16{%d, %d, %d},\n", l.eras[0], l.eras[1], l.eras[2])
 		for _, f := range [...]struct {
 			name  string
@@ -581,8 +659,42 @@ func write(
 				writef("%s: %d, ", f.name, f.index)
 			}
 		}
+		if l.casing != 0 {
+			writef("casing: %#x, ", l.casing)
+		}
 		writef("\nzone: %d, zero: %+q, systems: [4]uint8{%d, %d, %d, %d},\n},\n",
 			l.zone, l.zero, l.systems[0], l.systems[1], l.systems[2], l.systems[3])
+	}
+	writef("}\n\n")
+
+	if err := writeItems(b, "intervalNames", t.intervalNames.lists, 0); err != nil {
+		return nil, nil, err
+	}
+	writef("var intervalEntries = [...]intervalEntry{\n")
+	for _, e := range t.intervalEntries.items {
+		p := e.patterns
+		writef("{%d, [%d]uint16{%d, %d, %d, %d, %d, %d, %d}},\n",
+			e.skeleton, len(p), p[0], p[1], p[2], p[3], p[4], p[5], p[6])
+	}
+	writef("}\n\n")
+	writeLists(b, "intervalLists", &t.intervalLists)
+	writef("var intervalLocales = [...]intervalLocale{\n")
+	for i, l := range t.locales.items {
+		writef("{%d, %d, %d}, // %s\n",
+			l.intervals, l.intervalFallback, l.intervalDateTime, firstTags[i])
+	}
+	writef("}\n\n")
+
+	writef("var skeletonLocales = [...]skeletonLocale{\n")
+	for i, l := range t.locales.items {
+		q := l.quarters
+		writef("{quarters: [2][3]uint16{{%d, %d, %d}, {%d, %d, %d}}",
+			q[0][0], q[0][1], q[0][2], q[1][0], q[1][1], q[1][2])
+		if l.noon != 0 {
+			writef(", noon: %d", l.noon)
+		}
+		writef(", unknownCity: %d", l.unknownCity)
+		writef("}, // %s\n", firstTags[i])
 	}
 	writef("}\n\n")
 
@@ -606,7 +718,7 @@ func write(
 	// so withDigits returns its locale as is.
 	root := ids["und"]
 	writef("// root is the format of the zero Format, Date(locale.Root, Full).\n")
-	writef("var root = Format{pattern: %q, l: &locales[%d], id: %d}\n\n",
+	writef("var root = Format{pattern: %q, l: &locales[%d], tag: formatTag{id: %d}}\n\n",
 		t.patterns.name(t.locales.items[root].date[0]), root, rootID)
 
 	table, err = phash.New(hour12)
@@ -638,6 +750,18 @@ func writeNames(b *bytes.Buffer, t *nameTable, name, skeletonName string) error 
 	fmt.Fprintf(b, "const first%s%s = %d\n\n", strings.ToUpper(skeletonName[:1]),
 		strings.TrimSuffix(skeletonName[1:], "s"), first)
 	return nil
+}
+
+// writeLists writes the lists of t, each a list of indexes ended by index 0,
+// as the array name, a list per line with the index of its first item.
+func writeLists(b *bytes.Buffer, name string, t *nameTable) {
+	fmt.Fprintf(b, "var %s = [...]uint16{\n0,\n", name)
+	first := 1
+	for _, list := range t.lists {
+		fmt.Fprintf(b, "%s, // %d\n", strings.Join(list, ", "), first)
+		first += len(list)
+	}
+	fmt.Fprintf(b, "}\n\n")
 }
 
 // writeItems writes lists as the constant name, a list per line with the index
@@ -764,6 +888,7 @@ func (d *ModelDates) inherit(p ModelDates) {
 	inherit(&d.Decimals, p.Decimals)
 	d.Months.inherit(p.Months)
 	d.Days.inherit(p.Days)
+	d.Quarters.inherit(p.Quarters)
 	d.DayPeriods.inherit(p.DayPeriods)
 	d.Eras.inherit(p.Eras)
 	inherit(&d.DateFormats, p.DateFormats)
@@ -771,12 +896,17 @@ func (d *ModelDates) inherit(p ModelDates) {
 	inherit(&d.DateTimeFormats, p.DateTimeFormats)
 	inherit(&d.AvailableFormats, p.AvailableFormats)
 	inherit(&d.AppendItems, p.AppendItems)
+	d.StandardDateTime = cmp.Or(d.StandardDateTime, p.StandardDateTime)
+	inheritIntervals(&d.Intervals, p.Intervals)
+	d.IntervalFallback = cmp.Or(d.IntervalFallback, p.IntervalFallback)
 	inherit(&d.Fields, p.Fields)
 	d.HourFormat = cmp.Or(d.HourFormat, p.HourFormat)
 	d.GMTFormat = cmp.Or(d.GMTFormat, p.GMTFormat)
 	if d.UTC == nil {
 		d.UTC = p.UTC
 	}
+	d.UnknownCity = cmp.Or(d.UnknownCity, p.UnknownCity)
+	d.ContextTransforms = d.ContextTransforms.Inherit(p.ContextTransforms)
 }
 
 func (c *ModelContexts) inherit(p ModelContexts) {
@@ -799,29 +929,52 @@ func inherit[V any](m *map[string]V, parent map[string]V) {
 	*m = merged
 }
 
-// likelyRegion returns tag with the region that [locale.Tag.Maximize] adds,
-// such as en-US for en and zh-Hant-TW for zh-Hant. It reports false for the root
-// locale, a tag with subtags other than a language and a script,
-// or a tag without a likely region.
-func likelyRegion(tag locale.Tag) (locale.Tag, bool) {
-	base := tag.Language()
-	if s := tag.Script(); s != "" {
-		base += "-" + s
+// dateUsages holds the usages of the context transforms of names in formats,
+// in the order of their bits in package datetime, and unsupportedUsages those
+// of ICU's DateFormatSymbols that it doesn't support.
+var (
+	dateUsages = [...]string{
+		"era-abbr", "era-name", "month-format-except-narrow",
+		"month-standalone-except-narrow", "day-format-except-narrow",
+		"day-standalone-except-narrow",
 	}
-	r := tag.Maximize().Region()
-	if tag == locale.Root || r == "" || locale.MustParse(base) != tag {
-		return locale.Tag{}, false
+	unsupportedUsages = [...]string{
+		"era-narrow", "month-narrow", "day-narrow", "zone-long", "zone-short",
+		"metazone-long", "metazone-short",
 	}
-	return locale.MustParse(base + "-" + r), true
+)
+
+// casingOf returns the bits of dateUsages in the context transforms of the locale k
+// as ICU's DateFormatSymbols takes them: all those of the nearest of k
+// and its parents that has transforms of its own in own, with none inherited.
+func casingOf(
+	k string, own, resolved map[string]ModelDates, tags map[string]string,
+) (int, error) {
+	for _, p := range parents(k, tags) {
+		t := own[p].ContextTransforms
+		if len(t) == 0 {
+			continue
+		}
+		table := make(gen.ModelTransforms, len(t))
+		for usage := range t {
+			if slices.Contains(unsupportedUsages[:], usage) {
+				return 0, fmt.Errorf("%w: context transforms of %s",
+					errUnsupported, usage)
+			}
+			table[usage] = resolved[p].ContextTransforms[usage]
+		}
+		return table.Bits(dateUsages[:]...)
+	}
+	return 0, nil
 }
 
-// inherited returns the index of the nearest parent of tag in ids.
-func inherited(tag locale.Tag, ids map[string]int) int {
+// nearest returns the index in ids of tag or its nearest parent there.
+func nearest(tag locale.Tag, ids map[string]int) int {
 	for {
-		tag = tag.Parent()
 		if i, ok := ids[tag.String()]; ok {
 			return i
 		}
+		tag = tag.Parent()
 	}
 }
 
@@ -836,6 +989,9 @@ var lengths = [...]string{"full", "long", "medium", "short"}
 
 // weekdays are the keys of the weekdays, in the order of [time.Weekday].
 var weekdays = [...]string{"sun", "mon", "tue", "wed", "thu", "fri", "sat"}
+
+// quarterKeys are the keys of the quarters.
+var quarterKeys = [...]string{"1", "2", "3", "4"}
 
 // romanLower holds the months 1 to 12 in the numbering system romanlow.
 var romanLower = []string{
@@ -948,7 +1104,8 @@ func build(
 	for _, s := range systems.symbols {
 		decimals[s] = decimal(&d, s)
 	}
-	months, days := monthKeys(), weekdays[:]
+	months, days, quarters := monthKeys(), weekdays[:], quarterKeys[:]
+	q := &d.Quarters
 	ampm, eras := []string{"am", "pm"}, []string{"0", "1"}
 	for _, list := range [...]struct {
 		name  string
@@ -970,6 +1127,12 @@ func build(
 		{"weekdays", d.Days.StandAlone.Wide, days, &l.weekdays[1][wide]},
 		{"weekdays", d.Days.StandAlone.Narrow, days, &l.weekdays[1][narrow]},
 		{"weekdays", d.Days.StandAlone.Short, days, &l.weekdays[1][short]},
+		{"quarters", q.Format.Abbreviated, quarters, &l.quarters[0][abbreviated]},
+		{"quarters", q.Format.Wide, quarters, &l.quarters[0][wide]},
+		{"quarters", q.Format.Narrow, quarters, &l.quarters[0][narrow]},
+		{"quarters", q.StandAlone.Abbreviated, quarters, &l.quarters[1][abbreviated]},
+		{"quarters", q.StandAlone.Wide, quarters, &l.quarters[1][wide]},
+		{"quarters", q.StandAlone.Narrow, quarters, &l.quarters[1][narrow]},
 		{"day periods", d.DayPeriods.Abbreviated, ampm, &l.dayPeriods[abbreviated]},
 		{"day periods", d.DayPeriods.Wide, ampm, &l.dayPeriods[wide]},
 		{"day periods", d.DayPeriods.Narrow, ampm, &l.dayPeriods[narrow]},
@@ -1000,8 +1163,23 @@ func build(
 	if strings.Join(d.UTC, "") != "" {
 		add(&l.utc, d.UTC...)
 	}
+	// Without names, b writes AM or PM.
+	noon := []string{
+		d.DayPeriods.Abbreviated["noon"], d.DayPeriods.Wide["noon"],
+		d.DayPeriods.Narrow["noon"],
+	}
+	if strings.Join(noon, "") != "" {
+		add(&l.noon, noon...)
+	}
+	// As in ICU, the root locale has no exemplar city of Etc/Unknown,
+	// and VVV writes Unknown instead.
+	add(&l.unknownCity, cmp.Or(d.UnknownCity, "Unknown"))
+	// As in ICU, BBBBBB writes wide names but falls back to abbreviated AM or PM.
+	ampmWide := maps.Clone(d.DayPeriods.Wide)
+	ampmWide["am"], ampmWide["pm"] = d.DayPeriods.Abbreviated["am"],
+		d.DayPeriods.Abbreviated["pm"]
 	for w, names := range [...]map[string]string{
-		d.DayPeriods.Abbreviated, d.DayPeriods.Wide, d.DayPeriods.Narrow,
+		d.DayPeriods.Abbreviated, d.DayPeriods.Wide, d.DayPeriods.Narrow, ampmWide,
 	} {
 		periods, err := flexibleDayPeriods(k, names, ruleSets)
 		if err != nil {
@@ -1026,6 +1204,9 @@ func build(
 		})))
 	}
 	l.entries = t.entryLists.add(append(list, "0")...)
+	if err := addIntervals(&d, t, &l); err != nil {
+		return localeData{}, err
+	}
 
 	z, err := zoneOf(d.GMTFormat, d.HourFormat)
 	if err != nil {
@@ -1215,15 +1396,16 @@ func fieldsOf(p string) ([]field, error) {
 	return fields, nil
 }
 
-// checkPattern returns the fields of pattern p, and fails on those that package
-// datetime doesn't support.
+// checkPattern returns the fields of pattern p, a date or time format, and fails
+// on those that Date and Time of package datetime don't support.
 func checkPattern(p string) ([]field, error) {
 	fields, err := fieldsOf(p)
 	if err != nil {
 		return nil, err
 	}
 	for _, f := range fields {
-		if !skeleton.Supported(f.letter, f.count) {
+		c, n := f.letter, f.count
+		if !skeleton.Supported(c, n) || skeleton.SkeletonOnly(c, n) {
 			return nil, fmt.Errorf("%w: field %s",
 				errUnsupported, strings.Repeat(string(f.letter), f.count))
 		}
@@ -1233,9 +1415,8 @@ func checkPattern(p string) ([]field, error) {
 
 // flexibleDayPeriods returns the names of the [day periods] of the hours 0 to 23
 // in the locale k, then that of noon, or of 12:00 if k has no noon. As in ICU,
-// k takes the rules of its nearest parent by truncation but names from its
-// parents in CLDR, ignores midnight, and falls back to AM or PM for periods
-// without a name.
+// k takes the rules of its nearest parent by truncation but names from its parents
+// in CLDR, ignores midnight, and falls back to AM or PM for periods without a name.
 //
 // [day periods]: https://www.unicode.org/reports/tr35/tr35-dates.html#Day_Period_Rule_Sets
 func flexibleDayPeriods(

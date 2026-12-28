@@ -274,6 +274,44 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u061c-", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪\u061c", negPrefix: "\u061c-", negSuffix: "٪\u061c",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u061c-", negSuffix: "\u00a0¤",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "", negPrefix: "\u200e-\u200e", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
+		minInt: 1, scale: 0,
+		layout: 0x103030300, // 0, 3, 3, 3, 1
+	},
+	{
+		posPrefix: "", posSuffix: "٪", negPrefix: "\u200e-\u200e", negSuffix: "٪",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
+		minInt: 1, scale: 2,
+		layout: 0x103030000, // 0, 0, 3, 3, 1
+	},
+	{
+		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u200e-\u200e¤\u00a0", negSuffix: "",
+		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
+		currency: true,
+		minInt:   1, scale: 0,
+		layout: 0x103030202, // 2, 2, 3, 3, 1
+	},
+	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: "٫", group: ",", nan: "NaN", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
@@ -500,23 +538,10 @@ var formats = [...]format{
 		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
-		posPrefix: "", posSuffix: "", negPrefix: "\u061c-", negSuffix: "",
-		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, scale: 0,
-		layout: 0x103030300, // 0, 3, 3, 3, 1
-	},
-	{
 		posPrefix: "", posSuffix: "\u00a0٪\u061c", negPrefix: "\u061c-", negSuffix: "\u00a0٪\u061c",
 		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
 		minInt: 1, scale: 2,
 		layout: 0x103030000, // 0, 0, 3, 3, 1
-	},
-	{
-		posPrefix: "", posSuffix: "\u00a0¤", negPrefix: "\u061c-", negSuffix: "\u00a0¤",
-		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
-		currency: true,
-		minInt:   1, scale: 0,
-		layout: 0x103030202, // 2, 2, 3, 3, 1
 	},
 	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
@@ -1038,12 +1063,6 @@ var formats = [...]format{
 		layout: 0x103030000, // 0, 0, 3, 3, 1
 	},
 	{
-		posPrefix: "", posSuffix: "٪\u061c", negPrefix: "\u061c-", negSuffix: "٪\u061c",
-		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '0',
-		minInt: 1, scale: 2,
-		layout: 0x103030000, // 0, 0, 3, 3, 1
-	},
-	{
 		posPrefix: "", posSuffix: "", negPrefix: "-", negSuffix: "",
 		decimal: ",", group: "'", nan: "NaN", infinity: "∞", zero: '0',
 		minInt: 1, scale: 0,
@@ -1421,18 +1440,6 @@ var formats = [...]format{
 		layout: 0x102030202, // 2, 2, 3, 2, 1
 	},
 	{
-		posPrefix: "", posSuffix: "", negPrefix: "\u200e-\u200e", negSuffix: "",
-		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
-		minInt: 1, scale: 0,
-		layout: 0x103030300, // 0, 3, 3, 3, 1
-	},
-	{
-		posPrefix: "", posSuffix: "٪", negPrefix: "\u200e-\u200e", negSuffix: "٪",
-		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
-		minInt: 1, scale: 2,
-		layout: 0x103030000, // 0, 0, 3, 3, 1
-	},
-	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "\u200e-\u200e¤", negSuffix: "",
 		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
 		currency: true,
@@ -1587,13 +1594,6 @@ var formats = [...]format{
 	{
 		posPrefix: "¤", posSuffix: "", negPrefix: "¤-", negSuffix: "",
 		decimal: ",", group: ".", nan: "ບໍ່\u200bແມ່ນ\u200bໂຕ\u200bເລກ", infinity: "∞", zero: '\u0ed0',
-		currency: true,
-		minInt:   1, scale: 0,
-		layout: 0x103030202, // 2, 2, 3, 3, 1
-	},
-	{
-		posPrefix: "¤\u00a0", posSuffix: "", negPrefix: "\u200e-\u200e¤\u00a0", negSuffix: "",
-		decimal: "٫", group: "٬", nan: "NaN", infinity: "∞", zero: '\u06f0',
 		currency: true,
 		minInt:   1, scale: 0,
 		layout: 0x103030202, // 2, 2, 3, 3, 1
@@ -2601,1228 +2601,1328 @@ var formats = [...]format{
 
 var currencyFormats = [...][]currencyFormat{
 	{},
-	{{"ESP", 85}},
+	{{"ESP", 89}},
 	{{"LUF", 32}},
 	{{"EUR", 9}},
-	{{"EEK", 131}},
-	{{"ESP", 135}},
-	{{"ESP", 119}},
-	{{"ITL", 191}},
-	{{"CVE", 204}},
+	{{"EEK", 135}},
+	{{"ESP", 139}},
+	{{"ESP", 123}},
+	{{"ITL", 194}},
+	{{"CVE", 207}},
 	{{"PTE", 300}},
 	{{"CVE", 301}, {"PTE", 302}},
 	{{"PTE", 302}},
-	{{"TRY", 120}},
+	{{"TRY", 124}},
 }
 
 var localeIDs = phash.Table{
 	Keys: "" +
-		"gsw-CHbs-u-nu-arabextyizh-CNcybm-MLpl-PLuk-UAde-LUpa-u-nu-arabexttnenba-u-nu-garabnnn-u-nu-shrdkab-DZ" +
-		"ast-u-nu-arabmr-INen-PLtk-TMoc-ES-u-nu-laoolg-UGoc-ES-u-nu-javaen-INsw-CDnn-u-nu-tibtom-ETbgc-INba-u-nu-bhksmrnqo-GNyue-HK" +
-		"lbnn-NOfr-u-nu-arabka-GEeu-u-nu-araben-AUoc-ES-u-nu-rohgbs-u-nu-balies-UYxnrlovailij-ITbua-RUar-QAks-u-nu-latn" +
-		"no-u-nu-thaiba-u-nu-takrno-u-nu-mlymar-SO-u-nu-latnwo-SNlvrnkshno-u-nu-brahnn-u-nu-khmrfr-CHno-u-nu-gurulmo-ITtzmnn-u-nu-takrsv-u-nu-arab" +
-		"hi-Latn-INquc-GTba-u-nu-lepcbs-u-nu-chambs-u-nu-gurunso-ZAba-u-nu-mymrepkaoc-ES-u-nu-gongfr-CA-u-nu-arabsatms-u-nu-arabexttk-u-nu-arabextfr-CAbgc-u-nu-nativepsmgh" +
-		"ugms-ID-u-nu-arabextthnlba-u-nu-mathsansno-u-nu-olcksvno-u-nu-tibtba-u-nu-sundrofesen-PTen-SKar-u-nu-arabextde-LIbs-u-nu-limb" +
-		"ar-MAcy-GBba-u-nu-devaks-Deva-u-nu-arabieml-u-nu-traditioes-UScebmni-u-nu-traditioar-SAbas-CMkabba-u-nu-limbyoen-BEen-DK" +
-		"doi-u-nu-nativemi-NZks-Deva-INxog-UGlo-u-nu-nativeshnur-INckb-u-nu-arabextkokknml-INewo-CMno-u-nu-mteikk-Arab-CNnosk-SK" +
-		"ar-TNba-u-nu-hanideczghak-GHlrczh-Hant-HKaz-Cyrlbs-BAblo-BJockw-GBbn-u-nu-latnba-u-nu-mymrga-IEnl-u-nu-arablt" +
-		"xhnqo-u-nu-latnde-DEca-ESug-u-nu-traditionn-u-nu-mongms-BN-u-nu-arabextno-u-nu-baliso-u-nu-arabsq-ALba-u-nu-mathmonooc-FRmerkea-CVmnivun-TZ" +
-		"amffks-Deva-u-nu-arabextgv-IMkn-u-nu-traditioba-u-nu-kaliba-u-nu-gururo-ROzh-Hant-u-nu-arabextcv-RUhy-AMbs-u-nu-brahewoth-u-nu-traditiomai-INar-SS" +
-		"nn-u-nu-chamoc-ES-u-nu-oryapt-CVtrsw-TZuz-Cyrl-UZes-CRgd-u-nu-arabno-u-nu-arabmk-MKen-ESchr-USbs-u-nu-javann-u-nu-gujras-INto" +
-		"sahseta-u-nu-nativemy-u-nu-latnoc-ES-u-nu-guruar-MReoks-Devagu-INbs-u-nu-oryabs-u-nu-mymrshanba-u-nu-olckdav-KEoc-ES-u-nu-mteipt-BRar-TD" +
-		"qudz-BTsat-u-nu-nativeba-u-nu-gujrbs-u-nu-bengbasnn-u-nu-olckfurastba-u-nu-tnsadzba-u-nu-mlymsesbn-IN-u-nu-bengmldz-u-nu-latn" +
-		"ba-u-nu-segmentha-NGen-USmspaur-u-nu-traditiopcm-NGbs-u-nu-mymritba-u-nu-gongba-u-nu-bengmuaszl-PLfa-AFtwq-NEnn-u-nu-bali" +
-		"ba-u-nu-sindbs-u-nu-gonmsnuz-Arab-AFsmn-FIba-u-nu-gonmtino-u-nu-shrdta-SG-u-nu-tamldecbs-u-nu-sundsyr-IQrn-BIso-u-nu-takroc-ES-u-nu-nkoosaq-KEnl-NL" +
-		"bho-u-nu-latnchrmni-u-nu-nativesmnhyba-u-nu-mymrshanzh-Hant-TWhaki-KEhsb-DEbs-u-nu-fullwideba-u-nu-shrdff-SNlt-LTkbd-RUoc-ES-u-nu-osma" +
-		"en-150ar-MR-u-nu-latnno-u-nu-gujrzh-u-nu-araboc-ES-u-nu-tamldectees-COmypa-u-nu-arabar-KMno-u-nu-cakmes-ESba-u-nu-tamldecno-u-nu-chamba-u-nu-gukhcs" +
-		"hr-HRta-MY-u-nu-tamldecen-ITar-DJdyo-SNsyrhi-u-nu-nativeba-u-nu-wchopa-Arabba-u-nu-telulu-CDebu-KEsgteo-UGda-DKrw" +
-		"tyven-NOto-u-nu-arabhe-ILklnn-u-nu-arabextvmw-MZnn-u-nu-mteiqu-BOrmfa-u-nu-arabms-MYno-u-nu-limboc-ES-u-nu-teluyue-Hans-u-nu-nativeso-u-nu-vaii" +
-		"xh-ZAmgba-u-nu-hmnpceb-PHuz-u-nu-arabzhvai-Latnno-u-nu-oryamua-CMcgg-UGjvbemyrlbmnnh-CMbs-u-nu-mong" +
-		"bgc-u-nu-traditiobn-IN-u-nu-nativeas-u-nu-latnlv-LVoc-ES-u-nu-hmnpscn-ITes-BOja-JPno-u-nu-mongbn-INkok-u-nu-traditiooc-ES-u-nu-mlymba-u-nu-mathsanbkyfooc-ES-u-nu-lepc" +
-		"raj-u-nu-traditioba-u-nu-arabextbs-u-nu-gujrbal-Latn-PKundbr-u-nu-arabmy-MMsbp-TZen-FRos-GEba-u-nu-cakmba-u-nu-thaisat-INkxv-Orya-u-nu-nativesoba-u-nu-sora" +
-		"ba-u-nu-fullwideyrl-BRguz-KEoc-ES-u-nu-limbsn-ZWksyo-BJgswkamkeadoioc-ES-u-nu-bengbrx-u-nu-traditiocggky-KGbs-u-nu-mtei" +
-		"ba-u-nu-nkoomas-KEdsbmni-INba-u-nu-outlinedes-GTkgp-BRblofrbskkoc-ES-u-nu-lanagd-u-nu-arabextoc-ES-u-nu-gonmen-NLoc-ES-u-nu-lanatham" +
-		"en-HUmai-u-nu-nativeoc-ES-u-nu-tibtba-u-nu-hmngfano-u-nu-mymrccp-u-nu-latnnn-u-nu-javasr-Latn-RSraj-u-nu-nativevai-u-nu-traditioduabo-u-nu-nativekk-Arabxnr-u-nu-traditioes-VE" +
-		"asasqbho-INps-u-nu-arabeesd-Deva-u-nu-arabkm-KHbs-u-nu-rohgeugubn-IN-u-nu-traditiocv-u-nu-arabnsoba-u-nu-nagmzgh-MAfr-RW" +
-		"tt-RUsr-Latnoc-ESbs-u-nu-osmaoc-ES-u-nu-hanidecen-MVmn-u-nu-mongso-u-nu-telubal-Latnbo-CNshi-MAes-419bn-BDso-u-nu-gongoc-ES-u-nu-soraba-u-nu-vaii" +
-		"bs-u-nu-khmrukfr-CH-u-nu-arabkn-u-nu-nativeneba-u-nu-baliafksb-TZta-u-nu-tamldeckbdbo-u-nu-tibtpa-u-nu-traditiono-u-nu-khmrkxv-Deva-u-nu-nativeno-u-nu-soraso-u-nu-limb" +
-		"qu-PEbg-BGno-NOlo-u-nu-laookok-u-nu-nativefi-FIxnr-u-nu-nativeba-u-nu-sinhso-u-nu-mymrshanoc-ES-u-nu-mymrshansv-SEar-IQso-u-nu-taluvai-u-nu-nativear-SA-u-nu-latnoc-ES-u-nu-knda" +
-		"su-IDps-u-nu-latnar-BHlld-ITbrxzh-Hant-HK-u-nu-arabto-TObe-BYba-u-nu-mroosw-KEnds-DEzh-Hantbs-u-nu-tibtba-u-nu-adlmlrc-IRpl" +
-		"nn-u-nu-bengar-SDko-KRlijnn-u-nu-cakmttasuz-Arab-u-nu-latnfr-MAno-u-nu-lepcnn-u-nu-sundur-u-nu-arabextmaszh-Hant-u-nu-nativeoc-ES-u-nu-balioc-ES-u-nu-thai" +
-		"es-GQkxv-Deva-u-nu-traditiokxv-Devafr-LUar-u-nu-arabhumtvibs-u-nu-lanael-GRar-LB-u-nu-latnnaq-NAbs-u-nu-cakmbezbs-u-nu-gongba-RU" +
-		"en-EEes-MXrukxv-Deva-INsd-Deva-INvunmt-MTkok-Latndjeen-SEmai-u-nu-traditioor-INku-TRkek-GTlnpcm" +
-		"ar-JOnn-u-nu-oryaba-u-nu-kraibs-u-nu-mlymsunn-u-nu-lanathamuz-Cyrl-u-nu-arabextyi-UAnyn-UGsa-INrwk-TZno-u-nu-sundfil-PHta-INluo-KEnmg-CM" +
-		"ckb-u-nu-latnccp-BDen-LTia-001cait-CHms-BNbs-u-nu-lanathampa-Arab-u-nu-latnoc-ES-u-nu-chamfy-NLuz-Arabtr-TRsimzn-IRur-u-nu-arab" +
-		"luyroagqbs-u-nu-adlmen-CZigba-u-nu-tibtndff-Adlm-u-nu-latnoc-ES-u-nu-saures-EComen-SIvai-LRkmnnh" +
-		"oc-ES-u-nu-adlmnn-u-nu-hanidechaw-USoc-ES-u-nu-shrden-FIkk-KZnuscefr-FRbs-u-nu-hanideckxv-Telu-INoc-ES-u-nu-brahkkj-CMmer-KEen-ZAkxv-IN" +
-		"ar-YEbs-u-nu-laoodyobho-u-nu-nativexogar-LYsabs-u-nu-olckms-IDes-ARba-u-nu-ahomte-u-nu-teluar-EGnn-u-nu-telusd-Deva-u-nu-devasw" +
-		"wodua-CMoc-ES-u-nu-gujrlldfynnmn-MNnn-u-nu-thaizh-Hant-HK-u-nu-nativeen-UAba-u-nu-sunuha-u-nu-arabextkdecop-EGyo-NGjgo" +
-		"kxv-Telu-u-nu-nativeis-ISzh-Hant-HK-u-nu-arabextor-u-nu-traditioso-u-nu-balibobs-u-nu-tamldecff-Adlmmaitkdavksbpa-Arab-PKba-u-nu-rohgen-GEso-u-nu-thai" +
-		"bs-u-nu-lepcglzumfeno-u-nu-devaps-AFtzm-MAoc-ES-u-nu-cakmbs-u-nu-sorade-ATskta-SG-u-nu-nativebs-u-nu-shrdug-u-nu-nativekam-KEso-u-nu-tibt" +
-		"nn-u-nu-brahuzdje-NEba-u-nu-mathboldba-u-nu-mathdblshn-MMyuear-LBjagdnus-SSast-ESosxnr-INnn-u-nu-kalino-u-nu-java" +
-		"no-u-nu-kndamgh-MZjv-IDcv-u-nu-arabextdoi-INhrig-u-nu-araben-LVtgprg-PLndsne-NPno-u-nu-nkooen-ROno-u-nu-osmael" +
-		"az-u-nu-araboc-ES-u-nu-taluuz-Cyrl-u-nu-arabnn-u-nu-talufilru-RUnmgen-ATmnfa-IRsbpyue-u-nu-nativeth-THba-u-nu-mymrpaoshi-Latn-MAsaq" +
-		"yav-CMbs-u-nu-kndaoc-ES-u-nu-sundes-PYlgetno-u-nu-saursat-u-nu-traditiono-u-nu-fullwidesd-Devanynnqota-MYhivai-Latn-u-nu-traditiobo-u-nu-traditio" +
-		"oc-ES-u-nu-devakxv-Orya-INorba-u-nu-lanabrx-u-nu-nativearkn-INzu-ZAbs-u-nu-vaiiba-u-nu-chamkekvai-Latn-LRyrl-CObs-u-nu-taluheba-u-nu-mymrtlng" +
-		"ursr-RShi-Latnkhq-MLksf-CMno-u-nu-talunn-u-nu-gurukuhsbnn-u-nu-saurebupa-u-nu-nativecopnn-u-nu-osmano-u-nu-tamldecsd-u-nu-latn" +
-		"prgsd-u-nu-devaar-PStok-001se-FIml-u-nu-nativeba-u-nu-lanathamso-SObs-u-nu-saurks-INfa-u-nu-latnar-OMso-u-nu-kaliln-CDkm-u-nu-nativecs-CZ" +
-		"id-IDkde-TZgu-u-nu-gujrluoso-u-nu-lanathamkxvnn-u-nu-tamldecuz-UZkm-u-nu-traditiono-u-nu-hanidecoc-ES-u-nu-arabextkkjsi-LKmg-MGen-DEkok-Latn-IN" +
-		"srkok-INur-PKba-u-nu-kndann-u-nu-mymrsa-u-nu-latnfo-FOba-u-nu-saures-PEoc-ES-u-nu-mymrba-u-nu-khmrund-u-nu-arabru-UAkoady-RUbs-u-nu-deva" +
-		"cvsehde-CHlo-u-nu-traditioso-u-nu-mongdaaf-ZAslses-MLug-u-nu-arabextit-ITvai-Latn-u-nu-nativekln-KEso-u-nu-tamldecba-u-nu-osmatg-TJ" +
-		"rajrwkkxv-Orya-u-nu-traditioti-ETvi-VNtano-u-nu-teluba-u-nu-newahawscnte-INyue-Hansnd-ZWnn-u-nu-lepcteoszl" +
-		"twqno-u-nu-lanathamidgd-GBnn-u-nu-limbklnnn-u-nu-vaiisah-RUakbeba-u-nu-kawibs-u-nu-thaigapttyv-RUnn-u-nu-lana" +
-		"dsb-DEmkseh-MZckb-IQasa-TZno-u-nu-arabextzh-u-nu-nativehi-INnaqbaba-u-nu-tirhmznyrl-VEba-u-nu-taluhu-HUsc" +
-		"ar-DZpa-INksh-DEmise-NOsd-PKjmc-TZsd-Deva-u-nu-arabextstwae-CHso-u-nu-lanaisbs-u-nu-kalimr-u-nu-latnno-u-nu-mymrshanar-SO" +
-		"yue-Hans-CNbem-ZMzh-Hant-u-nu-arabte-u-nu-nativedoi-u-nu-traditiolulb-LUlmofa-AF-u-nu-latnth-u-nu-nativeha-u-nu-araben-IDor-u-nu-nativeso-u-nu-chamte-u-nu-traditiolo-LA" +
-		"az-Cyrl-AZtn-ZAkxv-Telunn-u-nu-fullwidebgcba-u-nu-laooba-u-nu-diakksfnn-u-nu-mlymadymfe-MUgu-u-nu-nativeund-u-nu-arabextkxv-Oryagu-u-nu-traditiorm-CH" +
-		"bez-TZbrx-INsd-u-nu-arabextar-SYaz-u-nu-arabextnn-u-nu-devaam-ETbr-FRvecar-u-nu-nativept-PTff-Adlm-GNpms-ITaz-AZet-EEguz" +
-		"ccpoc-ES-u-nu-olckig-NGta-MY-u-nu-nativeoc-ES-u-nu-araboc-ES-u-nu-fullwideagq-CMta-SGsg-CFen-GBfur-ITee-GHba-u-nu-brahhi-u-nu-traditiobs-Cyrlrw-RW" +
-		"ar-ERwaejmcsc-ITpt-AObho-u-nu-traditiogvnn-u-nu-mymrshanur-u-nu-nativees-DOko-u-nu-arabbs-Cyrl-BAno-u-nu-bengso-u-nu-lepcba-u-nu-modist-ZA" +
-		"oc-ES-u-nu-kalibuann-u-nu-kndano-u-nu-vaiiyavrof-TZshi-Latnar-ILfiba-u-nu-onaooc-ES-u-nu-vaiiso-u-nu-mymrbrsl-SIbgno-u-nu-kali" +
-		"no-u-nu-lanauz-u-nu-arabextjgo-CMpmsso-u-nu-kndakm-u-nu-khmren-CHsat-u-nu-latnvec-ITso-u-nu-sundeo-001ba-u-nu-mongoc-ES-u-nu-khmrnn-u-nu-arabnn-u-nu-nkookw" +
-		"kiqucug-CNiano-u-nu-takrno-u-nu-laooar-u-nu-traditioba-u-nu-javatokba-u-nu-waravmwraj-INoc-ES-u-nu-monguz-Cyrlkhqsd" +
-		"ar-KWnn-u-nu-laoobs-u-nu-nkoobs-u-nu-takrsv-u-nu-arabextgl-ESeu-ESazluy-KEbs-u-nu-teluso-u-nu-arabextkakxv-Telu-u-nu-traditiokl-GLdeoc-ES-u-nu-takr" +
-		"ba-u-nu-oryaba-u-nu-mteice-RUes-CLbhone-u-nu-latnie-EEckbkok-u-nu-devann-u-nu-sorashikgp",
+		"no-u-nu-mymrshanhr-HRms-MYorar-OMbm-MLnn-u-nu-mlymbs-u-nu-adlmzh-PH-u-nu-arabextbo-u-nu-traditioen-IDcoppshi-INbnis" +
+		"bs-BAbs-u-nu-cakmbs-u-nu-saurba-u-nu-tamldecnn-u-nu-talufr-CHtk-TMno-u-nu-olckpa-u-nu-nativenn-u-nu-kalies-GQso-u-nu-baliundba-u-nu-ahomsd-Devaba-RU" +
+		"nqo-GNbs-u-nu-khmrmaibs-u-nu-tamldecda-DKsv-SEar-SAnn-u-nu-mteivaiel-GRyue-Hans-u-nu-nativezh-PAvai-LReebrrwk-TZ" +
+		"bs-u-nu-mlymff-Adlm-GNar-JOnn-u-nu-lanathamzh-HK-u-nu-nativeuz-Cyrlmy-MMadyen-BExog-UGba-u-nu-mteixhoc-ES-u-nu-arabzh-GFnn-u-nu-khmrhu" +
+		"no-u-nu-gurusatba-u-nu-sindba-u-nu-waraoc-ES-u-nu-rohgfrigba-u-nu-outlinedff-SNmfe-MUkkj-CMba-u-nu-mymrepkano-u-nu-javafacggba-u-nu-tibt" +
+		"mlbebgc-INzh-MO-u-nu-nativeyue-HKrm-CHmerkn-u-nu-traditiono-u-nu-thairaj-INba-u-nu-nagmoc-ES-u-nu-vaiifa-AFkdesesu-ID" +
+		"hsb-DEml-u-nu-traditiogdwone-NPoc-ES-u-nu-mongugkm-u-nu-traditioar-LB-u-nu-latnbg-BGfr-CH-u-nu-arabluo-KEur-u-nu-arabdz-u-nu-latnde-ATbs-u-nu-gong" +
+		"zh-Hant-HKxnr-u-nu-nativenn-u-nu-mymrshanuz-CNkabba-u-nu-limbkekoc-ES-u-nu-teluno-u-nu-balies-UYluytzm-MAwae-CHta-MY-u-nu-tamldecse-FIno-u-nu-orya" +
+		"zh-SR-u-nu-nativekxv-Deva-u-nu-traditiockb-IQzh-SR-u-nu-arabextar-YEhawzh-BN-u-nu-arabnn-u-nu-sauroc-ES-u-nu-takrgu-INurkwzh-PHaz-RU-u-nu-arabextklkea-CV" +
+		"brx-u-nu-traditiodzbs-u-nu-telubemlo-u-nu-laookok-u-nu-traditiokxv-Devayrl-COsrzh-VNam-ETar-SYfr-MAde-LUbua-RUen-IT" +
+		"und-u-nu-arabbs-u-nu-bengar-QAshiar-u-nu-nativear-TDzh-AUlv-LVhi-Latngd-u-nu-arabzh-US-u-nu-nativezh-US-u-nu-arabextebusnjmc-TZund-u-nu-arabext" +
+		"zh-Hantar-PSrw-RWsa-u-nu-latnko-u-nu-araboc-ES-u-nu-mymraz-Cyrlen-NLbrxkn-u-nu-nativezh-ID-u-nu-nativenlceb-PHmuadje-NElij-IT" +
+		"lt-LTast-ESbho-u-nu-latnyrlis-ISks-Devatabezdz-BTms-ID-u-nu-arabextso-u-nu-kndamn-MNta-SG-u-nu-nativearba-u-nu-tirhkhq-ML" +
+		"oc-FRor-u-nu-traditiooc-ES-u-nu-khmrte-INba-u-nu-devavai-Latn-LRslzh-MOfr-CAlld-ITet-EEmr-u-nu-latnsr-RSen-SEyiba-u-nu-sund" +
+		"en-LToc-ES-u-nu-mymrshanfa-IRguzzh-HKkxv-Oryazh-TH-u-nu-arabextnn-u-nu-lanatn-ZAdoiba-u-nu-sinhtg-TJbn-BDsmnnsobn-IN-u-nu-beng" +
+		"no-u-nu-brahpa-PK-u-nu-arabsat-INba-u-nu-osmabs-u-nu-balikde-TZtomznur-u-nu-traditiopa-PK-u-nu-traditioen-ROoc-ES-u-nu-gongen-LVzh-Hant-u-nu-arabextbho-u-nu-traditioen-MV" +
+		"mai-INsw-TZzh-TWtt-RUar-BHoc-ES-u-nu-tibtqucgu-u-nu-nativegljv-IDmasbal-Latn-PKso-u-nu-vaiimi-NZba-u-nu-mymrtlngpms-IT" +
+		"rn-BIyi-UAzh-ID-u-nu-arabba-u-nu-tnsaoc-ES-u-nu-devathso-SOmni-u-nu-nativeom-ETpttiba-u-nu-garagsw-CHoc-ES-u-nu-baliquseh" +
+		"bs-u-nu-fullwideba-u-nu-mathdblprgoc-ES-u-nu-laoooc-ES-u-nu-cakmsdnaq-NAmy-u-nu-latnno-u-nu-gujres-ESpa-u-nu-traditioaz-RU-u-nu-arabbs-u-nu-sundit-ITmkru" +
+		"zuoc-ES-u-nu-osmadsbno-u-nu-sundbn-INkxves-VEzh-PF-u-nu-arabuz-AF-u-nu-latnbo-u-nu-nativeckb-u-nu-arabextccp-BDgv-IMnn-NOvai-Latn-u-nu-nativesw-CD" +
+		"zh-THsahbo-u-nu-tibtno-u-nu-vaiien-ATzu-ZAen-NOar-SDen-HUyue-CN-u-nu-nativetnccp-u-nu-latnba-u-nu-javatrsues-AR" +
+		"zh-TH-u-nu-arabbal-Latnnn-u-nu-arabextakyrl-BRxnr-INse-NOgvoc-ES-u-nu-arabextmnsvko-KRmioc-ES-u-nu-kndamrksh" +
+		"ba-u-nu-gujrbs-u-nu-sorazh-u-nu-arabzh-ID-u-nu-arabextso-u-nu-mongar-MR-u-nu-latnsd-u-nu-devasd-INshi-Latnpa-Arabfa-u-nu-latnlrc-IRba-u-nu-kraiba-u-nu-chamba-u-nu-kawinn-u-nu-telu" +
+		"sgvai-u-nu-nativezh-VN-u-nu-arabsoteukba-u-nu-cakmnynpt-CVru-UAaf-ZAastso-u-nu-teluhi-u-nu-nativeltba-u-nu-kali" +
+		"cebfr-u-nu-arabsaq-KEtok-001brx-u-nu-nativeprg-PLba-u-nu-mongsaso-u-nu-lanathamha-NGzh-AU-u-nu-nativekm-KHmzn-IRba-u-nu-mathmonouzbr-FR" +
+		"bs-u-nu-mteitkpa-u-nu-arabno-u-nu-cakmloen-DEzhba-u-nu-onaobs-u-nu-mymrshannn-u-nu-gujrso-u-nu-mymrar-MRwaesr-MEak-GHbs-u-nu-laoo" +
+		"ug-u-nu-nativeor-INth-u-nu-nativeso-u-nu-chamso-u-nu-limbes-GToc-ES-u-nu-oryano-u-nu-laooba-u-nu-sunuagq-CMfr-LUbs-u-nu-tibtde-DEduaar-LBkk-CN" +
+		"ta-INen-GBzh-VN-u-nu-nativekeaceba-u-nu-gonmyosd-IN-u-nu-arabdav-KEbs-u-nu-mymrff-Adlmtoktwq-NEnn-u-nu-guruar-u-nu-araboc-ES-u-nu-tamldec" +
+		"cgg-UGvmw-MZlmozh-TW-u-nu-arabextbs-u-nu-limbno-u-nu-telueu-ESlbur-INno-u-nu-limbde-LInaqjmcyo-BJksfnn-u-nu-sund" +
+		"doi-u-nu-nativeba-u-nu-laoonn-u-nu-kndagswjvba-u-nu-lanato-TObsno-u-nu-sorakxv-Orya-u-nu-traditiomskxv-INjgoiasat-u-nu-latnps-u-nu-arab" +
+		"ba-u-nu-arabextlrcar-SO-u-nu-latnba-u-nu-bhksoc-ES-u-nu-gurums-IDraj-u-nu-traditioks-Deva-INvmwen-UAzh-PH-u-nu-arabckbkbd-RUmyshi-Latn-MAkbd" +
+		"nso-ZAblo-BJno-u-nu-tamldecks-Deva-u-nu-arabth-u-nu-traditiobs-u-nu-gonmzh-Hant-u-nu-arabsv-u-nu-arabextno-u-nu-bengsr-ROnnh-CMttkw-GBnn-u-nu-fullwideja-JPnn-u-nu-cakm" +
+		"mghbs-u-nu-devabs-u-nu-rohgsg-CFzh-PA-u-nu-arabextar-SA-u-nu-latnstno-u-nu-osmano-u-nu-lanapa-Arab-u-nu-latnfi-FIetblozh-Hant-HK-u-nu-arabnn-u-nu-thaino-u-nu-mong" +
+		"sd-PKnn-u-nu-takrbem-ZMhi-u-nu-traditioar-DZoc-ES-u-nu-chamkkjrorwtyv-RUcop-EGcsdoi-u-nu-traditioaz-Cyrl-AZady-RUvun" +
+		"uz-Arab-u-nu-latnba-u-nu-oryasc-ITbn-IN-u-nu-traditiooc-ES-u-nu-saurmer-KEagqhe-ILoc-ES-u-nu-hmnpzh-u-nu-nativemfear-IQrnas-INzh-MO-u-nu-arabzh-Hant-u-nu-native" +
+		"ksb-TZchr-USnds-DEto-u-nu-arabbs-u-nu-lanakgp-BRen-CZzh-BN-u-nu-nativehrsat-u-nu-nativetk-u-nu-arabextmas-KEshnno-u-nu-arabzh-TW-u-nu-nativeen-150" +
+		"en-GExnrsesbs-u-nu-olckbho-INta-SG-u-nu-tamldecbs-Cyrlluy-KEbs-u-nu-gujrku-TRen-ZAba-u-nu-mathsansba-u-nu-saursl-SIasa-TZba-u-nu-segment" +
+		"kok-u-nu-devaki-KEas-u-nu-latnbn-u-nu-latnzh-GB-u-nu-arabextno-u-nu-talusa-INzh-GF-u-nu-arabextba-u-nu-wchoso-u-nu-sundbs-u-nu-kndaxnr-u-nu-traditionnar-ILzh-TW-u-nu-arabhy" +
+		"kxv-Telu-INpt-PTkk-IRso-u-nu-talutyvbas-CMsd-IN-u-nu-devaen-INpt-BRfy-NLde-CHoc-ES-u-nu-nkoono-u-nu-chamrmkueu-u-nu-arab" +
+		"lb-LUkamte-u-nu-telufa-AF-u-nu-latnkssat-u-nu-traditioso-u-nu-tamldecbaspamk-MKen-AUraj-u-nu-nativezh-PA-u-nu-arabasann-u-nu-mongia-001" +
+		"kioc-ES-u-nu-adlmnn-u-nu-hanidechaw-USlo-u-nu-traditiokok-Latn-INlldzh-PFnl-u-nu-arabsd-u-nu-latnba-u-nu-teluhsbkok-INsn-ZWce-RUen-CH" +
+		"viba-u-nu-shrdso-u-nu-arabplbs-u-nu-chamesdyoar-LYtwqnn-u-nu-osmabgc-u-nu-traditioml-INccpewo-CMzh-HK-u-nu-arabkxv-Telu" +
+		"wo-SNkxv-Telu-u-nu-nativelg-UGnn-u-nu-brahvai-Latnnyn-UGen-PLndsso-u-nu-lanavi-VNdyo-SNlu-CDuz-u-nu-arabextkokoc-ES-u-nu-brahso-u-nu-lepc" +
+		"ar-EGta-SGsr-TRvec-ITmgh-MZru-RUnqo-u-nu-latnbakkbs-u-nu-lanathamno-u-nu-devata-u-nu-nativenn-u-nu-devabs-u-nu-brahoc-ESoc-ES-u-nu-thai" +
+		"so-u-nu-takrcv-RUkyen-ESpa-u-nu-arabextsd-u-nu-arabextyue-Hansnn-u-nu-limbba-u-nu-gongbs-u-nu-javann-u-nu-balifurscnd-ZWno-u-nu-khmrsw" +
+		"ksf-CMtzmlukm-u-nu-khmrsah-RUoc-ES-u-nu-kalinusso-u-nu-tibtsyrqu-PErwkba-u-nu-mathboldar-MAlmo-ITaz-AZgd-u-nu-arabext" +
+		"aznn-u-nu-sorabhopa-PK-u-nu-latnaz-u-nu-arabba-u-nu-khmrte-u-nu-nativees-CRhazh-BNkxv-Orya-u-nu-nativepcmoc-ES-u-nu-mlymno-u-nu-shrduk-UAha-u-nu-arab" +
+		"nofr-CA-u-nu-arabsw-KEta-MY-u-nu-nativeba-u-nu-modimni-INms-BNsr-Latn-RSaz-RUba-u-nu-mlymzh-PF-u-nu-nativebo-CNno-u-nu-lepcyo-NGsikm-u-nu-native" +
+		"sq-ALoc-ES-u-nu-fullwidebrx-INtr-TRsyr-IQta-MYno-u-nu-tibtar-u-nu-arabextth-THno-u-nu-fullwideuz-UZyav-CMnn-u-nu-javaba-u-nu-fullwidekln-KEes-PY" +
+		"pa-PKba-u-nu-takrno-u-nu-mteiyue-Hans-CNpa-INkn-INebu-KErofnqodavta-u-nu-tamldecfr-RWkxv-Deva-u-nu-nativemgsaqshn-MM" +
+		"bs-u-nu-hanideczghbgbho-u-nu-nativepa-Arab-PKba-u-nu-newabs-u-nu-vaiiuz-Cyrl-u-nu-arabvai-u-nu-traditionnhkam-KEbs-u-nu-taluba-u-nu-mymrpaomn-u-nu-monglvnn-u-nu-beng" +
+		"djeen-SIseh-MZeubs-u-nu-kaliar-DJga-IEoc-ES-u-nu-taluen-SKzh-MO-u-nu-arabextfoen-UScy-GBbs-Cyrl-BAml-u-nu-nativezh-PH-u-nu-native" +
+		"kk-MNkxv-Deva-INsd-Deva-INen-EEkk-AFba-u-nu-sorano-u-nu-kndackb-u-nu-latnfiles-USba-u-nu-hanidecgl-ESyavso-u-nu-kalizh-SR-u-nu-arabuz-Arab" +
+		"hu-HUzh-GF-u-nu-arabms-u-nu-arabextsbp-TZzh-TH-u-nu-nativebs-u-nu-takrgu-u-nu-gujrro-ROzh-Hant-HK-u-nu-nativeks-INno-u-nu-hanidecar-SSteoes-BOcv-u-nu-arabextks-Deva-u-nu-arabext" +
+		"luosv-u-nu-arabkek-GTso-u-nu-thaisd-IN-u-nu-arabextba-u-nu-kndakmyue-u-nu-nativefo-FOie-EEbuaes-PEzh-IDes-419sksmn-FI" +
+		"kokok-Latnps-AFksh-DEguz-KEcv-u-nu-arabba-u-nu-bengsqlnuz-u-nu-arabba-u-nu-mymrshanff-Adlm-u-nu-latnkhqnus-SSug-u-nu-arabextksb" +
+		"xh-ZAmni-u-nu-traditiono-u-nu-mymrln-CDnear-SOoc-ES-u-nu-lanaszlmai-u-nu-traditionn-u-nu-tibtur-u-nu-nativepcm-NGyuekk-Arabba-u-nu-nkoosd-Deva-u-nu-arabext" +
+		"en-FIlo-u-nu-nativeba-u-nu-hmnpcydua-CMen-DKka-GEno-u-nu-lanathamoc-ES-u-nu-gujridnn-u-nu-shrdos-GEveczh-Hant-HK-u-nu-arabextnn-u-nu-lepckok-u-nu-native" +
+		"ee-GHnl-NLrof-TZkxv-Telu-u-nu-traditiohi-Latn-INug-u-nu-traditiobn-IN-u-nu-nativecazh-PF-u-nu-arabextocuz-CN-u-nu-arabnn-u-nu-nkoocs-CZeobs-u-nu-arabextba-u-nu-mathsanb" +
+		"oc-ES-u-nu-lanathamndgu-u-nu-traditioen-FRlo-LAenhy-AMca-ESno-u-nu-nkooomchrpmsba-u-nu-vaiiewooc-ES-u-nu-bengie" +
+		"uz-Cyrl-UZelba-u-nu-rohgid-IDgd-GBuz-Arab-AFnmg-CMbs-u-nu-oryano-NOur-u-nu-arabextit-CHheba-u-nu-lanathamno-u-nu-mlymzh-GF-u-nu-nativezh-GB" +
+		"ffes-MXno-u-nu-takrvun-TZba-u-nu-lepcoc-ES-u-nu-hanidecmr-INafoc-ES-u-nu-gonmzh-GB-u-nu-arabzh-GB-u-nu-nativejgo-CMsk-SKpa-PK-u-nu-nativezh-BN-u-nu-arabextas" +
+		"bgcsi-LKoc-ES-u-nu-javann-u-nu-oryabr-u-nu-arabnn-u-nu-tamldecar-TNzh-HK-u-nu-arabextkl-GLosguba-u-nu-guruar-KWbez-TZfr-FRoc-ES-u-nu-shrd" +
+		"ky-KGaz-u-nu-arabextzh-US-u-nu-arabyrl-VEkxv-Orya-INps-u-nu-latnba-u-nu-diakhibobs-u-nu-osmaba-u-nu-hmngzgh-MAzh-USbmba-u-nu-taluba-u-nu-olck" +
+		"ba-u-nu-thaises-MLso-u-nu-mymrshanur-PKar-KMitbe-BYha-u-nu-arabextsd-Deva-u-nu-arabso-u-nu-gongknnn-u-nu-mymrdann-u-nu-olckfyba-u-nu-mroo" +
+		"ar-ERmnizh-AU-u-nu-arabextig-u-nu-arabklnug-CNbs-u-nu-lepcoc-ES-u-nu-mteixoguz-AFoc-ES-u-nu-limbnn-u-nu-laoolgig-NGnn-u-nu-chamne-u-nu-latn" +
+		"st-ZAte-u-nu-traditiofil-PHes-ECfa-u-nu-araben-PTzh-PA-u-nu-nativeoc-ES-u-nu-olckamfino-u-nu-arabextbs-u-nu-mongquc-GTlijba-u-nu-balibs-u-nu-guru" +
+		"teo-UGno-u-nu-kalinmguz-CN-u-nu-arabextcvzh-SRscnbs-u-nu-shrdmtuz-AF-u-nu-arabast-u-nu-arabba-u-nu-mymrdevai-Latn-u-nu-traditioba-u-nu-brahfur-IT" +
+		"pt-AOeo-001qu-BOkk-Arab-CNszl-PLkab-DZmua-CMrajscn-ITno-u-nu-saurar-u-nu-traditiooc-ES-u-nu-lepcbs-u-nu-nkoozh-CNtgmg-MG" +
+		"dsb-DEoc-ES-u-nu-sorashi-MAsr-Latnzh-Hant-TWjams-BN-u-nu-arabextba-u-nu-adlmzh-VN-u-nu-arabextkk-KZes-CLbgc-u-nu-nativeoc-ES-u-nu-sundzh-AU-u-nu-arabks-u-nu-latnso-u-nu-arabext" +
+		"sd-Deva-u-nu-devakapl-PLyue-CNes-COuz-Cyrl-u-nu-arabextnn-u-nu-arabdoi-INba-u-nu-gukhgabs-u-nu-thaies-DOnn-u-nu-vaiiti-ETmt-MTor-u-nu-native" +
+		"sbpmai-u-nu-nativekgp",
 	Ends: "" +
-		"\x00\x00\x06\x00\x15\x00\x17\x00\x1c\x00\x1e\x00#\x00(\x00-\x002\x00A\x00C\x00E\x00Q\x00S\x00_\x00" +
-		"e\x00r\x00w\x00|\x00\x81\x00\x90\x00\x95\x00\xa4\x00\xa9\x00\xae\x00\xba\x00\xbf\x00\xc5\x00\xd1\x00\xd3\x00\xd9\x00" +
-		"\xdf\x00\xe1\x00\xe6\x00\xf2\x00\xf7\x00\x03\x01\b\x01\x17\x01#\x01(\x01+\x01-\x010\x016\x01<\x01A\x01" +
-		"M\x01Y\x01e\x01q\x01\x80\x01\x85\x01\x87\x01\x89\x01\x8c\x01\x98\x01\xa4\x01\xa9\x01\xb5\x01\xbb\x01\xbe\x01\xca\x01" +
-		"\xd6\x01\xe0\x01\xe6\x01\xf2\x01\xfe\x01\n\x02\x10\x02 \x02/\x02>\x02A\x02P\x02_\x02d\x02s\x02u\x02" +
-		"x\x02z\x02\x8c\x02\x8e\x02\x90\x02\xa0\x02\xac\x02\xae\x02\xba\x02\xc6\x02\xc9\x02\xcb\x02\xd0\x02\xd5\x02\xe4\x02\xe9\x02" +
-		"\xf5\x02\xfa\x02\xff\x02\v\x03\x1c\x03\x1e\x03.\x033\x036\x03G\x03L\x03R\x03U\x03a\x03c\x03h\x03" +
-		"m\x03|\x03\x81\x03\x8b\x03\x91\x03\x9f\x03\xa2\x03\xa7\x03\xb7\x03\xba\x03\xbc\x03\xc1\x03\xc7\x03\xd3\x03\xdd\x03\xdf\x03" +
-		"\xe4\x03\xe9\x03\xf8\x03\xfb\x03\x00\x04\x03\x04\r\x04\x14\x04\x19\x04\x1f\x04!\x04&\x042\x04>\x04C\x04O\x04" +
-		"Q\x04S\x04`\x04e\x04j\x04z\x04\x86\x04\x98\x04\xa4\x04\xb0\x04\xb5\x04\xc5\x04\xca\x04\xcd\x04\xd3\x04\xd6\x04" +
-		"\xdc\x04\xde\x04\xe0\x04\xf4\x04\xf9\x04\t\x05\x15\x05!\x05&\x05:\x05?\x05D\x05P\x05S\x05c\x05i\x05" +
-		"n\x05z\x05\x89\x05\x8e\x05\x90\x05\x95\x05\x9f\x05\xa4\x05\xb0\x05\xbc\x05\xc1\x05\xc6\x05\xcc\x05\xd8\x05\xe4\x05\xe9\x05" +
-		"\xeb\x05\xee\x05\xf0\x05\xfe\x05\n\x06\x19\x06\x1e\x06 \x06'\x06,\x068\x06H\x06T\x06Z\x06i\x06n\x06" +
-		"s\x06u\x06z\x06\x89\x06\x95\x06\xa1\x06\xa4\x06\xb0\x06\xb3\x06\xb6\x06\xc2\x06\xc4\x06\xd0\x06\xd3\x06\xe2\x06\xe4\x06" +
-		"\xf0\x06\xff\x06\x04\a\t\a\v\a\r\a\x1d\a#\a/\a1\a=\aI\aL\aR\aW\a]\a" +
-		"i\au\a\x81\a\x83\a\x8d\a\x93\a\x9f\a\xa1\a\xad\a\xbf\a\xcb\a\xd1\a\xd6\a\xe2\a\xf1\a\xf7\a" +
-		"\xfc\a\t\b\f\b\x1b\b\x1e\b \b0\b:\b<\bA\bG\bW\bc\bh\bm\bs\b" +
-		"\x82\b\x88\b\x97\b\xa3\b\xaf\b\xc1\b\xc3\b\xc8\b\xca\b\xd6\b\xdb\b\xe7\b\xec\b\xfb\b\a\t\x13\t" +
-		"\x15\t\x1a\t,\t1\t6\t<\t?\tM\tY\t`\tl\tq\tw\ty\t\x7f\t\x84\t" +
-		"\x86\t\x89\t\x8e\t\x9a\t\x9f\t\xa1\t\xb0\t\xb6\t\xc2\t\xc7\t\xc9\t\xd5\t\xda\t\xe6\t\xf5\t\t\n" +
-		"\x15\n\x1a\n\x1c\n(\n.\n:\n<\nD\nP\nV\n\\\n^\na\nd\nf\nl\n" +
-		"x\n\x89\n\x9a\n\xa6\n\xab\n\xba\n\xc0\n\xc5\n\xca\n\xd6\n\xdb\n\xec\n\xfb\n\v\v\r\v\x0f\v" +
-		"\x1e\v/\v>\vJ\vU\vX\vd\vi\vo\vt\vy\v\x85\v\x91\v\x97\v\xab\v\xad\v" +
-		"\xb9\v\xc9\v\xcf\v\xd5\v\xe4\v\xe9\v\xeb\v\xf0\v\xf3\v\xf6\v\xf9\v\xfc\v\v\f\x1c\f\x1f\f$\f" +
-		"0\f<\fB\fE\fK\f[\f`\ff\fi\fk\fm\fo\f~\f\x8d\f\x9c\f\xa1\f" +
-		"\xb4\f\xb9\f\xc8\f\xd7\f\xe3\f\xe5\f\xf1\f\xfe\f\n\r\x14\r#\r4\r7\rE\rL\r]\r" +
-		"b\re\rg\rm\ry\r{\r\x8c\r\x91\r\x9d\r\x9f\r\xa1\r\xb4\r\xc0\r\xc3\r\xcf\r\xd5\r" +
-		"\xda\r\xdf\r\xe6\r\xeb\r\xf7\r\t\x0e\x0e\x0e\x1a\x0e&\x0e.\x0e3\x0e9\x0e?\x0eD\x0eP\x0e_\x0e" +
-		"k\x0ew\x0ey\x0e\x88\x0e\x96\x0e\x98\x0e\xa4\x0e\xa6\x0e\xac\x0e\xbb\x0e\xbe\x0e\xca\x0e\xda\x0e\xe6\x0e\xfa\x0e\x06\x0f" +
-		"\x12\x0f\x17\x0f\x1c\x0f!\x0f-\x0f<\x0fA\x0fP\x0f\\\x0fl\x0f\x7f\x0f\x84\x0f\x89\x0f\x95\x0f\xa4\x0f\xb3\x0f" +
-		"\xc2\x0f\xc7\x0f\xd3\x0f\xd8\x0f\xde\x0f\xe1\x0f\xf5\x0f\xfa\x0f\xff\x0f\v\x10\x10\x10\x16\x10\x1d\x10)\x105\x10;\x10" +
-		"=\x10I\x10N\x10S\x10V\x10b\x10d\x10f\x10w\x10|\x10\x88\x10\x94\x10\xa3\x10\xa6\x10\xb9\x10\xc8\x10" +
-		"\xd7\x10\xdc\x10\xf2\x10\xfa\x10\xff\x10\v\x11\r\x11\x0f\x11\x11\x11\x1d\x11\"\x111\x117\x11C\x11F\x11R\x11" +
-		"W\x11\\\x11a\x11c\x11n\x11x\x11{\x11\x80\x11\x88\x11\x8b\x11\x90\x11\xa1\x11\xa6\x11\xab\x11\xb1\x11\xb3\x11" +
-		"\xb6\x11\xbb\x11\xc7\x11\xd3\x11\xdf\x11\xe1\x11\xf1\x11\x05\x12\n\x12\x10\x12\x15\x12\x1b\x12'\x12-\x122\x128\x12" +
-		">\x12K\x12Q\x12V\x12\\\x12^\x12c\x12h\x12x\x12\x89\x12\x98\x12\x9d\x12\xa4\x12\xa9\x12\xab\x12\xb1\x12" +
-		"\xbd\x12\xc0\x12\xc2\x12\xc5\x12\xd1\x12\xd6\x12\xd8\x12\xe4\x12\xe6\x12\xf7\x12\x06\x13\v\x13\r\x13\x12\x13\x18\x13\x1a\x13" +
-		"\x1d\x13,\x13;\x13A\x13P\x13U\x13Z\x13]\x13_\x13d\x13s\x13~\x13\x8d\x13\x93\x13\x99\x13\x9e\x13" +
-		"\xa4\x13\xa9\x13\xb5\x13\xb8\x13\xc7\x13\xca\x13\xcf\x13\xd1\x13\xdd\x13\xe2\x13\xe7\x13\xf3\x13\xff\x13\x04\x14\x10\x14!\x14" +
-		"#\x14%\x14+\x14:\x14=\x14?\x14A\x14F\x14R\x14h\x14m\x14y\x14\x88\x14\x8b\x14\x91\x14\x96\x14" +
-		"\x99\x14\xad\x14\xb2\x14\xc9\x14\xd9\x14\xe5\x14\xe7\x14\xf6\x14\xfd\x14\x00\x15\x02\x15\x05\x15\b\x15\x12\x15\x1e\x15#\x15" +
-		"/\x15;\x15=\x15?\x15B\x15N\x15S\x15Y\x15h\x15t\x15y\x15{\x15\x8c\x15\x98\x15\xa6\x15\xac\x15" +
-		"\xb8\x15\xc4\x15\xc6\x15\xcc\x15\xdc\x15\xeb\x15\xf1\x15\xf4\x15\xf9\x15\xfb\x15\xfd\x15\x03\x16\t\x16\v\x16\x11\x16\x1d\x16" +
-		")\x165\x16;\x16@\x16O\x16U\x16W\x16c\x16h\x16j\x16p\x16s\x16x\x16\x84\x16\x89\x16\x95\x16" +
-		"\x97\x16\xa3\x16\xb2\x16\xc3\x16\xcf\x16\xd2\x16\xd7\x16\xda\x16\xdf\x16\xe1\x16\xe6\x16\xe9\x16\xf8\x16\xfd\x16\f\x17\x17\x17" +
-		"\x1a\x17 \x17,\x17;\x17@\x17B\x17D\x17P\x17a\x17q\x17x\x17{\x17~\x17\x83\x17\x85\x17\x9b\x17" +
-		"\xab\x17\xba\x17\xc5\x17\xc7\x17\xd3\x17\xe2\x17\xe4\x17\xe9\x17\xee\x17\xfa\x17\x06\x18\t\x18\x14\x18\x1a\x18&\x18(\x18" +
-		"8\x18:\x18?\x18F\x18L\x18R\x18^\x18j\x18l\x18o\x18{\x18~\x18\x8c\x18\x8f\x18\x9b\x18\xaa\x18" +
-		"\xb6\x18\xb9\x18\xc5\x18\xca\x18\xd1\x18\xd6\x18\xe4\x18\xf4\x18\xf9\x18\x05\x19\n\x19\x16\x19\x1b\x19'\x19,\x19:\x19" +
-		"?\x19D\x19J\x19V\x19Y\x19i\x19l\x19{\x19\x80\x19\x90\x19\x9f\x19\xb1\x19\xb4\x19\xb9\x19\xbe\x19\xc3\x19" +
-		"\xce\x19\xd0\x19\xd6\x19\xdb\x19\xe7\x19\xf3\x19\xff\x19\x04\x1a\x10\x1a\x15\x1a$\x1a0\x1a=\x1aB\x1aD\x1aJ\x1a" +
-		"V\x1aX\x1a[\x1a`\x1ap\x1a|\x1a~\x1a\x83\x1a\x85\x1a\x8b\x1a\x9a\x1a\x9f\x1a\xb3\x1a\xb9\x1a\xc8\x1a\xd4\x1a" +
-		"\xd9\x1a\xdc\x1a\xdf\x1a\xf5\x1a\xfa\x1a\xff\x1a\x01\x1b\r\x1b\x19\x1b\x1c\x1b\x1f\x1b$\x1b,\x1b1\x1b=\x1b@\x1b" +
-		"C\x1bF\x1bV\x1bX\x1b]\x1bi\x1bl\x1bx\x1b~\x1b\x80\x1b\x82\x1b\x8e\x1b\x9a\x1b\x9c\x1b\x9e\x1b\xa4\x1b" +
-		"\xb0\x1b\xb6\x1b\xb8\x1b\xbe\x1b\xc4\x1b\xca\x1b\xd9\x1b\xe7\x1b\xec\x1b\xef\x1b\xf1\x1b\xfd\x1b\x00\x1c\x06\x1c\x12\x1c\x17\x1c" +
-		"\x19\x1c\x1e\x1c#\x1c)\x1c+\x1c0\x1c5\x1c;\x1cO\x1cQ\x1cW\x1cc\x1ce\x1cq\x1c}\x1c\x8d\x1c" +
-		"\x92\x1c\x9d\x1c\xa3\x1c\xb4\x1c\xc2\x1c\xd3\x1c\xd5\x1c\xda\x1c\xdd\x1c\xec\x1c\xfa\x1c\x06\x1d\v\x1d\x19\x1d%\x1d5\x1d" +
-		":\x1dD\x1dI\x1dQ\x1da\x1dd\x1dp\x1d|\x1d\x7f\x1d\x8b\x1d\x8e\x1d\x94\x1d\xa2\x1d\xb2\x1d\xba\x1d\xca\x1d" +
-		"\xcf\x1d\xd5\x1d\xdb\x1d\xea\x1d\xef\x1d\xfe\x1d\n\x1e\x0f\x1e\x14\x1e\x17\x1e%\x1e*\x1e4\x1e:\x1e?\x1eD\x1e" +
-		"G\x1eJ\x1eY\x1e^\x1eo\x1e~\x1e\x91\x1e\x97\x1e\x9c\x1e\xa1\x1e\xa6\x1e\xac\x1e\xb1\x1e\xbd\x1e\xcd\x1e\xd4\x1e" +
-		"\xd9\x1e\xde\x1e\xe1\x1e\xe4\x1e\xe9\x1e\xee\x1e\xff\x1e\x01\x1f\x11\x1f\x1f\x1f$\x1f0\x1f:\x1fF\x1fR\x1f^\x1f" +
-		"c\x1fr\x1fu\x1f\x81\x1f\x8d\x1f\x90\x1f\x96\x1f\x9e\x1f\xa3\x1f\xa5\x1f\xb1\x1f\xc0\x1f\xcc\x1f\xce\x1f\xd3\x1f\xd5\x1f" +
-		"\xe1\x1f\xed\x1f\xfc\x1f\x02 \x05 \x11 \x1d \" / 5 A G S b n z " +
-		"| ~ \x81 \x86 \x88 \x94 \xa0 \xb0 \xbc \xbf \xcb \xce \xd4 \xe3 \xea \xed " +
-		"\xef \xf4 \x00!\f!\x18!'!,!1!3!9!E!T!V!l!q!s!" +
-		"\x82!\x8e!\x9a!\x9f!\xa4!\xa7!\xb3!\xb8!\xbb!\xc8!\xd4!\xd7!\xda!",
+		"\x00\x00\x10\x00\x15\x00\x1a\x00\x1c\x00!\x00&\x002\x00>\x00P\x00`\x00e\x00h\x00j\x00o\x00q\x00" +
+		"s\x00x\x00\x84\x00\x90\x00\x9f\x00\xab\x00\xb0\x00\xb5\x00\xc1\x00\xcf\x00\xdb\x00\xe0\x00\xec\x00\xef\x00\xfb\x00\x02\x01" +
+		"\a\x01\r\x01\x19\x01\x1c\x01+\x010\x015\x01:\x01F\x01I\x01N\x01b\x01g\x01m\x01o\x01q\x01" +
+		"w\x01\x83\x01\x8d\x01\x92\x01\xa2\x01\xb3\x01\xba\x01\xbf\x01\xc2\x01\xc7\x01\xcd\x01\xd9\x01\xdb\x01\xea\x01\xef\x01\xfb\x01" +
+		"\xfd\x01\t\x02\f\x02\x18\x02$\x023\x025\x027\x02G\x02L\x02R\x02X\x02h\x02t\x02v\x02y\x02" +
+		"\x85\x02\x87\x02\x89\x02\x8f\x02\xa0\x02\xa6\x02\xab\x02\xae\x02\xbe\x02\xca\x02\xd0\x02\xdc\x02\xeb\x02\xf0\x02\xf3\x02\xf5\x02" +
+		"\xfa\x02\x00\x03\x10\x03\x12\x03\x14\x03\x19\x03(\x03*\x03:\x03I\x03N\x03]\x03c\x03o\x03{\x03\x80\x03" +
+		"\x8c\x03\x96\x03\xa5\x03\xb5\x03\xba\x03\xbd\x03\xc9\x03\xcc\x03\xdb\x03\xe7\x03\xec\x03\xef\x03\xf5\x03\xfb\x03\r\x04\x12\x04" +
+		"\x1e\x04/\x04E\x04K\x04]\x04b\x04e\x04t\x04\x80\x04\x8f\x04\x94\x04\x96\x04\x98\x04\x9d\x04\xaf\x04\xb1\x04" +
+		"\xb7\x04\xc8\x04\xca\x04\xd6\x04\xd9\x04\xe5\x04\xf6\x04\xfe\x04\x04\x05\x06\x05\v\x05\x10\x05\x15\x05\x1a\x05\x1f\x05%\x05" +
+		"*\x057\x05C\x05H\x05K\x05Y\x05^\x05c\x05h\x05o\x05{\x05\x8c\x05\x9e\x05\xa1\x05\xa3\x05\xa9\x05" +
+		"\xb9\x05\xc0\x05\xc5\x05\xca\x05\xd6\x05\xe2\x05\xf1\x05\xf8\x05\xfd\x05\x00\x06\x0e\x06\x1f\x06!\x06'\x06*\x060\x06" +
+		"6\x06;\x06A\x06N\x06Q\x06V\x06]\x06_\x06b\x06g\x06y\x06\x85\x06\x8a\x06\x9b\x06\x9d\x06\xa9\x06" +
+		"\xaf\x06\xb4\x06\xc4\x06\xd3\x06\xd8\x06\xe4\x06\xef\x06\xf1\x06\xf6\x06\xfb\x06\x01\a\x06\a\x12\a\x17\a\x1c\a\x1e\a" +
+		"*\a/\aB\aG\aJ\aO\aW\ai\au\az\a}\a\x89\a\x8e\a\x93\a\x96\a\x99\a" +
+		"\xa8\a\xb4\a\xc3\a\xc9\a\xd5\a\xe1\a\xe7\a\xe9\a\xec\a\xfc\a\x0f\b\x14\b#\b(\b<\bM\b" +
+		"R\bX\b]\bb\bg\bl\b{\b~\b\x8c\b\x8e\b\x93\b\x96\b\xa1\b\xad\b\xb2\b\xc2\b" +
+		"\xc8\b\xcd\b\xd2\b\xe1\b\xed\b\xfc\b\xfe\b\x03\t\x12\t\x17\t\x19\t\x1b\t'\t-\t<\t>\t" +
+		"A\tQ\t`\tc\tr\t\x81\t\x83\t\x89\t\x95\t\xa1\t\xa6\t\xb6\t\xc5\t\xd1\t\xd6\t\xd8\t" +
+		"\xda\t\xdc\t\xeb\t\xee\t\xfa\t\xff\t\x02\n\a\n\x16\n%\n3\nC\nI\nN\nS\ng\n" +
+		"l\nq\nt\n\x80\n\x8c\n\x91\n\x96\n\x9b\n\xa0\n\xa5\n\xb7\n\xb9\n\xc6\n\xd2\n\xd4\n\xd6\n" +
+		"\xdb\n\xea\n\xf2\n\x01\v\x03\v\t\v\x0f\v\x14\v\x16\v(\v*\v,\v1\v3\vB\vD\v" +
+		"G\vS\v_\vk\v}\v\x89\v\x98\v\xa4\v\xa9\v\xb1\v\xb8\v\xc4\v\xca\v\xd6\v\xe2\v\xee\v" +
+		"\xfa\v\xfc\v\v\f\x1a\f\x1c\f\x1e\f \f,\f/\f4\f9\f>\fA\fM\f[\f]\f" +
+		"i\fl\fx\f~\f\x85\f\x94\f\x9a\f\xa6\f\xa8\f\xb8\f\xbd\f\xce\f\xd3\f\xd9\f\xe9\f\xeb\f" +
+		"\xf0\f\xfc\f\xfe\f\n\r\x16\r\x18\r\x1d\r\x1f\r+\r;\rG\rS\rX\r[\r`\re\r" +
+		"q\r\x7f\r\x84\r\x92\r\x9e\r\xaa\r\xaf\r\xbe\r\xca\r\xd6\r\xdc\r\xe1\r\xed\r\xf2\r\xf5\r\xfa\r" +
+		"\xff\r\x04\x0e\t\x0e\x1a\x0e\x1d\x0e\x1f\x0e+\x0e-\x0e<\x0eB\x0eN\x0eU\x0eX\x0e^\x0ej\x0ev\x0e" +
+		"\x88\x0e\x8e\x0e\x94\x0e\x97\x0e\xa9\x0e\xb5\x0e\xc1\x0e\xc6\x0e\xc8\x0e\xcd\x0e\xd9\x0e\xde\x0e\xe1\x0e\xe4\x0e\xe9\x0e\xec\x0e" +
+		"\xf8\x0e\a\x0f\x13\x0f\x1f\x0f\"\x0f$\x0f0\x0f5\x0f7\x0fC\x0fY\x0f[\x0fa\x0fd\x0ff\x0fs\x0f" +
+		"\x7f\x0f\x8e\x0f\x91\x0f\xa0\x0f\xac\x0f\xbb\x0f\xc0\x0f\xd1\x0f\xdb\x0f\xde\x0f\xe3\x0f\xf2\x0f\xf5\x0f\xfb\x0f\xfd\x0f\b\x10" +
+		"\v\x10\x11\x10\x17\x10&\x107\x10G\x10S\x10d\x10s\x10\x7f\x10\x84\x10\x8a\x10\x8c\x10\x91\x10\xa1\x10\xa6\x10" +
+		"\xb2\x10\xb5\x10\xc1\x10\xcd\x10\xd2\x10\xe4\x10\xf3\x10\xf5\x10\x01\x11\r\x11\x1e\x11#\x11%\x11(\x11<\x11H\x11" +
+		"T\x11Y\x11e\x11k\x11{\x11\x80\x11\x8f\x11\x92\x11\x94\x11\x96\x11\x9c\x11\xa2\x11\xa4\x11\xb5\x11\xbf\x11\xc5\x11" +
+		"\xc8\x11\xd9\x11\xe5\x11\xea\x11\xfd\x11\f\x12\x12\x12\x15\x12\x1a\x12)\x127\x12:\x12?\x12A\x12F\x12U\x12" +
+		"h\x12n\x12t\x12z\x12\x86\x12\x92\x12\x98\x12\x9d\x12\xae\x12\xb0\x12\xbf\x12\xce\x12\xd4\x12\xd7\x12\xe3\x12\xf4\x12" +
+		"\xfa\x12\xff\x12\x02\x13\x05\x13\x11\x13\x17\x13)\x130\x136\x13B\x13G\x13L\x13\\\x13h\x13m\x13s\x13" +
+		"\x82\x13\x8f\x13\x94\x13\xa0\x13\xac\x13\xbe\x13\xca\x13\xcf\x13\xe1\x13\xed\x13\xf9\x13\x05\x14\x16\x14\x18\x14\x1d\x14,\x14" +
+		".\x149\x14>\x14C\x14O\x14R\x14X\x14g\x14l\x14q\x14v\x14{\x14\x8a\x14\x96\x14\x98\x14\x9a\x14" +
+		"\xa6\x14\xab\x14\xae\x14\xba\x14\xc9\x14\xcb\x14\xdc\x14\xeb\x14\xee\x14\xf0\x14\xf5\x14\xfa\x14\t\x15\x18\x15\x1b\x15'\x15" +
+		"-\x15/\x15>\x15M\x15S\x15c\x15n\x15q\x15v\x15\x82\x15\x8e\x15\x9a\x15\x9d\x15\xa3\x15\xa8\x15\xad\x15" +
+		"\xb2\x15\xb4\x15\xc0\x15\xcc\x15\xce\x15\xda\x15\xdc\x15\xdf\x15\xe4\x15\xe7\x15\xf3\x15\x04\x16\t\x16\f\x16\x12\x16!\x16" +
+		")\x16.\x16B\x16G\x16S\x16[\x16a\x16f\x16i\x16u\x16z\x16\x80\x16\x85\x16\x94\x16\x97\x16\xa6\x16" +
+		"\xb2\x16\xb7\x16\xbc\x16\xc1\x16\xc7\x16\xcd\x16\xd2\x16\xdf\x16\xe1\x16\xe3\x16\xf3\x16\xff\x16\r\x17\x19\x17%\x17*\x17" +
+		"9\x17E\x17J\x17L\x17Q\x17`\x17o\x17w\x17\x83\x17\x8f\x17\x9b\x17\xa7\x17\xaa\x17\xac\x17\xb1\x17\xbd\x17" +
+		"\xbf\x17\xc5\x17\xc8\x17\xca\x17\xd6\x17\xdc\x17\xeb\x17\xee\x17\xfa\x17\xfd\x17\x02\x18\x05\x18\x15\x18\x1a\x18 \x18%\x18" +
+		"4\x186\x18B\x18E\x18T\x18`\x18l\x18z\x18\x7f\x18\x81\x18\x86\x18\x9a\x18\x9d\x18\xac\x18\xb8\x18\xbd\x18" +
+		"\xc9\x18\xcb\x18\xda\x18\xdf\x18\xf0\x18\xfc\x18\x02\x19\a\x19\x11\x19\x16\x19\"\x193\x198\x19D\x19I\x19K\x19" +
+		"Y\x19^\x19q\x19w\x19|\x19\x82\x19\x87\x19\x93\x19\xa2\x19\xa7\x19\xb7\x19\xbc\x19\xc2\x19\xce\x19\xde\x19\xe4\x19" +
+		"\xe9\x19\xee\x19\xfa\x19\x06\x1a\x11\x1a\x16\x1a\x1b\x1a!\x1a$\x1a'\x1a*\x1a9\x1a>\x1aR\x1aT\x1aW\x1a" +
+		"]\x1al\x1ao\x1aq\x1a\x80\x1a\x8a\x1a\x96\x1a\xa2\x1a\xb3\x1a\xc4\x1a\xc7\x1a\xcd\x1a\xd9\x1a\xe8\x1a\xf4\x1a\xf6\x1a" +
+		"\x02\x1b\x05\x1b\n\x1b\x10\x1b\x12\x1b\x1e\x1b#\x1b(\x1b7\x1b<\x1bN\x1bP\x1bU\x1bZ\x1bd\x1br\x1b" +
+		"\x83\x1b\x88\x1b\x93\x1b\x9d\x1b\xa2\x1b\xa7\x1b\xb3\x1b\xbf\x1b\xcc\x1b\xcf\x1b\xd4\x1b\xe3\x1b\xe8\x1b\xeb\x1b\xf7\x1b\x06\x1c" +
+		"\r\x1c\x12\x1c!\x1c0\x1c6\x1cG\x1cS\x1c_\x1cd\x1cz\x1c\x7f\x1c\x8e\x1c\x93\x1c\x96\x1c\x9b\x1c\xaa\x1c" +
+		"\xbe\x1c\xc1\x1c\xcd\x1c\xd3\x1c\xdf\x1c\xf1\x1c\xfd\x1c\xff\x1c\x0e\x1d\x13\x1d\x18\x1d\x1b\x1d \x1d%\x1d+\x1d-\x1d" +
+		"3\x1d5\x1d=\x1dB\x1dH\x1dN\x1dZ\x1df\x1dh\x1dj\x1dv\x1d\x86\x1d\x97\x1d\x9a\x1d\xa0\x1d\xaf\x1d" +
+		"\xb2\x1d\xb7\x1d\xc8\x1d\xd4\x1d\xd9\x1d\xdb\x1d\xe0\x1d\xef\x1d\xf2\x1d\x03\x1e\x0f\x1e\x1d\x1e#\x1e&\x1e-\x1e9\x1e" +
+		"M\x1eR\x1e`\x1el\x1en\x1et\x1ey\x1e~\x1e\x8e\x1e\x9d\x1e\x9f\x1e\xab\x1e\xb0\x1e\xb3\x1e\xca\x1e\xd6\x1e" +
+		"\xe5\x1e\xea\x1e\xef\x1e\xf5\x1e\v\x1f\x15\x1f%\x1f6\x1f8\x1fJ\x1fL\x1f[\x1fg\x1fl\x1fn\x1f}\x1f" +
+		"\x8d\x1f\xa0\x1f\xa2\x1f\xb2\x1f\xb7\x1f\xbc\x1f\xbe\x1f\xc3\x1f\xc8\x1f\xd4\x1f\xd6\x1f\xd9\x1f\xdc\x1f\xe8\x1f\xeb\x1f\xfa\x1f" +
+		"\xfc\x1f\x06 \b \x14 \x19 \x1e ( . : ? N S U e q \x82 " +
+		"\x87 \x89 \x8e \x9a \xa0 \xac \xbe \xc3 \xc5 \xd4 \xe3 \xf4 \xfa \xff \x10!\"!" +
+		"$!'!,!;!G!S!b!g!y!~!\x80!\x82!\x8e!\x93!\x99!\x9e!" +
+		"\xad!\xb2!\xc1!\xd0!\xd6!\xe1!\xed!\xf9!\xfb!\xfd!\t\"\x15\"\x1b\" \"\"\".\"" +
+		":\"F\"L\"\\\"a\"f\"h\"m\"|\"\x8d\"\x99\"\x9b\"\xa7\"\xa9\"\xb5\"\xb7\"" +
+		"\xc3\"\xc8\"\xcb\"\xdd\"\xe9\"\xec\"\xf1\"\xfd\"\f#\x0f#\x14###/#1#6#B#" +
+		"N#S#c#i#n#z#\x7f#\x90#\x9f#\xa1#\xa3#\xb2#\xbe#\xc4#\xc7#\xd3#" +
+		"\xdf#\xe5#\xf1#\xf4#\x06$\b$\r$\x10$\x1c$\x1e$-$:$F$H$^$j$" +
+		"p$u${$\x80$\x8a$\x90$\x96$\x9c$\x9f$\xa5$\xb1$\xc1$\xd0$\xdc$\xe1$\xe3$" +
+		"\xe8$\xee$\xfd$\x03%\n%\x14%\x16%(%4%F%K%P%_%n%}%\x89%" +
+		"\x98%\xa9%\xab%\xb0%\xb6%\xbb%\xcf%\xdb%\xe1%\xed%\xef%\xfb%\x00&\f&\x11&\x16&" +
+		"$&'&6&9&",
 	Seeds: "" +
-		"\x05\x00'\x00\a\x00\x00\x00\r\x00\x01\x00_\x00\x99\x00\x01\x00\x01\x00L\x00\x00\x00\x00\x00\f\x00\x8c\x00$\x00" +
-		"\x00\x00x\x00\x16\x00\x0e\x00\x01\x00\r\x00\x11\x00#\x00\x00\x00\x00\x00\xfa\x00\xfa\x00P\x00\b\x00\x06\x00\x00\x00" +
-		"\b\x00R\x00&\x00\x04\x00\x1a\x00\x00\x00\x1d\x007\x00\x13\x00\x1b\x00\x03\x00\x17\x00\x00\x00\x05\x00\x01\x00P\x02" +
-		"\x04\x00\x05\x00\t\x00\xc2\x00\xb2\x00`\x00\b\x00\x01\x00C\x00#\x00\v\x00\xda\x00\x02\x00\x00\x00\x05\x00*\x00" +
-		"\x16\x00\x01\x00\x1d\x00\xbc\x00{\x00\b\x00R\x00#\x00\x01\x00)\x00\x01\x01\xf6\x01\x00\x00/\x00\x05\x00\x04\x00" +
-		"\x05\x01\n\x00\x04\x00\xcf\x00\x00\x00=\x00\\\x00\b\x00\xa9\x01Q\x00\x1b\x00\x01\x00\x95\x00\b\x00\t\x00\x01\x00" +
-		"\x1b\x00\x15\x00E\x00,\x00#\x00\x15\x02\x00\x00\\\x03\x14\x00\x99\x02,\x00\x82\x00\f\x00\v\x01\x01\x00\xc7\x00" +
-		"?\x00=\x00\xae\x00\n\x01%\x00D\x00\xf9\x00\x01\x00q\x00\a\x00q\x00\x01\x00\xb7\x00I\x00*\x00,\x00" +
-		"Q\x01\x04\x00\x02\x00\xab\x00\x0e\x00,\x00\"\x00\xd4\x01\v\x00\x01\x00\x17\x00\"\x00P\x00\x00\x00\x10\x00\xa4\x00" +
-		"\xa5\x00\xa6\x00g\x00{\x00c\x04\x87\x00\b\x01S\x00\xd9\x00\xef\x00\x06\x00\xd7\x01|\x00\x00\x00\x1f\x01\x00\x00" +
-		"\x06\x00\x00\x00\x05\x00\x12\x00\xfe\x04\x93\x01\x00\x00\xd2\x00#\x05E\x00\x0f\x00\x04\x00E\x00 \x01\x00\x00$\x00" +
-		"\x02\x00\x03\x00\xb7\x01Y\x00\x00\x00\x10\x00\x8d\x00Z\x01\r\x00_\x00'\x00\xad\x00\xad\x00\xd6\x00\x01\x00\r\x00" +
-		"|\x00N\x00\x00\x00:\x03\x00\x00\b\x00\xf6\x00\x02\x01\x83\a \x00\x8b\x00\xba\t\x03\x00f\x00\xbb\x00\x05\x00" +
-		"\xc3\x01\x00\x00\"\x00\a\x00\x01\x00O\x00\xbe\x00E\x01\xe6\a\x00\x00\xe5\x04\x05\x00\x02\x00z\x00\x1a\x00\x01\x00" +
-		"\xd5\x01\xa9\x01\v\x03\x14\x02\x00\x00i\x02\x13\x00u\x00\xf1\x041\x00\xc0\x00\xbe\x01\x00\x002\x00 \v\t\x00" +
-		"\x9e\x01\x9b\bE\x01%\x00\x04\x03\xa7\x05\x98\x00Q\x01\xa0\x01\x89\x02\xbe\x0e5\x00\x19\x00G\x00r\tE\x04" +
-		"\x81\x00\x00\x00F\x00\x00\x000\x00L\x01\xa2\x00",
+		"\x00\x00\x02\x00S\x00\b\x00;\x00\x00\x00\xc7\x00\x02\x00\x01\x00(\x00\x01\x00?\x00\x01\x00\x02\x00*\x00\x17\x00" +
+		"\f\x00\a\x00\x1b\x00+\x00\x01\x00e\x00\x00\x00\xf9\x00\b\x00^\x00\x00\x00\r\x00\x05\x00E\x00\xef\x01\x04\x00" +
+		"\x15\x00\x14\x01\x1f\x00\f\x00N\x00\t\x00\x01\x00%\x00\x02\x00)\x00\x1b\x00T\x00\x01\x00\x04\x00\x17\x00\x02\x00" +
+		"6\x00\x01\x00\x00\x00O\x001\x00\a\x00\f\x00\n\x00|\x00-\x00l\x00t\x00\x03\x00C\x00\v\x00W\x00" +
+		"\x0e\x00@\x00\x02\x00\x01\x00\x04\x04\v\x00P\x00\x01\x00\x02\x00D\x00W\x00\x02\x00\x1b\x00\x0f\x00\x01\x00\"\x00" +
+		"\x01\x00]\x00\x02\x00\x06\x00\x11\x00\x00\x00\xb7\x01\xf3\x00\v\x00\x02\x00O\x00\x00\x00\x00\x00\x18\x00\t\x00\x14\x00" +
+		"\x04\x00\x18\x00y\x00\x11\x00\f\x00\x16\x00\x17\x00\x12\x00\x04\x00\xc2\x00\a\x00:\x00$\x00\x0e\x00\xb3\x00\x00\x00" +
+		"\b\x00\t\x00\xe7\x02\xbb\x00&\x00;\x00\f\x00Q\x01\x05\x00\x12\x02\x1b\x00\x9a\x00\xc6\x028\x00\x1a\x00\t\x00" +
+		"\t\x00\x1a\x00\x1e\x005\x03\x00\x00\x04\x00^\x01\v\x00\x05\x01\x0f\x00v\x00@\x00\x00\x00\x01\x00d\x02\x12\x00" +
+		"7\x00\x11\x00E\x00?\x00\x00\x00\n\x00\x8c\x00\x1a\x00\x8d\x01\x03\x00Q\x00\x01\x001\x02A\x00\xc9\x00\x7f\x00" +
+		"\a\x00\x8a\x00$\x00&\x00\xef\x01k\x01\xd6\x00\x00\x00^\x01Q\x00\x01\x00\xd5\x02\x04\x00\x02\x00\x00\x00\x05\x00" +
+		"\x97\x00A\x00\xf2\x01\x02\x00\x02\x00\x05\x00\x8c\x04t\x00y\x00\x10\x03\v\x00\xa8\x00\x01\x00\x01\x00\xae\x01\x01\x00" +
+		"!\x00\x86\x01Q\x00\x03\x007\x00:\x00\xd1\x01v\x01\xfb\x00>\x01\xb3\x01\xfa\x00\x01\x00\x01\x00\a\x00\f\x00" +
+		";\x00-\x00\x85\x00+\x00\"\x00\a\x00\x02\x00\xec\x00\x18\x00\x1b\x06)\x00\x96\x01\xc8\x00\x0e\x000\x02\xcc\x00" +
+		"\x01\x00\x9d\x00\t\x00\x01\x002\x00\x02\x00\x01\x00\x1c\x00\x86\x00\xa3\x04\xfe\x06\xb5\x02\x17\x02\x1c\x00\xdc\x00&\x00" +
+		"\x0f\x00,\x01\x00\x00\xe1\x04\xf0\x00\x8f\x00\x9f\x00\xba\x00\xa1\x00\x01\x00\xdb\x06|\x00\x0e\x00`\x03\x04\x00P\x00" +
+		"]\x00\x11\x00\x99\x00\b\x00\xe8\x00\x84\x00@\x00\x10\x00\r\x00\x0e\x00\x91\x05\x01\x00\xa7\x00e\x00=\x00@\x05" +
+		"\x03\x00B\x00\x00\x00\x1c\x00\x80\x00\x00\x00\xdb\x00\xb9\x05\x03\x00\x00\x00\xef\x00\x14\x00\x1f\n",
 }
 
 var formatsByID = [...]formatIDs{
-	{174, 175, 176, 0}, // gsw-CH
-	{51, 84, 53, 0},    // bs-u-nu-arabext
-	{7, 8, 54, 0},      // yi
-	{7, 8, 9, 0},       // zh-CN
-	{7, 8, 9, 0},       // cy
-	{7, 8, 9, 0},       // bm-ML
-	{57, 61, 59, 0},    // pl-PL
-	{3, 4, 56, 0},      // uk-UA
-	{39, 83, 41, 2},    // de-LU
-	{291, 292, 293, 0}, // pa-u-nu-arabext
-	{7, 8, 9, 0},       // tn
-	{7, 8, 9, 0},       // en
-	{48, 49, 50, 0},    // ba-u-nu-gara
-	{26, 69, 70, 0},    // bn
-	{228, 229, 277, 0}, // nn-u-nu-shrd
-	{3, 4, 6, 0},       // kab-DZ
-	{36, 37, 38, 0},    // ast-u-nu-arab
-	{80, 63, 65, 0},    // mr-IN
-	{39, 40, 41, 3},    // en-PL
-	{349, 350, 351, 0}, // tk-TM
-	{7, 283, 60, 0},    // oc-ES-u-nu-laoo
-	{7, 8, 60, 0},      // lg-UG
-	{7, 283, 60, 0},    // oc-ES-u-nu-java
-	{29, 30, 71, 0},    // en-IN
-	{39, 40, 85, 0},    // sw-CD
-	{228, 229, 277, 0}, // nn-u-nu-tibt
-	{7, 8, 9, 0},       // om-ET
-	{62, 63, 64, 0},    // bgc-IN
-	{48, 49, 50, 0},    // ba-u-nu-bhks
-	{80, 63, 65, 0},    // mr
-	{278, 279, 280, 0}, // nqo-GN
-	{383, 384, 385, 0}, // yue-HK
-	{39, 83, 41, 0},    // lb
-	{228, 229, 230, 0}, // nn-NO
-	{77, 161, 79, 0},   // fr-u-nu-arab
-	{198, 199, 200, 0}, // ka-GE
-	{136, 137, 138, 1}, // eu-u-nu-arab
-	{7, 8, 9, 0},       // en-AU
-	{7, 283, 60, 0},    // oc-ES-u-nu-rohg
-	{39, 83, 41, 0},    // bs-u-nu-bali
-	{39, 40, 85, 0},    // es-UY
-	{29, 30, 71, 0},    // xnr
-	{242, 243, 244, 0}, // lo
-	{7, 8, 9, 0},       // vai
-	{39, 40, 41, 0},    // lij-IT
-	{3, 55, 56, 0},     // bua-RU
-	{16, 17, 18, 0},    // ar-QA
-	{225, 226, 227, 0}, // ks-u-nu-latn
-	{228, 229, 277, 0}, // no-u-nu-thai
-	{48, 49, 50, 0},    // ba-u-nu-takr
-	{228, 229, 277, 0}, // no-u-nu-mlym
-	{13, 22, 15, 0},    // ar-SO-u-nu-latn
-	{39, 40, 85, 0},    // wo-SN
-	{251, 252, 253, 0}, // lv
-	{39, 83, 249, 0},   // rn
-	{228, 229, 230, 0}, // ksh
-	{228, 229, 277, 0}, // no-u-nu-brah
-	{228, 229, 277, 0}, // nn-u-nu-khmr
-	{162, 163, 164, 0}, // fr-CH
-	{228, 229, 277, 0}, // no-u-nu-guru
-	{162, 163, 241, 0}, // lmo-IT
-	{3, 4, 56, 0},      // tzm
-	{228, 229, 277, 0}, // nn-u-nu-takr
-	{271, 334, 335, 0}, // sv-u-nu-arab
-	{29, 30, 71, 0},    // hi-Latn-IN
-	{7, 8, 54, 0},      // quc-GT
-	{48, 49, 50, 0},    // ba-u-nu-lepc
-	{39, 83, 41, 0},    // bs-u-nu-cham
-	{39, 83, 41, 0},    // bs-u-nu-guru
-	{7, 8, 54, 0},      // nso-ZA
-	{48, 49, 50, 0},    // ba-u-nu-mymrepka
-	{7, 283, 60, 0},    // oc-ES-u-nu-gong
-	{77, 161, 79, 0},   // fr-CA-u-nu-arab
-	{313, 314, 315, 0}, // sat
-	{261, 262, 264, 0}, // ms-u-nu-arabext
-	{352, 353, 354, 0}, // tk-u-nu-arabext
-	{3, 55, 56, 0},     // fr-CA
-	{7, 8, 54, 0},      // bgc-u-nu-native
-	{221, 222, 248, 0}, // ps
-	{39, 40, 85, 0},    // mgh
-	{7, 8, 9, 0},       // ug
-	{261, 262, 264, 0}, // ms-ID-u-nu-arabext
-	{7, 8, 9, 0},       // th
-	{39, 40, 121, 0},   // nl
-	{48, 49, 50, 0},    // ba-u-nu-mathsans
-	{228, 229, 277, 0}, // no-u-nu-olck
-	{228, 229, 230, 0}, // sv
-	{228, 229, 277, 0}, // no-u-nu-tibt
-	{48, 49, 50, 0},    // ba-u-nu-sund
-	{7, 8, 9, 0},       // rof
-	{123, 124, 125, 0}, // es
-	{3, 4, 56, 3},      // en-PT
-	{3, 4, 56, 3},      // en-SK
-	{23, 24, 25, 0},    // ar-u-nu-arabext
-	{104, 105, 107, 0}, // de-LI
-	{39, 83, 41, 0},    // bs-u-nu-limb
-	{19, 20, 21, 0},    // ar-MA
-	{7, 8, 9, 0},       // cy-GB
-	{48, 49, 50, 0},    // ba-u-nu-deva
-	{136, 224, 138, 0}, // ks-Deva-u-nu-arab
-	{57, 61, 192, 0},   // ie
-	{255, 256, 257, 0}, // ml-u-nu-traditio
-	{7, 8, 9, 0},       // es-US
-	{7, 8, 9, 0},       // ceb
-	{7, 8, 54, 0},      // mni-u-nu-traditio
-	{16, 17, 18, 0},    // ar-SA
-	{3, 55, 56, 0},     // bas-CM
-	{3, 4, 6, 0},       // kab
-	{48, 49, 50, 0},    // ba-u-nu-limb
-	{7, 8, 9, 0},       // yo
-	{39, 40, 41, 3},    // en-BE
-	{39, 83, 41, 3},    // en-DK
-	{62, 63, 65, 0},    // doi-u-nu-native
-	{7, 8, 54, 0},      // mi-NZ
-	{7, 8, 54, 0},      // ks-Deva-IN
-	{7, 8, 32, 0},      // xog-UG
-	{245, 246, 247, 0}, // lo-u-nu-native
-	{7, 8, 54, 0},      // shn
-	{221, 222, 223, 0}, // ur-IN
-	{51, 84, 53, 0},    // ckb-u-nu-arabext
-	{29, 8, 71, 0},     // kok
-	{7, 8, 9, 0},       // kn
-	{29, 8, 9, 0},      // ml-IN
-	{3, 4, 56, 0},      // ewo-CM
-	{228, 229, 277, 0}, // no-u-nu-mtei
-	{208, 209, 210, 0}, // kk-Arab-CN
-	{228, 229, 230, 0}, // no
-	{3, 55, 56, 0},     // sk-SK
-	{19, 20, 21, 0},    // ar-TN
-	{48, 49, 50, 0},    // ba-u-nu-hanidec
-	{3, 55, 6, 0},      // zgh
-	{7, 8, 9, 0},       // ak-GH
-	{221, 222, 248, 0}, // lrc
-	{383, 384, 385, 0}, // zh-Hant-HK
-	{39, 40, 41, 0},    // az-Cyrl
-	{39, 40, 41, 0},    // bs-BA
-	{66, 67, 68, 0},    // blo-BJ
-	{3, 282, 6, 0},     // oc
-	{7, 8, 9, 0},       // kw-GB
-	{29, 30, 73, 0},    // bn-u-nu-latn
-	{48, 49, 50, 0},    // ba-u-nu-mymr
-	{168, 169, 170, 0}, // ga-IE
-	{77, 78, 79, 0},    // nl-u-nu-arab
-	{228, 229, 230, 0}, // lt
-	{108, 109, 382, 0}, // xh
-	{225, 226, 281, 0}, // nqo-u-nu-latn
-	{39, 83, 41, 0},    // de-DE
-	{39, 83, 41, 1},    // ca-ES
-	{221, 222, 223, 0}, // ug-u-nu-traditio
-	{228, 229, 277, 0}, // nn-u-nu-mong
-	{261, 262, 263, 0}, // ms-BN-u-nu-arabext
-	{228, 229, 277, 0}, // no-u-nu-bali
-	{77, 161, 79, 0},   // so-u-nu-arab
-	{57, 61, 59, 0},    // sq-AL
-	{48, 49, 50, 0},    // ba-u-nu-mathmono
-	{3, 282, 6, 0},     // oc-FR
-	{7, 8, 9, 0},       // mer
-	{3, 4, 56, 8},      // kea-CV
-	{259, 69, 260, 0},  // mni
-	{7, 8, 9, 0},       // vun-TZ
-	{10, 11, 12, 0},    // am
-	{3, 4, 56, 0},      // ff
-	{136, 172, 173, 0}, // ks-Deva-u-nu-arabext
-	{7, 8, 9, 0},       // gv-IM
-	{214, 215, 216, 0}, // kn-u-nu-traditio
-	{48, 49, 50, 0},    // ba-u-nu-kali
-	{48, 49, 50, 0},    // ba-u-nu-guru
-	{39, 83, 41, 0},    // ro-RO
-	{398, 399, 400, 0}, // zh-Hant-u-nu-arabext
-	{95, 96, 97, 0},    // cv-RU
-	{187, 188, 189, 0}, // hy-AM
-	{39, 83, 41, 0},    // bs-u-nu-brah
-	{3, 4, 56, 0},      // ewo
-	{346, 347, 348, 0}, // th-u-nu-traditio
-	{7, 8, 54, 0},      // mai-IN
-	{16, 17, 18, 0},    // ar-SS
-	{228, 229, 277, 0}, // nn-u-nu-cham
-	{7, 283, 60, 0},    // oc-ES-u-nu-orya
-	{57, 61, 59, 10},   // pt-CV
-	{39, 231, 120, 12}, // tr
-	{7, 8, 54, 0},      // sw-TZ
-	{369, 370, 371, 0}, // uz-Cyrl-UZ
-	{3, 4, 5, 0},       // es-CR
-	{77, 171, 79, 0},   // gd-u-nu-arab
-	{271, 272, 273, 0}, // no-u-nu-arab
-	{39, 83, 41, 0},    // mk-MK
-	{39, 40, 41, 3},    // en-ES
-	{7, 8, 9, 0},       // chr-US
-	{39, 83, 41, 0},    // bs-u-nu-java
-	{228, 229, 277, 0}, // nn-u-nu-gujr
-	{26, 27, 28, 0},    // as-IN
-	{355, 356, 357, 0}, // to
-	{310, 311, 312, 0}, // sah
-	{228, 229, 230, 0}, // se
-	{343, 344, 342, 0}, // ta-u-nu-native
-	{268, 269, 270, 0}, // my-u-nu-latn
-	{7, 283, 60, 0},    // oc-ES-u-nu-guru
-	{16, 17, 18, 0},    // ar-MR
-	{66, 118, 122, 0},  // eo
-	{7, 8, 54, 0},      // ks-Deva
-	{29, 30, 71, 0},    // gu-IN
-	{39, 83, 41, 0},    // bs-u-nu-orya
-	{39, 83, 41, 0},    // bs-u-nu-mymrshan
-	{48, 49, 50, 0},    // ba-u-nu-olck
-	{7, 8, 9, 0},       // dav-KE
-	{7, 283, 60, 0},    // oc-ES-u-nu-mtei
-	{39, 40, 85, 0},    // pt-BR
-	{16, 17, 18, 0},    // ar-TD
-	{7, 166, 54, 0},    // qu
-	{111, 112, 113, 0}, // dz-BT
-	{7, 8, 54, 0},      // sat-u-nu-native
-	{48, 49, 50, 0},    // ba-u-nu-gujr
-	{39, 83, 41, 0},    // bs-u-nu-beng
-	{3, 55, 56, 0},     // bas
-	{228, 229, 277, 0}, // nn-u-nu-olck
-	{39, 40, 85, 0},    // fur
-	{33, 34, 35, 0},    // ast
-	{48, 49, 50, 0},    // ba-u-nu-tnsa
-	{111, 112, 113, 0}, // dz
-	{48, 49, 50, 0},    // ba-u-nu-mlym
-	{108, 109, 110, 0}, // ses
-	{26, 69, 72, 0},    // bn-IN-u-nu-beng
-	{29, 8, 9, 0},      // ml
-	{29, 114, 71, 0},   // dz-u-nu-latn
-	{48, 49, 50, 0},    // ba-u-nu-segment
-	{7, 8, 54, 0},      // ha-NG
-	{7, 8, 9, 0},       // en-US
-	{7, 8, 9, 0},       // ms
-	{29, 30, 71, 0},    // pa
-	{221, 222, 223, 0}, // ur-u-nu-traditio
-	{7, 8, 9, 0},       // pcm-NG
-	{39, 83, 41, 0},    // bs-u-nu-mymr
-	{123, 190, 125, 7}, // it
-	{48, 49, 50, 0},    // ba-u-nu-gong
-	{48, 49, 50, 0},    // ba-u-nu-beng
-	{39, 40, 120, 0},   // mua
-	{3, 4, 56, 0},      // szl-PL
-	{139, 140, 142, 0}, // fa-AF
-	{108, 109, 110, 0}, // twq-NE
-	{228, 229, 277, 0}, // nn-u-nu-bali
-	{48, 49, 50, 0},    // ba-u-nu-sind
-	{39, 83, 41, 0},    // bs-u-nu-gonm
-	{7, 8, 9, 0},       // sn
-	{221, 222, 248, 0}, // uz-Arab-AF
-	{327, 328, 329, 0}, // smn-FI
-	{48, 49, 50, 0},    // ba-u-nu-gonm
-	{7, 8, 9, 0},       // ti
-	{228, 229, 277, 0}, // no-u-nu-shrd
-	{340, 341, 342, 0}, // ta-SG-u-nu-tamldec
-	{39, 83, 41, 0},    // bs-u-nu-sund
-	{337, 338, 339, 0}, // syr-IQ
-	{39, 83, 249, 0},   // rn-BI
-	{7, 8, 9, 0},       // so-u-nu-takr
-	{7, 283, 60, 0},    // oc-ES-u-nu-nkoo
-	{7, 8, 9, 0},       // saq-KE
-	{39, 40, 121, 0},   // nl-NL
-	{7, 8, 9, 0},       // bho-u-nu-latn
-	{7, 8, 9, 0},       // chr
-	{7, 8, 54, 0},      // mni-u-nu-native
-	{327, 328, 329, 0}, // smn
-	{187, 188, 189, 0}, // hy
-	{48, 49, 50, 0},    // ba-u-nu-mymrshan
-	{383, 384, 385, 0}, // zh-Hant-TW
-	{7, 8, 54, 0},      // ha
-	{7, 8, 9, 0},       // ki-KE
-	{39, 83, 41, 0},    // hsb-DE
-	{39, 83, 41, 0},    // bs-u-nu-fullwide
-	{48, 49, 50, 0},    // ba-u-nu-shrd
-	{3, 4, 56, 0},      // ff-SN
-	{228, 229, 230, 0}, // lt-LT
-	{201, 202, 203, 0}, // kbd-RU
-	{7, 283, 60, 0},    // oc-ES-u-nu-osma
-	{7, 8, 32, 3},      // en-150
-	{19, 20, 21, 0},    // ar-MR-u-nu-latn
-	{228, 229, 277, 0}, // no-u-nu-gujr
-	{77, 161, 401, 0},  // zh-u-nu-arab
-	{7, 283, 60, 0},    // oc-ES-u-nu-tamldec
-	{29, 8, 71, 0},     // te
-	{39, 40, 85, 0},    // es-CO
-	{265, 266, 267, 0}, // my
-	{29, 8, 71, 0},     // pa-u-nu-arab
-	{16, 17, 18, 0},    // ar-KM
-	{228, 229, 277, 0}, // no-u-nu-cakm
-	{123, 124, 125, 0}, // es-ES
-	{48, 49, 50, 0},    // ba-u-nu-tamldec
-	{228, 229, 277, 0}, // no-u-nu-cham
-	{48, 49, 50, 0},    // ba-u-nu-gukh
-	{3, 55, 56, 0},     // cs
-	{132, 159, 134, 0}, // hr-HR
-	{340, 341, 342, 0}, // ta-MY-u-nu-tamldec
-	{39, 40, 41, 3},    // en-IT
-	{16, 17, 18, 0},    // ar-DJ
-	{3, 4, 56, 0},      // dyo-SN
-	{337, 338, 339, 0}, // syr
-	{80, 81, 186, 0},   // hi-u-nu-native
-	{48, 49, 50, 0},    // ba-u-nu-wcho
-	{221, 222, 248, 0}, // pa-Arab
-	{48, 49, 50, 0},    // ba-u-nu-telu
-	{39, 40, 249, 0},   // lu-CD
-	{7, 8, 9, 0},       // ebu-KE
-	{39, 40, 126, 0},   // sg
-	{7, 8, 9, 0},       // teo-UG
-	{39, 83, 41, 0},    // da-DK
-	{39, 40, 85, 0},    // rw
-	{108, 109, 360, 0}, // tyv
-	{3, 55, 56, 3},     // en-NO
-	{36, 217, 38, 0},   // to-u-nu-arab
-	{183, 184, 185, 0}, // he-IL
-	{39, 83, 126, 0},   // kl
-	{274, 275, 276, 0}, // nn-u-nu-arabext
-	{39, 40, 41, 0},    // vmw-MZ
-	{228, 229, 277, 0}, // nn-u-nu-mtei
-	{39, 83, 85, 0},    // qu-BO
-	{66, 118, 303, 0},  // rm
-	{146, 147, 148, 0}, // fa-u-nu-arab
+	{229, 230, 277, 0}, // no-u-nu-mymrshan
+	{136, 163, 138, 0}, // hr-HR
 	{7, 8, 9, 0},       // ms-MY
-	{228, 229, 277, 0}, // no-u-nu-limb
-	{7, 283, 60, 0},    // oc-ES-u-nu-telu
-	{389, 390, 391, 0}, // yue-Hans-u-nu-native
-	{7, 8, 9, 0},       // so-u-nu-vaii
-	{108, 109, 382, 0}, // xh-ZA
-	{7, 8, 54, 0},      // mg
-	{48, 49, 50, 0},    // ba-u-nu-hmnp
-	{7, 8, 9, 0},       // ceb-PH
-	{77, 161, 79, 0},   // uz-u-nu-arab
-	{7, 8, 9, 0},       // zh
-	{7, 8, 9, 0},       // vai-Latn
-	{228, 229, 277, 0}, // no-u-nu-orya
-	{39, 40, 120, 0},   // mua-CM
-	{7, 8, 9, 0},       // cgg-UG
-	{39, 40, 85, 0},    // jv
-	{7, 8, 9, 0},       // bem
-	{39, 40, 85, 0},    // yrl
-	{7, 8, 9, 0},       // bm
-	{39, 40, 85, 0},    // nnh-CM
-	{39, 83, 41, 0},    // bs-u-nu-mong
-	{7, 8, 54, 0},      // bgc-u-nu-traditio
-	{26, 69, 72, 0},    // bn-IN-u-nu-native
-	{29, 30, 31, 0},    // as-u-nu-latn
-	{251, 252, 253, 0}, // lv-LV
-	{7, 283, 60, 0},    // oc-ES-u-nu-hmnp
-	{39, 40, 85, 0},    // scn-IT
-	{39, 40, 120, 0},   // es-BO
-	{7, 8, 9, 0},       // ja-JP
-	{228, 229, 277, 0}, // no-u-nu-mong
-	{29, 30, 71, 0},    // bn-IN
-	{218, 219, 220, 0}, // kok-u-nu-traditio
-	{7, 283, 60, 0},    // oc-ES-u-nu-mlym
-	{48, 49, 50, 0},    // ba-u-nu-mathsanb
-	{238, 239, 240, 0}, // ky
-	{132, 159, 134, 0}, // fo
-	{7, 283, 60, 0},    // oc-ES-u-nu-lepc
-	{7, 8, 54, 0},      // raj-u-nu-traditio
-	{51, 52, 53, 0},    // ba-u-nu-arabext
-	{39, 83, 41, 0},    // bs-u-nu-gujr
-	{7, 8, 54, 0},      // bal-Latn-PK
-	{7, 8, 54, 0},      // und
-	{77, 78, 79, 0},    // br-u-nu-arab
-	{265, 266, 267, 0}, // my-MM
-	{7, 8, 60, 0},      // sbp-TZ
-	{66, 118, 119, 3},  // en-FR
-	{287, 288, 289, 0}, // os-GE
-	{48, 49, 50, 0},    // ba-u-nu-cakm
-	{48, 49, 50, 0},    // ba-u-nu-thai
-	{313, 314, 315, 0}, // sat-IN
-	{232, 233, 234, 0}, // kxv-Orya-u-nu-native
-	{330, 331, 332, 0}, // so
-	{48, 49, 50, 0},    // ba-u-nu-sora
-	{48, 49, 50, 0},    // ba-u-nu-fullwide
-	{39, 40, 85, 0},    // yrl-BR
-	{7, 8, 9, 0},       // guz-KE
-	{7, 283, 60, 0},    // oc-ES-u-nu-limb
-	{7, 8, 9, 0},       // sn-ZW
-	{221, 222, 223, 0}, // ks
-	{7, 8, 9, 0},       // yo-BJ
-	{174, 175, 176, 0}, // gsw
-	{7, 8, 9, 0},       // kam
-	{3, 4, 56, 8},      // kea
-	{7, 8, 9, 0},       // doi
-	{7, 283, 60, 0},    // oc-ES-u-nu-beng
-	{80, 81, 82, 0},    // brx-u-nu-traditio
-	{7, 8, 9, 0},       // cgg
-	{238, 239, 240, 0}, // ky-KG
-	{39, 83, 41, 0},    // bs-u-nu-mtei
-	{48, 49, 50, 0},    // ba-u-nu-nkoo
-	{7, 8, 9, 0},       // mas-KE
-	{39, 83, 41, 0},    // dsb
-	{259, 69, 260, 0},  // mni-IN
-	{48, 49, 50, 0},    // ba-u-nu-outlined
-	{7, 8, 9, 0},       // es-GT
-	{39, 40, 85, 0},    // kgp-BR
-	{66, 67, 68, 0},    // blo
-	{66, 160, 119, 0},  // fr
-	{39, 40, 41, 0},    // bs
-	{205, 206, 207, 0}, // kk
-	{7, 283, 60, 0},    // oc-ES-u-nu-lana
-	{136, 172, 173, 0}, // gd-u-nu-arabext
-	{7, 283, 60, 0},    // oc-ES-u-nu-gonm
-	{39, 40, 121, 3},   // en-NL
-	{7, 283, 60, 0},    // oc-ES-u-nu-lanatham
-	{3, 4, 56, 3},      // en-HU
-	{62, 63, 64, 0},    // mai-u-nu-native
-	{7, 283, 60, 0},    // oc-ES-u-nu-tibt
-	{48, 49, 50, 0},    // ba-u-nu-hmng
-	{139, 140, 141, 0}, // fa
-	{228, 229, 277, 0}, // no-u-nu-mymr
-	{29, 30, 73, 0},    // ccp-u-nu-latn
-	{228, 229, 277, 0}, // nn-u-nu-java
-	{39, 40, 41, 0},    // sr-Latn-RS
-	{7, 8, 54, 0},      // raj-u-nu-native
-	{379, 380, 381, 0}, // vai-u-nu-traditio
-	{3, 55, 56, 0},     // dua
-	{74, 75, 76, 0},    // bo-u-nu-native
-	{208, 209, 210, 0}, // kk-Arab
-	{80, 81, 186, 0},   // xnr-u-nu-traditio
-	{39, 40, 126, 0},   // es-VE
-	{7, 8, 32, 0},      // asa
-	{57, 61, 59, 0},    // sq
-	{62, 63, 65, 0},    // bho-IN
-	{77, 161, 79, 0},   // ps-u-nu-arab
-	{115, 116, 117, 0}, // ee
-	{136, 224, 138, 0}, // sd-Deva-u-nu-arab
-	{7, 8, 60, 0},      // km-KH
-	{39, 83, 41, 0},    // bs-u-nu-rohg
-	{132, 133, 134, 5}, // eu
-	{29, 30, 71, 0},    // gu
-	{26, 69, 72, 0},    // bn-IN-u-nu-traditio
-	{98, 99, 100, 0},   // cv-u-nu-arab
-	{7, 8, 54, 0},      // nso
-	{48, 49, 50, 0},    // ba-u-nu-nagm
-	{3, 55, 6, 0},      // zgh-MA
-	{7, 166, 32, 0},    // fr-RW
-	{3, 55, 56, 0},     // tt-RU
-	{39, 40, 41, 0},    // sr-Latn
-	{3, 282, 6, 0},     // oc-ES
-	{39, 83, 41, 0},    // bs-u-nu-osma
-	{7, 283, 60, 0},    // oc-ES-u-nu-hanidec
-	{7, 8, 54, 0},      // en-MV
-	{3, 4, 258, 0},     // mn-u-nu-mong
-	{7, 8, 9, 0},       // so-u-nu-telu
-	{7, 8, 54, 0},      // bal-Latn
-	{7, 8, 54, 0},      // bo-CN
-	{3, 4, 6, 0},       // shi-MA
-	{7, 8, 9, 0},       // es-419
-	{26, 69, 70, 0},    // bn-BD
-	{7, 8, 9, 0},       // so-u-nu-gong
-	{7, 283, 60, 0},    // oc-ES-u-nu-sora
-	{48, 49, 50, 0},    // ba-u-nu-vaii
-	{39, 83, 41, 0},    // bs-u-nu-khmr
-	{3, 4, 56, 0},      // uk
-	{77, 161, 165, 0},  // fr-CH-u-nu-arab
-	{214, 215, 216, 0}, // kn-u-nu-native
-	{80, 81, 82, 0},    // ne
-	{48, 49, 50, 0},    // ba-u-nu-bali
-	{3, 4, 5, 0},       // af
-	{7, 8, 60, 0},      // ksb-TZ
-	{343, 344, 342, 0}, // ta-u-nu-tamldec
-	{201, 202, 203, 0}, // kbd
-	{74, 75, 76, 0},    // bo-u-nu-tibt
-	{294, 295, 296, 0}, // pa-u-nu-traditio
-	{228, 229, 277, 0}, // no-u-nu-khmr
-	{80, 63, 186, 0},   // kxv-Deva-u-nu-native
-	{228, 229, 277, 0}, // no-u-nu-sora
-	{7, 8, 9, 0},       // so-u-nu-limb
-	{7, 166, 54, 0},    // qu-PE
-	{57, 61, 59, 0},    // bg-BG
-	{228, 229, 230, 0}, // no-NO
-	{245, 246, 247, 0}, // lo-u-nu-laoo
-	{218, 219, 220, 0}, // kok-u-nu-native
-	{156, 157, 158, 0}, // fi-FI
-	{80, 81, 186, 0},   // xnr-u-nu-native
-	{48, 49, 50, 0},    // ba-u-nu-sinh
-	{7, 8, 9, 0},       // so-u-nu-mymrshan
-	{7, 283, 60, 0},    // oc-ES-u-nu-mymrshan
-	{228, 229, 230, 0}, // sv-SE
-	{16, 17, 18, 0},    // ar-IQ
-	{7, 8, 9, 0},       // so-u-nu-talu
-	{379, 380, 381, 0}, // vai-u-nu-native
-	{13, 22, 15, 0},    // ar-SA-u-nu-latn
-	{7, 283, 60, 0},    // oc-ES-u-nu-knda
-	{39, 40, 120, 0},   // su-ID
-	{297, 298, 299, 0}, // ps-u-nu-latn
-	{16, 17, 18, 0},    // ar-BH
-	{39, 40, 41, 0},    // lld-IT
-	{29, 30, 31, 0},    // brx
-	{395, 396, 397, 0}, // zh-Hant-HK-u-nu-arab
-	{355, 356, 357, 0}, // to-TO
-	{57, 58, 59, 0},    // be-BY
-	{48, 49, 50, 0},    // ba-u-nu-mroo
-	{7, 8, 54, 0},      // sw-KE
-	{39, 83, 41, 0},    // nds-DE
-	{383, 384, 385, 0}, // zh-Hant
-	{39, 83, 41, 0},    // bs-u-nu-tibt
-	{48, 49, 50, 0},    // ba-u-nu-adlm
-	{221, 222, 248, 0}, // lrc-IR
-	{57, 61, 59, 0},    // pl
-	{228, 229, 277, 0}, // nn-u-nu-beng
-	{16, 17, 18, 0},    // ar-SD
-	{7, 8, 9, 0},       // ko-KR
-	{39, 40, 41, 0},    // lij
-	{228, 229, 277, 0}, // nn-u-nu-cakm
-	{3, 55, 56, 0},     // tt
-	{26, 27, 28, 0},    // as
-	{297, 298, 299, 0}, // uz-Arab-u-nu-latn
-	{39, 83, 41, 0},    // fr-MA
-	{228, 229, 277, 0}, // no-u-nu-lepc
-	{228, 229, 277, 0}, // nn-u-nu-sund
-	{221, 222, 223, 0}, // ur-u-nu-arabext
-	{7, 8, 9, 0},       // mas
-	{392, 393, 394, 0}, // zh-Hant-u-nu-native
-	{7, 283, 60, 0},    // oc-ES-u-nu-bali
-	{7, 283, 60, 0},    // oc-ES-u-nu-thai
-	{123, 124, 127, 0}, // es-GQ
-	{80, 63, 186, 0},   // kxv-Deva-u-nu-traditio
-	{29, 8, 71, 0},     // kxv-Deva
-	{39, 83, 41, 0},    // fr-LU
-	{16, 17, 18, 0},    // ar-u-nu-arab
-	{57, 61, 59, 0},    // hu
-	{7, 8, 9, 0},       // mt
-	{39, 40, 41, 0},    // vi
-	{39, 83, 41, 0},    // bs-u-nu-lana
-	{39, 40, 41, 0},    // el-GR
-	{19, 20, 21, 0},    // ar-LB-u-nu-latn
-	{7, 8, 9, 0},       // naq-NA
-	{39, 83, 41, 0},    // bs-u-nu-cakm
-	{7, 8, 60, 0},      // bez
-	{39, 83, 41, 0},    // bs-u-nu-gong
-	{48, 49, 50, 0},    // ba-RU
-	{3, 4, 56, 3},      // en-EE
-	{7, 8, 9, 0},       // es-MX
-	{304, 305, 306, 0}, // ru
-	{29, 8, 71, 0},     // kxv-Deva-IN
-	{7, 8, 54, 0},      // sd-Deva-IN
-	{7, 8, 9, 0},       // vun
-	{7, 8, 9, 0},       // mt-MT
-	{29, 8, 71, 0},     // kok-Latn
-	{108, 109, 110, 0}, // dje
-	{3, 55, 56, 3},     // en-SE
-	{62, 63, 64, 0},    // mai-u-nu-traditio
-	{29, 8, 9, 0},      // or-IN
-	{39, 231, 41, 0},   // ku-TR
-	{7, 8, 54, 0},      // kek-GT
-	{39, 40, 41, 0},    // ln
-	{7, 8, 9, 0},       // pcm
-	{16, 17, 18, 0},    // ar-JO
-	{228, 229, 277, 0}, // nn-u-nu-orya
-	{48, 49, 50, 0},    // ba-u-nu-krai
-	{39, 83, 41, 0},    // bs-u-nu-mlym
-	{39, 40, 120, 0},   // su
-	{228, 229, 277, 0}, // nn-u-nu-lanatham
-	{372, 375, 374, 0}, // uz-Cyrl-u-nu-arabext
-	{7, 8, 54, 0},      // yi-UA
-	{7, 8, 9, 0},       // nyn-UG
-	{80, 81, 186, 0},   // sa-IN
-	{7, 8, 60, 0},      // rwk-TZ
-	{228, 229, 277, 0}, // no-u-nu-sund
-	{7, 8, 9, 0},       // fil-PH
-	{29, 30, 54, 0},    // ta-IN
-	{7, 8, 60, 0},      // luo-KE
-	{3, 4, 56, 0},      // nmg-CM
-	{7, 8, 54, 0},      // ckb-u-nu-latn
-	{86, 87, 88, 0},    // ccp-BD
-	{3, 4, 56, 3},      // en-LT
-	{123, 190, 191, 0}, // ia-001
-	{39, 83, 41, 1},    // ca
-	{195, 196, 197, 7}, // it-CH
-	{39, 40, 85, 0},    // ms-BN
-	{39, 83, 41, 0},    // bs-u-nu-lanatham
-	{183, 184, 290, 0}, // pa-Arab-u-nu-latn
-	{7, 283, 60, 0},    // oc-ES-u-nu-cham
-	{39, 40, 167, 0},   // fy-NL
-	{221, 222, 248, 0}, // uz-Arab
-	{39, 231, 120, 12}, // tr-TR
-	{7, 8, 9, 0},       // si
-	{221, 222, 248, 0}, // mzn-IR
-	{363, 364, 365, 0}, // ur-u-nu-arab
-	{7, 8, 250, 0},     // luy
-	{39, 83, 41, 0},    // ro
-	{3, 4, 6, 0},       // agq
-	{39, 83, 41, 0},    // bs-u-nu-adlm
-	{3, 4, 56, 3},      // en-CZ
-	{7, 8, 9, 0},       // ig
-	{48, 49, 50, 0},    // ba-u-nu-tibt
-	{7, 8, 9, 0},       // nd
-	{153, 154, 155, 0}, // ff-Adlm-u-nu-latn
-	{7, 283, 60, 0},    // oc-ES-u-nu-saur
-	{39, 40, 126, 0},   // es-EC
-	{7, 8, 9, 0},       // om
-	{39, 40, 41, 3},    // en-SI
-	{7, 8, 9, 0},       // vai-LR
-	{7, 8, 60, 0},      // km
-	{39, 40, 85, 0},    // nnh
-	{7, 283, 60, 0},    // oc-ES-u-nu-adlm
-	{228, 229, 277, 0}, // nn-u-nu-hanidec
-	{7, 8, 9, 0},       // haw-US
-	{7, 283, 60, 0},    // oc-ES-u-nu-shrd
-	{3, 55, 56, 3},     // en-FI
-	{205, 206, 207, 0}, // kk-KZ
-	{7, 8, 9, 0},       // nus
-	{89, 90, 91, 0},    // ce
-	{66, 160, 119, 0},  // fr-FR
-	{39, 83, 41, 0},    // bs-u-nu-hanidec
-	{29, 8, 71, 0},     // kxv-Telu-IN
-	{7, 283, 60, 0},    // oc-ES-u-nu-brah
-	{39, 40, 85, 0},    // kkj-CM
-	{7, 8, 9, 0},       // mer-KE
-	{3, 4, 5, 0},       // en-ZA
-	{29, 8, 71, 0},     // kxv-IN
-	{16, 17, 18, 0},    // ar-YE
-	{39, 83, 41, 0},    // bs-u-nu-laoo
-	{3, 4, 56, 0},      // dyo
-	{7, 8, 9, 0},       // bho-u-nu-native
-	{7, 8, 32, 0},      // xog
-	{19, 20, 21, 0},    // ar-LY
-	{80, 81, 186, 0},   // sa
-	{39, 83, 41, 0},    // bs-u-nu-olck
-	{39, 40, 120, 0},   // ms-ID
-	{39, 40, 85, 0},    // es-AR
-	{48, 49, 50, 0},    // ba-u-nu-ahom
-	{345, 236, 237, 0}, // te-u-nu-telu
-	{16, 17, 18, 0},    // ar-EG
-	{228, 229, 277, 0}, // nn-u-nu-telu
-	{7, 320, 54, 0},    // sd-Deva-u-nu-deva
-	{7, 8, 54, 0},      // sw
-	{39, 40, 85, 0},    // wo
-	{3, 55, 56, 0},     // dua-CM
-	{7, 283, 60, 0},    // oc-ES-u-nu-gujr
-	{39, 40, 41, 0},    // lld
-	{39, 40, 167, 0},   // fy
-	{228, 229, 230, 0}, // nn
-	{7, 8, 54, 0},      // mn-MN
-	{228, 229, 277, 0}, // nn-u-nu-thai
-	{392, 393, 394, 0}, // zh-Hant-HK-u-nu-native
-	{3, 4, 56, 3},      // en-UA
-	{48, 49, 50, 0},    // ba-u-nu-sunu
-	{180, 181, 182, 0}, // ha-u-nu-arabext
-	{7, 8, 9, 0},       // kde
-	{7, 8, 9, 0},       // cop-EG
-	{7, 8, 9, 0},       // yo-NG
-	{39, 40, 85, 0},    // jgo
-	{235, 236, 237, 0}, // kxv-Telu-u-nu-native
-	{39, 40, 41, 0},    // is-IS
-	{398, 399, 400, 0}, // zh-Hant-HK-u-nu-arabext
-	{232, 233, 286, 0}, // or-u-nu-traditio
-	{7, 8, 9, 0},       // so-u-nu-bali
-	{7, 8, 54, 0},      // bo
-	{39, 83, 41, 0},    // bs-u-nu-tamldec
-	{150, 151, 152, 0}, // ff-Adlm
-	{7, 8, 54, 0},      // mai
-	{349, 350, 351, 0}, // tk
-	{7, 8, 9, 0},       // dav
-	{7, 8, 60, 0},      // ksb
-	{221, 222, 248, 0}, // pa-Arab-PK
-	{48, 49, 50, 0},    // ba-u-nu-rohg
-	{66, 118, 119, 3},  // en-GE
-	{7, 8, 9, 0},       // so-u-nu-thai
-	{39, 83, 41, 0},    // bs-u-nu-lepc
-	{3, 55, 56, 6},     // gl
-	{7, 8, 9, 0},       // zu
-	{108, 109, 254, 0}, // mfe
-	{228, 229, 277, 0}, // no-u-nu-deva
-	{221, 222, 248, 0}, // ps-AF
-	{3, 4, 56, 0},      // tzm-MA
-	{7, 283, 60, 0},    // oc-ES-u-nu-cakm
-	{39, 83, 41, 0},    // bs-u-nu-sora
-	{3, 55, 85, 0},     // de-AT
-	{3, 55, 56, 0},     // sk
-	{340, 341, 342, 0}, // ta-SG-u-nu-native
-	{39, 83, 41, 0},    // bs-u-nu-shrd
-	{221, 222, 223, 0}, // ug-u-nu-native
-	{7, 8, 9, 0},       // kam-KE
-	{7, 8, 9, 0},       // so-u-nu-tibt
-	{228, 229, 277, 0}, // nn-u-nu-brah
-	{366, 367, 368, 0}, // uz
-	{108, 109, 110, 0}, // dje-NE
-	{48, 49, 50, 0},    // ba-u-nu-mathbold
-	{48, 49, 50, 0},    // ba-u-nu-mathdbl
-	{7, 8, 54, 0},      // shn-MM
-	{383, 384, 385, 0}, // yue
-	{16, 17, 18, 0},    // ar-LB
-	{7, 8, 9, 0},       // ja
-	{7, 8, 9, 0},       // gd
-	{7, 8, 9, 0},       // nus-SS
-	{33, 34, 35, 0},    // ast-ES
-	{287, 288, 289, 0}, // os
-	{29, 30, 71, 0},    // xnr-IN
-	{228, 229, 277, 0}, // nn-u-nu-kali
-	{228, 229, 277, 0}, // no-u-nu-java
-	{228, 229, 277, 0}, // no-u-nu-knda
-	{39, 40, 85, 0},    // mgh-MZ
-	{39, 40, 85, 0},    // jv-ID
-	{101, 102, 103, 0}, // cv-u-nu-arabext
-	{7, 8, 9, 0},       // doi-IN
-	{132, 159, 134, 0}, // hr
-	{36, 193, 194, 0},  // ig-u-nu-arab
-	{3, 4, 56, 3},      // en-LV
-	{3, 4, 56, 0},      // tg
-	{3, 4, 56, 0},      // prg-PL
-	{39, 83, 41, 0},    // nds
-	{80, 81, 82, 0},    // ne-NP
-	{228, 229, 277, 0}, // no-u-nu-nkoo
-	{39, 40, 41, 3},    // en-RO
-	{228, 229, 277, 0}, // no-u-nu-osma
-	{39, 40, 41, 0},    // el
-	{42, 43, 44, 0},    // az-u-nu-arab
-	{7, 283, 60, 0},    // oc-ES-u-nu-talu
-	{372, 373, 374, 0}, // uz-Cyrl-u-nu-arab
-	{228, 229, 277, 0}, // nn-u-nu-talu
-	{7, 8, 9, 0},       // fil
-	{304, 305, 306, 0}, // ru-RU
-	{3, 4, 56, 0},      // nmg
-	{39, 83, 85, 0},    // en-AT
-	{7, 8, 54, 0},      // mn
-	{139, 140, 141, 0}, // fa-IR
-	{7, 8, 60, 0},      // sbp
-	{392, 393, 394, 0}, // yue-u-nu-native
-	{7, 8, 9, 0},       // th-TH
-	{48, 49, 50, 0},    // ba-u-nu-mymrpao
-	{3, 4, 6, 0},       // shi-Latn-MA
-	{7, 8, 9, 0},       // saq
-	{3, 4, 56, 0},      // yav-CM
-	{39, 83, 41, 0},    // bs-u-nu-knda
-	{7, 283, 60, 0},    // oc-ES-u-nu-sund
-	{39, 40, 121, 0},   // es-PY
-	{7, 8, 60, 0},      // lg
-	{128, 129, 130, 4}, // et
-	{228, 229, 277, 0}, // no-u-nu-saur
-	{7, 8, 54, 0},      // sat-u-nu-traditio
-	{228, 229, 277, 0}, // no-u-nu-fullwide
-	{7, 8, 54, 0},      // sd-Deva
-	{7, 8, 9, 0},       // nyn
-	{278, 279, 280, 0}, // nqo
-	{7, 8, 54, 0},      // ta-MY
-	{29, 30, 71, 0},    // hi
-	{379, 380, 381, 0}, // vai-Latn-u-nu-traditio
-	{74, 75, 76, 0},    // bo-u-nu-traditio
-	{7, 283, 60, 0},    // oc-ES-u-nu-deva
-	{29, 8, 71, 0},     // kxv-Orya-IN
 	{29, 8, 9, 0},      // or
-	{48, 49, 50, 0},    // ba-u-nu-lana
-	{80, 81, 82, 0},    // brx-u-nu-native
-	{13, 14, 15, 0},    // ar
-	{7, 8, 9, 0},       // kn-IN
-	{7, 8, 9, 0},       // zu-ZA
-	{39, 83, 41, 0},    // bs-u-nu-vaii
-	{48, 49, 50, 0},    // ba-u-nu-cham
-	{7, 8, 54, 0},      // kek
-	{7, 8, 9, 0},       // vai-Latn-LR
-	{39, 40, 85, 0},    // yrl-CO
-	{39, 83, 41, 0},    // bs-u-nu-talu
-	{183, 184, 185, 0}, // he
-	{48, 49, 50, 0},    // ba-u-nu-mymrtlng
-	{183, 361, 362, 0}, // ur
-	{39, 40, 41, 0},    // sr-RS
-	{29, 30, 71, 0},    // hi-Latn
-	{108, 109, 110, 0}, // khq-ML
-	{3, 4, 56, 0},      // ksf-CM
-	{228, 229, 277, 0}, // no-u-nu-talu
-	{228, 229, 277, 0}, // nn-u-nu-guru
-	{39, 231, 41, 0},   // ku
-	{39, 83, 41, 0},    // hsb
-	{228, 229, 277, 0}, // nn-u-nu-saur
-	{7, 8, 9, 0},       // ebu
-	{294, 295, 296, 0}, // pa-u-nu-native
-	{7, 8, 9, 0},       // cop
-	{228, 229, 277, 0}, // nn-u-nu-osma
-	{228, 229, 277, 0}, // no-u-nu-tamldec
-	{7, 8, 54, 0},      // sd-u-nu-latn
-	{3, 4, 56, 0},      // prg
-	{225, 226, 281, 0}, // sd-u-nu-deva
-	{16, 17, 18, 0},    // ar-PS
-	{358, 4, 359, 0},   // tok-001
-	{228, 229, 230, 0}, // se-FI
-	{255, 256, 257, 0}, // ml-u-nu-native
-	{48, 49, 50, 0},    // ba-u-nu-lanatham
-	{330, 331, 332, 0}, // so-SO
-	{39, 83, 41, 0},    // bs-u-nu-saur
-	{221, 222, 223, 0}, // ks-IN
-	{143, 144, 149, 0}, // fa-u-nu-latn
 	{16, 17, 18, 0},    // ar-OM
-	{7, 8, 9, 0},       // so-u-nu-kali
-	{39, 40, 41, 0},    // ln-CD
-	{211, 212, 213, 0}, // km-u-nu-native
-	{3, 55, 56, 0},     // cs-CZ
-	{39, 40, 120, 0},   // id-ID
-	{7, 8, 9, 0},       // kde-TZ
-	{177, 178, 179, 0}, // gu-u-nu-gujr
-	{7, 8, 60, 0},      // luo
-	{7, 8, 9, 0},       // so-u-nu-lanatham
-	{29, 8, 71, 0},     // kxv
-	{228, 229, 277, 0}, // nn-u-nu-tamldec
-	{366, 367, 368, 0}, // uz-UZ
-	{211, 212, 213, 0}, // km-u-nu-traditio
-	{228, 229, 277, 0}, // no-u-nu-hanidec
-	{51, 284, 285, 0},  // oc-ES-u-nu-arabext
-	{39, 40, 85, 0},    // kkj
-	{7, 8, 9, 0},       // si-LK
-	{7, 8, 54, 0},      // mg-MG
-	{39, 83, 41, 3},    // en-DE
-	{29, 8, 71, 0},     // kok-Latn-IN
-	{39, 40, 41, 0},    // sr
-	{29, 8, 71, 0},     // kok-IN
-	{183, 361, 362, 0}, // ur-PK
-	{48, 49, 50, 0},    // ba-u-nu-knda
-	{228, 229, 277, 0}, // nn-u-nu-mymr
-	{29, 30, 71, 0},    // sa-u-nu-latn
-	{132, 159, 134, 0}, // fo-FO
-	{48, 49, 50, 0},    // ba-u-nu-saur
-	{7, 8, 54, 0},      // es-PE
-	{7, 283, 60, 0},    // oc-ES-u-nu-mymr
-	{48, 49, 50, 0},    // ba-u-nu-khmr
-	{77, 161, 79, 0},   // und-u-nu-arab
-	{307, 308, 309, 0}, // ru-UA
-	{7, 8, 9, 0},       // ko
-	{0, 1, 2, 0},       // ady-RU
-	{39, 83, 41, 0},    // bs-u-nu-deva
-	{95, 96, 97, 0},    // cv
-	{39, 40, 249, 0},   // seh
-	{104, 105, 106, 0}, // de-CH
-	{245, 246, 247, 0}, // lo-u-nu-traditio
-	{7, 8, 9, 0},       // so-u-nu-mong
-	{39, 83, 41, 0},    // da
-	{3, 4, 5, 0},       // af-ZA
-	{324, 325, 326, 0}, // sl
-	{108, 109, 110, 0}, // ses-ML
-	{221, 222, 223, 0}, // ug-u-nu-arabext
-	{123, 190, 125, 7}, // it-IT
-	{379, 380, 381, 0}, // vai-Latn-u-nu-native
-	{7, 8, 9, 0},       // kln-KE
-	{7, 8, 9, 0},       // so-u-nu-tamldec
-	{48, 49, 50, 0},    // ba-u-nu-osma
-	{3, 4, 56, 0},      // tg-TJ
-	{62, 63, 64, 0},    // raj
-	{7, 8, 60, 0},      // rwk
-	{232, 233, 234, 0}, // kxv-Orya-u-nu-traditio
-	{7, 8, 9, 0},       // ti-ET
-	{39, 40, 41, 0},    // vi-VN
-	{29, 30, 54, 0},    // ta
-	{228, 229, 277, 0}, // no-u-nu-telu
-	{48, 49, 50, 0},    // ba-u-nu-newa
-	{7, 8, 9, 0},       // haw
-	{39, 40, 85, 0},    // scn
-	{29, 8, 71, 0},     // te-IN
-	{386, 387, 388, 0}, // yue-Hans
-	{7, 8, 9, 0},       // nd-ZW
-	{228, 229, 277, 0}, // nn-u-nu-lepc
-	{7, 8, 9, 0},       // teo
-	{3, 4, 56, 0},      // szl
-	{108, 109, 110, 0}, // twq
-	{228, 229, 277, 0}, // no-u-nu-lanatham
-	{39, 40, 120, 0},   // id
-	{7, 8, 9, 0},       // gd-GB
-	{228, 229, 277, 0}, // nn-u-nu-limb
-	{7, 8, 9, 0},       // kln
-	{228, 229, 277, 0}, // nn-u-nu-vaii
-	{310, 311, 312, 0}, // sah-RU
-	{7, 8, 9, 0},       // ak
-	{57, 58, 59, 0},    // be
-	{48, 49, 50, 0},    // ba-u-nu-kawi
-	{39, 83, 41, 0},    // bs-u-nu-thai
-	{168, 169, 170, 0}, // ga
-	{39, 40, 85, 0},    // pt
-	{108, 109, 360, 0}, // tyv-RU
-	{228, 229, 277, 0}, // nn-u-nu-lana
-	{39, 83, 41, 0},    // dsb-DE
-	{39, 83, 41, 0},    // mk
-	{39, 40, 249, 0},   // seh-MZ
-	{92, 93, 94, 0},    // ckb-IQ
-	{7, 8, 32, 0},      // asa-TZ
-	{274, 275, 276, 0}, // no-u-nu-arabext
-	{402, 403, 404, 0}, // zh-u-nu-native
-	{29, 30, 71, 0},    // hi-IN
-	{7, 8, 9, 0},       // naq
-	{48, 49, 50, 0},    // ba
-	{48, 49, 50, 0},    // ba-u-nu-tirh
-	{221, 222, 248, 0}, // mzn
-	{39, 40, 85, 0},    // yrl-VE
-	{48, 49, 50, 0},    // ba-u-nu-talu
-	{57, 61, 59, 0},    // hu-HU
-	{39, 40, 41, 0},    // sc
-	{19, 20, 21, 0},    // ar-DZ
-	{29, 30, 71, 0},    // pa-IN
-	{228, 229, 230, 0}, // ksh-DE
-	{7, 8, 54, 0},      // mi
-	{228, 229, 230, 0}, // se-NO
-	{316, 317, 318, 0}, // sd-PK
-	{7, 8, 9, 0},       // jmc-TZ
-	{180, 319, 182, 0}, // sd-Deva-u-nu-arabext
-	{7, 8, 9, 0},       // st
-	{162, 163, 241, 0}, // wae-CH
-	{7, 8, 9, 0},       // so-u-nu-lana
+	{7, 8, 9, 0},       // bm-ML
+	{229, 230, 277, 0}, // nn-u-nu-mlym
+	{39, 87, 41, 0},    // bs-u-nu-adlm
+	{398, 399, 400, 0}, // zh-PH-u-nu-arabext
+	{80, 81, 82, 0},    // bo-u-nu-traditio
+	{39, 40, 124, 0},   // en-ID
+	{7, 8, 9, 0},       // cop
+	{45, 46, 47, 0},    // ps
+	{29, 30, 77, 0},    // hi-IN
+	{26, 75, 76, 0},    // bn
 	{39, 40, 41, 0},    // is
-	{39, 83, 41, 0},    // bs-u-nu-kali
-	{29, 8, 9, 0},      // mr-u-nu-latn
-	{228, 229, 277, 0}, // no-u-nu-mymrshan
-	{16, 17, 18, 0},    // ar-SO
-	{386, 387, 388, 0}, // yue-Hans-CN
-	{7, 8, 9, 0},       // bem-ZM
-	{395, 396, 397, 0}, // zh-Hant-u-nu-arab
-	{345, 236, 237, 0}, // te-u-nu-native
-	{62, 63, 65, 0},    // doi-u-nu-traditio
-	{39, 40, 249, 0},   // lu
-	{39, 83, 41, 0},    // lb-LU
-	{162, 163, 241, 0}, // lmo
-	{143, 144, 145, 0}, // fa-AF-u-nu-latn
-	{346, 347, 348, 0}, // th-u-nu-native
-	{7, 8, 32, 0},      // ha-u-nu-arab
-	{39, 40, 120, 0},   // en-ID
-	{232, 233, 286, 0}, // or-u-nu-native
-	{7, 8, 9, 0},       // so-u-nu-cham
-	{345, 236, 237, 0}, // te-u-nu-traditio
-	{242, 243, 244, 0}, // lo-LA
-	{39, 40, 41, 0},    // az-Cyrl-AZ
-	{7, 8, 9, 0},       // tn-ZA
-	{29, 8, 71, 0},     // kxv-Telu
-	{228, 229, 277, 0}, // nn-u-nu-fullwide
-	{62, 63, 64, 0},    // bgc
-	{48, 49, 50, 0},    // ba-u-nu-laoo
-	{48, 49, 50, 0},    // ba-u-nu-diak
-	{3, 4, 56, 0},      // ksf
-	{228, 229, 277, 0}, // nn-u-nu-mlym
-	{0, 1, 2, 0},       // ady
-	{108, 109, 254, 0}, // mfe-MU
-	{177, 178, 179, 0}, // gu-u-nu-native
-	{221, 222, 248, 0}, // und-u-nu-arabext
-	{29, 8, 71, 0},     // kxv-Orya
-	{177, 178, 179, 0}, // gu-u-nu-traditio
-	{66, 118, 303, 0},  // rm-CH
-	{7, 8, 60, 0},      // bez-TZ
-	{29, 30, 31, 0},    // brx-IN
-	{321, 322, 323, 0}, // sd-u-nu-arabext
-	{16, 17, 18, 0},    // ar-SY
-	{45, 46, 47, 0},    // az-u-nu-arabext
-	{228, 229, 277, 0}, // nn-u-nu-deva
-	{10, 11, 12, 0},    // am-ET
-	{3, 55, 56, 0},     // br-FR
-	{66, 118, 122, 0},  // vec
-	{16, 17, 18, 0},    // ar-u-nu-native
-	{57, 61, 59, 11},   // pt-PT
-	{150, 151, 152, 0}, // ff-Adlm-GN
-	{39, 40, 41, 0},    // pms-IT
-	{39, 40, 41, 0},    // az-AZ
-	{128, 129, 130, 4}, // et-EE
-	{7, 8, 9, 0},       // guz
-	{86, 87, 88, 0},    // ccp
-	{7, 283, 60, 0},    // oc-ES-u-nu-olck
-	{7, 8, 9, 0},       // ig-NG
-	{340, 341, 342, 0}, // ta-MY-u-nu-native
-	{77, 161, 79, 0},   // oc-ES-u-nu-arab
-	{7, 283, 60, 0},    // oc-ES-u-nu-fullwide
-	{3, 4, 6, 0},       // agq-CM
-	{7, 8, 54, 0},      // ta-SG
-	{39, 40, 126, 0},   // sg-CF
-	{7, 8, 9, 0},       // en-GB
-	{39, 40, 85, 0},    // fur-IT
-	{115, 116, 117, 0}, // ee-GH
-	{48, 49, 50, 0},    // ba-u-nu-brah
-	{80, 81, 186, 0},   // hi-u-nu-traditio
-	{39, 40, 41, 0},    // bs-Cyrl
-	{39, 40, 85, 0},    // rw-RW
-	{16, 17, 18, 0},    // ar-ER
-	{162, 163, 241, 0}, // wae
-	{7, 8, 9, 0},       // jmc
-	{39, 40, 41, 0},    // sc-IT
-	{3, 4, 56, 9},      // pt-AO
-	{7, 8, 9, 0},       // bho-u-nu-traditio
-	{7, 8, 9, 0},       // gv
-	{228, 229, 277, 0}, // nn-u-nu-mymrshan
-	{221, 222, 223, 0}, // ur-u-nu-native
-	{7, 8, 9, 0},       // es-DO
-	{36, 217, 38, 0},   // ko-u-nu-arab
-	{39, 40, 41, 0},    // bs-Cyrl-BA
-	{228, 229, 277, 0}, // no-u-nu-beng
-	{7, 8, 9, 0},       // so-u-nu-lepc
-	{48, 49, 50, 0},    // ba-u-nu-modi
-	{7, 8, 9, 0},       // st-ZA
-	{7, 283, 60, 0},    // oc-ES-u-nu-kali
-	{3, 55, 56, 0},     // bua
-	{228, 229, 277, 0}, // nn-u-nu-knda
-	{228, 229, 277, 0}, // no-u-nu-vaii
-	{3, 4, 56, 0},      // yav
-	{7, 8, 9, 0},       // rof-TZ
-	{3, 4, 6, 0},       // shi-Latn
-	{16, 17, 18, 0},    // ar-IL
-	{156, 157, 158, 0}, // fi
-	{48, 49, 50, 0},    // ba-u-nu-onao
-	{7, 283, 60, 0},    // oc-ES-u-nu-vaii
-	{7, 8, 9, 0},       // so-u-nu-mymr
-	{3, 55, 56, 0},     // br
-	{324, 325, 326, 0}, // sl-SI
-	{57, 61, 59, 0},    // bg
-	{228, 229, 277, 0}, // no-u-nu-kali
-	{228, 229, 277, 0}, // no-u-nu-lana
-	{376, 377, 378, 0}, // uz-u-nu-arabext
-	{39, 40, 85, 0},    // jgo-CM
-	{39, 40, 41, 0},    // pms
-	{7, 8, 9, 0},       // so-u-nu-knda
-	{211, 212, 213, 0}, // km-u-nu-khmr
-	{104, 105, 106, 3}, // en-CH
-	{7, 8, 54, 0},      // sat-u-nu-latn
-	{66, 118, 122, 0},  // vec-IT
-	{7, 8, 9, 0},       // so-u-nu-sund
-	{66, 118, 122, 0},  // eo-001
-	{48, 49, 50, 0},    // ba-u-nu-mong
-	{7, 283, 60, 0},    // oc-ES-u-nu-khmr
-	{271, 272, 273, 0}, // nn-u-nu-arab
-	{228, 229, 277, 0}, // nn-u-nu-nkoo
-	{7, 8, 9, 0},       // kw
-	{7, 8, 9, 0},       // ki
-	{7, 8, 54, 0},      // quc
-	{7, 8, 9, 0},       // ug-CN
-	{123, 190, 191, 0}, // ia
-	{228, 229, 277, 0}, // no-u-nu-takr
-	{228, 229, 277, 0}, // no-u-nu-laoo
-	{16, 17, 18, 0},    // ar-u-nu-traditio
-	{48, 49, 50, 0},    // ba-u-nu-java
-	{358, 4, 359, 0},   // tok
-	{48, 49, 50, 0},    // ba-u-nu-wara
-	{39, 40, 41, 0},    // vmw
-	{62, 63, 64, 0},    // raj-IN
-	{7, 283, 60, 0},    // oc-ES-u-nu-mong
+	{39, 40, 41, 0},    // bs-BA
+	{39, 87, 41, 0},    // bs-u-nu-cakm
+	{39, 87, 41, 0},    // bs-u-nu-saur
+	{54, 55, 56, 0},    // ba-u-nu-tamldec
+	{229, 230, 277, 0}, // nn-u-nu-talu
+	{165, 166, 167, 0}, // fr-CH
+	{349, 350, 351, 0}, // tk-TM
+	{229, 230, 277, 0}, // no-u-nu-olck
+	{294, 295, 296, 0}, // pa-u-nu-native
+	{229, 230, 277, 0}, // nn-u-nu-kali
+	{127, 128, 131, 0}, // es-GQ
+	{7, 8, 9, 0},       // so-u-nu-bali
+	{7, 8, 60, 0},      // und
+	{54, 55, 56, 0},    // ba-u-nu-ahom
+	{7, 8, 60, 0},      // sd-Deva
+	{54, 55, 56, 0},    // ba-RU
+	{278, 279, 280, 0}, // nqo-GN
+	{39, 87, 41, 0},    // bs-u-nu-khmr
+	{7, 8, 60, 0},      // mai
+	{39, 87, 41, 0},    // bs-u-nu-tamldec
+	{39, 87, 41, 0},    // da-DK
+	{229, 230, 231, 0}, // sv-SE
+	{16, 17, 18, 0},    // ar-SA
+	{229, 230, 277, 0}, // nn-u-nu-mtei
+	{7, 8, 9, 0},       // vai
+	{39, 40, 41, 0},    // el-GR
+	{389, 390, 391, 0}, // yue-Hans-u-nu-native
+	{383, 384, 385, 0}, // zh-PA
+	{7, 8, 9, 0},       // vai-LR
+	{119, 120, 121, 0}, // ee
+	{3, 61, 62, 0},     // br
+	{7, 8, 66, 0},      // rwk-TZ
+	{39, 87, 41, 0},    // bs-u-nu-mlym
+	{154, 155, 156, 0}, // ff-Adlm-GN
+	{16, 17, 18, 0},    // ar-JO
+	{229, 230, 277, 0}, // nn-u-nu-lanatham
+	{392, 393, 394, 0}, // zh-HK-u-nu-native
 	{369, 370, 371, 0}, // uz-Cyrl
-	{108, 109, 110, 0}, // khq
-	{316, 317, 318, 0}, // sd
-	{16, 17, 18, 0},    // ar-KW
-	{228, 229, 277, 0}, // nn-u-nu-laoo
-	{39, 83, 41, 0},    // bs-u-nu-nkoo
-	{39, 83, 41, 0},    // bs-u-nu-takr
-	{274, 275, 336, 0}, // sv-u-nu-arabext
-	{3, 55, 56, 6},     // gl-ES
-	{132, 133, 134, 5}, // eu-ES
-	{39, 40, 41, 0},    // az
-	{7, 8, 250, 0},     // luy-KE
-	{39, 83, 41, 0},    // bs-u-nu-telu
-	{51, 52, 333, 0},   // so-u-nu-arabext
-	{198, 199, 200, 0}, // ka
-	{235, 236, 237, 0}, // kxv-Telu-u-nu-traditio
-	{39, 83, 126, 0},   // kl-GL
-	{39, 83, 41, 0},    // de
-	{7, 283, 60, 0},    // oc-ES-u-nu-takr
-	{48, 49, 50, 0},    // ba-u-nu-orya
-	{48, 49, 50, 0},    // ba-u-nu-mtei
-	{89, 90, 91, 0},    // ce-RU
-	{39, 40, 126, 0},   // es-CL
-	{62, 63, 65, 0},    // bho
-	{29, 8, 31, 0},     // ne-u-nu-latn
-	{57, 61, 192, 0},   // ie-EE
-	{92, 93, 94, 0},    // ckb
-	{218, 219, 220, 0}, // kok-u-nu-deva
-	{228, 229, 277, 0}, // nn-u-nu-sora
+	{265, 266, 267, 0}, // my-MM
+	{0, 1, 2, 0},       // ady
+	{39, 40, 41, 3},    // en-BE
+	{7, 8, 32, 0},      // xog-UG
+	{54, 55, 56, 0},    // ba-u-nu-mtei
+	{112, 113, 382, 0}, // xh
+	{42, 43, 44, 0},    // oc-ES-u-nu-arab
+	{383, 384, 385, 0}, // zh-GF
+	{229, 230, 277, 0}, // nn-u-nu-khmr
+	{63, 67, 65, 0},    // hu
+	{229, 230, 277, 0}, // no-u-nu-guru
+	{313, 314, 315, 0}, // sat
+	{54, 55, 56, 0},    // ba-u-nu-sind
+	{54, 55, 56, 0},    // ba-u-nu-wara
+	{7, 283, 66, 0},    // oc-ES-u-nu-rohg
+	{72, 164, 123, 0},  // fr
+	{7, 8, 9, 0},       // ig
+	{54, 55, 56, 0},    // ba-u-nu-outlined
+	{3, 4, 62, 0},      // ff-SN
+	{112, 113, 254, 0}, // mfe-MU
+	{39, 40, 89, 0},    // kkj-CM
+	{54, 55, 56, 0},    // ba-u-nu-mymrepka
+	{229, 230, 277, 0}, // no-u-nu-java
+	{143, 144, 145, 0}, // fa
+	{7, 8, 9, 0},       // cgg
+	{54, 55, 56, 0},    // ba-u-nu-tibt
+	{29, 8, 9, 0},      // ml
+	{63, 64, 65, 0},    // be
+	{68, 69, 70, 0},    // bgc-IN
+	{392, 393, 394, 0}, // zh-MO-u-nu-native
+	{383, 384, 385, 0}, // yue-HK
+	{72, 122, 303, 0},  // rm-CH
+	{7, 8, 9, 0},       // mer
+	{217, 218, 219, 0}, // kn-u-nu-traditio
+	{229, 230, 277, 0}, // no-u-nu-thai
+	{68, 69, 70, 0},    // raj-IN
+	{54, 55, 56, 0},    // ba-u-nu-nagm
+	{7, 283, 66, 0},    // oc-ES-u-nu-vaii
+	{143, 144, 146, 0}, // fa-AF
+	{7, 8, 9, 0},       // kde
+	{229, 230, 231, 0}, // se
+	{39, 40, 124, 0},   // su-ID
+	{39, 87, 41, 0},    // hsb-DE
+	{255, 256, 257, 0}, // ml-u-nu-traditio
+	{7, 8, 9, 0},       // gd
+	{39, 40, 89, 0},    // wo
+	{84, 85, 86, 0},    // ne-NP
+	{7, 283, 66, 0},    // oc-ES-u-nu-mong
+	{7, 8, 9, 0},       // ug
+	{214, 215, 216, 0}, // km-u-nu-traditio
+	{19, 20, 21, 0},    // ar-LB-u-nu-latn
+	{63, 67, 65, 0},    // bg-BG
+	{42, 43, 168, 0},   // fr-CH-u-nu-arab
+	{7, 8, 66, 0},      // luo-KE
+	{363, 364, 365, 0}, // ur-u-nu-arab
+	{29, 118, 77, 0},   // dz-u-nu-latn
+	{3, 61, 89, 0},     // de-AT
+	{39, 87, 41, 0},    // bs-u-nu-gong
+	{383, 384, 385, 0}, // zh-Hant-HK
+	{84, 85, 189, 0},   // xnr-u-nu-native
+	{229, 230, 277, 0}, // nn-u-nu-mymrshan
+	{369, 370, 371, 0}, // uz-CN
+	{3, 4, 6, 0},       // kab
+	{54, 55, 56, 0},    // ba-u-nu-limb
+	{7, 8, 60, 0},      // kek
+	{7, 283, 66, 0},    // oc-ES-u-nu-telu
+	{229, 230, 277, 0}, // no-u-nu-bali
+	{39, 40, 89, 0},    // es-UY
+	{7, 8, 250, 0},     // luy
+	{3, 4, 62, 0},      // tzm-MA
+	{165, 166, 242, 0}, // wae-CH
+	{340, 341, 342, 0}, // ta-MY-u-nu-tamldec
+	{229, 230, 231, 0}, // se-FI
+	{229, 230, 277, 0}, // no-u-nu-orya
+	{392, 393, 394, 0}, // zh-SR-u-nu-native
+	{84, 69, 189, 0},   // kxv-Deva-u-nu-traditio
+	{96, 97, 98, 0},    // ckb-IQ
+	{398, 399, 400, 0}, // zh-SR-u-nu-arabext
+	{16, 17, 18, 0},    // ar-YE
+	{7, 8, 9, 0},       // haw
+	{395, 396, 397, 0}, // zh-BN-u-nu-arab
+	{229, 230, 277, 0}, // nn-u-nu-saur
+	{7, 283, 66, 0},    // oc-ES-u-nu-takr
+	{29, 30, 77, 0},    // gu-IN
+	{186, 361, 362, 0}, // ur
+	{7, 8, 9, 0},       // kw
+	{383, 384, 385, 0}, // zh-PH
+	{45, 46, 47, 0},    // az-RU-u-nu-arabext
+	{39, 87, 130, 0},   // kl
+	{3, 4, 62, 8},      // kea-CV
+	{84, 85, 86, 0},    // brx-u-nu-traditio
+	{115, 116, 117, 0}, // dz
+	{39, 87, 41, 0},    // bs-u-nu-telu
+	{7, 8, 9, 0},       // bem
+	{246, 247, 248, 0}, // lo-u-nu-laoo
+	{221, 222, 223, 0}, // kok-u-nu-traditio
+	{29, 8, 77, 0},     // kxv-Deva
+	{39, 40, 89, 0},    // yrl-CO
+	{39, 40, 41, 0},    // sr
+	{383, 384, 385, 0}, // zh-VN
+	{10, 11, 12, 0},    // am-ET
+	{16, 17, 18, 0},    // ar-SY
+	{39, 87, 41, 0},    // fr-MA
+	{39, 87, 41, 2},    // de-LU
+	{3, 61, 62, 0},     // bua-RU
+	{39, 40, 41, 3},    // en-IT
+	{42, 43, 44, 0},    // und-u-nu-arab
+	{39, 87, 41, 0},    // bs-u-nu-beng
+	{16, 17, 18, 0},    // ar-QA
 	{3, 4, 6, 0},       // shi
-	{39, 40, 85, 0},    // kgp
+	{16, 17, 18, 0},    // ar-u-nu-native
+	{16, 17, 18, 0},    // ar-TD
+	{383, 384, 385, 0}, // zh-AU
+	{251, 252, 253, 0}, // lv-LV
+	{29, 30, 77, 0},    // hi-Latn
+	{42, 174, 44, 0},   // gd-u-nu-arab
+	{392, 393, 394, 0}, // zh-US-u-nu-native
+	{398, 399, 400, 0}, // zh-US-u-nu-arabext
+	{7, 8, 9, 0},       // ebu
+	{7, 8, 9, 0},       // sn
+	{7, 8, 9, 0},       // jmc-TZ
+	{45, 46, 47, 0},    // und-u-nu-arabext
+	{383, 384, 385, 0}, // zh-Hant
+	{16, 17, 18, 0},    // ar-PS
+	{39, 40, 89, 0},    // rw-RW
+	{29, 30, 77, 0},    // sa-u-nu-latn
+	{36, 220, 38, 0},   // ko-u-nu-arab
+	{7, 283, 66, 0},    // oc-ES-u-nu-mymr
+	{39, 40, 41, 0},    // az-Cyrl
+	{39, 40, 125, 3},   // en-NL
+	{29, 30, 31, 0},    // brx
+	{217, 218, 219, 0}, // kn-u-nu-native
+	{392, 393, 394, 0}, // zh-ID-u-nu-native
+	{39, 40, 125, 0},   // nl
+	{7, 8, 9, 0},       // ceb-PH
+	{39, 40, 124, 0},   // mua
+	{112, 113, 114, 0}, // dje-NE
+	{39, 40, 41, 0},    // lij-IT
+	{229, 230, 231, 0}, // lt-LT
+	{33, 34, 35, 0},    // ast-ES
+	{7, 8, 9, 0},       // bho-u-nu-latn
+	{39, 40, 89, 0},    // yrl
+	{39, 40, 41, 0},    // is-IS
+	{7, 8, 60, 0},      // ks-Deva
+	{29, 30, 60, 0},    // ta
+	{7, 8, 66, 0},      // bez
+	{115, 116, 117, 0}, // dz-BT
+	{261, 262, 264, 0}, // ms-ID-u-nu-arabext
+	{7, 8, 9, 0},       // so-u-nu-knda
+	{7, 8, 60, 0},      // mn-MN
+	{340, 341, 342, 0}, // ta-SG-u-nu-native
+	{13, 14, 15, 0},    // ar
+	{54, 55, 56, 0},    // ba-u-nu-tirh
+	{112, 113, 114, 0}, // khq-ML
+	{3, 282, 6, 0},     // oc-FR
+	{233, 234, 286, 0}, // or-u-nu-traditio
+	{7, 283, 66, 0},    // oc-ES-u-nu-khmr
+	{29, 8, 77, 0},     // te-IN
+	{54, 55, 56, 0},    // ba-u-nu-deva
+	{7, 8, 9, 0},       // vai-Latn-LR
+	{324, 325, 326, 0}, // sl
+	{383, 384, 385, 0}, // zh-MO
+	{3, 61, 62, 0},     // fr-CA
+	{39, 40, 41, 0},    // lld-IT
+	{132, 133, 134, 4}, // et-EE
+	{29, 8, 9, 0},      // mr-u-nu-latn
+	{39, 40, 41, 0},    // sr-RS
+	{3, 61, 62, 3},     // en-SE
+	{7, 8, 60, 0},      // yi
+	{54, 55, 56, 0},    // ba-u-nu-sund
+	{3, 4, 62, 3},      // en-LT
+	{7, 283, 66, 0},    // oc-ES-u-nu-mymrshan
+	{143, 144, 145, 0}, // fa-IR
+	{7, 8, 9, 0},       // guz
+	{383, 384, 385, 0}, // zh-HK
+	{29, 8, 77, 0},     // kxv-Orya
+	{398, 399, 400, 0}, // zh-TH-u-nu-arabext
+	{229, 230, 277, 0}, // nn-u-nu-lana
+	{7, 8, 9, 0},       // tn-ZA
+	{7, 8, 9, 0},       // doi
+	{54, 55, 56, 0},    // ba-u-nu-sinh
+	{3, 4, 62, 0},      // tg-TJ
+	{26, 75, 76, 0},    // bn-BD
+	{327, 328, 329, 0}, // smn
+	{7, 8, 60, 0},      // nso
+	{26, 75, 78, 0},    // bn-IN-u-nu-beng
+	{229, 230, 277, 0}, // no-u-nu-brah
+	{42, 43, 44, 0},    // pa-PK-u-nu-arab
+	{313, 314, 315, 0}, // sat-IN
+	{54, 55, 56, 0},    // ba-u-nu-osma
+	{39, 87, 41, 0},    // bs-u-nu-bali
+	{7, 8, 9, 0},       // kde-TZ
+	{355, 356, 357, 0}, // to
+	{45, 46, 47, 0},    // mzn
+	{45, 46, 224, 0},   // ur-u-nu-traditio
+	{45, 46, 47, 0},    // pa-PK-u-nu-traditio
+	{39, 40, 41, 3},    // en-RO
+	{7, 283, 66, 0},    // oc-ES-u-nu-gong
+	{3, 4, 62, 3},      // en-LV
+	{398, 399, 400, 0}, // zh-Hant-u-nu-arabext
+	{7, 8, 9, 0},       // bho-u-nu-traditio
+	{7, 8, 60, 0},      // en-MV
+	{7, 8, 60, 0},      // mai-IN
+	{7, 8, 60, 0},      // sw-TZ
+	{383, 384, 385, 0}, // zh-TW
+	{3, 61, 62, 0},     // tt-RU
+	{16, 17, 18, 0},    // ar-BH
+	{7, 283, 66, 0},    // oc-ES-u-nu-tibt
+	{7, 8, 60, 0},      // quc
+	{180, 181, 182, 0}, // gu-u-nu-native
+	{3, 61, 62, 6},     // gl
+	{39, 40, 89, 0},    // jv-ID
+	{7, 8, 9, 0},       // mas
+	{7, 8, 60, 0},      // bal-Latn-PK
+	{7, 8, 9, 0},       // so-u-nu-vaii
+	{7, 8, 60, 0},      // mi-NZ
+	{54, 55, 56, 0},    // ba-u-nu-mymrtlng
+	{39, 40, 41, 0},    // pms-IT
+	{39, 87, 249, 0},   // rn-BI
+	{7, 8, 60, 0},      // yi-UA
+	{395, 396, 397, 0}, // zh-ID-u-nu-arab
+	{54, 55, 56, 0},    // ba-u-nu-tnsa
+	{7, 283, 66, 0},    // oc-ES-u-nu-deva
+	{7, 8, 9, 0},       // th
+	{330, 331, 332, 0}, // so-SO
+	{7, 8, 60, 0},      // mni-u-nu-native
+	{7, 8, 9, 0},       // om-ET
+	{39, 40, 89, 0},    // pt
+	{7, 8, 9, 0},       // ti
+	{54, 55, 56, 0},    // ba-u-nu-gara
+	{177, 178, 179, 0}, // gsw-CH
+	{7, 283, 66, 0},    // oc-ES-u-nu-bali
+	{7, 169, 60, 0},    // qu
+	{39, 40, 249, 0},   // seh
+	{39, 87, 41, 0},    // bs-u-nu-fullwide
+	{54, 55, 56, 0},    // ba-u-nu-mathdbl
+	{3, 4, 62, 0},      // prg
+	{7, 283, 66, 0},    // oc-ES-u-nu-laoo
+	{7, 283, 66, 0},    // oc-ES-u-nu-cakm
+	{316, 317, 318, 0}, // sd
+	{7, 8, 9, 0},       // naq-NA
+	{268, 269, 270, 0}, // my-u-nu-latn
+	{229, 230, 277, 0}, // no-u-nu-gujr
+	{127, 128, 129, 0}, // es-ES
+	{294, 295, 296, 0}, // pa-u-nu-traditio
+	{42, 43, 44, 0},    // az-RU-u-nu-arab
+	{39, 87, 41, 0},    // bs-u-nu-sund
+	{127, 193, 129, 7}, // it-IT
+	{39, 87, 41, 0},    // mk
+	{304, 305, 306, 0}, // ru
+	{7, 8, 9, 0},       // zu
+	{7, 283, 66, 0},    // oc-ES-u-nu-osma
+	{39, 87, 41, 0},    // dsb
+	{229, 230, 277, 0}, // no-u-nu-sund
+	{29, 30, 77, 0},    // bn-IN
+	{29, 8, 77, 0},     // kxv
+	{39, 40, 130, 0},   // es-VE
+	{395, 396, 397, 0}, // zh-PF-u-nu-arab
+	{297, 298, 299, 0}, // uz-AF-u-nu-latn
+	{80, 81, 82, 0},    // bo-u-nu-native
+	{57, 88, 59, 0},    // ckb-u-nu-arabext
+	{90, 91, 92, 0},    // ccp-BD
+	{7, 8, 9, 0},       // gv-IM
+	{229, 230, 231, 0}, // nn-NO
+	{379, 380, 381, 0}, // vai-Latn-u-nu-native
+	{39, 40, 89, 0},    // sw-CD
+	{383, 384, 385, 0}, // zh-TH
+	{310, 311, 312, 0}, // sah
+	{80, 81, 82, 0},    // bo-u-nu-tibt
+	{229, 230, 277, 0}, // no-u-nu-vaii
+	{39, 87, 89, 0},    // en-AT
+	{7, 8, 9, 0},       // zu-ZA
+	{3, 61, 62, 3},     // en-NO
+	{16, 17, 18, 0},    // ar-SD
+	{3, 4, 62, 3},      // en-HU
+	{389, 390, 391, 0}, // yue-CN-u-nu-native
+	{7, 8, 9, 0},       // tn
+	{29, 30, 79, 0},    // ccp-u-nu-latn
+	{54, 55, 56, 0},    // ba-u-nu-java
+	{39, 232, 124, 12}, // tr
+	{39, 40, 124, 0},   // su
+	{39, 40, 89, 0},    // es-AR
+	{395, 396, 397, 0}, // zh-TH-u-nu-arab
+	{7, 8, 60, 0},      // bal-Latn
+	{274, 275, 276, 0}, // nn-u-nu-arabext
+	{7, 8, 9, 0},       // ak
+	{39, 40, 89, 0},    // yrl-BR
+	{29, 30, 77, 0},    // xnr-IN
+	{229, 230, 231, 0}, // se-NO
+	{7, 8, 9, 0},       // gv
+	{57, 284, 285, 0},  // oc-ES-u-nu-arabext
+	{7, 8, 60, 0},      // mn
+	{229, 230, 231, 0}, // sv
+	{7, 8, 9, 0},       // ko-KR
+	{7, 8, 60, 0},      // mi
+	{7, 283, 66, 0},    // oc-ES-u-nu-knda
+	{84, 69, 71, 0},    // mr
+	{229, 230, 231, 0}, // ksh
+	{54, 55, 56, 0},    // ba-u-nu-gujr
+	{39, 87, 41, 0},    // bs-u-nu-sora
+	{42, 43, 401, 0},   // zh-u-nu-arab
+	{398, 399, 400, 0}, // zh-ID-u-nu-arabext
+	{7, 8, 9, 0},       // so-u-nu-mong
+	{19, 20, 21, 0},    // ar-MR-u-nu-latn
+	{226, 227, 281, 0}, // sd-u-nu-deva
+	{7, 8, 60, 0},      // sd-IN
+	{3, 4, 6, 0},       // shi-Latn
+	{45, 46, 47, 0},    // pa-Arab
+	{147, 148, 153, 0}, // fa-u-nu-latn
+	{45, 46, 47, 0},    // lrc-IR
+	{54, 55, 56, 0},    // ba-u-nu-krai
+	{54, 55, 56, 0},    // ba-u-nu-cham
+	{54, 55, 56, 0},    // ba-u-nu-kawi
+	{229, 230, 277, 0}, // nn-u-nu-telu
+	{39, 40, 130, 0},   // sg
+	{379, 380, 381, 0}, // vai-u-nu-native
+	{395, 396, 397, 0}, // zh-VN-u-nu-arab
+	{330, 331, 332, 0}, // so
+	{29, 8, 77, 0},     // te
+	{3, 4, 62, 0},      // uk
+	{54, 55, 56, 0},    // ba-u-nu-cakm
+	{7, 8, 9, 0},       // nyn
+	{63, 67, 65, 10},   // pt-CV
+	{307, 308, 309, 0}, // ru-UA
+	{3, 4, 5, 0},       // af-ZA
+	{33, 34, 35, 0},    // ast
+	{7, 8, 9, 0},       // so-u-nu-telu
+	{84, 85, 189, 0},   // hi-u-nu-native
+	{229, 230, 231, 0}, // lt
+	{54, 55, 56, 0},    // ba-u-nu-kali
+	{7, 8, 9, 0},       // ceb
+	{42, 43, 44, 0},    // fr-u-nu-arab
+	{7, 8, 9, 0},       // saq-KE
+	{358, 4, 359, 0},   // tok-001
+	{84, 85, 86, 0},    // brx-u-nu-native
+	{3, 4, 62, 0},      // prg-PL
+	{54, 55, 56, 0},    // ba-u-nu-mong
+	{84, 85, 189, 0},   // sa
+	{7, 8, 9, 0},       // so-u-nu-lanatham
+	{7, 8, 60, 0},      // ha-NG
+	{392, 393, 394, 0}, // zh-AU-u-nu-native
+	{7, 8, 66, 0},      // km-KH
+	{45, 46, 47, 0},    // mzn-IR
+	{54, 55, 56, 0},    // ba-u-nu-mathmono
+	{366, 367, 368, 0}, // uz
+	{3, 61, 62, 0},     // br-FR
+	{39, 87, 41, 0},    // bs-u-nu-mtei
+	{349, 350, 351, 0}, // tk
+	{29, 8, 77, 0},     // pa-u-nu-arab
+	{229, 230, 277, 0}, // no-u-nu-cakm
+	{243, 244, 245, 0}, // lo
+	{39, 87, 41, 3},    // en-DE
+	{7, 8, 9, 0},       // zh
+	{54, 55, 56, 0},    // ba-u-nu-onao
+	{39, 87, 41, 0},    // bs-u-nu-mymrshan
+	{229, 230, 277, 0}, // nn-u-nu-gujr
+	{7, 8, 9, 0},       // so-u-nu-mymr
+	{16, 17, 18, 0},    // ar-MR
+	{165, 166, 242, 0}, // wae
+	{39, 40, 41, 0},    // sr-ME
+	{7, 8, 9, 0},       // ak-GH
+	{39, 87, 41, 0},    // bs-u-nu-laoo
+	{45, 46, 224, 0},   // ug-u-nu-native
+	{29, 8, 9, 0},      // or-IN
+	{346, 347, 348, 0}, // th-u-nu-native
+	{7, 8, 9, 0},       // so-u-nu-cham
+	{7, 8, 9, 0},       // so-u-nu-limb
+	{7, 8, 9, 0},       // es-GT
+	{7, 283, 66, 0},    // oc-ES-u-nu-orya
+	{229, 230, 277, 0}, // no-u-nu-laoo
+	{54, 55, 56, 0},    // ba-u-nu-sunu
+	{3, 4, 6, 0},       // agq-CM
+	{39, 87, 41, 0},    // fr-LU
+	{39, 87, 41, 0},    // bs-u-nu-tibt
+	{39, 87, 41, 0},    // de-DE
+	{3, 61, 62, 0},     // dua
+	{16, 17, 18, 0},    // ar-LB
+	{211, 212, 213, 0}, // kk-CN
+	{29, 30, 60, 0},    // ta-IN
+	{7, 8, 9, 0},       // en-GB
+	{392, 393, 394, 0}, // zh-VN-u-nu-native
+	{3, 4, 62, 8},      // kea
+	{93, 94, 95, 0},    // ce
+	{54, 55, 56, 0},    // ba-u-nu-gonm
+	{7, 8, 9, 0},       // yo
+	{140, 225, 142, 0}, // sd-IN-u-nu-arab
+	{7, 8, 9, 0},       // dav-KE
+	{39, 87, 41, 0},    // bs-u-nu-mymr
+	{154, 155, 156, 0}, // ff-Adlm
+	{358, 4, 359, 0},   // tok
+	{112, 113, 114, 0}, // twq-NE
+	{229, 230, 277, 0}, // nn-u-nu-guru
+	{16, 17, 18, 0},    // ar-u-nu-arab
+	{7, 283, 66, 0},    // oc-ES-u-nu-tamldec
+	{7, 8, 9, 0},       // cgg-UG
+	{39, 40, 41, 0},    // vmw-MZ
+	{165, 166, 242, 0}, // lmo
+	{398, 399, 400, 0}, // zh-TW-u-nu-arabext
+	{39, 87, 41, 0},    // bs-u-nu-limb
+	{229, 230, 277, 0}, // no-u-nu-telu
+	{136, 137, 138, 5}, // eu-ES
+	{39, 87, 41, 0},    // lb
+	{45, 46, 224, 0},   // ur-IN
+	{229, 230, 277, 0}, // no-u-nu-limb
+	{108, 109, 111, 0}, // de-LI
+	{7, 8, 9, 0},       // naq
+	{7, 8, 9, 0},       // jmc
+	{7, 8, 9, 0},       // yo-BJ
+	{3, 4, 62, 0},      // ksf
+	{229, 230, 277, 0}, // nn-u-nu-sund
+	{68, 69, 71, 0},    // doi-u-nu-native
+	{54, 55, 56, 0},    // ba-u-nu-laoo
+	{229, 230, 277, 0}, // nn-u-nu-knda
+	{177, 178, 179, 0}, // gsw
+	{39, 40, 89, 0},    // jv
+	{54, 55, 56, 0},    // ba-u-nu-lana
+	{355, 356, 357, 0}, // to-TO
+	{39, 40, 41, 0},    // bs
+	{229, 230, 277, 0}, // no-u-nu-sora
+	{233, 234, 235, 0}, // kxv-Orya-u-nu-traditio
+	{7, 8, 9, 0},       // ms
+	{29, 8, 77, 0},     // kxv-IN
+	{39, 40, 89, 0},    // jgo
+	{127, 193, 194, 0}, // ia
+	{7, 8, 60, 0},      // sat-u-nu-latn
+	{42, 43, 44, 0},    // ps-u-nu-arab
+	{57, 58, 59, 0},    // ba-u-nu-arabext
+	{45, 46, 47, 0},    // lrc
+	{13, 22, 15, 0},    // ar-SO-u-nu-latn
+	{54, 55, 56, 0},    // ba-u-nu-bhks
+	{7, 283, 66, 0},    // oc-ES-u-nu-guru
+	{39, 40, 124, 0},   // ms-ID
+	{7, 8, 60, 0},      // raj-u-nu-traditio
+	{7, 8, 60, 0},      // ks-Deva-IN
+	{39, 40, 41, 0},    // vmw
+	{3, 4, 62, 3},      // en-UA
+	{395, 396, 397, 0}, // zh-PH-u-nu-arab
+	{96, 97, 98, 0},    // ckb
+	{204, 205, 206, 0}, // kbd-RU
+	{265, 266, 267, 0}, // my
+	{3, 4, 6, 0},       // shi-Latn-MA
+	{204, 205, 206, 0}, // kbd
+	{7, 8, 60, 0},      // nso-ZA
+	{72, 73, 74, 0},    // blo-BJ
+	{229, 230, 277, 0}, // no-u-nu-tamldec
+	{140, 225, 142, 0}, // ks-Deva-u-nu-arab
+	{346, 347, 348, 0}, // th-u-nu-traditio
+	{39, 87, 41, 0},    // bs-u-nu-gonm
+	{395, 396, 397, 0}, // zh-Hant-u-nu-arab
+	{274, 275, 336, 0}, // sv-u-nu-arabext
+	{229, 230, 277, 0}, // no-u-nu-beng
+	{39, 40, 41, 0},    // sr-RO
+	{39, 40, 89, 0},    // nnh-CM
+	{3, 61, 62, 0},     // tt
+	{7, 8, 9, 0},       // kw-GB
+	{229, 230, 277, 0}, // nn-u-nu-fullwide
+	{7, 8, 9, 0},       // ja-JP
+	{229, 230, 277, 0}, // nn-u-nu-cakm
+	{39, 40, 89, 0},    // mgh
+	{39, 87, 41, 0},    // bs-u-nu-deva
+	{39, 87, 41, 0},    // bs-u-nu-rohg
+	{39, 40, 130, 0},   // sg-CF
+	{398, 399, 400, 0}, // zh-PA-u-nu-arabext
+	{13, 22, 15, 0},    // ar-SA-u-nu-latn
+	{7, 8, 9, 0},       // st
+	{229, 230, 277, 0}, // no-u-nu-osma
+	{229, 230, 277, 0}, // no-u-nu-lana
+	{186, 187, 290, 0}, // pa-Arab-u-nu-latn
+	{160, 161, 162, 0}, // fi-FI
+	{132, 133, 134, 4}, // et
+	{72, 73, 74, 0},    // blo
+	{395, 396, 397, 0}, // zh-Hant-HK-u-nu-arab
+	{229, 230, 277, 0}, // nn-u-nu-thai
+	{229, 230, 277, 0}, // no-u-nu-mong
+	{316, 317, 318, 0}, // sd-PK
+	{229, 230, 277, 0}, // nn-u-nu-takr
+	{7, 8, 9, 0},       // bem-ZM
+	{84, 85, 189, 0},   // hi-u-nu-traditio
+	{19, 20, 21, 0},    // ar-DZ
+	{7, 283, 66, 0},    // oc-ES-u-nu-cham
+	{39, 40, 89, 0},    // kkj
+	{39, 87, 41, 0},    // ro
+	{39, 40, 89, 0},    // rw
+	{112, 113, 360, 0}, // tyv-RU
+	{7, 8, 9, 0},       // cop-EG
+	{3, 61, 62, 0},     // cs
+	{68, 69, 71, 0},    // doi-u-nu-traditio
+	{39, 40, 41, 0},    // az-Cyrl-AZ
+	{0, 1, 2, 0},       // ady-RU
+	{7, 8, 9, 0},       // vun
+	{297, 298, 299, 0}, // uz-Arab-u-nu-latn
+	{54, 55, 56, 0},    // ba-u-nu-orya
+	{39, 40, 41, 0},    // sc-IT
+	{26, 75, 78, 0},    // bn-IN-u-nu-traditio
+	{7, 283, 66, 0},    // oc-ES-u-nu-saur
+	{7, 8, 9, 0},       // mer-KE
+	{3, 4, 6, 0},       // agq
+	{186, 187, 188, 0}, // he-IL
+	{7, 283, 66, 0},    // oc-ES-u-nu-hmnp
+	{402, 403, 404, 0}, // zh-u-nu-native
+	{112, 113, 254, 0}, // mfe
+	{16, 17, 18, 0},    // ar-IQ
+	{39, 87, 249, 0},   // rn
+	{26, 27, 28, 0},    // as-IN
+	{395, 396, 397, 0}, // zh-MO-u-nu-arab
+	{392, 393, 394, 0}, // zh-Hant-u-nu-native
+	{7, 8, 66, 0},      // ksb-TZ
+	{7, 8, 9, 0},       // chr-US
+	{39, 87, 41, 0},    // nds-DE
+	{36, 220, 38, 0},   // to-u-nu-arab
+	{39, 87, 41, 0},    // bs-u-nu-lana
+	{39, 40, 89, 0},    // kgp-BR
+	{3, 4, 62, 3},      // en-CZ
+	{392, 393, 394, 0}, // zh-BN-u-nu-native
+	{136, 163, 138, 0}, // hr
+	{7, 8, 60, 0},      // sat-u-nu-native
+	{352, 353, 354, 0}, // tk-u-nu-arabext
+	{7, 8, 9, 0},       // mas-KE
+	{7, 8, 60, 0},      // shn
+	{271, 272, 273, 0}, // no-u-nu-arab
+	{392, 393, 394, 0}, // zh-TW-u-nu-native
+	{7, 8, 32, 3},      // en-150
+	{72, 122, 123, 3},  // en-GE
+	{29, 30, 77, 0},    // xnr
+	{112, 113, 114, 0}, // ses
+	{39, 87, 41, 0},    // bs-u-nu-olck
+	{68, 69, 71, 0},    // bho-IN
+	{340, 341, 342, 0}, // ta-SG-u-nu-tamldec
+	{39, 40, 41, 0},    // bs-Cyrl
+	{7, 8, 250, 0},     // luy-KE
+	{39, 87, 41, 0},    // bs-u-nu-gujr
+	{39, 232, 41, 0},   // ku-TR
+	{3, 4, 5, 0},       // en-ZA
+	{54, 55, 56, 0},    // ba-u-nu-mathsans
+	{54, 55, 56, 0},    // ba-u-nu-saur
+	{324, 325, 326, 0}, // sl-SI
+	{7, 8, 32, 0},      // asa-TZ
+	{54, 55, 56, 0},    // ba-u-nu-segment
+	{221, 222, 223, 0}, // kok-u-nu-deva
+	{7, 8, 9, 0},       // ki-KE
+	{29, 30, 31, 0},    // as-u-nu-latn
+	{29, 30, 79, 0},    // bn-u-nu-latn
+	{398, 399, 400, 0}, // zh-GB-u-nu-arabext
+	{229, 230, 277, 0}, // no-u-nu-talu
+	{84, 85, 189, 0},   // sa-IN
+	{398, 399, 400, 0}, // zh-GF-u-nu-arabext
+	{54, 55, 56, 0},    // ba-u-nu-wcho
+	{7, 8, 9, 0},       // so-u-nu-sund
+	{39, 87, 41, 0},    // bs-u-nu-knda
+	{84, 85, 189, 0},   // xnr-u-nu-traditio
+	{229, 230, 231, 0}, // nn
+	{16, 17, 18, 0},    // ar-IL
+	{395, 396, 397, 0}, // zh-TW-u-nu-arab
+	{190, 191, 192, 0}, // hy
+	{29, 8, 77, 0},     // kxv-Telu-IN
+	{63, 67, 65, 11},   // pt-PT
+	{211, 212, 213, 0}, // kk-IR
+	{7, 8, 9, 0},       // so-u-nu-talu
+	{112, 113, 360, 0}, // tyv
+	{3, 61, 62, 0},     // bas-CM
+	{7, 320, 60, 0},    // sd-IN-u-nu-deva
+	{29, 30, 77, 0},    // en-IN
+	{39, 40, 89, 0},    // pt-BR
+	{39, 40, 170, 0},   // fy-NL
+	{108, 109, 110, 0}, // de-CH
+	{7, 283, 66, 0},    // oc-ES-u-nu-nkoo
+	{229, 230, 277, 0}, // no-u-nu-cham
+	{72, 122, 303, 0},  // rm
+	{39, 232, 41, 0},   // ku
+	{140, 141, 142, 1}, // eu-u-nu-arab
+	{39, 87, 41, 0},    // lb-LU
+	{7, 8, 9, 0},       // kam
+	{345, 237, 238, 0}, // te-u-nu-telu
+	{147, 148, 149, 0}, // fa-AF-u-nu-latn
+	{45, 46, 224, 0},   // ks
+	{7, 8, 60, 0},      // sat-u-nu-traditio
+	{7, 8, 9, 0},       // so-u-nu-tamldec
+	{3, 61, 62, 0},     // bas
+	{29, 30, 77, 0},    // pa
+	{39, 87, 41, 0},    // mk-MK
+	{7, 8, 9, 0},       // en-AU
+	{7, 8, 60, 0},      // raj-u-nu-native
+	{395, 396, 397, 0}, // zh-PA-u-nu-arab
+	{7, 8, 32, 0},      // asa
+	{229, 230, 277, 0}, // nn-u-nu-mong
+	{127, 193, 194, 0}, // ia-001
+	{7, 8, 9, 0},       // ki
+	{7, 283, 66, 0},    // oc-ES-u-nu-adlm
+	{229, 230, 277, 0}, // nn-u-nu-hanidec
+	{7, 8, 9, 0},       // haw-US
+	{246, 247, 248, 0}, // lo-u-nu-traditio
+	{29, 8, 77, 0},     // kok-Latn-IN
+	{39, 40, 41, 0},    // lld
+	{383, 384, 385, 0}, // zh-PF
+	{42, 83, 44, 0},    // nl-u-nu-arab
+	{7, 8, 60, 0},      // sd-u-nu-latn
+	{54, 55, 56, 0},    // ba-u-nu-telu
+	{39, 87, 41, 0},    // hsb
+	{29, 8, 77, 0},     // kok-IN
+	{7, 8, 9, 0},       // sn-ZW
+	{93, 94, 95, 0},    // ce-RU
+	{108, 109, 110, 3}, // en-CH
+	{39, 40, 41, 0},    // vi
+	{54, 55, 56, 0},    // ba-u-nu-shrd
+	{42, 43, 44, 0},    // so-u-nu-arab
+	{63, 67, 65, 0},    // pl
+	{39, 87, 41, 0},    // bs-u-nu-cham
+	{127, 128, 129, 0}, // es
+	{3, 4, 62, 0},      // dyo
+	{19, 20, 21, 0},    // ar-LY
+	{112, 113, 114, 0}, // twq
+	{229, 230, 277, 0}, // nn-u-nu-osma
+	{7, 8, 60, 0},      // bgc-u-nu-traditio
+	{29, 8, 9, 0},      // ml-IN
+	{90, 91, 92, 0},    // ccp
+	{3, 4, 62, 0},      // ewo-CM
+	{395, 396, 397, 0}, // zh-HK-u-nu-arab
+	{29, 8, 77, 0},     // kxv-Telu
+	{39, 40, 89, 0},    // wo-SN
+	{236, 237, 238, 0}, // kxv-Telu-u-nu-native
+	{7, 8, 66, 0},      // lg-UG
+	{229, 230, 277, 0}, // nn-u-nu-brah
+	{7, 8, 9, 0},       // vai-Latn
+	{7, 8, 9, 0},       // nyn-UG
+	{39, 40, 41, 3},    // en-PL
+	{39, 87, 41, 0},    // nds
+	{7, 8, 9, 0},       // so-u-nu-lana
+	{39, 40, 41, 0},    // vi-VN
+	{3, 4, 62, 0},      // dyo-SN
+	{39, 40, 249, 0},   // lu-CD
+	{376, 377, 378, 0}, // uz-u-nu-arabext
+	{29, 8, 77, 0},     // kok
+	{7, 283, 66, 0},    // oc-ES-u-nu-brah
+	{7, 8, 9, 0},       // so-u-nu-lepc
+	{16, 17, 18, 0},    // ar-EG
+	{7, 8, 60, 0},      // ta-SG
+	{39, 40, 41, 0},    // sr-TR
+	{72, 122, 126, 0},  // vec-IT
+	{39, 40, 89, 0},    // mgh-MZ
+	{304, 305, 306, 0}, // ru-RU
+	{226, 227, 281, 0}, // nqo-u-nu-latn
+	{54, 55, 56, 0},    // ba
+	{208, 209, 210, 0}, // kk
+	{39, 87, 41, 0},    // bs-u-nu-lanatham
+	{229, 230, 277, 0}, // no-u-nu-deva
+	{343, 344, 342, 0}, // ta-u-nu-native
+	{229, 230, 277, 0}, // nn-u-nu-deva
+	{39, 87, 41, 0},    // bs-u-nu-brah
+	{3, 282, 6, 0},     // oc-ES
+	{7, 283, 66, 0},    // oc-ES-u-nu-thai
+	{7, 8, 9, 0},       // so-u-nu-takr
+	{99, 100, 101, 0},  // cv-RU
+	{239, 240, 241, 0}, // ky
+	{39, 40, 41, 3},    // en-ES
+	{291, 292, 293, 0}, // pa-u-nu-arabext
+	{321, 322, 323, 0}, // sd-u-nu-arabext
+	{386, 387, 388, 0}, // yue-Hans
+	{229, 230, 277, 0}, // nn-u-nu-limb
+	{54, 55, 56, 0},    // ba-u-nu-gong
+	{39, 87, 41, 0},    // bs-u-nu-java
+	{229, 230, 277, 0}, // nn-u-nu-bali
+	{39, 40, 89, 0},    // fur
+	{39, 40, 41, 0},    // sc
+	{7, 8, 9, 0},       // nd-ZW
+	{229, 230, 277, 0}, // no-u-nu-khmr
+	{7, 8, 60, 0},      // sw
+	{3, 4, 62, 0},      // ksf-CM
+	{3, 4, 62, 0},      // tzm
+	{39, 40, 249, 0},   // lu
+	{214, 215, 216, 0}, // km-u-nu-khmr
+	{310, 311, 312, 0}, // sah-RU
+	{7, 283, 66, 0},    // oc-ES-u-nu-kali
+	{7, 8, 9, 0},       // nus
+	{7, 8, 9, 0},       // so-u-nu-tibt
+	{337, 338, 339, 0}, // syr
+	{7, 169, 60, 0},    // qu-PE
+	{7, 8, 66, 0},      // rwk
+	{54, 55, 56, 0},    // ba-u-nu-mathbold
+	{19, 20, 21, 0},    // ar-MA
+	{165, 166, 242, 0}, // lmo-IT
+	{39, 40, 41, 0},    // az-AZ
+	{140, 175, 176, 0}, // gd-u-nu-arabext
+	{39, 40, 41, 0},    // az
+	{229, 230, 277, 0}, // nn-u-nu-sora
+	{68, 69, 71, 0},    // bho
+	{186, 187, 290, 0}, // pa-PK-u-nu-latn
+	{48, 49, 50, 0},    // az-u-nu-arab
+	{54, 55, 56, 0},    // ba-u-nu-khmr
+	{345, 237, 238, 0}, // te-u-nu-native
+	{3, 4, 5, 0},       // es-CR
+	{7, 8, 60, 0},      // ha
+	{383, 384, 385, 0}, // zh-BN
+	{233, 234, 235, 0}, // kxv-Orya-u-nu-native
+	{7, 8, 9, 0},       // pcm
+	{7, 283, 66, 0},    // oc-ES-u-nu-mlym
+	{229, 230, 277, 0}, // no-u-nu-shrd
+	{3, 4, 62, 0},      // uk-UA
+	{7, 8, 32, 0},      // ha-u-nu-arab
+	{229, 230, 231, 0}, // no
+	{42, 43, 44, 0},    // fr-CA-u-nu-arab
+	{7, 8, 60, 0},      // sw-KE
+	{340, 341, 342, 0}, // ta-MY-u-nu-native
+	{54, 55, 56, 0},    // ba-u-nu-modi
+	{259, 75, 260, 0},  // mni-IN
+	{39, 40, 89, 0},    // ms-BN
+	{39, 40, 41, 0},    // sr-Latn-RS
+	{39, 40, 41, 0},    // az-RU
+	{54, 55, 56, 0},    // ba-u-nu-mlym
+	{392, 393, 394, 0}, // zh-PF-u-nu-native
+	{7, 8, 60, 0},      // bo-CN
+	{229, 230, 277, 0}, // no-u-nu-lepc
+	{7, 8, 9, 0},       // yo-NG
+	{7, 8, 9, 0},       // si
+	{214, 215, 216, 0}, // km-u-nu-native
+	{63, 67, 65, 0},    // sq-AL
+	{7, 283, 66, 0},    // oc-ES-u-nu-fullwide
+	{29, 30, 31, 0},    // brx-IN
+	{39, 232, 124, 12}, // tr-TR
+	{337, 338, 339, 0}, // syr-IQ
+	{7, 8, 60, 0},      // ta-MY
+	{229, 230, 277, 0}, // no-u-nu-tibt
+	{23, 24, 25, 0},    // ar-u-nu-arabext
+	{7, 8, 9, 0},       // th-TH
+	{229, 230, 277, 0}, // no-u-nu-fullwide
+	{366, 367, 368, 0}, // uz-UZ
+	{3, 4, 62, 0},      // yav-CM
+	{229, 230, 277, 0}, // nn-u-nu-java
+	{54, 55, 56, 0},    // ba-u-nu-fullwide
+	{7, 8, 9, 0},       // kln-KE
+	{39, 40, 125, 0},   // es-PY
+	{45, 46, 47, 0},    // pa-PK
+	{54, 55, 56, 0},    // ba-u-nu-takr
+	{229, 230, 277, 0}, // no-u-nu-mtei
+	{386, 387, 388, 0}, // yue-Hans-CN
+	{29, 30, 77, 0},    // pa-IN
+	{7, 8, 9, 0},       // kn-IN
+	{7, 8, 9, 0},       // ebu-KE
+	{7, 8, 9, 0},       // rof
+	{278, 279, 280, 0}, // nqo
+	{7, 8, 9, 0},       // dav
+	{343, 344, 342, 0}, // ta-u-nu-tamldec
+	{7, 169, 32, 0},    // fr-RW
+	{84, 69, 189, 0},   // kxv-Deva-u-nu-native
+	{7, 8, 60, 0},      // mg
+	{7, 8, 9, 0},       // saq
+	{7, 8, 60, 0},      // shn-MM
+	{39, 87, 41, 0},    // bs-u-nu-hanidec
+	{3, 61, 6, 0},      // zgh
+	{63, 67, 65, 0},    // bg
+	{7, 8, 9, 0},       // bho-u-nu-native
+	{45, 46, 47, 0},    // pa-Arab-PK
+	{54, 55, 56, 0},    // ba-u-nu-newa
+	{39, 87, 41, 0},    // bs-u-nu-vaii
+	{372, 373, 374, 0}, // uz-Cyrl-u-nu-arab
+	{379, 380, 381, 0}, // vai-u-nu-traditio
+	{39, 40, 89, 0},    // nnh
+	{7, 8, 9, 0},       // kam-KE
+	{39, 87, 41, 0},    // bs-u-nu-talu
+	{54, 55, 56, 0},    // ba-u-nu-mymrpao
+	{3, 4, 258, 0},     // mn-u-nu-mong
+	{251, 252, 253, 0}, // lv
+	{229, 230, 277, 0}, // nn-u-nu-beng
+	{112, 113, 114, 0}, // dje
+	{39, 40, 41, 3},    // en-SI
+	{39, 40, 249, 0},   // seh-MZ
+	{136, 137, 138, 5}, // eu
+	{39, 87, 41, 0},    // bs-u-nu-kali
+	{16, 17, 18, 0},    // ar-DJ
+	{171, 172, 173, 0}, // ga-IE
+	{7, 283, 66, 0},    // oc-ES-u-nu-talu
+	{3, 4, 62, 3},      // en-SK
+	{398, 399, 400, 0}, // zh-MO-u-nu-arabext
+	{136, 163, 138, 0}, // fo
+	{7, 8, 9, 0},       // en-US
+	{7, 8, 9, 0},       // cy-GB
+	{39, 40, 41, 0},    // bs-Cyrl-BA
+	{255, 256, 257, 0}, // ml-u-nu-native
+	{392, 393, 394, 0}, // zh-PH-u-nu-native
+	{211, 212, 213, 0}, // kk-MN
+	{29, 8, 77, 0},     // kxv-Deva-IN
+	{7, 8, 60, 0},      // sd-Deva-IN
+	{3, 4, 62, 3},      // en-EE
+	{211, 212, 213, 0}, // kk-AF
+	{54, 55, 56, 0},    // ba-u-nu-sora
+	{229, 230, 277, 0}, // no-u-nu-knda
+	{7, 8, 60, 0},      // ckb-u-nu-latn
+	{7, 8, 9, 0},       // fil
+	{7, 8, 9, 0},       // es-US
+	{54, 55, 56, 0},    // ba-u-nu-hanidec
+	{3, 61, 62, 6},     // gl-ES
+	{3, 4, 62, 0},      // yav
+	{7, 8, 9, 0},       // so-u-nu-kali
+	{395, 396, 397, 0}, // zh-SR-u-nu-arab
+	{45, 46, 47, 0},    // uz-Arab
+	{63, 67, 65, 0},    // hu-HU
+	{395, 396, 397, 0}, // zh-GF-u-nu-arab
+	{261, 262, 264, 0}, // ms-u-nu-arabext
+	{7, 8, 66, 0},      // sbp-TZ
+	{392, 393, 394, 0}, // zh-TH-u-nu-native
+	{39, 87, 41, 0},    // bs-u-nu-takr
+	{180, 181, 182, 0}, // gu-u-nu-gujr
+	{39, 87, 41, 0},    // ro-RO
+	{392, 393, 394, 0}, // zh-Hant-HK-u-nu-native
+	{45, 46, 224, 0},   // ks-IN
+	{229, 230, 277, 0}, // no-u-nu-hanidec
+	{16, 17, 18, 0},    // ar-SS
+	{7, 8, 9, 0},       // teo
+	{39, 40, 124, 0},   // es-BO
+	{105, 106, 107, 0}, // cv-u-nu-arabext
+	{140, 175, 176, 0}, // ks-Deva-u-nu-arabext
+	{7, 8, 66, 0},      // luo
+	{271, 334, 335, 0}, // sv-u-nu-arab
+	{7, 8, 60, 0},      // kek-GT
+	{7, 8, 9, 0},       // so-u-nu-thai
+	{183, 319, 185, 0}, // sd-IN-u-nu-arabext
+	{54, 55, 56, 0},    // ba-u-nu-knda
+	{7, 8, 66, 0},      // km
+	{392, 393, 394, 0}, // yue-u-nu-native
+	{136, 163, 138, 0}, // fo-FO
+	{63, 67, 195, 0},   // ie-EE
+	{3, 61, 62, 0},     // bua
+	{7, 8, 60, 0},      // es-PE
+	{383, 384, 385, 0}, // zh-ID
+	{7, 8, 9, 0},       // es-419
+	{3, 61, 62, 0},     // sk
+	{327, 328, 329, 0}, // smn-FI
+	{7, 8, 9, 0},       // ko
+	{29, 8, 77, 0},     // kok-Latn
+	{45, 46, 47, 0},    // ps-AF
+	{229, 230, 231, 0}, // ksh-DE
+	{7, 8, 9, 0},       // guz-KE
+	{102, 103, 104, 0}, // cv-u-nu-arab
+	{54, 55, 56, 0},    // ba-u-nu-beng
+	{63, 67, 65, 0},    // sq
+	{39, 40, 41, 0},    // ln
+	{42, 43, 44, 0},    // uz-u-nu-arab
+	{54, 55, 56, 0},    // ba-u-nu-mymrshan
+	{157, 158, 159, 0}, // ff-Adlm-u-nu-latn
+	{112, 113, 114, 0}, // khq
+	{7, 8, 9, 0},       // nus-SS
+	{45, 46, 224, 0},   // ug-u-nu-arabext
+	{7, 8, 66, 0},      // ksb
+	{112, 113, 382, 0}, // xh-ZA
+	{7, 8, 60, 0},      // mni-u-nu-traditio
+	{229, 230, 277, 0}, // no-u-nu-mymr
+	{39, 40, 41, 0},    // ln-CD
+	{84, 85, 86, 0},    // ne
+	{16, 17, 18, 0},    // ar-SO
+	{7, 283, 66, 0},    // oc-ES-u-nu-lana
+	{3, 4, 62, 0},      // szl
+	{68, 69, 70, 0},    // mai-u-nu-traditio
+	{229, 230, 277, 0}, // nn-u-nu-tibt
+	{45, 46, 224, 0},   // ur-u-nu-native
+	{7, 8, 9, 0},       // pcm-NG
+	{383, 384, 385, 0}, // yue
+	{211, 212, 213, 0}, // kk-Arab
+	{54, 55, 56, 0},    // ba-u-nu-nkoo
+	{183, 319, 185, 0}, // sd-Deva-u-nu-arabext
+	{3, 61, 62, 3},     // en-FI
+	{246, 247, 248, 0}, // lo-u-nu-native
+	{54, 55, 56, 0},    // ba-u-nu-hmnp
+	{7, 8, 9, 0},       // cy
+	{3, 61, 62, 0},     // dua-CM
+	{39, 87, 41, 3},    // en-DK
+	{201, 202, 203, 0}, // ka-GE
+	{229, 230, 277, 0}, // no-u-nu-lanatham
+	{7, 283, 66, 0},    // oc-ES-u-nu-gujr
+	{39, 40, 124, 0},   // id
+	{229, 230, 277, 0}, // nn-u-nu-shrd
+	{287, 288, 289, 0}, // os-GE
+	{72, 122, 126, 0},  // vec
+	{398, 399, 400, 0}, // zh-Hant-HK-u-nu-arabext
+	{229, 230, 277, 0}, // nn-u-nu-lepc
+	{221, 222, 223, 0}, // kok-u-nu-native
+	{119, 120, 121, 0}, // ee-GH
+	{39, 40, 125, 0},   // nl-NL
+	{7, 8, 9, 0},       // rof-TZ
+	{236, 237, 238, 0}, // kxv-Telu-u-nu-traditio
+	{29, 30, 77, 0},    // hi-Latn-IN
+	{45, 46, 224, 0},   // ug-u-nu-traditio
+	{26, 75, 78, 0},    // bn-IN-u-nu-native
+	{39, 87, 41, 1},    // ca
+	{398, 399, 400, 0}, // zh-PF-u-nu-arabext
+	{3, 282, 6, 0},     // oc
+	{372, 373, 374, 0}, // uz-CN-u-nu-arab
+	{229, 230, 277, 0}, // nn-u-nu-nkoo
+	{3, 61, 62, 0},     // cs-CZ
+	{72, 122, 126, 0},  // eo
+	{57, 88, 59, 0},    // bs-u-nu-arabext
+	{54, 55, 56, 0},    // ba-u-nu-mathsanb
+	{7, 283, 66, 0},    // oc-ES-u-nu-lanatham
+	{7, 8, 9, 0},       // nd
+	{180, 181, 182, 0}, // gu-u-nu-traditio
+	{72, 122, 123, 3},  // en-FR
+	{243, 244, 245, 0}, // lo-LA
+	{7, 8, 9, 0},       // en
+	{190, 191, 192, 0}, // hy-AM
+	{39, 87, 41, 1},    // ca-ES
+	{229, 230, 277, 0}, // no-u-nu-nkoo
+	{7, 8, 9, 0},       // om
+	{7, 8, 9, 0},       // chr
+	{39, 40, 41, 0},    // pms
+	{54, 55, 56, 0},    // ba-u-nu-vaii
+	{3, 4, 62, 0},      // ewo
+	{7, 283, 66, 0},    // oc-ES-u-nu-beng
+	{63, 67, 195, 0},   // ie
+	{369, 370, 371, 0}, // uz-Cyrl-UZ
+	{39, 40, 41, 0},    // el
+	{54, 55, 56, 0},    // ba-u-nu-rohg
+	{39, 40, 124, 0},   // id-ID
+	{7, 8, 9, 0},       // gd-GB
+	{45, 46, 47, 0},    // uz-Arab-AF
+	{3, 4, 62, 0},      // nmg-CM
+	{39, 87, 41, 0},    // bs-u-nu-orya
+	{229, 230, 231, 0}, // no-NO
+	{45, 46, 224, 0},   // ur-u-nu-arabext
+	{198, 199, 200, 7}, // it-CH
+	{186, 187, 188, 0}, // he
+	{54, 55, 56, 0},    // ba-u-nu-lanatham
+	{229, 230, 277, 0}, // no-u-nu-mlym
+	{392, 393, 394, 0}, // zh-GF-u-nu-native
+	{383, 384, 385, 0}, // zh-GB
+	{3, 4, 62, 0},      // ff
+	{7, 8, 9, 0},       // es-MX
+	{229, 230, 277, 0}, // no-u-nu-takr
+	{7, 8, 9, 0},       // vun-TZ
+	{54, 55, 56, 0},    // ba-u-nu-lepc
+	{7, 283, 66, 0},    // oc-ES-u-nu-hanidec
+	{84, 69, 71, 0},    // mr-IN
+	{3, 4, 5, 0},       // af
+	{7, 283, 66, 0},    // oc-ES-u-nu-gonm
+	{395, 396, 397, 0}, // zh-GB-u-nu-arab
+	{392, 393, 394, 0}, // zh-GB-u-nu-native
+	{39, 40, 89, 0},    // jgo-CM
+	{3, 61, 62, 0},     // sk-SK
+	{45, 46, 47, 0},    // pa-PK-u-nu-native
+	{398, 399, 400, 0}, // zh-BN-u-nu-arabext
+	{26, 27, 28, 0},    // as
+	{68, 69, 70, 0},    // bgc
+	{7, 8, 9, 0},       // si-LK
+	{7, 283, 66, 0},    // oc-ES-u-nu-java
+	{229, 230, 277, 0}, // nn-u-nu-orya
+	{42, 83, 44, 0},    // br-u-nu-arab
+	{229, 230, 277, 0}, // nn-u-nu-tamldec
+	{19, 20, 21, 0},    // ar-TN
+	{398, 399, 400, 0}, // zh-HK-u-nu-arabext
+	{39, 87, 130, 0},   // kl-GL
+	{287, 288, 289, 0}, // os
+	{29, 30, 77, 0},    // gu
+	{54, 55, 56, 0},    // ba-u-nu-guru
+	{16, 17, 18, 0},    // ar-KW
+	{7, 8, 66, 0},      // bez-TZ
+	{72, 164, 123, 0},  // fr-FR
+	{7, 283, 66, 0},    // oc-ES-u-nu-shrd
+	{239, 240, 241, 0}, // ky-KG
+	{51, 52, 53, 0},    // az-u-nu-arabext
+	{395, 396, 397, 0}, // zh-US-u-nu-arab
+	{39, 40, 89, 0},    // yrl-VE
+	{29, 8, 77, 0},     // kxv-Orya-IN
+	{297, 298, 299, 0}, // ps-u-nu-latn
+	{54, 55, 56, 0},    // ba-u-nu-diak
+	{29, 30, 77, 0},    // hi
+	{7, 8, 60, 0},      // bo
+	{39, 87, 41, 0},    // bs-u-nu-osma
+	{54, 55, 56, 0},    // ba-u-nu-hmng
+	{3, 61, 6, 0},      // zgh-MA
+	{383, 384, 385, 0}, // zh-US
+	{7, 8, 9, 0},       // bm
+	{54, 55, 56, 0},    // ba-u-nu-talu
+	{54, 55, 56, 0},    // ba-u-nu-olck
+	{54, 55, 56, 0},    // ba-u-nu-thai
+	{112, 113, 114, 0}, // ses-ML
+	{7, 8, 9, 0},       // so-u-nu-mymrshan
+	{186, 361, 362, 0}, // ur-PK
+	{16, 17, 18, 0},    // ar-KM
+	{127, 193, 129, 7}, // it
+	{63, 64, 65, 0},    // be-BY
+	{183, 184, 185, 0}, // ha-u-nu-arabext
+	{140, 225, 142, 0}, // sd-Deva-u-nu-arab
+	{7, 8, 9, 0},       // so-u-nu-gong
+	{7, 8, 9, 0},       // kn
+	{229, 230, 277, 0}, // nn-u-nu-mymr
+	{39, 87, 41, 0},    // da
+	{229, 230, 277, 0}, // nn-u-nu-olck
+	{39, 40, 170, 0},   // fy
+	{54, 55, 56, 0},    // ba-u-nu-mroo
+	{16, 17, 18, 0},    // ar-ER
+	{259, 75, 260, 0},  // mni
+	{398, 399, 400, 0}, // zh-AU-u-nu-arabext
+	{36, 196, 197, 0},  // ig-u-nu-arab
+	{7, 8, 9, 0},       // kln
+	{7, 8, 9, 0},       // ug-CN
+	{39, 87, 41, 0},    // bs-u-nu-lepc
+	{7, 283, 66, 0},    // oc-ES-u-nu-mtei
+	{7, 8, 32, 0},      // xog
+	{45, 46, 47, 0},    // uz-AF
+	{7, 283, 66, 0},    // oc-ES-u-nu-limb
+	{229, 230, 277, 0}, // nn-u-nu-laoo
+	{7, 8, 66, 0},      // lg
+	{7, 8, 9, 0},       // ig-NG
+	{229, 230, 277, 0}, // nn-u-nu-cham
+	{29, 8, 31, 0},     // ne-u-nu-latn
+	{7, 8, 9, 0},       // st-ZA
+	{345, 237, 238, 0}, // te-u-nu-traditio
+	{7, 8, 9, 0},       // fil-PH
+	{39, 40, 130, 0},   // es-EC
+	{150, 151, 152, 0}, // fa-u-nu-arab
+	{3, 4, 62, 3},      // en-PT
+	{392, 393, 394, 0}, // zh-PA-u-nu-native
+	{7, 283, 66, 0},    // oc-ES-u-nu-olck
+	{10, 11, 12, 0},    // am
+	{160, 161, 162, 0}, // fi
+	{274, 275, 276, 0}, // no-u-nu-arabext
+	{39, 87, 41, 0},    // bs-u-nu-mong
+	{7, 8, 60, 0},      // quc-GT
+	{39, 40, 41, 0},    // lij
+	{54, 55, 56, 0},    // ba-u-nu-bali
+	{39, 87, 41, 0},    // bs-u-nu-guru
+	{7, 8, 9, 0},       // teo-UG
+	{229, 230, 277, 0}, // no-u-nu-kali
+	{3, 4, 62, 0},      // nmg
+	{372, 375, 374, 0}, // uz-CN-u-nu-arabext
+	{99, 100, 101, 0},  // cv
+	{383, 384, 385, 0}, // zh-SR
+	{39, 40, 89, 0},    // scn
+	{39, 87, 41, 0},    // bs-u-nu-shrd
+	{7, 8, 9, 0},       // mt
+	{42, 43, 44, 0},    // uz-AF-u-nu-arab
+	{36, 37, 38, 0},    // ast-u-nu-arab
+	{54, 55, 56, 0},    // ba-u-nu-mymr
+	{39, 87, 41, 0},    // de
+	{379, 380, 381, 0}, // vai-Latn-u-nu-traditio
+	{54, 55, 56, 0},    // ba-u-nu-brah
+	{39, 40, 89, 0},    // fur-IT
+	{3, 4, 62, 9},      // pt-AO
+	{72, 122, 126, 0},  // eo-001
+	{39, 87, 89, 0},    // qu-BO
+	{211, 212, 213, 0}, // kk-Arab-CN
+	{3, 4, 62, 0},      // szl-PL
+	{3, 4, 6, 0},       // kab-DZ
+	{39, 40, 124, 0},   // mua-CM
+	{68, 69, 70, 0},    // raj
+	{39, 40, 89, 0},    // scn-IT
+	{229, 230, 277, 0}, // no-u-nu-saur
+	{16, 17, 18, 0},    // ar-u-nu-traditio
+	{7, 283, 66, 0},    // oc-ES-u-nu-lepc
+	{39, 87, 41, 0},    // bs-u-nu-nkoo
+	{7, 8, 9, 0},       // zh-CN
+	{3, 4, 62, 0},      // tg
+	{7, 8, 60, 0},      // mg-MG
+	{39, 87, 41, 0},    // dsb-DE
+	{7, 283, 66, 0},    // oc-ES-u-nu-sora
+	{3, 4, 6, 0},       // shi-MA
+	{39, 40, 41, 0},    // sr-Latn
+	{383, 384, 385, 0}, // zh-Hant-TW
+	{7, 8, 9, 0},       // ja
+	{261, 262, 263, 0}, // ms-BN-u-nu-arabext
+	{54, 55, 56, 0},    // ba-u-nu-adlm
+	{398, 399, 400, 0}, // zh-VN-u-nu-arabext
+	{208, 209, 210, 0}, // kk-KZ
+	{39, 40, 130, 0},   // es-CL
+	{7, 8, 60, 0},      // bgc-u-nu-native
+	{7, 283, 66, 0},    // oc-ES-u-nu-sund
+	{395, 396, 397, 0}, // zh-AU-u-nu-arab
+	{226, 227, 228, 0}, // ks-u-nu-latn
+	{57, 58, 333, 0},   // so-u-nu-arabext
+	{7, 320, 60, 0},    // sd-Deva-u-nu-deva
+	{201, 202, 203, 0}, // ka
+	{63, 67, 65, 0},    // pl-PL
+	{386, 387, 388, 0}, // yue-CN
+	{39, 40, 89, 0},    // es-CO
+	{372, 375, 374, 0}, // uz-Cyrl-u-nu-arabext
+	{271, 272, 273, 0}, // nn-u-nu-arab
+	{7, 8, 9, 0},       // doi-IN
+	{54, 55, 56, 0},    // ba-u-nu-gukh
+	{171, 172, 173, 0}, // ga
+	{39, 87, 41, 0},    // bs-u-nu-thai
+	{7, 8, 9, 0},       // es-DO
+	{229, 230, 277, 0}, // nn-u-nu-vaii
+	{7, 8, 9, 0},       // ti-ET
+	{7, 8, 9, 0},       // mt-MT
+	{233, 234, 286, 0}, // or-u-nu-native
+	{7, 8, 66, 0},      // sbp
+	{68, 69, 70, 0},    // mai-u-nu-native
+	{39, 40, 89, 0},    // kgp
 }
 
 // root is the format of the zero Format, Decimal(locale.Root).
@@ -4417,2115 +4517,2289 @@ var accountingFormats = [...]format{
 }
 
 var accountingByID = [...]uint8{
-	0,  // gsw-CH
-	0,  // bs-u-nu-arabext
-	0,  // yi
-	2,  // zh-CN
-	2,  // cy
+	0,  // no-u-nu-mymrshan
+	0,  // hr-HR
+	2,  // ms-MY
+	2,  // or
+	0,  // ar-OM
 	2,  // bm-ML
-	10, // pl-PL
-	0,  // uk-UA
-	0,  // de-LU
-	50, // pa-u-nu-arabext
-	0,  // tn
-	2,  // en
-	8,  // ba-u-nu-gara
-	11, // bn
-	0,  // nn-u-nu-shrd
-	0,  // kab-DZ
-	0,  // ast-u-nu-arab
-	16, // mr-IN
-	17, // en-PL
-	0,  // tk-TM
-	0,  // oc-ES-u-nu-laoo
-	0,  // lg-UG
-	0,  // oc-ES-u-nu-java
-	2,  // en-IN
-	0,  // sw-CD
-	0,  // nn-u-nu-tibt
-	0,  // om-ET
-	0,  // bgc-IN
-	8,  // ba-u-nu-bhks
-	16, // mr
-	0,  // nqo-GN
-	64, // yue-HK
-	0,  // lb
-	47, // nn-NO
-	0,  // fr-u-nu-arab
-	0,  // ka-GE
-	0,  // eu-u-nu-arab
-	2,  // en-AU
-	0,  // oc-ES-u-nu-rohg
-	0,  // bs-u-nu-bali
-	24, // es-UY
-	0,  // xnr
-	0,  // lo
-	2,  // vai
-	17, // lij-IT
-	0,  // bua-RU
-	0,  // ar-QA
-	0,  // ks-u-nu-latn
-	0,  // no-u-nu-thai
-	8,  // ba-u-nu-takr
-	0,  // no-u-nu-mlym
-	4,  // ar-SO-u-nu-latn
-	0,  // wo-SN
-	0,  // lv
-	0,  // rn
-	0,  // ksh
-	0,  // no-u-nu-brah
-	0,  // nn-u-nu-khmr
-	31, // fr-CH
-	0,  // no-u-nu-guru
-	0,  // lmo-IT
-	0,  // tzm
-	0,  // nn-u-nu-takr
-	0,  // sv-u-nu-arab
-	0,  // hi-Latn-IN
-	0,  // quc-GT
-	8,  // ba-u-nu-lepc
-	0,  // bs-u-nu-cham
-	0,  // bs-u-nu-guru
-	42, // nso-ZA
-	8,  // ba-u-nu-mymrepka
-	0,  // oc-ES-u-nu-gong
-	0,  // fr-CA-u-nu-arab
-	0,  // sat
-	44, // ms-u-nu-arabext
-	0,  // tk-u-nu-arabext
-	15, // fr-CA
-	0,  // bgc-u-nu-native
+	0,  // nn-u-nu-mlym
+	0,  // bs-u-nu-adlm
+	68, // zh-PH-u-nu-arabext
+	0,  // bo-u-nu-traditio
+	23, // en-ID
+	2,  // cop
 	52, // ps
-	0,  // mgh
-	2,  // ug
-	0,  // ms-ID-u-nu-arabext
-	2,  // th
-	24, // nl
-	8,  // ba-u-nu-mathsans
+	0,  // hi-IN
+	11, // bn
+	0,  // is
+	0,  // bs-BA
+	0,  // bs-u-nu-cakm
+	0,  // bs-u-nu-saur
+	8,  // ba-u-nu-tamldec
+	0,  // nn-u-nu-talu
+	31, // fr-CH
+	0,  // tk-TM
 	0,  // no-u-nu-olck
-	0,  // sv
-	0,  // no-u-nu-tibt
-	8,  // ba-u-nu-sund
-	0,  // rof
-	0,  // es
-	15, // en-PT
-	15, // en-SK
-	6,  // ar-u-nu-arabext
-	0,  // de-LI
-	0,  // bs-u-nu-limb
-	5,  // ar-MA
-	2,  // cy-GB
-	8,  // ba-u-nu-deva
-	0,  // ks-Deva-u-nu-arab
-	0,  // ie
-	43, // ml-u-nu-traditio
-	0,  // es-US
-	2,  // ceb
-	0,  // mni-u-nu-traditio
+	51, // pa-u-nu-native
+	0,  // nn-u-nu-kali
+	0,  // es-GQ
+	2,  // so-u-nu-bali
+	0,  // und
+	8,  // ba-u-nu-ahom
+	0,  // sd-Deva
+	0,  // ba-RU
+	0,  // nqo-GN
+	0,  // bs-u-nu-khmr
+	0,  // mai
+	0,  // bs-u-nu-tamldec
+	0,  // da-DK
+	0,  // sv-SE
 	0,  // ar-SA
-	0,  // bas-CM
+	0,  // nn-u-nu-mtei
+	2,  // vai
+	0,  // el-GR
+	66, // yue-Hans-u-nu-native
+	64, // zh-PA
+	2,  // vai-LR
+	22, // ee
+	15, // br
+	0,  // rwk-TZ
+	0,  // bs-u-nu-mlym
+	0,  // ff-Adlm-GN
+	0,  // ar-JO
+	0,  // nn-u-nu-lanatham
+	67, // zh-HK-u-nu-native
+	0,  // uz-Cyrl
+	45, // my-MM
+	0,  // ady
+	0,  // en-BE
+	0,  // xog-UG
+	8,  // ba-u-nu-mtei
+	0,  // xh
+	0,  // oc-ES-u-nu-arab
+	64, // zh-GF
+	0,  // nn-u-nu-khmr
+	0,  // hu
+	0,  // no-u-nu-guru
+	0,  // sat
+	8,  // ba-u-nu-sind
+	8,  // ba-u-nu-wara
+	0,  // oc-ES-u-nu-rohg
+	30, // fr
+	2,  // ig
+	8,  // ba-u-nu-outlined
+	0,  // ff-SN
+	0,  // mfe-MU
+	0,  // kkj-CM
+	8,  // ba-u-nu-mymrepka
+	0,  // no-u-nu-java
+	26, // fa
+	0,  // cgg
+	8,  // ba-u-nu-tibt
+	2,  // ml
+	0,  // be
+	0,  // bgc-IN
+	67, // zh-MO-u-nu-native
+	64, // yue-HK
+	53, // rm-CH
+	2,  // mer
+	40, // kn-u-nu-traditio
+	0,  // no-u-nu-thai
+	0,  // raj-IN
+	8,  // ba-u-nu-nagm
+	0,  // oc-ES-u-nu-vaii
+	27, // fa-AF
+	2,  // kde
+	0,  // se
+	0,  // su-ID
+	0,  // hsb-DE
+	43, // ml-u-nu-traditio
+	2,  // gd
+	0,  // wo
+	0,  // ne-NP
+	0,  // oc-ES-u-nu-mong
+	2,  // ug
+	39, // km-u-nu-traditio
+	5,  // ar-LB-u-nu-latn
+	10, // bg-BG
+	0,  // fr-CH-u-nu-arab
+	0,  // luo-KE
+	0,  // ur-u-nu-arab
+	0,  // dz-u-nu-latn
+	0,  // de-AT
+	0,  // bs-u-nu-gong
+	64, // zh-Hant-HK
+	0,  // xnr-u-nu-native
+	0,  // nn-u-nu-mymrshan
+	0,  // uz-CN
 	0,  // kab
 	8,  // ba-u-nu-limb
-	2,  // yo
-	0,  // en-BE
-	0,  // en-DK
-	0,  // doi-u-nu-native
-	0,  // mi-NZ
-	0,  // ks-Deva-IN
-	0,  // xog-UG
-	0,  // lo-u-nu-native
-	0,  // shn
-	52, // ur-IN
-	19, // ckb-u-nu-arabext
-	0,  // kok
-	2,  // kn
-	2,  // ml-IN
-	0,  // ewo-CM
-	0,  // no-u-nu-mtei
-	37, // kk-Arab-CN
-	47, // no
-	15, // sk-SK
-	5,  // ar-TN
-	8,  // ba-u-nu-hanidec
-	0,  // zgh
-	2,  // ak-GH
-	0,  // lrc
-	64, // zh-Hant-HK
-	0,  // az-Cyrl
-	0,  // bs-BA
-	0,  // blo-BJ
-	0,  // oc
-	0,  // kw-GB
-	14, // bn-u-nu-latn
-	8,  // ba-u-nu-mymr
-	33, // ga-IE
-	0,  // nl-u-nu-arab
-	0,  // lt
-	0,  // xh
-	0,  // nqo-u-nu-latn
-	0,  // de-DE
-	17, // ca-ES
-	52, // ug-u-nu-traditio
-	0,  // nn-u-nu-mong
-	44, // ms-BN-u-nu-arabext
-	0,  // no-u-nu-bali
-	0,  // so-u-nu-arab
-	10, // sq-AL
-	8,  // ba-u-nu-mathmono
-	0,  // oc-FR
-	2,  // mer
-	15, // kea-CV
-	0,  // mni
-	0,  // vun-TZ
-	3,  // am
-	0,  // ff
-	41, // ks-Deva-u-nu-arabext
-	0,  // gv-IM
-	40, // kn-u-nu-traditio
-	8,  // ba-u-nu-kali
-	8,  // ba-u-nu-guru
-	17, // ro-RO
-	68, // zh-Hant-u-nu-arabext
-	20, // cv-RU
-	0,  // hy-AM
-	0,  // bs-u-nu-brah
-	0,  // ewo
-	60, // th-u-nu-traditio
-	0,  // mai-IN
-	0,  // ar-SS
-	0,  // nn-u-nu-cham
-	0,  // oc-ES-u-nu-orya
-	10, // pt-CV
-	23, // tr
-	0,  // sw-TZ
-	0,  // uz-Cyrl-UZ
-	0,  // es-CR
-	0,  // gd-u-nu-arab
-	0,  // no-u-nu-arab
-	0,  // mk-MK
-	0,  // en-ES
-	2,  // chr-US
-	0,  // bs-u-nu-java
-	0,  // nn-u-nu-gujr
-	7,  // as-IN
-	0,  // to
-	0,  // sah
-	0,  // se
-	58, // ta-u-nu-native
-	46, // my-u-nu-latn
-	0,  // oc-ES-u-nu-guru
-	0,  // ar-MR
-	25, // eo
-	0,  // ks-Deva
-	12, // gu-IN
-	0,  // bs-u-nu-orya
-	0,  // bs-u-nu-mymrshan
-	8,  // ba-u-nu-olck
-	2,  // dav-KE
-	0,  // oc-ES-u-nu-mtei
-	0,  // pt-BR
-	0,  // ar-TD
-	0,  // qu
-	0,  // dz-BT
-	0,  // sat-u-nu-native
-	8,  // ba-u-nu-gujr
-	0,  // bs-u-nu-beng
-	0,  // bas
-	0,  // nn-u-nu-olck
-	0,  // fur
-	0,  // ast
-	8,  // ba-u-nu-tnsa
-	0,  // dz
-	8,  // ba-u-nu-mlym
-	0,  // ses
-	13, // bn-IN-u-nu-beng
-	2,  // ml
-	0,  // dz-u-nu-latn
-	8,  // ba-u-nu-segment
-	0,  // ha-NG
-	2,  // en-US
-	2,  // ms
-	49, // pa
-	52, // ur-u-nu-traditio
-	0,  // pcm-NG
-	0,  // bs-u-nu-mymr
-	0,  // it
-	8,  // ba-u-nu-gong
-	8,  // ba-u-nu-beng
-	23, // mua
-	0,  // szl-PL
-	27, // fa-AF
-	0,  // twq-NE
-	0,  // nn-u-nu-bali
-	8,  // ba-u-nu-sind
-	0,  // bs-u-nu-gonm
-	2,  // sn
-	0,  // uz-Arab-AF
-	0,  // smn-FI
-	8,  // ba-u-nu-gonm
-	0,  // ti
-	0,  // no-u-nu-shrd
-	58, // ta-SG-u-nu-tamldec
-	0,  // bs-u-nu-sund
-	0,  // syr-IQ
-	0,  // rn-BI
-	2,  // so-u-nu-takr
-	0,  // oc-ES-u-nu-nkoo
-	2,  // saq-KE
-	24, // nl-NL
-	0,  // bho-u-nu-latn
-	2,  // chr
-	0,  // mni-u-nu-native
-	0,  // smn
-	0,  // hy
-	8,  // ba-u-nu-mymrshan
-	64, // zh-Hant-TW
-	0,  // ha
-	2,  // ki-KE
-	0,  // hsb-DE
-	0,  // bs-u-nu-fullwide
-	8,  // ba-u-nu-shrd
-	0,  // ff-SN
-	0,  // lt-LT
-	0,  // kbd-RU
-	0,  // oc-ES-u-nu-osma
-	0,  // en-150
-	5,  // ar-MR-u-nu-latn
-	0,  // no-u-nu-gujr
-	0,  // zh-u-nu-arab
-	0,  // oc-ES-u-nu-tamldec
-	2,  // te
-	0,  // es-CO
-	45, // my
-	0,  // pa-u-nu-arab
-	0,  // ar-KM
-	0,  // no-u-nu-cakm
-	0,  // es-ES
-	8,  // ba-u-nu-tamldec
-	0,  // no-u-nu-cham
-	8,  // ba-u-nu-gukh
-	0,  // cs
-	0,  // hr-HR
-	58, // ta-MY-u-nu-tamldec
-	0,  // en-IT
-	0,  // ar-DJ
-	0,  // dyo-SN
-	0,  // syr
-	0,  // hi-u-nu-native
-	8,  // ba-u-nu-wcho
-	0,  // pa-Arab
-	8,  // ba-u-nu-telu
-	0,  // lu-CD
-	2,  // ebu-KE
-	0,  // sg
-	2,  // teo-UG
-	0,  // da-DK
-	0,  // rw
-	0,  // tyv
-	0,  // en-NO
-	0,  // to-u-nu-arab
-	0,  // he-IL
-	0,  // kl
-	0,  // nn-u-nu-arabext
-	0,  // vmw-MZ
-	0,  // nn-u-nu-mtei
-	0,  // qu-BO
-	53, // rm
-	0,  // fa-u-nu-arab
-	2,  // ms-MY
-	0,  // no-u-nu-limb
+	0,  // kek
 	0,  // oc-ES-u-nu-telu
-	66, // yue-Hans-u-nu-native
-	2,  // so-u-nu-vaii
-	0,  // xh-ZA
-	42, // mg
-	8,  // ba-u-nu-hmnp
-	2,  // ceb-PH
-	0,  // uz-u-nu-arab
-	2,  // zh
-	2,  // vai-Latn
-	0,  // no-u-nu-orya
-	23, // mua-CM
-	0,  // cgg-UG
-	0,  // jv
-	2,  // bem
-	0,  // yrl
-	2,  // bm
-	0,  // nnh-CM
-	0,  // bs-u-nu-mong
-	0,  // bgc-u-nu-traditio
-	13, // bn-IN-u-nu-native
-	2,  // as-u-nu-latn
-	0,  // lv-LV
-	0,  // oc-ES-u-nu-hmnp
-	0,  // scn-IT
-	0,  // es-BO
-	2,  // ja-JP
-	0,  // no-u-nu-mong
-	12, // bn-IN
-	0,  // kok-u-nu-traditio
-	0,  // oc-ES-u-nu-mlym
-	8,  // ba-u-nu-mathsanb
-	0,  // ky
-	17, // fo
-	0,  // oc-ES-u-nu-lepc
-	0,  // raj-u-nu-traditio
-	9,  // ba-u-nu-arabext
-	0,  // bs-u-nu-gujr
-	0,  // bal-Latn-PK
-	0,  // und
-	0,  // br-u-nu-arab
-	45, // my-MM
-	0,  // sbp-TZ
-	0,  // en-FR
-	0,  // os-GE
-	8,  // ba-u-nu-cakm
-	8,  // ba-u-nu-thai
-	0,  // sat-IN
-	0,  // kxv-Orya-u-nu-native
-	57, // so
-	8,  // ba-u-nu-sora
-	8,  // ba-u-nu-fullwide
-	0,  // yrl-BR
-	2,  // guz-KE
-	0,  // oc-ES-u-nu-limb
-	2,  // sn-ZW
-	0,  // ks
-	2,  // yo-BJ
-	0,  // gsw
-	2,  // kam
-	15, // kea
-	0,  // doi
-	0,  // oc-ES-u-nu-beng
-	16, // brx-u-nu-traditio
-	0,  // cgg
-	0,  // ky-KG
-	0,  // bs-u-nu-mtei
-	8,  // ba-u-nu-nkoo
-	2,  // mas-KE
-	0,  // dsb
-	0,  // mni-IN
-	8,  // ba-u-nu-outlined
-	0,  // es-GT
-	0,  // kgp-BR
-	0,  // blo
-	30, // fr
-	0,  // bs
-	0,  // kk
-	0,  // oc-ES-u-nu-lana
-	34, // gd-u-nu-arabext
-	0,  // oc-ES-u-nu-gonm
-	24, // en-NL
-	0,  // oc-ES-u-nu-lanatham
-	0,  // en-HU
-	0,  // mai-u-nu-native
-	0,  // oc-ES-u-nu-tibt
-	8,  // ba-u-nu-hmng
-	26, // fa
-	0,  // no-u-nu-mymr
-	14, // ccp-u-nu-latn
-	0,  // nn-u-nu-java
-	17, // sr-Latn-RS
-	0,  // raj-u-nu-native
-	63, // vai-u-nu-traditio
-	0,  // dua
-	0,  // bo-u-nu-native
-	37, // kk-Arab
-	0,  // xnr-u-nu-traditio
-	0,  // es-VE
-	0,  // asa
-	10, // sq
-	0,  // bho-IN
-	0,  // ps-u-nu-arab
-	22, // ee
-	0,  // sd-Deva-u-nu-arab
-	38, // km-KH
-	0,  // bs-u-nu-rohg
-	17, // eu
-	12, // gu
-	13, // bn-IN-u-nu-traditio
-	21, // cv-u-nu-arab
-	42, // nso
-	8,  // ba-u-nu-nagm
-	0,  // zgh-MA
-	32, // fr-RW
-	0,  // tt-RU
-	17, // sr-Latn
-	0,  // oc-ES
-	0,  // bs-u-nu-osma
-	0,  // oc-ES-u-nu-hanidec
-	0,  // en-MV
-	0,  // mn-u-nu-mong
-	2,  // so-u-nu-telu
-	0,  // bal-Latn
-	0,  // bo-CN
-	0,  // shi-MA
-	0,  // es-419
-	11, // bn-BD
-	2,  // so-u-nu-gong
-	0,  // oc-ES-u-nu-sora
-	8,  // ba-u-nu-vaii
-	0,  // bs-u-nu-khmr
-	0,  // uk
-	0,  // fr-CH-u-nu-arab
-	40, // kn-u-nu-native
-	0,  // ne
-	8,  // ba-u-nu-bali
-	1,  // af
-	0,  // ksb-TZ
-	58, // ta-u-nu-tamldec
-	0,  // kbd
-	0,  // bo-u-nu-tibt
-	51, // pa-u-nu-traditio
-	0,  // no-u-nu-khmr
-	0,  // kxv-Deva-u-nu-native
-	0,  // no-u-nu-sora
-	2,  // so-u-nu-limb
-	0,  // qu-PE
-	10, // bg-BG
-	47, // no-NO
-	0,  // lo-u-nu-laoo
-	0,  // kok-u-nu-native
-	0,  // fi-FI
-	0,  // xnr-u-nu-native
-	8,  // ba-u-nu-sinh
-	2,  // so-u-nu-mymrshan
-	0,  // oc-ES-u-nu-mymrshan
-	0,  // sv-SE
-	0,  // ar-IQ
-	2,  // so-u-nu-talu
-	63, // vai-u-nu-native
-	4,  // ar-SA-u-nu-latn
-	0,  // oc-ES-u-nu-knda
-	0,  // su-ID
-	23, // ps-u-nu-latn
-	0,  // ar-BH
-	0,  // lld-IT
-	2,  // brx
-	0,  // zh-Hant-HK-u-nu-arab
-	0,  // to-TO
-	0,  // be-BY
-	8,  // ba-u-nu-mroo
-	0,  // sw-KE
-	0,  // nds-DE
-	64, // zh-Hant
-	0,  // bs-u-nu-tibt
-	8,  // ba-u-nu-adlm
-	0,  // lrc-IR
-	10, // pl
-	0,  // nn-u-nu-beng
-	0,  // ar-SD
-	2,  // ko-KR
-	17, // lij
-	0,  // nn-u-nu-cakm
-	0,  // tt
-	7,  // as
-	0,  // uz-Arab-u-nu-latn
-	17, // fr-MA
-	0,  // no-u-nu-lepc
-	0,  // nn-u-nu-sund
-	52, // ur-u-nu-arabext
-	2,  // mas
-	67, // zh-Hant-u-nu-native
-	0,  // oc-ES-u-nu-bali
-	0,  // oc-ES-u-nu-thai
-	0,  // es-GQ
-	0,  // kxv-Deva-u-nu-traditio
-	0,  // kxv-Deva
-	17, // fr-LU
-	0,  // ar-u-nu-arab
-	0,  // hu
-	0,  // mt
-	0,  // vi
-	0,  // bs-u-nu-lana
-	0,  // el-GR
-	5,  // ar-LB-u-nu-latn
-	0,  // naq-NA
-	0,  // bs-u-nu-cakm
-	0,  // bez
-	0,  // bs-u-nu-gong
-	0,  // ba-RU
-	0,  // en-EE
-	0,  // es-MX
-	0,  // ru
-	0,  // kxv-Deva-IN
-	0,  // sd-Deva-IN
-	0,  // vun
-	0,  // mt-MT
-	0,  // kok-Latn
-	0,  // dje
-	0,  // en-SE
-	0,  // mai-u-nu-traditio
-	2,  // or-IN
-	17, // ku-TR
-	0,  // kek-GT
-	0,  // ln
-	0,  // pcm
-	0,  // ar-JO
-	0,  // nn-u-nu-orya
-	8,  // ba-u-nu-krai
-	0,  // bs-u-nu-mlym
-	0,  // su
-	0,  // nn-u-nu-lanatham
-	0,  // uz-Cyrl-u-nu-arabext
-	0,  // yi-UA
-	0,  // nyn-UG
-	54, // sa-IN
-	0,  // rwk-TZ
-	0,  // no-u-nu-sund
-	2,  // fil-PH
-	2,  // ta-IN
-	0,  // luo-KE
-	0,  // nmg-CM
-	0,  // ckb-u-nu-latn
-	18, // ccp-BD
-	0,  // en-LT
-	36, // ia-001
-	17, // ca
-	0,  // it-CH
-	23, // ms-BN
-	0,  // bs-u-nu-lanatham
-	0,  // pa-Arab-u-nu-latn
-	0,  // oc-ES-u-nu-cham
-	24, // fy-NL
-	0,  // uz-Arab
-	23, // tr-TR
-	2,  // si
-	0,  // mzn-IR
-	0,  // ur-u-nu-arab
+	0,  // no-u-nu-bali
+	24, // es-UY
 	0,  // luy
+	0,  // tzm-MA
+	0,  // wae-CH
+	58, // ta-MY-u-nu-tamldec
+	0,  // se-FI
+	0,  // no-u-nu-orya
+	67, // zh-SR-u-nu-native
+	0,  // kxv-Deva-u-nu-traditio
+	0,  // ckb-IQ
+	68, // zh-SR-u-nu-arabext
+	0,  // ar-YE
+	2,  // haw
+	0,  // zh-BN-u-nu-arab
+	0,  // nn-u-nu-saur
+	0,  // oc-ES-u-nu-takr
+	12, // gu-IN
+	2,  // ur
+	0,  // kw
+	64, // zh-PH
+	0,  // az-RU-u-nu-arabext
+	0,  // kl
+	15, // kea-CV
+	16, // brx-u-nu-traditio
+	0,  // dz
+	0,  // bs-u-nu-telu
+	2,  // bem
+	0,  // lo-u-nu-laoo
+	0,  // kok-u-nu-traditio
+	0,  // kxv-Deva
+	0,  // yrl-CO
+	17, // sr
+	64, // zh-VN
+	3,  // am-ET
+	0,  // ar-SY
+	17, // fr-MA
+	0,  // de-LU
+	0,  // bua-RU
+	0,  // en-IT
+	0,  // und-u-nu-arab
+	0,  // bs-u-nu-beng
+	0,  // ar-QA
+	0,  // shi
+	0,  // ar-u-nu-native
+	0,  // ar-TD
+	64, // zh-AU
+	0,  // lv-LV
+	0,  // hi-Latn
+	0,  // gd-u-nu-arab
+	67, // zh-US-u-nu-native
+	68, // zh-US-u-nu-arabext
+	2,  // ebu
+	2,  // sn
+	0,  // jmc-TZ
+	0,  // und-u-nu-arabext
+	64, // zh-Hant
+	0,  // ar-PS
+	0,  // rw-RW
+	49, // sa-u-nu-latn
+	0,  // ko-u-nu-arab
+	0,  // oc-ES-u-nu-mymr
+	0,  // az-Cyrl
+	24, // en-NL
+	2,  // brx
+	40, // kn-u-nu-native
+	67, // zh-ID-u-nu-native
+	24, // nl
+	2,  // ceb-PH
+	23, // mua
+	0,  // dje-NE
+	17, // lij-IT
+	0,  // lt-LT
+	0,  // ast-ES
+	0,  // bho-u-nu-latn
+	0,  // yrl
+	0,  // is-IS
+	0,  // ks-Deva
+	2,  // ta
+	0,  // bez
+	0,  // dz-BT
+	0,  // ms-ID-u-nu-arabext
+	2,  // so-u-nu-knda
+	0,  // mn-MN
+	58, // ta-SG-u-nu-native
+	4,  // ar
+	8,  // ba-u-nu-tirh
+	0,  // khq-ML
+	0,  // oc-FR
+	48, // or-u-nu-traditio
+	0,  // oc-ES-u-nu-khmr
+	2,  // te-IN
+	8,  // ba-u-nu-deva
+	2,  // vai-Latn-LR
+	56, // sl
+	64, // zh-MO
+	15, // fr-CA
+	0,  // lld-IT
+	10, // et-EE
+	2,  // mr-u-nu-latn
+	17, // sr-RS
+	0,  // en-SE
+	0,  // yi
+	8,  // ba-u-nu-sund
+	0,  // en-LT
+	0,  // oc-ES-u-nu-mymrshan
+	26, // fa-IR
+	2,  // guz
+	64, // zh-HK
+	0,  // kxv-Orya
+	68, // zh-TH-u-nu-arabext
+	0,  // nn-u-nu-lana
+	0,  // tn-ZA
+	0,  // doi
+	8,  // ba-u-nu-sinh
+	0,  // tg-TJ
+	11, // bn-BD
+	0,  // smn
+	42, // nso
+	13, // bn-IN-u-nu-beng
+	0,  // no-u-nu-brah
+	0,  // pa-PK-u-nu-arab
+	0,  // sat-IN
+	8,  // ba-u-nu-osma
+	0,  // bs-u-nu-bali
+	2,  // kde-TZ
+	0,  // to
+	0,  // mzn
+	52, // ur-u-nu-traditio
+	0,  // pa-PK-u-nu-traditio
+	17, // en-RO
+	0,  // oc-ES-u-nu-gong
+	0,  // en-LV
+	68, // zh-Hant-u-nu-arabext
+	0,  // bho-u-nu-traditio
+	0,  // en-MV
+	0,  // mai-IN
+	0,  // sw-TZ
+	64, // zh-TW
+	0,  // tt-RU
+	0,  // ar-BH
+	0,  // oc-ES-u-nu-tibt
+	0,  // quc
+	35, // gu-u-nu-native
+	15, // gl
+	0,  // jv-ID
+	2,  // mas
+	0,  // bal-Latn-PK
+	2,  // so-u-nu-vaii
+	0,  // mi-NZ
+	8,  // ba-u-nu-mymrtlng
+	0,  // pms-IT
+	0,  // rn-BI
+	0,  // yi-UA
+	0,  // zh-ID-u-nu-arab
+	8,  // ba-u-nu-tnsa
+	0,  // oc-ES-u-nu-deva
+	2,  // th
+	57, // so-SO
+	0,  // mni-u-nu-native
+	0,  // om-ET
+	0,  // pt
+	0,  // ti
+	8,  // ba-u-nu-gara
+	0,  // gsw-CH
+	0,  // oc-ES-u-nu-bali
+	0,  // qu
+	0,  // seh
+	0,  // bs-u-nu-fullwide
+	8,  // ba-u-nu-mathdbl
+	0,  // prg
+	0,  // oc-ES-u-nu-laoo
+	0,  // oc-ES-u-nu-cakm
+	0,  // sd
+	0,  // naq-NA
+	46, // my-u-nu-latn
+	0,  // no-u-nu-gujr
+	0,  // es-ES
+	51, // pa-u-nu-traditio
+	0,  // az-RU-u-nu-arab
+	0,  // bs-u-nu-sund
+	0,  // it-IT
+	0,  // mk
+	0,  // ru
+	2,  // zu
+	0,  // oc-ES-u-nu-osma
+	0,  // dsb
+	0,  // no-u-nu-sund
+	12, // bn-IN
+	2,  // kxv
+	0,  // es-VE
+	0,  // zh-PF-u-nu-arab
+	0,  // uz-AF-u-nu-latn
+	0,  // bo-u-nu-native
+	19, // ckb-u-nu-arabext
+	18, // ccp-BD
+	0,  // gv-IM
+	47, // nn-NO
+	63, // vai-Latn-u-nu-native
+	0,  // sw-CD
+	64, // zh-TH
+	0,  // sah
+	0,  // bo-u-nu-tibt
+	0,  // no-u-nu-vaii
+	0,  // en-AT
+	2,  // zu-ZA
+	0,  // en-NO
+	0,  // ar-SD
+	0,  // en-HU
+	66, // yue-CN-u-nu-native
+	0,  // tn
+	14, // ccp-u-nu-latn
+	8,  // ba-u-nu-java
+	23, // tr
+	0,  // su
+	24, // es-AR
+	0,  // zh-TH-u-nu-arab
+	0,  // bal-Latn
+	0,  // nn-u-nu-arabext
+	2,  // ak
+	0,  // yrl-BR
+	0,  // xnr-IN
+	0,  // se-NO
+	0,  // gv
+	0,  // oc-ES-u-nu-arabext
+	0,  // mn
+	0,  // sv
+	2,  // ko-KR
+	0,  // mi
+	0,  // oc-ES-u-nu-knda
+	16, // mr
+	0,  // ksh
+	8,  // ba-u-nu-gujr
+	0,  // bs-u-nu-sora
+	0,  // zh-u-nu-arab
+	68, // zh-ID-u-nu-arabext
+	2,  // so-u-nu-mong
+	5,  // ar-MR-u-nu-latn
+	55, // sd-u-nu-deva
+	0,  // sd-IN
+	0,  // shi-Latn
+	0,  // pa-Arab
+	29, // fa-u-nu-latn
+	0,  // lrc-IR
+	8,  // ba-u-nu-krai
+	8,  // ba-u-nu-cham
+	8,  // ba-u-nu-kawi
+	0,  // nn-u-nu-telu
+	0,  // sg
+	63, // vai-u-nu-native
+	0,  // zh-VN-u-nu-arab
+	57, // so
+	2,  // te
+	0,  // uk
+	8,  // ba-u-nu-cakm
+	0,  // nyn
+	10, // pt-CV
+	0,  // ru-UA
+	1,  // af-ZA
+	0,  // ast
+	2,  // so-u-nu-telu
+	0,  // hi-u-nu-native
+	0,  // lt
+	8,  // ba-u-nu-kali
+	2,  // ceb
+	0,  // fr-u-nu-arab
+	2,  // saq-KE
+	0,  // tok-001
+	16, // brx-u-nu-native
+	0,  // prg-PL
+	8,  // ba-u-nu-mong
+	54, // sa
+	2,  // so-u-nu-lanatham
+	0,  // ha-NG
+	67, // zh-AU-u-nu-native
+	38, // km-KH
+	0,  // mzn-IR
+	8,  // ba-u-nu-mathmono
+	61, // uz
+	15, // br-FR
+	0,  // bs-u-nu-mtei
+	0,  // tk
+	0,  // pa-u-nu-arab
+	0,  // no-u-nu-cakm
+	0,  // lo
+	0,  // en-DE
+	2,  // zh
+	8,  // ba-u-nu-onao
+	0,  // bs-u-nu-mymrshan
+	0,  // nn-u-nu-gujr
+	2,  // so-u-nu-mymr
+	0,  // ar-MR
+	0,  // wae
+	17, // sr-ME
+	2,  // ak-GH
+	0,  // bs-u-nu-laoo
+	52, // ug-u-nu-native
+	2,  // or-IN
+	60, // th-u-nu-native
+	2,  // so-u-nu-cham
+	2,  // so-u-nu-limb
+	0,  // es-GT
+	0,  // oc-ES-u-nu-orya
+	0,  // no-u-nu-laoo
+	8,  // ba-u-nu-sunu
+	0,  // agq-CM
+	17, // fr-LU
+	0,  // bs-u-nu-tibt
+	0,  // de-DE
+	0,  // dua
+	0,  // ar-LB
+	37, // kk-CN
+	2,  // ta-IN
+	2,  // en-GB
+	67, // zh-VN-u-nu-native
+	15, // kea
+	0,  // ce
+	8,  // ba-u-nu-gonm
+	2,  // yo
+	0,  // sd-IN-u-nu-arab
+	2,  // dav-KE
+	0,  // bs-u-nu-mymr
+	0,  // ff-Adlm
+	0,  // tok
+	0,  // twq-NE
+	0,  // nn-u-nu-guru
+	0,  // ar-u-nu-arab
+	0,  // oc-ES-u-nu-tamldec
+	0,  // cgg-UG
+	0,  // vmw-MZ
+	0,  // lmo
+	68, // zh-TW-u-nu-arabext
+	0,  // bs-u-nu-limb
+	0,  // no-u-nu-telu
+	17, // eu-ES
+	0,  // lb
+	52, // ur-IN
+	0,  // no-u-nu-limb
+	0,  // de-LI
+	0,  // naq
+	0,  // jmc
+	2,  // yo-BJ
+	0,  // ksf
+	0,  // nn-u-nu-sund
+	0,  // doi-u-nu-native
+	8,  // ba-u-nu-laoo
+	0,  // nn-u-nu-knda
+	0,  // gsw
+	0,  // jv
+	8,  // ba-u-nu-lana
+	0,  // to-TO
+	0,  // bs
+	0,  // no-u-nu-sora
+	0,  // kxv-Orya-u-nu-traditio
+	2,  // ms
+	2,  // kxv-IN
+	0,  // jgo
+	36, // ia
+	0,  // sat-u-nu-latn
+	0,  // ps-u-nu-arab
+	9,  // ba-u-nu-arabext
+	0,  // lrc
+	4,  // ar-SO-u-nu-latn
+	8,  // ba-u-nu-bhks
+	0,  // oc-ES-u-nu-guru
+	0,  // ms-ID
+	0,  // raj-u-nu-traditio
+	0,  // ks-Deva-IN
+	0,  // vmw
+	0,  // en-UA
+	0,  // zh-PH-u-nu-arab
+	0,  // ckb
+	0,  // kbd-RU
+	45, // my
+	0,  // shi-Latn-MA
+	0,  // kbd
+	42, // nso-ZA
+	0,  // blo-BJ
+	0,  // no-u-nu-tamldec
+	0,  // ks-Deva-u-nu-arab
+	60, // th-u-nu-traditio
+	0,  // bs-u-nu-gonm
+	0,  // zh-Hant-u-nu-arab
+	0,  // sv-u-nu-arabext
+	0,  // no-u-nu-beng
+	17, // sr-RO
+	0,  // nnh-CM
+	0,  // tt
+	0,  // kw-GB
+	0,  // nn-u-nu-fullwide
+	2,  // ja-JP
+	0,  // nn-u-nu-cakm
+	0,  // mgh
+	0,  // bs-u-nu-deva
+	0,  // bs-u-nu-rohg
+	0,  // sg-CF
+	68, // zh-PA-u-nu-arabext
+	4,  // ar-SA-u-nu-latn
+	0,  // st
+	0,  // no-u-nu-osma
+	0,  // no-u-nu-lana
+	0,  // pa-Arab-u-nu-latn
+	0,  // fi-FI
+	10, // et
+	0,  // blo
+	0,  // zh-Hant-HK-u-nu-arab
+	0,  // nn-u-nu-thai
+	0,  // no-u-nu-mong
+	0,  // sd-PK
+	0,  // nn-u-nu-takr
+	2,  // bem-ZM
+	0,  // hi-u-nu-traditio
+	5,  // ar-DZ
+	0,  // oc-ES-u-nu-cham
+	0,  // kkj
 	17, // ro
-	0,  // agq
-	0,  // bs-u-nu-adlm
-	0,  // en-CZ
-	2,  // ig
-	8,  // ba-u-nu-tibt
-	2,  // nd
-	0,  // ff-Adlm-u-nu-latn
+	0,  // rw
+	0,  // tyv-RU
+	2,  // cop-EG
+	0,  // cs
+	0,  // doi-u-nu-traditio
+	0,  // az-Cyrl-AZ
+	0,  // ady-RU
+	0,  // vun
+	0,  // uz-Arab-u-nu-latn
+	8,  // ba-u-nu-orya
+	17, // sc-IT
+	13, // bn-IN-u-nu-traditio
 	0,  // oc-ES-u-nu-saur
-	0,  // es-EC
-	0,  // om
-	17, // en-SI
-	2,  // vai-LR
-	38, // km
-	0,  // nnh
+	2,  // mer-KE
+	0,  // agq
+	0,  // he-IL
+	0,  // oc-ES-u-nu-hmnp
+	69, // zh-u-nu-native
+	0,  // mfe
+	0,  // ar-IQ
+	0,  // rn
+	7,  // as-IN
+	0,  // zh-MO-u-nu-arab
+	67, // zh-Hant-u-nu-native
+	0,  // ksb-TZ
+	2,  // chr-US
+	0,  // nds-DE
+	0,  // to-u-nu-arab
+	0,  // bs-u-nu-lana
+	0,  // kgp-BR
+	0,  // en-CZ
+	67, // zh-BN-u-nu-native
+	0,  // hr
+	0,  // sat-u-nu-native
+	0,  // tk-u-nu-arabext
+	2,  // mas-KE
+	0,  // shn
+	0,  // no-u-nu-arab
+	67, // zh-TW-u-nu-native
+	0,  // en-150
+	0,  // en-GE
+	0,  // xnr
+	0,  // ses
+	0,  // bs-u-nu-olck
+	0,  // bho-IN
+	58, // ta-SG-u-nu-tamldec
+	0,  // bs-Cyrl
+	0,  // luy-KE
+	0,  // bs-u-nu-gujr
+	17, // ku-TR
+	1,  // en-ZA
+	8,  // ba-u-nu-mathsans
+	8,  // ba-u-nu-saur
+	56, // sl-SI
+	0,  // asa-TZ
+	8,  // ba-u-nu-segment
+	0,  // kok-u-nu-deva
+	2,  // ki-KE
+	2,  // as-u-nu-latn
+	14, // bn-u-nu-latn
+	68, // zh-GB-u-nu-arabext
+	0,  // no-u-nu-talu
+	54, // sa-IN
+	68, // zh-GF-u-nu-arabext
+	8,  // ba-u-nu-wcho
+	2,  // so-u-nu-sund
+	0,  // bs-u-nu-knda
+	0,  // xnr-u-nu-traditio
+	47, // nn
+	0,  // ar-IL
+	0,  // zh-TW-u-nu-arab
+	0,  // hy
+	0,  // kxv-Telu-IN
+	10, // pt-PT
+	37, // kk-IR
+	2,  // so-u-nu-talu
+	0,  // tyv
+	0,  // bas-CM
+	0,  // sd-IN-u-nu-deva
+	2,  // en-IN
+	0,  // pt-BR
+	24, // fy-NL
+	0,  // de-CH
+	0,  // oc-ES-u-nu-nkoo
+	0,  // no-u-nu-cham
+	53, // rm
+	17, // ku
+	0,  // eu-u-nu-arab
+	0,  // lb-LU
+	2,  // kam
+	59, // te-u-nu-telu
+	28, // fa-AF-u-nu-latn
+	0,  // ks
+	0,  // sat-u-nu-traditio
+	2,  // so-u-nu-tamldec
+	0,  // bas
+	49, // pa
+	0,  // mk-MK
+	2,  // en-AU
+	0,  // raj-u-nu-native
+	0,  // zh-PA-u-nu-arab
+	0,  // asa
+	0,  // nn-u-nu-mong
+	36, // ia-001
+	2,  // ki
 	0,  // oc-ES-u-nu-adlm
 	0,  // nn-u-nu-hanidec
 	2,  // haw-US
-	0,  // oc-ES-u-nu-shrd
-	0,  // en-FI
-	0,  // kk-KZ
-	2,  // nus
-	0,  // ce
-	30, // fr-FR
-	0,  // bs-u-nu-hanidec
-	0,  // kxv-Telu-IN
-	0,  // oc-ES-u-nu-brah
-	0,  // kkj-CM
-	2,  // mer-KE
-	1,  // en-ZA
-	2,  // kxv-IN
-	0,  // ar-YE
-	0,  // bs-u-nu-laoo
-	0,  // dyo
-	0,  // bho-u-nu-native
-	0,  // xog
-	5,  // ar-LY
-	54, // sa
-	0,  // bs-u-nu-olck
-	0,  // ms-ID
-	24, // es-AR
-	8,  // ba-u-nu-ahom
-	59, // te-u-nu-telu
-	0,  // ar-EG
-	0,  // nn-u-nu-telu
-	0,  // sd-Deva-u-nu-deva
-	0,  // sw
-	0,  // wo
-	0,  // dua-CM
-	0,  // oc-ES-u-nu-gujr
-	0,  // lld
-	24, // fy
-	47, // nn
-	0,  // mn-MN
-	0,  // nn-u-nu-thai
-	67, // zh-Hant-HK-u-nu-native
-	0,  // en-UA
-	8,  // ba-u-nu-sunu
-	0,  // ha-u-nu-arabext
-	2,  // kde
-	2,  // cop-EG
-	2,  // yo-NG
-	0,  // jgo
-	0,  // kxv-Telu-u-nu-native
-	0,  // is-IS
-	68, // zh-Hant-HK-u-nu-arabext
-	48, // or-u-nu-traditio
-	2,  // so-u-nu-bali
-	0,  // bo
-	0,  // bs-u-nu-tamldec
-	0,  // ff-Adlm
-	0,  // mai
-	0,  // tk
-	2,  // dav
-	0,  // ksb
-	0,  // pa-Arab-PK
-	8,  // ba-u-nu-rohg
-	0,  // en-GE
-	2,  // so-u-nu-thai
-	0,  // bs-u-nu-lepc
-	15, // gl
-	2,  // zu
-	0,  // mfe
-	0,  // no-u-nu-deva
-	52, // ps-AF
-	0,  // tzm-MA
-	0,  // oc-ES-u-nu-cakm
-	0,  // bs-u-nu-sora
-	0,  // de-AT
-	15, // sk
-	58, // ta-SG-u-nu-native
-	0,  // bs-u-nu-shrd
-	52, // ug-u-nu-native
-	2,  // kam-KE
-	2,  // so-u-nu-tibt
-	0,  // nn-u-nu-brah
-	61, // uz
-	0,  // dje-NE
-	8,  // ba-u-nu-mathbold
-	8,  // ba-u-nu-mathdbl
-	0,  // shn-MM
-	64, // yue
-	0,  // ar-LB
-	2,  // ja
-	2,  // gd
-	2,  // nus-SS
-	0,  // ast-ES
-	0,  // os
-	0,  // xnr-IN
-	0,  // nn-u-nu-kali
-	0,  // no-u-nu-java
-	0,  // no-u-nu-knda
-	0,  // mgh-MZ
-	0,  // jv-ID
-	21, // cv-u-nu-arabext
-	0,  // doi-IN
-	0,  // hr
-	0,  // ig-u-nu-arab
-	0,  // en-LV
-	0,  // tg
-	0,  // prg-PL
-	0,  // nds
-	0,  // ne-NP
-	0,  // no-u-nu-nkoo
-	17, // en-RO
-	0,  // no-u-nu-osma
-	0,  // el
-	0,  // az-u-nu-arab
-	0,  // oc-ES-u-nu-talu
-	0,  // uz-Cyrl-u-nu-arab
-	0,  // nn-u-nu-talu
-	2,  // fil
-	0,  // ru-RU
-	0,  // nmg
-	0,  // en-AT
-	0,  // mn
-	26, // fa-IR
-	0,  // sbp
-	67, // yue-u-nu-native
-	2,  // th-TH
-	8,  // ba-u-nu-mymrpao
-	0,  // shi-Latn-MA
-	2,  // saq
-	15, // yav-CM
-	0,  // bs-u-nu-knda
-	0,  // oc-ES-u-nu-sund
-	0,  // es-PY
-	0,  // lg
-	10, // et
-	0,  // no-u-nu-saur
-	0,  // sat-u-nu-traditio
-	0,  // no-u-nu-fullwide
-	0,  // sd-Deva
-	0,  // nyn
-	0,  // nqo
-	2,  // ta-MY
-	0,  // hi
-	63, // vai-Latn-u-nu-traditio
-	0,  // bo-u-nu-traditio
-	0,  // oc-ES-u-nu-deva
-	0,  // kxv-Orya-IN
-	2,  // or
-	8,  // ba-u-nu-lana
-	16, // brx-u-nu-native
-	4,  // ar
-	2,  // kn-IN
-	2,  // zu-ZA
-	0,  // bs-u-nu-vaii
-	8,  // ba-u-nu-cham
-	0,  // kek
-	2,  // vai-Latn-LR
-	0,  // yrl-CO
-	0,  // bs-u-nu-talu
-	0,  // he
-	8,  // ba-u-nu-mymrtlng
-	2,  // ur
-	17, // sr-RS
-	0,  // hi-Latn
-	0,  // khq-ML
-	0,  // ksf-CM
-	0,  // no-u-nu-talu
-	0,  // nn-u-nu-guru
-	17, // ku
-	0,  // hsb
-	0,  // nn-u-nu-saur
-	2,  // ebu
-	51, // pa-u-nu-native
-	2,  // cop
-	0,  // nn-u-nu-osma
-	0,  // no-u-nu-tamldec
-	2,  // sd-u-nu-latn
-	0,  // prg
-	55, // sd-u-nu-deva
-	0,  // ar-PS
-	0,  // tok-001
-	0,  // se-FI
-	43, // ml-u-nu-native
-	8,  // ba-u-nu-lanatham
-	57, // so-SO
-	0,  // bs-u-nu-saur
-	0,  // ks-IN
-	29, // fa-u-nu-latn
-	0,  // ar-OM
-	2,  // so-u-nu-kali
-	0,  // ln-CD
-	39, // km-u-nu-native
-	0,  // cs-CZ
-	0,  // id-ID
-	2,  // kde-TZ
-	35, // gu-u-nu-gujr
-	0,  // luo
-	2,  // so-u-nu-lanatham
-	2,  // kxv
-	0,  // nn-u-nu-tamldec
-	61, // uz-UZ
-	39, // km-u-nu-traditio
-	0,  // no-u-nu-hanidec
-	0,  // oc-ES-u-nu-arabext
-	0,  // kkj
-	2,  // si-LK
-	42, // mg-MG
-	0,  // en-DE
-	0,  // kok-Latn-IN
-	17, // sr
-	0,  // kok-IN
-	2,  // ur-PK
-	8,  // ba-u-nu-knda
-	0,  // nn-u-nu-mymr
-	49, // sa-u-nu-latn
-	17, // fo-FO
-	8,  // ba-u-nu-saur
-	0,  // es-PE
-	0,  // oc-ES-u-nu-mymr
-	8,  // ba-u-nu-khmr
-	0,  // und-u-nu-arab
-	0,  // ru-UA
-	2,  // ko
-	0,  // ady-RU
-	0,  // bs-u-nu-deva
-	20, // cv
-	0,  // seh
-	0,  // de-CH
 	0,  // lo-u-nu-traditio
-	2,  // so-u-nu-mong
-	0,  // da
-	1,  // af-ZA
-	56, // sl
-	0,  // ses-ML
-	52, // ug-u-nu-arabext
-	0,  // it-IT
-	63, // vai-Latn-u-nu-native
-	2,  // kln-KE
-	2,  // so-u-nu-tamldec
-	8,  // ba-u-nu-osma
-	0,  // tg-TJ
-	0,  // raj
-	0,  // rwk
-	0,  // kxv-Orya-u-nu-traditio
-	0,  // ti-ET
-	0,  // vi-VN
-	2,  // ta
-	0,  // no-u-nu-telu
-	8,  // ba-u-nu-newa
-	2,  // haw
-	0,  // scn
-	2,  // te-IN
-	65, // yue-Hans
-	2,  // nd-ZW
-	0,  // nn-u-nu-lepc
-	2,  // teo
-	0,  // szl
-	0,  // twq
-	0,  // no-u-nu-lanatham
-	0,  // id
-	2,  // gd-GB
-	0,  // nn-u-nu-limb
-	2,  // kln
-	0,  // nn-u-nu-vaii
-	0,  // sah-RU
-	2,  // ak
-	0,  // be
-	8,  // ba-u-nu-kawi
-	0,  // bs-u-nu-thai
-	33, // ga
-	0,  // pt
-	0,  // tyv-RU
-	0,  // nn-u-nu-lana
-	0,  // dsb-DE
-	0,  // mk
-	0,  // seh-MZ
-	0,  // ckb-IQ
-	0,  // asa-TZ
-	0,  // no-u-nu-arabext
-	69, // zh-u-nu-native
-	0,  // hi-IN
-	0,  // naq
-	0,  // ba
-	8,  // ba-u-nu-tirh
-	0,  // mzn
-	0,  // yrl-VE
-	8,  // ba-u-nu-talu
-	0,  // hu-HU
-	17, // sc
-	5,  // ar-DZ
-	49, // pa-IN
-	0,  // ksh-DE
-	0,  // mi
-	0,  // se-NO
-	0,  // sd-PK
-	0,  // jmc-TZ
-	0,  // sd-Deva-u-nu-arabext
-	0,  // st
-	0,  // wae-CH
-	2,  // so-u-nu-lana
-	0,  // is
-	0,  // bs-u-nu-kali
-	2,  // mr-u-nu-latn
-	0,  // no-u-nu-mymrshan
-	0,  // ar-SO
-	65, // yue-Hans-CN
-	2,  // bem-ZM
-	0,  // zh-Hant-u-nu-arab
-	59, // te-u-nu-native
-	0,  // doi-u-nu-traditio
-	0,  // lu
-	0,  // lb-LU
-	0,  // lmo
-	28, // fa-AF-u-nu-latn
-	60, // th-u-nu-native
-	0,  // ha-u-nu-arab
-	23, // en-ID
-	48, // or-u-nu-native
-	2,  // so-u-nu-cham
-	59, // te-u-nu-traditio
-	0,  // lo-LA
-	0,  // az-Cyrl-AZ
-	0,  // tn-ZA
-	0,  // kxv-Telu
-	0,  // nn-u-nu-fullwide
-	0,  // bgc
-	8,  // ba-u-nu-laoo
-	8,  // ba-u-nu-diak
-	0,  // ksf
-	0,  // nn-u-nu-mlym
-	0,  // ady
-	0,  // mfe-MU
-	35, // gu-u-nu-native
-	0,  // und-u-nu-arabext
-	0,  // kxv-Orya
-	35, // gu-u-nu-traditio
-	53, // rm-CH
-	0,  // bez-TZ
-	2,  // brx-IN
-	55, // sd-u-nu-arabext
-	0,  // ar-SY
-	0,  // az-u-nu-arabext
-	0,  // nn-u-nu-deva
-	3,  // am-ET
-	15, // br-FR
-	0,  // vec
-	0,  // ar-u-nu-native
-	10, // pt-PT
-	0,  // ff-Adlm-GN
-	0,  // pms-IT
-	0,  // az-AZ
-	10, // et-EE
-	2,  // guz
-	18, // ccp
-	0,  // oc-ES-u-nu-olck
-	2,  // ig-NG
-	58, // ta-MY-u-nu-native
-	0,  // oc-ES-u-nu-arab
-	0,  // oc-ES-u-nu-fullwide
-	0,  // agq-CM
-	2,  // ta-SG
-	0,  // sg-CF
-	2,  // en-GB
-	0,  // fur-IT
-	22, // ee-GH
-	8,  // ba-u-nu-brah
-	0,  // hi-u-nu-traditio
-	0,  // bs-Cyrl
-	0,  // rw-RW
-	0,  // ar-ER
-	0,  // wae
-	0,  // jmc
-	17, // sc-IT
-	15, // pt-AO
-	0,  // bho-u-nu-traditio
-	0,  // gv
-	0,  // nn-u-nu-mymrshan
-	52, // ur-u-nu-native
-	2,  // es-DO
-	0,  // ko-u-nu-arab
-	0,  // bs-Cyrl-BA
-	0,  // no-u-nu-beng
-	2,  // so-u-nu-lepc
-	8,  // ba-u-nu-modi
-	0,  // st-ZA
-	0,  // oc-ES-u-nu-kali
-	0,  // bua
-	0,  // nn-u-nu-knda
-	0,  // no-u-nu-vaii
-	15, // yav
-	0,  // rof-TZ
-	0,  // shi-Latn
-	0,  // ar-IL
-	0,  // fi
-	8,  // ba-u-nu-onao
-	0,  // oc-ES-u-nu-vaii
-	2,  // so-u-nu-mymr
-	15, // br
-	56, // sl-SI
-	10, // bg
-	0,  // no-u-nu-kali
-	0,  // no-u-nu-lana
-	62, // uz-u-nu-arabext
-	0,  // jgo-CM
-	0,  // pms
-	2,  // so-u-nu-knda
-	39, // km-u-nu-khmr
-	0,  // en-CH
-	0,  // sat-u-nu-latn
-	0,  // vec-IT
-	2,  // so-u-nu-sund
-	25, // eo-001
-	8,  // ba-u-nu-mong
-	0,  // oc-ES-u-nu-khmr
-	0,  // nn-u-nu-arab
-	0,  // nn-u-nu-nkoo
-	0,  // kw
-	2,  // ki
-	0,  // quc
-	2,  // ug-CN
-	36, // ia
-	0,  // no-u-nu-takr
-	0,  // no-u-nu-laoo
-	0,  // ar-u-nu-traditio
-	8,  // ba-u-nu-java
-	0,  // tok
-	8,  // ba-u-nu-wara
-	0,  // vmw
-	0,  // raj-IN
-	0,  // oc-ES-u-nu-mong
-	0,  // uz-Cyrl
-	0,  // khq
-	0,  // sd
-	0,  // ar-KW
-	0,  // nn-u-nu-laoo
-	0,  // bs-u-nu-nkoo
-	0,  // bs-u-nu-takr
-	0,  // sv-u-nu-arabext
-	15, // gl-ES
-	17, // eu-ES
-	0,  // az
-	0,  // luy-KE
-	0,  // bs-u-nu-telu
-	34, // so-u-nu-arabext
-	0,  // ka
-	0,  // kxv-Telu-u-nu-traditio
-	0,  // kl-GL
-	0,  // de
-	0,  // oc-ES-u-nu-takr
-	8,  // ba-u-nu-orya
-	8,  // ba-u-nu-mtei
+	0,  // kok-Latn-IN
+	0,  // lld
+	64, // zh-PF
+	0,  // nl-u-nu-arab
+	2,  // sd-u-nu-latn
+	8,  // ba-u-nu-telu
+	0,  // hsb
+	0,  // kok-IN
+	2,  // sn-ZW
 	0,  // ce-RU
-	0,  // es-CL
-	0,  // bho
-	0,  // ne-u-nu-latn
-	0,  // ie-EE
-	0,  // ckb
-	0,  // kok-u-nu-deva
+	0,  // en-CH
+	0,  // vi
+	8,  // ba-u-nu-shrd
+	0,  // so-u-nu-arab
+	10, // pl
+	0,  // bs-u-nu-cham
+	0,  // es
+	0,  // dyo
+	5,  // ar-LY
+	0,  // twq
+	0,  // nn-u-nu-osma
+	0,  // bgc-u-nu-traditio
+	2,  // ml-IN
+	18, // ccp
+	0,  // ewo-CM
+	0,  // zh-HK-u-nu-arab
+	0,  // kxv-Telu
+	0,  // wo-SN
+	0,  // kxv-Telu-u-nu-native
+	0,  // lg-UG
+	0,  // nn-u-nu-brah
+	2,  // vai-Latn
+	0,  // nyn-UG
+	17, // en-PL
+	0,  // nds
+	2,  // so-u-nu-lana
+	0,  // vi-VN
+	0,  // dyo-SN
+	0,  // lu-CD
+	62, // uz-u-nu-arabext
+	0,  // kok
+	0,  // oc-ES-u-nu-brah
+	2,  // so-u-nu-lepc
+	0,  // ar-EG
+	2,  // ta-SG
+	17, // sr-TR
+	0,  // vec-IT
+	0,  // mgh-MZ
+	0,  // ru-RU
+	0,  // nqo-u-nu-latn
+	0,  // ba
+	0,  // kk
+	0,  // bs-u-nu-lanatham
+	0,  // no-u-nu-deva
+	58, // ta-u-nu-native
+	0,  // nn-u-nu-deva
+	0,  // bs-u-nu-brah
+	0,  // oc-ES
+	0,  // oc-ES-u-nu-thai
+	2,  // so-u-nu-takr
+	20, // cv-RU
+	0,  // ky
+	0,  // en-ES
+	50, // pa-u-nu-arabext
+	55, // sd-u-nu-arabext
+	65, // yue-Hans
+	0,  // nn-u-nu-limb
+	8,  // ba-u-nu-gong
+	0,  // bs-u-nu-java
+	0,  // nn-u-nu-bali
+	0,  // fur
+	17, // sc
+	2,  // nd-ZW
+	0,  // no-u-nu-khmr
+	0,  // sw
+	0,  // ksf-CM
+	0,  // tzm
+	0,  // lu
+	39, // km-u-nu-khmr
+	0,  // sah-RU
+	0,  // oc-ES-u-nu-kali
+	2,  // nus
+	2,  // so-u-nu-tibt
+	0,  // syr
+	0,  // qu-PE
+	0,  // rwk
+	8,  // ba-u-nu-mathbold
+	5,  // ar-MA
+	0,  // lmo-IT
+	0,  // az-AZ
+	34, // gd-u-nu-arabext
+	0,  // az
 	0,  // nn-u-nu-sora
-	0,  // shi
+	0,  // bho
+	0,  // pa-PK-u-nu-latn
+	0,  // az-u-nu-arab
+	8,  // ba-u-nu-khmr
+	59, // te-u-nu-native
+	0,  // es-CR
+	0,  // ha
+	64, // zh-BN
+	0,  // kxv-Orya-u-nu-native
+	0,  // pcm
+	0,  // oc-ES-u-nu-mlym
+	0,  // no-u-nu-shrd
+	0,  // uk-UA
+	0,  // ha-u-nu-arab
+	47, // no
+	0,  // fr-CA-u-nu-arab
+	0,  // sw-KE
+	58, // ta-MY-u-nu-native
+	8,  // ba-u-nu-modi
+	0,  // mni-IN
+	23, // ms-BN
+	17, // sr-Latn-RS
+	0,  // az-RU
+	8,  // ba-u-nu-mlym
+	67, // zh-PF-u-nu-native
+	0,  // bo-CN
+	0,  // no-u-nu-lepc
+	2,  // yo-NG
+	2,  // si
+	39, // km-u-nu-native
+	10, // sq-AL
+	0,  // oc-ES-u-nu-fullwide
+	2,  // brx-IN
+	23, // tr-TR
+	0,  // syr-IQ
+	2,  // ta-MY
+	0,  // no-u-nu-tibt
+	6,  // ar-u-nu-arabext
+	2,  // th-TH
+	0,  // no-u-nu-fullwide
+	61, // uz-UZ
+	15, // yav-CM
+	0,  // nn-u-nu-java
+	8,  // ba-u-nu-fullwide
+	2,  // kln-KE
+	0,  // es-PY
+	0,  // pa-PK
+	8,  // ba-u-nu-takr
+	0,  // no-u-nu-mtei
+	65, // yue-Hans-CN
+	49, // pa-IN
+	2,  // kn-IN
+	2,  // ebu-KE
+	0,  // rof
+	0,  // nqo
+	2,  // dav
+	58, // ta-u-nu-tamldec
+	32, // fr-RW
+	0,  // kxv-Deva-u-nu-native
+	42, // mg
+	2,  // saq
+	0,  // shn-MM
+	0,  // bs-u-nu-hanidec
+	0,  // zgh
+	10, // bg
+	0,  // bho-u-nu-native
+	0,  // pa-Arab-PK
+	8,  // ba-u-nu-newa
+	0,  // bs-u-nu-vaii
+	0,  // uz-Cyrl-u-nu-arab
+	63, // vai-u-nu-traditio
+	0,  // nnh
+	2,  // kam-KE
+	0,  // bs-u-nu-talu
+	8,  // ba-u-nu-mymrpao
+	0,  // mn-u-nu-mong
+	0,  // lv
+	0,  // nn-u-nu-beng
+	0,  // dje
+	17, // en-SI
+	0,  // seh-MZ
+	17, // eu
+	0,  // bs-u-nu-kali
+	0,  // ar-DJ
+	33, // ga-IE
+	0,  // oc-ES-u-nu-talu
+	15, // en-SK
+	68, // zh-MO-u-nu-arabext
+	17, // fo
+	2,  // en-US
+	2,  // cy-GB
+	0,  // bs-Cyrl-BA
+	43, // ml-u-nu-native
+	67, // zh-PH-u-nu-native
+	37, // kk-MN
+	0,  // kxv-Deva-IN
+	0,  // sd-Deva-IN
+	0,  // en-EE
+	37, // kk-AF
+	8,  // ba-u-nu-sora
+	0,  // no-u-nu-knda
+	0,  // ckb-u-nu-latn
+	2,  // fil
+	0,  // es-US
+	8,  // ba-u-nu-hanidec
+	15, // gl-ES
+	15, // yav
+	2,  // so-u-nu-kali
+	0,  // zh-SR-u-nu-arab
+	0,  // uz-Arab
+	0,  // hu-HU
+	0,  // zh-GF-u-nu-arab
+	44, // ms-u-nu-arabext
+	0,  // sbp-TZ
+	67, // zh-TH-u-nu-native
+	0,  // bs-u-nu-takr
+	35, // gu-u-nu-gujr
+	17, // ro-RO
+	67, // zh-Hant-HK-u-nu-native
+	0,  // ks-IN
+	0,  // no-u-nu-hanidec
+	0,  // ar-SS
+	2,  // teo
+	0,  // es-BO
+	21, // cv-u-nu-arabext
+	41, // ks-Deva-u-nu-arabext
+	0,  // luo
+	0,  // sv-u-nu-arab
+	0,  // kek-GT
+	2,  // so-u-nu-thai
+	0,  // sd-IN-u-nu-arabext
+	8,  // ba-u-nu-knda
+	38, // km
+	67, // yue-u-nu-native
+	17, // fo-FO
+	0,  // ie-EE
+	0,  // bua
+	0,  // es-PE
+	64, // zh-ID
+	0,  // es-419
+	15, // sk
+	0,  // smn-FI
+	2,  // ko
+	0,  // kok-Latn
+	52, // ps-AF
+	0,  // ksh-DE
+	2,  // guz-KE
+	21, // cv-u-nu-arab
+	8,  // ba-u-nu-beng
+	10, // sq
+	0,  // ln
+	0,  // uz-u-nu-arab
+	8,  // ba-u-nu-mymrshan
+	0,  // ff-Adlm-u-nu-latn
+	0,  // khq
+	2,  // nus-SS
+	52, // ug-u-nu-arabext
+	0,  // ksb
+	0,  // xh-ZA
+	0,  // mni-u-nu-traditio
+	0,  // no-u-nu-mymr
+	0,  // ln-CD
+	0,  // ne
+	0,  // ar-SO
+	0,  // oc-ES-u-nu-lana
+	0,  // szl
+	0,  // mai-u-nu-traditio
+	0,  // nn-u-nu-tibt
+	52, // ur-u-nu-native
+	0,  // pcm-NG
+	64, // yue
+	37, // kk-Arab
+	8,  // ba-u-nu-nkoo
+	0,  // sd-Deva-u-nu-arabext
+	0,  // en-FI
+	0,  // lo-u-nu-native
+	8,  // ba-u-nu-hmnp
+	2,  // cy
+	0,  // dua-CM
+	0,  // en-DK
+	0,  // ka-GE
+	0,  // no-u-nu-lanatham
+	0,  // oc-ES-u-nu-gujr
+	0,  // id
+	0,  // nn-u-nu-shrd
+	0,  // os-GE
+	0,  // vec
+	68, // zh-Hant-HK-u-nu-arabext
+	0,  // nn-u-nu-lepc
+	0,  // kok-u-nu-native
+	22, // ee-GH
+	24, // nl-NL
+	0,  // rof-TZ
+	0,  // kxv-Telu-u-nu-traditio
+	0,  // hi-Latn-IN
+	52, // ug-u-nu-traditio
+	13, // bn-IN-u-nu-native
+	17, // ca
+	68, // zh-PF-u-nu-arabext
+	0,  // oc
+	0,  // uz-CN-u-nu-arab
+	0,  // nn-u-nu-nkoo
+	0,  // cs-CZ
+	25, // eo
+	0,  // bs-u-nu-arabext
+	8,  // ba-u-nu-mathsanb
+	0,  // oc-ES-u-nu-lanatham
+	2,  // nd
+	35, // gu-u-nu-traditio
+	0,  // en-FR
+	0,  // lo-LA
+	2,  // en
+	0,  // hy-AM
+	17, // ca-ES
+	0,  // no-u-nu-nkoo
+	0,  // om
+	2,  // chr
+	0,  // pms
+	8,  // ba-u-nu-vaii
+	0,  // ewo
+	0,  // oc-ES-u-nu-beng
+	0,  // ie
+	0,  // uz-Cyrl-UZ
+	0,  // el
+	8,  // ba-u-nu-rohg
+	0,  // id-ID
+	2,  // gd-GB
+	0,  // uz-Arab-AF
+	0,  // nmg-CM
+	0,  // bs-u-nu-orya
+	47, // no-NO
+	52, // ur-u-nu-arabext
+	0,  // it-CH
+	0,  // he
+	8,  // ba-u-nu-lanatham
+	0,  // no-u-nu-mlym
+	67, // zh-GF-u-nu-native
+	64, // zh-GB
+	0,  // ff
+	0,  // es-MX
+	0,  // no-u-nu-takr
+	0,  // vun-TZ
+	8,  // ba-u-nu-lepc
+	0,  // oc-ES-u-nu-hanidec
+	16, // mr-IN
+	1,  // af
+	0,  // oc-ES-u-nu-gonm
+	0,  // zh-GB-u-nu-arab
+	67, // zh-GB-u-nu-native
+	0,  // jgo-CM
+	15, // sk-SK
+	0,  // pa-PK-u-nu-native
+	68, // zh-BN-u-nu-arabext
+	7,  // as
+	0,  // bgc
+	2,  // si-LK
+	0,  // oc-ES-u-nu-java
+	0,  // nn-u-nu-orya
+	0,  // br-u-nu-arab
+	0,  // nn-u-nu-tamldec
+	5,  // ar-TN
+	68, // zh-HK-u-nu-arabext
+	0,  // kl-GL
+	0,  // os
+	12, // gu
+	8,  // ba-u-nu-guru
+	0,  // ar-KW
+	0,  // bez-TZ
+	30, // fr-FR
+	0,  // oc-ES-u-nu-shrd
+	0,  // ky-KG
+	0,  // az-u-nu-arabext
+	0,  // zh-US-u-nu-arab
+	0,  // yrl-VE
+	0,  // kxv-Orya-IN
+	23, // ps-u-nu-latn
+	8,  // ba-u-nu-diak
+	0,  // hi
+	0,  // bo
+	0,  // bs-u-nu-osma
+	8,  // ba-u-nu-hmng
+	0,  // zgh-MA
+	64, // zh-US
+	2,  // bm
+	8,  // ba-u-nu-talu
+	8,  // ba-u-nu-olck
+	8,  // ba-u-nu-thai
+	0,  // ses-ML
+	2,  // so-u-nu-mymrshan
+	2,  // ur-PK
+	0,  // ar-KM
+	0,  // it
+	0,  // be-BY
+	0,  // ha-u-nu-arabext
+	0,  // sd-Deva-u-nu-arab
+	2,  // so-u-nu-gong
+	2,  // kn
+	0,  // nn-u-nu-mymr
+	0,  // da
+	0,  // nn-u-nu-olck
+	24, // fy
+	8,  // ba-u-nu-mroo
+	0,  // ar-ER
+	0,  // mni
+	68, // zh-AU-u-nu-arabext
+	0,  // ig-u-nu-arab
+	2,  // kln
+	2,  // ug-CN
+	0,  // bs-u-nu-lepc
+	0,  // oc-ES-u-nu-mtei
+	0,  // xog
+	0,  // uz-AF
+	0,  // oc-ES-u-nu-limb
+	0,  // nn-u-nu-laoo
+	0,  // lg
+	2,  // ig-NG
+	0,  // nn-u-nu-cham
+	0,  // ne-u-nu-latn
+	0,  // st-ZA
+	59, // te-u-nu-traditio
+	2,  // fil-PH
+	0,  // es-EC
+	0,  // fa-u-nu-arab
+	15, // en-PT
+	67, // zh-PA-u-nu-native
+	0,  // oc-ES-u-nu-olck
+	3,  // am
+	0,  // fi
+	0,  // no-u-nu-arabext
+	0,  // bs-u-nu-mong
+	0,  // quc-GT
+	17, // lij
+	8,  // ba-u-nu-bali
+	0,  // bs-u-nu-guru
+	2,  // teo-UG
+	0,  // no-u-nu-kali
+	0,  // nmg
+	0,  // uz-CN-u-nu-arabext
+	20, // cv
+	64, // zh-SR
+	0,  // scn
+	0,  // bs-u-nu-shrd
+	0,  // mt
+	0,  // uz-AF-u-nu-arab
+	0,  // ast-u-nu-arab
+	8,  // ba-u-nu-mymr
+	0,  // de
+	63, // vai-Latn-u-nu-traditio
+	8,  // ba-u-nu-brah
+	0,  // fur-IT
+	15, // pt-AO
+	25, // eo-001
+	0,  // qu-BO
+	37, // kk-Arab-CN
+	0,  // szl-PL
+	0,  // kab-DZ
+	23, // mua-CM
+	0,  // raj
+	0,  // scn-IT
+	0,  // no-u-nu-saur
+	0,  // ar-u-nu-traditio
+	0,  // oc-ES-u-nu-lepc
+	0,  // bs-u-nu-nkoo
+	2,  // zh-CN
+	0,  // tg
+	42, // mg-MG
+	0,  // dsb-DE
+	0,  // oc-ES-u-nu-sora
+	0,  // shi-MA
+	17, // sr-Latn
+	64, // zh-Hant-TW
+	2,  // ja
+	44, // ms-BN-u-nu-arabext
+	8,  // ba-u-nu-adlm
+	68, // zh-VN-u-nu-arabext
+	0,  // kk-KZ
+	0,  // es-CL
+	0,  // bgc-u-nu-native
+	0,  // oc-ES-u-nu-sund
+	0,  // zh-AU-u-nu-arab
+	0,  // ks-u-nu-latn
+	34, // so-u-nu-arabext
+	0,  // sd-Deva-u-nu-deva
+	0,  // ka
+	10, // pl-PL
+	65, // yue-CN
+	0,  // es-CO
+	0,  // uz-Cyrl-u-nu-arabext
+	0,  // nn-u-nu-arab
+	0,  // doi-IN
+	8,  // ba-u-nu-gukh
+	33, // ga
+	0,  // bs-u-nu-thai
+	2,  // es-DO
+	0,  // nn-u-nu-vaii
+	0,  // ti-ET
+	0,  // mt-MT
+	48, // or-u-nu-native
+	0,  // sbp
+	0,  // mai-u-nu-native
 	0,  // kgp
 }
 
 // The tables below are those of skeletons only.
 
 var skeletonsByID = [...]uint16{
-	138, // gsw-CH
-	45,  // bs-u-nu-arabext
-	29,  // yi
-	354, // zh-CN
-	60,  // cy
-	25,  // bm-ML
-	254, // pl-PL
-	326, // uk-UA
-	66,  // de-LU
-	251, // pa-u-nu-arabext
-	31,  // tn
-	74,  // en
-	20,  // ba-u-nu-gara
-	33,  // bn
-	233, // nn-u-nu-shrd
-	163, // kab-DZ
-	14,  // ast-u-nu-arab
-	214, // mr-IN
-	89,  // en-PL
-	316, // tk-TM
-	241, // oc-ES-u-nu-laoo
-	26,  // lg-UG
-	241, // oc-ES-u-nu-java
-	86,  // en-IN
-	303, // sw-CD
-	233, // nn-u-nu-tibt
-	244, // om-ET
-	28,  // bgc-IN
-	20,  // ba-u-nu-bhks
-	214, // mr
-	238, // nqo-GN
-	349, // yue-HK
-	192, // lb
-	230, // nn-NO
-	130, // fr-u-nu-arab
-	162, // ka-GE
-	112, // eu-u-nu-arab
-	77,  // en-AU
-	241, // oc-ES-u-nu-rohg
-	44,  // bs-u-nu-bali
-	98,  // es-UY
-	342, // xnr
-	196, // lo
-	25,  // vai
-	193, // lij-IT
-	23,  // bua-RU
-	6,   // ar-QA
-	183, // ks-u-nu-latn
-	237, // no-u-nu-thai
-	20,  // ba-u-nu-takr
-	237, // no-u-nu-mlym
-	8,   // ar-SO-u-nu-latn
-	340, // wo-SN
-	202, // lv
-	266, // rn
-	184, // ksh
-	237, // no-u-nu-brah
-	233, // nn-u-nu-khmr
-	126, // fr-CH
-	237, // no-u-nu-guru
-	195, // lmo-IT
-	69,  // tzm
-	233, // nn-u-nu-takr
-	300, // sv-u-nu-arab
-	146, // hi-Latn-IN
-	264, // quc-GT
-	20,  // ba-u-nu-lepc
-	44,  // bs-u-nu-cham
-	44,  // bs-u-nu-guru
-	206, // nso-ZA
-	20,  // ba-u-nu-mymrepka
-	241, // oc-ES-u-nu-gong
-	125, // fr-CA-u-nu-arab
-	273, // sat
-	221, // ms-u-nu-arabext
-	317, // tk-u-nu-arabext
-	124, // fr-CA
-	29,  // bgc-u-nu-native
-	255, // ps
-	131, // mgh
-	324, // ug
-	220, // ms-ID-u-nu-arabext
-	313, // th
-	228, // nl
-	20,  // ba-u-nu-mathsans
-	237, // no-u-nu-olck
-	299, // sv
-	237, // no-u-nu-tibt
-	20,  // ba-u-nu-sund
-	31,  // rof
-	96,  // es
-	90,  // en-PT
-	93,  // en-SK
-	9,   // ar-u-nu-arabext
-	65,  // de-LI
-	44,  // bs-u-nu-limb
-	7,   // ar-MA
-	60,  // cy-GB
-	20,  // ba-u-nu-deva
-	181, // ks-Deva-u-nu-arab
-	154, // ie
-	210, // ml-u-nu-traditio
-	109, // es-US
-	50,  // ceb
-	29,  // mni-u-nu-traditio
-	6,   // ar-SA
-	23,  // bas-CM
-	163, // kab
-	20,  // ba-u-nu-limb
-	345, // yo
-	78,  // en-BE
-	81,  // en-DK
-	30,  // doi-u-nu-native
-	207, // mi-NZ
-	29,  // ks-Deva-IN
-	12,  // xog-UG
-	197, // lo-u-nu-native
-	286, // shn
-	328, // ur-IN
-	53,  // ckb-u-nu-arabext
-	177, // kok
-	173, // kn
-	209, // ml-IN
-	69,  // ewo-CM
-	237, // no-u-nu-mtei
-	169, // kk-Arab-CN
-	234, // no
-	288, // sk-SK
-	7,   // ar-TN
-	20,  // ba-u-nu-hanidec
-	353, // zgh
-	3,   // ak-GH
-	198, // lrc
-	356, // zh-Hant-HK
-	16,  // az-Cyrl
-	42,  // bs-BA
-	32,  // blo-BJ
-	240, // oc
-	31,  // kw-GB
-	36,  // bn-u-nu-latn
-	20,  // ba-u-nu-mymr
-	133, // ga-IE
-	229, // nl-u-nu-arab
-	199, // lt
-	341, // xh
-	239, // nqo-u-nu-latn
-	62,  // de-DE
-	46,  // ca-ES
-	325, // ug-u-nu-traditio
-	233, // nn-u-nu-mong
-	218, // ms-BN-u-nu-arabext
-	237, // no-u-nu-bali
-	292, // so-u-nu-arab
-	295, // sq-AL
-	20,  // ba-u-nu-mathmono
-	240, // oc-FR
-	25,  // mer
-	165, // kea-CV
-	213, // mni
-	31,  // vun-TZ
-	4,   // am
-	69,  // ff
-	182, // ks-Deva-u-nu-arabext
-	31,  // gv-IM
-	174, // kn-u-nu-traditio
-	20,  // ba-u-nu-kali
-	20,  // ba-u-nu-guru
-	267, // ro-RO
-	361, // zh-Hant-u-nu-arabext
-	57,  // cv-RU
-	151, // hy-AM
-	44,  // bs-u-nu-brah
-	69,  // ewo
-	314, // th-u-nu-traditio
-	203, // mai-IN
-	6,   // ar-SS
-	233, // nn-u-nu-cham
-	241, // oc-ES-u-nu-orya
-	260, // pt-CV
-	321, // tr
-	302, // sw-TZ
-	332, // uz-Cyrl-UZ
-	102, // es-CR
-	135, // gd-u-nu-arab
-	235, // no-u-nu-arab
-	208, // mk-MK
-	78,  // en-ES
-	51,  // chr-US
-	44,  // bs-u-nu-java
-	233, // nn-u-nu-gujr
-	10,  // as-IN
-	318, // to
-	272, // sah
-	283, // se
-	309, // ta-u-nu-native
-	224, // my-u-nu-latn
-	241, // oc-ES-u-nu-guru
-	6,   // ar-MR
-	95,  // eo
-	29,  // ks-Deva
-	139, // gu-IN
-	44,  // bs-u-nu-orya
-	44,  // bs-u-nu-mymrshan
-	20,  // ba-u-nu-olck
-	25,  // dav-KE
-	241, // oc-ES-u-nu-mtei
-	258, // pt-BR
-	6,   // ar-TD
-	262, // qu
-	70,  // dz-BT
-	274, // sat-u-nu-native
-	20,  // ba-u-nu-gujr
-	44,  // bs-u-nu-beng
-	23,  // bas
-	233, // nn-u-nu-olck
-	131, // fur
-	13,  // ast
-	20,  // ba-u-nu-tnsa
-	70,  // dz
-	20,  // ba-u-nu-mlym
-	67,  // ses
-	35,  // bn-IN-u-nu-beng
-	209, // ml
-	71,  // dz-u-nu-latn
-	20,  // ba-u-nu-segment
-	141, // ha-NG
-	74,  // en-US
-	216, // ms
-	248, // pa
-	328, // ur-u-nu-traditio
-	253, // pcm-NG
-	44,  // bs-u-nu-mymr
-	158, // it
-	20,  // ba-u-nu-gong
-	20,  // ba-u-nu-beng
-	222, // mua
-	69,  // szl-PL
-	114, // fa-AF
-	67,  // twq-NE
-	233, // nn-u-nu-bali
-	20,  // ba-u-nu-sind
-	44,  // bs-u-nu-gonm
-	25,  // sn
-	198, // uz-Arab-AF
-	290, // smn-FI
-	20,  // ba-u-nu-gonm
-	315, // ti
-	237, // no-u-nu-shrd
-	308, // ta-SG-u-nu-tamldec
-	44,  // bs-u-nu-sund
-	305, // syr-IQ
-	266, // rn-BI
-	294, // so-u-nu-takr
-	241, // oc-ES-u-nu-nkoo
-	25,  // saq-KE
-	228, // nl-NL
-	31,  // bho-u-nu-latn
-	51,  // chr
-	29,  // mni-u-nu-native
-	290, // smn
-	151, // hy
-	20,  // ba-u-nu-mymrshan
-	355, // zh-Hant-TW
-	141, // ha
-	25,  // ki-KE
-	149, // hsb-DE
-	44,  // bs-u-nu-fullwide
-	20,  // ba-u-nu-shrd
-	69,  // ff-SN
-	199, // lt-LT
-	164, // kbd-RU
-	241, // oc-ES-u-nu-osma
-	75,  // en-150
-	7,   // ar-MR-u-nu-latn
-	237, // no-u-nu-gujr
-	363, // zh-u-nu-arab
-	241, // oc-ES-u-nu-tamldec
-	310, // te
-	101, // es-CO
-	223, // my
-	250, // pa-u-nu-arab
-	6,   // ar-KM
-	237, // no-u-nu-cakm
-	96,  // es-ES
-	20,  // ba-u-nu-tamldec
-	237, // no-u-nu-cham
-	20,  // ba-u-nu-gukh
-	56,  // cs
-	148, // hr-HR
-	308, // ta-MY-u-nu-tamldec
-	78,  // en-IT
-	6,   // ar-DJ
-	69,  // dyo-SN
-	305, // syr
-	147, // hi-u-nu-native
-	20,  // ba-u-nu-wcho
-	198, // pa-Arab
-	20,  // ba-u-nu-telu
-	200, // lu-CD
-	25,  // ebu-KE
-	285, // sg
-	25,  // teo-UG
-	61,  // da-DK
-	131, // rw
-	323, // tyv
-	82,  // en-NO
-	319, // to-u-nu-arab
-	144, // he-IL
-	170, // kl
-	232, // nn-u-nu-arabext
-	16,  // vmw-MZ
-	233, // nn-u-nu-mtei
-	263, // qu-BO
-	265, // rm
-	116, // fa-u-nu-arab
-	216, // ms-MY
-	237, // no-u-nu-limb
-	241, // oc-ES-u-nu-telu
-	351, // yue-Hans-u-nu-native
-	294, // so-u-nu-vaii
-	341, // xh-ZA
-	206, // mg
-	20,  // ba-u-nu-hmnp
-	50,  // ceb-PH
-	335, // uz-u-nu-arab
-	354, // zh
-	25,  // vai-Latn
-	237, // no-u-nu-orya
-	222, // mua-CM
-	31,  // cgg-UG
-	161, // jv
-	25,  // bem
-	347, // yrl
-	25,  // bm
-	131, // nnh-CM
-	44,  // bs-u-nu-mong
-	29,  // bgc-u-nu-traditio
-	35,  // bn-IN-u-nu-native
-	11,  // as-u-nu-latn
-	202, // lv-LV
-	241, // oc-ES-u-nu-hmnp
-	276, // scn-IT
-	99,  // es-BO
-	160, // ja-JP
-	237, // no-u-nu-mong
-	34,  // bn-IN
-	179, // kok-u-nu-traditio
-	241, // oc-ES-u-nu-mlym
-	20,  // ba-u-nu-mathsanb
-	191, // ky
-	122, // fo
-	241, // oc-ES-u-nu-lepc
-	29,  // raj-u-nu-traditio
-	21,  // ba-u-nu-arabext
-	44,  // bs-u-nu-gujr
-	22,  // bal-Latn-PK
-	29,  // und
-	39,  // br-u-nu-arab
-	223, // my-MM
-	26,  // sbp-TZ
-	83,  // en-FR
-	247, // os-GE
-	20,  // ba-u-nu-cakm
-	20,  // ba-u-nu-thai
-	273, // sat-IN
-	189, // kxv-Orya-u-nu-native
-	291, // so
-	20,  // ba-u-nu-sora
-	20,  // ba-u-nu-fullwide
-	347, // yrl-BR
-	25,  // guz-KE
-	241, // oc-ES-u-nu-limb
-	25,  // sn-ZW
-	180, // ks
-	346, // yo-BJ
-	138, // gsw
-	25,  // kam
-	165, // kea
-	31,  // doi
-	241, // oc-ES-u-nu-beng
-	41,  // brx-u-nu-traditio
-	31,  // cgg
-	191, // ky-KG
-	44,  // bs-u-nu-mtei
-	20,  // ba-u-nu-nkoo
-	25,  // mas-KE
-	68,  // dsb
-	213, // mni-IN
-	20,  // ba-u-nu-outlined
-	105, // es-GT
-	167, // kgp-BR
-	32,  // blo
-	123, // fr
-	42,  // bs
-	168, // kk
-	241, // oc-ES-u-nu-lana
-	136, // gd-u-nu-arabext
-	241, // oc-ES-u-nu-gonm
-	88,  // en-NL
-	241, // oc-ES-u-nu-lanatham
-	80,  // en-HU
-	204, // mai-u-nu-native
-	241, // oc-ES-u-nu-tibt
-	20,  // ba-u-nu-hmng
-	113, // fa
-	237, // no-u-nu-mymr
-	48,  // ccp-u-nu-latn
-	233, // nn-u-nu-java
-	297, // sr-Latn-RS
-	29,  // raj-u-nu-native
-	337, // vai-u-nu-traditio
-	23,  // dua
-	37,  // bo-u-nu-native
-	169, // kk-Arab
-	343, // xnr-u-nu-traditio
-	100, // es-VE
-	12,  // asa
-	295, // sq
-	30,  // bho-IN
-	256, // ps-u-nu-arab
-	72,  // ee
-	181, // sd-Deva-u-nu-arab
-	171, // km-KH
-	44,  // bs-u-nu-rohg
-	111, // eu
-	139, // gu
-	35,  // bn-IN-u-nu-traditio
-	58,  // cv-u-nu-arab
-	206, // nso
-	20,  // ba-u-nu-nagm
-	353, // zgh-MA
-	129, // fr-RW
-	322, // tt-RU
-	297, // sr-Latn
-	240, // oc-ES
-	44,  // bs-u-nu-osma
-	241, // oc-ES-u-nu-hanidec
-	87,  // en-MV
-	212, // mn-u-nu-mong
-	294, // so-u-nu-telu
-	22,  // bal-Latn
-	29,  // bo-CN
-	2,   // shi-MA
-	97,  // es-419
-	33,  // bn-BD
-	294, // so-u-nu-gong
-	241, // oc-ES-u-nu-sora
-	20,  // ba-u-nu-vaii
-	44,  // bs-u-nu-khmr
-	326, // uk
-	127, // fr-CH-u-nu-arab
-	174, // kn-u-nu-native
-	226, // ne
-	20,  // ba-u-nu-bali
-	1,   // af
-	26,  // ksb-TZ
-	309, // ta-u-nu-tamldec
-	164, // kbd
-	37,  // bo-u-nu-tibt
-	252, // pa-u-nu-traditio
-	237, // no-u-nu-khmr
-	188, // kxv-Deva-u-nu-native
-	237, // no-u-nu-sora
-	294, // so-u-nu-limb
-	262, // qu-PE
-	27,  // bg-BG
-	234, // no-NO
-	197, // lo-u-nu-laoo
-	179, // kok-u-nu-native
-	120, // fi-FI
-	343, // xnr-u-nu-native
-	20,  // ba-u-nu-sinh
-	294, // so-u-nu-mymrshan
-	241, // oc-ES-u-nu-mymrshan
-	299, // sv-SE
-	6,   // ar-IQ
-	294, // so-u-nu-talu
-	337, // vai-u-nu-native
-	8,   // ar-SA-u-nu-latn
-	241, // oc-ES-u-nu-knda
-	298, // su-ID
-	257, // ps-u-nu-latn
-	6,   // ar-BH
-	194, // lld-IT
-	40,  // brx
-	357, // zh-Hant-HK-u-nu-arab
-	318, // to-TO
-	24,  // be-BY
-	20,  // ba-u-nu-mroo
-	304, // sw-KE
-	225, // nds-DE
-	355, // zh-Hant
-	44,  // bs-u-nu-tibt
-	20,  // ba-u-nu-adlm
-	198, // lrc-IR
-	254, // pl
-	233, // nn-u-nu-beng
-	6,   // ar-SD
-	175, // ko-KR
-	193, // lij
-	233, // nn-u-nu-cakm
-	322, // tt
-	10,  // as
-	331, // uz-Arab-u-nu-latn
-	128, // fr-MA
-	237, // no-u-nu-lepc
-	233, // nn-u-nu-sund
-	328, // ur-u-nu-arabext
-	25,  // mas
-	362, // zh-Hant-u-nu-native
-	241, // oc-ES-u-nu-bali
-	241, // oc-ES-u-nu-thai
-	104, // es-GQ
-	188, // kxv-Deva-u-nu-traditio
-	187, // kxv-Deva
-	128, // fr-LU
-	6,   // ar-u-nu-arab
-	150, // hu
-	31,  // mt
-	339, // vi
-	44,  // bs-u-nu-lana
-	73,  // el-GR
-	7,   // ar-LB-u-nu-latn
-	31,  // naq-NA
-	44,  // bs-u-nu-cakm
-	26,  // bez
-	44,  // bs-u-nu-gong
-	19,  // ba-RU
-	80,  // en-EE
-	106, // es-MX
-	268, // ru
-	187, // kxv-Deva-IN
-	29,  // sd-Deva-IN
-	31,  // vun
-	31,  // mt-MT
-	178, // kok-Latn
-	67,  // dje
-	91,  // en-SE
-	204, // mai-u-nu-traditio
-	245, // or-IN
-	185, // ku-TR
-	166, // kek-GT
-	16,  // ln
-	253, // pcm
-	6,   // ar-JO
-	233, // nn-u-nu-orya
-	20,  // ba-u-nu-krai
-	44,  // bs-u-nu-mlym
-	298, // su
-	233, // nn-u-nu-lanatham
-	334, // uz-Cyrl-u-nu-arabext
-	29,  // yi-UA
-	31,  // nyn-UG
-	270, // sa-IN
-	26,  // rwk-TZ
-	237, // no-u-nu-sund
-	121, // fil-PH
-	306, // ta-IN
-	26,  // luo-KE
-	69,  // nmg-CM
-	54,  // ckb-u-nu-latn
-	47,  // ccp-BD
-	80,  // en-LT
-	152, // ia-001
-	46,  // ca
-	159, // it-CH
-	217, // ms-BN
-	44,  // bs-u-nu-lanatham
-	249, // pa-Arab-u-nu-latn
-	241, // oc-ES-u-nu-cham
-	132, // fy-NL
-	198, // uz-Arab
-	321, // tr-TR
-	287, // si
-	198, // mzn-IR
-	329, // ur-u-nu-arab
-	201, // luy
-	267, // ro
-	2,   // agq
-	44,  // bs-u-nu-adlm
-	80,  // en-CZ
-	155, // ig
-	20,  // ba-u-nu-tibt
-	25,  // nd
-	119, // ff-Adlm-u-nu-latn
-	241, // oc-ES-u-nu-saur
-	100, // es-EC
-	244, // om
-	92,  // en-SI
-	25,  // vai-LR
-	171, // km
-	131, // nnh
-	241, // oc-ES-u-nu-adlm
-	233, // nn-u-nu-hanidec
-	25,  // haw-US
-	241, // oc-ES-u-nu-shrd
-	82,  // en-FI
-	168, // kk-KZ
-	25,  // nus
-	49,  // ce
-	123, // fr-FR
-	44,  // bs-u-nu-hanidec
-	187, // kxv-Telu-IN
-	241, // oc-ES-u-nu-brah
-	131, // kkj-CM
-	25,  // mer-KE
-	94,  // en-ZA
-	186, // kxv-IN
-	6,   // ar-YE
-	44,  // bs-u-nu-laoo
-	69,  // dyo
-	31,  // bho-u-nu-native
-	12,  // xog
-	7,   // ar-LY
-	270, // sa
-	44,  // bs-u-nu-olck
-	219, // ms-ID
-	98,  // es-AR
-	20,  // ba-u-nu-ahom
-	311, // te-u-nu-telu
-	6,   // ar-EG
-	233, // nn-u-nu-telu
-	279, // sd-Deva-u-nu-deva
-	302, // sw
-	340, // wo
-	23,  // dua-CM
-	241, // oc-ES-u-nu-gujr
-	194, // lld
-	132, // fy
-	230, // nn
-	211, // mn-MN
-	233, // nn-u-nu-thai
-	359, // zh-Hant-HK-u-nu-native
-	80,  // en-UA
-	20,  // ba-u-nu-sunu
-	143, // ha-u-nu-arabext
-	25,  // kde
-	55,  // cop-EG
-	345, // yo-NG
-	131, // jgo
-	190, // kxv-Telu-u-nu-native
-	157, // is-IS
-	358, // zh-Hant-HK-u-nu-arabext
-	246, // or-u-nu-traditio
-	294, // so-u-nu-bali
-	29,  // bo
-	44,  // bs-u-nu-tamldec
-	118, // ff-Adlm
-	203, // mai
-	316, // tk
-	25,  // dav
-	26,  // ksb
-	198, // pa-Arab-PK
-	20,  // ba-u-nu-rohg
-	83,  // en-GE
-	294, // so-u-nu-thai
-	44,  // bs-u-nu-lepc
-	137, // gl
-	365, // zu
-	205, // mfe
-	237, // no-u-nu-deva
-	255, // ps-AF
-	69,  // tzm-MA
-	241, // oc-ES-u-nu-cakm
-	44,  // bs-u-nu-sora
-	63,  // de-AT
-	288, // sk
-	308, // ta-SG-u-nu-native
-	44,  // bs-u-nu-shrd
-	325, // ug-u-nu-native
-	25,  // kam-KE
-	294, // so-u-nu-tibt
-	233, // nn-u-nu-brah
-	330, // uz
-	67,  // dje-NE
-	20,  // ba-u-nu-mathbold
-	20,  // ba-u-nu-mathdbl
-	286, // shn-MM
-	349, // yue
-	6,   // ar-LB
-	160, // ja
-	134, // gd
-	25,  // nus-SS
-	13,  // ast-ES
-	247, // os
-	342, // xnr-IN
-	233, // nn-u-nu-kali
-	237, // no-u-nu-java
-	237, // no-u-nu-knda
-	131, // mgh-MZ
-	161, // jv-ID
-	59,  // cv-u-nu-arabext
-	31,  // doi-IN
-	148, // hr
-	156, // ig-u-nu-arab
-	80,  // en-LV
-	312, // tg
-	69,  // prg-PL
-	225, // nds
-	226, // ne-NP
-	237, // no-u-nu-nkoo
-	89,  // en-RO
-	237, // no-u-nu-osma
-	73,  // el
-	17,  // az-u-nu-arab
-	241, // oc-ES-u-nu-talu
-	333, // uz-Cyrl-u-nu-arab
-	233, // nn-u-nu-talu
-	121, // fil
-	268, // ru-RU
-	69,  // nmg
-	76,  // en-AT
-	211, // mn
-	113, // fa-IR
-	26,  // sbp
-	352, // yue-u-nu-native
-	313, // th-TH
-	20,  // ba-u-nu-mymrpao
-	2,   // shi-Latn-MA
-	25,  // saq
-	344, // yav-CM
-	44,  // bs-u-nu-knda
-	241, // oc-ES-u-nu-sund
-	108, // es-PY
-	26,  // lg
-	110, // et
-	237, // no-u-nu-saur
-	274, // sat-u-nu-traditio
-	237, // no-u-nu-fullwide
-	29,  // sd-Deva
-	31,  // nyn
-	238, // nqo
-	307, // ta-MY
-	145, // hi
-	337, // vai-Latn-u-nu-traditio
-	37,  // bo-u-nu-traditio
-	241, // oc-ES-u-nu-deva
-	187, // kxv-Orya-IN
+	238, // no-u-nu-mymrshan
+	150, // hr-HR
+	217, // ms-MY
 	245, // or
-	20,  // ba-u-nu-lana
-	41,  // brx-u-nu-native
-	5,   // ar
-	173, // kn-IN
-	365, // zu-ZA
-	44,  // bs-u-nu-vaii
-	20,  // ba-u-nu-cham
-	166, // kek
-	25,  // vai-Latn-LR
-	348, // yrl-CO
-	44,  // bs-u-nu-talu
-	144, // he
-	20,  // ba-u-nu-mymrtlng
-	327, // ur
-	296, // sr-RS
-	146, // hi-Latn
-	67,  // khq-ML
-	69,  // ksf-CM
-	237, // no-u-nu-talu
-	233, // nn-u-nu-guru
-	185, // ku
-	149, // hsb
-	233, // nn-u-nu-saur
-	25,  // ebu
-	252, // pa-u-nu-native
-	55,  // cop
-	233, // nn-u-nu-osma
-	237, // no-u-nu-tamldec
-	282, // sd-u-nu-latn
-	69,  // prg
-	281, // sd-u-nu-deva
-	6,   // ar-PS
-	320, // tok-001
-	284, // se-FI
-	210, // ml-u-nu-native
-	20,  // ba-u-nu-lanatham
-	291, // so-SO
-	44,  // bs-u-nu-saur
-	180, // ks-IN
-	117, // fa-u-nu-latn
 	6,   // ar-OM
-	294, // so-u-nu-kali
-	16,  // ln-CD
-	172, // km-u-nu-native
-	56,  // cs-CZ
-	153, // id-ID
-	25,  // kde-TZ
-	140, // gu-u-nu-gujr
-	26,  // luo
-	294, // so-u-nu-lanatham
-	186, // kxv
-	233, // nn-u-nu-tamldec
-	330, // uz-UZ
-	172, // km-u-nu-traditio
-	237, // no-u-nu-hanidec
-	243, // oc-ES-u-nu-arabext
-	131, // kkj
-	287, // si-LK
-	206, // mg-MG
-	81,  // en-DE
-	178, // kok-Latn-IN
-	296, // sr
-	177, // kok-IN
-	327, // ur-PK
-	20,  // ba-u-nu-knda
-	233, // nn-u-nu-mymr
-	271, // sa-u-nu-latn
-	122, // fo-FO
-	20,  // ba-u-nu-saur
-	107, // es-PE
-	241, // oc-ES-u-nu-mymr
-	20,  // ba-u-nu-khmr
-	242, // und-u-nu-arab
-	269, // ru-UA
-	175, // ko
-	0,   // ady-RU
-	44,  // bs-u-nu-deva
-	57,  // cv
-	200, // seh
-	64,  // de-CH
-	197, // lo-u-nu-traditio
-	294, // so-u-nu-mong
-	61,  // da
-	1,   // af-ZA
-	289, // sl
-	67,  // ses-ML
-	325, // ug-u-nu-arabext
-	158, // it-IT
-	337, // vai-Latn-u-nu-native
-	25,  // kln-KE
-	294, // so-u-nu-tamldec
-	20,  // ba-u-nu-osma
-	312, // tg-TJ
-	28,  // raj
-	26,  // rwk
-	189, // kxv-Orya-u-nu-traditio
-	315, // ti-ET
-	339, // vi-VN
-	306, // ta
-	237, // no-u-nu-telu
-	20,  // ba-u-nu-newa
-	25,  // haw
-	276, // scn
-	310, // te-IN
-	350, // yue-Hans
-	25,  // nd-ZW
-	233, // nn-u-nu-lepc
-	25,  // teo
-	69,  // szl
-	67,  // twq
-	237, // no-u-nu-lanatham
-	153, // id
-	134, // gd-GB
-	233, // nn-u-nu-limb
-	25,  // kln
-	233, // nn-u-nu-vaii
-	272, // sah-RU
-	3,   // ak
-	24,  // be
-	20,  // ba-u-nu-kawi
-	44,  // bs-u-nu-thai
-	133, // ga
-	258, // pt
-	323, // tyv-RU
-	233, // nn-u-nu-lana
-	68,  // dsb-DE
-	208, // mk
-	200, // seh-MZ
-	52,  // ckb-IQ
-	12,  // asa-TZ
-	236, // no-u-nu-arabext
-	364, // zh-u-nu-native
-	145, // hi-IN
-	31,  // naq
-	19,  // ba
-	20,  // ba-u-nu-tirh
-	198, // mzn
-	348, // yrl-VE
-	20,  // ba-u-nu-talu
-	150, // hu-HU
-	275, // sc
-	7,   // ar-DZ
-	248, // pa-IN
-	184, // ksh-DE
-	207, // mi
-	283, // se-NO
-	277, // sd-PK
-	31,  // jmc-TZ
-	278, // sd-Deva-u-nu-arabext
-	31,  // st
-	195, // wae-CH
-	294, // so-u-nu-lana
-	157, // is
-	44,  // bs-u-nu-kali
-	215, // mr-u-nu-latn
-	237, // no-u-nu-mymrshan
-	6,   // ar-SO
-	350, // yue-Hans-CN
-	25,  // bem-ZM
-	360, // zh-Hant-u-nu-arab
-	311, // te-u-nu-native
-	30,  // doi-u-nu-traditio
-	200, // lu
-	192, // lb-LU
-	195, // lmo
-	115, // fa-AF-u-nu-latn
-	314, // th-u-nu-native
-	142, // ha-u-nu-arab
-	85,  // en-ID
-	246, // or-u-nu-native
-	294, // so-u-nu-cham
-	311, // te-u-nu-traditio
-	196, // lo-LA
-	16,  // az-Cyrl-AZ
-	31,  // tn-ZA
-	187, // kxv-Telu
-	233, // nn-u-nu-fullwide
-	28,  // bgc
-	20,  // ba-u-nu-laoo
-	20,  // ba-u-nu-diak
-	69,  // ksf
-	233, // nn-u-nu-mlym
-	0,   // ady
-	205, // mfe-MU
-	140, // gu-u-nu-native
-	198, // und-u-nu-arabext
-	187, // kxv-Orya
-	140, // gu-u-nu-traditio
-	265, // rm-CH
-	26,  // bez-TZ
-	40,  // brx-IN
-	280, // sd-u-nu-arabext
-	6,   // ar-SY
-	18,  // az-u-nu-arabext
-	233, // nn-u-nu-deva
-	4,   // am-ET
-	38,  // br-FR
-	338, // vec
-	6,   // ar-u-nu-native
-	261, // pt-PT
-	118, // ff-Adlm-GN
-	16,  // pms-IT
-	15,  // az-AZ
-	110, // et-EE
-	25,  // guz
-	47,  // ccp
-	241, // oc-ES-u-nu-olck
-	155, // ig-NG
-	308, // ta-MY-u-nu-native
-	242, // oc-ES-u-nu-arab
-	241, // oc-ES-u-nu-fullwide
-	2,   // agq-CM
-	307, // ta-SG
-	285, // sg-CF
-	84,  // en-GB
-	131, // fur-IT
-	72,  // ee-GH
-	20,  // ba-u-nu-brah
-	147, // hi-u-nu-traditio
-	43,  // bs-Cyrl
-	131, // rw-RW
-	6,   // ar-ER
-	195, // wae
-	31,  // jmc
-	275, // sc-IT
-	259, // pt-AO
-	31,  // bho-u-nu-traditio
-	31,  // gv
-	233, // nn-u-nu-mymrshan
-	328, // ur-u-nu-native
-	103, // es-DO
-	176, // ko-u-nu-arab
-	43,  // bs-Cyrl-BA
-	237, // no-u-nu-beng
-	294, // so-u-nu-lepc
-	20,  // ba-u-nu-modi
-	31,  // st-ZA
-	241, // oc-ES-u-nu-kali
-	23,  // bua
-	233, // nn-u-nu-knda
-	237, // no-u-nu-vaii
-	344, // yav
-	31,  // rof-TZ
-	2,   // shi-Latn
-	6,   // ar-IL
-	120, // fi
-	20,  // ba-u-nu-onao
-	241, // oc-ES-u-nu-vaii
-	294, // so-u-nu-mymr
-	38,  // br
-	289, // sl-SI
-	27,  // bg
-	237, // no-u-nu-kali
-	237, // no-u-nu-lana
-	336, // uz-u-nu-arabext
-	131, // jgo-CM
-	16,  // pms
-	294, // so-u-nu-knda
-	172, // km-u-nu-khmr
-	79,  // en-CH
-	274, // sat-u-nu-latn
-	338, // vec-IT
-	294, // so-u-nu-sund
-	95,  // eo-001
-	20,  // ba-u-nu-mong
-	241, // oc-ES-u-nu-khmr
-	231, // nn-u-nu-arab
-	233, // nn-u-nu-nkoo
-	31,  // kw
-	25,  // ki
-	264, // quc
-	324, // ug-CN
-	152, // ia
-	237, // no-u-nu-takr
-	237, // no-u-nu-laoo
-	6,   // ar-u-nu-traditio
-	20,  // ba-u-nu-java
-	320, // tok
-	20,  // ba-u-nu-wara
-	16,  // vmw
-	28,  // raj-IN
-	241, // oc-ES-u-nu-mong
+	27,  // bm-ML
+	234, // nn-u-nu-mlym
+	46,  // bs-u-nu-adlm
+	357, // zh-PH-u-nu-arabext
+	39,  // bo-u-nu-traditio
+	87,  // en-ID
+	57,  // cop
+	255, // ps
+	147, // hi-IN
+	35,  // bn
+	159, // is
+	44,  // bs-BA
+	46,  // bs-u-nu-cakm
+	46,  // bs-u-nu-saur
+	22,  // ba-u-nu-tamldec
+	234, // nn-u-nu-talu
+	128, // fr-CH
+	316, // tk-TM
+	238, // no-u-nu-olck
+	252, // pa-u-nu-native
+	234, // nn-u-nu-kali
+	106, // es-GQ
+	294, // so-u-nu-bali
+	31,  // und
+	22,  // ba-u-nu-ahom
+	31,  // sd-Deva
+	21,  // ba-RU
+	239, // nqo-GN
+	46,  // bs-u-nu-khmr
+	204, // mai
+	46,  // bs-u-nu-tamldec
+	63,  // da-DK
+	299, // sv-SE
+	6,   // ar-SA
+	234, // nn-u-nu-mtei
+	27,  // vai
+	75,  // el-GR
+	351, // yue-Hans-u-nu-native
+	355, // zh-PA
+	27,  // vai-LR
+	74,  // ee
+	40,  // br
+	28,  // rwk-TZ
+	46,  // bs-u-nu-mlym
+	120, // ff-Adlm-GN
+	6,   // ar-JO
+	234, // nn-u-nu-lanatham
+	362, // zh-HK-u-nu-native
 	332, // uz-Cyrl
-	67,  // khq
-	277, // sd
-	6,   // ar-KW
-	233, // nn-u-nu-laoo
-	44,  // bs-u-nu-nkoo
-	44,  // bs-u-nu-takr
-	301, // sv-u-nu-arabext
-	137, // gl-ES
-	111, // eu-ES
-	15,  // az
-	201, // luy-KE
-	44,  // bs-u-nu-telu
-	293, // so-u-nu-arabext
-	162, // ka
-	190, // kxv-Telu-u-nu-traditio
-	170, // kl-GL
-	62,  // de
-	241, // oc-ES-u-nu-takr
-	20,  // ba-u-nu-orya
-	20,  // ba-u-nu-mtei
-	49,  // ce-RU
-	100, // es-CL
-	30,  // bho
-	227, // ne-u-nu-latn
-	154, // ie-EE
-	52,  // ckb
-	179, // kok-u-nu-deva
-	233, // nn-u-nu-sora
+	224, // my-MM
+	0,   // ady
+	80,  // en-BE
+	12,  // xog-UG
+	22,  // ba-u-nu-mtei
+	341, // xh
+	17,  // oc-ES-u-nu-arab
+	355, // zh-GF
+	234, // nn-u-nu-khmr
+	152, // hu
+	238, // no-u-nu-guru
+	273, // sat
+	22,  // ba-u-nu-sind
+	22,  // ba-u-nu-wara
+	242, // oc-ES-u-nu-rohg
+	125, // fr
+	157, // ig
+	22,  // ba-u-nu-outlined
+	71,  // ff-SN
+	206, // mfe-MU
+	133, // kkj-CM
+	22,  // ba-u-nu-mymrepka
+	238, // no-u-nu-java
+	115, // fa
+	33,  // cgg
+	22,  // ba-u-nu-tibt
+	210, // ml
+	26,  // be
+	30,  // bgc-IN
+	362, // zh-MO-u-nu-native
+	349, // yue-HK
+	265, // rm-CH
+	27,  // mer
+	176, // kn-u-nu-traditio
+	238, // no-u-nu-thai
+	30,  // raj-IN
+	22,  // ba-u-nu-nagm
+	242, // oc-ES-u-nu-vaii
+	116, // fa-AF
+	27,  // kde
+	283, // se
+	298, // su-ID
+	151, // hsb-DE
+	211, // ml-u-nu-traditio
+	136, // gd
+	340, // wo
+	227, // ne-NP
+	242, // oc-ES-u-nu-mong
+	324, // ug
+	174, // km-u-nu-traditio
+	7,   // ar-LB-u-nu-latn
+	29,  // bg-BG
+	129, // fr-CH-u-nu-arab
+	28,  // luo-KE
+	329, // ur-u-nu-arab
+	73,  // dz-u-nu-latn
+	65,  // de-AT
+	46,  // bs-u-nu-gong
+	359, // zh-Hant-HK
+	343, // xnr-u-nu-native
+	234, // nn-u-nu-mymrshan
+	332, // uz-CN
+	165, // kab
+	22,  // ba-u-nu-limb
+	168, // kek
+	242, // oc-ES-u-nu-telu
+	238, // no-u-nu-bali
+	100, // es-UY
+	202, // luy
+	71,  // tzm-MA
+	197, // wae-CH
+	308, // ta-MY-u-nu-tamldec
+	284, // se-FI
+	238, // no-u-nu-orya
+	358, // zh-SR-u-nu-native
+	190, // kxv-Deva-u-nu-traditio
+	54,  // ckb-IQ
+	357, // zh-SR-u-nu-arabext
+	6,   // ar-YE
+	27,  // haw
+	356, // zh-BN-u-nu-arab
+	234, // nn-u-nu-saur
+	242, // oc-ES-u-nu-takr
+	141, // gu-IN
+	327, // ur
+	33,  // kw
+	355, // zh-PH
+	18,  // az-RU-u-nu-arabext
+	172, // kl
+	167, // kea-CV
+	43,  // brx-u-nu-traditio
+	72,  // dz
+	46,  // bs-u-nu-telu
+	27,  // bem
+	199, // lo-u-nu-laoo
+	181, // kok-u-nu-traditio
+	189, // kxv-Deva
+	348, // yrl-CO
+	296, // sr
+	355, // zh-VN
+	4,   // am-ET
+	6,   // ar-SY
+	130, // fr-MA
+	68,  // de-LU
+	25,  // bua-RU
+	80,  // en-IT
+	17,  // und-u-nu-arab
+	46,  // bs-u-nu-beng
+	6,   // ar-QA
 	2,   // shi
-	167, // kgp
+	6,   // ar-u-nu-native
+	6,   // ar-TD
+	355, // zh-AU
+	203, // lv-LV
+	148, // hi-Latn
+	137, // gd-u-nu-arab
+	358, // zh-US-u-nu-native
+	357, // zh-US-u-nu-arabext
+	27,  // ebu
+	27,  // sn
+	33,  // jmc-TZ
+	18,  // und-u-nu-arabext
+	355, // zh-Hant
+	6,   // ar-PS
+	133, // rw-RW
+	271, // sa-u-nu-latn
+	178, // ko-u-nu-arab
+	242, // oc-ES-u-nu-mymr
+	16,  // az-Cyrl
+	90,  // en-NL
+	42,  // brx
+	176, // kn-u-nu-native
+	358, // zh-ID-u-nu-native
+	229, // nl
+	52,  // ceb-PH
+	223, // mua
+	69,  // dje-NE
+	195, // lij-IT
+	200, // lt-LT
+	13,  // ast-ES
+	33,  // bho-u-nu-latn
+	347, // yrl
+	159, // is-IS
+	31,  // ks-Deva
+	306, // ta
+	28,  // bez
+	72,  // dz-BT
+	221, // ms-ID-u-nu-arabext
+	294, // so-u-nu-knda
+	212, // mn-MN
+	308, // ta-SG-u-nu-native
+	5,   // ar
+	22,  // ba-u-nu-tirh
+	69,  // khq-ML
+	241, // oc-FR
+	246, // or-u-nu-traditio
+	242, // oc-ES-u-nu-khmr
+	310, // te-IN
+	22,  // ba-u-nu-deva
+	27,  // vai-Latn-LR
+	289, // sl
+	359, // zh-MO
+	126, // fr-CA
+	196, // lld-IT
+	112, // et-EE
+	216, // mr-u-nu-latn
+	296, // sr-RS
+	93,  // en-SE
+	31,  // yi
+	22,  // ba-u-nu-sund
+	82,  // en-LT
+	242, // oc-ES-u-nu-mymrshan
+	115, // fa-IR
+	27,  // guz
+	359, // zh-HK
+	189, // kxv-Orya
+	357, // zh-TH-u-nu-arabext
+	234, // nn-u-nu-lana
+	33,  // tn-ZA
+	33,  // doi
+	22,  // ba-u-nu-sinh
+	312, // tg-TJ
+	35,  // bn-BD
+	290, // smn
+	207, // nso
+	37,  // bn-IN-u-nu-beng
+	238, // no-u-nu-brah
+	17,  // pa-PK-u-nu-arab
+	273, // sat-IN
+	22,  // ba-u-nu-osma
+	46,  // bs-u-nu-bali
+	27,  // kde-TZ
+	318, // to
+	18,  // mzn
+	328, // ur-u-nu-traditio
+	18,  // pa-PK-u-nu-traditio
+	91,  // en-RO
+	242, // oc-ES-u-nu-gong
+	82,  // en-LV
+	357, // zh-Hant-u-nu-arabext
+	33,  // bho-u-nu-traditio
+	89,  // en-MV
+	204, // mai-IN
+	302, // sw-TZ
+	355, // zh-TW
+	322, // tt-RU
+	6,   // ar-BH
+	242, // oc-ES-u-nu-tibt
+	264, // quc
+	142, // gu-u-nu-native
+	139, // gl
+	163, // jv-ID
+	27,  // mas
+	24,  // bal-Latn-PK
+	294, // so-u-nu-vaii
+	208, // mi-NZ
+	22,  // ba-u-nu-mymrtlng
+	16,  // pms-IT
+	266, // rn-BI
+	31,  // yi-UA
+	356, // zh-ID-u-nu-arab
+	22,  // ba-u-nu-tnsa
+	242, // oc-ES-u-nu-deva
+	313, // th
+	291, // so-SO
+	31,  // mni-u-nu-native
+	244, // om-ET
+	258, // pt
+	315, // ti
+	22,  // ba-u-nu-gara
+	140, // gsw-CH
+	242, // oc-ES-u-nu-bali
+	262, // qu
+	201, // seh
+	46,  // bs-u-nu-fullwide
+	22,  // ba-u-nu-mathdbl
+	71,  // prg
+	242, // oc-ES-u-nu-laoo
+	242, // oc-ES-u-nu-cakm
+	277, // sd
+	33,  // naq-NA
+	225, // my-u-nu-latn
+	238, // no-u-nu-gujr
+	98,  // es-ES
+	252, // pa-u-nu-traditio
+	17,  // az-RU-u-nu-arab
+	46,  // bs-u-nu-sund
+	160, // it-IT
+	209, // mk
+	268, // ru
+	365, // zu
+	242, // oc-ES-u-nu-osma
+	70,  // dsb
+	238, // no-u-nu-sund
+	36,  // bn-IN
+	188, // kxv
+	102, // es-VE
+	356, // zh-PF-u-nu-arab
+	331, // uz-AF-u-nu-latn
+	39,  // bo-u-nu-native
+	55,  // ckb-u-nu-arabext
+	49,  // ccp-BD
+	33,  // gv-IM
+	231, // nn-NO
+	337, // vai-Latn-u-nu-native
+	303, // sw-CD
+	355, // zh-TH
+	272, // sah
+	39,  // bo-u-nu-tibt
+	238, // no-u-nu-vaii
+	78,  // en-AT
+	365, // zu-ZA
+	84,  // en-NO
+	6,   // ar-SD
+	82,  // en-HU
+	351, // yue-CN-u-nu-native
+	33,  // tn
+	50,  // ccp-u-nu-latn
+	22,  // ba-u-nu-java
+	321, // tr
+	298, // su
+	100, // es-AR
+	356, // zh-TH-u-nu-arab
+	24,  // bal-Latn
+	233, // nn-u-nu-arabext
+	3,   // ak
+	347, // yrl-BR
+	342, // xnr-IN
+	283, // se-NO
+	33,  // gv
+	243, // oc-ES-u-nu-arabext
+	212, // mn
+	299, // sv
+	177, // ko-KR
+	208, // mi
+	242, // oc-ES-u-nu-knda
+	215, // mr
+	186, // ksh
+	22,  // ba-u-nu-gujr
+	46,  // bs-u-nu-sora
+	363, // zh-u-nu-arab
+	357, // zh-ID-u-nu-arabext
+	294, // so-u-nu-mong
+	7,   // ar-MR-u-nu-latn
+	281, // sd-u-nu-deva
+	31,  // sd-IN
+	2,   // shi-Latn
+	18,  // pa-Arab
+	119, // fa-u-nu-latn
+	18,  // lrc-IR
+	22,  // ba-u-nu-krai
+	22,  // ba-u-nu-cham
+	22,  // ba-u-nu-kawi
+	234, // nn-u-nu-telu
+	285, // sg
+	337, // vai-u-nu-native
+	356, // zh-VN-u-nu-arab
+	291, // so
+	310, // te
+	326, // uk
+	22,  // ba-u-nu-cakm
+	33,  // nyn
+	260, // pt-CV
+	269, // ru-UA
+	1,   // af-ZA
+	13,  // ast
+	294, // so-u-nu-telu
+	149, // hi-u-nu-native
+	200, // lt
+	22,  // ba-u-nu-kali
+	52,  // ceb
+	132, // fr-u-nu-arab
+	27,  // saq-KE
+	320, // tok-001
+	43,  // brx-u-nu-native
+	71,  // prg-PL
+	22,  // ba-u-nu-mong
+	270, // sa
+	294, // so-u-nu-lanatham
+	143, // ha-NG
+	358, // zh-AU-u-nu-native
+	173, // km-KH
+	18,  // mzn-IR
+	22,  // ba-u-nu-mathmono
+	330, // uz
+	40,  // br-FR
+	46,  // bs-u-nu-mtei
+	316, // tk
+	250, // pa-u-nu-arab
+	238, // no-u-nu-cakm
+	198, // lo
+	83,  // en-DE
+	354, // zh
+	22,  // ba-u-nu-onao
+	46,  // bs-u-nu-mymrshan
+	234, // nn-u-nu-gujr
+	294, // so-u-nu-mymr
+	6,   // ar-MR
+	197, // wae
+	297, // sr-ME
+	3,   // ak-GH
+	46,  // bs-u-nu-laoo
+	325, // ug-u-nu-native
+	245, // or-IN
+	314, // th-u-nu-native
+	294, // so-u-nu-cham
+	294, // so-u-nu-limb
+	107, // es-GT
+	242, // oc-ES-u-nu-orya
+	238, // no-u-nu-laoo
+	22,  // ba-u-nu-sunu
+	2,   // agq-CM
+	130, // fr-LU
+	46,  // bs-u-nu-tibt
+	64,  // de-DE
+	25,  // dua
+	6,   // ar-LB
+	171, // kk-CN
+	306, // ta-IN
+	86,  // en-GB
+	358, // zh-VN-u-nu-native
+	167, // kea
+	51,  // ce
+	22,  // ba-u-nu-gonm
+	345, // yo
+	183, // sd-IN-u-nu-arab
+	27,  // dav-KE
+	46,  // bs-u-nu-mymr
+	120, // ff-Adlm
+	320, // tok
+	69,  // twq-NE
+	234, // nn-u-nu-guru
+	6,   // ar-u-nu-arab
+	242, // oc-ES-u-nu-tamldec
+	33,  // cgg-UG
+	16,  // vmw-MZ
+	197, // lmo
+	357, // zh-TW-u-nu-arabext
+	46,  // bs-u-nu-limb
+	238, // no-u-nu-telu
+	113, // eu-ES
+	194, // lb
+	328, // ur-IN
+	238, // no-u-nu-limb
+	67,  // de-LI
+	33,  // naq
+	33,  // jmc
+	346, // yo-BJ
+	71,  // ksf
+	234, // nn-u-nu-sund
+	32,  // doi-u-nu-native
+	22,  // ba-u-nu-laoo
+	234, // nn-u-nu-knda
+	140, // gsw
+	163, // jv
+	22,  // ba-u-nu-lana
+	318, // to-TO
+	44,  // bs
+	238, // no-u-nu-sora
+	191, // kxv-Orya-u-nu-traditio
+	217, // ms
+	188, // kxv-IN
+	133, // jgo
+	154, // ia
+	274, // sat-u-nu-latn
+	256, // ps-u-nu-arab
+	23,  // ba-u-nu-arabext
+	18,  // lrc
+	8,   // ar-SO-u-nu-latn
+	22,  // ba-u-nu-bhks
+	242, // oc-ES-u-nu-guru
+	220, // ms-ID
+	31,  // raj-u-nu-traditio
+	31,  // ks-Deva-IN
+	16,  // vmw
+	82,  // en-UA
+	356, // zh-PH-u-nu-arab
+	54,  // ckb
+	166, // kbd-RU
+	224, // my
+	2,   // shi-Latn-MA
+	166, // kbd
+	207, // nso-ZA
+	34,  // blo-BJ
+	238, // no-u-nu-tamldec
+	183, // ks-Deva-u-nu-arab
+	314, // th-u-nu-traditio
+	46,  // bs-u-nu-gonm
+	356, // zh-Hant-u-nu-arab
+	301, // sv-u-nu-arabext
+	238, // no-u-nu-beng
+	297, // sr-RO
+	133, // nnh-CM
+	322, // tt
+	33,  // kw-GB
+	234, // nn-u-nu-fullwide
+	162, // ja-JP
+	234, // nn-u-nu-cakm
+	133, // mgh
+	46,  // bs-u-nu-deva
+	46,  // bs-u-nu-rohg
+	285, // sg-CF
+	357, // zh-PA-u-nu-arabext
+	8,   // ar-SA-u-nu-latn
+	33,  // st
+	238, // no-u-nu-osma
+	238, // no-u-nu-lana
+	249, // pa-Arab-u-nu-latn
+	122, // fi-FI
+	112, // et
+	34,  // blo
+	360, // zh-Hant-HK-u-nu-arab
+	234, // nn-u-nu-thai
+	238, // no-u-nu-mong
+	277, // sd-PK
+	234, // nn-u-nu-takr
+	27,  // bem-ZM
+	149, // hi-u-nu-traditio
+	7,   // ar-DZ
+	242, // oc-ES-u-nu-cham
+	133, // kkj
+	267, // ro
+	133, // rw
+	323, // tyv-RU
+	57,  // cop-EG
+	58,  // cs
+	32,  // doi-u-nu-traditio
+	16,  // az-Cyrl-AZ
+	0,   // ady-RU
+	33,  // vun
+	331, // uz-Arab-u-nu-latn
+	22,  // ba-u-nu-orya
+	275, // sc-IT
+	37,  // bn-IN-u-nu-traditio
+	242, // oc-ES-u-nu-saur
+	27,  // mer-KE
+	2,   // agq
+	146, // he-IL
+	242, // oc-ES-u-nu-hmnp
+	364, // zh-u-nu-native
+	206, // mfe
+	6,   // ar-IQ
+	266, // rn
+	10,  // as-IN
+	360, // zh-MO-u-nu-arab
+	358, // zh-Hant-u-nu-native
+	28,  // ksb-TZ
+	53,  // chr-US
+	226, // nds-DE
+	319, // to-u-nu-arab
+	46,  // bs-u-nu-lana
+	169, // kgp-BR
+	82,  // en-CZ
+	358, // zh-BN-u-nu-native
+	150, // hr
+	274, // sat-u-nu-native
+	317, // tk-u-nu-arabext
+	27,  // mas-KE
+	286, // shn
+	236, // no-u-nu-arab
+	358, // zh-TW-u-nu-native
+	77,  // en-150
+	85,  // en-GE
+	342, // xnr
+	69,  // ses
+	46,  // bs-u-nu-olck
+	32,  // bho-IN
+	308, // ta-SG-u-nu-tamldec
+	45,  // bs-Cyrl
+	202, // luy-KE
+	46,  // bs-u-nu-gujr
+	187, // ku-TR
+	96,  // en-ZA
+	22,  // ba-u-nu-mathsans
+	22,  // ba-u-nu-saur
+	289, // sl-SI
+	12,  // asa-TZ
+	22,  // ba-u-nu-segment
+	181, // kok-u-nu-deva
+	27,  // ki-KE
+	11,  // as-u-nu-latn
+	38,  // bn-u-nu-latn
+	357, // zh-GB-u-nu-arabext
+	238, // no-u-nu-talu
+	270, // sa-IN
+	357, // zh-GF-u-nu-arabext
+	22,  // ba-u-nu-wcho
+	294, // so-u-nu-sund
+	46,  // bs-u-nu-knda
+	343, // xnr-u-nu-traditio
+	231, // nn
+	6,   // ar-IL
+	356, // zh-TW-u-nu-arab
+	153, // hy
+	189, // kxv-Telu-IN
+	261, // pt-PT
+	171, // kk-IR
+	294, // so-u-nu-talu
+	323, // tyv
+	25,  // bas-CM
+	279, // sd-IN-u-nu-deva
+	88,  // en-IN
+	258, // pt-BR
+	134, // fy-NL
+	66,  // de-CH
+	242, // oc-ES-u-nu-nkoo
+	238, // no-u-nu-cham
+	265, // rm
+	187, // ku
+	114, // eu-u-nu-arab
+	194, // lb-LU
+	27,  // kam
+	311, // te-u-nu-telu
+	117, // fa-AF-u-nu-latn
+	182, // ks
+	274, // sat-u-nu-traditio
+	294, // so-u-nu-tamldec
+	25,  // bas
+	248, // pa
+	209, // mk-MK
+	79,  // en-AU
+	31,  // raj-u-nu-native
+	356, // zh-PA-u-nu-arab
+	12,  // asa
+	234, // nn-u-nu-mong
+	154, // ia-001
+	27,  // ki
+	242, // oc-ES-u-nu-adlm
+	234, // nn-u-nu-hanidec
+	27,  // haw-US
+	199, // lo-u-nu-traditio
+	180, // kok-Latn-IN
+	196, // lld
+	355, // zh-PF
+	230, // nl-u-nu-arab
+	282, // sd-u-nu-latn
+	22,  // ba-u-nu-telu
+	151, // hsb
+	179, // kok-IN
+	27,  // sn-ZW
+	51,  // ce-RU
+	81,  // en-CH
+	339, // vi
+	22,  // ba-u-nu-shrd
+	292, // so-u-nu-arab
+	254, // pl
+	46,  // bs-u-nu-cham
+	98,  // es
+	71,  // dyo
+	7,   // ar-LY
+	69,  // twq
+	234, // nn-u-nu-osma
+	31,  // bgc-u-nu-traditio
+	210, // ml-IN
+	49,  // ccp
+	71,  // ewo-CM
+	360, // zh-HK-u-nu-arab
+	189, // kxv-Telu
+	340, // wo-SN
+	192, // kxv-Telu-u-nu-native
+	28,  // lg-UG
+	234, // nn-u-nu-brah
+	27,  // vai-Latn
+	33,  // nyn-UG
+	91,  // en-PL
+	226, // nds
+	294, // so-u-nu-lana
+	339, // vi-VN
+	71,  // dyo-SN
+	201, // lu-CD
+	336, // uz-u-nu-arabext
+	179, // kok
+	242, // oc-ES-u-nu-brah
+	294, // so-u-nu-lepc
+	6,   // ar-EG
+	307, // ta-SG
+	297, // sr-TR
+	338, // vec-IT
+	133, // mgh-MZ
+	268, // ru-RU
+	240, // nqo-u-nu-latn
+	21,  // ba
+	170, // kk
+	46,  // bs-u-nu-lanatham
+	238, // no-u-nu-deva
+	309, // ta-u-nu-native
+	234, // nn-u-nu-deva
+	46,  // bs-u-nu-brah
+	241, // oc-ES
+	242, // oc-ES-u-nu-thai
+	294, // so-u-nu-takr
+	59,  // cv-RU
+	193, // ky
+	80,  // en-ES
+	251, // pa-u-nu-arabext
+	280, // sd-u-nu-arabext
+	350, // yue-Hans
+	234, // nn-u-nu-limb
+	22,  // ba-u-nu-gong
+	46,  // bs-u-nu-java
+	234, // nn-u-nu-bali
+	133, // fur
+	275, // sc
+	27,  // nd-ZW
+	238, // no-u-nu-khmr
+	302, // sw
+	71,  // ksf-CM
+	71,  // tzm
+	201, // lu
+	174, // km-u-nu-khmr
+	272, // sah-RU
+	242, // oc-ES-u-nu-kali
+	27,  // nus
+	294, // so-u-nu-tibt
+	305, // syr
+	262, // qu-PE
+	28,  // rwk
+	22,  // ba-u-nu-mathbold
+	7,   // ar-MA
+	197, // lmo-IT
+	15,  // az-AZ
+	138, // gd-u-nu-arabext
+	15,  // az
+	234, // nn-u-nu-sora
+	32,  // bho
+	249, // pa-PK-u-nu-latn
+	19,  // az-u-nu-arab
+	22,  // ba-u-nu-khmr
+	311, // te-u-nu-native
+	104, // es-CR
+	143, // ha
+	355, // zh-BN
+	191, // kxv-Orya-u-nu-native
+	253, // pcm
+	242, // oc-ES-u-nu-mlym
+	238, // no-u-nu-shrd
+	326, // uk-UA
+	144, // ha-u-nu-arab
+	235, // no
+	127, // fr-CA-u-nu-arab
+	304, // sw-KE
+	308, // ta-MY-u-nu-native
+	22,  // ba-u-nu-modi
+	214, // mni-IN
+	218, // ms-BN
+	297, // sr-Latn-RS
+	16,  // az-RU
+	22,  // ba-u-nu-mlym
+	358, // zh-PF-u-nu-native
+	31,  // bo-CN
+	238, // no-u-nu-lepc
+	345, // yo-NG
+	287, // si
+	174, // km-u-nu-native
+	295, // sq-AL
+	242, // oc-ES-u-nu-fullwide
+	42,  // brx-IN
+	321, // tr-TR
+	305, // syr-IQ
+	307, // ta-MY
+	238, // no-u-nu-tibt
+	9,   // ar-u-nu-arabext
+	313, // th-TH
+	238, // no-u-nu-fullwide
+	330, // uz-UZ
+	344, // yav-CM
+	234, // nn-u-nu-java
+	22,  // ba-u-nu-fullwide
+	27,  // kln-KE
+	110, // es-PY
+	18,  // pa-PK
+	22,  // ba-u-nu-takr
+	238, // no-u-nu-mtei
+	350, // yue-Hans-CN
+	248, // pa-IN
+	175, // kn-IN
+	27,  // ebu-KE
+	33,  // rof
+	239, // nqo
+	27,  // dav
+	309, // ta-u-nu-tamldec
+	131, // fr-RW
+	190, // kxv-Deva-u-nu-native
+	207, // mg
+	27,  // saq
+	286, // shn-MM
+	46,  // bs-u-nu-hanidec
+	353, // zgh
+	29,  // bg
+	33,  // bho-u-nu-native
+	18,  // pa-Arab-PK
+	22,  // ba-u-nu-newa
+	46,  // bs-u-nu-vaii
+	333, // uz-Cyrl-u-nu-arab
+	337, // vai-u-nu-traditio
+	133, // nnh
+	27,  // kam-KE
+	46,  // bs-u-nu-talu
+	22,  // ba-u-nu-mymrpao
+	213, // mn-u-nu-mong
+	203, // lv
+	234, // nn-u-nu-beng
+	69,  // dje
+	94,  // en-SI
+	201, // seh-MZ
+	113, // eu
+	46,  // bs-u-nu-kali
+	6,   // ar-DJ
+	135, // ga-IE
+	242, // oc-ES-u-nu-talu
+	95,  // en-SK
+	361, // zh-MO-u-nu-arabext
+	124, // fo
+	76,  // en-US
+	62,  // cy-GB
+	45,  // bs-Cyrl-BA
+	211, // ml-u-nu-native
+	358, // zh-PH-u-nu-native
+	171, // kk-MN
+	189, // kxv-Deva-IN
+	31,  // sd-Deva-IN
+	82,  // en-EE
+	171, // kk-AF
+	22,  // ba-u-nu-sora
+	238, // no-u-nu-knda
+	56,  // ckb-u-nu-latn
+	123, // fil
+	111, // es-US
+	22,  // ba-u-nu-hanidec
+	139, // gl-ES
+	344, // yav
+	294, // so-u-nu-kali
+	356, // zh-SR-u-nu-arab
+	18,  // uz-Arab
+	152, // hu-HU
+	356, // zh-GF-u-nu-arab
+	222, // ms-u-nu-arabext
+	28,  // sbp-TZ
+	358, // zh-TH-u-nu-native
+	46,  // bs-u-nu-takr
+	142, // gu-u-nu-gujr
+	267, // ro-RO
+	362, // zh-Hant-HK-u-nu-native
+	182, // ks-IN
+	238, // no-u-nu-hanidec
+	6,   // ar-SS
+	27,  // teo
+	101, // es-BO
+	61,  // cv-u-nu-arabext
+	184, // ks-Deva-u-nu-arabext
+	28,  // luo
+	300, // sv-u-nu-arab
+	168, // kek-GT
+	294, // so-u-nu-thai
+	278, // sd-IN-u-nu-arabext
+	22,  // ba-u-nu-knda
+	173, // km
+	352, // yue-u-nu-native
+	124, // fo-FO
+	156, // ie-EE
+	25,  // bua
+	109, // es-PE
+	355, // zh-ID
+	99,  // es-419
+	288, // sk
+	290, // smn-FI
+	177, // ko
+	180, // kok-Latn
+	255, // ps-AF
+	186, // ksh-DE
+	27,  // guz-KE
+	60,  // cv-u-nu-arab
+	22,  // ba-u-nu-beng
+	295, // sq
+	16,  // ln
+	335, // uz-u-nu-arab
+	22,  // ba-u-nu-mymrshan
+	121, // ff-Adlm-u-nu-latn
+	69,  // khq
+	27,  // nus-SS
+	325, // ug-u-nu-arabext
+	28,  // ksb
+	341, // xh-ZA
+	31,  // mni-u-nu-traditio
+	238, // no-u-nu-mymr
+	16,  // ln-CD
+	227, // ne
+	6,   // ar-SO
+	242, // oc-ES-u-nu-lana
+	71,  // szl
+	205, // mai-u-nu-traditio
+	234, // nn-u-nu-tibt
+	328, // ur-u-nu-native
+	253, // pcm-NG
+	349, // yue
+	171, // kk-Arab
+	22,  // ba-u-nu-nkoo
+	278, // sd-Deva-u-nu-arabext
+	84,  // en-FI
+	199, // lo-u-nu-native
+	22,  // ba-u-nu-hmnp
+	62,  // cy
+	25,  // dua-CM
+	83,  // en-DK
+	164, // ka-GE
+	238, // no-u-nu-lanatham
+	242, // oc-ES-u-nu-gujr
+	155, // id
+	234, // nn-u-nu-shrd
+	247, // os-GE
+	338, // vec
+	361, // zh-Hant-HK-u-nu-arabext
+	234, // nn-u-nu-lepc
+	181, // kok-u-nu-native
+	74,  // ee-GH
+	229, // nl-NL
+	33,  // rof-TZ
+	192, // kxv-Telu-u-nu-traditio
+	148, // hi-Latn-IN
+	325, // ug-u-nu-traditio
+	37,  // bn-IN-u-nu-native
+	48,  // ca
+	357, // zh-PF-u-nu-arabext
+	241, // oc
+	333, // uz-CN-u-nu-arab
+	234, // nn-u-nu-nkoo
+	58,  // cs-CZ
+	97,  // eo
+	47,  // bs-u-nu-arabext
+	22,  // ba-u-nu-mathsanb
+	242, // oc-ES-u-nu-lanatham
+	27,  // nd
+	142, // gu-u-nu-traditio
+	85,  // en-FR
+	198, // lo-LA
+	76,  // en
+	153, // hy-AM
+	48,  // ca-ES
+	238, // no-u-nu-nkoo
+	244, // om
+	53,  // chr
+	16,  // pms
+	22,  // ba-u-nu-vaii
+	71,  // ewo
+	242, // oc-ES-u-nu-beng
+	156, // ie
+	332, // uz-Cyrl-UZ
+	75,  // el
+	22,  // ba-u-nu-rohg
+	155, // id-ID
+	136, // gd-GB
+	18,  // uz-Arab-AF
+	71,  // nmg-CM
+	46,  // bs-u-nu-orya
+	235, // no-NO
+	328, // ur-u-nu-arabext
+	161, // it-CH
+	146, // he
+	22,  // ba-u-nu-lanatham
+	238, // no-u-nu-mlym
+	358, // zh-GF-u-nu-native
+	355, // zh-GB
+	71,  // ff
+	108, // es-MX
+	238, // no-u-nu-takr
+	33,  // vun-TZ
+	22,  // ba-u-nu-lepc
+	242, // oc-ES-u-nu-hanidec
+	215, // mr-IN
+	1,   // af
+	242, // oc-ES-u-nu-gonm
+	356, // zh-GB-u-nu-arab
+	358, // zh-GB-u-nu-native
+	133, // jgo-CM
+	288, // sk-SK
+	18,  // pa-PK-u-nu-native
+	357, // zh-BN-u-nu-arabext
+	10,  // as
+	30,  // bgc
+	287, // si-LK
+	242, // oc-ES-u-nu-java
+	234, // nn-u-nu-orya
+	41,  // br-u-nu-arab
+	234, // nn-u-nu-tamldec
+	7,   // ar-TN
+	361, // zh-HK-u-nu-arabext
+	172, // kl-GL
+	247, // os
+	141, // gu
+	22,  // ba-u-nu-guru
+	6,   // ar-KW
+	28,  // bez-TZ
+	125, // fr-FR
+	242, // oc-ES-u-nu-shrd
+	193, // ky-KG
+	20,  // az-u-nu-arabext
+	356, // zh-US-u-nu-arab
+	348, // yrl-VE
+	189, // kxv-Orya-IN
+	257, // ps-u-nu-latn
+	22,  // ba-u-nu-diak
+	147, // hi
+	31,  // bo
+	46,  // bs-u-nu-osma
+	22,  // ba-u-nu-hmng
+	353, // zgh-MA
+	355, // zh-US
+	27,  // bm
+	22,  // ba-u-nu-talu
+	22,  // ba-u-nu-olck
+	22,  // ba-u-nu-thai
+	69,  // ses-ML
+	294, // so-u-nu-mymrshan
+	327, // ur-PK
+	6,   // ar-KM
+	160, // it
+	26,  // be-BY
+	145, // ha-u-nu-arabext
+	183, // sd-Deva-u-nu-arab
+	294, // so-u-nu-gong
+	175, // kn
+	234, // nn-u-nu-mymr
+	63,  // da
+	234, // nn-u-nu-olck
+	134, // fy
+	22,  // ba-u-nu-mroo
+	6,   // ar-ER
+	214, // mni
+	357, // zh-AU-u-nu-arabext
+	158, // ig-u-nu-arab
+	27,  // kln
+	324, // ug-CN
+	46,  // bs-u-nu-lepc
+	242, // oc-ES-u-nu-mtei
+	12,  // xog
+	18,  // uz-AF
+	242, // oc-ES-u-nu-limb
+	234, // nn-u-nu-laoo
+	28,  // lg
+	157, // ig-NG
+	234, // nn-u-nu-cham
+	228, // ne-u-nu-latn
+	33,  // st-ZA
+	311, // te-u-nu-traditio
+	123, // fil-PH
+	102, // es-EC
+	118, // fa-u-nu-arab
+	92,  // en-PT
+	358, // zh-PA-u-nu-native
+	242, // oc-ES-u-nu-olck
+	4,   // am
+	122, // fi
+	237, // no-u-nu-arabext
+	46,  // bs-u-nu-mong
+	264, // quc-GT
+	195, // lij
+	22,  // ba-u-nu-bali
+	46,  // bs-u-nu-guru
+	27,  // teo-UG
+	238, // no-u-nu-kali
+	71,  // nmg
+	334, // uz-CN-u-nu-arabext
+	59,  // cv
+	355, // zh-SR
+	276, // scn
+	46,  // bs-u-nu-shrd
+	33,  // mt
+	17,  // uz-AF-u-nu-arab
+	14,  // ast-u-nu-arab
+	22,  // ba-u-nu-mymr
+	64,  // de
+	337, // vai-Latn-u-nu-traditio
+	22,  // ba-u-nu-brah
+	133, // fur-IT
+	259, // pt-AO
+	97,  // eo-001
+	263, // qu-BO
+	171, // kk-Arab-CN
+	71,  // szl-PL
+	165, // kab-DZ
+	223, // mua-CM
+	30,  // raj
+	276, // scn-IT
+	238, // no-u-nu-saur
+	6,   // ar-u-nu-traditio
+	242, // oc-ES-u-nu-lepc
+	46,  // bs-u-nu-nkoo
+	354, // zh-CN
+	312, // tg
+	207, // mg-MG
+	70,  // dsb-DE
+	242, // oc-ES-u-nu-sora
+	2,   // shi-MA
+	297, // sr-Latn
+	355, // zh-Hant-TW
+	162, // ja
+	219, // ms-BN-u-nu-arabext
+	22,  // ba-u-nu-adlm
+	357, // zh-VN-u-nu-arabext
+	170, // kk-KZ
+	102, // es-CL
+	31,  // bgc-u-nu-native
+	242, // oc-ES-u-nu-sund
+	356, // zh-AU-u-nu-arab
+	185, // ks-u-nu-latn
+	293, // so-u-nu-arabext
+	279, // sd-Deva-u-nu-deva
+	164, // ka
+	254, // pl-PL
+	350, // yue-CN
+	103, // es-CO
+	334, // uz-Cyrl-u-nu-arabext
+	232, // nn-u-nu-arab
+	33,  // doi-IN
+	22,  // ba-u-nu-gukh
+	135, // ga
+	46,  // bs-u-nu-thai
+	105, // es-DO
+	234, // nn-u-nu-vaii
+	315, // ti-ET
+	33,  // mt-MT
+	246, // or-u-nu-native
+	28,  // sbp
+	205, // mai-u-nu-native
+	169, // kgp
 }
 
 var skeletons = [...]skeletonData{
@@ -6546,14 +6820,16 @@ var skeletons = [...]skeletonData{
 	{10, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 16, 17}, 0, 1, '0'},
 	{11, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{18, 19, 20}, 0, 1, '0'},
 	{11, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{12, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{18, 19, 20}, 0, 1, '0'},
-	{13, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{18, 19, 20}, 0, 1, '0'},
-	{14, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{21, 22, 23}, 0, 1, '0'},
-	{14, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{21, 22, 23}, 0, 1, '0'},
-	{15, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{21, 22, 23}, 0, 1, '0'},
+	{12, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{13, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u06f0'},
+	{14, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{18, 19, 20}, 0, 1, '0'},
+	{15, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{18, 19, 20}, 0, 1, '0'},
+	{16, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{21, 22, 23}, 0, 1, '0'},
+	{16, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{21, 22, 23}, 0, 1, '0'},
+	{13, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{21, 22, 23}, 0, 1, '0'},
 	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{24, 25, 26}, 0, 1, '0'},
 	{1, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{16, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{27, 28, 29}, 0, 2, '0'},
+	{17, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{27, 28, 29}, 0, 2, '0'},
 	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{2, [5]uint16{0, 1, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{1, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{30, 31, 32}, 0, 2, '0'},
@@ -6561,20 +6837,20 @@ var skeletons = [...]skeletonData{
 	{2, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{2, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u0966'},
 	{2, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{17, [5]uint16{0, 16, 17, 17, 3}, [3]uint16{33, 34, 35}, 0, 1, '0'},
+	{18, [5]uint16{0, 16, 17, 17, 3}, [3]uint16{33, 34, 35}, 0, 1, '0'},
 	{2, [5]uint16{10, 1, 18, 19, 3}, [3]uint16{36, 37, 38}, 0, 1, '\u09e6'},
 	{2, [5]uint16{10, 11, 20, 21, 3}, [3]uint16{36, 37, 38}, 0, 1, '0'},
 	{2, [5]uint16{10, 1, 20, 21, 3}, [3]uint16{36, 37, 38}, 0, 1, '\u09e6'},
 	{2, [5]uint16{10, 11, 18, 19, 3}, [3]uint16{36, 37, 38}, 0, 1, '0'},
-	{18, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u0f20'},
+	{19, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u0f20'},
 	{1, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{39, 40, 41}, 0, 1, '0'},
-	{19, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{39, 40, 41}, 0, 1, '0'},
+	{12, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{39, 40, 41}, 0, 1, '0'},
 	{2, [5]uint16{10, 11, 12, 5, 3}, [3]uint16{42, 43, 44}, 0, 1, '0'},
 	{2, [5]uint16{10, 11, 12, 5, 3}, [3]uint16{42, 43, 44}, 0, 1, '\u0966'},
 	{20, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{45, 46, 47}, 0, 1, '0'},
 	{11, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{48, 49, 50}, 0, 1, '0'},
 	{20, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{45, 46, 47}, 0, 1, '0'},
-	{15, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{45, 46, 47}, 0, 1, '0'},
+	{13, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{45, 46, 47}, 0, 1, '0'},
 	{11, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{51, 52, 53}, 1, 1, '0'},
 	{2, [5]uint16{10, 1, 18, 19, 3}, [3]uint16{0, 0, 54}, 0, 1, '\U00011136'},
 	{2, [5]uint16{10, 11, 18, 19, 3}, [3]uint16{0, 0, 54}, 0, 1, '0'},
@@ -6582,7 +6858,7 @@ var skeletons = [...]skeletonData{
 	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 59, 60}, 0, 1, '0'},
 	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 61, 60}, 0, 1, '0'},
 	{10, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u0660'},
-	{15, [5]uint16{0, 15, 13, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{13, [5]uint16{0, 15, 13, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{22, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{62, 63, 64}, 0, 1, '0'},
 	{1, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{65, 66, 67}, 0, 1, '0'},
@@ -6612,7 +6888,7 @@ var skeletons = [...]skeletonData{
 	{1, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
 	{11, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
 	{1, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
-	{17, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
+	{18, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{89, 90, 60}, 4, 1, '0'},
 	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{91, 90, 92}, 0, 1, '0'},
 	{11, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{89, 90, 60}, 0, 1, '0'},
 	{2, [5]uint16{10, 11, 20, 5, 3}, [3]uint16{93, 94, 95}, 0, 1, '0'},
@@ -6653,7 +6929,7 @@ var skeletons = [...]skeletonData{
 	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 125, 60}, 0, 1, '0'},
 	{38, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{126, 127, 128}, 0, 1, '0'},
 	{46, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{129, 130, 131}, 0, 1, '0'},
-	{16, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{132, 133, 134}, 0, 1, '0'},
+	{17, [5]uint16{0, 15, 13, 14, 3}, [3]uint16{132, 133, 134}, 0, 1, '0'},
 	{47, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{132, 133, 134}, 0, 1, '0'},
 	{48, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{129, 130, 131}, 0, 1, '0'},
 	{49, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{129, 130, 131}, 0, 1, '0'},
@@ -6709,7 +6985,7 @@ var skeletons = [...]skeletonData{
 	{2, [5]uint16{10, 1, 20, 20, 3}, [3]uint16{215, 216, 217}, 0, 1, '0'},
 	{2, [5]uint16{10, 1, 20, 20, 3}, [3]uint16{218, 219, 220}, 0, 1, '0'},
 	{67, [5]uint16{10, 1, 20, 20, 3}, [3]uint16{215, 216, 217}, 0, 1, '\u0966'},
-	{15, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u06f0'},
+	{13, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u06f0'},
 	{68, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{69, [5]uint16{0, 1, 4, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{70, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
@@ -6727,7 +7003,6 @@ var skeletons = [...]skeletonData{
 	{73, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{74, [5]uint16{0, 1, 27, 27, 37}, [3]uint16{237, 238, 239}, 0, 1, '0'},
 	{74, [5]uint16{0, 1, 27, 27, 37}, [3]uint16{240, 241, 242}, 0, 1, '\u0ed0'},
-	{15, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '\u06f0'},
 	{75, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{243, 244, 245}, 0, 1, '0'},
 	{11, [5]uint16{0, 1, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{2, [5]uint16{0, 1, 38, 38, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
@@ -6758,7 +7033,7 @@ var skeletons = [...]skeletonData{
 	{2, [5]uint16{10, 11, 12, 12, 3}, [3]uint16{266, 267, 268}, 0, 1, '\u0966'},
 	{2, [5]uint16{10, 1, 12, 12, 3}, [3]uint16{266, 267, 268}, 0, 1, '0'},
 	{11, [5]uint16{0, 1, 17, 24, 3}, [3]uint16{135, 269, 270}, 0, 1, '0'},
-	{19, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{135, 269, 270}, 0, 1, '0'},
+	{12, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{135, 269, 270}, 0, 1, '0'},
 	{79, [5]uint16{0, 15, 13, 24, 3}, [3]uint16{271, 272, 273}, 0, 1, '0'},
 	{80, [5]uint16{0, 15, 2, 2, 3}, [3]uint16{271, 272, 273}, 0, 1, '0'},
 	{81, [5]uint16{0, 15, 2, 2, 3}, [3]uint16{271, 272, 273}, 0, 1, '0'},
@@ -6771,8 +7046,7 @@ var skeletons = [...]skeletonData{
 	{70, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{1, [5]uint16{0, 39, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{2, [5]uint16{0, 39, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{19, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
-	{15, [5]uint16{0, 39, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
+	{13, [5]uint16{0, 39, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{2, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 275, 276}, 0, 1, '0'},
 	{2, [5]uint16{10, 1, 4, 5, 3}, [3]uint16{277, 278, 279}, 0, 1, '0'},
 	{2, [5]uint16{10, 1, 4, 5, 3}, [3]uint16{277, 278, 279}, 0, 1, '\u0b66'},
@@ -6784,7 +7058,7 @@ var skeletons = [...]skeletonData{
 	{2, [5]uint16{10, 11, 20, 2, 33}, [3]uint16{280, 281, 282}, 0, 1, '\u0a66'},
 	{2, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{58, 283, 60}, 0, 1, '0'},
 	{1, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{284, 285, 286}, 0, 2, '0'},
-	{15, [5]uint16{0, 1, 2, 5, 3}, [3]uint16{287, 288, 289}, 0, 1, '\u06f0'},
+	{13, [5]uint16{0, 1, 2, 5, 3}, [3]uint16{287, 288, 289}, 0, 1, '\u06f0'},
 	{85, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{287, 288, 289}, 0, 1, '0'},
 	{86, [5]uint16{0, 1, 2, 5, 3}, [3]uint16{287, 288, 289}, 0, 1, '0'},
 	{11, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{290, 291, 292}, 0, 1, '0'},
@@ -6824,7 +7098,7 @@ var skeletons = [...]skeletonData{
 	{96, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{58, 329, 60}, 0, 1, '0'},
 	{97, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 329, 60}, 0, 1, '0'},
 	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 329, 60}, 0, 1, '0'},
-	{16, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{330, 331, 332}, 0, 2, '0'},
+	{17, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{330, 331, 332}, 0, 2, '0'},
 	{11, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{333, 334, 335}, 0, 1, '0'},
 	{11, [5]uint16{0, 1, 13, 14, 3}, [3]uint16{45, 46, 47}, 0, 1, '0'},
 	{11, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
@@ -6854,10 +7128,10 @@ var skeletons = [...]skeletonData{
 	{1, [5]uint16{0, 15, 13, 13, 3}, [3]uint16{365, 22, 366}, 0, 1, '0'},
 	{28, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{367, 368, 1}, 0, 1, '0'},
-	{15, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{367, 368, 1}, 0, 1, '\u06f0'},
+	{13, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{367, 368, 1}, 0, 1, '\u06f0'},
 	{103, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{369, 370, 371}, 0, 1, '0'},
 	{104, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{372, 373, 374}, 0, 1, '0'},
-	{15, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{372, 373, 374}, 0, 1, '\u06f0'},
+	{13, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{372, 373, 374}, 0, 1, '\u06f0'},
 	{105, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{372, 373, 374}, 0, 1, '0'},
 	{106, [5]uint16{0, 1, 13, 35, 3}, [3]uint16{375, 376, 377}, 0, 1, '0'},
 	{86, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
@@ -6867,7 +7141,7 @@ var skeletons = [...]skeletonData{
 	{110, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{375, 376, 377}, 0, 1, '0'},
 	{111, [5]uint16{0, 1, 13, 35, 3}, [3]uint16{375, 376, 377}, 0, 1, '0'},
 	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{0, 0, 1}, 0, 1, '\ua620'},
-	{17, [5]uint16{0, 1, 25, 25, 3}, [3]uint16{381, 382, 383}, 0, 1, '0'},
+	{18, [5]uint16{0, 1, 25, 25, 3}, [3]uint16{381, 382, 383}, 0, 1, '0'},
 	{11, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{384, 385, 386}, 0, 1, '0'},
 	{112, [5]uint16{0, 1, 2, 2, 3}, [3]uint16{62, 387, 249}, 0, 1, '0'},
 	{28, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{0, 0, 60}, 0, 1, '0'},
@@ -6885,14 +7159,14 @@ var skeletons = [...]skeletonData{
 	{1, [5]uint16{0, 15, 6, 6, 3}, [3]uint16{0, 0, 1}, 0, 1, '0'},
 	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{401, 401, 402}, 0, 1, '0'},
 	{115, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{403, 403, 404}, 0, 1, '0'},
+	{117, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{403, 403, 404}, 0, 1, '0'},
+	{118, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{403, 403, 404}, 0, 1, '0'},
+	{115, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{403, 403, 404}, 0, 1, '\u3007'},
 	{115, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{62, 62, 64}, 0, 1, '0'},
 	{117, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{62, 62, 64}, 0, 1, '0'},
 	{118, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{62, 62, 64}, 0, 1, '0'},
 	{115, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{62, 62, 64}, 0, 1, '\u3007'},
-	{117, [5]uint16{0, 1, 13, 13, 3}, [3]uint16{403, 403, 404}, 0, 1, '0'},
-	{118, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{403, 403, 404}, 0, 1, '0'},
-	{115, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{403, 403, 404}, 0, 1, '\u3007'},
-	{19, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{401, 401, 402}, 0, 1, '0'},
+	{12, [5]uint16{0, 1, 4, 4, 3}, [3]uint16{401, 401, 402}, 0, 1, '0'},
 	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{401, 401, 402}, 0, 1, '\u3007'},
 	{2, [5]uint16{0, 1, 4, 5, 3}, [3]uint16{58, 405, 60}, 0, 1, '0'},
 }
@@ -6971,6 +7245,18 @@ var skeletonSymbols = [...]symbols{
 		exponential: "E", infinity: "∞", nan: "NaN",
 	},
 	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪\u061c", perMille: "؉", plus: "\u061c+", minus: "\u061c-", approx: "~",
+		approxMinus: "~\u061c-", approxPlus: "~\u061c+",
+		exponential: "اس", infinity: "∞", nan: "NaN",
+	},
+	{
+		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
+		percent: "٪", perMille: "؉", plus: "\u200e+\u200e", minus: "\u200e-\u200e", approx: "~",
+		approxMinus: "~\u200e-\u200e", approxPlus: "~\u200e+\u200e",
+		exponential: "×۱۰^", infinity: "∞", nan: "NaN",
+	},
+	{
 		decimal: "٫", group: ",", currencyDecimal: "٫", currencyGroup: ",",
 		percent: "٪", perMille: "؉", plus: "+", minus: "-", approx: "~",
 		approxMinus: "~-", approxPlus: "~+",
@@ -6989,12 +7275,6 @@ var skeletonSymbols = [...]symbols{
 		exponential: "E", infinity: "∞", nan: "һан\u00a0түгел",
 	},
 	{
-		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
-		percent: "٪", perMille: "؉", plus: "\u200e+\u200e", minus: "\u200e-\u200e", approx: "~",
-		approxMinus: "~\u200e-\u200e", approxPlus: "~\u200e+\u200e",
-		exponential: "×۱۰^", infinity: "∞", nan: "NaN",
-	},
-	{
 		decimal: ",", group: "\u00a0", currencyDecimal: ",", currencyGroup: "\u00a0",
 		percent: "%", perMille: "‰", plus: "+", minus: "-", approx: "≈",
 		approxMinus: "≈-", approxPlus: "≈+",
@@ -7011,12 +7291,6 @@ var skeletonSymbols = [...]symbols{
 		percent: "%", perMille: "‰", plus: "+", minus: "-", approx: "~",
 		approxMinus: "~-", approxPlus: "~+",
 		exponential: "E", infinity: "∞", nan: "ཨང་མེན་",
-	},
-	{
-		decimal: "٫", group: "٬", currencyDecimal: "٫", currencyGroup: "٬",
-		percent: "٪\u061c", perMille: "؉", plus: "\u061c+", minus: "\u061c-", approx: "~",
-		approxMinus: "~\u061c-", approxPlus: "~\u061c+",
-		exponential: "اس", infinity: "∞", nan: "NaN",
 	},
 	{
 		decimal: ",", group: ".", currencyDecimal: ",", currencyGroup: ".",
@@ -11895,1057 +12169,1144 @@ var compactSets = [...]uint16{
 // Only ranges use rangesByID and rangeData.
 
 var rangesByID = [...]uint8{
-	13, // gsw-CH
-	8,  // bs-u-nu-arabext
-	1,  // yi
-	9,  // zh-CN
-	1,  // cy
+	27, // no-u-nu-mymrshan
+	15, // hr-HR
+	1,  // ms-MY
+	1,  // or
+	3,  // ar-OM
 	1,  // bm-ML
-	1,  // pl-PL
-	1,  // uk-UA
-	0,  // de-LU
-	1,  // pa-u-nu-arabext
-	1,  // tn
-	1,  // en
-	1,  // ba-u-nu-gara
-	1,  // bn
-	24, // nn-u-nu-shrd
-	1,  // kab-DZ
-	5,  // ast-u-nu-arab
-	1,  // mr-IN
-	1,  // en-PL
-	1,  // tk-TM
-	9,  // oc-ES-u-nu-laoo
-	1,  // lg-UG
-	9,  // oc-ES-u-nu-java
-	1,  // en-IN
-	1,  // sw-CD
-	24, // nn-u-nu-tibt
-	1,  // om-ET
-	1,  // bgc-IN
-	1,  // ba-u-nu-bhks
-	1,  // mr
-	1,  // nqo-GN
-	9,  // yue-HK
-	1,  // lb
-	24, // nn-NO
-	3,  // fr-u-nu-arab
-	17, // ka-GE
-	9,  // eu-u-nu-arab
-	1,  // en-AU
-	9,  // oc-ES-u-nu-rohg
-	7,  // bs-u-nu-bali
-	9,  // es-UY
-	1,  // xnr
-	1,  // lo
-	1,  // vai
-	9,  // lij-IT
-	1,  // bua-RU
-	3,  // ar-QA
-	1,  // ks-u-nu-latn
-	27, // no-u-nu-thai
-	1,  // ba-u-nu-takr
-	27, // no-u-nu-mlym
-	2,  // ar-SO-u-nu-latn
-	32, // wo-SN
-	1,  // lv
-	1,  // rn
-	13, // ksh
-	27, // no-u-nu-brah
-	24, // nn-u-nu-khmr
-	14, // fr-CH
-	27, // no-u-nu-guru
-	1,  // lmo-IT
-	1,  // tzm
-	24, // nn-u-nu-takr
-	25, // sv-u-nu-arab
-	1,  // hi-Latn-IN
-	1,  // quc-GT
-	1,  // ba-u-nu-lepc
-	7,  // bs-u-nu-cham
-	7,  // bs-u-nu-guru
-	1,  // nso-ZA
-	1,  // ba-u-nu-mymrepka
-	9,  // oc-ES-u-nu-gong
-	3,  // fr-CA-u-nu-arab
-	1,  // sat
-	4,  // ms-u-nu-arabext
-	4,  // tk-u-nu-arabext
-	0,  // fr-CA
-	1,  // bgc-u-nu-native
+	24, // nn-u-nu-mlym
+	7,  // bs-u-nu-adlm
+	28, // zh-PH-u-nu-arabext
+	1,  // bo-u-nu-traditio
+	1,  // en-ID
+	1,  // cop
 	4,  // ps
-	1,  // mgh
-	1,  // ug
-	4,  // ms-ID-u-nu-arabext
-	9,  // th
-	9,  // nl
-	1,  // ba-u-nu-mathsans
+	1,  // hi-IN
+	1,  // bn
+	1,  // is
+	7,  // bs-BA
+	7,  // bs-u-nu-cakm
+	7,  // bs-u-nu-saur
+	1,  // ba-u-nu-tamldec
+	24, // nn-u-nu-talu
+	14, // fr-CH
+	1,  // tk-TM
 	27, // no-u-nu-olck
-	13, // sv
-	27, // no-u-nu-tibt
-	1,  // ba-u-nu-sund
-	1,  // rof
-	9,  // es
-	1,  // en-PT
-	1,  // en-SK
-	4,  // ar-u-nu-arabext
-	0,  // de-LI
-	7,  // bs-u-nu-limb
-	2,  // ar-MA
-	1,  // cy-GB
-	1,  // ba-u-nu-deva
-	1,  // ks-Deva-u-nu-arab
-	1,  // ie
-	9,  // ml-u-nu-traditio
-	9,  // es-US
-	1,  // ceb
-	1,  // mni-u-nu-traditio
+	1,  // pa-u-nu-native
+	24, // nn-u-nu-kali
+	9,  // es-GQ
+	1,  // so-u-nu-bali
+	1,  // und
+	1,  // ba-u-nu-ahom
+	1,  // sd-Deva
+	1,  // ba-RU
+	1,  // nqo-GN
+	7,  // bs-u-nu-khmr
+	1,  // mai
+	7,  // bs-u-nu-tamldec
+	9,  // da-DK
+	13, // sv-SE
 	3,  // ar-SA
-	1,  // bas-CM
+	24, // nn-u-nu-mtei
+	1,  // vai
+	1,  // el-GR
+	9,  // yue-Hans-u-nu-native
+	9,  // zh-PA
+	1,  // vai-LR
+	1,  // ee
+	1,  // br
+	1,  // rwk-TZ
+	7,  // bs-u-nu-mlym
+	1,  // ff-Adlm-GN
+	3,  // ar-JO
+	24, // nn-u-nu-lanatham
+	9,  // zh-HK-u-nu-native
+	1,  // uz-Cyrl
+	22, // my-MM
+	0,  // ady
+	1,  // en-BE
+	1,  // xog-UG
+	1,  // ba-u-nu-mtei
+	1,  // xh
+	23, // oc-ES-u-nu-arab
+	9,  // zh-GF
+	24, // nn-u-nu-khmr
+	1,  // hu
+	27, // no-u-nu-guru
+	1,  // sat
+	1,  // ba-u-nu-sind
+	1,  // ba-u-nu-wara
+	9,  // oc-ES-u-nu-rohg
+	14, // fr
+	1,  // ig
+	1,  // ba-u-nu-outlined
+	1,  // ff-SN
+	1,  // mfe-MU
+	1,  // kkj-CM
+	1,  // ba-u-nu-mymrepka
+	27, // no-u-nu-java
+	12, // fa
+	1,  // cgg
+	1,  // ba-u-nu-tibt
+	9,  // ml
+	0,  // be
+	1,  // bgc-IN
+	9,  // zh-MO-u-nu-native
+	9,  // yue-HK
+	0,  // rm-CH
+	1,  // mer
+	1,  // kn-u-nu-traditio
+	27, // no-u-nu-thai
+	1,  // raj-IN
+	1,  // ba-u-nu-nagm
+	9,  // oc-ES-u-nu-vaii
+	12, // fa-AF
+	1,  // kde
+	13, // se
+	1,  // su-ID
+	0,  // hsb-DE
+	9,  // ml-u-nu-traditio
+	1,  // gd
+	32, // wo
+	1,  // ne-NP
+	9,  // oc-ES-u-nu-mong
+	1,  // ug
+	1,  // km-u-nu-traditio
+	2,  // ar-LB-u-nu-latn
+	6,  // bg-BG
+	3,  // fr-CH-u-nu-arab
+	1,  // luo-KE
+	3,  // ur-u-nu-arab
+	1,  // dz-u-nu-latn
+	0,  // de-AT
+	7,  // bs-u-nu-gong
+	9,  // zh-Hant-HK
+	1,  // xnr-u-nu-native
+	24, // nn-u-nu-mymrshan
+	1,  // uz-CN
 	1,  // kab
 	1,  // ba-u-nu-limb
-	33, // yo
-	1,  // en-BE
-	1,  // en-DK
-	1,  // doi-u-nu-native
-	1,  // mi-NZ
-	1,  // ks-Deva-IN
-	1,  // xog-UG
-	1,  // lo-u-nu-native
-	1,  // shn
-	4,  // ur-IN
-	4,  // ckb-u-nu-arabext
-	1,  // kok
-	1,  // kn
-	9,  // ml-IN
-	1,  // ewo-CM
-	27, // no-u-nu-mtei
-	1,  // kk-Arab-CN
-	27, // no
-	6,  // sk-SK
-	2,  // ar-TN
-	1,  // ba-u-nu-hanidec
-	1,  // zgh
-	1,  // ak-GH
-	4,  // lrc
-	9,  // zh-Hant-HK
-	1,  // az-Cyrl
-	7,  // bs-BA
-	1,  // blo-BJ
-	1,  // oc
-	1,  // kw-GB
-	1,  // bn-u-nu-latn
-	1,  // ba-u-nu-mymr
-	1,  // ga-IE
-	23, // nl-u-nu-arab
-	20, // lt
-	1,  // xh
-	1,  // nqo-u-nu-latn
-	0,  // de-DE
-	9,  // ca-ES
-	4,  // ug-u-nu-traditio
-	24, // nn-u-nu-mong
-	4,  // ms-BN-u-nu-arabext
-	27, // no-u-nu-bali
-	3,  // so-u-nu-arab
-	17, // sq-AL
-	1,  // ba-u-nu-mathmono
-	1,  // oc-FR
-	1,  // mer
-	6,  // kea-CV
-	1,  // mni
-	1,  // vun-TZ
-	1,  // am
-	1,  // ff
-	1,  // ks-Deva-u-nu-arabext
-	1,  // gv-IM
-	1,  // kn-u-nu-traditio
-	1,  // ba-u-nu-kali
-	1,  // ba-u-nu-guru
-	22, // ro-RO
-	28, // zh-Hant-u-nu-arabext
-	1,  // cv-RU
-	1,  // hy-AM
-	7,  // bs-u-nu-brah
-	1,  // ewo
-	9,  // th-u-nu-traditio
-	1,  // mai-IN
-	3,  // ar-SS
-	24, // nn-u-nu-cham
-	9,  // oc-ES-u-nu-orya
-	22, // pt-CV
-	1,  // tr
-	1,  // sw-TZ
-	1,  // uz-Cyrl-UZ
-	9,  // es-CR
-	3,  // gd-u-nu-arab
-	25, // no-u-nu-arab
-	21, // mk-MK
-	1,  // en-ES
-	1,  // chr-US
-	7,  // bs-u-nu-java
-	24, // nn-u-nu-gujr
-	1,  // as-IN
-	29, // to
-	1,  // sah
-	13, // se
-	1,  // ta-u-nu-native
-	22, // my-u-nu-latn
-	9,  // oc-ES-u-nu-guru
-	3,  // ar-MR
-	0,  // eo
-	1,  // ks-Deva
-	9,  // gu-IN
-	7,  // bs-u-nu-orya
-	7,  // bs-u-nu-mymrshan
-	1,  // ba-u-nu-olck
-	1,  // dav-KE
-	9,  // oc-ES-u-nu-mtei
-	1,  // pt-BR
-	3,  // ar-TD
-	1,  // qu
-	1,  // dz-BT
-	1,  // sat-u-nu-native
-	1,  // ba-u-nu-gujr
-	7,  // bs-u-nu-beng
-	1,  // bas
-	24, // nn-u-nu-olck
-	1,  // fur
-	1,  // ast
-	1,  // ba-u-nu-tnsa
-	1,  // dz
-	1,  // ba-u-nu-mlym
-	1,  // ses
-	1,  // bn-IN-u-nu-beng
-	9,  // ml
-	1,  // dz-u-nu-latn
-	1,  // ba-u-nu-segment
-	1,  // ha-NG
-	1,  // en-US
-	1,  // ms
-	1,  // pa
-	4,  // ur-u-nu-traditio
-	1,  // pcm-NG
-	7,  // bs-u-nu-mymr
-	9,  // it
-	1,  // ba-u-nu-gong
-	1,  // ba-u-nu-beng
-	1,  // mua
-	1,  // szl-PL
-	12, // fa-AF
-	1,  // twq-NE
-	24, // nn-u-nu-bali
-	1,  // ba-u-nu-sind
-	7,  // bs-u-nu-gonm
-	1,  // sn
-	4,  // uz-Arab-AF
-	1,  // smn-FI
-	1,  // ba-u-nu-gonm
-	1,  // ti
-	27, // no-u-nu-shrd
-	1,  // ta-SG-u-nu-tamldec
-	7,  // bs-u-nu-sund
-	1,  // syr-IQ
-	1,  // rn-BI
-	1,  // so-u-nu-takr
-	9,  // oc-ES-u-nu-nkoo
-	1,  // saq-KE
-	9,  // nl-NL
-	1,  // bho-u-nu-latn
-	1,  // chr
-	1,  // mni-u-nu-native
-	1,  // smn
-	1,  // hy
-	1,  // ba-u-nu-mymrshan
-	9,  // zh-Hant-TW
-	1,  // ha
-	1,  // ki-KE
-	0,  // hsb-DE
-	7,  // bs-u-nu-fullwide
-	1,  // ba-u-nu-shrd
-	1,  // ff-SN
-	20, // lt-LT
-	0,  // kbd-RU
-	9,  // oc-ES-u-nu-osma
-	1,  // en-150
-	2,  // ar-MR-u-nu-latn
-	27, // no-u-nu-gujr
-	23, // zh-u-nu-arab
-	9,  // oc-ES-u-nu-tamldec
-	1,  // te
-	9,  // es-CO
-	22, // my
-	1,  // pa-u-nu-arab
-	3,  // ar-KM
-	27, // no-u-nu-cakm
-	9,  // es-ES
-	1,  // ba-u-nu-tamldec
-	27, // no-u-nu-cham
-	1,  // ba-u-nu-gukh
-	1,  // cs
-	15, // hr-HR
-	1,  // ta-MY-u-nu-tamldec
-	1,  // en-IT
-	3,  // ar-DJ
-	1,  // dyo-SN
-	1,  // syr
-	1,  // hi-u-nu-native
-	1,  // ba-u-nu-wcho
-	4,  // pa-Arab
-	1,  // ba-u-nu-telu
-	1,  // lu-CD
-	1,  // ebu-KE
-	1,  // sg
-	1,  // teo-UG
-	9,  // da-DK
-	1,  // rw
-	1,  // tyv
-	1,  // en-NO
-	30, // to-u-nu-arab
-	2,  // he-IL
-	1,  // kl
-	26, // nn-u-nu-arabext
-	1,  // vmw-MZ
-	24, // nn-u-nu-mtei
-	1,  // qu-BO
-	0,  // rm
-	3,  // fa-u-nu-arab
-	1,  // ms-MY
-	27, // no-u-nu-limb
+	1,  // kek
 	9,  // oc-ES-u-nu-telu
-	9,  // yue-Hans-u-nu-native
-	1,  // so-u-nu-vaii
-	1,  // xh-ZA
-	1,  // mg
-	1,  // ba-u-nu-hmnp
-	1,  // ceb-PH
-	31, // uz-u-nu-arab
-	9,  // zh
-	1,  // vai-Latn
-	27, // no-u-nu-orya
-	1,  // mua-CM
-	1,  // cgg-UG
-	6,  // jv
-	1,  // bem
-	1,  // yrl
-	1,  // bm
-	1,  // nnh-CM
-	7,  // bs-u-nu-mong
-	1,  // bgc-u-nu-traditio
-	1,  // bn-IN-u-nu-native
-	1,  // as-u-nu-latn
-	1,  // lv-LV
-	9,  // oc-ES-u-nu-hmnp
-	1,  // scn-IT
-	9,  // es-BO
-	16, // ja-JP
-	27, // no-u-nu-mong
-	1,  // bn-IN
-	1,  // kok-u-nu-traditio
-	9,  // oc-ES-u-nu-mlym
-	1,  // ba-u-nu-mathsanb
-	1,  // ky
-	13, // fo
-	9,  // oc-ES-u-nu-lepc
-	1,  // raj-u-nu-traditio
-	4,  // ba-u-nu-arabext
-	7,  // bs-u-nu-gujr
-	1,  // bal-Latn-PK
-	1,  // und
-	3,  // br-u-nu-arab
-	22, // my-MM
-	1,  // sbp-TZ
-	1,  // en-FR
-	1,  // os-GE
-	1,  // ba-u-nu-cakm
-	1,  // ba-u-nu-thai
-	1,  // sat-IN
-	1,  // kxv-Orya-u-nu-native
-	1,  // so
-	1,  // ba-u-nu-sora
-	1,  // ba-u-nu-fullwide
-	1,  // yrl-BR
-	1,  // guz-KE
-	9,  // oc-ES-u-nu-limb
-	1,  // sn-ZW
-	4,  // ks
-	34, // yo-BJ
-	13, // gsw
-	1,  // kam
-	6,  // kea
-	1,  // doi
-	9,  // oc-ES-u-nu-beng
-	1,  // brx-u-nu-traditio
-	1,  // cgg
-	1,  // ky-KG
-	7,  // bs-u-nu-mtei
-	1,  // ba-u-nu-nkoo
-	1,  // mas-KE
-	0,  // dsb
-	1,  // mni-IN
-	1,  // ba-u-nu-outlined
-	9,  // es-GT
-	1,  // kgp-BR
-	1,  // blo
-	14, // fr
-	7,  // bs
-	1,  // kk
-	9,  // oc-ES-u-nu-lana
-	1,  // gd-u-nu-arabext
-	9,  // oc-ES-u-nu-gonm
-	1,  // en-NL
-	9,  // oc-ES-u-nu-lanatham
-	1,  // en-HU
-	1,  // mai-u-nu-native
-	9,  // oc-ES-u-nu-tibt
-	1,  // ba-u-nu-hmng
-	12, // fa
-	27, // no-u-nu-mymr
-	1,  // ccp-u-nu-latn
-	24, // nn-u-nu-java
-	1,  // sr-Latn-RS
-	1,  // raj-u-nu-native
-	1,  // vai-u-nu-traditio
-	1,  // dua
-	1,  // bo-u-nu-native
-	1,  // kk-Arab
-	1,  // xnr-u-nu-traditio
-	9,  // es-VE
-	1,  // asa
-	17, // sq
-	1,  // bho-IN
-	3,  // ps-u-nu-arab
-	1,  // ee
-	1,  // sd-Deva-u-nu-arab
-	1,  // km-KH
-	7,  // bs-u-nu-rohg
-	11, // eu
-	9,  // gu
-	1,  // bn-IN-u-nu-traditio
-	3,  // cv-u-nu-arab
-	1,  // nso
-	1,  // ba-u-nu-nagm
-	1,  // zgh-MA
-	14, // fr-RW
-	9,  // tt-RU
-	1,  // sr-Latn
-	9,  // oc-ES
-	7,  // bs-u-nu-osma
-	9,  // oc-ES-u-nu-hanidec
-	1,  // en-MV
-	1,  // mn-u-nu-mong
-	1,  // so-u-nu-telu
-	1,  // bal-Latn
-	1,  // bo-CN
-	1,  // shi-MA
-	9,  // es-419
-	1,  // bn-BD
-	1,  // so-u-nu-gong
-	9,  // oc-ES-u-nu-sora
-	1,  // ba-u-nu-vaii
-	7,  // bs-u-nu-khmr
-	1,  // uk
-	3,  // fr-CH-u-nu-arab
-	1,  // kn-u-nu-native
-	1,  // ne
-	1,  // ba-u-nu-bali
-	1,  // af
-	1,  // ksb-TZ
-	1,  // ta-u-nu-tamldec
-	0,  // kbd
-	1,  // bo-u-nu-tibt
-	1,  // pa-u-nu-traditio
-	27, // no-u-nu-khmr
-	1,  // kxv-Deva-u-nu-native
-	27, // no-u-nu-sora
-	1,  // so-u-nu-limb
-	1,  // qu-PE
-	6,  // bg-BG
-	27, // no-NO
-	1,  // lo-u-nu-laoo
-	1,  // kok-u-nu-native
-	13, // fi-FI
-	1,  // xnr-u-nu-native
-	1,  // ba-u-nu-sinh
-	1,  // so-u-nu-mymrshan
-	9,  // oc-ES-u-nu-mymrshan
-	13, // sv-SE
-	3,  // ar-IQ
-	1,  // so-u-nu-talu
-	1,  // vai-u-nu-native
-	2,  // ar-SA-u-nu-latn
-	9,  // oc-ES-u-nu-knda
-	1,  // su-ID
-	12, // ps-u-nu-latn
-	3,  // ar-BH
-	1,  // lld-IT
-	1,  // brx
-	9,  // zh-Hant-HK-u-nu-arab
-	29, // to-TO
-	0,  // be-BY
-	1,  // ba-u-nu-mroo
-	1,  // sw-KE
-	1,  // nds-DE
-	9,  // zh-Hant
-	7,  // bs-u-nu-tibt
-	1,  // ba-u-nu-adlm
-	4,  // lrc-IR
-	1,  // pl
-	24, // nn-u-nu-beng
-	3,  // ar-SD
-	18, // ko-KR
-	9,  // lij
-	24, // nn-u-nu-cakm
-	9,  // tt
-	1,  // as
-	12, // uz-Arab-u-nu-latn
-	14, // fr-MA
-	27, // no-u-nu-lepc
-	24, // nn-u-nu-sund
-	4,  // ur-u-nu-arabext
-	1,  // mas
-	9,  // zh-Hant-u-nu-native
-	9,  // oc-ES-u-nu-bali
-	9,  // oc-ES-u-nu-thai
-	9,  // es-GQ
-	1,  // kxv-Deva-u-nu-traditio
-	1,  // kxv-Deva
-	14, // fr-LU
-	3,  // ar-u-nu-arab
-	1,  // hu
-	1,  // mt
-	9,  // vi
-	7,  // bs-u-nu-lana
-	1,  // el-GR
-	2,  // ar-LB-u-nu-latn
-	1,  // naq-NA
-	7,  // bs-u-nu-cakm
-	1,  // bez
-	7,  // bs-u-nu-gong
-	1,  // ba-RU
-	1,  // en-EE
-	9,  // es-MX
-	0,  // ru
-	1,  // kxv-Deva-IN
-	1,  // sd-Deva-IN
-	1,  // vun
-	1,  // mt-MT
-	1,  // kok-Latn
-	1,  // dje
-	1,  // en-SE
-	1,  // mai-u-nu-traditio
-	1,  // or-IN
-	1,  // ku-TR
-	1,  // kek-GT
-	1,  // ln
-	1,  // pcm
-	3,  // ar-JO
-	24, // nn-u-nu-orya
-	1,  // ba-u-nu-krai
-	7,  // bs-u-nu-mlym
-	1,  // su
-	24, // nn-u-nu-lanatham
-	1,  // uz-Cyrl-u-nu-arabext
-	1,  // yi-UA
-	1,  // nyn-UG
-	1,  // sa-IN
-	1,  // rwk-TZ
-	27, // no-u-nu-sund
-	9,  // fil-PH
-	1,  // ta-IN
-	1,  // luo-KE
-	1,  // nmg-CM
-	1,  // ckb-u-nu-latn
-	1,  // ccp-BD
-	1,  // en-LT
-	1,  // ia-001
-	9,  // ca
-	9,  // it-CH
-	1,  // ms-BN
-	7,  // bs-u-nu-lanatham
-	2,  // pa-Arab-u-nu-latn
-	9,  // oc-ES-u-nu-cham
-	9,  // fy-NL
-	4,  // uz-Arab
-	1,  // tr-TR
-	1,  // si
-	4,  // mzn-IR
-	3,  // ur-u-nu-arab
+	27, // no-u-nu-bali
+	9,  // es-UY
 	1,  // luy
+	1,  // tzm-MA
+	1,  // wae-CH
+	1,  // ta-MY-u-nu-tamldec
+	13, // se-FI
+	27, // no-u-nu-orya
+	9,  // zh-SR-u-nu-native
+	1,  // kxv-Deva-u-nu-traditio
+	5,  // ckb-IQ
+	28, // zh-SR-u-nu-arabext
+	3,  // ar-YE
+	1,  // haw
+	9,  // zh-BN-u-nu-arab
+	24, // nn-u-nu-saur
+	9,  // oc-ES-u-nu-takr
+	9,  // gu-IN
+	2,  // ur
+	1,  // kw
+	9,  // zh-PH
+	4,  // az-RU-u-nu-arabext
+	1,  // kl
+	6,  // kea-CV
+	1,  // brx-u-nu-traditio
+	1,  // dz
+	7,  // bs-u-nu-telu
+	1,  // bem
+	1,  // lo-u-nu-laoo
+	1,  // kok-u-nu-traditio
+	1,  // kxv-Deva
+	1,  // yrl-CO
+	1,  // sr
+	9,  // zh-VN
+	1,  // am-ET
+	3,  // ar-SY
+	14, // fr-MA
+	0,  // de-LU
+	1,  // bua-RU
+	1,  // en-IT
+	3,  // und-u-nu-arab
+	7,  // bs-u-nu-beng
+	3,  // ar-QA
+	1,  // shi
+	3,  // ar-u-nu-native
+	3,  // ar-TD
+	9,  // zh-AU
+	1,  // lv-LV
+	1,  // hi-Latn
+	3,  // gd-u-nu-arab
+	9,  // zh-US-u-nu-native
+	28, // zh-US-u-nu-arabext
+	1,  // ebu
+	1,  // sn
+	1,  // jmc-TZ
+	4,  // und-u-nu-arabext
+	9,  // zh-Hant
+	3,  // ar-PS
+	1,  // rw-RW
+	1,  // sa-u-nu-latn
+	19, // ko-u-nu-arab
+	9,  // oc-ES-u-nu-mymr
+	1,  // az-Cyrl
+	1,  // en-NL
+	1,  // brx
+	1,  // kn-u-nu-native
+	9,  // zh-ID-u-nu-native
+	9,  // nl
+	1,  // ceb-PH
+	1,  // mua
+	1,  // dje-NE
+	9,  // lij-IT
+	20, // lt-LT
+	1,  // ast-ES
+	1,  // bho-u-nu-latn
+	1,  // yrl
+	1,  // is-IS
+	1,  // ks-Deva
+	1,  // ta
+	1,  // bez
+	1,  // dz-BT
+	4,  // ms-ID-u-nu-arabext
+	1,  // so-u-nu-knda
+	1,  // mn-MN
+	1,  // ta-SG-u-nu-native
+	2,  // ar
+	1,  // ba-u-nu-tirh
+	1,  // khq-ML
+	1,  // oc-FR
+	1,  // or-u-nu-traditio
+	9,  // oc-ES-u-nu-khmr
+	1,  // te-IN
+	1,  // ba-u-nu-deva
+	1,  // vai-Latn-LR
+	13, // sl
+	9,  // zh-MO
+	0,  // fr-CA
+	1,  // lld-IT
+	10, // et-EE
+	1,  // mr-u-nu-latn
+	1,  // sr-RS
+	1,  // en-SE
+	1,  // yi
+	1,  // ba-u-nu-sund
+	1,  // en-LT
+	9,  // oc-ES-u-nu-mymrshan
+	12, // fa-IR
+	1,  // guz
+	9,  // zh-HK
+	1,  // kxv-Orya
+	28, // zh-TH-u-nu-arabext
+	24, // nn-u-nu-lana
+	1,  // tn-ZA
+	1,  // doi
+	1,  // ba-u-nu-sinh
+	1,  // tg-TJ
+	1,  // bn-BD
+	1,  // smn
+	1,  // nso
+	1,  // bn-IN-u-nu-beng
+	27, // no-u-nu-brah
+	3,  // pa-PK-u-nu-arab
+	1,  // sat-IN
+	1,  // ba-u-nu-osma
+	7,  // bs-u-nu-bali
+	1,  // kde-TZ
+	29, // to
+	4,  // mzn
+	4,  // ur-u-nu-traditio
+	4,  // pa-PK-u-nu-traditio
+	1,  // en-RO
+	9,  // oc-ES-u-nu-gong
+	1,  // en-LV
+	28, // zh-Hant-u-nu-arabext
+	1,  // bho-u-nu-traditio
+	1,  // en-MV
+	1,  // mai-IN
+	1,  // sw-TZ
+	9,  // zh-TW
+	9,  // tt-RU
+	3,  // ar-BH
+	9,  // oc-ES-u-nu-tibt
+	1,  // quc
+	9,  // gu-u-nu-native
+	9,  // gl
+	6,  // jv-ID
+	1,  // mas
+	1,  // bal-Latn-PK
+	1,  // so-u-nu-vaii
+	1,  // mi-NZ
+	1,  // ba-u-nu-mymrtlng
+	1,  // pms-IT
+	1,  // rn-BI
+	1,  // yi-UA
+	9,  // zh-ID-u-nu-arab
+	1,  // ba-u-nu-tnsa
+	9,  // oc-ES-u-nu-deva
+	9,  // th
+	1,  // so-SO
+	1,  // mni-u-nu-native
+	1,  // om-ET
+	1,  // pt
+	1,  // ti
+	1,  // ba-u-nu-gara
+	13, // gsw-CH
+	9,  // oc-ES-u-nu-bali
+	1,  // qu
+	1,  // seh
+	7,  // bs-u-nu-fullwide
+	1,  // ba-u-nu-mathdbl
+	1,  // prg
+	9,  // oc-ES-u-nu-laoo
+	9,  // oc-ES-u-nu-cakm
+	3,  // sd
+	1,  // naq-NA
+	22, // my-u-nu-latn
+	27, // no-u-nu-gujr
+	9,  // es-ES
+	1,  // pa-u-nu-traditio
+	3,  // az-RU-u-nu-arab
+	7,  // bs-u-nu-sund
+	9,  // it-IT
+	21, // mk
+	0,  // ru
+	1,  // zu
+	9,  // oc-ES-u-nu-osma
+	0,  // dsb
+	27, // no-u-nu-sund
+	1,  // bn-IN
+	1,  // kxv
+	9,  // es-VE
+	9,  // zh-PF-u-nu-arab
+	12, // uz-AF-u-nu-latn
+	1,  // bo-u-nu-native
+	4,  // ckb-u-nu-arabext
+	1,  // ccp-BD
+	1,  // gv-IM
+	24, // nn-NO
+	1,  // vai-Latn-u-nu-native
+	1,  // sw-CD
+	9,  // zh-TH
+	1,  // sah
+	1,  // bo-u-nu-tibt
+	27, // no-u-nu-vaii
+	1,  // en-AT
+	1,  // zu-ZA
+	1,  // en-NO
+	3,  // ar-SD
+	1,  // en-HU
+	9,  // yue-CN-u-nu-native
+	1,  // tn
+	1,  // ccp-u-nu-latn
+	1,  // ba-u-nu-java
+	1,  // tr
+	1,  // su
+	9,  // es-AR
+	9,  // zh-TH-u-nu-arab
+	1,  // bal-Latn
+	26, // nn-u-nu-arabext
+	1,  // ak
+	1,  // yrl-BR
+	1,  // xnr-IN
+	13, // se-NO
+	1,  // gv
+	28, // oc-ES-u-nu-arabext
+	1,  // mn
+	13, // sv
+	18, // ko-KR
+	1,  // mi
+	9,  // oc-ES-u-nu-knda
+	1,  // mr
+	13, // ksh
+	1,  // ba-u-nu-gujr
+	7,  // bs-u-nu-sora
+	23, // zh-u-nu-arab
+	28, // zh-ID-u-nu-arabext
+	1,  // so-u-nu-mong
+	2,  // ar-MR-u-nu-latn
+	1,  // sd-u-nu-deva
+	1,  // sd-IN
+	1,  // shi-Latn
+	4,  // pa-Arab
+	12, // fa-u-nu-latn
+	4,  // lrc-IR
+	1,  // ba-u-nu-krai
+	1,  // ba-u-nu-cham
+	1,  // ba-u-nu-kawi
+	24, // nn-u-nu-telu
+	1,  // sg
+	1,  // vai-u-nu-native
+	9,  // zh-VN-u-nu-arab
+	1,  // so
+	1,  // te
+	1,  // uk
+	1,  // ba-u-nu-cakm
+	1,  // nyn
+	22, // pt-CV
+	0,  // ru-UA
+	1,  // af-ZA
+	1,  // ast
+	1,  // so-u-nu-telu
+	1,  // hi-u-nu-native
+	20, // lt
+	1,  // ba-u-nu-kali
+	1,  // ceb
+	3,  // fr-u-nu-arab
+	1,  // saq-KE
+	1,  // tok-001
+	1,  // brx-u-nu-native
+	1,  // prg-PL
+	1,  // ba-u-nu-mong
+	1,  // sa
+	1,  // so-u-nu-lanatham
+	1,  // ha-NG
+	9,  // zh-AU-u-nu-native
+	1,  // km-KH
+	4,  // mzn-IR
+	1,  // ba-u-nu-mathmono
+	1,  // uz
+	1,  // br-FR
+	7,  // bs-u-nu-mtei
+	1,  // tk
+	1,  // pa-u-nu-arab
+	27, // no-u-nu-cakm
+	1,  // lo
+	1,  // en-DE
+	9,  // zh
+	1,  // ba-u-nu-onao
+	7,  // bs-u-nu-mymrshan
+	24, // nn-u-nu-gujr
+	1,  // so-u-nu-mymr
+	3,  // ar-MR
+	1,  // wae
+	1,  // sr-ME
+	1,  // ak-GH
+	7,  // bs-u-nu-laoo
+	4,  // ug-u-nu-native
+	1,  // or-IN
+	9,  // th-u-nu-native
+	1,  // so-u-nu-cham
+	1,  // so-u-nu-limb
+	9,  // es-GT
+	9,  // oc-ES-u-nu-orya
+	27, // no-u-nu-laoo
+	1,  // ba-u-nu-sunu
+	1,  // agq-CM
+	14, // fr-LU
+	7,  // bs-u-nu-tibt
+	0,  // de-DE
+	1,  // dua
+	3,  // ar-LB
+	1,  // kk-CN
+	1,  // ta-IN
+	1,  // en-GB
+	9,  // zh-VN-u-nu-native
+	6,  // kea
+	1,  // ce
+	1,  // ba-u-nu-gonm
+	33, // yo
+	1,  // sd-IN-u-nu-arab
+	1,  // dav-KE
+	7,  // bs-u-nu-mymr
+	1,  // ff-Adlm
+	1,  // tok
+	1,  // twq-NE
+	24, // nn-u-nu-guru
+	3,  // ar-u-nu-arab
+	9,  // oc-ES-u-nu-tamldec
+	1,  // cgg-UG
+	1,  // vmw-MZ
+	1,  // lmo
+	28, // zh-TW-u-nu-arabext
+	7,  // bs-u-nu-limb
+	27, // no-u-nu-telu
+	11, // eu-ES
+	1,  // lb
+	4,  // ur-IN
+	27, // no-u-nu-limb
+	0,  // de-LI
+	1,  // naq
+	1,  // jmc
+	34, // yo-BJ
+	1,  // ksf
+	24, // nn-u-nu-sund
+	1,  // doi-u-nu-native
+	1,  // ba-u-nu-laoo
+	24, // nn-u-nu-knda
+	13, // gsw
+	6,  // jv
+	1,  // ba-u-nu-lana
+	29, // to-TO
+	7,  // bs
+	27, // no-u-nu-sora
+	1,  // kxv-Orya-u-nu-traditio
+	1,  // ms
+	1,  // kxv-IN
+	1,  // jgo
+	1,  // ia
+	1,  // sat-u-nu-latn
+	3,  // ps-u-nu-arab
+	4,  // ba-u-nu-arabext
+	4,  // lrc
+	2,  // ar-SO-u-nu-latn
+	1,  // ba-u-nu-bhks
+	9,  // oc-ES-u-nu-guru
+	1,  // ms-ID
+	1,  // raj-u-nu-traditio
+	1,  // ks-Deva-IN
+	1,  // vmw
+	1,  // en-UA
+	9,  // zh-PH-u-nu-arab
+	5,  // ckb
+	0,  // kbd-RU
+	22, // my
+	1,  // shi-Latn-MA
+	0,  // kbd
+	1,  // nso-ZA
+	1,  // blo-BJ
+	27, // no-u-nu-tamldec
+	1,  // ks-Deva-u-nu-arab
+	9,  // th-u-nu-traditio
+	7,  // bs-u-nu-gonm
+	9,  // zh-Hant-u-nu-arab
+	26, // sv-u-nu-arabext
+	27, // no-u-nu-beng
+	1,  // sr-RO
+	1,  // nnh-CM
+	9,  // tt
+	1,  // kw-GB
+	24, // nn-u-nu-fullwide
+	16, // ja-JP
+	24, // nn-u-nu-cakm
+	1,  // mgh
+	7,  // bs-u-nu-deva
+	7,  // bs-u-nu-rohg
+	1,  // sg-CF
+	28, // zh-PA-u-nu-arabext
+	2,  // ar-SA-u-nu-latn
+	1,  // st
+	27, // no-u-nu-osma
+	27, // no-u-nu-lana
+	2,  // pa-Arab-u-nu-latn
+	13, // fi-FI
+	10, // et
+	1,  // blo
+	9,  // zh-Hant-HK-u-nu-arab
+	24, // nn-u-nu-thai
+	27, // no-u-nu-mong
+	3,  // sd-PK
+	24, // nn-u-nu-takr
+	1,  // bem-ZM
+	1,  // hi-u-nu-traditio
+	2,  // ar-DZ
+	9,  // oc-ES-u-nu-cham
+	1,  // kkj
 	22, // ro
-	1,  // agq
-	7,  // bs-u-nu-adlm
-	1,  // en-CZ
-	1,  // ig
-	1,  // ba-u-nu-tibt
-	1,  // nd
-	1,  // ff-Adlm-u-nu-latn
+	1,  // rw
+	1,  // tyv-RU
+	1,  // cop-EG
+	1,  // cs
+	1,  // doi-u-nu-traditio
+	1,  // az-Cyrl-AZ
+	0,  // ady-RU
+	1,  // vun
+	12, // uz-Arab-u-nu-latn
+	1,  // ba-u-nu-orya
+	1,  // sc-IT
+	1,  // bn-IN-u-nu-traditio
 	9,  // oc-ES-u-nu-saur
-	9,  // es-EC
-	1,  // om
-	1,  // en-SI
-	1,  // vai-LR
-	1,  // km
-	1,  // nnh
+	1,  // mer-KE
+	1,  // agq
+	2,  // he-IL
+	9,  // oc-ES-u-nu-hmnp
+	9,  // zh-u-nu-native
+	1,  // mfe
+	3,  // ar-IQ
+	1,  // rn
+	1,  // as-IN
+	9,  // zh-MO-u-nu-arab
+	9,  // zh-Hant-u-nu-native
+	1,  // ksb-TZ
+	1,  // chr-US
+	1,  // nds-DE
+	30, // to-u-nu-arab
+	7,  // bs-u-nu-lana
+	1,  // kgp-BR
+	1,  // en-CZ
+	9,  // zh-BN-u-nu-native
+	15, // hr
+	1,  // sat-u-nu-native
+	4,  // tk-u-nu-arabext
+	1,  // mas-KE
+	1,  // shn
+	25, // no-u-nu-arab
+	9,  // zh-TW-u-nu-native
+	1,  // en-150
+	1,  // en-GE
+	1,  // xnr
+	1,  // ses
+	7,  // bs-u-nu-olck
+	1,  // bho-IN
+	1,  // ta-SG-u-nu-tamldec
+	1,  // bs-Cyrl
+	1,  // luy-KE
+	7,  // bs-u-nu-gujr
+	1,  // ku-TR
+	1,  // en-ZA
+	1,  // ba-u-nu-mathsans
+	1,  // ba-u-nu-saur
+	13, // sl-SI
+	1,  // asa-TZ
+	1,  // ba-u-nu-segment
+	1,  // kok-u-nu-deva
+	1,  // ki-KE
+	1,  // as-u-nu-latn
+	1,  // bn-u-nu-latn
+	28, // zh-GB-u-nu-arabext
+	27, // no-u-nu-talu
+	1,  // sa-IN
+	28, // zh-GF-u-nu-arabext
+	1,  // ba-u-nu-wcho
+	1,  // so-u-nu-sund
+	7,  // bs-u-nu-knda
+	1,  // xnr-u-nu-traditio
+	24, // nn
+	3,  // ar-IL
+	9,  // zh-TW-u-nu-arab
+	1,  // hy
+	1,  // kxv-Telu-IN
+	22, // pt-PT
+	1,  // kk-IR
+	1,  // so-u-nu-talu
+	1,  // tyv
+	1,  // bas-CM
+	1,  // sd-IN-u-nu-deva
+	1,  // en-IN
+	1,  // pt-BR
+	9,  // fy-NL
+	0,  // de-CH
+	9,  // oc-ES-u-nu-nkoo
+	27, // no-u-nu-cham
+	0,  // rm
+	1,  // ku
+	9,  // eu-u-nu-arab
+	1,  // lb-LU
+	1,  // kam
+	1,  // te-u-nu-telu
+	12, // fa-AF-u-nu-latn
+	4,  // ks
+	1,  // sat-u-nu-traditio
+	1,  // so-u-nu-tamldec
+	1,  // bas
+	1,  // pa
+	21, // mk-MK
+	1,  // en-AU
+	1,  // raj-u-nu-native
+	9,  // zh-PA-u-nu-arab
+	1,  // asa
+	24, // nn-u-nu-mong
+	1,  // ia-001
+	1,  // ki
 	9,  // oc-ES-u-nu-adlm
 	24, // nn-u-nu-hanidec
 	1,  // haw-US
-	9,  // oc-ES-u-nu-shrd
-	1,  // en-FI
-	1,  // kk-KZ
-	1,  // nus
-	1,  // ce
-	14, // fr-FR
-	7,  // bs-u-nu-hanidec
-	1,  // kxv-Telu-IN
-	9,  // oc-ES-u-nu-brah
-	1,  // kkj-CM
-	1,  // mer-KE
-	1,  // en-ZA
-	1,  // kxv-IN
-	3,  // ar-YE
-	7,  // bs-u-nu-laoo
-	1,  // dyo
-	1,  // bho-u-nu-native
-	1,  // xog
-	2,  // ar-LY
-	1,  // sa
-	7,  // bs-u-nu-olck
-	1,  // ms-ID
-	9,  // es-AR
-	1,  // ba-u-nu-ahom
-	1,  // te-u-nu-telu
-	3,  // ar-EG
-	24, // nn-u-nu-telu
-	1,  // sd-Deva-u-nu-deva
-	1,  // sw
-	32, // wo
-	1,  // dua-CM
-	9,  // oc-ES-u-nu-gujr
-	1,  // lld
-	9,  // fy
-	24, // nn
-	1,  // mn-MN
-	24, // nn-u-nu-thai
-	9,  // zh-Hant-HK-u-nu-native
-	1,  // en-UA
-	1,  // ba-u-nu-sunu
-	1,  // ha-u-nu-arabext
-	1,  // kde
-	1,  // cop-EG
-	33, // yo-NG
-	1,  // jgo
-	1,  // kxv-Telu-u-nu-native
-	1,  // is-IS
-	28, // zh-Hant-HK-u-nu-arabext
-	1,  // or-u-nu-traditio
-	1,  // so-u-nu-bali
-	1,  // bo
-	7,  // bs-u-nu-tamldec
-	1,  // ff-Adlm
-	1,  // mai
-	1,  // tk
-	1,  // dav
-	1,  // ksb
-	4,  // pa-Arab-PK
-	1,  // ba-u-nu-rohg
-	1,  // en-GE
-	1,  // so-u-nu-thai
-	7,  // bs-u-nu-lepc
-	9,  // gl
-	1,  // zu
-	1,  // mfe
-	27, // no-u-nu-deva
-	4,  // ps-AF
-	1,  // tzm-MA
-	9,  // oc-ES-u-nu-cakm
-	7,  // bs-u-nu-sora
-	0,  // de-AT
-	6,  // sk
-	1,  // ta-SG-u-nu-native
-	7,  // bs-u-nu-shrd
-	4,  // ug-u-nu-native
-	1,  // kam-KE
-	1,  // so-u-nu-tibt
-	24, // nn-u-nu-brah
-	1,  // uz
-	1,  // dje-NE
-	1,  // ba-u-nu-mathbold
-	1,  // ba-u-nu-mathdbl
-	1,  // shn-MM
-	9,  // yue
-	3,  // ar-LB
-	16, // ja
-	1,  // gd
-	1,  // nus-SS
-	1,  // ast-ES
-	1,  // os
-	1,  // xnr-IN
-	24, // nn-u-nu-kali
-	27, // no-u-nu-java
-	27, // no-u-nu-knda
-	1,  // mgh-MZ
-	6,  // jv-ID
-	4,  // cv-u-nu-arabext
-	1,  // doi-IN
-	15, // hr
-	5,  // ig-u-nu-arab
-	1,  // en-LV
-	1,  // tg
-	1,  // prg-PL
-	1,  // nds
-	1,  // ne-NP
-	27, // no-u-nu-nkoo
-	1,  // en-RO
-	27, // no-u-nu-osma
-	1,  // el
-	1,  // az-u-nu-arab
-	9,  // oc-ES-u-nu-talu
-	1,  // uz-Cyrl-u-nu-arab
-	24, // nn-u-nu-talu
-	9,  // fil
-	0,  // ru-RU
-	1,  // nmg
-	1,  // en-AT
-	1,  // mn
-	12, // fa-IR
-	1,  // sbp
-	9,  // yue-u-nu-native
-	9,  // th-TH
-	1,  // ba-u-nu-mymrpao
-	1,  // shi-Latn-MA
-	1,  // saq
-	1,  // yav-CM
-	7,  // bs-u-nu-knda
-	9,  // oc-ES-u-nu-sund
-	9,  // es-PY
-	1,  // lg
-	10, // et
-	27, // no-u-nu-saur
-	1,  // sat-u-nu-traditio
-	27, // no-u-nu-fullwide
-	1,  // sd-Deva
-	1,  // nyn
-	1,  // nqo
-	1,  // ta-MY
-	1,  // hi
-	1,  // vai-Latn-u-nu-traditio
-	1,  // bo-u-nu-traditio
-	9,  // oc-ES-u-nu-deva
-	1,  // kxv-Orya-IN
-	1,  // or
-	1,  // ba-u-nu-lana
-	1,  // brx-u-nu-native
-	2,  // ar
-	1,  // kn-IN
-	1,  // zu-ZA
-	7,  // bs-u-nu-vaii
-	1,  // ba-u-nu-cham
-	1,  // kek
-	1,  // vai-Latn-LR
-	1,  // yrl-CO
-	7,  // bs-u-nu-talu
-	2,  // he
-	1,  // ba-u-nu-mymrtlng
-	2,  // ur
-	1,  // sr-RS
-	1,  // hi-Latn
-	1,  // khq-ML
-	1,  // ksf-CM
-	27, // no-u-nu-talu
-	24, // nn-u-nu-guru
-	1,  // ku
-	0,  // hsb
-	24, // nn-u-nu-saur
-	1,  // ebu
-	1,  // pa-u-nu-native
-	1,  // cop
-	24, // nn-u-nu-osma
-	27, // no-u-nu-tamldec
-	1,  // sd-u-nu-latn
-	1,  // prg
-	1,  // sd-u-nu-deva
-	3,  // ar-PS
-	1,  // tok-001
-	13, // se-FI
-	9,  // ml-u-nu-native
-	1,  // ba-u-nu-lanatham
-	1,  // so-SO
-	7,  // bs-u-nu-saur
-	4,  // ks-IN
-	12, // fa-u-nu-latn
-	3,  // ar-OM
-	1,  // so-u-nu-kali
-	1,  // ln-CD
-	1,  // km-u-nu-native
-	1,  // cs-CZ
-	1,  // id-ID
-	1,  // kde-TZ
-	9,  // gu-u-nu-gujr
-	1,  // luo
-	1,  // so-u-nu-lanatham
-	1,  // kxv
-	24, // nn-u-nu-tamldec
-	1,  // uz-UZ
-	1,  // km-u-nu-traditio
-	27, // no-u-nu-hanidec
-	28, // oc-ES-u-nu-arabext
-	1,  // kkj
-	1,  // si-LK
-	1,  // mg-MG
-	1,  // en-DE
-	1,  // kok-Latn-IN
-	1,  // sr
-	1,  // kok-IN
-	2,  // ur-PK
-	1,  // ba-u-nu-knda
-	24, // nn-u-nu-mymr
-	1,  // sa-u-nu-latn
-	13, // fo-FO
-	1,  // ba-u-nu-saur
-	9,  // es-PE
-	9,  // oc-ES-u-nu-mymr
-	1,  // ba-u-nu-khmr
-	3,  // und-u-nu-arab
-	0,  // ru-UA
-	18, // ko
-	0,  // ady-RU
-	7,  // bs-u-nu-deva
-	1,  // cv
-	1,  // seh
-	0,  // de-CH
 	1,  // lo-u-nu-traditio
-	1,  // so-u-nu-mong
-	9,  // da
-	1,  // af-ZA
-	13, // sl
-	1,  // ses-ML
-	4,  // ug-u-nu-arabext
-	9,  // it-IT
-	1,  // vai-Latn-u-nu-native
-	1,  // kln-KE
-	1,  // so-u-nu-tamldec
-	1,  // ba-u-nu-osma
-	1,  // tg-TJ
-	1,  // raj
-	1,  // rwk
-	1,  // kxv-Orya-u-nu-traditio
-	1,  // ti-ET
-	9,  // vi-VN
-	1,  // ta
-	27, // no-u-nu-telu
-	1,  // ba-u-nu-newa
-	1,  // haw
-	1,  // scn
-	1,  // te-IN
-	9,  // yue-Hans
-	1,  // nd-ZW
-	24, // nn-u-nu-lepc
-	1,  // teo
-	1,  // szl
-	1,  // twq
-	27, // no-u-nu-lanatham
-	1,  // id
-	1,  // gd-GB
-	24, // nn-u-nu-limb
-	1,  // kln
-	24, // nn-u-nu-vaii
-	1,  // sah-RU
-	1,  // ak
-	0,  // be
-	1,  // ba-u-nu-kawi
-	7,  // bs-u-nu-thai
-	1,  // ga
-	1,  // pt
-	1,  // tyv-RU
-	24, // nn-u-nu-lana
-	0,  // dsb-DE
-	21, // mk
-	1,  // seh-MZ
-	5,  // ckb-IQ
-	1,  // asa-TZ
-	26, // no-u-nu-arabext
-	9,  // zh-u-nu-native
-	1,  // hi-IN
-	1,  // naq
-	1,  // ba
-	1,  // ba-u-nu-tirh
-	4,  // mzn
-	1,  // yrl-VE
-	1,  // ba-u-nu-talu
-	1,  // hu-HU
-	1,  // sc
-	2,  // ar-DZ
-	1,  // pa-IN
-	13, // ksh-DE
-	1,  // mi
-	13, // se-NO
-	3,  // sd-PK
-	1,  // jmc-TZ
-	1,  // sd-Deva-u-nu-arabext
-	1,  // st
-	1,  // wae-CH
-	1,  // so-u-nu-lana
-	1,  // is
-	7,  // bs-u-nu-kali
-	1,  // mr-u-nu-latn
-	27, // no-u-nu-mymrshan
-	3,  // ar-SO
-	9,  // yue-Hans-CN
-	1,  // bem-ZM
-	9,  // zh-Hant-u-nu-arab
-	1,  // te-u-nu-native
-	1,  // doi-u-nu-traditio
-	1,  // lu
-	1,  // lb-LU
-	1,  // lmo
-	12, // fa-AF-u-nu-latn
-	9,  // th-u-nu-native
-	1,  // ha-u-nu-arab
-	1,  // en-ID
-	1,  // or-u-nu-native
-	1,  // so-u-nu-cham
-	1,  // te-u-nu-traditio
-	1,  // lo-LA
-	1,  // az-Cyrl-AZ
-	1,  // tn-ZA
-	1,  // kxv-Telu
-	24, // nn-u-nu-fullwide
-	1,  // bgc
-	1,  // ba-u-nu-laoo
-	1,  // ba-u-nu-diak
-	1,  // ksf
-	24, // nn-u-nu-mlym
-	0,  // ady
-	1,  // mfe-MU
-	9,  // gu-u-nu-native
-	4,  // und-u-nu-arabext
-	1,  // kxv-Orya
-	9,  // gu-u-nu-traditio
-	0,  // rm-CH
-	1,  // bez-TZ
-	1,  // brx-IN
-	4,  // sd-u-nu-arabext
-	3,  // ar-SY
-	1,  // az-u-nu-arabext
-	24, // nn-u-nu-deva
-	1,  // am-ET
-	1,  // br-FR
-	9,  // vec
-	3,  // ar-u-nu-native
-	22, // pt-PT
-	1,  // ff-Adlm-GN
-	1,  // pms-IT
-	1,  // az-AZ
-	10, // et-EE
-	1,  // guz
-	1,  // ccp
-	9,  // oc-ES-u-nu-olck
-	1,  // ig-NG
-	1,  // ta-MY-u-nu-native
-	23, // oc-ES-u-nu-arab
-	9,  // oc-ES-u-nu-fullwide
-	1,  // agq-CM
-	1,  // ta-SG
-	1,  // sg-CF
-	1,  // en-GB
-	1,  // fur-IT
-	1,  // ee-GH
-	1,  // ba-u-nu-brah
-	1,  // hi-u-nu-traditio
-	1,  // bs-Cyrl
-	1,  // rw-RW
-	3,  // ar-ER
-	1,  // wae
-	1,  // jmc
-	1,  // sc-IT
-	22, // pt-AO
-	1,  // bho-u-nu-traditio
-	1,  // gv
-	24, // nn-u-nu-mymrshan
-	4,  // ur-u-nu-native
-	9,  // es-DO
-	19, // ko-u-nu-arab
-	1,  // bs-Cyrl-BA
-	27, // no-u-nu-beng
-	1,  // so-u-nu-lepc
-	1,  // ba-u-nu-modi
-	1,  // st-ZA
-	9,  // oc-ES-u-nu-kali
-	1,  // bua
-	24, // nn-u-nu-knda
-	27, // no-u-nu-vaii
-	1,  // yav
-	1,  // rof-TZ
-	1,  // shi-Latn
-	3,  // ar-IL
-	13, // fi
-	1,  // ba-u-nu-onao
-	9,  // oc-ES-u-nu-vaii
-	1,  // so-u-nu-mymr
-	1,  // br
-	13, // sl-SI
-	6,  // bg
-	27, // no-u-nu-kali
-	27, // no-u-nu-lana
-	1,  // uz-u-nu-arabext
-	1,  // jgo-CM
-	1,  // pms
-	1,  // so-u-nu-knda
-	1,  // km-u-nu-khmr
-	1,  // en-CH
-	1,  // sat-u-nu-latn
-	9,  // vec-IT
-	1,  // so-u-nu-sund
-	0,  // eo-001
-	1,  // ba-u-nu-mong
-	9,  // oc-ES-u-nu-khmr
-	25, // nn-u-nu-arab
-	24, // nn-u-nu-nkoo
-	1,  // kw
-	1,  // ki
-	1,  // quc
-	1,  // ug-CN
-	1,  // ia
-	27, // no-u-nu-takr
-	27, // no-u-nu-laoo
-	3,  // ar-u-nu-traditio
-	1,  // ba-u-nu-java
-	1,  // tok
-	1,  // ba-u-nu-wara
-	1,  // vmw
-	1,  // raj-IN
-	9,  // oc-ES-u-nu-mong
-	1,  // uz-Cyrl
-	1,  // khq
-	3,  // sd
-	3,  // ar-KW
-	24, // nn-u-nu-laoo
-	7,  // bs-u-nu-nkoo
-	7,  // bs-u-nu-takr
-	26, // sv-u-nu-arabext
-	9,  // gl-ES
-	11, // eu-ES
-	1,  // az
-	1,  // luy-KE
-	7,  // bs-u-nu-telu
-	4,  // so-u-nu-arabext
-	17, // ka
-	1,  // kxv-Telu-u-nu-traditio
-	1,  // kl-GL
-	0,  // de
-	9,  // oc-ES-u-nu-takr
-	1,  // ba-u-nu-orya
-	1,  // ba-u-nu-mtei
+	1,  // kok-Latn-IN
+	1,  // lld
+	9,  // zh-PF
+	23, // nl-u-nu-arab
+	1,  // sd-u-nu-latn
+	1,  // ba-u-nu-telu
+	0,  // hsb
+	1,  // kok-IN
+	1,  // sn-ZW
 	1,  // ce-RU
-	9,  // es-CL
-	1,  // bho
-	1,  // ne-u-nu-latn
-	1,  // ie-EE
-	5,  // ckb
-	1,  // kok-u-nu-deva
+	1,  // en-CH
+	9,  // vi
+	1,  // ba-u-nu-shrd
+	3,  // so-u-nu-arab
+	1,  // pl
+	7,  // bs-u-nu-cham
+	9,  // es
+	1,  // dyo
+	2,  // ar-LY
+	1,  // twq
+	24, // nn-u-nu-osma
+	1,  // bgc-u-nu-traditio
+	9,  // ml-IN
+	1,  // ccp
+	1,  // ewo-CM
+	9,  // zh-HK-u-nu-arab
+	1,  // kxv-Telu
+	32, // wo-SN
+	1,  // kxv-Telu-u-nu-native
+	1,  // lg-UG
+	24, // nn-u-nu-brah
+	1,  // vai-Latn
+	1,  // nyn-UG
+	1,  // en-PL
+	1,  // nds
+	1,  // so-u-nu-lana
+	9,  // vi-VN
+	1,  // dyo-SN
+	1,  // lu-CD
+	1,  // uz-u-nu-arabext
+	1,  // kok
+	9,  // oc-ES-u-nu-brah
+	1,  // so-u-nu-lepc
+	3,  // ar-EG
+	1,  // ta-SG
+	1,  // sr-TR
+	9,  // vec-IT
+	1,  // mgh-MZ
+	0,  // ru-RU
+	1,  // nqo-u-nu-latn
+	1,  // ba
+	1,  // kk
+	7,  // bs-u-nu-lanatham
+	27, // no-u-nu-deva
+	1,  // ta-u-nu-native
+	24, // nn-u-nu-deva
+	7,  // bs-u-nu-brah
+	9,  // oc-ES
+	9,  // oc-ES-u-nu-thai
+	1,  // so-u-nu-takr
+	1,  // cv-RU
+	1,  // ky
+	1,  // en-ES
+	1,  // pa-u-nu-arabext
+	4,  // sd-u-nu-arabext
+	9,  // yue-Hans
+	24, // nn-u-nu-limb
+	1,  // ba-u-nu-gong
+	7,  // bs-u-nu-java
+	24, // nn-u-nu-bali
+	1,  // fur
+	1,  // sc
+	1,  // nd-ZW
+	27, // no-u-nu-khmr
+	1,  // sw
+	1,  // ksf-CM
+	1,  // tzm
+	1,  // lu
+	1,  // km-u-nu-khmr
+	1,  // sah-RU
+	9,  // oc-ES-u-nu-kali
+	1,  // nus
+	1,  // so-u-nu-tibt
+	1,  // syr
+	1,  // qu-PE
+	1,  // rwk
+	1,  // ba-u-nu-mathbold
+	2,  // ar-MA
+	1,  // lmo-IT
+	1,  // az-AZ
+	1,  // gd-u-nu-arabext
+	1,  // az
 	24, // nn-u-nu-sora
-	1,  // shi
+	1,  // bho
+	2,  // pa-PK-u-nu-latn
+	1,  // az-u-nu-arab
+	1,  // ba-u-nu-khmr
+	1,  // te-u-nu-native
+	9,  // es-CR
+	1,  // ha
+	9,  // zh-BN
+	1,  // kxv-Orya-u-nu-native
+	1,  // pcm
+	9,  // oc-ES-u-nu-mlym
+	27, // no-u-nu-shrd
+	1,  // uk-UA
+	1,  // ha-u-nu-arab
+	27, // no
+	3,  // fr-CA-u-nu-arab
+	1,  // sw-KE
+	1,  // ta-MY-u-nu-native
+	1,  // ba-u-nu-modi
+	1,  // mni-IN
+	1,  // ms-BN
+	1,  // sr-Latn-RS
+	1,  // az-RU
+	1,  // ba-u-nu-mlym
+	9,  // zh-PF-u-nu-native
+	1,  // bo-CN
+	27, // no-u-nu-lepc
+	33, // yo-NG
+	1,  // si
+	1,  // km-u-nu-native
+	17, // sq-AL
+	9,  // oc-ES-u-nu-fullwide
+	1,  // brx-IN
+	1,  // tr-TR
+	1,  // syr-IQ
+	1,  // ta-MY
+	27, // no-u-nu-tibt
+	4,  // ar-u-nu-arabext
+	9,  // th-TH
+	27, // no-u-nu-fullwide
+	1,  // uz-UZ
+	1,  // yav-CM
+	24, // nn-u-nu-java
+	1,  // ba-u-nu-fullwide
+	1,  // kln-KE
+	9,  // es-PY
+	4,  // pa-PK
+	1,  // ba-u-nu-takr
+	27, // no-u-nu-mtei
+	9,  // yue-Hans-CN
+	1,  // pa-IN
+	1,  // kn-IN
+	1,  // ebu-KE
+	1,  // rof
+	1,  // nqo
+	1,  // dav
+	1,  // ta-u-nu-tamldec
+	14, // fr-RW
+	1,  // kxv-Deva-u-nu-native
+	1,  // mg
+	1,  // saq
+	1,  // shn-MM
+	7,  // bs-u-nu-hanidec
+	1,  // zgh
+	6,  // bg
+	1,  // bho-u-nu-native
+	4,  // pa-Arab-PK
+	1,  // ba-u-nu-newa
+	7,  // bs-u-nu-vaii
+	1,  // uz-Cyrl-u-nu-arab
+	1,  // vai-u-nu-traditio
+	1,  // nnh
+	1,  // kam-KE
+	7,  // bs-u-nu-talu
+	1,  // ba-u-nu-mymrpao
+	1,  // mn-u-nu-mong
+	1,  // lv
+	24, // nn-u-nu-beng
+	1,  // dje
+	1,  // en-SI
+	1,  // seh-MZ
+	11, // eu
+	7,  // bs-u-nu-kali
+	3,  // ar-DJ
+	1,  // ga-IE
+	9,  // oc-ES-u-nu-talu
+	1,  // en-SK
+	28, // zh-MO-u-nu-arabext
+	13, // fo
+	1,  // en-US
+	1,  // cy-GB
+	1,  // bs-Cyrl-BA
+	9,  // ml-u-nu-native
+	9,  // zh-PH-u-nu-native
+	1,  // kk-MN
+	1,  // kxv-Deva-IN
+	1,  // sd-Deva-IN
+	1,  // en-EE
+	1,  // kk-AF
+	1,  // ba-u-nu-sora
+	27, // no-u-nu-knda
+	1,  // ckb-u-nu-latn
+	9,  // fil
+	9,  // es-US
+	1,  // ba-u-nu-hanidec
+	9,  // gl-ES
+	1,  // yav
+	1,  // so-u-nu-kali
+	9,  // zh-SR-u-nu-arab
+	4,  // uz-Arab
+	1,  // hu-HU
+	9,  // zh-GF-u-nu-arab
+	4,  // ms-u-nu-arabext
+	1,  // sbp-TZ
+	9,  // zh-TH-u-nu-native
+	7,  // bs-u-nu-takr
+	9,  // gu-u-nu-gujr
+	22, // ro-RO
+	9,  // zh-Hant-HK-u-nu-native
+	4,  // ks-IN
+	27, // no-u-nu-hanidec
+	3,  // ar-SS
+	1,  // teo
+	9,  // es-BO
+	4,  // cv-u-nu-arabext
+	1,  // ks-Deva-u-nu-arabext
+	1,  // luo
+	25, // sv-u-nu-arab
+	1,  // kek-GT
+	1,  // so-u-nu-thai
+	1,  // sd-IN-u-nu-arabext
+	1,  // ba-u-nu-knda
+	1,  // km
+	9,  // yue-u-nu-native
+	13, // fo-FO
+	1,  // ie-EE
+	1,  // bua
+	9,  // es-PE
+	9,  // zh-ID
+	9,  // es-419
+	6,  // sk
+	1,  // smn-FI
+	18, // ko
+	1,  // kok-Latn
+	4,  // ps-AF
+	13, // ksh-DE
+	1,  // guz-KE
+	3,  // cv-u-nu-arab
+	1,  // ba-u-nu-beng
+	17, // sq
+	1,  // ln
+	31, // uz-u-nu-arab
+	1,  // ba-u-nu-mymrshan
+	1,  // ff-Adlm-u-nu-latn
+	1,  // khq
+	1,  // nus-SS
+	4,  // ug-u-nu-arabext
+	1,  // ksb
+	1,  // xh-ZA
+	1,  // mni-u-nu-traditio
+	27, // no-u-nu-mymr
+	1,  // ln-CD
+	1,  // ne
+	3,  // ar-SO
+	9,  // oc-ES-u-nu-lana
+	1,  // szl
+	1,  // mai-u-nu-traditio
+	24, // nn-u-nu-tibt
+	4,  // ur-u-nu-native
+	1,  // pcm-NG
+	9,  // yue
+	1,  // kk-Arab
+	1,  // ba-u-nu-nkoo
+	1,  // sd-Deva-u-nu-arabext
+	1,  // en-FI
+	1,  // lo-u-nu-native
+	1,  // ba-u-nu-hmnp
+	1,  // cy
+	1,  // dua-CM
+	1,  // en-DK
+	17, // ka-GE
+	27, // no-u-nu-lanatham
+	9,  // oc-ES-u-nu-gujr
+	1,  // id
+	24, // nn-u-nu-shrd
+	1,  // os-GE
+	9,  // vec
+	28, // zh-Hant-HK-u-nu-arabext
+	24, // nn-u-nu-lepc
+	1,  // kok-u-nu-native
+	1,  // ee-GH
+	9,  // nl-NL
+	1,  // rof-TZ
+	1,  // kxv-Telu-u-nu-traditio
+	1,  // hi-Latn-IN
+	4,  // ug-u-nu-traditio
+	1,  // bn-IN-u-nu-native
+	9,  // ca
+	28, // zh-PF-u-nu-arabext
+	1,  // oc
+	1,  // uz-CN-u-nu-arab
+	24, // nn-u-nu-nkoo
+	1,  // cs-CZ
+	0,  // eo
+	8,  // bs-u-nu-arabext
+	1,  // ba-u-nu-mathsanb
+	9,  // oc-ES-u-nu-lanatham
+	1,  // nd
+	9,  // gu-u-nu-traditio
+	1,  // en-FR
+	1,  // lo-LA
+	1,  // en
+	1,  // hy-AM
+	9,  // ca-ES
+	27, // no-u-nu-nkoo
+	1,  // om
+	1,  // chr
+	1,  // pms
+	1,  // ba-u-nu-vaii
+	1,  // ewo
+	9,  // oc-ES-u-nu-beng
+	1,  // ie
+	1,  // uz-Cyrl-UZ
+	1,  // el
+	1,  // ba-u-nu-rohg
+	1,  // id-ID
+	1,  // gd-GB
+	4,  // uz-Arab-AF
+	1,  // nmg-CM
+	7,  // bs-u-nu-orya
+	27, // no-NO
+	4,  // ur-u-nu-arabext
+	9,  // it-CH
+	2,  // he
+	1,  // ba-u-nu-lanatham
+	27, // no-u-nu-mlym
+	9,  // zh-GF-u-nu-native
+	9,  // zh-GB
+	1,  // ff
+	9,  // es-MX
+	27, // no-u-nu-takr
+	1,  // vun-TZ
+	1,  // ba-u-nu-lepc
+	9,  // oc-ES-u-nu-hanidec
+	1,  // mr-IN
+	1,  // af
+	9,  // oc-ES-u-nu-gonm
+	9,  // zh-GB-u-nu-arab
+	9,  // zh-GB-u-nu-native
+	1,  // jgo-CM
+	6,  // sk-SK
+	4,  // pa-PK-u-nu-native
+	28, // zh-BN-u-nu-arabext
+	1,  // as
+	1,  // bgc
+	1,  // si-LK
+	9,  // oc-ES-u-nu-java
+	24, // nn-u-nu-orya
+	3,  // br-u-nu-arab
+	24, // nn-u-nu-tamldec
+	2,  // ar-TN
+	28, // zh-HK-u-nu-arabext
+	1,  // kl-GL
+	1,  // os
+	9,  // gu
+	1,  // ba-u-nu-guru
+	3,  // ar-KW
+	1,  // bez-TZ
+	14, // fr-FR
+	9,  // oc-ES-u-nu-shrd
+	1,  // ky-KG
+	1,  // az-u-nu-arabext
+	9,  // zh-US-u-nu-arab
+	1,  // yrl-VE
+	1,  // kxv-Orya-IN
+	12, // ps-u-nu-latn
+	1,  // ba-u-nu-diak
+	1,  // hi
+	1,  // bo
+	7,  // bs-u-nu-osma
+	1,  // ba-u-nu-hmng
+	1,  // zgh-MA
+	9,  // zh-US
+	1,  // bm
+	1,  // ba-u-nu-talu
+	1,  // ba-u-nu-olck
+	1,  // ba-u-nu-thai
+	1,  // ses-ML
+	1,  // so-u-nu-mymrshan
+	2,  // ur-PK
+	3,  // ar-KM
+	9,  // it
+	0,  // be-BY
+	1,  // ha-u-nu-arabext
+	1,  // sd-Deva-u-nu-arab
+	1,  // so-u-nu-gong
+	1,  // kn
+	24, // nn-u-nu-mymr
+	9,  // da
+	24, // nn-u-nu-olck
+	9,  // fy
+	1,  // ba-u-nu-mroo
+	3,  // ar-ER
+	1,  // mni
+	28, // zh-AU-u-nu-arabext
+	5,  // ig-u-nu-arab
+	1,  // kln
+	1,  // ug-CN
+	7,  // bs-u-nu-lepc
+	9,  // oc-ES-u-nu-mtei
+	1,  // xog
+	4,  // uz-AF
+	9,  // oc-ES-u-nu-limb
+	24, // nn-u-nu-laoo
+	1,  // lg
+	1,  // ig-NG
+	24, // nn-u-nu-cham
+	1,  // ne-u-nu-latn
+	1,  // st-ZA
+	1,  // te-u-nu-traditio
+	9,  // fil-PH
+	9,  // es-EC
+	3,  // fa-u-nu-arab
+	1,  // en-PT
+	9,  // zh-PA-u-nu-native
+	9,  // oc-ES-u-nu-olck
+	1,  // am
+	13, // fi
+	26, // no-u-nu-arabext
+	7,  // bs-u-nu-mong
+	1,  // quc-GT
+	9,  // lij
+	1,  // ba-u-nu-bali
+	7,  // bs-u-nu-guru
+	1,  // teo-UG
+	27, // no-u-nu-kali
+	1,  // nmg
+	1,  // uz-CN-u-nu-arabext
+	1,  // cv
+	9,  // zh-SR
+	1,  // scn
+	7,  // bs-u-nu-shrd
+	1,  // mt
+	3,  // uz-AF-u-nu-arab
+	5,  // ast-u-nu-arab
+	1,  // ba-u-nu-mymr
+	0,  // de
+	1,  // vai-Latn-u-nu-traditio
+	1,  // ba-u-nu-brah
+	1,  // fur-IT
+	22, // pt-AO
+	0,  // eo-001
+	1,  // qu-BO
+	1,  // kk-Arab-CN
+	1,  // szl-PL
+	1,  // kab-DZ
+	1,  // mua-CM
+	1,  // raj
+	1,  // scn-IT
+	27, // no-u-nu-saur
+	3,  // ar-u-nu-traditio
+	9,  // oc-ES-u-nu-lepc
+	7,  // bs-u-nu-nkoo
+	9,  // zh-CN
+	1,  // tg
+	1,  // mg-MG
+	0,  // dsb-DE
+	9,  // oc-ES-u-nu-sora
+	1,  // shi-MA
+	1,  // sr-Latn
+	9,  // zh-Hant-TW
+	16, // ja
+	4,  // ms-BN-u-nu-arabext
+	1,  // ba-u-nu-adlm
+	28, // zh-VN-u-nu-arabext
+	1,  // kk-KZ
+	9,  // es-CL
+	1,  // bgc-u-nu-native
+	9,  // oc-ES-u-nu-sund
+	9,  // zh-AU-u-nu-arab
+	1,  // ks-u-nu-latn
+	4,  // so-u-nu-arabext
+	1,  // sd-Deva-u-nu-deva
+	17, // ka
+	1,  // pl-PL
+	9,  // yue-CN
+	9,  // es-CO
+	1,  // uz-Cyrl-u-nu-arabext
+	25, // nn-u-nu-arab
+	1,  // doi-IN
+	1,  // ba-u-nu-gukh
+	1,  // ga
+	7,  // bs-u-nu-thai
+	9,  // es-DO
+	24, // nn-u-nu-vaii
+	1,  // ti-ET
+	1,  // mt-MT
+	1,  // or-u-nu-native
+	1,  // sbp
+	1,  // mai-u-nu-native
 	1,  // kgp
 }
 

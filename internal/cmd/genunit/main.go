@@ -165,13 +165,10 @@ type tables struct {
 	// of a unit in a case that differ from the nominative ones.
 	caseRecords []record
 
-	currencyCodes []string // The codes of the currencies with names, sorted.
 	// currencyPatterns holds each distinct set of the unit patterns of currencies
 	// by plural category, and currencyPatternsOf the index of that of each locale.
 	currencyPatterns   [][len(categories)]string
 	currencyPatternsOf []int
-	// currencyNames holds the names by which each locale differs, sorted by key.
-	currencyNames [][]currencyName
 
 	// listPatterns holds each distinct set of the list patterns of two units
 	// by width, and listsOf the index of that of each locale.
@@ -671,9 +668,7 @@ func write(b *bytes.Buffer, pkgName, cldrVersion string, t *tables) error {
 	if err := writeLocaleIDs(writef, t); err != nil {
 		return err
 	}
-	if err := writeCurrencies(writef, t); err != nil {
-		return err
-	}
+	writeCurrencies(writef, t)
 	if err := writeLists(writef, t, offsets); err != nil {
 		return err
 	}
@@ -861,21 +856,16 @@ func writeCases(writef func(string, ...any), t *tables, words []int) error {
 	return nil
 }
 
-// writeLocaleIDs writes the table of the tags of the locales. So that common tags
-// take one lookup, it also holds the likely region of each locale without one,
-// such as en-US for en, with the records it inherits.
+// writeLocaleIDs writes the table of the tags of the locales and those
+// of [gen.LikelyTags], with the records they inherit.
 func writeLocaleIDs(writef func(string, ...any), t *tables) error {
 	ids := make(map[string]int, len(t.locales))
 	for i, l := range t.locales {
 		ids[l.tag] = i
 	}
 	byID := maps.Clone(ids)
-	for _, l := range t.locales {
-		if tag, ok := gen.LikelyRegion(locale.MustParse(l.tag)); ok {
-			if _, ok := byID[tag.String()]; !ok {
-				byID[tag.String()] = nearest(tag, ids)
-			}
-		}
+	for s, tag := range gen.LikelyTags(maps.Keys(ids)) {
+		byID[s] = nearest(tag, ids)
 	}
 	table, err := phash.New(slices.Collect(maps.Keys(byID)))
 	if err != nil {

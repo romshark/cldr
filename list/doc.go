@@ -10,8 +10,8 @@
 // as in Pedro e Inés and siete u ocho, and Hebrew ו takes a hyphen before items
 // that don't start with a Hebrew letter.
 //
-// Tags without lists of their own inherit those of their [locale.Tag.Parent].
-// The parent of zh-HK is zh, so it joins with 和. Use zh-Hant-HK for 及.
+// Tags without lists of their own inherit those of their likely script or their
+// [locale.Tag.Parent], such as those of sr-Latn, A i B, for sr-ME.
 //
 // The package takes about 17 KB of a binary.
 //

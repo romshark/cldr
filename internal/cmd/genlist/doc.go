@@ -24,8 +24,9 @@
 //   - locales, the sets of each distinct locale by type (and, or, unit)
 //     and width (wide, short, narrow).
 //   - localeIDs and localesByID, the index in locales of each locale by tag.
-//     So that common tags take one lookup, they also hold likely regions,
-//     such as en-US for en.
+//     They also hold the tags of gen.LikelyTags: likely regions, such as en-US
+//     for en, so that common tags take one lookup, and tags such as sr-ME,
+//     which takes the data of sr-Latn.
 //
 // The root locale und comes first in each table, for the zero list.Format.
 // Genlist fails on unknown styles and on patterns other than {0}…{1}….

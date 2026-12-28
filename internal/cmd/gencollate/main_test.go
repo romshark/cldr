@@ -60,7 +60,7 @@ func TestBuild(t *testing.T) {
 	f(t, "&o < 'x'", "o", "x", "p")
 	f(t, "[caseFirst upper]", "A", "a", "B", "b")
 	f(t, "[strength 1][alternate shifted]", "a", "b-")
-	f(t, "[reorder Grek Latn]", "α", "a")
+	f(t, "[reorder Grek Latn]", "λ", "a")
 	f(t, "[numericOrdering on]", "a2", "a10")
 	f(t, "[backwards 2]", "cote", "côte", "coté", "côté")
 }

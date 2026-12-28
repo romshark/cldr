@@ -1,0 +1,44 @@
+package demo
+
+templ weekResult(v weekView) {
+	if v.Err != "" {
+		@errLine(v.Err)
+	}
+	if len(v.Lines) > 0 {
+		@Code(v.Lines...)
+	}
+	if len(v.Rows) > 0 {
+		<div class="scroll">
+			<table class="rows stack weeks">
+				<thead>
+					<tr>
+						<th scope="col">Locale</th>
+						<th scope="col">Week</th>
+						<th scope="col">Min days</th>
+						<th scope="col">Week of date</th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, r := range v.Rows {
+						<tr>
+							<th scope="row"><code>{ r.Tag }</code></th>
+							if r.Err != "" {
+								<td colspan="3" class="err">{ r.Err }</td>
+							} else {
+								<td data-l="Week" class="days">
+									<ol class="week" lang={ r.Tag } dir={ r.Dir }>
+										for _, d := range r.Days {
+											<li class={ templ.KV("we", d.Weekend) }>{ d.Name }</li>
+										}
+									</ol>
+								</td>
+								<td data-l="Min days" class="num">{ r.MinDays }</td>
+								<td data-l="Week of date"><code>{ r.Week }</code></td>
+							}
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+}

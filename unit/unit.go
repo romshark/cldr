@@ -10,6 +10,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/romshark/cldr/internal/errs"
+	"github.com/romshark/cldr/internal/float"
 	"github.com/romshark/cldr/internal/phash"
 	"github.com/romshark/cldr/locale"
 	"github.com/romshark/cldr/number"
@@ -309,7 +310,7 @@ func (f Format) Name() string {
 // Append is like [Format.Format], but appends to dst and returns the extended buffer.
 func (f Format) Append[T number.Value](dst []byte, x T) ([]byte, plural.Operands) {
 	if f.usage != nil {
-		return f.usage.append(dst, float64(x))
+		return f.usage.append(dst, float.To64(x))
 	}
 	var buf [64]byte
 	num, o := f.num.Append(buf[:0], x)
