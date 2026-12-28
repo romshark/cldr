@@ -436,6 +436,16 @@ func TestRaw(t *testing.T) {
 	test.RequireEqual(t, "éXè", in.String())
 }
 
+// TestLongMarks ensures that an Input sorts long runs of combining marks stably
+// and in less than quadratic time, which would exceed the timeout of go test.
+func TestLongMarks(t *testing.T) {
+	const n = 750_000
+	kb, _ := New(locale.MustParse("mt"))
+	above, below := strings.Repeat("\u0301\u0300", n), strings.Repeat("\u0323\u0316", n)
+	got := kb.NewInput("x" + above + below).String()
+	test.RequireTrue(t, got == "x"+below+above)
+}
+
 // BenchmarkNew measures decoding the largest keyboard.
 func BenchmarkNew(b *testing.B) {
 	id := locale.MustParse("egy-Egyp-t-k0-qwerty")

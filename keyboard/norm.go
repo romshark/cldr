@@ -133,16 +133,14 @@ func (n *normalizer) normalize(b []rune, start int) []rune {
 		return append(b, d...)
 	}
 	// Sort the runs of non-starters by combining class, keeping the order of equal ones.
-	for i := 1; i < len(units); i++ {
-		u := units[i]
-		if u.ccc == 0 {
+	byCCC := func(a, b unit) int { return cmp.Compare(a.ccc, b.ccc) }
+	runStart := 0
+	for i := 0; i <= len(units); i++ {
+		if i < len(units) && units[i].ccc != 0 {
 			continue
 		}
-		j := i
-		for ; j > 0 && units[j-1].ccc > u.ccc; j-- {
-			units[j] = units[j-1]
-		}
-		units[j] = u
+		slices.SortStableFunc(units[runStart:i], byCCC)
+		runStart = i + 1
 	}
 	for _, u := range units {
 		b = append(b, d[u.start:u.end]...)
