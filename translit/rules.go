@@ -277,9 +277,11 @@ func (st *state) matchQuant(t *text, e *elem, off *int, limit int, backward bool
 	start := *off
 	count := 0
 	for e.max < 0 || count < e.max {
+		if count == longRun && e.max < 0 && fixedSegments(e.sub, false) {
+			*off = st.lastRepeat(t, e, *off, limit, backward)
+		}
 		prev := *off
-		if backward && !st.matchBackward(t, e.sub, off, limit) ||
-			!backward && !st.matchForward(t, e.sub, off, limit) {
+		if !st.matchElems(t, e.sub, off, limit, backward) {
 			break
 		}
 		count++
@@ -292,6 +294,59 @@ func (st *state) matchQuant(t *text, e *elem, off *int, limit int, backward bool
 	}
 	*off = start
 	return false
+}
+
+func (st *state) matchElems(
+	t *text, elems []elem, off *int, limit int, backward bool,
+) bool {
+	if backward {
+		return st.matchBackward(t, elems, off, limit)
+	}
+	return st.matchForward(t, elems, off, limit)
+}
+
+// longRun is the number of repetitions after which matchQuant goes on from the last.
+const longRun = 16
+
+// fixedSegments reports whether each match of elems sets the same segments,
+// so that the last repetition of elems sets those of all.
+// optional is whether elems may match nothing.
+func fixedSegments(elems []elem, optional bool) bool {
+	for i := range elems {
+		e := &elems[i]
+		if e.kind == elemSegment && optional ||
+			!fixedSegments(e.sub, optional || e.kind == elemQuant && e.min == 0) {
+			return false
+		}
+	}
+	return true
+}
+
+// lastRepeat returns the start of the last repetition of e from i, or i if there is none.
+func (st *state) lastRepeat(t *text, e *elem, i, limit int, backward bool) int {
+	r := t.repeatsOf(e, limit, backward)
+	last := i
+	for j := i; !r.has(r.dist(t, j)); {
+		next := j
+		st.matchElems(t, e.sub, &next, limit, backward)
+		if next == j {
+			if j == i {
+				return i
+			}
+			// Another run than that of r.
+			r.starts = r.starts[:min(len(r.starts), r.last>>6)]
+			r.last = r.dist(t, last)
+			break
+		}
+		last, j = j, next
+	}
+	for j := i; ; st.matchElems(t, e.sub, &j, limit, backward) {
+		r.add(r.dist(t, j))
+		if j == last {
+			break
+		}
+	}
+	return r.index(t, r.last)
 }
 
 // replace replaces the code points from start to limit with the output of r,

@@ -1,6 +1,9 @@
 package translit
 
-import "unicode/utf8"
+import (
+	"slices"
+	"unicode/utf8"
+)
 
 // text is the text that transforms edit in place, as ICU's Replaceable:
 // code points in a buffer with a gap at the last edit, so that edits that
@@ -8,6 +11,74 @@ import "unicode/utf8"
 type text struct {
 	buf    []rune
 	gs, ge int // The gap, buf[gs:ge].
+	// repeats holds the last long run of each quantifier that had one.
+	repeats []*repeats
+}
+
+// repeats holds the last long run of repetitions of the quantifier e, so
+// that they aren't matched again from each code point of the run.
+// It holds distances from the limit of the matches, which stay the same
+// for the code points between an edit and the limit.
+type repeats struct {
+	e        *elem
+	backward bool
+	limit    int      // An index, from the end of the text if forward.
+	starts   []uint64 // The set of the starts of the repetitions.
+	last     int      // The last of starts.
+}
+
+// dist returns the distance of the index i from the limit.
+func (r *repeats) dist(t *text, i int) int {
+	if r.backward {
+		return i - r.limit
+	}
+	return t.len() - r.limit - i
+}
+
+// index returns the index at the distance d from the limit.
+func (r *repeats) index(t *text, d int) int {
+	if r.backward {
+		return r.limit + d
+	}
+	return t.len() - r.limit - d
+}
+
+func (r *repeats) has(d int) bool {
+	return d>>6 < len(r.starts) && r.starts[d>>6]&(1<<(d&63)) != 0
+}
+
+func (r *repeats) add(d int) {
+	if n := d>>6 + 1 - len(r.starts); n > 0 {
+		r.starts = append(r.starts, make([]uint64, n)...)
+	}
+	r.starts[d>>6] |= 1 << (d & 63)
+}
+
+// cut removes the starts from the distance d.
+func (r *repeats) cut(d int) {
+	if d = max(d, 0); d>>6 < len(r.starts) {
+		r.starts = r.starts[:d>>6+1]
+		r.starts[d>>6] &= 1<<(d&63) - 1
+	}
+}
+
+// repeatsOf returns the repeats of e in t.
+func (t *text) repeatsOf(e *elem, limit int, backward bool) *repeats {
+	if !backward {
+		limit = t.len() - limit
+	}
+	i := slices.IndexFunc(t.repeats, func(r *repeats) bool { return r.e == e })
+	if i < 0 {
+		r := &repeats{e: e, backward: backward, limit: limit}
+		t.repeats = append(t.repeats, r)
+		return r
+	}
+	r := t.repeats[i]
+	if r.limit != limit {
+		r.limit = limit
+		r.starts = r.starts[:0]
+	}
+	return r
 }
 
 // position is ICU's UTransPosition: transforms edit the code points from
@@ -29,6 +100,7 @@ func (t *text) reset(s string) {
 		i++
 	}
 	t.gs, t.ge = n, len(t.buf)
+	t.resetRepeats()
 }
 
 // resetRunes sets t to r.
@@ -40,6 +112,12 @@ func (t *text) resetRunes(r []rune) {
 	t.buf = t.buf[:cap(t.buf)]
 	copy(t.buf, r)
 	t.gs, t.ge = n, len(t.buf)
+	t.resetRepeats()
+}
+
+func (t *text) resetRepeats() {
+	clear(t.repeats)
+	t.repeats = t.repeats[:0]
 }
 
 // len returns the number of code points of t.
@@ -69,6 +147,13 @@ func (t *text) moveGap(i int) {
 // open replaces the code points from start to limit with a gap of n code
 // points, which it returns for the caller to fill.
 func (t *text) open(start, limit, n int) []rune {
+	for _, r := range t.repeats {
+		if r.backward {
+			r.cut(r.dist(t, start))
+		} else {
+			r.cut(r.dist(t, limit) + 1)
+		}
+	}
 	t.moveGap(start)
 	t.ge += limit - start
 	if t.ge-t.gs < n {

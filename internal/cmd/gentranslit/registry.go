@@ -53,17 +53,18 @@ type registry struct {
 // translit in Go, with the IDs of ICU.
 var builtins = []string{
 	"Any-Null", "Any-Remove", "Any-Lower", "Any-Upper", "Any-Title",
-	"Any-NFC", "Any-NFD", "Any-NFKC", "Any-NFKD", "Any-FCD", "Any-FCC",
+	"Any-NFC", "Any-NFD", "Any-NFKC", "Any-NFKD",
 	"Any-Hex", "Any-Hex/Unicode", "Any-Hex/Java", "Any-Hex/C", "Any-Hex/XML",
 	"Any-Hex/XML10", "Any-Hex/Perl",
 	"Hex-Any", "Hex-Any/Unicode", "Hex-Any/Java", "Hex-Any/C", "Hex-Any/XML",
 	"Hex-Any/XML10", "Hex-Any/Perl",
-	"Any-Name", "Name-Any",
 }
 
 // hiddenBuiltins lists the transforms that ICU implements in code but
-// doesn't list.
-var hiddenBuiltins = []string{"Any-BreakInternal"}
+// doesn't list, and those that it lists but package translit lacks.
+var hiddenBuiltins = []string{
+	"Any-BreakInternal", "Any-FCD", "Any-FCC", "Any-Name", "Name-Any",
+}
 
 // icuAliases lists the aliases of ICU that cldr-json lacks.
 var icuAliases = [][2]string{

@@ -154,6 +154,72 @@ func TestCompileErr(t *testing.T) {
 	}
 }
 
+// TestLongRuns ensures that rules match more than longRun repetitions as ICU,
+// also from inside a run, after edits and with segments, strings and filters.
+func TestLongRuns(t *testing.T) {
+	n := strings.Repeat
+	for _, c := range []struct{ rules, in, want string }{
+		{"a+ b > c;", n("a", 40) + "d" + n("a", 40) + "b", n("a", 40) + "dc"},
+		{
+			"a } a* b > c;", n(n("a", 30)+"d", 2) + n("a", 30) + "b",
+			n(n("a", 30)+"d", 2) + n("c", 30) + "b",
+		},
+		{"a } a* $ > b;", n("a", 40), n("b", 40)},
+		{
+			"b a* { c > a;", "b" + n("ac", 30) + "d" + n("ac", 30),
+			"b" + n("a", 60) + "d" + n("ac", 30),
+		},
+		// The cursor moves back into a run, whose text then changes.
+		{
+			"x a* { [bc] > | " + n("@", 20) + " c c; a } " + n("a", 19) + " c > d;",
+			"x" + n("a", 40) + "b", "x" + n("a", 20) + "d" + n("a", 19) + "cc",
+		},
+		{
+			"x } [axy]* b > x y; x y a* { a } aaaaa b > | " + n("@", 26) + " c;",
+			"x" + n("a", 19) + "x" + n("a", 30) + "b",
+			"xy" + n("a", 19) + "xy" + n("a", 24) + "c" + n("a", 5) + "b",
+		},
+		{"b } ((a)? b)+ > $2;", n("b", 20) + "a" + n("b", 20), n("a", 21) + "b"},
+		{"b } (a)* c > $1;", "b" + n("a", 40) + "c", n("a", 41) + "c"},
+		{"x ([ac])* { b > $1;", "x" + n("a", 40) + "cb", "x" + n("a", 40) + "cc"},
+		{"[xc] } [a{bc}]* d > y;", "x" + n("abc", 20) + "d", n("yab", 20) + "yd"},
+		{"x [a{bc}]* { d > y;", "x" + n("bca", 20) + "d", "x" + n("bca", 20) + "y"},
+		{
+			"[xb] } (a* b)* c > y;", n(n("a", 20)+"b", 20) + "c",
+			n(n("a", 20)+"y", 20) + "c",
+		},
+		{
+			":: [abd]; :: Null; a+ b > c;",
+			n("a", 40) + "x" + n("a", 20) + "d" + n("a", 19) + "b",
+			n("a", 40) + "x" + n("a", 20) + "dc",
+		},
+		{
+			":: [ab]; :: Null; a* { b > c;", "x" + n("a", 40) + "bxab",
+			"x" + n("a", 40) + "cxac",
+		},
+	} {
+		tr, err := Compile(c.rules)
+		test.RequireNoErr(t, err, "%q", c.rules)
+		test.RequireEqual(t, c.want, tr.Apply(c.in), "%q", c.rules)
+	}
+}
+
+// TestLongRunTime ensures that Apply transforms long runs of a character in
+// linear time. In quadratic time, it would exceed the timeout of go test.
+func TestLongRunTime(t *testing.T) {
+	const n = 200_000
+	for _, c := range []struct{ id, in, want string }{
+		{"Latin-Greek/UNGEGN", "\u0307", "\u0307"},
+		{"tr-Title", "\u0307", "\u0307"},
+		{"NumericPinyin-Latin", "u\u0308", "ü"},
+	} {
+		tr, err := New(c.id)
+		test.RequireNoErr(t, err, "%q", c.id)
+		got := tr.Apply(strings.Repeat(c.in, n))
+		test.RequireTrue(t, got == strings.Repeat(c.want, n), "%q", c.id)
+	}
+}
+
 // TestZero ensures that the zero Transform leaves text alone.
 func TestZero(t *testing.T) {
 	var tr Transform
@@ -213,18 +279,13 @@ func TestConcurrent(t *testing.T) {
 	wg.Wait()
 }
 
-// TestIDs ensures that New makes the transforms of all IDs but those that
-// translit lacks.
+// TestIDs ensures that New makes the transforms of all IDs that IDs lists.
 func TestIDs(t *testing.T) {
 	ids := IDs()
 	test.RequireTrue(t, slices.IsSorted(ids))
 	test.RequireTrue(t, slices.Contains(ids, "Greek-Latin"))
 	for _, id := range ids {
 		_, err := New(id)
-		if unsupported[id] {
-			test.RequireErrContains(t, err, "unsupported ID", "%q", id)
-			continue
-		}
 		test.RequireNoErr(t, err, "%q", id)
 	}
 }
